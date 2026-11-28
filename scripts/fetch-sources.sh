@@ -52,3 +52,18 @@ if [ ! -d "$MM/4DMRI_moving_meshes-v1.0.0" ]; then
   [ -s "$MM/4DMRI_moving_meshes.zip" ] || curl -fSL "https://zenodo.org/api/records/7052607/files/4DMRI_moving_meshes-v1.0.0.zip/content" -o "$MM/4DMRI_moving_meshes.zip"
   (cd "$MM" && unzip -q -o 4DMRI_moving_meshes.zip)
 fi
+
+# からだの旅の実際の形（docs/普段使い.md「からだの旅の実際の形」）
+# openBF（Apache-2.0。https://github.com/INSIGNEO/openBF）の ADAN56 の設定 → python3 scripts/journey/adan56.py
+# HCP1065 の線維束の平均の道（CC BY-SA 4.0。https://github.com/data-others/atlas/releases/tag/hcp1065、約590MB の zip から4束だけ取り出す）
+# そのあと node scripts/journey/export.mjs → python3 scripts/journey/build.py
+JR="data-raw/journey"
+mkdir -p "$JR/openbf" "$JR/hcp1065"
+if ! ls -d "$JR"/openbf/*/models >/dev/null 2>&1; then
+  curl -fSL "https://github.com/INSIGNEO/openBF/archive/refs/heads/master.tar.gz" -o "$JR/openbf/openbf.tar.gz"
+  (cd "$JR/openbf" && tar xzf openbf.tar.gz)
+fi
+if [ ! -s "$JR/hcp1065/projection/ML_L.trk.gz" ]; then
+  [ -s "$JR/hcp1065/tracts_trk.zip" ] || curl -fSL "https://github.com/data-others/atlas/releases/download/hcp1065/hcp1065_avg_tracts_trk.zip" -o "$JR/hcp1065/tracts_trk.zip"
+  (cd "$JR/hcp1065" && unzip -q -o tracts_trk.zip "projection/ML_*" "projection/TR_S_*" "cerebellum/ICP_*" && rm tracts_trk.zip)
+fi

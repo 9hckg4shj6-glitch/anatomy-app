@@ -1,0 +1,160 @@
+import type { Vec3 } from "./landmarks";
+import { cyclic, Polyline, type CardiacCycle, type ValveKey } from "./motions";
+
+/**
+ * からだの旅の「実際の形」（docs/普段使い.md「からだの旅の実際の形」）。道（区間）はアプリの3Dの血管・消化管・神経の中心線で、
+ * scripts/journey/build.py が public/journeys/<旅>.json に書く。区間の ID は src/journeys.ts の所の at と同じ。
+ * 区間の中の速さは場所ごとに決まっている（speed の [初め, 終わり, 指定]。初めと終わりは区間の初めからの長さ m）:
+ * - wave: openBF の ADAN56 で計算した、その動脈の1拍の流速（m/s。100 点。逆流は負）。scale はそれに掛ける数
+ * - flow / peak: 心周期の弁の流れ（ModularCirc）に合わせる。流れが一番多いとき peak m/s、流れていなければ止まる（弁が閉じている）
+ * - v: 一定の速さ（m/s）。by は目当てごとの速さ（触った感じの信号は痛みより速い線維で伝わる、など）
+ * - time: その所を通り抜けるのにかかる体の中の時間（秒）。show があれば画面ではその秒数で見せる（食べ物の旅の早送り）
+ */
+
+export type RealSpeed =
+  | { wave: string; scale?: number }
+  | { flow: ValveKey; peak: number }
+  | { v: number; by?: Record<string, number> }
+  | { time: number; show?: number };
+
+export interface RealSegmentData {
+  /** 中心線の点（0.1mm 単位、x y z の並び） */
+  p: number[];
+  to: string[];
+  name: string;
+  term?: string;
+  kind: string;
+  speed: [number, number, RealSpeed][];
+  r?: number;
+}
+
+export interface RealJourneyData {
+  segments: Record<string, RealSegmentData>;
+  /** ADAN56 の流速（1拍を 100 点、m/s） */
+  waves?: Record<string, number[]>;
+  /** ADAN56 の1拍の長さ（秒） */
+  period?: number;
+  /** 体の中の1秒を画面で何秒で見せるか（痛みの信号はゆっくり見せる）。無ければ 1 */
+  slow?: number;
+}
+
+const loaded = new Map<string, Promise<RealJourneyData>>();
+
+export function loadRealJourney(id: string): Promise<RealJourneyData> {
+  let data = loaded.get(id);
+  if (!data) {
+    data = fetch(`${import.meta.env.BASE_URL}journeys/${id}.json`).then((response) => {
+      if (!response.ok) throw new Error(`journeys/${id}.json を読めませんでした（${response.status}）`);
+      return response.json() as Promise<RealJourneyData>;
+    });
+    data.catch(() => loaded.delete(id));
+    loaded.set(id, data);
+  }
+  return data;
+}
+
+export interface RealSegment {
+  id: string;
+  line: Polyline;
+  data: RealSegmentData;
+}
+
+/** 区間の線（m） */
+export function realSegments(data: RealJourneyData): Map<string, RealSegment> {
+  const out = new Map<string, RealSegment>();
+  for (const [id, segment] of Object.entries(data.segments)) {
+    out.set(id, { id, line: new Polyline(segment.p.map((v) => v / 10000)), data: segment });
+  }
+  return out;
+}
+
+/** 心周期（ModularCirc）で大動脈弁が開く時（u。0〜1）。ADAN56 の入口の流れはこの時に始まる */
+export function aorticOpening(cycle: CardiacCycle): number {
+  const ao = cycle.flow.ao;
+  const n = ao.length;
+  for (let i = 0; i < n; i++) if (ao[i] > 1e-3 && ao[(i - 1 + n) % n] <= 1e-3) return i / n;
+  return 0;
+}
+
+export interface SpeedContext {
+  data: RealJourneyData;
+  /** 心周期（血液の旅だけ） */
+  cycle?: CardiacCycle;
+  /** 大動脈弁が開く時 */
+  opening?: number;
+  /** 弁の流れの一番多い値 */
+  peaks?: Partial<Record<ValveKey, number>>;
+  /** 目当て（src/journeys.ts の mission の id） */
+  mission?: string;
+}
+
+export function speedContext(data: RealJourneyData, cycle?: CardiacCycle, mission?: string): SpeedContext {
+  const peaks: Partial<Record<ValveKey, number>> = {};
+  if (cycle) for (const key of ["ti", "po", "mi", "ao"] as ValveKey[]) peaks[key] = Math.max(...cycle.flow[key]);
+  return { data, cycle, opening: cycle ? aorticOpening(cycle) : 0, peaks, mission };
+}
+
+/** 区間の長さ s の所の速さの指定と、その指定の区切りの長さ */
+export function speedAt(segment: RealSegment, s: number): { spec: RealSpeed; length: number } {
+  const list = segment.data.speed;
+  for (const [s0, s1, spec] of list) if (s <= s1 + 1e-6) return { spec, length: Math.max(0, s1 - s0) };
+  const last = list[list.length - 1];
+  return { spec: last[2], length: Math.max(0, last[1] - last[0]) };
+}
+
+/**
+ * 区間の長さ s の所で、体の中の時刻 bodyTime（秒）のときの動き。
+ * velocity は画面の1秒あたりに進む長さ（m）、clock は画面の1秒あたりに進む体の中の時間（秒）
+ */
+export function motionAt(ctx: SpeedContext, segment: RealSegment, s: number, bodyTime: number): { velocity: number; clock: number; body: number } {
+  const slow = ctx.data.slow ?? 1;
+  const { spec, length } = speedAt(segment, s);
+  if ("time" in spec) {
+    if (spec.show) return { velocity: length / spec.show, clock: spec.time / spec.show, body: length / spec.time };
+    const body = spec.time > 0 ? length / spec.time : 0;
+    return { velocity: body / slow, clock: 1 / slow, body };
+  }
+  let body = 0;
+  if ("v" in spec) body = (ctx.mission ? spec.by?.[ctx.mission] : undefined) ?? spec.v;
+  else if ("wave" in spec) {
+    const series = ctx.data.waves?.[spec.wave];
+    const period = ctx.data.period ?? 1;
+    if (series) {
+      const u = ((bodyTime / period - (ctx.opening ?? 0)) % 1 + 1) % 1;
+      body = cyclic(series, u) * (spec.scale ?? 1);
+    }
+  } else if ("flow" in spec && ctx.cycle) {
+    const u = ((bodyTime / ctx.cycle.period) % 1 + 1) % 1;
+    const peak = ctx.peaks?.[spec.flow] ?? 1;
+    body = (Math.max(0, cyclic(ctx.cycle.flow[spec.flow], u)) / peak) * spec.peak;
+  }
+  return { velocity: body / slow, clock: 1 / slow, body };
+}
+
+/** 区間の線の上の点 */
+export function pointOn(segment: RealSegment, s: number, out: Vec3): Vec3 {
+  const at = new Float32Array(3);
+  segment.line.at(s, at);
+  out[0] = at[0];
+  out[1] = at[1];
+  out[2] = at[2];
+  return out;
+}
+
+/** 体の中の時間の言い方（秒・分・時間） */
+export function bodyClock(seconds: number): string {
+  if (seconds < 1) return `${Math.round(seconds * 1000)} ミリ秒`;
+  if (seconds < 60) return `${seconds < 10 ? seconds.toFixed(1) : Math.round(seconds)} 秒`;
+  const minutes = Math.floor(seconds / 60);
+  if (minutes < 60) return `${minutes} 分 ${Math.round(seconds - minutes * 60)} 秒`;
+  const hours = Math.floor(minutes / 60);
+  return `${hours} 時間 ${minutes - hours * 60} 分`;
+}
+
+/** 速さの言い方（m/s → cm/秒・m/秒） */
+export function speedText(v: number): string {
+  const a = Math.abs(v);
+  if (a >= 1) return `${a.toFixed(1)} m/秒`;
+  if (a >= 0.01) return `${Math.round(a * 100)} cm/秒`;
+  return `${(a * 1000).toFixed(a < 0.001 ? 2 : 1)} mm/秒`;
+}

@@ -2425,6 +2425,9 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
 .journey-message a { color: #9fd3ff; }
 .journey-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
 .journey-passing { font-size: 13px; opacity: 0.85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.journey-bar-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
+.journey-status { font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ffe9a8; }
+.journey-status:empty { display: none; }
 .journey-skip, .journey-back {
   flex: none; min-height: 40px; padding: 6px 12px; border-radius: 999px; border: 1px solid rgb(255 255 255 / 0.3);
   background: rgb(255 255 255 / 0.1); color: #f1eee8; font-size: 14px; font-weight: 700; cursor: pointer;

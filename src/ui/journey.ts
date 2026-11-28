@@ -17,6 +17,22 @@ import type { AppContext } from "./context";
 import { circulationPartName, circulationWorld, placeTags, stageModel } from "./motion-models";
 import { Player, toggle } from "./motions";
 import { segmented } from "./settings-kit";
+import { REAL_SCENES, realWorld } from "./journey-real";
+import { bodyClock } from "../journey-real";
+
+/** 実際の形の出典 */
+const REAL_CREDIT: Record<Journey["id"], string> = {
+  blood: "道はアプリの3Dの血管（BodyParts3D・Z-Anatomy）の中心線。動脈の中の速さは、openBF（INSIGNEO、Apache-2.0）の全身の動脈の1次元モデル ADAN56（56本の動脈）を計算した1拍の流速で、拍動につれて速くなり、大腿動脈などでは一瞬逆流する。心臓の中は心周期（ModularCirc）の弁の流れ、静脈は目安の速さ、毛細血管は通り抜ける時間の目安（肺 約0.75秒）。ふつうの速さは実際と同じ。",
+  food: "道はアプリの3Dの消化管（BodyParts3D・Z-Anatomy）の中心線。小腸は部品に分かれて詰まっていて本当のつながりが分からないため、空腸と回腸の部品を近い端から順にたどった近似の道（長さ 約4.9 m）。とどまる時間は目安（食道 約8秒・胃 約3時間・小腸 約4時間・大腸 約1日半）で、画面では早送りで見せる。",
+  pain: "腕と脊髄の道はアプリの3Dの神経・伝導路（Z-Anatomy）の中心線。脳幹から大脳の中は、HCP1065 の線維束の平均の道（Yeh 2022、CC BY-SA 4.0。内側毛帯・上視床放線・下小脳脚）をアプリの脳に合わせて置いた（外側脊髄視床路は脳幹では内側毛帯の外側を並ぶとして少しずらした推定）。速さは伝導速度の目安（速い痛みの Aδ線維 約15 m/秒・触った感じの Aβ線維 約50 m/秒）とシナプスの遅れ 約1ミリ秒で、画面では実際の 1/200 の速さで見せる。",
+};
+
+/** ふり返りの体の中の時間に添える一言 */
+const ELAPSED_NOTE: Record<Journey["id"], string> = {
+  blood: "安静時、血液が全身を1周するのにかかる時間は約1分（肺循環だけなら数秒）。",
+  food: "食べてから便になるまでは、ふつう1〜3日。",
+  pain: "速い痛みはAδ線維で、ゆっくりした鈍い痛みはC線維で、もっと遅れて届く。",
+};
 
 /**
  * からだの旅（#/journey。src/journeys.ts・docs/普段使い.md「からだの旅」）。
@@ -25,8 +41,8 @@ import { segmented } from "./settings-kit";
  * 血液の1滴の旅は動きの図鑑「肺循環と体循環」の模型（心臓が拍動し、ほかの血液の粒も流れる）
  */
 
-/** 旅の速さ（アプリを開いている間だけ覚えておく） */
-const remembered = { speed: 1, follow: true, names: true };
+/** 旅の速さ・見せ方（アプリを開いている間だけ覚えておく）。real は実際の形で見せるか */
+const remembered = { speed: 1, follow: true, names: true, real: true };
 const SPEEDS = [{ value: 0.5, label: "ゆっくり" }, { value: 1, label: "ふつう" }, { value: 2, label: "速く" }];
 
 export async function journeyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -115,13 +131,13 @@ async function listScreen(ctx: AppContext): Promise<void> {
           : "まだ旅していません。"),
       );
     }),
-    h("p", { class: "home-note" }, "血液の1滴の旅は、動きの図鑑「肺循環と体循環」の模型の中を進みます（心臓が拍動し、ほかの血液の粒も流れています）。"),
+    h("p", { class: "home-note" }, "はじめは「実際の形」で、本物の体の形の血管・消化管・神経の中を、本当の速さで進みます（血液は全身の動脈の流れの計算、食べ物は早送りで体の中の時間、信号はゆっくり再生で伝わる速さ）。旅の画面の「わかりやすい模型」に切りかえると、教科書の模式図の模型で進みます。"),
   );
 }
 
 // ---------------------------------------------------------------- 模型（旅をするものを動かす）
 
-interface World {
+export interface World {
   /** 前の所の道 from から、次の所の道 to まで進みはじめる */
   go(from: string, to: string): void;
   /** その道の終わりに置く（着いた状態） */
@@ -140,6 +156,12 @@ interface World {
   showNames(on: boolean): void;
   /** 目当ての所を目立たせる */
   setGoal(stop: string | null): void;
+  /** 帯に出す今の様子（体の中の時間・速さ。実際の形だけ） */
+  status?(): string;
+  /** 旅に出てから体の中で経った時間（秒。実際の形だけ） */
+  elapsed?(): number;
+  /** はじめの映し方（実際の形だけ。旅をするものに寄る） */
+  start?(): void;
 }
 
 /** 所ごとに映す所（views の番号）。無い所は変えない */
@@ -375,8 +397,10 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
   player.speed = remembered.speed;
   player.playing = true;
+  const real = remembered.real && !!REAL_SCENES[journey.id];
   const model = journey.id === "blood" ? null : LINE_MODELS[journey.id];
-  const world = model ? lineWorld(ctx, player, model, journey, journey.id === "pain" ? 14 : 8) : await bloodWorld(ctx, player, journey);
+  const world = real ? await realWorld(ctx, player, journey, mission.id, () => remembered.follow)
+    : model ? lineWorld(ctx, player, model, journey, journey.id === "pain" ? 14 : 8) : await bloodWorld(ctx, player, journey);
   if (!world || ctx.signal.aborted) return;
   const records = await loadRecords(journey);
   if (ctx.signal.aborted) return;
@@ -409,7 +433,8 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   const result = h("div", { class: "journey-result" });
 
   const follow = (target: JourneyStop) => {
-    if (!remembered.follow) return;
+    // 実際の形では、旅をするものに寄ってついていく（src/ui/journey-real.ts）
+    if (!remembered.follow || real) return;
     const v = STOP_VIEWS[journey.id][target.id];
     if (v === undefined || v === view || !world.views[v]) return;
     view = v;
@@ -498,18 +523,20 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     moving = true;
     bar.className = `journey-bar moving ${outcome}`;
     const passingName = h("span", { class: "journey-passing" });
+    const status = h("span", { class: "journey-status" });
     bar.replaceChildren(
       h("div", { class: "journey-bar-head" },
         h("b", {}, outcome === "right" ? `✓ ${option.label}` : `${option.label} へ…`),
         option.why ? h("span", { class: "journey-why" }, option.why) : "",
       ),
-      h("div", { class: "journey-bar-row" }, passingName, h("button", { class: "journey-skip", type: "button", onClick: () => world.skip() }, "着くまで飛ばす ›")),
+      h("div", { class: "journey-bar-row" }, h("span", { class: "journey-bar-text" }, passingName, status), h("button", { class: "journey-skip", type: "button", onClick: () => world.skip() }, "着くまで飛ばす ›")),
     );
     inset();
     const tick = () => {
       if (!moving || ctx.signal.aborted) return;
       const name = world.passing();
       passingName.textContent = name ? `通っている所: ${name[0]}` : "";
+      status.textContent = world.status?.() ?? "";
       requestAnimationFrame(tick);
     };
     tick();
@@ -575,6 +602,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"),
         before ? h("span", { class: "muted" }, ` 前回 ${before.last} 回（${dateOf(before.at)}）・いちばん少ない ${record.best} 回`) : ""),
       h("p", { class: "motion-now-note" }, mission.done),
+      world.elapsed ? h("p", { class: "motion-now-note" }, `体の中でかかった時間: 約 ${bodyClock(world.elapsed())}（まちがえて寄り道した分も入る）。${ELAPSED_NOTE[journey.id]}`) : "",
       h("h3", { class: "list-title" }, "通った道"),
       h("ol", { class: "journey-route" }, ...passed.map((s) => h("li", {}, termById.get(s.term ?? "") ? h("a", { href: `#/explore/${s.term}` }, s.title) : s.title))),
       h("div", { class: "journey-actions" },
@@ -606,6 +634,10 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       h("span", { class: "muted" }, journey.id === "blood" ? "行き先:" : "運ぶ信号:"),
       ...journey.missions.map((m) => h("button", { class: `chip${m.id === mission.id ? " on" : ""}`, type: "button", "aria-pressed": String(m.id === mission.id), onClick: () => restart(`#/journey/${journey.id}/${m.id}`) }, m.label)),
     ) : "",
+    REAL_SCENES[journey.id] ? h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("見せ方", [{ value: true, label: "実際の形" }, { value: false, label: "わかりやすい模型" }], real, (value) => {
+      remembered.real = value;
+      restart(`#/journey/${journey.id}/${mission.id}`);
+    })) : "",
     h("p", { class: "motion-lead" }, mission.lead, record ? h("span", { class: "muted" }, ` （前回 まちがい ${record.last} 回・${dateOf(record.at)}）`) : ""),
     now,
     h("p", { class: "home-note" }, "3Dの下の帯で、次に進む名前を選びます。違う臓器へ行く道を選ぶとそこへ着いてしまい、つながっていない道を選ぶとその場で理由が出ます。PC では 1〜4 のキーでも選べます。"),
@@ -630,7 +662,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       view = -1;
       go();
     } }, label))),
-    h("p", { class: "plate-credit muted" }, journey.credit),
+    h("p", { class: "plate-credit muted" }, real ? REAL_CREDIT[journey.id] : journey.credit),
   );
   world.showNames(remembered.names);
 
@@ -651,6 +683,8 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       showFork();
     };
   }
-  world.views[0][1]();
+  // 実際の形は、旅をするものに寄って始める
+  if (real && remembered.follow && world.start) world.start();
+  else world.views[0][1]();
   follow(stop);
 }

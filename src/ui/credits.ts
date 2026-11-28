@@ -7,6 +7,8 @@ const SOURCES: [string, string, string][] = [
   ["3Dモデル（鼻腔・鼻甲介・鼻道・上顎洞）", "NasalSeg（Yichi Zhang ほか, Scientific Data 2024, CC BY 4.0）の CT の1例から作成", "https://zenodo.org/records/13893419"],
   ["動きの図鑑（呼吸の肺と胸郭の動き）", "4DMRI moving meshes（A. Duetschler, T. Jenny, D. C. Weber, A. J. Lomax, Y. Zhang, Zenodo 2022, CC BY 4.0）の自由呼吸の平均から作成", "https://zenodo.org/records/7052607"],
   ["動きの図鑑（心周期の圧・容積・弁の流れ）", "ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) のモデルの式と値（心房の受動的な硬さを変えて計算）", "https://github.com/alan-turing-institute/ModularCirc"],
+  ["からだの旅（実際の形の血液の速さ）", "openBF（INSIGNEO Institute for in silico Medicine, Apache License 2.0）の1次元血流モデルと ADAN56（Blanco ら 2014・Boileau ら 2015 の56本の動脈網）の値を numpy に移して計算", "https://github.com/INSIGNEO/openBF"],
+  ["からだの旅（実際の形の脳の中の伝導路）", "HCP1065 Population-Averaged Tractography Atlas（F.-C. Yeh, Nature Communications 2022, CC BY-SA 4.0）の内側毛帯・上視床放線・下小脳脚の流線の平均。Data were provided in part by the Human Connectome Project, WU-Minn Consortium (Principal Investigators: David Van Essen and Kamil Ugurbil; 1U54MH091657) funded by the 16 NIH Institutes and Centers that support the NIH Blueprint for Neuroscience Research; and by the McDonnell Center for Systems Neuroscience at Washington University.", "https://github.com/data-others/atlas/releases/tag/hcp1065"],
   ["3Dモデルの変換方法（参考）", "ashemag/human-atlas（MIT License）", "https://github.com/ashemag/human-atlas"],
   ["臓器の図（心臓の前・前の壁を外した図・四腔断）", "Patrick J. Lynch, medical illustrator（CC BY 2.5）", "https://commons.wikimedia.org/wiki/File:Heart_anterior_exterior_view.jpg"],
   ["臓器の図（心臓の後ろ）", "BruceBlaus / Blausen Medical（CC BY-SA 3.0）", "https://commons.wikimedia.org/wiki/File:Rear_view_of_a_human_heart_*_Vista_posterior_de_un_coraz%C3%B3n_humano.png"],

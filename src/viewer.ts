@@ -1007,6 +1007,30 @@ export class AnatomyViewer {
     return [this.controls.target.toArray() as Vec3, this.camera.position.toArray() as Vec3];
   }
 
+  /** 注視点とカメラを一緒に delta だけずらす（からだの旅で、旅をするものについていく）。向きと寄りは変えない。移る途中ならその行き先もずらす */
+  pan(delta: Vec3): void {
+    const d = new THREE.Vector3(...delta);
+    this.controls.target.add(d);
+    this.camera.position.add(d);
+    if (this.tween) for (const v of [...this.tween.from, ...this.tween.to]) v.add(d);
+    this.dirty = true;
+  }
+
+  /** 今の向き（from があればその向き）で、point を中心に半径 radius の球が入るように寄る */
+  closeIn(point: Vec3, radius: number, animate = true, from?: Vec3): void {
+    const target = new THREE.Vector3(...point);
+    const direction = from ? new THREE.Vector3(...from).normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const f = Math.min(0.4, this.frameInset / Math.max(1, this.host.clientHeight));
+    const distance = radius / tan / Math.min(1 - f, this.camera.aspect);
+    if (f > 0) {
+      const up = new THREE.Vector3(0, 1, 0).addScaledVector(direction, -direction.y);
+      if (up.lengthSq() < 1e-6) up.set(0, 0, -1);
+      target.addScaledVector(up.normalize(), -distance * tan * f);
+    }
+    this.moveTo(target, target.clone().add(direction.multiplyScalar(distance)), animate);
+  }
+
   /** 保存した視点へ移る */
   setView([target, position]: [Vec3, Vec3], animate = true): void {
     this.moveTo(new THREE.Vector3(...target), new THREE.Vector3(...position), animate);
@@ -1547,6 +1571,8 @@ export class AnatomyViewer {
       v.project(this.camera);
       // 見せていない札（スマホで CSS が隠すものなど）は置かない
       if (v.z > 1 || !tag.element.offsetWidth) return;
+      // 画面の外の所の札は出さない（寄って見ているとき、端に札が並ばないように）
+      if (Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02) return;
       items.push({ index, box: { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, w: tag.element.offsetWidth, h: tag.element.offsetHeight, last: this.tagState[index]?.last } });
     });
     const places = layoutTags(items.map((item) => item.box), avoid, width, height);

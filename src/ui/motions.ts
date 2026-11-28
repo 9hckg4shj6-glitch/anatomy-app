@@ -262,10 +262,10 @@ class LinearDeform {
 }
 
 /** 語の部品 */
-const elementsOf = (ctx: AppContext, ids: string[]): string[] => [...new Set(ids.flatMap((id) => ctx.index.terms[id]?.elements ?? []))];
+export const elementsOf = (ctx: AppContext, ids: string[]): string[] => [...new Set(ids.flatMap((id) => ctx.index.terms[id]?.elements ?? []))];
 
 /** 部品の色を、語ごとの色から */
-const colorsOf = (ctx: AppContext, table: Record<string, string>): Record<string, string> => {
+export const colorsOf = (ctx: AppContext, table: Record<string, string>): Record<string, string> => {
   const out: Record<string, string> = {};
   for (const [id, color] of Object.entries(table)) for (const element of ctx.index.terms[id]?.elements ?? []) out[element] = color;
   return out;
@@ -425,6 +425,14 @@ function heartParts(ctx: AppContext, heart: HeartData, conduction: boolean): { p
   const nodes = conduction ? elementsOf(ctx, CONDUCTION_TERMS) : [];
   for (const element of nodes) parts.set(element, "wall");
   return { parts, walls, valves, vessels, coronary, nodes };
+}
+
+/** 拍動する心臓（からだの旅の実際の形でも使う）。apply(cycle, u) で心周期の u（0〜1）の形にする */
+export function beatingHeart(ctx: AppContext, heart: HeartData): { walls: string[]; valves: string[]; vessels: string[]; apply: (cycle: CardiacCycle, u: number) => void } {
+  const { parts, walls, valves, vessels } = heartParts(ctx, heart, false);
+  const deform = heartDeform(ctx.viewer, heart, parts);
+  const weights = new Float32Array(HEART_CHANNELS);
+  return { walls, valves, vessels, apply: (cycle, u) => deform.apply(heartWeights(heartState(cycle, u), weights)) };
 }
 
 /** 心臓の拍動の場面・刺激伝導系の場面 */
