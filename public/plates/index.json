@@ -7029,226 +7029,297 @@
    ]
   },
   "heart-tube": {
-   "url": "plates/heart-tube.be6ee225bf.webp",
-   "w": 1334,
-   "h": 1400,
+   "url": "plates/heart-tube.7172ca1046.webp",
+   "w": 1374,
+   "h": 812,
    "labels": [
     {
      "at": [
-      0.2106,
-      0.1555
+      0.1201,
+      0.2192
+     ],
+     "ja": "心臓発生域",
+     "en": "cardiogenic area",
+     "note": "胎齢18日ごろ、胚盤の頭側（cranial）の中胚葉（mesoderm）。ここから心臓（heart）ができる"
+    },
+    {
+     "at": [
+      0.3828,
+      0.1995
+     ],
+     "ja": "心内膜筒",
+     "en": "endocardial tube",
+     "note": "左右1対。胚の折りたたみで正中（median）に寄って合わさる"
+    },
+    {
+     "at": [
+      0.6645,
+      0.2463
+     ],
+     "term": "primitive-heart-tube"
+    },
+    {
+     "at": [
+      0.9054,
+      0.1318
      ],
      "term": "truncus-arteriosus"
     },
     {
      "at": [
-      0.2106,
-      0.301
+      0.9192,
+      0.1638
      ],
      "term": "bulbus-cordis"
     },
     {
      "at": [
-      0.2106,
-      0.4841
+      0.9163,
+      0.2685
      ],
      "term": "primitive-ventricle"
     },
     {
      "at": [
-      0.2106,
-      0.6689
+      0.933,
+      0.3387
      ],
      "term": "primitive-atrium"
     },
     {
      "at": [
-      0.2106,
-      0.8093
+      0.6703,
+      0.8313
      ],
      "term": "sinus-venosus"
     },
     {
      "at": [
-      0.0993,
-      0.4841
+      0.5953,
+      0.7808
      ],
-     "term": "primitive-heart-tube"
+     "ja": "心臓ループ",
+     "en": "cardiac looping",
+     "note": "胎齢23〜28日、心筒が右へ曲がってS字になる（灰色の矢印の向き）"
+    },
+    {
+     "at": [
+      0.9447,
+      0.5961
+     ],
+     "ja": "咽頭弓動脈",
+     "en": "pharyngeal arch arteries",
+     "note": "大動脈弓動脈（aortic arch arteries）とも。のちに大動脈弓（aortic arch）・肺動脈（pulmonary artery）などになる"
+    },
+    {
+     "at": [
+      0.8712,
+      0.6663
+     ],
+     "term": "right-atrium"
+    },
+    {
+     "at": [
+      0.9549,
+      0.7106
+     ],
+     "term": "left-atrium"
     }
    ]
   },
   "atrial-septation": {
-   "url": "plates/atrial-septation.21eb0e4751.webp",
-   "w": 1400,
-   "h": 600,
+   "url": "plates/atrial-septation.60b7460f32.webp",
+   "w": 1223,
+   "h": 1112,
    "labels": [
     {
      "at": [
-      0.1581,
-      0.2232
+      0.7073,
+      0.2896
      ],
      "term": "septum-primum"
     },
     {
      "at": [
-      0.1581,
-      0.3664
-     ],
-     "term": "ostium-primum"
-    },
-    {
-     "at": [
-      0.1581,
-      0.4576
-     ],
-     "term": "endocardial-cushion"
-    },
-    {
-     "at": [
-      0.5,
-      0.1711
-     ],
-     "term": "ostium-secundum"
-    },
-    {
-     "at": [
-      0.8167,
-      0.1971
+      0.6443,
+      0.3606
      ],
      "term": "septum-secundum"
     },
     {
      "at": [
-      0.8167,
-      0.3729
+      0.6288,
+      0.2734
+     ],
+     "term": "ostium-secundum"
+    },
+    {
+     "at": [
+      0.5601,
+      0.393
      ],
      "term": "foramen-ovale-of-heart"
+    },
+    {
+     "at": [
+      0.5658,
+      0.4793
+     ],
+     "term": "endocardial-cushion",
+     "note": "上下の心内膜床が合わさり、房室管を右と左に分ける"
+    },
+    {
+     "at": [
+      0.4227,
+      0.0881
+     ],
+     "term": "superior-vena-cava"
+    },
+    {
+     "at": [
+      0.4505,
+      0.9397
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.4023,
+      0.2446
+     ],
+     "term": "right-atrium"
+    },
+    {
+     "at": [
+      0.6958,
+      0.1879
+     ],
+     "term": "left-atrium"
+    },
+    {
+     "at": [
+      0.4898,
+      0.6691
+     ],
+     "term": "right-ventricle"
+    },
+    {
+     "at": [
+      0.6958,
+      0.6754
+     ],
+     "term": "left-ventricle"
     }
    ]
   },
   "gut-tube": {
-   "url": "plates/gut-tube.ad8ea76bf6.webp",
-   "w": 1194,
-   "h": 1400,
+   "url": "plates/gut-tube.01c570ca9b.webp",
+   "w": 1400,
+   "h": 996,
    "labels": [
     {
      "at": [
-      0.7722,
-      0.2191
+      0.3451,
+      0.5774
      ],
-     "term": "foregut"
+     "term": "pharynx"
     },
     {
      "at": [
-      0.7393,
-      0.3702
+      0.4439,
+      0.4861
+     ],
+     "ja": "呼吸器憩室",
+     "en": "respiratory diverticulum",
+     "note": "肺芽（lung bud）とも。前腸（foregut）の腹側から出て、喉頭（larynx）・気管（trachea）・肺（lung）になる"
+    },
+    {
+     "at": [
+      0.4263,
+      0.4246
+     ],
+     "term": "esophagus"
+    },
+    {
+     "at": [
+      0.4792,
+      0.4038
+     ],
+     "term": "foregut",
+     "note": "咽頭（pharynx）〜十二指腸（duodenum）の上半。この図の水色・桃・青と十二指腸の初め"
+    },
+    {
+     "at": [
+      0.5215,
+      0.3591
      ],
      "term": "stomach"
     },
     {
      "at": [
-      0.4983,
-      0.3737
+      0.5392,
+      0.4782
      ],
-     "term": "liver"
+     "term": "septum-transversum",
+     "note": "茶の肝臓（liver）と胆嚢（gallbladder）は横中隔の中で育つ。横中隔は横隔膜（diaphragm）の腱中心にもなる"
     },
     {
      "at": [
-      0.282,
-      0.3069
+      0.59,
+      0.3313
      ],
-     "term": "ventral-mesentery"
+     "term": "dorsal-pancreatic-bud"
     },
     {
      "at": [
-      0.591,
-      0.5037
+      0.5977,
+      0.4087
+     ],
+     "term": "ventral-pancreatic-bud"
+    },
+    {
+     "at": [
+      0.7332,
+      0.379
      ],
      "term": "midgut"
     },
     {
      "at": [
-      0.3026,
-      0.5704
-     ],
-     "term": "primary-intestinal-loop"
-    },
-    {
-     "at": [
-      0.2202,
-      0.5985
+      0.6591,
+      0.4435
      ],
      "term": "vitelline-duct"
     },
     {
      "at": [
-      0.1007,
-      0.6003
+      0.6203,
+      0.756
      ],
      "term": "yolk-sac"
     },
     {
      "at": [
-      0.7764,
-      0.7988
+      0.8589,
+      0.5972
      ],
      "term": "hindgut"
     },
     {
      "at": [
-      0.7764,
-      0.9147
+      0.8123,
+      0.5575
      ],
      "term": "cloaca"
     },
     {
      "at": [
-      0.8588,
-      0.6582
+      0.6909,
+      0.4802
      ],
-     "term": "dorsal-mesentery"
-    },
-    {
-     "at": [
-      0.9473,
-      0.4826
-     ],
-     "term": "abdominal-aorta"
-    },
-    {
-     "at": [
-      0.8588,
-      0.3614
-     ],
-     "term": "celiac-trunk"
-    },
-    {
-     "at": [
-      0.6322,
-      0.5845
-     ],
-     "term": "superior-mesenteric-artery"
-    },
-    {
-     "at": [
-      0.8588,
-      0.79
-     ],
-     "term": "inferior-mesenteric-artery"
-    },
-    {
-     "at": [
-      0.488,
-      0.2507
-     ],
-     "term": "septum-transversum"
-    },
-    {
-     "at": [
-      0.2037,
-      0.5353
-     ],
-     "term": "physiological-umbilical-herniation"
+     "ja": "尿膜",
+     "en": "allantois",
+     "note": "総排泄腔（cloaca）から臍帯へのびる管。のちに膀胱（urinary bladder）の上の尿膜管（正中臍索）になる"
     }
    ]
   },
@@ -8535,121 +8606,81 @@
    ]
   },
   "pancreas-development": {
-   "url": "plates/pancreas-development.587fc86410.webp",
+   "url": "plates/pancreas-development.03647e5948.webp",
    "w": 1400,
-   "h": 1225,
+   "h": 666,
    "labels": [
     {
      "at": [
-      0.2695,
-      0.3811
+      0.0775,
+      0.5761
      ],
-     "term": "hepatic-diverticulum"
+     "term": "hepatic-diverticulum",
+     "note": "枝分かれして肝臓（liver）（肝索）になる"
     },
     {
      "at": [
-      0.1334,
-      0.3485
-     ],
-     "term": "liver"
-    },
-    {
-     "at": [
-      0.241,
-      0.4697
+      0.0627,
+      0.697
      ],
      "term": "gallbladder"
     },
     {
      "at": [
-      0.2822,
-      0.5222
-     ],
-     "term": "ventral-pancreatic-bud"
-    },
-    {
-     "at": [
-      0.4088,
-      0.4336
-     ],
-     "term": "dorsal-pancreatic-bud"
-    },
-    {
-     "at": [
-      0.3312,
-      0.1314
-     ],
-     "term": "stomach"
-    },
-    {
-     "at": [
-      0.3376,
-      0.7556
-     ],
-     "term": "duodenum"
-    },
-    {
-     "at": [
-      0.5925,
-      0.3757
-     ],
-     "term": "head-of-pancreas"
-    },
-    {
-     "at": [
-      0.7824,
-      0.3612
-     ],
-     "term": "body-of-pancreas"
-    },
-    {
-     "at": [
-      0.9344,
-      0.2852
-     ],
-     "term": "tail-of-pancreas"
-    },
-    {
-     "at": [
-      0.6637,
-      0.6471
-     ],
-     "term": "uncinate-process"
-    },
-    {
-     "at": [
-      0.7349,
-      0.3395
-     ],
-     "term": "pancreatic-duct"
-    },
-    {
-     "at": [
-      0.6162,
-      0.4028
-     ],
-     "term": "accessory-pancreatic-duct"
-    },
-    {
-     "at": [
-      0.6162,
-      0.1585
+      0.135,
+      0.6821
      ],
      "term": "bile-duct"
     },
     {
      "at": [
-      0.5465,
-      0.6181
+      0.1111,
+      0.7649
      ],
-     "term": "major-duodenal-papilla"
+     "term": "ventral-pancreatic-bud"
     },
     {
      "at": [
-      0.5465,
-      0.4336
+      0.3081,
+      0.7188
      ],
-     "term": "minor-duodenal-papilla"
+     "term": "dorsal-pancreatic-bud"
+    },
+    {
+     "at": [
+      0.8999,
+      0.3818
+     ],
+     "term": "stomach"
+    },
+    {
+     "at": [
+      0.7823,
+      0.7459
+     ],
+     "term": "duodenum"
+    },
+    {
+     "at": [
+      0.9283,
+      0.731
+     ],
+     "term": "pancreatic-duct"
+    },
+    {
+     "at": [
+      0.8172,
+      0.7785
+     ],
+     "term": "accessory-pancreatic-duct"
+    },
+    {
+     "at": [
+      0.8262,
+      0.8478
+     ],
+     "term": "uncinate-process",
+     "note": "腹側膵芽（ventral pancreatic bud）からできる（赤）"
     }
    ]
   },
@@ -14796,6 +14827,451 @@
      "ja": "脂肪組織",
      "en": "adipose tissue",
      "note": "乳房（breast）の大部分を占める脂肪（fat）。乳腺（mammary gland）のまわりと皮下（subcutaneous）にあり、乳房の大きさの違いはおもにこの脂肪の量の違い。"
+    }
+   ]
+  },
+  "heart-partitioning": {
+   "url": "plates/heart-partitioning.3bae2f739b.webp",
+   "w": 886,
+   "h": 563,
+   "labels": [
+    {
+     "at": [
+      0.1806,
+      0.1776
+     ],
+     "term": "septum-primum"
+    },
+    {
+     "at": [
+      0.1828,
+      0.3375
+     ],
+     "term": "ostium-primum",
+     "note": "一次中隔（septum primum）の下の縁と心内膜床（endocardial cushion）のあいだのすき間"
+    },
+    {
+     "at": [
+      0.1874,
+      0.4156
+     ],
+     "term": "endocardial-cushion"
+    },
+    {
+     "at": [
+      0.1467,
+      0.3748
+     ],
+     "ja": "房室管",
+     "en": "atrioventricular canal",
+     "note": "心房（atrium）と心室（ventricle）のあいだの通り道。心内膜床（endocardial cushion）で右と左に分かれる"
+    },
+    {
+     "at": [
+      0.1749,
+      0.595
+     ],
+     "term": "interventricular-septum"
+    },
+    {
+     "at": [
+      0.8115,
+      0.1687
+     ],
+     "term": "foramen-ovale-of-heart"
+    },
+    {
+     "at": [
+      0.6603,
+      0.2504
+     ],
+     "term": "right-atrium"
+    },
+    {
+     "at": [
+      0.8973,
+      0.2416
+     ],
+     "term": "left-atrium"
+    },
+    {
+     "at": [
+      0.7122,
+      0.405
+     ],
+     "term": "tricuspid-valve"
+    },
+    {
+     "at": [
+      0.8578,
+      0.405
+     ],
+     "term": "mitral-valve"
+    },
+    {
+     "at": [
+      0.7032,
+      0.611
+     ],
+     "term": "right-ventricle"
+    },
+    {
+     "at": [
+      0.9018,
+      0.5506
+     ],
+     "term": "left-ventricle"
+    }
+   ]
+  },
+  "embryo-folding": {
+   "url": "plates/embryo-folding.d3835078f5.webp",
+   "w": 1357,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.1605,
+      0.1125
+     ],
+     "ja": "羊膜腔",
+     "en": "amniotic cavity",
+     "note": "羊膜（amnion）に囲まれ羊水が入る。胚をくるむ"
+    },
+    {
+     "at": [
+      0.1509,
+      0.1537
+     ],
+     "ja": "胚盤葉下層",
+     "en": "hypoblast",
+     "note": "2層の胚盤の下の層。のちに内胚葉（endoderm）に置きかわる"
+    },
+    {
+     "at": [
+      0.1289,
+      0.5994
+     ],
+     "ja": "外胚葉",
+     "en": "ectoderm",
+     "note": "表皮（epidermis）・神経系（nervous system）になる"
+    },
+    {
+     "at": [
+      0.1657,
+      0.6106
+     ],
+     "ja": "中胚葉",
+     "en": "mesoderm",
+     "note": "原始線条（primitive streak）から入りこむ細胞（cell）。筋（muscle）・骨（bone）・心臓（heart）・血管（blood vessel）・腎臓（kidney）などになる"
+    },
+    {
+     "at": [
+      0.1889,
+      0.6325
+     ],
+     "ja": "内胚葉",
+     "en": "endoderm",
+     "note": "消化管（digestive tract）と気道の上皮（epithelium）、肝臓（liver）・膵臓（pancreas）になる"
+    },
+    {
+     "at": [
+      0.8427,
+      0.1831
+     ],
+     "term": "yolk-sac"
+    },
+    {
+     "at": [
+      0.8459,
+      0.0912
+     ],
+     "ja": "原始腸管",
+     "en": "primitive gut",
+     "note": "折りたたみで内胚葉（endoderm）が筒になったもの。頭側から前腸（foregut）・中腸（midgut）・後腸（hindgut）"
+    },
+    {
+     "at": [
+      0.853,
+      0.5062
+     ],
+     "term": "vitelline-duct"
+    },
+    {
+     "at": [
+      0.8536,
+      0.7925
+     ],
+     "ja": "神経管",
+     "en": "neural tube",
+     "note": "外胚葉（ectoderm）からでき、脳（brain）と脊髄（spinal cord）になる"
+    },
+    {
+     "at": [
+      0.8536,
+      0.8263
+     ],
+     "ja": "脊索",
+     "en": "notochord",
+     "note": "のちに椎間円板（intervertebral disc）の髄核に残る"
+    },
+    {
+     "at": [
+      0.8536,
+      0.8488
+     ],
+     "ja": "背側大動脈",
+     "en": "dorsal aorta",
+     "note": "左右1対。のちに合わさって大動脈（aorta）になる"
+    },
+    {
+     "at": [
+      0.8536,
+      0.8794
+     ],
+     "term": "dorsal-mesentery"
+    },
+    {
+     "at": [
+      0.8536,
+      0.9144
+     ],
+     "ja": "腸管",
+     "en": "gut tube",
+     "note": "内胚葉（endoderm）の筒（黄）を中胚葉（mesoderm）（赤）が包む"
+    },
+    {
+     "at": [
+      0.7937,
+      0.8962
+     ],
+     "ja": "胚内体腔",
+     "en": "intraembryonic coelom",
+     "note": "のちの腹膜腔（peritoneal cavity）"
+    }
+   ]
+  },
+  "gut-mesentery": {
+   "url": "plates/gut-mesentery.f086a2f3df.webp",
+   "w": 1140,
+   "h": 1320,
+   "labels": [
+    {
+     "at": [
+      0.8588,
+      0.2273
+     ],
+     "term": "abdominal-aorta"
+    },
+    {
+     "at": [
+      0.8061,
+      0.3909
+     ],
+     "term": "celiac-trunk"
+    },
+    {
+     "at": [
+      0.7904,
+      0.5568
+     ],
+     "term": "superior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.5982,
+      0.8886
+     ],
+     "term": "inferior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.4456,
+      0.2545
+     ],
+     "term": "ventral-mesentery",
+     "note": "胃の前の腹側胃間膜。中で肝臓（liver）が育ち、小網（lesser omentum）と肝鎌状間膜（falciform ligament）になる"
+    },
+    {
+     "at": [
+      0.7798,
+      0.3068
+     ],
+     "ja": "背側胃間膜",
+     "en": "dorsal mesogastrium",
+     "note": "胃の背側腸間膜（dorsal mesentery）。大網（greater omentum）になり、中に脾臓（spleen）ができる"
+    },
+    {
+     "at": [
+      0.7009,
+      0.6818
+     ],
+     "term": "dorsal-mesentery",
+     "note": "中腸の背側腸間膜。のちの小腸の腸間膜（mesentery）"
+    },
+    {
+     "at": [
+      0.8272,
+      0.2432
+     ],
+     "term": "spleen"
+    },
+    {
+     "at": [
+      0.6746,
+      0.4659
+     ],
+     "term": "pancreas"
+    },
+    {
+     "at": [
+      0.543,
+      0.0568
+     ],
+     "term": "esophagus"
+    },
+    {
+     "at": [
+      0.543,
+      0.3409
+     ],
+     "term": "stomach"
+    },
+    {
+     "at": [
+      0.4851,
+      0.5386
+     ],
+     "term": "duodenum"
+    },
+    {
+     "at": [
+      0.5509,
+      0.6409
+     ],
+     "term": "midgut"
+    },
+    {
+     "at": [
+      0.2377,
+      0.8318
+     ],
+     "term": "cecum",
+     "note": "この時期は盲腸（cecum）の芽"
+    },
+    {
+     "at": [
+      0.0377,
+      0.8068
+     ],
+     "term": "vitelline-duct"
+    },
+    {
+     "at": [
+      0.5246,
+      0.9318
+     ],
+     "term": "hindgut"
+    }
+   ]
+  },
+  "midgut-rotation": {
+   "url": "plates/midgut-rotation.fa841369a4.webp",
+   "w": 936,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.429,
+      0.19
+     ],
+     "term": "abdominal-aorta"
+    },
+    {
+     "at": [
+      0.4262,
+      0.0531
+     ],
+     "term": "celiac-trunk"
+    },
+    {
+     "at": [
+      0.3318,
+      0.2037
+     ],
+     "term": "superior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.3832,
+      0.2831
+     ],
+     "term": "inferior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.3458,
+      0.0394
+     ],
+     "term": "esophagus"
+    },
+    {
+     "at": [
+      0.3776,
+      0.0912
+     ],
+     "term": "stomach"
+    },
+    {
+     "at": [
+      0.2766,
+      0.2281
+     ],
+     "term": "primary-intestinal-loop"
+    },
+    {
+     "at": [
+      0.1178,
+      0.2225
+     ],
+     "term": "vitelline-duct"
+    },
+    {
+     "at": [
+      0.1991,
+      0.2531
+     ],
+     "ja": "盲腸の芽",
+     "en": "cecal bud",
+     "note": "一次腸ループ（primary intestinal loop）の下の脚のふくらみ。盲腸（cecum）と虫垂（appendix）になる"
+    },
+    {
+     "at": [
+      0.2813,
+      0.3119
+     ],
+     "term": "hindgut"
+    },
+    {
+     "at": [
+      0.6056,
+      0.2269
+     ],
+     "term": "physiological-umbilical-herniation"
+    },
+    {
+     "at": [
+      0.3757,
+      0.8569
+     ],
+     "term": "cecum"
+    },
+    {
+     "at": [
+      0.357,
+      0.875
+     ],
+     "term": "appendix"
     }
    ]
   }

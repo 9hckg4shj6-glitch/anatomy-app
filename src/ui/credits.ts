@@ -24,7 +24,11 @@ const SOURCES: [string, string, string][] = [
   ["臓器の図（筋組織）", "Riveromonicadaniela（CC BY-SA 4.0）", "https://commons.wikimedia.org/wiki/File:Muscle_Tissue_Cells.png"],
   ["臓器の図（体表からの層と注射）", "Elivan da Silva（CC BY-SA 4.0）", "https://commons.wikimedia.org/wiki/File:Angulos_das_injecoes_pt-BR.svg"],
   ["臓器の図（熱傷の深さ）", "K. Aainsqatsi（CC BY-SA 3.0）", "https://commons.wikimedia.org/wiki/File:Burn_Degree_Diagram.svg"],
-  ["臓器の図（原始心筒と心臓ループ・心房中隔の発生・原始腸管・肝臓と膵臓の発生）", "このアプリで描いた模式図（content/diagrams/）", "https://github.com/9hckg4shj6-glitch/anatomy-app/tree/main/content/diagrams"],
+  ["臓器の図（原始心筒と心臓ループ・心臓の4つの部屋への分かれ方・胚の折りたたみと原始腸管）", "OpenStax College, Anatomy & Physiology（CC BY 3.0）", "https://commons.wikimedia.org/wiki/File:2037_Embryonic_Development_of_Heart.jpg"],
+  ["臓器の図（心房中隔の発生）", "Yahia.Mokhtar（CC BY-SA 4.0）", "https://commons.wikimedia.org/wiki/File:Septum_primum_and_Septum_secundum_-_early_7th_week.jpg"],
+  ["臓器の図（原始腸管と憩室・中腸の回転）", "Danowitz M, Solounias N. Edorium J Anat Embryo 2016;3:39–50（CC BY 4.0）", "https://commons.wikimedia.org/wiki/File:Rotation_of_the_midgut_around_the_superior_mesenteric_artery.png"],
+  ["臓器の図（肝臓と膵臓の発生）", "Mehta V, Hopson PE, Smadi Y, Patel SB, Horvath K, Mehta DI. Front Pediatr 2022;10:909648（CC BY 4.0）", "https://commons.wikimedia.org/wiki/File:Development_of_the_Pancreas.jpg"],
+  ["臓器の図（原始腸間膜と腸の動脈）", "Henry Vandyke Carter『Gray's Anatomy』1918 図985（パブリックドメイン）", "https://commons.wikimedia.org/wiki/File:Gray985.png"],
   ["臓器の図（眼球の水平断）", "Rhcastilhos, Jmarchn（CC BY-SA 3.0）", "https://commons.wikimedia.org/wiki/File:Schematic_diagram_of_the_human_eye_en.svg"],
   ["臓器の図（眼筋）", "Hariadhi（CC BY-SA 4.0）", "https://commons.wikimedia.org/wiki/File:Extraocular_muscles_svg_hariadhi.svg"],
   ["臓器の図（涙器）", "FML, Erin Silversmith（CC BY-SA 2.5）", "https://commons.wikimedia.org/wiki/File:Tear_system.svg"],
@@ -53,7 +57,7 @@ export function credits(ctx: AppContext): void {
       h("dt", {}, what),
       h("dd", {}, h("a", { href: url, target: "_blank", rel: "noopener" }, text)),
     ])),
-    h("p", { class: "muted" }, "日本語の用語は日本解剖学会『解剖学用語 改訂13版』の表記に合わせています。3Dモデルは BodyParts3D を軽量化・座標変換して使っています（骨・脳などは、4.0 より細かい 3.0 の形を 4.0 の形に重ねて使っています）。BodyParts3D に無い構造は Z-Anatomy の形を BodyParts3D の骨に合わせて変形・軽量化して加えました（筋の付着面も Z-Anatomy から作っています）。この変形した形（models/ の名前が -za で終わるファイル）は CC BY-SA 4.0 です。鼻腔・鼻甲介・鼻道・上顎洞は、NasalSeg の CT の1例のラベル（鼻腔・上顎洞）から形を作り、鼻甲介と鼻道を CT の上で割り出して、CT の骨を BodyParts3D の頭蓋に重ねる形で合わせました。臓器の図の平面図（plates/）は、上の作者のイラストを Wikimedia Commons から取り、背景を切り抜いたもの（四腔断は心尖が下になるよう上下を反転、英語のラベルと引き出し線は消し、図の外の部分は切り出し、胃の区分の図は胃に色を付けた。細胞と組織の図は英語の文字と引き出し線を消し、いくつかは要る絵だけを切り出して並べ直した。図ごとの変えた所は平面図の欄に出しています）で、元の図と同じライセンスです（CC BY-SA の図は CC BY-SA）。心臓の心室の壁は、BodyParts3D で1つの形を右心室・左心室に分けて使っています。学習用であり、診断・治療に使うものではありません。"),
+    h("p", { class: "muted" }, "日本語の用語は日本解剖学会『解剖学用語 改訂13版』の表記に合わせています。3Dモデルは BodyParts3D を軽量化・座標変換して使っています（骨・脳などは、4.0 より細かい 3.0 の形を 4.0 の形に重ねて使っています）。BodyParts3D に無い構造は Z-Anatomy の形を BodyParts3D の骨に合わせて変形・軽量化して加えました（筋の付着面も Z-Anatomy から作っています）。この変形した形（models/ の名前が -za で終わるファイル）は CC BY-SA 4.0 です。鼻腔・鼻甲介・鼻道・上顎洞は、NasalSeg の CT の1例のラベル（鼻腔・上顎洞）から形を作り、鼻甲介と鼻道を CT の上で割り出して、CT の骨を BodyParts3D の頭蓋に重ねる形で合わせました。臓器の図の平面図（plates/）は、上の作者のイラストを Wikimedia Commons から取り、背景を切り抜いたもの（四腔断は心尖が下になるよう上下を反転、英語のラベルと引き出し線は消し、図の外の部分は切り出し、胃の区分の図は胃に色を付けた。細胞と組織・発生の図は英語の文字と引き出し線を消し、いくつかは要る絵だけを切り出して並べ直した（発生の図には胎齢を日本語で書き入れた）。図ごとの変えた所は平面図の欄に出しています）で、元の図と同じライセンスです（CC BY-SA の図は CC BY-SA）。心臓の心室の壁は、BodyParts3D で1つの形を右心室・左心室に分けて使っています。学習用であり、診断・治療に使うものではありません。"),
     h("p", {}, h("a", { href: "#/" }, "ホームへ")),
   );
 }

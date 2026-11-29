@@ -787,7 +787,7 @@
           "note": "原始心房（primitive atrium）の天井から心内膜床（endocardial cushion）へ向かって伸びる、薄い三日月形の膜（membrane）。下の縁と心内膜床の間のすき間が一次孔（ostium primum）。一次孔が閉じるころ上の方に穴（二次孔（ostium secundum））が開く。最後は卵円孔（foramen ovale）をふさぐ弁（valve）になり、卵円窩（fossa ovalis）の底として残る。"
         },
         {
-          "id": "ostium-primum", "ja": "一次孔", "yomi": "いちじこう", "en": "ostium primum", "enAlt": ["foramen primum"], "la": "foramen primum", "plate": "atrial-septation", "level": 3,
+          "id": "ostium-primum", "ja": "一次孔", "yomi": "いちじこう", "en": "ostium primum", "enAlt": ["foramen primum"], "la": "foramen primum", "plate": "heart-partitioning", "level": 3,
           "kanji": "最初の孔",
           "etym": "ostium「入口」＋ primum「最初の」（ラテン語）",
           "note": "伸びてくる一次中隔（septum primum）の下の縁と心内膜床（endocardial cushion）の間に残るすき間。一次中隔が心内膜床と合わさって閉じる。閉じないのが一次孔型の心房中隔欠損。"

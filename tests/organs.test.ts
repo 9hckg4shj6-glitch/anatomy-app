@@ -128,7 +128,8 @@ describe("臓器の場面", () => {
     expect(organOf("ductus-arteriosus")).toBeUndefined();
     expect(plateOfTerm({ plate: "fetal-circulation" })?.organ.id).toBe("vessels");
     expect(plateOfTerm({ plate: "gut-tube" })?.organ.id).toBe("development");
-    expect(fullPlate(plateOfTerm({ plate: "atrial-septation" })?.plate.id)?.art?.license).toBe("自作");
+    // 発生の図は 2026-11-29 に自作の模式図から Commons の教科書・論文の図に差し替えた（tests/plates-development.test.ts）
+    expect(fullPlate(plateOfTerm({ plate: "atrial-septation" })?.plate.id)?.art?.page).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
   });
 });
 
