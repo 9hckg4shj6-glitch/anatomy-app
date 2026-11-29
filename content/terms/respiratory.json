@@ -261,7 +261,7 @@
       "terms": [
         {
           "id": "superior-segmental-bronchus", "ja": "上下葉枝", "yomi": "じょうかようし", "en": "superior segmental bronchus", "la": "bronchus segmentalis superior",
-          "parts": ["superior segmental bronchial tree"], "level": 3, "xray": true, "check": true,
+          "parts": ["superior segmental bronchial tree"], "level": 3, "xray": true,
           "kanji": "下葉の上の部分へ行く枝（B6）",
           "etym": "superior「上の」＋ segmental「区域の」（ラテン語 segmentum「切り分けたもの」）＋ bronchus「気管支」",
           "note": "B6。下葉気管支（inferior lobar bronchus）から最初に後ろへ出て、下葉（inferior lobe）の上の区域（S6）に入る。あおむけで誤嚥（aspiration）したものが入りやすい。"
@@ -765,7 +765,7 @@
           "parts": ["middle nasal meatus"], "level": 1, "xray": true,
           "kanji": "鼻の中の、中ほどの通り道",
           "etym": "meatus ← ラテン語「通り道」",
-          "note": "中鼻甲介（middle nasal concha）の下と外側（lateral）の空間（下鼻甲介（inferior nasal concha）の上）。外側の壁の三日月形のすき間（半月裂孔（semilunar hiatus）。篩骨（ethmoid bone）の鉤状突起（uncinate process）と篩骨胞（ethmoidal bulla）の間）に、上顎洞（maxillary sinus）・前頭洞（frontal sinus）・前の篩骨蜂巣（ethmoidal cells）が開く。副鼻腔炎（sinusitis）の膿がたまりやすく、鼻（nose）の手術で最も大事な所。上鼻道（superior nasal meatus）には後ろの篩骨蜂巣、上鼻甲介（superior nasal concha）の後ろ上の蝶篩陥凹（sphenoethmoidal recess）には蝶形骨洞（sphenoidal sinus）が開く。"
+          "note": "中鼻甲介（middle nasal concha）の下と外側（lateral）の空間（下鼻甲介（inferior nasal concha）の上）。外側の壁の三日月形のすき間（半月裂孔（semilunar hiatus）。篩骨（ethmoid bone）の鈎状突起（coronoid process of ulna）と篩骨胞（ethmoidal bulla）の間）に、上顎洞（maxillary sinus）・前頭洞（frontal sinus）・前の篩骨蜂巣（ethmoidal cells）が開く。副鼻腔炎（sinusitis）の膿がたまりやすく、鼻（nose）の手術で最も大事な所。上鼻道（superior nasal meatus）には後ろの篩骨蜂巣、上鼻甲介（superior nasal concha）の後ろ上の蝶篩陥凹（sphenoethmoidal recess）には蝶形骨洞（sphenoidal sinus）が開く。"
         }
       ]
     },
@@ -994,7 +994,7 @@
           "parts": ["za:quadrangular membrane"], "level": 3,
           "kanji": "四角形の膜",
           "etym": "quadrangular「四角形の」（quadri-「4」＋ angulus「角」）＋ membrane「膜」",
-          "note": "喉頭蓋（epiglottis）の外側（lateral）の縁と披裂軟骨（arytenoid cartilage）の間に張る四角形の膜（membrane）（喉頭（larynx）の弾性膜（elastic membrane）の上の部分。下の部分が弾性円錐（conus elasticus））。上の縁は披裂喉頭蓋ヒダ（aryepiglottic fold）の芯、下の縁は厚くなって前庭靱帯（vestibular ligament）（室ヒダ（vestibular fold）の芯）になる。"
+          "note": "喉頭蓋（epiglottis）の外側（lateral）の縁と披裂軟骨（arytenoid cartilage）の間に張る四角形の膜（membrane）（喉頭（larynx）の弾性膜（elastic membrane）の上の部分。下の部分が弾性円錐（conus elasticus））。上の縁は披裂喉頭蓋ひだ（aryepiglottic fold）の芯、下の縁は厚くなって前庭靱帯（vestibular ligament）（室ヒダ（vestibular fold）の芯）になる。"
         },
         {
           "id": "median-cricothyroid-ligament", "ja": "正中輪状甲状靱帯", "yomi": "せいちゅうりんじょうこうじょうじんたい", "en": "median cricothyroid ligament", "la": "ligamentum cricothyroideum medianum",

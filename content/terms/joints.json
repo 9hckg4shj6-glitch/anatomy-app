@@ -113,7 +113,7 @@
         },
         {
           "id": "sacrococcygeal-joint", "ja": "仙尾連結", "yomi": "せんびれんけつ", "en": "sacrococcygeal joint", "enAlt": ["sacrococcygeal symphysis"], "la": "junctura sacrococcygea",
-          "parts": ["za:sacrococcygeal symphysis"], "level": 3, "check": true,
+          "parts": ["za:sacrococcygeal symphysis"], "level": 3,
           "kanji": "仙骨と尾骨のつなぎ目",
           "etym": "sacro-「仙骨の」（ラテン語 os sacrum＝聖なる骨）＋ coccygeal「尾骨の」（ギリシャ語 kokkyx＝カッコウのくちばし）",
           "note": "仙骨（sacrum）の尖と尾骨（coccyx）の間の線維軟骨（fibrocartilage）の連結。少し動き、出産のときには尾骨が後ろへ押されて産道（birth canal）が広がる。"
@@ -431,7 +431,7 @@
         },
         {
           "id": "transverse-humeral-ligament", "ja": "上腕横靱帯", "yomi": "じょうわんおうじんたい", "en": "transverse humeral ligament", "la": "ligamentum transversum humeri",
-          "parts": ["za:transverse humeral ligament"], "level": 3, "check": true,
+          "parts": ["za:transverse humeral ligament"], "level": 3,
           "kanji": "上腕骨の上で横に張る靱帯",
           "etym": "transverse「横の」＋ humeral「上腕骨の」",
           "note": "上腕骨（humerus）の大結節（greater tubercle）と小結節（lesser tubercle）の間に張り、結節間溝（intertubercular sulcus）を屋根のようにおおう。中を通る上腕二頭筋長頭（long head of biceps brachii）の腱（tendon）が溝から外れないよう押さえる。"
@@ -529,14 +529,14 @@
         },
         {
           "id": "ulnolunate-ligament", "ja": "尺骨月状骨靱帯", "yomi": "しゃっこつげつじょうこつじんたい", "en": "ulnolunate ligament", "la": "ligamentum ulnolunatum",
-          "parts": ["za:ulnolunate ligament"], "level": 3, "check": true,
+          "parts": ["za:ulnolunate ligament"], "level": 3,
           "kanji": "尺骨（の関節円板）と月状骨をつなぐ靱帯",
           "etym": "ulno-「尺骨の」＋ lunate「月状骨」（ラテン語 luna＝月）",
           "note": "手首（wrist）の小指側（ulnar side）で、下橈尺関節（distal radio-ulnar joint）の関節円板（articular disc）の前の縁から月状骨（lunate）へ張る靱帯（ligament）。関節円板とともに三角線維軟骨複合体（TFCC）をつくり、手首の小指側を支える。手（hand）をついて転ぶと傷みやすい。"
         },
         {
           "id": "ulnotriquetral-ligament", "ja": "尺骨三角骨靱帯", "yomi": "しゃっこつさんかくこつじんたい", "en": "ulnotriquetral ligament", "la": "ligamentum ulnotriquetrum",
-          "parts": ["za:ulnotriquetral ligament"], "level": 3, "xray": true, "check": true,
+          "parts": ["za:ulnotriquetral ligament"], "level": 3, "xray": true,
           "kanji": "尺骨（の関節円板）と三角骨をつなぐ靱帯",
           "etym": "ulno-「尺骨の」＋ triquetral「三角骨の」（ラテン語 triquetrus＝三角の）",
           "note": "下橈尺関節（distal radio-ulnar joint）の関節円板（articular disc）の前の縁から三角骨（triquetrum）へ張る靱帯（ligament）。尺骨月状骨靱帯（ulnolunate ligament）のすぐ内側（medial）に並び、ともに三角線維軟骨複合体（TFCC）の一部。"
@@ -806,10 +806,10 @@
         },
         {
           "id": "meniscotibial-ligaments", "ja": "半月脛骨靱帯", "yomi": "はんげつけいこつじんたい", "en": "meniscotibial ligaments", "enAlt": ["coronary ligaments of knee"], "la": "ligamenta meniscotibialia",
-          "parts": ["za:*meniscotibial ligament*"], "level": 3, "check": true,
+          "parts": ["za:*meniscotibial ligament*"], "level": 3,
           "kanji": "半月と脛骨をつなぐ靱帯",
           "etym": "menisco-「半月の」（ギリシャ語 meniskos＝三日月）＋ tibial「脛骨の」",
-          "note": "内側半月（medial meniscus）・外側半月（lateral meniscus）の前と後ろの端を脛骨（tibia）の上端（superior end）につなぐ短い線維（fiber）（冠状靱帯（coronary ligament）ともいう）。半月が動きすぎないようにする。"
+          "note": "内側半月（medial meniscus）・外側半月（lateral meniscus）の外側（lateral）の縁（外周）を、脛骨（tibia）の上端（superior end）の縁につなぐ短い線維（fiber）（関節包（joint capsule）の深い層の一部で、冠状靱帯（coronary ligament）ともいう）。半月が動きすぎないようにする。半月の前と後ろの端（前角（anterior horn）・後角（posterior horn））を脛骨の顆間区に付けるのは、これとは別の付着。外側半月はこの付き方がゆるく、内側半月より動きやすい。"
         },
         {
           "id": "tibiofibular-joint", "ja": "脛腓関節", "yomi": "けいひかんせつ", "en": "tibiofibular joint", "enAlt": ["superior tibiofibular joint", "proximal tibiofibular joint"], "la": "articulatio tibiofibularis",
@@ -844,7 +844,7 @@
           "parts": ["za:deep transverse metatarsal ligament"], "level": 3,
           "kanji": "中足骨の頭を深い所で横につなぐ靱帯",
           "etym": "deep「深い」＋ transverse「横の」＋ metatarsal「中足骨の」",
-          "note": "5つの中足骨頭（head of metatarsal bone）の下を横につなぐ靱帯（ligament）。中足骨頭が左右に広がるのを防ぐ。足（foot）の指（finger）へ行く神経（nerve）がこの下で圧迫されるのがモートン病（Morton neuroma）。"
+          "note": "5つの中足骨頭（head of metatarsal bone）の下を横につなぐ靱帯（ligament）。中足骨頭が左右に広がるのを防ぐ。足（foot）の指（toe）へ行く神経（nerve）がこの下で圧迫されるのがモートン病（Morton neuroma）。"
         },
         {
           "id": "metatarsophalangeal-joints", "ja": "中足趾節関節", "yomi": "ちゅうそくしせつかんせつ", "en": "metatarsophalangeal joints", "la": "articulationes metatarsophalangeae",

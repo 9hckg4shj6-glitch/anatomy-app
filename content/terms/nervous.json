@@ -147,14 +147,14 @@
           "note": "側頭葉（temporal lobe）の内側下面（inferomedial surface）で海馬（hippocampus）のそばにある回。記憶にかかわる。"
         },
         {
-          "id": "fusiform-gyrus", "check": true, "ja": "紡錘状回", "yomi": "ぼうすいじょうかい", "en": "fusiform gyrus", "enAlt": ["lateral occipitotemporal gyrus"], "la": "gyrus fusiformis",
+          "id": "fusiform-gyrus", "ja": "紡錘状回", "yomi": "ぼうすいじょうかい", "en": "fusiform gyrus", "enAlt": ["lateral occipitotemporal gyrus"], "la": "gyrus fusiformis",
           "parts": ["fusiform gyrus"], "level": 3,
           "kanji": "紡錘（糸を巻く道具）の形の回",
           "etym": "fusiform ← ラテン語 fusus「紡錘」＋ form",
-          "note": "側頭葉（temporal lobe）の下面（inferior surface）の回。顔（face）や文字を見分けることにかかわる。"
+          "note": "側頭葉（temporal lobe）と後頭葉（occipital lobe）の下面（inferior surface）にまたがる細長い回（外側後頭側頭回）。内側（medial）の海馬傍回（parahippocampal gyrus）・舌状回（lingual gyrus）とは側副溝（collateral sulcus）で、外側（lateral）の下側頭回（inferior temporal gyrus）とは後頭側頭溝で分かれる。顔（face）や文字を見分けることにかかわる。"
         },
         {
-          "id": "orbital-gyri", "check": true, "ja": "眼窩回", "yomi": "がんかかい", "en": "orbital gyri", "enAlt": ["orbital gyrus"], "la": "gyri orbitales",
+          "id": "orbital-gyri", "ja": "眼窩回", "yomi": "がんかかい", "en": "orbital gyri", "enAlt": ["orbital gyrus"], "la": "gyri orbitales",
           "parts": ["orbital gyrus"], "level": 3,
           "kanji": "眼窩の上にのる回",
           "etym": "orbital ← orbita「眼窩」",
@@ -1782,14 +1782,14 @@
       "terms": [
         {
           "id": "anterior-divisions-of-brachial-plexus", "ja": "腕神経叢の前部", "yomi": "わんしんけいそうのぜんぶ", "en": "anterior divisions of brachial plexus", "la": "divisiones anteriores plexus brachialis",
-          "parts": ["za:anterior division of * trunk of brachial plexus"], "level": 3, "check": true,
+          "parts": ["za:anterior division of * trunk of brachial plexus"], "level": 3,
           "kanji": "腕神経叢の神経幹が分かれた前の部分",
           "etym": "anterior「前の」＋ division「分かれ」",
           "note": "上・中・下の神経幹（trunk）が鎖骨（clavicle）の後ろでそれぞれ前と後ろに分かれた、前の分かれ。上と中の前部（anterior division）は外側神経束（lateral cord）に、下の前部は内側神経束（medial cord）になり、腕（arm）の前（屈筋（flexor））の神経（nerve）（筋皮神経（musculocutaneous nerve）・正中神経（median nerve）・尺骨神経（ulnar nerve））になる。"
         },
         {
           "id": "posterior-divisions-of-brachial-plexus", "ja": "腕神経叢の後部", "yomi": "わんしんけいそうのこうぶ", "en": "posterior divisions of brachial plexus", "la": "divisiones posteriores plexus brachialis",
-          "parts": ["za:posterior division of * trunk of brachial plexus"], "level": 3, "check": true,
+          "parts": ["za:posterior division of * trunk of brachial plexus"], "level": 3,
           "kanji": "腕神経叢の神経幹が分かれた後ろの部分",
           "etym": "posterior「後ろの」＋ division「分かれ」",
           "note": "上・中・下の神経幹（trunk）の後ろの分かれ。3つとも合わさって後神経束（posterior cord of brachial plexus）になり、腕（arm）の後ろ（伸筋（extensor））の神経（nerve）（腋窩神経（axillary nerve）・橈骨神経（radial nerve））になる。"
@@ -2237,7 +2237,7 @@
           "parts": ["za:dorsal digital branches of superficial fibular nerve", "za:dorsal digital branches of deep fibular nerve"], "level": 3,
           "kanji": "足の背側（足の甲の側）の指（趾）の神経",
           "etym": "digitus「指」＋ dorsum「背」（ラテン語）",
-          "note": "足の甲（dorsum of foot）から指（finger）の背側（dorsal）の皮膚（skin）へ行く枝（branch）。大部分は浅腓骨神経（superficial fibular nerve）から出るが、第1趾（great toe）と第2趾（second toe）の向き合う側だけは深腓骨神経（deep fibular nerve）から出る（深腓骨神経のまひ（paralysis）で、そこだけしびれる）。"
+          "note": "足の甲（dorsum of foot）から指（toe）の背側（dorsal）の皮膚（skin）へ行く枝（branch）。大部分は浅腓骨神経（superficial fibular nerve）から出るが、第1趾（great toe）と第2趾（second toe）の向き合う側だけは深腓骨神経（deep fibular nerve）から出る（深腓骨神経のまひ（paralysis）で、そこだけしびれる）。"
         }
       ]
     },

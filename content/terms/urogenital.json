@@ -15,7 +15,7 @@
           "hormones": "レニン（傍糸球体細胞）・エリスロポエチン（赤血球を増やす）・活性型ビタミンD"
         },
         {
-          "id": "renal-pelvis", "check": true, "ja": "腎盤", "yomi": "じんばん", "en": "renal pelvis", "la": "pelvis renalis",
+          "id": "renal-pelvis", "ja": "腎盤", "yomi": "じんばん", "en": "renal pelvis", "la": "pelvis renalis",
           "parts": ["za:renal pelvis proper"], "level": 1, "xray": true,
           "kanji": "腎臓の中の、たらい（盤）のような部分",
           "etym": "pelvis ← ラテン語「たらい・鉢」",

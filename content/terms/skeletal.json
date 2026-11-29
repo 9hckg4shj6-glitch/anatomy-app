@@ -1038,7 +1038,7 @@
           "note": "手首（wrist）にある8個の小さな骨（bone）。近位列（proximal row）4個（舟状骨（scaphoid）・月状骨（lunate）・三角骨（triquetrum）・豆状骨（pisiform））と遠位列（distal row）4個（大菱形骨（trapezium）・小菱形骨（trapezoid）・有頭骨（capitate）・有鈎骨（hamate））に、親指側（radial side）から並ぶ。全体が手のひら（palm）側にへこんだアーチ（arch）（手根溝（carpal groove））をつくり、屈筋支帯（flexor retinaculum）が橋をかけて手根管（carpal tunnel）になる。"
         },
         {
-          "id": "scaphoid", "check": true, "ja": "舟状骨（手）", "yomi": "しゅうじょうこつ", "en": "scaphoid", "enAlt": ["scaphoid bone"], "la": "os scaphoideum",
+          "id": "scaphoid", "ja": "舟状骨（手）", "yomi": "しゅうじょうこつ", "en": "scaphoid", "enAlt": ["scaphoid bone"], "la": "os scaphoideum",
           "parts": ["scaphoid"], "level": 2,
           "kanji": "舟の形をした骨",
           "etym": "scaphoid ← ギリシャ語 skaphe「小舟」＋ -oid「〜の形」",
@@ -1100,7 +1100,7 @@
           "note": "手のひら（palm）にある5本の骨（bone）。親指側（radial side）から第1〜第5中手骨（first to fifth metacarpals）と数える。近位（proximal）から底・体・頭に分かれる。第2中手骨（second metacarpal）が最も長く、第1中手骨（first metacarpal）は太く短い。"
         },
         {
-          "id": "phalanges-hand", "check": true, "ja": "指骨（手）", "jaAlt": ["指節骨（手）"], "yomi": "しこつ", "en": "phalanges of hand", "enAlt": ["phalanges", "phalanx"], "la": "ossa digitorum manus",
+          "id": "phalanges-hand", "ja": "指骨（手）", "jaAlt": ["指節骨（手）"], "yomi": "しこつ", "en": "phalanges of hand", "enAlt": ["phalanges", "phalanx"], "la": "ossa digitorum manus",
           "parts": ["* phalanx of * finger", "* phalanx of thumb"], "level": 1,
           "kanji": "指の骨",
           "etym": "phalanx ← ギリシャ語「兵士の隊列」。骨が列をなして並ぶ様子から",
@@ -1113,7 +1113,7 @@
       "title": "中手骨と指節骨を1本ずつ",
       "group": "上肢",
       "intro": [
-        "中手骨（metacarpals）・中足骨（metatarsals）は、親指（thumb）（母指（thumb）・母趾（great toe））の側から第1〜第5と数える。指（digit）は、手（hand）では母指・示指（index finger）・中指（middle finger）・薬指（ring finger）・小指（little finger）、足（foot）では母趾・第2趾（second toe）・第3趾（third toe）・第4趾（fourth toe）・小趾（little toe）。",
+        "中手骨（metacarpals）・中足骨（metatarsals）は、手（hand）は母指（thumb）、足（foot）は母趾（great toe）の側から第1〜第5と数える。指（digit）は、手では母指・示指（index finger）・中指（middle finger）・薬指（ring finger）・小指（little finger）、足では母趾・第2趾（second toe）・第3趾（third toe）・第4趾（fourth toe）・小趾（little toe）。",
         "それぞれ近位（proximal）から底・体・頭に分かれ、底が手根骨（carpal bones）・足根骨（tarsal bones）と、頭が指の基節骨（proximal phalanx）と関節（joint）する。"
       ],
       "terms": [
@@ -1825,7 +1825,7 @@
           "note": "かかと（heel）をつくる足根骨（tarsal bones）で最大の骨（bone）。上に距骨をのせる関節面が3つ（前・中・後）あり、後ろの踵骨隆起にアキレス腱（Achilles tendon）（踵骨腱（calcaneal tendon））がつく。"
         },
         {
-          "id": "navicular", "check": true, "ja": "舟状骨（足）", "yomi": "しゅうじょうこつ", "en": "navicular", "enAlt": ["navicular bone"], "la": "os naviculare",
+          "id": "navicular", "ja": "舟状骨（足）", "yomi": "しゅうじょうこつ", "en": "navicular", "enAlt": ["navicular bone"], "la": "os naviculare",
           "parts": ["navicular bone of foot"], "level": 2,
           "kanji": "舟の形をした骨",
           "etym": "navicular ← ラテン語 navis「船」",
@@ -1857,7 +1857,7 @@
           "parts": ["* phalanx of * toe"], "level": 1,
           "kanji": "足の指の骨",
           "etym": "phalanx ← ギリシャ語「兵士の隊列」",
-          "note": "足（foot）の指（finger）の骨（bone）。母指（thumb）（親指（thumb））は2個、ほかの指は3個。手（hand）の指骨（phalanges）よりずっと短い。第5指（fifth digit）（小指（little finger））の中節骨（middle phalanx）と末節骨（distal phalanx）は日本人の約9割で癒合（fusion）していて、2個に見える。"
+          "note": "足（foot）の指（toe）（趾）の骨（bone）。母趾（great toe）（親指（great toe））は2個、ほかの趾は3個。手（hand）の指骨（phalanges）よりずっと短い。第5趾（小趾（little toe））の中節骨（middle phalanx）と末節骨（distal phalanx）は日本人の約9割で癒合（fusion）していて、2個に見える。"
         }
       ]
     },
@@ -1866,7 +1866,7 @@
       "title": "楔状骨・中足骨・趾節骨を1つずつ",
       "group": "下肢",
       "intro": [
-        "中手骨（metacarpals）・中足骨（metatarsals）は、親指（thumb）（母指（thumb）・母趾（great toe））の側から第1〜第5と数える。指（digit）は、手（hand）では母指・示指（index finger）・中指（middle finger）・薬指（ring finger）・小指（little finger）、足（foot）では母趾・第2趾（second toe）・第3趾（third toe）・第4趾（fourth toe）・小趾（little toe）。",
+        "中手骨（metacarpals）・中足骨（metatarsals）は、手（hand）は母指（thumb）、足（foot）は母趾（great toe）の側から第1〜第5と数える。指（digit）は、手では母指・示指（index finger）・中指（middle finger）・薬指（ring finger）・小指（little finger）、足では母趾・第2趾（second toe）・第3趾（third toe）・第4趾（fourth toe）・小趾（little toe）。",
         "それぞれ近位（proximal）から底・体・頭に分かれ、底が手根骨（carpal bones）・足根骨（tarsal bones）と、頭が指の基節骨（proximal phalanx）と関節（joint）する。"
       ],
       "terms": [
@@ -1945,7 +1945,7 @@
           "parts": ["distal phalanx of * toe"], "level": 3,
           "kanji": "足の指先の節の骨",
           "etym": "distal「遠位の」＋ phalanx「指骨」",
-          "note": "足（foot）の指先（fingertip）の骨（bone）。長趾屈筋（flexor digitorum longus）・長母趾屈筋（flexor hallucis longus）の腱（tendon）が付く。"
+          "note": "足（foot）の指先（tip of toe）の骨（bone）。長趾屈筋（flexor digitorum longus）・長母趾屈筋（flexor hallucis longus）の腱（tendon）が付く。"
         },
         {
           "id": "sesamoid-bones-of-foot", "ja": "種子骨（足）", "yomi": "しゅしこつ", "en": "sesamoid bones of foot", "enAlt": ["sesamoid bone of foot"], "la": "ossa sesamoidea pedis",
@@ -2823,7 +2823,7 @@
           "parts": ["frontal bone", "parietal bone", "occipital bone"], "level": 2,
           "kanji": "頭蓋の冠（かんむり）＝上の丸天井",
           "etym": "calvaria ← ラテン語 calvus「はげた」。頭のてっぺんの丸い所",
-          "note": "脳頭蓋（neurocranium）の上の丸天井。おもに前頭骨（frontal bone）・左右の頭頂骨（parietal bone）・後頭骨（occipital bone）（と側頭骨（temporal bone）の鱗部（squamous part））でできる（3Dでは前頭骨・頭頂骨・後頭骨で示す）。骨どうしは冠状縫合（coronal suture）・矢状縫合（sagittal suture）・ラムダ縫合（lambdoid suture）でつながる。断面（section）は外板（outer table）と内板（inner table）（緻密質（compact bone））の間に板間層（diploe）（海綿質（spongy bone））をはさむ。内面（internal surface）には上矢状洞溝（groove for superior sagittal sinus）・クモ膜顆粒小窩（granular foveolae）・中硬膜動脈（middle meningeal artery）の動脈溝（grooves for arteries）がある。"
+          "note": "脳頭蓋（neurocranium）の上の丸天井。おもに前頭骨（frontal bone）・左右の頭頂骨（parietal bone）・後頭骨（occipital bone）（と側頭骨（temporal bone）の鱗部（squamous part））でできる（3Dでは前頭骨・頭頂骨・後頭骨で示す）。骨どうしは冠状縫合（coronal suture）・矢状縫合（sagittal suture）・ラムダ縫合（lambdoid suture）でつながる。断面（section）は外板（outer table）と内板（inner table）（緻密質（compact bone））の間に板間層（diploe）（海綿質（spongy bone））をはさむ。内面（internal surface）には上矢状洞溝（groove for superior sagittal sinus）・くも膜顆粒小窩（granular foveolae）・中硬膜動脈（middle meningeal artery）の動脈溝（grooves for arteries）がある。"
         },
         {
           "id": "frontal-bone", "ja": "前頭骨", "yomi": "ぜんとうこつ", "en": "frontal bone", "la": "os frontale",
@@ -3600,7 +3600,7 @@
       "title": "内頭蓋底（前頭蓋窩とトルコ鞍）",
       "group": "頭蓋",
       "intro": [
-        "中頭蓋窩（middle cranial fossa）の中央にあるトルコ鞍（sella turcica）（蝶形骨（sphenoid bone）の体の上面（superior surface））は、前から鞍結節（tuberculum sellae）・下垂体窩（hypophysial fossa）・鞍背（dorsum sellae）と並ぶ。鞍結節の前の横溝（groove for transverse sinus）が視神経交叉溝（prechiasmatic sulcus）、鞍の前の両脇に前床突起（anterior clinoid process）が出る。"
+        "中頭蓋窩（middle cranial fossa）の中央にあるトルコ鞍（sella turcica）（蝶形骨（sphenoid bone）の体の上面（superior surface））は、前から鞍結節（tuberculum sellae）・下垂体窩（hypophysial fossa）・鞍背（dorsum sellae）と並ぶ。鞍結節の前の横溝が視神経交叉溝（prechiasmatic sulcus）、鞍の前の両脇に前床突起（anterior clinoid process）が出る。"
       ],
       "terms": [
         {
@@ -3652,7 +3652,7 @@
           "of": "sphenoid-bone", "level": 2,
           "kanji": "視神経交叉の前の溝",
           "etym": "pre-「前の」＋ chiasma ← ギリシャ語 chi（Χ）の形の交わり",
-          "note": "鞍結節（tuberculum sellae）の前を左右に走る浅い溝で、両端が左右の視神経管（optic canal）に続く。視神経交叉（optic chiasm）はこの溝の上ではなく少し後ろ上にあるので、名前は「交叉（decussation）の前の溝」。"
+          "note": "鞍結節（tuberculum sellae）の前を左右に走る浅い溝で、両端が左右の視神経管（optic canal）に続く。視神経交叉（optic chiasm）はこの溝の上ではなく少し後ろ上にあるので、名前は「交叉（chiasm）の前の溝」。"
         },
         {
           "id": "tuberculum-sellae", "ja": "鞍結節", "yomi": "あんけっせつ", "en": "tuberculum sellae", "la": "tuberculum sellae",
@@ -3749,7 +3749,7 @@
           "of": "parietal-bone", "parts": ["frontal bone", "parietal bone", "occipital bone"], "level": 2,
           "kanji": "上矢状静脈洞が通る溝",
           "etym": "sagittal ← ラテン語 sagitta「矢」（矢状縫合にそう）",
-          "note": "頭蓋冠（calvaria）の内面（internal surface）の正中（median）を、前頭骨（frontal bone）から頭頂骨（parietal bone）（矢状縫合（sagittal suture）にそって）・後頭骨（occipital bone）へ走る浅い溝。前は前頭稜（frontal crest）に続き、後ろは内後頭隆起（internal occipital protuberance）で左右の横洞溝（groove for transverse sinus）に分かれる。両わきにクモ膜顆粒小窩（granular foveolae）が並ぶ。",
+          "note": "頭蓋冠（calvaria）の内面（internal surface）の正中（median）を、前頭骨（frontal bone）から頭頂骨（parietal bone）（矢状縫合（sagittal suture）にそって）・後頭骨（occipital bone）へ走る浅い溝。前は前頭稜（frontal crest）に続き、後ろは内後頭隆起（internal occipital protuberance）で左右の横洞溝（groove for transverse sinus）に分かれる。両わきにくも膜顆粒小窩（granular foveolae）が並ぶ。",
           "passes": "上矢状静脈洞（superior sagittal sinus）"
         },
         {
@@ -3769,12 +3769,12 @@
           "passes": "S状静脈洞（sigmoid sinus）"
         },
         {
-          "id": "granular-foveolae", "ja": "クモ膜顆粒小窩", "yomi": "くもまくかりゅうしょうか", "en": "granular foveolae", "la": "foveolae granulares",
+          "id": "granular-foveolae", "ja": "くも膜顆粒小窩", "jaAlt": ["クモ膜顆粒小窩"], "yomi": "くもまくかりゅうしょうか", "en": "granular foveolae", "la": "foveolae granulares",
           "of": "parietal-bone", "level": 2,
-          "kanji": "クモ膜顆粒が入る小さなくぼみ",
+          "kanji": "くも膜顆粒が入る小さなくぼみ",
           "etym": "granular「つぶの」＋ foveola「小さなくぼみ」",
-          "note": "頭蓋冠（calvaria）の内面（internal surface）で、上矢状洞溝（groove for superior sagittal sinus）の両わきにぽつぽつと並ぶ丸い浅いくぼみ。脳脊髄液（cerebrospinal fluid）を静脈（vein）へ戻すクモ膜顆粒（arachnoid granulations）が入る。年を取るほど深く多くなる。",
-          "passes": "クモ膜顆粒"
+          "note": "頭蓋冠（calvaria）の内面（internal surface）で、上矢状洞溝（groove for superior sagittal sinus）の両わきにぽつぽつと並ぶ丸い浅いくぼみ。脳脊髄液（cerebrospinal fluid）を静脈（vein）へ戻すくも膜顆粒（arachnoid granulations）が入る。年を取るほど深く多くなる。",
+          "passes": "くも膜顆粒"
         }
       ]
     },

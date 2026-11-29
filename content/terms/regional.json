@@ -183,7 +183,7 @@
           "level": 1,
           "kanji": "脊柱の中を通る管",
           "etym": "vertebral ← ラテン語 vertebra「関節、回るもの」＋ canal「管」",
-          "note": "椎骨（vertebra）の椎孔（vertebral foramen）が上下に連なってできる管。上は大後頭孔（foramen magnum）で頭蓋腔（cranial cavity）に、下は仙骨管（sacral canal）を経て仙骨裂孔（sacral hiatus）に開く。脊髄（spinal cord）と、それを包む髄膜（meninges）（硬膜（dura mater）・クモ膜（arachnoid mater）・軟膜（pia mater））が入る。脊髄は第1〜第2腰椎（first to second lumbar vertebrae）の高さで終わり、その下は馬尾（cauda equina）になる。前の壁は椎体（vertebral body）と椎間円板（intervertebral disc）、後ろの壁は椎弓（vertebral arch）と黄色靱帯（ligamentum flavum）。3Dでは正中（median）で切って内側（medial）から見る。",
+          "note": "椎骨（vertebra）の椎孔（vertebral foramen）が上下に連なってできる管。上は大後頭孔（foramen magnum）で頭蓋腔（cranial cavity）に、下は仙骨管（sacral canal）を経て仙骨裂孔（sacral hiatus）に開く。脊髄（spinal cord）と、それを包む髄膜（meninges）（硬膜（dura mater）・くも膜（arachnoid mater）・軟膜（pia mater））が入る。脊髄は第1〜第2腰椎（first to second lumbar vertebrae）の高さで終わり、その下は馬尾（cauda equina）になる。前の壁は椎体（vertebral body）と椎間円板（intervertebral disc）、後ろの壁は椎弓（vertebral arch）と黄色靱帯（ligamentum flavum）。3Dでは正中（median）で切って内側（medial）から見る。",
           "passes": "脊髄（と髄膜）・馬尾",
           "region": {"bounds": ["cervical-vertebrae", "thoracic-vertebrae", "lumbar-vertebrae", "sacrum"], "contents": ["spinal-cord", "cauda-equina"], "boundsLabel": "囲む骨", "contentsLabel": "中に入るもの", "section": {"axis": "x", "at": 0, "keep": -1}, "view": {"target": [0, 1.15, 0.04], "from": [1, 0.05, 0.15], "size": 0.4}, "prompt": "椎骨が上下に連なってつくる、脊髄の入る管は？"}
         },
@@ -299,10 +299,10 @@
         },
         {
           "id": "posterior-triangle-of-neck", "ja": "後頚三角", "yomi": "こうけいさんかく", "en": "posterior triangle of neck", "enAlt": ["lateral cervical region", "posterior cervical triangle"], "la": "regio cervicalis lateralis",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "頚の後ろ（外側）の三角",
           "etym": "posterior「後ろの」＋ triangle「三角」＋ neck「頚」。解剖学用語では外側頚部",
-          "note": "胸鎖乳突筋（sternocleidomastoid）の後縁（posterior border）・僧帽筋（trapezius）の前縁（anterior border）・鎖骨（clavicle）の中1/3で囲まれた三角。床は頭板状筋（splenius capitis）・肩甲挙筋（levator scapulae）・斜角筋（scalene muscles）。副神経（accessory nerve）が斜めに横切り（リンパ節（lymph node）の生検で傷つきやすい）、下の部分を腕神経叢（brachial plexus）・鎖骨下動脈（subclavian artery）・頚横動脈（transverse cervical artery）・肩甲舌骨筋（omohyoid）の下腹が通る。外頚静脈（external jugular vein）が表面を下る。",
+          "note": "胸鎖乳突筋（sternocleidomastoid）の後縁（posterior border）・僧帽筋（trapezius）の前縁（anterior border）・鎖骨（clavicle）の中1/3で囲まれた三角。床は頭板状筋（splenius capitis）・肩甲挙筋（levator scapulae）・斜角筋（scalene muscles）。副神経（accessory nerve）が斜めに横切り（リンパ節（lymph node）の生検で傷つきやすい）、下の部分を腕神経叢（brachial plexus）・鎖骨下動脈（subclavian artery）・頚横動脈（transverse cervical artery）・肩甲舌骨筋（omohyoid）の下腹が通る。外頚静脈（external jugular vein）が表面を下る。日本解剖学会の用語では外側頚部にあたる。",
           "region": { "bounds": ["sternocleidomastoid", "trapezius", "clavicle"], "contents": ["accessory-nerve", "brachial-plexus", "transverse-cervical-artery", "external-jugular-vein", "omohyoid", "levator-scapulae", "middle-scalene"], "contentsLabel": "通るものと床の筋", "outline": [[-0.0583,1.5,0.0415],[-0.0525,1.4629,0.0633],[-0.043,1.4224,0.0826],[-0.0383,1.3827,0.1007],[-0.0476,1.3365,0.1357],[-0.0723,1.3392,0.1165],[-0.0929,1.3494,0.0841],[-0.0658,1.3572,0.0922],[-0.0477,1.397,0.0753],[-0.0372,1.4411,0.0551],[-0.0345,1.4822,0.0291]], "view": { "target": [-0.06,1.42,0.07], "from": [-1,0.1,0.25], "size": 0.09 }, "prompt": "胸鎖乳突筋・僧帽筋・鎖骨で囲まれた三角は？" }
         },
         {
@@ -339,7 +339,7 @@
         },
         {
           "id": "suboccipital-triangle", "ja": "後頭下三角", "yomi": "こうとうかさんかく", "en": "suboccipital triangle", "la": "trigonum suboccipitale",
-          "level": 2, "check": true,
+          "level": 2,
           "kanji": "後頭骨の下の三角",
           "etym": "sub-「下の」＋ occipital「後頭の」＋ triangle「三角」",
           "note": "項部（nuchal region）の深い所で、大後頭直筋（rectus capitis posterior major）・上頭斜筋（obliquus capitis superior）・下頭斜筋（obliquus capitis inferior）で囲まれた三角。床は環椎（atlas）の後弓（posterior arch）と後環椎後頭膜（posterior atlanto-occipital membrane）。椎骨動脈（vertebral artery）が環椎の上を横に走って大後頭孔（foramen magnum）へ向かい、後頭下神経（suboccipital nerve）（第1頚神経（first cervical nerve）の後枝（posterior ramus））が出る（このアプリの3Dには無い）。",
@@ -424,7 +424,7 @@
         },
         {
           "id": "clavipectoral-triangle", "ja": "鎖骨胸筋三角", "yomi": "さこつきょうきんさんかく", "en": "clavipectoral triangle", "enAlt": ["deltopectoral triangle", "infraclavicular fossa"], "la": "trigonum clavipectorale",
-          "level": 2, "check": true,
+          "level": 2,
           "kanji": "鎖骨と胸の筋（大胸筋）と三角筋で囲まれた三角",
           "etym": "clavi-「鎖骨の」＋ pectoral「胸の」＋ triangle「三角形」",
           "note": "鎖骨（clavicle）の下で、外側（lateral）を三角筋（deltoid）、内側（medial）を大胸筋（pectoralis major）、上を鎖骨で囲まれた小さな三角のくぼみ（モーレンハイム窩（Mohrenheim fossa））。三角筋と大胸筋の間の溝（三角筋胸筋溝（deltopectoral groove））を上ってきた橈側皮静脈（cephalic vein）が、ここで深くへ入って腋窩静脈（axillary vein）に注ぐ。胸肩峰動脈（thoracoacromial artery）もここに出てくる。",
@@ -432,7 +432,7 @@
         },
         {
           "id": "scalene-hiatus", "ja": "斜角筋隙", "yomi": "しゃかくきんげき", "en": "scalene hiatus", "enAlt": ["interscalene triangle", "scalene triangle"], "la": "hiatus scalenorum",
-          "level": 2, "check": true,
+          "level": 2,
           "kanji": "斜角筋の間の隙間",
           "etym": "scalene ← ギリシャ語 skalenos「不等辺の（三角形）」＋ hiatus「すき間」",
           "note": "首（neck）の横で、前斜角筋（anterior scalene）と中斜角筋（middle scalene）と第1肋骨（first rib）で囲まれた三角形の隙間。腕神経叢（brachial plexus）と鎖骨下動脈（subclavian artery）が通る（鎖骨下静脈（subclavian vein）は前斜角筋の前を通るので通らない）。ここで神経（nerve）と動脈（artery）が締めつけられると腕（arm）がしびれる（斜角筋症候群（scalenus syndrome）・胸郭出口症候群（thoracic outlet syndrome））。",
@@ -459,7 +459,7 @@
         },
         {
           "id": "cubital-tunnel", "ja": "肘部管", "yomi": "ちゅうぶかん", "en": "cubital tunnel",
-          "level": 2, "check": true,
+          "level": 2,
           "kanji": "肘の部分の管",
           "etym": "cubital「肘の」＋ tunnel「トンネル」",
           "note": "肘（elbow）の内側（medial）の後ろで、上腕骨（humerus）の内側上顆（medial epicondyle）の後ろの尺骨神経溝（groove for ulnar nerve）と、尺側手根屈筋（flexor carpi ulnaris）の2つの頭の間に張る膜（membrane）（オズボーン靱帯（Osborne ligament））でできるトンネル。尺骨神経（ulnar nerve）が通る。肘をぶつけて小指（little finger）がしびれるのはここ。締めつけられると小指側（ulnar side）がしびれ、手（hand）の細かい動きが悪くなる（肘部管症候群（cubital tunnel syndrome））。",
@@ -483,7 +483,7 @@
         },
         {
           "id": "anatomical-snuffbox", "ja": "解剖学的嗅ぎタバコ入れ", "yomi": "かいぼうがくてきかぎたばこいれ", "en": "anatomical snuffbox", "la": "fovea radialis",
-          "level": 2, "check": true,
+          "level": 2,
           "kanji": "嗅ぎタバコをのせたくぼみ",
           "etym": "anatomical「解剖学の」＋ snuffbox「嗅ぎタバコ入れ」。親指を反らすと出るくぼみに嗅ぎタバコをのせて吸ったことから",
           "note": "親指（thumb）を反らすと手首（wrist）の親指側（radial side）の後ろに出る三角形のくぼみ。手のひら（palm）側の縁は長母指外転筋（abductor pollicis longus）と短母指伸筋（extensor pollicis brevis）の腱（tendon）、手（hand）の甲側（dorsal side）の縁は長母指伸筋（extensor pollicis longus）の腱。底に舟状骨（scaphoid）があり、橈骨動脈（radial artery）が通る（脈を触れる）。転んで手をついたあとここが痛むときは舟状骨の骨折（fracture）を疑う。",
@@ -621,7 +621,7 @@
         },
         {
           "id": "suprapiriform-foramen", "ja": "梨状筋上孔", "yomi": "りじょうきんじょうこう", "en": "suprapiriform foramen", "la": "foramen suprapiriforme",
-          "level": 3, "check": true,
+          "level": 3,
           "kanji": "梨状筋の上のすき間",
           "etym": "supra-「上」＋ piriform「梨の形の（梨状筋）」＋ foramen「孔」",
           "note": "大坐骨孔（greater sciatic foramen）のうち梨状筋（piriformis）より上のすき間。上殿神経（superior gluteal nerve）・上殿動静脈（superior gluteal vessels）が通り、中殿筋（gluteus medius）・小殿筋（gluteus minimus）・大腿筋膜張筋（tensor fasciae latae）へ行く。",
@@ -629,10 +629,10 @@
         },
         {
           "id": "infrapiriform-foramen", "ja": "梨状筋下孔", "yomi": "りじょうきんかこう", "en": "infrapiriform foramen", "la": "foramen infrapiriforme",
-          "level": 3, "check": true,
+          "level": 3,
           "kanji": "梨状筋の下のすき間",
           "etym": "infra-「下」＋ piriform「梨の形の（梨状筋）」＋ foramen「孔」",
-          "note": "大坐骨孔（greater sciatic foramen）のうち梨状筋（piriformis）より下のすき間。坐骨神経（sciatic nerve）・下殿神経（inferior gluteal nerve）・下殿動静脈（inferior gluteal vessels）・陰部神経（pudendal nerve）・内陰部動静脈（internal pudendal vessels）・後大腿皮神経（posterior femoral cutaneous nerve）が通る。殿部（gluteal region）の注射は坐骨神経を避けて上外側（superolateral）に打つ。",
+          "note": "大坐骨孔（greater sciatic foramen）のうち梨状筋（piriformis）より下のすき間。坐骨神経（sciatic nerve）・下殿神経（inferior gluteal nerve）・下殿動静脈（inferior gluteal vessels）・陰部神経（pudendal nerve）・内陰部動静脈（internal pudendal vessels）・後大腿皮神経（posterior femoral cutaneous nerve）が通る（ほかに内閉鎖筋（obturator internus）と大腿方形筋（quadratus femoris）へ行く細い神経（nerve））。殿部（gluteal region）の注射は坐骨神経を避けて上外側（superolateral）に打つ。",
           "region": { "bounds": ["piriformis", "sacrospinous-ligament"], "contents": ["sciatic-nerve", "inferior-gluteal-artery", "inferior-gluteal-veins", "pudendal-nerve", "internal-pudendal-artery", "posterior-femoral-cutaneous-nerve"], "view": { "target": [-0.055, 0.83, 0.035], "from": [-0.45, 0.05, -1], "size": 0.08 }, "prompt": "オレンジ色の筋（梨状筋）のどちら側のすき間？" }
         },
         {
@@ -692,7 +692,7 @@
           "level": 2,
           "kanji": "下腿の前の仕切られた部屋",
           "etym": "anterior「前の」＋ compartment「区画」＋ leg「下腿」",
-          "note": "下腿（leg）の前の区画（compartment）（伸筋区画（extensor compartment））。前脛骨筋（tibialis anterior）・長趾伸筋（extensor digitorum longus）・長母趾伸筋（extensor hallucis longus）・第三腓骨筋（fibularis tertius）が入り、深腓骨神経（deep fibular nerve）が支配（innervation）する。足（foot）を背屈（dorsiflexion）し、指（finger）を伸ばす。前脛骨動脈（anterior tibial artery）が通る。狭い区画で、コンパートメント症候群（compartment syndrome）が最も起こりやすい。",
+          "note": "下腿（leg）の前の区画（compartment）（伸筋区画（extensor compartment））。前脛骨筋（tibialis anterior）・長趾伸筋（extensor digitorum longus）・長母趾伸筋（extensor hallucis longus）・第三腓骨筋（fibularis tertius）が入り、深腓骨神経（deep fibular nerve）が支配（innervation）する。足（foot）を背屈（dorsiflexion）し、足の指（toe）を伸ばす。前脛骨動脈（anterior tibial artery）が通る。狭い区画で、コンパートメント症候群（compartment syndrome）が最も起こりやすい。",
           "region": { "bounds": ["anterior-intermuscular-septum-of-leg", "interosseous-membrane-of-leg"], "contents": ["tibialis-anterior", "extensor-digitorum-longus", "extensor-hallucis-longus", "fibularis-tertius", "deep-fibular-nerve", "anterior-tibial-artery"], "contentsLabel": "中の筋・神経・血管", "section": { "axis": "y", "at": 0.2, "keep": 1 }, "view": { "target": [-0.085, 0.2, 0.07], "from": [0, -1, 0.02], "size": 0.075 }, "prompt": "色の付いた筋と神経が入る区画は？" }
         },
         {
@@ -708,7 +708,7 @@
           "level": 2,
           "kanji": "下腿の後ろの仕切られた部屋",
           "etym": "posterior「後ろの」＋ compartment「区画」",
-          "note": "下腿（leg）の後ろの区画（compartment）（屈筋区画（flexor compartment））。浅い層に下腿三頭筋（triceps surae）・足底筋（plantaris）、深い層に膝窩筋（popliteus）・後脛骨筋（tibialis posterior）・長趾屈筋（flexor digitorum longus）・長母趾屈筋（flexor hallucis longus）が入り、脛骨神経（tibial nerve）が支配（innervation）する。足（foot）を底屈（plantar flexion）し、指（finger）を曲げる。後脛骨動脈（posterior tibial artery）・腓骨動脈（fibular artery）が通る。",
+          "note": "下腿（leg）の後ろの区画（compartment）（屈筋区画（flexor compartment））。浅い層に下腿三頭筋（triceps surae）・足底筋（plantaris）、深い層に膝窩筋（popliteus）・後脛骨筋（tibialis posterior）・長趾屈筋（flexor digitorum longus）・長母趾屈筋（flexor hallucis longus）が入り、脛骨神経（tibial nerve）が支配（innervation）する。足（foot）を底屈（plantar flexion）し、足の指（toe）を曲げる。後脛骨動脈（posterior tibial artery）・腓骨動脈（fibular artery）が通る。",
           "region": { "bounds": ["posterior-intermuscular-septum-of-leg", "interosseous-membrane-of-leg"], "contents": ["triceps-surae", "plantaris", "popliteus", "tibialis-posterior", "flexor-digitorum-longus", "flexor-hallucis-longus", "tibial-nerve", "posterior-tibial-artery", "fibular-artery"], "contentsLabel": "中の筋・神経・血管", "section": { "axis": "y", "at": 0.2, "keep": 1 }, "view": { "target": [-0.085, 0.2, 0.07], "from": [0, -1, 0.02], "size": 0.075 }, "prompt": "色の付いた筋と神経が入る区画は？" }
         }
       ]

@@ -169,7 +169,7 @@
           "id": "nail", "ja": "爪", "yomi": "つめ", "en": "nail", "la": "unguis", "plate": "nail", "level": 1,
           "kanji": "爪（指先をおおう固いもの）",
           "etym": "unguis「爪」（ラテン語）。ungual「爪の」",
-          "note": "手足（limbs）の指（finger）の末節の背側（dorsal）をおおう、ケラチン（keratin）でできた固い板（表皮（epidermis）の付属器（appendages））。指先（fingertip）を守り、細かい物をつまむのを助ける。手（hand）の爪は1日に約0.1mmのびる。爪の色（爪床（nail bed）の血の色）は貧血やチアノーゼ（cyanosis）を見る手がかり。"
+          "note": "手足（limbs）の指（digit）の末節の背側（dorsal）をおおう、ケラチン（keratin）でできた固い板（表皮（epidermis）の付属器（appendages））。指先（fingertip）を守り、細かい物をつまむのを助ける。手（hand）の爪は1日に約0.1mmのびる。爪の色（爪床（nail bed）の血の色）は貧血やチアノーゼ（cyanosis）を見る手がかり。"
         },
         {
           "id": "nail-plate", "ja": "爪甲", "yomi": "そうこう", "en": "nail plate", "la": "corpus unguis", "plate": "nail", "level": 2,

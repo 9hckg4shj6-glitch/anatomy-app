@@ -205,7 +205,7 @@
           "parts": ["posterior cusp of pulmonary valve"], "level": 3, "xray": true, "color": "#e3d3ac",
           "kanji": "肺動脈弁の左の半月形の弁",
           "etym": "left「左の」＋ semilunar cusp「半月弁」",
-          "note": "肺動脈弁（pulmonary valve）の左後ろの1枚。大動脈弁（aortic valve）に最も近い。半月弁（semilunar valve）の自由縁（free border）の真ん中には小さな結節（tubercle）（半月弁結節（nodule of semilunar cusp））があり、閉じたとき3枚の弁（valve）がすきまなく合わさる。"
+          "note": "肺動脈弁（pulmonary valve）の左後ろの1枚。大動脈弁（aortic valve）に最も近い。半月弁（semilunar valve）の自由縁（free border）の真ん中には小さな結節（nodule）（半月弁結節（nodule of semilunar cusp））があり、閉じたとき3枚の弁（valve）がすきまなく合わさる。"
         },
         {
           "id": "posterior-vein-of-left-ventricle", "ja": "左心室後静脈", "yomi": "さしんしつこうじょうみゃく", "en": "posterior vein of left ventricle", "la": "vena ventriculi sinistri posterior",
@@ -731,7 +731,7 @@
       "intro": ["心臓（heart）は胎児（fetus）の中で最も早く働き始める器官（organ）。胎齢3週に原始線条の頭側（cranial）の中胚葉（心臓前駆細胞）から左右1対の心内膜筒ができ、胚の折りたたみで正中（median）に寄って1本の原始心筒（primitive heart tube）になる（胎齢21〜22日）。拍動（pulsation）は胎齢21〜22日に始まり、24〜25日には血液（blood）を送り出す。","原始心筒は頭から尾へ、動脈幹（truncus arteriosus）・心球（bulbus cordis）・原始心室（primitive ventricle）・原始心房（primitive atrium）・静脈洞（sinus venosus）にくびれる。胎齢23〜28日に右へ曲がってS字形にループし（心臓ループ）、心房（atrium）が心室（ventricle）の後ろ上へ回る。こうして大人の心臓の向きができる。"],
       "terms": [
         {
-          "id": "primitive-heart-tube", "ja": "原始心筒", "yomi": "げんししんとう", "en": "primitive heart tube", "enAlt": ["primary heart tube"], "la": "tubus cordis primitivus", "plate": "heart-tube", "level": 2, "check": true,
+          "id": "primitive-heart-tube", "ja": "原始心筒", "yomi": "げんししんとう", "en": "primitive heart tube", "enAlt": ["primary heart tube"], "la": "tubus cordis primitivus", "plate": "heart-tube", "level": 2,
           "kanji": "最初の心臓の筒",
           "etym": "primitive「最初の」＋ heart tube「心臓の筒」",
           "note": "胎齢3週の終わりに、左右の心内膜筒が正中（median）で合わさってできる1本の筒。内が心内膜（endocardium）、外が心筋層（myocardium）（あとから心外膜（epicardium））。頭側（cranial）から動脈幹（truncus arteriosus）・心球（bulbus cordis）・原始心室（primitive ventricle）・原始心房（primitive atrium）・静脈洞（sinus venosus）に分かれ、胎齢4週にS字形に曲がる（心臓ループ）。"
@@ -775,10 +775,10 @@
       "intro": ["胎齢4〜5週（28〜37日ごろ）に心臓（heart）は4つの部屋に分かれる（中隔形成）。心房（atrium）と心室（ventricle）の間には上下の心内膜床（endocardial cushion）（心臓クッション）が盛り上がって合わさり、左右の房室管と、房室弁（atrioventricular valve）・中隔（septum）の膜性部のもとになる。","心房では、①一次中隔（septum primum）が上から心内膜床へ伸び、残るすき間が一次孔（ostium primum） → ②一次孔が閉じる前に一次中隔の上の方に穴が開いて二次孔（ostium secundum） → ③一次中隔の右に厚い二次中隔（septum secundum）が伸び、その下の縁のすき間が卵円孔（foramen ovale）。一次中隔は卵円孔の弁（valve）になり、血液（blood）は右心房（right atrium）から左心房（left atrium）へだけ流れる。"],
       "terms": [
         {
-          "id": "endocardial-cushion", "ja": "心内膜床", "yomi": "しんないまくしょう", "en": "endocardial cushion", "enAlt": ["atrioventricular cushion"], "la": "torus endocardiacus", "plate": "atrial-septation", "level": 2, "check": true,
+          "id": "endocardial-cushion", "ja": "心内膜床", "yomi": "しんないまくしょう", "en": "endocardial cushion", "enAlt": ["atrioventricular cushion"], "la": "torus endocardiacus", "plate": "atrial-septation", "level": 2,
           "kanji": "心内膜の下のふくらみ（床）",
           "etym": "endocardial「心内膜の」＋ cushion「クッション」",
-          "note": "房室管の上（背側（dorsal））と下（腹側（ventral））の壁に盛り上がる、ゼリー状の組織（tissue）（心ゼリー）のふくらみ。上下が合わさって房室管を左右に分け、心房中隔（interatrial septum）・心室中隔（interventricular septum）の膜性部や房室弁（atrioventricular valve）（三尖弁（tricuspid valve）・僧帽弁（mitral valve））をつくる。うまく合わさらないのが房室中隔欠損（心内膜床欠損）で、ダウン症に多い。"
+          "note": "房室管の背側（dorsal）と腹側（ventral）の壁（教科書によっては上と下の壁）に盛り上がる、ゼリー状の組織（tissue）（心ゼリー）のふくらみ。2つが合わさって房室管を左右に分け、心房中隔（interatrial septum）・心室中隔（interventricular septum）の膜性部や房室弁（atrioventricular valve）（三尖弁（tricuspid valve）・僧帽弁（mitral valve））をつくる。うまく合わさらないのが房室中隔欠損（心内膜床欠損）で、ダウン症に多い。"
         },
         {
           "id": "septum-primum", "ja": "一次中隔", "yomi": "いちじちゅうかく", "en": "septum primum", "la": "septum primum", "plate": "atrial-septation", "level": 2,
@@ -1005,7 +1005,7 @@
           "parts": ["external iliac artery"], "level": 2,
           "kanji": "外（脚）へ向かう腸骨動脈",
           "etym": "external ＋ iliac",
-          "note": "鼠径靱帯（inguinal ligament）の下をくぐると大腿動脈（femoral artery）と名前が変わる。"
+          "note": "鼡径靱帯（inguinal ligament）の下をくぐると大腿動脈（femoral artery）と名前が変わる。"
         },
         {
           "id": "femoral-artery", "ja": "大腿動脈", "yomi": "だいたいどうみゃく", "en": "femoral artery", "la": "arteria femoralis",
@@ -1208,7 +1208,7 @@
           "of": "spleen", "level": 2,
           "kanji": "脾臓の門（出入り口）",
           "etym": "splenic ← ギリシャ語 splen「脾臓」＋ hilum「へそ」",
-          "note": "脾臓（spleen）の臓側面（visceral surface）（胃（stomach）・腎臓（kidney）・結腸（colon）に向く内側（medial）の面）の中ほどにある、血管（blood vessel）の出入り口。脾動脈（splenic artery）の枝（branch）が入り、脾静脈（splenic vein）が出る。胃脾間膜（gastrosplenic ligament）と脾腎ヒダ（splenorenal ligament）（脾腎間膜（splenorenal ligament））がここに付き、膵尾（tail of pancreas）が届く。"
+          "note": "脾臓（spleen）の臓側面（visceral surface）（胃（stomach）・腎臓（kidney）・結腸（colon）に向く内側（medial）の面）の中ほどにある、血管（blood vessel）の出入り口。脾動脈（splenic artery）の枝（branch）が入り、脾静脈（splenic vein）が出る。胃脾間膜（gastrosplenic ligament）と脾腎ひだ（splenorenal ligament）（脾腎間膜（splenorenal ligament））がここに付き、膵尾（tail of pancreas）が届く。"
         }
       ]
     },
@@ -2088,21 +2088,21 @@
       "terms": [
         {
           "id": "ventral-visceral-branches-of-abdominal-aorta", "ja": "腹側臓側枝（腹大動脈）", "yomi": "ふくそくぞうそくし", "en": "ventral visceral branches", "enAlt": ["unpaired visceral branches"],
-          "parts": ["celiac trunk", "superior mesenteric artery", "trunk of superior mesenteric artery", "inferior mesenteric artery"], "level": 2, "check": true,
+          "parts": ["celiac trunk", "superior mesenteric artery", "trunk of superior mesenteric artery", "inferior mesenteric artery"], "level": 2,
           "kanji": "腹側（前）へ出る、臓器（内臓）への枝",
           "etym": "ventral「腹側の」＋ visceral「内臓の」（ラテン語 viscera）＋ branch「枝」",
           "note": "腹大動脈（abdominal aorta）の前から1本ずつ（左右の対にならずに）出る3本の枝（branch）（不対性臓側枝）。腹腔動脈（celiac trunk）（第12胸椎（twelfth thoracic vertebra）の高さ）が前腸（foregut）（胃（stomach）・十二指腸（duodenum）の上半・肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）・脾臓（spleen））、上腸間膜動脈（superior mesenteric artery）（第1腰椎（first lumbar vertebra））が中腸（midgut）（十二指腸の下半〜横行結腸（transverse colon）の右2/3）、下腸間膜動脈（inferior mesenteric artery）（第3腰椎（third lumbar vertebra））が後腸（hindgut）（横行結腸の左1/3〜直腸（rectum）の上部）を養う。腹膜腔（peritoneal cavity）に出た腹膜内器官（intraperitoneal organs）へは間膜（mesentery）の中を通って届く。"
         },
         {
           "id": "lateral-visceral-branches-of-abdominal-aorta", "ja": "外側臓側枝（腹大動脈）", "yomi": "がいそくぞうそくし", "en": "lateral visceral branches", "enAlt": ["paired visceral branches"],
-          "parts": ["middle suprarenal artery", "renal artery", "trunk of renal artery", "testicular artery"], "level": 2, "check": true,
+          "parts": ["middle suprarenal artery", "renal artery", "trunk of renal artery", "testicular artery"], "level": 2,
           "kanji": "外側（横）へ出る、臓器への枝",
           "etym": "lateral「外側の」＋ visceral「内臓の」＋ branch「枝」",
           "note": "腹大動脈（abdominal aorta）の左右から対になって出て、腹膜（peritoneum）の後ろの器官（organ）を養う枝（branch）（有対性臓側枝）。上から中副腎動脈（middle suprarenal artery）（副腎（suprarenal gland））、腎動脈（renal artery）（第1〜2腰椎（first to second lumbar vertebrae）の高さ。腎臓（kidney））、精巣動脈（testicular artery）（女性では卵巣動脈（ovarian artery）。腎動脈の少し下から細く長く下る）。腎臓・副腎・性腺はどれも後腹壁（posterior abdominal wall）の近くでできるので、横から枝を受ける。3Dは男性の模型なので精巣動脈。"
         },
         {
           "id": "parietal-branches-of-abdominal-aorta", "ja": "壁側枝（腹大動脈）", "yomi": "へきそくし", "en": "parietal branches of abdominal aorta", "enAlt": ["parietal branches"],
-          "parts": ["inferior phrenic artery", "lumbar artery", "za:median sacral artery"], "level": 2, "check": true,
+          "parts": ["inferior phrenic artery", "lumbar artery", "za:median sacral artery"], "level": 2,
           "kanji": "（体の）壁へ行く枝",
           "etym": "parietal ← ラテン語 paries「壁」＋ branch「枝」",
           "note": "腹大動脈（abdominal aorta）から出て、内臓（viscera）ではなく腹（abdomen）の壁（体壁）を養う枝（branch）。下横隔動脈（inferior phrenic artery）（横隔膜（diaphragm）の下面（inferior surface）へ。副腎（suprarenal gland）へも枝を出す）、腰動脈（lumbar arteries）（左右4対。後腹壁（posterior abdominal wall）の筋（muscle）と脊柱管（vertebral canal）へ）、正中仙骨動脈（median sacral artery）（大動脈（aorta）の分かれ目の後ろから仙骨（sacrum）の前を下る細い1本。大動脈のもともとの続き）。胸大動脈（thoracic aorta）の肋間動脈（posterior intercostal arteries）と同じ並びの枝。"
@@ -2534,7 +2534,7 @@
           "parts": ["plantar arch"], "level": 2,
           "kanji": "足の裏の動脈のアーチ",
           "etym": "plantar「足底の」＋ arch「弓」",
-          "note": "外側足底動脈（lateral plantar artery）の続きが足の裏（sole）の深くを内へ弓のように走り、足背動脈（dorsalis pedis artery）の深足底動脈（deep plantar artery）とつながったもの。足（foot）の指（finger）へ行く動脈（artery）を出す。"
+          "note": "外側足底動脈（lateral plantar artery）の続きが足の裏（sole）の深くを内へ弓のように走り、足背動脈（dorsalis pedis artery）の深足底動脈（deep plantar artery）とつながったもの。足（foot）の指（toe）へ行く動脈（artery）を出す。"
         },
         {
           "id": "medial-plantar-artery", "ja": "内側足底動脈", "yomi": "ないそくそくていどうみゃく", "en": "medial plantar artery", "la": "arteria plantaris medialis",
@@ -2797,7 +2797,7 @@
           "parts": ["set of plantar digital arteries proper"], "level": 3,
           "kanji": "1本の指だけへ行く、足の裏の側の動脈",
           "etym": "proper「固有の」＋ plantar「足の裏の」＋ digital「指の」",
-          "note": "足（foot）の指（toe）の両わき（足の裏（sole）の側）を指先（fingertip）まで走る動脈（artery）。指先で左右がつながる。足の指は背側（dorsal）より底側（plantar）の動脈が太く、指の先を養う。"
+          "note": "足（foot）の指（toe）の両わき（足の裏（sole）の側）を指先（tip of toe）まで走る動脈（artery）。指先で左右がつながる。足の指は背側（dorsal）より底側（plantar）の動脈が太く、指の先を養う。"
         }
       ]
     },

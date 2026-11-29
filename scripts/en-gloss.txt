@@ -208,6 +208,8 @@
 解剖学的正位|anatomical position
 区域|segment
 指先|fingertip
+指先@足の|tip of toe
+指先%足の指,趾,足底,足の裏|tip of toe
 中耳|middle ear
 背側|dorsal
 母趾|great toe
@@ -217,6 +219,7 @@
 細胞|cell
 筋膜|fascia
 親指|thumb
+親指%趾|great toe
 前内側|anteromedial
 関節包|joint capsule
 胎児|fetus
@@ -466,7 +469,10 @@ S状結腸間膜|sigmoid mesocolon
 基底膜|basement membrane
 基底膜%蝸牛,ラセン器,基底板,有毛細胞|basilar membrane
 指%母指・示指|digit
-指%趾,中足,足の裏,足底,つま先|toe
+指%趾,中足,足の裏,足底,つま先,足の甲|toe
+指@手足の|digit
+指@足の|toe
+指@手の|finger
 交感神経|sympathetic nerve
 関節腔|joint cavity
 線維性|fibrous
@@ -595,6 +601,7 @@ MP関節|MP joint
 嗅覚|olfaction
 対光反射|pupillary light reflex
 交叉|decussation
+交叉%交叉の前の溝,視神経交叉|chiasm
 第1枝|first division
 舌咽|glossopharyngeal
 分泌|secretion
@@ -1974,6 +1981,7 @@ CM関節|CM joint
 迷路動静脈|labyrinthine vessels
 茎乳突孔動脈|stylomastoid artery
 横溝|groove for transverse sinus
+横溝%鞍結節,視神経交叉溝|-
 視神経交叉|optic chiasm
 鞍隔膜|diaphragma sellae
 内頚動脈溝|carotid sulcus
@@ -2197,6 +2205,7 @@ VIII脳神経|cranial nerve VIII
 静脈洞%原始心筒,心筒,心球,原始心房,心臓ループ,主静脈,卵黄静脈|sinus venosus
 線維輪%心房,心室,心筋,弁,線維性骨格|fibrous ring of heart
 結節%房室,洞房,心房中隔,冠状静脈洞|node
+結節%半月弁|nodule
 β細胞|beta cell
 α細胞|alpha cell
 鈎状突起%膵|uncinate process

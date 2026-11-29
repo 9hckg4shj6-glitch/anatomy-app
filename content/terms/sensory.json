@@ -239,14 +239,14 @@
         },
         {
           "id": "check-ligament-of-medial-rectus", "ja": "内側直筋の制動靱帯", "yomi": "ないそくちょくきんのせいどうじんたい", "en": "check ligament of medial rectus", "la": "lacertus musculi recti medialis",
-          "parts": ["check ligament of medial rectus"], "level": 3, "check": true,
+          "parts": ["check ligament of medial rectus"], "level": 3,
           "kanji": "内側直筋の動きを止める靱帯",
           "etym": "check「止める」＋ ligament「靱帯」",
           "note": "内側直筋（medial rectus）の筋膜（fascia）から出て、眼窩（orbit）の内側壁（medial wall）（涙骨（lacrimal bone））に付く帯。内側直筋が縮みすぎないように止め、眼球（eyeball）が内側（medial）へ回りすぎるのを防ぐ。"
         },
         {
           "id": "check-ligament-of-lateral-rectus", "ja": "外側直筋の制動靱帯", "yomi": "がいそくちょくきんのせいどうじんたい", "en": "check ligament of lateral rectus", "la": "lacertus musculi recti lateralis",
-          "parts": ["check ligament of lateral rectus"], "level": 3, "check": true,
+          "parts": ["check ligament of lateral rectus"], "level": 3,
           "kanji": "外側直筋の動きを止める靱帯",
           "etym": "check「止める」＋ lateral rectus「外側の直筋」",
           "note": "外側直筋（lateral rectus）の筋膜（fascia）から出て、眼窩（orbit）の外側壁（lateral wall）（頬骨（zygomatic bone）の眼窩結節（orbital tubercle））に付く帯。眼球（eyeball）が外側（lateral）へ回りすぎるのを防ぐ。内側（medial）と外側の制動靱帯（check ligament）と眼球提靱帯（suspensory ligament of eyeball）で、眼球をハンモックのように支える。"

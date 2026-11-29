@@ -225,7 +225,7 @@
         {
           "id": "abduction", "ja": "外転", "yomi": "がいてん", "en": "abduction", "la": "abductio", "level": 1,
           "kanji": "外へ転じる（体の正中から離す）", "etym": "ラテン語 ab-（離れて）＋ducere（導く）。abduct（連れ去る）と同じ",
-          "note": "体の正中（median）から遠ざける動き（おもに前頭面（frontal plane）の中）。肩関節（shoulder joint）で腕（arm）を横に上げる、股関節（hip joint）で脚を横に開く。肩甲骨（scapula）を前へ引き出す動きも外転と言う。指（finger）では中指（middle finger）（足（foot）では第2指（second digit））から離す動き。",
+          "note": "体の正中（median）から遠ざける動き（おもに前頭面（frontal plane）の中）。肩関節（shoulder joint）で腕（arm）を横に上げる、股関節（hip joint）で脚を横に開く。肩甲骨（scapula）を前へ引き出す動きも外転と言う。手（hand）の指（finger）では中指（middle finger）から、足（foot）の指では第2趾（second toe）から離す動き。",
           "figure": { "motion": { "to": { "shoulder-abd": 90 } }, "view": { "target": [-0.4, 1.05, 0.08], "from": [-0.1, 0.1, 1], "size": 0.5 } },
           "foils": ["adduction", "flexion", "extension", "lateral-rotation", "medial-rotation"]
         },
@@ -440,7 +440,7 @@
         {
           "id": "lower-limb", "ja": "下肢", "yomi": "かし", "en": "lower limb", "la": "membrum inferius", "level": 1,
           "kanji": "下の肢（てあし）", "etym": "limb（手足）",
-          "note": "殿部（gluteal region）・股関節（hip joint）から足（foot）の指先（fingertip）までで、大腿（thigh）・下腿（leg）・足に分ける。下肢の骨（bone）は、下肢帯（pelvic girdle）（寛骨（hip bone））と自由下肢（free lower limb）の骨（大腿骨（femur）から足の指骨（phalanges）まで）。英語では脚全体を lower limb と言い、leg は下腿だけを指す。3Dは自由下肢の骨。",
+          "note": "殿部（gluteal region）・股関節（hip joint）から足（foot）の指先（tip of toe）までで、大腿（thigh）・下腿（leg）・足に分ける。下肢の骨（bone）は、下肢帯（pelvic girdle）（寛骨（hip bone））と自由下肢（free lower limb）の骨（大腿骨（femur）から足の指骨（phalanges）まで）。英語では脚全体を lower limb と言い、leg は下腿だけを指す。3Dは自由下肢の骨。",
           "region": {"bounds": ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot"], "contents": [], "boundsLabel": "目安の骨", "view": {"target": [-0.09, 0.38, 0.09], "from": [-0.45, 0.1, 1], "size": 0.52}, "prompt": "オレンジ色の骨が目安になる部位は？"}
         },
         {
@@ -470,7 +470,7 @@
       "terms": [
         {
           "id": "right-hypochondriac-region", "ja": "右下肋部", "yomi": "みぎかろくぶ", "en": "right hypochondriac region", "enAlt": ["right hypochondrium"], "la": "regio hypochondriaca dextra",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "右の肋骨（肋骨弓）の下の部分。臨床では右季肋部",
           "etym": "hypo-「下の」＋ chondral「軟骨の」（ギリシャ語 chondros＝肋軟骨）＋ region「部位」",
           "note": "腹部（abdomen）の9区分の右上。右の鎖骨中線（midclavicular line）より外側（lateral）で、肋骨下平面（subcostal plane）より上。右の肋骨弓（costal arch）に隠れ、肝臓（liver）の右葉（right lobe）と胆嚢（gallbladder）、奥に右の腎臓（kidney）の上部・右結腸曲（right colic flexure）がある。臨床では右季肋部と呼ぶ。胆石（gallstone）の発作や肝臓の病気で痛む。",
@@ -478,7 +478,7 @@
         },
         {
           "id": "epigastric-region", "ja": "上胃部", "yomi": "じょういぶ", "en": "epigastric region", "enAlt": ["epigastrium"], "la": "regio epigastrica",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "胃の上（のあたり）の部分。臨床では心窩部（みぞおち）",
           "etym": "epi-「上の」＋ gastric「胃の」（ギリシャ語 gaster）＋ region「部位」",
           "note": "腹部（abdomen）の9区分の上の真ん中。左右の鎖骨中線（midclavicular line）の間で肋骨下平面（subcostal plane）より上の、左右の肋骨弓（costal arch）と剣状突起（xiphoid process）の下のくぼみ（みぞおち（epigastric fossa））の部分。臨床では心窩部と呼ぶ。胃（stomach）・肝臓（liver）の左葉（left lobe）・十二指腸（duodenum）・膵臓（pancreas）・横行結腸（transverse colon）の一部がある。胃の痛みのほか、心筋梗塞（myocardial infarction）の痛みがここに出ることもある。",
@@ -486,7 +486,7 @@
         },
         {
           "id": "left-hypochondriac-region", "ja": "左下肋部", "yomi": "ひだりかろくぶ", "en": "left hypochondriac region", "enAlt": ["left hypochondrium"], "la": "regio hypochondriaca sinistra",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "左の肋骨（肋骨弓）の下の部分。臨床では左季肋部",
           "etym": "hypo-「下の」＋ chondral「軟骨の」＋ region「部位」",
           "note": "腹部（abdomen）の9区分の左上。左の鎖骨中線（midclavicular line）より外側（lateral）で、肋骨下平面（subcostal plane）より上。左の肋骨弓（costal arch）に隠れ、胃底（fundus of stomach）と胃体（body of stomach）の上部、脾臓（spleen）、左結腸曲（left colic flexure）、奥に左の腎臓（kidney）の上部がある。臨床では左季肋部と呼ぶ。",
@@ -494,7 +494,7 @@
         },
         {
           "id": "right-lateral-region", "ja": "右側腹部", "yomi": "みぎそくふくぶ", "en": "right lateral region", "enAlt": ["right flank", "right lumbar region"], "la": "regio lateralis dextra",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "右の横腹の部分",
           "etym": "lateral「横の」＋ region「部位」。flank「わき腹」",
           "note": "腹部（abdomen）の9区分の中の段の右。右の鎖骨中線（midclavicular line）より外側（lateral）で、肋骨下平面（subcostal plane）と結節間平面の間。上行結腸（ascending colon）と、奥に右の腎臓（kidney）の下部がある。臨床では右腰部ともいう。",
@@ -510,7 +510,7 @@
         },
         {
           "id": "left-lateral-region", "ja": "左側腹部", "yomi": "ひだりそくふくぶ", "en": "left lateral region", "enAlt": ["left flank", "left lumbar region"], "la": "regio lateralis sinistra",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "左の横腹の部分",
           "etym": "lateral「横の」＋ region「部位」。flank「わき腹」",
           "note": "腹部（abdomen）の9区分の中の段の左。左の鎖骨中線（midclavicular line）より外側（lateral）で、肋骨下平面（subcostal plane）と結節間平面の間。下行結腸（descending colon）と、奥に左の腎臓（kidney）の下部がある。臨床では左腰部ともいう。",
@@ -526,7 +526,7 @@
         },
         {
           "id": "pubic-region", "ja": "恥骨部", "yomi": "ちこつぶ", "en": "pubic region", "enAlt": ["hypogastric region", "hypogastrium", "suprapubic region"], "la": "regio pubica",
-          "level": 1, "check": true,
+          "level": 1,
           "kanji": "恥骨の上の部分。臨床では下腹部",
           "etym": "pubic「恥骨の」（ラテン語 pubes）＋ region「部位」。hypogastric は hypo-「下の」＋ gastric「胃の」",
           "note": "腹部（abdomen）の9区分の下の真ん中。左右の鎖骨中線（midclavicular line）の間で結節間平面より下、恥骨結合（pubic symphysis）の上まで。膀胱（urinary bladder）（尿がたまると上へふくらむ）、女性では子宮（uterus）、S状結腸（sigmoid colon）と回腸（ileum）の一部がある。臨床では下腹部（lower abdomen）・恥骨上部ともいう。",

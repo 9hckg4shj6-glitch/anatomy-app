@@ -638,7 +638,7 @@
         },
         {
           "id": "iliopsoas-fascia", "ja": "腸腰筋筋膜", "yomi": "ちょうようきんきんまく", "en": "iliopsoas fascia", "la": "fascia iliopsoas",
-          "parts": ["za:iliopsoas fascia"], "level": 3, "xray": true, "veil": true, "color": "#d6cdb8", "check": true,
+          "parts": ["za:iliopsoas fascia"], "level": 3, "xray": true, "veil": true, "color": "#d6cdb8",
           "kanji": "腸腰筋をおおう筋膜",
           "etym": "ilio-「腸骨の」＋ psoas ← ギリシャ語「腰の筋」＋ fascia「膜」",
           "note": "大腰筋（psoas major）と腸骨筋（iliacus）をおおう筋膜（fascia）（腸骨（ilium）の上の部分は腸骨筋膜（iliac fascia））。鼡径靱帯（inguinal ligament）の下で腸恥筋膜弓（iliopectineal arch）をつくり、筋裂孔（muscular lacuna）と血管裂孔（vascular lacuna）を分ける。腰椎（lumbar vertebrae）の結核（tuberculosis）などの膿は、この筋膜の中を下って大腿（thigh）の付け根に出ることがある（流注膿瘍（psoas abscess））。"
@@ -1658,7 +1658,7 @@
       "terms": [
         {
           "id": "synovial-sheaths-of-digits-of-hand", "ja": "指の滑液鞘（手）", "yomi": "ゆびのかつえきしょう", "en": "synovial sheaths of digits of hand", "enAlt": ["digital synovial sheaths of hand", "digital tendon sheaths"], "la": "vaginae synoviales digitorum manus",
-          "parts": ["za:synovial sheaths of digits of hand"], "level": 2, "color": "#9fc2da", "check": true,
+          "parts": ["za:synovial sheaths of digits of hand"], "level": 2, "color": "#9fc2da",
           "kanji": "指の腱を包む、滑液の入ったさや",
           "etym": "synovial「滑液の」（syn-「一緒に」＋ ovum「卵」＝卵白のような液）＋ sheath「さや」",
           "note": "指（finger）の屈筋（flexor）の腱（tendon）（浅指屈筋（flexor digitorum superficialis）・深指屈筋（flexor digitorum profundus））を包む滑液（synovial fluid）のさや。第2〜4指（second to fourth digits）では指の中だけにあり、小指（little finger）と母指（thumb）では手のひら（palm）の総指屈筋腱鞘（common flexor sheath）・長母指屈筋腱鞘（tendinous sheath of flexor pollicis longus）に続く。腱が太くなって引っかかるとばね指になる。"
@@ -2684,7 +2684,7 @@
           "parts": ["za:plantar aponeurosis"], "level": 2, "color": "#d6cdb8",
           "kanji": "足の裏の腱の膜",
           "etym": "plantar「足の裏の」＋ aponeurosis「腱膜」",
-          "note": "踵骨隆起（calcaneal tuberosity）から足（foot）の指（finger）の付け根へ広がる厚い膜（membrane）。弓の弦のように縦のアーチ（arch）を支える。踵（heel）の付着部（attachment）の炎症（inflammation）が足底腱膜炎（plantar fasciitis）。"
+          "note": "踵骨隆起（calcaneal tuberosity）から足（foot）の指（toe）の付け根へ広がる厚い膜（membrane）。弓の弦のように縦のアーチ（arch）を支える。踵（heel）の付着部（attachment）の炎症（inflammation）が足底腱膜炎（plantar fasciitis）。"
         },
         {
           "id": "superior-extensor-retinaculum", "ja": "上伸筋支帯", "yomi": "じょうしんきんしたい", "en": "superior extensor retinaculum", "la": "retinaculum musculorum extensorum superius",
