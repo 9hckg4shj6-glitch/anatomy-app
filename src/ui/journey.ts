@@ -22,7 +22,7 @@ import { bodyClock } from "../journey-real";
 
 /** 実際の形の出典 */
 const REAL_CREDIT: Record<Journey["id"], string> = {
-  blood: "道はアプリの3Dの血管（BodyParts3D・Z-Anatomy）の中心線。動脈の中の速さは、openBF（INSIGNEO、Apache-2.0）の全身の動脈の1次元モデル ADAN56（56本の動脈）を計算した1拍の流速で、拍動につれて速くなり、大腿動脈などでは一瞬逆流する。心臓の中は心周期（ModularCirc）の弁の流れ、静脈は目安の速さ、毛細血管は通り抜ける時間の目安（肺 約0.75秒）。ふつうの速さは実際と同じ。",
+  blood: "道はアプリの3Dの血管（BodyParts3D・Z-Anatomy）の中心線。動脈の中の速さは、openBF（INSIGNEO、Apache-2.0）の全身の動脈の1次元モデル ADAN56（56本の動脈）を計算した1拍の流速で、拍動につれて速くなり、大腿動脈などでは一瞬逆流する。心臓の中は心周期（ModularCirc）の弁の流れ、静脈は目安の速さ、毛細血管は通り抜ける時間の目安（肺 約0.75秒）。心臓と動脈の中は実際には一瞬で通り過ぎるので、区間ごとにスロー再生で見せる（帯に「スロー 1/○」。心臓の拍動も同じだけ遅くなる）。体の中の時間は実際の値。",
   food: "道はアプリの3Dの消化管（BodyParts3D・Z-Anatomy）の中心線。小腸は部品に分かれて詰まっていて本当のつながりが分からないため、空腸と回腸の部品を近い端から順にたどった近似の道（長さ 約4.9 m）。とどまる時間は目安（食道 約8秒・胃 約3時間・小腸 約4時間・大腸 約1日半）で、画面では早送りで見せる。",
   pain: "腕と脊髄の道はアプリの3Dの神経・伝導路（Z-Anatomy）の中心線。脳幹から大脳の中は、HCP1065 の線維束の平均の道（Yeh 2022、CC BY-SA 4.0。内側毛帯・上視床放線・下小脳脚）をアプリの脳に合わせて置いた（外側脊髄視床路は脳幹では内側毛帯の外側を並ぶとして少しずらした推定）。速さは伝導速度の目安（速い痛みの Aδ線維 約15 m/秒・触った感じの Aβ線維 約50 m/秒）とシナプスの遅れ 約1ミリ秒で、画面では実際の 1/200 の速さで見せる。",
 };
@@ -42,7 +42,7 @@ const ELAPSED_NOTE: Record<Journey["id"], string> = {
  */
 
 /** 旅の速さ・見せ方（アプリを開いている間だけ覚えておく）。real は実際の形で見せるか */
-const remembered = { speed: 1, follow: true, names: true, real: true };
+const remembered = { speed: 1, follow: true, names: true, real: true, auto: false };
 const SPEEDS = [{ value: 0.5, label: "ゆっくり" }, { value: 1, label: "ふつう" }, { value: 2, label: "速く" }];
 
 export async function journeyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -162,6 +162,8 @@ export interface World {
   elapsed?(): number;
   /** はじめの映し方（実際の形だけ。旅をするものに寄る） */
   start?(): void;
+  /** 出発の所へ流れてくる道から始める（血液は上大静脈から右心房へ）。無ければ出発の所に置いて始める */
+  travelsFirst?: boolean;
 }
 
 /** 所ごとに映す所（views の番号）。無い所は変えない */
@@ -476,12 +478,34 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     return list;
   };
 
+  /** 見て進むとき、分かれ道で正しい道を見せてから進むまでの待ち */
+  let autoTimer = 0;
+  ctx.signal.addEventListener("abort", () => clearTimeout(autoTimer), { once: true });
+
   /** 分かれ道の帯 */
   const showFork = () => {
     const fork = stop.fork;
     if (!fork) return;
     const marks = tried.get(stop.id) ?? new Set<string>();
     const options = optionsOf(stop);
+    if (remembered.auto) {
+      // 見て進む: 問いと選択肢を見せ、少しして正しい道に印をつけてから進む
+      const right = options.find((o) => optionResult(journey, mission, checkpoint, o) === "right");
+      bar.className = "journey-bar fork auto";
+      const buttons = options.map((option, i) => h("button", { class: "journey-option", type: "button", disabled: true }, h("span", { class: "journey-key", "aria-hidden": "true" }, String(i + 1)), option.label));
+      bar.replaceChildren(
+        h("div", { class: "journey-bar-head" }, h("span", { class: "journey-bar-at" }, stop.title), h("b", {}, forkPrompt(fork.prompt, mission))),
+        h("div", { class: `journey-options n${options.length}` }, ...buttons),
+      );
+      inset();
+      if (!right) return;
+      const wait = 1400 / Math.max(0.5, player.speed);
+      autoTimer = window.setTimeout(() => {
+        buttons[options.indexOf(right)].classList.add("answer");
+        autoTimer = window.setTimeout(() => choose(right), wait * 0.6);
+      }, wait);
+      return;
+    }
     bar.className = "journey-bar fork";
     bar.replaceChildren(
       h("div", { class: "journey-bar-head" }, h("span", { class: "journey-bar-at" }, stop.title), h("b", {}, forkPrompt(fork.prompt, mission))),
@@ -590,17 +614,19 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     showNow();
     bar.className = "journey-bar goal";
     bar.replaceChildren(
-      h("div", { class: "journey-bar-head" }, h("b", {}, `ゴール！ ${stop.title}`), h("span", { class: "journey-why" }, mistakes ? `まちがい ${mistakes} 回` : "まちがえずにゴール")),
+      h("div", { class: "journey-bar-head" }, h("b", {}, `ゴール！ ${stop.title}`), h("span", { class: "journey-why" }, remembered.auto ? "見て進んだ旅" : mistakes ? `まちがい ${mistakes} 回` : "まちがえずにゴール")),
       h("div", { class: "journey-bar-row" }, h("button", { class: "journey-back", type: "button", onClick: () => result.scrollIntoView({ behavior: "smooth", block: "start" }) }, "ふり返る ›")),
     );
     inset();
-    const { record, before } = await saveRecord(journey, mission, mistakes);
+    // 見て進んだ旅は、まちがいの記録に入れない
+    const saved = remembered.auto ? null : await saveRecord(journey, mission, mistakes);
     if (ctx.signal.aborted) return;
     const others = journey.missions.filter((m) => m.id !== mission.id);
     result.replaceChildren(
       h("h3", { class: "list-title" }, "ふり返り"),
-      h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"),
-        before ? h("span", { class: "muted" }, ` 前回 ${before.last} 回（${dateOf(before.at)}）・いちばん少ない ${record.best} 回`) : ""),
+      saved ? h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"),
+        saved.before ? h("span", { class: "muted" }, ` 前回 ${saved.before.last} 回（${dateOf(saved.before.at)}）・いちばん少ない ${saved.record.best} 回`) : "")
+        : h("p", { class: "journey-score" }, h("b", {}, "ゴール"), h("span", { class: "muted" }, " 見て進んだ旅（分かれ道の名前を自分で選ぶと、まちがいの数が記録に残ります）")),
       h("p", { class: "motion-now-note" }, mission.done),
       world.elapsed ? h("p", { class: "motion-now-note" }, `体の中でかかった時間: 約 ${bodyClock(world.elapsed())}（まちがえて寄り道した分も入る）。${ELAPSED_NOTE[journey.id]}`) : "",
       h("h3", { class: "list-title" }, "通った道"),
@@ -615,7 +641,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
 
   // キーボード（PC）: 1〜4 で選ぶ、スペースで飛ばす
   onKeys(ctx.signal, (key) => {
-    if (/^[1-4]$/.test(key) && !moving && !finished && stop.fork && bar.classList.contains("fork")) {
+    if (/^[1-4]$/.test(key) && !remembered.auto && !moving && !finished && stop.fork && bar.classList.contains("fork")) {
       const option = optionsOf(stop)[Number(key) - 1];
       if (option && !(tried.get(stop.id)?.has(option.label))) choose(option);
       return true;
@@ -638,9 +664,15 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       remembered.real = value;
       restart(`#/journey/${journey.id}/${mission.id}`);
     })) : "",
+    h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("進み方", [{ value: false, label: "分かれ道で選ぶ" }, { value: true, label: "見て進む" }], remembered.auto, (value) => {
+      remembered.auto = value;
+      restart(`#/journey/${journey.id}/${mission.id}`);
+    })),
     h("p", { class: "motion-lead" }, mission.lead, record ? h("span", { class: "muted" }, ` （前回 まちがい ${record.last} 回・${dateOf(record.at)}）`) : ""),
     now,
-    h("p", { class: "home-note" }, "3Dの下の帯で、次に進む名前を選びます。違う臓器へ行く道を選ぶとそこへ着いてしまい、つながっていない道を選ぶとその場で理由が出ます。PC では 1〜4 のキーでも選べます。"),
+    h("p", { class: "home-note" }, remembered.auto
+      ? `${journey.traveler}は正しい道を自分で進みます。分かれ道では問いと正しい名前を見せてから進みます。`
+      : "3Dの下の帯で、次に進む名前を選びます。違う臓器へ行く道を選ぶとそこへ着いてしまい、つながっていない道を選ぶとその場で理由が出ます。PC では 1〜4 のキーでも選べます。"),
     result,
     h("h3", { class: "list-title" }, "選んだ道"),
     logList,
@@ -668,7 +700,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
 
   // 出発（帯の高さを決めてから映す）
   showNow();
-  if (journey.id === "blood") {
+  if (journey.id === "blood" && !world.travelsFirst) {
     world.put(stop.at);
     showFork();
   } else {

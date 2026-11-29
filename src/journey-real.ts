@@ -131,6 +131,48 @@ export function motionAt(ctx: SpeedContext, segment: RealSegment, s: number, bod
   return { velocity: body / slow, clock: 1 / slow, body };
 }
 
+/**
+ * スロー再生（からだの旅の血液）: 区間の平均の速さが speed（m/s）に見えるまで、区間ごとに遅くして見せる（slowest 倍まで）。
+ * ただし区間を通るのに maxShow 秒より長くはしない（実際より速くはしない）
+ */
+export interface Pace {
+  speed: number;
+  slowest: number;
+  maxShow: number;
+}
+
+/** 血液の1滴のスロー再生（平均 3 cm/秒に見えるまで、1/5 まで遅く。区間を通るのは 10 秒まで） */
+export const BLOOD_PACE: Pace = { speed: 0.03, slowest: 0.2, maxShow: 10 };
+
+/** 区間ごとのスロー再生の倍率（1 で実際の速さ。scene.pace） */
+export function paceScales(pace: Pace | undefined, speed: SpeedContext, segments: Map<string, RealSegment>): Map<string, number> {
+  const out = new Map<string, number>();
+  for (const [id, segment] of segments) {
+    const length = segment.line.length;
+    if (!pace || length < 1e-4) {
+      out.set(id, 1);
+      continue;
+    }
+    let mean = 0;
+    for (let k = 0; k < 4; k++) mean += Math.abs(meanBodySpeed(speed, segment, (length * (k + 0.5)) / 4)) / 4;
+    if (mean < 1e-4) {
+      out.set(id, 1);
+      continue;
+    }
+    const scale = Math.max(pace.speed / mean, length / mean / pace.maxShow);
+    out.set(id, Math.min(1, Math.max(pace.slowest, scale)));
+  }
+  return out;
+}
+
+/** 区間の長さ s の所の、1拍（1周期）の速さの平均（体の中、m/s）。飛ばしたときに体の中の時間を見積もる */
+export function meanBodySpeed(speed: SpeedContext, segment: RealSegment, s: number): number {
+  let sum = 0;
+  const n = 24;
+  for (let i = 0; i < n; i++) sum += motionAt(speed, segment, s, (i / n) * (speed.cycle?.period ?? speed.data.period ?? 1)).body;
+  return sum / n;
+}
+
 /** 区間の線の上の点 */
 export function pointOn(segment: RealSegment, s: number, out: Vec3): Vec3 {
   const at = new Float32Array(3);

@@ -1016,6 +1016,12 @@ export class AnatomyViewer {
     this.dirty = true;
   }
 
+  /** 今映している所の半径（注視点のまわりで画面に入る球の半径 m。からだの旅で、旅をするものが画面から出そうかを見る） */
+  viewRadius(): number {
+    const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    return this.camera.position.distanceTo(this.controls.target) * tan * Math.min(1, this.camera.aspect);
+  }
+
   /** 今の向き（from があればその向き）で、point を中心に半径 radius の球が入るように寄る */
   closeIn(point: Vec3, radius: number, animate = true, from?: Vec3): void {
     const target = new THREE.Vector3(...point);
@@ -1563,7 +1569,7 @@ export class AnatomyViewer {
       const r = node.getBoundingClientRect();
       if (r.width && r.height) avoid.push({ x: r.left - hostRect.left, y: r.top - hostRect.top, w: r.width, h: r.height });
     }
-    const items: { index: number; box: TagBox }[] = [];
+    const items: { index: number; anchor: [number, number]; box: TagBox }[] = [];
     this.tags.forEach((tag, index) => {
       if (tag.element.hidden) return;
       v.set(...tag.at);
@@ -1573,18 +1579,24 @@ export class AnatomyViewer {
       if (v.z > 1 || !tag.element.offsetWidth) return;
       // 画面の外の所の札は出さない（寄って見ているとき、端に札が並ばないように）
       if (Math.abs(v.x) > 1.02 || Math.abs(v.y) > 1.02) return;
-      items.push({ index, box: { x: ((v.x + 1) / 2) * width, y: ((1 - v.y) / 2) * height, w: tag.element.offsetWidth, h: tag.element.offsetHeight, last: this.tagState[index]?.last } });
+      const x = ((v.x + 1) / 2) * width;
+      const y = ((1 - v.y) / 2) * height;
+      const w = tag.element.offsetWidth;
+      const h = tag.element.offsetHeight;
+      // 旅をするもの（1滴など）の札は、粒を隠さないよう上に浮かせて線で結ぶ
+      const lift = tag.element.classList.contains("tracer") ? h / 2 + 18 : 0;
+      items.push({ index, anchor: [x, y], box: { x, y: y - lift, w, h, last: this.tagState[index]?.last } });
     });
     const places = layoutTags(items.map((item) => item.box), avoid, width, height);
     const shown = new Set<number>();
-    items.forEach(({ index, box }, k) => {
+    items.forEach(({ index, anchor, box }, k) => {
       const place = places[k];
       const tag = this.tags[index];
       const state = this.tagState[index];
       state.last = place.choice;
       tag.element.style.transform = `translate(${place.x}px, ${place.y}px)`;
       tag.element.style.visibility = place.hidden ? "hidden" : "";
-      const line = place.hidden ? null : leaderLine(box.x, box.y, place, box.w, box.h);
+      const line = place.hidden ? null : leaderLine(anchor[0], anchor[1], place, box.w, box.h);
       state.line.hidden = !line;
       if (line) {
         state.line.style.transform = `translate(${line.x}px, ${line.y}px) rotate(${line.angle}rad)`;

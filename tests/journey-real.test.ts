@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { termById } from "../src/content";
-import { motionAt, realSegments, speedContext, type RealJourneyData } from "../src/journey-real";
+import { BLOOD_PACE, motionAt, paceScales, realSegments, speedContext, type RealJourneyData } from "../src/journey-real";
 import { JOURNEYS, stopOf } from "../src/journeys";
 import type { CardiacCycle } from "../src/motions";
 import { shortestRoute } from "../src/motion-models/route";
@@ -100,5 +100,38 @@ describe("からだの旅の実際の形", () => {
     expect(time("esophagus")).toBeLessThan(30);
     expect(time("stomach")).toBeGreaterThan(3600);
     expect(time("jejunum") + time("ileum")).toBeGreaterThan(3 * 3600);
+  });
+  it("血液の1滴: 心臓と動脈はスロー再生で、画面の上で目に見える長さをかけて進む（どの区間も実際より速くはしない）", () => {
+    const data = load("blood");
+    const segments = realSegments(data);
+    const speed = speedContext(data, cycle, "r-leg");
+    const scales = paceScales(BLOOD_PACE, speed, segments);
+    for (const [id, scale] of scales) {
+      expect(scale, id).toBeGreaterThanOrEqual(BLOOD_PACE.slowest);
+      expect(scale, id).toBeLessThanOrEqual(1);
+    }
+    // 画面の秒数（旅の画面と同じく 1/120 秒ずつ進める）
+    let body = 0;
+    const show = (ids: string[]) => ids.reduce((sum, id) => {
+      const segment = segments.get(id)!;
+      const k = scales.get(id)!;
+      let s = 0;
+      let t = 0;
+      while (s < segment.line.length - 1e-9 && t < 60) {
+        const m = motionAt(speed, segment, s, body);
+        s = Math.max(0, s + (m.velocity * k) / 120);
+        body += (m.clock * k) / 120;
+        t += 1 / 120;
+      }
+      return sum + t;
+    }, 0);
+    // 上大静脈から右心房へ流れこむ・右心房から右心室・右心室から肺動脈幹・大動脈弓: どれも1秒より長く見える
+    expect(show(["svc"])).toBeGreaterThan(1);
+    expect(show(["tv", "rv"])).toBeGreaterThan(1);
+    expect(show(["pv", "pt"])).toBeGreaterThan(1);
+    expect(show(["av", "aorta"])).toBeGreaterThan(1);
+    // 右脚へ行って戻る1周は、2分より短い
+    const loop = ["svc", "tv", "rv", "pv", "pt", "rpa", "r-lung-c", "rpv", "mv", "lv", "av", "aorta", "desc", "aorta-1", "aorta-2", "aorta-3", "r-leg-a", "r-leg-c", "r-leg-v", "ivc-3", "ivc-2", "ivc-1"];
+    expect(show(loop)).toBeLessThan(120);
   });
 });

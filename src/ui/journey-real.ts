@@ -2,8 +2,8 @@ import * as THREE from "three";
 import { termById } from "../content";
 import type { Journey } from "../journeys";
 import {
-  bodyClock, loadRealJourney, motionAt, pointOn, realSegments, speedAt, speedContext, speedText,
-  type RealJourneyData, type RealSegment, type SpeedContext,
+  BLOOD_PACE, bodyClock, loadRealJourney, meanBodySpeed, motionAt, paceScales, pointOn, realSegments, speedAt, speedContext, speedText,
+  type Pace, type RealJourneyData, type RealSegment,
 } from "../journey-real";
 import type { Vec3 } from "../landmarks";
 import { loadMotionData, type CardiacCycle, type HeartData } from "../motions";
@@ -47,6 +47,13 @@ interface RealScene {
   dot: number;
   /** 帯に出す速さの言い方 */
   rate: "flow" | "conduction" | "time";
+  /** 出発の前に流れてくる道（血液は上大静脈から右心房へ入ってくる） */
+  entry?: string[];
+  /**
+   * スロー再生: 区間の平均の速さがこの速さ（m/s）に見えるまで、区間ごとに遅くして見せる（slowest 倍まで）。
+   * ただし区間を通るのに maxShow 秒より長くはしない。無ければ実際の速さ（data.slow・show のまま）
+   */
+  pace?: Pace;
 }
 
 const HEART_TERMS = ["right-atrium", "right-ventricle", "left-atrium", "left-ventricle"];
@@ -68,8 +75,12 @@ export const REAL_SCENES: Partial<Record<Journey["id"], RealScene>> = {
     glass: BLOOD_VESSELS,
     ghost: ["lung", "liver", "kidney", "jejunum", "ileum", "cerebrum"],
     traveler: "#ffe14d",
-    dot: 0.0022,
+    dot: 0.0025,
     near: 0.11,
+    // 心臓の中の道は数 cm なので、寄って映す（1滴が部屋から部屋へ動くのが見えるように）
+    nearBy: { ra: 0.06, rv: 0.06, pt: 0.08, la: 0.07, lv: 0.06 },
+    entry: ["svc"],
+    pace: BLOOD_PACE,
     clock: "体の中で {time}",
     rate: "flow",
     tags: [
@@ -192,14 +203,6 @@ function tagPoint(ctx: AppContext, segments: Map<string, RealSegment>, t: RealSc
   return null;
 }
 
-/** 区間の速さの平均（体の中、m/s）。飛ばしたときに体の中の時間を見積もる */
-function meanBodySpeed(speed: SpeedContext, segment: RealSegment, s: number): number {
-  let sum = 0;
-  const n = 24;
-  for (let i = 0; i < n; i++) sum += motionAt(speed, segment, s, (i / n) * (speed.cycle?.period ?? speed.data.period ?? 1)).body;
-  return sum / n;
-}
-
 export async function realWorld(ctx: AppContext, player: Player, journey: Journey, mission: string, follow: () => boolean): Promise<World | null> {
   const scene = REAL_SCENES[journey.id];
   if (!scene) return null;
@@ -216,6 +219,8 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   ctx.hint("");
   const segments = realSegments(data);
   const speed = speedContext(data, cycle, mission);
+  const scales = paceScales(scene.pace, speed, segments);
+  const paced = !!scene.pace;
 
   // 場面: 道の血管・管・神経を透かし、まわりの臓器はごく薄く
   const beat = blood && heart ? beatingHeart(ctx, heart) : null;
@@ -249,9 +254,67 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   const dots = viewer.setDots(TRAIL + 1, scene.dot)!;
   const trail: Vec3[] = [];
   const here: Vec3 = [0, 0, 0];
-  const last: Vec3 = [0, 0, 0];
   const seg = (id: string) => segments.get(id)!;
   const nearOf = (id: string) => scene.nearBy?.[id] ?? scene.near;
+
+  // カメラ: 進む前に、これから通る道が入るように映す（1滴が画面を横切って見える）。
+  // 動いている間は、画面の真ん中のあたりにいるうちはカメラを動かさず、端に近づいたら一緒にずらす
+  /** カメラが真ん中に映している所 */
+  const focus: Vec3 = [0, 0, 0];
+  const lookAt = (point: Vec3, radius: number, animate: boolean, from?: Vec3) => {
+    focus[0] = point[0];
+    focus[1] = point[1];
+    focus[2] = point[2];
+    viewer.closeIn(point, radius, animate, from);
+  };
+  const frameLeg = (animate: boolean) => {
+    const goal = route[route.length - 1];
+    const near = nearOf(goal);
+    const from = scene.fromBy?.[goal];
+    const min: Vec3 = [Infinity, Infinity, Infinity];
+    const max: Vec3 = [-Infinity, -Infinity, -Infinity];
+    const tmp: Vec3 = [0, 0, 0];
+    for (let i = index; i < route.length; i++) {
+      const segment = seg(route[i]);
+      const start = i === index ? s : 0;
+      const n = Math.max(1, Math.ceil((segment.line.length - start) / 0.01));
+      for (let k = 0; k <= n; k++) {
+        pointOn(segment, start + ((segment.line.length - start) * k) / n, tmp);
+        for (let a = 0; a < 3; a++) {
+          min[a] = Math.min(min[a], tmp[a]);
+          max[a] = Math.max(max[a], tmp[a]);
+        }
+      }
+    }
+    const half = Math.hypot(max[0] - min[0], max[1] - min[1], max[2] - min[2]) / 2;
+    // 道が長すぎるとき（脚の静脈など）は、今いる所に寄って、ついていく
+    if (!Number.isFinite(half) || half * 1.15 > near * 2) lookAt([here[0], here[1], here[2]], near * 1.3, animate, from);
+    else lookAt([(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2], Math.max(near, half * 1.15), animate, from);
+  };
+  /** 1滴が真ん中から離れすぎたら、そのぶんだけカメラをずらす（向きと寄りは変えない） */
+  let followed = false;
+  const keepInView = () => {
+    if (!follow()) {
+      followed = false;
+      return;
+    }
+    if (!followed) {
+      // ついていくのを入れ直したとき: 今いる所を映し直す
+      followed = true;
+      lookAt([here[0], here[1], here[2]], nearOf(route[route.length - 1]) * 1.3, true, scene.fromBy?.[route[route.length - 1]]);
+      return;
+    }
+    const e: Vec3 = [here[0] - focus[0], here[1] - focus[1], here[2] - focus[2]];
+    const d = Math.hypot(e[0], e[1], e[2]);
+    const dead = viewer.viewRadius() * 0.4;
+    if (d <= dead) return;
+    const k = (d - dead) / d;
+    const move: Vec3 = [e[0] * k, e[1] * k, e[2] * k];
+    focus[0] += move[0];
+    focus[1] += move[1];
+    focus[2] += move[2];
+    viewer.pan(move);
+  };
 
   const showPath = () => {
     const points: number[] = [];
@@ -280,7 +343,10 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
       s = 0;
       arrived = false;
       showPath();
-      if (follow()) viewer.closeIn(here, nearOf(route[route.length - 1]), true, scene.fromBy?.[route[route.length - 1]]);
+      if (follow()) {
+        followed = true;
+        frameLeg(true);
+      }
     },
     put(id) {
       route = [id];
@@ -289,10 +355,11 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
       arrived = true;
       trail.length = 0;
       pointOn(seg(id), s, here);
-      last[0] = here[0];
-      last[1] = here[1];
-      last[2] = here[2];
       showPath();
+      if (follow()) {
+        followed = true;
+        lookAt([here[0], here[1], here[2]], nearOf(id), true, scene.fromBy?.[id]);
+      }
     },
     skip() {
       if (arrived) return;
@@ -304,7 +371,6 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
         if (v > 1e-6) elapsed += (segment.line.length - from) / v;
       }
       self.put(route[route.length - 1]);
-      if (follow()) viewer.closeIn(here, nearOf(route[0]), true, scene.fromBy?.[route[0]]);
       self.onArrive?.();
     },
     passing: () => {
@@ -316,12 +382,16 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
       if (arrived) return clock;
       if (scene.rate === "time") return clock;
       const segment = segments.get(route[index]);
-      if (segment && "flow" in speedAt(segment, s).spec && Math.abs(current) < 1e-3) return `${clock}・弁が開くのを待っている`;
+      if (segment && "flow" in speedAt(segment, s).spec && Math.abs(current) < 1e-3) return `${clock}・弁が開くのを待っている${slowText()}`;
       const label = scene.rate === "flow" ? (current < -0.005 ? "逆流" : "流れの速さ") : "伝わる速さ";
-      return `${clock}・${label} ${speedText(current)}`;
+      return `${clock}・${label} ${speedText(current)}${slowText()}`;
     },
     elapsed: () => elapsed,
-    start: () => viewer.closeIn(here, nearOf(route[0]) * 1.4, false, scene.fromBy?.[route[0]]),
+    start: () => {
+      followed = true;
+      frameLeg(false);
+    },
+    travelsFirst: true,
     views: scene.views.map((view) => [view.label, () => {
       if (!view.terms) {
         viewer.overview();
@@ -333,13 +403,10 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
     showNames: () => {},
     setGoal: () => {},
   };
-  route = [journey.stops[0].at];
+  route = [...(scene.entry ?? []), journey.stops[0].at];
   s = 0;
   arrived = false;
   pointOn(seg(route[0]), 0, here);
-  last[0] = here[0];
-  last[1] = here[1];
-  last[2] = here[2];
 
   // 札（区間の点・語の中心）と旅をするもの
   const tags = scene.tags.flatMap((t) => {
@@ -366,9 +433,18 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   let sincePath = 0;
   /** 体の中の時刻（心臓の拍動と流速の位相。旅に出ていなくても進む） */
   let body = 0;
+  /** 今のスロー再生の倍率（区間が変わるときはなめらかに移る） */
+  let shown = scales.get(route[0]) ?? 1;
+  function slowText(): string {
+    const rate = (scales.get(route[index]) ?? 1) * player.speed;
+    if (!paced || Math.abs(rate - 1) < 0.1) return "";
+    if (rate > 0.8 && rate < 1.2) return "";
+    return rate < 1 ? `（スロー 1/${Math.round(1 / rate)}）` : `（${Math.round(rate * 10) / 10}倍速）`;
+  }
   player.onFrame((_time, dt) => {
     // 画面の dt を体の中の時間に（区間ごとに違う。止まっている間は 1 倍）
     // 着いたことを知らせる先（onArrive）が決まるまでは進まない（速い信号は、旅の画面ができる前に着いてしまうので）
+    shown += ((scales.get(route[index]) ?? 1) - shown) * (1 - Math.exp(-dt * 4));
     if (!arrived && dt > 0 && self.onArrive) {
       let left = dt;
       // 画面の時間を小さく刻んで進める（速さが場所と時刻で変わるので）
@@ -377,9 +453,9 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
         const segment = seg(route[index]);
         const m = motionAt(speed, segment, s, body);
         current = m.body;
-        s += m.velocity * step;
-        body += m.clock * step;
-        elapsed += m.clock * step;
+        s += m.velocity * step * shown;
+        body += m.clock * step * shown;
+        elapsed += m.clock * step * shown;
         left -= step;
         // 逆流でも区間の初めより前へは戻さない
         if (s < 0) s = 0;
@@ -397,13 +473,10 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
           index++;
         }
       }
-    } else body += dt;
+    } else body += dt * shown;
     beat?.apply(cycle!, ((body / cycle!.period) % 1 + 1) % 1);
     pointOn(seg(route[index]), Math.min(s, seg(route[index]).line.length), here);
-    if (follow()) viewer.pan([here[0] - last[0], here[1] - last[1], here[2] - last[2]]);
-    last[0] = here[0];
-    last[1] = here[1];
-    last[2] = here[2];
+    keepInView();
     sinceTrail += dt;
     // 尾は進んだ長さで刻む（速い所でまばらにならないよう）
     const head = trail[0];
