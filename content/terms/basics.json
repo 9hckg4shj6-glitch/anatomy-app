@@ -126,7 +126,7 @@
         {
           "id": "frontal-plane", "ja": "前頭面", "yomi": "ぜんとうめん", "en": "frontal plane", "enAlt": ["coronal plane"], "la": "planum frontale", "level": 1,
           "kanji": "前頭（ひたい）に平行な面", "etym": "frontal はラテン語 frons（ひたい）から。coronal は corona（冠）から（冠状縫合の向き）",
-          "note": "ひたいに平行な縦の面。体を前と後ろに分ける。冠状面（coronal plane）とも言う。外転（abduction）・内転（adduction）は、おもにこの面の中の動き。前額面とも言う（面の名前が2つあるのは四足獣と比べるため）。前頭断（frontal section）（冠状断）では、上・下と内側（medial）・外側（lateral）は分かるが、前・後（と左・右）は分かりにくい。",
+          "note": "ひたいに平行な縦の面。体を前と後ろに分ける。冠状面（coronal plane）（頭の冠状縫合（coronal suture）に平行なので）とも言う。外転（abduction）・内転（adduction）は、おもにこの面の中の動き。前額面とも言う。前頭断（frontal section）（冠状断）では、上・下と内側（medial）・外側（lateral）は分かるが、前・後（と左・右）は分かりにくい。",
           "figure": { "plane": { "axis": "z", "at": 0.09 }, "view": { "target": [0, 0.82, 0.1], "from": [-0.7, 0.35, 1], "size": 0.95 } },
           "foils": ["median-plane", "sagittal-plane", "horizontal-plane"]
         },

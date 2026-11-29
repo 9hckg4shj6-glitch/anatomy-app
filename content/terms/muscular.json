@@ -28,7 +28,7 @@
           "origin": "第（2）3〜5肋骨",
           "insertion": "肩甲骨の烏口突起",
           "insertionAt": ["coracoid-process"],
-          "nerve": "内側胸筋神経",
+          "nerve": "内側・外側胸筋神経（おもに内側）",
           "action": "肩甲骨を前下方へ引く",
           "motion": { "to": { "girdle-protract": 10, "girdle-lift": -10, "girdle": -5 } }
         },
@@ -108,7 +108,7 @@
           "kanji": "修道僧のずきん（帽）のような形の筋",
           "etym": "trapezius ← ギリシャ語 trapezion「台形」。左右合わせると台形（ひし形）",
           "note": "首から背中上部（upper back）をおおうひし形の筋（muscle）。肩（shoulder）をすくめ、肩甲骨（scapula）を寄せる。",
-          "origin": "外後頭隆起・項靱帯・胸椎の棘突起",
+          "origin": "後頭骨の上項線・外後頭隆起・項靱帯・第7頚椎と全胸椎の棘突起",
           "insertion": "鎖骨の外側1/3・肩峰・肩甲棘",
           "originAt": ["external-occipital-protuberance"],
           "insertionAt": ["acromial-end-of-clavicle", "acromion", "spine-of-scapula"],
@@ -1926,7 +1926,7 @@
           "originAt": ["ischial-tuberosity"],
           "insertionAt": ["linea-aspera", "adductor-tubercle"],
           "nerve": "閉鎖神経・坐骨神経（脛骨神経部）",
-          "action": "股関節の内転",
+          "action": "股関節の内転（坐骨結節から起こる部分は股関節の伸展も）",
           "motion": { "from": { "hip-abd": 35 }, "to": { "hip-abd": -5 } }
         },
         {
@@ -1934,7 +1934,7 @@
           "parts": ["pectineus"], "level": 3,
           "kanji": "恥骨から起こる筋",
           "etym": "pectineus ← ラテン語 pecten「くし」（恥骨の稜線を「恥骨櫛」という）",
-          "note": "太もも（thigh）の付け根の内側前方（anteromedial）の筋（muscle）。股関節（hip joint）を曲げ、内転（adduction）する。",
+          "note": "太もも（thigh）の付け根の内側前方（anteromedial）の筋（muscle）。股関節（hip joint）を曲げ、内転（adduction）する。前の区画（compartment）と内側（medial）の区画の境にある筋で、大腿神経（femoral nerve）のほかに閉鎖神経（obturator nerve）の枝（branch）も来ることがある。",
           "origin": "恥骨の恥骨櫛",
           "insertion": "大腿骨の恥骨筋線（小転子の下）",
           "originAt": ["pecten-pubis"],
@@ -2153,7 +2153,7 @@
           "parts": ["calcaneal tendon"], "level": 1,
           "kanji": "踵骨につく腱。通称アキレス腱",
           "etym": "calcaneal ← ラテン語 calx「かかと」。Achilles はかかとが弱点だったギリシャ神話の英雄",
-          "note": "下腿三頭筋（triceps surae）を踵骨（calcaneus）につなぐ人体最大の腱（tendon）。"
+          "note": "下腿三頭筋（triceps surae）（腓腹筋（gastrocnemius）・ヒラメ筋（soleus））を踵骨隆起（calcaneal tuberosity）の後面（posterior surface）につなぐ、人体で最も太く強い腱（tendon）。アキレス腱（Achilles tendon）ともいう。たたくと足（foot）が底屈（plantar flexion）する（アキレス腱反射。S1）。急に踏み込んだときに切れることがある（アキレス腱断裂）。"
         },
         {
           "id": "fibularis-longus", "ja": "長腓骨筋", "yomi": "ちょうひこつきん", "en": "fibularis longus", "enAlt": ["peroneus longus"], "la": "musculus fibularis longus",

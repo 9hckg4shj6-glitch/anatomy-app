@@ -281,6 +281,7 @@
 頭蓋底|cranial base
 前弓|anterior arch
 停止|insertion
+関節突起%下顎,筋突起|condylar process
 関節突起|articular process
 結節|tubercle
 両側|bilateral
@@ -2225,3 +2226,4 @@ VIII脳神経|cranial nerve VIII
 含気骨|pneumatic bone
 不規則形骨|irregular bone
 胎生期|fetal period
+中直腸静脈|middle rectal vein

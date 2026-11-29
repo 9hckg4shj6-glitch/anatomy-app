@@ -47,28 +47,28 @@
           "parts": ["* leaflet of mitral valve"], "level": 2, "xray": true, "color": "#e3d3ac",
           "kanji": "僧帽＝司教の冠（ミトラ）の形",
           "etym": "mitral ← mitra「司教の冠」。2枚の弁尖が冠の形に似る",
-          "note": "左心房（left atrium）と左心室（left ventricle）の間の弁（valve）。2枚の弁尖（cusp）からなる（二尖弁（bicuspid valve））。"
+          "note": "左心房（left atrium）と左心室（left ventricle）の間の弁（valve）。前尖（anterior cusp）と後尖（posterior cusp）の2枚の弁尖（cusp）からなり（二尖弁（bicuspid valve））、腱索（chordae tendineae）で前・後の乳頭筋（papillary muscles）につながる。心室（ventricle）が縮むと閉じて、血液（blood）が左心房へ逆流するのを防ぐ。音は心尖部でよく聞こえる。狭くなるのが僧帽弁狭窄症、閉じきらないのが僧帽弁閉鎖不全症。"
         },
         {
           "id": "tricuspid-valve", "ja": "三尖弁", "yomi": "さんせんべん", "en": "tricuspid valve", "enAlt": ["right atrioventricular valve"], "la": "valva tricuspidalis",
           "parts": ["* leaflet of tricuspid valve"], "level": 2, "xray": true, "color": "#e3d3ac",
           "kanji": "3つの尖（とがった弁尖）をもつ弁",
           "etym": "tri-「3」＋ cuspis「とがった先」",
-          "note": "右心房（right atrium）と右心室（right ventricle）の間の弁（valve）。"
+          "note": "右心房（right atrium）と右心室（right ventricle）の間の弁（valve）。前尖（anterior cusp）・後尖（posterior cusp）・中隔尖の3枚の弁尖（cusp）からなり、腱索（chordae tendineae）で乳頭筋（papillary muscles）につながる。心室（ventricle）が縮むと閉じて、血液（blood）が右心房へ逆流するのを防ぐ。音は胸骨（sternum）の左縁の下の方（第4〜第5肋間）でよく聞こえる。"
         },
         {
           "id": "aortic-valve", "ja": "大動脈弁", "yomi": "だいどうみゃくべん", "en": "aortic valve", "la": "valva aortae",
           "parts": ["* cusp of aortic valve"], "level": 2, "xray": true, "color": "#e3d3ac",
           "kanji": "大動脈の出口の弁",
           "etym": "aortic ← aorta「大動脈」",
-          "note": "左心室（left ventricle）と大動脈（aorta）の間の弁（valve）。3枚の半月弁（semilunar valve）からなる。"
+          "note": "左心室（left ventricle）と大動脈（aorta）の間の弁（valve）。右・左・後の3枚の半月弁（semilunar valve）からなり、心室（ventricle）がゆるむと閉じて、血液（blood）が左心室へ逆流するのを防ぐ。右・左の半月弁の上の大動脈洞（aortic sinus）から冠状動脈（coronary artery）が出る。音は第2肋間胸骨右縁でよく聞こえる。高齢者では硬くなって狭くなりやすい（大動脈弁狭窄症）。"
         },
         {
           "id": "pulmonary-valve", "ja": "肺動脈弁", "yomi": "はいどうみゃくべん", "en": "pulmonary valve", "la": "valva trunci pulmonalis",
           "parts": ["* cusp of pulmonary valve"], "level": 2, "xray": true, "color": "#e3d3ac",
           "kanji": "肺動脈の出口の弁",
           "etym": "pulmonary ← ラテン語 pulmo「肺」",
-          "note": "右心室（right ventricle）と肺動脈幹（pulmonary trunk）の間の弁（valve）。3枚の半月弁（semilunar valve）からなる。"
+          "note": "右心室（right ventricle）と肺動脈幹（pulmonary trunk）の間の弁（valve）。前・右・左の3枚の半月弁（semilunar valve）からなり、心室（ventricle）がゆるむと閉じて、血液（blood）が右心室へ逆流するのを防ぐ。4つの弁でいちばん前・上にあり、音は第2肋間（second intercostal space）胸骨左縁（left sternal border）でよく聞こえる。"
         },
         {
           "id": "right-coronary-artery", "ja": "右冠状動脈", "yomi": "うかんじょうどうみゃく", "en": "right coronary artery", "la": "arteria coronaria dextra",
@@ -521,7 +521,7 @@
           "parts": ["crista terminalis"], "level": 2, "schematic": true, "xray": true, "color": "#a65d4f",
           "kanji": "境（分界）の稜（すじ）",
           "etym": "crista「とさか・稜」＋ terminalis「境の」（ラテン語）",
-          "note": "右心房（right atrium）の内面（internal surface）を、上大静脈（superior vena cava）の口の前から下大静脈（inferior vena cava）の口の前へ縦に走る筋（muscle）の隆起（eminence）。前の櫛状筋（pectinate muscles）のある部分と、後ろの平らな大静脈洞（sinus venarum）（胎児（fetus）の心臓（heart）の後ろの部屋からできる）の境。外の面では分界溝（sulcus terminalis cordis）にあたり、その上端（superior end）の心外膜（epicardium）の下に洞房結節（sinuatrial node）がある。"
+          "note": "右心房（right atrium）の内面（internal surface）を、上大静脈（superior vena cava）の口の前から下大静脈（inferior vena cava）の口の前へ縦に走る筋（muscle）の隆起（eminence）。前の櫛状筋（pectinate muscles）のある部分と、後ろの平らな大静脈洞（sinus venarum）（胎児（fetus）の静脈洞（venous sinus）からできる）の境。外の面では分界溝（sulcus terminalis cordis）にあたり、その上端（superior end）の心外膜（epicardium）の下に洞房結節（sinuatrial node）がある。"
         }
       ]
     },
@@ -529,14 +529,14 @@
       "id": "cv-heart-skeleton",
       "title": "大動脈洞・動脈円錐と線維輪",
       "group": "心臓",
-      "intro": ["大動脈弁（aortic valve）の3枚の半月弁（semilunar valve）の後ろのふくらみが大動脈洞（aortic sinus）で、左右の冠状動脈（coronary artery）はここから出る。心室（ventricle）が縮む収縮期には、開いた弁（valve）が入口の前に来て、心筋（cardiac muscle）が中の血管（blood vessel）を押しつぶすので、冠状動脈には心室がゆるむ拡張期（diastole）に血液（blood）が流れる（ほかの臓器（organ）は収縮期）。", "右心室（right ventricle）の肺動脈幹（pulmonary trunk）へ続く出口は、じょうごのように細くなった動脈円錐（conus arteriosus）。4つの弁はほぼ同じ平面に並び、線維輪（fibrous ring of heart）と線維三角でできた線維性（fibrous）の骨格（skeleton）（心臓骨格）に付く。この骨格は電気を通さないので、心房（atrium）の興奮（excitation）は房室結節（atrioventricular node）から房室束（atrioventricular bundle）（ヒス束（bundle of His））を通らないと心室へ伝わらない。"],
+      "intro": ["大動脈弁（aortic valve）の3枚の半月弁（semilunar valve）の後ろのふくらみが大動脈洞（aortic sinus）で、左右の冠状動脈（coronary artery）はここから出る。心室（ventricle）が縮む収縮期には縮んだ心筋（cardiac muscle）が壁の中の血管（blood vessel）を押しつぶすので、冠状動脈（とくに左心室（left ventricle）を養う左冠状動脈（left coronary artery））には心室がゆるむ拡張期（diastole）に多く血液（blood）が流れる（ほかの臓器（organ）は収縮期に多い）。", "右心室（right ventricle）の肺動脈幹（pulmonary trunk）へ続く出口は、じょうごのように細くなった動脈円錐（conus arteriosus）。4つの弁（valve）はほぼ同じ平面に並び、線維輪（fibrous ring of heart）と線維三角でできた線維性（fibrous）の骨格（skeleton）（心臓骨格）に付く。この骨格は電気を通さないので、心房（atrium）の興奮（excitation）は房室結節（atrioventricular node）から房室束（atrioventricular bundle）（ヒス束（bundle of His））を通らないと心室へ伝わらない。"],
       "terms": [
         {
           "id": "aortic-sinus", "ja": "大動脈洞", "yomi": "だいどうみゃくどう", "en": "aortic sinus", "enAlt": ["sinus of valsalva"], "la": "sinus aortae",
           "of": "ascending-aorta", "level": 2,
           "kanji": "大動脈の洞（ふくらみ）",
           "etym": "aortic「大動脈の」＋ sinus「くぼみ・ふくらみ」（ラテン語）。バルサルバ洞とも",
-          "note": "上行大動脈（ascending aorta）の根もとで、大動脈弁（aortic valve）の3枚の半月弁（semilunar valve）（右・左・後）それぞれの後ろが外へふくらんだ所。右の洞から右冠状動脈（right coronary artery）、左の洞から左冠状動脈（left coronary artery）が出る（後ろの洞からは出ないので、後半月弁（posterior semilunar cusp）を無冠尖（non-coronary cusp）ともいう）。冠状動脈（coronary artery）の入口が弁（valve）の裏にあるので、収縮期は開いた弁に入口が隠れ、弁が閉じる拡張期（diastole）に、はね返った血液（blood）が洞から冠状動脈へ流れこむ。3Dでは上行大動脈の根もとのふくらみを示す。"
+          "note": "上行大動脈（ascending aorta）の根もとで、大動脈弁（aortic valve）の3枚の半月弁（semilunar valve）（右・左・後）それぞれの後ろが外へふくらんだ所。右の洞から右冠状動脈（right coronary artery）、左の洞から左冠状動脈（left coronary artery）が出る（後ろの洞からは出ないので、後半月弁（posterior semilunar cusp）を無冠尖（non-coronary cusp）ともいう）。冠状動脈（coronary artery）の血液（blood）は、おもに弁（valve）が閉じる拡張期（diastole）に洞から流れこむ（収縮期は縮んだ心筋（cardiac muscle）が壁の中の枝（branch）を押しつぶすため。とくに左冠状動脈）。3Dでは上行大動脈の根もとのふくらみを示す。"
         },
         {
           "id": "conus-arteriosus", "ja": "動脈円錐", "yomi": "どうみゃくえんすい", "en": "conus arteriosus", "enAlt": ["infundibulum"], "la": "conus arteriosus",
@@ -816,7 +816,7 @@
           "parts": ["ascending aorta"], "level": 1,
           "kanji": "上に行く大動脈",
           "etym": "aorta ← ギリシャ語 aorte「吊り下げるもの」",
-          "note": "左心室（left ventricle）から出て上へ向かう大動脈（aorta）の最初の部分。根もとから冠状動脈（coronary artery）が出る。"
+          "note": "左心室（left ventricle）から出て右上へ向かう大動脈（aorta）の最初の部分（長さ約5cm）。根もとの大動脈洞（aortic sinus）から左右の冠状動脈（coronary artery）が出る。肺動脈幹（pulmonary trunk）の右後ろにあり、心膜（pericardium）に包まれる。胸骨角（sternal angle）の高さで大動脈弓（arch of aorta）に続く。"
         },
         {
           "id": "aortic-arch", "ja": "大動脈弓", "yomi": "だいどうみゃくきゅう", "en": "arch of aorta", "enAlt": ["aortic arch"], "la": "arcus aortae",
@@ -844,7 +844,7 @@
           "parts": ["brachiocephalic artery"], "level": 2,
           "kanji": "腕と頭へ行く動脈",
           "etym": "brachio-「腕」＋ cephalic「頭の」",
-          "note": "大動脈弓（arch of aorta）の最初の枝（branch）。右側だけにあり、右鎖骨下動脈（right subclavian artery）と右総頚動脈（right common carotid artery）に分かれる。"
+          "note": "大動脈弓（arch of aorta）の最初で最も太い枝（branch）。右側だけにあり、気管（trachea）の前を右上へ上って、右の胸鎖関節（sternoclavicular joint）の後ろで右鎖骨下動脈（right subclavian artery）と右総頚動脈（right common carotid artery）に分かれる。"
         },
         {
           "id": "common-carotid-artery", "ja": "総頚動脈", "yomi": "そうけいどうみゃく", "en": "common carotid artery", "la": "arteria carotis communis",
@@ -893,21 +893,21 @@
           "parts": ["*posterior cerebral artery"], "level": 2,
           "kanji": "大脳の後ろ（後頭葉）を養う動脈",
           "etym": "posterior「後ろの」＋ cerebral",
-          "note": "脳底動脈（basilar artery）の枝（branch）。後頭葉（occipital lobe）（視覚（vision）の中枢（center））などを養う。"
+          "note": "橋の上の縁で脳底動脈（basilar artery）が左右に分かれたもの。後交通動脈（posterior communicating artery）で内頚動脈（internal carotid artery）とつながって大脳動脈輪（cerebral arterial circle）（ウィリス輪）をつくり、後頭葉（occipital lobe）（視覚（vision）の中枢（center））・側頭葉（temporal lobe）の下面（inferior surface）・視床（thalamus）などを養う。詰まると反対側（contralateral side）の視野（visual field）の半分が欠ける（同名半盲）。"
         },
         {
           "id": "subclavian-artery", "ja": "鎖骨下動脈", "yomi": "さこつかどうみゃく", "en": "subclavian artery", "la": "arteria subclavia",
           "parts": ["subclavian artery"], "level": 1,
           "kanji": "鎖骨の下を通る動脈",
           "etym": "sub-「下」＋ clavis（鎖骨）",
-          "note": "腕（arm）へ向かう動脈（artery）の始まり。第1肋骨（first rib）の外側縁（lateral border）を越えると腋窩動脈（axillary artery）と名前が変わる。"
+          "note": "腕（arm）へ向かう動脈（artery）の始まり。右は腕頭動脈（brachiocephalic trunk）から、左は大動脈弓（arch of aorta）から直接出る。前斜角筋（anterior scalene）の後ろ（斜角筋隙（scalene hiatus））を通って第1肋骨（first rib）の上を越え、その外側縁（lateral border）を越えると腋窩動脈（axillary artery）と名前が変わる。椎骨動脈（vertebral artery）・内胸動脈（internal thoracic artery）・甲状頚動脈（thyrocervical trunk）・肋頚動脈（costocervical trunk）を出す。"
         },
         {
           "id": "axillary-artery", "ja": "腋窩動脈", "yomi": "えきかどうみゃく", "en": "axillary artery", "la": "arteria axillaris",
           "parts": ["axillary artery"], "level": 2,
           "kanji": "腋窩＝わきの下のくぼみ",
           "etym": "axillary ← ラテン語 axilla「わきの下」",
-          "note": "わきの下（axilla）を通る動脈（artery）。大円筋（teres major）の下縁（inferior border）を越えると上腕動脈（brachial artery）になる。"
+          "note": "わきの下（axilla）を通る動脈（artery）。第1肋骨（first rib）の外側縁（lateral border）から始まり、前の小胸筋（pectoralis minor）を目安に3つの部に分ける。腕神経叢（brachial plexus）の神経束（cord）に囲まれて走り、肩（shoulder）と胸（chest）の壁へ枝（branch）を出す。大円筋（teres major）の下縁（inferior border）を越えると上腕動脈（brachial artery）になる。"
         },
         {
           "id": "brachial-artery", "ja": "上腕動脈", "yomi": "じょうわんどうみゃく", "en": "brachial artery", "la": "arteria brachialis",
@@ -921,21 +921,21 @@
           "parts": ["radial artery"], "level": 1,
           "kanji": "橈骨に沿う（親指側の）動脈",
           "etym": "radial「橈骨の」",
-          "note": "前腕（forearm）の親指側（radial side）を下る動脈（artery）。手首（wrist）で脈をとる部位（region）。"
+          "note": "上腕動脈（brachial artery）が肘窩（cubital fossa）で分かれた外側（lateral）の枝（branch）。腕橈骨筋（brachioradialis）の内側（medial）にそって前腕（forearm）の親指側（radial side）を下り、手首（wrist）の前で脈をとる部位（region）になる。そのあと手の甲（back of hand）へ回って解剖学的嗅ぎタバコ入れ（anatomical snuffbox）の底を通り、手のひら（palm）でおもに深掌動脈弓（deep palmar arch）をつくる。カテーテル検査（catheterization）の入口にも使う。"
         },
         {
           "id": "ulnar-artery", "ja": "尺骨動脈", "yomi": "しゃっこつどうみゃく", "en": "ulnar artery", "la": "arteria ulnaris",
           "parts": ["ulnar artery"], "level": 2,
           "kanji": "尺骨に沿う（小指側の）動脈",
           "etym": "ulnar「尺骨の」",
-          "note": "前腕（forearm）の小指側（ulnar side）を下る動脈（artery）。手のひら（palm）で橈骨動脈（radial artery）とつながり動脈弓（arterial arch）をつくる。"
+          "note": "上腕動脈（brachial artery）が肘窩（cubital fossa）で分かれた内側（medial）の太い枝（branch）。前腕（forearm）の小指側（ulnar side）を尺骨神経（ulnar nerve）と並んで下り、豆状骨（pisiform）の外側（lateral）（尺骨神経管（ulnar canal））を通って手のひら（palm）へ入り、おもに浅掌動脈弓（superficial palmar arch）をつくって橈骨動脈（radial artery）とつながる。"
         },
         {
           "id": "internal-thoracic-artery", "ja": "内胸動脈", "yomi": "ないきょうどうみゃく", "en": "internal thoracic artery", "la": "arteria thoracica interna",
           "parts": ["internal thoracic artery"], "level": 3,
           "kanji": "胸の内側を走る動脈",
           "etym": "internal ＋ thoracic「胸の」",
-          "note": "鎖骨下動脈（subclavian artery）の枝（branch）。胸骨（sternum）の両わきの裏を下る。冠動脈バイパス手術（coronary artery bypass surgery）に使われる。"
+          "note": "鎖骨下動脈（subclavian artery）の枝（branch）。胸骨（sternum）の外側縁（lateral border）から約1cm外の裏を肋軟骨（costal cartilages）の後ろにそって下り、前肋間枝（anterior intercostal branches）を出したあと、第6肋間の高さで筋横隔動脈（musculophrenic artery）と上腹壁動脈（superior epigastric artery）に分かれる。動脈硬化を起こしにくく、冠動脈バイパス手術（coronary artery bypass surgery）に使われる。"
         }
       ]
     },
@@ -949,7 +949,7 @@
           "parts": ["celiac trunk"], "level": 1,
           "kanji": "腹腔の臓器へ行く動脈の幹",
           "etym": "celiac ← ギリシャ語 koilia「腹」",
-          "note": "腹大動脈（abdominal aorta）の最初の前方の枝（branch）。すぐに左胃動脈（left gastric artery）・脾動脈（splenic artery）・総肝動脈（common hepatic artery）に分かれ、胃（stomach）・肝臓（liver）・脾臓（spleen）などを養う。"
+          "note": "腹大動脈（abdominal aorta）の最初の前方の枝（branch）で、第12胸椎（twelfth thoracic vertebra）の高さで出る。長さ1〜2cmで、すぐに左胃動脈（left gastric artery）・脾動脈（splenic artery）・総肝動脈（common hepatic artery）に分かれ、胃（stomach）・肝臓（liver）・脾臓（spleen）などを養う。"
         },
         {
           "id": "splenic-artery", "ja": "脾動脈", "yomi": "ひどうみゃく", "en": "splenic artery", "la": "arteria splenica",
@@ -970,14 +970,14 @@
           "parts": ["superior mesenteric artery", "trunk of superior mesenteric artery"], "level": 1,
           "kanji": "腸間膜の中を通る上の動脈",
           "etym": "mesenteric ← meso-「中間」＋ enteron「腸」",
-          "note": "腹腔動脈（celiac trunk）のすぐ下で腹大動脈（abdominal aorta）から出る。小腸（small intestine）と大腸（large intestine）の右半分を養う。"
+          "note": "腹腔動脈（celiac trunk）のすぐ下（第1腰椎（first lumbar vertebra）の高さ）で腹大動脈（abdominal aorta）から出る。膵頚（neck of pancreas）の後ろから出て、十二指腸（duodenum）の水平部（horizontal part）の前を越えて腸間膜（mesentery）の中を下る。十二指腸の下部から空腸（jejunum）・回腸（ileum）と、大腸（large intestine）の右半分（横行結腸（transverse colon）の右2/3まで）を養う。"
         },
         {
           "id": "inferior-mesenteric-artery", "ja": "下腸間膜動脈", "yomi": "かちょうかんまくどうみゃく", "en": "inferior mesenteric artery", "la": "arteria mesenterica inferior",
           "parts": ["inferior mesenteric artery"], "level": 2,
           "kanji": "腸間膜の中を通る下の動脈",
           "etym": "inferior「下の」＋ mesenteric",
-          "note": "腹大動脈（abdominal aorta）の下部から出て、大腸（large intestine）の左半分と直腸（rectum）の上部を養う。"
+          "note": "第3腰椎（third lumbar vertebra）の高さで腹大動脈（abdominal aorta）から出て、大腸（large intestine）の左半分（横行結腸（transverse colon）の左1/3から S状結腸（sigmoid colon）まで）と直腸（rectum）の上部を養う。最後は上直腸動脈（superior rectal artery）になる。"
         },
         {
           "id": "renal-artery", "ja": "腎動脈", "yomi": "じんどうみゃく", "en": "renal artery", "la": "arteria renalis",
@@ -998,21 +998,21 @@
           "parts": ["internal iliac artery"], "level": 2,
           "kanji": "骨盤の内側へ行く腸骨動脈",
           "etym": "internal ＋ iliac",
-          "note": "骨盤（pelvis）の中の臓器（organ）（膀胱（urinary bladder）・直腸（rectum）など）や殿部（gluteal region）を養う。"
+          "note": "総腸骨動脈（common iliac artery）が仙腸関節（sacro-iliac joint）の前で分かれた内側（medial）の枝（branch）で、小骨盤（lesser pelvis）の中へ下る。膀胱（urinary bladder）・直腸（rectum）・子宮（uterus）など骨盤（pelvis）の中の臓器（organ）と骨盤の壁、殿部（gluteal region）（上殿動脈（superior gluteal artery）・下殿動脈（inferior gluteal artery））、会陰（perineum）（内陰部動脈（internal pudendal artery））、大腿（thigh）の内側（閉鎖動脈（obturator artery））を養う。胎児（fetus）では臍動脈（umbilical arteries）がここから出る。"
         },
         {
           "id": "external-iliac-artery", "ja": "外腸骨動脈", "yomi": "がいちょうこつどうみゃく", "en": "external iliac artery", "la": "arteria iliaca externa",
           "parts": ["external iliac artery"], "level": 2,
           "kanji": "外（脚）へ向かう腸骨動脈",
           "etym": "external ＋ iliac",
-          "note": "鼡径靱帯（inguinal ligament）の下をくぐると大腿動脈（femoral artery）と名前が変わる。"
+          "note": "総腸骨動脈（common iliac artery）が分かれた外側（lateral）の枝（branch）。大腰筋（psoas major）の内側（medial）の縁にそって下り、下腹壁動脈（inferior epigastric artery）と深腸骨回旋動脈を出したあと、鼡径靱帯（inguinal ligament）の下（血管裂孔（vascular lacuna））をくぐると大腿動脈（femoral artery）と名前が変わる。"
         },
         {
           "id": "femoral-artery", "ja": "大腿動脈", "yomi": "だいたいどうみゃく", "en": "femoral artery", "la": "arteria femoralis",
           "parts": ["femoral artery"], "level": 1,
           "kanji": "大腿の動脈",
           "etym": "femoral ← femur「大腿」",
-          "note": "太もも（thigh）の前内側（anteromedial）を下る動脈（artery）。脚の付け根で脈を触れる。カテーテル検査（catheterization）の入口になる。"
+          "note": "外腸骨動脈（external iliac artery）の続きで、太もも（thigh）の前内側（anteromedial）を下る動脈（artery）。鼡径靱帯（inguinal ligament）の中点のすぐ下（大腿三角（femoral triangle））で脈を触れ、カテーテル検査（catheterization）の入口になる。大腿深動脈（deep femoral artery）を出し、内転筋管（adductor canal）を通って内転筋腱裂孔（adductor hiatus）から膝窩（popliteal fossa）へ抜けると膝窩動脈（popliteal artery）になる。"
         },
         {
           "id": "popliteal-artery", "ja": "膝窩動脈", "yomi": "しっかどうみゃく", "en": "popliteal artery", "la": "arteria poplitea",
@@ -1033,7 +1033,7 @@
           "parts": ["posterior tibial artery"], "level": 2,
           "kanji": "脛骨の後ろを走る動脈",
           "etym": "posterior ＋ tibial",
-          "note": "ふくらはぎ（calf）の深くを下り、内くるぶし（medial malleolus）の後ろで脈を触れる。"
+          "note": "膝窩動脈（popliteal artery）の続きで、ふくらはぎ（calf）の深くを脛骨神経（tibial nerve）と並んで下り、内くるぶし（medial malleolus）の後ろで脈を触れる。途中で腓骨動脈（fibular artery）を出し、足の裏（sole）で内側（medial）・外側足底動脈（lateral plantar artery）に分かれる。"
         },
         {
           "id": "pulmonary-trunk", "ja": "肺動脈幹", "yomi": "はいどうみゃくかん", "en": "pulmonary trunk", "la": "truncus pulmonalis",
@@ -1068,14 +1068,14 @@
           "parts": ["inferior vena cava"], "level": 1, "color": "#3b64b8",
           "kanji": "下半身の血液を集める大きな静脈",
           "etym": "vena cava「中が空の静脈」",
-          "note": "人体で最も太い静脈（vein）。腹大動脈（abdominal aorta）の右側を上り、横隔膜（diaphragm）を貫いて右心房（right atrium）へ注ぐ。"
+          "note": "人体で最も太い静脈（vein）。左右の総腸骨静脈（common iliac vein）が第5腰椎（fifth lumbar vertebra）の高さで合わさってでき、腹大動脈（abdominal aorta）の右側を上る。腎静脈（renal vein）・肝静脈（hepatic veins）などを受け、第8胸椎（eighth thoracic vertebra）の高さで横隔膜（diaphragm）の大静脈孔（caval opening）を貫いて右心房（right atrium）へ注ぐ。下半身の静脈血（venous blood）を集める。"
         },
         {
           "id": "brachiocephalic-vein", "ja": "腕頭静脈", "yomi": "わんとうじょうみゃく", "en": "brachiocephalic vein", "la": "vena brachiocephalica",
           "parts": ["brachiocephalic vein"], "level": 2, "color": "#3b64b8",
           "kanji": "腕と頭の血液を集める静脈",
           "etym": "brachio-「腕」＋ cephalic「頭の」",
-          "note": "内頚静脈（internal jugular vein）と鎖骨下静脈（subclavian vein）が合わさってできる。左右があり、合流して上大静脈（superior vena cava）になる。"
+          "note": "内頚静脈（internal jugular vein）と鎖骨下静脈（subclavian vein）が胸鎖関節（sternoclavicular joint）の後ろで合わさってできる（静脈角（venous angle））。左右があり、右の第1肋軟骨（first costal cartilage）の後ろで合流して上大静脈（superior vena cava）になる。左は右の約2倍長く、大動脈弓（arch of aorta）の枝（branch）の前を斜めに右へ横切る。"
         },
         {
           "id": "internal-jugular-vein", "ja": "内頚静脈", "yomi": "ないけいじょうみゃく", "en": "internal jugular vein", "la": "vena jugularis interna",
@@ -1110,7 +1110,7 @@
           "parts": ["basilic vein"], "level": 2, "color": "#3b64b8",
           "kanji": "尺側（小指側）の皮膚の下を走る静脈",
           "etym": "basilic ← アラビア語 al-basilik（内側の）から、とする説がある",
-          "note": "腕（arm）の小指側（ulnar side）の皮下（subcutaneous）を上る静脈（vein）。上腕（arm）の途中で深くに入る。"
+          "note": "腕（arm）の小指側（ulnar side）の皮下（subcutaneous）を上る静脈（vein）。上腕（arm）の中ほどで上腕筋膜（brachial fascia）を貫いて深くに入り、上腕静脈（brachial veins）と合わさって腋窩静脈（axillary vein）になる。"
         },
         {
           "id": "median-cubital-vein", "ja": "肘正中皮静脈", "yomi": "ちゅうせいちゅうひじょうみゃく", "en": "median cubital vein", "la": "vena mediana cubiti",
@@ -1124,7 +1124,7 @@
           "parts": ["azygos vein"], "level": 2, "color": "#3b64b8",
           "kanji": "奇＝対（つい）にならない。右側にだけある静脈",
           "etym": "azygos ← ギリシャ語 a-「ない」＋ zygon「対」",
-          "note": "胸（chest）の右後ろを上り、胸壁（thoracic wall）の静脈血（venous blood）を上大静脈（superior vena cava）へ送る。"
+          "note": "胸椎（thoracic vertebrae）の右前を上り、右の肋間静脈（intercostal vein）と半奇静脈（hemiazygos vein）・副半奇静脈（accessory hemiazygos vein）（左の胸壁（thoracic wall））の血液（blood）を集める。第4胸椎（fourth thoracic vertebra）の高さで右の肺門（hilum of lung）の上を前へ弓なりに越えて上大静脈（superior vena cava）へ注ぐ。上大静脈と下大静脈（inferior vena cava）をつなぐ迂回路（側副路）にもなる。"
         },
         {
           "id": "hepatic-portal-vein", "ja": "門脈", "yomi": "もんみゃく", "en": "hepatic portal vein", "enAlt": ["portal vein"], "la": "vena portae hepatis",
@@ -1159,14 +1159,14 @@
           "parts": ["renal vein"], "level": 2, "color": "#3b64b8",
           "kanji": "腎臓からの静脈",
           "etym": "renal「腎臓の」",
-          "note": "腎臓（kidney）から下大静脈（inferior vena cava）へ注ぐ。左腎静脈（left renal vein）は腹大動脈（abdominal aorta）の前を横切るので長い。"
+          "note": "腎臓（kidney）から下大静脈（inferior vena cava）へ注ぐ。腎門（renal hilum）では腎動脈（renal artery）の前にある。左腎静脈（left renal vein）は上腸間膜動脈（superior mesenteric artery）と腹大動脈（abdominal aorta）の間を通って腹大動脈の前を横切るので長く、左の精巣静脈（testicular vein）（卵巣静脈（ovarian vein））と副腎静脈（suprarenal vein）を受ける。"
         },
         {
           "id": "common-iliac-vein", "ja": "総腸骨静脈", "yomi": "そうちょうこつじょうみゃく", "en": "common iliac vein", "la": "vena iliaca communis",
           "parts": ["common iliac vein"], "level": 3, "color": "#3b64b8",
           "kanji": "腸骨のあたりの静脈の共通の幹",
           "etym": "common ＋ iliac",
-          "note": "左右が合流して下大静脈（inferior vena cava）になる。"
+          "note": "内腸骨静脈（internal iliac vein）と外腸骨静脈（external iliac vein）が仙腸関節（sacro-iliac joint）の前で合わさってできる。左右が第5腰椎（fifth lumbar vertebra）の高さ（腹大動脈（abdominal aorta）の分かれ目より下・右）で合流して下大静脈（inferior vena cava）になる。左は右総腸骨動脈の後ろをくぐる。"
         },
         {
           "id": "femoral-vein", "ja": "大腿静脈", "yomi": "だいたいじょうみゃく", "en": "femoral vein", "la": "vena femoralis",
@@ -1187,7 +1187,7 @@
           "parts": ["small saphenous vein"], "level": 2, "color": "#3b64b8",
           "kanji": "ふくらはぎの皮膚の下を走る静脈",
           "etym": "small ＋ saphenous",
-          "note": "足（foot）の外側（lateral）からふくらはぎ（calf）の後ろを上り、ひざの裏で膝窩静脈（popliteal vein）へ注ぐ。"
+          "note": "足（foot）の外側（lateral）から外くるぶし（lateral malleolus）の後ろを通ってふくらはぎ（calf）の後ろを上り、ひざの裏で膝窩静脈（popliteal vein）へ注ぐ。腓腹神経（sural nerve）と並ぶ。"
         },
         {
           "id": "pulmonary-veins", "ja": "肺静脈", "yomi": "はいじょうみゃく", "en": "pulmonary veins", "enAlt": ["pulmonary vein"], "la": "venae pulmonales",
@@ -1201,7 +1201,7 @@
           "parts": ["spleen"], "level": 1, "color": "#8e3b5a",
           "kanji": "脾＝ひ。内臓の一つ",
           "etym": "spleen ← ギリシャ語 splen。ラテン語では lien",
-          "note": "左上腹部（left upper abdomen）、胃（stomach）の後ろにあるリンパ性（lymphoid）の器官（organ）。古くなった赤血球（red blood cell）をこわし、免疫（immunity）にかかわる。"
+          "note": "左上腹部（left upper abdomen）の奥、胃（stomach）の後ろ外側（lateral）にあるリンパ性（lymphoid）の器官（organ）（重さ約100〜150g）。左の第9〜第11肋骨（ninth to eleventh ribs）の内側（medial）にあり、長軸は第10肋骨（tenth rib）にそう。ふつうは肋骨弓（costal arch）の下から触れない。古くなった赤血球（red blood cell）をこわし（赤脾髄（red pulp））、血液（blood）の中の異物に対する免疫（immunity）にかかわる（白脾髄（white pulp））。被膜が薄く、腹（abdomen）を打つと破れて大出血しやすい。"
         },
         {
           "id": "splenic-hilum", "ja": "脾門", "yomi": "ひもん", "en": "splenic hilum", "enAlt": ["hilum of spleen"], "la": "hilum splenicum",
@@ -1694,7 +1694,7 @@
       "group": "体幹",
       "intro": [
         "胃（stomach）・腸（intestine）・膵臓（pancreas）・脾臓（spleen）の静脈血（venous blood）は、動脈（artery）とほぼ同じ名前の静脈（vein）を通って門脈（hepatic portal vein）に集まり、肝臓（liver）へ行く。上腸間膜静脈（superior mesenteric vein）には小腸（small intestine）と右半分の結腸（colon）から、脾静脈（splenic vein）には胃の大弯（greater curvature）の左と膵臓から、下腸間膜静脈（inferior mesenteric vein）には左半分の結腸と直腸（rectum）の上から集まる。",
-        "門脈と大静脈（vena cava）の吻合（anastomosis）: 左胃静脈（left gastric vein）は食道下部（lower esophagus）で、上直腸静脈（superior rectal vein）は直腸で、大静脈系（caval system）の静脈とつながる。肝硬変（cirrhosis）で門脈の流れが悪くなると、ここがふくれて食道静脈瘤（esophageal varices）・痔核（hemorrhoid）になる。"
+        "門脈と大静脈（vena cava）の吻合（anastomosis）: 左胃静脈（left gastric vein）は食道下部（lower esophagus）で、上直腸静脈（superior rectal vein）は直腸で、大静脈系（caval system）の静脈とつながる。肝硬変（cirrhosis）で門脈の流れが悪くなると、ここがふくれて食道静脈瘤（esophageal varices）・直腸の静脈瘤（varix）になる（ふつうの痔核（hemorrhoid）は門脈の圧とはあまり関係しない）。"
       ],
       "terms": [
         {
@@ -1772,7 +1772,7 @@
           "parts": ["superior rectal vein"], "level": 3, "color": "#3b64b8",
           "kanji": "直腸の上の部分の静脈",
           "etym": "superior「上の」＋ rectal「直腸の」（ラテン語 rectum＝まっすぐな）",
-          "note": "直腸（rectum）の上の部分の血液（blood）を集め、上へ続いて下腸間膜静脈（inferior mesenteric vein）になる。直腸の壁の静脈叢（venous plexus）で、内腸骨静脈（internal iliac vein）へ行く中・下直腸静脈（inferior rectal vein）とつながる（門脈（hepatic portal vein）と大静脈（vena cava）の吻合（anastomosis）。内痔核（internal hemorrhoid）にかかわる）。"
+          "note": "直腸（rectum）の上の部分の血液（blood）を集め、上へ続いて下腸間膜静脈（inferior mesenteric vein）になる。直腸の壁の静脈叢（venous plexus）で、内腸骨静脈（internal iliac vein）へ行く中直腸静脈（middle rectal vein）・下直腸静脈（inferior rectal vein）とつながる（門脈（hepatic portal vein）と大静脈（vena cava）の吻合（anastomosis））。門脈の圧が上がると、ここが直腸の静脈瘤（varix）になる。"
         },
         {
           "id": "suprarenal-vein", "ja": "副腎静脈", "yomi": "ふくじんじょうみゃく", "en": "suprarenal vein", "la": "vena suprarenalis",
@@ -2070,7 +2070,7 @@
           "id": "internal-rectal-venous-plexus", "ja": "内直腸静脈叢", "yomi": "ないちょくちょうじょうみゃくそう", "en": "internal rectal venous plexus", "la": "plexus venosus rectalis internus", "plate": "rectum-anal", "level": 2,
           "kanji": "直腸の内側（粘膜の下）の静脈の叢（くさむら＝網）",
           "etym": "plexus「編んだもの・網」（ラテン語）",
-          "note": "肛門柱（anal columns）の粘膜（mucosa）の下にある静脈（vein）の網。上は上直腸静脈（superior rectal vein）から下腸間膜静脈（inferior mesenteric vein）・門脈（hepatic portal vein）へ、下は中・下直腸静脈（inferior rectal vein）から内腸骨静脈（internal iliac vein）（大静脈（vena cava））へ流れるので、門脈と大静脈がつながる所の1つ（門脈圧（portal pressure）が高いと太くなる）。ふくらんだものが内痔核（internal hemorrhoid）。"
+          "note": "肛門柱（anal columns）の粘膜（mucosa）の下にある静脈（vein）の網。上は上直腸静脈（superior rectal vein）から下腸間膜静脈（inferior mesenteric vein）・門脈（hepatic portal vein）へ、下は中直腸静脈（middle rectal vein）・下直腸静脈（inferior rectal vein）から内腸骨静脈（internal iliac vein）（大静脈（vena cava））へ流れるので、門脈と大静脈がつながる所の1つ（門脈圧（portal pressure）が高いと太くなる）。ふくらんだものが内痔核（internal hemorrhoid）。"
         },
         {
           "id": "external-rectal-venous-plexus", "ja": "外直腸静脈叢", "yomi": "がいちょくちょうじょうみゃくそう", "en": "external rectal venous plexus", "la": "plexus venosus rectalis externus", "plate": "rectum-anal", "level": 3,
@@ -2091,7 +2091,7 @@
           "parts": ["celiac trunk", "superior mesenteric artery", "trunk of superior mesenteric artery", "inferior mesenteric artery"], "level": 2,
           "kanji": "腹側（前）へ出る、臓器（内臓）への枝",
           "etym": "ventral「腹側の」＋ visceral「内臓の」（ラテン語 viscera）＋ branch「枝」",
-          "note": "腹大動脈（abdominal aorta）の前から1本ずつ（左右の対にならずに）出る3本の枝（branch）（不対性臓側枝）。腹腔動脈（celiac trunk）（第12胸椎（twelfth thoracic vertebra）の高さ）が前腸（foregut）（胃（stomach）・十二指腸（duodenum）の上半・肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）・脾臓（spleen））、上腸間膜動脈（superior mesenteric artery）（第1腰椎（first lumbar vertebra））が中腸（midgut）（十二指腸の下半〜横行結腸（transverse colon）の右2/3）、下腸間膜動脈（inferior mesenteric artery）（第3腰椎（third lumbar vertebra））が後腸（hindgut）（横行結腸の左1/3〜直腸（rectum）の上部）を養う。腹膜腔（peritoneal cavity）に出た腹膜内器官（intraperitoneal organs）へは間膜（mesentery）の中を通って届く。"
+          "note": "腹大動脈（abdominal aorta）の前から1本ずつ（左右の対にならずに）出る3本の枝（branch）（不対性臓側枝）。腹腔動脈（celiac trunk）（第12胸椎（twelfth thoracic vertebra）の高さ）が前腸（foregut）（食道（esophagus）の下端（inferior end）・胃（stomach）・十二指腸（duodenum）の上半・肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas））と脾臓（spleen）、上腸間膜動脈（superior mesenteric artery）（第1腰椎（first lumbar vertebra））が中腸（midgut）（十二指腸の下半〜横行結腸（transverse colon）の右2/3）、下腸間膜動脈（inferior mesenteric artery）（第3腰椎（third lumbar vertebra））が後腸（hindgut）（横行結腸の左1/3〜直腸（rectum）の上部）を養う。腹膜腔（peritoneal cavity）に出た腹膜内器官（intraperitoneal organs）へは間膜（mesentery）の中を通って届く。"
         },
         {
           "id": "lateral-visceral-branches-of-abdominal-aorta", "ja": "外側臓側枝（腹大動脈）", "yomi": "がいそくぞうそくし", "en": "lateral visceral branches", "enAlt": ["paired visceral branches"],

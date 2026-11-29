@@ -45,7 +45,7 @@
           "parts": ["axis"], "level": 2,
           "kanji": "回る軸になる椎骨",
           "etym": "axis ← ラテン語「軸」",
-          "note": "第2頚椎（second cervical vertebra）。椎体（vertebral body）から上へ歯突起（dens）が出る（もとは環椎（atlas）の椎体だった部分）。環椎は頭をのせたまま、この歯突起を軸に左右に約30°ずつ回る（正中（median）・外側環軸関節（lateral atlanto-axial joint））。軸椎の名はこのため。"
+          "note": "第2頚椎（second cervical vertebra）。椎体（vertebral body）から上へ歯突起（dens）が出る（もとは環椎（atlas）の椎体だった部分）。環椎は頭をのせたまま、この歯突起を軸に左右に約40°ずつ回る（正中（median）・外側環軸関節（lateral atlanto-axial joint））。軸椎の名はこのため。"
         },
         {
           "id": "cervical-vertebrae", "ja": "頚椎", "yomi": "けいつい", "en": "cervical vertebrae", "enAlt": ["cervical vertebra"], "la": "vertebrae cervicales",
@@ -59,7 +59,7 @@
           "parts": ["* thoracic vertebra"], "level": 1,
           "kanji": "胸の高さの椎骨",
           "etym": "thoracic ← ギリシャ語 thorax「胸・胸当て」",
-          "note": "胸（chest）の背骨（backbone）。12個（T1〜T12）。椎体（vertebral body）の横（肋骨窩（costal facet））と横突起（transverse process）（横突肋骨窩（transverse costal facet））に肋骨（ribs）と関節（joint）する面があるのが目印。棘突起（spinous process）は長く下へ傾き、第5〜第8胸椎（fifth to eighth thoracic vertebrae）で最も急（心臓（heart）の真後ろで、後ろへ反る動きが制限される）。"
+          "note": "胸（chest）の背骨（backbone）。12個（T1〜T12）。椎体（vertebral body）の横（肋骨窩（costal facet））と横突起（transverse process）（横突肋骨窩（transverse costal facet））に肋骨（ribs）と関節（joint）する面があるのが目印。棘突起（spinous process）は長く下へ傾き、第5〜第8胸椎（fifth to eighth thoracic vertebrae）で最も急（瓦のように重なり、後ろへ反る動きを制限する）。"
         },
         {
           "id": "lumbar-vertebrae", "ja": "腰椎", "yomi": "ようつい", "en": "lumbar vertebrae", "enAlt": ["lumbar vertebra"], "la": "vertebrae lumbales",
@@ -394,7 +394,7 @@
           "parts": ["first lumbar vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から1番目の腰椎",
           "etym": "first「1番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
-          "note": "幽門平面（transpyloric plane）（頚切痕（jugular notch）と恥骨結合（pubic symphysis）の上縁（superior border）の中点を通る水平面（horizontal plane））はおよそ第1腰椎の高さで、幽門（pylorus）・膵頭（head of pancreas）・腎門（renal hilum）が並ぶ。成人の脊髄（spinal cord）の下端（inferior end）（脊髄円錐（conus medullaris））は第1〜第2腰椎（first to second lumbar vertebrae）の高さ。"
+          "note": "幽門平面（transpyloric plane）（頚切痕（jugular notch）と恥骨結合（pubic symphysis）の上縁（superior border）の中点を通る水平面（horizontal plane））はおよそ第1腰椎の高さで、幽門（pylorus）・膵頚（neck of pancreas）・腎門（renal hilum）が並ぶ。成人の脊髄（spinal cord）の下端（inferior end）（脊髄円錐（conus medullaris））は第1〜第2腰椎（first to second lumbar vertebrae）の高さ。"
         },
         {
           "id": "second-lumbar-vertebra", "ja": "第2腰椎", "yomi": "だいにようつい", "en": "second lumbar vertebra", "la": "vertebra lumbalis II",
@@ -497,7 +497,7 @@
           "id": "intervertebral-foramen", "ja": "椎間孔", "yomi": "ついかんこう", "en": "intervertebral foramen", "la": "foramen intervertebrale",
           "of": "lumbar-vertebrae", "parts": ["third lumbar vertebra", "fourth lumbar vertebra"], "level": 2,
           "kanji": "椎骨の間の孔",
-          "note": "上下の椎骨（vertebra）の間に横に開く孔。上の椎骨の下椎切痕（inferior vertebral notch）と下の椎骨の上椎切痕（superior vertebral notch）でできる。脊髄神経（spinal nerve）がここから出ていく。椎間板ヘルニア（herniated disc）で神経（nerve）が圧迫される所。（図は第3・第4腰椎（third and fourth lumbar vertebrae）の間）",
+          "note": "上下の椎骨（vertebra）の間に横に開く孔。上の椎骨の下椎切痕（inferior vertebral notch）と下の椎骨の上椎切痕（superior vertebral notch）でできる。脊髄神経（spinal nerve）がここから出ていく。椎間板ヘルニア（herniated disc）や骨（bone）のとげ（骨棘）で神経根（nerve root）が圧迫される所。（図は第3・第4腰椎（third and fourth lumbar vertebrae）の間）",
           "passes": "脊髄神経"
         },
         {
@@ -564,7 +564,7 @@
           "id": "transverse-costal-facet", "ja": "横突肋骨窩", "yomi": "おうとつろっこつか", "en": "transverse costal facet", "la": "fovea costalis processus transversi",
           "of": "thoracic-vertebrae", "parts": ["sixth thoracic vertebra"], "level": 2, "from": [-1, 0.3, -0.3],
           "kanji": "横突起にある肋骨のくぼみ",
-          "note": "胸椎（thoracic vertebrae）の横突起（transverse process）の先の前の面にある丸い関節面（articular surface）。同じ番号の肋骨（ribs）の肋骨結節（tubercle of rib）と関節（joint）する（肋横突関節（costotransverse joint））。第11・第12胸椎（eleventh and twelfth thoracic vertebrae）には無い（第11・第12肋骨（eleventh and twelfth ribs）が短いため）。（図は第6胸椎（sixth thoracic vertebra））"
+          "note": "胸椎（thoracic vertebrae）の横突起（transverse process）の先の前の面にある丸い関節面（articular surface）。同じ番号の肋骨（ribs）の肋骨結節（tubercle of rib）と関節（joint）する（肋横突関節（costotransverse joint））。第11・第12胸椎（eleventh and twelfth thoracic vertebrae）には無い（第11・第12肋骨（eleventh and twelfth ribs）は肋骨結節がはっきりせず、横突起と関節しない）。（図は第6胸椎（sixth thoracic vertebra））"
         },
         {
           "id": "anterior-arch-of-atlas", "ja": "前弓（環椎）", "yomi": "ぜんきゅう", "en": "anterior arch of atlas", "la": "arcus anterior atlantis",
@@ -596,7 +596,7 @@
           "of": "atlas", "level": 2,
           "kanji": "歯突起を受けるくぼみ",
           "etym": "dens ← ラテン語「歯」",
-          "note": "環椎（atlas）の前弓（anterior arch）の後ろの面の中央にある、丸い小さな関節面（articular surface）。軸椎（axis）の歯突起（dens）が接し、頭を左右に回すときは、頭をのせたまま環椎が歯突起のまわりを回る（左右に約30°ずつ）。"
+          "note": "環椎（atlas）の前弓（anterior arch）の後ろの面の中央にある、丸い小さな関節面（articular surface）。軸椎（axis）の歯突起（dens）が接し、頭を左右に回すときは、頭をのせたまま環椎が歯突起のまわりを回る（左右に約40°ずつ）。"
         },
         {
           "id": "carotid-tubercle", "ja": "頚動脈結節", "yomi": "けいどうみゃくけっせつ", "en": "carotid tubercle", "la": "tuberculum caroticum",
@@ -642,7 +642,7 @@
           "of": "sacrum", "level": 2,
           "kanji": "岬（みさき）のように突き出た角",
           "etym": "promontory ← ラテン語 promontorium「岬」",
-          "note": "仙骨（sacrum）の上端（superior end）の前の縁が前へ突き出した所。脊柱（vertebral column）で最も鋭く前に出る。骨盤（pelvis）の入口の後ろの目印で、ここから恥骨結合（pubic symphysis）の後ろまでが真結合線（true conjugate）（日本人女性で約11cm、9cm以下は狭骨盤（contracted pelvis））。"
+          "note": "仙骨（sacrum）の上端（superior end）の前の縁が前へ突き出した所。脊柱（vertebral column）で最も鋭く前に出る。骨盤（pelvis）の入口の後ろの目印で、ここから恥骨結合（pubic symphysis）の後面（posterior surface）までが真結合線（true conjugate）（産科結合線。日本人女性で約11cm）。これが短いと産道（birth canal）が狭い（狭骨盤（contracted pelvis）。『骨学実習の手びき』では9cm以下、いまの産科では9.5cm未満）。"
         },
         {
           "id": "apex-of-sacrum", "ja": "仙骨尖", "yomi": "せんこつせん", "en": "apex of sacrum", "la": "apex ossis sacri",
@@ -936,7 +936,7 @@
           "of": "axis", "level": 3,
           "kanji": "軸椎の上の関節面",
           "etym": "facet ← フランス語 facette「小さな面」",
-          "note": "軸椎（axis）の歯突起（dens）の両わきにある、丸く平らな関節面（articular surface）。ほかの椎骨（vertebra）の上関節突起（superior articular process）にあたるが、突起（process）にならずに面になっている。環椎（atlas）の下関節窩（inferior articular facet）と外側環軸関節（lateral atlanto-axial joint）をつくり、頭を回すとき環椎がこの上をすべる（左右に約30°ずつ）。"
+          "note": "軸椎（axis）の歯突起（dens）の両わきにある、丸く平らな関節面（articular surface）。ほかの椎骨（vertebra）の上関節突起（superior articular process）にあたるが、突起（process）にならずに面になっている。環椎（atlas）の下関節窩（inferior articular facet）と外側環軸関節（lateral atlanto-axial joint）をつくり、頭を回すとき環椎がこの上をすべる（左右に約40°ずつ）。"
         },
         {
           "id": "coccygeal-cornu", "ja": "尾骨角", "yomi": "びこつかく", "en": "coccygeal cornu", "enAlt": ["coccygeal horn"], "la": "cornu coccygeum",
@@ -1042,7 +1042,7 @@
           "parts": ["scaphoid"], "level": 2,
           "kanji": "舟の形をした骨",
           "etym": "scaphoid ← ギリシャ語 skaphe「小舟」＋ -oid「〜の形」",
-          "note": "手根骨（carpal bones）の近位列（proximal row）で最も親指側（radial side）。転んで手（hand）をついたときに骨折（fracture）しやすい。足（foot）にも同じ名前の骨（bone）がある。"
+          "note": "手根骨（carpal bones）の近位列（proximal row）で最も親指側（radial side）。転んで手（hand）をついたときに最も骨折（fracture）しやすい手根骨で、折れると手首（wrist）の母指側（radial side）のくぼみ（解剖学的嗅ぎタバコ入れ（anatomical snuffbox））を押すと痛む。血管（blood vessel）がおもに遠位（distal）から入るので、中ほどのくびれた所で折れると近位（proximal）の骨片が壊死（necrosis）しやすい。足（foot）にも同じ名前の骨（bone）がある。"
         },
         {
           "id": "lunate", "ja": "月状骨", "yomi": "げつじょうこつ", "en": "lunate", "enAlt": ["lunate bone"], "la": "os lunatum",
@@ -1076,21 +1076,21 @@
           "parts": ["trapezoid"], "level": 2,
           "kanji": "菱形（ひしがた）の小さいほう",
           "etym": "trapezoid ← trapezium ＋ -oid「〜の形」",
-          "note": "手根骨（carpal bones）の遠位列（distal row）で大菱形骨（trapezium）の小指側（ulnar side）となり。"
+          "note": "手根骨（carpal bones）の遠位列（distal row）で大菱形骨（trapezium）の小指側（ulnar side）となり。小さなくさび形の骨（bone）で、第2中手骨（second metacarpal）の底がはまり込む。"
         },
         {
           "id": "capitate", "ja": "有頭骨", "yomi": "ゆうとうこつ", "en": "capitate", "enAlt": ["capitate bone"], "la": "os capitatum",
           "parts": ["capitate"], "level": 2,
           "kanji": "頭（丸い頭部）を有する骨",
           "etym": "capitate ← ラテン語 caput「頭」",
-          "note": "手根骨（carpal bones）のなかで最も大きい骨（bone）。遠位列（distal row）の中央にある。"
+          "note": "手根骨（carpal bones）のなかで最も大きい骨（bone）。遠位列（distal row）の中央にあり、丸い頭が近位列（proximal row）の舟状骨（scaphoid）・月状骨（lunate）のくぼみにはまる（手根中央関節）。遠位（distal）で第3中手骨（third metacarpal）と関節（joint）する。"
         },
         {
           "id": "hamate", "ja": "有鈎骨", "yomi": "ゆうこうこつ", "en": "hamate", "enAlt": ["hamate bone"], "la": "os hamatum",
           "parts": ["hamate"], "level": 2,
           "kanji": "鈎（かぎ）を有する骨。手のひら側に鈎状の突起がある",
           "etym": "hamate ← ラテン語 hamus「釣り針・鈎」",
-          "note": "手根骨（carpal bones）の遠位列（distal row）で最も小指側（ulnar side）。"
+          "note": "手根骨（carpal bones）の遠位列（distal row）で最も小指側（ulnar side）。手のひら（palm）側へ鈎（有鈎骨鈎（hook of hamate））が突き出して屈筋支帯（flexor retinaculum）が付き、手根管（carpal tunnel）の内側（medial）の壁になる。遠位（distal）で第4・第5中手骨（fourth and fifth metacarpals）と関節（joint）する。"
         },
         {
           "id": "metacarpals", "ja": "中手骨", "yomi": "ちゅうしゅこつ", "en": "metacarpals", "enAlt": ["metacarpal bones", "metacarpal"], "la": "ossa metacarpi",
@@ -1463,7 +1463,7 @@
         {
           "id": "head-of-radius", "ja": "橈骨頭", "yomi": "とうこつとう", "en": "head of radius", "enAlt": ["radial head"], "la": "caput radii",
           "of": "radius", "level": 1,
-          "note": "橈骨（radius）の上端（superior end）の円盤形の部分。上面（superior surface）のくぼみで上腕骨小頭（capitulum of humerus）と、側面（関節環状面（articular circumference））で尺骨（ulna）の橈骨切痕（radial notch）と接し、前腕（forearm）をひねるとその場で回る。2〜6歳の子では腕（arm）を急に引くと輪状靱帯（annular ligament）から抜けかける（肘内障（pulled elbow））。"
+          "note": "橈骨（radius）の上端（superior end）の円盤形の部分。上面（superior surface）のくぼみで上腕骨小頭（capitulum of humerus）と、側面（関節環状面（articular circumference））で尺骨（ulna）の橈骨切痕（radial notch）と接し、前腕（forearm）をひねるとその場で回る。幼い子（1〜5歳ごろ）では腕（arm）を急に引くと輪状靱帯（annular ligament）から抜けかける（肘内障（pulled elbow））。"
         },
         {
           "id": "neck-of-radius", "ja": "橈骨頚", "yomi": "とうこつけい", "en": "neck of radius", "enAlt": ["radial neck"], "la": "collum radii",
@@ -1619,7 +1619,7 @@
           "id": "articular-circumference-of-radius", "ja": "関節環状面（橈骨）", "yomi": "かんせつかんじょうめん", "en": "articular circumference of radius", "la": "circumferentia articularis radii",
           "of": "radius", "level": 2,
           "kanji": "輪のようにまわる関節面",
-          "note": "橈骨頭（head of radius）の円盤の側面の関節面（articular surface）。尺骨（ulna）の橈骨切痕（radial notch）と上橈尺関節（proximal radio-ulnar joint）をつくり、輪状靱帯（annular ligament）に囲まれてその場で回る。2〜6歳の子では腕（arm）を急に引っぱると橈骨頭が輪状靱帯から抜けかける（肘内障（pulled elbow））。"
+          "note": "橈骨頭（head of radius）の円盤の側面の関節面（articular surface）。尺骨（ulna）の橈骨切痕（radial notch）と上橈尺関節（proximal radio-ulnar joint）をつくり、輪状靱帯（annular ligament）に囲まれてその場で回る。幼い子（1〜5歳ごろ）では腕（arm）を急に引っぱると橈骨頭が輪状靱帯から抜けかける（肘内障（pulled elbow））。"
         },
         {
           "id": "ulnar-notch-of-radius", "ja": "尺骨切痕", "yomi": "しゃっこつせっこん", "en": "ulnar notch of radius", "la": "incisura ulnaris radii",
@@ -1797,7 +1797,7 @@
       "group": "下肢",
       "intro": [
         "足根骨（tarsal bones）は7個: 近位列（proximal row）の距骨（talus）・踵骨（calcaneus）と、遠位列（distal row）の舟状骨（navicular）・内側楔状骨（medial cuneiform）・中間楔状骨（intermediate cuneiform）・外側楔状骨（lateral cuneiform）・立方骨（cuboid）。足（foot）では体重を受ける足根骨が大きく、指骨（phalanges）は小さい。",
-        "足の骨（bone）は2つの列に分かれる。内側（medial）の列（踵骨・距骨・舟状骨・楔状骨（cuneiform bones）・第1〜第3中足骨（first to third metatarsals））はアーチ（arch）が高く、歩くときのばねになる。外側（lateral）の列（踵骨・立方骨・第4・第5中足骨（fourth and fifth metatarsals））はアーチが低く、体重を支える。横にもアーチがあり、土踏まず（arch of foot）をつくる。",
+        "足の骨（bone）は2つの列に分かれる。内側（medial）の列（踵骨・距骨・舟状骨・楔状骨（cuneiform bones）・第1〜第3中足骨（first to third metatarsals））はアーチ（arch）が高く、歩くときのばねになる。外側（lateral）の列（踵骨・立方骨・第4・第5中足骨（fourth and fifth metatarsals））はアーチが低く、体重を支える。横にもアーチがある。土踏まず（arch of foot）は内側の縦のアーチがつくる。",
         "足の切断に使われた関節（joint）の名前が残っている: 横足根関節（transverse tarsal joint）（ショパール関節（Chopart joint））と足根中足関節（tarsometatarsal joints）（リスフラン関節（Lisfranc joint））。"
       ],
       "terms": [
@@ -1829,14 +1829,14 @@
           "parts": ["navicular bone of foot"], "level": 2,
           "kanji": "舟の形をした骨",
           "etym": "navicular ← ラテン語 navis「船」",
-          "note": "距骨（talus）の前、足（foot）の内側（medial）にある足根骨（tarsal bones）。手（hand）にも同じ名前の骨（bone）がある。"
+          "note": "距骨（talus）の前、足（foot）の内側（medial）にある足根骨（tarsal bones）。後ろで距骨頭（head of talus）と、前で3個の楔状骨（cuneiform bones）と関節（joint）する。内側に出る舟状骨粗面（tuberosity of navicular）に後脛骨筋（tibialis posterior）の腱（tendon）が付き、土踏まず（arch of foot）の内側で触れる。手（hand）にも同じ名前の骨（bone）がある。"
         },
         {
           "id": "cuboid", "ja": "立方骨", "yomi": "りっぽうこつ", "en": "cuboid", "enAlt": ["cuboid bone"], "la": "os cuboideum",
           "parts": ["cuboid bone"], "level": 2,
           "kanji": "立方体のような形の骨",
           "etym": "cuboid ← cube「立方体」＋ -oid「〜の形」",
-          "note": "踵骨（calcaneus）の前、足（foot）の外側（lateral）にある足根骨（tarsal bones）。第4・第5中足骨（fourth and fifth metatarsals）と関節（joint）をつくる。"
+          "note": "踵骨（calcaneus）の前、足（foot）の外側（lateral）にある足根骨（tarsal bones）。第4・第5中足骨（fourth and fifth metatarsals）と関節（joint）をつくる。下面（inferior surface）の溝（長腓骨筋腱溝（groove for tendon of fibularis longus））を長腓骨筋（fibularis longus）の腱（tendon）が通って足の裏（sole）へ回る。"
         },
         {
           "id": "cuneiforms", "ja": "楔状骨", "yomi": "けつじょうこつ", "en": "cuneiform bones", "enAlt": ["cuneiforms", "cuneiform"], "la": "ossa cuneiformia",
@@ -1853,7 +1853,7 @@
           "note": "足の甲（dorsum of foot）にある5本の骨（bone）。親指側（radial side）から第1〜第5中足骨（first to fifth metatarsals）と数える。第1中足骨（first metatarsal）はとびぬけて太い。第2中足骨（second metatarsal）の底は3つの楔状骨（cuneiform bones）の間に入り込み、足根中足関節（tarsometatarsal joints）（リスフラン関節（Lisfranc joint））をほとんど動かなくしている。"
         },
         {
-          "id": "phalanges-foot", "check": true, "ja": "指骨（足）", "jaAlt": ["趾骨", "指節骨（足）"], "yomi": "しこつ", "en": "phalanges of foot", "enAlt": ["phalanges", "phalanx"], "la": "ossa digitorum pedis",
+          "id": "phalanges-foot", "ja": "指骨（足）", "jaAlt": ["趾骨", "指節骨（足）"], "yomi": "しこつ", "en": "phalanges of foot", "enAlt": ["phalanges", "phalanx"], "la": "ossa digitorum pedis",
           "parts": ["* phalanx of * toe"], "level": 1,
           "kanji": "足の指の骨",
           "etym": "phalanx ← ギリシャ語「兵士の隊列」",
@@ -2072,13 +2072,13 @@
           "id": "ischial-spine", "ja": "坐骨棘", "yomi": "ざこつきょく", "en": "ischial spine", "la": "spina ischiadica",
           "of": "hip-bone", "level": 2,
           "kanji": "坐骨の棘（とげ）",
-          "note": "大坐骨切痕（greater sciatic notch）の下の、後ろ内側（medial）へとがった突起（process）。左右の距離が骨盤（pelvis）の出口の広さの目安になる（産科で重要）。"
+          "note": "大坐骨切痕（greater sciatic notch）の下の、後ろ内側（medial）へとがった突起（process）。仙棘靱帯（sacrospinous ligament）が付く。左右の坐骨棘の間（棘間径）は小骨盤（lesser pelvis）の中で最も狭い所で、分娩で胎児（fetus）の頭が通れるかの目安になる（産科で重要）。"
         },
         {
           "id": "lesser-sciatic-notch", "ja": "小坐骨切痕", "yomi": "しょうざこつせっこん", "en": "lesser sciatic notch", "la": "incisura ischiadica minor",
           "of": "hip-bone", "level": 2,
           "kanji": "小さい坐骨の切痕",
-          "note": "坐骨棘（ischial spine）と坐骨結節（ischial tuberosity）の間の小さな切れこみ。靱帯（ligament）で囲まれて小坐骨孔（lesser sciatic foramen）になる。"
+          "note": "坐骨棘（ischial spine）と坐骨結節（ischial tuberosity）の間の小さな切れこみ。靱帯（ligament）（仙棘靱帯（sacrospinous ligament）・仙結節靱帯（sacrotuberous ligament））で囲まれて小坐骨孔（lesser sciatic foramen）になる。内閉鎖筋（obturator internus）の腱（tendon）が骨盤（pelvis）から出て、陰部神経（pudendal nerve）・内陰部動静脈（internal pudendal vessels）が会陰（perineum）へ入る所。"
         },
         {
           "id": "ischial-tuberosity", "ja": "坐骨結節", "yomi": "ざこつけっせつ", "en": "ischial tuberosity", "la": "tuber ischiadicum",
@@ -2177,7 +2177,7 @@
           "id": "intertrochanteric-line", "ja": "転子間線", "yomi": "てんしかんせん", "en": "intertrochanteric line", "la": "linea intertrochanterica",
           "of": "femur", "level": 2,
           "kanji": "転子の間の線",
-          "note": "前面（anterior surface）で大転子（greater trochanter）と小転子（lesser trochanter）を結ぶ線。股関節（hip joint）の関節包（joint capsule）と腸骨大腿靱帯（iliofemoral ligament）が付く。"
+          "note": "前面（anterior surface）で大転子（greater trochanter）から小転子（lesser trochanter）の方へ斜めに下る粗い線（小転子までは達しない）。股関節（hip joint）の関節包（joint capsule）と腸骨大腿靱帯（iliofemoral ligament）が付く。"
         },
         {
           "id": "gluteal-tuberosity", "ja": "殿筋粗面", "yomi": "でんきんそめん", "en": "gluteal tuberosity", "la": "tuberositas glutea",
@@ -2290,7 +2290,7 @@
           "of": "tibia", "level": 1,
           "kanji": "内側の果（木の実のような丸い出っぱり）",
           "etym": "malleolus ← ラテン語「小さな槌（つち）」(malleus 槌)",
-          "note": "脛骨（tibia）の下端（inferior end）の内側（medial）の突出。内くるぶし（medial malleolus）。"
+          "note": "脛骨（tibia）の下端（inferior end）の内側（medial）の突出。内くるぶし（medial malleolus）。先から足根骨（tarsal bones）へ三角靱帯（deltoid ligament）（内側靱帯（medial ligament））が広がり、後ろの果溝を後脛骨筋（tibialis posterior）と長趾屈筋（flexor digitorum longus）の腱（tendon）が回る。すぐ後ろで後脛骨動脈（posterior tibial artery）の拍動（pulsation）を触れる。"
         },
         {
           "id": "head-of-fibula", "ja": "腓骨頭", "yomi": "ひこつとう", "en": "head of fibula", "enAlt": ["fibular head"], "la": "caput fibulae",
@@ -2851,7 +2851,7 @@
           "parts": ["occipital bone"], "level": 1,
           "kanji": "頭の後ろの骨",
           "etym": "occipital ← ラテン語 occiput「後頭部」(ob 反対側 ＋ caput 頭)",
-          "note": "頭の後ろと底をつくる骨（bone）。大後頭孔（foramen magnum）があり、脊髄（spinal cord）が通る。環椎（atlas）と関節（joint）をつくる。"
+          "note": "頭の後ろと底をつくる骨（bone）。底の大後頭孔（foramen magnum）を延髄（medulla oblongata）（から脊髄（spinal cord）への移り目）と椎骨動脈（vertebral artery）が通り、その両わきの後頭顆（occipital condyle）で環椎（atlas）と関節（joint）する（環椎後頭関節（atlanto-occipital joint））。後ろの外後頭隆起（external occipital protuberance）は皮膚（skin）の上から触れる。"
         },
         {
           "id": "sphenoid-bone", "ja": "蝶形骨", "yomi": "ちょうけいこつ", "en": "sphenoid bone", "enAlt": ["sphenoid"], "la": "os sphenoidale",
@@ -2865,21 +2865,21 @@
           "parts": ["ethmoid"], "level": 2,
           "kanji": "篩（ふるい）のように小さな穴が多い骨",
           "etym": "ethmoid ← ギリシャ語 ethmos「ふるい」＋ -oid",
-          "note": "左右の眼窩（orbit）の間、鼻腔（nasal cavity）の上にある骨（bone）。穴（篩板（cribriform plate））を嗅神経（olfactory nerve）が通る。"
+          "note": "左右の眼窩（orbit）の間、鼻腔（nasal cavity）の上にある骨（bone）。上の水平な篩板（cribriform plate）（多くの小さな孔を嗅神経（olfactory nerve）が通る）、正中（median）の垂直板（perpendicular plate）（鼻中隔（nasal septum）の上部）、左右の篩骨迷路（ethmoidal labyrinth）（中に篩骨洞（ethmoidal cells）があり、内側（medial）に上鼻甲介（superior nasal concha）・中鼻甲介（middle nasal concha）が出る）からなる。"
         },
         {
           "id": "maxilla", "ja": "上顎骨", "yomi": "じょうがくこつ", "en": "maxilla", "la": "maxilla",
           "parts": ["maxilla"], "level": 1,
           "kanji": "上あごの骨",
           "etym": "maxilla ← ラテン語「あご」",
-          "note": "上あごをつくる左右1対の骨（bone）。上の歯（tooth）が植わる。中に上顎洞（maxillary sinus）がある。"
+          "note": "上あごをつくる左右1対の骨（bone）。上の歯（tooth）が植わり、眼窩（orbit）の下壁（inferior wall）・鼻腔（nasal cavity）の外側壁（lateral wall）・硬口蓋（hard palate）の前の大部分をつくる。中に上顎洞（maxillary sinus）（副鼻腔（paranasal sinuses）で最大）があり、眼窩の下の眼窩下孔（infra-orbital foramen）から眼窩下神経（infra-orbital nerve）が出る。"
         },
         {
           "id": "mandible", "ja": "下顎骨", "yomi": "かがくこつ", "en": "mandible", "la": "mandibula",
           "parts": ["mandible"], "level": 1,
           "kanji": "下あごの骨",
           "etym": "mandible ← ラテン語 mandere「かむ」",
-          "placing": "オトガイ（chin）を前に、下顎枝（ramus of mandible）を後ろ上へ立てる。下顎枝の上は、後ろが関節突起（articular process）（下顎頭（head of mandible））、前が筋突起（coronoid process）。歯槽部（alveolar part）が上、下顎底（base of mandible）が下。下顎孔（mandibular foramen）・顎舌骨筋線（mylohyoid line）は内面（internal surface）。",
+          "placing": "オトガイ（chin）を前に、下顎枝（ramus of mandible）を後ろ上へ立てる。下顎枝の上は、後ろが関節突起（condylar process）（下顎頭（head of mandible））、前が筋突起（coronoid process）。歯槽部（alveolar part）が上、下顎底（base of mandible）が下。下顎孔（mandibular foramen）・顎舌骨筋線（mylohyoid line）は内面（internal surface）。",
           "note": "下あごの骨（bone）。頭蓋（skull）で唯一大きく動く骨で、側頭骨（temporal bone）と顎関節（temporomandibular joint）をつくる。下の歯（tooth）が植わる。"
         },
         {
@@ -2901,14 +2901,14 @@
           "parts": ["lacrimal bone"], "level": 2,
           "kanji": "涙の通り道にある骨",
           "etym": "lacrimal ← ラテン語 lacrima「涙」",
-          "note": "眼窩（orbit）の内側壁（medial wall）にある、頭蓋（skull）で最も小さい骨（bone）の一つ。涙（tears）を鼻（nose）へ流す管が通る。"
+          "note": "眼窩（orbit）の内側壁（medial wall）にある、頭蓋（skull）で最も小さい骨（bone）の一つ。前の涙嚢窩（fossa for lacrimal sac）に涙嚢（lacrimal sac）が入り、涙（tears）を鼻（nose）へ流す鼻涙管（nasolacrimal duct）の始まりをつくる。"
         },
         {
           "id": "palatine-bone", "ja": "口蓋骨", "yomi": "こうがいこつ", "en": "palatine bone", "la": "os palatinum",
           "parts": ["palatine bone"], "level": 2,
           "kanji": "口蓋＝口の天井",
           "etym": "palatine ← ラテン語 palatum「口蓋」",
-          "note": "口の天井（硬口蓋（hard palate））の後ろの部分をつくる骨（bone）。"
+          "note": "口の天井（硬口蓋（hard palate））の後ろの部分をつくる左右1対の骨（bone）。L字形で、水平板（horizontal plate）が硬口蓋の後ろ1/3、垂直板（perpendicular plate）が鼻腔（nasal cavity）の外側壁（lateral wall）の後ろの部分をつくる。"
         },
         {
           "id": "vomer", "ja": "鋤骨", "yomi": "じょこつ", "en": "vomer", "la": "vomer",
@@ -3107,7 +3107,7 @@
           "of": "temporal-bone", "level": 1,
           "kanji": "外耳の孔",
           "etym": "acoustic ← ギリシャ語 akouein「聞く」",
-          "note": "側頭骨（temporal bone）の外面（external surface）にある、外耳道（external acoustic meatus）の入口の孔。"
+          "note": "側頭骨（temporal bone）の外面（external surface）にある、骨（bone）の外耳道（external acoustic meatus）の入口の孔。まわりの多くは側頭骨の鼓室部（tympanic part of temporal bone）でできる。外耳道の外側（lateral）1/3は軟骨（cartilage）、内側（medial）2/3は骨の管。上の縁は耳眼平面（Frankfort plane）の基準点の1つ。"
         },
         {
           "id": "mastoid-process", "ja": "乳様突起", "yomi": "にゅうようとっき", "en": "mastoid process", "la": "processus mastoideus",
@@ -3135,7 +3135,7 @@
           "id": "styloid-process-of-temporal-bone", "ja": "茎状突起（側頭骨）", "yomi": "けいじょうとっき", "en": "styloid process of temporal bone", "enAlt": ["styloid process"], "la": "processus styloideus ossis temporalis",
           "of": "temporal-bone", "level": 2,
           "kanji": "茎のように細い突起",
-          "note": "側頭骨（temporal bone）の下の面から前下（anteroinferior）へのびる細長い突起（process）。茎突舌骨筋（stylohyoid）などが付く。"
+          "note": "側頭骨（temporal bone）の下の面から前下（anteroinferior）へのびる細長い突起（process）。茎突舌骨筋（stylohyoid）・茎突舌筋・茎突咽頭筋（stylopharyngeus）と茎突舌骨靱帯（stylohyoid ligament）が付く。すぐ後ろの茎乳突孔（stylomastoid foramen）から顔面神経（facial nerve）が出る。"
         },
         {
           "id": "mandibular-fossa", "ja": "下顎窩", "yomi": "かがくか", "en": "mandibular fossa", "la": "fossa mandibularis",
@@ -3196,7 +3196,7 @@
           "of": "frontal-bone", "parts": ["frontal bone", "zygomatic bone", "maxilla", "sphenoid bone", "ethmoid", "lacrimal bone", "palatine bone"], "level": 1,
           "kanji": "眼の窩（くぼみ）",
           "etym": "orbit ← ラテン語 orbita「車輪の跡・軌道」",
-          "note": "眼球（eyeball）が入る、顔（face）の前面（anterior surface）の四角錐形のくぼみ。前頭骨（frontal bone）・頬骨（zygomatic bone）・上顎骨（maxilla）・蝶形骨（sphenoid bone）・篩骨（ethmoid bone）・涙骨（lacrimal bone）・口蓋骨（palatine bone）の7つの骨（bone）でできる。内側（medial）の壁は紙のように薄い。左右の眼窩の軸は外へ約40°開いている。"
+          "note": "眼球（eyeball）が入る、顔（face）の前面（anterior surface）の四角錐形のくぼみ。前頭骨（frontal bone）・頬骨（zygomatic bone）・上顎骨（maxilla）・蝶形骨（sphenoid bone）・篩骨（ethmoid bone）・涙骨（lacrimal bone）・口蓋骨（palatine bone）の7つの骨（bone）でできる。内側（medial）の壁は紙のように薄い。左右の眼窩の軸は前へ向かって開き、2本の軸のなす角はおよそ45°。"
         },
         {
           "id": "supra-orbital-margin", "ja": "眼窩上縁", "yomi": "がんかじょうえん", "en": "supra-orbital margin", "la": "margo supraorbitalis",
@@ -3535,7 +3535,7 @@
           "kanji": "卵の形の孔",
           "etym": "ovale ← ラテン語 ovum「卵」",
           "note": "蝶形骨（sphenoid bone）の大翼（greater wing）の後ろの方にある楕円の孔。正円孔（foramen rotundum）の後外側（posterolateral）、棘孔（foramen spinosum）の前内側（anteromedial）。中頭蓋窩（middle cranial fossa）から真下の側頭下窩（infratemporal fossa）に通じる（外頭蓋底（external surface of cranial base）では翼状突起（pterygoid process）の外側板（lateral plate）の根もとの後ろに見える）。心臓（heart）の卵円孔（胎児（fetus）の心房中隔（interatrial septum）の孔）とは別のもの。",
-          "passes": "下顎神経（mandibular nerve）"
+          "passes": "下顎神経（mandibular nerve）（と小錐体神経）"
         },
         {
           "id": "foramen-spinosum", "ja": "棘孔", "yomi": "きょくこう", "en": "foramen spinosum", "la": "foramen spinosum",
@@ -3804,7 +3804,7 @@
           "of": "mandible", "level": 2,
           "kanji": "下顎の枝",
           "etym": "ramus ← ラテン語「枝」",
-          "note": "下顎角（angle of mandible）から上へのびる板状の部分。上の端に筋突起（coronoid process）と関節突起（articular process）がある。"
+          "note": "下顎角（angle of mandible）から上へのびる板状の部分。上の端に筋突起（coronoid process）と関節突起（condylar process）がある。"
         },
         {
           "id": "angle-of-mandible", "ja": "下顎角", "yomi": "かがくかく", "en": "angle of mandible", "enAlt": ["mandibular angle"], "la": "angulus mandibulae",
@@ -3822,7 +3822,7 @@
         {
           "id": "head-of-mandible", "ja": "下顎頭", "yomi": "かがくとう", "en": "head of mandible", "enAlt": ["mandibular condyle", "condyle of mandible"], "la": "caput mandibulae",
           "of": "mandible", "level": 1,
-          "note": "下顎枝（ramus of mandible）の後ろの突起（process）（関節突起（articular process））の先の丸い部分。側頭骨（temporal bone）の下顎窩（mandibular fossa）と顎関節（temporomandibular joint）をつくる。耳（ear）の前に指（finger）を当てて口を開け閉めすると動きが分かる。"
+          "note": "下顎枝（ramus of mandible）の後ろの突起（process）（関節突起（condylar process））の先の丸い部分。側頭骨（temporal bone）の下顎窩（mandibular fossa）と顎関節（temporomandibular joint）をつくる。耳（ear）の前に指（finger）を当てて口を開け閉めすると動きが分かる。"
         },
         {
           "id": "neck-of-mandible", "ja": "下顎頚", "yomi": "かがくけい", "en": "neck of mandible", "la": "collum mandibulae",
@@ -3841,7 +3841,7 @@
           "id": "mandibular-notch", "ja": "下顎切痕", "yomi": "かがくせっこん", "en": "mandibular notch", "la": "incisura mandibulae",
           "of": "mandible", "level": 2,
           "kanji": "下顎の切痕",
-          "note": "筋突起（coronoid process）と関節突起（articular process）の間の切れこみ。"
+          "note": "筋突起（coronoid process）と関節突起（condylar process）の間の切れこみ。咬筋（masseter）へ行く咬筋神経と咬筋動静脈が、ここを内側（medial）から外側（lateral）へ越える。"
         },
         {
           "id": "mental-protuberance", "ja": "オトガイ隆起", "yomi": "おとがいりゅうき", "en": "mental protuberance", "la": "protuberantia mentalis",
@@ -4045,7 +4045,7 @@
           "of": "sphenoid-bone", "level": 3,
           "kanji": "蝶形骨の本体",
           "etym": "sphenoid ← ギリシャ語 sphen「くさび」＋ eidos「形」",
-          "note": "蝶形骨（sphenoid bone）の中央の立方体に近い部分。上面（superior surface）がトルコ鞍（sella turcica）で、後ろは斜台（clivus）の上半分となり後頭骨（occipital bone）の底部と癒合（fusion）する。中は空洞の蝶形骨洞（sphenoidal sinus）で、前の口から鼻腔（nasal cavity）（上鼻道（superior nasal meatus）の奥）に通じる。前下面（anteroinferior surface）の正中（median）の稜（蝶形骨稜（sphenoidal crest））に鋤骨（vomer）がはまる。両側（bilateral）から小翼（lesser wing of sphenoid）・大翼（greater wing）・翼状突起（pterygoid process）が出る。"
+          "note": "蝶形骨（sphenoid bone）の中央の立方体に近い部分。上面（superior surface）がトルコ鞍（sella turcica）で、後ろは斜台（clivus）の上半分となり後頭骨（occipital bone）の底部と癒合（fusion）する。中は空洞の蝶形骨洞（sphenoidal sinus）で、前の口から鼻腔（nasal cavity）（上鼻甲介（superior nasal concha）の後ろ上の蝶篩陥凹（sphenoethmoidal recess））に通じる。前下面（anteroinferior surface）の正中（median）の稜（蝶形骨稜（sphenoidal crest））に鋤骨（vomer）がはまる。両側（bilateral）から小翼（lesser wing of sphenoid）・大翼（greater wing）・翼状突起（pterygoid process）が出る。"
         },
         {
           "id": "squamous-part-of-temporal-bone", "ja": "鱗部（側頭骨）", "yomi": "りんぶ", "en": "squamous part of temporal bone", "enAlt": ["temporal squama"], "la": "pars squamosa ossis temporalis",

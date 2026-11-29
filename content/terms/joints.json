@@ -151,7 +151,7 @@
           "parts": ["za:iliolumbar ligament"], "level": 2,
           "kanji": "腸骨と腰椎をつなぐ靱帯",
           "etym": "ilio-「腸骨の」＋ lumbar「腰の」",
-          "note": "第4・5腰椎（fourth and fifth lumbar vertebrae）の横突起（transverse process）から腸骨稜（iliac crest）の後部（posterior part）へ張る強い靱帯（ligament）。腰椎（lumbar vertebrae）が仙骨（sacrum）の上で前へずれるのを防ぐ。"
+          "note": "第5腰椎（fifth lumbar vertebra）（ときに第4腰椎（fourth lumbar vertebra）も）の肋骨突起（costal process）から腸骨稜（iliac crest）の後部（posterior part）へ張る強い靱帯（ligament）。腰椎（lumbar vertebrae）が仙骨（sacrum）の上で前へずれるのを防ぐ。"
         },
         {
           "id": "anterior-sacro-iliac-ligament", "ja": "前仙腸靱帯", "yomi": "ぜんせんちょうじんたい", "en": "anterior sacro-iliac ligament", "la": "ligamentum sacroiliacum anterius",
@@ -247,7 +247,7 @@
           "level": 2,
           "kanji": "正中にある環椎と軸椎の関節",
           "etym": "atlanto-「環椎の」＋ axial「軸椎の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "軸椎（axis）の歯突起（dens）と、前は環椎（atlas）の前弓（anterior arch）の後面（posterior surface）（歯突起窩（facet for dens））、後ろは環椎横靱帯（transverse ligament of atlas）の間の関節（joint）（車軸関節（pivot joint））。外側環軸関節（lateral atlanto-axial joint）と一緒に、頭をのせた環椎を歯突起のまわりに左右へ約30°ずつ回す。椎間円板（intervertebral disc）は無い。",
+          "note": "軸椎（axis）の歯突起（dens）と、前は環椎（atlas）の前弓（anterior arch）の後面（posterior surface）（歯突起窩（facet for dens））、後ろは環椎横靱帯（transverse ligament of atlas）の間の関節（joint）（車軸関節（pivot joint））。外側環軸関節（lateral atlanto-axial joint）と一緒に、頭をのせた環椎を歯突起のまわりに左右へ約40°ずつ回す。椎間円板（intervertebral disc）は無い。",
           "region": {"bounds": ["dens-of-axis", "facet-for-dens"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.0024, 1.4725, 0.0787], "from": [-0.5, 0.6, 1], "size": 0.05}, "prompt": "歯突起と環椎の歯突起窩がつくる関節は？"}
         },
         {
@@ -448,7 +448,7 @@
           "parts": ["za:dorsal radiocarpal ligament"], "level": 3,
           "kanji": "手の甲の側で橈骨と手根骨をつなぐ靱帯",
           "etym": "dorsal「背側の」＋ radio-「橈骨の」＋ carpal「手根の」",
-          "note": "橈骨（radius）の下端（inferior end）の後ろから、手根骨（carpal bones）（おもに月状骨（lunate）と三角骨（triquetrum））へ斜めに張る靱帯（ligament）。手首（wrist）の後ろを補強し、手（hand）が橈骨から前へずれないよう支える。"
+          "note": "橈骨（radius）の下端（inferior end）の後ろから、手根骨（carpal bones）（おもに月状骨（lunate）と三角骨（triquetrum））へ斜めに張る靱帯（ligament）。手首（wrist）の後ろを補強する。掌側（palmar）の靱帯とともに橈骨から内側下（inferomedial）へ斜めに走るので、前腕（forearm）を回内（pronation）・回外（supination）すると手（hand）が橈骨についていく。"
         },
         {
           "id": "ulnar-collateral-ligament-of-wrist-joint", "ja": "尺側手根側副靱帯", "yomi": "しゃくそくしゅこんそくふくじんたい", "en": "ulnar collateral ligament of wrist joint", "la": "ligamentum collaterale carpi ulnare",
@@ -573,7 +573,7 @@
           "level": 2,
           "kanji": "上の橈骨と尺骨の関節",
           "etym": "radio-「橈骨の」＋ ulnar「尺骨の」＋ proximal「近位の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "橈骨頭（head of radius）の関節環状面（articular circumference）と尺骨（ulna）の橈骨切痕（radial notch）の間の関節（joint）（車軸関節（pivot joint））。橈骨輪状靱帯（annular ligament of radius）が橈骨頭を輪のように包む。2〜6歳では橈骨頭が小さいので、手（hand）を急に引っぱると輪から抜けかける（肘内障（pulled elbow））。下橈尺関節（distal radio-ulnar joint）と一緒に回内（pronation）・回外（supination）を行う。",
+          "note": "橈骨頭（head of radius）の関節環状面（articular circumference）と尺骨（ulna）の橈骨切痕（radial notch）の間の関節（joint）（車軸関節（pivot joint））。橈骨輪状靱帯（annular ligament of radius）が橈骨頭を輪のように包む。幼い子（1〜5歳ごろ）では橈骨頭が小さく輪状靱帯（annular ligament）もゆるいので、手（hand）を急に引っぱると輪から抜けかける（肘内障（pulled elbow））。下橈尺関節（distal radio-ulnar joint）と一緒に回内（pronation）・回外（supination）を行う。",
           "region": {"bounds": ["articular-circumference-of-radius", "radial-notch"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.2272, 1.0233, 0.0669], "from": [-0.3, 0, 1], "size": 0.06}, "prompt": "橈骨頭の関節環状面と尺骨の橈骨切痕がつくる関節は？"}
         },
         {
