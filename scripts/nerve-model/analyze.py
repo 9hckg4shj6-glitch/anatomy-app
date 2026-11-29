@@ -1,0 +1,302 @@
+"""神経を切るの筋骨格モデル（docs/普段使い.md「神経を切るの筋骨格モデル」）。
+
+MyoSuite の myo_sim（Apache-2.0）の MyoArm（右腕 63筋・38関節。MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から）と
+MyoLeg（脚 80筋。Rajagopal ら 2016 から）で、神経を切る所ごとに次の2つを求め、content/nerve-model.json に書く。
+
+1. 残る力: 運動ごとに、その向きに回す筋が全力で出すトルク（N·m。筋の張力 × モーメントアーム。張力は筋の長さで変わる）の合計を、
+   切る前と切ったあとで比べる。姿勢は運動ごとに3つの角度の平均。連動して動く関節（肩甲骨・膝蓋骨）を通して効くぶんも入る。
+2. 動かしてみる: 「手首と指を伸ばそうとする」などの動きで、ふだんと同じ指令（筋ごとの活動）を出したとき、切った神経の筋は
+   縮まない（伸ばされたときの弾性だけ残る）として、重力の下で手や足がどこに落ち着くかをシミュレーションする（MuJoCo）。
+   ほかの関節は止めておく。結果はアプリの関節の角度（content/joints.json）に直す。
+
+どの筋がどの神経かは、アプリの神経を切る所（src/nerve-cut.ts の lost・weak。scripts/nerve-model/sites.mjs が書き出す）に合わせる。
+モデルの筋 → アプリの筋の語。lost の語の筋は止まり、weak の語の筋は SHARE の割合（無ければ半分）だけ止まる
+（深指屈筋は示指・中指へが正中神経、環指・小指へが尺骨神経、など、モデルでは指ごとに分かれている筋）。
+
+使い方: python3 scripts/nerve-model/analyze.py（data-raw/nerve-model に myo_sim・sites.json・hand-rest.json が要る。mujoco と numpy）
+"""
+from __future__ import annotations
+
+import glob
+import json
+import os
+import sys
+
+import numpy as np
+
+sys.path.insert(0, os.path.dirname(__file__))
+from myo import Model, build_xml, settle  # noqa: E402
+
+ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
+RAW = os.path.join(ROOT, "data-raw/nerve-model")
+OUT = os.path.join(ROOT, "content/nerve-model.json")
+
+# ---------------------------------------------------------------- モデルの筋 → アプリの筋の語
+
+ARM = {
+    "DELT1": "deltoid", "DELT2": "deltoid", "DELT3": "deltoid", "SUPSP": "supraspinatus", "INFSP": "infraspinatus", "SUBSC": "subscapularis",
+    "TMIN": "teres-minor", "TMAJ": "teres-major", "PECM1": "pectoralis-major", "PECM2": "pectoralis-major", "PECM3": "pectoralis-major",
+    "LAT1": "latissimus-dorsi", "LAT2": "latissimus-dorsi", "LAT3": "latissimus-dorsi", "CORB": "coracobrachialis",
+    "TRIlong": "triceps-brachii", "TRIlat": "triceps-brachii", "TRImed": "triceps-brachii", "ANC": "anconeus", "SUP": "supinator",
+    "BIClong": "biceps-brachii", "BICshort": "biceps-brachii", "BRA": "brachialis", "BRD": "brachioradialis",
+    "ECRL": "extensor-carpi-radialis-longus", "ECRB": "extensor-carpi-radialis-brevis", "ECU": "extensor-carpi-ulnaris",
+    "FCR": "flexor-carpi-radialis", "FCU": "flexor-carpi-ulnaris", "PL": "palmaris-longus", "PT": "pronator-teres", "PQ": "pronator-quadratus",
+    **{f"FDS{k}": "flexor-digitorum-superficialis" for k in range(2, 6)},
+    **{f"FDP{k}": "flexor-digitorum-profundus" for k in range(2, 6)},
+    **{f"EDC{k}": "extensor-digitorum" for k in range(2, 6)},
+    "EDM": "extensor-digiti-minimi", "EIP": "extensor-indicis", "EPL": "extensor-pollicis-longus", "EPB": "extensor-pollicis-brevis",
+    "FPL": "flexor-pollicis-longus", "APL": "abductor-pollicis-longus", "OP": "opponens-pollicis",
+    # 骨間筋: RI は指の橈側、UI は尺側に付く。示指 RI2＝第1背側・UI2＝第1掌側、中指 RI3・UI3＝第2・第3背側、
+    # 環指 RI4＝第2掌側・UI4＝第4背側、小指 RI5＝第3掌側・UI5＝小指外転筋（小指球筋）
+    "RI2": "dorsal-interossei-of-hand", "UI_UB2": "palmar-interossei", "RI3": "dorsal-interossei-of-hand", "UI_UB3": "dorsal-interossei-of-hand",
+    "RI4": "palmar-interossei", "UI_UB4": "dorsal-interossei-of-hand", "RI5": "palmar-interossei", "UI_UB5": "hypothenar-muscles",
+    **{f"LU_RB{k}": "lumbricals-of-hand" for k in range(2, 6)},
+}
+LEG = {
+    "addbrev": "adductor-brevis", "addlong": "adductor-longus", "addmagProx": "adductor-minimus", "addmagMid": "adductor-magnus",
+    "addmagDist": "adductor-magnus", "addmagIsch": "adductor-magnus", "bflh": "hamstrings", "semimem": "hamstrings", "semiten": "hamstrings",
+    "bfsh": "short-head-of-biceps-femoris", "edl": "extensor-digitorum-longus", "ehl": "extensor-hallucis-longus", "fdl": "flexor-digitorum-longus",
+    "fhl": "flexor-hallucis-longus", "gaslat": "triceps-surae", "gasmed": "triceps-surae", "soleus": "triceps-surae",
+    "glmax1": "gluteus-maximus", "glmax2": "gluteus-maximus", "glmax3": "gluteus-maximus", "glmed1": "gluteus-medius", "glmed2": "gluteus-medius",
+    "glmed3": "gluteus-medius", "glmin1": "gluteus-minimus", "glmin2": "gluteus-minimus", "glmin3": "gluteus-minimus", "grac": "gracilis",
+    "iliacus": "iliacus", "psoas": "psoas-major", "piri": "piriformis", "perbrev": "fibularis-brevis", "perlong": "fibularis-longus",
+    "recfem": "quadriceps-femoris", "vasint": "quadriceps-femoris", "vaslat": "quadriceps-femoris", "vasmed": "quadriceps-femoris",
+    "sart": "sartorius", "tfl": "tensor-fasciae-latae", "tibant": "tibialis-anterior", "tibpost": "tibialis-posterior",
+}
+LEG = {f"{k}_r": v for k, v in LEG.items()}
+
+# weak の語（2つの神経が来る筋）のうち、モデルの筋ごとに、その神経が受け持つ割合
+SHARE = {
+    "BRA": {"musculocutaneous-nerve": 0.8},  # 上腕筋の外側の一部は橈骨神経
+    "FDP2": {"median-nerve": 1, "ulnar-nerve": 0}, "FDP3": {"median-nerve": 1, "ulnar-nerve": 0},
+    "FDP4": {"median-nerve": 0, "ulnar-nerve": 1}, "FDP5": {"median-nerve": 0, "ulnar-nerve": 1},
+    "LU_RB2": {"median-nerve": 1, "ulnar-nerve": 0}, "LU_RB3": {"median-nerve": 1, "ulnar-nerve": 0},
+    "LU_RB4": {"median-nerve": 0, "ulnar-nerve": 1}, "LU_RB5": {"median-nerve": 0, "ulnar-nerve": 1},
+    # 大内転筋: 内転筋の部分は閉鎖神経、坐骨結節から来る部分（ハムストリングの部分）は坐骨神経（脛骨神経の部分）
+    "addmagMid_r": {"obturator-nerve": 1, "sciatic-nerve": 0}, "addmagDist_r": {"obturator-nerve": 1, "sciatic-nerve": 0},
+    "addmagIsch_r": {"obturator-nerve": 0, "sciatic-nerve": 1},
+}
+
+# ---------------------------------------------------------------- 運動（残る力）
+
+FINGERS = range(2, 6)
+PIP = {2: "pm2_flexion_r", 3: "pm3_flexion_r", 4: "pm4_flexion", 5: "pm5_flexion_r"}
+DIP = {2: "md2_flexion_r", 3: "md3_flexion", 4: "md4_flexion_r", 5: "md5_flexion_r"}
+MCP = {k: f"mcp{k}_flexion_r" for k in FINGERS}
+ABD = {k: f"mcp{k}_abduction_r" for k in FINGERS}
+HAND_BASE = {"elbow_flexion_r": 90, **{MCP[k]: 30 for k in FINGERS}, **{PIP[k]: 30 for k in FINGERS}, **{DIP[k]: 15 for k in FINGERS}}
+
+
+def sweep(joint, values, base):
+    return [dict(base, **{joint: v}) for v in values]
+
+
+def sweep_all(joints, values, base):
+    return [dict(base, **{j: v for j in joints}) for v in values]
+
+
+# (ID, 名前, モデル, [(関節, 向き)]（向き 0 は両向き）, 姿勢の並び)
+MOVES = [
+    ("shoulder-abd", "腕を横に上げる（肩の外転）", "arm", [("shoulder_elv_r", 1)], sweep("shoulder_elv_r", (15, 45, 75), {"elv_angle_r": 0, "elbow_flexion_r": 10})),
+    ("shoulder-flex", "腕を前に上げる（肩の屈曲）", "arm", [("shoulder_elv_r", 1)], sweep("shoulder_elv_r", (15, 45, 75), {"elv_angle_r": 90, "elbow_flexion_r": 10})),
+    ("shoulder-ext", "前に上げた腕を下ろして後ろへ引く（肩の伸展）", "arm", [("shoulder_elv_r", -1)], sweep("shoulder_elv_r", (15, 45, 75), {"elv_angle_r": 90, "elbow_flexion_r": 10})),
+    ("shoulder-er", "腕を外へひねる（肩の外旋）", "arm", [("shoulder_rot_r", -1)], sweep("shoulder_rot_r", (-20, 0, 20), {"elv_angle_r": 30, "shoulder_elv_r": 20, "elbow_flexion_r": 90})),
+    ("shoulder-ir", "腕を内へひねる（肩の内旋）", "arm", [("shoulder_rot_r", 1)], sweep("shoulder_rot_r", (-20, 0, 20), {"elv_angle_r": 30, "shoulder_elv_r": 20, "elbow_flexion_r": 90})),
+    ("elbow-flex", "肘を曲げる", "arm", [("elbow_flexion_r", 1)], sweep("elbow_flexion_r", (30, 60, 90), {"pro_sup_r": -45})),
+    ("elbow-ext", "肘を伸ばす", "arm", [("elbow_flexion_r", -1)], sweep("elbow_flexion_r", (30, 60, 90), {"pro_sup_r": -45})),
+    ("supination", "手のひらを上へ返す（前腕の回外）", "arm", [("pro_sup_r", -1)], sweep("pro_sup_r", (-30, 0, 30), {"elbow_flexion_r": 90})),
+    ("pronation", "手のひらを下へ返す（前腕の回内）", "arm", [("pro_sup_r", 1)], sweep("pro_sup_r", (-30, 0, 30), {"elbow_flexion_r": 90})),
+    ("wrist-ext", "手首をそらす（背屈）", "arm", [("flexion_r", -1)], sweep("flexion_r", (-20, 0, 20), HAND_BASE)),
+    ("wrist-flex", "手首を手のひらの側へ曲げる（掌屈）", "arm", [("flexion_r", 1)], sweep("flexion_r", (-20, 0, 20), HAND_BASE)),
+    ("wrist-rad", "手首を母指の側へ曲げる（橈屈）", "arm", [("deviation_r", 1)], sweep("deviation_r", (-5, 5, 15), HAND_BASE)),
+    ("wrist-uln", "手首を小指の側へ曲げる（尺屈）", "arm", [("deviation_r", -1)], sweep("deviation_r", (-5, 5, 15), HAND_BASE)),
+    ("mcp-ext", "指の付け根を伸ばす（中手指節関節の伸展）", "arm", [(MCP[k], -1) for k in FINGERS], sweep_all(list(MCP.values()), (10, 30, 50), HAND_BASE)),
+    ("mcp-flex", "指の付け根を曲げる（中手指節関節の屈曲）", "arm", [(MCP[k], 1) for k in FINGERS], sweep_all(list(MCP.values()), (10, 30, 50), HAND_BASE)),
+    ("pip-flex", "指のまん中の関節を曲げる（近位指節間関節）", "arm", [(PIP[k], 1) for k in FINGERS], sweep_all(list(PIP.values()), (15, 40, 65), HAND_BASE)),
+    ("dip-flex-23", "示指・中指の先を曲げる（遠位指節間関節）", "arm", [(DIP[k], 1) for k in (2, 3)], sweep_all([DIP[2], DIP[3]], (10, 30, 50), HAND_BASE)),
+    ("dip-flex-45", "環指・小指の先を曲げる（遠位指節間関節）", "arm", [(DIP[k], 1) for k in (4, 5)], sweep_all([DIP[4], DIP[5]], (10, 30, 50), HAND_BASE)),
+    ("ip-ext", "指の先の2つの関節を伸ばす（指節間関節の伸展）", "arm", [(PIP[k], -1) for k in FINGERS] + [(DIP[k], -1) for k in FINGERS],
+     sweep_all(list(PIP.values()) + list(DIP.values()), (10, 30, 50), HAND_BASE)),
+    ("spread", "指を開く・閉じる（中手指節関節の内転・外転）", "arm", [(ABD[k], 0) for k in FINGERS], sweep_all(list(ABD.values()), (-5, 0, 5), HAND_BASE)),
+    ("thumb-ip-flex", "母指の先を曲げる（指節間関節の屈曲）", "arm", [("ip_flexion_r", -1)], sweep("ip_flexion_r", (-30, -10, 10), HAND_BASE)),
+    ("thumb-ext", "母指を伸ばす", "arm", [("ip_flexion_r", 1), ("mp_flexion_r", 1)], sweep_all(["ip_flexion_r", "mp_flexion_r"], (-30, -10, 10), HAND_BASE)),
+    ("thumb-opp", "母指を手のひらの前へ回す（対立）", "arm", [("cmc_flexion", -1)], sweep("cmc_flexion", (-20, 0, 20), HAND_BASE)),
+    ("hip-flex", "股関節を曲げる（脚を前へ上げる）", "legs", [("hip_flexion_r", 1)], sweep("hip_flexion_r", (0, 30, 60), {"knee_angle_r": 30})),
+    ("hip-ext", "股関節を伸ばす（脚を後ろへ引く）", "legs", [("hip_flexion_r", -1)], sweep("hip_flexion_r", (0, 30, 60), {"knee_angle_r": 30})),
+    ("hip-abd", "脚を横へ開く（股関節の外転）", "legs", [("hip_adduction_r", -1)], sweep("hip_adduction_r", (-10, 0, 10), {"knee_angle_r": 10})),
+    ("hip-add", "脚を内へ寄せる（股関節の内転）", "legs", [("hip_adduction_r", 1)], sweep("hip_adduction_r", (-10, 0, 10), {"knee_angle_r": 10})),
+    ("hip-er", "脚を外へひねる（股関節の外旋）", "legs", [("hip_rotation_r", -1)], sweep("hip_rotation_r", (-15, 0, 15), {"knee_angle_r": 10})),
+    ("hip-ir", "脚を内へひねる（股関節の内旋）", "legs", [("hip_rotation_r", 1)], sweep("hip_rotation_r", (-15, 0, 15), {"knee_angle_r": 10})),
+    ("knee-ext", "膝を伸ばす", "legs", [("knee_angle_r", -1)], sweep("knee_angle_r", (15, 45, 75), {"hip_flexion_r": 30})),
+    ("knee-flex", "膝を曲げる", "legs", [("knee_angle_r", 1)], sweep("knee_angle_r", (15, 45, 75), {"hip_flexion_r": 30})),
+    ("ankle-df", "足首をそらす（背屈）", "legs", [("ankle_angle_r", 1)], sweep("ankle_angle_r", (-15, 0, 10), {"knee_angle_r": 20})),
+    ("ankle-pf", "つま先を下げる（底屈）", "legs", [("ankle_angle_r", -1)], sweep("ankle_angle_r", (-15, 0, 10), {"knee_angle_r": 20})),
+    ("inversion", "足の裏を内へ向ける（内反）", "legs", [("subtalar_angle_r", 1)], sweep("subtalar_angle_r", (-10, 0, 10), {"knee_angle_r": 20})),
+    ("eversion", "足の裏を外へ向ける（外反）", "legs", [("subtalar_angle_r", -1)], sweep("subtalar_angle_r", (-10, 0, 10), {"knee_angle_r": 20})),
+    ("toe-flex", "足の指を曲げる", "legs", [("mtp_angle_r", 1)], sweep("mtp_angle_r", (-10, 0, 10), {"knee_angle_r": 20})),
+    ("toe-ext", "足の指をそらす", "legs", [("mtp_angle_r", -1)], sweep("mtp_angle_r", (-10, 0, 10), {"knee_angle_r": 20})),
+]
+
+# ---------------------------------------------------------------- 動かしてみる
+
+HAND = ["flexion_r", "deviation_r", "cmc_flexion", "cmc_abduction", "mp_flexion_r", "ip_flexion_r",
+        *MCP.values(), *ABD.values(), *PIP.values(), *DIP.values()]
+FOOT = ["ankle_angle_r", "subtalar_angle_r", "mtp_angle_r"]
+# 関節の受動の固さ（N·m/rad, 中立の角度°）。関節包・靱帯・皮膚のぶん（MyoSuite のモデルは 0 なので足す。手首 1〜4、指 0.03〜0.1 は文献の目安の大きさ）
+ARM_SPRING = {"flexion_r": (1.0, 0), "deviation_r": (4.0, 0),
+              **{MCP[k]: (0.06, 20) for k in FINGERS}, **{ABD[k]: (0.1, 0) for k in FINGERS},
+              **{PIP[k]: (0.04, 20) for k in FINGERS}, **{DIP[k]: (0.03, 10) for k in FINGERS},
+              **{j: (0.1, 0) for j in ("cmc_flexion", "cmc_abduction", "mp_flexion_r", "ip_flexion_r")}}
+LEG_SPRING = {"ankle_angle_r": (3.0, -10), "subtalar_angle_r": (3.0, 0), "mtp_angle_r": (0.5, 0), "knee_angle_r": (0.5, 45)}
+# 腕を前に出して手のひらを下に（肩の屈曲 80°・肘を伸ばす・前腕を回内）。アプリでは src/nerve-cut.ts の ARM_FORWARD と同じ形
+ARM_FORWARD = {"elv_angle_r": 90, "shoulder_elv_r": 80, "elbow_flexion_r": 0, "pro_sup_r": 90}
+EXTENSORS = ["EDC2", "EDC3", "EDC4", "EDC5", "EDM", "EIP", "EPL", "EPB", "APL"]
+FLEXORS = [*(f"FDS{k}" for k in FINGERS), *(f"FDP{k}" for k in FINGERS), "FPL", "OP", *(f"{p}{k}" for p in ("RI", "LU_RB", "UI_UB") for k in FINGERS)]
+
+# (ID, 名前, モデル, 止めておく姿勢, 動ける関節, 活動, アプリの止めておく姿勢)。見る関節は MAIN
+TASKS = [
+    ("extend", "腕を前に出して、手首と指を伸ばそうとすると", "arm", ARM_FORWARD, HAND,
+     {**{n: 0.3 for n in EXTENSORS}, "ECRL": 0.15, "ECRB": 0.15, "ECU": 0.15}, {"shoulder-flex": 80, "forearm": 170}),
+    ("fist", "腕を前に出して、こぶしを握ろうとすると", "arm", ARM_FORWARD, HAND,
+     {**{n: 0.3 for n in FLEXORS}, "ECRL": 0.5, "ECRB": 0.5, "ECU": 0.3}, {"shoulder-flex": 80, "forearm": 170}),
+    ("dorsiflex", "脚を上げて、つま先を上げようとすると", "legs", {"hip_flexion_r": 30, "knee_angle_r": 45}, FOOT,
+     {"tibant_r": 0.3, "edl_r": 0.3, "ehl_r": 0.3, "perlong_r": 0.1, "perbrev_r": 0.1}, {"hip-flex": 30, "knee": 45}),
+    ("plantarflex", "脚を上げて、つま先を下へ伸ばそうとすると", "legs", {"hip_flexion_r": 30, "knee_angle_r": 45}, FOOT,
+     {**{n: 0.3 for n in ("gaslat_r", "gasmed_r", "soleus_r", "tibpost_r", "fdl_r", "fhl_r")}, "perlong_r": 0.2, "perbrev_r": 0.2}, {"hip-flex": 30, "knee": 45}),
+    ("knee-extend", "腰かけて、膝を伸ばそうとすると", "legs", {"hip_flexion_r": 90, "knee_angle_r": 90}, ["knee_angle_r", *FOOT],
+     {n: 0.3 for n in ("recfem_r", "vasint_r", "vaslat_r", "vasmed_r")}, {"hip-flex": 90}),
+]
+# 動かしてみるで見る関節（ここが SHOW_CHANGE° より大きく変わる切る所に出す）
+WRIST_AND_FINGERS = ["flexion_r", "deviation_r", *MCP.values(), *PIP.values(), *DIP.values()]
+MAIN = {"extend": WRIST_AND_FINGERS, "fist": WRIST_AND_FINGERS, "dorsiflex": ["ankle_angle_r", "subtalar_angle_r"],
+        "plantarflex": ["ankle_angle_r", "subtalar_angle_r"], "knee-extend": ["knee_angle_r"]}
+# 動かしてみるの結果を、その切る所の徴候（src/nerve-cut.ts の signs の ja）の形にする
+TASK_SIGNS = {
+    ("radial-nerve", "axilla", "extend"): "下垂手", ("radial-nerve", "groove", "extend"): "下垂手", ("radial-nerve", "forearm", "extend"): "下垂指",
+    ("median-nerve", "elbow", "fist"): "祝福の手",
+    ("common-fibular-nerve", "neck", "dorsiflex"): "下垂足", ("sciatic-nerve", "buttock", "dorsiflex"): "下垂足",
+    ("tibial-nerve", "knee", "plantarflex"): "踵足",
+}
+# 動かしてみるを出す切る所（形が 10° より大きく変わるもの）
+SHOW_CHANGE = 15
+
+
+def app_pose(model: str, angles: dict[str, float], base: dict[str, float], rest: dict) -> dict[str, float]:
+    """モデルの関節の角度 → アプリの関節の角度（content/joints.json）。手の指はアプリの3Dの手がはじめから曲がっているぶんを引く"""
+    out = dict(base)
+    if model == "arm":
+        out["wrist-flex"] = angles["flexion_r"]
+        out["wrist-dev"] = angles["deviation_r"]
+        for k in FINGERS:
+            r = rest[str(k)]
+            out[f"mcp{k}"] = angles[MCP[k]] - r["mcp"]
+            out[f"pip{k}"] = angles[PIP[k]] - r["pip"]
+            out[f"dip{k}"] = angles[DIP[k]] - r["dip"]
+    else:
+        if "knee_angle_r" in angles:
+            out["knee"] = angles["knee_angle_r"]
+        out["ankle"] = angles["ankle_angle_r"]
+        out["subtalar"] = angles["subtalar_angle_r"]
+        out["toes"] = angles["mtp_angle_r"]
+        out["hallux"] = angles["mtp_angle_r"]
+    return {k: round(v) for k, v in out.items() if round(v) != 0}
+
+
+def main() -> None:
+    models = glob.glob(os.path.join(RAW, "myo_sim-*/myo_sim/models"))
+    if not models:
+        sys.exit("data-raw/nerve-model/myo_sim-* が無い（scripts/fetch-sources.sh）")
+    version = os.path.basename(os.path.dirname(os.path.dirname(models[0]))).split("-", 1)[1]
+    with open(os.path.join(RAW, "sites.json")) as f:
+        data = json.load(f)
+    with open(os.path.join(RAW, "hand-rest.json")) as f:
+        rest = json.load(f)
+    terms = data["terms"]
+    for name, term in {**ARM, **LEG}.items():
+        assert term in terms, f"{name}: 筋の語 {term} が無い"
+    paths = build_xml(models[0], os.path.join(RAW, "gen"))
+    M = {"arm": Model(paths["arm"]), "legs": Model(paths["legs"])}
+    maps = {"arm": ARM, "legs": LEG}
+
+    # 運動ごと・筋ごとのトルク（姿勢の平均。その向きに回すぶんだけ）
+    capacity = {}
+    for move_id, ja, model, joints, poses in MOVES:
+        mm = M[model]
+        total = np.zeros(mm.m.nu)
+        for pose in poses:
+            for joint, sign in joints:
+                t = mm.torques(pose, joint)
+                total += np.abs(t) if sign == 0 else np.maximum(0, sign * t)
+        capacity[move_id] = total / len(poses)
+
+    def keep_of(model: str, site: dict) -> dict[str, float]:
+        keep = {}
+        for name, term in maps[model].items():
+            if term in site["lost"]:
+                keep[name] = 0.0
+            elif term in site["weak"]:
+                keep[name] = 1.0 - SHARE.get(name, {}).get(site["nerve"], 0.5)
+        return keep
+
+    # ふだんの動かしてみる
+    normal = {}
+    for task_id, ja, model, fixed, free, ctrl, base in TASKS:
+        spring = ARM_SPRING if model == "arm" else LEG_SPRING
+        normal[task_id] = settle(M[model], fixed, free, ctrl, {}, spring=spring)
+
+    out = {"source": {"name": "MyoSuite myo_sim", "version": version, "license": "Apache-2.0"},
+           "handRest": {k: [v["mcp"], v["pip"], v["dip"]] for k, v in rest.items()}, "moves": {}, "sites": {}}
+    for move_id, ja, model, _, _ in MOVES:
+        out["moves"][move_id] = {"ja": ja, "limb": "upper" if model == "arm" else "lower"}
+    print(f"{'切る所':40s} 運動ごとの残る力")
+    for site in data["sites"]:
+        if site["region"] == "head":
+            continue
+        model = "arm" if site["region"] == "upper" else "legs"
+        mm, names = M[model], M[model].muscles
+        keep = keep_of(model, site)
+        in_model = set(maps[model].values())
+        missing = [t for t in [*site["lost"], *site["weak"]] if t not in in_model]
+        strength = []
+        for move_id, _, move_model, _, _ in MOVES:
+            if move_model != model:
+                continue
+            cap = capacity[move_id]
+            k = np.array([keep.get(n, 1.0) for n in names])
+            whole = float(cap.sum())
+            left = float((cap * k).sum())
+            if whole <= 0:
+                continue
+            # 失った力の大きい順の筋の語
+            lost = {}
+            for i, n in enumerate(names):
+                if n in maps[model] and keep.get(n, 1.0) < 1:
+                    lost[maps[model][n]] = lost.get(maps[model][n], 0) + cap[i] * (1 - keep[n])
+            top = [t for t, v in sorted(lost.items(), key=lambda kv: -kv[1]) if v / whole >= 0.03][:4]
+            strength.append({"move": move_id, "left": round(left / whole, 2), "normal": round(whole, 1), "lost": top})
+        tasks = []
+        for task_id, ja, tmodel, fixed, free, ctrl, base in TASKS:
+            if tmodel != model:
+                continue
+            spring = ARM_SPRING if model == "arm" else LEG_SPRING
+            cut = settle(mm, fixed, free, ctrl, keep, spring=spring)
+            changed = max(abs(cut[j] - normal[task_id][j]) for j in MAIN[task_id])
+            sign = TASK_SIGNS.get((site["nerve"], site["site"], task_id))
+            if changed < SHOW_CHANGE and not sign:
+                continue
+            tasks.append({
+                "id": task_id, "ja": ja, **({"sign": sign} if sign else {}),
+                "from": app_pose(model, normal[task_id], base, rest), "to": app_pose(model, cut, base, rest),
+                "speed": max(normal[task_id]["_speed"], cut["_speed"]),
+            })
+        key = f"{site['nerve']}/{site['site']}"
+        out["sites"][key] = {"strength": strength, "tasks": tasks, "missing": missing}
+        weak = [f"{out['moves'][s['move']]['ja'].split('（')[0]} {round(s['left'] * 100)}%" for s in strength if s["left"] < 0.9]
+        print(f"{key:40s} {', '.join(weak) or '（モデルの筋は変わらない）'}  動かしてみる {[t['id'] for t in tasks]}  モデルに無い筋 {len(missing)}")
+    with open(OUT, "w") as f:
+        f.write(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
+    print(f"{os.path.relpath(OUT, ROOT)}: {len(out['sites'])} か所")
+
+
+if __name__ == "__main__":
+    main()

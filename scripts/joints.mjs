@@ -130,6 +130,32 @@ const thumbTip = (() => {
 })();
 const thumbCmc = metacarpalEnds.first.base;
 const thumbDir = unit(sub(thumbTip, thumbCmc));
+// 指の1本ずつの関節（神経を切ったときの手の形。src/nerve-model.json）: 指節骨の端。前の骨の形の中心から次の骨の形の中心へ向かう向きでいちばん先の点から、
+// 関節の丸みの中心のあたり（3mm 戻る）。指の名前は部品の名前（Proximal phalanx of right index finger など）から
+const FINGERS = { index: 2, middle: 3, ring: 4, little: 5 };
+const centerOf = ({ positions }) => {
+  let c = [0, 0, 0];
+  for (let i = 0; i < positions.length; i += 3) c = add(c, [positions[i], positions[i + 1], positions[i + 2]]);
+  return scale(c, 3 / positions.length);
+};
+const phalanx = (kind, finger) => handBones.find(({ name }) => new RegExp(`^${kind} phalanx of right ${finger}`, "i").test(name));
+const tipToward = (bone, next) => {
+  const from = centerOf(bone), dir = unit(sub(centerOf(next), from));
+  let best = null;
+  for (let i = 0; i < bone.positions.length; i += 3) {
+    const p = [bone.positions[i], bone.positions[i + 1], bone.positions[i + 2]];
+    const s = p.reduce((sum, v, k) => sum + (v - from[k]) * dir[k], 0);
+    if (!best || s > best.s) best = { s, p };
+  }
+  return add(best.p, scale(dir, -0.003));
+};
+const fingerJoints = {};
+for (const [finger, n] of Object.entries(FINGERS)) {
+  const proximal = phalanx("proximal", finger), middle = phalanx("middle", finger), distal = phalanx("distal", finger);
+  fingerJoints[n] = { proximal, middle, distal, pip: tipToward(proximal, middle), dip: tipToward(middle, distal) };
+}
+const thumbProximal = thumbBones.find(({ name }) => /proximal/i.test(name));
+const thumbDistal = thumbBones.find(({ name }) => /distal/i.test(name));
 const cross = (a, b) => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
 // 肩甲骨の面の法線（後ろ外側向き）: 内側縁・関節窩・下角を通る面
 const scapularNormal = (() => {
@@ -169,11 +195,40 @@ const joints = {
     ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
     pivot: thumbCmc, axis: unit(cross(thumbDir, [1, 0, 0])), plus: "屈曲",
   },
+  // 母指の中手指節関節・指節間関節（屈曲の軸は手根中手関節の屈曲と同じ向き）
+  "thumb-mp": {
+    ja: "母指の中手指節関節", moves: ["phalanges-hand"], only: [thumbProximal.id, thumbDistal.id],
+    pivot: metacarpalEnds.first.head, axis: unit(cross(thumbDir, [1, 0, 0])), plus: "屈曲",
+  },
+  "thumb-ip": {
+    ja: "母指の指節間関節", moves: ["phalanges-hand"], only: [thumbDistal.id],
+    pivot: tipToward(thumbProximal, thumbDistal), axis: unit(cross(thumbDir, [1, 0, 0])), plus: "屈曲",
+  },
   // 第2〜5指の中手指節関節: 中手骨の頭を結ぶ線のまわりに回す（正で屈曲＝指が前へ）。指の骨は1つの語「指骨（手）」なので only で絞る
   fingers: {
     ja: "第2〜5指の中手指節関節", moves: ["phalanges-hand"], only: fingerBones,
     pivot: mid(metacarpalEnds.second.head, metacarpalEnds.fifth.head), axis: unit(sub(metacarpalEnds.second.head, metacarpalEnds.fifth.head)), plus: "屈曲",
   },
+  // 第2〜5指の1本ずつ（中手指節関節・近位指節間関節・遠位指節間関節）。軸は第2〜5指の中手指節関節と同じ向き。神経を切ったときの手の形で使う
+  ...Object.fromEntries(Object.entries(FINGERS).flatMap(([finger, n]) => {
+    const { proximal, middle, distal, pip, dip } = fingerJoints[n];
+    const name = { 2: "示指", 3: "中指", 4: "環指", 5: "小指" }[n];
+    const axis = unit(sub(metacarpalEnds.second.head, metacarpalEnds.fifth.head));
+    const head = metacarpalEnds[{ 2: "second", 3: "third", 4: "fourth", 5: "fifth" }[n]].head;
+    return [
+      [`mcp${n}`, { ja: `${name}の中手指節関節`, moves: ["phalanges-hand"], only: [proximal.id, middle.id, distal.id], pivot: head, axis, plus: "屈曲" }],
+    ];
+  })),
+  ...Object.fromEntries(Object.entries(FINGERS).map(([, n]) => {
+    const { middle, distal, pip } = fingerJoints[n];
+    const name = { 2: "示指", 3: "中指", 4: "環指", 5: "小指" }[n];
+    return [`pip${n}`, { ja: `${name}の近位指節間関節`, moves: ["phalanges-hand"], only: [middle.id, distal.id], pivot: pip, axis: unit(sub(metacarpalEnds.second.head, metacarpalEnds.fifth.head)), plus: "屈曲" }];
+  })),
+  ...Object.fromEntries(Object.entries(FINGERS).map(([, n]) => {
+    const { distal, dip } = fingerJoints[n];
+    const name = { 2: "示指", 3: "中指", 4: "環指", 5: "小指" }[n];
+    return [`dip${n}`, { ja: `${name}の遠位指節間関節`, moves: ["phalanges-hand"], only: [distal.id], pivot: dip, axis: unit(sub(metacarpalEnds.second.head, metacarpalEnds.fifth.head)), plus: "屈曲" }];
+  })),
   "hip-flex": { ja: "股関節", moves: ["femur", ...leg], pivot: hip, axis: [-1, 0, 0], plus: "屈曲" },
   "hip-abd": { ja: "股関節", moves: ["femur", ...leg], pivot: hip, axis: [0, 0, -1], plus: "外転" },
   "hip-rot": { ja: "股関節", moves: ["femur", ...leg], pivot: hip, axis: unit(sub(ankle, hip)), plus: "外旋" },

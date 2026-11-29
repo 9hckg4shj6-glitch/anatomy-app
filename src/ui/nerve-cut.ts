@@ -3,6 +3,7 @@ import { pins, systemById, termById, terms, units } from "../content";
 import { h } from "../dom";
 import { pinCenter, type Vec3 } from "../landmarks";
 import { CUT_REGIONS, cutById, cutQuestions, NERVE_CUTS, type CutQuestion, type CutRegion, type CutSite, type NerveCut } from "../nerve-cut";
+import { moveJa, nerveModel, siteModel, taskMotion, type SiteModel } from "../nerve-model";
 import type { AppContext } from "./context";
 import { card, group } from "./settings-kit";
 
@@ -11,7 +12,9 @@ import { card, group } from "./settings-kit";
  * "#/cut" は神経の一覧（3Dでは神経が黄色く光り、押すとその神経へ）、"#/cut/<神経ID>[/<切る所>]" は神経を切る画面、
  * "#/cut/quiz[/<体の部分>]" は症状から神経を当てる問い。
  * 3Dは右側だけ（頭と首は、左を動く側として並べる）。止まる筋は灰色、弱まる筋はうすい灰色、まわりの動く筋は半透明、神経は黄色、切る所に赤い印。
- * 「できなくなる動き」は、ふだんのその動きを筋の動き（playAction）で、下垂手・下垂足は骨の姿勢（playPose）で見せる
+ * 「できなくなる動き」は、ふだんのその動きを筋の動き（playAction）で、下垂手・下垂足は骨の姿勢（playPose）で見せる。
+ * 手足の神経は、筋骨格モデル（src/nerve-model.ts）の「残る力」（運動ごとの棒）と「動かしてみる」（残った筋と重力で落ち着く形）も出す。
+ * 徴候の形は、モデルで計算した形があればそれを、無ければ手で作った模式の形を見せる（どちらかを書き添える）
  */
 
 const MUSCLE = systemById.get("muscular")?.color ?? "#c75b4f";
@@ -238,6 +241,40 @@ async function list(ctx: AppContext): Promise<void> {
   };
 }
 
+// ---------------------------------------------------------------- 筋骨格モデル
+
+/** 残る力が 90% より少ない運動を、少ない順に棒で。変わらない運動はたたむ。モデルに無い筋は書き添える */
+function strengthCard(model: SiteModel): HTMLElement {
+  const weak = model.strength.filter((row) => row.left < 0.9).sort((a, b) => a.left - b.left);
+  const same = model.strength.filter((row) => row.left >= 0.9);
+  const missing = model.missing.map(ja);
+  if (!weak.length) {
+    return h("section", { class: "home-card" },
+      h("p", { class: "home-kicker" }, "残る力（筋骨格モデル）"),
+      h("p", { class: "home-note" }, missing.length
+        ? `ここで止まる筋（${missing.join("・")}）は筋骨格モデルに無いので、力は計算していません。`
+        : "筋骨格モデルの筋では、力の変わる動きはありません。"));
+  }
+  const level = (left: number) => (left < 0.3 ? "is-low" : left < 0.7 ? "is-mid" : "is-high");
+  return h("section", { class: "home-card cut-force-card" },
+    h("p", { class: "home-kicker" }, "残る力（筋骨格モデル）"),
+    h("p", { class: "home-note" }, "切る前を 100% として、その動きに働く筋が全力で出せる力（トルク）がどれだけ残るか。"),
+    h("ul", { class: "cut-forces" }, ...weak.map((row) => {
+      const percent = Math.round(row.left * 100);
+      return h("li", { class: `cut-force ${level(row.left)}` },
+        h("span", { class: "cut-force-name" }, moveJa(row.move)),
+        h("span", { class: "cut-force-bar", role: "img", "aria-label": `残る力 ${percent}%` }, h("span", { class: "cut-force-fill", style: `width:${Math.max(percent, 1)}%` })),
+        h("b", { class: "cut-force-pct" }, `${percent}%`),
+        row.lost.length ? h("small", { class: "cut-force-lost" }, `力を失った筋：${row.lost.map(ja).join("・")}`) : "");
+    })),
+    same.length ? h("details", { class: "cut-force-same" },
+      h("summary", {}, `90% 以上残る動き ${same.length}`),
+      h("p", {}, same.map((row) => moveJa(row.move).replace(/（.*）$/, "")).join("・"))) : "",
+    h("p", { class: "cut-force-foot" },
+      `${nerveModel.source.name}（MyoArm・MyoLeg。${nerveModel.source.license}）の筋の力・長さ・モーメントアームから、3つの姿勢で平均した見積もり。`,
+      missing.length ? `モデルに無い筋（${missing.join("・")}）の力は入っていません。` : ""));
+}
+
 // ---------------------------------------------------------------- 神経を切る
 
 async function nerveScreen(ctx: AppContext, cut: NerveCut, first: CutSite): Promise<void> {
@@ -322,6 +359,8 @@ async function nerveScreen(ctx: AppContext, cut: NerveCut, first: CutSite): Prom
     h("span", { class: "swatch", style: `background:${done ? (role === "lost" ? LOST : WEAK) : MUSCLE}` }), ja(id));
 
   const renderBody = () => {
+    const model = siteModel(cut.id, site.id);
+    const tasks = model?.tasks.filter((task) => !task.sign || !site.signs.some((sign) => sign.ja === task.sign)) ?? [];
     const lostChips = h("div", { class: "chip-list" }, ...site.lost.map((id) => muscleChip(id, "lost")));
     const weakChips = site.weak?.length ? h("div", { class: "chip-list" }, ...site.weak.map((id) => muscleChip(id, "weak"))) : "";
     if (!done) {
@@ -335,17 +374,31 @@ async function nerveScreen(ctx: AppContext, cut: NerveCut, first: CutSite): Prom
       return;
     }
     body.replaceChildren(
-      ...site.signs.map((sign) => h("section", { class: "home-card cut-sign" },
-        h("p", { class: "home-kicker" }, "出てくる形・徴候"),
-        h("b", { class: "cut-sign-name" }, sign.ja),
-        h("p", {}, sign.text),
-        sign.pose ? h("button", { class: "ghost-button cut-play", type: "button", onClick: () => playPose(sign.ja, sign.pose!) }, `▶ ${sign.ja}の形を3Dで見る`) : "")),
+      ...site.signs.map((sign) => {
+        const task = model?.tasks.find((item) => item.sign === sign.ja);
+        const pose = task ? taskMotion(task) : sign.pose;
+        return h("section", { class: "home-card cut-sign" },
+          h("p", { class: "home-kicker" }, "出てくる形・徴候"),
+          h("b", { class: "cut-sign-name" }, sign.ja),
+          h("p", {}, sign.text),
+          pose ? h("button", { class: "ghost-button cut-play", type: "button", onClick: () => playPose(sign.ja, pose, task ? `${task.ja}（筋骨格モデル）` : "模式") }, `▶ ${sign.ja}の形を3Dで見る`) : "",
+          pose ? h("p", { class: "cut-pose-note" }, task
+            ? `筋骨格モデルで計算した形（${task.ja.replace(/と$/, "")}とき。ふつう → 切ったあと）`
+            : "手で作った模式の形（ふつう → 切ったあと）") : "");
+      }),
       h("section", { class: "home-card" },
         h("p", { class: "home-kicker" }, "できなくなる動き"),
         h("ul", { class: "cut-moves" }, ...site.cannot.map((move) => h("li", {},
           h("span", {}, move.text),
           move.by ? h("button", { class: "ghost-button cut-play", type: "button", onClick: () => playMove(move.by!, move.text) }, `▶ ふだんの動き（${ja(move.by)}）`) : ""))),
         site.spared ? h("p", { class: "cut-spared" }, h("b", {}, "残る動き "), site.spared) : ""),
+      model ? strengthCard(model) : "",
+      tasks.length ? h("section", { class: "home-card" },
+        h("p", { class: "home-kicker" }, "動かしてみる（筋骨格モデル）"),
+        h("p", { class: "home-note" }, "ふだんと同じように動かそうとしたとき、残った筋と重力で手足がどこに落ち着くかを計算した形です。"),
+        h("div", { class: "cut-tasks" }, ...tasks.map((task) => h("button", {
+          class: "ghost-button cut-play", type: "button", onClick: () => playPose(task.ja.replace(/と$/, ""), taskMotion(task), "筋骨格モデル"),
+        }, `▶ ${task.ja.replace(/と$/, "")}`)))) : "",
       h("section", { class: "home-card" },
         h("p", { class: "home-kicker" }, h("span", { class: "swatch", style: `background:${LOST}` }), `止まった筋 ${site.lost.length}`),
         lostChips,
@@ -415,8 +468,8 @@ async function nerveScreen(ctx: AppContext, cut: NerveCut, first: CutSite): Prom
     viewer.setStage(null);
     viewer.playAction(by);
   };
-  const playPose = (name: string, pose: NonNullable<CutSite["signs"][number]["pose"]>) => {
-    startPlaying(`pose:${name}`, `${name}：ふつう → 切ったあと`);
+  const playPose = (name: string, pose: NonNullable<CutSite["signs"][number]["pose"]>, how: string) => {
+    startPlaying(`pose:${name}`, `${name}：ふつう → 切ったあと（${how}）`);
     viewer.playAction(null);
     viewer.setStage({ solid: [...(elementsBySystem(ctx).get("skeletal") ?? [])] });
     viewer.playPose(pose);

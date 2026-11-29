@@ -67,3 +67,14 @@ if [ ! -s "$JR/hcp1065/projection/ML_L.trk.gz" ]; then
   [ -s "$JR/hcp1065/tracts_trk.zip" ] || curl -fSL "https://github.com/data-others/atlas/releases/download/hcp1065/hcp1065_avg_tracts_trk.zip" -o "$JR/hcp1065/tracts_trk.zip"
   (cd "$JR/hcp1065" && unzip -q -o tracts_trk.zip "projection/ML_*" "projection/TR_S_*" "cerebellum/ICP_*" && rm tracts_trk.zip)
 fi
+
+# 神経を切るの筋骨格モデル（docs/普段使い.md「神経を切るの筋骨格モデル」）
+# MyoSuite の myo_sim（Apache-2.0。https://github.com/MyoHub/myo_sim）の MyoArm（右腕 63筋）と MyoLeg（脚 80筋）。決まった版を取る
+# そのあと node scripts/nerve-model/sites.mjs → python3 scripts/nerve-model/analyze.py（mujoco と numpy が要る）
+NM="data-raw/nerve-model"
+MYO_SIM="5cd36ee4d823bced6cbd7c02424458ed0fefb2b2"
+mkdir -p "$NM"
+if [ ! -d "$NM/myo_sim-$MYO_SIM/myo_sim/models" ]; then
+  curl -fSL "https://github.com/MyoHub/myo_sim/archive/$MYO_SIM.tar.gz" -o "$NM/myo_sim.tar.gz"
+  (cd "$NM" && tar xzf myo_sim.tar.gz && rm myo_sim.tar.gz)
+fi

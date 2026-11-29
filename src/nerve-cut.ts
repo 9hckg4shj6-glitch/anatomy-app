@@ -63,7 +63,7 @@ const BACK: Vec3 = [-0.4, 0.15, -1];
 const SIDE: Vec3 = [-1, 0.12, 0.25];
 
 /** 腕を前に出し、手のひらを下に向けた形（下垂手・下垂指を見せる） */
-const ARM_FORWARD = { "shoulder-flex": 70, forearm: 80 };
+const ARM_FORWARD = { "shoulder-flex": 80, forearm: 170 };
 /** 歩くときのように脚を上げた形（下垂足を見せる） */
 const LEG_LIFTED = { "hip-flex": 30, knee: 45 };
 
@@ -77,10 +77,40 @@ const FOOT_DROP = {
   text: "足首をそらす筋（前脛骨筋など）が働かず、脚を上げるとつま先が垂れて、少し内へ向く。",
   pose: { from: { ...LEG_LIFTED, ankle: 10 }, to: { ...LEG_LIFTED, ankle: -35, subtalar: 15 } },
 };
+/**
+ * アプリの3Dの手（BodyParts3D）が、はじめから曲がっている角度（指ごとの MCP・PIP・DIP。scripts/nerve-model/hand-rest.mjs で測った。
+ * content/nerve-model.json の handRest と同じことを tests/nerve-model.test.ts で確かめる）。指の形はまっすぐを 0° として書き、これを引いて関節の角度にする
+ */
+export const HAND_REST: Record<2 | 3 | 4 | 5, [number, number, number]> = { 2: [12, 22, 25], 3: [17, 5, 15], 4: [5, 15, 27], 5: [15, 8, -4] };
+/** 指の形（指ごとに MCP・PIP・DIP の角度。まっすぐが 0°、正で屈曲）→ 関節の角度（content/joints.json の mcp2〜dip5） */
+export function fingerPose(shape: Partial<Record<2 | 3 | 4 | 5, [number, number, number]>>): Record<string, number> {
+  const out: Record<string, number> = {};
+  for (const n of [2, 3, 4, 5] as const) {
+    const [mcp, pip, dip] = shape[n] ?? [0, 0, 0];
+    const rest = HAND_REST[n];
+    out[`mcp${n}`] = mcp - rest[0];
+    out[`pip${n}`] = pip - rest[1];
+    out[`dip${n}`] = dip - rest[2];
+  }
+  return out;
+}
+/** 手の形は腕を前に出して手のひらを下に向けて見せる（体の横に下ろすと骨盤に重なる） */
+const STRAIGHT = { ...ARM_FORWARD, ...fingerPose({}) };
 const APE_HAND = {
   ja: "猿手",
   text: "母指球がやせて平らになり、母指が手のひらと同じ面に並んで、ほかの指と向き合わせられない（対立できない）。",
+  // 模式: 母指を小指へ向けようとすると（ふつうは手根中手関節で前へ立てて内へ回す）、母指は手のひらと同じ面に残る
+  pose: { from: { ...STRAIGHT, "thumb-abd": 40, "thumb-flex": 35, "thumb-mp": 15, "thumb-ip": 10 }, to: { ...STRAIGHT, "thumb-abd": 0, "thumb-flex": -5 } },
 };
+/** 鷲手（模式）: 環指・小指の MP関節が反り、PIP・DIP が曲がる。示指・中指は虫様筋（正中神経）が残るので軽い。mild は肘での障害（深指屈筋の尺側も弱まる） */
+function claw(mild: boolean) {
+  return {
+    from: STRAIGHT,
+    to: { ...ARM_FORWARD, ...fingerPose(mild
+      ? { 2: [0, 10, 5], 3: [0, 10, 5], 4: [-15, 45, 10], 5: [-15, 50, 10] }
+      : { 2: [-5, 20, 10], 3: [-5, 20, 10], 4: [-20, 70, 45], 5: [-25, 75, 45] }) },
+  };
+}
 const FROMENT = {
   ja: "フロマン徴候",
   text: "紙を母指と示指の間にはさんで引っぱると、母指内転筋の代わりに長母指屈筋（正中神経）で押さえるので、母指の先の関節が曲がる。",
@@ -259,7 +289,7 @@ export const NERVE_CUTS: NerveCut[] = [
           { text: "環指・小指の先を曲げる力が弱まる（深指屈筋の尺側）" },
         ],
         signs: [
-          { ja: "鷲手", text: "環指と小指の付け根（MP関節）が反り、指の関節（PIP・DIP）が曲がったままになる。骨間筋・虫様筋が働かず、指伸筋と深指屈筋に引かれるため。肘での障害では深指屈筋の尺側も弱まるので、手首での障害より軽い。" },
+          { ja: "鷲手", text: "環指と小指の付け根（MP関節）が反り、指の関節（PIP・DIP）が曲がったままになる。骨間筋・虫様筋が働かず、指伸筋と深指屈筋に引かれるため。肘での障害では深指屈筋の尺側も弱まるので、手首での障害より軽い。", pose: claw(true) },
           FROMENT,
         ],
         numb: "小指と、環指の小指側の半分（手のひら側も甲側も）",
@@ -278,7 +308,7 @@ export const NERVE_CUTS: NerveCut[] = [
           { text: "母指を示指へ寄せる（紙をはさむ）", by: "adductor-pollicis" },
         ],
         signs: [
-          { ja: "鷲手", text: "環指と小指の付け根（MP関節）が反り、指の関節（PIP・DIP）が強く曲がる。深指屈筋が残るので、肘での障害よりはっきり出る。" },
+          { ja: "鷲手", text: "環指と小指の付け根（MP関節）が反り、指の関節（PIP・DIP）が強く曲がる。深指屈筋が残るので、肘での障害よりはっきり出る。", pose: claw(false) },
           FROMENT,
         ],
         numb: "小指と環指の小指側の、手のひら側。手の甲は、手背枝が手首より上で分かれるので保たれる",

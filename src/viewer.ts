@@ -901,7 +901,7 @@ export class AnatomyViewer {
     if (motion) {
       this.motion = { from: motion.from ?? {}, to: motion.to, start: performance.now(), size: 0, meshes: new Map() };
       this.prepareMotion();
-      if (this.motion.meshes.size) this.viewAction(motion);
+      if (this.motion.meshes.size) this.viewAction(motion, true);
       else this.stopMotion();
     }
     this.refresh();
@@ -2393,7 +2393,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 体の右側・前から見るように向きをそろえ、軸がほぼ縦（股関節の回旋）なら前の右上から見る。
    * motion.view が "back" なら右の後ろ上から見る（肩甲骨を動かす背中の筋）。
    */
-  private viewAction(motion: Motion): void {
+  /** changed は形の変わる骨だけを映す（神経を切ったときの手足の形。腕を前に出したまま手首だけが動くとき、手に寄る） */
+  private viewAction(motion: Motion, changed = false): void {
     const change = (id: string) => Math.abs((motion.to[id] ?? 0) - (motion.from?.[id] ?? 0));
     const main = Object.keys({ ...motion.from, ...motion.to }).sort((a, b) => change(b) - change(a))[0];
     const axis = new THREE.Vector3(...joints[main].axis).normalize();
@@ -2408,7 +2409,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const box = new THREE.Box3();
     for (const t of [0, 0.5, 1]) {
       const angles = this.poseAt(t);
-      for (const [mesh, ids] of this.motion!.meshes) box.expandByPoint(this.restCenter(mesh).applyMatrix4(this.poseMatrix(ids, angles)));
+      for (const [mesh, ids] of this.motion!.meshes) {
+        if (changed && !ids.some((id) => change(id) >= 1)) continue;
+        box.expandByPoint(this.restCenter(mesh).applyMatrix4(this.poseMatrix(ids, angles)));
+      }
       for (const { path } of this.bands) for (const point of this.placed(path, angles)) box.expandByPoint(point);
     }
     const target = box.getCenter(new THREE.Vector3());

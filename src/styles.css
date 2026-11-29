@@ -2566,3 +2566,20 @@ button.etym-related-item { min-height: 40px; cursor: pointer; }
 .etym-built dd { margin: 0; font-size: 17px; font-weight: 600; overflow-wrap: anywhere; }
 /* 語のカードの入口（神経を切るの入口と同じ形で色だけ変える） */
 .term-etym-link { border-color: color-mix(in srgb, #3a6ea5 30%, var(--line)); background: color-mix(in srgb, #3a6ea5 6%, var(--surface)); }
+/* 神経を切るの筋骨格モデル（残る力・動かしてみる） */
+.cut-pose-note { margin: 6px 0 0 !important; color: var(--muted); font-size: 13px !important; }
+.cut-forces { display: grid; gap: 12px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cut-force { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 10px; }
+.cut-force-name { grid-column: 1 / -1; font-size: 14px; line-height: 1.5; }
+.cut-force-bar { height: 10px; border-radius: 5px; background: var(--bg); overflow: hidden; }
+.cut-force-fill { display: block; height: 100%; border-radius: 5px; background: #4f8a5b; }
+.cut-force.is-mid .cut-force-fill { background: #c98a2b; }
+.cut-force.is-low .cut-force-fill { background: #c83a2f; }
+.cut-force-pct { min-width: 3em; text-align: right; font-size: 15px; font-variant-numeric: tabular-nums; }
+.cut-force-lost { grid-column: 1 / -1; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.cut-force-same { margin-top: 12px; font-size: 14px; }
+.cut-force-same summary { cursor: pointer; color: var(--muted); }
+.cut-force-same p { margin: 6px 0 0; line-height: 1.6; }
+.cut-force-foot { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
+.cut-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
+.cut-tasks .cut-play { margin-top: 8px; }
