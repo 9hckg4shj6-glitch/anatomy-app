@@ -8,7 +8,7 @@ import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
-import { basis, db, loadDb, termMeshes } from "./pins/geometry.mjs";
+import { basis, db, loadDb, termMeshes, usesZa } from "./pins/geometry.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const OUT = path.join(ROOT, "public/plates");
@@ -26,7 +26,9 @@ const only = new Set(args.filter((a) => !a.startsWith("--")));
 const organs = JSON.parse(fs.readFileSync(path.join(ROOT, "content/organs.json"), "utf8")).organs;
 const systems = JSON.parse(fs.readFileSync(path.join(ROOT, "content/systems.json"), "utf8"));
 const pins = JSON.parse(fs.readFileSync(path.join(ROOT, "content/pins.json"), "utf8"));
-await loadDb();
+// 3Dから描く図に Z-Anatomy の形の語（肺区域など "za:…"）があれば、その形も読む（時間がかかるので要るときだけ）
+const zaNeeded = organs.some((organ) => (organ.plates ?? []).some((plate) => !plate.art && plate.view && (!only.size || only.has(plate.id)) && usesZa(plate.terms ?? organTerms(organ))));
+await loadDb({ za: zaNeeded });
 const { terms } = db();
 const termById = new Map(terms.map((t) => [t.id, t]));
 const systemColor = new Map(systems.map((s) => [s.id, s.color]));

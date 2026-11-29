@@ -475,6 +475,51 @@
       ]
     },
     {
+      "id": "dig-gastric-glands",
+      "title": "胃小窩と胃底腺",
+      "group": "消化管",
+      "intro": ["胃（stomach）の粘膜（mucosa）には胃小窩（gastric pits）という小さなくぼみが無数にあり、その底に胃底腺（gastric glands）が開く。胃底腺の壁細胞（parietal cells）が塩酸（hydrochloric acid）、主細胞（chief cells）がペプシノーゲン（pepsinogen）を出し、表面の表層粘液細胞（surface mucous cells）の粘液（mucus）が胃の壁を守る。"],
+      "terms": [
+        {
+          "id": "gastric-pits", "ja": "胃小窩", "yomi": "いしょうか", "en": "gastric pits", "enAlt": ["gastric foveolae"], "la": "foveolae gastricae", "plate": "gastric-glands", "level": 2,
+          "kanji": "胃の小さな窩（くぼみ）",
+          "etym": "foveola「小さなくぼみ」（ラテン語 fovea「くぼみ」）",
+          "note": "胃（stomach）の粘膜（mucosa）の表面にある、直径約0.2mmの小さなくぼみ（約350万個）。壁を表層粘液細胞（surface mucous cells）がおおい、底に胃底腺（gastric glands）が数本ずつ開く。胃酸（gastric acid）と消化（digestion）の酵素はここから胃の中へ出る。"
+        },
+        {
+          "id": "gastric-glands", "ja": "胃底腺", "jaAlt": ["固有胃腺"], "yomi": "いていせん", "en": "gastric glands", "enAlt": ["fundic glands"], "la": "glandulae gastricae propriae", "plate": "gastric-glands", "level": 1,
+          "kanji": "胃底・胃体の粘膜の腺",
+          "etym": "gastric「胃の」（ギリシャ語 gaster）＋ gland「腺」",
+          "note": "胃底（fundus of stomach）と胃体（body of stomach）の粘膜（mucosa）にある、胃小窩（gastric pits）の底に開く管状の腺（gland）。胃液（1日1.5〜2.5L）のほとんどをつくる。上から副細胞（頚部粘液細胞）・壁細胞（parietal cells）・主細胞（chief cells）が並び、底の方に内分泌細胞（enteroendocrine cells）が散らばる。噴門部（cardia）には噴門腺、幽門部（pyloric part）には幽門腺があり、どちらも粘液（mucus）を出す。"
+        },
+        {
+          "id": "surface-mucous-cells", "ja": "表層粘液細胞", "yomi": "ひょうそうねんえきさいぼう", "en": "surface mucous cells", "la": "epitheliocyti mucosi superficiales", "plate": "gastric-glands", "level": 3,
+          "kanji": "表面の層で粘液を出す細胞",
+          "etym": "surface「表面の」＋ mucous「粘液の」（ラテン語 mucus）＋ cell「細胞」",
+          "note": "胃（stomach）の粘膜（mucosa）の表面と胃小窩（gastric pits）をおおう単層円柱上皮（simple columnar epithelium）の細胞（cell）。厚いねばねばした粘液（mucus）と重炭酸イオンを出し、胃の壁を胃酸（gastric acid）とペプシン（pepsin）から守る（粘液‐重炭酸の防御）。この守りが弱まると胃潰瘍（gastric ulcer）になる。"
+        },
+        {
+          "id": "parietal-cells", "ja": "壁細胞", "jaAlt": ["傍細胞"], "yomi": "へきさいぼう", "en": "parietal cells", "enAlt": ["oxyntic cells"], "la": "exocrinocyti parietales", "plate": "gastric-glands", "level": 1,
+          "kanji": "腺の壁に張りつく細胞",
+          "etym": "parietal「壁の」（ラテン語 paries「壁」）。腺の壁の外側に出っぱって見えることから",
+          "note": "胃底腺（gastric glands）の上半分に多い、大きな丸い細胞（cell）。塩酸（hydrochloric acid）（胃酸（gastric acid））と内因子（intrinsic factor）を出す。塩酸はプロトンポンプで出され、ヒスタミン（H2受容体）・アセチルコリン（acetylcholine）（迷走神経（vagus nerve））・ガストリン（gastrin）で増える（胃酸を抑える薬はここに効く）。内因子が無いとビタミンB12が吸収できず悪性貧血になる。"
+        },
+        {
+          "id": "chief-cells", "ja": "主細胞", "yomi": "しゅさいぼう", "en": "chief cells", "enAlt": ["peptic cells", "zymogenic cells"], "la": "exocrinocyti principales", "plate": "gastric-glands", "level": 1,
+          "kanji": "胃底腺の主（おも）な細胞",
+          "etym": "chief「主な」。数が最も多いことから",
+          "note": "胃底腺（gastric glands）の下半分（底の方）に多い細胞（cell）。たんぱく質を分解する酵素（enzyme）のもとのペプシノーゲン（pepsinogen）を出し、胃（stomach）の中で塩酸（hydrochloric acid）によってペプシン（pepsin）に変わる。乳児では乳汁を固めるレンニン（キモシン）も出す。"
+        },
+        {
+          "id": "enteroendocrine-cells", "ja": "基底顆粒細胞", "jaAlt": ["消化管内分泌細胞"], "yomi": "きていかりゅうさいぼう", "en": "enteroendocrine cells", "la": "endocrinocyti gastrointestinales", "plate": "gastric-glands", "level": 3,
+          "kanji": "腺の底（基底）に顆粒をもつ細胞",
+          "etym": "entero-「腸の」＋ endocrine「内分泌の」",
+          "note": "胃（stomach）と腸（intestine）の腺（gland）の底の方に散らばる内分泌細胞（endocrine cell）。細胞（cell）の基底の側に顆粒（granule）があり、ホルモン（hormone）を血液（blood）の中へ出す。胃底腺（gastric glands）にはヒスタミンを出す細胞・ソマトスタチンを出す D細胞、幽門腺にはガストリン（gastrin）を出す G細胞（G cell）がある。",
+          "hormones": "ガストリン（G細胞）・ヒスタミン（ECL細胞）・ソマトスタチン（D細胞）"
+        }
+      ]
+    },
+    {
       "id": "dig-duodenum-more",
       "title": "十二指腸提筋と小十二指腸乳頭",
       "group": "消化管",

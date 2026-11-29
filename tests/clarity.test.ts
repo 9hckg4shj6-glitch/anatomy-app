@@ -60,7 +60,9 @@ describe("画面の分かりにくさの見直し", () => {
     const heart = organs.find((organ) => organ.id === "heart")!;
     const segments = organs.find((organ) => organ.id === "lung-segments")!;
     expect(organMeta(heart, 0, 0)).toEqual([`平面図 ${heart.plates.length}枚`]);
-    expect(organMeta(segments, 0, 0)).toEqual(["立体だけ"]);
+    // 肺区域は 2026-11-29 に平面図（3Dから描いた区域の図）が付いた。平面図の無い臓器は今は無いので、平面図を空にして確かめる
+    expect(organMeta(segments, 0, 0)).toEqual([`平面図 ${segments.plates.length}枚`]);
+    expect(organMeta({ ...segments, plates: [] }, 0, 0)).toEqual(["立体だけ"]);
     expect(organMeta(heart, 3, 0)).toEqual([`平面図 ${heart.plates.length}枚`, "レッスン 3"]);
     expect(organMeta(heart, 3, 1)).toEqual([`平面図 ${heart.plates.length}枚`, "レッスン 1 / 3"]);
   });

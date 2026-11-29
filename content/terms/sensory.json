@@ -303,6 +303,44 @@
       ]
     },
     {
+      "id": "sens-retina",
+      "title": "網膜の層と視細胞",
+      "group": "眼",
+      "intro": ["網膜（retina）は外から網膜色素上皮（retinal pigment epithelium）・視細胞（photoreceptor cell）（杆体細胞（rod cells）と錐体細胞（cone cells））・双極細胞（bipolar cells）・神経節細胞（ganglion cells of retina）の順に並ぶ。光は内側（medial）（硝子体（vitreous body）の側）から入り、神経節細胞・双極細胞を通りぬけて、いちばん外の視細胞に届く。神経節細胞の軸索（axon）が集まって視神経（optic nerve）になる。"],
+      "terms": [
+        {
+          "id": "retinal-pigment-epithelium", "ja": "網膜色素上皮", "yomi": "もうまくしきそじょうひ", "en": "retinal pigment epithelium", "enAlt": ["pigmented layer of retina"], "la": "stratum pigmentosum retinae", "plate": "retina-layers", "level": 2,
+          "kanji": "網膜の色素をもつ上皮",
+          "etym": "pigment「色素」＋ epithelium「上皮」",
+          "note": "網膜（retina）のいちばん外側（lateral）（脈絡膜（choroid）の側）の、メラニン（melanin）をもつ1層の上皮細胞（epithelial cell）。余分な光を吸い、視細胞（photoreceptor cells）の外節の先を包んで古くなった円板を食べ、ビタミンAを視細胞へ渡す。網膜剝離はこの層と視細胞の層の間がはがれること。"
+        },
+        {
+          "id": "rod-cells", "ja": "杆体細胞", "jaAlt": ["桿体細胞", "杆体"], "yomi": "かんたいさいぼう", "en": "rod cells", "enAlt": ["rods"], "la": "neuron bacilliferum", "plate": "retina-layers", "level": 1,
+          "kanji": "杆（細い棒）の形の視細胞",
+          "etym": "rod「棒」",
+          "note": "細長い棒の形の外節をもつ視細胞（photoreceptor cells）（片目に約1億2千万個）。わずかな光でも働き、暗い所で明暗を感じるが、色は分からない。網膜（retina）のまわりの方に多く、中心窩（fovea centralis）には無い。光を受ける色素（pigment）はロドプシンで、ビタミンAが足りないと暗い所で見えにくくなる（夜盲症）。"
+        },
+        {
+          "id": "cone-cells", "ja": "錐体細胞", "yomi": "すいたいさいぼう", "en": "cone cells", "enAlt": ["cones"], "la": "neuron coniferum", "plate": "retina-layers", "level": 1,
+          "kanji": "錐（円すい）の形の視細胞",
+          "etym": "cone「円すい」",
+          "note": "円すいの形の外節をもつ視細胞（photoreceptor cells）（片目に約600万個）。明るい所で働き、色と細かい形を見分ける。赤・緑・青の光に強く反応する3種類があり、どれかが足りないと色覚の異常になる。黄斑（macula）の中心窩（fovea centralis）に集まり、そこではほかの層が横へよけて光が直接届く。大脳（cerebrum）の錐体細胞（pyramidal cell）とは別のもの。"
+        },
+        {
+          "id": "bipolar-cells", "ja": "双極細胞", "yomi": "そうきょくさいぼう", "en": "bipolar cells", "la": "neuron bipolare", "plate": "retina-layers", "level": 2,
+          "kanji": "両極に突起をもつ細胞",
+          "etym": "bipolar「2つの極をもつ」（bi-「2つ」＋ pole「極」）",
+          "note": "網膜（retina）のまん中の層の神経細胞（neuron）で、外側（lateral）の突起（process）で視細胞（photoreceptor cells）から信号を受け、内側（medial）の突起で神経節細胞（ganglion cells of retina）へ渡す。視覚（vision）の経路の2番目のニューロン（neuron）（1番目は視細胞）。中心窩（fovea centralis）では1つの錐体（cone）に1つの双極細胞がつながり、細かく見分けられる。"
+        },
+        {
+          "id": "ganglion-cells-of-retina", "ja": "網膜神経節細胞", "jaAlt": ["神経節細胞（網膜）"], "yomi": "もうまくしんけいせつさいぼう", "en": "ganglion cells of retina", "enAlt": ["retinal ganglion cells"], "la": "neuron ganglionare retinae", "plate": "retina-layers", "level": 2,
+          "kanji": "網膜の神経節（神経細胞の集まり）の細胞",
+          "etym": "ganglion「こぶ・神経節」（ギリシャ語）。網膜の中で神経節のように細胞体が並ぶことから",
+          "note": "網膜（retina）のいちばん内側（medial）（硝子体（vitreous body）の側）の神経細胞（neuron）。軸索（axon）が網膜の表面を走って視神経円板（optic disc）に集まり、視神経（optic nerve）となって外側膝状体（lateral geniculate body）まで行く。緑内障（glaucoma）ではこの細胞（cell）が減り、視野（visual field）が欠ける。"
+        }
+      ]
+    },
+    {
       "id": "sens-ear",
       "title": "外耳・中耳・内耳",
       "group": "耳",

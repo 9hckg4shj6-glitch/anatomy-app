@@ -919,6 +919,63 @@
       ]
     },
     {
+      "id": "uro-ovarian-follicles",
+      "title": "卵胞の発育と黄体",
+      "group": "女性生殖器",
+      "intro": ["卵巣（ovary）の中で、卵母細胞（oocyte）をまわりの細胞（cell）が包んだ卵胞（ovarian follicle）が、原始卵胞（primordial follicle）→ 一次卵胞（primary follicle）→ 二次卵胞（secondary follicle）→ 成熟卵胞（mature follicle）と育つ。成熟卵胞が破れて卵子が出る（排卵（ovulation））と、残りが黄体（corpus luteum）になり、やがて白体（corpus albicans）になる。この約28日の繰り返しが卵巣周期。"],
+      "terms": [
+        {
+          "id": "oocyte", "ja": "卵母細胞", "yomi": "らんぼさいぼう", "en": "oocyte", "enAlt": ["egg cell"], "la": "oocytus", "plate": "ovary-follicles", "level": 1,
+          "kanji": "卵子の母（もと）になる細胞",
+          "etym": "oo-「卵」（ギリシャ語 oon）＋ -cyte「細胞」",
+          "note": "卵胞（ovarian follicle）の中で育つ、卵子のもとの細胞（cell）。胎児（fetus）のうちに減数分裂を始めて止まったまま（一次卵母細胞）で、排卵（ovulation）の直前に第1減数分裂を終え（二次卵母細胞）、受精すると第2減数分裂を終える。まわりを透明帯が包む。"
+        },
+        {
+          "id": "primordial-follicle", "ja": "原始卵胞", "yomi": "げんしらんぽう", "en": "primordial follicle", "la": "folliculus ovaricus primordialis", "plate": "ovary-follicles", "level": 2,
+          "kanji": "いちばん初め（原始）の卵胞",
+          "etym": "primordial「最初の」（ラテン語 primus「最初の」＋ ordiri「始める」）",
+          "note": "卵母細胞（oocyte）を1層の扁平な細胞（cell）が包んだ、いちばん小さな卵胞（ovarian follicle）。卵巣（ovary）の皮質（cortex）の外側（lateral）に並び、生まれたときに約200万個、思春期（puberty）に約40万個あって、閉経までに減ってほとんど無くなる。毎月いくつかが育ち始める。"
+        },
+        {
+          "id": "primary-follicle", "ja": "一次卵胞", "yomi": "いちじらんぽう", "en": "primary follicle", "la": "folliculus ovaricus primarius", "plate": "ovary-follicles", "level": 2,
+          "kanji": "育ち始めた1段目の卵胞",
+          "etym": "primary「最初の段階の」",
+          "note": "原始卵胞（primordial follicle）が育ち始め、卵母細胞（oocyte）を包む細胞（cell）が立方形の顆粒膜細胞になった卵胞（ovarian follicle）。顆粒膜細胞は1層から何層にも増え、卵母細胞のまわりに透明帯ができ、外側（lateral）を卵胞膜（莢膜）が包む。"
+        },
+        {
+          "id": "secondary-follicle", "ja": "二次卵胞", "jaAlt": ["胞状卵胞"], "yomi": "にじらんぽう", "en": "secondary follicle", "enAlt": ["antral follicle"], "la": "folliculus ovaricus secundarius", "plate": "ovary-follicles", "level": 2,
+          "kanji": "卵胞腔のできた2段目の卵胞",
+          "etym": "secondary「2番目の段階の」",
+          "note": "顆粒膜細胞の間に液がたまって卵胞腔（follicular antrum）ができた卵胞（ovarian follicle）（胞状卵胞）。卵胞刺激ホルモン（FSH）で育ち、卵胞膜の細胞（cell）がつくった男性ホルモン（androgen）を顆粒膜細胞がエストロゲン（estrogen）に変える。毎周期いくつかが育つが、ふつう1つだけが成熟卵胞（mature follicle）まで育つ。"
+        },
+        {
+          "id": "mature-follicle", "ja": "成熟卵胞", "jaAlt": ["グラーフ卵胞"], "yomi": "せいじゅくらんぽう", "en": "mature follicle", "enAlt": ["graafian follicle"], "la": "folliculus ovaricus maturus", "plate": "ovary-follicles", "level": 1,
+          "kanji": "成熟した（排卵直前の）卵胞",
+          "etym": "発見したオランダの医師の名からグラーフ卵胞（Graafian follicle）",
+          "note": "排卵（ovulation）の直前の、直径約2cmの大きな卵胞（ovarian follicle）。大きな卵胞腔（follicular antrum）の中に、卵母細胞（oocyte）が顆粒膜細胞の小さな丘（卵丘）にのってつき出す。卵巣（ovary）の表面をもり上げ、黄体形成ホルモン（LH）が急に増えると（LHサージ）約36時間で破れて排卵する。"
+        },
+        {
+          "id": "follicular-antrum", "ja": "卵胞腔", "yomi": "らんぽうくう", "en": "follicular antrum", "la": "antrum folliculi", "plate": "ovary-follicles", "level": 3,
+          "kanji": "卵胞の中の腔（液のたまった空所）",
+          "etym": "antrum「洞・ほら穴」（ギリシャ語 antron）",
+          "note": "二次卵胞（secondary follicle）と成熟卵胞（mature follicle）の中の、卵胞液（エストロゲン（estrogen）を多く含む）がたまった空所。排卵（ovulation）のとき卵胞液といっしょに卵子が流れ出る。"
+        },
+        {
+          "id": "corpus-luteum", "ja": "黄体", "yomi": "おうたい", "en": "corpus luteum", "la": "corpus luteum", "plate": "ovary-follicles", "level": 1,
+          "kanji": "黄色い体",
+          "etym": "corpus「体」＋ luteus「黄色の」（ラテン語）。脂質の色素（ルテイン）で黄色く見える",
+          "note": "排卵（ovulation）のあとの卵胞（ovarian follicle）が変わってできる、黄色の内分泌腺（endocrine gland）。黄体ホルモン（プロゲステロン（progesterone））とエストロゲン（estrogen）を出して子宮内膜（endometrium）を分泌期にし、受精卵が着床できるようにする。妊娠（pregnancy）しなければ約14日で退化し（月経が起こる）、妊娠すれば胎盤（placenta）のhCGで保たれる（妊娠黄体）。",
+          "hormones": "プロゲステロン・エストロゲン"
+        },
+        {
+          "id": "corpus-albicans", "ja": "白体", "yomi": "はくたい", "en": "corpus albicans", "la": "corpus albicans", "plate": "ovary-follicles", "level": 3,
+          "kanji": "白い体",
+          "etym": "albicans「白くなる」（ラテン語 albus「白い」）",
+          "note": "退化した黄体（corpus luteum）が結合組織（connective tissue）に置きかわってできる白い瘢痕。卵巣（ovary）の中に残り、年とともに数が増えて卵巣の表面がでこぼこになる。"
+        }
+      ]
+    },
+    {
       "id": "uro-pelvic-floor",
       "title": "骨盤底の筋",
       "group": "骨盤底",

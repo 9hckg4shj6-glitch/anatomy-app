@@ -208,6 +208,74 @@
           "note": "爪甲（nail plate）の根もとと両わきをかこむ皮膚（skin）のひだ（fold）。根もとのひだ（後爪郭（proximal nail fold））の下に爪根（nail root）と爪母（nail matrix）が入りこむ。爪郭が化膿したものが爪囲炎（paronychia）（ひょう疽）。"
         }
       ]
+    },
+    {
+      "id": "integ-breast",
+      "title": "乳房と乳腺",
+      "intro": ["乳房（breast）は大胸筋（pectoralis major）の上にのる乳腺（mammary gland）と脂肪（fat）のふくらみ。乳腺は皮膚（skin）の汗腺（sweat glands）が変化した腺（gland）で、15〜20の乳腺葉（lobes of mammary gland）が乳頭（nipple）を中心に放射状に並び、それぞれの乳管（lactiferous ducts）が乳頭に開く。上の図は乳房の矢状断（sagittal section）、下の図は授乳期の乳腺を開いた所。"],
+      "terms": [
+        {
+          "id": "breast", "ja": "乳房", "yomi": "にゅうぼう", "en": "breast", "enAlt": ["mamma"], "la": "mamma", "plate": "breast-sagittal", "level": 1,
+          "kanji": "乳（ちち）の房（ふさ）",
+          "etym": "mamma「乳房」（ラテン語）。mammary「乳房の」、mammal「哺乳類」",
+          "note": "前胸部（anterior thoracic region）の第2〜第6肋骨の高さにある、乳腺（mammary gland）と脂肪組織（adipose tissue）のふくらみ。大胸筋（pectoralis major）の筋膜（fascia）の上にのり、外側上部は腋窩（axilla）の方へのびる（腋窩突起）。乳癌は外側上部に多い。リンパ（lymph）の大部分は腋窩リンパ節（axillary nodes）へ、一部は胸骨傍リンパ節（parasternal nodes）へ流れる。"
+        },
+        {
+          "id": "mammary-gland", "ja": "乳腺", "yomi": "にゅうせん", "en": "mammary gland", "la": "glandula mammaria", "plate": "breast-sagittal", "level": 1,
+          "kanji": "乳（ちち）をつくる腺",
+          "etym": "mammary「乳房の」＋ gland「腺」",
+          "note": "乳汁（milk）をつくる外分泌腺（exocrine gland）。汗腺（sweat glands）（アポクリン腺（apocrine gland））が変化したもので、15〜20の乳腺葉（lobes of mammary gland）からなる。思春期（puberty）にエストロゲン（estrogen）で乳管（lactiferous ducts）が、プロゲステロン（progesterone）で腺房が育ち、妊娠中に大きくなって、出産後はプロラクチン（prolactin）で乳汁をつくる。男性の乳腺は小さいまま。",
+          "hormones": "プロラクチン（下垂体前葉。乳汁をつくらせる）・オキシトシン（下垂体後葉。乳汁を押し出させる）"
+        },
+        {
+          "id": "lobes-of-mammary-gland", "ja": "乳腺葉", "yomi": "にゅうせんよう", "en": "lobes of mammary gland", "la": "lobi glandulae mammariae", "plate": "breast-sagittal", "level": 2,
+          "kanji": "乳腺の葉（大きな区切り）",
+          "etym": "lobe「葉（丸く区切られた部分）」（ギリシャ語 lobos）",
+          "note": "乳腺（mammary gland）を分ける15〜20の大きなまとまり。乳頭（nipple）を中心に車輪のスポークのように並び、間を結合組織（connective tissue）と脂肪（fat）が埋める。1つの乳腺葉から1本の乳管（lactiferous ducts）が出る。乳腺の手術では葉（lobe）の並びに合わせて放射状に切る。"
+        },
+        {
+          "id": "lobules-of-mammary-gland", "ja": "乳腺小葉", "yomi": "にゅうせんしょうよう", "en": "lobules of mammary gland", "la": "lobuli glandulae mammariae", "plate": "breast-lactating", "level": 2,
+          "kanji": "乳腺葉の中の小さな葉",
+          "etym": "lobule「小さな葉」（lobe ＋ 小さいことを表す -ule）",
+          "note": "乳腺葉（lobes of mammary gland）をつくる小さなまとまりで、ぶどうの房のような腺房（acinus）の集まり。腺房の細胞（cell）が乳汁（milk）をつくり、まわりの筋上皮細胞がオキシトシン（oxytocin）で縮んで乳汁を押し出す。乳癌の多くは小葉（lobule）から乳管（lactiferous ducts）へ移る所（終末乳管小葉単位）から起こる。"
+        },
+        {
+          "id": "lactiferous-ducts", "ja": "乳管", "yomi": "にゅうかん", "en": "lactiferous ducts", "la": "ductus lactiferi", "plate": "breast-sagittal", "level": 2,
+          "kanji": "乳（ちち）の通る管",
+          "etym": "lactiferous「乳を運ぶ」（ラテン語 lac「乳」＋ ferre「運ぶ」）＋ duct「管」",
+          "note": "乳腺葉（lobes of mammary gland）ごとに1本ずつある、乳汁（milk）を乳頭（nipple）へ運ぶ管（15〜20本）。小葉（lobule）から出た細い管が集まってでき、乳頭の手前で乳管洞（lactiferous sinus）にふくらんで、乳頭の先に別々に開く。乳癌の多くは乳管の上皮（epithelium）から起こる（乳管癌）。"
+        },
+        {
+          "id": "lactiferous-sinus", "ja": "乳管洞", "yomi": "にゅうかんどう", "en": "lactiferous sinus", "la": "sinus lactiferi", "plate": "breast-lactating", "level": 3,
+          "kanji": "乳管のふくらんだ洞（ほら）",
+          "etym": "sinus「くぼみ・ふくらみ」（ラテン語）",
+          "note": "乳管（lactiferous ducts）が乳輪（areola）の下で紡錘形にふくらんだ所。授乳のとき乳汁（milk）が一時たまり、赤ちゃんが乳輪ごとくわえて押すと乳頭（nipple）から出る。"
+        },
+        {
+          "id": "nipple", "ja": "乳頭", "yomi": "にゅうとう", "en": "nipple", "enAlt": ["mammary papilla"], "la": "papilla mammaria", "plate": "breast-sagittal", "level": 1,
+          "kanji": "乳房の頭（先）",
+          "etym": "nipple「乳首」。papilla「小さな突起」（ラテン語）",
+          "note": "乳房（breast）の中央の突起（process）で、ふつう第4肋間（fourth intercostal space）の高さにある（男性で目安になる）。先に15〜20本の乳管（lactiferous ducts）が開く。平滑筋（smooth muscle）があり、刺激で固く立つ。皮膚（skin）の感覚（sensation）は第4肋間神経（intercostal nerve）（T4の皮膚分節（dermatome））。"
+        },
+        {
+          "id": "areola", "ja": "乳輪", "yomi": "にゅうりん", "en": "areola", "la": "areola mammae", "plate": "breast-sagittal", "level": 2,
+          "kanji": "乳頭のまわりの輪",
+          "etym": "areola「小さな広場」（ラテン語 area の小さいもの）",
+          "note": "乳頭（nipple）のまわりの色の濃い輪の形の皮膚（skin）。妊娠（pregnancy）すると色が濃くなる。表面の小さなつぶは乳輪腺（モントゴメリー腺）で、脂（あぶら）を出して授乳中の乳頭と乳輪を守る。"
+        },
+        {
+          "id": "suspensory-ligaments-of-breast", "ja": "乳房提靱帯", "jaAlt": ["クーパー靱帯"], "yomi": "にゅうぼうていじんたい", "en": "suspensory ligaments of breast", "enAlt": ["cooper ligaments"], "la": "ligamenta suspensoria mammaria", "plate": "breast-sagittal", "level": 2,
+          "kanji": "乳房を提げる（つり下げる）靱帯",
+          "etym": "suspensory「つり下げる」。発見した外科医の名からクーパー靱帯（Cooper's ligaments）",
+          "note": "乳腺（mammary gland）から皮膚（skin）の真皮（dermis）へ張る線維（fiber）の束で、乳房（breast）を支える。乳癌がこの靱帯（ligament）を巻きこんで縮めると、皮膚が引かれてえくぼ（dimple）のようにへこむ（えくぼ徴候）。年をとると伸びて乳房が下がる。"
+        },
+        {
+          "id": "retromammary-space", "ja": "乳房後隙", "yomi": "にゅうぼうこうげき", "en": "retromammary space", "enAlt": ["retromammary bursa"], "la": "spatium retromammarium", "plate": "breast-sagittal", "level": 3,
+          "kanji": "乳房の後ろのすき間",
+          "etym": "retro-「後ろの」＋ mammary「乳房の」＋ space「すき間」",
+          "note": "乳腺（mammary gland）と大胸筋（pectoralis major）の筋膜（fascia）の間の、ゆるい結合組織（connective tissue）と脂肪（fat）の層。このために乳房（breast）は胸（chest）の壁の上を少し動く。乳癌が大胸筋まで広がると乳房が動かなくなる。豊胸の詰め物はこの層か大胸筋の下に入れる。"
+        }
+      ]
     }
   ]
 }

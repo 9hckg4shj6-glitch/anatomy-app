@@ -5,11 +5,11 @@ import { facetsFor } from "../src/study";
 describe("外皮（平面図の語）", () => {
   const skin = terms.filter((term) => term.system === "integumentary");
 
-  it("外皮の語はみな平面図の語で、皮膚の図の上にある", () => {
+  it("外皮の語はみな平面図の語で、皮膚の図（乳房と乳腺の語は乳房の図）の上にある", () => {
     expect(skin.length).toBeGreaterThanOrEqual(30);
     for (const term of skin) {
       expect(term.plate).toBeTruthy();
-      expect(plateOfTerm(term)?.organ.id).toBe("skin");
+      expect(plateOfTerm(term)?.organ.id).toBe(term.unit === "integ-breast" ? "breast" : "skin");
       expect(isDrawn(term)).toBe(true);
     }
   });
