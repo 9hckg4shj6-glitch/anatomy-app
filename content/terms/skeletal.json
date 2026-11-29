@@ -52,7 +52,7 @@
           "parts": ["atlas", "axis", "* cervical vertebra"], "level": 1,
           "kanji": "頚＝くび",
           "etym": "cervical ← ラテン語 cervix「くび」、vertebra ← ラテン語 vertere「回す」",
-          "note": "首（neck）の骨（bone）。7個（C1〜C7）。第1は環椎（atlas）、第2は軸椎（axis）、第7は隆椎（vertebra prominens）。横突起（transverse process）に横突孔（foramen transversarium）があるのが頚椎の目印で、第3〜第6頚椎（third to sixth cervical vertebrae）では棘突起（spinous process）の先が2つに分かれる。椎体（vertebral body）は小さく横に長い。"
+          "note": "首（neck）の骨（bone）。7個。第1は環椎（atlas）、第2は軸椎（axis）、第7は隆椎（vertebra prominens）。横突起（transverse process）に横突孔（foramen transversarium）があるのが頚椎の目印で、第2〜第6頚椎では棘突起（spinous process）の先が2つに分かれる。椎体（vertebral body）は小さく横に長い。"
         },
         {
           "id": "thoracic-vertebrae", "ja": "胸椎", "yomi": "きょうつい", "en": "thoracic vertebrae", "enAlt": ["thoracic vertebra"], "la": "vertebrae thoracicae",
@@ -89,7 +89,7 @@
           "kanji": "胸の前の中央にある骨",
           "etym": "sternum ← ギリシャ語 sternon「胸」",
           "placing": "胸骨柄（manubrium of sternum）が上、剣状突起（xiphoid process）が下。肋骨切痕（costal notches）が両わき。前面（anterior surface）はなめらかで、柄と体の境（胸骨角（sternal angle））が前に出る。上端（superior end）の中央のくぼみが頚切痕（jugular notch）。",
-          "note": "胸（chest）の前の中央にある平たい骨（bone）。胸骨柄・胸骨体（body of sternum）・剣状突起からなる。胸骨柄と胸骨体の結合は大人になるまで軟骨（cartilage）のままで、その境が前へ角ばって出る（胸骨角＝第2肋骨（second rib）の高さ）。"
+          "note": "胸（chest）の前の中央にある平たい骨（bone）。胸骨柄・胸骨体（body of sternum）・剣状突起からなる。胸骨柄と胸骨体の間はふつう一生軟骨の結合のままで（高齢で骨になる人もいる）、その境が前へ角ばって出る（胸骨角＝第2肋骨（second rib）の高さ）。"
         },
         {
           "id": "manubrium", "ja": "胸骨柄", "yomi": "きょうこつへい", "en": "manubrium of sternum", "enAlt": ["manubrium"], "la": "manubrium sterni",
@@ -1508,7 +1508,7 @@
           "of": "hamate", "level": 2,
           "kanji": "有鈎骨の鈎（かぎ）",
           "etym": "hook「鈎」＋ hamate ← ラテン語 hamatus「鈎のある」（hamus＝釣り針）",
-          "note": "有鈎骨（hamate）の前へ曲がって突き出す鈎。屈筋支帯（flexor retinaculum）の内側（medial）の端が付いて手根管（carpal tunnel）の内側の壁をつくり、すぐ外側（lateral）を尺骨神経（ulnar nerve）・尺骨動脈（ulnar artery）が通る（尺骨神経管（ulnar canal））。ゴルフや野球のグリップで骨折（fracture）することがある。"
+          "note": "有鈎骨（hamate）の前へ曲がって突き出す鈎。屈筋支帯（flexor retinaculum）の内側（medial）の端が付いて手根管（carpal tunnel）の内側の壁をつくり、そのすぐ内側（尺側（ulnar））の浅い所を、豆状骨（pisiform）との間を抜けて尺骨神経（ulnar nerve）・尺骨動脈（ulnar artery）が通る（尺骨神経管（ulnar canal）＝ギヨン管（Guyon canal））。ゴルフや野球のグリップで骨折（fracture）することがある。"
         },
         {
           "id": "carpal-groove", "ja": "手根溝", "yomi": "しゅこんこう", "en": "carpal groove", "enAlt": ["carpal sulcus"], "la": "sulcus carpi",
@@ -1924,7 +1924,7 @@
           "parts": ["fifth metatarsal bone"], "level": 2,
           "kanji": "母趾の側から5番目の中足骨",
           "etym": "fifth「5番目の」＋ metatarsal（meta-「次の」＋ tarsal「足根の」）",
-          "note": "小趾（little toe）の中足骨（metatarsals）。立方骨（cuboid）と関節（joint）し、底の外側（lateral）に大きく出る第5中足骨粗面（tuberosity of fifth metatarsal bone）に短腓骨筋（fibularis brevis）が付く。足（foot）を内側（medial）へひねったときに底が折れやすい（下駄骨折（Jones fracture））。"
+          "note": "小趾（little toe）の中足骨（metatarsals）。立方骨（cuboid）と関節（joint）し、底の外側（lateral）に大きく出る第5中足骨粗面（tuberosity of fifth metatarsal bone）に短腓骨筋（fibularis brevis）が付く。足（foot）を内側（medial）へひねったときに底が折れやすい（下駄骨折（fracture of base of fifth metatarsal））。"
         },
         {
           "id": "proximal-phalanges-of-foot", "ja": "基節骨（足）", "yomi": "きせつこつ", "en": "proximal phalanges of foot", "enAlt": ["proximal phalanx of foot"], "la": "phalanges proximales pedis",
@@ -2327,7 +2327,7 @@
           "of": "calcaneus", "level": 2,
           "kanji": "距骨を載せる突起",
           "etym": "ラテン語 sustentaculum「支え」＋ tali「距骨の」",
-          "note": "踵骨（calcaneus）の内側（medial）から棚のように突き出し、距骨（talus）を下から支える突起（process）。下を長母指屈筋（flexor pollicis longus）の腱（tendon）が通る。"
+          "note": "踵骨（calcaneus）の内側（medial）から棚のように突き出し、距骨（talus）を下から支える突起（process）。下を長母趾屈筋（flexor hallucis longus）の腱（tendon）が通る。"
         },
         {
           "id": "trochlea-of-talus", "ja": "距骨滑車", "yomi": "きょこつかっしゃ", "en": "trochlea of talus", "la": "trochlea tali",

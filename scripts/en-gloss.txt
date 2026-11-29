@@ -1930,7 +1930,7 @@ CM関節|CM joint
 第5指|fifth digit
 行軍骨折|march fracture
 外側縦アーチ|lateral longitudinal arch
-下駄骨折|Jones fracture
+下駄骨折|fracture of base of fifth metatarsal
 脆弱性骨折|fragility fracture
 坐骨恥骨枝|ischiopubic ramus
 坐骨体|body of ischium

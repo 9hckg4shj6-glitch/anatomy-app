@@ -2300,14 +2300,14 @@
           "parts": ["common interosseous artery"], "level": 3,
           "kanji": "骨間＝橈骨と尺骨の間。前後へ分かれる動脈の幹",
           "etym": "inter-「間」＋ osseous「骨の」",
-          "note": "尺動脈（ulnar artery）の枝（branch）。すぐに前骨間動脈（anterior interosseous artery）と後骨間動脈（posterior interosseous artery）に分かれ、前腕（forearm）の骨間膜（interosseous membrane）の前と後ろの筋（muscle）を養う。"
+          "note": "尺骨動脈（ulnar artery）の枝（branch）。すぐに前骨間動脈（anterior interosseous artery）と後骨間動脈（posterior interosseous artery）に分かれ、前腕（forearm）の骨間膜（interosseous membrane）の前と後ろの筋（muscle）を養う。"
         },
         {
           "id": "superficial-palmar-arch", "ja": "浅掌動脈弓", "yomi": "せんしょうどうみゃくきゅう", "en": "superficial palmar arch", "la": "arcus palmaris superficialis",
           "parts": ["za:superficial palmar arch"], "level": 2,
           "kanji": "掌＝てのひら。てのひらの浅い所で弓を描く動脈",
           "etym": "palmar ← ラテン語 palma「手のひら」。arch「弓」",
-          "note": "おもに尺動脈（ulnar artery）の続きで、手掌腱膜（palmar aponeurosis）のすぐ下を弓状に走る。深掌動脈弓（deep palmar arch）より指先（fingertip）側にあり、指（finger）への動脈（artery）（総掌側指動脈（common palmar digital arteries））を出す。"
+          "note": "おもに尺骨動脈（ulnar artery）の続きで、手掌腱膜（palmar aponeurosis）のすぐ下を弓状に走る。深掌動脈弓（deep palmar arch）より指先（fingertip）側にあり、指（finger）への動脈（artery）（総掌側指動脈（common palmar digital arteries））を出す。"
         },
         {
           "id": "deep-palmar-arch", "ja": "深掌動脈弓", "yomi": "しんしょうどうみゃくきゅう", "en": "deep palmar arch", "la": "arcus palmaris profundus",

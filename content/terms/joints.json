@@ -295,7 +295,7 @@
           "level": 1,
           "kanji": "仙骨と腸骨の関節",
           "etym": "sacro-「仙骨の」＋ iliac「腸骨の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "仙骨（sacrum）の耳状面（auricular surface）と腸骨（ilium）の耳状面の間の関節（joint）。両面はでこぼこでぴったりかみ合い、強い靱帯（ligament）（前・後・骨間仙腸靱帯（interosseous sacro-iliac ligament））で固められるので、ほとんど動かない。関節面（articular surface）をおおう軟骨（cartilage）は大部分が線維軟骨（fibrocartilage）で、年とともに関節腔（joint cavity）は狭くなる。脊柱（vertebral column）にかかる体重を、ここから寛骨（hip bone）・下肢（lower limb）へ伝える。",
+          "note": "仙骨（sacrum）の耳状面（auricular surface）と腸骨（ilium）の耳状面の間の関節（joint）。両面はでこぼこでぴったりかみ合い、強い靱帯（ligament）（前・後・骨間仙腸靱帯（interosseous sacro-iliac ligament））で固められるので、ほとんど動かない。関節面（articular surface）の軟骨（cartilage）は、仙骨の側は厚い硝子軟骨（hyaline cartilage）、腸骨の側は薄い線維軟骨（fibrocartilage）に近い軟骨で、年とともに関節腔（joint cavity）は狭くなる。脊柱（vertebral column）にかかる体重を、ここから寛骨（hip bone）・下肢（lower limb）へ伝える。",
           "region": {"bounds": ["auricular-surface-of-sacrum", "auricular-surface-of-ilium"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.0488, 0.8889, 0.0416], "from": [-0.4, 0.2, 1], "size": 0.1}, "prompt": "仙骨と腸骨の耳状面がつくる関節は？"}
         }
       ]
@@ -557,7 +557,7 @@
           "level": 2,
           "kanji": "上腕骨と尺骨の関節",
           "etym": "humero-「上腕骨の」＋ ulnar「尺骨の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "上腕骨滑車（trochlea of humerus）と尺骨（ulna）の滑車切痕（trochlear notch）の間の関節（joint）（蝶番関節（hinge joint））。肘（elbow）の屈伸（flexion and extension）だけを行う。伸ばすと肘頭（olecranon）が肘頭窩（olecranon fossa）に、曲げると鈎状突起（coronoid process of ulna）が鈎突窩（coronoid fossa）にはまる。上腕（arm）と前腕（forearm）の長軸は一直線ではなく、肘を伸ばして手のひら（palm）を前に向けると前腕が外へ約20°開く（運搬角（carrying angle）。女性で大きい）。",
+          "note": "上腕骨滑車（trochlea of humerus）と尺骨（ulna）の滑車切痕（trochlear notch）の間の関節（joint）（蝶番関節（hinge joint））。肘（elbow）の屈伸（flexion and extension）だけを行う。伸ばすと肘頭（olecranon）が肘頭窩（olecranon fossa）に、曲げると鈎状突起（coronoid process of ulna）が鈎突窩（coronoid fossa）にはまる。上腕（arm）と前腕（forearm）の長軸は一直線ではなく、肘を伸ばして手のひら（palm）を前に向けると前腕が外へ約10〜15°開く（運搬角（carrying angle）。女性で大きい）。",
           "region": {"bounds": ["trochlea-of-humerus", "trochlear-notch"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.2055, 1.0383, 0.0653], "from": [0.3, 0, 1], "size": 0.07}, "prompt": "上腕骨滑車と尺骨の滑車切痕がつくる関節は？"}
         },
         {
