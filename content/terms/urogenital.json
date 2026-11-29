@@ -26,7 +26,7 @@
           "parts": ["ureter"], "level": 1,
           "kanji": "尿を運ぶ管",
           "etym": "ureter ← ギリシャ語 ouron「尿」",
-          "note": "腎盤（renal pelvis）から膀胱（urinary bladder）へ尿を運ぶ長さ25〜27cmの管（腹部（abdominal part）と骨盤部（pelvic part）に分ける）。大腰筋（psoas major）の前を下り、精巣（testis）（卵巣（ovary））動静脈（artery and vein）の後ろを交差し、第4腰椎（fourth lumbar vertebra）の高さで総腸骨動静脈（common iliac vessels）の前を越えて骨盤（pelvis）に入り、膀胱底（fundus of bladder）の壁を斜めに貫いて尿管口（ureteric orifice）に開く。腎盤から尿管に移る所・総腸骨動静脈と交差する所・膀胱の壁を貫く所の3か所が生理的に狭く、結石（calculus）がつかえやすい。骨盤の中で、男性では精管（ductus deferens）の下を、女性では子宮頚（cervix of uterus）の外側（lateral）で子宮動脈（uterine artery）の下をくぐる（子宮（uterus）の手術で傷つけないよう注意する所）。"
+          "note": "腎盤（renal pelvis）から膀胱（urinary bladder）へ尿を運ぶ長さ25〜27cmの管（腹部（abdominal part）と骨盤部（pelvic part）に分ける）。大腰筋（psoas major）の前を下り、精巣（testis）（卵巣（ovary））動静脈（artery and vein）の後ろを交差し、骨盤（pelvis）の入口（仙腸関節（sacro-iliac joint）の前）で総腸骨動脈（common iliac artery）の分かれ目のあたりの前を越えて骨盤に入り、膀胱底（fundus of bladder）の壁を斜めに貫いて尿管口（ureteric orifice）に開く。腎盤から尿管に移る所・総腸骨動静脈（common iliac vessels）と交差する所・膀胱の壁を貫く所の3か所が生理的に狭く、結石（calculus）がつかえやすい。骨盤の中で、男性では精管（ductus deferens）の下を、女性では子宮頚（cervix of uterus）の外側（lateral）で子宮動脈（uterine artery）の下をくぐる（子宮（uterus）の手術で傷つけないよう注意する所）。"
         },
         {
           "id": "urinary-bladder", "ja": "膀胱", "yomi": "ぼうこう", "en": "urinary bladder", "enAlt": ["bladder"], "la": "vesica urinaria",
@@ -476,7 +476,7 @@
           "parts": ["epididymis"], "level": 2,
           "kanji": "精巣の上にのる体",
           "etym": "epi-「上」＋ didymos「双子（精巣）」",
-          "note": "精巣（testis）の後ろ上にのる細長い器官（organ）で、頭・体・尾に分かれる。精巣から出た15〜20本の精巣輸出管（efferent ductules）が頭に入り、1本の精巣上体管（duct of epididymis）（のばすと約4m）にまとまって強く曲がりくねりながら尾へ下り、精管（ductus deferens）に続く。精子（sperm）は頭と体を通る間に成熟し、尾にためられる。"
+          "note": "精巣（testis）の後ろ上にのる細長い器官（organ）で、頭・体・尾に分かれる。精巣から出た10〜20本の精巣輸出管（efferent ductules）が頭に入り、1本の精巣上体管（duct of epididymis）（のばすと約4m）にまとまって強く曲がりくねりながら尾へ下り、精管（ductus deferens）に続く。精子（sperm）は頭と体を通る間に成熟し、尾にためられる。"
         },
         {
           "id": "ductus-deferens", "ja": "精管", "yomi": "せいかん", "en": "ductus deferens", "enAlt": ["vas deferens", "deferent duct"], "la": "ductus deferens",
@@ -518,7 +518,7 @@
           "of": "epididymis", "level": 3,
           "kanji": "精巣上体の頭（上の部分）",
           "etym": "head「頭」＋ epididymis「精巣上体」",
-          "note": "精巣（testis）の上の端を帽子のようにおおう、精巣上体（epididymis）のいちばん太い部分。精巣から出た15〜20本の精巣輸出管（efferent ductules）がここに入る。"
+          "note": "精巣（testis）の上の端を帽子のようにおおう、精巣上体（epididymis）のいちばん太い部分。精巣から出た10〜20本の精巣輸出管（efferent ductules）がここに入る。"
         },
         {
           "id": "body-of-epididymis", "ja": "精巣上体体", "yomi": "せいそうじょうたいたい", "en": "body of epididymis", "la": "corpus epididymidis",

@@ -545,7 +545,7 @@
       "id": "dig-villi",
       "title": "小腸の絨毛と腸腺",
       "group": "消化管",
-      "intro": ["小腸（small intestine）の内面（internal surface）は、輪状ひだ（circular folds）・絨毛（villi）・微絨毛（microvilli）の3段で表面積を広げる（テニスコート1面ほど）。小腸の壁の拡大図で、絨毛と腸腺（intestinal glands）のつくりを見る（組織学で詳しく学ぶ構造）。"],
+      "intro": ["小腸（small intestine）の内面（internal surface）は、輪状ひだ（circular folds）・絨毛（villi）・微絨毛（microvilli）の3段で表面積を広げる（テニスコート1面ほどとよくいわれるが、新しい測り方では約30m²）。小腸の壁の拡大図で、絨毛と腸腺（intestinal glands）のつくりを見る（組織学で詳しく学ぶ構造）。"],
       "terms": [
         {
           "id": "intestinal-villi", "ja": "絨毛", "yomi": "じゅうもう", "en": "intestinal villi", "enAlt": ["villi"], "la": "villi intestinales", "plate": "intestine-villi", "level": 1,
@@ -665,7 +665,7 @@
           "of": "rectum", "level": 2,
           "kanji": "直腸のふくらんだ部分",
           "etym": "rectal「直腸の」＋ ampulla ← ラテン語「つぼ」",
-          "note": "骨盤隔膜（pelvic diaphragm）を貫くすぐ上で直腸（rectum）が広がった部分で、便をためる。内面（internal surface）に上・中・下3本の直腸横ひだ（transverse rectal folds）があり、中のもの（コールラウシュひだ（Kohlrausch fold））は肛門（anus）から約6cm上の右前の壁にあってとくに大きい。前には男性では膀胱（urinary bladder）・前立腺（prostate）・精嚢（seminal gland）があり、直腸からの指診（digital examination）で触れる。"
+          "note": "骨盤隔膜（pelvic diaphragm）を貫くすぐ上で直腸（rectum）が広がった部分で、便をためる。内面（internal surface）に上・中・下3本の直腸横ひだ（transverse rectal folds）があり、中のもの（コールラウシュひだ（Kohlrausch fold））は肛門（anus）から約7cm上の右の壁にあってとくに大きい。前には男性では膀胱（urinary bladder）・前立腺（prostate）・精嚢（seminal gland）があり、直腸からの指診（digital examination）で触れる。"
         },
         {
           "id": "sacral-flexure-of-rectum", "ja": "仙骨曲（直腸）", "yomi": "せんこつきょく", "en": "sacral flexure of rectum", "la": "flexura sacralis recti",
@@ -743,7 +743,7 @@
       "id": "dig-intestine-more",
       "title": "輪状ひだ・微絨毛・回腸口と内肛門括約筋",
       "group": "消化管",
-      "intro": ["小腸（small intestine）は栄養と水を吸収するため、内面（internal surface）を3段階で広げている: 粘膜下組織（submucosa）ごと輪のように盛り上がる輪状ひだ（circular folds）（約3倍）、粘膜（mucosa）の指（finger）のような突起（process）の絨毛（villi）（約10倍）、上皮細胞（epithelial cell）の表面の微絨毛（microvilli）（約20倍）。合わせて内面は約200m²（テニスコートほど）になる。", "空腸（jejunum）は輪状ひだが高く密で、壁が厚く太く、血管（blood vessel）が多くて赤い。回腸（ileum）はひだ（fold）が低く少なく、集合リンパ小節（aggregated lymphoid nodules）（パイエル板（Peyer patches））が多い。回腸は盲腸（cecum）と上行結腸（ascending colon）の境の回腸口（ileal orifice）（回盲弁（ileocecal valve））で大腸（large intestine）に入る。大腸の終わりの肛門管（anal canal）は、平滑筋（smooth muscle）の内肛門括約筋（internal anal sphincter）と骨格筋（skeletal muscle）の外肛門括約筋（external anal sphincter）が二重に締める。"],
+      "intro": ["小腸（small intestine）は栄養と水を吸収するため、内面（internal surface）を3段階で広げている: 粘膜下組織（submucosa）ごと輪のように盛り上がる輪状ひだ（circular folds）（約3倍）、粘膜（mucosa）の指（finger）のような突起（process）の絨毛（villi）（約10倍）、上皮細胞（epithelial cell）の表面の微絨毛（microvilli）（約20倍）。合わせて内面は大きく広がる（約200m²・テニスコートほどとよくいわれてきたが、新しい測り方では約30m²）。", "空腸（jejunum）は輪状ひだが高く密で、壁が厚く太く、血管（blood vessel）が多くて赤い。回腸（ileum）はひだ（fold）が低く少なく、集合リンパ小節（aggregated lymphoid nodules）（パイエル板（Peyer patches））が多い。回腸は盲腸（cecum）と上行結腸（ascending colon）の境の回腸口（ileal orifice）（回盲弁（ileocecal valve））で大腸（large intestine）に入る。大腸の終わりの肛門管（anal canal）は、平滑筋（smooth muscle）の内肛門括約筋（internal anal sphincter）と骨格筋（skeletal muscle）の外肛門括約筋（external anal sphincter）が二重に締める。"],
       "terms": [
         {
           "id": "circular-folds", "ja": "輪状ひだ", "yomi": "りんじょうひだ", "en": "circular folds", "enAlt": ["plicae circulares", "valves of kerckring"], "la": "plicae circulares",

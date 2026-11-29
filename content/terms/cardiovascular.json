@@ -1131,7 +1131,7 @@
           "parts": ["hepatic portal vein"], "level": 1, "color": "#3b64b8",
           "kanji": "肝門（肝臓の門）から入る静脈",
           "etym": "portal ← ラテン語 porta「門」",
-          "note": "胃（stomach）・腸（intestine）・脾臓（spleen）などの静脈血（venous blood）を集めて肝臓（liver）へ運ぶ静脈（vein）。吸収した栄養をまず肝臓へ届ける。膵頚（neck of pancreas）の後ろで上腸間膜静脈（superior mesenteric vein）と脾静脈（splenic vein）が合わさってでき、小網（lesser omentum）の中を固有肝動脈（proper hepatic artery）・総胆管（bile duct）の後ろで上って肝門（porta hepatis）に入る。肝硬変（cirrhosis）などで門脈の圧が上がると、食道（esophagus）の静脈（食道静脈瘤（esophageal varices））・へそ（umbilicus）の周り（メドゥーサの頭）・直腸（rectum）の静脈を通って大静脈（vena cava）へ逃げ道ができる。肝臓は、この門脈（静脈血。肝臓へ来る血液（blood）の約7割）と固有肝動脈（動脈血（arterial blood）。約3割）の2重の血流（blood flow）を受ける。消化管（digestive tract）で吸収した栄養や薬・毒は、全身（whole body）へ回る前にまず肝臓で代謝（metabolism）・解毒（detoxification）される。"
+          "note": "胃（stomach）・腸（intestine）・脾臓（spleen）などの静脈血（venous blood）を集めて肝臓（liver）へ運ぶ静脈（vein）。吸収した栄養をまず肝臓へ届ける。膵頚（neck of pancreas）の後ろで上腸間膜静脈（superior mesenteric vein）と脾静脈（splenic vein）が合わさってでき、小網（lesser omentum）の中を固有肝動脈（proper hepatic artery）・総胆管（bile duct）の後ろで上って肝門（porta hepatis）に入る。肝硬変（cirrhosis）などで門脈の圧が上がると、食道（esophagus）の静脈（食道静脈瘤（esophageal varices））・へそ（umbilicus）の周り（メドゥーサの頭）・直腸（rectum）の静脈を通って大静脈（vena cava）へ逃げ道ができる。肝臓は、この門脈（静脈血。肝臓へ来る血液（blood）の約3/4）と固有肝動脈（動脈血（arterial blood）。約1/4）の2重の血流（blood flow）を受ける。消化管（digestive tract）で吸収した栄養や薬・毒は、全身（whole body）へ回る前にまず肝臓で代謝（metabolism）・解毒（detoxification）される。"
         },
         {
           "id": "splenic-vein", "ja": "脾静脈", "yomi": "ひじょうみゃく", "en": "splenic vein", "la": "vena splenica",

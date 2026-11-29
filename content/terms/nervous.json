@@ -1458,7 +1458,7 @@
           "parts": ["za:cuneate fasciculus"], "level": 1, "xray": true,
           "kanji": "くさびの形の束",
           "etym": "cuneate「くさびの形の」（ラテン語 cuneus＝くさび）＋ fasciculus「束」",
-          "note": "後索（posterior funiculus）の外側（lateral）の部分で、上半身から入る。上肢（upper limb）・上半身の細かい触覚（touch）・位置の感覚（sensation）を延髄（medulla oblongata）の楔状束核（cuneate nucleus）へ伝える。胸髄（thoracic spinal cord）より上にだけある。"
+          "note": "後索（posterior funiculus）の外側（lateral）の部分で、上半身から入る。上肢（upper limb）・上半身の細かい触覚（touch）・位置の感覚（sensation）を延髄（medulla oblongata）の楔状束核（cuneate nucleus）へ伝える。第6胸髄（sixth thoracic segment）より上にだけある。"
         },
         {
           "id": "posterior-spinocerebellar-tract", "ja": "後脊髄小脳路", "yomi": "こうせきずいしょうのうろ", "en": "posterior spinocerebellar tract", "la": "tractus spinocerebellaris posterior",
@@ -2117,7 +2117,7 @@
           "parts": ["za:*medial plantar nerve*"], "level": 2,
           "kanji": "足の裏の内側の神経",
           "etym": "medial「内側の」＋ plantar「足底の」",
-          "note": "脛骨神経（tibial nerve）が足根管（tarsal tunnel）の中で分かれた太い方の枝（branch）。母趾外転筋（abductor hallucis）・短趾屈筋（flexor digitorum brevis）などを動かし、足の裏（sole）の内側（medial）（第1〜4趾（first to fourth toes）の内側）の皮膚（skin）へ行く。手（hand）の正中神経（median nerve）にあたる。"
+          "note": "脛骨神経（tibial nerve）が足根管（tarsal tunnel）の中で分かれた太い方の枝（branch）。母趾外転筋（abductor hallucis）・短趾屈筋（flexor digitorum brevis）などを動かし、足の裏（sole）の内側（medial）（第1〜第3趾と第4趾（fourth toe）の内側半分（medial half））の皮膚（skin）へ行く。手（hand）の正中神経（median nerve）にあたる。"
         },
         {
           "id": "lateral-plantar-nerve", "ja": "外側足底神経", "yomi": "がいそくそくていしんけい", "en": "lateral plantar nerve", "la": "nervus plantaris lateralis",
@@ -2230,7 +2230,7 @@
           "parts": ["za:proper plantar digital branches of * plantar nerve"], "level": 3,
           "kanji": "それぞれの足の指（趾）の底側の神経",
           "etym": "proprius「固有の・自分の」（ラテン語）",
-          "note": "総底側趾神経（common plantar digital nerves）から分かれ、足（foot）の指（toe）の底側（plantar）の両わきを先へ走って、指の裏と先の皮膚（skin）の感覚（sensation）を伝える。内側足底神経（medial plantar nerve）は第1〜第4趾の内側（medial）、外側足底神経（lateral plantar nerve）は残り（第4趾（fourth toe）の外側（lateral）と第5趾）を受けもつ。"
+          "note": "総底側趾神経（common plantar digital nerves）から分かれ、足（foot）の指（toe）の底側（plantar）の両わきを先へ走って、指の裏と先の皮膚（skin）の感覚（sensation）を伝える。内側足底神経（medial plantar nerve）は第1〜第3趾と第4趾（fourth toe）の内側半分（medial half）、外側足底神経（lateral plantar nerve）は残り（第4趾の外側半分（lateral half）と第5趾）を受けもつ。"
         },
         {
           "id": "dorsal-digital-nerves-of-foot", "ja": "足の背側趾神経", "yomi": "あしのはいそくししんけい", "en": "dorsal digital nerves of foot", "la": "nervi digitales dorsales pedis",

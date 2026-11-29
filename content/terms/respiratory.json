@@ -829,7 +829,7 @@
           "id": "pharyngeal-opening-of-auditory-tube", "ja": "耳管咽頭口", "yomi": "じかんいんとうこう", "en": "pharyngeal opening of auditory tube", "la": "ostium pharyngeum tubae auditivae", "plate": "pharynx-sagittal", "level": 2,
           "kanji": "耳管の咽頭（へ開く）口",
           "etym": "ostium「口・入口」（ラテン語）",
-          "note": "咽頭鼻部（nasopharynx）の外側（lateral）の壁、下鼻甲介（inferior nasal concha）の後ろの高さにある耳管（auditory tube）の入口。まわりの軟骨（cartilage）の高まりが耳管隆起で、その後ろに咽頭扁桃（pharyngeal tonsil）（アデノイド（adenoids））がある。飲みこむと口蓋帆張筋（tensor veli palatini）が耳管を開け、鼓室（tympanic cavity）の気圧を外と同じにする。"
+          "note": "咽頭鼻部（nasopharynx）の外側（lateral）の壁、下鼻甲介（inferior nasal concha）の後ろの高さにある耳管（auditory tube）の入口。まわりの軟骨（cartilage）の高まりが耳管隆起で、そのすぐ後ろのくぼみが咽頭陥凹（ローゼンミュラー窩）、後ろ上の壁に咽頭扁桃（pharyngeal tonsil）（アデノイド（adenoids））がある。飲みこむと口蓋帆張筋（tensor veli palatini）が耳管を開け、鼓室（tympanic cavity）の気圧を外と同じにする。"
         }
       ]
     },
@@ -994,7 +994,7 @@
           "parts": ["za:quadrangular membrane"], "level": 3,
           "kanji": "四角形の膜",
           "etym": "quadrangular「四角形の」（quadri-「4」＋ angulus「角」）＋ membrane「膜」",
-          "note": "喉頭蓋（epiglottis）の外側（lateral）の縁と披裂軟骨（arytenoid cartilage）の間に張る四角形の膜（membrane）（喉頭（larynx）の弾性膜（elastic membrane）の上の部分。下の部分が弾性円錐（conus elasticus））。上の縁は披裂喉頭蓋ひだ（aryepiglottic fold）の芯、下の縁は厚くなって前庭靱帯（vestibular ligament）（室ヒダ（vestibular fold）の芯）になる。"
+          "note": "喉頭蓋（epiglottis）の外側（lateral）の縁と披裂軟骨（arytenoid cartilage）の間に張る四角形の膜（membrane）（喉頭（larynx）の弾性膜（elastic membrane）の上の部分。下の部分が弾性円錐（conus elasticus））。上の縁は披裂喉頭蓋ひだ（aryepiglottic fold）の芯、下の縁は厚くなって前庭靱帯（vestibular ligament）（前庭ひだ（vestibular fold）の芯）になる。"
         },
         {
           "id": "median-cricothyroid-ligament", "ja": "正中輪状甲状靱帯", "yomi": "せいちゅうりんじょうこうじょうじんたい", "en": "median cricothyroid ligament", "la": "ligamentum cricothyroideum medianum",
