@@ -813,7 +813,7 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
     h("div", { class: "motion-now" }, stationName, stationNote, steps.detail),
     h("h3", { class: "list-title" }, "学ぶ流れ（1滴の道順）"),
     h("p", { class: "home-note" }, "光る大きな粒（1滴）が、右心房から肺を回り、全身の臓器を回って戻ります。1つずつなら駅ごとに止まります。"),
-    h("p", { class: "journey-link" }, h("a", { href: "#/journey/blood" }, "1滴になって、分かれ道で血管を選んで進む（からだの旅）›")),
+    h("p", { class: "journey-link" }, h("a", { href: "#/journey/blood" }, "1滴になって、全身の血管を進む（からだの旅）›")),
     h("div", { class: "motion-switch" }, segmented<number>("1滴の行き先", [{ value: -1, label: "順番に" }, ...DESTINATIONS.map((d, i) => ({ value: i, label: d.ja }))], destination, (value) => {
       destination = value;
       reroute();

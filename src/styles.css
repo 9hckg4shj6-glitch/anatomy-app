@@ -2419,10 +2419,6 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   font-size: 12px; font-weight: 700;
 }
 .journey-option.wrong .journey-key { background: rgb(255 255 255 / 0.12); }
-/* 見て進む: 選択肢は押せない。正しい道に印がつく */
-.journey-bar.auto .journey-option { cursor: default; background: rgb(247 244 238 / 0.82); }
-.journey-bar.auto .journey-option.answer { background: #9fe0b0; border-color: #2f8a4c; box-shadow: 0 0 0 2px rgb(127 214 150 / 0.6); }
-.journey-bar.auto .journey-option.answer::after { content: "✓"; margin-left: auto; color: #1d5a31; }
 @media (pointer: coarse) { .journey-key { display: none; } }
 .journey-message { margin: 8px 0 0; font-size: 13px; line-height: 1.5; }
 .journey-message.no b { color: #ffb36b; }

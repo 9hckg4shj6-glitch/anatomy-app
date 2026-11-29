@@ -37,12 +37,12 @@ const ELAPSED_NOTE: Record<Journey["id"], string> = {
 /**
  * からだの旅（#/journey。src/journeys.ts・docs/普段使い.md「からだの旅」）。
  * "#/journey" は旅の一覧、"#/journey/<旅ID>[/<目当てID>]" は旅。旅をするもの（血液の1滴・食べ物・痛みの信号）が模型の中を進み、
- * 分かれ道で止まる。3Dの上の帯で次の名前を選ぶと、その道を進む（違う臓器へ行く道なら、着いてから分かれ道に戻る）。
+ * はじめは「見て進む」で、正しい道を自分で進む。「クイズで進む」では分かれ道で止まり、3Dの下の帯で次の名前を選ぶと、その道を進む（違う臓器へ行く道なら、着いてから分かれ道に戻る）。
  * 血液の1滴の旅は動きの図鑑「肺循環と体循環」の模型（心臓が拍動し、ほかの血液の粒も流れる）
  */
 
 /** 旅の速さ・見せ方（アプリを開いている間だけ覚えておく）。real は実際の形で見せるか */
-const remembered = { speed: 1, follow: true, names: true, real: true, auto: false };
+const remembered = { speed: 1, follow: true, names: true, real: true, auto: true };
 const SPEEDS = [{ value: 0.5, label: "ゆっくり" }, { value: 1, label: "ふつう" }, { value: 2, label: "速く" }];
 
 export async function journeyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -106,7 +106,7 @@ async function listScreen(ctx: AppContext): Promise<void> {
   if (ctx.signal.aborted) return;
   panel.replaceChildren(
     h("div", { class: "motion-head" }, h("h2", {}, "からだの旅")),
-    h("p", { class: "motion-lead" }, "血液の1滴・食べ物・痛みの信号になって、からだの中を進みます。分かれ道ごとに次の血管・器官・神経の名前を選び、まちがえると違う所に着いてしまいます。"),
+    h("p", { class: "motion-lead" }, "血液の1滴・食べ物・痛みの信号になって、からだの中を進みます。はじめは自分で正しい道を進むのを見る形で、旅の画面の「クイズで進む」に切りかえると、分かれ道ごとに次の血管・器官・神経の名前を自分で選びます（まちがえると違う所に着いてしまいます）。"),
     ...JOURNEYS.map((journey, i) => {
       const done = journey.missions.filter((m) => records[i][m.id]);
       return h("section", { class: "journey-card", style: `--journey: ${journey.color}` },
@@ -489,21 +489,13 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     const marks = tried.get(stop.id) ?? new Set<string>();
     const options = optionsOf(stop);
     if (remembered.auto) {
-      // 見て進む: 問いと選択肢を見せ、少しして正しい道に印をつけてから進む
+      // 見て進む: 問いは出さず、着いた所の名前と説明を少し見せてから、正しい道へそのまま進む
       const right = options.find((o) => optionResult(journey, mission, checkpoint, o) === "right");
-      bar.className = "journey-bar fork auto";
-      const buttons = options.map((option, i) => h("button", { class: "journey-option", type: "button", disabled: true }, h("span", { class: "journey-key", "aria-hidden": "true" }, String(i + 1)), option.label));
-      bar.replaceChildren(
-        h("div", { class: "journey-bar-head" }, h("span", { class: "journey-bar-at" }, stop.title), h("b", {}, forkPrompt(fork.prompt, mission))),
-        h("div", { class: `journey-options n${options.length}` }, ...buttons),
-      );
+      bar.className = "journey-bar moving right";
+      bar.replaceChildren(h("div", { class: "journey-bar-head" }, h("span", { class: "journey-bar-at" }, stop.title), h("span", { class: "journey-why" }, stop.note)));
       inset();
       if (!right) return;
-      const wait = 1400 / Math.max(0.5, player.speed);
-      autoTimer = window.setTimeout(() => {
-        buttons[options.indexOf(right)].classList.add("answer");
-        autoTimer = window.setTimeout(() => choose(right), wait * 0.6);
-      }, wait);
+      autoTimer = window.setTimeout(() => choose(right), 1600 / Math.max(0.5, player.speed));
       return;
     }
     bar.className = "journey-bar fork";
@@ -550,7 +542,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     const status = h("span", { class: "journey-status" });
     bar.replaceChildren(
       h("div", { class: "journey-bar-head" },
-        h("b", {}, outcome === "right" ? `✓ ${option.label}` : `${option.label} へ…`),
+        h("b", {}, remembered.auto ? `→ ${option.label}` : outcome === "right" ? `✓ ${option.label}` : `${option.label} へ…`),
         option.why ? h("span", { class: "journey-why" }, option.why) : "",
       ),
       h("div", { class: "journey-bar-row" }, h("span", { class: "journey-bar-text" }, passingName, status), h("button", { class: "journey-skip", type: "button", onClick: () => world.skip() }, "着くまで飛ばす ›")),
@@ -626,7 +618,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       h("h3", { class: "list-title" }, "ふり返り"),
       saved ? h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"),
         saved.before ? h("span", { class: "muted" }, ` 前回 ${saved.before.last} 回（${dateOf(saved.before.at)}）・いちばん少ない ${saved.record.best} 回`) : "")
-        : h("p", { class: "journey-score" }, h("b", {}, "ゴール"), h("span", { class: "muted" }, " 見て進んだ旅（分かれ道の名前を自分で選ぶと、まちがいの数が記録に残ります）")),
+        : h("p", { class: "journey-score" }, h("b", {}, "ゴール"), h("span", { class: "muted" }, " 見て進んだ旅（「クイズで進む」で分かれ道の名前を自分で選ぶと、まちがいの数が記録に残ります）")),
       h("p", { class: "motion-now-note" }, mission.done),
       world.elapsed ? h("p", { class: "motion-now-note" }, `体の中でかかった時間: 約 ${bodyClock(world.elapsed())}（まちがえて寄り道した分も入る）。${ELAPSED_NOTE[journey.id]}`) : "",
       h("h3", { class: "list-title" }, "通った道"),
@@ -664,17 +656,17 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       remembered.real = value;
       restart(`#/journey/${journey.id}/${mission.id}`);
     })) : "",
-    h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("進み方", [{ value: false, label: "分かれ道で選ぶ" }, { value: true, label: "見て進む" }], remembered.auto, (value) => {
+    h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("進み方", [{ value: true, label: "見て進む" }, { value: false, label: "クイズで進む" }], remembered.auto, (value) => {
       remembered.auto = value;
       restart(`#/journey/${journey.id}/${mission.id}`);
     })),
     h("p", { class: "motion-lead" }, mission.lead, record ? h("span", { class: "muted" }, ` （前回 まちがい ${record.last} 回・${dateOf(record.at)}）`) : ""),
     now,
     h("p", { class: "home-note" }, remembered.auto
-      ? `${journey.traveler}は正しい道を自分で進みます。分かれ道では問いと正しい名前を見せてから進みます。`
-      : "3Dの下の帯で、次に進む名前を選びます。違う臓器へ行く道を選ぶとそこへ着いてしまい、つながっていない道を選ぶとその場で理由が出ます。PC では 1〜4 のキーでも選べます。"),
+      ? `${journey.traveler}は正しい道を自分で進みます。分かれ道の名前を自分で当てたいときは、上の「クイズで進む」に切りかえます。`
+      : "クイズで進む: 3Dの下の帯で、次に進む名前を選びます。違う臓器へ行く道を選ぶとそこへ着いてしまい、つながっていない道を選ぶとその場で理由が出ます。PC では 1〜4 のキーでも選べます。"),
     result,
-    h("h3", { class: "list-title" }, "選んだ道"),
+    h("h3", { class: "list-title" }, remembered.auto ? "通った分かれ道" : "選んだ道"),
     logList,
     h("h3", { class: "list-title" }, "見せ方"),
     h("div", { class: "motion-switch" }, segmented<number>("速さ", SPEEDS, remembered.speed, (value) => {
