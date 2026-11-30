@@ -7,6 +7,7 @@ import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, s
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
 import { layoutTags, leaderLine, type Rect, type TagBox } from "./tag-layout";
+import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
 
 /** ダブルタップで寄るときの、いちばん近い距離（m。以前の controls.minDistance 0.08 の2倍のまま） */
 const ZOOM_FLOOR = 0.16;
@@ -191,12 +192,37 @@ interface KineticBand {
   radius?: number;
 }
 
-/** 関節と筋の動きの帯の見え方（色・筋腹の半径 m・濃さ 0〜1） */
+/** 関節と筋の動きの帯の見え方（色・筋腹の半径 m・濃さ 0〜1）。level は活動の大きさ（0＝休み〜1。筋の形の色の濃さと張り）、masked は働き方の色を伏せる */
 export interface KineticLook {
   color: string;
   width: number;
   opacity: number;
+  level?: number;
+  masked?: boolean;
 }
+
+/** 関節と筋の動きの見せ方: 筋の形（曲げた筋の面）・透かして帯も・帯だけ */
+export type KineticStyle = "flesh" | "both" | "bands";
+
+/** 関節と筋の動きの筋の形（BodyParts3D・Z-Anatomy の筋の面を、帯と同じ道すじに沿って曲げる。src/muscle-skin.ts） */
+interface KineticSkin {
+  term: string;
+  mesh: THREE.Mesh;
+  material: THREE.MeshPhysicalMaterial;
+  binding: SkinBinding;
+  paths: SkinAnchor[][];
+  position: THREE.BufferAttribute;
+  normal: THREE.BufferAttribute;
+}
+
+/** 筋の形の道すじの点。half の関節は角度の半分だけ回す（関節のそばに足した経由点。筋が関節に巻きつくように） */
+interface SkinAnchor extends Anchor {
+  half?: string[];
+}
+
+/** 筋の形の色: 休んでいる筋（うすい筋の色）と、働いている筋の色を混ぜるもと */
+const FLESH_REST = "#b9b0a8";
+const FLESH_BASE = "#c99f92";
 
 /**
  * 組織ごとの質感。bump は細かい凹凸の深さ（mm）、grain はざらつきの粒の大きさ（m）、mottle は色むらの強さ、
@@ -284,6 +310,9 @@ attribute vec3 surfaceFiber;
 varying float vSurfAo;
 varying vec3 vSurfFiber;
 varying vec3 vSurfPos;
+#ifdef SURF_REST
+attribute vec3 surfaceRest;
+#endif
 #ifdef USE_SPOTS
 varying vec3 vSpotPosition;
 varying vec3 vSpotNormal;
@@ -354,6 +383,10 @@ vSurfFiber = surfaceFiber;`)
     // 形の座標は GLB の量子化で部品ごとに縮めてあるので、凹凸の大きさをそろえるため体の座標（m）で引く
     .replace("#include <project_vertex>", `#include <project_vertex>
 vSurfPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+#ifdef SURF_REST
+// 曲げる筋の形（関節と筋の動き）: 凹凸と線維の模様を、動かす前の位置で引く（模様が筋に貼りついたまま伸び縮みする）
+vSurfPos = surfaceRest;
+#endif
 #ifdef USE_SPOTS
 vSpotPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
 vSpotNormal = normalize(mat3(modelMatrix) * objectNormal);
@@ -453,6 +486,47 @@ function pale(color: string): string {
   return `#${new THREE.Color(color).lerp(new THREE.Color("#f4f1ea"), 0.6).getHexString()}`;
 }
 
+/**
+ * 曲げる筋の形の面: 筋系の部品の面を体の座標（m）の Float32 に写す（GLB は量子化して部品ごとに縮めてある）。
+ * 線維の向き（surfaceFiber）も体の座標の向きに回し、動かす前の位置を surfaceRest に入れる（模様を貼りつけたまま曲げる）
+ */
+function skinGeometry(source: THREE.Mesh): THREE.BufferGeometry {
+  const from = source.geometry as THREE.BufferGeometry;
+  const matrix = source.matrixWorld;
+  const turn = new THREE.Matrix3().getNormalMatrix(matrix);
+  const linear = new THREE.Matrix3().setFromMatrix4(matrix);
+  const position = from.getAttribute("position");
+  const normal = from.getAttribute("normal");
+  const count = position.count;
+  const positions = new Float32Array(count * 3);
+  const normals = new Float32Array(count * 3);
+  const v = new THREE.Vector3();
+  for (let i = 0; i < count; i++) {
+    v.fromBufferAttribute(position, i).applyMatrix4(matrix).toArray(positions, 3 * i);
+    if (normal) v.fromBufferAttribute(normal, i).applyMatrix3(turn).normalize().toArray(normals, 3 * i);
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.BufferAttribute(positions, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute("normal", new THREE.BufferAttribute(normals, 3).setUsage(THREE.DynamicDrawUsage));
+  geometry.setAttribute("surfaceRest", new THREE.BufferAttribute(positions.slice(), 3));
+  const ao = from.getAttribute("surfaceAo");
+  // くぼみの暗さは全身の中で求めたもの（深い筋ほど暗い）。筋の形だけを見せるので弱める
+  if (ao) geometry.setAttribute("surfaceAo", new THREE.BufferAttribute(Float32Array.from({ length: count }, (_, i) => 1 - 0.3 * (1 - ao.getX(i))), 1));
+  const fiber = from.getAttribute("surfaceFiber");
+  if (fiber) {
+    const fibers = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      v.fromBufferAttribute(fiber, i);
+      const strength = v.length();
+      if (strength) v.applyMatrix3(linear).setLength(strength).toArray(fibers, 3 * i);
+    }
+    geometry.setAttribute("surfaceFiber", new THREE.BufferAttribute(fibers, 3));
+  }
+  if (from.index) geometry.setIndex(Array.from(from.index.array));
+  if (!normal) geometry.computeVertexNormals();
+  return geometry;
+}
+
 export class AnatomyViewer {
   readonly ready: Promise<void>;
   /** タップされた部品IDとその点・面の外向き（何も無い所なら null） */
@@ -538,7 +612,11 @@ export class AnatomyViewer {
     plant?: string; root: THREE.Matrix4; roots: THREE.Object3D[];
     /** 隠す左側の骨の語と、その部品 */
     hideLeft: string[]; hidden: Set<string>;
+    /** 筋の形（筋系を読み込んでから作る）・見せ方・筋の語ごとの今の見え方・体の前傾 */
+    skins: KineticSkin[]; style: KineticStyle; looks: Map<string, KineticLook>; lean: number;
   } | null = null;
+  /** 関節と筋の動きの見せ方（画面を移っても前の選び方のまま） */
+  private fleshStyle: KineticStyle = "flesh";
   /** 筋の動きを見せている筋（playAction）。骨だけを見せ、起始と停止を結ぶ帯（bands）を骨と一緒に動かす */
   private actionTerm: string | null = null;
   private bands: { path: Anchor[]; segments: THREE.Mesh[]; knots: THREE.Mesh[]; ends: [THREE.Mesh, THREE.Mesh] }[] = [];
@@ -2033,7 +2111,12 @@ export class AnatomyViewer {
   private surface(color: string, tissue: string, spots = false): THREE.Material {
     // 臓器の場面では箱の端で血管を切るので、断面と同じく切り口を塗る
     const cut = !!this.cutting || !!this.organ;
-    return this.material(`${spots ? "spot" : "solid"}:${tissue}:${color}${cut ? ":cut" : ""}`, () => {
+    return this.material(`${spots ? "spot" : "solid"}:${tissue}:${color}${cut ? ":cut" : ""}`, () => this.makeSurface(color, tissue, spots, cut));
+  }
+
+  /** 表面の材質を作る（surface はこれを色ごとにしまって使い回す）。rest は曲げる筋の形（模様を動かす前の位置 surfaceRest で引く） */
+  private makeSurface(color: string, tissue: string, spots: boolean, cut: boolean, rest = false): THREE.MeshPhysicalMaterial {
+    {
       const kind = TISSUES[tissue];
       const material = new THREE.MeshPhysicalMaterial({
         color, metalness: 0, roughness: kind.roughness,
@@ -2044,6 +2127,7 @@ export class AnatomyViewer {
         ...(kind.fibers ? { SURF_FIBERS: "" } : {}), ...(spots ? { USE_SPOTS: "" } : {}), ...(cut ? { SURF_SECTION: "" } : {}),
         ...(kind.inside !== undefined && !cut && NATURAL.has(color) ? { SURF_INSIDE: kind.inside.toFixed(3) } : {}),
         ...(kind.opacity ? { SURF_CLEAR: "" } : {}),
+        ...(rest ? { SURF_REST: "" } : {}),
       };
       // 断面では裏側も描く（切り口から見える内側の面が切り口の色になる）
       if (cut) material.side = THREE.DoubleSide;
@@ -2068,7 +2152,7 @@ export class AnatomyViewer {
         surfaceShader(shader);
       };
       return material;
-    });
+    }
   }
 
   private solid(color: string, mesh: THREE.Mesh): THREE.Material {
@@ -2390,6 +2474,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       root.matrixWorldNeedsUpdate = true;
     }
     for (const bands of this.kinetic?.bands.values() ?? []) for (const band of bands) band.material.dispose();
+    for (const skin of this.kinetic?.skins ?? []) {
+      skin.mesh.geometry.dispose();
+      skin.material.dispose();
+    }
     this.kinetic?.geometry.belly.dispose();
     this.kinetic?.geometry.tendon.dispose();
     this.kinetic = null;
@@ -2404,6 +2492,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       this.kinetic = {
         muscles: spec.muscles, bands: new Map(), built: false, angles: {}, geometry: { belly: new THREE.LatheGeometry(profile, 18), tendon },
         plant: spec.plant, root: new THREE.Matrix4(), roots: [], hideLeft: spec.hideLeft ?? [], hidden: new Set(),
+        skins: [], style: this.fleshStyle, looks: new Map(), lean: 0,
       };
       const zero = Object.fromEntries(spec.joints.map((id) => [id, 0]));
       this.motion = { from: zero, to: { ...zero }, start: 0, size: 0.3, meshes: new Map(), external: true };
@@ -2455,7 +2544,128 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       }
       if (bands.length) kinetic.bands.set(id, bands);
     }
-    this.poseKinetic(kinetic.angles, {});
+    this.poseKinetic(kinetic.angles, {}, kinetic.lean);
+    void this.buildSkins(kinetic);
+  }
+
+  /**
+   * 筋の形を作る。帯を出せた筋の語ごとに、右側の筋の面（筋系の GLB）を体の座標に写し、帯と同じ道すじに結びつける（bindSkin）。
+   * 筋系は読み込むだけで、ふだんの筋の面は出さない（refresh は関節と筋の動きの間、骨のほかを隠す）
+   */
+  private async buildSkins(kinetic: NonNullable<AnatomyViewer["kinetic"]>): Promise<void> {
+    const root = await this.group("muscular").catch(() => null);
+    if (this.kinetic !== kinetic || !root) return;
+    if (!this.active.has("muscular") && !this.context.has("muscular")) root.visible = false;
+    root.updateMatrixWorld(true);
+    const used = new Set<string>();
+    const center = new THREE.Vector3();
+    const natural = systemById.get("muscular")?.color ?? "#c75b4f";
+    for (const [term, bands] of kinetic.bands) {
+      for (const element of this.index.terms[term]?.elements ?? []) {
+        const source = this.meshes.get(element);
+        if (!source || used.has(element)) continue;
+        source.geometry.computeBoundingBox();
+        // 右側（体の座標の x が負）の筋だけ
+        if (source.geometry.boundingBox!.getCenter(center).applyMatrix4(source.matrixWorld).x > 0) continue;
+        used.add(element);
+        const geometry = skinGeometry(source);
+        const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
+        const normals = geometry.getAttribute("normal") as THREE.BufferAttribute;
+        const wrapped = bands.map((band) => this.wrapPath(band.path, band.belly));
+        const paths = wrapped.map((path) => path.anchors);
+        const binding = bindSkin(positions.array, normals.array, wrapped.map((path) => ({ points: path.anchors.map((anchor) => anchor.rest.clone()), belly: path.belly })));
+        const material = this.makeSurface(natural, "muscle", false, false, true);
+        const mesh = new THREE.Mesh(geometry, material);
+        mesh.name = `kinetic:${element}`;
+        mesh.matrixAutoUpdate = false;
+        mesh.frustumCulled = false;
+        this.figureGroup.add(mesh);
+        kinetic.skins.push({ term, mesh, material, binding, paths, position: positions, normal: normals });
+      }
+    }
+    this.applyFleshStyle();
+    this.refresh();
+    this.poseKinetic(kinetic.angles, {}, kinetic.lean);
+  }
+
+  /**
+   * 筋の形の道すじ: 帯の道すじの区間が関節のそばを通るとき、関節の中心をその区間に下ろした所に、関節の角度の半分だけ回る点を足す
+   * （OpenSim・MyoSuite の巻きつきの面の簡単な代わり。肘を深く曲げても、腕橈骨筋が弦のように前腕から離れない）。
+   * 区間の片方の端だけが動く関節（もう片方の端の関節の並びに無い関節）のうち、中心が区間から 8 cm 以内で、区間の端から離れた所にあるもの
+   */
+  private wrapPath(path: Anchor[], belly: number): { anchors: SkinAnchor[]; belly: [number, number] } {
+    const anchors: SkinAnchor[] = [path[0]];
+    let range: [number, number] = [0, 0];
+    for (let i = 0; i < path.length - 1; i++) {
+      const [a, b] = [path[i], path[i + 1]];
+      const start = anchors.length - 1;
+      anchors.push(...this.wrapVias(a, b), b);
+      if (i === belly) range = [start, anchors.length - 2];
+    }
+    return { anchors, belly: range };
+  }
+
+  private wrapVias(a: Anchor, b: Anchor): SkinAnchor[] {
+    let common = 0;
+    while (common < a.joints.length && common < b.joints.length && a.joints[common] === b.joints[common]) common++;
+    const restA = a.joints.slice(common);
+    const restB = b.joints.slice(common);
+    // 両方の端がそれぞれ別の関節で動く区間（まれ）は足さない
+    if (restA.length && restB.length) return [];
+    const extra = restA.length ? restA : restB;
+    const base = (restA.length ? a : b).joints.slice(0, common);
+    // 中心がほぼ同じ関節（肩の屈曲・外転・回旋など）はまとめる
+    const groups: string[][] = [];
+    for (const id of extra) {
+      const joint = joints[id];
+      if (!joint || joint.slide) continue;
+      const last = groups[groups.length - 1];
+      if (last && new THREE.Vector3(...joints[last[0]].pivot).distanceTo(new THREE.Vector3(...joint.pivot)) < 0.01 && extra.indexOf(last[last.length - 1]) === extra.indexOf(id) - 1) last.push(id);
+      else groups.push([id]);
+    }
+    const ab = b.rest.clone().sub(a.rest);
+    const length2 = ab.lengthSq();
+    if (length2 < 1e-8) return [];
+    const vias: (SkinAnchor & { t: number })[] = [];
+    for (const group of groups) {
+      const pivot = new THREE.Vector3(...joints[group[0]].pivot);
+      const t = pivot.clone().sub(a.rest).dot(ab) / length2;
+      if (t < 0.08 || t > 0.92) continue;
+      const foot = a.rest.clone().addScaledVector(ab, t);
+      if (foot.distanceTo(pivot) > 0.08) continue;
+      const upto = extra.slice(0, extra.indexOf(group[group.length - 1]) + 1);
+      vias.push({ rest: foot, joints: [...base, ...upto], half: group, t });
+    }
+    return vias.sort((x, y) => x.t - y.t).map(({ rest, joints: ids, half }) => ({ rest, joints: ids, half }));
+  }
+
+  /** 関節と筋の動きの見せ方を変える（筋の形・透かして帯も・帯だけ） */
+  setKineticStyle(style: KineticStyle): void {
+    this.fleshStyle = style;
+    if (!this.kinetic) return;
+    this.kinetic.style = style;
+    this.applyFleshStyle();
+    this.poseKinetic(this.kinetic.angles, {}, this.kinetic.lean);
+  }
+
+  /** 筋の形の材質を見せ方に合わせる（透かすときは半透明にして、奥の筋と帯が見えるように） */
+  private applyFleshStyle(): void {
+    const kinetic = this.kinetic;
+    if (!kinetic) return;
+    const clear = kinetic.style === "both";
+    for (const skin of kinetic.skins) {
+      if (skin.material.transparent !== clear) {
+        skin.material.transparent = clear;
+        skin.material.depthWrite = !clear;
+        skin.material.needsUpdate = true;
+      }
+      skin.material.opacity = clear ? 0.34 : 1;
+    }
+  }
+
+  /** 筋の形を作れた（筋系を読み込んだ）か */
+  get kineticFlesh(): boolean {
+    return !!this.kinetic?.skins.length;
   }
 
   /** 床に固定する関節の中心が動かないよう、体全体を lean°（前へ倒す）回して動かす行列 */
@@ -2482,6 +2692,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const motion = this.motion;
     if (!kinetic || !motion?.external) return;
     kinetic.angles = angles;
+    kinetic.lean = lean;
+    for (const [id, look] of Object.entries(looks)) kinetic.looks.set(id, look);
     kinetic.root = this.kineticRoot(angles, lean);
     for (const root of kinetic.roots) {
       root.matrixAutoUpdate = false;
@@ -2513,10 +2725,60 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
           part.position.copy(a);
           part.scale.set(r, length, r);
           part.quaternion.setFromUnitVectors(up, direction.normalize());
+          // 筋の形だけを見せるときは帯を隠す（筋の形をまだ作れていなければ帯を出す）
+          part.visible = kinetic.style !== "flesh" || !kinetic.skins.length;
         }
       }
     }
+    this.poseSkins(angles);
     this.dirty = true;
+  }
+
+  /** 筋の形を、その姿勢の道すじに合わせて曲げ、働き方の色にする（見え方は kinetic.looks） */
+  private poseSkins(angles: Record<string, number>): void {
+    const kinetic = this.kinetic!;
+    const chains = new Map<string, { matrix: THREE.Matrix4; turn: THREE.Quaternion }>();
+    const chain = (ids: string[], half: string[] = []) => {
+      const key = `${ids.join(",")}/${half.join(",")}`;
+      let hit = chains.get(key);
+      if (!hit) {
+        const halved = half.length ? { ...angles, ...Object.fromEntries(half.map((id) => [id, (angles[id] ?? 0) / 2])) } : angles;
+        const matrix = this.poseMatrix(ids, halved);
+        hit = { matrix, turn: new THREE.Quaternion().setFromRotationMatrix(matrix) };
+        chains.set(key, hit);
+      }
+      return hit;
+    };
+    const rest = new THREE.Color(FLESH_REST);
+    const base = new THREE.Color(FLESH_BASE);
+    const natural = new THREE.Color(systemById.get("muscular")?.color ?? "#c75b4f");
+    for (const skin of kinetic.skins) {
+      const look = kinetic.looks.get(skin.term);
+      const level = look?.level ?? 0;
+      skin.mesh.visible = kinetic.style !== "bands" && (look?.opacity ?? 1) > 0;
+      if (!skin.mesh.visible) continue;
+      if (!look || look.masked) {
+        skin.material.color.copy(natural);
+        skin.material.emissive.setRGB(0, 0, 0);
+      } else if (level <= 0) {
+        skin.material.color.copy(rest);
+        skin.material.emissive.setRGB(0, 0, 0);
+      } else {
+        const tint = new THREE.Color(look.color);
+        skin.material.color.copy(base).lerp(tint, 0.4 + 0.6 * level);
+        skin.material.emissive.copy(tint);
+        skin.material.emissiveIntensity = 0.22 * level;
+      }
+      const poses: SkinPathPose[] = skin.paths.map((path) => {
+        const placed = path.map((anchor) => chain(anchor.joints, anchor.half));
+        return { points: path.map((anchor, i) => anchor.rest.clone().applyMatrix4(placed[i].matrix)), turns: placed.map((p) => p.turn) };
+      });
+      deformSkin(skin.binding, poses, skin.paths.map(() => level), skin.position.array as Float32Array, skin.normal.array as Float32Array);
+      skin.position.needsUpdate = true;
+      skin.normal.needsUpdate = true;
+      skin.mesh.matrix.copy(kinetic.root);
+      skin.mesh.matrixWorldNeedsUpdate = true;
+    }
   }
 
   /** 筋の語の筋腹の真ん中（体の座標。札を置く所）。帯が無ければ null */

@@ -5,16 +5,18 @@ import {
   type Contraction, type JointMotionData, type JointMotionInfo,
 } from "../joint-motions";
 import { spanAt, spanStart } from "../motions";
-import type { KineticLook, SchematicTag } from "../viewer";
+import type { KineticLook, KineticStyle, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
 import { GUIDE_STOP, MotionCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
 import { viewChips } from "./motion-models";
 import { CHART_W, el, relatedTerms, toggle, type Player } from "./motions";
+import { segmented } from "./settings-kit";
 
 /**
  * 動きの図鑑の「関節と筋の動き」の画面（docs/動きの図鑑.md「関節と筋の動き」）。アプリの骨格を計算した角度で動かし、
- * 筋の起始→停止の帯を、働き方（縮みながら＝赤・伸ばされながら＝青・長さを変えずに＝黄・休み＝灰）の色と、活動の大きさの太さで見せる。
+ * 筋の形（筋の面を起始→停止の道すじに沿って曲げ、縮むと太る）と起始→停止の帯を、
+ * 働き方（縮みながら＝赤・伸ばされながら＝青・長さを変えずに＝黄・休み＝灰）の色と、活動の大きさの濃さ・太さで見せる。
  * 内容と計算は src/joint-motions.ts、3Dは viewer の setKinetic・poseKinetic
  */
 
@@ -23,12 +25,20 @@ const nameOf = (term: string) => termById.get(term)?.ja ?? term;
 const ARM_BONES = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand"];
 const LEG_BONES = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot"];
 
-/** 帯の見え方。活動 0.5 で太さがいっぱい。masked（問題の間）は働き方の色を伏せる */
+/** 帯と筋の形の見え方。活動 0.5 で太さ・濃さがいっぱい。masked（問題の間）は働き方の色を伏せる */
 function bandLook(kind: Contraction, act: number, peak: number, showRest: boolean, masked: boolean): KineticLook {
-  if (kind === "rest") return { color: CONTRACTION.rest.color, width: 0.0022, opacity: showRest ? 0.42 : 0 };
+  if (kind === "rest") return { color: CONTRACTION.rest.color, width: 0.0022, opacity: showRest ? 0.42 : 0, level: 0, masked };
   const level = Math.min(1, act / Math.max(0.12, Math.min(0.5, peak)));
-  return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level };
+  return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level, level, masked };
 }
+
+const STYLES: { value: KineticStyle; label: string }[] = [
+  { value: "flesh", label: "筋の形" },
+  { value: "both", label: "透かして帯も" },
+  { value: "bands", label: "帯だけ" },
+];
+/** 見せ方（画面を開き直しても同じに） */
+let style: KineticStyle = "flesh";
 
 export async function jointMotionScene(ctx: AppContext, player: Player, info: JointMotionInfo): Promise<void> {
   const { viewer, panel } = ctx;
@@ -39,6 +49,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   viewer.setStage(null);
   viewer.highlight([]);
   const hideLeft = info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
+  viewer.setKineticStyle(style);
   viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft });
   const drawn = new Set(viewer.kineticMuscles);
   const peak = new Map(data.muscles.map((m) => [m.term, Math.max(...m.act)]));
@@ -173,7 +184,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     h("h3", { class: "list-title" }, "今働いている筋"),
     live,
     legend,
-    h("p", { class: "home-note" }, "3Dの帯は筋の起始と停止を結んだもの。太いほど強く働いている（活動＝その筋が出せる力の何%を出しているか）。"),
+    h("p", { class: "home-note" }, "3Dの筋の形は、筋の面を起始→停止の道すじに沿って曲げたもの。縮むと太く短く、伸ばされると細く長くなる（体積は変わらない）。色が濃いほど強く働いている（活動＝その筋が出せる力の何%を出しているか）。奥の筋は「透かして帯も」で見える。"),
     graph.svg,
     h("h3", { class: "list-title" }, "学ぶ流れ"),
     flow,
@@ -191,17 +202,22 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
       },
     }),
     h("h3", { class: "list-title" }, "見方"),
+    h("div", { class: "joint-style" }, segmented("3Dの見せ方", STYLES, style, (value) => {
+      style = value;
+      viewer.setKineticStyle(value);
+    })),
+    h("p", { class: "home-note" }, "筋の形＝本物の筋の形を動きに合わせて曲げる。透かして帯も＝筋を透かして、奥の筋も起始→停止の帯で。帯だけ＝起始と停止を結んだ帯。"),
     viewChips(views),
     toggle("筋の名前の札を出す", showTags, (on) => {
       showTags = on;
     }),
-    toggle("働いていない筋も薄く出す", showRest, (on) => {
+    toggle("働いていない筋も出す", showRest, (on) => {
       showRest = on;
     }),
     h("h3", { class: "list-title" }, "関係する語"),
     relatedTerms([...new Set([...main, ...info.antagonists])]),
     h("p", { class: "plate-credit muted" },
-      `筋の働きは MyoSuite の筋骨格モデル（myo_sim の ${data.limb === "upper" ? "MyoArm：MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から" : "MyoLeg：Rajagopal ら 2016 から"}、Apache License 2.0）を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る）。実際の筋電図とは違うことがある。`,
+      `筋の働きは MyoSuite の筋骨格モデル（myo_sim の ${data.limb === "upper" ? "MyoArm：MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から" : "MyoLeg：Rajagopal ら 2016 から"}、Apache License 2.0）を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`,
       added.length ? ` ${added.join("・")}はこのモデルに無いので、肩甲骨を回す分を受け持つ筋として足した。` : ""),
   );
   player.startHint();

@@ -51,6 +51,8 @@ for (const shot of SHOTS) {
   await page.goto(`${base}#/motions/${shot.id}`);
   await page.reload();
   await page.waitForTimeout(5000);
+  // 関節と筋の動きは筋の形（筋系の GLB）を読み込むまで待つ
+  if (shot.joint) await page.waitForTimeout(7000);
   if (shot.span === null) {
     await page.waitForTimeout(3000);
     await page.locator(".motion-caption-play").click();
