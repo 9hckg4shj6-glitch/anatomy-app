@@ -530,7 +530,7 @@
           "level": 2,
           "kanji": "前腕の後ろの仕切られた部屋",
           "etym": "posterior「後ろの」＋ compartment「区画」＋ forearm「前腕」",
-          "note": "前腕（forearm）の後ろの区画（compartment）（伸筋区画（extensor compartment））。手首（wrist）と指（finger）を伸ばす筋（muscle）（指伸筋（extensor digitorum）・小指伸筋（extensor digiti minimi）・尺側手根伸筋（extensor carpi ulnaris）・長母指外転筋（abductor pollicis longus）・短母指伸筋（extensor pollicis brevis）・長母指伸筋（extensor pollicis longus）など）と、外側（lateral）の腕橈骨筋（brachioradialis）・長橈側手根伸筋（extensor carpi radialis longus）・短橈側手根伸筋（extensor carpi radialis brevis）が入る。すべて橈骨神経（radial nerve）（深枝（deep branch）・後骨間神経（posterior interosseous nerve））が支配（innervation）する。",
+          "note": "前腕（forearm）の後ろの区画（compartment）（伸筋区画（extensor compartment））。手首（wrist）と指（finger）を伸ばす筋（muscle）（指伸筋（extensor digitorum）・小指伸筋（extensor digiti minimi）・尺側手根伸筋（extensor carpi ulnaris）・長母指外転筋（abductor pollicis longus）・短母指伸筋（extensor pollicis brevis）・長母指伸筋（extensor pollicis longus）など）と、外側（lateral）の腕橈骨筋（brachioradialis）・長橈側手根伸筋（extensor carpi radialis longus）・短橈側手根伸筋（extensor carpi radialis brevis）が入る。すべて橈骨神経（radial nerve）が支配（innervation）する（腕橈骨筋と長橈側手根伸筋は分かれる前の橈骨神経から、ほかは深枝（deep branch）・後骨間神経（posterior interosseous nerve）から）。",
           "region": { "bounds": ["interosseous-membrane-of-forearm"], "contents": ["brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-digitorum", "extensor-digiti-minimi", "extensor-carpi-ulnaris", "abductor-pollicis-longus", "extensor-pollicis-brevis", "extensor-pollicis-longus", "posterior-interosseous-nerve"], "contentsLabel": "中の筋と神経", "section": { "axis": "y", "at": 0.93, "keep": 1 }, "view": { "target": [-0.24, 0.93, 0.095], "from": [0, -1, 0.02], "size": 0.055 }, "prompt": "色の付いた筋と神経が入る区画は？" }
         }
       ]

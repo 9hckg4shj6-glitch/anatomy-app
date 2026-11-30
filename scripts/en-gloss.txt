@@ -129,6 +129,9 @@
 錐体@側頭骨の|petrous part
 錐体#nervous|pyramid
 錐体#urogenital|renal pyramid
+下角%側脳室,前角,後角,海馬,扁桃体|inferior horn
+下角%甲状軟骨,輪状軟骨,輪状甲状|inferior horn
+上角%甲状軟骨,輪状軟骨,舌骨|superior horn
 滑車|trochlea
 滑車@動眼・|trochlear
 眼@滑車・|ophthalmic

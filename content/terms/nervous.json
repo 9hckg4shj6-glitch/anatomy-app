@@ -11,7 +11,7 @@
           "parts": ["* frontal gyrus", "precentral gyrus", "postcentral gyrus", "* part of superior temporal gyrus", "middle temporal gyrus", "inferior temporal gyrus", "superior parietal lobule", "supramarginal gyrus", "angular gyrus", "occipital lobe", "insula", "cingulate gyrus", "parahippocampal gyrus", "fusiform gyrus", "orbital gyrus", "white matter of cerebral hemisphere"], "level": 1,
           "kanji": "大きな脳",
           "etym": "cerebrum ← ラテン語「脳」。cerebral「大脳の」",
-          "note": "左右の大脳半球（cerebral hemisphere）からなる脳（brain）の最大の部分。表面の大脳皮質（cerebral cortex）で運動・感覚（sensation）・言語・思考などを担う。"
+          "note": "左右の大脳半球（cerebral hemisphere）からなる脳（brain）の最大の部分（脳の重さの約8割）。大脳縦裂（longitudinal cerebral fissure）で左右に分かれ、底で脳梁（corpus callosum）がつなぐ。表面の大脳皮質（cerebral cortex）（灰白質（gray matter）、厚さ2〜4mm）で運動・感覚（sensation）・言語・思考などを担い、その下の白質（white matter）の中に大脳基底核（basal ganglia）がある。表面のしわ（溝と回）で、前頭葉（frontal lobe）・頭頂葉（parietal lobe）・側頭葉（temporal lobe）・後頭葉（occipital lobe）と、外側溝（lateral sulcus）の奥の島に分ける。"
         },
         {
           "id": "frontal-lobe", "ja": "前頭葉", "yomi": "ぜんとうよう", "en": "frontal lobe", "la": "lobus frontalis",
@@ -39,14 +39,14 @@
           "parts": ["occipital lobe"], "level": 1,
           "kanji": "頭の後ろの葉",
           "etym": "occipital ← occiput「後頭部」",
-          "note": "大脳（cerebrum）のいちばん後ろ。目から入った情報を処理する視覚（vision）の中枢（center）。"
+          "note": "大脳（cerebrum）のいちばん後ろで、内側面（medial surface）では頭頂後頭溝（parieto-occipital sulcus）より後ろ。目から入った情報を処理する視覚（vision）の中枢（center）で、内側面の鳥距溝（calcarine sulcus）のまわりが一次視覚野（primary visual cortex）。片側が傷つくと、両目とも反対側（contralateral side）の視野（visual field）が欠ける（同名半盲）。"
         },
         {
           "id": "insula", "ja": "島", "yomi": "とう", "en": "insula", "enAlt": ["insular lobe"], "la": "insula",
           "parts": ["insula"], "level": 2, "xray": true,
           "kanji": "（外側溝の奥に）島のように隠れた皮質",
           "etym": "insula ← ラテン語「島」",
-          "note": "外側溝（lateral sulcus）の奥に隠れた大脳皮質（cerebral cortex）。味覚（taste）や内臓（viscera）の感覚（sensation）、情動（emotion）にかかわる。"
+          "note": "外側溝（lateral sulcus）の奥に隠れた大脳皮質（cerebral cortex）で、前頭葉（frontal lobe）・頭頂葉（parietal lobe）・側頭葉（temporal lobe）の弁蓋におおわれ、まわりを輪状溝が囲む。味覚（taste）（一次味覚野）や内臓（viscera）の感覚（sensation）・痛み・情動（emotion）にかかわる。表面を中大脳動脈（middle cerebral artery）の枝（branch）が走る。"
         }
       ]
     },
@@ -60,14 +60,14 @@
           "parts": ["precentral gyrus"], "level": 1,
           "kanji": "中心溝の前の回（脳のしわの盛り上がり）",
           "etym": "pre-「前」＋ central「中心（溝）の」、gyrus ← ギリシャ語 gyros「輪・回転」",
-          "note": "一次運動野（primary motor cortex）。体を動かす指令を出す。反対側（contralateral side）の体を支配（innervation）する。"
+          "note": "中心溝（central sulcus）のすぐ前の回で、一次運動野（primary motor cortex）（ブロードマンの4野）。体を動かす指令を出し、反対側（contralateral side）の体を支配（innervation）する。内側面（medial surface）（傍中心小葉（paracentral lobule））に足（foot）、上の部分に体幹（trunk）と腕（arm）、下の部分に手（hand）・顔（face）・舌（tongue）が並び、手と顔の受けもちが広い（ペンフィールドの小人）。ここから出る線維（fiber）が錐体路（pyramidal tract）（皮質脊髄路（corticospinal tract）・皮質核路）になる。"
         },
         {
           "id": "postcentral-gyrus", "ja": "中心後回", "yomi": "ちゅうしんこうかい", "en": "postcentral gyrus", "la": "gyrus postcentralis",
           "parts": ["postcentral gyrus"], "level": 1,
           "kanji": "中心溝の後ろの回",
           "etym": "post-「後ろ」＋ central",
-          "note": "一次体性感覚野（primary somatosensory cortex）。皮膚（skin）などからの感覚（sensation）を受け取る。反対側（contralateral side）の体の感覚を担当する。"
+          "note": "中心溝（central sulcus）のすぐ後ろの回で、一次体性感覚野（primary somatosensory cortex）（3・1・2野）。視床（thalamus）を経て届く皮膚（skin）・筋（muscle）・関節（joint）の感覚（sensation）を受け取り、反対側（contralateral side）の体を担当する。体の並び方は中心前回（precentral gyrus）と同じで、足（foot）は内側面（medial surface）、顔（face）は下の部分にある。"
         },
         {
           "id": "superior-frontal-gyrus", "ja": "上前頭回", "yomi": "じょうぜんとうかい", "en": "superior frontal gyrus", "la": "gyrus frontalis superior",
@@ -369,21 +369,21 @@
           "parts": ["corpus callosum"], "level": 1, "xray": true,
           "kanji": "脳の梁（はり）。左右の大脳半球を橋渡しする",
           "etym": "corpus「体」＋ callosum「硬い」",
-          "note": "左右の大脳半球（cerebral hemisphere）をつなぐ神経線維（nerve fiber）の太い束。"
+          "note": "左右の大脳半球（cerebral hemisphere）の同じ所どうしをつなぐ神経線維（nerve fiber）（交連線維）の太い束（約2億本）。大脳縦裂（longitudinal cerebral fissure）の底にあり、前から吻・膝（knee）・幹・膨大に分かれ、側脳室（lateral ventricle）の天井になる。切れると左右の半球が情報をやりとりできなくなる（分離脳）。"
         },
         {
           "id": "thalamus", "ja": "視床", "yomi": "ししょう", "en": "thalamus", "la": "thalamus",
           "parts": ["thalamus"], "level": 1, "xray": true,
           "kanji": "床＝寝床。視神経の出る所と考えられて名づけられた",
           "etym": "thalamus ← ギリシャ語 thalamos「奥の部屋」",
-          "note": "間脳（diencephalon）の大部分をしめる卵形の灰白質（gray matter）。嗅覚以外の感覚（sensation）を大脳皮質（cerebral cortex）へ中継する。"
+          "note": "間脳（diencephalon）の大部分をしめる卵形の灰白質（gray matter）（長さ約3cm）で、左右が第三脳室（third ventricle）をはさみ、外側（lateral）は内包（internal capsule）に接する。嗅覚以外の感覚（sensation）（体の感覚・視覚（vision）〈外側膝状体（lateral geniculate body）〉・聴覚（hearing）〈内側膝状体（medial geniculate body）〉）を大脳皮質（cerebral cortex）へ中継し、小脳（cerebellum）と大脳基底核（basal ganglia）からの運動の信号も皮質（cortex）へ送る。ここの出血や梗塞では反対側（contralateral side）の感覚が鈍り、のちに強い痛み（視床痛（thalamic pain））が出ることがある。"
         },
         {
           "id": "hypothalamus", "ja": "視床下部", "yomi": "ししょうかぶ", "en": "hypothalamus", "la": "hypothalamus",
           "parts": ["hypothalamus"], "level": 1, "xray": true,
           "kanji": "視床の下の部分",
           "etym": "hypo-「下」＋ thalamus",
-          "note": "視床（thalamus）の下にある小さな部分。体温（body temperature）・食欲・水分・ホルモン（下垂体（pituitary gland））などを調節する自律神経（autonomic nerve）の中枢（center）。",
+          "note": "視床（thalamus）の下で、第三脳室（third ventricle）の底と下の壁をつくる小さな部分（脳（brain）の重さの1%に満たない）。体温（body temperature）・食欲・水分・睡眠と覚醒・ホルモン（下垂体（pituitary gland））などを調節する自律神経（autonomic nerve）の中枢（center）。下面（inferior surface）に視交叉（optic chiasm）・灰白隆起（tuber cinereum）・乳頭体（mammillary body）が並び、漏斗（infundibulum）で下垂体とつながる。視索上核・室傍核がつくるバソプレシン（vasopressin）とオキシトシン（oxytocin）は神経（nerve）の線維（fiber）で後葉（posterior lobe）へ、放出ホルモンは下垂体門脈（hypophysial portal system）で前葉（anterior lobe）へ送る。",
           "hormones": "下垂体前葉のはたらきを調節する放出ホルモン・抑制ホルモン（甲状腺刺激ホルモン放出ホルモン・副腎皮質刺激ホルモン放出ホルモン・性腺刺激ホルモン放出ホルモン・成長ホルモン放出ホルモン・ソマトスタチン・ドーパミン）。下垂体門脈で前葉へ届く"
         },
         {
@@ -391,63 +391,63 @@
           "parts": ["caudate nucleus"], "level": 2, "xray": true,
           "kanji": "尾のような形の神経核",
           "etym": "caudate ← cauda「尾」",
-          "note": "側脳室（lateral ventricle）の壁に沿って弓なりに曲がる大脳基底核（basal ganglia）の一つ。運動の調節にかかわる。"
+          "note": "側脳室（lateral ventricle）の外側（lateral）の壁に沿って、頭・体・尾が C字形に曲がる大脳基底核（basal ganglia）の一つ。太い頭は側脳室の前角（anterior horn）の外側の壁をつくり、前の下で被殻（putamen）とつながる（2つを合わせて線条体）。運動と行動の調節にかかわる。ハンチントン病では尾状核が縮んで、側脳室の前角が広がる。"
         },
         {
           "id": "putamen", "ja": "被殻", "yomi": "ひかく", "en": "putamen", "la": "putamen",
           "parts": ["putamen"], "level": 2, "xray": true,
           "kanji": "殻（から）をかぶったように外側をおおう核",
           "etym": "putamen ← ラテン語「殻・皮」",
-          "note": "大脳基底核（basal ganglia）の一つ。淡蒼球（globus pallidus）の外側（lateral）にある。脳出血（cerebral hemorrhage）が最も多い部位（region）。"
+          "note": "大脳基底核（basal ganglia）の一つ。淡蒼球（globus pallidus）の外側（lateral）にあり、外側は外包（external capsule）をへだてて前障に接する。尾状核（caudate nucleus）とともに線条体をつくり、黒質からドーパミンを受けて運動を調節する（パーキンソン病はこのドーパミンの不足）。中大脳動脈（middle cerebral artery）の細い枝（branch）（レンズ核線条体動脈（lenticulostriate arteries））が養い、高血圧（hypertension）による脳出血（cerebral hemorrhage）が最も多い部位（region）。"
         },
         {
           "id": "globus-pallidus", "ja": "淡蒼球", "yomi": "たんそうきゅう", "en": "globus pallidus", "la": "globus pallidus",
           "parts": ["globus pallidus"], "level": 3, "xray": true,
           "kanji": "淡く青白い球",
           "etym": "globus「球」＋ pallidus「青白い」",
-          "note": "被殻（putamen）の内側（medial）にある大脳基底核（basal ganglia）の一つ。運動の調節にかかわる。"
+          "note": "被殻（putamen）の内側（medial）にある大脳基底核（basal ganglia）の一つ（被殻と合わせてレンズ核（lentiform nucleus））。有髄線維が多く、切ると淡く白っぽく見える。外節と内節に分かれ、内節は大脳基底核の出口として視床（thalamus）へ信号を送り、運動の調節にかかわる。"
         },
         {
           "id": "hippocampus", "ja": "海馬", "yomi": "かいば", "en": "hippocampus", "la": "hippocampus",
           "parts": ["hippocampus"], "level": 1, "xray": true,
           "kanji": "海馬＝タツノオトシゴ。形が似ている",
           "etym": "hippocampus ← ギリシャ語 hippos「馬」＋ kampos「海の怪物」",
-          "note": "側頭葉（temporal lobe）の内側（medial）にある。新しいことを記憶するのに欠かせない。"
+          "note": "側頭葉（temporal lobe）の内側（medial）で、側脳室（lateral ventricle）の下角（inferior horn）の底に盛り上がる弓形の皮質（cortex）（古い皮質）。新しいことを記憶する（記憶をつくって大脳皮質（cerebral cortex）へ送る）のに欠かせない。出ていく線維（fiber）は脳弓（fornix）を通って乳頭体（mammillary body）などへ向かう（パペッツ（Papez）の回路）。両側（bilateral）が壊れると新しいことを覚えられなくなる。アルツハイマー病では早くから縮み、酸素不足にも弱い。"
         },
         {
           "id": "amygdala", "ja": "扁桃体", "yomi": "へんとうたい", "en": "amygdaloid body", "enAlt": ["amygdala"], "la": "corpus amygdaloideum",
           "parts": ["amygdala"], "level": 2, "xray": true,
           "kanji": "扁桃＝アーモンド。形が似ている",
           "etym": "amygdala ← ギリシャ語「アーモンド」",
-          "note": "海馬（hippocampus）の前にある神経核（nucleus）。恐怖などの情動（emotion）にかかわる。"
+          "note": "側頭葉（temporal lobe）の内側（medial）の前部（anterior part）、海馬（hippocampus）と側脳室（lateral ventricle）の下角（inferior horn）の前にある神経核（nucleus）の集まり。恐怖などの情動（emotion）と、その記憶にかかわる。出ていく線維（fiber）は分界条（stria terminalis）などを通って視床下部（hypothalamus）・脳幹（brainstem）へ向かい、心拍（heart rate）や血圧（blood pressure）などの体の反応を起こす。"
         },
         {
           "id": "internal-capsule", "ja": "内包", "yomi": "ないほう", "en": "internal capsule", "la": "capsula interna",
           "parts": ["internal capsule"], "level": 2, "xray": true,
           "kanji": "（基底核と視床を）内側で包む白質",
           "etym": "internal ＋ capsule「小箱・包み」",
-          "note": "大脳皮質（cerebral cortex）と脳幹（brainstem）・脊髄（spinal cord）を結ぶ神経線維（nerve fiber）が集まる白質（white matter）の帯。ここの出血で反対側（contralateral side）の半身まひ（hemiplegia）が起こる。"
+          "note": "尾状核（caudate nucleus）・視床（thalamus）とレンズ核（lentiform nucleus）の間を通る、大脳皮質（cerebral cortex）と脳幹（brainstem）・脊髄（spinal cord）を結ぶ神経線維（nerve fiber）が集まった白質（white matter）の帯。水平断（horizontal section）で「く」の字に曲がり、前脚・膝（knee）・後脚（posterior limb）に分かれる。後脚を皮質脊髄路（corticospinal tract）と体の感覚（sensation）の線維（fiber）が通るので、ここの出血や梗塞で反対側（contralateral side）の半身まひ（hemiplegia）と感覚の障害が起こる。"
         },
         {
           "id": "fornix", "ja": "脳弓", "yomi": "のうきゅう", "en": "fornix", "la": "fornix",
           "parts": ["fornix of forebrain", "commissure of fornix of forebrain"], "level": 3, "xray": true,
           "kanji": "脳の中の弓（アーチ）",
           "etym": "fornix ← ラテン語「アーチ・丸天井」",
-          "note": "海馬（hippocampus）から出て弓なりに前へ向かう線維（fiber）の束。記憶の回路の一部。"
+          "note": "海馬（hippocampus）から出て、視床（thalamus）の上を後ろから前へ弓なりに走り、前交連（anterior commissure）の後ろで下へ曲がって乳頭体（mammillary body）に届く線維（fiber）の束（脚・体・柱）。上の縁に透明中隔（septum pellucidum）が付く。記憶の回路（パペッツ（Papez）の回路）の一部。"
         },
         {
           "id": "lateral-ventricle", "ja": "側脳室", "yomi": "そくのうしつ", "en": "lateral ventricle", "la": "ventriculus lateralis",
           "parts": ["lateral ventricle"], "level": 1, "xray": true,
           "kanji": "脳の側方にある部屋",
           "etym": "lateral「横の」＋ ventricle「小さな腹・部屋」",
-          "note": "左右の大脳半球（cerebral hemisphere）の中にある脳室（ventricle）。脳脊髄液（cerebrospinal fluid）で満たされ、脈絡叢（choroid plexus）で液がつくられる。"
+          "note": "左右の大脳半球（cerebral hemisphere）の中にある、いちばん大きい脳室（ventricle）。C字形で、前角（anterior horn）（前頭葉（frontal lobe））・中心部（頭頂葉（parietal lobe））・後角（posterior horn）（後頭葉（occipital lobe））・下角（inferior horn）（側頭葉（temporal lobe））に分かれる。脳脊髄液（cerebrospinal fluid）で満たされ、壁の脈絡叢（choroid plexus）で液がつくられる。室間孔（interventricular foramen）（モンロー孔）で第三脳室（third ventricle）とつながる。"
         },
         {
           "id": "third-ventricle", "ja": "第三脳室", "yomi": "だいさんのうしつ", "en": "third ventricle", "la": "ventriculus tertius",
           "parts": ["third ventricle"], "level": 2, "xray": true,
           "kanji": "3番目の脳室",
           "etym": "third ＋ ventricle",
-          "note": "左右の視床（thalamus）の間にある細い脳室（ventricle）。中脳水道（cerebral aqueduct）で第四脳室（fourth ventricle）とつながる。"
+          "note": "左右の視床（thalamus）と視床下部（hypothalamus）の間にある、縦に細い板のような脳室（ventricle）。前上（anterosuperior）で室間孔（interventricular foramen）によって左右の側脳室（lateral ventricle）と、後ろ下で中脳水道（cerebral aqueduct）によって第四脳室（fourth ventricle）とつながる。天井に脈絡叢（choroid plexus）がある。"
         },
         {
           "id": "cerebral-aqueduct", "ja": "中脳水道", "yomi": "ちゅうのうすいどう", "en": "cerebral aqueduct", "enAlt": ["aqueduct of midbrain"], "la": "aqueductus mesencephali",
@@ -461,7 +461,7 @@
           "parts": ["fourth ventricle"], "level": 2, "xray": true,
           "kanji": "4番目の脳室",
           "etym": "fourth ＋ ventricle",
-          "note": "橋・延髄（medulla oblongata）と小脳（cerebellum）の間にある脳室（ventricle）。ここから脳脊髄液（cerebrospinal fluid）がくも膜下腔（subarachnoid space）へ出る。"
+          "note": "橋・延髄（medulla oblongata）と小脳（cerebellum）の間にある脳室（ventricle）で、底はひし形のくぼみ（菱形窩（rhomboid fossa））。中脳水道（cerebral aqueduct）から液を受け、正中口（マジャンディ孔）と左右の外側口（ルシュカ孔）から脳脊髄液（cerebrospinal fluid）がくも膜下腔（subarachnoid space）へ出る。"
         }
       ]
     },
@@ -608,7 +608,7 @@
           "parts": ["za:spinal dura"], "level": 2, "xray": true, "veil": true,
           "kanji": "脊髄の硬い膜",
           "etym": "dura mater「硬い母」（脳を包む膜を母にたとえた）＋ spinal「脊髄の」",
-          "note": "脊髄（spinal cord）を包む3枚の膜（membrane）（硬膜（dura mater）・くも膜（arachnoid mater）・軟膜（pia mater））のいちばん外側（lateral）の袋。第2仙椎（second sacral vertebra）の高さで終わるので、その上の腰椎（lumbar vertebrae）の間から針を入れて脳脊髄液（cerebrospinal fluid）をとる（腰椎穿刺（lumbar puncture））。硬膜の外の空間に麻酔薬を入れるのが硬膜外麻酔（epidural anesthesia）。"
+          "note": "脊髄（spinal cord）を包む3枚の膜（membrane）（硬膜（dura mater）・くも膜（arachnoid mater）・軟膜（pia mater））のいちばん外側（lateral）の袋。脊髄はふつう第1〜2腰椎（first to second lumbar vertebrae）の高さで終わるが、硬膜の袋は第2仙椎（second sacral vertebra）の高さまで続く。このため、その間の腰椎（lumbar vertebrae）の間（第3〜4・第4〜5腰椎の間）から針を入れれば、脊髄を傷つけずに脳脊髄液（cerebrospinal fluid）をとれる（腰椎穿刺（lumbar puncture））。硬膜の外の空間に麻酔薬を入れるのが硬膜外麻酔（epidural anesthesia）。"
         }
       ]
     },
@@ -675,63 +675,63 @@
           "parts": ["midbrain", "peduncle of midbrain"], "level": 1,
           "kanji": "脳の中ほどの部分",
           "etym": "mid-「中間」＋ brain。mesencephalon ← meso-「中」＋ enkephalos「脳」",
-          "note": "脳幹（brainstem）の最も上の部分。眼（eye）の動きや瞳孔（pupil）の反射（reflex）、姿勢の調節にかかわる。"
+          "note": "脳幹（brainstem）の最も上の部分（長さ約2cm）。中を中脳水道（cerebral aqueduct）が通り、背側（dorsal）の中脳蓋（tectum of midbrain）（上丘（superior colliculus）・下丘（inferior colliculus））と、腹側（ventral）の被蓋（tegmentum）（赤核（red nucleus）・黒質など）・大脳脚（cerebral peduncle）に分かれる。動眼神経（oculomotor nerve）と滑車神経（trochlear nerve）が出る。眼（eye）の動きや瞳孔（pupil）の反射（reflex）、姿勢の調節にかかわり、黒質のドーパミンをつくる神経細胞（neuron）が減るとパーキンソン病になる。"
         },
         {
           "id": "pons", "ja": "橋", "yomi": "きょう", "en": "pons", "la": "pons",
           "parts": ["pons"], "level": 1,
           "kanji": "橋＝はし。左右の小脳をつなぐ橋のように見える",
           "etym": "pons ← ラテン語「橋」",
-          "note": "中脳（midbrain）と延髄（medulla oblongata）の間で前にふくらむ脳幹（brainstem）の部分。大脳（cerebrum）と小脳（cerebellum）を中継し、呼吸（respiration）の調節にもかかわる。"
+          "note": "中脳（midbrain）と延髄（medulla oblongata）の間で前にふくらむ脳幹（brainstem）の部分。前の橋底部には、大脳（cerebrum）から下る線維（fiber）と橋核（pontine nuclei）があり、橋核から出た線維が中小脳脚（middle cerebellar peduncle）を通って反対側（contralateral side）の小脳（cerebellum）へ行く（大脳と小脳の中継）。後ろの橋被蓋には三叉神経（trigeminal nerve）・外転神経（abducens nerve）・顔面神経（facial nerve）・内耳神経（vestibulocochlear nerve）の核（nucleus）があり、呼吸（respiration）の調節にもかかわる。背側（dorsal）は第四脳室（fourth ventricle）の床（菱形窩（rhomboid fossa））の上半分になる。"
         },
         {
           "id": "medulla-oblongata", "ja": "延髄", "yomi": "えんずい", "en": "medulla oblongata", "la": "medulla oblongata",
           "parts": ["medulla oblongata"], "level": 1,
           "kanji": "（脊髄が）延びた髄",
           "etym": "medulla「髄」＋ oblongata「長くのびた」",
-          "note": "脳幹（brainstem）の最も下で脊髄（spinal cord）に続く。呼吸（respiration）・心拍（heart rate）・血圧（blood pressure）など生命維持の中枢（center）がある。"
+          "note": "脳幹（brainstem）の最も下の、長さ約3cmの部分で、大後頭孔（foramen magnum）の高さで脊髄（spinal cord）に続く。前の面に錐体（pyramid）とオリーブ（olive）が並び、下の端の錐体交叉（pyramidal decussation）で運動の線維（fiber）が反対側（contralateral side）へ交わる。舌咽（glossopharyngeal）・迷走（vagus）・副・舌下神経（hypoglossal nerve）が出る。呼吸（respiration）・心拍（heart rate）・血圧（blood pressure）・飲みこみ・嘔吐など、生きるための中枢（center）がある。"
         },
         {
           "id": "cerebellum", "ja": "小脳", "yomi": "しょうのう", "en": "cerebellum", "la": "cerebellum",
           "parts": ["cerebellum"], "level": 1,
           "kanji": "小さな脳",
           "etym": "cerebellum ← ラテン語「小さな脳」(cerebrum ＋ 縮小辞)",
-          "note": "大脳（cerebrum）の後ろ下、脳幹（brainstem）の後ろにある。体のバランスや、なめらかな運動の調節を担う。"
+          "note": "大脳（cerebrum）の後ろ下、後頭蓋窩（posterior cranial fossa）で脳幹（brainstem）の後ろにある（重さ約130g）。真ん中の虫部（vermis）と左右の小脳半球（cerebellar hemisphere）からなり、上・中・下の小脳脚（cerebellar peduncle）で脳幹とつながる。体のバランスや、なめらかな運動の調節と運動の学習を担う。傷むと同じ側の手足（limbs）の動きがぎこちなくなり、歩くとよろける（小脳失調）。"
         },
         {
           "id": "optic-nerve", "ja": "視神経", "yomi": "ししんけい", "en": "optic nerve", "la": "nervus opticus",
           "parts": ["optic nerve"], "level": 1,
           "kanji": "視る（見る）ための神経",
           "etym": "optic ← ギリシャ語 optikos「見ることの」",
-          "note": "第Ⅱ脳神経（cranial nerve）。眼球（eyeball）の後ろから出て、網膜（retina）からの視覚（vision）の情報を脳（brain）へ送る。"
+          "note": "第Ⅱ脳神経（cranial nerve）。網膜（retina）の神経節細胞の線維（fiber）が視神経乳頭（optic disc）に集まって眼球（eyeball）の後ろから出て、視神経管（optic canal）を通って頭蓋（skull）に入り、視交叉（optic chiasm）に至る（長さ約5cm）。発生（development）では脳（brain）が伸び出たものなので髄膜（meninges）に包まれ、頭蓋の中の圧が上がると視神経乳頭がはれる（うっ血乳頭）。"
         },
         {
           "id": "optic-chiasm", "ja": "視交叉", "yomi": "しこうさ", "en": "optic chiasm", "enAlt": ["optic chiasma"], "la": "chiasma opticum",
           "parts": ["optic chiasm"], "level": 2,
           "kanji": "視神経が交叉する所",
           "etym": "chiasm ← ギリシャ文字 χ（カイ）の形に交わること",
-          "note": "左右の視神経（optic nerve）が合わさり、網膜（retina）の内側半分（medial half）からの線維（fiber）が反対側（contralateral side）へ交叉（decussation）する所。下垂体（pituitary gland）のすぐ上にある。"
+          "note": "左右の視神経（optic nerve）が合わさり、網膜（retina）の内側（medial）（鼻側）半分からの線維（fiber）が反対側（contralateral side）へ交叉（decussation）する所。下垂体（pituitary gland）のすぐ上にあるので、下垂体の腫瘍（tumor）に下から押されると交叉する線維が傷み、両目の視野（visual field）の外側（lateral）が欠ける（両耳側半盲（bitemporal hemianopia））。"
         },
         {
           "id": "optic-tract", "ja": "視索", "yomi": "しさく", "en": "optic tract", "la": "tractus opticus",
           "parts": ["optic tract"], "level": 3,
           "kanji": "視覚の線維の索（なわ）",
           "etym": "optic ＋ tract「道・束」",
-          "note": "視交叉（optic chiasm）から外側膝状体（lateral geniculate body）へ向かう視覚（vision）の線維（fiber）の束。"
+          "note": "視交叉（optic chiasm）から大脳脚（cerebral peduncle）の外側（lateral）を回って外側膝状体（lateral geniculate body）へ向かう視覚（vision）の線維（fiber）の束。同じ側の網膜（retina）の外側半分（lateral half）と反対側（contralateral side）の網膜の内側半分（medial half）の線維が通るので、反対側の視野（visual field）を運ぶ（片側が傷むと同名半盲）。一部の線維は上丘（superior colliculus）と視蓋前域（pretectal area）へ行き、対光反射（pupillary light reflex）などにかかわる。"
         },
         {
           "id": "trochlear-nerve", "ja": "滑車神経", "yomi": "かっしゃしんけい", "en": "trochlear nerve", "la": "nervus trochlearis",
           "parts": ["trochlear nerve"], "level": 3,
           "kanji": "滑車（を通る筋）へ行く神経",
           "etym": "trochlear ← ラテン語 trochlea「滑車」",
-          "note": "第Ⅳ脳神経（cranial nerve）。眼（eye）の上斜筋（superior oblique）（滑車（trochlea）を通る筋（muscle））を動かす。脳幹（brainstem）の背側（dorsal）から出る唯一の脳神経。"
+          "note": "第Ⅳ脳神経（cranial nerve）。眼（eye）の上斜筋（superior oblique）（滑車（trochlea）を通る筋（muscle））を動かす。脳幹（brainstem）の背側（dorsal）（下丘（inferior colliculus）のすぐ下）から出る唯一の脳神経で、脳神経でいちばん細く、頭蓋（skull）の中を走る距離がいちばん長い。大脳脚（cerebral peduncle）を回って海綿静脈洞（cavernous sinus）の外側（lateral）の壁を進み、上眼窩裂（superior orbital fissure）から眼窩（orbit）に入る。まひすると下を見るとき物が二重に見え、頭を健康な側へ傾けて補う。"
         },
         {
           "id": "ophthalmic-nerve", "ja": "眼神経", "yomi": "がんしんけい", "en": "ophthalmic nerve", "la": "nervus ophthalmicus",
           "parts": ["ophthalmic nerve"], "level": 3,
           "kanji": "眼のあたりの感覚を伝える神経",
           "etym": "ophthalmic ← ギリシャ語 ophthalmos「眼」",
-          "note": "三叉神経（trigeminal nerve）（第Ⅴ脳神経（cranial nerve））の第1枝（first division）。眼球（eyeball）・ひたい・鼻（nose）の感覚（sensation）を伝える。"
+          "note": "三叉神経（trigeminal nerve）（第Ⅴ脳神経（cranial nerve））の第1枝（first division）。海綿静脈洞（cavernous sinus）の外側（lateral）の壁を進み、上眼窩裂（superior orbital fissure）から眼窩（orbit）に入って涙腺神経（lacrimal nerve）・前頭神経（frontal nerve）・鼻毛様体神経（nasociliary nerve）に分かれる。眼球（eyeball）（角膜（cornea））・上まぶた・ひたい・頭頂（vertex）の前・鼻背（dorsum of nose）の感覚（sensation）を伝え、角膜に触れたときのまばたき（角膜反射（corneal reflex））の入口になる。帯状疱疹（herpes zoster）がこの範囲に出ると、目にも炎症（inflammation）が起こりやすい。"
         }
       ]
     },
@@ -1049,21 +1049,21 @@
           "parts": ["za:oculomotor nerve (iii)"], "level": 1,
           "kanji": "眼を動かす神経",
           "etym": "oculo-「眼」＋ motor「動かすもの」",
-          "note": "第Ⅲ脳神経（cranial nerve）。中脳（midbrain）から出て、上直筋（superior rectus）・下直筋（inferior rectus）・内側直筋（medial rectus）・下斜筋（inferior oblique）・上眼瞼挙筋（levator palpebrae superioris）を動かす。瞳孔（pupil）を縮める副交感神経（parasympathetic nerve）の線維（fiber）も含む。"
+          "note": "第Ⅲ脳神経（cranial nerve）。中脳（midbrain）の脚間窩（interpeduncular fossa）から出て、後大脳動脈（posterior cerebral artery）と上小脳動脈（superior cerebellar artery）の間を前へ進み、海綿静脈洞（cavernous sinus）の外側（lateral）の壁を通って上眼窩裂（superior orbital fissure）から眼窩（orbit）に入る。上直筋（superior rectus）・下直筋（inferior rectus）・内側直筋（medial rectus）・下斜筋（inferior oblique）・上眼瞼挙筋（levator palpebrae superioris）を動かし、瞳孔（pupil）を縮める副交感神経（parasympathetic nerve）の線維（fiber）も含む。まひすると、まぶた（eyelid）が下がり（眼瞼下垂（ptosis））、眼（eye）が外下を向き、瞳が開く。後交通動脈（posterior communicating artery）の動脈瘤に押されて、まず瞳が開くことが多い（副交感（parasympathetic）の線維が神経（nerve）の表面を走るため）。"
         },
         {
           "id": "trigeminal-nerve", "ja": "三叉神経", "yomi": "さんさしんけい", "en": "trigeminal nerve", "la": "nervus trigeminus",
           "parts": ["za:trigeminal nerve (v)", "za:*root of trigeminal nerve", "ophthalmic nerve", "za:maxillary nerve", "za:meningeal branch of maxillary nerve", "za:*division of mandibular nerve", "za:buccal nerve", "za:inferior alveolar nerve", "za:mental nerve", "za:nerve to mylohyoid muscle", "za:lingual nerve"], "level": 1,
           "kanji": "3つに叉（わか）れる神経",
           "etym": "trigeminal ← ラテン語 trigeminus「三つ子の」",
-          "note": "第Ⅴ脳神経（cranial nerve）で、最も太い脳神経。橋から出て、眼神経（ophthalmic nerve）・上顎神経（maxillary nerve）・下顎神経（mandibular nerve）の3枝に分かれ、顔（face）の皮膚（skin）・口・鼻（nose）の感覚（sensation）を伝える。下顎神経は咀嚼筋（muscles of mastication）も動かす。"
+          "note": "第Ⅴ脳神経（cranial nerve）で、最も太い脳神経。橋の外側（lateral）（中小脳脚（middle cerebellar peduncle）の根もと）から太い感覚根と細い運動根で出て、側頭骨（temporal bone）の錐体（petrous part）の先の三叉神経節（trigeminal ganglion）（半月神経節）から、眼神経（ophthalmic nerve）・上顎神経（maxillary nerve）・下顎神経（mandibular nerve）の3枝に分かれる。顔（face）の皮膚（skin）・口・鼻（nose）・歯（tooth）・角膜（cornea）の感覚（sensation）を伝え、下顎神経に加わる運動根が咀嚼筋（muscles of mastication）を動かす。顔に発作的な激しい痛みが走るのが三叉神経痛。"
         },
         {
           "id": "maxillary-nerve", "ja": "上顎神経", "yomi": "じょうがくしんけい", "en": "maxillary nerve", "la": "nervus maxillaris",
           "parts": ["za:maxillary nerve", "za:meningeal branch of maxillary nerve"], "level": 2,
           "kanji": "上顎へ行く神経",
           "etym": "maxillary「上顎の」← ラテン語 maxilla「あご」",
-          "note": "三叉神経（trigeminal nerve）の第2枝（second division）。正円孔（foramen rotundum）を通り、頬（cheek）・上唇（upper lip）・上の歯（tooth）・鼻（nose）の粘膜（mucosa）の感覚（sensation）を伝える。"
+          "note": "三叉神経（trigeminal nerve）の第2枝（second division）（感覚（sensation）だけ）。海綿静脈洞（cavernous sinus）の外側（lateral）の壁を進み、正円孔（foramen rotundum）から翼口蓋窩（pterygopalatine fossa）に入って、眼窩下神経（infra-orbital nerve）（眼窩下孔（infra-orbital foramen）から顔（face）に出る）・上歯槽神経・頬骨神経（zygomatic nerve）などに分かれる。下まぶた・頬（cheek）・上唇（upper lip）・鼻（nose）の外側の皮膚（skin）と、上の歯（tooth）と歯肉（gingiva）・上顎洞（maxillary sinus）・鼻腔（nasal cavity）・口蓋（palate）の粘膜（mucosa）の感覚を伝える。"
         },
         {
           "id": "mandibular-nerve", "ja": "下顎神経", "yomi": "かがくしんけい", "en": "mandibular nerve", "la": "nervus mandibularis",
@@ -1077,7 +1077,7 @@
           "parts": ["za:abducens nerve (vi)"], "level": 1,
           "kanji": "眼を外転させる（外へ向ける）神経",
           "etym": "abducens ← ラテン語 abducere「引き離す」",
-          "note": "第Ⅵ脳神経（cranial nerve）。橋と延髄（medulla oblongata）の境から出て、外側直筋（lateral rectus）を動かし眼（eye）を外へ向ける。頭蓋（skull）の中を長く走るので、頭蓋内圧（intracranial pressure）が上がると傷つきやすい。"
+          "note": "第Ⅵ脳神経（cranial nerve）。橋と延髄（medulla oblongata）の境から出て、外側直筋（lateral rectus）を動かし眼（eye）を外へ向ける。側頭骨（temporal bone）の錐体（petrous part）の先を越え、海綿静脈洞（cavernous sinus）の中を内頚動脈（internal carotid artery）のわきで通って上眼窩裂（superior orbital fissure）から眼窩（orbit）に入る。頭蓋（skull）の中を長く走るので、頭蓋内圧（intracranial pressure）が上がると傷つきやすい。まひすると眼が内側（medial）へ寄り、横を見ると物が二重に見える。"
         },
         {
           "id": "facial-nerve", "ja": "顔面神経", "yomi": "がんめんしんけい", "en": "facial nerve", "la": "nervus facialis",
@@ -1112,7 +1112,7 @@
           "parts": ["za:accessory nerve (xi)"], "level": 1,
           "kanji": "副（そ）えの神経",
           "etym": "accessory「付け加えられた」",
-          "note": "第Ⅺ脳神経（cranial nerve）。頚髄（cervical spinal cord）から出た根が大後頭孔（foramen magnum）から頭蓋（skull）に入り、頚静脈孔（jugular foramen）から出る。胸鎖乳突筋（sternocleidomastoid）と僧帽筋（trapezius）を動かす。"
+          "note": "第Ⅺ脳神経（cranial nerve）。頚髄（cervical spinal cord）から出た根が大後頭孔（foramen magnum）から頭蓋（skull）に入り、頚静脈孔（jugular foramen）から出る。胸鎖乳突筋（sternocleidomastoid）と僧帽筋（trapezius）を動かす。胸鎖乳突筋の後ろの縁から出て後頚三角（posterior triangle of neck）を浅く横切るので、首（neck）のリンパ節（lymph node）の手術などで傷つきやすく、傷つくと肩（shoulder）が上がりにくくなる。"
         },
         {
           "id": "hypoglossal-nerve", "ja": "舌下神経", "yomi": "ぜっかしんけい", "en": "hypoglossal nerve", "la": "nervus hypoglossus",
@@ -1306,14 +1306,14 @@
           "parts": ["za:white matter of spinal cord"], "level": 1,
           "kanji": "脊柱の中の髄",
           "etym": "spinal「脊柱の」（ラテン語 spina「とげ・背骨」）＋ cord「ひも」",
-          "note": "脊柱管（vertebral canal）の中を、延髄（medulla oblongata）から第1〜2腰椎（first to second lumbar vertebrae）の高さまで伸びる中枢神経（central nervous system）。31対の脊髄神経（spinal nerve）が出入りする。手足（limbs）への神経（nerve）が出る所は太く、頚膨大（cervical enlargement）・腰膨大（lumbosacral enlargement）という。"
+          "note": "脊柱管（vertebral canal）の中を、大後頭孔（foramen magnum）の高さで延髄（medulla oblongata）から続いて第1〜2腰椎（first to second lumbar vertebrae）の高さまで伸びる、長さ40〜45cm・太さ約1cmの中枢神経（central nervous system）。下端（inferior end）は円錐状に細くなって（脊髄円錐（conus medullaris））終わり、その先は細い終糸（filum terminale）が尾骨（coccyx）まで続く。31対の脊髄神経（spinal nerve）（頚神経（cervical nerve）8対・胸神経（thoracic nerve）12対・腰神経（lumbar nerve）5対・仙骨神経（sacral nerve）5対・尾骨神経（coccygeal nerve）1対）が出入りする。手足（limbs）への神経（nerve）が出る所は太く、頚膨大（cervical enlargement）・腰膨大（lumbosacral enlargement）という。断面（section）では中にH字形の灰白質（gray matter）、外に白質（white matter）がある。"
         },
         {
           "id": "cauda-equina", "ja": "馬尾", "yomi": "ばび", "en": "cauda equina", "la": "cauda equina",
           "parts": ["za:cauda equina"], "level": 2,
           "kanji": "馬の尾",
           "etym": "ラテン語 cauda「尾」＋ equina「馬の」",
-          "note": "脊髄（spinal cord）の下端（inferior end）より下で、腰神経（lumbar nerve）・仙骨神経（sacral nerve）の根が脊柱管（vertebral canal）の中を束になって下る部分。馬の尾のように見える。腰椎穿刺（lumbar puncture）はこの高さで行う。"
+          "note": "脊髄（spinal cord）の下端（inferior end）より下で、腰神経（lumbar nerve）・仙骨神経（sacral nerve）の根が脊柱管（vertebral canal）の中を束になって下る部分。馬の尾のように見える。腰椎穿刺（lumbar puncture）はこの高さで行う（根は脳脊髄液（cerebrospinal fluid）の中に浮いていて針をよけるので、傷つきにくい）。椎間板ヘルニア（herniated disc）などで馬尾が強く押されると、両脚のしびれ・まひ（paralysis）と、排尿・排便（defecation）の障害が起こる（馬尾症候群）。"
         },
         {
           "id": "sympathetic-trunk", "ja": "交感神経幹", "yomi": "こうかんしんけいかん", "en": "sympathetic trunk", "la": "truncus sympathicus",
@@ -1355,14 +1355,14 @@
           "parts": ["za:median nerve", "za:*of median nerve", "za:anterior interosseous nerve of forearm"], "level": 1,
           "kanji": "腕のまん中（正中）を走る神経",
           "etym": "median「まん中の」",
-          "note": "外側（lateral）・内側神経束（medial cord）から出て上腕（arm）の内側（medial）を下り、前腕（forearm）の中央を通って手根管（carpal tunnel）をくぐる。前腕の屈筋（flexor）の多くと母指球（thenar eminence）の筋（muscle）を動かす。手根管症候群（carpal tunnel syndrome）で圧迫される。"
+          "note": "外側（lateral）・内側神経束（medial cord）から出て上腕（arm）の内側（medial）を下り、前腕（forearm）の中央を通って手根管（carpal tunnel）をくぐる。前腕の屈筋（flexor）の多くと母指球（thenar eminence）の筋（muscle）を動かし、母指（thumb）から薬指（ring finger）の母指側半分までの手のひら（palm）側の皮膚（skin）の感覚（sensation）を伝える。手根管症候群（carpal tunnel syndrome）で圧迫されると、この範囲がしびれ、母指球がやせる（猿手）。"
         },
         {
           "id": "ulnar-nerve", "ja": "尺骨神経", "yomi": "しゃっこつしんけい", "en": "ulnar nerve", "la": "nervus ulnaris",
           "parts": ["za:ulnar nerve", "za:*of ulnar nerve"], "level": 1,
           "kanji": "尺骨の側を走る神経",
           "etym": "ulnar「尺骨の」← ラテン語 ulna「肘・前腕」",
-          "note": "内側神経束（medial cord）から出て、上腕骨（humerus）の内側上顆（medial epicondyle）の後ろ（尺骨神経溝（groove for ulnar nerve））を通る。肘（elbow）をぶつけて小指（little finger）までしびれるのはこの神経（nerve）。手（hand）の細かい筋（muscle）の多くを動かし、傷つくと鷲手（claw hand）になる。"
+          "note": "内側神経束（medial cord）から出て、上腕骨（humerus）の内側上顆（medial epicondyle）の後ろ（尺骨神経溝（groove for ulnar nerve））を通る。肘（elbow）をぶつけて小指（little finger）までしびれるのはこの神経（nerve）。前腕（forearm）では尺側手根屈筋（flexor carpi ulnaris）と深指屈筋（flexor digitorum profundus）の小指側（ulnar side）を、手（hand）では細かい筋（muscle）の多く（骨間筋（interossei）・小指球（hypothenar eminence）・母指内転筋（adductor pollicis）など）を動かし、小指と薬指（ring finger）の小指側半分の皮膚（skin）の感覚（sensation）を伝える。傷つくと指（finger）を広げたり閉じたりできなくなり、薬指と小指が曲がる（鷲手（claw hand））。"
         },
         {
           "id": "long-thoracic-nerve", "ja": "長胸神経", "yomi": "ちょうきょうしんけい", "en": "long thoracic nerve", "la": "nervus thoracicus longus",
@@ -2005,7 +2005,7 @@
           "parts": ["za:femoral nerve", "za:anterior cutaneous branches of femoral nerve"], "level": 1,
           "kanji": "大腿へ行く神経",
           "etym": "femoral「大腿の」← ラテン語 femur「もも」",
-          "note": "腰神経叢（lumbar plexus）の最大の枝（branch）。大腰筋（psoas major）の外側（lateral）を下り、鼡径靱帯（inguinal ligament）の下をくぐって大腿（thigh）の前に出る。大腿四頭筋（quadriceps femoris）・縫工筋（sartorius）・腸骨筋（iliacus）を動かす。"
+          "note": "腰神経叢（lumbar plexus）の最大の枝（branch）（第2〜第4腰神経）。大腰筋（psoas major）の外側縁（lateral border）から出て大腰筋と腸骨筋（iliacus）の間の溝を下り、鼡径靱帯（inguinal ligament）の下（大腿動脈（femoral artery）の外側（lateral）、大腿鞘の外）をくぐって大腿三角（femoral triangle）に出て、すぐに多くの枝に分かれる。大腿四頭筋（quadriceps femoris）・縫工筋（sartorius）・恥骨筋（pectineus）・腸骨筋を動かし、大腿（thigh）の前の皮膚（skin）と、伏在神経（saphenous nerve）で下腿（leg）の内側（medial）の皮膚の感覚（sensation）を伝える。傷つくと膝（knee）を伸ばせず、膝蓋腱反射（patellar reflex）が消える。"
         },
         {
           "id": "saphenous-nerve", "ja": "伏在神経", "yomi": "ふくざいしんけい", "en": "saphenous nerve", "la": "nervus saphenus",
@@ -2019,14 +2019,14 @@
           "parts": ["za:obturator nerve", "za:*of obturator nerve"], "level": 1,
           "kanji": "閉鎖孔を通る神経",
           "etym": "obturator ← ラテン語 obturare「ふさぐ」（閉鎖孔をふさぐ膜から）",
-          "note": "腰神経叢（lumbar plexus）から出て骨盤（pelvis）の側壁（lateral wall）を下り、閉鎖孔（obturator foramen）の上部（閉鎖管（obturator canal））を抜けて大腿（thigh）の内側（medial）に出る。内転筋群（adductor muscles）を動かす。"
+          "note": "腰神経叢（lumbar plexus）から出て（第2〜第4腰神経）大腰筋（psoas major）の内側縁（medial border）から現れ、骨盤（pelvis）の側壁（lateral wall）を下って閉鎖孔（obturator foramen）の上部（閉鎖管（obturator canal））を抜け、大腿（thigh）の内側（medial）に出て前枝（anterior ramus）と後枝（posterior ramus）に分かれる。内転筋群（adductor muscles）（長内転筋（adductor longus）・短内転筋（adductor brevis）・大内転筋（adductor magnus）の内転筋部（adductor part）・薄筋（gracilis）・外閉鎖筋（obturator externus））を動かし、大腿の内側の皮膚（skin）の一部の感覚（sensation）を伝える。卵巣（ovary）が骨盤の側壁で接するので、卵巣の病気の痛みが大腿の内側に感じられることがある。"
         },
         {
           "id": "sciatic-nerve", "ja": "坐骨神経", "yomi": "ざこつしんけい", "en": "sciatic nerve", "la": "nervus ischiadicus",
           "parts": ["za:sciatic nerve"], "level": 1,
           "kanji": "坐骨のそばを通る神経",
           "etym": "sciatic ← ラテン語 ischiadicus（ギリシャ語 ischion「腰・坐骨」）",
-          "note": "人体で最も太く長い神経（nerve）。仙骨神経叢（sacral plexus）から出て大坐骨孔（greater sciatic foramen）（梨状筋（piriformis）の下）を抜け、大腿（thigh）の後ろを下る。ハムストリング（hamstrings）を動かし、膝（knee）の上で脛骨神経（tibial nerve）と総腓骨神経（common fibular nerve）に分かれる。"
+          "note": "人体で最も太く長い神経（nerve）（第4腰神経〜第3仙骨神経、太さは指ほど）。仙骨神経叢（sacral plexus）から出て大坐骨孔（greater sciatic foramen）（梨状筋（piriformis）の下）を抜け、大殿筋（gluteus maximus）の下で坐骨結節（ischial tuberosity）と大転子（greater trochanter）の間を下り、大腿（thigh）の後ろを下る。ハムストリング（hamstrings）（大腿二頭筋（biceps femoris）・半腱様筋（semitendinosus）・半膜様筋（semimembranosus））と大内転筋（adductor magnus）の一部を動かし、膝窩（popliteal fossa）の上で脛骨神経（tibial nerve）と総腓骨神経（common fibular nerve）に分かれる（はじめから2本の神経が1つの鞘に包まれたもの）。殿部（gluteal region）の注射は、この神経をさけて殿部の上外側（superolateral）にする。腰椎（lumbar vertebrae）の椎間板ヘルニア（herniated disc）で根が押されると、殿部から下肢（lower limb）の後ろへ痛みが走る（坐骨神経痛）。"
         },
         {
           "id": "tibial-nerve", "ja": "脛骨神経", "yomi": "けいこつしんけい", "en": "tibial nerve", "la": "nervus tibialis",
@@ -2061,7 +2061,7 @@
           "parts": ["za:pudendal nerve"], "level": 2,
           "kanji": "陰部へ行く神経",
           "etym": "pudendal ← ラテン語 pudere「恥じる」（pudenda「陰部」）",
-          "note": "仙骨神経叢（sacral plexus）から出て、大坐骨孔（greater sciatic foramen）から骨盤（pelvis）を出て小坐骨孔（lesser sciatic foramen）から会陰（perineum）へ入る。外肛門括約筋（external anal sphincter）・外尿道括約筋（external urethral sphincter）を動かし、会陰の感覚（sensation）を伝える。"
+          "note": "仙骨神経叢（sacral plexus）から出て（第2〜第4仙骨神経）、梨状筋（piriformis）の下から骨盤（pelvis）を出て坐骨棘（ischial spine）の後ろを回り、小坐骨孔（lesser sciatic foramen）から会陰（perineum）へ入る。坐骨肛門窩（ischio-anal fossa）の外側（lateral）の壁の陰部神経管（pudendal canal）（アルコック管（Alcock canal））を内陰部動静脈（internal pudendal vessels）と一緒に前へ進み、下直腸神経・会陰神経・陰茎（penis）（陰核（clitoris））背神経に分かれる。外肛門括約筋（external anal sphincter）・外尿道括約筋（external urethral sphincter）と会陰の筋（muscle）を動かし、会陰と外陰部（external genitalia）の感覚（sensation）を伝える。お産のときは坐骨棘のあたりで麻酔（anesthesia）することがある（陰部神経ブロック）。"
         },
         {
           "id": "superior-gluteal-nerve", "ja": "上殿神経", "yomi": "じょうでんしんけい", "en": "superior gluteal nerve", "la": "nervus gluteus superior",

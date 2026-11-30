@@ -10,14 +10,14 @@
           "parts": ["za:adenohypophysis", "za:neurohypophysis"], "level": 1,
           "kanji": "（脳から）下に垂れ下がった体",
           "etym": "pituitary ← ラテン語 pituita「粘液」（鼻汁を出すと誤解されていた）。hypophysis ← 「下に生えたもの」",
-          "note": "脳（brain）の下、蝶形骨（sphenoid bone）のトルコ鞍（sella turcica）にのる豆粒大の器官（organ）。前の腺下垂体（adenohypophysis）（前葉（anterior lobe））と後ろの神経下垂体（neurohypophysis）（後葉（posterior lobe））からなり、成長ホルモン（growth hormone）など多くのホルモンを出してほかの内分泌腺（endocrine gland）を調節する。"
+          "note": "脳（brain）の下、蝶形骨（sphenoid bone）のトルコ鞍（sella turcica）にのる豆粒大の器官（organ）（重さ約0.6g）。漏斗（infundibulum）（下垂体茎）で視床下部（hypothalamus）とつながり、上を鞍隔膜（diaphragma sellae）がおおう。前の腺下垂体（adenohypophysis）（前葉（anterior lobe））と後ろの神経下垂体（neurohypophysis）（後葉（posterior lobe））からなり、成長ホルモン（growth hormone）など多くのホルモンを出してほかの内分泌腺（endocrine gland）を調節する。すぐ上に視交叉（optic chiasm）があるので、下垂体の腫瘍（tumor）が上へ大きくなると、両目の視野（visual field）の外側（lateral）が欠ける（両耳側半盲（bitemporal hemianopia））。"
         },
         {
           "id": "pineal-gland", "ja": "松果体", "yomi": "しょうかたい", "en": "pineal gland", "enAlt": ["pineal body", "pineal"], "la": "glandula pinealis",
           "parts": ["pineal body"], "level": 2, "xray": true,
           "kanji": "松かさ（松果）の形をした体",
           "etym": "pineal ← ラテン語 pinea「松かさ」",
-          "note": "間脳（diencephalon）の後ろ上にある小さな器官（organ）。メラトニン（melatonin）を出し、睡眠のリズムにかかわる。",
+          "note": "間脳（diencephalon）の後ろ上の、第三脳室（third ventricle）の後ろの壁から後ろへ突き出す松かさ形の小さな器官（organ）（長さ約8mm）。中脳（midbrain）の左右の上丘（superior colliculus）の間のくぼみにのる。暗くなると、網膜（retina）からの信号が視床下部（hypothalamus）の視交叉上核と交感神経（sympathetic nerve）を経て届き、メラトニン（melatonin）を出す（睡眠と1日のリズム）。大人では石灰がたまり（脳砂）、X線（X-ray）やCTで正中（median）の目印になる。",
           "hormones": "メラトニン（夜に多く出て、眠りと1日のリズムにかかわる）"
         },
         {
@@ -25,7 +25,7 @@
           "parts": ["za:thyroid gland"], "level": 1,
           "kanji": "甲状（盾の形の）軟骨のそばの腺",
           "etym": "thyroid ← ギリシャ語 thyreos「盾」＋ -oid「〜の形」",
-          "note": "喉頭（larynx）の下、気管（trachea）の前にある蝶の形をした腺（gland）。右葉（right lobe）・左葉（left lobe）と、それをつなぐ峡部（isthmus）からなる。代謝（metabolism）を高める甲状腺ホルモン（thyroid hormone）と、血液（blood）のカルシウムを下げるカルシトニン（calcitonin）を出す。",
+          "note": "喉頭（larynx）の下、気管（trachea）の前にある蝶の形をした腺（gland）（重さ15〜20g、第5頚椎（fifth cervical vertebra）〜第1胸椎（first thoracic vertebra）の高さ）。右葉（right lobe）・左葉（left lobe）と、それをつなぐ峡部（isthmus）からなる。気管前葉（頚筋膜（cervical fascia））で喉頭と気管に付くので、飲みこむと喉頭と一緒に上下する（首（neck）のしこりが甲状腺かどうかを見分ける手（hand）がかり）。上・下甲状腺動脈（inferior thyroid artery）が養い、とても血の流れが多い。代謝（metabolism）を高める甲状腺ホルモン（thyroid hormone）と、血液（blood）のカルシウムを下げるカルシトニン（calcitonin）を出す。",
           "hormones": "甲状腺ホルモン（サイロキシン・トリヨードサイロニン。濾胞の上皮細胞）と、血液のカルシウムを下げるカルシトニン（傍濾胞細胞＝C細胞）"
         },
         {
@@ -49,7 +49,7 @@
           "parts": ["lobe of thymus"], "level": 2,
           "kanji": "胸にある腺",
           "etym": "thymus ← ギリシャ語 thymos（ハーブのタイムの葉に形が似る、とする説）",
-          "note": "胸骨（sternum）の後ろ、心臓（heart）の上にある器官（organ）。T細胞（T cell）を育てるリンパ性器官（lymphoid organ）でもある。子どもで大きく、大人では脂肪（fat）に置きかわる。",
+          "note": "胸骨（sternum）の後ろ、心臓（heart）と大血管（great vessels）の前（上縦隔（superior mediastinum）から前縦隔（anterior mediastinum））にある左右2葉の器官（organ）。骨髄（bone marrow）から来たリンパ球をT細胞（T cell）に育てる一次リンパ性器官でもある。体の割には生まれたときに最も大きく、重さは思春期（puberty）に最大（30〜40g）になり、そのあと大人では脂肪（fat）に置きかわる（胸腺の脂肪体）。",
           "hormones": "サイモシンなど（T細胞が育つのを助ける）"
         }
       ]
@@ -63,7 +63,7 @@
           "parts": ["za:adenohypophysis"], "level": 1,
           "kanji": "腺でできた下垂体（前葉）",
           "etym": "adeno-「腺」（ギリシャ語 aden）＋ hypophysis「下に生えたもの」",
-          "note": "下垂体（pituitary gland）の前の部分（前葉（anterior lobe））。胎児（fetus）の口の天井の上皮（epithelium）からできた腺（gland）で、成長ホルモン（growth hormone）・プロラクチン（prolactin）・甲状腺刺激ホルモン（thyroid-stimulating hormone）・副腎皮質刺激ホルモン（adrenocorticotropic hormone）・性腺刺激ホルモン（gonadotropin）を出す。視床下部（hypothalamus）のホルモンが下垂体門脈（hypophysial portal system）で届いて調節する。",
+          "note": "下垂体（pituitary gland）の前の部分（前葉（anterior lobe））。胎児（fetus）の口の天井の上皮（epithelium）が上へ伸びた袋（ラトケ嚢）からできた腺（gland）で、成長ホルモン（growth hormone）・プロラクチン（prolactin）・甲状腺刺激ホルモン（thyroid-stimulating hormone）・副腎皮質刺激ホルモン（adrenocorticotropic hormone）・性腺刺激ホルモン（gonadotropin）を出す。視床下部（hypothalamus）のホルモンが下垂体門脈（hypophysial portal system）で届いて調節する。",
           "hormones": "成長ホルモン・プロラクチン・甲状腺刺激ホルモン（TSH）・副腎皮質刺激ホルモン（ACTH）・卵胞刺激ホルモン（FSH）・黄体形成ホルモン（LH）"
         },
         {
@@ -170,7 +170,7 @@
           "plate": "adrenal-layers", "level": 2, "hormones": "アルドステロン（鉱質コルチコイド）。腎臓でナトリウムと水をとりもどし、カリウムを出す",
           "kanji": "（細胞が）球のように集まった帯",
           "etym": "ラテン語 zona「帯」＋ glomerulosa「小さな球の」",
-          "note": "副腎皮質（adrenal cortex）のいちばん外の薄い層。細胞（cell）が丸いかたまりに集まる。レニン・アンギオテンシン系と血液（blood）のカリウムで働きが高まり、鉱質コルチコイドのアルドステロンを出して、腎臓（kidney）でナトリウムを再吸収させ血圧（blood pressure）を保つ。"
+          "note": "副腎皮質（adrenal cortex）のいちばん外の薄い層。細胞（cell）が丸いかたまりに集まる。レニン・アンジオテンシン系と血液（blood）のカリウムで働きが高まり、鉱質コルチコイドのアルドステロンを出して、腎臓（kidney）でナトリウムを再吸収させ血圧（blood pressure）を保つ。"
         },
         {
           "id": "zona-fasciculata", "ja": "束状帯", "yomi": "そくじょうたい", "en": "zona fasciculata", "la": "zona fasciculata",

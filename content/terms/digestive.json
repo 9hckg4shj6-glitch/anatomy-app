@@ -62,7 +62,7 @@
           "parts": ["ascending colon"], "level": 1,
           "kanji": "上に行く結腸",
           "etym": "colon ← ギリシャ語 kolon「大腸」",
-          "note": "盲腸（cecum）から右の腹壁（abdominal wall）に沿って上る結腸（colon）。肝臓（liver）の下で左へ曲がり横行結腸（transverse colon）になる。"
+          "note": "盲腸（cecum）から右の腹壁（abdominal wall）に沿って上る、長さ約15cmの結腸（colon）。肝臓（liver）の右葉（right lobe）の下（右結腸曲（right colic flexure））で左へ曲がり横行結腸（transverse colon）になる。後ろの面は後腹壁（posterior abdominal wall）にくっついていて動かない（二次的な腹膜後器官（retroperitoneal organs））。外側（lateral）の腹膜（peritoneum）のくぼみ（右結腸傍溝）は、膿や液が上下へ広がる通り道になる。"
         },
         {
           "id": "transverse-colon", "ja": "横行結腸", "yomi": "おうこうけっちょう", "en": "transverse colon", "la": "colon transversum",
@@ -76,7 +76,7 @@
           "parts": ["descending colon"], "level": 1,
           "kanji": "下に行く結腸",
           "etym": "descending「下る」＋ colon",
-          "note": "左の腹壁（abdominal wall）に沿って下る結腸（colon）。左腸骨窩（left iliac fossa）でS状結腸（sigmoid colon）に続く。"
+          "note": "左結腸曲（left colic flexure）から左の腹壁（abdominal wall）に沿って下る、長さ約25cmの結腸（colon）。左腸骨窩（left iliac fossa）でS状結腸（sigmoid colon）に続く。上行結腸（ascending colon）と同じく後腹壁（posterior abdominal wall）にくっついていて動かない（二次的な腹膜後器官（retroperitoneal organs））。上行結腸より細く、便が固まってくる所。"
         },
         {
           "id": "sigmoid-colon", "ja": "S状結腸", "yomi": "えすじょうけっちょう", "en": "sigmoid colon", "la": "colon sigmoideum",
@@ -508,7 +508,7 @@
           "id": "chief-cells", "ja": "主細胞", "yomi": "しゅさいぼう", "en": "chief cells", "enAlt": ["peptic cells", "zymogenic cells"], "la": "exocrinocyti principales", "plate": "gastric-glands", "level": 1,
           "kanji": "胃底腺の主（おも）な細胞",
           "etym": "chief「主な」。数が最も多いことから",
-          "note": "胃底腺（gastric glands）の下半分（底の方）に多い細胞（cell）。たんぱく質を分解する酵素（enzyme）のもとのペプシノーゲン（pepsinogen）を出し、胃（stomach）の中で塩酸（hydrochloric acid）によってペプシン（pepsin）に変わる。乳児では乳汁を固めるレンニン（キモシン）も出す。"
+          "note": "胃底腺（gastric glands）の下半分（底の方）に多い細胞（cell）。たんぱく質を分解する酵素（enzyme）のもとのペプシノーゲン（pepsinogen）を出し、胃（stomach）の中で塩酸（hydrochloric acid）によってペプシン（pepsin）に変わる。子牛などでは乳汁を固めるレンニン（キモシン）も出すが、ヒトではほとんど出さず、乳はペプシンで固まる。"
         },
         {
           "id": "enteroendocrine-cells", "ja": "基底顆粒細胞", "jaAlt": ["消化管内分泌細胞"], "yomi": "きていかりゅうさいぼう", "en": "enteroendocrine cells", "la": "endocrinocyti gastrointestinales", "plate": "gastric-glands", "level": 3,
@@ -843,7 +843,7 @@
           "parts": ["duodenum", "pancreas", "ascending colon", "descending colon"], "level": 1,
           "kanji": "二次的に（あとから）腹膜の後ろになった器官",
           "etym": "secondarily「二次的に」＋ retro-「後ろの」＋ peritoneal「腹膜の」",
-          "note": "はじめは間膜（mesentery）をもつ腹膜内器官（intraperitoneal organs）としてでき、発生（development）の途中で間膜ごと後腹壁（posterior abdominal wall）にくっついて（癒着して）腹膜後器官（retroperitoneal organs）になったもの（二次的な腹膜後器官）。十二指腸（duodenum）（胃（stomach）の回転で右へ倒れて癒着）・膵臓（pancreas）（背側胃間膜の中で育ち、網嚢（omental bursa）の後ろで癒着）・上行結腸（ascending colon）・下行結腸（descending colon）（中腸（midgut）の回転のあと）。癒着した面は手術ではがすことができ、もとの血管（blood vessel）の道すじが残る。"
+          "note": "はじめは間膜（mesentery）をもつ腹膜内器官（intraperitoneal organs）としてでき、発生（development）の途中で間膜ごと後腹壁（posterior abdominal wall）にくっついて（癒着して）腹膜後器官（retroperitoneal organs）になったもの（二次的な腹膜後器官）。十二指腸（duodenum）（胃（stomach）の回転で右へ倒れて癒着）・膵臓（pancreas）（背側腸間膜（dorsal mesentery）の中で育ち、網嚢（omental bursa）の後ろで癒着）・上行結腸（ascending colon）・下行結腸（descending colon）（中腸（midgut）の回転のあと）。癒着した面は手術ではがすことができ、もとの血管（blood vessel）の道すじが残る。"
         },
         {
           "id": "retroperitoneal-organs", "ja": "腹膜後器官", "yomi": "ふくまくこうきかん", "en": "retroperitoneal organs", "enAlt": ["primarily retroperitoneal organs"],
@@ -1004,7 +1004,7 @@
           "parts": ["caudate lobe of liver"], "level": 3,
           "kanji": "尾のような形の葉",
           "etym": "caudate ← ラテン語 cauda「尾」",
-          "note": "肝臓（liver）の下後面（posteroinferior surface）、下大静脈（inferior vena cava）の左にある小さな部分。"
+          "note": "肝臓（liver）の下後面（posteroinferior surface）で、静脈管索裂（fissure for ligamentum venosum）と大静脈溝（groove for vena cava）（下大静脈（inferior vena cava））の間にある小さな部分（区域（segment）の S1）。左右どちらの門脈（hepatic portal vein）・肝動脈（hepatic artery）からも血を受け、数本の短い肝静脈（hepatic veins）で直接下大静脈（inferior vena cava）に注ぐ。このため肝静脈がつまる病気（バッド・キアリ症候群）では、尾状葉だけが腫れて残る。"
         },
         {
           "id": "gallbladder", "ja": "胆嚢", "yomi": "たんのう", "en": "gallbladder", "la": "vesica biliaris",
@@ -1018,21 +1018,21 @@
           "parts": ["common hepatic duct"], "level": 2, "xray": true,
           "kanji": "肝臓からの胆汁が通る共通の管",
           "etym": "hepatic「肝臓の」＋ duct「管」",
-          "note": "左右の肝管（hepatic duct）が合わさった管。胆嚢管（cystic duct）と合流して総胆管（bile duct）になる。"
+          "note": "肝門（porta hepatis）で左右の肝管（hepatic duct）が合わさった、長さ3〜4cmの管。小網（lesser omentum）の右の縁（肝十二指腸間膜（hepatoduodenal ligament））の中を下り、胆嚢管（cystic duct）と合流して総胆管（bile duct）になる。胆嚢管と総肝管と肝臓（liver）の下面（inferior surface）で囲まれる三角（カロー三角）の中を胆嚢動脈が通り、胆嚢（gallbladder）をとる手術の目印になる。"
         },
         {
           "id": "cystic-duct", "ja": "胆嚢管", "yomi": "たんのうかん", "en": "cystic duct", "la": "ductus cysticus",
           "parts": ["cystic duct"], "level": 3, "xray": true,
           "kanji": "胆嚢から出る管",
           "etym": "cystic ← ギリシャ語 kystis「袋・膀胱」",
-          "note": "胆嚢（gallbladder）の首から出て総肝管（common hepatic duct）と合流する短い管。"
+          "note": "胆嚢（gallbladder）の頚から出て総肝管（common hepatic duct）と合流する、長さ3〜4cmの短い管。内面（internal surface）の粘膜（mucosa）がらせん状のひだ（fold）（らせんひだ、ハイスター弁）をつくる。胆汁（bile）は肝臓（liver）からここを逆にのぼって胆嚢にたまり、食事のときにここを下って総胆管（bile duct）へ出る。胆石（gallstone）がつまると胆嚢がはれて痛む（胆嚢炎（cholecystitis））。"
         },
         {
           "id": "pancreas", "ja": "膵臓", "yomi": "すいぞう", "en": "pancreas", "la": "pancreas",
           "parts": ["pancreas"], "level": 1,
           "kanji": "膵＝すい（「萃」＝あつまる）。蘭学者がつくった字",
           "etym": "pancreas ← ギリシャ語 pan「すべて」＋ kreas「肉」",
-          "note": "胃（stomach）の後ろを横に走る細長い臓器（organ）。消化酵素（digestive enzyme）を含む膵液（pancreatic juice）を出し（外分泌（exocrine））、インスリン（insulin）などのホルモンも出す（内分泌（endocrine））。",
+          "note": "胃（stomach）の後ろを第1〜2腰椎（first to second lumbar vertebrae）の前で横に走る、長さ約15cm・重さ約70〜100gの細長い臓器（organ）。右から膵頭（head of pancreas）（十二指腸（duodenum）の C字の中）・膵頚（neck of pancreas）・膵体（body of pancreas）・膵尾（tail of pancreas）（脾門（splenic hilum）の近く）に分かれ、膵尾を除いて後腹壁（posterior abdominal wall）にくっついている（二次腹膜後器官（secondarily retroperitoneal organs））。消化酵素（digestive enzyme）を含む膵液（pancreatic juice）を出し（外分泌（exocrine））、インスリン（insulin）などのホルモンも出す（内分泌（endocrine））。",
           "hormones": "膵島（ランゲルハンス島）から インスリン（B細胞）・グルカゴン（A細胞）・ソマトスタチン（D細胞）"
         },
         {
@@ -1040,7 +1040,7 @@
           "parts": ["pancreatic duct"], "level": 3, "xray": true,
           "kanji": "膵液の通る管",
           "etym": "pancreatic「膵臓の」＋ duct",
-          "note": "膵臓（pancreas）の中を尾から頭へ走る管。総胆管（bile duct）と合流して十二指腸（duodenum）に開く。"
+          "note": "膵臓（pancreas）の中を膵尾（tail of pancreas）から膵頭（head of pancreas）へ走る管（主膵管、ウィルスング管）。途中で小さな枝（branch）を受けながら太くなり、膵頭で下へ曲がって総胆管（bile duct）と合わさり（胆膵管膨大部（hepatopancreatic ampulla））、大十二指腸乳頭（major duodenal papilla）に開く。胆石（gallstone）がこの出口につまると膵液（pancreatic juice）が流れず、膵炎を起こすことがある。"
         }
       ]
     },
@@ -1535,7 +1535,7 @@
           "parts": ["lip"], "level": 2, "color": "#c9706c", "tissue": "mucosa",
           "kanji": "くちびる",
           "etym": "lip（英語の固有語）。ラテン語 labium から labial「唇の」",
-          "note": "口の入口をつくるやわらかいひだ（fold）。中に口輪筋（orbicularis oris）がある。"
+          "note": "口の入口をつくる上下のやわらかいひだ（fold）。外は皮膚（skin）、内は粘膜（mucosa）で、その間の赤い部分（赤唇）は上皮（epithelium）が薄く角化（keratinization）が少ないので、下の血の色が透けて見える。中に口輪筋（orbicularis oris）があり、上唇（upper lip）の正中（median）のみぞが人中。上唇は左右の上顎隆起と真ん中の内側鼻隆起が合わさってでき（人中は内側鼻隆起から）、合わさらないと口唇裂（cleft lip）になる。"
         },
         {
           "id": "tongue", "ja": "舌", "yomi": "した", "en": "tongue", "la": "lingua",
@@ -1563,7 +1563,7 @@
           "parts": ["* premolar tooth"], "level": 2, "color": "#f1ead9", "tissue": "tooth",
           "kanji": "臼（うす）のような小さい歯",
           "etym": "pre-「前」＋ molar「臼歯」",
-          "note": "犬歯（canines）の後ろの歯（tooth）。上下左右に2本ずつ計8本。"
+          "note": "犬歯（canines）の後ろの歯（tooth）。上下左右に2本ずつ計8本。かむ面に頬（cheek）の側と舌（tongue）の側の2つのとがり（咬頭（cusp））があり、食べ物をくだく。乳歯（deciduous teeth）には無く、乳臼歯の下から生えかわる。"
         },
         {
           "id": "molars", "ja": "大臼歯", "yomi": "だいきゅうし", "en": "molars", "enAlt": ["molar", "molar teeth"], "la": "dentes molares",
@@ -1577,7 +1577,7 @@
           "parts": ["gingiva of upper jaw", "gingiva of lower jaw"], "level": 2, "color": "#e2948e", "tissue": "mucosa",
           "kanji": "歯ぐき",
           "etym": "gingiva ← ラテン語「歯ぐき」",
-          "note": "歯（tooth）の根もとと歯槽骨（alveolar bone）をおおう粘膜（mucosa）。"
+          "note": "歯（tooth）の根もとと歯槽骨（alveolar bone）をおおう、かたく角化（keratinization）した粘膜（mucosa）。歯頚（歯冠（crown of tooth）と歯根（root of tooth）の境のくびれ）を取り巻いて、歯との間に浅いみぞ（歯肉溝、深さ1〜2mm）をつくる。歯周病では炎症（inflammation）で腫れて出血し、みぞが深くなる（歯周ポケット）。"
         },
         {
           "id": "parotid-gland", "ja": "耳下腺", "yomi": "じかせん", "en": "parotid gland", "la": "glandula parotidea",
@@ -1591,14 +1591,14 @@
           "parts": ["submandibular gland"], "level": 2, "color": "#e0b48a", "tissue": "gland",
           "kanji": "下顎骨の下にある腺",
           "etym": "sub-「下」＋ mandibular「下顎の」",
-          "note": "三大唾液腺（major salivary glands）の一つ。あご（jaw）の下にあり、舌（tongue）の下に唾液（saliva）を出す。"
+          "note": "三大唾液腺（major salivary glands）の一つ（混合腺で漿液が多い）。下顎骨（mandible）の下の縁の内側（medial）の顎下三角（submandibular triangle）にあり、顎舌骨筋（mylohyoid）の後ろの縁を回って浅い部と深い部に分かれる。導管（duct）（顎下腺管（submandibular duct）、ワルトン管（Wharton duct））は口腔底（floor of mouth）を前へ走り、舌小帯（frenulum of tongue）のわきの舌下小丘（sublingual caruncle）に開く。ふだん（安静時）の唾液（saliva）の約7割を出す。導管が長く上り坂なので唾石（salivary stone）ができやすい。"
         },
         {
           "id": "sublingual-gland", "ja": "舌下腺", "yomi": "ぜっかせん", "en": "sublingual gland", "la": "glandula sublingualis",
           "parts": ["sublingual gland"], "level": 2, "color": "#e0b48a", "tissue": "gland",
           "kanji": "舌の下にある腺",
           "etym": "sub-「下」＋ lingual「舌の」",
-          "note": "三大唾液腺（major salivary glands）で最も小さい。舌（tongue）の下の口の底にある。"
+          "note": "三大唾液腺（major salivary glands）で最も小さい（混合腺で粘液（mucus）が多い）。舌（tongue）の下の口腔底（floor of mouth）の粘膜（mucosa）のすぐ下、顎舌骨筋（mylohyoid）の上にあり、舌下ひだの高まりをつくる。多くの小さな管（小舌下腺管）で舌下ひだに開き、一部は大舌下腺管で舌下小丘（sublingual caruncle）に開く。"
         }
       ]
     },

@@ -89,7 +89,7 @@
           "of": "urethra", "level": 2,
           "kanji": "尿道の、尿生殖隔膜を通る部分",
           "etym": "membranous「膜の」",
-          "note": "前立腺（prostate）の下から尿道球（bulb of penis）までの約1cmの部分で、尿道（urethra）で最も狭い。周りを尿道括約筋（urethral sphincter）（意識して締められる筋（muscle））が囲む。中間部（intermediate part）ともいう。"
+          "note": "前立腺（prostate）の下から尿道球（bulb of penis）までの約1〜2cmの部分で、外尿道口（external urethral orifice）を除けば尿道（urethra）で最も狭く、広がりにくい（カテーテルを入れるときに引っかかりやすい）。周りを尿道括約筋（urethral sphincter）（意識して締められる筋（muscle））が囲む。中間部（intermediate part）ともいう。"
         },
         {
           "id": "spongy-urethra", "ja": "海綿体部（尿道）", "yomi": "かいめんたいぶ", "en": "spongy urethra", "la": "pars spongiosa urethrae",
@@ -230,7 +230,7 @@
           "id": "renal-capsule", "ja": "線維被膜", "yomi": "せんいひまく", "en": "fibrous capsule", "enAlt": ["renal capsule"], "la": "capsula fibrosa", "plate": "kidney-section", "level": 2,
           "kanji": "線維でできた被膜（包む膜）",
           "etym": "capsula「小さな箱」（ラテン語 capsa「箱」）",
-          "note": "腎臓（kidney）の表面をじかに包む薄く丈夫な膜（membrane）。その外を脂肪被膜（perirenal fat capsule）（腎周囲の脂肪（fat））、さらに腎筋膜（renal fascia）（ゲロタ筋膜）が包む。健康な腎臓では線維被膜はたやすくはがれる。"
+          "note": "腎臓（kidney）の表面をじかに包む薄く丈夫な膜（membrane）。その外を脂肪被膜（perirenal fat capsule）（腎周囲の脂肪（fat））、さらに腎筋膜（renal fascia）（ジェロタ筋膜（Gerota fascia））が包む。健康な腎臓では線維被膜はたやすくはがれる。"
         },
         {
           "id": "perirenal-fat-capsule", "ja": "脂肪被膜", "yomi": "しぼうひまく", "en": "perirenal fat capsule", "enAlt": ["adipose capsule", "perirenal fat", "perinephric fat"], "la": "capsula adiposa renis",
@@ -574,14 +574,14 @@
           "parts": ["corpus cavernosum of penis"], "level": 3,
           "kanji": "海綿（スポンジ）のような組織の体",
           "etym": "corpus「体」＋ cavernosum「洞穴の多い」",
-          "note": "陰茎（penis）の背側（dorsal）の左右1対の海綿体（cavernous body）。血液（blood）が満ちると勃起（erection）する。"
+          "note": "陰茎（penis）の背側（dorsal）の左右1対の海綿体（cavernous body）。根もとは左右に分かれて陰茎脚（crus of penis）となり、坐骨恥骨枝（ischiopubic ramus）に付いて坐骨海綿体筋（ischiocavernosus）に包まれる。全体を厚い白膜（tunica albuginea）が包み、中は血液（blood）の入る海綿体洞のすき間でできている。副交感神経（parasympathetic nerve）（骨盤内臓神経（pelvic splanchnic nerves））のはたらきで陰茎深動脈（deep artery of penis）が広がり、洞に血液が満ちると白膜の下の静脈（vein）が押されて血が出にくくなり、硬く勃起（erection）する。"
         },
         {
           "id": "corpus-spongiosum", "ja": "尿道海綿体", "yomi": "にょうどうかいめんたい", "en": "corpus spongiosum of penis", "enAlt": ["corpus spongiosum"], "la": "corpus spongiosum penis",
           "parts": ["corpus spongiosum of penis", "glans penis"], "level": 3,
           "kanji": "尿道を包む海綿体",
           "etym": "corpus「体」＋ spongiosum「スポンジ状の」",
-          "note": "陰茎（penis）の腹側（ventral）で尿道（urethra）を包む海綿体（cavernous body）。先端（tip）がふくらんで亀頭（glans）になる。"
+          "note": "陰茎（penis）の腹側（ventral）で尿道（urethra）を包む海綿体（cavernous body）。根もとはふくらんで尿道球（bulb of penis）となり、会陰膜（perineal membrane）に付いて球海綿体筋（bulbospongiosus）に包まれる。先端（tip）がふくらんで亀頭（glans）になる。白膜（tunica albuginea）が薄いので勃起（erection）しても陰茎海綿体（corpus cavernosum of penis）ほど硬くならず、中の尿道がつぶれずに精液（semen）が通れる。"
         },
         {
           "id": "glans-penis", "ja": "陰茎亀頭", "yomi": "いんけいきとう", "en": "glans penis", "la": "glans penis",

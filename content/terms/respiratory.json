@@ -11,34 +11,34 @@
           "parts": ["septal nasal cartilage"], "level": 3,
           "kanji": "鼻の中の仕切り（中隔）の軟骨",
           "etym": "septal ← ラテン語 septum「仕切り」",
-          "note": "鼻腔（nasal cavity）を左右に分ける鼻中隔（nasal septum）の前の部分をつくる軟骨（cartilage）。"
+          "note": "鼻腔（nasal cavity）を左右に分ける鼻中隔（nasal septum）の前の部分をつくる、四角い板の形の硝子軟骨（hyaline cartilage）。後ろで篩骨（ethmoid bone）の垂直板（perpendicular plate）と鋤骨（vomer）につながり、前下（anteroinferior）は大鼻翼軟骨（major alar cartilage）、上は外側鼻軟骨（lateral nasal cartilage）に続く。鼻（nose）の形を支えるので、けがや手術でこわれると鼻背（dorsum of nose）がくぼむ（鞍鼻）。"
         },
         {
           "id": "epiglottis", "ja": "喉頭蓋", "yomi": "こうとうがい", "en": "epiglottis", "la": "epiglottis",
           "parts": ["epiglottis"], "level": 1,
           "kanji": "喉頭の蓋（ふた）",
           "etym": "epi-「上」＋ glottis「声門」",
-          "note": "舌（tongue）の根もとの後ろにある木の葉形の軟骨（cartilage）のふた。飲み込むとき喉頭（larynx）の入口をふさぎ、食べ物が気管（trachea）に入るのを防ぐ。"
+          "note": "舌（tongue）の根もとの後ろにある木の葉形の軟骨（cartilage）のふた（弾性軟骨）。下の細い柄で甲状軟骨（thyroid cartilage）の角の内側（medial）につく。飲み込むとき喉頭（larynx）が上がり、喉頭蓋が後ろへ倒れて喉頭の入口をふさぎ、食べ物が気管（trachea）に入るのを防ぐ。舌根（root of tongue）との間のくぼみが喉頭蓋谷（epiglottic vallecula）。"
         },
         {
           "id": "thyroid-cartilage", "ja": "甲状軟骨", "yomi": "こうじょうなんこつ", "en": "thyroid cartilage", "la": "cartilago thyroidea",
           "parts": ["thyroid cartilage"], "level": 1,
           "kanji": "甲（よろいの盾）の形をした軟骨",
           "etym": "thyroid ← ギリシャ語 thyreos「盾」＋ -oid",
-          "note": "喉頭（larynx）で最も大きな軟骨（cartilage）。前の出っぱりが「のどぼとけ（laryngeal prominence）」（喉頭隆起（laryngeal prominence））。"
+          "note": "喉頭（larynx）で最も大きな軟骨（cartilage）（第4〜5頚椎の高さ）。左右の板（甲状軟骨板）が前で合わさり、その出っぱりが「のどぼとけ（laryngeal prominence）」（喉頭隆起（laryngeal prominence））。男性では板の合わさる角度が鋭いので目立つ。角の内側（medial）に声帯（vocal cord）の前の端がつく。後ろの縁から上角（superior horn）・下角（inferior horn）が出て、下角は輪状軟骨（cricoid cartilage）と関節（joint）をつくる（輪状甲状関節（cricothyroid joint））。"
         },
         {
           "id": "cricoid-cartilage", "ja": "輪状軟骨", "yomi": "りんじょうなんこつ", "en": "cricoid cartilage", "la": "cartilago cricoidea",
           "parts": ["cricoid cartilage"], "level": 2,
           "kanji": "指輪の形をした軟骨",
           "etym": "cricoid ← ギリシャ語 krikos「輪」＋ -oid",
-          "note": "甲状軟骨（thyroid cartilage）の下にある指輪形の軟骨（cartilage）。前が細く、後ろが広い。下に気管（trachea）が続く。"
+          "note": "甲状軟骨（thyroid cartilage）の下（第6頚椎（sixth cervical vertebra）の高さ）にある指輪形の軟骨（cartilage）。前が細く（弓）、後ろが広い（板）。気道（airway）で唯一の完全な軟骨の輪で、喉頭（larynx）と気管（trachea）の内腔（lumen）を保つ。板の上に披裂軟骨（arytenoid cartilage）がのり、下に気管が続く。甲状軟骨との間の輪状甲状靱帯は、気道がふさがった緊急時に切開する所。"
         },
         {
           "id": "arytenoid-cartilage", "ja": "披裂軟骨", "yomi": "ひれつなんこつ", "en": "arytenoid cartilage", "la": "cartilago arytenoidea",
           "parts": ["arytenoid cartilage"], "level": 3, "xray": true,
                     "etym": "arytenoid ← ギリシャ語 arytaina「ひしゃく」＋ -oid",
-          "note": "輪状軟骨（cricoid cartilage）の上にのる左右1対の小さな軟骨（cartilage）。声帯（vocal cord）がつき、動いて声門（glottis）を開け閉めする。"
+          "note": "輪状軟骨（cricoid cartilage）の板の上にのる左右1対の三角錐形の小さな軟骨（cartilage）。前に出る声帯突起（vocal process of arytenoid cartilage）に声帯（vocal cord）が、外側（lateral）に出る筋突起（muscular process）に喉頭（larynx）の筋（muscle）がつく。筋に引かれて回ったりすべったりして、声門（glottis）を開け閉めする（開くのは後輪状披裂筋（posterior cricoarytenoid）だけ）。"
         },
         {
           "id": "trachea", "ja": "気管", "yomi": "きかん", "en": "trachea", "la": "trachea",
@@ -52,7 +52,7 @@
           "parts": ["main bronchus", "main bronchus proper"], "level": 1,
           "kanji": "気管の枝の主なもの",
           "etym": "bronchus ← ギリシャ語 bronchos「のど・気管」",
-          "note": "気管（trachea）が左右に分かれた最初の枝（branch）。右は太く短く垂直に近いので、誤って吸い込んだ物は右に入りやすい。"
+          "note": "気管（trachea）が左右に分かれた最初の枝（branch）で、肺門（hilum of lung）から肺（lung）に入る。右（約2.5cm）は太く短く、垂直に近い（正中線（midline）から約25°）。左（約5cm）は細く長く、大動脈弓（arch of aorta）の下をくぐって約45°で傾く。このため誤って吸い込んだ物は右に入りやすい。"
         },
         {
           "id": "right-lung", "ja": "右肺", "yomi": "うはい", "en": "right lung", "la": "pulmo dexter",
@@ -122,7 +122,7 @@
           "parts": ["za:* segment of lung (*)"], "level": 1,
           "kanji": "はい",
           "etym": "lung（英語の固有語）。ラテン語 pulmo から pulmonary「肺の」、ギリシャ語 pneumon から pneumonia「肺炎」",
-          "note": "胸腔（thoracic cavity）の左右にある半円錐形の器官（organ）。肺胞（alveolus）で酸素と二酸化炭素を交換する。右肺（right lung）は約500g（3葉）、左肺（left lung）は心臓（heart）のために小さく約450g（2葉）。上下の肺尖（apex of lung）・肺底（base of lung）、3つの面（肋骨面（costal surface）・縦隔面（mediastinal surface）・横隔面（diaphragmatic surface））、2つの縁（前縁（anterior border）・下縁（inferior border））を区別する。表面は肺胸膜（pulmonary pleura）（臓側胸膜（visceral pleura））におおわれ、肺門（hilum of lung）で折れ返って胸壁（thoracic wall）の内面（internal surface）の壁側胸膜（parietal pleura）（肋骨胸膜（costal pleura）・縦隔胸膜（mediastinal pleura）・横隔胸膜（diaphragmatic pleura）・胸膜頂（cervical pleura））に続く。間の胸膜腔（pleural cavity）にはわずかな液があり、陰圧（negative pressure）に保たれる。"
+          "note": "胸腔（thoracic cavity）の左右にある半円錐形の器官（organ）。肺胞（alveolus）で酸素と二酸化炭素を交換する。右肺（right lung）は約600g（3葉）、左肺（left lung）は心臓（heart）のために小さく約500g（2葉）。上下の肺尖（apex of lung）・肺底（base of lung）、3つの面（肋骨面（costal surface）・縦隔面（mediastinal surface）・横隔面（diaphragmatic surface））、2つの縁（前縁（anterior border）・下縁（inferior border））を区別する。表面は肺胸膜（pulmonary pleura）（臓側胸膜（visceral pleura））におおわれ、肺門（hilum of lung）で折れ返って胸壁（thoracic wall）の内面（internal surface）の壁側胸膜（parietal pleura）（肋骨胸膜（costal pleura）・縦隔胸膜（mediastinal pleura）・横隔胸膜（diaphragmatic pleura）・胸膜頂（cervical pleura））に続く。間の胸膜腔（pleural cavity）にはわずかな液があり、陰圧（negative pressure）に保たれる。"
         },
         {
           "id": "apex-of-lung", "ja": "肺尖", "yomi": "はいせん", "en": "apex of lung", "la": "apex pulmonis",
@@ -271,7 +271,7 @@
           "parts": ["medial basal segmental bronchial tree"], "level": 3, "xray": true,
           "kanji": "肺底の内側（心臓の側）へ行く枝（B7）",
           "etym": "medial「内側の」＋ basal「底の」＋ segmental「区域の」（ラテン語 segmentum「切り分けたもの」）＋ bronchus「気管支」",
-          "note": "B7。肺底（base of lung）の内側（medial）（心臓（heart）の側）の区域（S7）に入る。右ではっきりしているが、左では前肺底枝（B8）と共通の幹になることが多い（心臓枝（cardiac branch）ともいう）。"
+          "note": "B7。肺底（base of lung）の内側（medial）（心臓（heart）の側）の区域（S7）に入る。心臓に接する区域へ行くので心臓枝（cardiac branch）ともいう。右ではっきりしているが、左では前肺底枝（B8）と共通の幹（B7+8）になることが多い。"
         },
         {
           "id": "anterior-basal-segmental-bronchus", "ja": "前肺底枝", "yomi": "ぜんはいていし", "en": "anterior basal segmental bronchus", "la": "bronchus segmentalis basalis anterior",
@@ -566,7 +566,7 @@
           "parts": ["za:costodiaphragmatic recess"], "level": 1, "schematic": true, "color": "#3f78c9", "xray": true, "veil": true,
           "kanji": "肋骨胸膜と横隔胸膜の間の洞（すき間）",
           "etym": "costo-「肋骨の」＋ diaphragmatic「横隔膜の」＋ recess「くぼみ」（ラテン語 recessus「引っこんだ所」）",
-          "note": "肺（lung）の下縁（inferior border）に沿って、肋骨胸膜（costal pleura）と横隔胸膜（diaphragmatic pleura）の間にできる胸膜腔（pleural cavity）のすき間（胸膜洞）。ふだんの呼吸（respiration）では肺はここに入らず、深く吸ったときも満たされない。胸膜（pleura）の下縁は鎖骨中線（midclavicular line）で第8肋骨（eighth rib）、中腋窩線（midaxillary line）で第10肋骨（tenth rib）、肩甲線で第11〜12肋骨の高さで、肺の下縁より約2肋骨下（中腋窩線で最も離れる）。立って胸水（pleural effusion）がたまるのはまずここで、胸腔穿刺もこの高さで行う。"
+          "note": "肺（lung）の下縁（inferior border）に沿って、肋骨胸膜（costal pleura）と横隔胸膜（diaphragmatic pleura）の間にできる胸膜腔（pleural cavity）のすき間（胸膜洞）。ふだんの呼吸（respiration）では肺はここに入らず、深く吸ったときも満たされない。胸膜（pleura）の下縁は鎖骨中線（midclavicular line）で第8肋骨（eighth rib）、中腋窩線（midaxillary line）で第10肋骨（tenth rib）、肩甲線で第11〜12肋骨の高さで、肺の下縁より約2肋骨下（中腋窩線で最も離れる）。立って胸水（pleural effusion）がたまるのはまずここ。胸腔穿刺では、ここにたまった液を、肋間動静脈（intercostal vessels）と肋間神経（intercostal nerves）をさけて肋骨（ribs）の上の縁に沿って針を刺して抜く。"
         },
         {
           "id": "costomediastinal-recess", "ja": "肋骨縦隔洞", "yomi": "ろっこつじゅうかくどう", "en": "costomediastinal recess", "la": "recessus costomediastinalis",
@@ -816,7 +816,7 @@
           "id": "incisive-canal", "ja": "切歯管", "yomi": "せっしかん", "en": "incisive canal", "la": "canalis incisivus", "plate": "nose-septum", "level": 3,
           "kanji": "切歯（前歯）の後ろの管",
           "etym": "incidere「切る」（ラテン語）",
-          "note": "硬口蓋（hard palate）の前の正中（median）を上下に貫く管で、口の側は切歯窩（incisive fossa）（切歯孔（incisive foramen））に開く。鼻口蓋神経（nasopalatine nerve）と大口蓋動脈（greater palatine artery）の枝（branch）が通り、鼻中隔（nasal septum）と口蓋（palate）をつなぐ。"
+          "note": "硬口蓋（hard palate）の前の正中（median）を上下に貫く管で、口の側は切歯窩（incisive fossa）（切歯孔（incisive foramen））に開く。鼻口蓋神経（nasopalatine nerve）と、蝶口蓋動脈（sphenopalatine artery）の枝（branch）（大口蓋動脈（greater palatine artery）とつながる）が通り、鼻中隔（nasal septum）と口蓋（palate）をつなぐ。"
         },
         {
           "id": "hard-palate", "ja": "硬口蓋", "yomi": "こうこうがい", "en": "hard palate", "la": "palatum durum",
@@ -1015,7 +1015,7 @@
           "parts": ["lateral thyrohyoid ligament"], "level": 3,
           "kanji": "甲状軟骨と舌骨の間の、外側の靱帯",
           "etym": "lateral「外側の」＋ thyro-「甲状軟骨」＋ hyoid「舌骨」",
-          "note": "甲状舌骨膜（thyrohyoid membrane）の後ろの縁の厚い部分で、甲状軟骨（thyroid cartilage）の上角（superior angle）の先と舌骨（hyoid bone）の大角（greater horn）の先を結ぶ。中に小さな麦粒軟骨（triticeous cartilage）があることがある。"
+          "note": "甲状舌骨膜（thyrohyoid membrane）の後ろの縁の厚い部分で、甲状軟骨（thyroid cartilage）の上角（superior horn）の先と舌骨（hyoid bone）の大角（greater horn）の先を結ぶ。中に小さな麦粒軟骨（triticeous cartilage）があることがある。"
         }
       ]
     },
@@ -1054,7 +1054,7 @@
           "parts": ["oblique part of cricothyroid"], "level": 3, "color": "#c75b4f",
           "kanji": "輪状甲状筋の、斜め後ろへ走る部",
           "etym": "oblique「斜めの」＋ cricothyroid「輪状軟骨と甲状軟骨の」",
-          "note": "輪状甲状筋（cricothyroid）の後ろの部分。輪状軟骨（cricoid cartilage）の弓から斜め後ろ上へ、甲状軟骨（thyroid cartilage）の下角（inferior angle）に付く。甲状軟骨を前へ滑らせる。",
+          "note": "輪状甲状筋（cricothyroid）の後ろの部分。輪状軟骨（cricoid cartilage）の弓から斜め後ろ上へ、甲状軟骨（thyroid cartilage）の下角（inferior horn）に付く。甲状軟骨を前へ滑らせる。",
           "origin": "輪状軟骨の弓の外側面",
           "insertion": "甲状軟骨の下角",
           "nerve": "上喉頭神経の外枝",
@@ -1149,7 +1149,7 @@
           "id": "cricothyroid-joint", "ja": "輪状甲状関節", "yomi": "りんじょうこうじょうかんせつ", "en": "cricothyroid joint", "la": "articulatio cricothyroidea", "plate": "larynx-anterior", "level": 2,
           "kanji": "輪状軟骨と甲状軟骨の間の関節",
           "etym": "krikos「輪」＋ thyreos「盾」（ギリシャ語）",
-          "note": "甲状軟骨（thyroid cartilage）の下角（inferior angle）と輪状軟骨（cricoid cartilage）の側面の関節（joint）。輪状甲状筋（cricothyroid）が縮むと甲状軟骨がここを軸に前へ傾き、声帯ひだ（vocal fold）が引きのばされて声が高くなる。"
+          "note": "甲状軟骨（thyroid cartilage）の下角（inferior horn）と輪状軟骨（cricoid cartilage）の側面の関節（joint）。輪状甲状筋（cricothyroid）が縮むと甲状軟骨がここを軸に前へ傾き、声帯ひだ（vocal fold）が引きのばされて声が高くなる。"
         }
       ]
     },
@@ -1178,7 +1178,7 @@
           "parts": ["infraglottic cavity"], "level": 3, "schematic": true, "xray": true, "veil": true, "color": "#bfe0f2",
           "kanji": "声門の下の腔（空間）",
           "etym": "infra-「下の」＋ glottic「声門の」＋ cavity「腔」",
-          "note": "声帯ひだ（vocal fold）より下の喉頭（larynx）の内腔（lumen）で、下へ広がって輪状軟骨（cricoid cartilage）の高さで気管（trachea）に続く。粘膜（mucosa）の下の組織（tissue）がゆるいので、子どものクループなどでむくむと息の通り道がせまくなる。息がつまったときの緊急の処置では、この前の輪状甲状靱帯を切って空気の通り道をつくる。"
+          "note": "声帯ひだ（vocal fold）より下の喉頭（larynx）の内腔（lumen）で、下へ広がって輪状軟骨（cricoid cartilage）の高さで気管（trachea）に続く。粘膜（mucosa）の下の組織（tissue）がゆるいので、むくむと息の通り道がせまくなる。おとなでは声門裂（rima glottidis）が気道（airway）でいちばんせまいが、子どもでは輪状軟骨の所の声門下腔がいちばんせまく、クループなどで声門下（subglottis）がむくむと息が苦しくなる（気管挿管の管の太さもここで決まる）。息がつまったときの緊急の処置では、この前の輪状甲状靱帯を切って空気の通り道をつくる。"
         }
       ]
     }

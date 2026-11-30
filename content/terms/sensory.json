@@ -18,14 +18,14 @@
           "parts": ["cornea"], "level": 1, "color": "#dfe9ee", "tissue": "clear",
           "kanji": "角（つの）のように硬く透明な膜",
           "etym": "cornea ← ラテン語 corneus「角（つの）でできた」",
-          "note": "眼球（eyeball）の前面（anterior surface）をおおう透明な膜（membrane）。光を大きく曲げてピントの大部分をつくる。血管（blood vessel）がない。"
+          "note": "眼球（eyeball）の前面（anterior surface）をおおう透明な膜（membrane）（中央の厚さ約0.5mm）。まわりの角膜縁で強膜（sclera）に続く。光を大きく曲げて、眼（eye）の屈折の約2/3をつくる。血管（blood vessel）がなく、栄養は涙（tears）と眼房水（aqueous humor）からとる（移植しても拒絶が起こりにくい）。三叉神経（trigeminal nerve）（眼神経（ophthalmic nerve））の感覚（sensation）の神経（nerve）がとても多く、触れるとまばたきする（角膜反射（corneal reflex））。"
         },
         {
           "id": "sclera", "ja": "強膜", "yomi": "きょうまく", "en": "sclera", "la": "sclera",
           "parts": ["sclera"], "level": 1, "color": "#ece6dc", "tissue": "sclera",
           "kanji": "強く硬い膜",
           "etym": "sclera ← ギリシャ語 skleros「硬い」",
-          "note": "眼球（eyeball）の後ろ5分の6をおおう白く硬い膜（membrane）。いわゆる白目（white of eye）。"
+          "note": "眼球（eyeball）の後ろ5分の6をおおう白く硬い線維（fiber）の膜（membrane）で、眼球の形を保つ。いわゆる白目（white of eye）。前は角膜縁で角膜（cornea）に、後ろは視神経（optic nerve）が出る所で視神経の鞘（硬膜（dura mater））に続く。外眼筋（extraocular muscles）が付く。"
         },
         {
           "id": "iris", "ja": "虹彩", "yomi": "こうさい", "en": "iris", "la": "iris",
@@ -46,7 +46,7 @@
           "parts": ["lens"], "level": 1, "color": "#f2e6c4", "tissue": "clear", "xray": true,
           "kanji": "水晶のように透明な体",
           "etym": "lens ← ラテン語「レンズ豆」（形が似ている）",
-          "note": "虹彩（iris）の後ろにある凸レンズ。厚さを変えてピントを合わせる。濁ると白内障（cataract）。"
+          "note": "虹彩（iris）の後ろにある、直径約1cmの両凸レンズ（血管（blood vessel）も神経（nerve）も無い）。毛様体小帯（ciliary zonule）でつり下げられ、毛様体筋（ciliary muscle）のはたらきで厚さを変えてピントを合わせる。年をとると弾力が減って厚くなりにくくなり、近くが見えにくくなる（老視）。濁ると白内障（cataract）。"
         },
         {
           "id": "vitreous-body", "ja": "硝子体", "yomi": "しょうしたい", "en": "vitreous body", "la": "corpus vitreum",
@@ -158,21 +158,21 @@
           "parts": ["lacrimal gland"], "level": 2, "color": "#d8a48c", "tissue": "gland",
           "kanji": "涙をつくる腺",
           "etym": "lacrimal ← lacrima「涙」",
-          "note": "眼球（eyeball）の上外側（superolateral）にある腺（gland）。涙（tears）を出して眼（eye）の表面をうるおす。"
+          "note": "眼窩（orbit）の上外側（superolateral）、前頭骨（frontal bone）の涙腺窩（fossa for lacrimal gland）にある腺（gland）で、上眼瞼挙筋（levator palpebrae superioris）の腱（tendon）で上の眼窩部（orbital part）と下の眼瞼部（palpebral part）に分かれる。10本ほどの導管（duct）が上の結膜円蓋に開き、涙（tears）を出して眼（eye）の表面をうるおし、まばたきで内側（medial）の涙点（lacrimal punctum）へ送る。涙を出させるのは顔面神経（facial nerve）の副交感（parasympathetic）の線維（fiber）（翼口蓋神経節（pterygopalatine ganglion）で乗りかえ、涙腺神経（lacrimal nerve）に乗って届く）。"
         },
         {
           "id": "lacrimal-sac", "ja": "涙嚢", "yomi": "るいのう", "en": "lacrimal sac", "la": "saccus lacrimalis",
           "parts": ["lacrimal sac"], "level": 3, "color": "#e3b0a6", "tissue": "mucosa",
           "kanji": "涙をためる袋",
           "etym": "lacrimal ＋ sac「袋」",
-          "note": "目頭（medial angle of eye）の奥にある袋。涙点（lacrimal punctum）から入った涙（tears）をためて鼻涙管（nasolacrimal duct）へ流す。"
+          "note": "目頭（medial angle of eye）の奥、涙骨（lacrimal bone）と上顎骨（maxilla）の前頭突起（frontal process）がつくる涙嚢窩（fossa for lacrimal sac）にはまる袋（長さ約1.5cm）。涙点（lacrimal punctum）から涙小管（lacrimal canaliculus）を通って入った涙（tears）をため、下の鼻涙管（nasolacrimal duct）へ流す。鼻涙管がつまると涙嚢に膿がたまる（涙嚢炎）。"
         },
         {
           "id": "nasolacrimal-duct", "ja": "鼻涙管", "yomi": "びるいかん", "en": "nasolacrimal duct", "la": "ductus nasolacrimalis",
           "parts": ["nasolacrimal duct"], "level": 3, "color": "#e3b0a6", "tissue": "mucosa",
           "kanji": "涙を鼻へ流す管",
           "etym": "naso-「鼻」＋ lacrimal「涙の」＋ duct",
-          "note": "涙嚢（lacrimal sac）から下鼻道（inferior nasal meatus）へ涙（tears）を流す管。泣くと鼻水が出るのはこのため。"
+          "note": "涙嚢（lacrimal sac）から下へ続く長さ約1.5〜2cmの管で、上顎骨（maxilla）の鼻涙管の中を下り、下鼻甲介（inferior nasal concha）の下（下鼻道（inferior nasal meatus））の前の方に開く。泣くと鼻水が出るのはこのため。生まれつき出口が膜（membrane）でふさがっていると、赤ちゃんの目やにと涙目の原因になる。"
         }
       ]
     },
@@ -382,7 +382,7 @@
           "parts": ["za:incus"], "level": 1,
           "kanji": "砧（きぬた＝布を打つ台）の形の骨",
           "etym": "incus「金床（かなとこ）」（ラテン語）",
-          "note": "耳小骨（auditory ossicles）の真ん中。ツチ骨（malleus）とアブミ骨（stapes）の間で振動（vibration）を伝える。"
+          "note": "耳小骨（auditory ossicles）の真ん中。体がツチ骨（malleus）の頭と、長脚の先（豆状突起）がアブミ骨（stapes）の頭と関節（joint）をつくり、ツチ骨とアブミ骨の間で振動（vibration）を伝える。短脚は鼓室（tympanic cavity）の後ろの壁に靱帯（ligament）で付く。"
         },
         {
           "id": "stapes", "ja": "アブミ骨", "yomi": "あぶみこつ", "en": "stapes", "la": "stapes",
