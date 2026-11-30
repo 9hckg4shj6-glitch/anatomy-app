@@ -1,4 +1,4 @@
-import { organs, systemById, type Unit } from "../content";
+import { isPlateUnit, organs, systemById, type Unit } from "../content";
 import { isBeginner } from "../course";
 import { db } from "../db";
 import { canUseExam } from "../profile";
@@ -84,9 +84,11 @@ export async function studyHub(ctx: AppContext): Promise<void> {
   const fresh = !learned.length;
   const beginner = isBeginner();
 
-  // 3Dには次のレッスンの語を光らせて見せる（スマホは3Dをたたみ、何が見えるかの帯だけを残す）
-  ctx.fold(next ? "3Dで見る：次のレッスンの語" : true);
-  if (next) {
+  // 3Dには次のレッスンの語を光らせて見せる（スマホは3Dをたたみ、何が見えるかの帯だけを残す）。
+  // 図のレッスン（初心者コースで道すじにある）は語が平面図にあり、3Dに光らせる形が無いので見せない
+  const on3d = !!next && !isPlateUnit(next);
+  ctx.fold(on3d ? "3Dで見る：次のレッスンの語" : true);
+  if (next && on3d) {
     void ctx.viewer.show(sceneFor(next.system, next.id)).then(() => {
       if (ctx.signal.aborted) return;
       ctx.viewer.highlight(next.terms.map((term) => term.id), { isolate: !next.terms.some((term) => term.figure) });

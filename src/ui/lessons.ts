@@ -29,9 +29,9 @@ export async function lessons(ctx: AppContext, systemId = ""): Promise<void> {
   // 開いたまとまりは覚えておき、レッスンから戻ったときも開いたままにする
   const openIds = new Set(Array.isArray(openSetting?.value) ? (openSetting.value as string[]) : []);
   const nextUnit = nextLesson(learned);
-  // 図のレッスン（組織・発生・臓器の内部など）は道すじに出さず、臓器の図で学ぶ（docs/学びやすさ.md の案1）
+  // 図のレッスン（組織・発生・臓器の内部など）は道すじに出さず、臓器の図で学ぶ（docs/学びやすさ.md の案1。初心者コースは道すじに出す）
   const units = pathUnits();
-  const plateCount = (id: string) => courseUnits().filter((unit) => unit.system === id && isPlateUnit(unit)).length;
+  const plateCount = (id: string) => courseUnits().filter((unit) => unit.system === id && !units.includes(unit)).length;
   const inSystems = systems.filter((system) => units.some((unit) => unit.system === system.id));
   const pick = [systemId, shownSystem, nextUnit?.system].find((id) => id && inSystems.some((system) => system.id === id)) ?? inSystems[0]?.id ?? "";
   const doneOf = (unit: Unit) => unit.terms.filter((term) => learnedIds.has(term.id)).length;
@@ -112,7 +112,7 @@ export async function lessons(ctx: AppContext, systemId = ""): Promise<void> {
         h("span", { class: "path-mark", "aria-hidden": "true" }, state === "done" ? "✓" : String(i + 1)),
         h("span", { class: "path-text" },
           h("span", { class: "path-title" }, unit.title),
-          h("span", { class: "path-sub" }, state === "done" ? `${unit.terms.length}語・済み` : n ? `${n} / ${unit.terms.length}語・途中` : `${unit.terms.length}語`)),
+          h("span", { class: "path-sub" }, isPlateUnit(unit) ? "平面図で・" : "", state === "done" ? `${unit.terms.length}語・済み` : n ? `${n} / ${unit.terms.length}語・途中` : `${unit.terms.length}語`)),
         isNext ? h("span", { class: "path-next" }, n ? "続き" : "次") : "",
       ));
     }));
@@ -173,9 +173,13 @@ function ring(share: number, color: string): SVGElement {
 
 const OPEN_FOLDERS = "homeOpenFolders";
 
-/** 学ぶのレッスンの道すじに出すレッスン（今のコースのうち、図のレッスンでないもの。図のレッスンは臓器の図で学ぶ） */
+/**
+ * 学ぶのレッスンの道すじに出すレッスン（今のコースのうち、図のレッスンでないもの。図のレッスンは臓器の図で学ぶ）。
+ * 初心者コースは図のレッスンも道すじに出す（尿がつくられる所・皮膚の層・細胞と組織など、はじめに知っておく所が図にしかないので。
+ * docs/追加・改訂案.md の①）
+ */
 export function pathUnits(): Unit[] {
-  return courseUnits().filter((unit) => !isPlateUnit(unit));
+  return isBeginner() ? courseUnits() : courseUnits().filter((unit) => !isPlateUnit(unit));
 }
 
 /**

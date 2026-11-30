@@ -1,6 +1,6 @@
 import "./styles.css";
 import { isPlateUnit, loadModelIndex, organOfLesson, systemById } from "./content";
-import { courseLesson } from "./course";
+import { courseLesson, isBeginner } from "./course";
 import { loadPreferences } from "./settings";
 import { canUseExam, loadProfile, profileOnLaunch } from "./profile";
 import { initAccount, takeAuthReturn } from "./account";
@@ -124,9 +124,9 @@ function showCrumbs(name: string): void {
   document.title = `${title} - ${APP_NAME}`;
 }
 
-/** 図のレッスン（#/learn/<ID>）なら、上の帯は「臓器の名前の図」へ戻る（図のレッスンは臓器の図で学ぶので） */
+/** 図のレッスン（#/learn/<ID>）なら、上の帯は「臓器の名前の図」へ戻る（図のレッスンは臓器の図で学ぶので。初心者コースは学ぶの道すじにあるので学ぶへ） */
 function plateLesson(name: string): [string, string] | undefined {
-  if (name !== "learn") return undefined;
+  if (name !== "learn" || isBeginner()) return undefined;
   const unit = courseLesson(location.hash.split("/")[2] ?? "");
   const organ = unit && isPlateUnit(unit) ? organOfLesson(unit) : undefined;
   return organ ? [`${organ.ja}の図`, `#/organs/${organ.id}`] : undefined;

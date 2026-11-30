@@ -101,10 +101,11 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   plates.hide();
   ctx.hint("");
   const learnedNow = await db.learned.toArray();
-  // 図のレッスンのあとは、同じ臓器の図のまだ終えていないレッスンへ（無ければ臓器の図へ戻る）
+  // 図のレッスンのあとは、同じ臓器の図のまだ終えていないレッスンへ（無ければ臓器の図へ戻る）。
+  // 初心者コースは図のレッスンも学ぶの道すじにあるので、次は道すじの次のレッスン（臓器の図へのボタンは残す）
   const organ = isPlateUnit(unit) ? organOfLesson(unit) : undefined;
   const doneNow = new Set(learnedNow.map((item) => item.termId));
-  const next = organ
+  const next = organ && !isBeginner()
     ? organLessons(organ).find((other) => other !== unit && other.terms.some((term) => !doneNow.has(term.id)))
     : nextLesson(learnedNow);
   const left = unit.terms.filter((term) => !list.includes(term) && !learnedIds.has(term.id)).length;

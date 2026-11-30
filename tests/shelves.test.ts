@@ -46,6 +46,31 @@ describe("語の棚（docs/学びやすさ.md の案1）", () => {
     });
   });
 
+  it("初心者コースは図のレッスンも学ぶの道すじに出す（docs/追加・改訂案.md の①）", async () => {
+    await withMode("beginner", () => {
+      const path = pathUnits();
+      for (const id of ["b-uro-kidney-inside", "b-uro-female", "b-integ-skin", "b-tis-levels"]) {
+        const unit = path.find((item) => item.id === id);
+        expect(unit, id).toBeTruthy();
+        expect(isPlateUnit(unit!), id).toBe(true);
+      }
+      // 尿の通り道 → 尿がつくられる所、男性の生殖器 → 女性の生殖器 の順
+      const at = (id: string) => path.findIndex((unit) => unit.id === id);
+      expect(at("b-uro-kidney-inside")).toBe(at("b-uro-urinary") + 1);
+      expect(at("b-uro-female")).toBe(at("b-uro-male") + 1);
+      // 尿の通り道を終えたら、次は図のレッスンの「尿がつくられる所」
+      const urinary = path[at("b-uro-urinary")];
+      const learned = urinary.terms.map((term) => ({ termId: term.id, unitId: term.unit, learnedAt: "2026-11-01T00:00:00.000Z" }));
+      expect(nextLesson(learned)?.id).toBe("b-uro-kidney-inside");
+      // 3つとも臓器の図に入る（臓器の図の「図で学ぶレッスン」にも出る）
+      expect(organOfLesson(path[at("b-uro-kidney-inside")])?.id).toBe("renal");
+      expect(organOfLesson(path[at("b-uro-female")])?.id).toBe("female");
+      expect(organOfLesson(path[at("b-integ-skin")])?.id).toBe("skin");
+    });
+    // ほかのコースは今までどおり道すじに出さない
+    await withMode("detail", () => expect(pathUnits().some(isPlateUnit)).toBe(false));
+  });
+
   it("図のレッスンは、どれも臓器の図の「図で学ぶレッスン」に入る（初心者コースも）", async () => {
     await withMode("detail", () => {
       const plateUnits = units.filter(isPlateUnit);
