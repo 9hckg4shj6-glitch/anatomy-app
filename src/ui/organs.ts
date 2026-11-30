@@ -15,6 +15,10 @@ import { MOTIONS } from "../motion-list";
 import { fullOrganById } from "../organ-details";
 import { alsoFigures, allFigures, figureHref, findFigures, ORGAN_GROUPS, organThumb, type Figure } from "../organ-figures";
 import { figureCard, figureCards, figureThumbElement, termFigures, type FigureCard } from "./figure-strip";
+import { PLATE_ROUTES, routeHref, type PlateRoute } from "../plate-routes";
+import { routeLabels, routeOverlay, routePanel } from "./plate-routes";
+import { sectionFindByPlate, sectionFindHref, type SectionFind } from "../section-finds";
+import { loadSectionFindRecord, sectionFindScreen } from "./section-find";
 
 export { ORGAN_GROUPS, organThumb };
 
@@ -24,10 +28,30 @@ const ORGAN_MOTIONS: Record<string, string[]> = {
   pleura: ["breathing"], mediastinum: ["breathing", "circulation"], diaphragms: ["breathing"],
 };
 
-function motionLinks(organId: string): HTMLElement | string {
-  const list = (ORGAN_MOTIONS[organId] ?? []).flatMap((id) => MOTIONS.find((motion) => motion.id === id) ?? []);
-  return list.length ? h("div", { class: "chip-list motion-links" }, h("span", { class: "muted" }, "動きで見る："),
-    ...list.map((motion) => h("a", { class: "chip", href: `#/motions/${motion.id}` }, `▶ ${motion.ja}`))) : "";
+function motionLinks(organ: Organ): HTMLElement | string {
+  const list = (ORGAN_MOTIONS[organ.id] ?? []).flatMap((id) => MOTIONS.find((motion) => motion.id === id) ?? []);
+  // 平面図の通り道（呼吸と飲み込む など）と、3Dで見た場所を断面図で探す（src/plate-routes.ts・src/section-finds.ts）
+  const routes = organ.plates.flatMap((plate) => {
+    const config = PLATE_ROUTES[plate.id];
+    return config ? [h("a", { class: "chip", href: routeHref(organ.id, plate.id, config.routes[0].id) }, `▶ ${config.title}`)] : [];
+  });
+  const finds = organ.plates.flatMap((plate) => {
+    const find = sectionFindByPlate.get(plate.id);
+    return find ? [h("a", { class: "chip", href: sectionFindHref(find) }, `▶ 3Dで見た場所を断面図で探す（${find.title}）`)] : [];
+  });
+  return list.length || routes.length || finds.length ? h("div", { class: "chip-list motion-links" }, h("span", { class: "muted" }, list.length ? "動きで見る：" : "見比べる："),
+    ...list.map((motion) => h("a", { class: "chip", href: `#/motions/${motion.id}` }, `▶ ${motion.ja}`)), ...routes, ...finds) : "";
+}
+
+/** 平面図の欄の「3Dで見た場所を断面図で探す」の札（前回の結果つき） */
+function sectionFindCard(find: SectionFind, signal: AbortSignal): HTMLElement {
+  const sub = h("p", { class: "muted" }, `${find.targets.length}問。3Dの切り口で場所を見てから、この断面図で同じ所を押します。`);
+  void loadSectionFindRecord(find.id).then((record) => {
+    if (record && !signal.aborted) sub.textContent = `${find.targets.length}問。前回 ${record.last} / ${record.total}問 正解（いちばん良い ${record.best}問）。`;
+  });
+  return h("div", { class: "pc-card sf-card" },
+    h("div", { class: "pc-card-text" }, h("p", { class: "pc-card-title" }, "3Dで見た場所を、この断面図で探す"), sub),
+    h("a", { class: "primary pc-card-start", href: sectionFindHref(find) }, "始める"));
 }
 
 /** 名前の出し方（見るとき）。隠して確かめるのは別のボタン（plate-check.ts） */
@@ -205,6 +229,9 @@ async function organPage(ctx: AppContext, organ: Organ, mode: string, startTerm:
   const ids = new Set(organTerms(organ));
   // 3Dの無い臓器（皮膚）は平面図だけ（初めは最初の図）
   const plate = organ.plates.find((item) => item.id === mode) ?? (organ.box ? null : organ.plates[0]);
+  // 3Dで見た場所を断面図で探す（#/organs/<臓器>/<図>/@find。src/ui/section-find.ts）
+  const find = plate && startTerm === "@find" ? sectionFindByPlate.get(plate.id) : undefined;
+  if (plate && find) return await sectionFindScreen(ctx, organ, plate, find, plateIndex);
 
   // 平面図は3Dの上に重ねる紙（画面を離れたら外す）
   const layer = h("div", { class: "plate-layer", hidden: true });
@@ -215,7 +242,7 @@ async function organPage(ctx: AppContext, organ: Organ, mode: string, startTerm:
     h("a", { class: "back-link", href: "#/organs" }, "臓器の図"),
     h("h2", {}, h("ruby", {}, organ.ja, h("rt", {}, organ.yomi)), h("span", { class: "organ-en", lang: "en" }, organ.en)),
   );
-  const about = [h("p", { class: "muted organ-about" }, noteText(organ.about)), motionLinks(organ.id)];
+  const about = [h("p", { class: "muted organ-about" }, noteText(organ.about)), motionLinks(organ)];
   const body = h("div", {});
   const lessonList = await lessonBox(organ, !!plate);
 
@@ -356,6 +383,10 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
   const start = startTerm ? labels.findIndex((label) => label.term === startTerm) : -1;
   let chosen: number | null = start >= 0 ? start : null;
   ctx.hint("");
+  // 通り道（呼吸と飲み込む など。src/plate-routes.ts）。"@<道ID>" で開くとその道を出しておく。確かめるの間（routeMasked）は伏せる
+  const routes = PLATE_ROUTES[spec.id];
+  let route: PlateRoute | null = routes && startTerm.startsWith("@") ? routes.routes.find((item) => item.id === startTerm.slice(1)) ?? null : null;
+  let routeMasked = false;
 
   const paper = h("div", { class: "plate-paper" });
   const toolbar = h("div", { class: "plate-tools" });
@@ -384,9 +415,23 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
     checker.open();
   };
   const checkButton = h("button", { class: "pc-start", type: "button", onClick: openCheck }, hideIcon(), "隠して確かめる");
+  /** 今、図に出す通り道（隠して確かめている間と、通り道の確かめるの問いの間は出さない） */
+  const shownRoute = () => (route && !routeMasked && !checker.active() ? route : null);
+  const setRoute = (id: string | null) => {
+    route = routes?.routes.find((item) => item.id === id) ?? null;
+    chosen = null;
+    const hash = `#/organs/${organ.id}/${spec.id}${route ? `/@${route.id}` : ""}`;
+    if (location.hash !== hash) history.replaceState(null, "", hash);
+    refresh();
+  };
   const renderTools = () => {
     toolbar.classList.toggle("pc-tools", checker.active());
     toolbar.replaceChildren(...(checker.active() ? checker.tools() : [
+      // 通り道の切りかえは帯の先頭に（スマホでは帯が横にすべるので、見える所に）。押した道をもう一度押すと消す
+      ...(routes ? [h("span", { class: "route-tools-label" }, "通り道"), ...routes.routes.map((item) => h("button", {
+        class: item.id === route?.id ? "chip route-chip on" : "chip route-chip", type: "button", style: `--route:${item.color}`, "aria-pressed": String(item.id === route?.id),
+        onClick: () => setRoute(item.id === route?.id ? null : item.id),
+      }, h("span", { class: "route-dot", "aria-hidden": "true" }), item.label))] : []),
       checkButton,
       ...LABEL_MODES.map(([key, text]) => h("button", {
         class: key === labelMode ? "chip on" : "chip", type: "button", "aria-pressed": String(key === labelMode),
@@ -426,6 +471,17 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
     }
     if (!entry) {
       paper.replaceChildren(h("p", { class: "muted" }, "この図はまだ作られていません（node scripts/plates.mjs）。"));
+      return;
+    }
+    const path = shownRoute();
+    if (path) {
+      // 通り道: 名前は道の所だけ（通る順の番号）。矢印とふさがる所を図に重ねる
+      const order = routeLabels(path, labels);
+      const k = chosen === null ? -1 : order.indexOf(chosen);
+      drawPlate(layer, paper, {
+        entry, spec, labels: order.map((i) => labels[i]), labelMode, check: null, chosen: k >= 0 ? k : null,
+        choose: (j) => choose(order[j]), top, bottom, overlay: routeOverlay(path),
+      });
       return;
     }
     drawPlate(layer, paper, { entry, spec, labels, labelMode, check, chosen: marked(), choose, top, bottom });
@@ -470,16 +526,30 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
       })),
     );
   };
+  const routeBox = routes ? routePanel(ctx, routes, labels, {
+    current: () => route,
+    set: setRoute,
+    pick: (i) => choose(i),
+    mask: (on) => {
+      routeMasked = on;
+      draw();
+    },
+  }) : null;
+  const find = sectionFindByPlate.get(spec.id);
   const refresh = () => {
     renderTools();
     draw();
     renderList();
+    routeBox?.render();
   };
 
   const art = spec.art;
   body.replaceChildren(
     h("h3", { class: "plate-title" }, spec.title, h("span", { class: "en", lang: "en" }, `　${spec.en}`)),
     spec.note ? h("p", { class: "muted" }, noteText(spec.note)) : "",
+    // 通り道の見比べと「3Dで見た場所を断面図で探す」は、要点より先に（図の帯からすぐ見えるように）
+    routeBox?.element ?? "",
+    find ? sectionFindCard(find, ctx.signal) : "",
     spec.points?.length ? h("div", { class: "plate-points" }, h("h3", {}, "この図の要点"), h("ul", {}, ...spec.points.map((point) => h("li", {}, noteText(point))))) : "",
     listBox,
     // 紙のプリント（名前を番号の空欄に。src/ui/print.ts）。手で描いた模式図（血液の流れ）は紙にしない
@@ -490,10 +560,12 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
   );
   renderTools();
   renderList();
+  routeBox?.render();
   // 3Dの欄の大きさ（境目のつまみ・⤢）が変わったら描き直す
   const observer = new ResizeObserver(() => draw());
   observer.observe(layer);
   ctx.signal.addEventListener("abort", () => observer.disconnect(), { once: true });
   draw();
-  if (labels.length) void checkTip(layer, checkButton, ctx.signal, openCheck);
+  // 通り道を出して開いたとき（からだの旅などから）は、隠して確かめるの案内を出さない（図に重なる）
+  if (labels.length && !route) void checkTip(layer, checkButton, ctx.signal, openCheck);
 }

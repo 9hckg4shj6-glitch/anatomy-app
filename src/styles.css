@@ -2583,3 +2583,60 @@ button.etym-related-item { min-height: 40px; cursor: pointer; }
 .cut-force-foot { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
 .cut-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
 .cut-tasks .cut-play { margin-top: 8px; }
+
+/* 平面図の通り道（src/ui/plate-routes.ts。呼吸と飲み込むの見比べ）。道は色の帯＋流れる白い点、ふさがる所は白いふちの黒い線 */
+.plate-lines .route-edge { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
+.plate-lines .route-path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.plate-lines .route-flow { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 1 11; animation: route-flow 0.9s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -12; } }
+@media (prefers-reduced-motion: reduce) { .plate-lines .route-flow { animation: none; } }
+.plate-lines .route-gate-edge { stroke: #fff; stroke-width: 10; stroke-linecap: round; opacity: 1; }
+.plate-lines .route-gate { stroke: #1d1b18; stroke-width: 5; stroke-linecap: round; opacity: 1; }
+.plate-lines .route-gate-lead { stroke: #1d1b18; stroke-width: 1.2; stroke-dasharray: 3 3; opacity: 0.9; }
+.route-tag rect { fill: #fff; stroke: #1d1b18; stroke-width: 1.2; }
+.route-tag text { fill: #1d1b18; font-size: 12px; font-weight: 700; }
+.route-tag.traveler rect { stroke: #fff; stroke-width: 1.5; }
+.route-tag.traveler text { fill: #fff; }
+.route-tools-label { align-self: center; font-size: 13px; font-weight: 700; color: var(--muted); }
+.route-dot { display: inline-block; flex: none; width: 10px; height: 10px; margin-right: 6px; border-radius: 50%; background: var(--route); vertical-align: 0; }
+.plate-tools .route-chip { display: inline-flex; align-items: center; }
+.plate-tools .route-chip.on { background: var(--route); border-color: var(--route); color: #fff; }
+.route-chip.on .route-dot { background: #fff; }
+.plate-tools .route-chip + .pc-start { margin-left: 6px; }
+.route-card { margin: 12px 0; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.route-card h3 { margin: 0 0 6px; }
+.route-card p { margin: 0 0 8px; line-height: 1.6; }
+.route-now { padding-left: 10px; border-left: 4px solid var(--route); }
+.route-now-head { display: flex; align-items: center; font-weight: 800; }
+.route-steps { margin: 0 0 8px; padding: 0; list-style: none; }
+.route-step { display: flex; gap: 8px; width: 100%; padding: 6px 4px; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 14px; line-height: 1.5; text-align: left; cursor: pointer; }
+.route-step:disabled { cursor: default; color: var(--ink); opacity: 1; }
+.route-num { flex: none; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: #2b2a27; color: #fff; font-size: 12px; font-weight: 700; }
+.route-step:disabled .route-num { background: none; color: var(--muted); }
+.route-gates { display: flex; align-items: center; gap: 6px; font-size: 14px; }
+.route-gate-mark { flex: none; width: 18px; height: 5px; border-radius: 3px; background: #1d1b18; box-shadow: 0 0 0 2px #fff, 0 0 0 3px var(--line); }
+.route-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 8px; }
+.route-switch { display: inline-flex; align-items: center; min-height: 40px; padding: 6px 14px; border-radius: 999px; border: 1.5px solid var(--route); background: color-mix(in srgb, var(--route) 8%, var(--surface)); color: var(--ink); font: inherit; font-size: 15px; font-weight: 700; cursor: pointer; }
+.route-cross { margin: 8px 0; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.route-cross p { margin: 2px 0 0; font-size: 14px; }
+.route-quiz-head { margin: 12px 0 6px; }
+.journey-now .journey-see { display: block; margin-top: 4px; }
+
+/* 3Dで見た場所を断面図で探す（src/ui/section-find.ts）。答えたあとは断面図を右下に小さく重ね、3Dと見比べる */
+.plate-layer.sf-inset {
+  inset: auto calc(8px + var(--safe-right)) 8px auto; width: min(52%, 340px); height: min(48%, 240px); z-index: 3;
+  border-radius: 12px; border: 2px solid var(--highlight); box-shadow: 0 4px 16px rgb(0 0 0 / 0.22);
+}
+.sf-count { margin: 6px 0 2px; font-size: 14px; }
+.sf-orient { margin: 0 0 8px; padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, var(--accent) 7%, var(--surface)); font-size: 14px; line-height: 1.6; }
+.sf-legend { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; font-size: 13px; }
+.sf-legend .swatch { display: inline-block; width: 12px; height: 12px; border-radius: 3px; }
+.sf-tapped { font-weight: 700; }
+.sf-go { margin-top: 6px; }
+.sf-results { padding-left: 0; list-style: none; font-size: 14px; line-height: 1.6; }
+.sf-results li { padding: 4px 0; border-bottom: 1px solid var(--line); }
+.sf-results li.ok b { color: var(--ok); }
+.sf-results li.ng b { color: var(--ng); }
+.pc-card.sf-card { border-color: color-mix(in srgb, var(--highlight) 45%, var(--line)); background: color-mix(in srgb, var(--highlight) 6%, var(--surface)); }
+/* 断面図で探す間は番号を少し小さく（手根管の中の正中神経と長母指屈筋のように近い所が重ならないように） */
+.sf-layer .plate-num { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }

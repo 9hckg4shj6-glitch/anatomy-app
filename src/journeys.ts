@@ -34,6 +34,8 @@ export interface JourneyStop {
   arrive?: string;
   /** 分かれ道（無ければ旅の終わり） */
   fork?: { prompt: string; options: JourneyOption[] };
+  /** 着いたときに出す、ほかの画面へのリンク（のどの図で呼吸と見比べる、など） */
+  see?: { href: string; label: string };
 }
 
 export interface JourneyMission {
@@ -314,6 +316,7 @@ const FOOD: Journey = {
     {
       id: "pharynx", title: "咽頭", term: "pharynx", at: "pharynx",
       note: "食べ物の道と空気の道が交わる所。上は鼻腔、前下は喉頭、後ろ下は食道へ通じる。",
+      see: { href: "#/organs/pharynx/pharynx-sagittal/@swallow", label: "のどの図で、呼吸と飲み込むを見比べる ›" },
       fork: {
         prompt: "咽頭から3方向へ道がある。食べ物が進むのは？",
         options: [

@@ -69,6 +69,18 @@ export interface PlateDrawing {
   /** 図の下にあける高さ（確かめるの欄） */
   bottom?: number;
   choose: (i: number) => void;
+  /**
+   * 図の上に重ねて描くもの（通り道の矢印など。src/ui/plate-routes.ts）。引き出し線より下に描く。
+   * at は図の 0〜1 の座標を画面の位置に、box は図の置き場所（px）
+   */
+  overlay?: (svg: SVGSVGElement, at: (p: readonly [number, number]) => [number, number], box: { left: number; top: number; width: number; height: number }) => void;
+  /**
+   * 図の一部だけを大きく見せる（図の 0〜1 の [左, 上, 右, 下]）。外は切り取る。labels はこの中のものだけを渡す
+   * （3Dで見た場所を断面図で探す。src/ui/section-find.ts）
+   */
+  view?: readonly [number, number, number, number];
+  /** 広い画面でも名前の列を作らず、図に番号だけを置く（図の上を指して答えるとき） */
+  numbersOnly?: boolean;
 }
 
 /**
@@ -81,14 +93,17 @@ export function drawPlate(layer: HTMLElement, paper: HTMLElement, d: PlateDrawin
   if (!width || !height) return;
   const top = d.top, pad = 10, bottom = Math.max(pad, d.bottom ?? 0);
   // ラベルを並べる列の幅。狭い画面では列を作らず番号だけにする
-  const wide = width >= 560;
+  const wide = width >= 560 && !d.numbersOnly;
   layer.classList.toggle("plate-wide", wide);
   const column = wide ? Math.min(230, Math.max(130, width * 0.24)) : 0;
   const areaW = width - 2 * column - 2 * pad, areaH = Math.max(40, height - top - bottom);
-  const scale = Math.min(areaW / entry.w, areaH / entry.h);
+  const [x0, y0, x1, y1] = d.view ?? [0, 0, 1, 1];
+  const scale = Math.min(areaW / (entry.w * (x1 - x0)), areaH / (entry.h * (y1 - y0)));
   const imgW = entry.w * scale, imgH = entry.h * scale;
-  const left = (width - imgW) / 2, imgTop = top + (areaH - imgH) / 2;
-  const box = `left:${left}px;top:${imgTop}px;width:${imgW}px;height:${imgH}px`;
+  // 見せる所（view）を真ん中に置く。外は clip-path で切り取る
+  const left = (width - imgW * (x1 - x0)) / 2 - x0 * imgW, imgTop = top + (areaH - imgH * (y1 - y0)) / 2 - y0 * imgH;
+  const clip = d.view ? `;clip-path:inset(${y0 * imgH}px ${(1 - x1) * imgW}px ${(1 - y1) * imgH}px ${x0 * imgW}px round 6px);box-shadow:none` : "";
+  const box = `left:${left}px;top:${imgTop}px;width:${imgW}px;height:${imgH}px${clip}`;
   // 平面図は開いたときに保存する（はじめに全部は保存しない。vite.config.ts）。まだ保存していない図をオフラインで開いたときは、そう伝える
   const img = h("img", {
     class: "plate-image", src: `${import.meta.env.BASE_URL}${entry.url}`, alt: spec.title, style: box,
@@ -98,6 +113,7 @@ export function drawPlate(layer: HTMLElement, paper: HTMLElement, d: PlateDrawin
   svg.setAttribute("class", "plate-lines");
   svg.setAttribute("width", String(width));
   svg.setAttribute("height", String(height));
+  d.overlay?.(svg, (p) => [left + p[0] * imgW, imgTop + p[1] * imgH], { left, top: imgTop, width: imgW, height: imgH });
   const nodes: Node[] = [img, svg];
   const points = labels.map((label) => [left + label.at[0] * imgW, imgTop + label.at[1] * imgH] as const);
   const markClass = (i: number) => {
@@ -134,7 +150,7 @@ export function drawPlate(layer: HTMLElement, paper: HTMLElement, d: PlateDrawin
   // 左右の列: 指す点が図の真ん中より左なら左の列。片方に寄りすぎたら、真ん中に近いものから反対の列へ移す。
   // 列の中は指す点の高さの順に並べ、重ならないように押し下げ（はみ出したら押し上げ）る。英語は2行まで折り返す。
   // 確かめている間は、名前を出しても札が動かないよう、はじめから日本語と英語の高さにしておく
-  const center = left + imgW / 2;
+  const center = left + imgW * (x0 + x1) / 2;
   const enLines = (i: number) => Math.min(2, Math.ceil((labelName(labels[i]).en.length * 6.1) / (column - 14)));
   const rowOf = (i: number) => {
     if (check) return 21 + 14 * enLines(i);

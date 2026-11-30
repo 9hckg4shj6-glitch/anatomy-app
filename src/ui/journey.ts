@@ -454,6 +454,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       h("strong", { class: "motion-now-name" }, `${journey.traveler}は今: ${stop.title}`),
       h("p", { class: "motion-now-note" }, stop.note || stop.arrive || ""),
       termLink(stop.term),
+      stop.see ? h("a", { class: "journey-term journey-see", href: stop.see.href }, stop.see.label) : "",
       !finished && target && target !== stop.id ? h("p", { class: "journey-target muted" }, `目当て: ${mission.checkpoints.slice(checkpoint).map((id) => stopOf(journey, id).title).join(" → ")}`) : "",
     );
     for (const [id, list] of world.stopTags) for (const element of list) element.classList.toggle("focus", id === stop.id);
