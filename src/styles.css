@@ -2640,3 +2640,22 @@ button.etym-related-item { min-height: 40px; cursor: pointer; }
 .pc-card.sf-card { border-color: color-mix(in srgb, var(--highlight) 45%, var(--line)); background: color-mix(in srgb, var(--highlight) 6%, var(--surface)); }
 /* 断面図で探す間は番号を少し小さく（手根管の中の正中神経と長母指屈筋のように近い所が重ならないように） */
 .sf-layer .plate-num { width: 22px; height: 22px; margin: -11px 0 0 -11px; font-size: 12px; }
+
+/* 動きの図鑑: 関節と筋の動き（src/ui/joint-motions.ts） */
+.stage-tag.joint-tag { border-left: 4px solid var(--joint, #a8a196); }
+.stage-tag.joint-tag.main { font-weight: 700; }
+.stage-tag.joint-tag .stage-tag-state { margin-top: 1px; background: var(--joint, #6b665c); font-size: 12px; font-weight: 600; }
+.joint-live { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 4px; }
+.joint-live li { display: grid; grid-template-columns: minmax(0, 9.5em) 1fr auto; align-items: center; gap: 8px; font-size: 14px; }
+.joint-live li.muted { display: block; }
+.joint-live-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink); text-decoration: none; }
+.joint-live-name small { color: var(--accent); font-weight: 700; }
+.joint-live-meter { height: 10px; border-radius: 5px; background: color-mix(in srgb, var(--ink) 8%, var(--surface)); overflow: hidden; }
+.joint-live-bar { display: block; height: 100%; border-radius: 5px; transition: width 0.15s linear; }
+.joint-live-state { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.joint-legend { list-style: none; display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 4px 0 6px; padding: 0; font-size: 13px; }
+.joint-legend li { display: flex; align-items: center; gap: 6px; }
+.joint-legend i { display: inline-block; width: 18px; height: 8px; border-radius: 4px; }
+.joint-roles p { margin: 0 0 8px; line-height: 2; }
+.joint-roles .chip { text-decoration: none; color: var(--ink); }
+body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .joint-flow { visibility: hidden; }

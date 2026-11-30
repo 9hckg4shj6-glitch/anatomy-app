@@ -1,0 +1,216 @@
+import fs from "node:fs";
+import { joints, pins, termById } from "../src/content";
+import {
+  ACTIVE, CONTRACTION, contractionOf, JOINT_MOTIONS, jointQuestion, leanAt, musclesAt, poseAt, spanSummary,
+  type Contraction, type JointMotionData,
+} from "../src/joint-motions";
+
+/** 動きの図鑑の「関節と筋の動き」（docs/動きの図鑑.md「関節と筋の動き」）。データは scripts/joint-motions/solve.py が作る */
+
+const data = new Map<string, JointMotionData>(JOINT_MOTIONS.map((info) => [info.id, JSON.parse(fs.readFileSync(`public/motions/joints/${info.id}.json`, "utf8"))]));
+const own = JSON.parse(fs.readFileSync("content/attachments.json", "utf8")) as Record<string, { origin?: unknown[][]; insertion?: unknown[][] }>;
+const za = JSON.parse(fs.readFileSync("public/models/attachments-za.json", "utf8")) as Record<string, { origin?: unknown[][]; insertion?: unknown[][] }>;
+
+/** 起始・停止の点がある骨（src/viewer.ts の bandPaths と同じ集め方） */
+function ends(term: string, kind: "origin" | "insertion"): string[] {
+  const t = termById.get(term)!;
+  const bones = new Set<string>();
+  for (const row of [...(za[term]?.[kind] ?? []), ...(own[term]?.[kind] ?? [])]) bones.add(String(row[0]));
+  for (const id of (kind === "origin" ? t.originAt : t.insertionAt) ?? []) {
+    const bone = termById.get(id)?.of;
+    if (bone && pins[id]) bones.add(bone);
+  }
+  return [...bones];
+}
+
+const span = (id: string, key: string) => data.get(id)!.spans.find((s) => s.key === key)!;
+const kindIn = (id: string, key: string, term: string): Contraction => spanSummary(data.get(id)!, span(id, key), term).kind;
+const actIn = (id: string, key: string, term: string): number => spanSummary(data.get(id)!, span(id, key), term).act;
+
+describe("関節と筋の動きのデータ", () => {
+  it("10より多くの動きがあり、どれにもデータがある", () => {
+    expect(JOINT_MOTIONS.length).toBeGreaterThanOrEqual(10);
+    expect(new Set(JOINT_MOTIONS.map((m) => m.id)).size).toBe(JOINT_MOTIONS.length);
+    for (const info of JOINT_MOTIONS) {
+      const d = data.get(info.id)!;
+      expect(d.id).toBe(info.id);
+      expect(d.limb).toBe(info.limb);
+      for (const m of d.muscles) {
+        expect(m.act).toHaveLength(d.frames);
+        expect(m.speed).toHaveLength(d.frames);
+        for (const a of m.act) expect(a).toBeGreaterThanOrEqual(0), expect(a).toBeLessThanOrEqual(1);
+      }
+    }
+  });
+
+  it("区分は 0〜1 をすきまなく埋め、どの区分にも名前と一言がある", () => {
+    for (const info of JOINT_MOTIONS) {
+      const spans = data.get(info.id)!.spans;
+      expect(spans[0].from).toBe(0);
+      expect(spans[spans.length - 1].to).toBeCloseTo(1, 3);
+      for (let i = 1; i < spans.length; i++) expect(spans[i].from).toBeCloseTo(spans[i - 1].to, 4);
+      for (const s of spans) {
+        expect(info.spans[s.key]?.ja, `${info.id} ${s.key}`).toBeTruthy();
+        expect(info.spans[s.key]?.note, `${info.id} ${s.key}`).toBeTruthy();
+      }
+      expect(Object.keys(info.spans).sort()).toEqual(spans.map((s) => s.key).sort());
+    }
+  });
+
+  it("関節はアプリの関節（content/joints.json）、筋は図鑑の語で、3Dの帯が引ける（起始と停止がある）", () => {
+    for (const info of JOINT_MOTIONS) {
+      const d = data.get(info.id)!;
+      for (const joint of Object.keys(d.pose)) expect(joints[joint], `${info.id} ${joint}`).toBeTruthy();
+      for (const joint of d.moving) expect(d.pose[joint], `${info.id} ${joint}`).toBeTruthy();
+      if (info.plant) expect(joints[info.plant]).toBeTruthy();
+      for (const m of d.muscles) expect(termById.get(m.term)?.system, `${info.id} ${m.term}`).toBe("muscular");
+      // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。骨間筋・虫様筋は起始・停止の点が無いので一覧だけ
+      const shown = d.muscles.filter((m) => info.main.includes(m.term) || (Math.max(...m.act) >= 0.1 && !/interossei|lumbricals/.test(m.term)));
+      for (const m of shown) {
+        expect(ends(m.term, "origin").length, `${m.term} の起始`).toBeGreaterThan(0);
+        expect(ends(m.term, "insertion").length, `${m.term} の停止`).toBeGreaterThan(0);
+      }
+      for (const term of [...info.main, ...info.antagonists]) expect(termById.has(term), `${info.id} ${term}`).toBe(true);
+    }
+  });
+
+  it("主動作筋はモデルでも働く（活動の最大が 4% 以上）", () => {
+    for (const info of JOINT_MOTIONS) {
+      const d = data.get(info.id)!;
+      for (const term of info.main) {
+        const m = d.muscles.find((x) => x.term === term);
+        expect(m, `${info.id} ${term}`).toBeTruthy();
+        expect(Math.max(...m!.act), `${info.id} ${term}`).toBeGreaterThanOrEqual(0.04);
+      }
+    }
+  });
+
+  it("両脚で立つ動きだけが前傾を持つ", () => {
+    for (const info of JOINT_MOTIONS) {
+      const d = data.get(info.id)!;
+      expect(!!d.lean, info.id).toBe(!!info.plant);
+      if (!info.plant) expect(leanAt(d, 0.3)).toBe(0);
+    }
+    // しゃがむほど上体が前へ傾く
+    const squat = data.get("squat")!;
+    expect(leanAt(squat, (span("squat", "bottom").from + span("squat", "bottom").to) / 2)).toBeGreaterThan(leanAt(squat, 0.95) + 10);
+  });
+});
+
+describe("教科書どおりの働き方", () => {
+  it("肘を曲げる: 上腕筋・上腕二頭筋は持ち上げると縮み、下ろすと伸ばされながら働く。上腕三頭筋は休む", () => {
+    for (const term of ["brachialis", "long-head-of-biceps-brachii"]) {
+      expect(kindIn("elbow-flex", "lift", term)).toBe("concentric");
+      expect(kindIn("elbow-flex", "hold", term)).toBe("isometric");
+      expect(kindIn("elbow-flex", "lower", term)).toBe("eccentric");
+    }
+    expect(data.get("elbow-flex")!.muscles.some((m) => m.term.includes("triceps") && Math.max(...m.act) >= ACTIVE)).toBe(false);
+  });
+
+  it("あおむけで肘を伸ばす: 曲げて下ろすときも上腕三頭筋（遠心性）", () => {
+    expect(kindIn("elbow-ext", "lift", "lateral-head-of-triceps-brachii")).toBe("concentric");
+    expect(kindIn("elbow-ext", "lower", "lateral-head-of-triceps-brachii")).toBe("eccentric");
+    expect(data.get("elbow-ext")!.muscles.some((m) => m.term === "brachialis")).toBe(false);
+  });
+
+  it("腕を横に上げる: 三角筋の肩峰部と前鋸筋が縮み、下ろすと伸ばされながら", () => {
+    for (const term of ["acromial-part-of-deltoid", "serratus-anterior"]) {
+      expect(kindIn("shoulder-abd", "raise", term)).toBe("concentric");
+      expect(kindIn("shoulder-abd", "lower", term)).toBe("eccentric");
+    }
+  });
+
+  it("肩をひねる: 外旋は棘下筋、内旋は肩甲下筋", () => {
+    expect(kindIn("shoulder-rot", "er", "infraspinatus")).toBe("concentric");
+    expect(actIn("shoulder-rot", "ir", "infraspinatus")).toBeLessThan(ACTIVE);
+    expect(kindIn("shoulder-rot", "ir", "subscapularis")).toBe("concentric");
+    expect(actIn("shoulder-rot", "ir", "subscapularis")).toBeGreaterThan(actIn("shoulder-rot", "er", "subscapularis"));
+  });
+
+  it("前腕を回す: 回外は上腕二頭筋、回内は方形回内筋。回外のとき回内筋は休む", () => {
+    expect(kindIn("forearm-rot", "supinate", "long-head-of-biceps-brachii")).toBe("concentric");
+    expect(actIn("forearm-rot", "pronate", "pronator-quadratus")).toBeGreaterThan(0.1);
+    expect(actIn("forearm-rot", "supinate", "pronator-quadratus")).toBeLessThan(ACTIVE);
+  });
+
+  it("手首をそらす: 伸筋が持ち上げると縮み、下ろすと伸ばされながら。屈筋は働かない", () => {
+    expect(kindIn("wrist-ext", "lift", "extensor-carpi-radialis-brevis")).toBe("concentric");
+    expect(kindIn("wrist-ext", "lower", "extensor-carpi-radialis-brevis")).toBe("eccentric");
+    expect(data.get("wrist-ext")!.muscles.some((m) => m.term.startsWith("flexor-carpi"))).toBe(false);
+  });
+
+  it("握る: 深指屈筋と同時に手根伸筋が働く（手首の固定）", () => {
+    expect(kindIn("grip", "close", "flexor-digitorum-profundus")).toBe("concentric");
+    expect(actIn("grip", "squeeze", "extensor-carpi-radialis-brevis")).toBeGreaterThan(0.1);
+    expect(actIn("grip", "open", "flexor-digitorum-profundus")).toBeLessThan(ACTIVE);
+  });
+
+  it("腿を上げる・脚を横へ上げる: 大腰筋と中殿筋が縮みながら", () => {
+    expect(kindIn("hip-flex", "raise", "psoas-major")).toBe("concentric");
+    expect(kindIn("hip-flex", "lower", "psoas-major")).toBe("eccentric");
+    expect(kindIn("hip-abd", "raise", "gluteus-medius")).toBe("concentric");
+    expect(kindIn("hip-abd", "lower", "gluteus-medius")).toBe("eccentric");
+  });
+
+  it("しゃがむ: 広筋は伸ばされながら、立ち上がると縮みながら", () => {
+    expect(kindIn("squat", "down", "vastus-lateralis")).toBe("eccentric");
+    expect(kindIn("squat", "up", "vastus-lateralis")).toBe("concentric");
+    expect(actIn("squat", "bottom", "gluteus-maximus")).toBeGreaterThan(ACTIVE);
+  });
+
+  it("膝を伸ばす・曲げる: 大腿四頭筋とハムストリング。拮抗筋は休む", () => {
+    expect(kindIn("knee-ext", "lift", "vastus-lateralis")).toBe("concentric");
+    expect(kindIn("knee-ext", "lower", "vastus-lateralis")).toBe("eccentric");
+    expect(data.get("knee-ext")!.muscles.some((m) => ["semitendinosus", "semimembranosus", "long-head-of-biceps-femoris"].includes(m.term))).toBe(false);
+    expect(kindIn("knee-flex", "lift", "semimembranosus")).toBe("concentric");
+    expect(actIn("knee-flex", "hold", "semimembranosus")).toBeLessThan(ACTIVE);
+  });
+
+  it("つま先立ちと背屈: 下腿三頭筋と前脛骨筋", () => {
+    expect(kindIn("heel-raise", "rise", "soleus")).toBe("concentric");
+    expect(kindIn("heel-raise", "lower", "soleus")).toBe("eccentric");
+    expect(data.get("heel-raise")!.muscles.some((m) => m.term === "tibialis-anterior")).toBe(false);
+    expect(kindIn("ankle-df", "hold", "tibialis-anterior")).toBe("isometric");
+    expect(data.get("ankle-df")!.muscles.some((m) => m.term === "soleus")).toBe(false);
+  });
+});
+
+describe("計算の道具", () => {
+  it("働き方の分け方", () => {
+    expect(contractionOf(0.01, -0.05)).toBe("rest");
+    expect(contractionOf(0.2, -0.05)).toBe("concentric");
+    expect(contractionOf(0.2, 0.05)).toBe("eccentric");
+    expect(contractionOf(0.2, 0)).toBe("isometric");
+    expect(Object.keys(CONTRACTION)).toHaveLength(4);
+  });
+
+  it("1周の初めと終わりはつながる（くり返しても飛ばない）", () => {
+    for (const d of data.values()) {
+      const a = poseAt(d, 0.0001);
+      const b = poseAt(d, 0.9999);
+      for (const joint of Object.keys(a)) expect(Math.abs(a[joint] - b[joint]), `${d.id} ${joint}`).toBeLessThan(2);
+    }
+  });
+
+  it("確かめるの問題は、止めた時点の答えと合う", () => {
+    let seed = 7;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    const name = (term: string) => termById.get(term)?.ja ?? term;
+    for (const info of JOINT_MOTIONS) {
+      const d = data.get(info.id)!;
+      for (let i = 0; i < 30; i++) {
+        const q = jointQuestion(rng, info, d, name);
+        expect(q.choices.length, `${info.id} ${q.prompt}`).toBeGreaterThanOrEqual(4);
+        expect(new Set(q.choices).size).toBe(q.choices.length);
+        const now = musclesAt(d, q.u!);
+        if (q.prompt.includes("いちばん強く")) {
+          const top = [...now].sort((a, b) => b.act - a.act)[0];
+          expect(q.choices[q.answer]).toBe(name(top.term));
+        } else {
+          const term = info.main.find((t) => q.prompt.includes(`、${name(t)}は`))!;
+          expect(q.choices[q.answer]).toBe(CONTRACTION[now.find((m) => m.term === term)!.kind].ja);
+        }
+      }
+    }
+  });
+});

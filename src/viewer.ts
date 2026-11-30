@@ -182,6 +182,22 @@ interface Anchor {
   joints: string[];
 }
 
+/** 関節と筋の動きの帯（区間ごとの部品。belly の区間が筋腹、ほかは腱） */
+interface KineticBand {
+  path: Anchor[];
+  parts: THREE.Mesh[];
+  material: THREE.MeshStandardMaterial;
+  belly: number;
+  radius?: number;
+}
+
+/** 関節と筋の動きの帯の見え方（色・筋腹の半径 m・濃さ 0〜1） */
+export interface KineticLook {
+  color: string;
+  width: number;
+  opacity: number;
+}
+
 /**
  * 組織ごとの質感。bump は細かい凹凸の深さ（mm）、grain はざらつきの粒の大きさ（m）、mottle は色むらの強さ、
  * deepen は色を濃くする割合（筋の赤を深く）、clearcoat はぬれた表面のつや。筋・神経の線維は GLB の頂点の向き（surfaceFiber）に沿って描く。
@@ -514,7 +530,15 @@ export class AnatomyViewer {
   /** 図のラベルを置く点（矢印の先・面の角・動きの道すじの終わり） */
   private figureAnchor: THREE.Vector3 | null = null;
   /** 関節の動き。部品ごとに効く関節（content/joints.json の並び＝根元から先へ）。size は道すじの矢印の太さの目安（映す広さ m） */
-  private motion: { from: Record<string, number>; to: Record<string, number>; start: number; size: number; meshes: Map<THREE.Mesh, string[]> } | null = null;
+  private motion: { from: Record<string, number>; to: Record<string, number>; start: number; size: number; meshes: Map<THREE.Mesh, string[]>; external?: boolean } | null = null;
+  /** 関節と筋の動き（setKinetic）。外から決めた角度（poseKinetic）で骨を動かし、筋の語ごとの帯（紡錘の筋腹と細い腱）を出す */
+  private kinetic: {
+    muscles: string[]; bands: Map<string, KineticBand[]>; built: boolean; angles: Record<string, number>; geometry: { belly: THREE.BufferGeometry; tendon: THREE.BufferGeometry };
+    /** 床に固定する関節（その関節の中心が動かないよう体全体を動かす）と、体全体の動き（骨格の群に掛ける） */
+    plant?: string; root: THREE.Matrix4; roots: THREE.Object3D[];
+    /** 隠す左側の骨の語と、その部品 */
+    hideLeft: string[]; hidden: Set<string>;
+  } | null = null;
   /** 筋の動きを見せている筋（playAction）。骨だけを見せ、起始と停止を結ぶ帯（bands）を骨と一緒に動かす */
   private actionTerm: string | null = null;
   private bands: { path: Anchor[]; segments: THREE.Mesh[]; knots: THREE.Mesh[]; ends: [THREE.Mesh, THREE.Mesh] }[] = [];
@@ -2077,7 +2101,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
 
   private refresh(): void {
     const figureId = [...this.highlighted.keys()].find((id) => termById.get(id)?.figure) ?? null;
-    if (this.actionTerm) this.prepareMotion();
+    if (this.kinetic) {
+      this.prepareMotion();
+      this.buildKinetic();
+    } else if (this.actionTerm) this.prepareMotion();
     else if (figureId !== this.figureTerm) this.setFigure(figureId);
     else this.prepareMotion(); // 骨格を読み込む前に図を出したときは、読み込んでから動かす骨を集める
     // 局所解剖の語は、境界の語（強調の色）と中を通る語（もとの色）に開いて示す。ほかの語は隠す（骨格は薄く添える）
@@ -2139,7 +2166,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       else for (const at of pin.at) spot(at, pin.r, color, pin.n, pin.one);
     }
     // 筋の動きを見せるときは骨が動くので、骨の上のスポットは出さない
-    if (this.actionTerm) {
+    if (this.actionTerm || this.kinetic) {
       spots.length = mirrored.length = 0;
       spotElements.clear();
     }
@@ -2198,13 +2225,13 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const peeled = !highlightedElements.has(elementId) && !spotElements.has(elementId);
       // 臓器の場面では、臓器の語（と強調した語）のほかは出さない
       const outsideOrgan = !!this.organ && !this.organ.elements.has(elementId) && !highlightedElements.has(elementId) && !spotElements.has(elementId);
-      mesh.visible = !(this.motion && system === "body") && !(this.actionTerm && !bone) && !hiddenByRegion && !leftSide && !outsideOrgan
+      mesh.visible = !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
         && (!this.drawing || (this.drawing.elements.has(elementId) && this.onDrawingSide(mesh)));
-      if (this.motion?.meshes.has(mesh)) {
+      if (this.motion?.meshes.has(mesh) && !this.kinetic) {
         mesh.material = this.solid(HIGHLIGHT, mesh);
-      } else if (this.actionTerm && system === "skeletal") {
+      } else if ((this.actionTerm || this.kinetic) && system === "skeletal") {
         mesh.material = this.solid(base, mesh);
       } else if (system === "body") {
         // 方向・面の図では、体の表面（浅・深の境）が分かるよう皮膚を少し濃くする
@@ -2300,6 +2327,39 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 点ごとに、いちばん近い部品を動かす関節を使う（足の指の骨のうち母趾だけが動く、など）。
    */
   private makeBands(term: Term): { from: number; to: number } | null {
+    const radius = THREE.MathUtils.clamp(this.motion!.size * 0.012, 0.003, 0.007);
+    const ball = (color: string, size: number) => {
+      const mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12), this.overlay(color));
+      mesh.renderOrder = 12;
+      return mesh;
+    };
+    for (const path of this.bandPaths(term)) {
+      const segments = path.slice(1).map(() => {
+        const segment = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 12), this.overlay(BAND_COLOR));
+        segment.renderOrder = 11;
+        return segment;
+      });
+      const knots = path.slice(1, -1).map(() => ball(BAND_COLOR, radius));
+      const ends: [THREE.Mesh, THREE.Mesh] = [ball(ORIGIN_COLOR, radius * 1.9), ball(INSERTION_COLOR, radius * 1.9)];
+      this.figureGroup.add(...segments, ...knots, ...ends);
+      this.bands.push({ path, segments, knots, ends });
+    }
+    this.updateBands(this.poseAt(0));
+    // いちばん長さの変わる帯の、動かす前と後の長さ
+    let best: { from: number; to: number } | null = null;
+    for (const { path } of this.bands) {
+      const length = (t: number) => {
+        const points = this.placed(path, this.poseAt(t));
+        return points.slice(1).reduce((sum, p, i) => sum + p.distanceTo(points[i]), 0);
+      };
+      const pair = { from: length(0), to: length(1) };
+      if (!best || Math.abs(pair.to - pair.from) / pair.from > Math.abs(best.to - best.from) / best.from) best = pair;
+    }
+    return best;
+  }
+
+  /** 筋の起始→（via）→停止の道すじ。起始の骨ごと × 停止の骨ごとに1本 */
+  private bandPaths(term: Term): Anchor[][] {
     const anchors = (kind: "origin" | "insertion"): Anchor[] => {
       const byBone = new Map<string, THREE.Vector3[]>();
       const add = (bone: string, point: THREE.Vector3) => byBone.set(bone, [...(byBone.get(bone) ?? []), point]);
@@ -2314,38 +2374,183 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const bone = termById.get(id)?.of;
       return bone && pins[id] ? [this.anchor(bone, new THREE.Vector3(...pinCenter(pins[id])))] : [];
     });
-    const radius = THREE.MathUtils.clamp(this.motion!.size * 0.012, 0.003, 0.007);
-    const ball = (color: string, size: number) => {
-      const mesh = new THREE.Mesh(new THREE.SphereGeometry(size, 16, 12), this.overlay(color));
-      mesh.renderOrder = 12;
-      return mesh;
-    };
-    for (const from of anchors("origin")) {
-      for (const to of anchors("insertion")) {
-        const path = [from, ...via, to];
-        const segments = path.slice(1).map(() => {
-          const segment = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius, 1, 12), this.overlay(BAND_COLOR));
-          segment.renderOrder = 11;
-          return segment;
-        });
-        const knots = via.map(() => ball(BAND_COLOR, radius));
-        const ends: [THREE.Mesh, THREE.Mesh] = [ball(ORIGIN_COLOR, radius * 1.9), ball(INSERTION_COLOR, radius * 1.9)];
-        this.figureGroup.add(...segments, ...knots, ...ends);
-        this.bands.push({ path, segments, knots, ends });
+    return anchors("origin").flatMap((from) => anchors("insertion").map((to) => [from, ...via, to]));
+  }
+
+  /**
+   * 関節と筋の動き（src/ui/joint-motions.ts）を始める（null でやめる）。骨格だけを見せ、joints の関節で動く骨を
+   * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す
+   */
+  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[] } | null): void {
+    this.stopAction();
+    this.setFigure(null);
+    for (const root of this.kinetic?.roots ?? []) {
+      root.matrix.identity();
+      root.matrixAutoUpdate = true;
+      root.matrixWorldNeedsUpdate = true;
+    }
+    for (const bands of this.kinetic?.bands.values() ?? []) for (const band of bands) band.material.dispose();
+    this.kinetic?.geometry.belly.dispose();
+    this.kinetic?.geometry.tendon.dispose();
+    this.kinetic = null;
+    if (spec) {
+      // 筋腹: 両端が細く中ほどが太い（高さ 1・半径 1 の紡錘）
+      const profile = Array.from({ length: 13 }, (_, i) => {
+        const y = i / 12;
+        return new THREE.Vector2(0.28 + 0.72 * Math.sin(Math.PI * y) ** 0.85, y);
+      });
+      const tendon = new THREE.CylinderGeometry(1, 1, 1, 10);
+      tendon.translate(0, 0.5, 0);
+      this.kinetic = {
+        muscles: spec.muscles, bands: new Map(), built: false, angles: {}, geometry: { belly: new THREE.LatheGeometry(profile, 18), tendon },
+        plant: spec.plant, root: new THREE.Matrix4(), roots: [], hideLeft: spec.hideLeft ?? [], hidden: new Set(),
+      };
+      const zero = Object.fromEntries(spec.joints.map((id) => [id, 0]));
+      this.motion = { from: zero, to: { ...zero }, start: 0, size: 0.3, meshes: new Map(), external: true };
+      this.prepareMotion();
+      this.buildKinetic();
+    }
+    this.refresh();
+  }
+
+  /** 骨格を読み込んでから帯を作る（読み込む前に setKinetic したときは refresh から） */
+  private buildKinetic(): void {
+    const kinetic = this.kinetic;
+    if (!kinetic || kinetic.built || !this.motion?.meshes.size) return;
+    kinetic.built = true;
+    for (const term of kinetic.hideLeft) {
+      for (const element of this.index.terms[term]?.elements ?? []) {
+        const mesh = this.meshes.get(element);
+        if (mesh && this.restCenter(mesh).x > 0.02) kinetic.hidden.add(element);
       }
     }
-    this.updateBands(this.poseAt(0));
-    // いちばん長さの変わる帯の、動かす前と後の長さ
-    let best: { from: number; to: number } | null = null;
-    for (const { path } of this.bands) {
-      const length = (t: number) => {
-        const points = this.placed(path, this.poseAt(t));
-        return points.slice(1).reduce((sum, p, i) => sum + p.distanceTo(points[i]), 0);
-      };
-      const pair = { from: length(0), to: length(1) };
-      if (!best || Math.abs(pair.to - pair.from) / pair.from > Math.abs(best.to - best.from) / best.from) best = pair;
+    // 体全体を動かすのは骨格の群（GLB の根）ごと
+    const roots = new Set<THREE.Object3D>();
+    for (const mesh of this.motion.meshes.keys()) {
+      let node: THREE.Object3D = mesh;
+      while (node.parent && node.parent !== this.scene) node = node.parent;
+      roots.add(node);
     }
-    return best;
+    kinetic.roots = [...roots];
+    for (const id of kinetic.muscles) {
+      const term = termById.get(id);
+      if (!term) continue;
+      const bands = this.bandPaths(term).map((path): KineticBand => {
+        const material = new THREE.MeshStandardMaterial({ color: "#a8a196", emissive: "#a8a196", emissiveIntensity: 0.3, roughness: 0.55, depthTest: false, transparent: true, opacity: 0.5 });
+        const parts = path.slice(1).map(() => {
+          const mesh = new THREE.Mesh(kinetic.geometry.tendon, material);
+          mesh.renderOrder = 11;
+          return mesh;
+        });
+        this.figureGroup.add(...parts);
+        return { path, parts, material, belly: 0 };
+      });
+      // 筋腹はいちばん長い区間（三角筋の起始→大結節、長腓骨筋の起始→外果の溝など）
+      for (const band of bands) {
+        const points = this.placed(band.path, {});
+        let longest = 0;
+        for (let i = 1; i < points.length; i++) if (points[i].distanceTo(points[i - 1]) > points[longest + 1].distanceTo(points[longest])) longest = i - 1;
+        band.belly = longest;
+        band.parts[longest].geometry = kinetic.geometry.belly;
+      }
+      if (bands.length) kinetic.bands.set(id, bands);
+    }
+    this.poseKinetic(kinetic.angles, {});
+  }
+
+  /** 床に固定する関節の中心が動かないよう、体全体を lean°（前へ倒す）回して動かす行列 */
+  private kineticRoot(angles: Record<string, number>, lean: number): THREE.Matrix4 {
+    const plant = this.kinetic?.plant;
+    if (!plant || !this.motion) return new THREE.Matrix4();
+    const rest = new THREE.Vector3(...joints[plant].pivot);
+    let chain: string[] = [];
+    for (const ids of this.motion.meshes.values()) if (ids.includes(plant)) chain = ids.slice(0, ids.indexOf(plant));
+    const moved = rest.clone().applyMatrix4(this.poseMatrix(chain, angles));
+    return new THREE.Matrix4().makeTranslation(rest.x, rest.y, rest.z)
+      .multiply(new THREE.Matrix4().makeRotationX(THREE.MathUtils.degToRad(lean)))
+      .multiply(new THREE.Matrix4().makeTranslation(-moved.x, -moved.y, -moved.z));
+  }
+
+  /** 帯の点（体全体の動きも掛ける） */
+  private kineticPlaced(path: Anchor[], angles: Record<string, number>, root: THREE.Matrix4): THREE.Vector3[] {
+    return this.placed(path, angles).map((point) => point.applyMatrix4(root));
+  }
+
+  /** 関節と筋の動きの姿勢（関節の角度°）と、筋の語ごとの帯の見え方（色・筋腹の半径 m・濃さ）。looks に無い筋は前のまま */
+  poseKinetic(angles: Record<string, number>, looks: Record<string, KineticLook>, lean = 0): void {
+    const kinetic = this.kinetic;
+    const motion = this.motion;
+    if (!kinetic || !motion?.external) return;
+    kinetic.angles = angles;
+    kinetic.root = this.kineticRoot(angles, lean);
+    for (const root of kinetic.roots) {
+      root.matrixAutoUpdate = false;
+      root.matrix.copy(kinetic.root);
+      root.matrixWorldNeedsUpdate = true;
+    }
+    for (const [mesh, ids] of motion.meshes) {
+      mesh.matrix.multiplyMatrices(this.poseMatrix(ids, angles), mesh.userData.rest as THREE.Matrix4);
+      mesh.matrixWorldNeedsUpdate = true;
+    }
+    const up = new THREE.Vector3(0, 1, 0);
+    for (const [id, bands] of kinetic.bands) {
+      const look = looks[id];
+      for (const band of bands) {
+        if (look) {
+          band.material.color.set(look.color);
+          band.material.emissive.set(look.color);
+          band.material.opacity = look.opacity;
+          band.radius = look.width;
+          for (const part of band.parts) part.renderOrder = 11 + Math.round(look.opacity * 4);
+        }
+        const radius = band.radius ?? 0.003;
+        const points = this.kineticPlaced(band.path, angles, kinetic.root);
+        for (const [i, part] of band.parts.entries()) {
+          const [a, b] = [points[i], points[i + 1]];
+          const direction = b.clone().sub(a);
+          const length = Math.max(direction.length(), 1e-4);
+          const r = i === band.belly ? radius : Math.max(0.0012, radius * 0.3);
+          part.position.copy(a);
+          part.scale.set(r, length, r);
+          part.quaternion.setFromUnitVectors(up, direction.normalize());
+        }
+      }
+    }
+    this.dirty = true;
+  }
+
+  /** 筋の語の筋腹の真ん中（体の座標。札を置く所）。帯が無ければ null */
+  kineticPoint(id: string): Vec3 | null {
+    const band = this.kinetic?.bands.get(id)?.[0];
+    if (!band) return null;
+    const points = this.kineticPlaced(band.path, this.kinetic!.angles, this.kinetic!.root);
+    return points[band.belly].clone().add(points[band.belly + 1]).multiplyScalar(0.5).toArray() as Vec3;
+  }
+
+  /** 帯を出せた筋の語（起始と停止の点がある筋） */
+  get kineticMuscles(): string[] {
+    return [...(this.kinetic?.bands.keys() ?? [])];
+  }
+
+  /** 関節と筋の動きの全体（poses のどの姿勢でも、動く骨と帯）が入るように from の向きから映す */
+  frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number }[], zoom = 1): void {
+    const motion = this.motion;
+    if (!this.kinetic || !motion?.external || !motion.meshes.size) return;
+    const box = new THREE.Box3();
+    const corner = new THREE.Vector3();
+    for (const { angles, lean } of poses) {
+      const root = this.kineticRoot(angles, lean);
+      for (const [mesh, ids] of motion.meshes) {
+        mesh.geometry.computeBoundingBox();
+        const bb = mesh.geometry.boundingBox!;
+        const matrix = root.clone().multiply(this.poseMatrix(ids, angles)).multiply(mesh.userData.rest as THREE.Matrix4);
+        for (let k = 0; k < 8; k++) box.expandByPoint(corner.set(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(matrix));
+      }
+      for (const bands of this.kinetic.bands.values()) for (const band of bands) for (const point of this.kineticPlaced(band.path, angles, root)) box.expandByPoint(point);
+    }
+    if (box.isEmpty()) return;
+    const radius = Math.max(0.06, box.getSize(new THREE.Vector3()).length() / 2) / zoom;
+    this.frameBox(box.getCenter(new THREE.Vector3()), radius, from);
   }
 
   /** 帯の点を、その姿勢の位置へ動かす */
@@ -2479,6 +2684,15 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       }
     }
     if (!motion.meshes.size) return; // まだ骨格を読み込んでいない
+    if (motion.external) {
+      // 関節と筋の動き: 角度は poseKinetic で外から決める（通り道の矢印は出さない）
+      for (const mesh of motion.meshes.keys()) {
+        mesh.updateMatrix();
+        mesh.userData.rest = mesh.matrix.clone();
+        mesh.matrixAutoUpdate = false;
+      }
+      return;
+    }
     // 上下に動かすだけの関節（肩甲骨の挙上）は、その関節の pivot（肩の外側）を通り道の矢印の所にする
     let tip: { center: THREE.Vector3; joints: string[]; moved: number } | null = null;
     for (const [jointId, joint] of Object.entries(joints)) {
@@ -2550,7 +2764,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
 
   private animateMotion(): void {
     const motion = this.motion;
-    if (!motion?.meshes.size) return;
+    if (!motion?.meshes.size || motion.external) return;
     const time = ((performance.now() - motion.start) / 1000) % MOTION_CYCLE;
     const t = Math.min(1, Math.max(0, (time - MOTION_HOLD) / MOTION_MOVE));
     const angles = this.poseAt(t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);

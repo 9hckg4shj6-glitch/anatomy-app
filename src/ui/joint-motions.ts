@@ -1,0 +1,273 @@
+import { termById } from "../content";
+import { h } from "../dom";
+import {
+  ACTIVE, CONTRACTION, frameAt, jointQuestion, leanAt, loadJointMotion, musclesAt, poseAt, spanSummary,
+  type Contraction, type JointMotionData, type JointMotionInfo,
+} from "../joint-motions";
+import { spanAt, spanStart } from "../motions";
+import type { KineticLook, SchematicTag } from "../viewer";
+import type { AppContext } from "./context";
+import { GUIDE_STOP, MotionCaption } from "./motion-caption";
+import { motionCheck } from "./motion-check";
+import { viewChips } from "./motion-models";
+import { CHART_W, el, relatedTerms, toggle, type Player } from "./motions";
+
+/**
+ * 動きの図鑑の「関節と筋の動き」の画面（docs/動きの図鑑.md「関節と筋の動き」）。アプリの骨格を計算した角度で動かし、
+ * 筋の起始→停止の帯を、働き方（縮みながら＝赤・伸ばされながら＝青・長さを変えずに＝黄・休み＝灰）の色と、活動の大きさの太さで見せる。
+ * 内容と計算は src/joint-motions.ts、3Dは viewer の setKinetic・poseKinetic
+ */
+
+const nameOf = (term: string) => termById.get(term)?.ja ?? term;
+/** 隠す左の手足の骨（右の手足の動きが奥の左に重ならないように） */
+const ARM_BONES = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand"];
+const LEG_BONES = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot"];
+
+/** 帯の見え方。活動 0.5 で太さがいっぱい。masked（問題の間）は働き方の色を伏せる */
+function bandLook(kind: Contraction, act: number, peak: number, showRest: boolean, masked: boolean): KineticLook {
+  if (kind === "rest") return { color: CONTRACTION.rest.color, width: 0.0022, opacity: showRest ? 0.42 : 0 };
+  const level = Math.min(1, act / Math.max(0.12, Math.min(0.5, peak)));
+  return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level };
+}
+
+export async function jointMotionScene(ctx: AppContext, player: Player, info: JointMotionInfo): Promise<void> {
+  const { viewer, panel } = ctx;
+  ctx.hint("読み込み中…");
+  const [data] = await Promise.all([loadJointMotion(info.id), viewer.show({ systems: ["skeletal"] })]);
+  if (ctx.signal.aborted) return;
+  ctx.hint("");
+  viewer.setStage(null);
+  viewer.highlight([]);
+  const hideLeft = info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
+  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft });
+  const drawn = new Set(viewer.kineticMuscles);
+  const peak = new Map(data.muscles.map((m) => [m.term, Math.max(...m.act)]));
+  const period = () => data.period;
+  player.defaultSpeed(0.5);
+
+  // ---------------------------------------------------------------- 字幕と学ぶ流れ
+  const spans = data.spans;
+  const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period()),
+    spans.map((span) => ({ label: info.spans[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
+  const poses = Array.from({ length: 12 }, (_, i) => ({ angles: poseAt(data, i / 12), lean: leanAt(data, i / 12) }));
+  const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9);
+  frame();
+  // 字幕の高さが決まってから映し直す（はじめは字幕の分を少なく見積もることがある）
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!ctx.signal.aborted) frame();
+  }));
+
+  const nowName = h("strong", { class: "motion-now-name" });
+  const nowNote = h("p", { class: "motion-now-note" });
+  const nowLook = h("p", { class: "motion-look" });
+  const nowWhy = h("p", { class: "motion-why" });
+  const flow = h("ol", { class: "motion-steps motion-flow joint-flow" }, ...spans.map((span, i) => h("li", {},
+    h("button", { type: "button", class: "motion-flow-item", onClick: () => caption.go(i) }, info.spans[span.key]?.ja ?? span.key))));
+  caption.onStep((index) => {
+    const text = info.spans[spans[index].key];
+    nowName.textContent = text?.ja ?? "";
+    nowNote.textContent = text?.note ?? "";
+    nowLook.replaceChildren(...(text?.look ? [h("b", {}, "ここを見る"), text.look] : []));
+    nowWhy.replaceChildren(...(text?.why ? [h("b", {}, "なぜ"), text.why] : []));
+    for (const [i, li] of [...flow.children].entries()) {
+      li.classList.toggle("on", i === index);
+      li.classList.toggle("done", i < index);
+    }
+  });
+
+  // ---------------------------------------------------------------- 3Dの札（今働いている筋のうち大きい順に5つ）
+  const tags = new Map<string, { tag: SchematicTag; state: HTMLElement }>();
+  for (const m of data.muscles) {
+    if (!drawn.has(m.term)) continue;
+    const state = h("b", { class: "stage-tag-state" });
+    const element = h("div", { class: `stage-tag joint-tag${info.main.includes(m.term) ? " main" : ""}` }, nameOf(m.term), state);
+    element.hidden = true;
+    tags.set(m.term, { tag: { element, at: [0, 0, 0] }, state });
+  }
+  viewer.setTags([...tags.values()].map((t) => t.tag));
+  let showTags = true;
+  let showRest = true;
+  let masked = false;
+
+  // ---------------------------------------------------------------- 今働いている筋
+  const live = h("ul", { class: "joint-live", "aria-live": "off" });
+  const liveRows = new Map<string, { li: HTMLElement; bar: HTMLElement; state: HTMLElement }>();
+  for (const m of data.muscles) {
+    const bar = h("i", { class: "joint-live-bar" });
+    const state = h("span", { class: "joint-live-state" });
+    const li = h("li", {}, h("a", { href: `#/explore/${m.term}`, class: "joint-live-name" }, nameOf(m.term), info.main.includes(m.term) ? h("small", {}, " 主") : ""),
+      h("span", { class: "joint-live-meter" }, bar), state);
+    liveRows.set(m.term, { li, bar, state });
+  }
+  const showLive = (now: ReturnType<typeof musclesAt>) => {
+    const order = [...now].sort((a, b) => b.act - a.act);
+    const shown = order.filter((m) => m.act >= ACTIVE).slice(0, 7);
+    live.replaceChildren(...(shown.length ? shown.map((m) => {
+      const row = liveRows.get(m.term)!;
+      row.bar.style.width = `${Math.min(100, m.act * 100 / 0.6)}%`;
+      row.bar.style.background = CONTRACTION[m.kind].color;
+      row.state.textContent = `${CONTRACTION[m.kind].short} ${Math.round(m.act * 100)}%`;
+      row.state.style.color = CONTRACTION[m.kind].color;
+      return row.li;
+    }) : [h("li", { class: "muted" }, "どの筋もほとんど働いていない")]));
+  };
+
+  // ---------------------------------------------------------------- グラフ（角度と、筋ごとの働き方の帯）
+  const graph = timeline(data, info, (u) => player.seek(u, period()));
+
+  let lastK = -1;
+  player.onFrame((time) => {
+    const u = (time / period()) % 1;
+    const pose = poseAt(data, u);
+    const now = musclesAt(data, u);
+    const looks: Record<string, KineticLook> = {};
+    for (const m of now) looks[m.term] = bandLook(m.kind, m.act, peak.get(m.term) ?? 1, showRest, masked);
+    viewer.poseKinetic(pose, looks, leanAt(data, u));
+    const at = spanAt(spans, u);
+    const text = info.spans[spans[at.index].key];
+    caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
+    graph.cursor(u);
+    // 札: 大きい順に5つ（問題の間は出さない）
+    const top = new Set(masked || !showTags ? [] : [...now].filter((m) => m.act >= 0.04 && tags.has(m.term)).sort((a, b) => b.act - a.act).slice(0, 5).map((m) => m.term));
+    for (const m of now) {
+      const t = tags.get(m.term);
+      if (!t) continue;
+      const on = top.has(m.term);
+      if (t.tag.element.hidden === on) t.tag.element.hidden = !on;
+      if (!on) continue;
+      t.tag.at = viewer.kineticPoint(m.term) ?? t.tag.at;
+      const label = `${CONTRACTION[m.kind].short}`;
+      if (t.state.textContent !== label) t.state.textContent = label;
+      t.tag.element.style.setProperty("--joint", CONTRACTION[m.kind].color);
+    }
+    const { k } = frameAt(data, u);
+    if (k !== lastK) {
+      lastK = k;
+      showLive(now);
+    }
+  });
+
+  // ---------------------------------------------------------------- 欄
+  const main = info.main.filter((term) => termById.has(term));
+  const legend = h("ul", { class: "joint-legend", "aria-label": "帯の色" }, ...(["concentric", "eccentric", "isometric", "rest"] as Contraction[]).map((kind) =>
+    h("li", {}, h("i", { style: `background:${CONTRACTION[kind].color}` }), CONTRACTION[kind].ja)));
+  const roles = h("div", { class: "joint-roles" },
+    h("p", {}, h("b", {}, "主に動かす筋（主動作筋）"), " ", ...main.map((term) => h("a", { class: "chip", href: `#/explore/${term}` }, nameOf(term)))),
+    info.antagonists.length ? h("p", {}, h("b", {}, "反対に動かす筋（拮抗筋）"), " ", ...info.antagonists.map((term) => h("a", { class: "chip", href: `#/explore/${term}` }, nameOf(term)))) : "",
+    h("p", { class: "home-note" }, spanTable(data, info)),
+  );
+  const added = data.muscles.filter((m) => m.added).map((m) => nameOf(m.term));
+  const views: [string, () => void][] = [
+    ["はじめの向き", () => frame()],
+    ["右から", () => frame([-1, 0.12, 0.05])],
+    ["前から", () => frame([-0.15, 0.12, 1])],
+    ["後ろから", () => frame([-0.2, 0.2, -1])],
+    ["上から", () => frame([-0.2, 1, 0.35])],
+  ];
+  panel.replaceChildren(
+    h("div", { class: "motion-head" }, h("h2", {}, info.ja), h("span", { class: "muted", lang: "en" }, info.en)),
+    h("p", { class: "motion-lead" }, info.setup),
+    h("section", { class: "motion-goals", "aria-label": "この動きで学ぶこと" }, h("h3", {}, "この動きで学ぶこと"), h("ol", {}, ...info.goals.map((goal) => h("li", {}, goal)))),
+    player.controls(period, "1回"),
+    h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy)),
+    h("h3", { class: "list-title" }, "今働いている筋"),
+    live,
+    legend,
+    h("p", { class: "home-note" }, "3Dの帯は筋の起始と停止を結んだもの。太いほど強く働いている（活動＝その筋が出せる力の何%を出しているか）。"),
+    graph.svg,
+    h("h3", { class: "list-title" }, "学ぶ流れ"),
+    flow,
+    h("h3", { class: "list-title" }, "この動きの筋"),
+    roles,
+    h("h3", { class: "list-title" }, "覚えること"),
+    h("ul", { class: "motion-points" }, ...info.points.map((point) => h("li", {}, point))),
+    h("h3", { class: "list-title" }, "確かめる"),
+    motionCheck(ctx, {
+      make: (rng) => jointQuestion(rng, info, data, nameOf),
+      show: (q) => player.seek(q.u ?? 0, period()),
+      mask: (on) => {
+        masked = on;
+        caption.mask(on);
+      },
+    }),
+    h("h3", { class: "list-title" }, "見方"),
+    viewChips(views),
+    toggle("筋の名前の札を出す", showTags, (on) => {
+      showTags = on;
+    }),
+    toggle("働いていない筋も薄く出す", showRest, (on) => {
+      showRest = on;
+    }),
+    h("h3", { class: "list-title" }, "関係する語"),
+    relatedTerms([...new Set([...main, ...info.antagonists])]),
+    h("p", { class: "plate-credit muted" },
+      `筋の働きは MyoSuite の筋骨格モデル（myo_sim の ${data.limb === "upper" ? "MyoArm：MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から" : "MyoLeg：Rajagopal ら 2016 から"}、Apache License 2.0）を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る）。実際の筋電図とは違うことがある。`,
+      added.length ? ` ${added.join("・")}はこのモデルに無いので、肩甲骨を回す分を受け持つ筋として足した。` : ""),
+  );
+  player.startHint();
+}
+
+/** 区分ごとの主動作筋の働き方（例: 持ち上げる＝縮みながら／下ろす＝伸ばされながら） */
+function spanTable(data: JointMotionData, info: JointMotionInfo): string {
+  const term = info.main.find((t) => data.muscles.some((m) => m.term === t)) ?? data.muscles[0]?.term;
+  if (!term) return "";
+  const parts = data.spans.filter((span) => span.to - span.from > 0.08).map((span) => {
+    const { kind } = spanSummary(data, span, term);
+    return `${info.spans[span.key]?.ja ?? span.key}＝${CONTRACTION[kind].short}`;
+  });
+  return `${nameOf(term)}の働き方: ${parts.join("／")}`;
+}
+
+/** 角度（いちばん大きく動く関節）と、筋ごとの働き方の帯（色＝働き方・濃さ＝活動）。押すとその時点へ */
+function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number) => void): { svg: SVGSVGElement; cursor: (u: number) => void } {
+  const labelW = 150;
+  const x = (u: number) => labelW + u * (CHART_W - labelW - 8);
+  const rows = [
+    ...info.main.filter((t) => data.muscles.some((m) => m.term === t)),
+    ...data.muscles.map((m) => m.term).filter((t) => !info.main.includes(t)),
+  ].map((t) => data.muscles.find((m) => m.term === t)!).filter((m) => Math.max(...m.act) >= 0.05).slice(0, 10);
+  const top = 22;
+  const angleH = 56;
+  const rowH = 17;
+  const height = top + angleH + 10 + rows.length * rowH + 8;
+  const svg = el("svg", { viewBox: `0 0 ${CHART_W} ${height}`, class: "motion-chart joint-chart", role: "img", "aria-label": "角度と筋の働き方の時間の流れ" });
+  // 区分
+  for (const span of data.spans) {
+    svg.append(el("line", { x1: x(span.from), x2: x(span.from), y1: 0, y2: height, stroke: "#e3ddd2", "stroke-width": 1 }));
+    if (span.to - span.from > 0.07) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, info.spans[span.key]?.ja ?? span.key));
+  }
+  // 角度
+  const joint = data.moving.slice().sort((a, b) => range(data.pose[b]) - range(data.pose[a]))[0];
+  if (joint) {
+    const values = data.pose[joint];
+    const lo = Math.min(...values);
+    const hi = Math.max(...values);
+    const y = (v: number) => top + angleH * (1 - (v - lo) / (hi - lo || 1));
+    const n = values.length;
+    const d = values.map((v, i) => `${i ? "L" : "M"}${x(i / n).toFixed(1)} ${y(v).toFixed(1)}`).join(" ") + ` L${x(1).toFixed(1)} ${y(values[0]).toFixed(1)}`;
+    svg.append(el("path", { d, fill: "none", stroke: "#2b2a27", "stroke-width": 2.2, "stroke-linejoin": "round" }));
+    svg.append(el("text", { x: 4, y: top + 14, class: "motion-axis", fill: "#2b2a27" }, "関節の角度"),
+      el("text", { x: 4, y: top + 30, class: "motion-axis", fill: "#77736a" }, `${Math.round(lo)}°〜${Math.round(hi)}°`));
+  }
+  // 筋ごとの帯
+  rows.forEach((m, r) => {
+    const y0 = top + angleH + 10 + r * rowH;
+    svg.append(el("text", { x: 4, y: y0 + 12, class: "motion-axis", fill: info.main.includes(m.term) ? "#2b2a27" : "#77736a" }, nameOf(m.term).slice(0, 11)));
+    const peakAct = Math.max(...m.act);
+    for (let k = 0; k < data.frames; k++) {
+      const kind = m.act[k] < ACTIVE ? "rest" : m.speed[k] < -0.004 ? "concentric" : m.speed[k] > 0.004 ? "eccentric" : "isometric";
+      const opacity = kind === "rest" ? 0.12 : 0.25 + 0.75 * Math.min(1, m.act[k] / Math.max(0.12, Math.min(0.5, peakAct)));
+      svg.append(el("rect", { x: x(k / data.frames), y: y0 + 2, width: (CHART_W - labelW - 8) / data.frames + 0.4, height: rowH - 4, fill: CONTRACTION[kind as Contraction].color, "fill-opacity": opacity.toFixed(2) }));
+    }
+  });
+  const line = el("line", { x1: x(0), x2: x(0), y1: 0, y2: height, class: "motion-cursor" });
+  svg.append(line);
+  svg.addEventListener("click", (event) => {
+    const box = svg.getBoundingClientRect();
+    const px = ((event.clientX - box.left) / box.width) * CHART_W;
+    seek(Math.min(0.999, Math.max(0, (px - labelW) / (CHART_W - labelW - 8))));
+  });
+  return { svg, cursor: (u) => { const v = x(((u % 1) + 1) % 1).toFixed(1); line.setAttribute("x1", v); line.setAttribute("x2", v); } };
+}
+
+const range = (values: number[] | undefined) => (values ? Math.max(...values) - Math.min(...values) : 0);

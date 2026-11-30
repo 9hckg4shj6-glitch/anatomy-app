@@ -24,7 +24,10 @@ const SHOTS = [
   { id: "heartbeat", span: 1, crop: 0.92 },
   { id: "conduction", span: 4, crop: 0.92 },
   { id: "circulation", span: null, crop: 1 },
-];
+  // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
+  ...["elbow-flex", "elbow-ext", "shoulder-abd", "shoulder-flex", "shoulder-ext", "shoulder-rot", "forearm-rot", "wrist-ext", "grip",
+    "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df"].map((id) => ({ id, span: 1, crop: 1, joint: true })),
+].filter((shot) => !process.env.ONLY || process.env.ONLY.split(",").includes(shot.id));
 
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
@@ -53,6 +56,11 @@ for (const shot of SHOTS) {
     await page.locator(".motion-caption-play").click();
   } else {
     await page.locator(".motion-caption-span").nth(shot.span).click();
+  }
+  // 関節と筋の動きは、3Dの欄だけを大きくして（字幕を隠して）動きの全体が入るように映し直す
+  if (shot.joint) {
+    await page.addStyleTag({ content: ".motion-caption { display: none !important; }" });
+    await page.getByText("はじめの向き").first().click();
   }
   await page.waitForTimeout(1500);
   await page.addStyleTag({ content: HIDE });

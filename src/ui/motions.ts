@@ -13,6 +13,8 @@ import { breathQuestion, conductionQuestion, heartQuestion } from "../motion-qui
 import { breathCaption, heartCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
 import { motionModelScene } from "./motion-models";
+import { JOINT_MOTIONS, jointMotionById } from "../joint-motions";
+import { jointMotionScene } from "./joint-motions";
 import { segmented } from "./settings-kit";
 
 export { MOTIONS, type MotionItem } from "../motion-list";
@@ -44,10 +46,14 @@ export function playRate(speed: number, guided: boolean, span: number | null): n
 export async function motionScreen(ctx: AppContext, arg: string): Promise<void> {
   const [id, mode] = arg.split("/");
   const item = MOTIONS.find((motion) => motion.id === id);
-  if (!item) return motionList(ctx);
+  const joint = jointMotionById.get(id);
+  if (!item && !joint) return motionList(ctx);
   ctx.fold(false);
   const player = new Player(ctx);
   ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
+  // 関節と筋の動き（src/ui/joint-motions.ts）
+  if (joint) return jointMotionScene(ctx, player, joint);
+  if (!item) return;
   // はじめは「わかりやすい模型」（src/ui/motion-models.ts）、#/motions/<ID>/real は実際の形（アプリの3Dの形を動かす）
   if (mode !== "real") return motionModelScene(ctx, player, item);
   if (item.id === "breathing") await breathingScene(ctx, player);
@@ -85,7 +91,22 @@ function motionList(ctx: AppContext): void {
         h("span", { class: "organ-name" }, motion.ja),
         h("span", { class: "organ-meta motion-lead" }, motion.lead)));
     })),
-    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデルから。くわしくは「出典・クレジット」に。"),
+    h("h3", { class: "list-title", id: "joint-motions" }, "関節と筋の動き"),
+    h("p", { class: "muted" }, "ふだんの動きで、どの筋が・どれだけ・どう働くか（縮みながら・伸ばされながら・長さを変えずに）を、筋骨格モデルで計算して骨と筋の帯で見せます。"),
+    ...(["upper", "lower"] as const).map((limb) => h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": limb === "upper" ? "上肢" : "下肢" },
+      ...JOINT_MOTIONS.filter((motion) => motion.limb === limb).map((motion) => {
+        const art = h("img", { class: "organ-thumb motion-photo", src: `${import.meta.env.BASE_URL}motions/thumbs/${motion.id}.webp`, alt: "", loading: "lazy", decoding: "async" });
+        art.addEventListener("error", () => {
+          const icon = h("span", { class: "organ-thumb motion-thumb", style: `--motion:${motion.color}`, "aria-hidden": "true" });
+          icon.innerHTML = `<svg viewBox="0 0 24 24">${motion.icon}</svg>`;
+          art.replaceWith(icon);
+        }, { once: true });
+        return h("li", {}, h("a", { class: "organ-card", href: `#/motions/${motion.id}` },
+          art,
+          h("span", { class: "organ-name" }, motion.ja),
+          h("span", { class: "organ-meta motion-lead" }, motion.lead)));
+      }))),
+    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは MyoSuite の筋骨格モデル（Apache-2.0）から。くわしくは「出典・クレジット」に。"),
   );
 }
 
@@ -162,6 +183,7 @@ export class Player {
     viewer.setTags(null);
     viewer.restoreDeform();
     viewer.setStage(null);
+    viewer.setKinetic(null);
     viewer.setSection(null);
     viewer.setFrameInset(0);
     viewer.onPick = null;
