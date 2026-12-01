@@ -230,7 +230,7 @@
       "title": "脊柱・肋骨・骨盤の関節（向き合う関節面）",
       "group": "体幹と頭",
       "intro": [
-        "関節（joint）（滑膜性（synovial）の連結）は、関節包（joint capsule）に包まれた関節腔（joint cavity）をはさんで、2つの骨（bone）の関節面（articular surface）が向き合う連結。晒した骨では関節包・関節軟骨（articular cartilage）・靱帯（ligament）はなくなっているので、どの骨のどの面が向き合うかで関節を理解する。3Dでは向き合う関節面を橙色で示す。",
+        "関節（joint）（滑膜性（synovial）の連結）は、関節包（joint capsule）に包まれた関節腔（joint cavity）をはさんで、2つの骨（bone）の関節面（articular surface）が向き合う連結。骨の標本には関節包も関節軟骨（articular cartilage）も靱帯（ligament）も残っていないので、骨で関節を学ぶときは、どの骨のどの面どうしが向き合うかに目を向ける。3Dでは向き合う関節面を橙色で示す。",
         "骨の連結には、線維性（fibrous）の連結（縫合（suture）・靱帯結合（syndesmosis））、軟骨性（cartilaginous）の連結（椎間円板（intervertebral disc）・恥骨結合（pubic symphysis））、滑膜性の連結（関節）の3つがある。頭の回旋（rotation）は環軸関節（atlanto-axial joint）で、うなずきは環椎後頭関節（atlanto-occipital joint）で行い、脊柱（vertebral column）の大きな動きは椎骨（vertebra）どうしの小さな動きの合計になる。"
       ],
       "terms": [
@@ -255,7 +255,7 @@
           "level": 2,
           "kanji": "外側にある環椎と軸椎の関節",
           "etym": "atlanto-「環椎の」＋ axial「軸椎の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "環椎（atlas）の下関節窩（inferior articular facet）と軸椎（axis）の上関節面（superior articular surface）の間の左右1対の関節（joint）（平面関節（plane joint））。頭を回すとき、環椎がこの面の上をすべる。左右の環椎後頭関節（atlanto-occipital joint）・正中環軸関節（median atlanto-axial joint）とまとめて頭関節（craniovertebral joints）ともいう。",
+          "note": "環椎（atlas）の下関節窩（inferior articular facet）と軸椎（axis）の上関節面（superior articular surface）が向き合う関節（joint）で、左右に1つずつある（平面関節（plane joint））。頭を回すとき、環椎がこの面の上をすべる。左右の環椎後頭関節（atlanto-occipital joint）・正中環軸関節（median atlanto-axial joint）とまとめて頭関節（craniovertebral joints）ともいう。",
           "region": {"bounds": ["inferior-articular-facet-of-atlas", "superior-articular-facet-of-axis"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.0184, 1.4629, 0.0758], "from": [-1, 0, 0.4], "size": 0.05}, "prompt": "環椎の下関節窩と軸椎の上関節面がつくる関節は？"}
         },
         {
@@ -549,7 +549,7 @@
       "group": "上肢",
       "intro": [
         "肘関節（elbow joint）は、腕尺関節（humero-ulnar joint）・腕橈関節（humeroradial joint）・上橈尺関節（proximal radio-ulnar joint）の3つが1つの関節包（joint capsule）に包まれた複関節（compound joint）。前腕（forearm）の回内（pronation）・回外（supination）は、上橈尺関節と下橈尺関節（distal radio-ulnar joint）で橈骨（radius）が尺骨（ulna）のまわりを回る動き（回外位（supinated position）で2つの骨（bone）は平行、回内位（pronated position）で交差する）。",
-        "上腕骨（humerus）から脊柱（vertebral column）までは、肩関節（shoulder joint） → 肩甲骨（scapula） → 肩鎖関節（acromioclavicular joint） → 鎖骨（clavicle） → 胸鎖関節（sternoclavicular joint） → 胸骨（sternum） → 胸肋関節（sternocostal joints） → 肋骨（ribs） → 肋骨頭関節（joint of head of rib）・肋横突関節（costotransverse joint） → 胸椎（thoracic vertebrae）と、回り道でつながる。上肢（upper limb）が体幹（trunk）に対して自由に動くための仕組み。"
+        "上腕骨（humerus）から脊柱（vertebral column）までは、肩関節（shoulder joint） → 肩甲骨（scapula） → 肩鎖関節（acromioclavicular joint） → 鎖骨（clavicle） → 胸鎖関節（sternoclavicular joint） → 胸骨（sternum） → 胸肋関節（sternocostal joints） → 肋骨（ribs） → 肋骨頭関節（joint of head of rib）・肋横突関節（costotransverse joint） → 胸椎（thoracic vertebrae）と、回り道でつながる。この長いつながりのおかげで、腕（arm）は胴に対して広い範囲を動ける。"
       ],
       "terms": [
         {
@@ -1114,7 +1114,7 @@
           "level": 2,
           "kanji": "足根骨と中足骨の関節",
           "etym": "tarso-「足根の」＋ metatarsal「中足骨の」。articulatio ← ラテン語 articulus「小さな関節」",
-          "note": "3つの楔状骨（cuneiform bones）・立方骨（cuboid）と5本の中足骨（metatarsals）の底の間の関節（joint）（リスフラン関節（Lisfranc joint））。ほぼ一列に並ぶが、第2中足骨（second metatarsal）の底だけは後ろへ入り込んで楔状骨の間にはまるので、動きはごく小さい。手根中手関節（carpometacarpal joint）と同じく、足根骨（tarsal bones）と中足骨は1対1には対応しない。",
+          "note": "3つの楔状骨（cuneiform bones）・立方骨（cuboid）と5本の中足骨（metatarsals）の底の間の関節（joint）（リスフラン関節（Lisfranc joint））。関節の線はおおむね横一線だが、第2中足骨（second metatarsal）の底だけが奥へ差しこまれて3つの楔状骨に囲まれ、かぎのようにかみ合うので、ほとんど動かない。手根中手関節（carpometacarpal joint）と同じく、足根骨（tarsal bones）と中足骨は1対1には対応しない。",
           "region": {"bounds": ["base-of-metatarsal"], "contents": ["cuneiforms", "cuboid"], "boundsLabel": "向き合う関節面", "contentsLabel": "関節する足根骨", "outline": [[-0.075, -0.025, 0.142],[-0.083, -0.022, 0.136],[-0.088, -0.021, 0.13],[-0.094, -0.024, 0.133],[-0.1036, -0.03, 0.1227],[-0.109, -0.037, 0.112],[-0.115, -0.045, 0.099]], "open": true, "view": {"target": [-0.1048, -0.0307, 0.1178], "from": [0, 1, 0.3], "size": 0.1}, "prompt": "橙色の線で示す、足根骨と中足骨の間の関節は？"}
         },
         {
