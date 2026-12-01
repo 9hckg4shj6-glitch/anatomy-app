@@ -12,31 +12,73 @@
 import { CacheableResponsePlugin } from "workbox-cacheable-response";
 import { clientsClaim } from "workbox-core";
 import { ExpirationPlugin } from "workbox-expiration";
-import { addPlugins, cleanupOutdatedCaches, createHandlerBoundToURL, precacheAndRoute } from "workbox-precaching";
+import { cleanupOutdatedCaches, PrecacheController, PrecacheRoute } from "workbox-precaching";
 import { NavigationRoute, registerRoute } from "workbox-routing";
 import { CacheFirst, StaleWhileRevalidate } from "workbox-strategies";
 
+interface ExtendableEvent extends Event { waitUntil(promise: Promise<unknown>): void }
 declare const self: { __WB_MANIFEST: (string | { url: string; revision: string | null })[]; skipWaiting(): Promise<void> } & typeof globalThis;
 
 // 新しい版は待たずに入れかわる（ページの側で、レッスンの途中でなければ読み直す。src/main.ts）
 void self.skipWaiting();
 clientsClaim();
 
-// revision つきのファイルは、取り込むときに workbox が cache: "reload" で取りに行く。そのときだけアドレスに印を付ける
+// revision つきのファイルは、取り込むときに cache: "reload" で取りに行く。そのときだけアドレスに印を付ける
 // （保存する名前は workbox が決めるので、印は保存に残らない）
-addPlugins([{
-  requestWillFetch: async ({ request }) => {
-    if (request.cache !== "reload") return request;
-    const url = new URL(request.url);
-    if (url.origin !== location.origin) return request;
-    url.searchParams.set("__fresh", Date.now().toString(36));
-    return new Request(url.toString(), { credentials: request.credentials, cache: "reload", integrity: request.integrity || undefined });
-  },
-}]);
+const precache = new PrecacheController({
+  plugins: [{
+    requestWillFetch: async ({ request }) => {
+      if (request.cache !== "reload") return request;
+      const url = new URL(request.url);
+      if (url.origin !== location.origin) return request;
+      url.searchParams.set("__fresh", Date.now().toString(36));
+      return new Request(url.toString(), { credentials: request.credentials, cache: "reload", integrity: request.integrity || undefined });
+    },
+  }],
+});
+precache.addToCacheList(self.__WB_MANIFEST);
 
-precacheAndRoute(self.__WB_MANIFEST);
+/**
+ * 取り込み（2026-12-01）。workbox はファイルを1つずつ順に取るので、版が変わったときに十数個のファイルを取り直すと、
+ * 1つごとの待ち（スマホの回線で 0.2〜0.5 秒）が積み重なり、「最新版に更新」に十数秒〜数十秒かかっていた。
+ * そこで先に、保存に無いファイルだけを同時に 6 つずつ取っておく（workbox の取り方 strategy.handleAll をそのまま使う）。
+ * そのあとの workbox の取り込みは、保存にあるかを確かめるだけになる。先に取るのに失敗したファイルは、workbox がもう一度取る
+ */
+const PARALLEL = 6;
+async function prefetchMissing(event: ExtendableEvent): Promise<void> {
+  const cache = await caches.open(precache.strategy.cacheName);
+  const missing: [string, string][] = [];
+  for (const [url, cacheKey] of precache.getURLsToCacheKeys()) {
+    if (!(await cache.match(cacheKey))) missing.push([url, cacheKey]);
+  }
+  let next = 0;
+  const worker = async () => {
+    while (next < missing.length) {
+      const [url, cacheKey] = missing[next++];
+      const request = new Request(url, {
+        integrity: precache.getIntegrityForCacheKey(cacheKey),
+        // workbox と同じ: revision つき（保存の名前に __WB_REVISION__ が付く）は控えを通らずに取る
+        cache: cacheKey === url ? "default" : "reload",
+        credentials: "same-origin",
+      });
+      try {
+        await Promise.all(precache.strategy.handleAll({ params: { cacheKey }, request, event }));
+      } catch {
+        // 下の workbox の取り込みでもう一度取る
+      }
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(PARALLEL, missing.length) }, worker));
+}
+
+self.addEventListener("install", (event) => {
+  const install = event as ExtendableEvent;
+  install.waitUntil(prefetchMissing(install).catch(() => {}).then(() => precache.install(install as never)));
+});
+self.addEventListener("activate", (event) => (event as ExtendableEvent).waitUntil(precache.activate(event as never)));
+registerRoute(new PrecacheRoute(precache));
 cleanupOutdatedCaches();
-registerRoute(new NavigationRoute(createHandlerBoundToURL("index.html")));
+registerRoute(new NavigationRoute(precache.createHandlerBoundToURL("index.html")));
 
 // GLB と音声・平面図は開いたときに保存する（どれもファイル名に中身のハッシュが入っている）
 registerRoute(

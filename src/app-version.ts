@@ -146,9 +146,17 @@ export async function updateToLatest(onStatus: (text: string) => void): Promise<
   if (container?.controller) {
     const latest = await fetchLatestBuild();
     if (latest && !sameBuild(latest, currentBuild)) {
-      onStatus("新しい版を取り込んでいます…（数十秒かかることがあります）");
+      onStatus("新しい版を取り込んでいます…");
       try {
         const registration = await registerWorker(latest);
+        // 開いたときの確かめ（checkForUpdate）で、もう入れかわっていたとき: 保存は新しい版なので、読み直すだけでよい
+        // （下の reloadFresh だと、保存を消して全部を取り直すことになる）
+        const target = new URL(workerUrl(latest), location.href).href;
+        if (registration?.active?.scriptURL === target && !registration.installing && !registration.waiting) {
+          onStatus("新しい版に切りかえます…");
+          location.reload();
+          return;
+        }
         if (registration && (registration.installing || registration.waiting) && (await waitForNewWorker(registration, 90_000))) {
           onStatus("新しい版に切りかえます…");
           location.reload();
