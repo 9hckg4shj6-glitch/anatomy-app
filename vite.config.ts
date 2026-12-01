@@ -122,7 +122,6 @@ export default defineConfig({
     organSplit(),
     versionFile(),
     VitePWA({
-      registerType: "autoUpdate",
       manifest: {
         name: "からだ見聞録",
         short_name: "からだ見聞録",
@@ -142,7 +141,13 @@ export default defineConfig({
           { src: "icons/maskable-512.png", sizes: "512x512", type: "image/png", purpose: "maskable" }
         ]
       },
-      workbox: {
+      // Service Worker は src/sw.ts（保存のしかたもそこに書く）。登録はページの側で、版ごとのアドレスで行う（src/app-version.ts）。
+      // 2026-12-01 に generateSW から移した（公開先の配信網の控えで、更新しても古い版に戻っていたため。理由は src/sw.ts）
+      strategies: "injectManifest",
+      srcDir: "src",
+      filename: "sw.ts",
+      injectRegister: false,
+      injectManifest: {
         // GLB と音声は数MBになるのでプリキャッシュせず、開いたときに保存する。
         // どちらもファイル名に中身のハッシュが入っている（scripts/build-models.mjs, build-audio.mjs）ので、
         // CacheFirst でも作り直した版が古いまま残ることはない。
@@ -156,47 +161,7 @@ export default defineConfig({
         // 語の内容（content/terms）と臓器の図（content/organs.json）は JS に入るので、語や図が増えると既定の 2 MiB を超える。
         // 超えるとオフラインで開けなくなる（2026-11-20 に JS が 4.2MB になり 4 MiB を超えたので 6 MiB に）
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,
-        runtimeCaching: [
-          {
-            urlPattern: ({ url }) => url.pathname.includes("/models/") && url.pathname.endsWith(".glb"),
-            handler: "CacheFirst",
-            options: {
-              cacheName: "anatomy-models-v1",
-              expiration: { maxEntries: 40 },
-              cacheableResponse: { statuses: [0, 200] }
-            }
-          },
-          {
-            urlPattern: ({ url }) => url.pathname.includes("/plates/") && url.pathname.endsWith(".webp"),
-            handler: "CacheFirst",
-            options: {
-              cacheName: "anatomy-plates-v1",
-              // 平面図と、その小さな絵（plates/thumbs/）の両方
-              expiration: { maxEntries: 800 },
-              cacheableResponse: { statuses: [0, 200] }
-            }
-          },
-          {
-            // 使い方の絵はファイル名にハッシュが無いので、新しい版があれば裏で取り直す
-            urlPattern: ({ url }) => url.pathname.includes("/guide/") && url.pathname.endsWith(".webp"),
-            handler: "StaleWhileRevalidate",
-            options: {
-              cacheName: "anatomy-guide-v1",
-              expiration: { maxEntries: 40 },
-              cacheableResponse: { statuses: [0, 200] }
-            }
-          },
-          {
-            urlPattern: ({ url }) => url.pathname.includes("/audio/"),
-            handler: "CacheFirst",
-            options: {
-              cacheName: "anatomy-audio-v1",
-              expiration: { maxEntries: 3000 },
-              cacheableResponse: { statuses: [0, 200] }
-            }
-          }
-        ]
-      }
+      },
     })
   ]
 });

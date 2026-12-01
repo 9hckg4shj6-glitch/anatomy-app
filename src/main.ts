@@ -29,7 +29,7 @@ import { settingsScreen } from "./ui/settings-screen";
 import { setupSplitter } from "./ui/splitter";
 import { stageTip } from "./ui/stage-tip";
 import { AnatomyViewer } from "./viewer";
-import { clearFreshMark } from "./app-version";
+import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-version";
 
 const stage = document.getElementById("stage")!;
 const panel = document.getElementById("panel")!;
@@ -199,9 +199,12 @@ if (serviceWorker?.controller) {
     if (canReload()) location.reload();
   });
 }
-// ホーム画面のアプリは開き直しても読み込み直さないことが多いので、画面に戻ってきたときに新しい版を確かめる
+// この版の Service Worker を登録し、公開先に新しい版があれば取り込む（src/app-version.ts）。
+// ホーム画面のアプリは開き直しても読み込み直さないことが多いので、画面に戻ってきたときにも確かめる
+startServiceWorker();
+void checkForUpdate();
 document.addEventListener("visibilitychange", () => {
-  if (document.visibilityState === "visible") void serviceWorker?.getRegistration().then((registration) => registration?.update()).catch(() => {});
+  if (document.visibilityState === "visible") void checkForUpdate();
 });
 
 async function boot(): Promise<void> {
