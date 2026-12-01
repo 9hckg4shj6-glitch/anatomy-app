@@ -172,7 +172,7 @@
         {
           "id": "radial", "ja": "橈側", "yomi": "とうそく", "en": "radial", "la": "radialis", "level": 1,
           "kanji": "橈骨の側＝母指の側", "etym": "ラテン語 radius（車輪の輻・棒）。橈骨 radius から",
-          "note": "前腕（forearm）と手（hand）で、橈骨（radius）のある側＝母指（thumb）の側。解剖学的正位（anatomical position）では外側（lateral）。橈側手根屈筋（flexor carpi radialis）・橈骨動脈（radial artery）の「橈」。橈骨の茎状突起（styloid process）は尺骨（ulna）の茎状突起より約1横指遠位にある（『解剖学講義』）。",
+          "note": "前腕（forearm）と手（hand）で、橈骨（radius）のある側＝母指（thumb）の側。解剖学的正位（anatomical position）では外側（lateral）。橈側手根屈筋（flexor carpi radialis）・橈骨動脈（radial artery）の「橈」。手首（wrist）では、橈骨の茎状突起（styloid process）のほうが尺骨（ulna）の茎状突起より指1本分ほど遠位（distal）まで下がっている。",
           "figure": { "arrows": [[[-0.272, 0.8, 0.14], [-0.37, 0.8, 0.14]]], "view": { "target": [-0.265, 0.79, 0.13], "from": [-0.15, 0.1, 1], "size": 0.13 } },
           "foils": ["ulnar", "palmar", "dorsal", "tibial", "plantar"]
         },

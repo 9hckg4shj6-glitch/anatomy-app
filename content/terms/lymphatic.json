@@ -112,7 +112,7 @@
           "parts": ["za:anterior axillary nodes", "za:lateral axillary nodes", "za:posterior axillary nodes", "za:central axillary nodes", "za:apical axillary nodes"], "level": 1,
           "kanji": "腋窩（わきの下）のリンパ節",
           "etym": "axillary「腋窩の」（ラテン語 axilla＝わきの下）",
-          "note": "わきの下（axilla）の脂肪（fat）の中にある20〜30個のリンパ節（lymph node）。前（胸筋（pectoral muscles））・外側（lateral）（上腕（arm））・後（肩甲下（subscapular））・中心・上（尖）の5群に分かれる。上肢（upper limb）と乳房（breast）のリンパ（lymph）の大部分を受けるので、乳がんの手術で調べる（センチネルリンパ節（sentinel lymph node））。"
+          "note": "わきの下（axilla）の脂肪（fat）にうもれた、20〜30個ほどのリンパ節（lymph node）の集まり。前（胸筋（pectoral muscles））・外側（lateral）（上腕（arm））・後（肩甲下（subscapular））・中心・上（尖）の5群に分かれる。上肢（upper limb）と乳房（breast）のリンパ（lymph）の大部分を受けるので、乳がんの手術で調べる（センチネルリンパ節（sentinel lymph node））。"
         },
         {
           "id": "infraclavicular-nodes", "ja": "鎖骨下リンパ節", "yomi": "さこつかりんぱせつ", "en": "infraclavicular nodes", "la": "nodi lymphoidei infraclaviculares",
@@ -126,7 +126,7 @@
           "parts": ["za:interpectoral nodes"], "level": 3,
           "kanji": "胸の筋の間のリンパ節",
           "etym": "inter-「間」＋ pectoral「胸筋の」",
-          "note": "大胸筋（pectoralis major）と小胸筋（pectoralis minor）の間にあるリンパ節（lymph node）（ロッテル（Rotter）のリンパ節）。乳房（breast）の深くのリンパ（lymph）を受ける。"
+          "note": "大胸筋（pectoralis major）と小胸筋（pectoralis minor）にはさまれた位置のリンパ節（lymph node）で、ロッテル（Rotter）のリンパ節とも呼ぶ。乳房（breast）の深い部分からのリンパ（lymph）が入る。"
         },
         {
           "id": "cubital-nodes", "ja": "肘リンパ節", "yomi": "ちゅうりんぱせつ", "en": "cubital nodes", "la": "nodi lymphoidei cubitales",

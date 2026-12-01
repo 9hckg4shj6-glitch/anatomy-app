@@ -45,7 +45,7 @@
           "parts": ["trachea"], "level": 1,
           "kanji": "空気（気）の通る管",
           "etym": "trachea ← ギリシャ語 tracheia「ざらざらした（管）」。軟骨の輪で表面がでこぼこしている",
-          "note": "喉頭（larynx）の下（第6頚椎（sixth cervical vertebra）の高さ）から胸（chest）の中まで続く長さ約10cmの管。16〜20個の馬蹄形の気管軟骨（tracheal cartilage）が輪状靱帯（annular ligament）でつながり、軟骨（cartilage）の無い後ろの壁（膜性壁（membranous wall））は食道（esophagus）に接する。第4〜5胸椎（fourth to fifth thoracic vertebrae）の高さで左右の主気管支（main bronchus）に分かれる。"
+          "note": "喉頭（larynx）の下（第6頚椎（sixth cervical vertebra）の高さ）から胸（chest）の中まで続く長さ約10cmの管。16〜20個の馬蹄形の気管軟骨（tracheal cartilage）が輪状靱帯（annular ligament）でつながり、軟骨（cartilage）の無い後ろの壁（膜性壁（membranous wall））は食道（esophagus）に接する。胸骨角（sternal angle）の高さ（第4〜5胸椎（fourth to fifth thoracic vertebrae））で左右の主気管支（main bronchus）に枝分かれする（気管分岐部（tracheal bifurcation））。"
         },
         {
           "id": "main-bronchus", "ja": "主気管支", "yomi": "しゅきかんし", "en": "main bronchus", "enAlt": ["main bronchi", "principal bronchus"], "la": "bronchus principalis",
@@ -327,7 +327,7 @@
           "parts": ["FMA31746"], "level": 2, "xray": true,
           "kanji": "左肺の上葉へ行く気管支",
           "etym": "superior「上の」＋ lobar「葉の」＋ bronchus「気管支」",
-          "note": "左の主気管支（main bronchus）（長さ4〜5cm）が肺門（hilum of lung）から入ってすぐ出す枝（branch）で、すぐ上下2枝に分かれる。上の枝（肺尖後枝（apicoposterior segmental bronchus）・前上葉枝（anterior segmental bronchus））は右肺（right lung）の上葉気管支（superior lobar bronchus）に、下の枝（舌枝（lingular bronchus））は右肺の中葉気管支（middle lobar bronchus）にあたる。"
+          "note": "左の主気管支（main bronchus）（長さ4〜5cm）が肺門（hilum of lung）から入ってすぐ出す枝（branch）で、すぐ上下2枝に分かれる。右肺（right lung）に当てはめると、上の枝（肺尖後枝（apicoposterior segmental bronchus）・前上葉枝（anterior segmental bronchus））が上葉気管支（superior lobar bronchus）、下の枝（舌枝（lingular bronchus））が中葉気管支（middle lobar bronchus）に相当する。"
         },
         {
           "id": "left-inferior-lobar-bronchus", "ja": "左下葉気管支", "yomi": "さかようきかんし", "en": "left inferior lobar bronchus", "enAlt": ["left lower lobe bronchus"], "la": "bronchus lobaris inferior sinister",
@@ -595,7 +595,7 @@
       "title": "細気管支と肺胞",
       "group": "気管支と肺",
       "intro": [
-        "区域気管支（segmental bronchi）は枝分かれをくり返して細気管支になり、終末細気管支（terminal bronchiole）までが空気の通り道（導管部）。その先の呼吸細気管支（respiratory bronchiole）・肺胞管（alveolar duct）・肺胞嚢（alveolar sac）・肺胞（alveolus）でガス交換をする（呼吸部（respiratory part））。ガス交換できるのは呼吸細気管支と肺胞（『解剖学講義』）。",
+        "区域気管支（segmental bronchi）は枝分かれをくり返して細気管支になり、終末細気管支（terminal bronchiole）までが空気の通り道（導管部）。その先の呼吸細気管支（respiratory bronchiole）・肺胞管（alveolar duct）・肺胞嚢（alveolar sac）・肺胞（alveolus）でガス交換をする（呼吸部（respiratory part））。つまり、壁に肺胞が開いている所から先がガス交換の場になる。",
         "肺胞は直径 0.1〜0.2mm の袋で、左右の肺（lung）で約3億個、広げるとテニスコート1面（約130m²）になる。まわりを肺動脈（pulmonary artery）の枝から続く毛細血管（capillary）が網のように包む。",
         "平面図「細気管支と肺胞（呼吸部）」で場所を示す。"
       ],

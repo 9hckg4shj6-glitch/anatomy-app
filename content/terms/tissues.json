@@ -394,7 +394,7 @@
         {
           "id": "ependymal-cell", "ja": "上衣細胞", "yomi": "じょういさいぼう", "en": "ependymal cell", "la": "ependymocytus", "plate": "neuroglia-cns", "level": 1,
           "kanji": "上に衣のようにおおう細胞", "etym": "ギリシャ語 ependyma（上着）",
-          "note": "脳室（ventricle）と脊髄（spinal cord）の中心管（central canal）の内面（internal surface）をおおう、立方〜円柱の細胞（cell）。表面に線毛（cilia）がある。脳室の脈絡叢（choroid plexus）では変化した上衣細胞が脳脊髄液（cerebrospinal fluid）をつくる。"
+          "note": "脳室（ventricle）と脊髄（spinal cord）の中心管（central canal）の内面（internal surface）をおおう、立方〜円柱の細胞（cell）。表面に線毛（cilia）がある。脈絡叢（choroid plexus）の表面をおおう上皮（epithelium）（脈絡叢上皮）も上衣細胞が形を変えたもので、脳脊髄液（cerebrospinal fluid）を分泌（secretion）する。"
         },
         {
           "id": "satellite-cell", "ja": "衛星細胞", "yomi": "えいせいさいぼう", "en": "satellite cell", "enAlt": ["satellite glial cell"], "la": "gliocytus ganglii", "plate": "neuroglia-pns", "level": 2,

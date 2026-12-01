@@ -1070,7 +1070,7 @@
           "parts": ["za:*division of mandibular nerve", "za:buccal nerve", "za:inferior alveolar nerve", "za:mental nerve", "za:nerve to mylohyoid muscle", "za:lingual nerve"], "level": 2,
           "kanji": "下顎へ行く神経",
           "etym": "mandibular「下顎の」← ラテン語 mandere「かむ」",
-          "note": "三叉神経（trigeminal nerve）の第3枝（third division）。卵円孔（foramen ovale）を通り、下の歯（tooth）・下唇（lower lip）・舌（tongue）の前2/3の感覚（sensation）を伝え、咀嚼筋（muscles of mastication）を動かす。枝（branch）の下歯槽神経（inferior alveolar nerve）は下顎孔（mandibular foramen）から下顎管（mandibular canal）に入る（歯科の麻酔（anesthesia）の場所）。"
+          "note": "三叉神経（trigeminal nerve）の第3枝（third division）。卵円孔（foramen ovale）を通り、下の歯（tooth）・下唇（lower lip）・舌（tongue）の前2/3の感覚（sensation）を伝え、咀嚼筋（muscles of mastication）を動かす。枝（branch）の下歯槽神経（inferior alveolar nerve）は下顎枝（ramus of mandible）の内面（internal surface）の下顎孔（mandibular foramen）から下顎管（mandibular canal）へ入って下の歯に枝を送り、歯科ではこの入口の近くで麻酔（anesthesia）する（下歯槽神経ブロック（inferior alveolar nerve block））。"
         },
         {
           "id": "abducens-nerve", "ja": "外転神経", "yomi": "がいてんしんけい", "en": "abducens nerve", "enAlt": ["abducent nerve"], "la": "nervus abducens",
@@ -1154,7 +1154,7 @@
           "parts": ["ciliary ganglion"], "level": 3, "xray": true,
           "kanji": "毛様体へ行く神経の節",
           "etym": "ciliary「毛様体の」（ラテン語 cilium＝まつげ）＋ ganglion「節」",
-          "note": "眼窩（orbit）の奥、視神経（optic nerve）の外側（lateral）にある小さな副交感（parasympathetic）の神経節（ganglion）。動眼神経（oculomotor nerve）の副交感の線維（fiber）がここで替わり、瞳孔括約筋（sphincter pupillae）と毛様体筋（ciliary muscle）へ行く。"
+          "note": "眼窩（orbit）の奥にある小さな副交感神経節で、視神経（optic nerve）の外側面（lateral surface）に接する。動眼神経（oculomotor nerve）の副交感（parasympathetic）の線維（fiber）がここで替わり、瞳孔括約筋（sphincter pupillae）と毛様体筋（ciliary muscle）へ行く。"
         }
       ]
     },
@@ -1362,7 +1362,7 @@
           "parts": ["za:ulnar nerve", "za:*of ulnar nerve"], "level": 1,
           "kanji": "尺骨の側を走る神経",
           "etym": "ulnar「尺骨の」← ラテン語 ulna「肘・前腕」",
-          "note": "内側神経束（medial cord）から出て、上腕骨（humerus）の内側上顆（medial epicondyle）の後ろ（尺骨神経溝（groove for ulnar nerve））を通る。肘（elbow）をぶつけて小指（little finger）までしびれるのはこの神経（nerve）。前腕（forearm）では尺側手根屈筋（flexor carpi ulnaris）と深指屈筋（flexor digitorum profundus）の小指側（ulnar side）を、手（hand）では細かい筋（muscle）の多く（骨間筋（interossei）・小指球（hypothenar eminence）・母指内転筋（adductor pollicis）など）を動かし、小指と薬指（ring finger）の小指側半分の皮膚（skin）の感覚（sensation）を伝える。傷つくと指（finger）を広げたり閉じたりできなくなり、薬指と小指が曲がる（鷲手（claw hand））。"
+          "note": "内側神経束（medial cord）の続きで、肘（elbow）では上腕骨（humerus）の内側上顆（medial epicondyle）の背側（dorsal）にある溝（尺骨神経溝（groove for ulnar nerve））を皮膚（skin）のすぐ下で通る。肘をぶつけて小指（little finger）までしびれるのはこの神経（nerve）。前腕（forearm）では尺側手根屈筋（flexor carpi ulnaris）と深指屈筋（flexor digitorum profundus）の小指側（ulnar side）を、手（hand）では細かい筋（muscle）の多く（骨間筋（interossei）・小指球（hypothenar eminence）・母指内転筋（adductor pollicis）など）を動かし、小指と薬指（ring finger）の小指側半分の皮膚の感覚（sensation）を伝える。傷つくと指（finger）を広げたり閉じたりできなくなり、薬指と小指が曲がる（鷲手（claw hand））。"
         },
         {
           "id": "long-thoracic-nerve", "ja": "長胸神経", "yomi": "ちょうきょうしんけい", "en": "long thoracic nerve", "la": "nervus thoracicus longus",
@@ -1552,7 +1552,7 @@
       "id": "nerv-cord-tracts-more",
       "title": "脊髄の下行路（網様体・前庭・視蓋）",
       "group": "脊髄と上肢・体幹の神経",
-      "intro": ["皮質脊髄路（corticospinal tract）と赤核脊髄路（rubrospinal tract）のほかに、脳幹（brainstem）から脊髄（spinal cord）へ下って姿勢と平衡を保つ伝導路（tract）。主に前索（anterior funiculus）を下り、体幹（trunk）と四肢（limbs）の近くの筋（muscle）を働かせる。白質（white matter）の中に埋もれているので、断面（section）で見るとよい。"],
+      "intro": ["皮質脊髄路（corticospinal tract）と赤核脊髄路（rubrospinal tract）のほかに、脳幹（brainstem）から脊髄（spinal cord）へ下って姿勢と平衡を保つ伝導路（tract）。主に前索（anterior funiculus）を下り、体幹（trunk）と四肢（limbs）の近くの筋（muscle）を働かせる。白質（white matter）の中にあって外から見えないので、脊髄の横断面（transverse section）で位置を確かめるとよい。"],
       "terms": [
         {
           "id": "reticulospinal-tract", "ja": "網様体脊髄路", "yomi": "もうようたいせきずいろ", "en": "reticulospinal tract", "la": "tractus reticulospinalis",
@@ -1624,7 +1624,7 @@
           "plate": "spinal-nerve-rami", "level": 1,
           "kanji": "脊髄から出る神経",
           "etym": "spinal「脊柱の・脊髄の」← spina「とげ・背骨」（ラテン語）",
-          "note": "脊髄（spinal cord）から出る31対の末梢神経（頚神経（cervical nerve）8対・胸神経（thoracic nerve）12対・腰神経（lumbar nerve）5対・仙骨神経（sacral nerve）5対・尾骨神経（coccygeal nerve）1対）。前根（anterior root）と後根（posterior root）が椎間孔（intervertebral foramen）の中で合わさってでき、運動と感覚（sensation）の両方の線維（fiber）を含む。椎間孔を出るとすぐ前枝（anterior ramus）と後枝（posterior ramus）に分かれ、その前に硬膜（dura mater）へ戻る硬膜枝と、交感神経幹（sympathetic trunk）へ行く交通枝（ramus communicans）を出す。第1頚神経（first cervical nerve）は頭蓋（skull）と環椎（atlas）の間から、第8頚神経（eighth cervical nerve）は第7頚椎（seventh cervical vertebra）と第1胸椎（first thoracic vertebra）の間から出るので、頚神経は頚椎（cervical vertebrae）より1対多い。"
+          "note": "脊髄（spinal cord）から出る31対の末梢神経（頚神経（cervical nerve）8対・胸神経（thoracic nerve）12対・腰神経（lumbar nerve）5対・仙骨神経（sacral nerve）5対・尾骨神経（coccygeal nerve）1対）。前根（anterior root）と後根（posterior root）が椎間孔（intervertebral foramen）の中で合わさってでき、運動と感覚（sensation）の両方の線維（fiber）を含む。椎間孔を出るとすぐ前枝（anterior ramus）と後枝（posterior ramus）に分かれ、その前に硬膜（dura mater）へ戻る硬膜枝と、交感神経幹（sympathetic trunk）へ行く交通枝（ramus communicans）を出す。頚椎（cervical vertebrae）は7個なのに頚神経が8対あるのは、第1頚神経（first cervical nerve）が後頭骨（occipital bone）と環椎（atlas）のすき間から出て、以下1つずつずれ、第8頚神経（eighth cervical nerve）が第7頚椎（seventh cervical vertebra）と第1胸椎（first thoracic vertebra）の間から出るため。"
         },
         {
           "id": "anterior-ramus", "ja": "前枝", "yomi": "ぜんし", "en": "anterior ramus", "enAlt": ["ventral ramus", "anterior rami"], "la": "ramus anterior nervi spinalis",
@@ -1942,7 +1942,7 @@
           "plate": "cervical-plexus", "level": 1,
           "kanji": "頚の神経の叢（あみ）",
           "etym": "plexus「編んだもの・網」（ラテン語）",
-          "note": "第1〜第4頚神経の前枝（anterior ramus）が合わさってつくる神経叢。上位の頚椎（cervical vertebrae）の横で、椎前筋（prevertebral muscles）と頚椎の横突起（transverse process）の後結節（posterior tubercle）の間にあり、胸鎖乳突筋（sternocleidomastoid）におおわれる。皮枝（cutaneous branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から出て、後頭部（occipital region）・耳（ear）・頚（neck）・肩（shoulder）の上の皮膚（skin）へ行く。筋枝は椎前筋・斜角筋（scalene muscles）・肩甲挙筋（levator scapulae）への枝（branch）と、頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））・横隔神経（phrenic nerve）（横隔膜（diaphragm））。頚の手術では神経点のあたりに局所麻酔をする（浅頚神経叢ブロック）。"
+          "note": "第1〜第4頚神経の前枝（anterior ramus）がつながり合った神経叢。上の方の頚椎（cervical vertebrae）のわき、椎前筋（prevertebral muscles）と横突起（transverse process）の後結節（posterior tubercle）にはさまれた所にあり、外からは胸鎖乳突筋（sternocleidomastoid）に隠れる。皮枝（cutaneous branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から出て、後頭部（occipital region）・耳（ear）・頚（neck）・肩（shoulder）の上の皮膚（skin）へ行く。筋枝は椎前筋・斜角筋（scalene muscles）・肩甲挙筋（levator scapulae）への枝（branch）と、頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））・横隔神経（phrenic nerve）（横隔膜（diaphragm））。頚の手術では神経点のあたりに局所麻酔をする（浅頚神経叢ブロック）。"
         },
         {
           "id": "lesser-occipital-nerve", "ja": "小後頭神経", "yomi": "しょうこうとうしんけい", "en": "lesser occipital nerve", "la": "nervus occipitalis minor",
@@ -2252,7 +2252,7 @@
           "plate": "lumbar-plexus", "level": 1,
           "kanji": "腰の神経の叢（あみ）",
           "etym": "lumbar ← lumbus「腰」（ラテン語）",
-          "note": "第1〜第4腰神経の前枝（anterior ramus）（と第12胸神経の一部）が大腰筋（psoas major）の中で合わさってつくる神経叢。大腰筋の外側縁（lateral border）から腸骨下腹神経（iliohypogastric nerve）・腸骨鼡径神経（ilio-inguinal nerve）・外側大腿皮神経（lateral femoral cutaneous nerve）・大腿神経（femoral nerve）、前面（anterior surface）から陰部大腿神経（genitofemoral nerve）、内側縁（medial border）から閉鎖神経（obturator nerve）が出る。大腿神経（第2〜第4腰神経の後部（posterior part））がいちばん太く大腿（thigh）の前の筋（muscle）（膝（knee）を伸ばす）へ、閉鎖神経（第2〜第4腰神経の前部（anterior part））は大腿の内側（medial）の筋（内転筋（adductor））へ行く。第4腰神経の一部は腰仙骨神経幹（lumbosacral trunk）として仙骨神経叢（sacral plexus）に加わる。"
+          "note": "第1〜第4腰神経の前枝（anterior ramus）（と第12胸神経の一部）が大腰筋（psoas major）の中で合わさってつくる神経叢。枝（branch）は大腰筋のどこから出るかで覚えるとよく、外側縁（lateral border）からは腸骨下腹神経（iliohypogastric nerve）・腸骨鼡径神経（ilio-inguinal nerve）・外側大腿皮神経（lateral femoral cutaneous nerve）・大腿神経（femoral nerve）、前面（anterior surface）からは陰部大腿神経（genitofemoral nerve）、内側縁（medial border）からは閉鎖神経（obturator nerve）が現れる。大腿神経（第2〜第4腰神経の後部（posterior part））がいちばん太く大腿（thigh）の前の筋（muscle）（膝（knee）を伸ばす）へ、閉鎖神経（第2〜第4腰神経の前部（anterior part））は大腿の内側（medial）の筋（内転筋（adductor））へ行く。第4腰神経の一部は腰仙骨神経幹（lumbosacral trunk）として仙骨神経叢（sacral plexus）に加わる。"
         },
         {
           "id": "subcostal-nerve", "ja": "肋下神経", "yomi": "ろっかしんけい", "en": "subcostal nerve", "la": "nervus subcostalis",
@@ -2316,14 +2316,14 @@
           "parts": ["za:middle cervical ganglion"], "level": 3, "schematic": true,
           "kanji": "頚部のまん中の神経節",
           "etym": "middle「まん中の」＋ cervical「頚の」",
-          "note": "頚部（neck）の交感神経幹（sympathetic trunk）の3つの神経節（ganglion）のうち最も小さく（無いこともある）、第6頚椎（sixth cervical vertebra）の横突起（transverse process）の前にある。第5・第6頚神経節にあたり、中頚心臓神経を出して心臓神経叢に加わる。下の頚胸神経節（cervicothoracic ganglion）とは前と後ろの2本の索で結ばれ、前の索は鎖骨下動脈（subclavian artery）を輪のように囲む（鎖骨下ワナ）。立体は模式の形。"
+          "note": "第6頚椎（sixth cervical vertebra）の横突起（transverse process）の前にある、頚部（neck）の3つの交感神経節でいちばん小さいもの（欠けることもある）。第5・第6頚神経節がまとまったものとされ、中頚心臓神経を出して心臓神経叢へ送る。下の頚胸神経節（cervicothoracic ganglion）とは前と後ろの2本の索で結ばれ、前の索は鎖骨下動脈（subclavian artery）を輪のように囲む（鎖骨下ワナ）。立体は模式の形。"
         },
         {
           "id": "cervicothoracic-ganglion", "ja": "頚胸神経節", "yomi": "けいきょうしんけいせつ", "en": "cervicothoracic ganglion", "enAlt": ["stellate ganglion"], "la": "ganglion cervicothoracicum",
           "parts": ["za:cervicothoracic ganglion"], "level": 2, "schematic": true,
           "kanji": "頚と胸の境の神経節（四方へ枝を出すので星状神経節ともいう）",
           "etym": "cervico-「頚の」＋ thoracic「胸の」、stellate ← stella「星」（ラテン語）",
-          "note": "下頚神経節と第1胸神経節が合わさった不規則な形の神経節（ganglion）で、星状神経節ともいう。第7頚椎（seventh cervical vertebra）の横突起（transverse process）と第1肋骨（first rib）の頭（肋骨頚（neck of rib））の前にあり、すぐ前を椎骨動脈（vertebral artery）が通る。鎖骨下動脈（subclavian artery）・椎骨動脈のまわりに神経叢をつくって上肢（upper limb）と脳（brain）の血管（blood vessel）へ、下頚心臓神経として心臓神経叢へ枝（branch）を出す。顔（face）・上肢の痛みや血の巡りの悪さに、ここに局所麻酔薬を入れることがある（星状神経節ブロック）。ここが傷むと、頭頚部（head and neck）の交感神経（sympathetic nerve）がまひしてホルネル症候群が起こる。立体は模式の形。"
+          "note": "下頚神経節と第1胸神経節が合わさった不規則な形の神経節（ganglion）で、星状神経節ともいう。第7頚椎（seventh cervical vertebra）の横突起（transverse process）と第1肋骨（first rib）の頭（肋骨頚（neck of rib））の前にあり、すぐ前を椎骨動脈（vertebral artery）が通る。鎖骨下動脈（subclavian artery）・椎骨動脈のまわりに神経叢をつくって上肢（upper limb）と脳（brain）の血管（blood vessel）へ、下頚心臓神経として心臓神経叢へ枝（branch）を出す。顔（face）・上肢の痛みや血の巡りの悪さに、ここに局所麻酔薬を入れることがある（星状神経節ブロック）。ここが傷つくと同じ側の頭と顔の交感神経（sympathetic nerve）の働きが失われ、ホルネル症候群（瞳が小さくなる・まぶた（eyelid）が下がる・汗（sweat）が出ない）になる。立体は模式の形。"
         },
         {
           "id": "thoracic-ganglia", "ja": "胸神経節", "yomi": "きょうしんけいせつ", "en": "thoracic ganglia", "enAlt": ["thoracic ganglion"], "la": "ganglia thoracica",
@@ -2352,7 +2352,7 @@
           "plate": "autonomic-overview", "level": 3,
           "kanji": "小さいほうの内臓（へ行く）神経",
           "etym": "splanchnic ← ギリシャ語 splanchna「内臓」",
-          "note": "第10・第11胸神経節から出る2〜3本の根が合わさった神経（nerve）。交感神経幹（sympathetic trunk）と大内臓神経（greater splanchnic nerve）の間を下り、横隔膜（diaphragm）を貫いて腹腔（abdominal cavity）に入り、腹腔神経叢と腎神経叢に加わる。中の線維（fiber）は交感神経幹で乗りかえていない節前線維で、腹（abdomen）の中の神経節（ganglion）（腹腔神経節（celiac ganglion）・大動脈腎動脈神経節）で節後ニューロンに代わる。いちばん下の胸神経節（thoracic ganglia）からは最下内臓神経が出る。"
+          "note": "第10・第11胸神経節から出る2〜3本の根が合わさった神経（nerve）。大内臓神経（greater splanchnic nerve）より外側（lateral）（交感神経幹（sympathetic trunk）の側）を下って横隔膜（diaphragm）を抜け、腹部（abdomen）で腹腔神経叢と腎神経叢に線維（fiber）を送る。中の線維は交感神経幹で乗りかえていない節前線維で、腹（abdomen）の中の神経節（ganglion）（腹腔神経節（celiac ganglion）・大動脈腎動脈神経節）で節後ニューロンに代わる。いちばん下の胸神経節（thoracic ganglia）からは最下内臓神経が出る。"
         },
         {
           "id": "celiac-ganglion", "ja": "腹腔神経節", "yomi": "ふくくうしんけいせつ", "en": "celiac ganglion", "enAlt": ["coeliac ganglion", "celiac ganglia", "solar ganglion"], "la": "ganglia coeliaca",
@@ -2401,7 +2401,7 @@
           "plate": "autonomic-overview", "level": 2,
           "kanji": "耳（の近く）の神経節",
           "etym": "otic ← ギリシャ語 ous, otos「耳」",
-          "note": "卵円孔（foramen ovale）のすぐ下で、下顎神経（mandibular nerve）のすぐ内側（medial）にある小さな副交感神経節。舌咽神経（glossopharyngeal nerve）から鼓室神経・小錐体神経を経て来た節前線維がここで乗りかえ、節後線維は耳介側頭神経（下顎神経の枝（branch））に乗って耳下腺（parotid gland）へ行き、唾液（saliva）を出させる。"
+          "note": "下顎神経（mandibular nerve）が卵円孔（foramen ovale）を出たすぐ下で、その内側（medial）に接してある小さな副交感神経節。舌咽神経（glossopharyngeal nerve）から鼓室神経・小錐体神経を経て来た節前線維がここで乗りかえ、節後線維は耳介側頭神経（下顎神経の枝（branch））に乗って耳下腺（parotid gland）へ行き、唾液（saliva）を出させる。"
         }
       ]
     }

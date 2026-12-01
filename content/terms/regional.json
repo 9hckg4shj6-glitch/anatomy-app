@@ -311,7 +311,7 @@
           "kanji": "下顎の下の三角",
           "etym": "sub-「下の」＋ mandibular「下顎の」＋ triangle「三角」",
           "note": "下顎骨（mandible）の下縁（inferior border）と、顎二腹筋（digastric）の前腹（anterior belly）・後腹で囲まれた三角。床は顎舌骨筋（mylohyoid）と舌骨舌筋（hyoglossus）。顎下腺（submandibular gland）と顎下リンパ節（submandibular nodes）が入り、顔面動脈（facial artery）・顔面静脈（facial vein）が下顎（mandible）の縁を越える。舌下神経（hypoglossal nerve）が舌骨舌筋の表面を前へ走る。",
-          "region": { "bounds": ["body-of-mandible", "anterior-belly-of-digastric", "posterior-belly-of-digastric"], "contents": ["submandibular-gland", "submandibular-nodes", "facial-artery", "facial-vein", "hypoglossal-nerve", "mylohyoid"], "outline": [[-0.0402,1.4504,0.1024],[-0.036,1.462,0.094],[-0.0127,1.4345,0.1251],[-0.0048,1.4251,0.1558],[-0.02,1.428,0.15],[-0.032,1.435,0.128]], "view": { "target": [-0.025,1.44,0.12], "from": [-0.6,-0.6,0.5], "size": 0.05 }, "prompt": "下顎骨と顎二腹筋の2つの腹で囲まれた三角は？" }
+          "region": { "bounds": ["body-of-mandible", "anterior-belly-of-digastric", "posterior-belly-of-digastric"], "contents": ["submandibular-gland", "submandibular-nodes", "facial-artery", "facial-vein", "hypoglossal-nerve", "mylohyoid"], "outline": [[-0.0402,1.4504,0.1024],[-0.036,1.462,0.094],[-0.0127,1.4345,0.1251],[-0.0048,1.4251,0.1558],[-0.02,1.428,0.15],[-0.032,1.435,0.128]], "view": { "target": [-0.025,1.44,0.12], "from": [-0.6,-0.6,0.5], "size": 0.05 }, "prompt": "顎二腹筋の前腹・後腹と下顎骨の下縁がつくる三角は？" }
         },
         {
           "id": "submental-triangle", "ja": "オトガイ下三角", "yomi": "おとがいかさんかく", "en": "submental triangle", "la": "trigonum submentale",

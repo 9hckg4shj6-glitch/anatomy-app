@@ -2052,7 +2052,7 @@
           "parts": ["obturator externus"], "level": 3, "xray": true,
           "kanji": "閉鎖孔の外側の筋",
           "etym": "obturator「ふさぐもの」＋ externus「外の」",
-          "note": "閉鎖膜（obturator membrane）の外面（external surface）から起こり、大腿骨頚（neck of femur）の下を回って転子窩（trochanteric fossa）へ行く。前からは恥骨筋（pectineus）・内転筋（adductor）に隠れる。",
+          "note": "閉鎖膜（obturator membrane）とそのまわりの骨（bone）の外面（external surface）から起こり、大腿骨頚（neck of femur）の下から後ろへ回りこんで転子窩（trochanteric fossa）に付く。前からは恥骨筋（pectineus）・内転筋（adductor）に隠れる。",
           "origin": "閉鎖膜の外面とその周り",
           "insertion": "大腿骨の転子窩",
           "originAt": ["obturator-foramen"],

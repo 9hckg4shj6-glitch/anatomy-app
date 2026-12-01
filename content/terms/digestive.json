@@ -11,7 +11,7 @@
           "parts": ["esophagus", "thoracic part of esophagus", "abdominal part of esophagus"], "level": 1,
           "kanji": "食べ物の通る道",
           "etym": "esophagus ← ギリシャ語 oisein「運ぶ」＋ phagein「食べる」",
-          "note": "咽頭（pharynx）から胃まで、気管（trachea）の後ろを下る約25cmの管。輪状軟骨（cricoid cartilage）の高さ（第6頚椎（sixth cervical vertebra））で始まり、頚部（cervical part）・胸部（thoracic part）・腹部（abdominal part）に分かれる。第10胸椎（tenth thoracic vertebra）の高さで横隔膜（diaphragm）の食道裂孔（esophageal hiatus）を通り、第11胸椎（eleventh thoracic vertebra）の左前で胃（stomach）の噴門（cardia）に続く。始まりの所・大動脈弓（arch of aorta）と左の主気管支（main bronchus）が前を横切る所・横隔膜を貫く所の3か所が生理的に狭く、飲みこんだ物がつかえやすく、食道癌（esophageal cancer）もできやすい（切歯（incisors）から約15・25・40cm）。下部の静脈（vein）は左胃静脈（left gastric vein）（門脈（hepatic portal vein））と奇静脈（azygos vein）の両方につながるので、門脈の圧が上がると食道静脈瘤（esophageal varices）ができる。"
+          "note": "咽頭（pharynx）から胃まで、気管（trachea）の後ろを下る約25cmの管。輪状軟骨（cricoid cartilage）の高さ（第6頚椎（sixth cervical vertebra））で始まり、頚部（cervical part）・胸部（thoracic part）・腹部（abdominal part）に分かれる。食道裂孔（esophageal hiatus）（第10胸椎（tenth thoracic vertebra）の高さ）で横隔膜（diaphragm）を抜けて腹部に入り、第11胸椎（eleventh thoracic vertebra）の左前方で胃（stomach）の噴門（cardia）につながる。始まりの所・大動脈弓（arch of aorta）と左の主気管支（main bronchus）が前を横切る所・横隔膜を貫く所の3か所が生理的に狭く、飲みこんだ物がつかえやすく、食道癌（esophageal cancer）もできやすい（切歯（incisors）から約15・25・40cm）。下部の静脈（vein）は左胃静脈（left gastric vein）（門脈（hepatic portal vein））と奇静脈（azygos vein）の両方につながるので、門脈の圧が上がると食道静脈瘤（esophageal varices）ができる。"
         },
         {
           "id": "stomach", "ja": "胃", "yomi": "い", "en": "stomach", "la": "gaster",
@@ -41,14 +41,14 @@
           "parts": ["* part of ileum"], "level": 1,
           "kanji": "曲がりくねって回る腸",
           "etym": "ileum ← ギリシャ語 eilein「巻く・ねじる」",
-          "note": "空腸（jejunum）に続く小腸（small intestine）の後半約5分の3で、主に右下腹部（right lower abdomen）にあり、回腸口（ileal orifice）で大腸（large intestine）（盲腸（cecum））に開く。空腸より細く壁がやや薄く、輪状ひだ（circular folds）は小さくまばらで、終わりの部分では消える。腸間膜（mesentery）が付く側の反対側（contralateral side）に、リンパ小節（lymphoid nodule）が集まった集合リンパ小節（aggregated lymphoid nodules）（パイエル板（Peyer patches））が20〜30個ある。終わりから0.3〜1m手前に、胎児（fetus）の卵黄腸管（vitelline duct）のなごりのメッケル憩室（Meckel diverticulum）が見られることがある（約1〜2%）。腸間膜の中の動脈弓（arterial arch）が何段にも重なり、直動脈（vasa recta）は短く、腸間膜の脂肪（fat）が多い。"
+          "note": "小腸（small intestine）のうち空腸（jejunum）より先の約5分の3を占め、おもに右下腹部（right lower abdomen）にあって、終わりは回腸口（ileal orifice）として大腸（large intestine）（盲腸（cecum））へ開く。空腸より細く壁がやや薄く、輪状ひだ（circular folds）は小さくまばらで、終わりの部分では消える。腸間膜（mesentery）の付着部（attachment）と反対側（contralateral side）の壁には、リンパ小節（lymphoid nodule）がまとまった集合リンパ小節（aggregated lymphoid nodules）（パイエル板（Peyer patches））が20〜30個並ぶ。終わりから0.3〜1m手前に、胎児（fetus）の卵黄腸管（vitelline duct）のなごりであるメッケル憩室（Meckel diverticulum）が残る人がいる（約1〜2%）。腸間膜の中の動脈弓（arterial arch）が何段にも重なり、直動脈（vasa recta）は短く、腸間膜の脂肪（fat）が多い。"
         },
         {
           "id": "cecum", "ja": "盲腸", "yomi": "もうちょう", "en": "cecum", "enAlt": ["caecum"], "la": "caecum",
           "parts": ["ileocecal junction"], "level": 1,
           "kanji": "一方が行き止まり（盲）の腸",
           "etym": "cecum ← ラテン語 caecus「盲目の・行き止まりの」",
-          "note": "大腸（large intestine）の始まりで、回腸（ileum）が開く回腸口（ileal orifice）より下の、長さ5〜6cmの行き止まりの袋。右腸骨窩（right iliac fossa）で腸腰筋（iliopsoas）の前にあり、下に虫垂（appendix）がつく。回腸口では回腸の終わりが大腸の中へ突き出し、上下のひだ（fold）（回盲弁（ileocecal valve））と回腸の輪走筋（circular muscle）が大腸からの逆流を防ぐ。乳幼児では回腸が盲腸に入りこむ腸重積（intussusception）が起こりやすい。このモデルでは回盲部（ileocecal region）として示す。"
+          "note": "大腸（large intestine）の最初の部分で、回腸口（ileal orifice）より下へ突き出した長さ5〜6cmほどの袋（下の端は閉じている）。右腸骨窩（right iliac fossa）で腸腰筋（iliopsoas）の前にあり、下に虫垂（appendix）がつく。回腸口では回腸（ileum）の終わりが大腸の中へ突き出し、上下のひだ（fold）（回盲弁（ileocecal valve））と回腸の輪走筋（circular muscle）が、内容物が大腸から小腸（small intestine）へ戻るのを防ぐ。乳幼児に多い腸重積（intussusception）は、回腸の終わりが盲腸の中へもぐりこむ形が多い。このモデルでは回盲部（ileocecal region）として示す。"
         },
         {
           "id": "appendix", "ja": "虫垂", "yomi": "ちゅうすい", "en": "appendix", "enAlt": ["vermiform appendix"], "la": "appendix vermiformis",
@@ -1106,7 +1106,7 @@
       "group": "肝臓・胆道・膵臓",
       "intro": [
         "肝臓（liver）は表から見た形（右葉（right lobe）・左葉（left lobe）など）とは別に、中の血管（blood vessel）（門脈（hepatic portal vein）・肝動脈（hepatic artery）・胆管（bile duct）が一緒に入り、肝静脈（hepatic veins）が出る）で区域（segment）に分けられる。手術でまとめて切り取れる単位なので、CTや手術で使う。",
-        "クイノー（Couinaud）の分類では8つの亜区域（S1〜S8）に分け、尾状葉（caudate lobe）がS1、外側区域（lateral segment）がS2・S3、内側区域（medial segment）がS4、前区域（anterior segment）がS5・S8、後区域（posterior segment）がS6・S7。左葉と右葉（機能的な）の境は胆嚢（gallbladder）と下大静脈（inferior vena cava）を結ぶ線（カントリー線（Cantlie line））。"
+        "クイノー（Couinaud）の分類では8つの亜区域（S1〜S8）に分け、尾状葉（caudate lobe）がS1、外側区域（lateral segment）がS2・S3、内側区域（medial segment）がS4、前区域（anterior segment）がS5・S8、後区域（posterior segment）がS6・S7。機能的な左葉と右葉は、胆嚢窩（fossa for gallbladder）と下大静脈（inferior vena cava）を結ぶ線（カントリー線（Cantlie line））を通る面で分かれる。"
       ],
       "terms": [
         {

@@ -33,7 +33,7 @@
           "parts": ["urinary bladder"], "level": 1,
           "kanji": "膀胱＝尿をためる袋",
           "etym": "bladder「袋」。ラテン語 vesica から vesical「膀胱の」",
-          "note": "恥骨（pubis）のすぐ後ろにある袋（容量300〜500mL）。膀胱尖（apex of bladder）・膀胱体（body of bladder）・膀胱底（fundus of bladder）・膀胱頚（neck of bladder）に分かれ、尿がたまると上へふくらむ。上の面だけが腹膜（peritoneum）におおわれ、前は恥骨との間の恥骨後隙（retropubic space）、後ろは男性では精管膨大部（ampulla of ductus deferens）・精嚢（seminal gland）と直腸（rectum）、女性では子宮（uterus）と腟（vagina）に接する。膀胱底の内面（internal surface）には、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角形の膀胱三角（trigone of bladder）があり、ここだけは粘膜（mucosa）が筋層（muscular layer）に固く付いてひだ（fold）ができない。尿管（ureter）は膀胱の壁を斜めに貫くので、膀胱から尿管への逆流は防がれる。"
+          "note": "恥骨（pubis）のすぐ後ろにある袋（容量300〜500mL）。膀胱尖（apex of bladder）・膀胱体（body of bladder）・膀胱底（fundus of bladder）・膀胱頚（neck of bladder）に分かれ、尿がたまると上へふくらむ。上の面だけが腹膜（peritoneum）におおわれ、前は恥骨との間の恥骨後隙（retropubic space）、後ろは男性では精管膨大部（ampulla of ductus deferens）・精嚢（seminal gland）と直腸（rectum）、女性では子宮（uterus）と腟（vagina）に接する。膀胱底の内面（internal surface）には、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角形の膀胱三角（trigone of bladder）があり、ここだけは粘膜（mucosa）が筋層（muscular layer）に固く付いてひだ（fold）ができない。尿管（ureter）が膀胱の壁を斜めに通り抜けるため、尿がたまって壁が押されると尿管の出口が閉じ、尿は尿管へ逆流しにくい。"
         },
         {
           "id": "urethra", "ja": "尿道", "yomi": "にょうどう", "en": "urethra", "la": "urethra",
@@ -490,7 +490,7 @@
           "parts": ["seminal vesicle"], "level": 2,
           "kanji": "精液の袋",
           "etym": "seminal ← ラテン語 semen「種」",
-          "note": "膀胱底（fundus of bladder）と直腸（rectum）の間で、精管膨大部（ampulla of ductus deferens）の外側（lateral）にある長さ約4cmの袋状の腺（gland）。果糖に富む淡黄色の弱アルカリ性の液を出し、精液（semen）の40〜80%を占める（果糖は精子（sperm）のエネルギー源）。導管（duct）は精管（ductus deferens）と合わさって射精管（ejaculatory duct）になる。男性ホルモン（androgen）で発達し、年をとると縮む。"
+          "note": "膀胱底（fundus of bladder）と直腸（rectum）の間で、精管膨大部（ampulla of ductus deferens）の外側（lateral）にある長さ約4cmの袋状の腺（gland）。分泌液は淡い黄色で弱アルカリ性、果糖を多く含み（精子（sperm）が動くためのエネルギー源）、精液（semen）の量の40〜80%にあたる。導管（duct）は精管（ductus deferens）と合わさって射精管（ejaculatory duct）になる。男性ホルモン（androgen）で発達し、年をとると縮む。"
         },
         {
           "id": "ejaculatory-duct", "ja": "射精管", "yomi": "しゃせいかん", "en": "ejaculatory duct", "la": "ductus ejaculatorius",

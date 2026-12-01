@@ -438,7 +438,7 @@
           "id": "external-acoustic-meatus", "ja": "外耳道", "yomi": "がいじどう", "en": "external acoustic meatus", "enAlt": ["external auditory canal"], "la": "meatus acusticus externus", "parts": ["za:external acoustic meatus"], "level": 1, "schematic": true, "xray": true, "veil": true,
           "kanji": "外耳の道",
           "etym": "meatus「通り道」＋ acusticus「聞くことの」（ギリシャ語 akouein「聞く」）",
-          "note": "耳介（auricle）の外耳孔（external acoustic opening）から鼓膜（tympanic membrane）までの長さ約2.5cmの、少しS字に曲がった管。外の1/3は軟骨（cartilage）、内の2/3は骨（bone）（側頭骨（temporal bone））でできている。外の部分の皮膚（skin）に耳垢腺と毛（hair）がある。耳（ear）を見るときは耳介を後ろ上に引いて管をまっすぐにする。"
+          "note": "外耳孔（external acoustic opening）から奥の鼓膜（tympanic membrane）まで続く約2.5cmの管で、ゆるくS字に曲がる。外の1/3は軟骨（cartilage）、内の2/3は骨（bone）（側頭骨（temporal bone））でできている。外の部分の皮膚（skin）に耳垢腺と毛（hair）がある。耳（ear）を見るときは耳介（auricle）を後ろ上に引いて管をまっすぐにする。"
         },
         {
           "id": "tympanic-cavity", "ja": "鼓室", "yomi": "こしつ", "en": "tympanic cavity", "la": "cavitas tympani", "parts": ["za:tympanic cavity"], "level": 1, "schematic": true, "xray": true, "veil": true,

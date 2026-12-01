@@ -82,7 +82,7 @@
           "parts": ["*left coronary artery"], "level": 1,
           "kanji": "冠のように心臓を取り巻く動脈",
           "etym": "coronary ← corona「冠」",
-          "note": "大動脈洞（aortic sinus）の左から出て、肺動脈（pulmonary artery）と左心耳（left auricle）の間を前へ進み、すぐ前室間枝（anterior interventricular branch）と回旋枝（circumflex branch）に分かれる。左心房（left atrium）・左心室（left ventricle）の前壁（anterior wall）と後壁（posterior wall）・心室中隔（interventricular septum）の大部分を養う。冠状動脈（coronary artery）どうしの吻合（anastomosis）は弱い（機能的終動脈（functional end artery））ので、急に詰まると先が壊死（necrosis）する（心筋梗塞（myocardial infarction））。詰まりやすいのは前室間枝の付け根で、範囲も広い。"
+          "note": "大動脈洞（aortic sinus）の左から出て、肺動脈（pulmonary artery）と左心耳（left auricle）の間を前へ進み、すぐ前室間枝（anterior interventricular branch）と回旋枝（circumflex branch）に分かれる。養う範囲は左心房（left atrium）、左心室（left ventricle）の前壁（anterior wall）と後壁（posterior wall）、心室中隔（interventricular septum）の大部分（前の約2/3）。冠状動脈（coronary artery）どうしの吻合（anastomosis）は弱い（機能的終動脈（functional end artery））ので、急に詰まると先が壊死（necrosis）する（心筋梗塞（myocardial infarction））。詰まりやすいのは前室間枝の付け根で、範囲も広い。"
         },
         {
           "id": "coronary-sinus", "ja": "冠状静脈洞", "yomi": "かんじょうじょうみゃくどう", "en": "coronary sinus", "la": "sinus coronarius",
@@ -386,7 +386,7 @@
       "id": "cv-heart-wall",
       "title": "心臓の壁と心膜",
       "group": "心臓",
-      "intro": ["心臓（heart）は心嚢（pericardial sac）に包まれて縦隔（mediastinum）にある。心嚢は外の線維性心膜（fibrous pericardium）と内の漿膜性心膜の2層。漿膜性心膜は大血管（great vessels）の根もと（心底（base of heart））で折り返し、壁側板と臓側板（visceral layer）（心外膜（epicardium））の間に心膜腔（pericardial cavity）をつくる。","心臓の壁は外から心外膜・心筋層（myocardium）・心内膜（endocardium）の3層。弁（valve）は心内膜のひだ（fold）。"],
+      "intro": ["心臓（heart）は心嚢（pericardial sac）に包まれて縦隔（mediastinum）にある。心嚢は2層の膜からなり、外側（lateral）が丈夫な線維性心膜（fibrous pericardium）、内側（medial）が漿膜性心膜。漿膜性心膜は大血管（great vessels）の根もと（心底（base of heart））で折り返し、壁側板と臓側板（visceral layer）（心外膜（epicardium））の間に心膜腔（pericardial cavity）をつくる。","心臓の壁は外から心外膜・心筋層（myocardium）・心内膜（endocardium）の3層。弁（valve）は心内膜のひだ（fold）。"],
       "terms": [
         {
           "id": "fibrous-pericardium", "ja": "線維性心膜", "yomi": "せんいせいしんまく", "en": "fibrous pericardium", "la": "pericardium fibrosum",
@@ -872,7 +872,7 @@
           "parts": ["basilar artery"], "level": 2,
           "kanji": "脳の底を走る動脈",
           "etym": "basilar ← basis「底」",
-          "note": "左右の椎骨動脈（vertebral artery）が橋の下の縁で合わさってできる。橋の前を上り、前下小脳動脈（anterior inferior cerebellar artery）・迷路動脈（labyrinthine artery）（内耳（internal ear）へ）・橋枝（pontine arteries）・上小脳動脈（superior cerebellar artery）を出して、橋の上の縁で左右の後大脳動脈（posterior cerebral artery）に分かれる。"
+          "note": "橋の下端（inferior end）で左右の椎骨動脈（vertebral artery）が1本にまとまってできる動脈（artery）。橋の前を上り、前下小脳動脈（anterior inferior cerebellar artery）・迷路動脈（labyrinthine artery）（内耳（internal ear）へ）・橋枝（pontine arteries）・上小脳動脈（superior cerebellar artery）を出して、橋の上端（superior end）で左右の後大脳動脈（posterior cerebral artery）となって終わる。"
         },
         {
           "id": "anterior-cerebral-artery", "ja": "前大脳動脈", "yomi": "ぜんだいのうどうみゃく", "en": "anterior cerebral artery", "la": "arteria cerebri anterior",
@@ -900,7 +900,7 @@
           "parts": ["subclavian artery"], "level": 1,
           "kanji": "鎖骨の下を通る動脈",
           "etym": "sub-「下」＋ clavis（鎖骨）",
-          "note": "腕（arm）へ向かう動脈（artery）の始まり。右は腕頭動脈（brachiocephalic trunk）から、左は大動脈弓（arch of aorta）から直接出る。前斜角筋（anterior scalene）の後ろ（斜角筋隙（scalene hiatus））を通って第1肋骨（first rib）の上を越え、その外側縁（lateral border）を越えると腋窩動脈（axillary artery）と名前が変わる。椎骨動脈（vertebral artery）・内胸動脈（internal thoracic artery）・甲状頚動脈（thyrocervical trunk）・肋頚動脈（costocervical trunk）を出す。"
+          "note": "腕（arm）へ向かう動脈（artery）の始まり。右は腕頭動脈（brachiocephalic trunk）から、左は大動脈弓（arch of aorta）から直接出る。前斜角筋（anterior scalene）と中斜角筋（middle scalene）のすき間（斜角筋隙（scalene hiatus））をくぐって第1肋骨（first rib）の上面（superior surface）を外へ進み、第1肋骨の外側縁（lateral border）を過ぎると腋窩動脈（axillary artery）と呼び名が変わる。椎骨動脈（vertebral artery）・内胸動脈（internal thoracic artery）・甲状頚動脈（thyrocervical trunk）・肋頚動脈（costocervical trunk）を出す。"
         },
         {
           "id": "axillary-artery", "ja": "腋窩動脈", "yomi": "えきかどうみゃく", "en": "axillary artery", "la": "arteria axillaris",
@@ -1068,7 +1068,7 @@
           "parts": ["inferior vena cava"], "level": 1, "color": "#3b64b8",
           "kanji": "下半身の血液を集める大きな静脈",
           "etym": "vena cava「中が空の静脈」",
-          "note": "人体で最も太い静脈（vein）。左右の総腸骨静脈（common iliac vein）が第5腰椎（fifth lumbar vertebra）の高さで合わさってでき、腹大動脈（abdominal aorta）の右側を上る。腎静脈（renal vein）・肝静脈（hepatic veins）などを受け、第8胸椎（eighth thoracic vertebra）の高さで横隔膜（diaphragm）の大静脈孔（caval opening）を貫いて右心房（right atrium）へ注ぐ。下半身の静脈血（venous blood）を集める。"
+          "note": "人体で最も太い静脈（vein）。第5腰椎（fifth lumbar vertebra）の前で左右の総腸骨静脈（common iliac vein）が1本になって始まり、腹大動脈（abdominal aorta）の右に沿って上がる。腎静脈（renal vein）・肝静脈（hepatic veins）などを受け、第8胸椎（eighth thoracic vertebra）の高さで横隔膜（diaphragm）の大静脈孔（caval opening）を貫いて右心房（right atrium）へ注ぐ。下半身の静脈血（venous blood）を集める。"
         },
         {
           "id": "brachiocephalic-vein", "ja": "腕頭静脈", "yomi": "わんとうじょうみゃく", "en": "brachiocephalic vein", "la": "vena brachiocephalica",
@@ -1194,7 +1194,7 @@
           "parts": ["superior pulmonary vein", "inferior pulmonary vein"], "level": 1, "color": "#c8323c",
           "kanji": "肺から心臓へ戻る静脈",
           "etym": "pulmonary「肺の」",
-          "note": "肺（lung）で酸素を受け取った血液（blood）を左心房（left atrium）へ運ぶ。左右2本ずつ（上肺静脈（superior pulmonary vein）・下肺静脈（inferior pulmonary vein））計4本。静脈（vein）だが動脈血（arterial blood）が流れる。右は右肺動脈（right pulmonary artery）の下で上大静脈（superior vena cava）の後ろを、左は左肺動脈（left pulmonary artery）の下で胸大動脈（thoracic aorta）の前を通る。"
+          "note": "肺（lung）で酸素を受け取った血液（blood）を左心房（left atrium）へ運ぶ。左右2本ずつ（上肺静脈（superior pulmonary vein）・下肺静脈（inferior pulmonary vein））計4本。静脈（vein）だが動脈血（arterial blood）が流れる。右の肺静脈は上大静脈（superior vena cava）の後ろを、左の肺静脈は胸大動脈（thoracic aorta）の前を通り、どちらも同じ側の肺動脈（pulmonary artery）より下にある。"
         },
         {
           "id": "spleen", "ja": "脾臓", "yomi": "ひぞう", "en": "spleen", "la": "splen",
@@ -2464,7 +2464,7 @@
           "parts": ["za:superior gluteal artery"], "level": 2,
           "kanji": "殿＝しり。殿部の上部を養う動脈",
           "etym": "gluteal ← ギリシャ語 gloutos「しり」",
-          "note": "内腸骨動脈（internal iliac artery）の最も太い枝（branch）。大坐骨孔（greater sciatic foramen）の梨状筋（piriformis）より上（梨状筋上孔（suprapiriform foramen））を通って殿部（gluteal region）に出て、中殿筋（gluteus medius）・小殿筋（gluteus minimus）を養う。"
+          "note": "内腸骨動脈（internal iliac artery）の最も太い枝（branch）。梨状筋上孔（suprapiriform foramen）（大坐骨孔（greater sciatic foramen）のうち梨状筋（piriformis）より上の部分）から骨盤（pelvis）を出て殿部（gluteal region）へ行き、中殿筋（gluteus medius）・小殿筋（gluteus minimus）に血液（blood）を送る。"
         },
         {
           "id": "inferior-gluteal-artery", "ja": "下殿動脈", "yomi": "かでんどうみゃく", "en": "inferior gluteal artery", "la": "arteria glutea inferior",
@@ -3249,7 +3249,7 @@
           "parts": ["za:occipital sinus"], "level": 3, "xray": true, "color": "#3b64b8",
           "kanji": "後頭骨の内面を走る静脈洞",
           "etym": "occipital ← ラテン語 occiput「後頭」",
-          "note": "小脳鎌（falx cerebelli）の付く縁（内後頭稜（internal occipital crest））にそって走る小さな静脈洞（venous sinus）。上の端で静脈洞交会（confluence of sinuses）に注ぎ、下は大後頭孔（foramen magnum）の近くで椎骨静脈叢（vertebral venous plexus）とつながる。内後頭隆起（internal occipital protuberance）で上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・横静脈洞（transverse sinus）・後頭静脈洞が合わさる所を静脈洞交会という。"
+          "note": "小脳鎌（falx cerebelli）の付く縁（内後頭稜（internal occipital crest））にそって走る小さな静脈洞（venous sinus）。上の端で静脈洞交会（confluence of sinuses）に注ぎ、下は大後頭孔（foramen magnum）の近くで椎骨静脈叢（vertebral venous plexus）とつながる。静脈洞交会は内後頭隆起（internal occipital protuberance）の所にある合流点で、上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・後頭静脈洞が集まり、左右の横静脈洞（transverse sinus）へ流れ出る。"
         },
         {
           "id": "inferior-ophthalmic-vein", "ja": "下眼静脈", "yomi": "かがんじょうみゃく", "en": "inferior ophthalmic vein", "la": "vena ophthalmica inferior",
