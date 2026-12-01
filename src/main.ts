@@ -30,6 +30,12 @@ import { setupSplitter } from "./ui/splitter";
 import { stageTip } from "./ui/stage-tip";
 import { AnatomyViewer } from "./viewer";
 import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-version";
+import { hideSplash, watchTheme } from "./theme";
+
+// 画面の明るさ（設定の「画面の明るさ」。端末に合わせるときは端末の切りかえも追う）
+watchTheme();
+// 起動画面は最初の画面を描き終えたら消す。読み込みが止まっても、出たままにはしない
+setTimeout(hideSplash, 10000);
 
 const stage = document.getElementById("stage")!;
 const panel = document.getElementById("panel")!;
@@ -224,6 +230,7 @@ async function boot(): Promise<void> {
       h("button", { class: "primary", type: "button", onClick: () => location.reload() }, "読み直す"),
       h("p", { class: "muted" }, String(error)),
     );
+    hideSplash();
     return;
   }
   const [index] = await Promise.all([loadModelIndex(), loadPreferences(), loadMarks(), loadProfile()]);
@@ -377,7 +384,10 @@ async function boot(): Promise<void> {
     }
     void route();
   });
+  // 起動画面は最初の画面を描き終えたら消す。3Dの読み込みを待つ画面（レッスンなど）は、欄の「読み込み中…」を見せた方が待っていると分かるので、長くても 1.2秒で
+  setTimeout(hideSplash, 1200);
   await route();
+  hideSplash();
 }
 
 void boot();

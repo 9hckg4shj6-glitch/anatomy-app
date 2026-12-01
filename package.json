@@ -10,6 +10,7 @@
     "build:attachments": "node scripts/za/attachments.mjs",
     "build:audio": "node scripts/build-audio.mjs",
     "build:icons": "node scripts/build-icons.mjs",
+    "build:splash": "node scripts/build-splash.mjs",
     "build:en-notes": "node scripts/en-notes.mjs",
     "build:shelves": "node scripts/shelves.mjs",
     "validate:content": "node scripts/validate-content.mjs",

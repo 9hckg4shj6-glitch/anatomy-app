@@ -13,8 +13,89 @@
     <link rel="icon" href="/icons/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <title>からだ見聞録</title>
+    <!-- 画面の明るさ（src/theme.ts と同じ規則）。CSS より先に決めて、暗い画面のときに白く光らないようにする -->
+    <script>
+      try {
+        var t = localStorage.getItem("anatomy-theme");
+        var d = t === "dark" || (t !== "light" && matchMedia("(prefers-color-scheme: dark)").matches);
+        document.documentElement.dataset.theme = d ? "dark" : "light";
+        if (d) document.querySelector('meta[name="theme-color"]').setAttribute("content", "#1d1c1a");
+      } catch (e) {}
+    </script>
+    <!-- 起動画面（#splash）。アプリの CSS・JS を読み終える前に出すので、ここに直に書く。
+         最初の画面を描き終えたら src/theme.ts の hideSplash が消す。配置は scripts/build-splash.mjs の起動画像とそろえる -->
+    <style>
+      #splash {
+        position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center;
+        background: #f4f1ea; color: #2b2a27; transition: opacity 0.35s ease, visibility 0.35s;
+        font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", sans-serif;
+      }
+      html[data-theme="dark"] #splash { background: #131211; color: #ece8df; }
+      #splash.leaving { opacity: 0; visibility: hidden; pointer-events: none; }
+      .splash-inner { display: flex; flex-direction: column; align-items: center; }
+      .splash-mark { display: block; width: 96px; height: 96px; }
+      .splash-name { margin: 18px 0 0; font-size: 26px; line-height: 34px; font-weight: 800; letter-spacing: 0.12em; text-indent: 0.12em; }
+      .splash-sub { margin: 8px 0 0; font-size: 13px; line-height: 18px; letter-spacing: 0.18em; text-indent: 0.18em; opacity: 0.62; }
+      .splash-bar {
+        position: absolute; left: 50%; bottom: calc(56px + env(safe-area-inset-bottom, 0px)); width: 112px; height: 3px;
+        translate: -50% 0; border-radius: 3px; background: rgb(127 127 127 / 0.22); overflow: hidden;
+      }
+      .splash-bar span { display: block; width: 40%; height: 100%; border-radius: inherit; background: #1f6f78; animation: splash-run 1.3s ease-in-out infinite; }
+      html[data-theme="dark"] .splash-bar span { background: #5fb7c1; }
+      @keyframes splash-run { from { translate: -100% 0; } to { translate: 250% 0; } }
+      @media (prefers-reduced-motion: reduce) {
+        #splash { transition: none; }
+        .splash-bar span { width: 100%; animation: none; opacity: 0.5; }
+      }
+    </style>
+    <!-- iOS のホーム画面から開いたときの起動画像（機種ごと・明暗。scripts/build-splash.mjs が作り、この間を書きかえる） -->
+    <!-- splash:start -->
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1320x2868.png" /><!-- iPhone 16 Pro Max・17 Pro Max -->
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1206x2622.png" /><!-- iPhone 16 Pro・17 Pro -->
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1290x2796.png" /><!-- iPhone 14 Pro Max〜16 Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1179x2556.png" /><!-- iPhone 14 Pro〜16 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1284x2778.png" /><!-- iPhone 12〜14 Pro Max・Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1170x2532.png" /><!-- iPhone 12〜14 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1125x2436.png" /><!-- iPhone X〜11 Pro・12 mini・13 mini -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1242x2688.png" /><!-- iPhone XS Max・11 Pro Max -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-828x1792.png" /><!-- iPhone XR・11 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/splash/splash-1242x2208.png" /><!-- iPhone 8 Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-750x1334.png" /><!-- iPhone SE（第2・第3世代）・8 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-2064x2752.png" /><!-- iPad Pro 13インチ（M4） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-2048x2732.png" /><!-- iPad Pro 12.9インチ -->
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-1668x2420.png" /><!-- iPad Pro 11インチ（M4） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-1668x2388.png" /><!-- iPad Pro 11インチ -->
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-1640x2360.png" /><!-- iPad Air（第4世代〜）・iPad（第10世代〜） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-1620x2160.png" /><!-- iPad（第7〜第9世代） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/splash/splash-1488x2266.png" /><!-- iPad mini（第6世代〜） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1320x2868-dark.png" /><!-- iPhone 16 Pro Max・17 Pro Max -->
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1206x2622-dark.png" /><!-- iPhone 16 Pro・17 Pro -->
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1290x2796-dark.png" /><!-- iPhone 14 Pro Max〜16 Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1179x2556-dark.png" /><!-- iPhone 14 Pro〜16 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1284x2778-dark.png" /><!-- iPhone 12〜14 Pro Max・Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1170x2532-dark.png" /><!-- iPhone 12〜14 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1125x2436-dark.png" /><!-- iPhone X〜11 Pro・12 mini・13 mini -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1242x2688-dark.png" /><!-- iPhone XS Max・11 Pro Max -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-828x1792-dark.png" /><!-- iPhone XR・11 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1242x2208-dark.png" /><!-- iPhone 8 Plus -->
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-750x1334-dark.png" /><!-- iPhone SE（第2・第3世代）・8 -->
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-2064x2752-dark.png" /><!-- iPad Pro 13インチ（M4） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-2048x2732-dark.png" /><!-- iPad Pro 12.9インチ -->
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1668x2420-dark.png" /><!-- iPad Pro 11インチ（M4） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1668x2388-dark.png" /><!-- iPad Pro 11インチ -->
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1640x2360-dark.png" /><!-- iPad Air（第4世代〜）・iPad（第10世代〜） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1620x2160-dark.png" /><!-- iPad（第7〜第9世代） -->
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/splash/splash-1488x2266-dark.png" /><!-- iPad mini（第6世代〜） -->    <!-- splash:end -->
   </head>
   <body>
+    <div id="splash" aria-hidden="true">
+      <div class="splash-inner">
+        <svg class="splash-mark" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1f6f78"/><g transform="rotate(-45 256 256)" fill="#fffdf8"><rect x="150" y="228" width="212" height="56" rx="18"/><circle cx="150" cy="220" r="42"/><circle cx="150" cy="292" r="42"/><circle cx="362" cy="220" r="42"/><circle cx="362" cy="292" r="42"/></g><circle cx="392" cy="120" r="34" fill="#ff7a1a"/></svg>
+        <p class="splash-name">からだ見聞録</p>
+        <p class="splash-sub">解剖学の用語を、3Dと図で</p>
+      </div>
+      <div class="splash-bar"><span></span></div>
+    </div>
     <div id="app">
       <header class="topbar">
         <!-- ホームでは名前、ほかのページでは「‹ ホーム」と今いるページ（src/main.ts の showCrumbs） -->

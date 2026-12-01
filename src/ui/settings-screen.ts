@@ -19,6 +19,12 @@ import type { AppContext } from "./context";
 import { itemRow } from "./study-hub";
 import { tabIntro } from "./tab-intro";
 import { actionRow, card, choiceRow, foot, group, monogram, row, segmented, toggleRow, valueRow } from "./settings-kit";
+import { setThemeChoice, themeChoice, type ThemeChoice } from "../theme";
+
+/** 画面の明るさ（src/theme.ts） */
+const THEME_OPTIONS: { value: ThemeChoice; label: string }[] = [
+  { value: "auto", label: "端末に合わせる" }, { value: "light", label: "明るい" }, { value: "dark", label: "暗い" },
+];
 
 /**
  * 設定のタブ（#/settings）: アカウントと同期・名前と所属・コース・使う目的・学ぶ問い方・学び方・表示・骨学試験の日・オフライン・記録の書き出しと読み込み、
@@ -270,6 +276,8 @@ function settingRows(render: () => void): (HTMLElement | string)[] {
     ),
     group("表示", {},
       card(
+        row("画面の明るさ", "暗いは夜や暗い部屋で目にやさしい色です。平面図とグラフは紙の色のままです",
+          segmented("画面の明るさ", THEME_OPTIONS, themeChoice(), (value) => setThemeChoice(value)), true),
         row("説明の文字の大きさ", "",
           segmented("説明の文字の大きさ", (Object.keys(TEXT_SIZES) as Preferences["textSize"][]).map((value) => ({ value, label: TEXT_SIZES[value].label })),
             preferences.textSize, (value) => setPreference("textSize", value))),
