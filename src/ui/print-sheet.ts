@@ -282,9 +282,9 @@ function creditLine(spec: PlateSpec): HTMLElement {
   return h("p", { class: "pp-credit" }, `図: ${art.author}（${art.license} ${art.licenseUrl}）${art.page}。${art.changes}`);
 }
 
-/** 平面図の答え（図ごとに番号と名前。いくつもの図を続けて） */
-export function plateAnswers(plates: PlatePrint[]): HTMLElement {
-  return h("section", { class: "pp-page pp-answers" },
+/** 平面図の答え（図ごとに番号と名前。いくつもの図を続けて）。redEn なら英語だけ赤字に */
+export function plateAnswers(plates: PlatePrint[], redEn = false): HTMLElement {
+  return h("section", { class: `pp-page pp-answers${redEn ? " is-red-en" : ""}` },
     pageHead("答え", "", null),
     ...plates.map((plate) => {
       const { entry } = plate;

@@ -29,6 +29,8 @@ const state = {
   plateIds: new Set<string>(),
   hide: "all" as PrintHide,
   answers: true,
+  /** 平面図の答えのページで、英語だけ赤字にする */
+  redEn: false,
   points: false,
   range: "star" as Range,
   lessonIds: new Set<string>(),
@@ -132,11 +134,11 @@ export async function printScreen(ctx: AppContext, arg: string): Promise<void> {
   const sheets = (): { pages: () => HTMLElement[]; size: string; detail: string } => {
     if (state.kind === "plates") {
       const list = plateList();
-      const hide = state.hide, points = state.points;
+      const hide = state.hide, points = state.points, redEn = state.redEn;
       const withAnswers = state.answers && hide !== "none" && list.length > 0;
       return {
-        pages: () => [...list.flatMap((plate) => platePages(plate, hide, points)), ...(withAnswers ? [plateAnswers(list)] : [])],
-        size: list.length ? `図 ${list.length}枚${withAnswers ? "＋答え" : ""}${points && list.some((plate) => plate.spec.points?.length) ? "・要点つき" : ""}` : "",
+        pages: () => [...list.flatMap((plate) => platePages(plate, hide, points)), ...(withAnswers ? [plateAnswers(list, redEn)] : [])],
+        size: list.length ? `図 ${list.length}枚${withAnswers ? `＋答え${redEn ? "（英語は赤）" : ""}` : ""}${points && list.some((plate) => plate.spec.points?.length) ? "・要点つき" : ""}` : "",
         detail: `平面図のプリント・${hide === "none" ? "名前を隠さない" : `${HIDES.find((item) => item.value === hide)!.label}${hide === "all" ? "の名前" : ""}を隠す`}${points ? "・要点つき" : ""}`,
       };
     }
@@ -315,6 +317,10 @@ export async function printScreen(ctx: AppContext, arg: string): Promise<void> {
           }), true),
           state.hide !== "none" ? toggleRow("答えのページを付ける", "最後のページに、番号と名前（日本語・英語）", state.answers, (value) => {
             state.answers = value;
+            render();
+          }) : "",
+          state.hide !== "none" && state.answers ? toggleRow("答えの英語を赤字にする", "答えのページの英語だけを赤で（日本語は黒のまま）", state.redEn, (value) => {
+            state.redEn = value;
             render();
           }) : "",
           toggleRow("要点も載せる", pointsNote(chosen), state.points, (value) => {
