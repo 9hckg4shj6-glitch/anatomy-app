@@ -2941,3 +2941,54 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .stage-tag.ecg.ref { font-size: 12px; background: rgb(30 29 27 / 0.45); }
 .stage-tag.ecg.landmark { background: rgb(255 138 26 / 0.94); color: #2b1600; border-color: rgb(0 0 0 / 0.15); }
 
+/* 説明の押せる語（案 D、docs/心電図の見せ方.md）: 押すとモニターのその所を拡大して印を付ける */
+.ecg-watch-word {
+  display: inline; padding: 0 2px; margin: 0 1px; border: 0; border-bottom: 2.5px solid var(--word); border-radius: 3px;
+  background: color-mix(in srgb, var(--word) 12%, transparent); color: inherit; font: inherit; line-height: inherit; cursor: pointer;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
+}
+.ecg-watch-word:hover { background: color-mix(in srgb, var(--word) 24%, transparent); }
+.ecg-watch-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ecg-live-watch-hint { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
+.ecg-step-button.zoom { padding: 0 10px; font-size: 13px; }
+.ecg-step-button.zoom[aria-pressed="true"] { background: #e8fff0; color: #032011; border-color: #e8fff0; }
+/* 電気の向き（#/ecg/vector）の字幕（案 C）: 説明の行は「ここを見る」ではなく誘導の見え方。区分の帯の真上に選んだ誘導の1拍の波 */
+.motion-caption-text { cursor: pointer; }
+.motion-caption.open .motion-caption-note, .motion-caption.open .motion-caption-look { -webkit-line-clamp: unset; display: block; }
+.ecg-vector-caption .motion-caption-look { color: #7fe3e4; font-weight: 600; }
+.motion-caption-strip:empty { display: none; }
+.motion-caption-strip { margin-top: 6px; }
+.ecg-cap-wave { position: relative; height: 38px; border-radius: 6px; background: rgb(0 0 0 / 0.28); overflow: hidden; cursor: pointer; }
+.ecg-cap-svg { display: block; width: 100%; height: 100%; }
+.ecg-cap-line { fill: none; stroke: #f1eee8; stroke-width: 1.8; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
+.ecg-cap-base { stroke: rgb(241 238 232 / 0.35); stroke-dasharray: 3 3; vector-effect: non-scaling-stroke; }
+.ecg-cap-cursor { stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.ecg-cap-lead { position: absolute; top: 1px; left: 5px; font-size: 12px; font-weight: 800; color: #7fe3e4; pointer-events: none; }
+.ecg-cap-dot {
+  position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: #fff;
+  box-shadow: 0 0 0 2px rgb(15 139 141 / 0.9); pointer-events: none;
+}
+.motion-caption.masked .motion-caption-strip { visibility: hidden; }
+.motion-caption[hidden] { display: none; }
+/* はじめて開いたときの2枚のカード（使う言葉を先に教える） */
+.ecg-intro {
+  flex: 1 1 100%; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: 14px; color: #f1eee8;
+  background: rgb(20 22 25 / 0.86); border: 1px solid rgb(255 255 255 / 0.22); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+}
+.ecg-intro-art { flex: none; width: 96px; height: 64px; border-radius: 10px; background: rgb(255 255 255 / 0.92); }
+.ecg-intro-plus { font-size: 12px; font-weight: 800; fill: #0f8b8d; }
+.ecg-intro-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; line-height: 1.45; }
+.ecg-intro-text b { font-size: 15px; }
+.ecg-intro-text > span { font-size: 13px; opacity: 0.92; }
+.ecg-intro-row { display: flex; align-items: center; gap: 8px; margin-top: 4px; }
+.ecg-intro-count { font-size: 12px; opacity: 0.8; font-variant-numeric: tabular-nums; }
+.ecg-intro-skip { margin-left: auto; min-height: 36px; padding: 0 10px; border: 1px solid rgb(255 255 255 / 0.3); border-radius: 10px; background: none; color: inherit; font-size: 13px; cursor: pointer; }
+.ecg-intro-next { min-height: 36px; padding: 0 16px; border: none; border-radius: 10px; background: #ffd23f; color: #3a2c00; font-size: 14px; font-weight: 800; cursor: pointer; }
+.ecg-intro-again { margin: -4px 0 12px; }
+@media (max-width: 720px) {
+  .ecg-intro { gap: 8px; padding: 8px 10px; }
+  .ecg-intro-art { width: 72px; height: 48px; }
+  .ecg-intro-text b { font-size: 14px; }
+  .ecg-intro-text > span { font-size: 12.5px; }
+  .ecg-cap-wave { height: 34px; }
+}

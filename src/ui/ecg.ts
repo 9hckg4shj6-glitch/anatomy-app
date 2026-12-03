@@ -335,8 +335,10 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     // ほかの誘導の向き（同じ面の誘導を薄く）
     const group = LIMB_LEADS.includes(lead) ? LIMB_LEADS : CHEST_LEADS;
     if (showRefs && detail) for (const other of group) if (other !== lead) refGroup.add(rod(center, axisEnd(other), 0.0006, refMaterial));
+    // やさしく では、電極は選んだ胸の誘導の1つだけ（手足の誘導は＋の玉だけ）。札も「〜の＋」だけ（案 C）
+    discs.forEach((disc, i) => (disc.visible = showNames && (detail || chestKeys[i] === lead)));
     const list: { text: string; at: Vec3; kind: string; color?: string }[] = [];
-    if (showNames) {
+    if (showNames && detail) {
       for (const key of chestKeys) list.push({ text: key, at: electrodes.electrodes[key], kind: "electrode", color: ELECTRODES[key].color });
       if (LIMB_LEADS.includes(lead) && showRefs && detail) for (const other of LIMB_LEADS) if (other !== lead) list.push({ text: other, at: axisEnd(other), kind: "ref" });
     }
@@ -352,12 +354,20 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
   player.stepLabel = "この区分を見る";
   const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period),
     spans.map((span) => ({ label: BEAT_SPANS[span.key].short, width: span.to - span.from, share: span.to - span.from, tone: span.key === "qrs" ? "systole" : undefined })), () => period);
+  // 説明は3Dの上の字幕に（案 C）: 区分の名前と一言、選んだ誘導でどう見えるか。区分の帯の真上に、その誘導の1拍の波（今の所の印つき）
+  caption.lookLabel = "";
+  caption.element.classList.add("ecg-vector-caption");
+  const strip = leadStrip(record, spans, (u) => player.seek(u, period));
+  caption.strip.append(strip.element);
+  const fitCaption = () => viewer.setFrameInset(caption.element.offsetHeight + 12);
+  fitCaption();
   frame(views[0][1]);
+  const intro = vectorIntro(ctx, caption, () => {
+    fitCaption();
+    frame(LIMB_LEADS.includes(lead) ? views[0][1] : views[1][1]);
+  });
 
   // 欄
-  const nowName = h("strong", { class: "motion-now-name" });
-  const nowNote = h("p", { class: "motion-now-note" });
-  const nowLead = h("p", { class: "motion-now-note ecg-now-lead" });
   const chartBox = h("div", {});
   let leadChart: { svg: SVGSVGElement; cursor: (u: number) => void } | null = null;
   const minis = new Map<Lead, SVGLineElement>();
@@ -388,6 +398,7 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     for (const [l, line] of minis) line.closest(".ecg-mini")?.classList.toggle("on", l === lead);
     buildLead();
     makeChart();
+    strip.setLead(lead);
     if (turned) frame(LIMB_LEADS.includes(lead) ? views[0][1] : views[1][1]);
   };
   const leadChips = (list: Lead[]) => h("div", { class: "chip-list ecg-leads" }, ...list.map((l) => {
@@ -441,25 +452,24 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     for (let i = 0; i < n; i++) {
       const k = loopKey[i];
       const wave = k === "p" || k === "qrs" || k === "t";
-      const visible = k !== null && ((showLoop && detail) || k === key);
+      const visible = k !== null && detail && (showLoop || k === key);
       const passed = k === key && loopU[i] <= nowU;
       setDot(i, loopAt[i], !visible ? 0 : passed ? 0.0024 : wave ? 0.0015 : 0.0009);
     }
-    setDot(n, tipVector.set(...tipOf(v)), length > 0.002 ? 0.004 : 0);
+    setDot(n, tipVector.set(...tipOf(v)), detail && length > 0.002 ? 0.004 : 0);
     loop.instanceMatrix.needsUpdate = true;
     if (key !== lastKey) {
       lastKey = key;
       viewer.setStage(stage(key));
-      nowName.textContent = BEAT_SPANS[key].ja;
-      nowNote.textContent = BEAT_SPANS[key].note;
     }
-    caption.update(at.index, at.frac, BEAT_SPANS[key].ja, BEAT_SPANS[key].note, `赤い矢印が ${lead} の玉（＋）の方へ向くか、遠ざかるか`);
     const value = medianLeadAt(record, lead, u);
     const big = Math.max(...LEADS.map((l) => Math.abs(medianLeadAt(record, l, u))));
-    nowLead.textContent = big < 0.05 ? `${lead}：矢印がほとんど無いので、波は平ら（基線）。`
-      : value > Math.max(0.05, big * 0.15) ? `${lead}：矢印が ${lead} の＋の方を向いている → 上向き（＋${value.toFixed(2)} mV）`
-      : value < -Math.max(0.05, big * 0.15) ? `${lead}：矢印が ${lead} の＋から遠ざかる → 下向き（${value.toFixed(2)} mV）`
-      : `${lead}：矢印が ${lead} の向きとほぼ直角 → 波は小さい（${value >= 0 ? "＋" : ""}${value.toFixed(2)} mV）`;
+    const leadText = big < 0.05 ? `${lead}：矢印がほとんど無い → 波は平ら（基線）`
+      : value > Math.max(0.05, big * 0.15) ? `${lead}：矢印が ${lead} の玉（＋）の方へ → 上向き（＋${value.toFixed(2)} mV）`
+      : value < -Math.max(0.05, big * 0.15) ? `${lead}：矢印が ${lead} の玉（＋）から遠ざかる → 下向き（${value.toFixed(2)} mV）`
+      : `${lead}：矢印が ${lead} の線とほぼ直角 → 波は小さい（${value >= 0 ? "＋" : ""}${value.toFixed(2)} mV）`;
+    caption.update(at.index, at.frac, BEAT_SPANS[key].ja, BEAT_SPANS[key].note, leadText);
+    strip.cursor(u);
     leadChart?.cursor(u);
     const x = ((u % 1) * 100).toFixed(1);
     for (const line of minis.values()) {
@@ -494,7 +504,8 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
       example.id === "normal" ? "" : h("p", { class: "home-note" }, example.vector ?? "", " ", h("a", { href: `#/ecg/${example.id}` }, "この心電図を見る ›")),
     ),
     player.controls(() => period, "1拍"),
-    h("div", { class: "motion-now" }, nowName, nowNote, nowLead),
+    h("p", { class: "home-note" }, "今の区分の説明と、選んだ誘導の波（今の所に印）は、3Dの下の字幕にあります。字幕の文を押すと説明を全部出します。"),
+    h("div", { class: "nav-row ecg-intro-again" }, h("button", { class: "ghost-button", type: "button", onClick: () => intro.open() }, "赤い矢印と玉の見方をもう一度")),
     easyOnly(
       h("h3", { class: "list-title" }, "どこから見るか"),
       h("div", { class: "ecg-live-choices ecg-viewpoints" }, ...viewpoints.map(([label, sub, l]) => {
@@ -531,7 +542,6 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
       viewChips(views.map(([label, from]) => [label, () => frame(from)])),
       toggle("電極と名前を出す", showNames, (on) => {
         showNames = on;
-        for (const disc of discs) disc.visible = on;
         buildLead();
       }),
       toggle("1拍のループ（点の列）を出す", showLoop, (on) => (showLoop = on)),
@@ -547,6 +557,136 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
   );
   panel.replaceChildren(screen.root);
   player.startHint();
+  if (!intro.seen()) intro.open();
+}
+
+/**
+ * 区分の帯の真上の、選んだ誘導の1拍の波（案 C）。横は1周の u（0〜1）で、下の区分の帯と同じ位置。
+ * 押すとその所へ。今の所に縦の線と点
+ */
+function leadStrip(record: EcgRecord, spans: { key: BeatSpanKey; from: number; to: number }[], seek: (u: number) => void) {
+  const W = 300;
+  const H = 40;
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, preserveAspectRatio: "none", class: "ecg-cap-svg", "aria-hidden": "true" });
+  const name = h("span", { class: "ecg-cap-lead" });
+  const dot = h("i", { class: "ecg-cap-dot" });
+  const element = h("div", { class: "ecg-cap-wave", role: "button", "aria-label": "選んだ誘導の1拍の波。押すとその所へ" }, svg, name, dot);
+  const line = el("line", { x1: 0, x2: 0, y1: 0, y2: H, class: "ecg-cap-cursor" });
+  let y = (_u: number) => H / 2;
+  const setLead = (lead: Lead) => {
+    const values = Array.from({ length: 241 }, (_, i) => medianLeadAt(record, lead, i / 240));
+    const lo = Math.min(-0.4, ...values) - 0.08;
+    const hi = Math.max(0.4, ...values) + 0.08;
+    const yOf = (value: number) => 3 + (H - 6) * (1 - (value - lo) / (hi - lo));
+    y = (u) => yOf(medianLeadAt(record, lead, u));
+    const bands = spans.filter((span) => span.key === "p" || span.key === "qrs" || span.key === "t")
+      .map((span) => el("rect", { x: span.from * W, y: 0, width: Math.max(1, (span.to - span.from) * W), height: H, fill: WAVE_COLOR[span.key], opacity: 0.28 }));
+    const d = values.map((value, i) => `${i ? "L" : "M"}${(i / 240 * W).toFixed(1)} ${yOf(value).toFixed(1)}`).join("");
+    svg.replaceChildren(...bands,
+      el("line", { x1: 0, x2: W, y1: yOf(0), y2: yOf(0), class: "ecg-cap-base" }),
+      el("path", { d, class: "ecg-cap-line" }), line);
+    name.textContent = lead;
+  };
+  element.addEventListener("click", (event) => {
+    const rect = element.getBoundingClientRect();
+    seek(Math.min(0.999, Math.max(0, (event.clientX - rect.left) / rect.width)));
+  });
+  const cursor = (u: number) => {
+    const x = (u % 1) * W;
+    line.setAttribute("x1", x.toFixed(1));
+    line.setAttribute("x2", x.toFixed(1));
+    dot.style.left = `${(u % 1) * 100}%`;
+    dot.style.top = `${(y(u % 1) / H) * 100}%`;
+  };
+  setLead("II");
+  return { element, setLead, cursor };
+}
+
+const INTRO_KEY = "ecg-vector-intro";
+
+/**
+ * はじめて開いたときだけの2枚のカード（案 C。使う言葉を先に教える）: 赤い矢印＝心臓全体の電気の向き、玉＝電極（＋）。
+ * 3Dの下（字幕の所）に出し、そのあいだ字幕は隠す。欄の「見方をもう一度」でまた出せる
+ */
+function vectorIntro(ctx: AppContext, caption: MotionCaption, done: () => void) {
+  const cards: { title: string; text: string; art: () => SVGSVGElement }[] = [
+    {
+      title: "赤い矢印 ＝ 心臓全体の電気の向き",
+      text: "その瞬間に心臓の中を流れる電気を、1本にまとめた向きと強さ。1拍の間に、向きを変えながら伸び縮みします。",
+      art: () => {
+        const svg = el("svg", { viewBox: "0 0 120 80", class: "ecg-intro-art", "aria-hidden": "true" });
+        svg.append(
+          el("path", { d: "M60 18c-8-12-30-8-28 10 2 16 28 34 28 34s26-18 28-34c2-18-20-22-28-10z", fill: "none", stroke: "#9a948a", "stroke-width": 2 }),
+          el("line", { x1: 56, y1: 32, x2: 84, y2: 58, stroke: "#e0452f", "stroke-width": 4, "stroke-linecap": "round" }),
+          el("path", { d: "M90 64l-15-3 8-9z", fill: "#e0452f" }),
+        );
+        return svg;
+      },
+    },
+    {
+      title: "玉 ＝ 電極（見る場所の＋）",
+      text: "青緑の線の先の玉が、その誘導の＋の電極。矢印が玉の方を向くと波は上向き、遠ざかると下向き、線と直角だと小さくなります。",
+      art: () => {
+        const svg = el("svg", { viewBox: "0 0 120 80", class: "ecg-intro-art", "aria-hidden": "true" });
+        svg.append(
+          el("line", { x1: 18, y1: 40, x2: 76, y2: 40, stroke: LEAD_COLOR, "stroke-width": 2.5 }),
+          el("circle", { cx: 80, cy: 40, r: 6, fill: LEAD_COLOR }),
+          el("text", { x: 80, y: 27, "text-anchor": "middle", class: "ecg-intro-plus" }, "＋"),
+          el("line", { x1: 18, y1: 46, x2: 50, y2: 46, stroke: "#e0452f", "stroke-width": 4, "stroke-linecap": "round" }),
+          el("path", { d: "M58 46l-10 -6v12z", fill: "#e0452f" }),
+          el("path", { d: "M92 60h6l4 -22 4 22h8", fill: "none", stroke: PLUS, "stroke-width": 2.5, "stroke-linejoin": "round" }),
+        );
+        return svg;
+      },
+    },
+  ];
+  let index = 0;
+  let element: HTMLElement | null = null;
+  const close = () => {
+    element?.remove();
+    element = null;
+    caption.element.hidden = false;
+    try {
+      localStorage.setItem(INTRO_KEY, "1");
+    } catch {
+      // 覚えられない（プライベートの画面など）ときは、次もまた出る
+    }
+    done();
+  };
+  const show = () => {
+    const card = cards[index];
+    const last = index === cards.length - 1;
+    const next = h("button", { class: "ecg-intro-next", type: "button", onClick: () => (last ? close() : ((index += 1), show())) }, last ? "はじめる" : "次へ ›");
+    const body = h("div", { class: "ecg-intro", role: "dialog", "aria-label": "見方の説明" },
+      card.art(),
+      h("div", { class: "ecg-intro-text" },
+        h("b", {}, card.title),
+        h("span", {}, card.text),
+        h("div", { class: "ecg-intro-row" },
+          h("span", { class: "ecg-intro-count" }, `${index + 1} / ${cards.length}`),
+          index > 0 ? h("button", { class: "ecg-intro-skip", type: "button", onClick: () => ((index -= 1), show()) }, "‹ 前へ")
+            : h("button", { class: "ecg-intro-skip", type: "button", onClick: close }, "とばす"),
+          next)));
+    if (element) element.replaceWith(body);
+    else ctx.tools.prepend(body);
+    element = body;
+    caption.element.hidden = true;
+    ctx.viewer.setFrameInset(body.offsetHeight + 12);
+    next.focus({ preventScroll: true });
+  };
+  return {
+    seen: () => {
+      try {
+        return localStorage.getItem(INTRO_KEY) === "1";
+      } catch {
+        return true;
+      }
+    },
+    open: () => {
+      index = 0;
+      show();
+    },
+  };
 }
 
 // ---------------------------------------------------------------- 電極の貼り方

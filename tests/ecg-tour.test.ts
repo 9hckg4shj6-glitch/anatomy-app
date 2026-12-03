@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import type { EcgRecord } from "../src/ecg";
-import { beatTour, buildLive, ladder, LIVE_SPECS, liveSpecById, stepAt } from "../src/ecg-live";
+import { beatTour, buildLive, ladder, LIVE_SPECS, liveSpecById, stepAt, stepView, watchParts, watchText } from "../src/ecg-live";
 
 /** 心電図モニターの「1拍ずつ説明」と「はしご図」（docs/心電図の見せ方.md の案 A・B） */
 
@@ -114,5 +114,41 @@ describe("はしご図", () => {
     expect(view("rbbb").lines.some((x) => x.kind === "slow")).toBe(true);
     const flutter = view("atrial-flutter");
     expect(flutter.marks.filter((m) => m.kind === "block").length).toBeGreaterThan(flutter.lines.filter((x) => x.kind === "node" && x.y1 === 2).length);
+  });
+});
+
+describe("説明の語を押すとその所へ（案 D）", () => {
+  it("どの見本も「ここを見る」に押せる語があり、その語のコマが1拍ずつ説明にある", () => {
+    for (const spec of LIVE_SPECS) {
+      const parts = watchParts(spec.watch);
+      const keys = parts.flatMap((p) => (p.key ? [p.key] : []));
+      expect(keys.length, spec.id).toBeGreaterThan(0);
+      expect(watchText(spec.watch), spec.id).not.toMatch(/[[\]()]{2}|\]\(/);
+      const l = live(spec.id);
+      for (const near of [0, l.length / 2, l.length * 1.3]) {
+        const steps = beatTour(l, near).steps.map((s) => s.key);
+        for (const key of keys) expect(steps, `${spec.id} ${key}`).toContain(key);
+      }
+    }
+  });
+
+  it("拡大の範囲はそのコマの所を含み、1拍全体より狭いか同じ。短い波も 0.6 秒は映す", () => {
+    for (const spec of LIVE_SPECS) {
+      const tour = beatTour(live(spec.id), 3);
+      tour.steps.forEach((step, k) => {
+        const [lo, hi] = stepView(tour, k);
+        expect(hi - lo, `${spec.id} ${step.key}`).toBeLessThanOrEqual(tour.view[1] - tour.view[0] + 1e-9);
+        expect(hi - lo, `${spec.id} ${step.key}`).toBeGreaterThanOrEqual(0.6 - 1e-9);
+        for (const x of step.spans) expect(x.from >= lo && x.to <= hi, `${spec.id} ${step.key}`).toBe(true);
+      });
+      // P 波は 1拍全体より大きく映る
+      const p = tour.steps.findIndex((s) => s.key === "p");
+      if (p >= 0) expect(stepView(tour, p)[1] - stepView(tour, p)[0]).toBeLessThan((tour.view[1] - tour.view[0]) / 1.8);
+    }
+  });
+
+  it("印の付いた語を分けて、元の文に戻せる", () => {
+    expect(watchParts("[P 波](p)と QRS")).toEqual([{ text: "P 波", key: "p" }, { text: "と QRS" }]);
+    expect(watchText("a[b](qrs)c")).toBe("abc");
   });
 });

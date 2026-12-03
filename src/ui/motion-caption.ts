@@ -29,6 +29,10 @@ export class MotionCaption {
   private readonly note = h("span", { class: "motion-caption-note" });
   private readonly look = h("span", { class: "motion-caption-look" });
   private readonly count = h("span", { class: "motion-caption-count" });
+  /** 区分の帯の真上の細い絵（心電図の電気の向き: 選んだ誘導の1拍の波。帯と同じ横の位置）。空なら出さない */
+  readonly strip = h("div", { class: "motion-caption-strip" });
+  /** 「ここを見る」の行の頭の言葉（空にすると、その行を説明の行として使える） */
+  lookLabel = "ここを見る: ";
   private readonly stepListeners: ((index: number) => void)[] = [];
   private readonly bar = h("div", { class: "motion-caption-bar", role: "group", "aria-label": "1周の区分" });
   private readonly cursor = h("i", { class: "motion-caption-cursor", "aria-hidden": "true" });
@@ -63,10 +67,15 @@ export class MotionCaption {
     this.element = h("div", { class: "motion-caption" },
       h("div", { class: "motion-caption-top" },
         play,
-        h("div", { class: "motion-caption-text", "aria-live": "polite" }, h("span", { class: "motion-caption-head" }, this.count, this.title), this.note, this.look),
+        h("div", {
+          class: "motion-caption-text", "aria-live": "polite", title: "押すと説明を全部出す",
+          // 説明は2行までにして、押すと全部を出す（もう一度押すと戻す）
+          onClick: () => this.element.classList.toggle("open"),
+        }, h("span", { class: "motion-caption-head" }, this.count, this.title), this.note, this.look),
         h("button", { class: "motion-caption-step", type: "button", "aria-label": "前の時期へ", title: "前の時期へ", onClick: () => step(-1) }, "‹"),
         h("button", { class: "motion-caption-step", type: "button", "aria-label": "次の時期へ", title: "次の時期へ", onClick: () => step(1) }, "›"),
       ),
+      this.strip,
       this.bar,
     );
     this.setSpans(spans);
@@ -125,7 +134,7 @@ export class MotionCaption {
     if (this.masked) return;
     if (this.title.textContent !== title) this.title.textContent = title;
     if (this.note.textContent !== note) this.note.textContent = note;
-    const lookText = look ? `ここを見る: ${look}` : "";
+    const lookText = look ? `${this.lookLabel}${look}` : "";
     if (this.look.textContent !== lookText) this.look.textContent = lookText;
   }
 

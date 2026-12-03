@@ -3,8 +3,8 @@ import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import { LEADS, loadEcgRecord, type Lead } from "../ecg";
 import {
-  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, stepAt, WAVE_WORDS,
-  type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
+  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, stepAt, stepView, WAVE_WORDS, watchParts,
+  type BeatStep, type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
 } from "../ecg-live";
 import { loadRealHeart, type HeartFrame, type HeartMap, type HeartSpot, type RealHeart } from "../ecg-heart";
 import { CM } from "../motion-models/common";
@@ -40,6 +40,11 @@ const LADDER_COLOR: Record<LadderLine["kind"], string> = {
 /** はしご図の段の名前（やさしく は日常の言葉で） */
 const LADDER_NAMES: Record<EcgLevel, [string, string, string]> = { easy: ["心房", "つなぎ目", "心室"], detail: ["心房", "房室結節", "心室"] };
 
+/** 説明の押せる語の下線の色（そのコマの波の色。長さ・間隔のコマは白に近い緑） */
+const WORD_COLOR: Record<BeatStep["key"], string> = {
+  p: "#e0a800", f: "#e0a800", pq: "#22a85a", qrs: "#e04848", st: "#22a85a", t: "#3b7fd6", rr: "#22a85a", pvc: "#ff9f43", pause: "#22a85a", dissociation: "#22a85a",
+};
+
 // ---------------------------------------------------------------- モニター（3Dの下の端）
 
 class MonitorView {
@@ -64,6 +69,8 @@ class MonitorView {
   private readonly stepPrev = h("button", { class: "ecg-step-button", type: "button", "aria-label": "前のコマ" }, "‹ 前へ") as HTMLButtonElement;
   private readonly stepNext = h("button", { class: "ecg-step-button next", type: "button" }, "次へ ›") as HTMLButtonElement;
   private readonly stepCount = h("span", { class: "ecg-step-count" });
+  /** 拡大（案 D）: 今のコマの所を大きく映し、まわりに印を付ける */
+  private readonly zoomStep = h("button", { class: "ecg-step-button zoom", type: "button" }) as HTMLButtonElement;
   private readonly stepBar: HTMLElement;
   private readonly bar = h("div", { class: "ecg-monitor-bar" });
   private readonly g: CanvasRenderingContext2D;
@@ -83,15 +90,18 @@ class MonitorView {
   /** はしご図の帯を出す */
   ladderOn = remembered.ladder;
   ladderNames = LADDER_NAMES.easy;
-  /** 1拍ずつ説明の拍と、今のコマ */
-  tour: { tour: BeatTour; index: number } | null = null;
+  /** 1拍ずつ説明の拍と、今のコマ・拡大しているか */
+  tour: { tour: BeatTour; index: number; zoomed: boolean } | null = null;
+  /** 説明のとき今映している範囲（拡大・1拍全体へ、なめらかに寄せる） */
+  private viewNow: { tour: BeatTour; at: [number, number] } | null = null;
+  private readonly reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   /** 押した・なぞった瞬間（モニターの時刻） */
   onPick: ((time: number) => void) | null = null;
   onBig: ((on: boolean) => void) | null = null;
   /** 大きさが変わったとき（3Dの映し方を合わせ直す） */
   onResize: (() => void) | null = null;
   /** 1拍ずつ説明: 始める・コマを移る（-1 で前、+1 で次）・終わる */
-  onTour: ((action: "start" | "prev" | "next" | "end") => void) | null = null;
+  onTour: ((action: "start" | "prev" | "next" | "end" | "zoom") => void) | null = null;
 
   constructor() {
     this.g = this.canvas.getContext("2d")!;
@@ -102,7 +112,7 @@ class MonitorView {
     this.zoomBar = h("span", { class: "ecg-monitor-zoom", role: "group", "aria-label": "時間の幅" },
       zoomButton(-1, "−", "時間の幅を広く（波を小さく）"), this.zoomLabel, zoomButton(1, "+", "時間の幅を狭く（波を横に大きく）"));
     this.stepBar = h("span", { class: "ecg-step-bar", role: "group", "aria-label": "1拍ずつ説明" },
-      this.stepPrev, this.stepCount, this.stepNext,
+      this.stepPrev, this.stepCount, this.stepNext, this.zoomStep,
       h("button", { class: "ecg-step-button end", type: "button", "aria-label": "1拍ずつ説明を終わる", onClick: () => this.onTour?.("end") }, "終わる"));
     this.bar.append(this.stepBar, this.zoomBar);
     this.element = h("div", { class: "ecg-monitor" },
@@ -121,6 +131,7 @@ class MonitorView {
     this.tourButton.addEventListener("pointerdown", (event) => event.stopPropagation());
     this.stepPrev.addEventListener("click", () => this.onTour?.("prev"));
     this.stepNext.addEventListener("click", () => this.onTour?.("next"));
+    this.zoomStep.addEventListener("click", () => this.onTour?.("zoom"));
     this.setBig(false);
     this.setLadder(this.ladderOn);
     this.showTour(null);
@@ -165,9 +176,10 @@ class MonitorView {
     this.element.classList.toggle("ladder", on);
   }
 
-  /** 1拍ずつ説明のコマを出す（null で終わる）。detail は「なぜ」の行も出す */
-  showTour(tour: BeatTour | null, index = 0, detail = false): void {
-    this.tour = tour ? { tour, index } : null;
+  /** 1拍ずつ説明のコマを出す（null で終わる）。detail は「なぜ」の行も出す。zoomed はそのコマの所を拡大する */
+  showTour(tour: BeatTour | null, index = 0, detail = false, zoomed = false): void {
+    this.tour = tour ? { tour, index, zoomed } : null;
+    if (!tour) this.viewNow = null;
     this.element.classList.toggle("touring", !!tour);
     this.bubble.hidden = !tour;
     this.showBar();
@@ -189,6 +201,9 @@ class MonitorView {
     const last = index === tour.steps.length - 1;
     this.stepNext.textContent = last ? "もう一度 ↺" : "次へ ›";
     this.stepNext.setAttribute("aria-label", last ? "初めのコマへ" : "次のコマ");
+    this.zoomStep.textContent = zoomed ? "1拍全体" : "拡大";
+    this.zoomStep.setAttribute("aria-pressed", String(zoomed));
+    this.zoomStep.setAttribute("aria-label", zoomed ? "1拍全体を映す" : "このコマの所を拡大する");
     this.measureBubble();
   }
 
@@ -282,8 +297,15 @@ class MonitorView {
     let pps: number;
     let cursor: number;
     if (touring) {
+      // 映す範囲: 1拍全体か、拡大のときはそのコマの所。変わるときはなめらかに寄せる（新しい拍は1拍全体から寄せる。動きを減らす設定ではすぐ）
+      const target = touring.zoomed ? stepView(touring.tour, touring.index) : touring.tour.view;
+      if (!this.viewNow || this.viewNow.tour !== touring.tour || this.reduced) this.viewNow = { tour: touring.tour, at: [...(this.reduced ? target : touring.tour.view)] };
+      else {
+        const at = this.viewNow.at;
+        for (const k of [0, 1] as const) at[k] += Math.abs(target[k] - at[k]) < 0.002 ? target[k] - at[k] : (target[k] - at[k]) * 0.2;
+      }
       // はしご図の段の名前の分だけ、左をあける（名前の下に線が隠れないように）
-      const [a0, b] = touring.tour.view;
+      const [a0, b] = this.viewNow.at;
       const pad = this.ladderOn ? 64 : 0;
       pps = (w - pad) / (b - a0);
       const a = a0 - pad / pps;
@@ -466,6 +488,28 @@ class MonitorView {
       g.fillStyle = "rgb(61 226 122 / 0.7)";
       g.textAlign = "right";
       g.fillText("1目盛り 0.2 秒・0.5 mV", w - 6, waveBottom - 6);
+    }
+
+    // 拡大のときの印: 今のコマの所を、四すみのかぎで囲む（ゆっくり明滅）
+    if (step && touring?.zoomed) {
+      const x0 = xAt(Math.min(...step.spans.map((s) => s.from)), start) - 5;
+      const x1 = xAt(Math.max(...step.spans.map((s) => s.to)), start) + 5;
+      const y0 = top - 8;
+      const y1 = waveBottom - 2;
+      const c = Math.min(12, (x1 - x0) / 3, (y1 - y0) / 3);
+      g.strokeStyle = "#ffffff";
+      g.lineWidth = 2.2;
+      g.globalAlpha = this.reduced ? 0.95 : 0.7 + 0.3 * Math.sin(performance.now() / 260);
+      g.beginPath();
+      for (const [x, dx] of [[x0, 1], [x1, -1]] as const) {
+        for (const [yy, dy] of [[y0, 1], [y1, -1]] as const) {
+          g.moveTo(x + dx * c, yy);
+          g.lineTo(x, yy);
+          g.lineTo(x, yy + dy * c);
+        }
+      }
+      g.stroke();
+      g.globalAlpha = 1;
     }
 
     if (this.ladderOn) this.drawLadder(live, segments, pps, waveBottom, step ? step.play : null);
@@ -971,12 +1015,14 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   // コマごとに、その所の波だけを明るくし、心臓はその区間だけをゆっくりくり返して見せる
   let tour: BeatTour | null = null;
   let stepIndex = 0;
+  /** 拡大（案 D）: 今のコマの所を大きく映す。説明の語を押して始めたときと、モニターの「拡大」 */
+  let zoomed = false;
   let stepClock = 0;
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const showStep = () => {
     if (!tour) return;
     stepClock = performance.now();
-    monitor.showTour(tour, stepIndex, screen.level() === "detail");
+    monitor.showTour(tour, stepIndex, screen.level() === "detail", zoomed);
     stage?.focus(tour.steps[stepIndex].focus);
   };
   // 説明のあいだは、欄をたたんで3Dを大きくする（説明は吹き出しにあるので。モニターは大きくしない）。終わると元へ
@@ -998,6 +1044,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   const endTour = () => {
     if (!tour) return;
     tour = null;
+    zoomed = false;
     inspect = null;
     monitor.showTour(null);
     stage?.focus(null);
@@ -1007,7 +1054,10 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   monitor.onTour = (action) => {
     if (action === "start") startTour(inspect ?? player.time);
     else if (action === "end") endTour();
-    else if (tour) {
+    else if (action === "zoom") {
+      zoomed = !zoomed;
+      showStep();
+    } else if (tour) {
       const n = tour.steps.length;
       stepIndex = action === "prev" ? Math.max(0, stepIndex - 1) : (stepIndex + 1) % n;
       showStep();
@@ -1147,7 +1197,20 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     const m = record.measures;
     infoName.replaceChildren(spec.sub, h("span", { class: "muted" }, `（${spec.label}）`));
     infoPlain.textContent = spec.plain;
-    infoWatch.textContent = spec.watch;
+    // 下線の語は押せる: モニターを止め、そのコマの所を拡大して印を付ける（案 D）
+    // （button は行の途中で折り返せないので、押せる span にする）
+    infoWatch.replaceChildren(...watchParts(spec.watch).map((part) => {
+      if (!part.key) return part.text;
+      const go = () => focusWord(part.key!);
+      return h("span", {
+        class: "ecg-watch-word", role: "button", tabindex: "0", style: `--word:${WORD_COLOR[part.key]}`, onClick: go,
+        onKeydown: (event: KeyboardEvent) => {
+          if (event.key !== "Enter" && event.key !== " ") return;
+          event.preventDefault();
+          go();
+        },
+      }, part.text);
+    }));
     const ms = (v: number | null) => (v === null ? "—" : `${(v / 1000).toFixed(2)} 秒`);
     infoMeasures.textContent = `この記録の計測値: 心拍数 ${m.hr === null ? "—" : Math.round(m.hr)}/分・PQ ${ms(m.pr)}・QRS 幅 ${ms(m.qrs)}・QTc ${ms(m.qtc)}（PTB-XL+ の自動解析）`;
     infoLink.setAttribute("href", `#/ecg/${spec.id}`);
@@ -1186,6 +1249,15 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     }
   };
 
+  /** 説明の語を押したとき: 今の時刻に近い拍の、そのコマへ行って拡大する */
+  const focusWord = (key: BeatStep["key"]) => {
+    startTour(inspect ?? player.time);
+    const index = tour!.steps.findIndex((step) => step.key === key);
+    stepIndex = Math.max(0, index);
+    zoomed = true;
+    showStep();
+  };
+
   const easySpecs = LIVE_SPECS.filter((s) => s.easy);
   const moreSpecs = LIVE_SPECS.filter((s) => !s.easy);
   screen.root.append(
@@ -1201,7 +1273,8 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     h("section", { class: "ecg-live-info" },
       infoName,
       infoPlain,
-      h("div", { class: "ecg-live-watch" }, h("b", {}, "モニターのここを見る"), infoWatch),
+      h("div", { class: "ecg-live-watch" }, h("b", {}, "モニターのここを見る"), infoWatch,
+        h("p", { class: "ecg-live-watch-hint" }, "下線の語を押すと、モニターのその所を大きくして印を付けます。")),
       h("div", { class: "nav-row" }, h("button", { class: "ghost-button", type: "button", onClick: () => startTour(inspect ?? player.time) }, "この状態を1拍ずつ説明 ›")),
       detailOnly(infoMeasures, h("div", { class: "nav-row" }, infoLink)),
     ),

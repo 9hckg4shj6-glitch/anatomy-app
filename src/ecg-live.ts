@@ -31,7 +31,7 @@ export interface LiveSpec {
   injury?: Injury;
   /** ひとことで（何が起きているか） */
   plain: string;
-  /** モニターのここを見る */
+  /** モニターのここを見る。[語](コマ) の語は押すとモニターのそのコマを拡大する（案 D。watchParts で分ける） */
   watch: string;
 }
 
@@ -39,87 +39,87 @@ export const LIVE_SPECS: LiveSpec[] = [
   {
     id: "normal", label: "ふつう", sub: "正常洞調律", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
     plain: "洞房結節から出た合図が、心房 → 房室結節 → 心室と正しい順に伝わる。1分に 60〜100 回。",
-    watch: "P 波・QRS 波・T 波が、同じ形・同じ間隔でくり返す。P 波のあとに、必ず QRS 波が1つ来る。",
+    watch: "[P 波](p)・[QRS 波](qrs)・[T 波](t)が、同じ形・[同じ間隔](rr)でくり返す。P 波のあとに、必ず QRS 波が1つ来る。",
   },
   {
     id: "sinus-tachycardia", label: "速い", sub: "洞性頻脈", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
     plain: "順番は正しいまま、合図が速く出る（1分に 100 回より多い）。運動・発熱・緊張などで起こる。",
-    watch: "波の形はふつうと同じで、間隔が詰まっている。T 波のすぐあとに次の P 波が来る。",
+    watch: "波の形はふつうと同じで、[間隔が詰まっている](rr)。[T 波](t)のすぐあとに次の [P 波](p)が来る。",
   },
   {
     id: "sinus-bradycardia", label: "遅い", sub: "洞性徐脈", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
     plain: "順番は正しいまま、合図がゆっくり出る（1分に 60 回より少ない）。よく鍛えた人や、眠っている間にも見られる。",
-    watch: "波の形はふつうと同じで、T 波と次の P 波の間の平らな所（休み）が長い。",
+    watch: "波の形はふつうと同じで、[T 波と次の P 波の間の平らな所（休み）が長い](rr)。",
   },
   {
     id: "atrial-fibrillation", label: "ばらばら", sub: "心房細動", easy: true, lead: "II", atria: "af", ventricles: "normal",
     plain: "心房のあちこちで電気がばらばらに起こり、心房は細かくふるえるだけ。そのうちのいくつかが、不規則に心室へ伝わる。",
-    watch: "P 波が無く、平らな所が細かくゆれる（f 波）。QRS 波の間隔がばらばらで、心拍数の数字も拍ごとに変わる。",
+    watch: "[P 波が無く、平らな所が細かくゆれる（f 波）](f)。[QRS 波の間隔がばらばら](rr)で、心拍数の数字も拍ごとに変わる。",
   },
   {
     id: "atrial-flutter", label: "のこぎり", sub: "心房粗動", easy: true, lead: "II", atria: "flutter", ventricles: "normal",
     plain: "右心房の中を電気がぐるぐる回り、心房が 1分に 250〜350 回ほど（この記録では約 260 回）興奮する。房室結節は、そのうち何回かに1回だけ心室へ通す。",
-    watch: "平らな所が、のこぎりの歯のようなぎざぎざ（F 波）になる。この記録では F 波 4 つに QRS 波 1 つ。",
+    watch: "平らな所が、[のこぎりの歯のようなぎざぎざ（F 波）](f)になる。この記録では F 波 4 つに [QRS 波](qrs) 1 つ。",
   },
   {
     id: "pvc", label: "ときどき別の拍", sub: "心室期外収縮", easy: true, lead: "II", atria: "sinus", ventricles: "normal", pvc: true,
     plain: "心室の筋の1か所が、予定より早く勝手に興奮する。刺激伝導系を通らないので、筋から筋へゆっくり広がる。",
-    watch: "P 波の無い、幅の広い QRS 波（PVC）が早めに来る。この記録では1拍おき（2段脈）。そのあと少し長く休む。心拍数の数字は拍と拍の間から出すので、早く来た拍で大きく、休みのあとで小さくなる。",
+    watch: "[P 波の無い、幅の広い QRS 波（PVC）](pvc)が早めに来る。この記録では1拍おき（2段脈）。[そのあと少し長く休む](pause)。心拍数の数字は拍と拍の間から出すので、早く来た拍で大きく、休みのあとで小さくなる。",
   },
   {
     id: "first-degree-av-block", label: "伝わるのが遅い", sub: "1度房室ブロック", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
     plain: "房室結節で、合図が心室へ伝わるのに時間がかかりすぎる。遅れるが、抜けはしない。",
-    watch: "P 波から QRS 波までが長い（ふつうは 0.12〜0.20 秒、この記録は約 0.35 秒）。どの P 波のあとにも QRS 波は来る。",
+    watch: "[P 波から QRS 波まで](pq)が長い（ふつうは 0.12〜0.20 秒、この記録は約 0.35 秒）。どの P 波のあとにも QRS 波は来る。",
   },
   {
     id: "complete-av-block", label: "伝わらない", sub: "3度（完全）房室ブロック", easy: true, lead: "II", atria: "dissociated", ventricles: "normal",
     plain: "心房の合図が、心室へまったく伝わらない。心室は自分で遅い拍を出して動いている（補充調律）。",
-    watch: "P 波は P 波どうし、QRS 波は QRS 波どうしで、それぞれ一定の間隔。P 波から QRS 波までの長さがばらばらで、関係が無い。QRS 波は遅く、幅が広い。",
+    watch: "[P 波](p)は P 波どうし、QRS 波は QRS 波どうしで、それぞれ一定の間隔。[P 波から QRS 波までの長さがばらばら](dissociation)で、関係が無い。[QRS 波](qrs)は遅く、幅が広い。",
   },
   {
     id: "anterior-stemi", label: "心筋梗塞", sub: "急性前壁中隔心筋梗塞", easy: true, lead: "V3", atria: "sinus", ventricles: "normal", injury: "anterior",
     plain: "心臓に血液を送る冠動脈が詰まり、心筋が今まさに傷ついている。傷んだ所から電気がもれて、ST が上がる。この記録は左冠動脈の前下行枝で、心室中隔と左心室の前の壁が傷ついている。",
-    watch: "胸の前の V3 誘導で、QRS 波のあとの平らなはずの所（ST）が、基線より大きく持ち上がっている。",
+    watch: "胸の前の V3 誘導で、QRS 波のあとの平らなはずの所（[ST](st)）が、基線より大きく持ち上がっている。",
   },
   {
     id: "rbbb", label: "右脚ブロック", sub: "完全右脚ブロック", easy: false, lead: "V1", atria: "sinus", ventricles: "rbbb",
     plain: "右脚が伝えないので、右心室は左心室から中隔を越えて伝わる興奮で、遅れてゆっくり興奮する。",
-    watch: "胸の右の V1 誘導で、QRS 波が2つの山（rsR′）になり、幅が広い（0.12 秒以上）。",
+    watch: "胸の右の V1 誘導で、[QRS 波が2つの山（rsR′）](qrs)になり、幅が広い（0.12 秒以上）。",
   },
   {
     id: "lbbb", label: "左脚ブロック", sub: "完全左脚ブロック", easy: false, lead: "V1", atria: "sinus", ventricles: "lbbb",
     plain: "左脚が伝えないので、興奮は右脚から中隔を右から左へ渡り、厚い左心室が遅れてゆっくり興奮する。",
-    watch: "胸の右の V1 誘導で、幅の広い深い下向きの波。QRS 波の幅は 0.12 秒以上。",
+    watch: "胸の右の V1 誘導で、[幅の広い深い下向きの波](qrs)。QRS 波の幅は 0.12 秒以上。",
   },
   {
     id: "lafb", label: "左脚前枝ブロック", sub: "左脚前枝ブロック", easy: false, lead: "II", atria: "sinus", ventricles: "normal",
     plain: "左脚の前の枝が伝えないので、左心室の前・上の方が最後に興奮し、電気軸が左（上）へかたよる。",
-    watch: "II 誘導の QRS 波が、小さな上向きと深い下向き（rS）。1つの誘導だけでは決めにくく、12誘導の電気軸で見る。",
+    watch: "II 誘導の [QRS 波](qrs)が、小さな上向きと深い下向き（rS）。1つの誘導だけでは決めにくく、12誘導の電気軸で見る。",
   },
   {
     id: "wpw", label: "WPW 症候群", sub: "WPW 症候群", easy: false, lead: "II", atria: "sinus", ventricles: "wpw",
     plain: "心房と心室の間に、房室結節を通らない近道（副伝導路）があり、心室の一部が早く興奮しはじめる。",
-    watch: "P 波から QRS 波までが短く、QRS 波の立ち上がりがなだらか（デルタ波）。",
+    watch: "[P 波から QRS 波まで](pq)が短く、[QRS 波の立ち上がりがなだらか（デルタ波）](qrs)。",
   },
   {
     id: "lvh", label: "左室肥大", sub: "左室肥大", easy: false, lead: "V5", atria: "sinus", ventricles: "normal",
     plain: "左心室の壁が厚くなり、左へ向かう電気が大きくなる。",
-    watch: "左のわき寄りの V5 誘導で、R 波がとても高い（V1 の S 波と足して 3.5 mV より大きい）。",
+    watch: "左のわき寄りの V5 誘導で、[R 波がとても高い](qrs)（V1 の S 波と足して 3.5 mV より大きい）。",
   },
   {
     id: "inferior-stemi", label: "下壁の心筋梗塞", sub: "急性下壁心筋梗塞", easy: false, lead: "III", atria: "sinus", ventricles: "normal", injury: "inferior",
     plain: "冠動脈（多くは右冠動脈）が詰まり、左心室の下の壁（横隔膜に面した壁）が今まさに傷ついている。",
-    watch: "III 誘導で、QRS 波のあとの ST が持ち上がっている（II・aVF も。aVL では逆に下がる＝鏡像）。",
+    watch: "III 誘導で、QRS 波のあとの [ST が持ち上がっている](st)（II・aVF も。aVL では逆に下がる＝鏡像）。",
   },
   {
     id: "old-anterior-mi", label: "前壁中隔の古い梗塞", sub: "陳旧性前壁中隔梗塞", easy: false, lead: "V3", atria: "sinus", ventricles: "normal", injury: "old-anterior",
     plain: "以前の心筋梗塞の跡。前壁中隔の筋が、電気を起こさない組織（瘢痕）に置きかわっている。",
-    watch: "胸の前の V3 誘導で、R 波が無く、深い下向きの波（QS）だけになっている。",
+    watch: "胸の前の V3 誘導で、[R 波が無く、深い下向きの波（QS）](qrs)だけになっている。",
   },
   {
     id: "old-inferior-mi", label: "下壁の古い梗塞", sub: "陳旧性下壁梗塞", easy: false, lead: "III", atria: "sinus", ventricles: "normal", injury: "old-inferior",
     plain: "以前の下壁の心筋梗塞の跡。下壁の筋が瘢痕に置きかわっている。",
-    watch: "III 誘導で、QRS 波の初めに幅の広い深い下向きの波（異常 Q 波）がある。",
+    watch: "III 誘導で、[QRS 波の初めに幅の広い深い下向きの波（異常 Q 波）](qrs)がある。",
   },
 ];
 
@@ -699,6 +699,46 @@ export function stepAt(tour: BeatTour, time: number): number {
   });
   return best;
 }
+
+/**
+ * 拡大して見せる範囲（案 D）: そのコマの明るくする所と長さを測る所に、両はしの余白を足す。
+ * 短い波（P 波など）でも min 秒は映す。1拍全体（tour.view）より広くはしない
+ */
+export function stepView(tour: BeatTour, index: number, min = 0.6): [number, number] {
+  const step = tour.steps[index];
+  let lo = Infinity;
+  let hi = -Infinity;
+  for (const x of [...step.spans, ...step.brackets]) {
+    lo = Math.min(lo, x.from);
+    hi = Math.max(hi, x.to);
+  }
+  const pad = Math.max(0.06, (hi - lo) * 0.25);
+  lo -= pad;
+  hi += pad;
+  if (hi - lo < min) {
+    const c = (lo + hi) / 2;
+    lo = c - min / 2;
+    hi = c + min / 2;
+  }
+  return hi - lo >= tour.view[1] - tour.view[0] ? tour.view : [lo, hi];
+}
+
+/** 「モニターのここを見る」の文を、ふつうの字と押せる語（key は 1拍ずつ説明のコマ）に分ける（案 D） */
+export function watchParts(text: string): { text: string; key?: BeatStep["key"] }[] {
+  const parts: { text: string; key?: BeatStep["key"] }[] = [];
+  const re = /\[([^\]]+)\]\(([a-z]+)\)/g;
+  let at = 0;
+  for (const m of text.matchAll(re)) {
+    if (m.index! > at) parts.push({ text: text.slice(at, m.index) });
+    parts.push({ text: m[1], key: m[2] as BeatStep["key"] });
+    at = m.index! + m[0].length;
+  }
+  if (at < text.length) parts.push({ text: text.slice(at) });
+  return parts;
+}
+
+/** 「モニターのここを見る」の印を外した文 */
+export const watchText = (text: string): string => watchParts(text).map((p) => p.text).join("");
 
 // ---------------------------------------------------------------- はしご図（案 B）
 
