@@ -18,6 +18,7 @@ import { modelScreen } from "./ui/model";
 import { look } from "./ui/look";
 import { clinicalScreen } from "./ui/clinical";
 import { records } from "./ui/records";
+import { playHub } from "./ui/play";
 import { start } from "./ui/start";
 import { studyHub } from "./ui/study-hub";
 import { loadExam } from "./exam-lazy";
@@ -50,19 +51,21 @@ const layout = document.querySelector<HTMLElement>(".layout")!;
 const APP_NAME = "からだ見聞録";
 
 const PAGES: Record<string, [title: string, href: string]> = {
-  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
+  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
   exam: ["骨学試験", "#/exam"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
-/** 下のタブ（今日・学ぶ・調べる・3D模型・記録・設定）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した */
+/** 下のタブ（今日・学ぶ・調べる・遊ぶ・3D模型・記録・設定）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
+ * 2026-12-04 に遊ぶ（からだの旅・神経を切る・動きの図鑑）を学ぶ・調べるから分けた */
 const TABS: Record<string, [label: string, href: string]> = {
-  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
+  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
 };
 const TAB_OF: Record<string, string> = {
-  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", roots: "study", etym: "study", organs: "study", print: "study", cut: "study", journey: "study",
-  look: "look", explore: "look", motions: "look", ecg: "look", clinical: "look",
+  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", roots: "study", etym: "study", organs: "study", print: "study",
+  look: "look", explore: "look", ecg: "look", clinical: "look",
+  play: "play", journey: "play", cut: "play", motions: "play",
   model: "model",
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
@@ -73,7 +76,7 @@ const TAB_OF: Record<string, string> = {
  */
 let guideTab = "settings";
 /** タブの一番上の画面（上の帯は名前だけ） */
-const TAB_ROOTS = new Set(["", "study", "look", "model", "records", "settings", "start"]);
+const TAB_ROOTS = new Set(["", "study", "look", "play", "model", "records", "settings", "start"]);
 /** タブを隠す画面（解いている間・はじめに。上の帯の「‹」で戻る） */
 const NO_TABS = new Set(["learn", "review", "start"]);
 
@@ -196,7 +199,7 @@ document.addEventListener("keydown", (event) => {
 // レッスン・復習・演習・骨学試験の途中では読み直さない（レッスンの進み具合は終わるまで保存しないため）。
 clearFreshMark();
 let updated = false;
-const RELOADABLE = new Set(["", "study", "look", "records", "organs", "explore", "motions", "ecg", "clinical", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
+const RELOADABLE = new Set(["", "study", "look", "play", "records", "organs", "explore", "motions", "ecg", "clinical", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
 const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "");
 const serviceWorker = navigator.serviceWorker as ServiceWorkerContainer | undefined; // http の LAN では無い
 // 初めて開いたとき（前の版が無いとき）の入れかわりは数えない
@@ -335,6 +338,8 @@ async function boot(): Promise<void> {
       else if (name === "lessons") await lessons(ctx, arg);
       else if (name === "study") await studyHub(ctx);
       else if (name === "look") await look(ctx, arg);
+      // 遊ぶ: からだの旅・神経を切る・動きの図鑑の入口（src/ui/play.ts）
+      else if (name === "play") await playHub(ctx);
       // 臨床知識（調べるの中の1欄）: 臨床項目を系統ごとに全部（#/clinical/<系統ID>・#/clinical/find/<言葉>）
       else if (name === "clinical") await clinicalScreen(ctx, arg);
       else if (name === "model") await modelScreen(ctx, arg);

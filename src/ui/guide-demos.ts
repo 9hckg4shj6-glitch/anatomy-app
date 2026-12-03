@@ -21,12 +21,13 @@ const TAB_ICON = {
   today: `<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>`,
   study: `<path d="M12 6.5C10 5 7.3 4.5 4 4.8v13.4c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7V4.8c-3.3-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.4"/>`,
   look: `<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/>`,
+  play: `<path d="M7.5 8h9a4 4 0 0 1 3.9 4.9l-.9 3.9a2.3 2.3 0 0 1-4 .9L13.9 16h-3.8l-1.6 1.7a2.3 2.3 0 0 1-4-.9l-.9-3.9A4 4 0 0 1 7.5 8Z"/><path d="M8.5 10.8v3.4M6.8 12.5h3.4M15.5 11.5h.01M17.3 13.5h.01"/>`,
   model: `<path d="M12 3.2 19.6 7.6v8.8L12 20.8l-7.6-4.4V7.6Z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/>`,
   records: `<path d="M4 20h16"/><path d="M7 17v-5M12 17V7M17 17v-8"/>`,
   settings: `<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>`,
 };
 export type GuideTab = keyof typeof TAB_ICON;
-const TAB_NAMES: [GuideTab, string][] = [["today", "今日"], ["study", "学ぶ"], ["look", "調べる"], ["model", "3D模型"], ["records", "記録"], ["settings", "設定"]];
+const TAB_NAMES: [GuideTab, string][] = [["today", "今日"], ["study", "学ぶ"], ["look", "調べる"], ["play", "遊ぶ"], ["model", "3D模型"], ["records", "記録"], ["settings", "設定"]];
 const svg = (body: string, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 
 /** 見本の部品 */
@@ -389,7 +390,7 @@ export function compassDemo(): HTMLElement {
   return box;
 }
 
-/** 6つのタブの見本。タブを押す（または自動で）と中身が替わる */
+/** 7つのタブの見本。タブを押す（または自動で）と中身が替わる */
 const TAB_SCREENS: Record<GuideTab, string> = {
   today: `<div class="gd-stage">${spinImg("gd-spin gd-spin-sm")}</div>
     <div class="gd-sheet"><p class="gd-kicker">今日の一手</p><div class="gd-btn">今日の復習 <b>12問</b><span>→</span></div><p class="gd-note">続きから<span data-exam>・骨学試験まで○日</span></p></div>`,
@@ -399,7 +400,9 @@ const TAB_SCREENS: Record<GuideTab, string> = {
   look: `<div class="gd-pad"><p class="gd-title">調べる</p>
     <div class="gd-search">${svg(TAB_ICON.look)}<span>だいたい</span></div>
     <ul class="gd-rows gd-hits"><li><b>大腿骨</b><small lang="en">femur</small></li><li><b>大腿動脈</b><small lang="en">femoral artery</small></li><li><b>大腿四頭筋</b><small lang="en">quadriceps femoris</small></li></ul>
-    <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語</li><li><i style="--c:#c4663f"></i>系統から探す</li><li><i style="--c:#1f6f78"></i>図鑑（3Dをタップ）</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
+    <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語</li><li><i style="--c:#c4663f"></i>系統から探す</li><li><i style="--c:#1f6f78"></i>図鑑（3Dをタップ）</li><li><i style="--c:#c8323c"></i>心電図</li></ul></div>`,
+  play: `<div class="gd-pad"><p class="gd-title">遊ぶ</p>
+    <ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
   model: `<div class="gd-stage">${spinImg("gd-spin gd-spin-sm")}</div>
     <div class="gd-sheet"><p class="gd-kicker">3D模型</p><ul class="gd-rows"><li><i style="--c:#1f6f78"></i>見る：タップで図鑑の説明</li><li><i style="--c:#ff7a1a"></i>自由に操作：隠す・取り外す</li><li><i style="--c:#c75b4f"></i>系統の濃さ・分解・断面</li></ul></div>`,
   records: `<div class="gd-pad"><p class="gd-title">記録</p>
@@ -409,7 +412,7 @@ const TAB_SCREENS: Record<GuideTab, string> = {
     <ul class="gd-rows"><li><i style="--c:#3d7a5a"></i>アカウントと同期</li><li><i style="--c:#c4663f"></i>コースと使う目的</li><li><i style="--c:#77736a"></i>1日の数・表示</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験の日</li><li><i style="--c:#77736a"></i>記録の書き出し</li><li><i style="--c:#1f6f78"></i>使い方・出典</li></ul></div>`,
 };
 
-/** 6つのタブの見本。select でそのタブにして止める（各タブの1行の説明の「くわしく ›」から #/guide/tabs/<タブ> で開いたとき） */
+/** 7つのタブの見本。select でそのタブにして止める（各タブの1行の説明の「くわしく ›」から #/guide/tabs/<タブ> で開いたとき） */
 export type TabsDemo = HTMLElement & { select(tab: GuideTab): void };
 
 export function isGuideTab(value: string): value is GuideTab {
