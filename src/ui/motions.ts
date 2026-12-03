@@ -16,6 +16,7 @@ import { motionModelScene } from "./motion-models";
 import { JOINT_MOTIONS, jointMotionById } from "../joint-motions";
 import { jointMotionScene } from "./joint-motions";
 import { segmented } from "./settings-kit";
+import { itemRow } from "./study-hub";
 
 export { MOTIONS, type MotionItem } from "../motion-list";
 import { MOTIONS, type MotionItem } from "../motion-list";
@@ -91,6 +92,13 @@ function motionList(ctx: AppContext): void {
         h("span", { class: "organ-name" }, motion.ja),
         h("span", { class: "organ-meta motion-lead" }, motion.lead)));
     })),
+    // 心電図（循環器のしくみ。#/ecg、src/ui/ecg.ts）
+    h("h3", { class: "list-title", id: "ecg" }, "心電図"),
+    h("ul", { class: "home-card home-list" },
+      itemRow("#/ecg/vector", "ecg", "#c8323c", "心臓の電気の向きと 12誘導", "刺激伝導系の興奮が作る電気の矢印と、それを 12 の向きから見た波"),
+      itemRow("#/ecg/electrodes", "ecg", "#c8323c", "電極の貼り方", "胸骨角から肋間を数えて V1〜V6 を貼る"),
+      itemRow("#/ecg", "ecg", "#c8323c", "実際の心電図の見本と読み方", "正常・不整脈・脚ブロック・心筋梗塞など 17 の 12誘導"),
+    ),
     h("h3", { class: "list-title", id: "joint-motions" }, "関節と筋の動き"),
     h("p", { class: "muted" }, "ふだんの動きで、どの筋が・どれだけ・どう働くか（縮みながら・伸ばされながら・長さを変えずに）を、筋骨格モデルで計算して骨と筋の帯で見せます。"),
     ...(["upper", "lower"] as const).map((limb) => h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": limb === "upper" ? "上肢" : "下肢" },
@@ -650,6 +658,7 @@ async function heartScene(ctx: AppContext, player: Player, conduction: boolean):
     player.controls(() => cycle.period, "1拍"),
     h("div", { class: "motion-now" }, phaseName, phaseNote, valveRow),
     graph.svg,
+    conduction ? h("p", { class: "home-note" }, "この心電図は模式です。実際の 12誘導と、心臓の電気の向きは ", h("a", { href: "#/ecg/vector" }, "心電図 › 心臓の電気の向きと 12誘導"), " で。") : "",
     stepList ?? "",
     h("h3", { class: "list-title" }, "確かめる"),
     motionCheck(ctx, {

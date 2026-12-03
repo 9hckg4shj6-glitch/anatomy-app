@@ -51,7 +51,7 @@ const APP_NAME = "からだ見聞録";
 const PAGES: Record<string, [title: string, href: string]> = {
   study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
-  exam: ["骨学試験", "#/exam"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], organs: ["臓器の図", "#/organs"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
+  exam: ["骨学試験", "#/exam"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
@@ -61,7 +61,7 @@ const TABS: Record<string, [label: string, href: string]> = {
 };
 const TAB_OF: Record<string, string> = {
   study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", roots: "study", etym: "study", organs: "study", print: "study", cut: "study", journey: "study",
-  look: "look", explore: "look", motions: "look",
+  look: "look", explore: "look", motions: "look", ecg: "look",
   model: "model",
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
@@ -195,7 +195,7 @@ document.addEventListener("keydown", (event) => {
 // レッスン・復習・演習・骨学試験の途中では読み直さない（レッスンの進み具合は終わるまで保存しないため）。
 clearFreshMark();
 let updated = false;
-const RELOADABLE = new Set(["", "study", "look", "records", "organs", "explore", "motions", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
+const RELOADABLE = new Set(["", "study", "look", "records", "organs", "explore", "motions", "ecg", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
 const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "");
 const serviceWorker = navigator.serviceWorker as ServiceWorkerContainer | undefined; // http の LAN では無い
 // 初めて開いたとき（前の版が無いとき）の入れかわりは数えない
@@ -314,12 +314,12 @@ async function boot(): Promise<void> {
     layout.classList.toggle("is-start", name === "start");
     layout.classList.toggle("is-model", name === "model");
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
-    layout.classList.toggle("is-motion", name === "motions");
+    layout.classList.toggle("is-motion", name === "motions" || (name === "ecg" && /^(vector|electrodes)/.test(arg)));
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);
     // 3Dを動かして見る画面（レッスン・図鑑・動きの図鑑）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
     // 臓器の図は立体のときだけ organs.ts が出す（平面図では向きの目印を出さず、隠して確かめるの案内を出す）
-    if (name === "learn" || name === "explore" || name === "model" || (name === "motions" && arg)) void stageTip(stage, ctx.signal);
+    if (name === "learn" || name === "explore" || name === "model" || (name === "motions" && arg) || (name === "ecg" && /^(vector|electrodes)/.test(arg))) void stageTip(stage, ctx.signal);
     window.scrollTo(0, 0);
     try {
       if (name === "learn") await lesson(ctx, arg);
@@ -332,6 +332,8 @@ async function boot(): Promise<void> {
       else if (name === "review") await review(ctx, arg);
       else if (name === "explore") await explore(ctx, arg);
       else if (name === "motions") await (await import("./ui/motions")).motionScreen(ctx, arg);
+      // 心電図（循環器のしくみ。docs/心電図.md）: 一覧・電極の貼り方・心臓の電気の向き・実際の 12誘導の見本・読む練習
+      else if (name === "ecg") await (await import("./ui/ecg")).ecgScreen(ctx, arg);
       // "#/roots/<レッスンID>" は語根のレッスン、"#/roots/root/<語根のキー>" は一覧でその語根を開く
       else if (name === "roots") await (arg && !arg.startsWith("root/") ? rootLesson(ctx, arg) : rootIndex(ctx, arg.slice("root/".length)));
       // 語源で単語: "#/etym" は一覧、"#/etym/<レッスンID>" はレッスン、"#/etym/word/<語ID>" は一覧でその語を開く（開いたときに読む別のファイル）

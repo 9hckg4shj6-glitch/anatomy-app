@@ -371,6 +371,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
     h("h3", { class: "list-title" }, conduction ? "学ぶ流れ（6つの段階）" : "学ぶ流れ（7つの時期）"),
     steps.list,
     graph.svg,
+    conduction ? h("p", { class: "home-note" }, "この心電図は模式です。実際の 12誘導と、心臓の電気の向きは ", h("a", { href: "#/ecg/vector" }, "心電図 › 心臓の電気の向きと 12誘導"), " で。") : "",
     ...pointsBox(conduction ? "conduction" : "heartbeat"),
     ...checkSection(motionCheck(ctx, {
       make: (rng) => (conduction ? conductionQuestion(rng, stepSpans) : heartQuestion(rng, phaseSpans)),

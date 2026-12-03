@@ -13,6 +13,8 @@ export function motionCheck(ctx: AppContext, options: {
   /** 答えの見える所を伏せる・戻す */
   mask: (on: boolean) => void;
   count?: number;
+  /** はじめの説明（無ければ模型を止めて問う説明） */
+  intro?: string;
 }): HTMLElement {
   const count = options.count ?? 5;
   const box = h("div", { class: "motion-check" });
@@ -30,7 +32,7 @@ export function motionCheck(ctx: AppContext, options: {
   const intro = () => {
     setMask(false);
     box.replaceChildren(
-      h("p", { class: "home-note" }, `模型をある時点で止めて、その様子を問います（${count}問）。問題の間は、3Dの下の字幕と札の開・閉は伏せます。`),
+      h("p", { class: "home-note" }, options.intro ?? `模型をある時点で止めて、その様子を問います（${count}問）。問題の間は、3Dの下の字幕と札の開・閉は伏せます。`),
       h("button", { class: "primary motion-check-start", type: "button", onClick: () => ask(0, 0, "") }, `${count}問に挑戦`),
     );
   };

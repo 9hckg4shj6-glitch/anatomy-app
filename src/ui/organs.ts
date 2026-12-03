@@ -39,8 +39,10 @@ function motionLinks(organ: Organ): HTMLElement | string {
     const find = sectionFindByPlate.get(plate.id);
     return find ? [h("a", { class: "chip", href: sectionFindHref(find) }, `▶ 3Dで見た場所を断面図で探す（${find.title}）`)] : [];
   });
+  // 心臓は心電図（#/ecg）へも
+  const ecg = organ.id === "heart" ? [h("a", { class: "chip", href: "#/ecg" }, "▶ 心電図")] : [];
   return list.length || routes.length || finds.length ? h("div", { class: "chip-list motion-links" }, h("span", { class: "muted" }, list.length ? "動きで見る：" : "見比べる："),
-    ...list.map((motion) => h("a", { class: "chip", href: `#/motions/${motion.id}` }, `▶ ${motion.ja}`)), ...routes, ...finds) : "";
+    ...list.map((motion) => h("a", { class: "chip", href: `#/motions/${motion.id}` }, `▶ ${motion.ja}`)), ...ecg, ...routes, ...finds) : "";
 }
 
 /** 平面図の欄の「3Dで見た場所を断面図で探す」の札（前回の結果つき） */

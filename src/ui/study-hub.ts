@@ -17,6 +17,7 @@ export const ICONS = {
   explore: `<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/><path d="M8 10.5h5M10.5 8v5"/>`,
   organ: `<path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.2a4.2 4.2 0 0 1 7.5 2.6C19.5 15.4 12 20 12 20Z"/><path d="M12 7.2V4"/>`,
   motion: `<path d="M3 12h3.5l2-5 3 10 2.5-7 1.5 2H21"/>`,
+  ecg: `<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M5 13h3l1.5-4 2 7 1.5-5 1 2H19"/>`,
   etym: `<rect x="2.5" y="7.5" width="6" height="7" rx="1.6"/><rect x="9" y="7.5" width="6" height="7" rx="1.6"/><rect x="15.5" y="7.5" width="6" height="7" rx="1.6"/><path d="M5.5 17.5v2h13v-2"/>`,
   roots: `<path d="M12 21v-8"/><path d="M12 13c0-4 2.5-6.5 7-6.5 0 4-2.5 6.5-7 6.5Z"/><path d="M12 13c0-3-2-5-5.5-5 0 3 2 5 5.5 5Z"/>`,
   progress: `<path d="M4 20h16"/><path d="M7 17v-5M12 17V7M17 17v-8"/>`,
