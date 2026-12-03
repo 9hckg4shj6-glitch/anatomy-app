@@ -351,7 +351,7 @@
         {
           "id": "trunk", "ja": "体幹", "yomi": "たいかん", "en": "trunk", "la": "truncus", "level": 1,
           "kanji": "体の幹（みき）", "etym": "ラテン語 truncus（木の幹）",
-          "note": "体の中心の部分で、四肢（limbs）（上肢（upper limb）・下肢（lower limb））を除いた所。講義では頭部（head）・頚部（neck）・胸部（thoracic part）・腹部（abdominal part）・骨盤（pelvis）・背部（back）・殿部（gluteal region）・会陰（perineum）をまとめて体幹とし、体を体幹と四肢に大別する。頭と頚（neck）を別にして、胸部・腹部・骨盤・背部だけを体幹（胴）と呼ぶ本も多い。3Dは体幹の骨（bone）（頭蓋（skull）・脊柱（vertebral column）・胸郭（thoracic cage）・骨盤）。",
+          "note": "体の中心の部分で、四肢（limbs）（上肢（upper limb）・下肢（lower limb））を除いた所。広い意味では頭部（head）・頚部（neck）・胸部（thoracic part）・腹部（abdominal part）・骨盤（pelvis）・背部（back）・殿部（gluteal region）・会陰（perineum）をまとめて体幹とし、体を体幹と四肢に大別する。頭と頚（neck）を別にして、胸部・腹部・骨盤・背部だけを体幹（胴）と呼ぶ本も多い。3Dは体幹の骨（bone）（頭蓋（skull）・脊柱（vertebral column）・胸郭（thoracic cage）・骨盤）。",
           "region": {"bounds": ["frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "hyoid-bone", "cervical-vertebrae", "thoracic-cage", "lumbar-vertebrae", "sacrum", "coccyx", "hip-bone"], "contents": [], "both": true, "boundsLabel": "目安の骨", "view": {"target": [0, 1.18, 0.08], "from": [0.35, 0.15, 1], "size": 0.52}, "prompt": "オレンジ色の骨が目安になる部位は？"}
         },
         {

@@ -169,7 +169,7 @@
           "of": "esophagus", "level": 2,
           "kanji": "気管支と大動脈に押されてできる狭まり",
           "etym": "broncho-「気管支の」＋ aortic「大動脈の」＋ constriction「狭まり」",
-          "note": "食道（esophagus）の第2の生理的狭窄。気管分岐部（tracheal bifurcation）の高さ（第4〜5胸椎（fourth to fifth thoracic vertebrae）、門歯から約25cm）で、大動脈弓（arch of aorta）が左から、左主気管支（left main bronchus）が前から食道を押す所。講義では気管分岐部の狭窄ともいう。"
+          "note": "食道（esophagus）の第2の生理的狭窄。気管分岐部（tracheal bifurcation）の高さ（第4〜5胸椎（fourth to fifth thoracic vertebrae）、門歯から約25cm）で、大動脈弓（arch of aorta）が左から、左主気管支（left main bronchus）が前から食道を押す所。気管分岐部の狭窄ともいう。"
         },
         {
           "id": "diaphragmatic-constriction", "ja": "横隔狭窄", "yomi": "おうかくきょうさく", "en": "diaphragmatic constriction", "la": "constrictio phrenica",
@@ -764,7 +764,7 @@
           "of": "cecum", "level": 1,
           "kanji": "回腸の（大腸への）口",
           "etym": "ileal「回腸の」＋ orifice ← ラテン語 orificium「口」",
-          "note": "回腸（ileum）の終わりが、盲腸（cecum）と上行結腸（ascending colon）の境の内側（medial）の壁に開く口。上下2枚の唇（lip）のようなひだ（fold）（回腸乳頭）に囲まれ、講義・臨床では回盲弁（ileocecal valve）（バウヒン弁）と呼ぶ。大腸（large intestine）の内容物が小腸（small intestine）へ戻るのを防ぎ、小腸の内容物を少しずつ大腸へ送る。これより下の5〜6cmの袋が盲腸で、その下端（inferior end）に虫垂（appendix）が付く。3Dでは回腸が入る盲腸の壁を示す。"
+          "note": "回腸（ileum）の終わりが、盲腸（cecum）と上行結腸（ascending colon）の境の内側（medial）の壁に開く口。上下2枚の唇（lip）のようなひだ（fold）（回腸乳頭）に囲まれ、臨床では回盲弁（ileocecal valve）（バウヒン弁）と呼ぶ。大腸（large intestine）の内容物が小腸（small intestine）へ戻るのを防ぎ、小腸の内容物を少しずつ大腸へ送る。これより下の5〜6cmの袋が盲腸で、その下端（inferior end）に虫垂（appendix）が付く。3Dでは回腸が入る盲腸の壁を示す。"
         },
         {
           "id": "internal-anal-sphincter", "ja": "内肛門括約筋", "yomi": "ないこうもんかつやくきん", "en": "internal anal sphincter", "la": "musculus sphincter ani internus",

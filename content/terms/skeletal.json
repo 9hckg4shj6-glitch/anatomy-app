@@ -1178,7 +1178,7 @@
           "parts": ["* sesamoid bone of hand"], "level": 3, "schematic": true,
           "kanji": "ゴマの種のような小さな骨",
           "etym": "sesamoid「ゴマの形の」（ギリシャ語 sēsamon＝ゴマ）",
-          "note": "母指（thumb）の中手指節関節（metacarpophalangeal joints）（第1中手骨（first metacarpal）の頭と基節骨（proximal phalanx）の間）の手のひら（palm）側にある2つの小さな骨（bone）。橈側（radial）の1つは短母指屈筋（flexor pollicis brevis）の腱（tendon）の中に、尺側（ulnar）の1つは母指内転筋（adductor pollicis）の腱の中にあり、2つの間を長母指屈筋（flexor pollicis longus）の腱が通る。母指の中手指節関節が軽い屈伸（flexion and extension）しかできないわけの1つ。実習の骨箱にはふつう入っておらず、206個にも数えない。示指（index finger）や小指（little finger）の付け根に出ることもある。3Dの形は模式（BodyParts3D に形が無いので、位置と大きさだけを合わせた楕円体）。"
+          "note": "母指（thumb）の中手指節関節（metacarpophalangeal joints）（第1中手骨（first metacarpal）の頭と基節骨（proximal phalanx）の間）の手のひら（palm）側にある2つの小さな骨（bone）。橈側（radial）の1つは短母指屈筋（flexor pollicis brevis）の腱（tendon）の中に、尺側（ulnar）の1つは母指内転筋（adductor pollicis）の腱の中にあり、2つの間を長母指屈筋（flexor pollicis longus）の腱が通る。母指の中手指節関節が軽い屈伸（flexion and extension）しかできないわけの1つ。ふつう206個には数えない。示指（index finger）や小指（little finger）の付け根に出ることもある。3Dの形は模式（BodyParts3D に形が無いので、位置と大きさだけを合わせた楕円体）。"
         }
       ]
     },

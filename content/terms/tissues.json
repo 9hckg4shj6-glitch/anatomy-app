@@ -180,7 +180,7 @@
         {
           "id": "transitional-epithelium", "ja": "移行上皮", "yomi": "いこうじょうひ", "en": "transitional epithelium", "enAlt": ["urothelium"], "la": "urothelium", "plate": "epithelium", "level": 1,
           "kanji": "形が移り変わる上皮", "etym": "transitional（移り変わる）",
-          "note": "尿の通り道（腎杯（renal calyx）・腎盤（renal pelvis）・尿管（ureter）・膀胱（urinary bladder））の上皮（epithelium）。膀胱がふくらむと細胞（cell）が引き伸ばされて層が薄くなり、縮むと厚くなる（伸び縮みできる）。表面に大きな被蓋細胞が並ぶ。尿路上皮とも言う。重層上皮の一つとする本が多いが、講義では伸び縮みする多列上皮として扱う。"
+          "note": "尿の通り道（腎杯（renal calyx）・腎盤（renal pelvis）・尿管（ureter）・膀胱（urinary bladder））の上皮（epithelium）。膀胱がふくらむと細胞（cell）が引き伸ばされて層が薄くなり、縮むと厚くなる（伸び縮みできる）。表面に大きな被蓋細胞が並ぶ。尿路上皮とも言う。重層上皮の一つとする本が多いが、伸び縮みする多列上皮とする説もある。"
         },
         {
           "id": "basement-membrane", "ja": "基底膜", "yomi": "きていまく", "en": "basement membrane", "la": "membrana basalis", "plate": "epithelium", "level": 2,
