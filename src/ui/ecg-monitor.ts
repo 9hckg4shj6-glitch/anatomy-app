@@ -3,8 +3,8 @@ import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import { LEADS, loadEcgRecord, type Lead } from "../ecg";
 import {
-  beatsAround, buildLive, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, WAVE_WORDS,
-  type Injury, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
+  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, stepAt, WAVE_WORDS,
+  type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
 } from "../ecg-live";
 import { loadRealHeart, type HeartFrame, type HeartMap, type HeartSpot, type RealHeart } from "../ecg-heart";
 import { CM } from "../motion-models/common";
@@ -28,11 +28,17 @@ const MARK_COLOR: Record<LiveMark["kind"], string> = { p: "#ffd23f", qrs: "#ff6b
 const MARK_LABEL: Record<LiveMark["kind"], string> = { p: "P", qrs: "QRS", t: "T", pvc: "PVC" };
 /** 速さ（アプリを開いている間だけ覚えておく） */
 const SPEEDS = [{ value: 1, label: "ふつう" }, { value: 0.5, label: "ゆっくり" }, { value: 0.25, label: "とてもゆっくり" }];
-const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false };
+const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false, ladder: true };
 /** 心臓の形: 本物の形（BodyParts3D を四腔断面で切ったもの。src/ecg-heart.ts）・模式図（動きの図鑑の「わかりやすい模型」） */
 type HeartKind = "real" | "schematic";
 /** 時間の幅（1画面の秒数を割る数）。大きくしたときに選べる */
 const ZOOMS = [0.5, 0.75, 1, 1.5, 2, 3];
+/** はしご図の線の色（P 黄・房室結節 白・心室 赤・近道と期外収縮と遅れる側 だいだい） */
+const LADDER_COLOR: Record<LadderLine["kind"], string> = {
+  atrial: "#ffd23f", node: "#e8fff0", ventricle: "#ff6b6b", slow: "#ff9f43", accessory: "#ff9f43", ectopic: "#ff9f43",
+};
+/** はしご図の段の名前（やさしく は日常の言葉で） */
+const LADDER_NAMES: Record<EcgLevel, [string, string, string]> = { easy: ["心房", "つなぎ目", "心室"], detail: ["心房", "房室結節", "心室"] };
 
 // ---------------------------------------------------------------- モニター（3Dの下の端）
 
@@ -48,20 +54,44 @@ class MonitorView {
   private readonly zoomLabel = h("span", { class: "ecg-monitor-zoom-label" });
   private readonly zoomBar: HTMLElement;
   private readonly canvas = h("canvas", { class: "ecg-monitor-canvas", "aria-label": "心電図モニター。押すとその瞬間で止まり、なぞると前後へ動かせます" }) as HTMLCanvasElement;
+  // 1拍ずつ説明: 波の真上の吹き出しと、コマ送りの帯
+  private readonly bubbleTitle = h("b", { class: "ecg-step-title" });
+  private readonly bubbleNote = h("span", { class: "ecg-step-note" });
+  private readonly bubbleWhy = h("span", { class: "ecg-step-why" });
+  private readonly arrow = h("i", { class: "ecg-step-arrow", "aria-hidden": "true" });
+  private readonly bubble = h("div", { class: "ecg-step-bubble", "aria-live": "polite", hidden: true }, this.bubbleTitle, this.bubbleNote, this.bubbleWhy, this.arrow);
+  private readonly tourButton = h("button", { class: "ecg-monitor-tour", type: "button" }, "1拍ずつ説明 ›") as HTMLButtonElement;
+  private readonly stepPrev = h("button", { class: "ecg-step-button", type: "button", "aria-label": "前のコマ" }, "‹ 前へ") as HTMLButtonElement;
+  private readonly stepNext = h("button", { class: "ecg-step-button next", type: "button" }, "次へ ›") as HTMLButtonElement;
+  private readonly stepCount = h("span", { class: "ecg-step-count" });
+  private readonly stepBar: HTMLElement;
+  private readonly bar = h("div", { class: "ecg-monitor-bar" });
   private readonly g: CanvasRenderingContext2D;
   private width = 0;
   private height = 0;
   private dpr = 1;
   private shown = { time: 0, cursor: 0, start: 0, pps: 1, gap: 0, seconds: 1 };
+  /** 吹き出しの高さ（その分だけ波を下げる） */
+  private bubbleSpace = 0;
+  /** 右上の入口のボタンの幅（波の名前をそこに書かない） */
+  private tourWidth = 0;
+  private arrowX = -1;
   live: Live | null = null;
   labels = remembered.labels;
   big = false;
   zoom = remembered.zoom;
+  /** はしご図の帯を出す */
+  ladderOn = remembered.ladder;
+  ladderNames = LADDER_NAMES.easy;
+  /** 1拍ずつ説明の拍と、今のコマ */
+  tour: { tour: BeatTour; index: number } | null = null;
   /** 押した・なぞった瞬間（モニターの時刻） */
   onPick: ((time: number) => void) | null = null;
   onBig: ((on: boolean) => void) | null = null;
   /** 大きさが変わったとき（3Dの映し方を合わせ直す） */
   onResize: (() => void) | null = null;
+  /** 1拍ずつ説明: 始める・コマを移る（-1 で前、+1 で次）・終わる */
+  onTour: ((action: "start" | "prev" | "next" | "end") => void) | null = null;
 
   constructor() {
     this.g = this.canvas.getContext("2d")!;
@@ -71,6 +101,10 @@ class MonitorView {
     }, text);
     this.zoomBar = h("span", { class: "ecg-monitor-zoom", role: "group", "aria-label": "時間の幅" },
       zoomButton(-1, "−", "時間の幅を広く（波を小さく）"), this.zoomLabel, zoomButton(1, "+", "時間の幅を狭く（波を横に大きく）"));
+    this.stepBar = h("span", { class: "ecg-step-bar", role: "group", "aria-label": "1拍ずつ説明" },
+      this.stepPrev, this.stepCount, this.stepNext,
+      h("button", { class: "ecg-step-button end", type: "button", "aria-label": "1拍ずつ説明を終わる", onClick: () => this.onTour?.("end") }, "終わる"));
+    this.bar.append(this.stepBar, this.zoomBar);
     this.element = h("div", { class: "ecg-monitor" },
       h("div", { class: "ecg-monitor-top" },
         this.play,
@@ -78,11 +112,18 @@ class MonitorView {
         h("span", { class: "ecg-monitor-text", "aria-live": "polite" }, this.title, this.note),
         this.bigButton,
       ),
-      this.canvas,
-      this.zoomBar,
+      // 1拍ずつ説明の入口は、画面の右上の角（波の名前の行）に重ねる（モニターを高くしない）
+      h("div", { class: "ecg-monitor-screen" }, this.canvas, this.bubble, this.tourButton),
+      this.bar,
     );
     this.bigButton.addEventListener("click", () => this.onBig?.(!this.big));
+    this.tourButton.addEventListener("click", () => this.onTour?.("start"));
+    this.tourButton.addEventListener("pointerdown", (event) => event.stopPropagation());
+    this.stepPrev.addEventListener("click", () => this.onTour?.("prev"));
+    this.stepNext.addEventListener("click", () => this.onTour?.("next"));
     this.setBig(false);
+    this.setLadder(this.ladderOn);
+    this.showTour(null);
     new ResizeObserver(() => {
       this.resize();
       this.onResize?.();
@@ -115,8 +156,57 @@ class MonitorView {
     this.bigButton.title = on ? "モニターを小さく（説明を出す）" : "モニターを大きく";
     this.bigButton.setAttribute("aria-label", this.bigButton.title);
     this.bigButton.setAttribute("aria-pressed", String(on));
-    this.zoomBar.hidden = !on;
+    this.showBar();
     this.showZoom();
+  }
+
+  setLadder(on: boolean): void {
+    this.ladderOn = on;
+    this.element.classList.toggle("ladder", on);
+  }
+
+  /** 1拍ずつ説明のコマを出す（null で終わる）。detail は「なぜ」の行も出す */
+  showTour(tour: BeatTour | null, index = 0, detail = false): void {
+    this.tour = tour ? { tour, index } : null;
+    this.element.classList.toggle("touring", !!tour);
+    this.bubble.hidden = !tour;
+    this.showBar();
+    if (!tour) {
+      this.bubbleSpace = 0;
+      this.element.style.removeProperty("--ecg-bubble");
+      return;
+    }
+    const step = tour.steps[index];
+    this.bubbleTitle.textContent = step.title;
+    this.bubbleNote.textContent = step.note;
+    this.bubbleWhy.textContent = detail ? `なぜ: ${step.why}` : "";
+    this.bubbleWhy.hidden = !detail;
+    this.bubble.style.setProperty("--step", step.spans[0].color);
+    this.arrow.hidden = step.anchor === null;
+    this.arrowX = -1;
+    this.stepCount.textContent = `${index + 1} / ${tour.steps.length}`;
+    this.stepPrev.disabled = index === 0;
+    const last = index === tour.steps.length - 1;
+    this.stepNext.textContent = last ? "もう一度 ↺" : "次へ ›";
+    this.stepNext.setAttribute("aria-label", last ? "初めのコマへ" : "次のコマ");
+    this.measureBubble();
+  }
+
+  /** 吹き出しの高さだけ、モニターを高くして波を下げる */
+  private measureBubble(): void {
+    if (!this.tour) return;
+    const space = this.bubble.offsetHeight + 6;
+    if (Math.abs(space - this.bubbleSpace) < 1) return;
+    this.bubbleSpace = space;
+    this.element.style.setProperty("--ecg-bubble", `${space}px`);
+  }
+
+  private showBar(): void {
+    const touring = !!this.tour;
+    this.tourButton.hidden = touring;
+    this.stepBar.hidden = !touring;
+    this.zoomBar.hidden = touring || !this.big;
+    this.bar.hidden = this.stepBar.hidden && this.zoomBar.hidden;
   }
 
   private setZoom(zoom: number): void {
@@ -138,6 +228,8 @@ class MonitorView {
     this.canvas.width = Math.round(rect.width * this.dpr);
     this.canvas.height = Math.round(rect.height * this.dpr);
     this.showZoom();
+    this.measureBubble();
+    this.tourWidth = this.tourButton.offsetWidth;
   }
 
   /** 1画面の秒数（スマホで約 3.3 秒。QRS と P の名前が重ならない幅）。大きくしたときは時間の幅を選べる */
@@ -176,29 +268,56 @@ class MonitorView {
     return old >= s.cursor + s.gap && old <= this.width ? old : null;
   }
 
-  /** time まで描く（掃引: 書いている所のすぐ先を消しながら、左から右へ上書きする）。mark は止めた瞬間の印 */
+  /**
+   * time まで描く（掃引: 書いている所のすぐ先を消しながら、左から右へ上書きする）。mark は止めた瞬間の印。
+   * 1拍ずつ説明のときは、その拍のまわりを止めた画面で描き、今のコマの所だけを明るくする
+   */
   draw(time: number, mark: number | null): void {
     const live = this.live;
     const { g, width: w, height: ht } = this;
     if (!live || !w || !ht) return;
-    const seconds = this.seconds();
-    const pps = w / seconds;
-    const cursor = (((time / seconds) % 1) + 1) % 1 * w;
-    const start = time - cursor / pps;
-    const gap = Math.max(10, 0.12 * pps);
-    this.shown = { time, cursor, start, pps, gap, seconds };
+    const touring = this.tour;
+    const step = touring ? touring.tour.steps[touring.index] : null;
+    let segments: [number, number, number][];
+    let pps: number;
+    let cursor: number;
+    if (touring) {
+      // はしご図の段の名前の分だけ、左をあける（名前の下に線が隠れないように）
+      const [a0, b] = touring.tour.view;
+      const pad = this.ladderOn ? 64 : 0;
+      pps = (w - pad) / (b - a0);
+      const a = a0 - pad / pps;
+      cursor = w;
+      this.shown = { time: b, cursor, start: a, pps, gap: 0, seconds: b - a };
+      segments = [[a, b, a]];
+    } else {
+      const seconds = this.seconds();
+      pps = w / seconds;
+      cursor = (((time / seconds) % 1) + 1) % 1 * w;
+      const start = time - cursor / pps;
+      const gap = Math.max(10, 0.12 * pps);
+      this.shown = { time, cursor, start, pps, gap, seconds };
+      // 今の掃引（start〜time）と、前の掃引の残り（消した所の先〜右端）
+      segments = [[start, time, start], [start - seconds + (cursor + gap) / pps, start, start - seconds]];
+    }
+    const start = this.shown.start;
     g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
     g.fillStyle = MONITOR_BG;
     g.fillRect(0, 0, w, ht);
 
-    // 縦の目盛り: 波の高さの範囲がちょうど入るように（行の上は波の名前の所）
+    // 縦の目盛り: 波の高さの範囲がちょうど入るように（行の上は波の名前の所。説明のときは吹き出しの下から、はしご図があればその上まで）
     const big = this.big;
-    const top = big ? 24 : 18;
-    const bottom = ht - (big ? 10 : 6);
+    const lift = touring ? this.bubbleSpace : 0;
+    const labelY = lift + (big ? 12 : 9);
+    const top = lift + (big ? 24 : 18);
+    const ladderH = this.ladderOn ? (big ? 62 : 42) : 0;
+    const waveBottom = ht - ladderH;
+    const bottom = waveBottom - (big ? 10 : 6);
     const [lo, hi] = live.range;
     const ppm = (bottom - top) / Math.max(1, hi - lo + 0.2);
     const base = top + (hi + 0.1) * ppm;
     const y = (v: number) => base - v * ppm;
+    const xAt = (t: number, origin: number) => (t - origin) * pps;
     // 方眼: 心電図の紙と同じ 0.04 秒・0.1 mV の小さい目と、0.2 秒・0.5 mV の大きい目（小さい目は 4px より細かいときは描かない）
     const hair = 1 / this.dpr;
     const grid = (stepT: number, stepV: number, alpha: number, width: number) => {
@@ -209,7 +328,7 @@ class MonitorView {
       for (let k = first; (k * stepT - start) * pps <= w; k++) {
         const x = Math.round((k * stepT - start) * pps * this.dpr) / this.dpr + hair / 2;
         g.moveTo(x, top - 4);
-        g.lineTo(x, ht);
+        g.lineTo(x, waveBottom);
       }
       for (let v = Math.ceil((lo - 0.1) / stepV) * stepV; v <= hi + 0.1 + 1e-9; v += stepV) {
         const yy = Math.round(y(v) * this.dpr) / this.dpr + hair / 2;
@@ -221,15 +340,13 @@ class MonitorView {
     if (0.04 * pps >= 4 && 0.1 * ppm >= 4) grid(0.04, 0.1, 0.07, hair);
     grid(0.2, 0.5, 0.2, Math.max(hair, 1));
 
-    // 今の掃引（start〜time）と、前の掃引の残り（消した所の先〜右端）
-    const segments: [number, number, number][] = [[start, time, start], [start - seconds + (cursor + gap) / pps, start, start - seconds]];
     // 細かく取る（1画素に 1.5 点。記録の点より細かいときは3次の補間）
-    const step = 1 / Math.max(live.fs, pps * 1.5);
+    const sampleStep = 1 / Math.max(live.fs, pps * 1.5);
     const path = (from: number, to: number, origin: number) => {
       const line = new Path2D();
       let first = true;
-      for (let t = from; t <= to + 1e-9; t += step) {
-        const x = (t - origin) * pps;
+      for (let t = from; t <= to + 1e-9; t += sampleStep) {
+        const x = xAt(t, origin);
         const yy = y(liveValue(live, t, true));
         if (first) line.moveTo(x, yy);
         else line.lineTo(x, yy);
@@ -238,22 +355,35 @@ class MonitorView {
       return line;
     };
     // 光る線（にじみ＋芯）
-    const stroke = (line: Path2D, color: string, core: number) => {
+    const stroke = (line: Path2D, color: string, core: number, alpha = 1) => {
       g.strokeStyle = color;
-      g.globalAlpha = 0.18;
+      g.globalAlpha = 0.18 * alpha;
       g.lineWidth = core * 3.2;
       g.stroke(line);
-      g.globalAlpha = 1;
+      g.globalAlpha = alpha;
       g.lineWidth = core;
       g.stroke(line);
+      g.globalAlpha = 1;
     };
     g.lineJoin = "round";
     g.lineCap = "round";
     const core = big ? 2.2 : 1.9;
-    for (const [from, to, origin] of segments) if (to > from) stroke(path(from, to, origin), TRACE, core);
+    // 説明のときは全体を暗くし、今のコマの所だけを色で明るく（うしろに薄い帯）
+    for (const [from, to, origin] of segments) if (to > from) stroke(path(from, to, origin), TRACE, core, step ? 0.32 : 1);
+    if (step) {
+      for (const span of step.spans) {
+        const x0 = xAt(span.from, start);
+        const x1 = xAt(span.to, start);
+        g.fillStyle = span.color;
+        g.globalAlpha = 0.13;
+        g.fillRect(x0, top - 6, x1 - x0, waveBottom - top + 6);
+        g.globalAlpha = 1;
+        stroke(path(span.from, span.to, start), span.color, core + 0.9);
+      }
+    }
 
-    // 波の名前と色（P 黄・QRS 赤・T 青）。名前は重ならないものだけ（QRS を先に）
-    if (this.labels) {
+    // 波の名前と色（P 黄・QRS 赤・T 青）。名前は重ならないものだけ（QRS を先に）。説明で長さを測るコマでは、その行に長さを書く
+    if (this.labels && !(step && step.brackets.length)) {
       const placed: [number, number][] = [];
       g.font = `bold ${big ? 14 : 12}px system-ui, sans-serif`;
       g.textAlign = "center";
@@ -265,36 +395,81 @@ class MonitorView {
         for (const m of marks) {
           const a = Math.max(from, m.from);
           const b = Math.min(to, m.to);
-          if (b > a) stroke(path(a, b, origin), MARK_COLOR[m.kind], core + 0.4);
+          if (b > a && !step) stroke(path(a, b, origin), MARK_COLOR[m.kind], core + 0.4);
           const mid = (m.from + m.to) / 2;
           if (mid < from || mid > to) continue;
           const half = g.measureText(MARK_LABEL[m.kind]).width / 2 + 2;
           // 端で切れないように内側へ寄せる
-          const x = Math.min(w - half, Math.max(half, (mid - origin) * pps));
+          const x = Math.min(w - half, Math.max(half, xAt(mid, origin)));
+          if (!step && x + half > w - this.tourWidth - 6) continue;
           if (placed.some(([l, r]) => x + half > l && x - half < r)) continue;
           placed.push([x - half, x + half]);
+          const lit = !step || step.spans.some((s) => mid >= s.from && mid <= s.to);
+          g.globalAlpha = lit ? 1 : 0.45;
           g.fillStyle = MARK_COLOR[m.kind];
-          g.fillText(MARK_LABEL[m.kind], x, big ? 12 : 9);
+          g.fillText(MARK_LABEL[m.kind], x, labelY);
+          g.globalAlpha = 1;
         }
       }
     }
+    // 長さを測る（PQ・RR など）: 名前の行に両はしの棒と矢印の線、まん中に秒
+    if (step) {
+      g.font = `bold ${big ? 14 : 12}px system-ui, sans-serif`;
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      for (const b of step.brackets) {
+        const x0 = xAt(b.from, start);
+        const x1 = xAt(b.to, start);
+        g.strokeStyle = "#ffffff";
+        g.lineWidth = 1.4;
+        g.setLineDash([2, 3]);
+        g.globalAlpha = 0.55;
+        g.beginPath();
+        for (const x of [x0, x1]) {
+          g.moveTo(x, labelY);
+          g.lineTo(x, waveBottom);
+        }
+        g.stroke();
+        g.setLineDash([]);
+        g.globalAlpha = 1;
+        g.beginPath();
+        g.moveTo(x0, labelY - 5);
+        g.lineTo(x0, labelY + 5);
+        g.moveTo(x1, labelY - 5);
+        g.lineTo(x1, labelY + 5);
+        g.moveTo(x0, labelY);
+        g.lineTo(x1, labelY);
+        g.stroke();
+        const half = g.measureText(b.label).width / 2 + 4;
+        const cx = (x0 + x1) / 2;
+        g.fillStyle = MONITOR_BG;
+        g.fillRect(cx - half, labelY - 8, half * 2, 16);
+        g.fillStyle = "#ffffff";
+        g.fillText(b.label, cx, labelY + 0.5);
+      }
+    }
 
-    // 書いている所の点
-    g.fillStyle = "#d9ffe6";
-    g.beginPath();
-    g.arc(cursor, y(liveValue(live, time, true)), big ? 3.6 : 3, 0, Math.PI * 2);
-    g.fill();
-    // 誘導の名前と目盛り（大きいときは 1 mV と 0.2 秒の長さ）
+    // 書いている所の点（掃引のとき）
+    if (!step) {
+      g.fillStyle = "#d9ffe6";
+      g.beginPath();
+      g.arc(cursor, y(liveValue(live, time, true)), big ? 3.6 : 3, 0, Math.PI * 2);
+      g.fill();
+    }
+    // 誘導の名前と目盛り（大きいときは 1 目盛りの長さ）
     g.font = `bold ${big ? 13 : 12}px system-ui, sans-serif`;
     g.textAlign = "left";
     g.textBaseline = "alphabetic";
     g.fillStyle = "rgb(61 226 122 / 0.85)";
-    g.fillText(live.lead, 5, ht - 6);
+    g.fillText(live.lead, 5, waveBottom - 6);
     if (big) {
       g.fillStyle = "rgb(61 226 122 / 0.7)";
       g.textAlign = "right";
-      g.fillText("1目盛り 0.2 秒・0.5 mV", w - 6, ht - 6);
+      g.fillText("1目盛り 0.2 秒・0.5 mV", w - 6, waveBottom - 6);
     }
+
+    if (this.ladderOn) this.drawLadder(live, segments, pps, waveBottom, step ? step.play : null);
+
     // 止めた瞬間の印
     if (mark !== null) {
       const x = this.xOf(mark);
@@ -313,6 +488,95 @@ class MonitorView {
         g.fill();
       }
     }
+    // 吹き出しの矢印を、今のコマの波の上へ
+    if (step && step.anchor !== null) {
+      const x = Math.round(Math.min(w - 14, Math.max(14, xAt(step.anchor, start))));
+      if (x !== this.arrowX) {
+        this.arrowX = x;
+        this.arrow.style.left = `${x}px`;
+      }
+    }
+  }
+
+  /** はしご図: モニターの下の3段（心房・房室結節・心室）。波と同じ時刻に、興奮の伝わる線を引く */
+  private drawLadder(live: Live, segments: [number, number, number][], pps: number, top: number, play: [number, number] | null): void {
+    const { g, width: w, height: ht } = this;
+    const big = this.big;
+    const y0 = top + 4;
+    const tier = (ht - y0 - 2) / 3;
+    const ly = (v: number) => y0 + v * tier;
+    // 段（房室結節の段は少し明るく）
+    g.fillStyle = "rgb(61 226 122 / 0.05)";
+    g.fillRect(0, y0, w, tier * 3);
+    g.fillStyle = "rgb(61 226 122 / 0.07)";
+    g.fillRect(0, ly(1), w, tier);
+    g.strokeStyle = "rgb(61 226 122 / 0.35)";
+    g.lineWidth = 1;
+    g.beginPath();
+    for (let k = 0; k <= 3; k++) {
+      const yy = Math.round(ly(k)) + 0.5;
+      g.moveTo(0, yy);
+      g.lineTo(w, yy);
+    }
+    g.stroke();
+    const width = big ? 2.4 : 2;
+    for (const [from, to, origin] of segments) {
+      if (to <= from) continue;
+      const x = (t: number) => (t - origin) * pps;
+      g.save();
+      g.beginPath();
+      g.rect(x(from), y0, x(to) - x(from), tier * 3);
+      g.clip();
+      const { lines, marks } = ladder(live, from, to);
+      g.lineCap = "round";
+      for (const line of lines) {
+        // 説明のときは、今のコマの時刻にかかる線をはっきり、ほかは少し暗く
+        const lit = !play || (Math.max(line.t0, line.t1) >= play[0] - 0.02 && Math.min(line.t0, line.t1) <= play[1] + 0.02);
+        g.globalAlpha = lit ? 1 : 0.45;
+        g.strokeStyle = LADDER_COLOR[line.kind];
+        g.lineWidth = width;
+        g.setLineDash(line.kind === "slow" ? [4, 3] : []);
+        g.beginPath();
+        g.moveTo(x(line.t0), ly(line.y0));
+        g.lineTo(x(line.t1), ly(line.y1));
+        g.stroke();
+      }
+      g.setLineDash([]);
+      for (const m of marks) {
+        const lit = !play || (m.t >= play[0] - 0.05 && m.t <= play[1] + 0.05);
+        g.globalAlpha = lit ? 1 : 0.5;
+        if (m.kind === "block") {
+          // 止まった所: 線に直角の赤い棒
+          g.strokeStyle = "#ff4d4d";
+          g.lineWidth = big ? 3 : 2.6;
+          g.beginPath();
+          g.moveTo(x(m.t) - 6, ly(m.y));
+          g.lineTo(x(m.t) + 6, ly(m.y));
+          g.stroke();
+        } else {
+          g.fillStyle = "#ff9f43";
+          g.strokeStyle = "#fff";
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.arc(x(m.t), ly(m.y), big ? 4 : 3.4, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        }
+      }
+      g.globalAlpha = 1;
+      g.restore();
+    }
+    // 段の名前（左のはし。線の上に重ねるので下地を敷く）
+    g.font = "bold 12px system-ui, sans-serif";
+    g.textAlign = "left";
+    g.textBaseline = "middle";
+    this.ladderNames.forEach((name, k) => {
+      const tw = g.measureText(name).width;
+      g.fillStyle = "rgb(4 19 12 / 0.82)";
+      g.fillRect(2, ly(k) + 1.5, tw + 8, tier - 2);
+      g.fillStyle = k === 0 ? "#ffd23f" : k === 1 ? "#e8fff0" : "#ff8f8f";
+      g.fillText(name, 6, ly(k + 0.5) + 0.5);
+    });
   }
 }
 
@@ -372,6 +636,9 @@ function injured(injury: Injury | undefined, x: number, y: number, region: Chamb
   return (Math.abs(x - 0.4) < 1.5 && y < -1.2) || (y < -8.6 && x > -1.5 && x < 3.5);
 }
 
+/** 心房粗動で電気が何周回ったか（F 波の初めで整数。記録の F 波に合わせる） */
+const flutterTurns = (live: Live, time: number) => ((((time % live.length) + live.length) % live.length - live.flutterPhase) * live.atrialRate) / 60;
+
 /** 心房粗動で電気が回る輪（右心房の中。cm） */
 const FLUTTER_CENTER = [-3.6, 2.8] as const;
 
@@ -386,9 +653,37 @@ interface HeartStage {
   frame(at: number, state: LiveState, live: Live): void;
   /** モニターの上に心臓が入るように映し直す */
   reframe(inset: number): void;
+  /** 1拍ずつ説明: 今のコマで光る所の札に「ここ」の印（ほかの札は薄く）。null で戻す */
+  focus(keys: HeartFocus[] | null): void;
 }
 
-type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"]; term?: string; easy?: boolean };
+type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"]; term?: string; easy?: boolean; key?: HeartFocus };
+
+/** 札の印を付け直す道具（札を置き直しても、今の印を付け直す） */
+function tagFocus() {
+  let entries: [HeartFocus | undefined, HTMLElement][] = [];
+  let keys: HeartFocus[] | null = null;
+  const apply = () => {
+    // 「ここ」の字は、keys の順でいちばん初めに見えている札だけ
+    const first = keys?.find((k) => entries.some(([key]) => key === k));
+    for (const [key, element] of entries) {
+      const on = !!keys && !!key && keys.includes(key);
+      element.classList.toggle("focus", on);
+      element.classList.toggle("ecg-faded", !!keys && !on);
+      element.classList.toggle("ecg-here", on && key === first);
+    }
+  };
+  return {
+    place(next: [HeartFocus | undefined, HTMLElement][]) {
+      entries = next;
+      apply();
+    },
+    focus(next: HeartFocus[] | null) {
+      keys = next;
+      apply();
+    },
+  };
+}
 
 const VENT_MAP: Record<LiveSpec["ventricles"], HeartMap> = { normal: "normal", rbbb: "rbbb", lbbb: "lbbb", wpw: "wpw" };
 const beatMap = (spec: LiveSpec, beat: LiveBeat | null): HeartMap =>
@@ -433,26 +728,30 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
     fit.scale.setScalar(Math.max(box.x1 - box.x0, box.y1 - box.y0) / 2 * 1.02);
     heart.root.add(fit);
   }
+  const marks = tagFocus();
   return {
     tags(level, spec) {
       const list: StageTag[] = [
-        { text: "右心房", at: spot("ra"), kind: "chamber", term: "right-atrium", easy: true },
-        { text: "右心室", at: spot("rv"), kind: "chamber", term: "right-ventricle", easy: true },
-        { text: "左心房", at: spot("la"), kind: "chamber", term: "left-atrium", easy: true },
-        { text: "左心室", at: spot("lv"), kind: "chamber", term: "left-ventricle", easy: true },
-        { text: "洞房結節", note: "合図を出す", at: spot("san"), kind: "conduction", term: "sinuatrial-node", easy: true },
-        { text: "房室結節", note: "少し待つ", at: spot("avn"), kind: "conduction", term: "atrioventricular-node", easy: true },
-        { text: "ヒス束", at: spot("his"), kind: "conduction", term: "atrioventricular-bundle" },
-        { text: "右脚", at: spot("rbb"), kind: "conduction", term: "right-bundle-branch" },
-        { text: "左脚", at: spot("lbb"), kind: "conduction", term: "left-bundle-branch" },
-        { text: "プルキンエ線維", at: spot("purkinje"), kind: "conduction", term: "purkinje-fibers" },
+        { text: "右心房", at: spot("ra"), kind: "chamber", term: "right-atrium", easy: true, key: "ra" },
+        { text: "右心室", at: spot("rv"), kind: "chamber", term: "right-ventricle", easy: true, key: "rv" },
+        { text: "左心房", at: spot("la"), kind: "chamber", term: "left-atrium", easy: true, key: "la" },
+        { text: "左心室", at: spot("lv"), kind: "chamber", term: "left-ventricle", easy: true, key: "lv" },
+        { text: "洞房結節", note: "合図を出す", at: spot("san"), kind: "conduction", term: "sinuatrial-node", easy: true, key: "san" },
+        { text: "房室結節", note: "少し待つ", at: spot("avn"), kind: "conduction", term: "atrioventricular-node", easy: true, key: "avn" },
+        { text: "ヒス束", at: spot("his"), kind: "conduction", term: "atrioventricular-bundle", key: "his" },
+        { text: "右脚", at: spot("rbb"), kind: "conduction", term: "right-bundle-branch", key: "rbb" },
+        { text: "左脚", at: spot("lbb"), kind: "conduction", term: "left-bundle-branch", key: "lbb" },
+        { text: "プルキンエ線維", at: spot("purkinje"), kind: "conduction", term: "purkinje-fibers", key: "purkinje" },
       ];
-      if (spec.ventricles === "wpw") list.push({ text: "副伝導路", note: "近道", at: spot("kent"), kind: "conduction", easy: true });
+      if (spec.ventricles === "wpw") list.push({ text: "副伝導路", note: "近道", at: spot("kent"), kind: "conduction", easy: true, key: "kent" });
       // 期外収縮・補充調律の出る所は記録からは分からないので、例として1か所に置いている
-      if (spec.pvc) list.push({ text: "出た所（例）", note: "期外収縮", at: spot("ectopic"), kind: "conduction", easy: true });
-      if (spec.atria === "dissociated") list.push({ text: "出た所（例）", note: "補充調律", at: spot("escape"), kind: "conduction", easy: true });
-      placeTags(ctx, root, list.filter((t) => level === "detail" || t.easy));
+      if (spec.pvc) list.push({ text: "出た所（例）", note: "期外収縮", at: spot("ectopic"), kind: "conduction", easy: true, key: "ectopic" });
+      if (spec.atria === "dissociated") list.push({ text: "出た所（例）", note: "補充調律", at: spot("escape"), kind: "conduction", easy: true, key: "escape" });
+      const shown = list.filter((t) => level === "detail" || t.easy);
+      const elements = placeTags(ctx, root, shown);
+      marks.place(shown.map((t) => [t.key, elements.get(t)!]));
     },
+    focus: marks.focus,
     frame(at, state, live) {
       const s = live.spec;
       const beat = state.beat;
@@ -464,7 +763,7 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
         atria: s.atria === "af" ? "af" : s.atria === "flutter" ? "flutter" : "sinus",
         pRel: p ? at - p.on : null,
         pDur: p ? p.off - p.on : 0.1,
-        flutter: (at * live.atrialRate) / 60,
+        flutter: flutterTurns(live, at),
         map: beatMap(s, beat),
         vRel: beat ? at - beat.qrs[0] : null,
         qrsDur: beat ? beat.qrs[1] - beat.qrs[0] : 0.1,
@@ -496,15 +795,17 @@ function schematicStage(ctx: AppContext): HeartStage {
   const root = stageModel(ctx, heart.root);
   for (const material of heart.vesselMaterials.values()) material.opacity = 0.1;
   for (const valve of heart.semilunar) valve.visible = false;
-  const conductionTags: (HeartTag & { easy?: boolean })[] = [
-    { text: "洞房結節", note: "合図を出す", at: [-5.0, 6.2, 1.8], kind: "conduction", term: "sinuatrial-node", easy: true },
-    { text: "房室結節", note: "少し待つ", at: [-3.0, 1.0, 1.8], kind: "conduction", term: "atrioventricular-node", easy: true },
-    { text: "ヒス束", at: [1.7, -0.7, 1.8], kind: "conduction", term: "atrioventricular-bundle" },
-    { text: "右脚", at: [-1.2, -4.0, 1.8], kind: "conduction", term: "right-bundle-branch" },
-    { text: "左脚", at: [2.1, -3.0, 1.8], kind: "conduction", term: "left-bundle-branch" },
-    { text: "プルキンエ線維", at: [6.4, -7.6, 1.8], kind: "conduction", term: "purkinje-fibers" },
+  const conductionTags: StageTag[] = [
+    { text: "洞房結節", note: "合図を出す", at: [-5.0, 6.2, 1.8], kind: "conduction", term: "sinuatrial-node", easy: true, key: "san" },
+    { text: "房室結節", note: "少し待つ", at: [-3.0, 1.0, 1.8], kind: "conduction", term: "atrioventricular-node", easy: true, key: "avn" },
+    { text: "ヒス束", at: [1.7, -0.7, 1.8], kind: "conduction", term: "atrioventricular-bundle", key: "his" },
+    { text: "右脚", at: [-1.2, -4.0, 1.8], kind: "conduction", term: "right-bundle-branch", key: "rbb" },
+    { text: "左脚", at: [2.1, -3.0, 1.8], kind: "conduction", term: "left-bundle-branch", key: "lbb" },
+    { text: "プルキンエ線維", at: [6.4, -7.6, 1.8], kind: "conduction", term: "purkinje-fibers", key: "purkinje" },
   ];
-  const chamberTags = heart.tags.filter((t) => t.kind === "chamber");
+  const CHAMBER_KEY: Record<string, HeartFocus> = { 右心房: "ra", 右心室: "rv", 左心房: "la", 左心室: "lv" };
+  const chamberTags: StageTag[] = heart.tags.filter((t) => t.kind === "chamber").map((t) => ({ ...t, key: CHAMBER_KEY[t.text] }));
+  const marks = tagFocus();
 
   // 興奮の粒: 結節間路・バッハマン束・ヒス束・右脚・左脚・洞房結節・房室結節・副伝導路
   const sparkLines: Vec3[][] = [CONDUCTION_PATHS.internodal, CONDUCTION_PATHS.bachmann, CONDUCTION_PATHS.his, CONDUCTION_PATHS.rbb, CONDUCTION_PATHS.lbb];
@@ -540,7 +841,7 @@ function schematicStage(ctx: AppContext): HeartStage {
     const p = state.p;
     const pRel = p ? time - p.on : null;
     const pDur = p ? p.off - p.on : 0.1;
-    const phase = (time * live.atrialRate) / 60;
+    const phase = flutterTurns(live, time);
     const old = s.injury === "old-inferior" || s.injury === "old-anterior";
     heart.paint((x, y, region, out) => {
       out.copy(muscle);
@@ -593,7 +894,7 @@ function schematicStage(ctx: AppContext): HeartStage {
       if (time - p.on < 0.03) setDot(5, SAN, "#fff3b0", 1.7);
     }
     if (s.atria === "flutter") {
-      const a = ((time * live.atrialRate) / 60) * Math.PI * 2;
+      const a = flutterTurns(live, time) * Math.PI * 2;
       setDot(0, [FLUTTER_CENTER[0] + Math.cos(a) * 2.2, FLUTTER_CENTER[1] + Math.sin(a) * 2.2, SAN[2]], "#fffbe0");
     }
     // 刺激伝導系を通る拍（期外収縮・補充調律は通らない）
@@ -622,8 +923,11 @@ function schematicStage(ctx: AppContext): HeartStage {
 
   return {
     tags(level) {
-      placeTags(ctx, root, [...chamberTags, ...conductionTags.filter((t) => level === "detail" || t.easy)]);
+      const shown = [...chamberTags, ...conductionTags.filter((t) => level === "detail" || t.easy)];
+      const elements = placeTags(ctx, root, shown);
+      marks.place(shown.map((t) => [t.key, elements.get(t)!]));
     },
+    focus: marks.focus,
     frame(at, state, current) {
       paint(at, state, current);
       sparks(at, state, current);
@@ -662,7 +966,67 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   const sound = new Beeper();
   let inspect: number | null = null;
   let lastTime = 0;
+
+  // 1拍ずつ説明（案 A）: モニターを止め、1拍を P → PQ → QRS → ST → T のコマに分ける。
+  // コマごとに、その所の波だけを明るくし、心臓はその区間だけをゆっくりくり返して見せる
+  let tour: BeatTour | null = null;
+  let stepIndex = 0;
+  let stepClock = 0;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const showStep = () => {
+    if (!tour) return;
+    stepClock = performance.now();
+    monitor.showTour(tour, stepIndex, screen.level() === "detail");
+    stage?.focus(tour.steps[stepIndex].focus);
+  };
+  // 説明のあいだは、欄をたたんで3Dを大きくする（説明は吹き出しにあるので。モニターは大きくしない）。終わると元へ
+  let bigBefore = false;
+  const startTour = (near: number) => {
+    const first = !tour;
+    tour = beatTour(live, near);
+    stepIndex = 0;
+    if (player.playing) player.set(false);
+    ctx.hint("");
+    if (first) {
+      bigBefore = monitor.big;
+      if (bigBefore) setBig(false);
+      ctx.expand(true, stageExpanded);
+    }
+    showStep();
+    reframeSoon();
+  };
+  const endTour = () => {
+    if (!tour) return;
+    tour = null;
+    inspect = null;
+    monitor.showTour(null);
+    stage?.focus(null);
+    ctx.expand(bigBefore, stageExpanded);
+    setBig(bigBefore);
+  };
+  monitor.onTour = (action) => {
+    if (action === "start") startTour(inspect ?? player.time);
+    else if (action === "end") endTour();
+    else if (tour) {
+      const n = tour.steps.length;
+      stepIndex = action === "prev" ? Math.max(0, stepIndex - 1) : (stepIndex + 1) % n;
+      showStep();
+    }
+  };
+  player.onChange(() => {
+    if (player.playing) endTour();
+  });
+
   monitor.onPick = (time) => {
+    if (tour) {
+      // 説明のときは、押した所の波のコマへ
+      const k = stepAt(tour, time);
+      if (k >= 0 && k !== stepIndex) {
+        stepIndex = k;
+        showStep();
+      }
+      return;
+    }
     inspect = time;
     if (player.playing) player.set(false);
     ctx.hint("止めた瞬間です。波をなぞると前後へ");
@@ -704,16 +1068,27 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     if (ctx.signal.aborted || ticket !== building) return;
     stage = next;
     stage.tags(screen.level(), spec);
+    stage.focus(tour ? tour.steps[stepIndex].focus : null);
     stage.reframe(inset());
   };
 
   player.onFrame((time) => {
+    if (tour) {
+      // 今のコマの区間を、心臓がゆっくり進む（終わりで少し止まって、くり返す）
+      const [a, b] = tour.steps[stepIndex].play;
+      const span = Math.min(3.2, Math.max(1.4, (b - a) * 7));
+      const e = ((performance.now() - stepClock) / 1000) % (span + 0.9);
+      inspect = reduced ? a + (b - a) * 0.7 : a + (b - a) * Math.min(1, e / span);
+    }
     const at = inspect ?? time;
     const state = liveState(live, at);
     stage?.frame(at, state, live);
     monitor.draw(time, inspect);
-    const caption = liveCaption(live.spec, state);
-    monitor.say(caption.title, caption.note);
+    if (tour) monitor.say(`${live.spec.label}の1拍`, "明るい所の波と、上の心臓の光る所を見比べる。波を押すとそのコマへ");
+    else {
+      const caption = liveCaption(live.spec, state);
+      monitor.say(caption.title, caption.note);
+    }
     monitor.showRate(state.hr);
     if (inspect === null && time > lastTime) {
       const passed = beatsAround(live, lastTime, time).filter((b) => b.r > lastTime && b.r <= time);
@@ -736,15 +1111,25 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     monitor.setBig(on);
     reframeSoon();
   };
+  /** 3Dの右上の ⤢ でも変わる。説明のあいだはモニターの大きさは変えず、映し直すだけ */
+  function stageExpanded(on: boolean): void {
+    if (tour) reframeSoon();
+    else setBig(on);
+  }
   monitor.onBig = (on) => {
-    ctx.expand(on, setBig);
+    ctx.expand(on, stageExpanded);
     setBig(on);
   };
   monitor.onResize = reframeSoon;
-  if (remembered.big) ctx.expand(true, setBig);
+  if (remembered.big) ctx.expand(true, stageExpanded);
 
   // ---------------------------------------------------------------- 欄
-  const screen = levelScreen((level) => stage?.tags(level, spec));
+  const screen = levelScreen((level) => {
+    stage?.tags(level, spec);
+    monitor.ladderNames = LADDER_NAMES[level];
+    if (tour) showStep();
+  });
+  monitor.ladderNames = LADDER_NAMES[screen.level()];
   const infoName = h("h3", { class: "ecg-live-name" });
   const infoPlain = h("p", { class: "ecg-live-plain" });
   const infoWatch = h("p", { class: "ecg-live-watch-text" });
@@ -784,6 +1169,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     inspect = null;
     describe();
     stage?.tags(screen.level(), spec);
+    if (tour) startTour(player.time);
     history.replaceState(null, "", `#/ecg/monitor/${id}`);
   };
   const chooseLead = (lead: Lead) => {
@@ -791,6 +1177,13 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     live = buildLive(record, spec, leadChoice);
     monitor.live = live;
     describe();
+    if (tour) {
+      // 同じ拍・同じコマのまま、誘導だけを変える
+      const index = stepIndex;
+      startTour(tour.beat.r);
+      stepIndex = Math.min(index, tour!.steps.length - 1);
+      showStep();
+    }
   };
 
   const easySpecs = LIVE_SPECS.filter((s) => s.easy);
@@ -798,7 +1191,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   screen.root.append(
     h("div", { class: "motion-head" }, h("h2", {}, "心電図モニター"), h("span", { class: "muted", lang: "en" }, "ECG monitor")),
     screen.switcher,
-    h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の光っている所と、今描いている波を見比べてください。波を押すとその瞬間で止まり、横になぞると前後へ動かせます。モニターの ⤢ で大きくできます。"),
+    h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の光っている所と、今描いている波を見比べてください。波を押すとその瞬間で止まり、横になぞると前後へ動かせます。モニターの「1拍ずつ説明」で、1拍を P 波から T 波まで1コマずつ見られます。⤢ で大きくできます。"),
     h("h3", { class: "list-title" }, "心臓の状態を選ぶ"),
     h("div", { class: "ecg-live-choices" }, ...easySpecs.map(specButton)),
     detailOnly(
@@ -809,7 +1202,20 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
       infoName,
       infoPlain,
       h("div", { class: "ecg-live-watch" }, h("b", {}, "モニターのここを見る"), infoWatch),
+      h("div", { class: "nav-row" }, h("button", { class: "ghost-button", type: "button", onClick: () => startTour(inspect ?? player.time) }, "この状態を1拍ずつ説明 ›")),
       detailOnly(infoMeasures, h("div", { class: "nav-row" }, infoLink)),
+    ),
+    h("h3", { class: "list-title" }, "はしご図（モニターの下の3段）"),
+    easyOnly(h("p", { class: "home-note ecg-ladder-note" },
+      "心電図には、合図が伝わる道すじそのものは写りません。そこで、上から「心房」「つなぎ目（房室結節）」「心室」の3段に、合図が通った線を波と同じ時刻で描きます。線が斜めに長いほど、そこで時間がかかっています。赤い棒は、そこで止まって先へ伝わらなかった所。だいだいの点は、心室の中から勝手に出た拍です。")),
+    detailOnly(h("p", { class: "home-note ecg-ladder-note" },
+      "ラダー図。心房（A）・房室結節（AV）・心室（V）の段に、興奮の伝導を心電図と同じ時刻で描く。AV の段の傾きが PQ 時間、V の段の傾きが QRS の幅にあたる。赤い棒はブロック（3度房室ブロック・心房粗動の伝導比）、だいだいの点は心室起源の興奮（期外収縮・補充調律）、だいだいの線は副伝導路（WPW）と、脚ブロックで遅れて興奮する側。心房細動の心房の段は、ばらばらの興奮を模式で描いている。")),
+    h("dl", { class: "ecg-ladder-legend" },
+      h("dt", {}, h("i", { style: "--dot:#ffd23f" })), h("dd", {}, "心房の興奮（P 波）"),
+      h("dt", {}, h("i", { style: "--dot:#e8fff0" })), h("dd", {}, "房室結節を通る"),
+      h("dt", {}, h("i", { style: "--dot:#ff6b6b" })), h("dd", {}, "心室の興奮（QRS 波）"),
+      h("dt", {}, h("i", { style: "--dot:#ff9f43" })), h("dd", {}, "近道・心室から出た拍・遅れる側"),
+      h("dt", {}, h("i", { class: "bar", style: "--dot:#ff4d4d" })), h("dd", {}, "止まって伝わらない"),
     ),
     h("h3", { class: "list-title" }, "見せ方"),
     h("div", { class: "motion-switch" }, segmented("速さ", SPEEDS, remembered.speed, (value) => {
@@ -825,6 +1231,10 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     toggle("波の名前と色を出す（P 黄・QRS 赤・T 青）", remembered.labels, (on) => {
       monitor.labels = on;
       remembered.labels = on;
+    }),
+    toggle("はしご図（伝わり方の3段）を出す", remembered.ladder, (on) => {
+      remembered.ladder = on;
+      monitor.setLadder(on);
     }),
     toggle("拍ごとにピッと鳴らす", remembered.beep, (on) => {
       remembered.beep = on;

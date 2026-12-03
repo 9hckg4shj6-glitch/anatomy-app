@@ -2809,7 +2809,7 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-level-note { margin: 0 2px; font-size: 13px; color: var(--muted); }
 /* 心電図モニター（3Dの下の端。src/ui/ecg-monitor.ts）。病院のモニターのように暗い画面に緑の波 */
 .ecg-monitor {
-  flex: 1 1 100%; min-width: 0; padding: 7px 8px 8px; border-radius: 14px; color: #e8fff0;
+  position: relative; flex: 1 1 100%; min-width: 0; padding: 7px 8px 8px; border-radius: 14px; color: #e8fff0;
   background: rgb(4 19 12 / 0.92); border: 1px solid rgb(61 226 122 / 0.35);
 }
 .ecg-monitor-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
@@ -2823,7 +2823,58 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-monitor-text { flex: 1; min-width: 0; min-height: 3.9em; display: flex; flex-direction: column; justify-content: center; line-height: 1.3; }
 .ecg-monitor-title { font-size: 14.5px; color: #fff; }
 .ecg-monitor-note { font-size: 12.5px; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.stage canvas.ecg-monitor-canvas { display: block; width: 100%; height: 104px; border-radius: 8px; cursor: crosshair; touch-action: none; }
+.stage canvas.ecg-monitor-canvas {
+  --wave: 104px; display: block; width: 100%; height: calc(var(--wave) + var(--ecg-ladder, 0px) + var(--ecg-bubble, 0px));
+  border-radius: 8px; cursor: crosshair; touch-action: none;
+}
+/* はしご図（モニターの下の3段）の分だけ高く */
+.ecg-monitor.ladder { --ecg-ladder: 42px; }
+.ecg-monitor.ladder.big { --ecg-ladder: 62px; }
+/* 1拍ずつ説明: 波の真上の吹き出し（2行まで。くわしく は「なぜ」も）。矢印は今のコマの波へ */
+.ecg-monitor-screen { position: relative; }
+.ecg-step-bubble {
+  position: absolute; top: 4px; left: 4px; right: 4px; padding: 5px 9px 6px; border-radius: 9px;
+  background: #0c2a1a; border: 1px solid var(--step, #3de27a); border-left-width: 4px; line-height: 1.35; pointer-events: none;
+}
+.ecg-step-bubble[hidden] { display: none; }
+.ecg-step-title { display: block; font-size: 14px; color: var(--step, #fff); }
+.ecg-step-note { display: block; font-size: 13px; color: #f2fff6; }
+.ecg-step-why { display: block; margin-top: 3px; padding-top: 3px; border-top: 1px dashed rgb(232 255 240 / 0.3); font-size: 12.5px; color: #c9f7d9; }
+.ecg-step-why[hidden], .ecg-step-arrow[hidden] { display: none; }
+.ecg-step-arrow {
+  position: absolute; top: 100%; width: 0; height: 0; margin-left: -7px; margin-top: 0;
+  border: 7px solid transparent; border-top-color: var(--step, #3de27a); border-bottom: 0;
+}
+.ecg-monitor-bar { display: flex; align-items: center; justify-content: center; gap: 8px; margin-top: 6px; flex-wrap: wrap; }
+.ecg-monitor-bar[hidden] { display: none; }
+/* 説明のあいだは、上の行（再生・心拍数・一言）を隠す（吹き出しが代わり） */
+.ecg-monitor.touring .ecg-monitor-top { display: none; }
+/* 入口はモニターの右上に浮かべる */
+.ecg-monitor-tour { position: absolute; top: 3px; right: 3px; min-height: 30px !important; padding: 0 10px !important; font-size: 13px !important; background: rgb(4 19 12 / 0.88) !important; }
+.ecg-monitor-tour::after { content: ""; position: absolute; inset: -7px -3px -7px -7px; }
+.ecg-monitor-tour, .ecg-step-button {
+  min-height: 36px; padding: 0 14px; border-radius: 10px; border: 1px solid rgb(61 226 122 / 0.45); background: rgb(61 226 122 / 0.12);
+  color: #e8fff0; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.ecg-monitor-tour[hidden] { display: none; }
+.ecg-step-bar { display: flex; align-items: center; gap: 6px; width: 100%; }
+.ecg-step-bar[hidden] { display: none; }
+.ecg-step-button.next { flex: 1; background: #3de27a; color: #032011; border-color: #3de27a; }
+.ecg-step-button:disabled { opacity: 0.4; cursor: default; }
+.ecg-step-button.end { padding: 0 10px; font-weight: 600; font-size: 13px; }
+.ecg-step-count { min-width: 3.2em; text-align: center; font-size: 13px; color: #c9f7d9; font-variant-numeric: tabular-nums; }
+/* 3Dの札: 今のコマで光る所に「ここ」、ほかは薄く */
+.stage-tag.ecg-faded { opacity: 0.4; }
+.stage-tag.ecg-here::before {
+  content: "ここ"; display: block; margin: 1px 0 2px; padding: 0 6px; border-radius: 6px;
+  background: #ffd23f; color: #3a2c00; font-size: 12px; font-weight: 800; line-height: 1.5;
+}
+/* はしご図の見方（欄） */
+.ecg-ladder-legend { display: grid; grid-template-columns: auto 1fr; gap: 4px 8px; align-items: center; margin: 0 0 16px; font-size: 13.5px; }
+.ecg-ladder-legend dt { margin: 0; }
+.ecg-ladder-legend dd { margin: 0; }
+.ecg-ladder-legend i { display: block; width: 22px; height: 3px; border-radius: 2px; background: var(--dot); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+.ecg-ladder-legend i.bar { width: 12px; height: 4px; margin-left: 5px; }
 /* 大きく（⤢）: 説明をたたみ、モニターを高くする。時間の幅を選べる */
 .ecg-monitor-big {
   flex: none; align-self: flex-start; width: 36px; height: 36px; border-radius: 10px; border: 1px solid rgb(61 226 122 / 0.45);
@@ -2841,13 +2892,15 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-monitor.big .ecg-monitor-note { font-size: 13.5px; }
 /* 3Dが低い（スマホの横向き・iPhone SE）と、向きの目印がモニターの ⤢ に重なるので隠す */
 @media (max-height: 620px) { .stage:has(.ecg-monitor) .stage-compass { display: none; } }
-.stage .ecg-monitor.big canvas.ecg-monitor-canvas { height: min(32vh, 420px); height: min(32svh, 420px); }
+/* はしご図の帯でモニターが高くなったので、説明を出している（3Dが低い）スマホでも隠す。説明をたたむと出る */
+@media (max-width: 720px) and (max-height: 900px) { .layout:not(.stage-only) .stage:has(.ecg-monitor) .stage-compass { display: none; } }
+.stage .ecg-monitor.big canvas.ecg-monitor-canvas { --wave: min(32vh, 420px); --wave: min(32svh, 420px); }
 @media (max-width: 720px) {
   .ecg-monitor { padding: 6px 6px 6px; border-radius: 12px; }
   .ecg-monitor-play { width: 36px; height: 36px; }
   .ecg-monitor-rate { font-size: 22px; }
   .ecg-monitor-hr { min-width: 64px; }
-  .stage canvas.ecg-monitor-canvas { height: 92px; }
+  .stage canvas.ecg-monitor-canvas { --wave: 92px; }
   .ecg-monitor-big { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) { .ecg-monitor-heart.beat { animation: none; } }
