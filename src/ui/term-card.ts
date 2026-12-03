@@ -279,8 +279,8 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   });
   fill();
   const motion = term.motion && options.motion ? motionButton(options.motion) : null;
-  // 臨床項目（なぜ大事かの1文、content/clinical.json）。いつも閉じた状態で出し、はじめての解剖では出さない
-  const clinicalText = beginner ? undefined : clinicalOf(term.id);
+  // 臨床項目（なぜ大事かの1文、content/clinical.json）。どのコースでも、はじめは閉じた状態で出す
+  const clinicalText = clinicalOf(term.id);
   const clinical = clinicalText
     ? h("details", { class: "term-clinical" },
       h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"), h("span", { class: "term-clinical-hint" }, "なぜ大事か")),
@@ -293,7 +293,7 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
     return h("article", { class: "term-card is-beginner" }, head, english, rootChips(term), schematic,
       pointBox(point, "覚えること") ?? h("div", { class: "term-point" }, h("span", { class: "term-point-label" }, "覚えること"),
         h("p", { class: "muted" }, "初心者コースには入っていない語です。くわしい説明は下から。")),
-      motion, cut, memoRow(term), more, gloss);
+      clinical, motion, cut, memoRow(term), more, gloss);
   }
   if (standard) {
     // 標準のコース: 覚えること → 筋の起始・停止など・通るもの → 局所の境界 → メモ → くわしく（説明はここ）

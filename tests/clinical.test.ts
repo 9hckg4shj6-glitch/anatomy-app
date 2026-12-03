@@ -30,9 +30,9 @@ describe("臨床項目", () => {
     for (const id of ["recurrent-laryngeal-nerve", "axillary-nerve", "common-fibular-nerve", "anatomical-snuffbox", "pterion"]) expect(clinicalOf(id)).toBeTruthy();
   });
 
-  it("語のカードでは閉じた欄で出し、はじめての解剖では出さない", () => {
+  it("語のカードでは、どのコースでも閉じた欄で出す", () => {
     const term = termById.get("recurrent-laryngeal-nerve")!;
-    for (const mode of ["standard", "detail"] as const) {
+    for (const mode of ["beginner", "standard", "detail"] as const) {
       withMode(mode, () => {
         const box = termCard(term).querySelector<HTMLDetailsElement>("details.term-clinical");
         expect(box).not.toBeNull();
@@ -41,7 +41,6 @@ describe("臨床項目", () => {
         expect(box!.textContent).toContain(clinical[term.id]);
       });
     }
-    withMode("beginner", () => expect(termCard(term).querySelector(".term-clinical")).toBeNull());
     // 臨床項目の無い語には欄を出さない
     withMode("detail", () => expect(termCard(termById.get("superior")!).querySelector(".term-clinical")).toBeNull());
   });
