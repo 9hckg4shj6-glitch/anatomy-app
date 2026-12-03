@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { glowing } from "../glow";
 import type { Vec3 } from "../landmarks";
 
 /**
@@ -60,7 +61,7 @@ export function clear(color: string, opacity: number, options: { emissive?: stri
 
 /** 照明に依らず光る色（刺激伝導系・矢印） */
 export function glow(color: string, opacity = 1): THREE.MeshBasicMaterial {
-  return new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: opacity < 1, opacity });
+  return glowing(new THREE.MeshBasicMaterial({ color, toneMapped: false, transparent: opacity < 1, opacity }));
 }
 
 /** 矢印の材質（ほかの部品に隠れないよう、いつも手前に描く） */

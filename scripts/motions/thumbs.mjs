@@ -26,10 +26,12 @@ const SHOTS = [
   { id: "circulation", span: null, crop: 1 },
   // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
   ...["elbow-flex", "elbow-ext", "shoulder-abd", "shoulder-flex", "shoulder-ext", "shoulder-rot", "forearm-rot", "wrist-ext", "grip",
-    "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df"].map((id) => ({ id, span: 1, crop: 1, joint: true })),
+    "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df"].map((id) => ({ id, span: 1, crop: 0.95, joint: true })),
 ].filter((shot) => !process.env.ONLY || process.env.ONLY.split(",").includes(shot.id));
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+// Mac では GPU（Metal）で描く（映画のような描画の陰り・光のにじみは、ソフトウェアの描画では重くて自動で軽くされるので）
+const gpu = process.platform === "darwin" && process.env.GL !== "sw";
+const browser = await chromium.launch({ args: gpu ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
 // スタート画面を出さないよう、見本の名前と所属・コースを入れてから開く（この撮影用のブラウザの中だけ）
 await page.goto(`${base}#/credits`);
@@ -59,23 +61,55 @@ for (const shot of SHOTS) {
   } else {
     await page.locator(".motion-caption-span").nth(shot.span).click();
   }
-  // 関節と筋の動きは、3Dの欄だけを大きくして（字幕を隠して）動きの全体が入るように映し直す
-  if (shot.joint) {
-    await page.addStyleTag({ content: ".motion-caption { display: none !important; }" });
-    await page.getByText("はじめの向き").first().click();
-  }
   await page.waitForTimeout(1500);
-  await page.addStyleTag({ content: HIDE });
+  // 字幕の上の端（3Dは字幕の上の所に寄せて映している）。字幕は札などと一緒に隠して撮り、その上の所の真ん中を 3:2 で切る
+  const stageBox = await page.locator("#stage").boundingBox();
+  const captionTop = await page.locator(".motion-caption").first().boundingBox().then((box) => (box && stageBox ? (box.y - stageBox.y) / stageBox.height : 0.88)).catch(() => 0.88);
+  await page.addStyleTag({ content: `${HIDE} .motion-caption { visibility: hidden !important; }` });
   await page.waitForTimeout(300);
   const buffer = await page.locator("#stage").screenshot();
   const { width, height } = await sharp(buffer).metadata();
-  // 模型は字幕の上に寄せて映しているので、字幕の分（下 12%）を除いた所の真ん中を 3:2 で切る
-  const usable = height * 0.88;
-  const h = Math.round(Math.min(usable, (width / 1.5)) * shot.crop);
-  const w = Math.round(h * 1.5);
-  const left = Math.round((width - w) / 2);
-  const top = Math.max(0, Math.round((usable - h) / 2));
+  const usable = height * Math.min(0.95, Math.max(0.6, captionTop));
+  let h = Math.round(Math.min(usable, (width / 1.5)) * shot.crop);
+  let w = Math.round(h * 1.5);
+  let left = Math.round((width - w) / 2);
+  let top = Math.max(0, Math.round((usable - h) / 2));
+  // 関節と筋の動きは、明るい所（動く手足の骨と筋。透かした骨と背景は暗い）の範囲を囲んで 3:2 で切る（どの動きでも主役が枠いっぱいに）
+  if (shot.joint) {
+    const box = await brightBox(buffer, Math.round(usable));
+    if (box) {
+      const margin = 0.14;
+      const bw = box.x1 - box.x0;
+      const bh = box.y1 - box.y0;
+      h = Math.round(Math.min(usable, width / 1.5, Math.max(bh, bw / 1.5) * (1 + margin * 2)));
+      w = Math.round(h * 1.5);
+      left = Math.round(Math.min(width - w, Math.max(0, (box.x0 + box.x1) / 2 - w / 2)));
+      top = Math.round(Math.min(usable - h, Math.max(0, (box.y0 + box.y1) / 2 - h / 2)));
+    }
+  }
   await sharp(buffer).extract({ left, top, width: w, height: h }).resize(480, 320).webp({ quality: 78 }).toFile(`${OUT}/${shot.id}.webp`);
   console.log(`${OUT}/${shot.id}.webp`);
 }
 await browser.close();
+
+/** 絵の上 rows 行のうち、明るい（輝度 0.5 以上の）画素の範囲。少ない外れの画素は除く（上下左右の 0.5% を落とす） */
+async function brightBox(buffer, rows) {
+  const { data, info } = await sharp(buffer).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const xs = [];
+  const ys = [];
+  for (let y = 0; y < Math.min(rows, info.height); y += 2) {
+    for (let x = 0; x < info.width; x += 2) {
+      const o = (y * info.width + x) * 3;
+      const lum = (0.2126 * data[o] + 0.7152 * data[o + 1] + 0.0722 * data[o + 2]) / 255;
+      if (lum > 0.5) {
+        xs.push(x);
+        ys.push(y);
+      }
+    }
+  }
+  if (xs.length < 50) return null;
+  xs.sort((a, b) => a - b);
+  ys.sort((a, b) => a - b);
+  const cut = Math.floor(xs.length * 0.005);
+  return { x0: xs[cut], x1: xs[xs.length - 1 - cut], y0: ys[cut], y1: ys[ys.length - 1 - cut] };
+}

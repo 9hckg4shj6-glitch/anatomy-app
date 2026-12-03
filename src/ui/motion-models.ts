@@ -222,7 +222,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
   const flow = conduction ? null : heartFlow(heart, cycle);
   const net = flow ? new FlowNet(flow.paths, flow.pools, 3.5, 0.22) : null;
   const sparkLines = conduction ? [CONDUCTION_PATHS.internodal, CONDUCTION_PATHS.bachmann, CONDUCTION_PATHS.his, CONDUCTION_PATHS.rbb, CONDUCTION_PATHS.lbb] : [];
-  const dots = viewer.setDots(net ? net.count : sparkLines.length + 2, net ? 0.0022 : 0.0036)!;
+  const dots = viewer.setDots(net ? net.count : sparkLines.length + 2, net ? 0.0022 : 0.0036, net ? "cells" : "glow")!;
   let showBlood = true;
 
   const muscle = new THREE.Color(MUSCLE);
@@ -679,7 +679,9 @@ export async function circulationWorld(ctx: AppContext): Promise<CirculationWorl
     circuit.set(id, path.circuit);
   }
   const net = new FlowNet(paths, pools, 5, 0.22);
-  const dots = viewer.setDots(net.count + 1, 0.0034)!;
+  const dots = viewer.setDots(net.count + 1, 0.0034, "cells")!;
+  // 最後の粒は「1滴」（光る粒）
+  dots.glow[net.count] = 1;
   const muscle = new THREE.Color(MUSCLE);
   const hot = new THREE.Color("#f2913d");
   const regionColor = Object.fromEntries(CHAMBERS.map((c) => [c, new THREE.Color()])) as Record<Chamber, THREE.Color>;

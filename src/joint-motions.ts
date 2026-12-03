@@ -138,8 +138,8 @@ export interface JointMotionInfo {
   icon: string;
 }
 
-const SIDE: Vec3 = [-1, 0.12, 0.3];
-const FRONT: Vec3 = [-0.25, 0.15, 1];
+const SIDE: Vec3 = [-1, 0.18, 0.45];
+const FRONT: Vec3 = [-0.35, 0.18, 1];
 const ARM_ICON = `<path d="M7 3v8a3 3 0 0 0 3 3h7"/><path d="M17 11v6"/><circle cx="7" cy="3" r="0.6"/>`;
 const LEG_ICON = `<path d="M10 3v8l-2 9h4"/><path d="M10 11l5 4"/>`;
 

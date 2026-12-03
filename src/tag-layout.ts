@@ -90,3 +90,62 @@ export function leaderLine(ax: number, ay: number, place: { x: number; y: number
   if (length < 6) return null;
   return { x: ax, y: ay, length, angle: Math.atan2(ey - ay, ex - ax) };
 }
+
+/**
+ * 吹き出しの札（関節と筋の動きの筋の名前）: 札を物の上に重ねず、物の横の空いている側に縦1列に並べ、引き出し線で結ぶ
+ * （解剖のアトラスやアプリの引き出しの見せ方。札が筋を隠さない）。
+ * 札は点の高さの順に並べ、重なる分だけ上下へ押し広げる。side は前のフレームの側（-1 左・1 右）で、
+ * 反対の側が 1.5 倍より広く空いたときだけ変える（動いていても列が左右に跳ねない）
+ */
+export function layoutCallouts(tags: TagBox[], avoid: Rect[], width: number, height: number, side: -1 | 1 | 0 = 0, gap = 6, subject?: Rect): { places: TagPlace[]; side: -1 | 1 } {
+  if (!tags.length) return { places: [], side: side || -1 };
+  const widest = Math.max(...tags.map((t) => t.w));
+  let left = Math.min(...tags.map((t) => t.x));
+  let right = Math.max(...tags.map((t) => t.x));
+  // 見せている物（動く手足）の範囲があれば、その外に列を置く（列が手足に重ならない）。両側とも狭ければ点の外に
+  if (subject) {
+    const sLeft = Math.min(left, subject.x);
+    const sRight = Math.max(right, subject.x + subject.w);
+    if (sLeft > widest + 40 || width - sRight > widest + 110) {
+      left = sLeft;
+      right = sRight;
+    }
+  }
+  // 右の端はボタンと向きの目印があるので、その分を除いて比べる
+  const buttons = avoid.filter((r) => r.x > width * 0.6).reduce((m, r) => Math.max(m, width - r.x), 0);
+  const roomLeft = left;
+  const roomRight = width - right - Math.min(buttons, 72);
+  let chosen: -1 | 1 = side || (roomLeft >= roomRight ? -1 : 1);
+  if (chosen === -1 && roomRight > roomLeft * 1.5 && roomLeft < widest + 40) chosen = 1;
+  if (chosen === 1 && roomLeft > roomRight * 1.5 && roomRight < widest + 40) chosen = -1;
+  // 縦の使える範囲（上の案内・下の字幕を除く）
+  let top = 6;
+  let bottom = height - 6;
+  for (const r of avoid) {
+    if (r.y < height * 0.25 && r.x < width * 0.6) top = Math.max(top, r.y + r.h + 4);
+    if (r.y > height * 0.55 && r.w > width * 0.5) bottom = Math.min(bottom, r.y - 4);
+  }
+  const order = tags.map((_, i) => i).sort((a, b) => tags[a].y - tags[b].y);
+  const ys: number[] = new Array(tags.length);
+  // 上から順に、前の札と重ならない所まで下げる
+  let cursor = top;
+  for (const i of order) {
+    const h = tags[i].h;
+    const y = Math.max(tags[i].y, cursor + h / 2);
+    ys[i] = y;
+    cursor = y + h / 2 + gap;
+  }
+  // 下へはみ出した分は、下から順に上へ戻す
+  let floor = bottom;
+  for (const i of [...order].reverse()) {
+    const h = tags[i].h;
+    if (ys[i] + h / 2 > floor) ys[i] = floor - h / 2;
+    floor = ys[i] - h / 2 - gap;
+  }
+  const places = tags.map((t, i): TagPlace => {
+    const column = chosen === -1 ? left - 36 - t.w / 2 : right + 36 + t.w / 2;
+    const x = Math.min(width - t.w / 2 - (chosen === 1 ? Math.min(buttons, 72) : 4), Math.max(t.w / 2 + 4, column));
+    return { x, y: Math.min(height - t.h / 2, Math.max(t.h / 2, ys[i])), choice: 0, hidden: false };
+  });
+  return { places, side: chosen };
+}

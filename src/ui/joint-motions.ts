@@ -22,14 +22,16 @@ import { segmented } from "./settings-kit";
 
 const nameOf = (term: string) => termById.get(term)?.ja ?? term;
 /** 隠す左の手足の骨（右の手足の動きが奥の左に重ならないように） */
-const ARM_BONES = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand"];
-const LEG_BONES = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot"];
+const ARM_BONES = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"];
+const LEG_BONES = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"];
 
 /** 帯と筋の形の見え方。活動 0.5 で太さ・濃さがいっぱい。masked（問題の間）は働き方の色を伏せる */
 function bandLook(kind: Contraction, act: number, peak: number, showRest: boolean, masked: boolean): KineticLook {
   if (kind === "rest") return { color: CONTRACTION.rest.color, width: 0.0022, opacity: showRest ? 0.42 : 0, level: 0, masked };
   const level = Math.min(1, act / Math.max(0.12, Math.min(0.5, peak)));
-  return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level, level, masked };
+  // 筋の中を流れる光の縞: 縮みながら＝中央へ・伸ばされながら＝外へ・長さを変えずに＝その場で脈打つ
+  const flow = kind === "concentric" ? 1 : kind === "eccentric" ? -1 : 0;
+  return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level, level, masked, flow };
 }
 
 const STYLES: { value: KineticStyle; label: string }[] = [
@@ -50,7 +52,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   viewer.highlight([]);
   const hideLeft = info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
   viewer.setKineticStyle(style);
-  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft });
+  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft, focus: data.moving });
   const drawn = new Set(viewer.kineticMuscles);
   const peak = new Map(data.muscles.map((m) => [m.term, Math.max(...m.act)]));
   const period = () => data.period;
@@ -93,7 +95,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     const state = h("b", { class: "stage-tag-state" });
     const element = h("div", { class: `stage-tag joint-tag${info.main.includes(m.term) ? " main" : ""}` }, nameOf(m.term), state);
     element.hidden = true;
-    tags.set(m.term, { tag: { element, at: [0, 0, 0] }, state });
+    tags.set(m.term, { tag: { element, at: [0, 0, 0], callout: true }, state });
   }
   viewer.setTags([...tags.values()].map((t) => t.tag));
   let showTags = true;
@@ -214,6 +216,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     toggle("働いていない筋も出す", showRest, (on) => {
       showRest = on;
     }),
+    toggle("動く関節のほかの骨を透かす", viewer.kineticFaded, (on) => viewer.setKineticFade(on)),
     h("h3", { class: "list-title" }, "関係する語"),
     relatedTerms([...new Set([...main, ...info.antagonists])]),
     h("p", { class: "plate-credit muted" },

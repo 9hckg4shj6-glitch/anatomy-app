@@ -6,8 +6,10 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
-import { layoutTags, leaderLine, type Rect, type TagBox } from "./tag-layout";
+import { layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
 import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
+import type { Cinematic, CinemaLevel } from "./cinematic";
+import { GLOW_GAIN, GLOW_ON, glowing } from "./glow";
 
 /** ダブルタップで寄るときの、いちばん近い距離（m。以前の controls.minDistance 0.08 の2倍のまま） */
 const ZOOM_FLOOR = 0.16;
@@ -137,6 +139,39 @@ export interface Dots {
   position: Float32Array;
   color: Float32Array;
   size: Float32Array;
+  /** 0 より大きい粒は光る粒で描く（循環の「1滴」） */
+  glow: Float32Array;
+}
+
+/** 関節と筋の動きで、動かない骨の色（骨の色を背景へ寄せて沈めたもの） */
+const KINETIC_DIM = "#958c7f";
+
+/** 粒の形（setDots） */
+export type DotStyle = "cells" | "glow" | "plain";
+/** 動きを減らす設定の端末では、粒の回転・筋の光の縞を止める（再生した動きはそのまま） */
+const STILL = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+const DOT_Q = new THREE.Quaternion();
+const DOT_M = new THREE.Matrix4();
+const DOT_AXIS = new THREE.Vector3();
+const DOT_P = new THREE.Vector3();
+const DOT_S = new THREE.Vector3();
+
+/**
+ * 赤血球の形: 両面のくぼんだ円盤（Evans と Fung 1972 の式。半径 1、厚さは縁で約 0.65・中央で約 0.21）。
+ * 粒の大きさの見え方をそろえるため、半径 1 の円盤にする
+ */
+export function redCellGeometry(): THREE.BufferGeometry {
+  const half = (x: number) => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.207 + 2.0 * x * x - 1.12 * x ** 4);
+  const n = 14;
+  const top: THREE.Vector2[] = [];
+  for (let i = 0; i <= n; i++) {
+    // 縁に点を寄せる（縁の丸みをなめらかに）
+    const x = Math.sin((i / n) * Math.PI / 2);
+    top.push(new THREE.Vector2(Math.max(1e-4, x * 0.999), half(x)));
+  }
+  // LatheGeometry は下から上への順で外向きの面になるので、下の面の中央 → 縁 → 上の面の中央
+  const profile = [...top.map((p) => new THREE.Vector2(p.x, -p.y)), ...top.slice(0, -1).reverse()];
+  return new THREE.LatheGeometry(profile, 20);
 }
 
 /** 動きの図鑑の模型の名前の札。element は呼んだ側が作り、at（object の座標）の所に置く */
@@ -144,6 +179,8 @@ export interface SchematicTag {
   element: HTMLElement;
   at: Vec3;
   object?: THREE.Object3D;
+  /** 物の横に縦1列に並べ、引き出し線で結ぶ（物を隠さない。関節と筋の動きの筋の名前） */
+  callout?: boolean;
 }
 
 /** 骨学試験 D の図: terms の部品だけを side の側で見せ（ほかは隠す）、cut で切る */
@@ -199,6 +236,11 @@ export interface KineticLook {
   opacity: number;
   level?: number;
   masked?: boolean;
+  /**
+   * 筋の形の中を流れる光の縞の向き（1＝縮みながら: 縞が筋腹の中央へ寄る、-1＝伸ばされながら: 外へ離れる、0＝長さを変えずに: その場で脈打つ）。
+   * 無ければ縞を出さない
+   */
+  flow?: number;
 }
 
 /** 関節と筋の動きの見せ方: 筋の形（曲げた筋の面）・透かして帯も・帯だけ */
@@ -209,6 +251,8 @@ interface KineticSkin {
   term: string;
   mesh: THREE.Mesh;
   material: THREE.MeshPhysicalMaterial;
+  /** 光の縞（MUSCLE_FLOW_*）の値 */
+  flow: { flowColor: { value: THREE.Color }; flowLevel: { value: number }; flowDir: { value: number }; flowTime: { value: number } };
   binding: SkinBinding;
   paths: SkinAnchor[][];
   position: THREE.BufferAttribute;
@@ -221,7 +265,7 @@ interface SkinAnchor extends Anchor {
 }
 
 /** 筋の形の色: 休んでいる筋（うすい筋の色）と、働いている筋の色を混ぜるもと */
-const FLESH_REST = "#b9b0a8";
+const FLESH_REST = "#ad9c95";
 const FLESH_BASE = "#c99f92";
 
 /**
@@ -312,6 +356,10 @@ varying vec3 vSurfFiber;
 varying vec3 vSurfPos;
 #ifdef SURF_REST
 attribute vec3 surfaceRest;
+attribute float muscleAlong;
+attribute float muscleBell;
+varying float vMuscleAlong;
+varying float vMuscleBell;
 #endif
 #ifdef USE_SPOTS
 varying vec3 vSpotPosition;
@@ -325,6 +373,15 @@ uniform float surfGrain;
 uniform float surfMottle;
 uniform float surfDeepen;
 uniform float surfFiberScale;
+#ifdef SURF_REST
+// 働き方の光の縞（関節と筋の動きの筋の形）。flowDir 1＝縮みながら・-1＝伸ばされながら・0＝長さを変えずに
+uniform vec3 flowColor;
+uniform float flowLevel;
+uniform float flowDir;
+uniform float flowTime;
+varying float vMuscleAlong;
+varying float vMuscleBell;
+#endif
 varying float vSurfAo;
 varying vec3 vSurfFiber;
 varying vec3 vSurfPos;
@@ -379,7 +436,11 @@ function surfaceShader(shader: THREE.WebGLProgramParametersWithUniforms): void {
     .replace("#include <common>", `#include <common>\n${SURFACE_VERTEX}`)
     .replace("#include <begin_vertex>", `#include <begin_vertex>
 vSurfAo = surfaceAo;
-vSurfFiber = surfaceFiber;`)
+vSurfFiber = surfaceFiber;
+#ifdef SURF_REST
+vMuscleAlong = muscleAlong;
+vMuscleBell = muscleBell;
+#endif`)
     // 形の座標は GLB の量子化で部品ごとに縮めてあるので、凹凸の大きさをそろえるため体の座標（m）で引く
     .replace("#include <project_vertex>", `#include <project_vertex>
 vSurfPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
@@ -393,6 +454,22 @@ vSpotNormal = normalize(mat3(modelMatrix) * objectNormal);
 #endif`);
   shader.fragmentShader = shader.fragmentShader
     .replace("#include <common>", `#include <common>\n${SURFACE_FRAGMENT}`)
+    // 働き方の光の縞: 筋腹の中央からの距離の縞を、縮むときは中央へ・伸ばされるときは外へ流し、長さを変えずに働くときはその場で脈打たせる。
+    // 縁（輪郭）も働き方の色で光らせる。強さは活動（flowLevel）と、筋腹の中ほどほど強く（vMuscleBell）
+    .replace("#include <emissivemap_fragment>", `#include <emissivemap_fragment>
+#ifdef SURF_REST
+if (flowLevel > 0.001) {
+  float flowIso = 1.0 - abs(flowDir);
+  float flowPhase = abs(vMuscleAlong) * 9.0 + flowTime * flowDir * 1.1;
+  float flowStripe = pow(0.5 + 0.5 * sin(6.2831853 * flowPhase), 6.0);
+  float flowBeat = 0.5 + 0.5 * sin(flowTime * 4.5);
+  float flowK = mix(flowStripe, 0.25 + 0.35 * flowBeat, flowIso) * (0.35 + 0.65 * vMuscleBell);
+  float flowRim = pow(1.0 - abs(dot(normalize(vNormal), normalize(vViewPosition))), 2.6);
+  // 縞は白みを足した働き方の色で（地の色と同じ色だと見えないので）
+  vec3 flowLight = mix(flowColor, vec3(1.0), 0.35);
+  totalEmissiveRadiance += flowLevel * (flowLight * flowK * 0.75 + flowColor * flowRim * 0.5);
+}
+#endif`)
     .replace("#include <color_fragment>", `#include <color_fragment>
 vec3 surfPlain = diffuseColor.rgb;
 float surfHeight = surfaceDetail(diffuseColor.rgb);
@@ -614,9 +691,15 @@ export class AnatomyViewer {
     hideLeft: string[]; hidden: Set<string>;
     /** 筋の形（筋系を読み込んでから作る）・見せ方・筋の語ごとの今の見え方・体の前傾 */
     skins: KineticSkin[]; style: KineticStyle; looks: Map<string, KineticLook>; lean: number;
+    /** 動く関節（この関節で動く骨は明るく、ほかの骨は少し沈めて、見る所を目立たせる） */
+    focus: Set<string>;
+    /** 明るく見せる骨（動く関節で動く骨と、動く関節の中心がその骨の範囲に入る骨＝関節の反対側の骨。buildKinetic で決める） */
+    bright: Set<THREE.Mesh>;
   } | null = null;
   /** 関節と筋の動きの見せ方（画面を移っても前の選び方のまま） */
   private fleshStyle: KineticStyle = "flesh";
+  /** 関節と筋の動きで、動く関節のほかの骨を透かすか（画面を移っても前の選び方のまま） */
+  private kineticFade = true;
   /** 筋の動きを見せている筋（playAction）。骨だけを見せ、起始と停止を結ぶ帯（bands）を骨と一緒に動かす */
   private actionTerm: string | null = null;
   private bands: { path: Anchor[]; segments: THREE.Mesh[]; knots: THREE.Mesh[]; ends: [THREE.Mesh, THREE.Mesh] }[] = [];
@@ -653,8 +736,13 @@ export class AnatomyViewer {
   private stage: { solid: Set<string>; glass: Set<string>; ghost: Set<string>; glow: Set<string>; colors: Record<string, string>; strength: number; body: boolean } | null = null;
   /** 頂点を動かしている部品と、元に戻すための元の値 */
   private readonly deforms = new Map<string, { mesh: THREE.Mesh; position: THREE.BufferAttribute | THREE.InterleavedBufferAttribute; normal: THREE.BufferAttribute | THREE.InterleavedBufferAttribute | undefined; matrix: THREE.Matrix4; auto: boolean; live: THREE.BufferAttribute; rest: Float32Array }>();
-  /** 動きの図鑑の粒 */
-  private dots: { mesh: THREE.InstancedMesh; data: Dots; radius: number } | null = null;
+  /** 動きの図鑑の粒（cells は赤血球の形・glow は光る粒。data.glow が 0 より大きい粒は光る粒で描く） */
+  private dots: { cells: THREE.InstancedMesh; glow: THREE.InstancedMesh; data: Dots; radius: number; style: DotStyle } | null = null;
+  /** 映画のような描画（src/cinematic.ts。動きの図鑑の間だけ）。一度作ったら使い回す */
+  private cinema: Cinematic | null = null;
+  private cinemaOn = false;
+  /** 床（関節と筋の動き。映画のような描画の間だけ出す） */
+  private floorSpec: { y: number; center: THREE.Vector3; radius: number } | null = null;
   /** 動きの図鑑の「わかりやすい模型」（setSchematic）。体の部品の代わりに置く作り物の立体 */
   private schematic: THREE.Object3D | null = null;
   /** 3Dの上の名前の札（setTags）。at は object の座標（object が無ければ体の座標） */
@@ -664,6 +752,8 @@ export class AnatomyViewer {
   private readonly tagLayer: HTMLDivElement;
   /** 3Dの下を覆う字幕の高さ（setFrameInset） */
   private frameInset = 0;
+  /** 吹き出しの札の列の側（-1 左・1 右・0 まだ決めていない） */
+  private calloutSide: -1 | 1 | 0 = 0;
   /** 模型をタップしたとき（userData.pick のある部品。外れたら null） */
   onSchematicPick: ((id: string | null, point: Vec3 | null) => void) | null = null;
   /** 毎フレーム、描く前に呼ぶ（動きの図鑑の再生。null で止める）。now は performance.now() */
@@ -1431,7 +1521,7 @@ export class AnatomyViewer {
     mesh.visible = solid.has(elementId) || glass.has(elementId) || ghost.has(elementId) || glow.has(elementId) || skin;
     if (!mesh.visible) return;
     if (glow.has(elementId)) {
-      mesh.material = this.material(`glow:${color}`, () => new THREE.MeshBasicMaterial({ color, toneMapped: false }));
+      mesh.material = this.material(`glow:${color}`, () => glowing(new THREE.MeshBasicMaterial({ color, toneMapped: false })));
       mesh.renderOrder = 3;
       return;
     }
@@ -1520,54 +1610,96 @@ export class AnatomyViewer {
     this.dirty = true;
   }
 
-  /** 粒を用意する（capacity 個まで。radius は粒の半径 m）。null で消す */
-  setDots(capacity: number | null, radius = 0.002): Dots | null {
+  /**
+   * 粒を用意する（capacity 個まで。radius は粒の半径 m）。null で消す。
+   * style: cells＝赤血球の形（両面のくぼんだ円盤。光を受け、ゆっくり回る）、glow＝光る粒（光のにじみが出る）、plain＝照明に依らない丸（空気）。
+   * どの形でも data.glow を 0 より大きくした粒は光る粒で描く（循環の「1滴」）
+   */
+  setDots(capacity: number | null, radius = 0.002, style: DotStyle = "plain"): Dots | null {
     if (this.dots) {
-      this.scene.remove(this.dots.mesh);
-      this.dots.mesh.geometry.dispose();
-      (this.dots.mesh.material as THREE.Material).dispose();
+      for (const mesh of [this.dots.cells, this.dots.glow]) {
+        this.scene.remove(mesh);
+        mesh.geometry.dispose();
+        (mesh.material as THREE.Material).dispose();
+      }
       this.dots = null;
     }
     if (!capacity) {
       this.dirty = true;
       return null;
     }
-    const mesh = new THREE.InstancedMesh(new THREE.SphereGeometry(1, 10, 8), new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }), capacity);
-    mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-    mesh.setColorAt(0, new THREE.Color());
-    mesh.instanceColor!.setUsage(THREE.DynamicDrawUsage);
-    mesh.frustumCulled = false;
-    mesh.count = 0;
-    // 透かした壁（glass）より先に描き、壁の色が上にかかるようにする
-    mesh.renderOrder = 0;
-    this.scene.add(mesh);
-    const data: Dots = { capacity, position: new Float32Array(capacity * 3), color: new Float32Array(capacity * 3), size: new Float32Array(capacity) };
-    this.dots = { mesh, data, radius };
+    const instanced = (geometry: THREE.BufferGeometry, material: THREE.Material) => {
+      const mesh = new THREE.InstancedMesh(geometry, material, capacity);
+      mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+      mesh.setColorAt(0, new THREE.Color());
+      mesh.instanceColor!.setUsage(THREE.DynamicDrawUsage);
+      mesh.frustumCulled = false;
+      mesh.count = 0;
+      // 透かした壁（glass）より先に描き、壁の色が上にかかるようにする
+      mesh.renderOrder = 0;
+      this.scene.add(mesh);
+      return mesh;
+    };
+    const cells = style === "cells"
+      ? instanced(redCellGeometry(), new THREE.MeshPhysicalMaterial({ color: "#ffffff", roughness: 0.38, metalness: 0, clearcoat: 0.55, clearcoatRoughness: 0.3, sheen: 0.4, sheenRoughness: 0.5, sheenColor: new THREE.Color("#ffd2c8") }))
+      : instanced(new THREE.SphereGeometry(1, 12, 9), style === "glow" ? glowing(new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false })) : new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false }));
+    const glow = instanced(new THREE.SphereGeometry(1, 16, 12), glowing(new THREE.MeshBasicMaterial({ color: "#ffffff", toneMapped: false })));
+    glow.renderOrder = 4;
+    const data: Dots = { capacity, position: new Float32Array(capacity * 3), color: new Float32Array(capacity * 3), size: new Float32Array(capacity), glow: new Float32Array(capacity) };
+    this.dots = { cells, glow, data, radius, style };
     return data;
   }
 
-  /** 粒の position・color・size を書き換えたら呼ぶ（count は使う粒の数） */
+  /** 粒の position・color・size（・glow）を書き換えたら呼ぶ（count は使う粒の数） */
   dotsChanged(count: number): void {
     const dots = this.dots;
     if (!dots) return;
-    const { mesh, data, radius } = dots;
+    const { cells, glow, data, radius, style } = dots;
     const n = Math.min(count, data.capacity);
-    const m = mesh.instanceMatrix.array as Float32Array;
-    const c = mesh.instanceColor!.array as Float32Array;
+    const cm = cells.instanceMatrix.array as Float32Array;
+    const cc = cells.instanceColor!.array as Float32Array;
+    const gm = glow.instanceMatrix.array as Float32Array;
+    const gc = glow.instanceColor!.array as Float32Array;
+    const spin = STILL ? 0 : performance.now() / 1000;
+    const q = DOT_Q;
+    const m = DOT_M;
+    let a = 0;
+    let b = 0;
     for (let i = 0; i < n; i++) {
-      const r = data.size[i] * radius;
-      const o = i * 16;
-      m[o] = r; m[o + 1] = 0; m[o + 2] = 0; m[o + 3] = 0;
-      m[o + 4] = 0; m[o + 5] = r; m[o + 6] = 0; m[o + 7] = 0;
-      m[o + 8] = 0; m[o + 9] = 0; m[o + 10] = r; m[o + 11] = 0;
-      m[o + 12] = data.position[i * 3]; m[o + 13] = data.position[i * 3 + 1]; m[o + 14] = data.position[i * 3 + 2]; m[o + 15] = 1;
-      c[i * 3] = data.color[i * 3];
-      c[i * 3 + 1] = data.color[i * 3 + 1];
-      c[i * 3 + 2] = data.color[i * 3 + 2];
+      const size = data.size[i];
+      if (!(size > 0)) continue;
+      const lit = data.glow[i] > 0;
+      const r = size * radius * (lit ? 1 : style === "cells" ? 1.3 : 1);
+      const px = data.position[i * 3], py = data.position[i * 3 + 1], pz = data.position[i * 3 + 2];
+      const into = lit ? gm : cm;
+      const colors = lit ? gc : cc;
+      const k = lit ? b++ : a++;
+      if (!lit && style === "cells") {
+        // 粒ごとに決まった軸のまわりにゆっくり回る（赤血球が流れの中で転がる様子）
+        const h = Math.sin(i * 12.9898) * 43758.5453;
+        const u = h - Math.floor(h);
+        const v = (h * 7.31) - Math.floor(h * 7.31);
+        DOT_AXIS.set(Math.cos(6.283 * u) * Math.sqrt(1 - (2 * v - 1) ** 2), 2 * v - 1, Math.sin(6.283 * u) * Math.sqrt(1 - (2 * v - 1) ** 2));
+        q.setFromAxisAngle(DOT_AXIS, u * 6.283 + spin * (0.6 + v * 1.2));
+        m.compose(DOT_P.set(px, py, pz), q, DOT_S.set(r, r, r));
+        m.toArray(into, k * 16);
+      } else {
+        const o = k * 16;
+        into[o] = r; into[o + 1] = 0; into[o + 2] = 0; into[o + 3] = 0;
+        into[o + 4] = 0; into[o + 5] = r; into[o + 6] = 0; into[o + 7] = 0;
+        into[o + 8] = 0; into[o + 9] = 0; into[o + 10] = r; into[o + 11] = 0;
+        into[o + 12] = px; into[o + 13] = py; into[o + 14] = pz; into[o + 15] = 1;
+      }
+      colors[k * 3] = data.color[i * 3];
+      colors[k * 3 + 1] = data.color[i * 3 + 1];
+      colors[k * 3 + 2] = data.color[i * 3 + 2];
     }
-    mesh.count = n;
-    mesh.instanceMatrix.needsUpdate = true;
-    mesh.instanceColor!.needsUpdate = true;
+    cells.count = a;
+    glow.count = b;
+    cells.instanceMatrix.needsUpdate = true;
+    cells.instanceColor!.needsUpdate = true;
+    glow.instanceMatrix.needsUpdate = true;
+    glow.instanceColor!.needsUpdate = true;
     this.dirty = true;
   }
 
@@ -1689,7 +1821,16 @@ export class AnatomyViewer {
       const lift = tag.element.classList.contains("tracer") ? h / 2 + 18 : 0;
       items.push({ index, anchor: [x, y], box: { x, y: y - lift, w, h, last: this.tagState[index]?.last } });
     });
-    const places = layoutTags(items.map((item) => item.box), avoid, width, height);
+    // 吹き出しの札は横に1列、ほかの札は点のそばに（吹き出しの列の所は避ける）
+    const callouts = items.filter((item) => this.tags[item.index].callout);
+    const plain = items.filter((item) => !this.tags[item.index].callout);
+    const column = layoutCallouts(callouts.map((item) => item.box), avoid, width, height, this.calloutSide, 6, callouts.length ? this.kineticScreenRect(width, height) : undefined);
+    this.calloutSide = callouts.length ? column.side : 0;
+    const placeOf = new Map<(typeof items)[number], TagPlace>();
+    callouts.forEach((item, k) => placeOf.set(item, column.places[k]));
+    const others = layoutTags(plain.map((item) => item.box), [...avoid, ...column.places.map((p, k) => ({ x: p.x - callouts[k].box.w / 2, y: p.y - callouts[k].box.h / 2, w: callouts[k].box.w, h: callouts[k].box.h }))], width, height);
+    plain.forEach((item, k) => placeOf.set(item, others[k]));
+    const places = items.map((item) => placeOf.get(item)!);
     const shown = new Set<number>();
     items.forEach(({ index, anchor, box }, k) => {
       const place = places[k];
@@ -1711,6 +1852,29 @@ export class AnatomyViewer {
       if (!tag.element.hidden) tag.element.style.visibility = "hidden";
       this.tagState[index].line.hidden = true;
     });
+  }
+
+  /** 関節と筋の動きの、明るく見せている骨（動く手足）の画面の上の範囲（吹き出しの札の列をその外に置く） */
+  private kineticScreenRect(width: number, height: number): Rect | undefined {
+    const kinetic = this.kinetic;
+    if (!kinetic?.bright.size) return undefined;
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    const v = new THREE.Vector3();
+    for (const mesh of kinetic.bright) {
+      if (!mesh.visible) continue;
+      const bb = mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!);
+      for (let k = 0; k < 8; k++) {
+        v.set(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(mesh.matrixWorld).project(this.camera);
+        const x = ((v.x + 1) / 2) * width;
+        const y = ((1 - v.y) / 2) * height;
+        x0 = Math.min(x0, x);
+        x1 = Math.max(x1, x);
+        y0 = Math.min(y0, y);
+        y1 = Math.max(y1, y);
+      }
+    }
+    if (!Number.isFinite(x0)) return undefined;
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   }
 
   /** 模型の当たった部品の pick と、当たった点（模型の root の座標） */
@@ -2147,8 +2311,14 @@ export class AnatomyViewer {
         surfDeepen: { value: NATURAL.has(color) ? kind.deepen : 0 },
         surfFiberScale: { value: kind.fiberScale ?? 1 },
       };
+      // 曲げる筋の形は、働き方の光の縞（muscleFlow）の値も持つ
+      const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 } } : {};
+      if (rest) {
+        material.userData.flow = flow;
+        Object.assign(material, { defaultAttributeValues: { surfaceAo: [1], surfaceFiber: [0, 0, 0], muscleAlong: [0], muscleBell: [0] } });
+      }
       material.onBeforeCompile = (shader) => {
-        Object.assign(shader.uniforms, uniforms, spots ? this.spotUniforms : {});
+        Object.assign(shader.uniforms, uniforms, flow, spots ? this.spotUniforms : {});
         surfaceShader(shader);
       };
       return material;
@@ -2316,7 +2486,15 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       if (this.motion?.meshes.has(mesh) && !this.kinetic) {
         mesh.material = this.solid(HIGHLIGHT, mesh);
       } else if ((this.actionTerm || this.kinetic) && system === "skeletal") {
-        mesh.material = this.solid(base, mesh);
+        // 関節と筋の動きでは、動く関節で動く骨のほかを少し沈める（見る所を目立たせる）
+        // 関節と筋の動きでは、動く関節の骨のほかを透かす（見る所の手足が浮き立つ。Complete Anatomy などの「フェード」と同じ考え）
+        const focused = !this.kinetic?.built || !this.kineticFade || this.kinetic.bright.has(mesh);
+        if (focused) mesh.material = this.solid(base, mesh);
+        else {
+          mesh.material = this.glass(KINETIC_DIM, 0.62, 0.1);
+          mesh.renderOrder = 1;
+          this.ghosted.add(elementId);
+        }
       } else if (system === "body") {
         // 方向・面の図では、体の表面（浅・深の境）が分かるよう皮膚を少し濃くする
         mesh.material = this.ghost("#e8c9a8", this.figureTerm ? 0.2 : 0.1);
@@ -2465,7 +2643,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 関節と筋の動き（src/ui/joint-motions.ts）を始める（null でやめる）。骨格だけを見せ、joints の関節で動く骨を
    * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す
    */
-  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[] } | null): void {
+  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[] } | null): void {
     this.stopAction();
     this.setFigure(null);
     for (const root of this.kinetic?.roots ?? []) {
@@ -2481,6 +2659,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     this.kinetic?.geometry.belly.dispose();
     this.kinetic?.geometry.tendon.dispose();
     this.kinetic = null;
+    this.setFloor(null);
     if (spec) {
       // 筋腹: 両端が細く中ほどが太い（高さ 1・半径 1 の紡錘）
       const profile = Array.from({ length: 13 }, (_, i) => {
@@ -2492,7 +2671,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       this.kinetic = {
         muscles: spec.muscles, bands: new Map(), built: false, angles: {}, geometry: { belly: new THREE.LatheGeometry(profile, 18), tendon },
         plant: spec.plant, root: new THREE.Matrix4(), roots: [], hideLeft: spec.hideLeft ?? [], hidden: new Set(),
-        skins: [], style: this.fleshStyle, looks: new Map(), lean: 0,
+        skins: [], style: this.fleshStyle, looks: new Map(), lean: 0, focus: new Set(spec.focus ?? spec.joints), bright: new Set(),
       };
       const zero = Object.fromEntries(spec.joints.map((id) => [id, 0]));
       this.motion = { from: zero, to: { ...zero }, start: 0, size: 0.3, meshes: new Map(), external: true };
@@ -2521,6 +2700,27 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       roots.add(node);
     }
     kinetic.roots = [...roots];
+    // 明るく見せる骨: 動く関節で動く骨と、関節の反対側の骨（関節の中心がその骨の箱の 1.5cm 以内。肘なら上腕骨、膝なら大腿骨、股関節なら寛骨）
+    const pivots = [...kinetic.focus].flatMap((id) => (joints[id] ? [new THREE.Vector3(...joints[id].pivot)] : []));
+    for (const mesh of this.meshes.values()) {
+      if (mesh.userData.system !== "skeletal") continue;
+      const ids = this.motion.meshes.get(mesh);
+      if (ids?.some((id) => kinetic.focus.has(id))) {
+        kinetic.bright.add(mesh);
+        continue;
+      }
+      mesh.geometry.computeBoundingBox();
+      mesh.updateMatrixWorld();
+      const box = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld).expandByScalar(0.015);
+      if (pivots.some((pivot) => box.containsPoint(pivot))) kinetic.bright.add(mesh);
+    }
+    // 床: 足の下の高さに、体の広さの舞台の円と影（映画のような描画の間だけ見える）
+    const body = new THREE.Box3();
+    for (const root of kinetic.roots) body.union(new THREE.Box3().setFromObject(root));
+    if (!body.isEmpty()) {
+      const center = body.getCenter(new THREE.Vector3());
+      this.setFloor({ y: body.min.y, center, radius: Math.max(0.35, Math.hypot(body.max.x - body.min.x, body.max.z - body.min.z) / 2 + 0.2) });
+    }
     for (const id of kinetic.muscles) {
       const term = termById.get(id);
       if (!term) continue;
@@ -2574,18 +2774,29 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         const wrapped = bands.map((band) => this.wrapPath(band.path, band.belly));
         const paths = wrapped.map((path) => path.anchors);
         const binding = bindSkin(positions.array, normals.array, wrapped.map((path) => ({ points: path.anchors.map((anchor) => anchor.rest.clone()), belly: path.belly })));
+        // 光の縞の値: 筋腹の中央からの道すじの上の距離（道すじの全長を 1）と、筋腹の中ほどの度合い
+        const along = new Float32Array(binding.count);
+        for (let i = 0; i < binding.count; i++) {
+          const p = binding.path[i];
+          const at = binding.starts[p][binding.seg[i]] + binding.t[i] * binding.lengths[p][binding.seg[i]];
+          const middle = binding.starts[p][binding.bellies[p][0]] + binding.bellyLengths[p] / 2;
+          along[i] = (at - middle) / binding.totals[p];
+        }
+        geometry.setAttribute("muscleAlong", new THREE.BufferAttribute(along, 1));
+        geometry.setAttribute("muscleBell", new THREE.BufferAttribute(binding.bell, 1));
         const material = this.makeSurface(natural, "muscle", false, false, true);
         const mesh = new THREE.Mesh(geometry, material);
         mesh.name = `kinetic:${element}`;
         mesh.matrixAutoUpdate = false;
         mesh.frustumCulled = false;
         this.figureGroup.add(mesh);
-        kinetic.skins.push({ term, mesh, material, binding, paths, position: positions, normal: normals });
+        kinetic.skins.push({ term, mesh, material, flow: material.userData.flow, binding, paths, position: positions, normal: normals });
       }
     }
     this.applyFleshStyle();
     this.refresh();
     this.poseKinetic(kinetic.angles, {}, kinetic.lean);
+    this.cinema?.refreshCasters();
   }
 
   /**
@@ -2637,6 +2848,18 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       vias.push({ rest: foot, joints: [...base, ...upto], half: group, t });
     }
     return vias.sort((x, y) => x.t - y.t).map(({ rest, joints: ids, half }) => ({ rest, joints: ids, half }));
+  }
+
+  /** 関節と筋の動きで、動く関節のほかの骨を透かすか */
+  setKineticFade(on: boolean): void {
+    if (on === this.kineticFade) return;
+    this.kineticFade = on;
+    this.refresh();
+  }
+
+  /** 関節と筋の動きで、動く関節のほかの骨を透かしているか */
+  get kineticFaded(): boolean {
+    return this.kineticFade;
   }
 
   /** 関節と筋の動きの見せ方を変える（筋の形・透かして帯も・帯だけ） */
@@ -2751,23 +2974,32 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     };
     const rest = new THREE.Color(FLESH_REST);
     const base = new THREE.Color(FLESH_BASE);
+    const now = STILL ? 0 : performance.now() / 1000;
     const natural = new THREE.Color(systemById.get("muscular")?.color ?? "#c75b4f");
     for (const skin of kinetic.skins) {
       const look = kinetic.looks.get(skin.term);
       const level = look?.level ?? 0;
       skin.mesh.visible = kinetic.style !== "bands" && (look?.opacity ?? 1) > 0;
       if (!skin.mesh.visible) continue;
+      const flow = skin.flow;
+      flow.flowTime.value = now;
       if (!look || look.masked) {
         skin.material.color.copy(natural);
         skin.material.emissive.setRGB(0, 0, 0);
+        flow.flowLevel.value = 0;
       } else if (level <= 0) {
         skin.material.color.copy(rest);
         skin.material.emissive.setRGB(0, 0, 0);
+        flow.flowLevel.value = 0;
       } else {
         const tint = new THREE.Color(look.color);
-        skin.material.color.copy(base).lerp(tint, 0.4 + 0.6 * level);
+        skin.material.color.copy(base).lerp(tint, 0.3 + 0.45 * level);
         skin.material.emissive.copy(tint);
-        skin.material.emissiveIntensity = 0.22 * level;
+        skin.material.emissiveIntensity = 0.08 * level;
+        // 光の縞: 働き方の色で、活動が大きいほど強く（縞の向きが無い見え方では出さない）
+        flow.flowColor.value.copy(tint);
+        flow.flowLevel.value = look.flow === undefined ? 0 : 0.25 + 0.75 * level;
+        flow.flowDir.value = look.flow ?? 0;
       }
       const poses: SkinPathPose[] = skin.paths.map((path) => {
         const placed = path.map((anchor) => chain(anchor.joints, anchor.half));
@@ -2798,21 +3030,68 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number }[], zoom = 1): void {
     const motion = this.motion;
     if (!this.kinetic || !motion?.external || !motion.meshes.size) return;
-    const box = new THREE.Box3();
-    const corner = new THREE.Vector3();
+    const points: THREE.Vector3[] = [];
+    // 動く関節で動く骨（と関節の反対側の骨）と、筋腹（帯のいちばん長い区間）だけを入れる（起始が遠い筋で、映す所が広がりすぎないように）
+    const bright = this.kinetic.bright;
+    const focused = [...bright].map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
     for (const { angles, lean } of poses) {
       const root = this.kineticRoot(angles, lean);
-      for (const [mesh, ids] of motion.meshes) {
+      for (const [mesh, ids] of focused.length ? focused : [...motion.meshes]) {
         mesh.geometry.computeBoundingBox();
         const bb = mesh.geometry.boundingBox!;
-        const matrix = root.clone().multiply(this.poseMatrix(ids, angles)).multiply(mesh.userData.rest as THREE.Matrix4);
-        for (let k = 0; k < 8; k++) box.expandByPoint(corner.set(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(matrix));
+        // 動かない骨（関節の反対側の骨）は置いたままの行列に、体全体の動きだけを掛ける
+        if (!ids.length) mesh.updateMatrix();
+        const local = ids.length ? this.poseMatrix(ids, angles).multiply(mesh.userData.rest as THREE.Matrix4) : mesh.matrix;
+        const matrix = root.clone().multiply(local);
+        for (let k = 0; k < 8; k++) points.push(new THREE.Vector3(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(matrix));
       }
-      for (const bands of this.kinetic.bands.values()) for (const band of bands) for (const point of this.kineticPlaced(band.path, angles, root)) box.expandByPoint(point);
+      for (const bands of this.kinetic.bands.values()) {
+        for (const band of bands) {
+          const placed = this.kineticPlaced(band.path, angles, root);
+          points.push(placed[band.belly], placed[band.belly + 1]);
+        }
+      }
     }
-    if (box.isEmpty()) return;
-    const radius = Math.max(0.06, box.getSize(new THREE.Vector3()).length() / 2) / zoom;
-    this.frameBox(box.getCenter(new THREE.Vector3()), radius, from);
+    if (points.length) this.framePoints(points, from, zoom);
+  }
+
+  /**
+   * 点がすべて画面に入るように from の向きから映す（球で囲むより、細長い手足をぴったり映せる）。
+   * 点を画面の横・縦に投影し、いちばん外の点が枠（下を字幕が覆う分を除く）の 1/zoom に入る距離を求める
+   */
+  private framePoints(points: THREE.Vector3[], from: Vec3, zoom = 1): void {
+    const back = new THREE.Vector3(...from).normalize();
+    const up = new THREE.Vector3(0, 1, 0).addScaledVector(back, -back.y);
+    if (up.lengthSq() < 1e-6) up.set(0, 0, -1);
+    up.normalize();
+    const right = new THREE.Vector3().crossVectors(up, back).normalize();
+    const tanV = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
+    const tanH = tanV * this.camera.aspect;
+    const f = Math.min(0.72, this.frameInset / Math.max(1, this.host.clientHeight));
+    // 横・縦の真ん中（投影した点の範囲の中ほど）を注視点に
+    const box = new THREE.Box3().setFromPoints(points);
+    const center = box.getCenter(new THREE.Vector3());
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    const d = new THREE.Vector3();
+    for (const p of points) {
+      d.subVectors(p, center);
+      x0 = Math.min(x0, d.dot(right));
+      x1 = Math.max(x1, d.dot(right));
+      y0 = Math.min(y0, d.dot(up));
+      y1 = Math.max(y1, d.dot(up));
+    }
+    center.addScaledVector(right, (x0 + x1) / 2).addScaledVector(up, (y0 + y1) / 2);
+    // 点ごとに、枠に入るのに要る距離（手前の点ほど遠くから）。少し余白（1/zoom の 0.9）
+    const fill = 0.9 * zoom;
+    let distance = 0.15;
+    for (const p of points) {
+      d.subVectors(p, center);
+      const z = d.dot(back);
+      distance = Math.max(distance, Math.abs(d.dot(right)) / (tanH * fill) + z, Math.abs(d.dot(up)) / (tanV * (1 - f) * fill) + z);
+    }
+    // 下を字幕が覆う分、注視点を下げて（物を上へ寄せて）映す
+    const target = center.clone().addScaledVector(up, -distance * tanV * f);
+    this.moveTo(target, target.clone().addScaledVector(back, distance), true);
   }
 
   /** 帯の点を、その姿勢の位置へ動かす */
@@ -3121,10 +3400,67 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     return true;
   }
 
+  /** 画素の細かさを変える（映画のような描画の後処理の絵の大きさも合わせる） */
+  private setRatio(ratio: number): void {
+    this.renderer.setPixelRatio(ratio);
+    if (this.cinemaOn && this.cinema) this.cinema.setSize(this.host.clientWidth, this.host.clientHeight);
+  }
+
+  /**
+   * 映画のような描画（陰り・光のにじみ・色の階調・ビネット・SMAA・背景・床。src/cinematic.ts）を使うか。
+   * 動きの図鑑の画面に入るときに true、出るときに false。光る材質は使う間だけ明るくして、光のにじみを出す
+   */
+  setCinematic(on: boolean): void {
+    if (on === this.cinemaOn) return;
+    this.cinemaOn = on;
+    if (!on) {
+      // 後処理の絵（画面の大きさの半精度の絵がいくつか）は GPU のメモリを多く使うので、動きの図鑑を出たら捨てる
+      this.cinema?.dispose();
+      this.cinema = null;
+      GLOW_GAIN.value = 1;
+      this.dirty = true;
+      return;
+    }
+    // 後処理のライブラリ（約 0.2 MB）は、はじめて動きの図鑑を開いたときに読み込む（それまでは今までどおり描く）
+    void import("./cinematic").then(({ Cinematic }) => {
+      if (!this.cinemaOn || this.cinema) return;
+      try {
+        this.cinema = new Cinematic(this.renderer, this.scene, this.camera);
+      } catch {
+        // 後処理を作れない端末は今までどおり描く
+        return;
+      }
+      this.cinema.setSize(this.host.clientWidth || 1, this.host.clientHeight || 1);
+      this.cinema.setFloor(this.floorSpec);
+      GLOW_GAIN.value = GLOW_ON;
+      this.dirty = true;
+    }).catch(() => {
+      // 読み込めないとき（オフラインで未保存など）は今までどおり描く
+    });
+  }
+
+  /** 映画のような描画の品質の段階（0〜3。重い端末では自動で下がる） */
+  get cinemaLevel(): CinemaLevel | null {
+    return this.cinemaOn && this.cinema ? this.cinema.quality : null;
+  }
+
+  setCinemaLevel(level: CinemaLevel): void {
+    this.cinema?.setLevel(level);
+    this.dirty = true;
+  }
+
+  /** 床（null で外す）。映画のような描画の間だけ見える */
+  private setFloor(spec: { y: number; center: THREE.Vector3; radius: number } | null): void {
+    this.floorSpec = spec;
+    if (this.cinemaOn) this.cinema?.setFloor(spec);
+    this.dirty = true;
+  }
+
   private resize(): void {
     const { clientWidth: width, clientHeight: height } = this.host;
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
+    if (this.cinemaOn && this.cinema) this.cinema.setSize(width, height);
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.dirty = true;
@@ -3153,15 +3489,23 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     if (!this.dirty) {
       // 止まったら、動かしている間だけ下げていた画素の細かさを戻して描き直す
       if (this.renderer.getPixelRatio() >= this.fullRatio || now - this.lastRender < 250) return;
-      this.renderer.setPixelRatio(this.fullRatio);
+      this.setRatio(this.fullRatio);
     } else if (now - this.lastRender < 100) {
       // 続けて描いている（回している）間の間隔を測る。平均で 30ms を超える端末では、動かしている間の細かさを下げる
       this.frameGap = this.frameGap * 0.9 + (now - this.lastRender) * 0.1;
-      if (this.frameGap > 30 && this.renderer.getPixelRatio() > 1) this.renderer.setPixelRatio(Math.max(1, this.fullRatio * 0.6));
+      if (this.frameGap > 30 && this.renderer.getPixelRatio() > 1) this.setRatio(Math.max(1, this.fullRatio * 0.6));
     }
     this.dirty = false;
     this.lastRender = now;
-    this.renderer.render(this.scene, this.camera);
+    if (this.cinemaOn && this.cinema) {
+      try {
+        this.cinema.render();
+      } catch {
+        // 後処理で描けなかったら、この画面の間は後処理をやめて今までどおり描く
+        this.cinema.setLevel(0);
+        this.renderer.render(this.scene, this.camera);
+      }
+    } else this.renderer.render(this.scene, this.camera);
     this.placeLabel();
     this.placeMarks();
     this.placeTags();

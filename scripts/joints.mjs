@@ -65,10 +65,11 @@ function solve(A, b) {
   return M.map((row, i) => row[n] / row[i]);
 }
 
-const hand = ["carpal-bones", "metacarpals", "phalanges-hand"];
+// 手と足の種子骨（母指・母趾の付け根の掌側・底側）も一緒に動かす（無いと関節と筋の動きで宙に残る。docs/動きの図鑑.md）
+const hand = ["carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"];
 const forearm = ["radius", "ulna", ...hand];
 const arm = ["humerus", ...forearm];
-const foot = ["tarsal-bones", "metatarsals", "phalanges-foot"];
+const foot = ["tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"];
 const leg = ["tibia", "fibula", "patella", ...foot];
 const skull = ["frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible",
   "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"];
@@ -188,11 +189,11 @@ const joints = {
   // 母指の手根中手関節（鞍関節）: 第1中手骨と母指の骨だけを動かす。手のひらは前を向くので、掌側外転は前へ、屈曲は手のひらを横切って内側へ。
   // 対立はこの2つを合わせて示す
   "thumb-abd": {
-    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
+    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
     pivot: thumbCmc, axis: unit(cross(thumbDir, [0, 0, 1])), plus: "掌側外転",
   },
   "thumb-flex": {
-    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
+    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
     pivot: thumbCmc, axis: unit(cross(thumbDir, [1, 0, 0])), plus: "屈曲",
   },
   // 母指の中手指節関節・指節間関節（屈曲の軸は手根中手関節の屈曲と同じ向き）
@@ -237,7 +238,7 @@ const joints = {
   // 距骨下関節の軸は踵骨の後ろから距骨頭へ、前・上・内側へ傾いて通る。本当の軸（約40°上向き）で回すと前足が内へ振れる
   // 動き（内転）が目立つので、足の裏が内を向くのが分かるよう足の長軸に近づけている。距骨は動かさない
   subtalar: {
-    ja: "距骨下関節", moves: ["calcaneus", "navicular", "cuboid", "cuneiforms", "metatarsals", "phalanges-foot"],
+    ja: "距骨下関節", moves: ["calcaneus", "navicular", "cuboid", "cuneiforms", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
     pivot: pin("head-of-talus"), axis: unit([0.1, 0.15, 1]), plus: "内反",
   },
   hallux: {

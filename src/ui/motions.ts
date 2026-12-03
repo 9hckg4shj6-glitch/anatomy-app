@@ -52,6 +52,8 @@ export async function motionScreen(ctx: AppContext, arg: string): Promise<void> 
   ctx.fold(false);
   const player = new Player(ctx);
   ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
+  // 動きの図鑑の間は映画のような描画（陰り・光のにじみ・床。src/cinematic.ts）
+  ctx.viewer.setCinematic(true);
   // 関節と筋の動き（src/ui/joint-motions.ts）
   if (joint) return jointMotionScene(ctx, player, joint);
   if (!item) return;
@@ -198,6 +200,7 @@ export class Player {
     viewer.setKinetic(null);
     viewer.setSection(null);
     viewer.setFrameInset(0);
+    viewer.setCinematic(false);
     viewer.onPick = null;
   }
 
@@ -516,7 +519,7 @@ async function heartScene(ctx: AppContext, player: Player, conduction: boolean):
   });
   const perFlow = conduction ? 0 : 22;
   const sparks = conduction ? 4 + heart.conduction.lbb.length + heart.conduction.purkinje.length : 0;
-  const dots = viewer.setDots(flows.length * perFlow + sparks, conduction ? 0.0016 : 0.0021)!;
+  const dots = viewer.setDots(flows.length * perFlow + sparks, conduction ? 0.0016 : 0.0021, conduction ? "glow" : "cells")!;
   const blood = flows.flatMap((flow, f) => Array.from({ length: perFlow }, (_, i) => ({
     f, s: (flow.total * (i + Math.random() * 0.6)) / perFlow,
     jitter: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5].map((v) => v * 0.006),
@@ -1024,7 +1027,7 @@ async function circulationScene(ctx: AppContext, player: Player): Promise<void> 
     return list[list.length - 1];
   };
   const count = 420;
-  const dots = viewer.setDots(count, 0.005)!;
+  const dots = viewer.setDots(count, 0.005, "cells")!;
   // はじめは、道の長さに比べてむらなく置く
   const particles = Array.from({ length: count }, (_, i) => {
     const item = i % 3 === 0 ? pick(pulmonary) : pick(systemic);
