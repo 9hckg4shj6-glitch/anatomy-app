@@ -16,6 +16,8 @@ export interface AppContext {
    * 文字を渡すと、その文字の細い帯（「3Dで見る：次のレッスンの語」など）を残し、押すと3Dを出す（3Dにその画面の語が光っている画面）
    */
   fold: (on: boolean | string) => void;
+  /** 説明をたたんで3Dを大きくする（false で戻す。3Dの右上の ⤢ と同じ）。changed は ⤢ でも変わったときに呼ばれる（画面を移ると外れる） */
+  expand: (on: boolean, changed?: (on: boolean) => void) => void;
   /** 画面を離れると abort される */
   signal: AbortSignal;
   /** ほかの画面へ移る前に確かめる文（null でやめる）。レッスンの途中で、うっかりタブを押して進み具合を失わないように */

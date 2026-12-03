@@ -273,6 +273,10 @@ async function boot(): Promise<void> {
         hintBox.hidden = !text;
       },
       fold: (on) => splitter.fold(on),
+      expand: (on, changed) => {
+        if (changed) splitter.onExpand = changed;
+        splitter.expand(on);
+      },
       guard: (message) => (leaveWarning = message),
       stay: (handler) => (stayHandler = handler),
     };

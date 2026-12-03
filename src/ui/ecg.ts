@@ -62,7 +62,7 @@ export async function ecgScreen(ctx: AppContext, arg: string): Promise<void> {
       const chosen = exampleById.get(second ?? "");
       return vectorScene(ctx, player, chosen?.vector ? chosen : exampleById.get("normal")!);
     }
-    return monitorScene(ctx, player, second ?? "normal", credit());
+    return monitorScene(ctx, player, second ?? "normal", credit("モニターの心臓（本物の形）は BodyParts3D（© DBCLS, CC BY 4.0）の心臓を四腔断面で切り、興奮の広がる時刻を心筋と刺激伝導系の形から計算したもの（模式。伝わる速さは教科書の値）。"));
   }
   if (first === "quiz") return quizScreen(ctx);
   const example = exampleById.get(first ?? "");

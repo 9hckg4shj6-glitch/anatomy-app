@@ -42,6 +42,10 @@ export interface Splitter {
    * （学ぶ・レッスンの一覧のように、3Dにその画面の語が光っている画面。何が見えるかを書く）
    */
   fold(on: boolean | string): void;
+  /** 説明をたたんで3Dを大きくする（false で戻す）。⤢ を押したのと同じ。画面を移ると戻る */
+  expand(on: boolean): void;
+  /** ⤢ で大きさが変わったとき（画面の側から呼ばれたときも）。画面を移ると外す */
+  onExpand: ((on: boolean) => void) | null;
 }
 
 export function setupSplitter(layout: HTMLElement, stage: HTMLElement, panel: HTMLElement): Splitter {
@@ -116,14 +120,15 @@ export function setupSplitter(layout: HTMLElement, stage: HTMLElement, panel: HT
 
   const expand = h("button", { class: "stage-expand", type: "button" }) as HTMLButtonElement;
   const setExpanded = (on: boolean) => {
+    const changed = layout.classList.contains("stage-only") !== on;
     layout.classList.toggle("stage-only", on);
+    if (changed) api.onExpand?.(on);
     expand.textContent = on ? "⤡" : "⤢";
     expand.title = on ? "説明を出す" : "3Dを大きく";
     expand.setAttribute("aria-label", expand.title);
     expand.setAttribute("aria-pressed", String(on));
   };
   expand.addEventListener("click", () => setExpanded(!layout.classList.contains("stage-only")));
-  setExpanded(false);
 
   // 一覧や設定など3Dを使わない画面では、説明を3Dに重ねて隠す（3Dの大きさは変えないので、描き直しも視点のずれも無い）。
   // 3Dにその画面の語が光っている画面だけ、上に何が見えるかの帯を残し、押すと3Dを出す（docs/普段使い.md「画面の分かりにくさの見直し」）
@@ -136,6 +141,17 @@ export function setupSplitter(layout: HTMLElement, stage: HTMLElement, panel: HT
     unfoldLabel.textContent = typeof on === "string" ? on : "";
   };
 
+  const api: Splitter = {
+    restore: () => {
+      api.onExpand = null;
+      setExpanded(false);
+      setFolded(false);
+    },
+    fold: setFolded,
+    expand: setExpanded,
+    onExpand: null,
+  };
+  setExpanded(false);
   stage.append(expand, unfold);
   stage.after(handle);
   sync();
@@ -145,11 +161,5 @@ export function setupSplitter(layout: HTMLElement, stage: HTMLElement, panel: HT
     sync();
     apply();
   });
-  return {
-    restore: () => {
-      setExpanded(false);
-      setFolded(false);
-    },
-    fold: setFolded,
-  };
+  return api;
 }

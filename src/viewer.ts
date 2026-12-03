@@ -1129,7 +1129,7 @@ export class AnatomyViewer {
     const target = new THREE.Vector3(...point);
     const direction = from ? new THREE.Vector3(...from).normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const f = Math.min(0.4, this.frameInset / Math.max(1, this.host.clientHeight));
+    const f = Math.min(0.72, this.frameInset / Math.max(1, this.host.clientHeight));
     const distance = radius / tan / Math.min(1 - f, this.camera.aspect);
     if (f > 0) {
       const up = new THREE.Vector3(0, 1, 0).addScaledVector(direction, -direction.y);
@@ -1592,7 +1592,7 @@ export class AnatomyViewer {
   private frameBox(target: THREE.Vector3, radius: number, from: Vec3): void {
     const direction = new THREE.Vector3(...from).normalize();
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    const f = Math.min(0.4, this.frameInset / Math.max(1, this.host.clientHeight));
+    const f = Math.min(0.72, this.frameInset / Math.max(1, this.host.clientHeight));
     const distance = (radius * 0.92) / tan / Math.min(1 - f, this.camera.aspect);
     if (f > 0) {
       const up = new THREE.Vector3(0, 1, 0).addScaledVector(direction, -direction.y);

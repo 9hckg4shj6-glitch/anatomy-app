@@ -245,14 +245,27 @@ function sampleAt(values: Float32Array, fs: number, t: number): number {
   return values[i] + (values[i + 1] - values[i]) * (x - i);
 }
 
-/** モニターの時刻 time（秒。0 からどこまでも進む）の波の高さ（mV） */
-export function liveValue(live: Live, time: number): number {
+/** 3次（Catmull-Rom）の補間。モニターを大きくして 1 秒あたりの画素が記録の点より多くなっても、波が折れ線に見えないように */
+function sampleCubic(values: Float32Array, fs: number, t: number): number {
+  const x = Math.max(1, Math.min(values.length - 2.001, t * fs));
+  const i = Math.floor(x);
+  const u = x - i;
+  const p0 = values[i - 1];
+  const p1 = values[i];
+  const p2 = values[i + 1];
+  const p3 = values[i + 2];
+  return p1 + 0.5 * u * (p2 - p0 + u * (2 * p0 - 5 * p1 + 4 * p2 - p3 + u * (3 * (p1 - p2) + p3 - p0)));
+}
+
+/** モニターの時刻 time（秒。0 からどこまでも進む）の波の高さ（mV）。smooth は3次の補間（描く用） */
+export function liveValue(live: Live, time: number, smooth = false): number {
+  const sample = smooth ? sampleCubic : sampleAt;
   const tau = mod(time, live.length);
-  const x = sampleAt(live.values, live.fs, live.start + tau);
+  const x = sample(live.values, live.fs, live.start + tau);
   if (tau <= live.length - BLEND) return x;
   // つなぎ目の手前は、くり返しの初めの直前の記録へまぜていく（初めにつながる）
   const w = (tau - (live.length - BLEND)) / BLEND;
-  return x * (1 - w) + sampleAt(live.values, live.fs, live.start - (live.length - tau)) * w;
+  return x * (1 - w) + sample(live.values, live.fs, live.start - (live.length - tau)) * w;
 }
 
 /** time の前後の拍（モニターの時刻。くり返しをほどいて並べる） */
