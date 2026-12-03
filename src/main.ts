@@ -314,12 +314,14 @@ async function boot(): Promise<void> {
     layout.classList.toggle("is-start", name === "start");
     layout.classList.toggle("is-model", name === "model");
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
-    layout.classList.toggle("is-motion", name === "motions" || (name === "ecg" && /^(vector|electrodes)/.test(arg)));
+    // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
+    const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor)/.test(arg));
+    layout.classList.toggle("is-motion", name === "motions" || ecg3d);
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);
     // 3Dを動かして見る画面（レッスン・図鑑・動きの図鑑）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
     // 臓器の図は立体のときだけ organs.ts が出す（平面図では向きの目印を出さず、隠して確かめるの案内を出す）
-    if (name === "learn" || name === "explore" || name === "model" || (name === "motions" && arg) || (name === "ecg" && /^(vector|electrodes)/.test(arg))) void stageTip(stage, ctx.signal);
+    if (name === "learn" || name === "explore" || name === "model" || (name === "motions" && arg) || ecg3d) void stageTip(stage, ctx.signal);
     window.scrollTo(0, 0);
     try {
       if (name === "learn") await lesson(ctx, arg);
@@ -332,7 +334,7 @@ async function boot(): Promise<void> {
       else if (name === "review") await review(ctx, arg);
       else if (name === "explore") await explore(ctx, arg);
       else if (name === "motions") await (await import("./ui/motions")).motionScreen(ctx, arg);
-      // 心電図（循環器のしくみ。docs/心電図.md）: 一覧・電極の貼り方・心臓の電気の向き・実際の 12誘導の見本・読む練習
+      // 心電図（循環器のしくみ。docs/心電図.md・docs/心電図の作り直し.md）: モニター（入口）・電極の貼り方・心臓の電気の向き・実際の 12誘導の見本・読む練習
       else if (name === "ecg") await (await import("./ui/ecg")).ecgScreen(ctx, arg);
       // "#/roots/<レッスンID>" は語根のレッスン、"#/roots/root/<語根のキー>" は一覧でその語根を開く
       else if (name === "roots") await (arg && !arg.startsWith("root/") ? rootLesson(ctx, arg) : rootIndex(ctx, arg.slice("root/".length)));

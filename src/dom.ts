@@ -1,4 +1,4 @@
-type Child = Node | string | number | null | undefined | false;
+export type Child = Node | string | number | null | undefined | false;
 type Props = Record<string, unknown>;
 
 /** 小さな DOM 組み立て。on〜 はイベント、class は className、それ以外は属性（文字列以外はプロパティ）。 */

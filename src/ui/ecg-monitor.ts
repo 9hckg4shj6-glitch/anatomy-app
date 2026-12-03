@@ -1,0 +1,602 @@
+import * as THREE from "three";
+import { h } from "../dom";
+import type { Vec3 } from "../landmarks";
+import { LEADS, loadEcgRecord, type Lead } from "../ecg";
+import {
+  beatsAround, buildLive, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, WAVE_WORDS,
+  type Injury, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
+} from "../ecg-live";
+import { CM } from "../motion-models/common";
+import { buildHeart, CONDUCTION_PATHS, MUSCLE, type HeartTag } from "../motion-models/heart";
+import type { Chamber, ValveKey } from "../motions";
+import type { AppContext } from "./context";
+import { detailOnly, easyOnly, levelScreen, type EcgLevel } from "./ecg-level";
+import { placeTags, stageModel } from "./motion-models";
+import { hex, type Player, toggle } from "./motions";
+import { segmented } from "./settings-kit";
+
+/**
+ * 心電図モニター（#/ecg・#/ecg/monitor/<見本>。docs/心電図の作り直し.md）。
+ * 見本の実際の記録を、病院のモニターのように左から右へ描いていく。上の3Dの心臓（わかりやすい模型）が、
+ * 描いている波と同じ瞬間に光り、縮む。計算は src/ecg-live.ts
+ */
+
+const MONITOR_BG = "#04130c";
+const TRACE = "#3de27a";
+const MARK_COLOR: Record<LiveMark["kind"], string> = { p: "#ffd23f", qrs: "#ff6b6b", t: "#6fb3ff", pvc: "#ff9f43" };
+const MARK_LABEL: Record<LiveMark["kind"], string> = { p: "P", qrs: "QRS", t: "T", pvc: "PVC" };
+/** 速さ（アプリを開いている間だけ覚えておく） */
+const SPEEDS = [{ value: 1, label: "ふつう" }, { value: 0.5, label: "ゆっくり" }, { value: 0.25, label: "とてもゆっくり" }];
+const remembered = { speed: 0.5, labels: true, beep: false };
+
+// ---------------------------------------------------------------- モニター（3Dの下の端）
+
+class MonitorView {
+  readonly element: HTMLElement;
+  readonly play = h("button", { class: "ecg-monitor-play", type: "button" }) as HTMLButtonElement;
+  private readonly heart = h("span", { class: "ecg-monitor-heart", "aria-hidden": "true" }, "♥");
+  private readonly rate = h("b", { class: "ecg-monitor-rate" }, "--");
+  private readonly title = h("b", { class: "ecg-monitor-title" });
+  private readonly note = h("span", { class: "ecg-monitor-note" });
+  private readonly canvas = h("canvas", { class: "ecg-monitor-canvas", "aria-label": "心電図モニター。押すとその瞬間で止まります" }) as HTMLCanvasElement;
+  private readonly g: CanvasRenderingContext2D;
+  private width = 0;
+  private height = 0;
+  private dpr = 1;
+  private shown = { time: 0, cursor: 0, start: 0, pps: 1, gap: 0, seconds: 1 };
+  live: Live | null = null;
+  labels = remembered.labels;
+  onPick: ((time: number) => void) | null = null;
+
+  constructor() {
+    this.g = this.canvas.getContext("2d")!;
+    this.element = h("div", { class: "ecg-monitor" },
+      h("div", { class: "ecg-monitor-top" },
+        this.play,
+        h("span", { class: "ecg-monitor-hr", title: "心拍数（1分あたり）" }, this.heart, this.rate, h("small", {}, "/分")),
+        h("span", { class: "ecg-monitor-text", "aria-live": "polite" }, this.title, this.note),
+      ),
+      this.canvas,
+    );
+    new ResizeObserver(() => this.resize()).observe(this.canvas);
+    this.canvas.addEventListener("pointerdown", (event) => {
+      const rect = this.canvas.getBoundingClientRect();
+      const time = this.timeAt(event.clientX - rect.left);
+      if (time !== null) this.onPick?.(time);
+    });
+  }
+
+  private resize(): void {
+    const rect = this.canvas.getBoundingClientRect();
+    this.dpr = Math.min(2, window.devicePixelRatio || 1);
+    this.width = rect.width;
+    this.height = rect.height;
+    this.canvas.width = Math.round(rect.width * this.dpr);
+    this.canvas.height = Math.round(rect.height * this.dpr);
+  }
+
+  /** 1画面の秒数（スマホで約 3.3 秒。QRS と P の名前が重ならない幅） */
+  private seconds(): number {
+    return Math.min(8, Math.max(2.5, this.width / 110));
+  }
+
+  say(title: string, note: string): void {
+    if (this.title.textContent !== title) this.title.textContent = title;
+    if (this.note.textContent !== note) this.note.textContent = note;
+  }
+
+  showRate(hr: number | null): void {
+    const text = hr === null ? "--" : String(Math.round(hr));
+    if (this.rate.textContent !== text) this.rate.textContent = text;
+  }
+
+  pulse(): void {
+    this.heart.classList.remove("beat");
+    void this.heart.offsetWidth;
+    this.heart.classList.add("beat");
+  }
+
+  private timeAt(x: number): number | null {
+    const s = this.shown;
+    if (x <= s.cursor) return s.start + x / s.pps;
+    if (x >= s.cursor + s.gap) return s.start - s.seconds + x / s.pps;
+    return null;
+  }
+
+  private xOf(time: number): number | null {
+    const s = this.shown;
+    if (time >= s.start && time <= s.time) return (time - s.start) * s.pps;
+    const old = (time - (s.start - s.seconds)) * s.pps;
+    return old >= s.cursor + s.gap && old <= this.width ? old : null;
+  }
+
+  /** time まで描く（掃引: 書いている所のすぐ先を消しながら、左から右へ上書きする）。mark は止めた瞬間の印 */
+  draw(time: number, mark: number | null): void {
+    const live = this.live;
+    const { g, width: w, height: ht } = this;
+    if (!live || !w || !ht) return;
+    const seconds = this.seconds();
+    const pps = w / seconds;
+    const cursor = (((time / seconds) % 1) + 1) % 1 * w;
+    const start = time - cursor / pps;
+    const gap = Math.max(10, 0.12 * pps);
+    this.shown = { time, cursor, start, pps, gap, seconds };
+    g.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
+    g.fillStyle = MONITOR_BG;
+    g.fillRect(0, 0, w, ht);
+
+    // 縦の目盛り: 波の高さの範囲がちょうど入るように（行の上は波の名前の所）
+    const top = 18;
+    const bottom = ht - 6;
+    const [lo, hi] = live.range;
+    const ppm = (bottom - top) / Math.max(1, hi - lo + 0.2);
+    const base = top + (hi + 0.1) * ppm;
+    const y = (v: number) => base - v * ppm;
+    // 方眼（0.2 秒・0.5 mV）。1 秒ごとを少し濃く
+    g.lineWidth = 1;
+    for (let k = 0; k * 0.2 * pps <= w; k++) {
+      g.strokeStyle = k % 5 === 0 ? "rgb(61 226 122 / 0.2)" : "rgb(61 226 122 / 0.08)";
+      g.beginPath();
+      g.moveTo(Math.round(k * 0.2 * pps) + 0.5, top - 4);
+      g.lineTo(Math.round(k * 0.2 * pps) + 0.5, ht);
+      g.stroke();
+    }
+    g.strokeStyle = "rgb(61 226 122 / 0.08)";
+    for (let v = Math.ceil((lo - 0.1) / 0.5) * 0.5; v <= hi + 0.1; v += 0.5) {
+      g.beginPath();
+      g.moveTo(0, Math.round(y(v)) + 0.5);
+      g.lineTo(w, Math.round(y(v)) + 0.5);
+      g.stroke();
+    }
+
+    // 今の掃引（start〜time）と、前の掃引の残り（消した所の先〜右端）
+    const segments: [number, number, number][] = [[start, time, start], [start - seconds + (cursor + gap) / pps, start, start - seconds]];
+    const trace = (from: number, to: number, origin: number) => {
+      const fs = live.fs;
+      let first = true;
+      g.beginPath();
+      for (let i = Math.ceil(from * fs); i <= Math.floor(to * fs); i++) {
+        const t = i / fs;
+        const x = (t - origin) * pps;
+        const yy = y(liveValue(live, t));
+        if (first) g.moveTo(x, yy);
+        else g.lineTo(x, yy);
+        first = false;
+      }
+      g.stroke();
+    };
+    g.lineJoin = "round";
+    g.lineCap = "round";
+    g.strokeStyle = TRACE;
+    g.lineWidth = 2;
+    for (const [from, to, origin] of segments) if (to > from) trace(from, to, origin);
+
+    // 波の名前と色（P 黄・QRS 赤・T 青）。名前は重ならないものだけ（QRS を先に）
+    if (this.labels) {
+      const placed: [number, number][] = [];
+      g.font = "bold 12px system-ui, sans-serif";
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      const order: LiveMark["kind"][] = ["qrs", "pvc", "t", "p"];
+      for (const [from, to, origin] of segments) {
+        if (to <= from) continue;
+        const marks = liveMarks(live, from, to).sort((a, b) => order.indexOf(a.kind) - order.indexOf(b.kind));
+        for (const m of marks) {
+          g.strokeStyle = MARK_COLOR[m.kind];
+          g.lineWidth = 2.4;
+          trace(Math.max(from, m.from), Math.min(to, m.to), origin);
+          const mid = (m.from + m.to) / 2;
+          if (mid < from || mid > to) continue;
+          const half = g.measureText(MARK_LABEL[m.kind]).width / 2 + 2;
+          // 端で切れないように内側へ寄せる
+          const x = Math.min(w - half, Math.max(half, (mid - origin) * pps));
+          if (placed.some(([a, b]) => x + half > a && x - half < b)) continue;
+          placed.push([x - half, x + half]);
+          g.fillStyle = MARK_COLOR[m.kind];
+          g.fillText(MARK_LABEL[m.kind], x, 9);
+        }
+      }
+    }
+
+    // 書いている所の点
+    g.fillStyle = "#d9ffe6";
+    g.beginPath();
+    g.arc(cursor, y(liveValue(live, time)), 3, 0, Math.PI * 2);
+    g.fill();
+    // 誘導の名前
+    g.font = "bold 12px system-ui, sans-serif";
+    g.textAlign = "left";
+    g.textBaseline = "alphabetic";
+    g.fillStyle = "rgb(61 226 122 / 0.85)";
+    g.fillText(live.lead, 5, ht - 6);
+    // 止めた瞬間の印
+    if (mark !== null) {
+      const x = this.xOf(mark);
+      if (x !== null) {
+        g.strokeStyle = "#ffffff";
+        g.lineWidth = 2;
+        g.setLineDash([4, 3]);
+        g.beginPath();
+        g.moveTo(x, top - 4);
+        g.lineTo(x, ht);
+        g.stroke();
+        g.setLineDash([]);
+        g.fillStyle = "#ffffff";
+        g.beginPath();
+        g.arc(x, y(liveValue(live, mark)), 4, 0, Math.PI * 2);
+        g.fill();
+      }
+    }
+  }
+}
+
+/** 拍ごとのピッ（モニターの音） */
+class Beeper {
+  private audio: AudioContext | null = null;
+
+  enable(on: boolean): void {
+    if (on && !this.audio) this.audio = new AudioContext();
+    else if (!on && this.audio) {
+      void this.audio.close();
+      this.audio = null;
+    }
+  }
+
+  beep(odd: boolean): void {
+    const audio = this.audio;
+    if (!audio) return;
+    const oscillator = audio.createOscillator();
+    const gain = audio.createGain();
+    oscillator.frequency.value = odd ? 740 : 980;
+    gain.gain.setValueAtTime(0.12, audio.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, audio.currentTime + 0.09);
+    oscillator.connect(gain).connect(audio.destination);
+    oscillator.start();
+    oscillator.stop(audio.currentTime + 0.1);
+  }
+}
+
+// ---------------------------------------------------------------- 模型の心臓の光り方
+
+const SAN = CONDUCTION_PATHS.san;
+const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
+const frac = (x: number) => x - Math.floor(x);
+
+/** 心室の点が QRS の始まりから何秒で興奮するか（模式。src/ui/motion-models.ts の刺激伝導系の場面と同じ向き） */
+function ventricularTime(spec: LiveSpec, kind: LiveBeat["kind"], x: number, y: number, region: Chamber): number {
+  const height = clamp01((y + 9.8) / 9.2);
+  const septum = Math.abs(x - 0.4) < 0.9;
+  const normal = 0.012 + height * 0.055 + (septum ? -0.008 : 0);
+  // 期外収縮・補充調律: 刺激伝導系を通らず、1か所から筋を伝ってゆっくり広がる（場所は模式）
+  if (kind === "ectopic") return (Math.hypot(x - 3.6, y + 7.2) / 15) * 0.13;
+  if (kind === "escape") return (Math.hypot(x - 0.4, y + 4.5) / 13) * 0.15;
+  switch (spec.ventricles) {
+    case "rbbb": return region === "rv" ? 0.05 + height * 0.05 + Math.abs(x - 0.4) * 0.005 : normal;
+    case "lbbb": return region === "lv" ? 0.055 + height * 0.06 + Math.abs(x - 0.4) * 0.006 : normal;
+    // 副伝導路（B 型。右の側壁の根もと）から早く始まり、遅れて刺激伝導系からも
+    case "wpw": return Math.min((Math.hypot(x + 5.6, y + 1.2) / 14) * 0.11, normal + 0.06);
+    default: return normal;
+  }
+}
+
+/** 心筋梗塞の傷んだ所（模型の上の模式。下壁＝下の端、前壁中隔＝中隔と心尖） */
+function injured(injury: Injury | undefined, x: number, y: number, region: Chamber): boolean {
+  if (!injury || region === "ra" || region === "la") return false;
+  if (injury === "inferior" || injury === "old-inferior") return y < -7.4;
+  return (Math.abs(x - 0.4) < 1.5 && y < -1.2) || (y < -8.6 && x > -1.5 && x < 3.5);
+}
+
+/** 心房粗動で電気が回る輪（右心房の中。cm） */
+const FLUTTER_CENTER = [-3.6, 2.8] as const;
+
+// ---------------------------------------------------------------- 画面
+
+export async function monitorScene(ctx: AppContext, player: Player, specId: string, credit: HTMLElement): Promise<void> {
+  const { viewer, panel } = ctx;
+  let spec = liveSpecById.get(specId) ?? liveSpecById.get("normal")!;
+  let leadChoice: Lead | null = null;
+  ctx.hint("読み込み中…");
+  const first = await loadEcgRecord(spec.id);
+  if (ctx.signal.aborted) return;
+  ctx.hint("");
+  let live = buildLive(first, spec);
+  let record = first;
+
+  // 3D: 前から切った心臓の模型と刺激伝導系
+  const heart = buildHeart({ conduction: true });
+  const root = stageModel(ctx, heart.root);
+  for (const material of heart.vesselMaterials.values()) material.opacity = 0.1;
+  for (const valve of heart.semilunar) valve.visible = false;
+  const conductionTags: (HeartTag & { easy?: boolean })[] = [
+    { text: "洞房結節", note: "合図を出す", at: [-5.0, 6.2, 1.8], kind: "conduction", term: "sinuatrial-node", easy: true },
+    { text: "房室結節", note: "少し待つ", at: [-3.0, 1.0, 1.8], kind: "conduction", term: "atrioventricular-node", easy: true },
+    { text: "ヒス束", at: [1.7, -0.7, 1.8], kind: "conduction", term: "atrioventricular-bundle" },
+    { text: "右脚", at: [-1.2, -4.0, 1.8], kind: "conduction", term: "right-bundle-branch" },
+    { text: "左脚", at: [2.1, -3.0, 1.8], kind: "conduction", term: "left-bundle-branch" },
+    { text: "プルキンエ線維", at: [6.4, -7.6, 1.8], kind: "conduction", term: "purkinje-fibers" },
+  ];
+  const chamberTags = heart.tags.filter((t) => t.kind === "chamber");
+  const showTags = (level: EcgLevel) => placeTags(ctx, root, [...chamberTags, ...conductionTags.filter((t) => level === "detail" || t.easy)]);
+
+  // 興奮の粒: 結節間路・バッハマン束・ヒス束・右脚・左脚・洞房結節・房室結節・副伝導路
+  const sparkLines: Vec3[][] = [CONDUCTION_PATHS.internodal, CONDUCTION_PATHS.bachmann, CONDUCTION_PATHS.his, CONDUCTION_PATHS.rbb, CONDUCTION_PATHS.lbb];
+  const KENT: Vec3[] = [[-5.7, 0.9, CONDUCTION_PATHS.his[0][2]], [-5.8, -0.2, CONDUCTION_PATHS.his[0][2]], [-5.6, -1.3, CONDUCTION_PATHS.his[0][2]]];
+  const dots = viewer.setDots(8, 0.0036)!;
+  const setDot = (i: number, at: Vec3, color: string, size = 1) => {
+    dots.position.set([at[0] * CM, at[1] * CM, (at[2] + 0.3) * CM], i * 3);
+    dots.color.set(hex(color), i * 3);
+    dots.size[i] = size;
+  };
+  const along = (points: Vec3[], f: number): Vec3 => {
+    const n = points.length - 1;
+    const x = Math.min(n - 1e-6, Math.max(0, f * n));
+    const i = Math.floor(x);
+    const t = x - i;
+    return [0, 1, 2].map((k) => points[i][k] + (points[i + 1][k] - points[i][k]) * t) as Vec3;
+  };
+
+  const muscle = new THREE.Color(MUSCLE);
+  const excited = new THREE.Color("#ffd23f");
+  const front = new THREE.Color("#fff6c8");
+  const acute = new THREE.Color("#8e44ad");
+  const scar = new THREE.Color("#a29d96");
+  const contract: Record<Chamber, number> = { ra: 0, rv: 0, la: 0, lv: 0 };
+  const open: Record<ValveKey, number> = { ti: 0, po: 0, mi: 0, ao: 0 };
+
+  const paint = (time: number, state: LiveState) => {
+    const s = live.spec;
+    const beat = state.beat;
+    const vRel = beat ? time - beat.qrs[0] : null;
+    const tOn = beat ? beat.t[0] - beat.qrs[0] : 0;
+    const tOff = beat ? beat.t[1] - beat.qrs[0] : 1;
+    const p = state.p;
+    const pRel = p ? time - p.on : null;
+    const pDur = p ? p.off - p.on : 0.1;
+    const phase = (time * live.atrialRate) / 60;
+    const old = s.injury === "old-inferior" || s.injury === "old-anterior";
+    heart.paint((x, y, region, out) => {
+      out.copy(muscle);
+      const hurt = injured(s.injury, x, y, region);
+      if (region === "ra" || region === "la") {
+        let strength = 0;
+        let edge = false;
+        if (s.atria === "af") {
+          // 心房細動: あちこちが細かくばらばらに明滅する
+          const v = Math.sin(x * 1.7 + time * 41) + Math.sin(y * 2.3 - time * 37) + Math.sin((x - y) * 1.1 + time * 29);
+          strength = v > 1.1 ? 0.85 : 0;
+        } else if (s.atria === "flutter") {
+          // 心房粗動: 右心房の中を帯が回る（左心房は受け身に少し）
+          if (region === "ra") {
+            const d = frac(Math.atan2(y - FLUTTER_CENTER[1], x - FLUTTER_CENTER[0]) / (Math.PI * 2) - phase);
+            strength = d < 0.22 ? 1 : 0;
+            edge = d < 0.04;
+          } else strength = frac(phase) > 0.3 && frac(phase) < 0.55 ? 0.55 : 0;
+        } else if (pRel !== null) {
+          // P 波: 洞房結節から広がる
+          const reach = (Math.hypot(x - SAN[0], y - SAN[1]) / 11) * pDur * 0.85;
+          if (pRel >= reach) {
+            strength = pRel < pDur ? 1 : clamp01(1 - (pRel - pDur) / 0.15);
+            edge = pRel - reach < 0.015;
+          }
+        }
+        if (strength) out.lerp(edge ? front : excited, edge ? 0.9 : 0.62 * strength);
+      } else if (beat && vRel !== null && !(hurt && old)) {
+        const t0 = ventricularTime(s, beat.kind, x, y, region);
+        if (vRel >= t0) {
+          if (vRel - t0 < 0.012) out.lerp(front, 0.9);
+          else if (vRel < tOn) out.lerp(excited, 0.62);
+          else if (vRel < tOff) out.lerp(excited, 0.62 * (1 - (vRel - tOn) / (tOff - tOn)));
+        }
+      }
+      if (hurt) out.lerp(old ? scar : acute, old ? 0.75 : 0.5);
+    });
+  };
+
+  const sparks = (time: number, state: LiveState) => {
+    dots.size.fill(0);
+    const s = live.spec;
+    const p = state.p;
+    if (p && (s.atria === "sinus" || s.atria === "dissociated")) {
+      const f = (time - p.on) / ((p.off - p.on) * 0.9);
+      if (f < 1) {
+        setDot(0, along(sparkLines[0], f), "#fffbe0");
+        setDot(1, along(sparkLines[1], f), "#fffbe0");
+      }
+      if (time - p.on < 0.03) setDot(5, SAN, "#fff3b0", 1.7);
+    }
+    if (s.atria === "flutter") {
+      const a = ((time * live.atrialRate) / 60) * Math.PI * 2;
+      setDot(0, [FLUTTER_CENTER[0] + Math.cos(a) * 2.2, FLUTTER_CENTER[1] + Math.sin(a) * 2.2, SAN[2]], "#fffbe0");
+    }
+    // 刺激伝導系を通る拍（期外収縮・補充調律は通らない）
+    for (const b of [state.beat, state.next]) {
+      if (!b || b.kind === "ectopic" || b.kind === "escape") continue;
+      const q = b.qrs[0];
+      const his = (time - (q - 0.045)) / 0.04;
+      if (his >= 0 && his <= 1) setDot(2, along(sparkLines[2], his), "#fffbe0");
+      const bundle = (time - (q - 0.012)) / 0.045;
+      if (bundle >= 0 && bundle <= 1) {
+        // 脚ブロック: その脚は途中までで止まる（赤）
+        const right = s.ventricles === "rbbb" ? Math.min(bundle, 0.3) : bundle;
+        const left = s.ventricles === "lbbb" ? Math.min(bundle, 0.3) : bundle;
+        setDot(3, along(sparkLines[3], right), s.ventricles === "rbbb" && bundle >= 0.3 ? "#ff5a5a" : "#fffbe0");
+        setDot(4, along(sparkLines[4], left), s.ventricles === "lbbb" && bundle >= 0.3 ? "#ff5a5a" : "#fffbe0");
+      }
+      if (s.ventricles === "wpw") {
+        const kent = (time - (q - 0.03)) / 0.03;
+        if (kent >= 0 && kent <= 1) setDot(7, along(KENT, kent), "#ffb347");
+      }
+    }
+    if (state.avn === "pass") setDot(6, CONDUCTION_PATHS.avn, "#fff3b0", 1.4 + Math.sin(time * 40) * 0.25);
+    if (state.avn === "block") setDot(6, CONDUCTION_PATHS.avn, "#ff4d4d", 1.8);
+    viewer.dotsChanged(dots.capacity);
+  };
+
+  // モニター
+  const monitor = new MonitorView();
+  monitor.live = live;
+  ctx.tools.append(monitor.element);
+  const sound = new Beeper();
+  let inspect: number | null = null;
+  let lastTime = 0;
+  monitor.onPick = (time) => {
+    inspect = time;
+    player.set(false);
+    ctx.hint("止めた瞬間の心臓です。▶ で続きから");
+  };
+  monitor.play.addEventListener("click", () => {
+    inspect = null;
+    player.set(!player.playing);
+  });
+  const showPlay = () => {
+    monitor.play.textContent = player.playing ? "❚❚" : "▶";
+    monitor.play.setAttribute("aria-label", player.playing ? "止める" : "再生");
+    if (player.playing) {
+      inspect = null;
+      ctx.hint("");
+    }
+  };
+  player.onChange(showPlay);
+  showPlay();
+  player.speed = remembered.speed;
+
+  player.onFrame((time) => {
+    const at = inspect ?? time;
+    const state = liveState(live, at);
+    paint(at, state);
+    sparks(at, state);
+    contract.ra = contract.la = state.atrium;
+    contract.rv = contract.lv = state.ventricle;
+    open.ti = open.mi = clamp01(1 - state.ventricle * 5);
+    open.ao = open.po = state.ventricle > 0.3 ? 1 : 0;
+    heart.update(contract, open);
+    heart.arrows.atria.visible = state.atrium > 0.25;
+    heart.arrows.ventricles.visible = state.ventricle > 0.25;
+    monitor.draw(time, inspect);
+    const caption = liveCaption(live.spec, state);
+    monitor.say(caption.title, caption.note);
+    monitor.showRate(state.hr);
+    if (inspect === null && time > lastTime) {
+      const passed = beatsAround(live, lastTime, time).filter((b) => b.r > lastTime && b.r <= time);
+      for (const b of passed) {
+        monitor.pulse();
+        sound.beep(b.kind === "ectopic");
+      }
+    }
+    lastTime = time;
+  });
+  viewer.setFrameInset(monitor.element.offsetHeight + 12);
+  viewer.frameSchematic([0, 0.04, 1], 0.86, heart.root.children[0]);
+
+  // ---------------------------------------------------------------- 欄
+  const screen = levelScreen((level) => showTags(level));
+  showTags(screen.level());
+  const infoName = h("h3", { class: "ecg-live-name" });
+  const infoPlain = h("p", { class: "ecg-live-plain" });
+  const infoWatch = h("p", { class: "ecg-live-watch-text" });
+  const infoMeasures = h("p", { class: "home-note" });
+  const infoLink = h("a", { class: "ghost-button" }, "この 12誘導を見る ›");
+  const buttons = new Map<string, HTMLElement>();
+  const leadButtons = new Map<Lead, HTMLElement>();
+  const specButton = (item: LiveSpec) => {
+    const button = h("button", { class: "ecg-live-choice", type: "button", onClick: () => void choose(item.id) },
+      h("b", {}, item.label), h("span", {}, item.sub));
+    buttons.set(item.id, button);
+    return button;
+  };
+  const describe = () => {
+    const m = record.measures;
+    infoName.replaceChildren(spec.sub, h("span", { class: "muted" }, `（${spec.label}）`));
+    infoPlain.textContent = spec.plain;
+    infoWatch.textContent = spec.watch;
+    const ms = (v: number | null) => (v === null ? "—" : `${(v / 1000).toFixed(2)} 秒`);
+    infoMeasures.textContent = `この記録の計測値: 心拍数 ${m.hr === null ? "—" : Math.round(m.hr)}/分・PQ ${ms(m.pr)}・QRS 幅 ${ms(m.qrs)}・QTc ${ms(m.qtc)}（PTB-XL+ の自動解析）`;
+    infoLink.setAttribute("href", `#/ecg/${spec.id}`);
+    for (const [id, button] of buttons) button.classList.toggle("on", id === spec.id);
+    for (const [lead, button] of leadButtons) button.classList.toggle("on", lead === live.lead);
+  };
+  let loading = 0;
+  const choose = async (id: string) => {
+    const next = liveSpecById.get(id);
+    if (!next || next === spec) return;
+    const ticket = ++loading;
+    const loaded = await loadEcgRecord(id);
+    if (ctx.signal.aborted || ticket !== loading) return;
+    spec = next;
+    record = loaded;
+    leadChoice = null;
+    live = buildLive(record, spec);
+    monitor.live = live;
+    inspect = null;
+    describe();
+    history.replaceState(null, "", `#/ecg/monitor/${id}`);
+  };
+  const chooseLead = (lead: Lead) => {
+    leadChoice = lead;
+    live = buildLive(record, spec, leadChoice);
+    monitor.live = live;
+    describe();
+  };
+
+  const easySpecs = LIVE_SPECS.filter((s) => s.easy);
+  const moreSpecs = LIVE_SPECS.filter((s) => !s.easy);
+  screen.root.append(
+    h("div", { class: "motion-head" }, h("h2", {}, "心電図モニター"), h("span", { class: "muted", lang: "en" }, "ECG monitor")),
+    screen.switcher,
+    h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の光っている所と、今描いている波を見比べてください。波を押すと、その瞬間で止まります。"),
+    h("h3", { class: "list-title" }, "心臓の状態を選ぶ"),
+    h("div", { class: "ecg-live-choices" }, ...easySpecs.map(specButton)),
+    detailOnly(
+      h("p", { class: "home-note" }, "ほかの見本（12誘導で見ると分かりやすいもの。モニターは特徴の見える誘導で流します）"),
+      h("div", { class: "ecg-live-choices" }, ...moreSpecs.map(specButton)),
+    ),
+    h("section", { class: "ecg-live-info" },
+      infoName,
+      infoPlain,
+      h("div", { class: "ecg-live-watch" }, h("b", {}, "モニターのここを見る"), infoWatch),
+      detailOnly(infoMeasures, h("div", { class: "nav-row" }, infoLink)),
+    ),
+    h("h3", { class: "list-title" }, "見せ方"),
+    h("div", { class: "motion-switch" }, segmented("速さ", SPEEDS, remembered.speed, (value) => {
+      player.speed = value;
+      remembered.speed = value;
+    })),
+    h("p", { class: "home-note" }, "ゆっくりにしても、モニターの心拍数は実際の値です。"),
+    toggle("波の名前と色を出す（P 黄・QRS 赤・T 青）", remembered.labels, (on) => {
+      monitor.labels = on;
+      remembered.labels = on;
+    }),
+    toggle("拍ごとにピッと鳴らす", remembered.beep, (on) => {
+      remembered.beep = on;
+      sound.enable(on);
+    }),
+    detailOnly(
+      h("h3", { class: "list-title" }, "誘導を選ぶ"),
+      h("p", { class: "home-note" }, "モニターに流す誘導。見本ごとに、特徴の見える誘導から始まります。"),
+      h("div", { class: "chip-list ecg-leads" }, ...LEADS.map((lead) => {
+        const button = h("button", { class: "chip", type: "button", onClick: () => chooseLead(lead) }, lead);
+        leadButtons.set(lead, button);
+        return button;
+      })),
+    ),
+    easyOnly(
+      h("h3", { class: "list-title" }, "波の名前"),
+      h("dl", { class: "motion-facts ecg-wave-words" }, ...WAVE_WORDS.flatMap((word) => [
+        h("dt", {}, h("i", { class: "ecg-dot", style: `--dot:${word.color}` }), word.name),
+        h("dd", {}, word.note),
+      ])),
+    ),
+    h("h3", { class: "list-title" }, "学ぶ順"),
+    h("ol", { class: "ecg-path" },
+      h("li", { class: "on" }, h("b", {}, "見る"), h("span", {}, "心電図モニター（この画面）。波の名前と、心臓のどこが光るか。")),
+      h("li", {}, h("a", { href: "#/ecg/vector" }, h("b", {}, "なぜこの形になるか ›"), h("span", {}, "心臓の電気の向きと、それをどこから見るかで波の向きが決まる。"))),
+      h("li", {}, h("a", { href: "#/ecg/examples" }, h("b", {}, "読んでみる ›"), h("span", {}, "実際の 12誘導の見本 17 と、読む練習。"))),
+    ),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/electrodes" }, "実技：電極の貼り方 ›")),
+    credit,
+  );
+  panel.replaceChildren(screen.root);
+  describe();
+  if (leadChoice) chooseLead(leadChoice);
+  player.startHint();
+}

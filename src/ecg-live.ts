@@ -1,0 +1,411 @@
+import { LEADS, type EcgRecord, type Lead } from "./ecg";
+
+/**
+ * 心電図モニター（#/ecg、docs/心電図の作り直し.md）の計算。画面は src/ui/ecg-monitor.ts。
+ * 見本の実際の 10 秒の記録（PTB-XL）を、平らな所でつないでくり返し流す。拍ごとの P・QRS・T の区切りから、
+ * その瞬間に心臓で起きていること（模型の光り方・縮み・今の一言）を決める
+ */
+
+/** 心房の動き方: 洞調律・心房細動・心房粗動・心室と関係なく打つ（3度房室ブロック） */
+export type AtrialMode = "sinus" | "af" | "flutter" | "dissociated";
+/** 心室への伝わり方（模型の光り方） */
+export type VentricularMode = "normal" | "rbbb" | "lbbb" | "wpw";
+/** 心筋梗塞の傷んだ所（模型の色）。急性は紫、陳旧性は灰色 */
+export type Injury = "inferior" | "anterior" | "old-inferior" | "old-anterior";
+
+export interface LiveSpec {
+  /** 見本の ID（src/ecg-examples.ts） */
+  id: string;
+  /** ボタンの言葉（日常の言葉） */
+  label: string;
+  /** 医学の名前 */
+  sub: string;
+  /** やさしく でも出す */
+  easy: boolean;
+  /** モニターの誘導（ふつう II。その見本の特徴が見える誘導） */
+  lead: Lead;
+  atria: AtrialMode;
+  ventricles: VentricularMode;
+  /** 形のちがう拍を心室期外収縮とする */
+  pvc?: boolean;
+  injury?: Injury;
+  /** ひとことで（何が起きているか） */
+  plain: string;
+  /** モニターのここを見る */
+  watch: string;
+}
+
+export const LIVE_SPECS: LiveSpec[] = [
+  {
+    id: "normal", label: "ふつう", sub: "正常洞調律", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
+    plain: "洞房結節から出た合図が、心房 → 房室結節 → 心室と正しい順に伝わる。1分に 60〜100 回。",
+    watch: "P 波・QRS 波・T 波が、同じ形・同じ間隔でくり返す。P 波のあとに、必ず QRS 波が1つ来る。",
+  },
+  {
+    id: "sinus-tachycardia", label: "速い", sub: "洞性頻脈", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
+    plain: "順番は正しいまま、合図が速く出る（1分に 100 回より多い）。運動・発熱・緊張などで起こる。",
+    watch: "波の形はふつうと同じで、間隔が詰まっている。T 波のすぐあとに次の P 波が来る。",
+  },
+  {
+    id: "sinus-bradycardia", label: "遅い", sub: "洞性徐脈", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
+    plain: "順番は正しいまま、合図がゆっくり出る（1分に 60 回より少ない）。よく鍛えた人や、眠っている間にも見られる。",
+    watch: "波の形はふつうと同じで、T 波と次の P 波の間の平らな所（休み）が長い。",
+  },
+  {
+    id: "atrial-fibrillation", label: "ばらばら", sub: "心房細動", easy: true, lead: "II", atria: "af", ventricles: "normal",
+    plain: "心房のあちこちで電気がばらばらに起こり、心房は細かくふるえるだけ。そのうちのいくつかが、不規則に心室へ伝わる。",
+    watch: "P 波が無く、平らな所が細かくゆれる（f 波）。QRS 波の間隔がばらばらで、心拍数の数字も拍ごとに変わる。",
+  },
+  {
+    id: "atrial-flutter", label: "のこぎり", sub: "心房粗動", easy: true, lead: "II", atria: "flutter", ventricles: "normal",
+    plain: "右心房の中を電気がぐるぐる回り、心房が 1分に 250〜350 回ほど（この記録では約 260 回）興奮する。房室結節は、そのうち何回かに1回だけ心室へ通す。",
+    watch: "平らな所が、のこぎりの歯のようなぎざぎざ（F 波）になる。この記録では F 波 4 つに QRS 波 1 つ。",
+  },
+  {
+    id: "pvc", label: "ときどき別の拍", sub: "心室期外収縮", easy: true, lead: "II", atria: "sinus", ventricles: "normal", pvc: true,
+    plain: "心室の筋の1か所が、予定より早く勝手に興奮する。刺激伝導系を通らないので、筋から筋へゆっくり広がる。",
+    watch: "P 波の無い、幅の広い QRS 波（PVC）が早めに来る。この記録では1拍おき（2段脈）。そのあと少し長く休む。心拍数の数字は拍と拍の間から出すので、早く来た拍で大きく、休みのあとで小さくなる。",
+  },
+  {
+    id: "first-degree-av-block", label: "伝わるのが遅い", sub: "1度房室ブロック", easy: true, lead: "II", atria: "sinus", ventricles: "normal",
+    plain: "房室結節で、合図が心室へ伝わるのに時間がかかりすぎる。遅れるが、抜けはしない。",
+    watch: "P 波から QRS 波までが長い（ふつうは 0.12〜0.20 秒、この記録は約 0.35 秒）。どの P 波のあとにも QRS 波は来る。",
+  },
+  {
+    id: "complete-av-block", label: "伝わらない", sub: "3度（完全）房室ブロック", easy: true, lead: "II", atria: "dissociated", ventricles: "normal",
+    plain: "心房の合図が、心室へまったく伝わらない。心室は自分で遅い拍を出して動いている（補充調律）。",
+    watch: "P 波は P 波どうし、QRS 波は QRS 波どうしで、それぞれ一定の間隔。P 波から QRS 波までの長さがばらばらで、関係が無い。QRS 波は遅く、幅が広い。",
+  },
+  {
+    id: "anterior-stemi", label: "心筋梗塞", sub: "急性前壁中隔心筋梗塞", easy: true, lead: "V3", atria: "sinus", ventricles: "normal", injury: "anterior",
+    plain: "心臓に血液を送る冠動脈が詰まり、心筋が今まさに傷ついている。傷んだ所から電気がもれて、ST が上がる。この記録は左冠動脈の前下行枝で、心室中隔と左心室の前の壁が傷ついている。",
+    watch: "胸の前の V3 誘導で、QRS 波のあとの平らなはずの所（ST）が、基線より大きく持ち上がっている。",
+  },
+  {
+    id: "rbbb", label: "右脚ブロック", sub: "完全右脚ブロック", easy: false, lead: "V1", atria: "sinus", ventricles: "rbbb",
+    plain: "右脚が伝えないので、右心室は左心室から中隔を越えて伝わる興奮で、遅れてゆっくり興奮する。",
+    watch: "胸の右の V1 誘導で、QRS 波が2つの山（rsR′）になり、幅が広い（0.12 秒以上）。",
+  },
+  {
+    id: "lbbb", label: "左脚ブロック", sub: "完全左脚ブロック", easy: false, lead: "V1", atria: "sinus", ventricles: "lbbb",
+    plain: "左脚が伝えないので、興奮は右脚から中隔を右から左へ渡り、厚い左心室が遅れてゆっくり興奮する。",
+    watch: "胸の右の V1 誘導で、幅の広い深い下向きの波。QRS 波の幅は 0.12 秒以上。",
+  },
+  {
+    id: "lafb", label: "左脚前枝ブロック", sub: "左脚前枝ブロック", easy: false, lead: "II", atria: "sinus", ventricles: "normal",
+    plain: "左脚の前の枝が伝えないので、左心室の前・上の方が最後に興奮し、電気軸が左（上）へかたよる。",
+    watch: "II 誘導の QRS 波が、小さな上向きと深い下向き（rS）。1つの誘導だけでは決めにくく、12誘導の電気軸で見る。",
+  },
+  {
+    id: "wpw", label: "WPW 症候群", sub: "WPW 症候群", easy: false, lead: "II", atria: "sinus", ventricles: "wpw",
+    plain: "心房と心室の間に、房室結節を通らない近道（副伝導路）があり、心室の一部が早く興奮しはじめる。",
+    watch: "P 波から QRS 波までが短く、QRS 波の立ち上がりがなだらか（デルタ波）。",
+  },
+  {
+    id: "lvh", label: "左室肥大", sub: "左室肥大", easy: false, lead: "V5", atria: "sinus", ventricles: "normal",
+    plain: "左心室の壁が厚くなり、左へ向かう電気が大きくなる。",
+    watch: "左のわき寄りの V5 誘導で、R 波がとても高い（V1 の S 波と足して 3.5 mV より大きい）。",
+  },
+  {
+    id: "inferior-stemi", label: "下壁の心筋梗塞", sub: "急性下壁心筋梗塞", easy: false, lead: "III", atria: "sinus", ventricles: "normal", injury: "inferior",
+    plain: "冠動脈（多くは右冠動脈）が詰まり、左心室の下の壁（横隔膜に面した壁）が今まさに傷ついている。",
+    watch: "III 誘導で、QRS 波のあとの ST が持ち上がっている（II・aVF も。aVL では逆に下がる＝鏡像）。",
+  },
+  {
+    id: "old-anterior-mi", label: "前壁中隔の古い梗塞", sub: "陳旧性前壁中隔梗塞", easy: false, lead: "V3", atria: "sinus", ventricles: "normal", injury: "old-anterior",
+    plain: "以前の心筋梗塞の跡。前壁中隔の筋が、電気を起こさない組織（瘢痕）に置きかわっている。",
+    watch: "胸の前の V3 誘導で、R 波が無く、深い下向きの波（QS）だけになっている。",
+  },
+  {
+    id: "old-inferior-mi", label: "下壁の古い梗塞", sub: "陳旧性下壁梗塞", easy: false, lead: "III", atria: "sinus", ventricles: "normal", injury: "old-inferior",
+    plain: "以前の下壁の心筋梗塞の跡。下壁の筋が瘢痕に置きかわっている。",
+    watch: "III 誘導で、QRS 波の初めに幅の広い深い下向きの波（異常 Q 波）がある。",
+  },
+];
+
+export const liveSpecById = new Map(LIVE_SPECS.map((spec) => [spec.id, spec]));
+
+/** 拍の種類: 洞調律（P 波から伝わる）・心房細動と粗動から伝わる（P 波なし）・心室期外収縮・補充調律（3度房室ブロック） */
+export type BeatKind = "sinus" | "conducted" | "ectopic" | "escape";
+
+/** 1拍（秒。くり返しの初めから）。p は伝わった P 波 */
+export interface LiveBeat {
+  r: number;
+  kind: BeatKind;
+  p: [number, number] | null;
+  qrs: [number, number];
+  t: [number, number];
+}
+
+/** 心房の興奮（P 波）。conducted は心室へ伝わるか、visible は波が見えるか（QRS・T 波に重ならないか） */
+export interface LiveP {
+  on: number;
+  off: number;
+  conducted: boolean;
+  visible: boolean;
+}
+
+export interface Live {
+  spec: LiveSpec;
+  lead: Lead;
+  fs: number;
+  /** その誘導の 10 秒（mV） */
+  values: Float32Array;
+  /** くり返す所（記録の秒）: start から length 秒 */
+  start: number;
+  length: number;
+  beats: LiveBeat[];
+  ps: LiveP[];
+  /** 心房の拍数（/分。心房粗動の回る速さ） */
+  atrialRate: number;
+  /** 波の高さの範囲（mV。モニターの縦の目盛り） */
+  range: [number, number];
+}
+
+/** 期外収縮の拍は区切りの計測が無いので目安（R からの秒） */
+const ECTOPIC = { qrs: [-0.07, 0.09] as [number, number], t: [0.2, 0.42] as [number, number] };
+/** 3度房室ブロックの P 波: 山の時刻の前後 */
+const P_HALF = 0.05;
+/** つなぎ目でまぜる長さ（秒） */
+const BLEND = 0.04;
+
+function beatKind(spec: LiveSpec, odd: 0 | 1): BeatKind {
+  if (spec.atria === "dissociated") return "escape";
+  if (spec.pvc && odd === 1) return "ectopic";
+  if (spec.atria === "af" || spec.atria === "flutter") return "conducted";
+  return "sinus";
+}
+
+function windows(record: EcgRecord, kind: BeatKind, r: number): Omit<LiveBeat, "r" | "kind"> {
+  const f = record.fid;
+  if (kind === "ectopic") return { p: null, qrs: [r + ECTOPIC.qrs[0], r + ECTOPIC.qrs[1]], t: [r + ECTOPIC.t[0], r + ECTOPIC.t[1]] };
+  const p: [number, number] | null = kind === "sinus" && f.pOn !== null && f.pOff !== null ? [r + f.pOn, r + f.pOff] : null;
+  return { p, qrs: [r + (f.qrsOn ?? -0.05), r + (f.qrsOff ?? 0.05)], t: [r + (f.tOn ?? 0.15), r + (f.tOff ?? 0.35)] };
+}
+
+/**
+ * つなぎ目: 拍 a の T 波の終わりと、次の拍 b の初め（P 波、無ければ QRS）の真ん中（平らな所）。
+ * avoid（3度房室ブロックの P 波）があれば、その間でいちばん P 波から離れた所
+ */
+function seamBetween(a: LiveBeat, b: LiveBeat, avoid: [number, number][]): number {
+  const from = a.t[1];
+  const to = b.p ? b.p[0] : b.qrs[0];
+  if (from >= to) return (a.qrs[1] + b.qrs[0]) / 2;
+  if (!avoid.length) return (from + to) / 2;
+  let best = (from + to) / 2;
+  let bestGap = -1;
+  for (let t = from + 0.02; t <= to - 0.02; t += 0.01) {
+    const gap = Math.min(...avoid.map(([on, off]) => (t < on ? on - t : t > off ? t - off : 0)));
+    if (gap > bestGap + 1e-9) {
+      bestGap = gap;
+      best = t;
+    }
+  }
+  return best;
+}
+
+export function buildLive(record: EcgRecord, spec: LiveSpec, lead: Lead = spec.lead): Live {
+  const raw = record.leads[LEADS.indexOf(lead)];
+  const values = Float32Array.from(raw, (v) => v * record.unit);
+  const all: LiveBeat[] = record.beats.map(([r, odd]) => {
+    const kind = beatKind(spec, odd);
+    return { r, kind, ...windows(record, kind, r) };
+  });
+  const freeP: [number, number][] = spec.atria === "dissociated" && record.p ? record.p.map(([t]) => [t - P_HALF, t + P_HALF]) : [];
+  // 初めの拍の前と終わりの拍の後は記録が欠けていることがあるので、端の拍は使わない。
+  // つなぎ目は T 波の終わりと次の拍の初めの間が空いている所で、終わりのつなぎ目は初めと同じ並び（期外収縮 → 洞調律など）の所にする
+  // （端の拍の種類は、となりの拍から決めているので当てにならない。2段脈がつなぎ目でくずれないように）
+  const open = (i: number) => all[i].t[1] < (all[i + 1].p ? all[i + 1].p![0] : all[i + 1].qrs[0]);
+  let first = 0;
+  while (first < all.length - 3 && !open(first)) first++;
+  let last = all.length - 2;
+  while (last > first + 1 && !(open(last) && all[last].kind === all[first].kind && all[last + 1].kind === all[first + 1].kind)) last--;
+  if (last <= first + 1) last = all.length - 2;
+  const start = seamBetween(all[first], all[first + 1], freeP);
+  const end = seamBetween(all[last], all[last + 1], freeP);
+  const shift = (w: [number, number]): [number, number] => [w[0] - start, w[1] - start];
+  const beats = all.slice(first + 1, last + 1).map((b) => ({ r: b.r - start, kind: b.kind, p: b.p ? shift(b.p) : null, qrs: shift(b.qrs), t: shift(b.t) }));
+  const ps: LiveP[] = spec.atria === "dissociated" && record.p
+    ? record.p.filter(([t]) => t - P_HALF >= start && t + P_HALF < end).map(([t, visible]) => ({ on: t - P_HALF - start, off: t + P_HALF - start, conducted: false, visible: visible === 1 }))
+    : beats.flatMap((b) => (b.p ? [{ on: b.p[0], off: b.p[1], conducted: true, visible: true }] : []));
+  let lo = 0;
+  let hi = 0;
+  for (let i = Math.floor(start * record.fs); i < Math.min(values.length, end * record.fs); i++) {
+    lo = Math.min(lo, values[i]);
+    hi = Math.max(hi, values[i]);
+  }
+  return { spec, lead, fs: record.fs, values, start, length: end - start, beats, ps, atrialRate: record.measures.atrial ?? 260, range: [lo, hi] };
+}
+
+const mod = (t: number, length: number) => ((t % length) + length) % length;
+
+function sampleAt(values: Float32Array, fs: number, t: number): number {
+  const x = Math.max(0, Math.min(values.length - 1.001, t * fs));
+  const i = Math.floor(x);
+  return values[i] + (values[i + 1] - values[i]) * (x - i);
+}
+
+/** モニターの時刻 time（秒。0 からどこまでも進む）の波の高さ（mV） */
+export function liveValue(live: Live, time: number): number {
+  const tau = mod(time, live.length);
+  const x = sampleAt(live.values, live.fs, live.start + tau);
+  if (tau <= live.length - BLEND) return x;
+  // つなぎ目の手前は、くり返しの初めの直前の記録へまぜていく（初めにつながる）
+  const w = (tau - (live.length - BLEND)) / BLEND;
+  return x * (1 - w) + sampleAt(live.values, live.fs, live.start - (live.length - tau)) * w;
+}
+
+/** time の前後の拍（モニターの時刻。くり返しをほどいて並べる） */
+export function beatsAround(live: Live, from: number, to: number): LiveBeat[] {
+  const out: LiveBeat[] = [];
+  const L = live.length;
+  for (let k = Math.floor(from / L) - 1; k <= Math.floor(to / L) + 1; k++) {
+    const o = k * L;
+    for (const b of live.beats) {
+      if (b.t[1] + o < from - 1 || b.qrs[0] + o > to + 1) continue;
+      out.push({ r: b.r + o, kind: b.kind, p: b.p ? [b.p[0] + o, b.p[1] + o] : null, qrs: [b.qrs[0] + o, b.qrs[1] + o], t: [b.t[0] + o, b.t[1] + o] });
+    }
+  }
+  return out;
+}
+
+export function psAround(live: Live, from: number, to: number): LiveP[] {
+  const out: LiveP[] = [];
+  const L = live.length;
+  for (let k = Math.floor(from / L) - 1; k <= Math.floor(to / L) + 1; k++) {
+    const o = k * L;
+    for (const p of live.ps) if (p.off + o >= from - 1 && p.on + o <= to + 1) out.push({ ...p, on: p.on + o, off: p.off + o });
+  }
+  return out;
+}
+
+export type LiveWave = "p" | "pq" | "qrs" | "st" | "t" | "rest";
+
+/** 波の名前を書く所（モニターの時刻） */
+export interface LiveMark {
+  kind: "p" | "qrs" | "t" | "pvc";
+  from: number;
+  to: number;
+}
+
+export function liveMarks(live: Live, from: number, to: number): LiveMark[] {
+  const marks: LiveMark[] = [];
+  const inside = (a: number, b: number) => b >= from && a <= to;
+  if (live.spec.atria === "dissociated") {
+    for (const p of psAround(live, from, to)) if (p.visible && inside(p.on, p.off)) marks.push({ kind: "p", from: p.on, to: p.off });
+  }
+  for (const b of beatsAround(live, from, to)) {
+    if (b.p && inside(b.p[0], b.p[1])) marks.push({ kind: "p", from: b.p[0], to: b.p[1] });
+    if (inside(b.qrs[0], b.qrs[1])) marks.push({ kind: b.kind === "ectopic" ? "pvc" : "qrs", from: b.qrs[0], to: b.qrs[1] });
+    if (inside(b.t[0], b.t[1])) marks.push({ kind: "t", from: b.t[0], to: b.t[1] });
+  }
+  return marks.sort((a, b) => a.from - b.from);
+}
+
+/** その瞬間に心臓で起きていること */
+export interface LiveState {
+  wave: LiveWave;
+  /** 今の拍（QRS が始まった最後の拍）。T 波が終わって少したったら null */
+  beat: LiveBeat | null;
+  /** 次の拍（PQ のとき、伝わっていく先） */
+  next: LiveBeat | null;
+  /** 今の P 波（心房の興奮。始まりから 0.3 秒まで） */
+  p: LiveP | null;
+  /** 房室結節: 通している（PQ）・止めている（3度房室ブロックで P 波のあと） */
+  avn: "pass" | "block" | null;
+  /** 心室・心房の縮み（0〜1） */
+  ventricle: number;
+  atrium: number;
+  /** 心拍数（/分。今の拍とその前の拍の RR から） */
+  hr: number | null;
+}
+
+const smooth = (a: number, b: number, x: number) => {
+  const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
+  return t * t * (3 - 2 * t);
+};
+
+export function liveState(live: Live, time: number): LiveState {
+  const beats = beatsAround(live, time - 2, time + 2);
+  const ps = psAround(live, time - 2, time + 2);
+  let beat: LiveBeat | null = null;
+  let next: LiveBeat | null = null;
+  for (const b of beats) {
+    if (b.qrs[0] <= time) {
+      if (!beat || b.qrs[0] > beat.qrs[0]) beat = b;
+    } else if (!next || b.qrs[0] < next.qrs[0]) next = b;
+  }
+  // 心拍数は、time までの最後の2つの R の間隔から
+  const rs = beats.map((b) => b.r).filter((r) => r <= time).sort((a, b) => a - b);
+  const hr = rs.length >= 2 ? 60 / (rs[rs.length - 1] - rs[rs.length - 2]) : null;
+  const p = ps.filter((x) => x.on <= time && time < x.on + 0.3).sort((a, b) => b.on - a.on)[0] ?? null;
+
+  let wave: LiveWave = "rest";
+  let avn: LiveState["avn"] = null;
+  if (beat && time < beat.qrs[1]) wave = "qrs";
+  else if (beat && time < beat.t[0]) wave = "st";
+  else if (beat && time < beat.t[1]) wave = "t";
+  if (live.spec.atria === "dissociated") {
+    const inP = ps.find((x) => x.on <= time && time < x.off);
+    if (inP && (wave === "rest" || (inP.visible && wave !== "qrs"))) wave = "p";
+    if (ps.some((x) => x.off <= time && time < x.off + 0.12)) avn = "block";
+  } else if (wave === "rest" && next?.p && time >= next.p[0]) {
+    wave = time < next.p[1] ? "p" : "pq";
+    if (wave === "pq") avn = "pass";
+  }
+
+  let ventricle = 0;
+  for (const b of beats) {
+    if (b.qrs[0] > time) continue;
+    const c = smooth(b.qrs[0] + 0.03, b.qrs[0] + 0.16, time) * (1 - smooth(b.t[0] + 0.02, b.t[1] + 0.06, time));
+    ventricle = Math.max(ventricle, c);
+  }
+  let atrium = 0;
+  for (const x of ps) {
+    if (x.on > time) continue;
+    atrium = Math.max(atrium, smooth(x.on + 0.05, x.on + 0.13, time) * (1 - smooth(x.on + 0.15, x.on + 0.3, time)));
+  }
+  const active = beat && time < beat.t[1] + 0.12 ? beat : null;
+  return { wave, beat: active, next, p, avn, ventricle, atrium, hr };
+}
+
+/** 今の一言（モニターの上）。title は波の名前、note は日常の言葉で */
+export function liveCaption(spec: LiveSpec, state: LiveState): { title: string; note: string } {
+  const kind = state.beat?.kind;
+  switch (state.wave) {
+    case "p":
+      return spec.atria === "dissociated"
+        ? { title: "P 波（伝わらない）", note: "心房は興奮したが、房室結節で止まって心室へ伝わらない" }
+        : { title: "P 波", note: "心房にスイッチが入る（洞房結節から心房へ広がる）" };
+    case "pq":
+      if (spec.id === "first-degree-av-block") return { title: "PQ（長い）", note: "房室結節で、いつもより長く待っている" };
+      if (spec.ventricles === "wpw") return { title: "PQ（短い）", note: "近道（副伝導路）から、心室へ早く伝わりはじめる" };
+      return { title: "PQ", note: "房室結節で少し待つ（心電図は平ら）" };
+    case "qrs":
+      if (kind === "ectopic") return { title: "形のちがう拍（期外収縮）", note: "心室の1か所が勝手に興奮。刺激伝導系を通らないので幅が広い" };
+      if (kind === "escape") return { title: "QRS 波（補充調律）", note: "心室が自分で出した拍。遅く、幅が広い" };
+      if (spec.ventricles === "rbbb") return { title: "QRS 波（右脚ブロック）", note: "右心室が遅れて興奮するので、幅が広い" };
+      if (spec.ventricles === "lbbb") return { title: "QRS 波（左脚ブロック）", note: "左心室が遅れて興奮するので、幅が広い" };
+      if (spec.ventricles === "wpw") return { title: "デルタ波と QRS 波", note: "近道から心室の一部が早く興奮しはじめ、立ち上がりがなだらかになる" };
+      return { title: "QRS 波", note: "心室が一気に興奮する（このすぐあとに縮む）" };
+    case "st":
+      if (spec.injury === "inferior" || spec.injury === "anterior") return { title: "ST（上がっている）", note: "傷んだ心筋から電気がもれて、平らなはずの所が持ち上がる" };
+      return { title: "ST", note: "心室がみな興奮して縮んでいる（平ら）" };
+    case "t":
+      return { title: "T 波", note: "心室が元に戻る（再分極）" };
+    default:
+      if (spec.atria === "af") return { title: "f 波（心房細動）", note: "心房はばらばらに細かくふるえている（P 波が無い）" };
+      if (spec.atria === "flutter") return { title: "F 波（心房粗動）", note: "右心房の中を、電気がぐるぐる回っている" };
+      if (spec.atria === "dissociated") return { title: "休み", note: "心房と心室が、それぞれ自分の速さで打っている" };
+      return { title: "休み", note: "次の合図を待つ" };
+  }
+}
+
+/** 波の一言（モニターの欄の「波の名前」。日常の言葉を先に） */
+export const WAVE_WORDS: { name: string; color: string; note: string }[] = [
+  { name: "P 波", color: "#ffd23f", note: "心房にスイッチが入る（洞房結節から心房へ広がる）" },
+  { name: "PQ", color: "#9aa39d", note: "房室結節で少し待つ（心房から心室へ血液を送り切る間）" },
+  { name: "QRS 波", color: "#ff6b6b", note: "心室が一気に興奮する（このすぐあとに縮む）" },
+  { name: "ST", color: "#9aa39d", note: "心室がみな興奮して縮んでいる（平ら）" },
+  { name: "T 波", color: "#6fb3ff", note: "心室が元に戻る（再分極）" },
+];

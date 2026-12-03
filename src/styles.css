@@ -2799,6 +2799,70 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .motion-steps li.on .ecg-step-link { font-weight: 700; }
 .ecg-prevnext > * { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ecg-quiz .prompt { margin: 8px 0; }
+
+/* ===== 心電図の作り直し（docs/心電図の作り直し.md）=====
+   やさしく／くわしく: くわしく だけのもの・やさしく だけのものを外枠の class で隠す（src/ui/ecg-level.ts） */
+.ecg-level-easy .ecg-detail-only, .ecg-level-detail .ecg-easy-only { display: none !important; }
+.ecg-level { display: grid; gap: 4px; margin: -6px 0 12px; }
+.ecg-level .seg { width: 100%; }
+.ecg-level-note { margin: 0 2px; font-size: 13px; color: var(--muted); }
+/* 心電図モニター（3Dの下の端。src/ui/ecg-monitor.ts）。病院のモニターのように暗い画面に緑の波 */
+.ecg-monitor {
+  flex: 1 1 100%; min-width: 0; padding: 7px 8px 8px; border-radius: 14px; color: #e8fff0;
+  background: rgb(4 19 12 / 0.92); border: 1px solid rgb(61 226 122 / 0.35);
+}
+.ecg-monitor-top { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+.ecg-monitor-play { flex: none; width: 40px; height: 40px; border-radius: 50%; border: none; background: #3de27a; color: #032011; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ecg-monitor-hr { flex: none; display: flex; align-items: baseline; gap: 3px; min-width: 76px; color: #3de27a; font-variant-numeric: tabular-nums; }
+.ecg-monitor-hr small { font-size: 12px; opacity: 0.85; }
+.ecg-monitor-rate { font-size: 26px; line-height: 1; letter-spacing: -0.02em; }
+.ecg-monitor-heart { font-size: 16px; color: #ff6b6b; display: inline-block; }
+.ecg-monitor-heart.beat { animation: ecg-beat 0.28s ease-out; }
+@keyframes ecg-beat { 30% { transform: scale(1.45); } }
+.ecg-monitor-text { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.3; }
+.ecg-monitor-title { font-size: 14.5px; color: #fff; }
+.ecg-monitor-note { font-size: 12.5px; opacity: 0.9; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.stage canvas.ecg-monitor-canvas { display: block; width: 100%; height: 104px; border-radius: 8px; cursor: crosshair; touch-action: manipulation; }
+@media (max-width: 720px) {
+  .ecg-monitor { padding: 6px 6px 6px; border-radius: 12px; }
+  .ecg-monitor-play { width: 36px; height: 36px; }
+  .ecg-monitor-rate { font-size: 22px; }
+  .ecg-monitor-hr { min-width: 64px; }
+  .stage canvas.ecg-monitor-canvas { height: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { .ecg-monitor-heart.beat { animation: none; } }
+/* 心臓の状態のボタン（大きく。日常の言葉と医学の名前） */
+.ecg-live-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.ecg-live-choice {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-height: 56px; padding: 8px 12px; text-align: left;
+  border: 1.5px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+}
+.ecg-live-choice b { font-size: 15.5px; }
+.ecg-live-choice span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
+.ecg-live-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+.ecg-live-info { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.ecg-live-name { margin: 0 0 4px; font-size: 17px; }
+.ecg-live-name .muted { font-size: 14px; font-weight: 400; }
+.ecg-live-plain { margin: 0 0 10px; line-height: 1.7; }
+.ecg-live-watch { padding: 8px 10px; border-radius: 10px; background: color-mix(in srgb, #3de27a 12%, var(--surface)); border-left: 4px solid #22a85a; }
+.ecg-live-watch b { display: block; font-size: 13.5px; color: var(--ink-2); }
+.ecg-live-watch-text { margin: 2px 0 0; line-height: 1.65; }
+.ecg-live-info .nav-row { margin-top: 10px; }
+.ecg-wave-words dt { display: flex; align-items: center; }
+.ecg-monitor-link { margin: 4px 0 16px; }
+/* 学ぶ順（3段） */
+.ecg-path { list-style: none; counter-reset: ecg-path; margin: 0 0 12px; padding: 0; display: grid; gap: 8px; }
+.ecg-path li { counter-increment: ecg-path; position: relative; padding: 10px 12px 10px 48px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.ecg-path li::before {
+  content: counter(ecg-path); position: absolute; left: 12px; top: 10px; width: 26px; height: 26px; border-radius: 50%;
+  display: grid; place-items: center; font-weight: 800; font-size: 14px; background: var(--line); color: var(--ink);
+}
+.ecg-path li.on { border-color: var(--accent); }
+.ecg-path li.on::before { background: var(--accent); color: var(--accent-ink); }
+.ecg-path a { display: block; color: inherit; text-decoration: none; }
+.ecg-path b { display: block; font-size: 15px; }
+.ecg-path a b { color: var(--accent); }
+.ecg-path span { display: block; font-size: 13.5px; color: var(--muted); line-height: 1.5; }
 .stage-tag.ecg.electrode { background: rgb(250 247 241 / 0.94); color: #2b2a27; border: 0; border-left: 5px solid var(--tag, #888); border-radius: 5px; font-size: 13px; }
 .stage-tag.ecg.lead { background: #0f8b8d; color: #fff; }
 .stage-tag.ecg.ref { font-size: 12px; background: rgb(30 29 27 / 0.45); }

@@ -19,10 +19,14 @@ import { viewChips } from "./motion-models";
 import { chart, colorsOf, el, elementsOf, Player, relatedTerms, toggle } from "./motions";
 import { segmented } from "./settings-kit";
 import { ecgPaper, paperBox, type PaperLayout } from "./ecg-paper";
+import { detailOnly, easyOnly, levelScreen } from "./ecg-level";
+import { monitorScene } from "./ecg-monitor";
+import { liveSpecById } from "../ecg-live";
 
 /**
- * 心電図（#/ecg、docs/心電図.md）。循環器のしくみの1つ。
- * - #/ecg: 一覧（しくみを3Dで・読む順・実際の心電図の見本・読む練習）
+ * 心電図（#/ecg、docs/心電図.md・docs/心電図の作り直し.md）。循環器のしくみの1つ。
+ * - #/ecg（#/ecg/monitor/<見本ID>）: 心電図モニター（入口。src/ui/ecg-monitor.ts）と学ぶ順
+ * - #/ecg/examples: 実際の心電図を読む（見本の一覧・読む順・読む練習）
  * - #/ecg/electrodes: 電極の貼り方（アプリの骨格の肋骨・胸骨・鎖骨から決めた位置）
  * - #/ecg/vector[/<見本ID>]: 心臓の電気の向き（ベクトル心電図）と 12誘導
  * - #/ecg/<見本ID>: 実際の 12誘導（PTB-XL）と読み方
@@ -49,13 +53,16 @@ const remembered: { layout: PaperLayout | null } = { layout: null };
 
 export async function ecgScreen(ctx: AppContext, arg: string): Promise<void> {
   const [first, second] = arg.split("/");
-  if (first === "electrodes" || first === "vector") {
+  if (!first || first === "monitor" || first === "electrodes" || first === "vector") {
     ctx.fold(false);
     const player = new Player(ctx);
     ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
     if (first === "electrodes") return electrodeScene(ctx, player);
-    const chosen = exampleById.get(second ?? "");
-    return vectorScene(ctx, player, chosen?.vector ? chosen : exampleById.get("normal")!);
+    if (first === "vector") {
+      const chosen = exampleById.get(second ?? "");
+      return vectorScene(ctx, player, chosen?.vector ? chosen : exampleById.get("normal")!);
+    }
+    return monitorScene(ctx, player, second ?? "normal", credit());
   }
   if (first === "quiz") return quizScreen(ctx);
   const example = exampleById.get(first ?? "");
@@ -63,7 +70,7 @@ export async function ecgScreen(ctx: AppContext, arg: string): Promise<void> {
   return ecgList(ctx);
 }
 
-// ---------------------------------------------------------------- 一覧
+// ---------------------------------------------------------------- 実際の心電図を読む（見本の一覧）
 
 async function ecgList(ctx: AppContext): Promise<void> {
   ctx.fold(true);
@@ -74,32 +81,27 @@ async function ecgList(ctx: AppContext): Promise<void> {
     .then((res) => (res.ok ? (res.json() as Promise<Record<string, number[]>>) : {}))
     .catch(() => ({}));
   if (ctx.signal.aborted) return;
-  const card = (href: string, title: string, sub: string, art: Element) => h("li", {}, h("a", { class: "organ-card ecg-card", href }, art, h("span", { class: "organ-name" }, title), h("span", { class: "organ-meta motion-lead" }, sub)));
-  const icon = (paths: string) => {
-    const span = h("span", { class: "organ-thumb motion-thumb", style: "--motion:#c8323c", "aria-hidden": "true" });
-    span.innerHTML = `<svg viewBox="0 0 24 24">${paths}</svg>`;
-    return span;
-  };
-  ctx.panel.replaceChildren(
-    h("div", { class: "motion-head" }, h("h2", {}, "心電図"), h("span", { class: "muted", lang: "en" }, "electrocardiogram (ECG)")),
-    h("p", { class: "muted" }, "心臓の電気を体の表面から記録したもの。まず3Dで、電極をどこに貼り、心臓の電気の向きをどの方向から見ているのか（しくみ）を確かめ、次に実際の 12誘導の心電図で読み方を学びます。循環器のしくみの1つです。"),
-    h("h3", { class: "list-title" }, "しくみを3Dで"),
-    h("ul", { class: "organ-grid motion-grid" },
-      card("#/ecg/electrodes", "電極の貼り方", "胸骨角から肋間を数え、V1〜V6 と手足の電極を、骨を目印に貼る。", icon(`<circle cx="9" cy="8" r="2"/><circle cx="14" cy="10" r="2"/><circle cx="18" cy="14" r="2"/><path d="M4 4c4 2 4 14 0 16M20 4c-4 2-4 14 0 16"/>`)),
-      card("#/ecg/vector", "心臓の電気の向きと 12誘導", "1拍の間に回る電気の矢印と、それを 12 の向きから見た波。aVR が下向きなわけも。", icon(`<path d="M12 12l6-6"/><path d="m14 5 4 1 1 4"/><circle cx="12" cy="12" r="8"/><path d="M4 12h3l1-2 2 4 1-2"/>`)),
+  const screen = levelScreen();
+  screen.root.append(
+    h("div", { class: "motion-head" }, h("h2", {}, "実際の心電図を読む"), h("span", { class: "muted", lang: "en" }, "reading real 12-lead ECGs")),
+    screen.switcher,
+    h("p", { class: "muted" }, "病院で記録した実際の 12誘導（PTB-XL。ドイツの病院の記録で、循環器医の判定つき）から、それぞれの特徴がはっきり出ている記録を選びました。押すと、12誘導・どこを見ればいいか・読み方が出ます。"),
+    h("div", { class: "pc-card" },
+      h("div", { class: "pc-card-text" }, h("p", { class: "pc-card-title" }, "読む練習：この心電図は？（10問）"), h("p", { class: "muted" }, "見本の 12誘導を見て、名前を4択で答えます。答えると、どこを見ればよかったかの印が出ます。")),
+      h("a", { class: "primary pc-card-start", href: "#/ecg/quiz" }, "始める")),
+    detailOnly(
+      h("h3", { class: "list-title" }, "読む順"),
+      h("ol", { class: "motion-points ecg-steps" },
+        h("li", {}, h("b", {}, "リズム"), "：P 波があるか。P のあとに QRS が1つずつ来るか。RR はそろっているか。"),
+        h("li", {}, h("b", {}, "心拍数"), "：300 ÷ RR 間隔の大きいます目の数（60〜100/分）。"),
+        h("li", {}, h("b", {}, "PQ 時間"), "：0.12〜0.20 秒。長ければ房室ブロック、短くデルタ波があれば WPW 症候群。"),
+        h("li", {}, h("b", {}, "QRS の幅"), "：0.10 秒以下。0.12 秒以上なら脚ブロックや心室から出た拍。"),
+        h("li", {}, h("b", {}, "電気軸"), "：I と aVF の向き。正常はおよそ −30°〜＋90°。"),
+        h("li", {}, h("b", {}, "ST・Q 波"), "：上がる・下がる・異常 Q 波の誘導の組から、心筋梗塞の場所。"),
+        h("li", {}, h("b", {}, "T 波・QT"), "：T 波の向きと、QT の長さ（QTc およそ 0.44 秒以下）。"),
+      ),
     ),
-    h("h3", { class: "list-title" }, "読む順"),
-    h("ol", { class: "motion-points ecg-steps" },
-      h("li", {}, h("b", {}, "リズム"), "：P 波があるか。P のあとに QRS が1つずつ来るか。RR はそろっているか。"),
-      h("li", {}, h("b", {}, "心拍数"), "：300 ÷ RR 間隔の大きいます目の数（60〜100/分）。"),
-      h("li", {}, h("b", {}, "PQ 時間"), "：0.12〜0.20 秒。長ければ房室ブロック、短くデルタ波があれば WPW 症候群。"),
-      h("li", {}, h("b", {}, "QRS の幅"), "：0.10 秒以下。0.12 秒以上なら脚ブロックや心室から出た拍。"),
-      h("li", {}, h("b", {}, "電気軸"), "：I と aVF の向き。正常はおよそ −30°〜＋90°。"),
-      h("li", {}, h("b", {}, "ST・Q 波"), "：上がる・下がる・異常 Q 波の誘導の組から、心筋梗塞の場所。"),
-      h("li", {}, h("b", {}, "T 波・QT"), "：T 波の向きと、QT の長さ（QTc およそ 0.44 秒以下）。"),
-    ),
-    h("h3", { class: "list-title" }, "実際の心電図の見本"),
-    h("p", { class: "muted" }, "PTB-XL（ドイツの病院の 12誘導、循環器医の判定つき）から、それぞれの特徴がはっきり出ている記録を選びました。押すと 12誘導・読み方・心臓のどこの話か・覚えることが出ます。"),
+    easyOnly(h("p", { class: "home-note" }, "はじめは「基本」の正常洞調律から。ほかの見本は、正常と見比べると違いが分かります。")),
     ...ECG_GROUPS.flatMap((group) => {
       const list = ECG_EXAMPLES.filter((example) => example.group === group.id);
       return [
@@ -107,15 +109,19 @@ async function ecgList(ctx: AppContext): Promise<void> {
         h("p", { class: "home-note" }, group.lead),
         h("ul", { class: "home-card ecg-example-list" }, ...list.map((example) => h("li", {}, h("a", { class: "ecg-example-row", href: `#/ecg/${example.id}` },
           thumbSvg(thumbs[example.id]),
-          h("span", { class: "ecg-example-text" }, h("b", {}, example.ja), h("span", { class: "muted" }, example.lead)))))),
+          h("span", { class: "ecg-example-text" }, h("b", {}, example.ja), h("span", { class: "muted" }, liveSpecById.get(example.id)?.plain ?? example.lead)))))),
       ];
     }),
-    h("h3", { class: "list-title" }, "読む練習"),
-    h("div", { class: "pc-card" },
-      h("div", { class: "pc-card-text" }, h("p", { class: "pc-card-title" }, "この心電図は？（10問）"), h("p", { class: "muted" }, "見本の実際の 12誘導を出すので、名前を4択で答えます。答えると、どこを見ればよかったかの印が出ます。")),
-      h("a", { class: "primary pc-card-start", href: "#/ecg/quiz" }, "始める")),
+    h("h3", { class: "list-title" }, "学ぶ順"),
+    h("ol", { class: "ecg-path" },
+      h("li", {}, h("a", { href: "#/ecg" }, h("b", {}, "見る ›"), h("span", {}, "心電図モニター。波の名前と、心臓のどこが光るか。"))),
+      h("li", {}, h("a", { href: "#/ecg/vector" }, h("b", {}, "なぜこの形になるか ›"), h("span", {}, "心臓の電気の向きと、それをどこから見るかで波の向きが決まる。"))),
+      h("li", { class: "on" }, h("b", {}, "読んでみる"), h("span", {}, "実際の 12誘導の見本と、読む練習（この画面）。")),
+    ),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/electrodes" }, "実技：電極の貼り方 ›")),
     credit(),
   );
+  ctx.panel.replaceChildren(screen.root);
 }
 
 /** 一覧の小さい絵（II の 4 秒） */
@@ -301,6 +307,8 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
   let axis: Vec3 = leadAxis(lead, electrodes);
   let showNames = true;
   let showRefs = true;
+  // やさしく では、1拍のループ（今の波の所だけ残す）と、同じ面のほかの誘導の向きを出さない
+  let detail = false;
   const axisMaterial = marker(LEAD_COLOR, 0.95);
   const negMaterial = marker(LEAD_COLOR, 0.35);
   const refMaterial = marker("#7d8a8c", 0.28);
@@ -326,11 +334,11 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     axisGroup.add(ball);
     // ほかの誘導の向き（同じ面の誘導を薄く）
     const group = LIMB_LEADS.includes(lead) ? LIMB_LEADS : CHEST_LEADS;
-    if (showRefs) for (const other of group) if (other !== lead) refGroup.add(rod(center, axisEnd(other), 0.0006, refMaterial));
+    if (showRefs && detail) for (const other of group) if (other !== lead) refGroup.add(rod(center, axisEnd(other), 0.0006, refMaterial));
     const list: { text: string; at: Vec3; kind: string; color?: string }[] = [];
     if (showNames) {
       for (const key of chestKeys) list.push({ text: key, at: electrodes.electrodes[key], kind: "electrode", color: ELECTRODES[key].color });
-      if (LIMB_LEADS.includes(lead) && showRefs) for (const other of LIMB_LEADS) if (other !== lead) list.push({ text: other, at: axisEnd(other), kind: "ref" });
+      if (LIMB_LEADS.includes(lead) && showRefs && detail) for (const other of LIMB_LEADS) if (other !== lead) list.push({ text: other, at: axisEnd(other), kind: "ref" });
     }
     list.push({ text: `${lead} の＋`, at: plus, kind: "lead" });
     placeTags(ctx, root, list);
@@ -354,6 +362,7 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
   let leadChart: { svg: SVGSVGElement; cursor: (u: number) => void } | null = null;
   const minis = new Map<Lead, SVGLineElement>();
   const leadButtons = new Map<Lead, HTMLElement>();
+  const easyButtons = new Map<Lead, HTMLElement>();
   const makeChart = () => {
     const values = Array.from({ length: 240 }, (_, i) => medianLeadAt(record, lead, i / 240));
     const lo = Math.min(-0.5, ...values) - 0.1;
@@ -375,6 +384,7 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     const turned = group(next) !== group(lead);
     lead = next;
     for (const [l, button] of leadButtons) button.classList.toggle("on", l === lead);
+    for (const [l, button] of easyButtons) button.classList.toggle("on", l === lead);
     for (const [l, line] of minis) line.closest(".ecg-mini")?.classList.toggle("on", l === lead);
     buildLead();
     makeChart();
@@ -431,7 +441,7 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
     for (let i = 0; i < n; i++) {
       const k = loopKey[i];
       const wave = k === "p" || k === "qrs" || k === "t";
-      const visible = k !== null && (showLoop || k === key);
+      const visible = k !== null && ((showLoop && detail) || k === key);
       const passed = k === key && loopU[i] <= nowU;
       setDot(i, loopAt[i], !visible ? 0 : passed ? 0.0024 : wave ? 0.0015 : 0.0009);
     }
@@ -460,49 +470,82 @@ async function vectorScene(ctx: AppContext, player: Player, example: EcgExample)
 
   const select = h("select", { class: "ecg-select", "aria-label": "見本を選ぶ", onChange: () => (location.hash = `#/ecg/vector/${select.value}`) },
     ...VECTOR_EXAMPLES.map((item) => h("option", { value: item.id, selected: item.id === example.id }, item.ja))) as HTMLSelectElement;
-  panel.replaceChildren(
+  const screen = levelScreen((level) => {
+    detail = level === "detail";
+    buildLead();
+  });
+  detail = screen.level() === "detail";
+  buildLead();
+  // やさしく の「どこから見るか」: 手足の誘導 2・胸の誘導 2 にしぼる
+  const viewpoints: [string, string, Lead][] = [
+    ["足の方から", "II 誘導。心臓のふだんの電気の向きに近い", "II"],
+    ["右肩から", "aVR 誘導。ふだんの向きと反対側", "aVR"],
+    ["胸の前から", "V2 誘導。体の前", "V2"],
+    ["左のわきから", "V6 誘導。左の横", "V6"],
+  ];
+  screen.root.append(
     h("div", { class: "motion-head" }, h("h2", {}, "心臓の電気の向きと 12誘導"), h("span", { class: "muted", lang: "en" }, "cardiac vector and the 12 leads")),
-    h("section", { class: "motion-goals", "aria-label": "この画面で学ぶこと" }, h("h3", {}, "この画面で学ぶこと"), h("ol", {}, ...VECTOR_LESSON.goals.map((goal) => h("li", {}, goal)))),
-    h("p", { class: "motion-lead" }, "赤い矢印が、その瞬間の心臓全体の電気の向き（ベクトル）。1拍の間に P 波 → QRS 波 → T 波とループ（点の列）を描いて回ります。青緑の線が選んだ誘導の向き（玉が＋）。矢印をその線に落とした影（黄＝＋・青＝－）の長さが、その誘導の波の高さです。"),
-    h("label", { class: "ecg-select-row" }, h("span", { class: "muted" }, "見本："), select),
-    example.id === "normal" ? "" : h("p", { class: "home-note" }, example.vector ?? "", " ", h("a", { href: `#/ecg/${example.id}` }, "この心電図を見る ›")),
+    screen.switcher,
+    easyOnly(h("p", { class: "motion-lead" }, "赤い矢印が、その瞬間の心臓全体の電気の向きです。心電図は、この矢印を決まった場所から見たもの。下で見る場所を選ぶと、そこへ向かう青緑の線（玉の方から見る）が出ます。矢印が玉の方へ向くと波は上向き、遠ざかると下向きになります。")),
+    detailOnly(
+      h("section", { class: "motion-goals", "aria-label": "この画面で学ぶこと" }, h("h3", {}, "この画面で学ぶこと"), h("ol", {}, ...VECTOR_LESSON.goals.map((goal) => h("li", {}, goal)))),
+      h("p", { class: "motion-lead" }, "赤い矢印が、その瞬間の心臓全体の電気の向き（ベクトル）。1拍の間に P 波 → QRS 波 → T 波とループ（点の列）を描いて回ります。青緑の線が選んだ誘導の向き（玉が＋）。矢印をその線に落とした影（黄＝＋・青＝－）の長さが、その誘導の波の高さです。"),
+      h("label", { class: "ecg-select-row" }, h("span", { class: "muted" }, "見本："), select),
+      example.id === "normal" ? "" : h("p", { class: "home-note" }, example.vector ?? "", " ", h("a", { href: `#/ecg/${example.id}` }, "この心電図を見る ›")),
+    ),
     player.controls(() => period, "1拍"),
     h("div", { class: "motion-now" }, nowName, nowNote, nowLead),
-    h("h3", { class: "list-title" }, "誘導を選ぶ"),
-    h("p", { class: "home-note" }, "手足の誘導（前額面）"), leadChips(LIMB_LEADS),
-    h("p", { class: "home-note" }, "胸の誘導（水平面）"), leadChips(CHEST_LEADS),
+    easyOnly(
+      h("h3", { class: "list-title" }, "どこから見るか"),
+      h("div", { class: "ecg-live-choices ecg-viewpoints" }, ...viewpoints.map(([label, sub, l]) => {
+        const button = h("button", { class: `ecg-live-choice${l === lead ? " on" : ""}`, type: "button", onClick: () => selectLead(l) }, h("b", {}, label), h("span", {}, sub));
+        easyButtons.set(l, button);
+        return button;
+      })),
+    ),
+    detailOnly(
+      h("h3", { class: "list-title" }, "誘導を選ぶ"),
+      h("p", { class: "home-note" }, "手足の誘導（前額面）"), leadChips(LIMB_LEADS),
+      h("p", { class: "home-note" }, "胸の誘導（水平面）"), leadChips(CHEST_LEADS),
+    ),
     chartBox,
-    h("p", { class: "home-note" }, "12誘導の代表の1拍（押すとその誘導を選ぶ）"),
-    miniGrid,
+    detailOnly(
+      h("p", { class: "home-note" }, "12誘導の代表の1拍（押すとその誘導を選ぶ）"),
+      miniGrid,
+    ),
     h("h3", { class: "list-title" }, "覚えること"),
-    h("ul", { class: "motion-points" }, ...VECTOR_LESSON.points.map((point) => h("li", {}, point))),
-    h("h3", { class: "list-title" }, "確かめる"),
-    motionCheck(ctx, {
-      make: (rng) => vectorQuestion(rng, record, spans),
-      show: (q) => player.seek(q.u ?? 0, period),
-      mask: (on) => {
-        caption.mask(on);
-        panel.classList.toggle("ecg-masked", on);
-      },
-      intro: "模型をある時点で止めて、矢印の向きから波の向き・今の区分を問います（5問）。問題の間は、字幕と今の波の欄を伏せます。",
-    }),
-    h("h3", { class: "list-title" }, "見方"),
-    viewChips(views.map(([label, from]) => [label, () => frame(from)])),
-    toggle("電極と名前を出す", showNames, (on) => {
-      showNames = on;
-      for (const disc of discs) disc.visible = on;
-      buildLead();
-    }),
-    toggle("1拍のループ（点の列）を出す", showLoop, (on) => (showLoop = on)),
-    toggle("同じ面のほかの誘導の向きを薄く出す", showRefs, (on) => {
-      showRefs = on;
-      buildLead();
-    }),
-    h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms([...CONDUCTION_TERMS, "left-ventricle", "interventricular-septum"]),
-    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/electrodes" }, "電極の貼り方 ›"), h("a", { class: "ghost-button", href: "#/ecg" }, "心電図の一覧 ›")),
+    easyOnly(h("ul", { class: "motion-points" }, h("li", {}, VECTOR_LESSON.points[0]), h("li", {}, VECTOR_LESSON.points[2]))),
+    detailOnly(h("ul", { class: "motion-points" }, ...VECTOR_LESSON.points.map((point) => h("li", {}, point)))),
+    detailOnly(
+      h("h3", { class: "list-title" }, "確かめる"),
+      motionCheck(ctx, {
+        make: (rng) => vectorQuestion(rng, record, spans),
+        show: (q) => player.seek(q.u ?? 0, period),
+        mask: (on) => {
+          caption.mask(on);
+          panel.classList.toggle("ecg-masked", on);
+        },
+        intro: "模型をある時点で止めて、矢印の向きから波の向き・今の区分を問います（5問）。問題の間は、字幕と今の波の欄を伏せます。",
+      }),
+      h("h3", { class: "list-title" }, "見方"),
+      viewChips(views.map(([label, from]) => [label, () => frame(from)])),
+      toggle("電極と名前を出す", showNames, (on) => {
+        showNames = on;
+        for (const disc of discs) disc.visible = on;
+        buildLead();
+      }),
+      toggle("1拍のループ（点の列）を出す", showLoop, (on) => (showLoop = on)),
+      toggle("同じ面のほかの誘導の向きを薄く出す", showRefs, (on) => {
+        showRefs = on;
+        buildLead();
+      }),
+      h("h3", { class: "list-title" }, "関係する語"),
+      relatedTerms([...CONDUCTION_TERMS, "left-ventricle", "interventricular-septum"]),
+    ),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg" }, "‹ 心電図モニター"), h("a", { class: "ghost-button", href: "#/ecg/examples" }, "読んでみる ›")),
     credit("手足の誘導の向きは前額面の六軸（I 0°・II 60°・III 120°・aVF 90°・aVL −30°・aVR −150°）、胸の誘導の向きは心室の真ん中から電極への向き。矢印をそこへ落とした影は、実際の波とよく合う（代表の1拍で相関 0.9 前後）。"),
   );
+  panel.replaceChildren(screen.root);
   player.startHint();
 }
 
@@ -632,7 +675,7 @@ async function electrodeScene(ctx: AppContext, player: Player): Promise<void> {
     motionCheck(ctx, { make: (rng) => electrodeQuestion(rng), show: () => {}, mask: () => {}, intro: "電極を貼る所と、手足の電極の色を問います（5問）。" }),
     h("h3", { class: "list-title" }, "関係する語"),
     relatedTerms(["sternal-angle", "manubrium", "body-of-sternum", "second-rib", "fourth-rib", "fifth-rib", "clavicle", "costal-cartilages"]),
-    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/vector" }, "心臓の電気の向きと 12誘導 ›"), h("a", { class: "ghost-button", href: "#/ecg" }, "心電図の一覧 ›")),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg" }, "‹ 心電図モニター"), h("a", { class: "ghost-button", href: "#/ecg/vector" }, "心臓の電気の向き ›")),
     credit(),
   );
   void player;
@@ -740,31 +783,38 @@ async function exampleScreen(ctx: AppContext, example: EcgExample): Promise<void
   const group = ECG_GROUPS.find((g) => g.id === example.group);
   const list = ECG_EXAMPLES;
   const i = list.indexOf(example);
-  ctx.panel.replaceChildren(
+  const live = liveSpecById.get(example.id);
+  const screen = levelScreen();
+  screen.root.append(
     h("div", { class: "motion-head" }, h("h2", {}, example.ja), h("span", { class: "muted", lang: "en" }, example.en)),
+    screen.switcher,
     h("p", { class: "ecg-group-chip muted" }, group?.ja ?? ""),
-    h("p", { class: "motion-lead" }, example.lead),
+    h("p", { class: "motion-lead" }, live?.plain ?? example.lead),
+    h("div", { class: "nav-row ecg-monitor-link" }, h("a", { class: "primary", href: `#/ecg/monitor/${example.id}` }, "▶ モニターで動かして見る")),
     view.element,
     toggle("「ここを見る」の印を出す", true, (on) => view.setMarks(on)),
     h("h3", { class: "list-title" }, "読み方（ここを見る）"),
     h("ul", { class: "motion-points" }, ...example.look.map((line) => h("li", {}, label(line)))),
-    h("h3", { class: "list-title" }, "計測値（12SL の自動解析）"),
-    measuresBox(record, example),
-    h("p", { class: "home-note" }, "色の付いた値が、この見本で見る所です。実際の患者さんの記録なので、ほかの値が正常の外にあることもあります（脚ブロックや WPW 症候群では QRS が広い分 QT も長くなるなど）。"),
-    h("h3", { class: "list-title" }, "心臓のどこの話か"),
-    h("p", {}, example.where.text),
-    relatedTerms(example.where.terms),
-    h("div", { class: "nav-row" },
-      example.vector ? h("a", { class: "ghost-button", href: `#/ecg/vector/${example.id}` }, "電気の向きを3Dで見る ›") : "",
-      ["normal", "first-degree-av-block", "complete-av-block", "rbbb", "lbbb", "lafb", "wpw"].includes(example.id) ? h("a", { class: "ghost-button", href: "#/motions/conduction" }, "刺激伝導系の動き ›") : ""),
+    detailOnly(
+      h("h3", { class: "list-title" }, "計測値（自動解析）"),
+      measuresBox(record, example),
+      h("p", { class: "home-note" }, "色の付いた値が、この見本で見る所です。実際の患者さんの記録なので、ほかの値が正常の外にあることもあります（脚ブロックや WPW 症候群では QRS が広い分 QT も長くなるなど）。"),
+      h("h3", { class: "list-title" }, "心臓のどこの話か"),
+      h("p", {}, example.where.text),
+      relatedTerms(example.where.terms),
+      h("div", { class: "nav-row" },
+        example.vector ? h("a", { class: "ghost-button", href: `#/ecg/vector/${example.id}` }, "電気の向きを3Dで見る ›") : "",
+        ["normal", "first-degree-av-block", "complete-av-block", "rbbb", "lbbb", "lafb", "wpw"].includes(example.id) ? h("a", { class: "ghost-button", href: "#/motions/conduction" }, "刺激伝導系の動き ›") : ""),
+    ),
     h("h3", { class: "list-title" }, "覚えること"),
     h("ul", { class: "motion-points" }, ...example.points.map((point) => h("li", {}, point))),
     h("div", { class: "nav-row ecg-prevnext" },
       i > 0 ? h("a", { class: "ghost-button", href: `#/ecg/${list[i - 1].id}` }, `‹ ${list[i - 1].ja}`) : "",
       i + 1 < list.length ? h("a", { class: "ghost-button", href: `#/ecg/${list[i + 1].id}` }, `${list[i + 1].ja} ›`) : ""),
-    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg" }, "心電図の一覧 ›"), h("a", { class: "ghost-button", href: "#/ecg/quiz" }, "読む練習 ›")),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/examples" }, "見本の一覧 ›"), h("a", { class: "ghost-button", href: "#/ecg/quiz" }, "読む練習 ›")),
     credit(`この記録は PTB-XL の ${record.source.ptbxl} 番（判定 ${Object.keys(record.source.codes).join("・")}）。`),
   );
+  ctx.panel.replaceChildren(screen.root);
 }
 
 // ---------------------------------------------------------------- 読む練習
@@ -829,7 +879,7 @@ async function quizScreen(ctx: AppContext): Promise<void> {
   ctx.panel.replaceChildren(
     h("div", { class: "motion-head" }, h("h2", {}, "心電図を読む練習"), h("span", { class: "muted", lang: "en" }, "ECG reading quiz")),
     box,
-    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg" }, "心電図の一覧 ›")),
+    h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/examples" }, "見本の一覧 ›"), h("a", { class: "ghost-button", href: "#/ecg" }, "心電図モニター ›")),
     credit(),
   );
   intro();
