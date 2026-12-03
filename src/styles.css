@@ -1240,6 +1240,15 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 .look h4.list-title { margin: 6px 4px -4px; font-size: 14px; font-weight: 700; color: var(--muted); }
 .look h4.list-title .muted { font-weight: 400; }
 .look-back { width: 100%; text-align: center; text-decoration: none; }
+/* 臨床知識（#/clinical・調べるの結果の上）: 臨床項目の文は切らずに全部 */
+.clin-text { font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 86%, var(--surface)); }
+.clin-text mark, .clin-row mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 3px; }
+/* 系統の札は横に流す1列（一覧がすぐ見えるように） */
+.clin-systems { flex-wrap: nowrap; overflow-x: auto; margin: 2px -4px 4px; padding: 2px 4px; scrollbar-width: none; }
+.clin-systems::-webkit-scrollbar { display: none; }
+.clin-systems .chip { flex: none; min-height: 40px; white-space: nowrap; }
+.clin-system-title { padding-left: 8px; border-left: 4px solid var(--system); }
+.clin-system-title .muted { font-weight: 400; }
 @media (hover: hover) {
   .look-row:hover .look-ja { color: var(--accent); }
   .look-system:hover .look-system-name { color: var(--accent); }
@@ -1580,6 +1589,7 @@ body.no-tabs .topbar-search { margin-left: auto; }
 .fig-row .look-where { white-space: normal; }
 .look-figures { margin-bottom: 14px; }
 .look-figures .list-title { margin-top: 4px; }
+.look-list + .look-clinical, .look-more + .look-clinical { margin-top: 14px; }
 .look-more-row { min-height: 44px; color: var(--accent); font-size: 14px; font-weight: 600; }
 /* はじめにの3枚目の「コース」の見出しに添える一言 */
 .start-sub small { margin-left: 8px; font-size: 13px; font-weight: 500; color: var(--muted); }

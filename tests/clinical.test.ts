@@ -1,6 +1,6 @@
-import { termById } from "../src/content";
+import { systems, termById } from "../src/content";
 import clinicalJson from "../content/clinical.json";
-import { clinicalOf } from "../src/clinical";
+import { clinicalCount, clinicalEntries, clinicalOf, findClinical } from "../src/clinical";
 import { preferences } from "../src/settings";
 import { termCard } from "../src/ui/term-card";
 
@@ -44,5 +44,26 @@ describe("臨床項目", () => {
     withMode("beginner", () => expect(termCard(term).querySelector(".term-clinical")).toBeNull());
     // 臨床項目の無い語には欄を出さない
     withMode("detail", () => expect(termCard(termById.get("superior")!).querySelector(".term-clinical")).toBeNull());
+  });
+});
+
+describe("臨床知識（調べるの欄 #/clinical）", () => {
+  it("臨床項目を全部、系統の順に並べる", () => {
+    const entries = clinicalEntries();
+    expect(entries.length).toBe(clinicalCount);
+    const order = systems.map((system) => system.id);
+    for (let i = 1; i < entries.length; i++) {
+      expect(order.indexOf(entries[i].term.system)).toBeGreaterThanOrEqual(order.indexOf(entries[i - 1].term.system));
+    }
+  });
+
+  it("語の名前と、文の中の病名・症状で探せる（名前で当たったものが先）", () => {
+    const byName = findClinical("反回神経");
+    expect(byName[0].term.id).toBe("recurrent-laryngeal-nerve");
+    const byText = findClinical("心房細動");
+    expect(byText.length).toBeGreaterThan(0);
+    for (const entry of byText) expect(entry.text.includes("心房細動") || entry.term.ja.includes("心房細動")).toBe(true);
+    expect(findClinical("")).toEqual([]);
+    expect(findClinical("そんな語は無いぞ")).toEqual([]);
   });
 });

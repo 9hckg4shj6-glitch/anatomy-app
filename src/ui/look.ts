@@ -7,6 +7,8 @@ import { foldKeep, lookup, romajiToKana, suggest, type Hit } from "../search";
 import { figureHref, findFigures, findOrgans, organThumb, type FigureHit } from "../organ-figures";
 import { figureThumbElement } from "./figure-strip";
 import type { AppContext } from "./context";
+import { clinicalCount, findClinical } from "../clinical";
+import { clinicalRow } from "./clinical";
 import { itemRow } from "./study-hub";
 import { tabIntro } from "./tab-intro";
 
@@ -20,7 +22,7 @@ let lastQuery = "";
  * 調べる（#/look）: どこからでもすぐ1語を引く（実習・講義の間に。docs/普段使い.md「調べるの見直し」）。
  * 日本語・読み・英語・ラテン語・ローマ字の読み・自分のメモで探し、当たり方のよい順に、語の「覚えること」を添えて並べる。
  * コースの外の語も引ける（コースの語の後に「コースの外」の札を付けて）。見つからなければ「もしかして」。
- * 何も打っていないときは、最近見た語・★を付けた語・系統から探す（#/look/<系統ID>）・図鑑と臓器の図。
+ * 何も打っていないときは、最近見た語・★を付けた語・系統から探す（#/look/<系統ID>）・臨床知識（#/clinical）・図鑑と臓器の図。
  * 語を選ぶと図鑑のその語を3Dで開く。上の帯の虫めがねと / キーからもここへ来る
  */
 export async function look(ctx: AppContext, systemId = ""): Promise<void> {
@@ -40,8 +42,8 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
   }) as HTMLInputElement;
   /** 矢印キーで選んでいる結果の行（Enter で開く） */
   let active = 0;
-  // 矢印キーと Enter は語の行だけ（上の臓器の図の行は押して開く。Enter はこれまでどおりいちばん当たった語を開く）
-  const links = () => [...results.querySelectorAll<HTMLAnchorElement>("a.look-row:not(.fig-row, .look-more-row)")];
+  // 矢印キーと Enter は語の行だけ（上の臓器の図・臨床知識の行は押して開く。Enter はこれまでどおりいちばん当たった語を開く）
+  const links = () => [...results.querySelectorAll<HTMLAnchorElement>("a.look-row:not(.fig-row, .clin-row, .look-more-row)")];
   const setActive = (index: number) => {
     const list = links();
     if (!list.length) return;
@@ -59,10 +61,11 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     const marks = markers(query);
     active = 0;
     const figures = figureBlock(query, !hits.length);
+    const clinical = clinicalBlock(query, !hits.length);
     if (!hits.length) {
       const near = suggest(query);
       results.replaceChildren(
-        figures,
+        figures, clinical,
         h("p", { class: "look-count" }, `「${query}」という語は見つかりませんでした。`),
         near.length ? h("h3", { class: "list-title" }, "もしかして") : "",
         near.length ? h("ul", { class: "home-card look-list" }, ...near.map((term) => lookRow({ term, score: 0, via: "ja", inCourse: inCourse(term.id) }, []))) : "",
@@ -72,11 +75,14 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     }
     const shown = all ? hits : hits.slice(0, FIRST_RESULTS);
     const outside = hits.filter((hit) => !hit.inCourse).length;
+    // 語が少ない（病名・症状を打った）ときは臨床知識を語の上に、語が多いときは語の下に
+    const clinicalFirst = hits.length <= 3;
     results.replaceChildren(
-      figures,
+      figures, clinicalFirst ? clinical : "",
       h("p", { class: "look-count" }, `${hits.length}語`, outside ? h("span", { class: "muted" }, `（うちコースの外 ${outside}語）`) : ""),
       h("ul", { class: "home-card look-list" }, ...shown.map((hit) => lookRow(hit, marks))),
       shown.length < hits.length ? h("button", { class: "ghost-button look-more", type: "button", onClick: () => show(true) }, `さらに ${hits.length - shown.length}語を表示`) : "",
+      clinicalFirst ? "" : clinical,
     );
     if (document.activeElement === search) setActive(0);
   };
@@ -117,7 +123,7 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
   }
 }
 
-/** 何も打っていないときの欄: 最近見た語・★を付けた語・系統から探す・3Dで調べる */
+/** 何も打っていないときの欄: 最近見た語・★を付けた語・系統から探す・臨床知識・3Dで調べる */
 function restSections(): (HTMLElement | "")[] {
   const recent = recentTerms().flatMap((id) => termById.get(id) ?? []);
   const starred = starredIds().flatMap((id) => termById.get(id) ?? []).sort((a, b) => a.yomi.localeCompare(b.yomi, "ja"));
@@ -136,6 +142,10 @@ function restSections(): (HTMLElement | "")[] {
     starred.some((term) => !inCourse(term.id)) ? h("p", { class: "home-note" }, "★の中には、今のコースに入っていない語もあります。") : "",
     h("h3", { class: "list-title" }, "系統から探す"),
     h("div", { class: "look-systems" }, ...tiles),
+    h("h3", { class: "list-title" }, "臨床知識"),
+    h("ul", { class: "home-card home-list" },
+      itemRow("#/clinical", "clinical", "#2e8b6e", "臨床知識", "国家試験によく出る病気・症状・検査を、語ごとに1文で。系統ごとに読める", `${clinicalCount}項目`),
+    ),
     h("h3", { class: "list-title" }, "3Dで調べる"),
     h("ul", { class: "home-card home-list" },
       itemRow("#/explore", "explore", "#2f78b0", "図鑑", "人体を回して、タップした所の名前を見る"),
@@ -195,6 +205,28 @@ function figureBlock(query: string, loose: boolean): HTMLElement | "" {
     h("h3", { class: "list-title" }, "臓器の図"),
     h("ul", { class: "home-card look-list" }, ...rows.slice(0, FIGURE_ROWS),
       h("li", {}, h("a", { class: "look-row look-more-row", href: more }, rows.length > FIGURE_ROWS ? `ほかの図も臓器の図で探す（あと ${rows.length - FIGURE_ROWS}）` : "図に載っている部位の名前でも探す"))),
+  );
+}
+
+/** 調べるの結果の上に出す臨床知識の数 */
+const CLINICAL_ROWS = 2;
+
+/**
+ * 調べるの結果の上の「臨床知識」: 病名・症状など、臨床項目の文の中に打った言葉があるもの（「骨折」「麻痺」「心筋梗塞」）。
+ * 語の名前で当たる語は語の結果に出るので、ここは文の中で当たったものだけを2つまで（2字以上のとき。語が1つも無いときは1字でも）。
+ * 語が3つまでなら語の上に、それより多ければ語の下に出す。
+ * 全部は「臨床知識」（#/clinical/find/<言葉>）で
+ */
+function clinicalBlock(query: string, loose: boolean): HTMLElement | "" {
+  if (!loose && foldKeep(query).replace(/\s+/g, "").length < 2) return "";
+  const key = foldKeep(query).replace(/\s+/g, "");
+  const hits = findClinical(query).filter((entry) => loose || foldKeep(entry.text).includes(key));
+  if (!hits.length) return "";
+  return h("div", { class: "look-figures look-clinical" },
+    h("h3", { class: "list-title" }, "臨床知識"),
+    h("ul", { class: "home-card look-list" }, ...hits.slice(0, CLINICAL_ROWS).map((entry) => clinicalRow(entry, [key])),
+      h("li", {}, h("a", { class: "look-row look-more-row", href: `#/clinical/find/${encodeURIComponent(query)}` },
+        hits.length > CLINICAL_ROWS ? `臨床知識ですべて見る（あと ${hits.length - CLINICAL_ROWS}）` : "臨床知識で探す"))),
   );
 }
 
