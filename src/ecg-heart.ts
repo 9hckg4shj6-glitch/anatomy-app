@@ -156,11 +156,12 @@ vec2 heartExcite() {
         excite = k > 0.3 && k < 0.55 ? 0.55 : 0.0;
       }
     } else if (uP.x >= 0.0) {
-      // P 波: 洞房結節から広がる
-      float reach = vAT * uP.y * 0.92;
+      // P 波: 洞房結節から広がる。先端は広がる時間の 1/4 ほどの幅の帯で、後ろへなじむ（今伝わっている所）
+      float spread = uP.y * 0.92;
+      float reach = vAT * spread;
       if (uP.x >= reach) {
         excite = uP.x < uP.y ? 1.0 : clamp(1.0 - (uP.x - uP.y) / 0.15, 0.0, 1.0);
-        front = uP.x - reach < 0.014 ? 1.0 : 0.0;
+        front = 1.0 - smoothstep(0.0, max(0.018, spread * 0.24), uP.x - reach);
       }
     }
   } else {
@@ -169,7 +170,7 @@ vec2 heartExcite() {
     if (uV.x > -5.0 && !(hurt && old)) {
       float t0 = vVT * uV.y;
       if (uV.x >= t0) {
-        if (uV.x - t0 < 0.012) front = 1.0;
+        front = 1.0 - smoothstep(0.0, max(0.016, uV.y * 0.24), uV.x - t0);
         if (uV.x < uV.z) excite = 1.0;
         else if (uV.x < uV.w) excite = 1.0 - (uV.x - uV.z) / (uV.w - uV.z);
       }
@@ -207,6 +208,58 @@ vModel = position;
 `;
 
 const MOVE = /* glsl */ `transformed += (_dv.xyz * uContract.y + _da.xyz * uContract.x) * uMove;`;
+
+/** 刺激伝導系の光り方（glow 通ったあと・tip 今通っている所・blocked 塞がった所）。副伝導路を出さないときは false */
+const COND_GLSL = /* glsl */ `
+uniform vec4 uCond;
+uniform vec4 uCond2;
+uniform float uKent;
+varying vec3 vN;
+varying vec3 vView;
+varying vec3 vCond;
+bool condLight(out float glow, out float tip, out bool blocked) {
+  int branch = int(vCond.x + 0.5);
+  float ms = vCond.y;
+  float along = vCond.z;
+  glow = 0.0;
+  tip = 0.0;
+  blocked = false;
+  if (branch == 8 && uKent < 0.5) return false;
+  float rel = uCond.x;
+  if (branch == 1) {
+    // 洞房結節: P 波の初めに光る
+    if (uCond2.w >= 0.0) { tip = 1.0 - smoothstep(0.0, 0.05, uCond2.w); glow = 1.0 - smoothstep(0.03, 0.12, uCond2.w); }
+  } else if (branch == 2) {
+    if (uCond2.z > 1.5) blocked = true;
+    else if (uCond2.z > 0.5) glow = 1.0;
+  } else if (rel > -5.0) {
+    if (branch == 3) {
+      // 房室束: QRS の 45 ms 前から 5 ms 前まで
+      float f = (rel + 0.045) / 0.04;
+      tip = 1.0 - smoothstep(0.0, 0.25, abs(along - f));
+      glow = f > along && rel < uCond.y ? 1.0 : 0.0;
+    } else if (branch == 8) {
+      float f = (rel + 0.014) / 0.014;
+      tip = 1.0 - smoothstep(0.0, 0.3, abs(along - f));
+      glow = f > along && rel < uCond.y ? 1.0 : 0.0;
+    } else {
+      // 脚・プルキンエ線維: 心筋と同じ物差し（その広がり方の時刻の 0〜1 × QRS の長さ）
+      bool right = branch == 4 || branch == 6;
+      int block = int(uCond2.y + 0.5);
+      bool off = (block == 1 && right) || (block == 2 && !right);
+      float at = ((ms + uCond2.x) - uCond.z) / (uCond.w - uCond.z) * uCond.y;
+      if (off && ((branch == 4 || branch == 5) && along > 0.3 || branch == 6 || branch == 7)) {
+        // 塞がった脚の先と、その先のプルキンエ線維は光らない
+        blocked = (branch == 4 || branch == 5) && along < 0.42 && rel >= at;
+      } else {
+        tip = 1.0 - smoothstep(0.0, 0.016, abs(rel - at));
+        glow = rel >= at && rel < uCond.y + 0.03 ? 1.0 : 0.0;
+      }
+    }
+  }
+  return true;
+}
+`;
 
 /** 心筋の材質の色（光の計算の中で使うので線形の値。#c4675d・切り口 #d98c7f・興奮 #ffd23f・興奮の先端 #fff6c8・急性の梗塞 #8e44ad・瘢痕 #a29d96） */
 const COLORS_GLSL = /* glsl */ `
@@ -251,6 +304,8 @@ export async function loadRealHeart(): Promise<RealHeart> {
     // x 遅らせる ms（WPW）・y 塞がった脚（1 右・2 左）・z 房室結節（0 なし・1 通す・2 止める）・w P 波の始まりからの時刻（s）
     uCond2: { value: new THREE.Vector4(0, 0, 0, -1) },
     uKent: { value: 0 },
+    // 実際の時計（秒。光の輪の明滅。モニターの時刻はスローで遅くなるので別に持つ）
+    uNow: { value: 0 },
   };
 
   const muscle = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0 });
@@ -269,13 +324,13 @@ export async function loadRealHeart(): Promise<RealHeart> {
   vec3 col = cut ? HEART_CUT : HEART_MUSCLE;
   vec2 ex = heartExcite();
   col = mix(col, HEART_EXCITED, 0.62 * ex.x);
-  col = mix(col, HEART_FRONT, 0.9 * ex.y);
+  col = mix(col, HEART_FRONT, 0.92 * ex.y);
   bool old;
   if (!heartAtrial() && heartInjured(old)) col = mix(col, old ? HEART_SCAR : HEART_ACUTE, old ? 0.78 : 0.55);
   // くぼみの奥は暗く（切り口は平らなので暗くしない）
   col *= cut ? 1.0 : mix(0.42, 1.0, vAo);
   diffuseColor.rgb = col;
-  totalEmissiveRadiance += HEART_EXCITED * 0.16 * ex.x + HEART_FRONT * 0.4 * ex.y;
+  totalEmissiveRadiance += HEART_EXCITED * 0.16 * ex.x + HEART_FRONT * 0.85 * ex.y;
 }`);
   };
 
@@ -315,15 +370,13 @@ void main() {
   vec2 ex = heartExcite();
   vec3 col = mix(GHOST_BASE, GHOST_EXCITED, ex.x);
   col = mix(col, GHOST_FRONT, ex.y);
-  float a = pow(rim, 2.2) * (0.42 + 0.4 * ex.x) + 0.035 + 0.12 * ex.x;
+  float a = pow(rim, 2.2) * (0.42 + 0.4 * ex.x) + 0.035 + 0.12 * ex.x + 0.22 * ex.y;
   gl_FragColor = vec4(col, a);
 }`,
   });
 
   // 刺激伝導系: ふだんは金色、興奮が通る所は白く光り、通ったあとは黄色。塞がった所は赤
-  const conduction = new THREE.ShaderMaterial({
-    uniforms,
-    vertexShader: /* glsl */ `
+  const conductionVertex = (push: boolean) => /* glsl */ `
 ${VARYINGS_VERTEX}
 attribute vec4 _cond;
 varying vec3 vN;
@@ -332,69 +385,61 @@ varying vec3 vCond;
 void main() {
   vec3 transformed = position;
   ${MOVE}
+  ${push ? "transformed += normal * HALO_PUSH;" : ""}
   vCond = vec3(_cond.x, _cond.y / 10.0, _cond.z / 1000.0);
   vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
   vN = normalize(normalMatrix * normal);
   vView = -mv.xyz;
   gl_Position = projectionMatrix * mv;
-}`,
+}`;
+  const conduction = new THREE.ShaderMaterial({
+    uniforms,
+    vertexShader: conductionVertex(false),
     fragmentShader: /* glsl */ `
-uniform vec4 uCond;
-uniform vec4 uCond2;
-uniform float uKent;
-varying vec3 vN;
-varying vec3 vView;
-varying vec3 vCond;
+${COND_GLSL}
 void main() {
-  int branch = int(vCond.x + 0.5);
-  float ms = vCond.y;
-  float along = vCond.z;
-  if (branch == 8 && uKent < 0.5) discard;
+  float glow;
+  float tip;
+  bool blocked;
+  if (!condLight(glow, tip, blocked)) discard;
   vec3 base = vec3(0.86, 0.62, 0.05);
   vec3 lit = vec3(1.0, 0.86, 0.3);
   vec3 spark = vec3(1.0, 0.99, 0.88);
   vec3 red = vec3(1.0, 0.25, 0.22);
-  float glow = 0.0;
-  float tip = 0.0;
-  bool blocked = false;
-  float rel = uCond.x;
-  if (branch == 1) {
-    // 洞房結節: P 波の初めに光る
-    if (uCond2.w >= 0.0) { tip = 1.0 - smoothstep(0.0, 0.05, uCond2.w); glow = 1.0 - smoothstep(0.03, 0.12, uCond2.w); }
-  } else if (branch == 2) {
-    if (uCond2.z > 1.5) blocked = true;
-    else if (uCond2.z > 0.5) glow = 1.0;
-  } else if (rel > -5.0) {
-    if (branch == 3) {
-      // 房室束: QRS の 45 ms 前から 5 ms 前まで
-      float f = (rel + 0.045) / 0.04;
-      tip = 1.0 - smoothstep(0.0, 0.18, abs(along - f));
-      glow = f > along && rel < uCond.y ? 1.0 : 0.0;
-    } else if (branch == 8) {
-      float f = (rel + 0.014) / 0.014;
-      tip = 1.0 - smoothstep(0.0, 0.25, abs(along - f));
-      glow = f > along && rel < uCond.y ? 1.0 : 0.0;
-    } else {
-      // 脚・プルキンエ線維: 心筋と同じ物差し（その広がり方の時刻の 0〜1 × QRS の長さ）
-      bool right = branch == 4 || branch == 6;
-      int block = int(uCond2.y + 0.5);
-      bool off = (block == 1 && right) || (block == 2 && !right);
-      if (off && ((branch == 4 || branch == 5) && along > 0.3 || branch == 6 || branch == 7)) {
-        // 塞がった脚の先と、その先のプルキンエ線維は光らない
-        float at = ((ms + uCond2.x) - uCond.z) / (uCond.w - uCond.z) * uCond.y;
-        blocked = (branch == 4 || branch == 5) && along < 0.42 && rel >= at;
-      } else {
-        float at = ((ms + uCond2.x) - uCond.z) / (uCond.w - uCond.z) * uCond.y;
-        tip = 1.0 - smoothstep(0.0, 0.012, abs(rel - at));
-        glow = rel >= at && rel < uCond.y + 0.03 ? 1.0 : 0.0;
-      }
-    }
-  }
   float rim = abs(dot(normalize(vN), normalize(vView)));
   vec3 col = mix(base * (0.7 + 0.3 * rim), lit, glow * 0.85);
   col = mix(col, spark, tip);
   if (blocked) col = red;
   gl_FragColor = vec4(col, 1.0);
+}`,
+  });
+
+  // 光の輪: 合図が今通っている所だけ、管より太く、心筋を透かして光る（足し算で重ねる）。
+  // 房室結節は待っている間ゆっくり明滅し、止めているときは赤く光る
+  const halo = new THREE.ShaderMaterial({
+    uniforms,
+    transparent: true,
+    depthWrite: false,
+    depthTest: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: `#define HALO_PUSH 0.16\n${conductionVertex(true)}`,
+    fragmentShader: /* glsl */ `
+uniform float uNow;
+${COND_GLSL}
+void main() {
+  float glow;
+  float tip;
+  bool blocked;
+  if (!condLight(glow, tip, blocked)) discard;
+  int branch = int(vCond.x + 0.5);
+  float soft = pow(abs(dot(normalize(vN), normalize(vView))), 1.6);
+  float pulse = 0.55 + 0.45 * sin(uNow * 7.0);
+  float a = tip;
+  vec3 col = vec3(1.0, 0.95, 0.72);
+  if (branch == 2 && glow > 0.5) a = max(a, 0.75 * pulse);
+  if (blocked) { col = vec3(1.0, 0.3, 0.25); a = max(a, 0.6 + 0.3 * pulse); }
+  if (a < 0.02) discard;
+  gl_FragColor = vec4(col * a * soft, 1.0);
 }`,
   });
 
@@ -412,6 +457,14 @@ void main() {
     if (name === "ghost") part.renderOrder = 8;
     if (name === "conduction") part.renderOrder = 6;
     root.add(part);
+    if (name === "conduction") {
+      const glow = new THREE.Mesh(geometry, halo);
+      glow.name = "conduction-halo";
+      glow.frustumCulled = false;
+      glow.userData.pick = false;
+      glow.renderOrder = 9;
+      root.add(glow);
+    }
   }
 
   const norm = extras.norm;
@@ -421,6 +474,7 @@ void main() {
     view: extras.plane.normal,
     paint(frame) {
       uniforms.uTime.value = frame.time;
+      uniforms.uNow.value = performance.now() / 1000;
       uniforms.uAtria.value = ATRIA_INDEX[frame.atria];
       uniforms.uP.value.set(frame.pRel ?? -1, Math.max(0.05, frame.pDur));
       uniforms.uFlutter.value = frame.flutter;

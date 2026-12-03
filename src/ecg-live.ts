@@ -424,6 +424,63 @@ export function liveState(live: Live, time: number): LiveState {
   return { wave, beat: active, next, p, avn, ventricle, atrium, hr };
 }
 
+/**
+ * 伝わる所でスロー（docs/心電図の見せ方.md ⑥）。興奮が広がる間は 0.1 秒ほどしかなく、そのままでは光が一瞬で全体に回って見えるので、
+ * その間だけ時計を遅くする。spread は P 波（洞房結節から心房へ）とヒス束から QRS 波の終わりまで、wait は房室結節で待つ間
+ */
+export const SPREAD_RATE = { spread: 0.14, wait: 0.4 } as const;
+/** ヒス束を通るのは QRS 波の始まりの何秒前からか（src/ecg-heart.ts の房室束と同じ） */
+const HIS_LEAD = 0.05;
+
+/** 今の時計の進み方（1 はそのまま、小さいほどゆっくり）。端は 0.02 秒かけてなめらかに */
+export function spreadRate(live: Live, time: number): number {
+  const edge = 0.02;
+  const inside = (a: number, b: number) => (b <= a ? 0 : smooth(a - edge, a, time) * (1 - smooth(b, b + edge, time)));
+  let spread = 0;
+  let wait = 0;
+  if (live.spec.atria === "sinus" || live.spec.atria === "dissociated") {
+    for (const p of psAround(live, time - 1, time + 1)) spread = Math.max(spread, inside(p.on - 0.01, p.off));
+  }
+  for (const b of beatsAround(live, time - 1, time + 1)) {
+    const through = b.kind !== "ectopic" && b.kind !== "escape";
+    spread = Math.max(spread, inside(b.qrs[0] - (through ? HIS_LEAD : 0.01), b.qrs[1] + 0.01));
+    if (through && b.p) wait = Math.max(wait, inside(b.p[1], b.qrs[0] - HIS_LEAD));
+  }
+  return Math.min(1 - (1 - SPREAD_RATE.spread) * spread, 1 - (1 - SPREAD_RATE.wait) * wait);
+}
+
+/**
+ * 今、合図がある所（3Dの札を光らせる。null はどこも伝わっていない間）。順に 洞房結節 → 心房 → 房室結節 → ヒス束 → 脚と心室。
+ * 脚ブロックは、先に興奮する側から遅れる側へ移る
+ */
+export function signalAt(live: Live, time: number): HeartFocus[] | null {
+  const s = live.spec;
+  if (s.atria === "sinus" || s.atria === "dissociated") {
+    for (const p of psAround(live, time - 1, time + 1)) {
+      if (time >= p.on && time < p.on + 0.03) return ["san", "ra"];
+      if (time >= p.on + 0.03 && time < p.off) return ["ra", "la"];
+      // 3度房室ブロック: 房室結節で止まる
+      if (s.atria === "dissociated" && time >= p.off && time < p.off + 0.12) return ["avn"];
+    }
+  }
+  for (const b of beatsAround(live, time - 1, time + 1)) {
+    const [q0, q1] = b.qrs;
+    if (time >= q0 && time < q1) {
+      const half = time < (q0 + q1) / 2;
+      if (b.kind === "ectopic") return ["ectopic", "lv", "rv"];
+      if (b.kind === "escape") return ["escape", "rv", "lv"];
+      if (s.ventricles === "wpw") return half ? ["kent", "rv"] : ["his", "rv", "lv"];
+      if (s.ventricles === "rbbb") return half ? ["lbb", "lv"] : ["rv"];
+      if (s.ventricles === "lbbb") return half ? ["rbb", "rv"] : ["lv"];
+      return half ? ["rbb", "lbb", "rv", "lv"] : ["purkinje", "rv", "lv"];
+    }
+    if (b.kind === "ectopic" || b.kind === "escape") continue;
+    if (time >= q0 - HIS_LEAD && time < q0) return ["his", "avn"];
+    if (b.p && time >= b.p[1] && time < q0 - HIS_LEAD) return ["avn"];
+  }
+  return null;
+}
+
 /** 今の一言（モニターの上）。title は波の名前、note は日常の言葉で */
 export function liveCaption(spec: LiveSpec, state: LiveState): { title: string; note: string } {
   const kind = state.beat?.kind;

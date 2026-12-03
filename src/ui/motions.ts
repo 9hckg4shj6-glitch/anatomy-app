@@ -134,6 +134,8 @@ export class Player {
   stepLabel = "この時期を見る";
   /** 今の区分の実際の長さ（秒。字幕が入れる。わからないときは null） */
   spanSeconds: number | null = null;
+  /** 時刻ごとの進み方（速さに掛ける。心電図モニターの「伝わる所でスロー」。null はそのまま） */
+  rateAt: ((time: number) => number) | null = null;
   private last = 0;
   private readonly frames: ((time: number, dt: number) => void)[] = [];
   private readonly listeners: (() => void)[] = [];
@@ -142,7 +144,7 @@ export class Player {
     ctx.viewer.onTick = (now) => {
       const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0;
       this.last = now;
-      const step = this.playing ? dt * playRate(this.speed, this.guided, this.spanSeconds) : 0;
+      const step = this.playing ? dt * playRate(this.speed, this.guided, this.spanSeconds) * (this.rateAt?.(this.time) ?? 1) : 0;
       this.time += step;
       for (const frame of this.frames) frame(this.time, step);
     };
@@ -187,6 +189,7 @@ export class Player {
   stop(): void {
     const viewer = this.ctx.viewer;
     viewer.onTick = null;
+    this.rateAt = null;
     viewer.setDots(null);
     viewer.setSchematic(null);
     viewer.setTags(null);

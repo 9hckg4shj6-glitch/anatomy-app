@@ -3,7 +3,7 @@ import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import { LEADS, loadEcgRecord, type Lead } from "../ecg";
 import {
-  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, stepAt, stepView, WAVE_WORDS, watchParts,
+  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, signalAt, spreadRate, stepAt, stepView, WAVE_WORDS, watchParts,
   type BeatStep, type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
 } from "../ecg-live";
 import { loadRealHeart, type HeartFrame, type HeartMap, type HeartSpot, type RealHeart } from "../ecg-heart";
@@ -28,7 +28,7 @@ const MARK_COLOR: Record<LiveMark["kind"], string> = { p: "#ffd23f", qrs: "#ff6b
 const MARK_LABEL: Record<LiveMark["kind"], string> = { p: "P", qrs: "QRS", t: "T", pvc: "PVC" };
 /** 速さ（アプリを開いている間だけ覚えておく） */
 const SPEEDS = [{ value: 1, label: "ふつう" }, { value: 0.5, label: "ゆっくり" }, { value: 0.25, label: "とてもゆっくり" }];
-const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false, ladder: true };
+const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false, ladder: true, slow: true };
 /** 心臓の形: 本物の形（BodyParts3D を四腔断面で切ったもの。src/ecg-heart.ts）・模式図（動きの図鑑の「わかりやすい模型」） */
 type HeartKind = "real" | "schematic";
 /** 時間の幅（1画面の秒数を割る数）。大きくしたときに選べる */
@@ -55,6 +55,8 @@ class MonitorView {
   private readonly heart = h("span", { class: "ecg-monitor-heart", "aria-hidden": "true" }, "♥");
   private readonly rate = h("b", { class: "ecg-monitor-rate" }, "--");
   private readonly title = h("b", { class: "ecg-monitor-title" });
+  /** 伝わる所でスローにしている間に出す札 */
+  private readonly slowBadge = h("span", { class: "ecg-monitor-slow", title: "伝わる所はスローで見せています（欄の「見せ方」で切り替え）" }, "スロー");
   private readonly note = h("span", { class: "ecg-monitor-note" });
   private readonly zoomLabel = h("span", { class: "ecg-monitor-zoom-label" });
   private readonly zoomBar: HTMLElement;
@@ -118,7 +120,9 @@ class MonitorView {
     this.element = h("div", { class: "ecg-monitor" },
       h("div", { class: "ecg-monitor-top" },
         this.play,
-        h("span", { class: "ecg-monitor-hr", title: "心拍数（1分あたり）" }, this.heart, this.rate, h("small", {}, "/分")),
+        h("span", { class: "ecg-monitor-hr-box" },
+          h("span", { class: "ecg-monitor-hr", title: "心拍数（1分あたり）" }, this.heart, this.rate, h("small", {}, "/分")),
+          this.slowBadge),
         h("span", { class: "ecg-monitor-text", "aria-live": "polite" }, this.title, this.note),
         this.bigButton,
       ),
@@ -256,6 +260,12 @@ class MonitorView {
   say(title: string, note: string): void {
     if (this.title.textContent !== title) this.title.textContent = title;
     if (this.note.textContent !== note) this.note.textContent = note;
+  }
+
+  /** 伝わる所でスローにしているか（札を出す） */
+  slow(on: boolean): void {
+    // 場所は空けたままにする（出たり消えたりで心拍数の数字が上下しないように）
+    if (this.slowBadge.classList.contains("on") !== on) this.slowBadge.classList.toggle("on", on);
   }
 
   showRate(hr: number | null): void {
@@ -699,6 +709,8 @@ interface HeartStage {
   reframe(inset: number): void;
   /** 1拍ずつ説明: 今のコマで光る所の札に「ここ」の印（ほかの札は薄く）。null で戻す */
   focus(keys: HeartFocus[] | null): void;
+  /** 再生中: 今合図がある所の札を光らせる（src/ecg-live.ts の signalAt）。null で戻す */
+  now(keys: HeartFocus[] | null): void;
 }
 
 type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"]; term?: string; easy?: boolean; key?: HeartFocus };
@@ -707,6 +719,11 @@ type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"];
 function tagFocus() {
   let entries: [HeartFocus | undefined, HTMLElement][] = [];
   let keys: HeartFocus[] | null = null;
+  let nowKeys: HeartFocus[] | null = null;
+  let nowText = "";
+  const applyNow = () => {
+    for (const [key, element] of entries) element.classList.toggle("ecg-now", !!nowKeys && !!key && nowKeys.includes(key));
+  };
   const apply = () => {
     // 「ここ」の字は、keys の順でいちばん初めに見えている札だけ
     const first = keys?.find((k) => entries.some(([key]) => key === k));
@@ -721,6 +738,14 @@ function tagFocus() {
     place(next: [HeartFocus | undefined, HTMLElement][]) {
       entries = next;
       apply();
+      applyNow();
+    },
+    now(next: HeartFocus[] | null) {
+      const text = next?.join() ?? "";
+      if (text === nowText) return;
+      nowText = text;
+      nowKeys = next;
+      applyNow();
     },
     focus(next: HeartFocus[] | null) {
       keys = next;
@@ -796,6 +821,7 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
       marks.place(shown.map((t) => [t.key, elements.get(t)!]));
     },
     focus: marks.focus,
+    now: marks.now,
     frame(at, state, live) {
       const s = live.spec;
       const beat = state.beat;
@@ -892,7 +918,7 @@ function schematicStage(ctx: AppContext): HeartStage {
       const hurt = injured(s.injury, x, y, region);
       if (region === "ra" || region === "la") {
         let strength = 0;
-        let edge = false;
+        let edge = 0;
         if (s.atria === "af") {
           // 心房細動: あちこちが細かくばらばらに明滅する
           const v = Math.sin(x * 1.7 + time * 41) + Math.sin(y * 2.3 - time * 37) + Math.sin((x - y) * 1.1 + time * 29);
@@ -902,23 +928,26 @@ function schematicStage(ctx: AppContext): HeartStage {
           if (region === "ra") {
             const d = frac(Math.atan2(y - FLUTTER_CENTER[1], x - FLUTTER_CENTER[0]) / (Math.PI * 2) - phase);
             strength = d < 0.22 ? 1 : 0;
-            edge = d < 0.04;
+            edge = d < 0.04 ? 1 : 0;
           } else strength = frac(phase) > 0.3 && frac(phase) < 0.55 ? 0.55 : 0;
         } else if (pRel !== null) {
           // P 波: 洞房結節から広がる
           const reach = (Math.hypot(x - SAN[0], y - SAN[1]) / 11) * pDur * 0.85;
           if (pRel >= reach) {
             strength = pRel < pDur ? 1 : clamp01(1 - (pRel - pDur) / 0.15);
-            edge = pRel - reach < 0.015;
+            edge = 1 - clamp01((pRel - reach) / Math.max(0.018, pDur * 0.22));
           }
         }
-        if (strength) out.lerp(edge ? front : excited, edge ? 0.9 : 0.62 * strength);
+        if (strength) out.lerp(excited, 0.62 * strength);
+        if (edge) out.lerp(front, 0.92 * edge);
       } else if (beat && vRel !== null && !(hurt && old)) {
         const t0 = ventricularTime(s, beat.kind, x, y, region);
         if (vRel >= t0) {
-          if (vRel - t0 < 0.012) out.lerp(front, 0.9);
-          else if (vRel < tOn) out.lerp(excited, 0.62);
+          if (vRel < tOn) out.lerp(excited, 0.62);
           else if (vRel < tOff) out.lerp(excited, 0.62 * (1 - (vRel - tOn) / (tOff - tOn)));
+          // 先端（今伝わっている所）は白く光る帯で、後ろへなじむ
+          const edge = 1 - clamp01((vRel - t0) / 0.02);
+          if (edge > 0) out.lerp(front, 0.92 * edge);
         }
       }
       if (hurt) out.lerp(old ? scar : acute, old ? 0.75 : 0.5);
@@ -972,6 +1001,7 @@ function schematicStage(ctx: AppContext): HeartStage {
       marks.place(shown.map((t) => [t.key, elements.get(t)!]));
     },
     focus: marks.focus,
+    now: marks.now,
     frame(at, state, current) {
       paint(at, state, current);
       sparks(at, state, current);
@@ -1096,6 +1126,11 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   player.onChange(showPlay);
   showPlay();
   player.speed = remembered.speed;
+  // 伝わる所でスロー: 興奮が広がる 0.1 秒ほどの間だけ時計を遅くする（src/ecg-live.ts の spreadRate）
+  const useSlow = (on: boolean) => {
+    player.rateAt = on ? (time) => spreadRate(live, time) : null;
+  };
+  useSlow(remembered.slow);
 
   // 3Dの心臓（本物の形・模式図。選び直すと置きかえる）
   let stage: HeartStage | null = null;
@@ -1133,6 +1168,8 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     const at = inspect ?? time;
     const state = liveState(live, at);
     stage?.frame(at, state, live);
+    stage?.now(tour ? null : signalAt(live, at));
+    monitor.slow(!tour && inspect === null && player.playing && !!player.rateAt && spreadRate(live, at) < 0.9);
     monitor.draw(time, inspect);
     if (tour) monitor.say(`${live.spec.label}の1拍`, "明るい所の波と、上の心臓の光る所を見比べる。波を押すとそのコマへ");
     else {
@@ -1263,7 +1300,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   screen.root.append(
     h("div", { class: "motion-head" }, h("h2", {}, "心電図モニター"), h("span", { class: "muted", lang: "en" }, "ECG monitor")),
     screen.switcher,
-    h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の光っている所と、今描いている波を見比べてください。波を押すとその瞬間で止まり、横になぞると前後へ動かせます。モニターの「1拍ずつ説明」で、1拍を P 波から T 波まで1コマずつ見られます。⤢ で大きくできます。"),
+    h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の白く光る帯が、今まさに電気が伝わっている所です（通り終わった所は黄色）。合図が伝わる間は一瞬なので、そこだけスローになります。今合図がある所は、札も光ります。波を押すとその瞬間で止まり、横になぞると前後へ動かせます。モニターの「1拍ずつ説明」で、1拍を P 波から T 波まで1コマずつ見られます。⤢ で大きくできます。"),
     h("h3", { class: "list-title" }, "心臓の状態を選ぶ"),
     h("div", { class: "ecg-live-choices" }, ...easySpecs.map(specButton)),
     detailOnly(
@@ -1295,7 +1332,11 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
       player.speed = value;
       remembered.speed = value;
     })),
-    h("p", { class: "home-note" }, "ゆっくりにしても、モニターの心拍数は実際の値です。"),
+    toggle("伝わる所はスローで見せる（心房と心室に電気が広がる間・房室結節で待つ間）", remembered.slow, (on) => {
+      remembered.slow = on;
+      useSlow(on);
+    }),
+    h("p", { class: "home-note" }, "ゆっくり・スローにしても、モニターの心拍数は実際の値です。"),
     h("div", { class: "motion-switch" }, segmented<HeartKind>("心臓の形", [{ value: "real", label: "本物の形" }, { value: "schematic", label: "模式図" }], remembered.model, (value) => {
       remembered.model = value;
       void useHeart(value);
