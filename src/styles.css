@@ -441,6 +441,15 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .term-point { margin-top: 14px; padding: 12px 14px; border-radius: 12px; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
 .term-point-label { display: block; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--accent); }
 .term-point p { margin: 4px 0 0; font-size: 17px; line-height: 1.7; }
+/* 臨床項目（なぜ大事かの1文）。いつも閉じて出し、押すと開く */
+.term-clinical { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+.term-clinical > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; cursor: pointer; font-size: 14px; list-style: none; }
+.term-clinical > summary::-webkit-details-marker { display: none; }
+.term-clinical > summary::after { content: "＋"; margin-left: auto; color: var(--muted); }
+.term-clinical[open] > summary::after { content: "－"; }
+.term-clinical-label { font-weight: 700; color: var(--ink); }
+.term-clinical-hint { font-size: 13px; color: var(--muted); }
+.term-clinical > p { margin: 0; padding: 0 14px 12px; font-size: 15px; line-height: 1.7; }
 .term-more { margin-top: 12px; }
 .term-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .term-more > .root-chips { margin-top: 10px; }

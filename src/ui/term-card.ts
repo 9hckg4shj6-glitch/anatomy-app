@@ -1,4 +1,5 @@
 import { speak } from "../audio";
+import { clinicalOf } from "../clinical";
 import { systemById, termById, terms, type Term } from "../content";
 import { beginnerPoints, isBeginner, isStandard, pointOf } from "../course";
 import { h } from "../dom";
@@ -278,6 +279,13 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   });
   fill();
   const motion = term.motion && options.motion ? motionButton(options.motion) : null;
+  // 臨床項目（なぜ大事かの1文、content/clinical.json）。いつも閉じた状態で出し、はじめての解剖では出さない
+  const clinicalText = beginner ? undefined : clinicalOf(term.id);
+  const clinical = clinicalText
+    ? h("details", { class: "term-clinical" },
+      h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"), h("span", { class: "term-clinical-hint" }, "なぜ大事か")),
+      h("p", {}, ...linked(clinicalText)))
+    : null;
   const cut = options.compact ? null : cutLink(term);
   // 語源で単語は「はじめての解剖」では使えないので、標準とすべての語だけ
   const etym = options.compact || beginner ? null : etymLink(term);
@@ -291,12 +299,12 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
     // 標準のコース: 覚えること → 筋の起始・停止など・通るもの → 局所の境界 → メモ → くわしく（説明はここ）
     return h("article", { class: "term-card is-standard" }, head, english, rootChips(term), schematic,
       pointBox(pointOf(term.id), "覚えること"),
-      muscle, ...facts, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
+      muscle, ...facts, clinical, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
   }
   // 詳細モードは説明がそのまま「覚えること」（初心者コースの短い point と重なるので、point は出さない）
   return h("article", { class: "term-card" }, head, english, rootChips(term), schematic,
     desc,
-    muscle, ...facts, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
+    muscle, ...facts, clinical, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
 }
 
 /** 語源で単語（content/etym-words.json）に入っている語なら、部品に分けた形と入口（#/etym/word/<語ID>） */
