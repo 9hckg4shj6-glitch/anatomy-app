@@ -1242,13 +1242,116 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 .look-back { width: 100%; text-align: center; text-decoration: none; }
 /* 臨床知識（#/clinical・調べるの結果の上）: 臨床項目の文は切らずに全部 */
 .clin-text { font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 86%, var(--surface)); }
-.clin-text mark, .clin-row mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 3px; }
-/* 系統の札は横に流す1列（一覧がすぐ見えるように） */
-.clin-systems { flex-wrap: nowrap; overflow-x: auto; margin: 2px -4px 4px; padding: 2px 4px; scrollbar-width: none; }
-.clin-systems::-webkit-scrollbar { display: none; }
-.clin-systems .chip { flex: none; min-height: 40px; white-space: nowrap; }
-.clin-system-title { padding-left: 8px; border-left: 4px solid var(--system); }
-.clin-system-title .muted { font-weight: 400; }
+.clin-text mark, .clin-row mark, .clin-card mark { background: color-mix(in srgb, var(--accent) 16%, transparent); color: inherit; border-radius: 3px; }
+/* 臨床知識の画面（#/clinical、src/ui/clinical.ts）。並べ方は欄の幅で決める（コンテナクエリ）:
+   スマホ＝1列・検索と札の帯を上に留める／640px〜＝カード2列・札は折り返す／900px〜＝左に系統と種類の目次 */
+.clin { container: clin / inline-size; max-width: 1180px; margin: 0 auto; }
+.clin-note { margin: 4px 2px 6px; }
+.clin-nav { display: none; }
+.clin-content { display: grid; gap: 10px; min-width: 0; }
+.clin-head:empty { display: none; }
+.clin-bar {
+  position: sticky; top: calc(var(--header) + var(--safe-top)); z-index: 3; display: grid; gap: 8px;
+  margin: 0 -6px; padding: 8px 6px; background: var(--bg); box-shadow: 0 10px 10px -12px rgb(0 0 0 / 0.3);
+}
+.clin-search-box { position: relative; }
+.clin .clin-search { margin: 0; min-height: 48px; padding-right: 46px; border: 1.5px solid var(--accent); border-radius: 14px; font-size: 16px; }
+.clin-search::-webkit-search-cancel-button { display: none; }
+.clin-clear {
+  position: absolute; top: 50%; right: 4px; width: 40px; height: 40px; translate: 0 -50%; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--muted); font-size: 20px; cursor: pointer;
+}
+.clin-clear[hidden], .clin-chips[hidden] { display: none; }
+.clin-chips {
+  flex-wrap: nowrap; overflow-x: auto; margin: 0 -6px; padding: 0 6px; scrollbar-width: none;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 28px), transparent);
+}
+.clin-chips::-webkit-scrollbar { display: none; }
+.clin-chips .chip { flex: none; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; white-space: nowrap; }
+.clin-chips .chip-count { margin-left: 0; }
+.clin-swatch { flex: none; width: 9px; height: 9px; border-radius: 50%; background: var(--swatch); }
+.chip.on .clin-swatch { box-shadow: 0 0 0 1.5px rgb(255 255 255 / 0.8); }
+/* 入口のカード（体の系統・病気の種類） */
+.clin .clin-section-title { margin: 8px 2px -2px; font-size: 14px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.clin-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 158px), 1fr)); gap: 8px; }
+.clin-tile {
+  position: relative; display: grid; align-content: start; gap: 3px; min-height: 78px;
+  padding: 11px 12px 14px 13px; border: 1px solid var(--line); border-left: 5px solid var(--tile); border-radius: 14px;
+  background: var(--surface); color: var(--ink); text-decoration: none; overflow: hidden;
+}
+.clin-tile-name { font-size: 15px; font-weight: 800; line-height: 1.35; }
+.clin-tile-count { margin-left: 8px; font-size: 14px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.clin-tile-hint { font-size: 12px; line-height: 1.45; color: var(--muted); }
+.clin-mix { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 4px; }
+.clin-main { display: grid; gap: 10px; min-width: 0; }
+.clin-all-link { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; border-radius: 14px; font-size: 15px; font-weight: 700; text-decoration: none; }
+/* 系統・種類のページ */
+.clin-page-head { display: grid; gap: 2px; margin-top: 2px; padding-left: 12px; border-left: 5px solid var(--tile, var(--line)); }
+.clin-back { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.clin .clin-page-title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.35; }
+.clin .clin-page-title .muted { font-size: 15px; font-weight: 600; }
+.clin-page-sub { margin: 0; font-size: 13px; color: var(--muted); }
+.clin-group { display: grid; gap: 8px; margin-top: 6px; }
+.clin .clin-group-title { margin: 0 2px; padding-left: 8px; border-left: 4px solid var(--tile, var(--line)); font-size: 15px; font-weight: 800; }
+.clin .clin-group-title .muted { font-weight: 600; }
+.clin-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.clin-card {
+  box-sizing: border-box; display: grid; align-content: start; gap: 5px; height: 100%; padding: 12px 14px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.clin-card-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 8px; }
+.clin-ja { font-size: 16px; font-weight: 700; line-height: 1.4; }
+.clin-card .look-en { margin-left: 0; font-size: 13px; }
+.clin-card .clin-text { font-size: 15px; line-height: 1.7; }
+.clin-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 1px; font-size: 13px; color: var(--muted); }
+.clin-meta:empty { display: none; }
+.clin-kind {
+  display: inline-flex; align-items: center; gap: 5px; padding: 1px 9px 1px 7px; border-radius: 999px;
+  background: color-mix(in srgb, var(--swatch) 13%, var(--surface)); color: var(--ink); font-weight: 600;
+}
+.clin-kind::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--swatch); }
+.clin-place { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 広い画面の左の目次 */
+.clin-nav-title { margin: 14px 10px 4px; font-size: 12px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.clin-nav-link {
+  display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 4px 10px; border-radius: 10px;
+  color: var(--ink); font-size: 14px; text-decoration: none;
+}
+.clin-nav-link.is-top { font-weight: 700; }
+.clin-nav-link.on { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); color: var(--accent); font-weight: 700; }
+.clin-nav-name { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clin-nav-count { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+@container clin (min-width: 640px) {
+  .clin-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .clin-chips { flex-wrap: wrap; overflow: visible; -webkit-mask-image: none; mask-image: none; }
+  .clin-tile-hint { font-size: 13px; }
+}
+@container clin (min-width: 900px) {
+  .clin-body { display: grid; grid-template-columns: 216px minmax(0, 1fr); gap: 24px; align-items: start; }
+  .clin.is-home .clin-body { display: block; }
+  .clin:not(.is-home) .clin-nav {
+    position: sticky; top: 8px; display: grid; align-content: start; gap: 1px; max-height: calc(100dvh - var(--header) - var(--safe-top) - 24px);
+    overflow-y: auto; padding: 0 0 16px; scrollbar-width: thin;
+  }
+  .clin:not(.is-home) .clin-nav > :first-child { margin-top: 8px; }
+}
+@media (hover: hover) {
+  .clin-tile:hover, .clin-card:hover { border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .clin-tile:hover .clin-tile-name, .clin-card:hover .clin-ja { color: var(--accent); }
+  .clin-nav-link:not(.on):hover { background: color-mix(in srgb, var(--ink) 4%, transparent); }
+}
+@media (pointer: coarse) {
+  .clin-back { min-height: 44px; }
+  .clin-chips .chip { min-height: 44px; }
+}
+/* iPad・PC: 臨床知識は3Dを使わない読む画面なので、3Dを隠して画面の幅いっぱいに（src/main.ts の is-reading） */
+@media (min-width: 768px), (orientation: landscape) and (max-height: 540px) {
+  .layout.is-reading .stage, .layout.is-reading .splitter { display: none; }
+  .layout.is-reading .panel, .layout.is-reading.stage-folded:not(.stage-folded-bar) .panel {
+    width: 100%; max-width: none; padding-left: calc(24px + var(--safe-left)); padding-right: calc(24px + var(--safe-right));
+  }
+  .clin-bar { top: 0; }
+}
 @media (hover: hover) {
   .look-row:hover .look-ja { color: var(--accent); }
   .look-system:hover .look-system-name { color: var(--accent); }

@@ -318,6 +318,8 @@ async function boot(): Promise<void> {
     layout.classList.toggle("is-home", !PAGES[name]);
     layout.classList.toggle("is-start", name === "start");
     layout.classList.toggle("is-model", name === "model");
+    // 臨床知識は3Dを使わない読む画面なので、iPad・PC でも3Dを隠して広く使う（styles.css の .layout.is-reading）
+    layout.classList.toggle("is-reading", name === "clinical");
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
     // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
     const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor)/.test(arg));

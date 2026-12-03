@@ -144,7 +144,7 @@ function restSections(): (HTMLElement | "")[] {
     h("div", { class: "look-systems" }, ...tiles),
     h("h3", { class: "list-title" }, "臨床知識"),
     h("ul", { class: "home-card home-list" },
-      itemRow("#/clinical", "clinical", "#2e8b6e", "臨床知識", "国家試験によく出る病気・症状・検査を、語ごとに1文で。系統ごとに読める", `${clinicalCount}項目`),
+      itemRow("#/clinical", "clinical", "#2e8b6e", "臨床知識", "国家試験によく出る病気・症状・検査を、語ごとに1文で。系統からも病気の種類からも読める", `${clinicalCount}項目`),
     ),
     h("h3", { class: "list-title" }, "3Dで調べる"),
     h("ul", { class: "home-card home-list" },
