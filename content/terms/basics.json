@@ -8,7 +8,7 @@
         "解剖学（anatomy）では、体を「解剖学的正位（anatomical position）」に置いて方向を言う。まっすぐ立って顔（face）を正面に向け、腕（arm）を体の横に下ろして手のひら（palm）を前に向け、足（foot）をそろえた姿勢（いま3Dに出ている骨格（skeleton）の姿勢）。",
         "寝ていても腕を上げていても、この姿勢に戻したときの向きで言う。だから「上」はいつも頭の方、「前」はいつも腹（abdomen）の方。",
         "左右は本人から見た左右。向かい合って見ると、図の左が体の右になる。3Dの右上の小さな人と「上・下・前・後・右・左」の字は、いま見ている向きを示す。骨（bone）や臓器（organ）だけを出して向きが分からなくなったら、そこを見る。",
-        "『解剖学講義』も最初に「前後・左右・上下は、解剖学的正位をとったときの位置関係で示す」と書く。骨や臓器を手（hand）に取ったら、まず解剖学的正位のときの向きに置いてから名前を言う。",
+        "骨や臓器を手（hand）に取ったときも同じで、まず解剖学的正位のときの向きに置いてから名前を言う。",
         "方向の用語は「上と下」のように対で覚える。部位（region）の名前の頭によく付く（上腕骨（humerus）・内側上顆（medial epicondyle）・浅側頭動脈（superficial temporal artery））。",
         "解剖の名前の元はラテン語。ラテン語では構造を表す名詞が先で、方向・形・部位の語が後ろに付き、日本語では順が逆になる: Spina iliaca anterior superior（棘・腸骨（ilium）の・前・上）＝上前腸骨棘（anterior superior iliac spine）、Musculus biceps brachii（筋（muscle）・二頭・上腕（arm）の）＝上腕二頭筋（biceps brachii）。",
         "名前は原則として音読み（上前腸骨棘＝じょうぜんちょうこつきょく）。ただし右・左は訓読み（右冠状動脈（right coronary artery）＝みぎかんじょうどうみゃく、左胃動脈（left gastric artery）＝ひだりいどうみゃく。「さいどうみゃく」と読むと臍動脈（umbilical arteries）・細動脈（arteriole）とまぎれる）。",
@@ -74,7 +74,7 @@
         {
           "id": "proximal", "ja": "近位", "yomi": "きんい", "en": "proximal", "la": "proximalis", "level": 1,
           "kanji": "付け根（体幹）に近い位置", "etym": "ラテン語 proximus（いちばん近い）。approximate（近づく）の proxim",
-          "note": "手足（limbs）で、体幹（trunk）への付け根に近い側。上腕（arm）は前腕（forearm）より近位にある。近位・遠位（distal）は同じ手足の中で使い、体幹では内側（medial）・外側（lateral）を使う（『解剖学講義』）。血管（blood vessel）・消化管（digestive tract）などでは始まりの側にも使う。",
+          "note": "手足（limbs）で、体幹（trunk）への付け根に近い側。上腕（arm）は前腕（forearm）より近位にある。近位・遠位（distal）は同じ手足の中で使い、体幹では内側（medial）・外側（lateral）を使う。血管（blood vessel）・消化管（digestive tract）などでは始まりの側にも使う。",
           "figure": { "arrows": [[[-0.27, 0.8, 0.17], [-0.21, 1.24, 0.13]], [[-0.09, 0.1, 0.16], [-0.1, 0.7, 0.16]]], "view": { "target": [-0.08, 0.8, 0.1], "from": [-0.45, 0.1, 1], "size": 0.95 } },
           "foils": ["distal", "medial", "lateral", "superficial", "deep"]
         },
@@ -193,7 +193,7 @@
         {
           "id": "fibular", "ja": "腓側", "yomi": "ひそく", "en": "fibular", "enAlt": ["peroneal"], "la": "fibularis", "level": 2,
           "kanji": "腓骨の側＝小趾の側", "etym": "ラテン語 fibula（留め金・ブローチ）",
-          "note": "下腿（leg）と足（foot）で、腓骨（fibula）のある側＝小趾（little toe）の側。解剖学的正位（anatomical position）では外側（lateral）。長腓骨筋（fibularis longus）・腓骨動脈（fibular artery）の「腓」。外果（lateral malleolus）は内果（medial malleolus）より1〜2cm遠位（distal）で、やや後ろにある（『解剖学講義』）。",
+          "note": "下腿（leg）と足（foot）で、腓骨（fibula）のある側＝小趾（little toe）の側。解剖学的正位（anatomical position）では外側（lateral）。長腓骨筋（fibularis longus）・腓骨動脈（fibular artery）の「腓」。外果（lateral malleolus）は内果（medial malleolus）より1〜2cm遠位（distal）で、やや後ろにある。",
           "figure": { "arrows": [[[-0.11, -0.03, 0.15], [-0.2, -0.03, 0.15]]], "view": { "target": [-0.1, -0.03, 0.12], "from": [-0.2, 0.55, 1], "size": 0.14 } },
           "foils": ["tibial", "plantar", "dorsal", "radial", "ulnar"]
         }

@@ -406,7 +406,7 @@
       "title": "肺区域（上葉・中葉・舌区）",
       "group": "気管支と肺",
       "intro": [
-        "肺区域（bronchopulmonary segment）は、1本の区域気管支（B）が届く範囲（S）。区域気管支と区域動脈（A）は区域（segment）の中央をそろって走り、区域静脈（V）は区域と区域の間を走る（『解剖学講義』）。番号は B・A・S でそろい、B1 と A1 が入るのが S1。",
+        "肺区域（bronchopulmonary segment）は、1本の区域気管支（B）が届く範囲（S）。区域気管支と区域動脈（A）は区域（segment）の中央をそろって走り、区域静脈（V）は区域と区域の間を走る。番号は B・A・S でそろい、B1 と A1 が入るのが S1。",
         "右肺（right lung）は上葉（superior lobe）が S1〜S3、中葉（middle lobe）が S4（外側（lateral））・S5（内側（medial））。左肺（left lung）は上葉が S1+2（肺尖後区）・S3 と、舌区（lingula）の S4（上）・S5（下）。左には中葉が無く、舌区が右の中葉にあたる。",
         "立体は、肺葉の中を区域気管支と区域動脈にいちばん近いかで分けた模式の形（実際の区域の境とは数 mm〜1cm ずれうる）。臓器（organ）の図「肺区域」で区域ごとの色分けと、区域を外して気管支（bronchus）と血管（blood vessel）を見られる。"
       ],
@@ -430,7 +430,7 @@
           "parts": ["za:left apicoposterior segment of lung (s1+2)"], "level": 2, "schematic": true,
           "kanji": "肺尖と後ろを合わせた区域（S1+2）",
           "etym": "apico-「頂点の」＋ posterior「後ろの」＋ segment「区域（ラテン語 segmentum「切り分けたもの」）」",
-          "note": "左肺（left lung）の上葉（superior lobe）の上と後ろの区域（segment）。左では肺尖枝（B1）と後上葉枝（B2）が共通の幹（B1+2）で出るので、S1 と S2 を合わせて S1+2 とよぶ（『解剖学講義』）。"
+          "note": "左肺（left lung）の上葉（superior lobe）の上と後ろの区域（segment）。左では肺尖枝（B1）と後上葉枝（B2）が共通の幹（B1+2）で出るので、S1 と S2 を合わせて S1+2 とよぶ。"
         },
         {
           "id": "anterior-segment-of-lung", "ja": "前上葉区（S3）", "yomi": "ぜんじょうようく", "en": "anterior segment", "la": "segmentum anterius",
@@ -664,7 +664,7 @@
           "id": "alveolar-macrophage", "ja": "肺胞マクロファージ", "yomi": "はいほうまくろふぁーじ", "en": "alveolar macrophage", "enAlt": ["dust cell"], "la": "macrophagocytus alveolaris", "plate": "alveolar-wall", "level": 2,
           "kanji": "肺胞の中で異物を食べる大きな細胞",
           "etym": "macrophage ← ギリシャ語 makros「大きい」＋ phagein「食べる」",
-          "note": "肺胞（alveolus）の中や壁にいて、吸いこんだちりや細菌を食べる細胞（cell）（塵埃細胞）。ちりを食べた細胞が肺（lung）にたまるので、年をとると肺の表面が黒っぽいまだらになる（『解剖学講義』）。"
+          "note": "肺胞（alveolus）の中や壁にいて、吸いこんだちりや細菌を食べる細胞（cell）（塵埃細胞）。ちりを食べた細胞が肺（lung）にたまるので、年をとると肺の表面が黒っぽいまだらになる。"
         },
         {
           "id": "respiratory-membrane", "ja": "呼吸膜", "yomi": "こきゅうまく", "en": "respiratory membrane", "enAlt": ["blood-air barrier"], "la": "membrana respiratoria", "plate": "alveolar-wall", "level": 2,
@@ -976,7 +976,7 @@
           "parts": ["aryepiglotticus"], "level": 3, "color": "#c75b4f",
           "kanji": "披裂軟骨から喉頭蓋へ行く筋",
           "etym": "ary-「披裂軟骨」＋ epiglottic「喉頭蓋の」",
-          "note": "斜披裂筋（oblique arytenoid）の続きで、披裂喉頭蓋ひだ（aryepiglottic fold）の中を喉頭蓋（epiglottis）の縁へ上る細い筋（muscle）。『解剖学講義』では起始（origin）を披裂軟骨（arytenoid cartilage）の筋突起（muscular process）とする。",
+          "note": "斜披裂筋（oblique arytenoid）の続きで、披裂喉頭蓋ひだ（aryepiglottic fold）の中を喉頭蓋（epiglottis）の縁へ上る細い筋（muscle）。起始（origin）を披裂軟骨（arytenoid cartilage）の筋突起（muscular process）とする説もある。",
           "origin": "披裂軟骨の尖",
           "insertion": "喉頭蓋の外側縁",
           "nerve": "反回神経（下喉頭神経）",

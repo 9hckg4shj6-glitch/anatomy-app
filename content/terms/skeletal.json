@@ -642,7 +642,7 @@
           "of": "sacrum", "level": 2,
           "kanji": "岬（みさき）のように突き出た角",
           "etym": "promontory ← ラテン語 promontorium「岬」",
-          "note": "仙骨（sacrum）の上端（superior end）の前の縁が前へ突き出した所。脊柱（vertebral column）で最も鋭く前に出る。骨盤（pelvis）の入口の後ろの目印で、ここから恥骨結合（pubic symphysis）の後面（posterior surface）までが真結合線（true conjugate）（産科結合線。日本人女性で約11cm）。これが短いと産道（birth canal）が狭い（狭骨盤（contracted pelvis）。『骨学実習の手びき』では9cm以下、いまの産科では9.5cm未満）。"
+          "note": "仙骨（sacrum）の上端（superior end）の前の縁が前へ突き出した所。脊柱（vertebral column）で最も鋭く前に出る。骨盤（pelvis）の入口の後ろの目印で、ここから恥骨結合（pubic symphysis）の後面（posterior surface）までが真結合線（true conjugate）（産科結合線。日本人女性で約11cm）。これが短いと産道（birth canal）が狭い（狭骨盤（contracted pelvis）。いまの産科では9.5cm未満。9cm以下とする説もある）。"
         },
         {
           "id": "apex-of-sacrum", "ja": "仙骨尖", "yomi": "せんこつせん", "en": "apex of sacrum", "la": "apex ossis sacri",
@@ -983,7 +983,7 @@
           "parts": ["clavicle"], "fma": "FMA13321", "level": 1,
           "kanji": "鎖＝錠前（かぎ）。オランダ語 sleutelbeen（鍵の骨）の訳",
           "etym": "clavicula ← ラテン語 clavis「かぎ、かんぬき」の縮小形「小さなかんぬき」",
-          "placing": "ゆるいS字の棒。太く丸い端（胸骨端（sternal end））を内側（medial）、平たい端（肩峰端（acromial end））を外側（lateral）に置く。なめらかな面が上、円錐靱帯結節（conoid tubercle）・菱形靱帯線（trapezoid line）・肋鎖靱帯圧痕（impression for costoclavicular ligament）のあるざらざらの面が下。内側2/3は前へ凸、外側1/3は前へ凹に曲がる（『解剖学講義』）。ここまで決めると、外側の端が向く方で右か左かが決まる。",
+          "placing": "ゆるいS字の棒。太く丸い端（胸骨端（sternal end））を内側（medial）、平たい端（肩峰端（acromial end））を外側（lateral）に置く。なめらかな面が上、円錐靱帯結節（conoid tubercle）・菱形靱帯線（trapezoid line）・肋鎖靱帯圧痕（impression for costoclavicular ligament）のあるざらざらの面が下。内側2/3は前へ凸、外側1/3は前へ凹に曲がる。ここまで決めると、外側の端が向く方で右か左かが決まる。",
           "note": "胸骨（sternum）と肩甲骨（scapula）をつなぐ、イタリック体の f のようなS字状の骨（bone）。肩（shoulder）を胸から外へ張り出させて支える支柱の役目をもち、皮膚（skin）の上から端から端まで触れる。からだで最も早く骨化（ossification）が始まり、骨化が終わるのは最も遅い（25〜30歳）。骨折（fracture）が非常に多く（中央と外側1/3の境）、内側の骨片は胸鎖乳突筋（sternocleidomastoid）に引かれて上へずれる。"
         },
         {
@@ -1692,7 +1692,7 @@
           "of": "scapula", "level": 3,
           "kanji": "肩甲骨の後ろの面",
           "etym": "posterior ← ラテン語「後ろの」",
-          "note": "肩甲骨（scapula）の後ろの面で、ゆるく凸。上寄りを肩甲棘（spine of scapula）が斜めに横切り、上の棘上窩（supraspinous fossa）（棘上筋（supraspinatus）が起こる）と下の棘下窩（infraspinous fossa）（棘下筋（infraspinatus）が起こる）に分ける。2つの窩は、肩甲棘の付け根の外側（lateral）（関節窩（glenoid cavity）のそば）でつながる。手引きでは背側面（facies dorsalis）とよぶ。"
+          "note": "肩甲骨（scapula）の後ろの面で、ゆるく凸。上寄りを肩甲棘（spine of scapula）が斜めに横切り、上の棘上窩（supraspinous fossa）（棘上筋（supraspinatus）が起こる）と下の棘下窩（infraspinous fossa）（棘下筋（infraspinatus）が起こる）に分ける。2つの窩は、肩甲棘の付け根の外側（lateral）（関節窩（glenoid cavity）のそば）でつながる。背側面（facies dorsalis）ともよぶ。"
         },
         {
           "id": "articular-circumference-of-ulna", "ja": "関節環状面（尺骨）", "yomi": "かんせつかんじょうめん", "en": "articular circumference of ulna", "la": "circumferentia articularis ulnae",
@@ -1755,7 +1755,7 @@
           "parts": ["femur"], "fma": "FMA9611", "level": 1,
           "kanji": "大腿＝ふともも",
           "etym": "femur ← ラテン語「もも」",
-          "placing": "骨頭のある端が上。骨頭を内側（medial）（内上方（superomedial）・やや前）に向ける。粗線（linea aspera）の走る面が後ろ。下端（inferior end）では膝蓋面（patellar surface）が前、顆間窩（intercondylar fossa）が後ろ。大腿骨体（shaft of femur）は外上方（superolateral）から内下方（inferomedial）へ斜めに走るので、両膝が正中（median）で近づく（『解剖学講義』）。",
+          "placing": "骨頭のある端が上。骨頭を内側（medial）（内上方（superomedial）・やや前）に向ける。粗線（linea aspera）の走る面が後ろ。下端（inferior end）では膝蓋面（patellar surface）が前、顆間窩（intercondylar fossa）が後ろ。大腿骨体（shaft of femur）は外上方（superolateral）から内下方（inferomedial）へ斜めに走るので、両膝が正中（median）で近づく。",
           "note": "人体で最も長い骨（bone）（身長の約1/4）。股関節（hip joint）で寛骨（hip bone）と、膝関節（knee joint）で脛骨（tibia）と関節（joint）をつくる。頚（neck）は体に対して120〜130°の角度で内上へ曲がり（頚体角（neck-shaft angle））、体は外上から内下（inferomedial）へ想像以上に傾いて立つ。"
         },
         {
@@ -1763,7 +1763,7 @@
           "parts": ["patella"], "fma": "FMA24485", "level": 1,
           "kanji": "膝の蓋（ふた）＝ひざのお皿",
           "etym": "patella ← ラテン語 patera「平たい皿」の縮小形",
-          "placing": "とがった尖を下、広い底を上に置く。なめらかな関節面（articular surface）が後ろ。関節面は縦の隆起（eminence）で内側面（medial surface）と外側面（lateral surface）に分かれ、外側面の方が広い（『解剖学講義』）。広い面を外側（lateral）に向けると右か左かが分かる。",
+          "placing": "とがった尖を下、広い底を上に置く。なめらかな関節面（articular surface）が後ろ。関節面は縦の隆起（eminence）で内側面（medial surface）と外側面（lateral surface）に分かれ、外側面の方が広い。広い面を外側（lateral）に向けると右か左かが分かる。",
           "note": "膝（knee）の前にあるお皿の骨（bone）。大腿四頭筋（quadriceps femoris）の腱（tendon）の中にできた人体で最大の種子骨（sesamoid bone）で、下のとがった端が尖。後ろの関節面は外側半分（lateral half）が広いので左右が分かる。膝を伸ばしているときは、大腿骨（femur）の下端（inferior end）の前に意外と高くのっている。"
         },
         {
