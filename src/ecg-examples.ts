@@ -154,6 +154,28 @@ export const ECG_EXAMPLES: EcgExample[] = [
     key: ["atrial", "hr"],
   },
   {
+    id: "psvt", ja: "発作性上室頻拍", en: "paroxysmal supraventricular tachycardia", group: "rhythm",
+    lead: "電気が房室結節のまわりなどをぐるぐる回り（リエントリー）、幅の細い QRS がとても速く規則正しく続く。急に始まり、急に止まる。",
+    look: [
+      "幅の細い QRS（{qrs} ms）が、とても速く（{hr}/分）並ぶ。",
+      "RR 間隔はきっちり一定（心房細動のようにばらつかない）。",
+      "P 波がはっきり見えない（心房は QRS とほぼ同時に逆向きに興奮し、逆向きの P 波が QRS に重なって隠れる）。",
+      "QRS の形は正常と同じ（心室へはふつうの道で伝わる）。幅の広い頻拍なら、まず心室頻拍を考える。",
+    ],
+    marks: [
+      { lead: "II", part: "qrs", label: "細い QRS" },
+      { lead: "rhythm", part: "rr", label: "RR 一定", nth: 4 },
+      { lead: "rhythm", part: "rr", label: "RR 一定", nth: 12 },
+    ],
+    where: { text: "多くは房室結節の中の2本の道（速い道と遅い道）を電気が回る（房室結節リエントリー性頻拍）。心房と心室の間の副伝導路を通って回るもの（房室リエントリー性頻拍。WPW 症候群など）もある。", highlight: ["atrioventricular-node"], terms: ["atrioventricular-node", "atrioventricular-bundle"] },
+    points: [
+      "幅の細い QRS・150〜250/分・RR が一定・P 波が見えない。急に始まり急に止まる（動悸の発作）。",
+      "止め方: まず息こらえ（バルサルバ法）などで迷走神経を刺激する。止まらなければアデノシン（ATP）を急いで静脈注射。",
+      "似たもの: 洞性頻脈（P 波があり、だんだん速くなる）・心房粗動の 2:1 伝導（150/分前後。II・III・aVF に F 波）・心室頻拍（QRS の幅が広い）。",
+    ],
+    key: ["hr", "qrs"],
+  },
+  {
     id: "pvc", ja: "心室期外収縮（2段脈）", en: "premature ventricular contractions", group: "rhythm",
     lead: "心室の筋の一か所から、予定より早く興奮が出る。刺激伝導系を通らず、筋から筋へゆっくり広がる。",
     look: [
@@ -196,6 +218,31 @@ export const ECG_EXAMPLES: EcgExample[] = [
     ],
     vector: "P 波のループのあと、矢印がほとんど無い時間（PQ）が長く続いてから QRS のループが始まる。",
     key: ["pr"],
+  },
+  {
+    id: "wenckebach", ja: "2度房室ブロック（ウェンケバッハ型）", en: "second-degree AV block, Mobitz type I (Wenckebach)", group: "conduction",
+    lead: "房室結節の伝わり方が拍ごとに少しずつ遅れ、とうとう1回伝わらなくなる。抜けたあとは元に戻って、またくり返す。",
+    rhythmLead: "V1",
+    look: [
+      "P 波は規則正しく出ている（約 {atrial}/分）。下の長い記録（P 波がはっきり見える V1）の ▼ が P 波。",
+      "PQ 時間が拍ごとに延びる（この記録は 0.21 → 0.29 → 0.32 → 0.41 秒）。",
+      "PQ がいちばん長くなった次の P 波には、QRS が続かない（抜ける）。抜けたあとの PQ は短く戻る。この記録は P 波 5 つに QRS 4 つ（5:4 伝導）。",
+      "QRS が抜ける所で RR 間隔が長くなる。心拍数は抜ける分だけ遅い（{hr}/分）。",
+    ],
+    marks: [
+      { lead: "rhythm", part: "pfree", label: "P 波" },
+      { lead: "rhythm", part: "pq", label: "短い PQ", nth: 3 },
+      { lead: "rhythm", part: "pq", label: "長い PQ", nth: 6 },
+      { lead: "rhythm", part: "pdrop", label: "抜ける" },
+    ],
+    where: { text: "房室結節（伝えるたびに、次を伝えるのが遅れていく）。", highlight: ["atrioventricular-node"], terms: ["atrioventricular-node", "atrioventricular-bundle"] },
+    points: [
+      "ウェンケバッハ型（モビッツⅠ型）: PQ がだんだん延びて QRS が1つ抜け、またくり返す。房室結節で起こることが多く、迷走神経が強い人や睡眠中にも見られ、多くは経過をみる。",
+      "モビッツⅡ型: PQ は一定のまま、突然 QRS が抜ける。ヒス束より下で起こり、完全房室ブロックへ進みやすいので、ペースメーカーを考える。",
+      "2:1 伝導（P 波2つに QRS 1つ）は PQ の延び方が見えないので、心電図だけではどちらの型か決めにくい。",
+      "房室ブロックの度: 1度＝遅れるが抜けない・2度＝ときどき抜ける・3度＝まったく伝わらない。",
+    ],
+    key: ["pr", "atrial", "hr"],
   },
   {
     id: "complete-av-block", ja: "3度（完全）房室ブロック", en: "third-degree (complete) AV block", group: "conduction",

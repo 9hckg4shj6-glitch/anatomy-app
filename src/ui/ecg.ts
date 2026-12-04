@@ -53,7 +53,7 @@ const remembered: { layout: PaperLayout | null } = { layout: null };
 
 export async function ecgScreen(ctx: AppContext, arg: string): Promise<void> {
   const [first, second] = arg.split("/");
-  if (!first || first === "monitor" || first === "electrodes" || first === "vector") {
+  if (!first || first === "monitor" || first === "electrodes" || first === "vector" || first === "drill") {
     ctx.fold(false);
     const player = new Player(ctx);
     ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
@@ -62,6 +62,7 @@ export async function ecgScreen(ctx: AppContext, arg: string): Promise<void> {
       const chosen = exampleById.get(second ?? "");
       return vectorScene(ctx, player, chosen?.vector ? chosen : exampleById.get("normal")!);
     }
+    if (first === "drill") return monitorScene(ctx, player, "normal", credit("モニターの心臓（本物の形）は BodyParts3D（© DBCLS, CC BY 4.0）の心臓を四腔断面で切ったもの（模式）。"), "drill");
     return monitorScene(ctx, player, second ?? "normal", credit("モニターの心臓（本物の形）は BodyParts3D（© DBCLS, CC BY 4.0）の心臓を四腔断面で切り、興奮の広がる時刻を心筋と刺激伝導系の形から計算したもの（模式。伝わる速さは教科書の値）。"));
   }
   if (first === "quiz") return quizScreen(ctx);
@@ -136,6 +137,7 @@ function thumbSvg(values: number[] | undefined): SVGSVGElement {
 function credit(extra = ""): HTMLElement {
   return h("p", { class: "plate-credit muted" },
     "心電図の波形は PTB-XL（Wagner ら 2020, PhysioNet, CC BY 4.0）、計測値と代表の1拍は PTB-XL+（Strodthoff ら 2023, CC BY 4.0）の GE 12SL の解析。",
+    "2度房室ブロックの記録は Chapman 大学・紹興市人民医院・寧波第一医院の 12誘導データベース（Zheng ら 2022, PhysioNet, CC BY 4.0）、心室頻拍・心室細動・心静止は MIT-BIH Malignant Ventricular Ectopy Database（Greenwald, PhysioNet, ODC-By 1.0）。この2つの計測値はアプリで求めた。",
     "心臓の電気の向きは、代表の1拍の 12誘導から Kors の行列（Kors ら 1990）で求めた。電極の位置はアプリの骨格（BodyParts3D）の肋骨・胸骨・鎖骨から求めた。", extra);
 }
 
@@ -936,7 +938,7 @@ async function exampleScreen(ctx: AppContext, example: EcgExample): Promise<void
     h("h3", { class: "list-title" }, "読み方（ここを見る）"),
     h("ul", { class: "motion-points" }, ...example.look.map((line) => h("li", {}, label(line)))),
     detailOnly(
-      h("h3", { class: "list-title" }, "計測値（自動解析）"),
+      h("h3", { class: "list-title" }, record.measures.by === "app" ? "計測値（このアプリで計測）" : "計測値（自動解析）"),
       measuresBox(record, example),
       h("p", { class: "home-note" }, "色の付いた値が、この見本で見る所です。実際の患者さんの記録なので、ほかの値が正常の外にあることもあります（脚ブロックや WPW 症候群では QRS が広い分 QT も長くなるなど）。"),
       h("h3", { class: "list-title" }, "心臓のどこの話か"),
@@ -952,7 +954,9 @@ async function exampleScreen(ctx: AppContext, example: EcgExample): Promise<void
       i > 0 ? h("a", { class: "ghost-button", href: `#/ecg/${list[i - 1].id}` }, `‹ ${list[i - 1].ja}`) : "",
       i + 1 < list.length ? h("a", { class: "ghost-button", href: `#/ecg/${list[i + 1].id}` }, `${list[i + 1].ja} ›`) : ""),
     h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/examples" }, "見本の一覧 ›"), h("a", { class: "ghost-button", href: "#/ecg/quiz" }, "読む練習 ›")),
-    credit(`この記録は PTB-XL の ${record.source.ptbxl} 番（判定 ${Object.keys(record.source.codes).join("・")}）。`),
+    credit(record.source.ningbo
+      ? `この記録は Chapman・紹興・寧波の 12誘導データベースの ${record.source.ningbo}（判定 ${Object.keys(record.source.codes).join("・")}）。`
+      : `この記録は PTB-XL の ${record.source.ptbxl} 番（判定 ${Object.keys(record.source.codes).join("・")}）。`),
   );
   ctx.panel.replaceChildren(screen.root);
 }

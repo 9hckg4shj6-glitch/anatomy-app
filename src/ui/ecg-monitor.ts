@@ -1,9 +1,11 @@
 import * as THREE from "three";
 import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
-import { LEADS, loadEcgRecord, type Lead } from "../ecg";
+import { LEADS, loadLiveRecord, type Lead, type LiveRecord } from "../ecg";
+import { ECG_EXAMPLES, exampleById } from "../ecg-examples";
+import { answerDrill, DRILL_COUNT, drillChoices, drillPool, DrillSession, emptyRecord, loadDrill, RETRY_AFTER, saveDrill, topConfusions } from "../ecg-drill";
 import {
-  beatsAround, beatTour, buildLive, ladder, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, signalAt, spreadRate, stepAt, stepView, WAVE_WORDS, watchParts,
+  beatsAround, beatTour, buildLive, ladder, LIVE_GROUPS, LIVE_SPECS, liveCaption, liveMarks, liveSpecById, liveState, liveValue, signalAt, spreadRate, stepAt, stepView, WAVE_WORDS, watchParts,
   type BeatStep, type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
 } from "../ecg-live";
 import { loadRealHeart, type HeartFrame, type HeartMap, type HeartSpot, type RealHeart } from "../ecg-heart";
@@ -43,6 +45,7 @@ const LADDER_NAMES: Record<EcgLevel, [string, string, string]> = { easy: ["心�
 /** 説明の押せる語の下線の色（そのコマの波の色。長さ・間隔のコマは白に近い緑） */
 const WORD_COLOR: Record<BeatStep["key"], string> = {
   p: "#e0a800", f: "#e0a800", pq: "#22a85a", qrs: "#e04848", st: "#22a85a", t: "#3b7fd6", rr: "#22a85a", pvc: "#ff9f43", pause: "#22a85a", dissociation: "#22a85a",
+  nop: "#e0a800", prolong: "#22a85a", drop: "#e0a800", vf: "#e04848", count: "#22a85a", flat: "#22a85a", check: "#e0a800",
 };
 
 // ---------------------------------------------------------------- モニター（3Dの下の端）
@@ -84,9 +87,12 @@ class MonitorView {
   private bubbleSpace = 0;
   /** 右上の入口のボタンの幅（波の名前をそこに書かない） */
   private tourWidth = 0;
+  private tourAllowed = true;
   private arrowX = -1;
   live: Live | null = null;
   labels = remembered.labels;
+  /** 誘導の名前を書く（名前を当てる練習で答える前は書かない。「モニター」「V3」で答えが分かってしまうので） */
+  leadName = true;
   big = false;
   zoom = remembered.zoom;
   /** はしご図の帯を出す */
@@ -220,9 +226,15 @@ class MonitorView {
     this.element.style.setProperty("--ecg-bubble", `${space}px`);
   }
 
+  /** 「1拍ずつ説明」の入口を出すか（名前を当てる練習で、答えるまでは隠す） */
+  setTourButton(on: boolean): void {
+    this.tourAllowed = on;
+    this.showBar();
+  }
+
   private showBar(): void {
     const touring = !!this.tour;
-    this.tourButton.hidden = touring;
+    this.tourButton.hidden = touring || !this.tourAllowed;
     this.stepBar.hidden = !touring;
     this.zoomBar.hidden = touring || !this.big;
     this.bar.hidden = this.stepBar.hidden && this.zoomBar.hidden;
@@ -493,7 +505,7 @@ class MonitorView {
     g.textAlign = "left";
     g.textBaseline = "alphabetic";
     g.fillStyle = "rgb(61 226 122 / 0.85)";
-    g.fillText(live.lead, 5, waveBottom - 6);
+    if (this.leadName) g.fillText(live.spec.leadLabel ?? live.lead, 5, waveBottom - 6);
     if (big) {
       g.fillStyle = "rgb(61 226 122 / 0.7)";
       g.textAlign = "right";
@@ -754,7 +766,11 @@ function tagFocus() {
   };
 }
 
-const VENT_MAP: Record<LiveSpec["ventricles"], HeartMap> = { normal: "normal", rbbb: "rbbb", lbbb: "lbbb", wpw: "wpw" };
+/** 名前を当てる練習で答える前の心臓: 光らせず、縮めず、梗塞の色も付けない */
+const QUIET_STATE: LiveState = { wave: "rest", beat: null, next: null, p: null, avn: null, ventricle: 0, atrium: 0, hr: null };
+const quietSpec = (spec: LiveSpec): LiveSpec => ({ ...spec, atria: "none", ventricles: "normal", injury: undefined, pvc: false });
+
+const VENT_MAP: Record<LiveSpec["ventricles"], HeartMap> = { normal: "normal", rbbb: "rbbb", lbbb: "lbbb", wpw: "wpw", vt: "ectopic", vf: "normal", asystole: "normal" };
 const beatMap = (spec: LiveSpec, beat: LiveBeat | null): HeartMap =>
   beat?.kind === "ectopic" ? "ectopic" : beat?.kind === "escape" ? "escape" : VENT_MAP[spec.ventricles];
 const conducting = (beat: LiveBeat | null): beat is LiveBeat => !!beat && beat.kind !== "ectopic" && beat.kind !== "escape";
@@ -813,8 +829,9 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
         { text: "プルキンエ線維", at: spot("purkinje"), kind: "conduction", term: "purkinje-fibers", key: "purkinje" },
       ];
       if (spec.ventricles === "wpw") list.push({ text: "副伝導路", note: "近道", at: spot("kent"), kind: "conduction", easy: true, key: "kent" });
-      // 期外収縮・補充調律の出る所は記録からは分からないので、例として1か所に置いている
+      // 期外収縮・補充調律・心室頻拍の出る所は記録からは分からないので、例として1か所に置いている
       if (spec.pvc) list.push({ text: "出た所（例）", note: "期外収縮", at: spot("ectopic"), kind: "conduction", easy: true, key: "ectopic" });
+      if (spec.ventricles === "vt") list.push({ text: "出た所（例）", note: "心室頻拍", at: spot("ectopic"), kind: "conduction", easy: true, key: "ectopic" });
       if (spec.atria === "dissociated") list.push({ text: "出た所（例）", note: "補充調律", at: spot("escape"), kind: "conduction", easy: true, key: "escape" });
       const shown = list.filter((t) => level === "detail" || t.easy);
       const elements = placeTags(ctx, root, shown);
@@ -833,6 +850,8 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
         atria: s.atria === "af" ? "af" : s.atria === "flutter" ? "flutter" : "sinus",
         pRel: p ? at - p.on : null,
         pDur: p ? p.off - p.on : 0.1,
+        pReverse: s.atria === "svt",
+        fib: s.ventricles === "vf",
         flutter: flutterTurns(live, at),
         map: beatMap(s, beat),
         vRel: beat ? at - beat.qrs[0] : null,
@@ -931,8 +950,9 @@ function schematicStage(ctx: AppContext): HeartStage {
             edge = d < 0.04 ? 1 : 0;
           } else strength = frac(phase) > 0.3 && frac(phase) < 0.55 ? 0.55 : 0;
         } else if (pRel !== null) {
-          // P 波: 洞房結節から広がる
-          const reach = (Math.hypot(x - SAN[0], y - SAN[1]) / 11) * pDur * 0.85;
+          // P 波: 洞房結節から広がる（発作性上室頻拍は房室結節の方から逆向きに。模式）
+          const from = s.atria === "svt" ? CONDUCTION_PATHS.avn : SAN;
+          const reach = (Math.hypot(x - from[0], y - from[1]) / 11) * pDur * 0.85;
           if (pRel >= reach) {
             strength = pRel < pDur ? 1 : clamp01(1 - (pRel - pDur) / 0.15);
             edge = 1 - clamp01((pRel - reach) / Math.max(0.018, pDur * 0.22));
@@ -940,6 +960,11 @@ function schematicStage(ctx: AppContext): HeartStage {
         }
         if (strength) out.lerp(excited, 0.62 * strength);
         if (edge) out.lerp(front, 0.92 * edge);
+      } else if (s.ventricles === "vf") {
+        // 心室細動: 心室のあちこちが、ばらばらに小さく明滅する
+        const v = Math.sin(x * 0.9 + time * 23) + Math.sin(y * 1.3 - time * 19) + Math.sin((x + y) * 0.7 + time * 17);
+        if (v > 0.9) out.lerp(excited, 0.62 * 0.9);
+        if (v > 1.6) out.lerp(front, 0.6);
       } else if (beat && vRel !== null && !(hurt && old)) {
         const t0 = ventricularTime(s, beat.kind, x, y, region);
         if (vRel >= t0) {
@@ -958,7 +983,7 @@ function schematicStage(ctx: AppContext): HeartStage {
     dots.size.fill(0);
     const s = live.spec;
     const p = state.p;
-    if (p && (s.atria === "sinus" || s.atria === "dissociated")) {
+    if (p && (s.atria === "sinus" || s.atria === "dissociated" || s.atria === "blocked")) {
       const f = (time - p.on) / ((p.off - p.on) * 0.9);
       if (f < 1) {
         setDot(0, along(sparkLines[0], f), "#fffbe0");
@@ -1022,12 +1047,20 @@ function schematicStage(ctx: AppContext): HeartStage {
 
 // ---------------------------------------------------------------- 画面
 
-export async function monitorScene(ctx: AppContext, player: Player, specId: string, credit: HTMLElement): Promise<void> {
+/**
+ * 心電図モニター（#/ecg）。mode が "drill" のときは「名前を当てる練習」（#/ecg/drill。src/ecg-drill.ts）:
+ * 名前を隠して実際の記録を流し（心臓は光らせず、波の名前・はしご図・1拍ずつ説明の入口も隠す）、欄の4択で答える。
+ * 答えるとふだんのモニターに戻り、見分ける決め手と、まちがえた答えの決め手を出す
+ */
+export async function monitorScene(ctx: AppContext, player: Player, specId: string, credit: HTMLElement, mode: "watch" | "drill" = "watch"): Promise<void> {
   const { panel } = ctx;
+  const drill = mode === "drill";
+  /** 名前を当てる練習で、まだ答えていない（名前を隠している） */
+  let hidden = drill;
   let spec = liveSpecById.get(specId) ?? liveSpecById.get("normal")!;
   let leadChoice: Lead | null = null;
   ctx.hint("読み込み中…");
-  const first = await loadEcgRecord(spec.id);
+  const first: LiveRecord = await loadLiveRecord(spec.id);
   if (ctx.signal.aborted) return;
   ctx.hint("");
   let live = buildLive(first, spec);
@@ -1036,6 +1069,8 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
   // モニター
   const monitor = new MonitorView();
   monitor.live = live;
+  // 練習のときは、スマホで4択が3Dの下に見えるよう3Dを低くする（styles.css の .ecg-monitor.drill）
+  monitor.element.classList.toggle("drill", drill);
   ctx.tools.append(monitor.element);
   const sound = new Beeper();
   let inspect: number | null = null;
@@ -1152,7 +1187,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     } else next = schematicStage(ctx);
     if (ctx.signal.aborted || ticket !== building) return;
     stage = next;
-    stage.tags(screen.level(), spec);
+    stage.tags(screen.level(), shownSpec());
     stage.focus(tour ? tour.steps[stepIndex].focus : null);
     stage.reframe(inset());
   };
@@ -1167,11 +1202,14 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     }
     const at = inspect ?? time;
     const state = liveState(live, at);
-    stage?.frame(at, state, live);
-    stage?.now(tour ? null : signalAt(live, at));
+    // 名前を当てる練習で答える前は、心臓を光らせない（光り方で答えが分かってしまうので）
+    if (hidden) stage?.frame(at, QUIET_STATE, { ...live, spec: quietSpec(live.spec) });
+    else stage?.frame(at, state, live);
+    stage?.now(tour || hidden ? null : signalAt(live, at));
     monitor.slow(!tour && inspect === null && player.playing && !!player.rateAt && spreadRate(live, at) < 0.9);
     monitor.draw(time, inspect);
     if (tour) monitor.say(`${live.spec.label}の1拍`, "明るい所の波と、上の心臓の光る所を見比べる。波を押すとそのコマへ");
+    else if (hidden) monitor.say("この波形は？", "心拍数と波の形を見て、4つから選ぶ");
     else {
       const caption = liveCaption(live.spec, state);
       monitor.say(caption.title, caption.note);
@@ -1212,10 +1250,16 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
 
   // ---------------------------------------------------------------- 欄
   const screen = levelScreen((level) => {
-    stage?.tags(level, spec);
+    stage?.tags(level, shownSpec());
     monitor.ladderNames = LADDER_NAMES[level];
     if (tour) showStep();
+    // 練習は、出す見本が変わるので初めから
+    if (drill) void drillStart();
   });
+  /** 3Dの札に使う見本（練習で答える前は、出た所・副伝導路などの札を出さない） */
+  function shownSpec(): LiveSpec {
+    return hidden ? quietSpec(spec) : spec;
+  }
   monitor.ladderNames = LADDER_NAMES[screen.level()];
   const infoName = h("h3", { class: "ecg-live-name" });
   const infoPlain = h("p", { class: "ecg-live-plain" });
@@ -1249,18 +1293,24 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
       }, part.text);
     }));
     const ms = (v: number | null) => (v === null ? "—" : `${(v / 1000).toFixed(2)} 秒`);
-    infoMeasures.textContent = `この記録の計測値: 心拍数 ${m.hr === null ? "—" : Math.round(m.hr)}/分・PQ ${ms(m.pr)}・QRS 幅 ${ms(m.qrs)}・QTc ${ms(m.qtc)}（PTB-XL+ の自動解析）`;
+    const pq = m.prs?.length ? m.prs.map((x) => (x / 1000).toFixed(2)).join(" → ") + " 秒" : ms(m.pr);
+    infoMeasures.textContent = record.monitor
+      ? `この記録の計測値: 心拍数 ${m.hr === null ? "数えられない" : `${Math.round(m.hr)}/分`}${m.qrs === null ? "" : `・QRS 幅 ${ms(m.qrs)}`}（このアプリで計測。12誘導の記録は無く、モニターの誘導1つ）`
+      : `この記録の計測値: 心拍数 ${m.hr === null ? "—" : Math.round(m.hr)}/分・PQ ${pq}・QRS 幅 ${ms(m.qrs)}・QTc ${ms(m.qtc)}（${m.by === "app" ? "このアプリで計測" : "PTB-XL+ の自動解析"}）`;
     infoLink.setAttribute("href", `#/ecg/${spec.id}`);
+    infoLink.hidden = !exampleById.has(spec.id);
+    leadBox.hidden = !!record.monitor;
     for (const [id, button] of buttons) button.classList.toggle("on", id === spec.id);
     for (const [lead, button] of leadButtons) button.classList.toggle("on", lead === live.lead);
   };
   let loading = 0;
-  const choose = async (id: string) => {
+  /** 見本を読みかえる（読めたら true） */
+  const load = async (id: string): Promise<boolean> => {
     const next = liveSpecById.get(id);
-    if (!next || next === spec) return;
+    if (!next) return false;
     const ticket = ++loading;
-    const loaded = await loadEcgRecord(id);
-    if (ctx.signal.aborted || ticket !== loading) return;
+    const loaded = await loadLiveRecord(id);
+    if (ctx.signal.aborted || ticket !== loading) return false;
     spec = next;
     record = loaded;
     leadChoice = null;
@@ -1268,7 +1318,12 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     monitor.live = live;
     inspect = null;
     describe();
-    stage?.tags(screen.level(), spec);
+    stage?.tags(screen.level(), shownSpec());
+    return true;
+  };
+  const choose = async (id: string) => {
+    if (liveSpecById.get(id) === spec) return;
+    if (!(await load(id))) return;
     if (tour) startTour(player.time);
     history.replaceState(null, "", `#/ecg/monitor/${id}`);
   };
@@ -1295,18 +1350,174 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     showStep();
   };
 
-  const easySpecs = LIVE_SPECS.filter((s) => s.easy);
-  const moreSpecs = LIVE_SPECS.filter((s) => !s.easy);
+  // 誘導を選ぶ（くわしく。モニターだけの見本では出さない）
+  const leadBox = detailOnly(
+    h("h3", { class: "list-title" }, "誘導を選ぶ"),
+    h("p", { class: "home-note" }, "モニターに流す誘導。見本ごとに、特徴の見える誘導から始まります。"),
+    h("div", { class: "chip-list ecg-leads" }, ...LEADS.map((lead) => {
+      const button = h("button", { class: "chip", type: "button", onClick: () => chooseLead(lead) }, lead);
+      leadButtons.set(lead, button);
+      return button;
+    })),
+  );
+  // 状態のボタンは、まとまりごとに（やさしく はまとまりの中の大事なものだけ）
+  const groupBoxes = LIVE_GROUPS.map((group) => {
+    const easy = LIVE_SPECS.filter((s) => s.group === group.id && s.easy);
+    const more = LIVE_SPECS.filter((s) => s.group === group.id && !s.easy);
+    const box = h("div", { class: `ecg-live-group${group.id === "lethal" ? " lethal" : ""}` },
+      h("p", { class: "ecg-live-group-name" }, h("b", {}, group.ja), h("span", {}, group.note)),
+      easy.length ? h("div", { class: "ecg-live-choices" }, ...easy.map(specButton)) : "",
+      more.length ? detailOnly(h("div", { class: "ecg-live-choices" }, ...more.map(specButton))) : "");
+    return easy.length ? box : detailOnly(box);
+  });
+  // ---------------------------------------------------------------- 名前を当てる練習（#/ecg/drill）
+  let drillRecord = emptyRecord();
+  let session: DrillSession | null = null;
+  let current: { spec: LiveSpec; retry: boolean; choices: LiveSpec[]; answer: number } | null = null;
+  const drillBox = h("section", { class: "ecg-drill", "aria-live": "polite" });
+  const drillProgress = h("p", { class: "ecg-drill-progress" });
+  /** 押せる語（「モニターのここを見る」と同じ。押すとそのコマを拡大） */
+  const watchLine = (text: string) => h("p", { class: "ecg-live-watch-text" }, ...watchParts(text).map((part) => {
+    if (!part.key) return part.text;
+    const go = () => focusWord(part.key!);
+    return h("span", {
+      class: "ecg-watch-word", role: "button", tabindex: "0", style: `--word:${WORD_COLOR[part.key]}`, onClick: go,
+      onKeydown: (event: KeyboardEvent) => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        go();
+      },
+    }, part.text);
+  }));
+  /** 名前を隠す・見せる（波の名前・はしご図・1拍ずつ説明の入口・速さ） */
+  const conceal = (on: boolean) => {
+    hidden = on;
+    monitor.labels = on ? false : remembered.labels;
+    monitor.leadName = !on;
+    monitor.setLadder(on ? false : remembered.ladder);
+    monitor.setTourButton(!on);
+    // 答える前は実際の速さで（スローにすると速さが分からない）。答えたら選んだ速さ・スローに戻す
+    player.speed = on ? 1 : remembered.speed;
+    useSlow(on ? false : remembered.slow);
+    stage?.tags(screen.level(), shownSpec());
+  };
+  const drillStart = async () => {
+    drillRecord = await loadDrill();
+    session = new DrillSession(drillPool(screen.level() === "detail"));
+    await drillAsk();
+  };
+  const drillAsk = async () => {
+    if (!session) return;
+    if (session.done) return drillFinish();
+    const { spec: next, retry } = session.next(Math.random, drillRecord);
+    const { choices, answer } = drillChoices(Math.random, next, session.pool, drillRecord);
+    endTour();
+    conceal(true);
+    current = { spec: next, retry, choices, answer };
+    drillProgress.textContent = `${session.index} / ${session.count} 問`;
+    drillBox.replaceChildren(
+      h("p", { class: "ecg-drill-prompt" }, retry ? "この波形は？（さっきまちがえた見本です）" : "この波形は？"),
+      h("div", { class: "ecg-drill-choices" }, ...choices.map((choice) => h("button", {
+        class: "ecg-live-choice", type: "button", onClick: () => drillReply(choice),
+      }, h("b", {}, choice.sub), h("span", {}, choice.label)))),
+      h("p", { class: "home-note" }, "名前と、心臓の光り方は答えるまで隠しています。心拍数は出ています。モニターを押すと止まります。"),
+    );
+    drillBox.scrollIntoView({ block: "start", behavior: "smooth" });
+    if (!(await load(next.id))) return;
+    player.time = Math.random() * live.length;
+    lastTime = player.time;
+    if (!player.playing) player.set(true);
+  };
+  const drillReply = (chosen: LiveSpec) => {
+    if (!session || !current || !hidden) return;
+    const { spec: asked, retry } = current;
+    const right = session.answer(asked, chosen, retry);
+    drillRecord = answerDrill(drillRecord, asked, chosen);
+    void saveDrill(drillRecord);
+    conceal(false);
+    const buttons = [...drillBox.querySelectorAll<HTMLButtonElement>(".ecg-drill-choices button")];
+    buttons.forEach((button, i) => {
+      button.disabled = true;
+      const choice = current!.choices[i];
+      button.classList.toggle("right", choice === asked);
+      button.classList.toggle("wrong", choice === chosen && !right);
+    });
+    const firstWord = watchParts(asked.watch).find((part) => part.key)?.key;
+    drillBox.append(h("div", { class: `ecg-drill-answer ${right ? "right" : "wrong"}` },
+      h("p", { class: "ecg-drill-verdict" }, right ? "○ 正解" : "× ちがいます", h("span", {}, `正解は ${asked.sub}`)),
+      h("p", { class: "ecg-drill-rule" }, h("b", {}, "決め手 "), asked.rule),
+      right ? "" : h("p", { class: "ecg-drill-rule other" }, h("b", {}, `選んだ「${chosen.sub}」なら `), chosen.rule),
+      h("div", { class: "ecg-live-watch" }, h("b", {}, "モニターのここを見る"), watchLine(asked.watch)),
+      h("div", { class: "ecg-drill-actions" },
+        firstWord ? h("button", { class: "ghost-button", type: "button", onClick: () => focusWord(firstWord) }, "見る所を拡大 ›") : "",
+        h("button", { class: "ghost-button", type: "button", onClick: () => startTour(inspect ?? player.time) }, "1拍ずつ説明 ›"),
+        h("button", { class: "primary", type: "button", onClick: () => void drillAsk() }, session.done ? "結果を見る ›" : "次の問題 ›")),
+    ));
+    drillProgress.textContent = `${session.index} / ${session.count} 問（正解 ${session.right}）`;
+    drillBox.querySelector(".ecg-drill-answer")?.scrollIntoView({ block: "start", behavior: "smooth" });
+  };
+  const drillFinish = () => {
+    if (!session) return;
+    const done = session;
+    drillRecord = { ...drillRecord, sessions: [{ at: new Date().toISOString(), right: done.right, total: done.count, detail: screen.level() === "detail" }, ...drillRecord.sessions].slice(0, 20) };
+    void saveDrill(drillRecord);
+    current = null;
+    drillProgress.textContent = `${done.count} 問中 ${done.right} 問正解`;
+    const missed = [...new Set(done.results.filter((r) => !r.right).map((r) => r.id))].map((id) => liveSpecById.get(id)!);
+    const pairs = topConfusions(drillRecord, 3);
+    const rows = done.pool
+      .map((s) => ({ s, item: drillRecord.items[s.id] }))
+      .filter((x) => x.item?.seen)
+      .sort((a, b) => a.item!.right / a.item!.seen - b.item!.right / b.item!.seen);
+    drillBox.scrollIntoView({ block: "start", behavior: "smooth" });
+    drillBox.replaceChildren(
+      h("p", { class: "ecg-drill-score" }, h("b", {}, `${done.right}`), ` / ${done.count} 問正解`),
+      missed.length
+        ? h("div", {}, h("h3", { class: "list-title" }, "まちがえた見本（モニターで見直す）"),
+          h("ul", { class: "ecg-drill-missed" }, ...missed.map((s) => h("li", {}, h("a", { href: `#/ecg/monitor/${s.id}` }, `${s.sub} ›`), h("span", { class: "muted" }, s.rule)))))
+        : h("p", {}, "全問正解です。"),
+      pairs.length
+        ? h("div", {}, h("h3", { class: "list-title" }, "よく取りちがえる組（これまでの記録）"),
+          h("ul", { class: "ecg-drill-pairs" }, ...pairs.map((x) => h("li", {},
+            h("b", {}, `${x.spec.sub} を ${x.chosen.sub} と（${x.count} 回）`),
+            h("span", {}, x.spec.rule), h("span", {}, x.chosen.rule)))))
+        : "",
+      rows.length
+        ? h("div", {}, h("h3", { class: "list-title" }, "見本ごとの正解率（これまでの記録。低いものから）"),
+          h("dl", { class: "ecg-drill-rates" }, ...rows.flatMap(({ s, item }) => [
+            h("dt", {}, s.sub),
+            h("dd", {}, h("i", { style: `--rate:${Math.round((item!.right / item!.seen) * 100)}%` }), `${item!.right} / ${item!.seen}`),
+          ])))
+        : "",
+      h("div", { class: "nav-row" }, h("button", { class: "primary", type: "button", onClick: () => void drillStart() }, `もう一度（${DRILL_COUNT} 問）`)),
+    );
+  };
+  if (drill) {
+    // スマホでは4択がすぐ見えるよう、問題を先に、説明と切り替えをあとに
+    screen.root.append(
+      h("div", { class: "motion-head" }, h("h2", {}, "名前を当てる練習"), h("span", { class: "muted", lang: "en" }, "Rhythm drill")),
+      drillProgress,
+      drillBox,
+      screen.switcher,
+      h("p", { class: "motion-lead" }, `モニターに流れる実際の記録を見て、心臓の状態を4つから選びます。いろいろな状態を混ぜて ${DRILL_COUNT} 問。まちがえた見本は ${RETRY_AFTER} 問あとにもう一度出て、これまでにまちがえやすいものほど多く出ます。やさしく は大事な ${drillPool(false).length}、くわしく は ${drillPool(true).length} の見本から。`),
+      h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg" }, "‹ 心電図モニター"), h("a", { class: "ghost-button", href: "#/ecg/quiz" }, "12誘導を読む練習 ›")),
+      credit,
+    );
+    panel.replaceChildren(screen.root);
+    describe();
+    await useHeart(remembered.model);
+    await drillStart();
+    return;
+  }
+
   screen.root.append(
     h("div", { class: "motion-head" }, h("h2", {}, "心電図モニター"), h("span", { class: "muted", lang: "en" }, "ECG monitor")),
     screen.switcher,
     h("p", { class: "motion-lead" }, "病院のベッドの横のモニターと同じように、心臓の電気が左から右へ描かれていきます。上の心臓の白く光る帯が、今まさに電気が伝わっている所です（通り終わった所は黄色）。合図が伝わる間は一瞬なので、そこだけスローになります。今合図がある所は、札も光ります。波を押すとその瞬間で止まり、横になぞると前後へ動かせます。モニターの「1拍ずつ説明」で、1拍を P 波から T 波まで1コマずつ見られます。⤢ で大きくできます。"),
     h("h3", { class: "list-title" }, "心臓の状態を選ぶ"),
-    h("div", { class: "ecg-live-choices" }, ...easySpecs.map(specButton)),
-    detailOnly(
-      h("p", { class: "home-note" }, "ほかの見本（12誘導で見ると分かりやすいもの。モニターは特徴の見える誘導で流します）"),
-      h("div", { class: "ecg-live-choices" }, ...moreSpecs.map(specButton)),
-    ),
+    ...groupBoxes,
+    detailOnly(h("p", { class: "home-note" }, "くわしく で足した見本（右脚ブロックなど）は 12誘導で見ると分かりやすいもの。モニターは特徴の見える誘導で流します。")),
+    h("div", { class: "nav-row" }, h("a", { class: "primary", href: "#/ecg/drill" }, "▶ 名前を当てる練習（モニター）")),
     h("section", { class: "ecg-live-info" },
       infoName,
       infoPlain,
@@ -1354,15 +1565,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
       remembered.beep = on;
       sound.enable(on);
     }),
-    detailOnly(
-      h("h3", { class: "list-title" }, "誘導を選ぶ"),
-      h("p", { class: "home-note" }, "モニターに流す誘導。見本ごとに、特徴の見える誘導から始まります。"),
-      h("div", { class: "chip-list ecg-leads" }, ...LEADS.map((lead) => {
-        const button = h("button", { class: "chip", type: "button", onClick: () => chooseLead(lead) }, lead);
-        leadButtons.set(lead, button);
-        return button;
-      })),
-    ),
+    leadBox,
     easyOnly(
       h("h3", { class: "list-title" }, "波の名前"),
       h("dl", { class: "motion-facts ecg-wave-words" }, ...WAVE_WORDS.flatMap((word) => [
@@ -1374,7 +1577,7 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
     h("ol", { class: "ecg-path" },
       h("li", { class: "on" }, h("b", {}, "見る"), h("span", {}, "心電図モニター（この画面）。波の名前と、心臓のどこが光るか。")),
       h("li", {}, h("a", { href: "#/ecg/vector" }, h("b", {}, "なぜこの形になるか ›"), h("span", {}, "心臓の電気の向きと、それをどこから見るかで波の向きが決まる。"))),
-      h("li", {}, h("a", { href: "#/ecg/examples" }, h("b", {}, "読んでみる ›"), h("span", {}, "実際の 12誘導の見本 17 と、読む練習。"))),
+      h("li", {}, h("a", { href: "#/ecg/examples" }, h("b", {}, "読んでみる ›"), h("span", {}, `実際の 12誘導の見本 ${ECG_EXAMPLES.length} と、読む練習。`))),
     ),
     h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/electrodes" }, "実技：電極の貼り方 ›")),
     credit,

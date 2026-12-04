@@ -113,9 +113,10 @@ function motionList(ctx: AppContext): void {
     // 心電図（循環器のしくみ。#/ecg、src/ui/ecg.ts）
     h("h3", { class: "list-title", id: "ecg" }, "心電図"),
     h("ul", { class: "home-card home-list" },
-      itemRow("#/ecg", "ecg", "#c8323c", "心電図モニター", "実際の心電図が流れ、心臓の光る所と合わせて見られる。速い・ばらばら・伝わらないなどに切り替え"),
+      itemRow("#/ecg", "ecg", "#c8323c", "心電図モニター", "実際の心電図が流れ、心臓の光る所と合わせて見られる。速い・ばらばら・伝わらない・心室細動などに切り替え"),
+      itemRow("#/ecg/drill", "ecg", "#c8323c", "名前を当てる練習", "名前を隠したモニターを見て4択で当てる。まちがえた波形はあとでもう一度"),
       itemRow("#/ecg/vector", "ecg", "#c8323c", "心臓の電気の向きと 12誘導", "刺激伝導系の興奮が作る電気の矢印と、それを 12 の向きから見た波"),
-      itemRow("#/ecg/examples", "ecg", "#c8323c", "実際の心電図を読む", "正常・不整脈・脚ブロック・心筋梗塞など 17 の 12誘導と読む練習"),
+      itemRow("#/ecg/examples", "ecg", "#c8323c", "実際の心電図を読む", "正常・不整脈・脚ブロック・心筋梗塞など 19 の 12誘導と読む練習"),
       itemRow("#/ecg/electrodes", "ecg", "#c8323c", "電極の貼り方", "胸骨角から肋間を数えて V1〜V6 を貼る"),
     ),
     h("h3", { class: "list-title", id: "joint-motions" }, "関節と筋の動き"),

@@ -12,9 +12,16 @@ describe("伝わる所でスロー", () => {
     for (const spec of LIVE_SPECS) {
       const l = live(spec.id);
       const beats = beatsAround(l, 0, l.length).filter((b) => b.qrs[0] >= 0 && b.qrs[1] <= l.length);
+      // 心室細動・心静止は拍が無いので、ずっとそのまま
+      if (spec.ventricles === "vf" || spec.ventricles === "asystole") {
+        for (let t = 0; t < l.length; t += 0.05) expect(spreadRate(l, t), spec.id).toBe(1);
+        continue;
+      }
       expect(beats.length, spec.id).toBeGreaterThan(1);
+      // 速いこと自体が大事な見本（発作性上室頻拍・心室頻拍）はスローを弱く
+      const slow = spec.atria === "svt" || spec.ventricles === "vt" ? SPREAD_RATE.fast : SPREAD_RATE.spread;
       for (const b of beats) {
-        expect(spreadRate(l, (b.qrs[0] + b.qrs[1]) / 2), spec.id).toBeCloseTo(SPREAD_RATE.spread, 5);
+        expect(spreadRate(l, (b.qrs[0] + b.qrs[1]) / 2), spec.id).toBeCloseTo(slow, 5);
         // 3度房室ブロックは T 波に P 波が重なることがある（そのときは心房に広がるのでゆっくり）
         if (spec.atria !== "dissociated") expect(spreadRate(l, b.t[0] + (b.t[1] - b.t[0]) / 2), spec.id).toBe(1);
       }

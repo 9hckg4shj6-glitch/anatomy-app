@@ -2925,6 +2925,8 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
    やさしく／くわしく: くわしく だけのもの・やさしく だけのものを外枠の class で隠す（src/ui/ecg-level.ts） */
 .ecg-level-easy .ecg-detail-only, .ecg-level-detail .ecg-easy-only { display: none !important; }
 .ecg-level { display: grid; gap: 4px; margin: -6px 0 12px; }
+/* 英語の名前が長くて2行目に回ったとき（2度房室ブロックなど）、上へ詰めた切り替えの帯に重ならないように */
+.motion-head:has(+ .ecg-level) > [lang="en"] { margin-bottom: 8px; }
 .ecg-level .seg { width: 100%; }
 .ecg-level-note { margin: 0 2px; font-size: 13px; color: var(--muted); }
 /* 心電図モニター（3Dの下の端。src/ui/ecg-monitor.ts）。病院のモニターのように暗い画面に緑の波 */
@@ -3021,7 +3023,18 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-monitor.big .ecg-monitor-note { font-size: 13.5px; }
 /* 3Dが低い（スマホの横向き・iPhone SE）と、向きの目印がモニターの ⤢ に重なるので隠す */
 /* スマホの縦: モニターが3Dの下を 200px ほど覆うので、心臓が小さくならないよう3Dを高くする（境目のつまみで変えられる） */
-@media (max-width: 767px) and (orientation: portrait) { .layout:has(> .stage .ecg-monitor) { --stage-default: 62svh; } }
+@media (max-width: 767px) and (orientation: portrait) {
+  .layout:has(> .stage .ecg-monitor) { --stage-default: 62svh; }
+  /* 名前を当てる練習: 4択が3Dの下に見えるよう低く。問題の箱は上に留めた3Dの下に来るように */
+  .layout:has(> .stage .ecg-monitor.drill) { --stage-default: 44svh; }
+  .ecg-drill { scroll-margin-top: calc(var(--header) + var(--safe-top) + max(200px, var(--stage-height, var(--stage-default))) + 8px); }
+  .ecg-drill-answer { scroll-margin-top: calc(var(--header) + var(--safe-top) + max(200px, var(--stage-height, var(--stage-default))) + 8px); }
+  /* 答えたあとの「次の問題」は、答えの欄が見えている間、下のタブの上に留める（読んでからすぐ押せる。帯は不透明に） */
+  .ecg-drill-actions { position: sticky; z-index: 2; bottom: var(--tabbar); margin: 12px -12px -10px; padding: 8px 12px 10px; background: var(--surface); box-shadow: 0 -6px 10px -6px rgb(43 42 39 / 0.25); }
+  .ecg-drill-choices { grid-template-columns: 1fr 1fr; gap: 6px; }
+  .ecg-drill-choices .ecg-live-choice { min-height: 50px; padding: 6px 10px; }
+  .ecg-drill-choices .ecg-live-choice b { font-size: 14.5px; }
+}
 @media (max-height: 620px) { .stage:has(.ecg-monitor) .stage-compass { display: none; } }
 /* はしご図の帯でモニターが高くなったので、説明を出している（3Dが低い）スマホでも隠す。説明をたたむと出る */
 @media (max-width: 720px) and (max-height: 900px) { .layout:not(.stage-only) .stage:has(.ecg-monitor) .stage-compass { display: none; } }
@@ -3044,6 +3057,46 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-live-choice b { font-size: 15.5px; }
 .ecg-live-choice span { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .ecg-live-choice.on { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 30%, transparent); }
+/* 名前を当てる練習（#/ecg/drill） */
+.ecg-drill-progress { margin: 4px 0 8px; font-size: 14px; font-weight: 700; color: var(--muted); }
+.ecg-drill { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
+.ecg-drill-prompt { margin: 0 0 10px; font-size: 17px; font-weight: 700; }
+.ecg-drill-choices { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; margin: 0 0 10px; }
+.ecg-drill-choices .ecg-live-choice:disabled { cursor: default; opacity: 0.55; }
+.ecg-drill-choices .ecg-live-choice.right { opacity: 1; border-color: #1e9e5a; background: color-mix(in srgb, #1e9e5a 12%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in srgb, #1e9e5a 30%, transparent); }
+.ecg-drill-choices .ecg-live-choice.wrong { opacity: 1; border-color: #c0392b; background: color-mix(in srgb, #c0392b 10%, var(--surface)); }
+.ecg-drill-answer { margin: 6px 0 0; padding: 10px 12px; border-radius: 10px; border-left: 4px solid #1e9e5a; background: color-mix(in srgb, #1e9e5a 7%, var(--surface)); }
+.ecg-drill-answer.wrong { border-left-color: #c0392b; background: color-mix(in srgb, #c0392b 6%, var(--surface)); }
+.ecg-drill-verdict { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.ecg-drill-answer.right .ecg-drill-verdict { color: #17804a; }
+.ecg-drill-answer.wrong .ecg-drill-verdict { color: #b03a2e; }
+.ecg-drill-verdict span { font-size: 15px; font-weight: 700; color: var(--ink); }
+.ecg-drill-rule { margin: 0 0 6px; line-height: 1.6; }
+.ecg-drill-rule.other { color: var(--muted); }
+.ecg-drill-answer .ecg-live-watch { margin: 8px 0; }
+.ecg-drill-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.ecg-drill-actions > * { min-height: 44px; white-space: nowrap; }
+.ecg-drill-actions > .primary { grid-column: 1 / -1; order: -1; }
+.ecg-drill-score { margin: 0 0 8px; font-size: 16px; }
+.ecg-drill-score b { font-size: 34px; }
+.ecg-drill-missed, .ecg-drill-pairs { margin: 0 0 12px; padding-left: 1.1em; line-height: 1.6; }
+.ecg-drill-missed li, .ecg-drill-pairs li { margin: 0 0 6px; }
+.ecg-drill-missed .muted, .ecg-drill-pairs span { display: block; font-size: 13px; color: var(--muted); }
+.ecg-drill-rates { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; margin: 0 0 12px; font-size: 13.5px; }
+.ecg-drill-rates dd { margin: 0; display: flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; }
+.ecg-drill-rates dd i { display: inline-block; width: 64px; height: 8px; border-radius: 4px; background: linear-gradient(90deg, #1e9e5a var(--rate), color-mix(in srgb, var(--muted) 25%, transparent) var(--rate)); }
+:root[data-theme="dark"] .ecg-drill-answer.right .ecg-drill-verdict { color: #4fd18b; }
+:root[data-theme="dark"] .ecg-drill-answer.wrong .ecg-drill-verdict { color: #ff8a7a; }
+/* 状態のまとまり（速さとリズム・伝わり方・心筋梗塞と肥大・命にかかわる） */
+.ecg-live-group { margin: 0 0 4px; }
+.ecg-live-group .ecg-live-choices { margin-bottom: 10px; }
+.ecg-live-group-name { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; margin: 0 0 6px; }
+.ecg-live-group-name b { font-size: 14px; }
+.ecg-live-group-name span { font-size: 12.5px; color: var(--muted); }
+.ecg-live-group.lethal .ecg-live-group-name b { color: #c0392b; }
+.ecg-live-group.lethal .ecg-live-choice { border-color: color-mix(in srgb, #c0392b 45%, var(--line)); }
+:root[data-theme="dark"] .ecg-live-group.lethal .ecg-live-group-name b { color: #ff8a7a; }
+.ecg-live-group.lethal .ecg-live-choice.on { border-color: #c0392b; background: color-mix(in srgb, #c0392b 10%, var(--surface)); box-shadow: 0 0 0 2px color-mix(in srgb, #c0392b 28%, transparent); }
 .ecg-live-info { margin: 0 0 16px; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); }
 .ecg-live-name { margin: 0 0 4px; font-size: 17px; }
 .ecg-live-name .muted { font-size: 14px; font-weight: 400; }

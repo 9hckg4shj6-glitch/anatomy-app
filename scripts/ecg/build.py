@@ -19,6 +19,7 @@ EXAMPLES = {
     "sinus-bradycardia": 14771,
     "atrial-fibrillation": 4117,
     "atrial-flutter": 16401,
+    "psvt": 14286,
     "pvc": 628,
     "first-degree-av-block": 9619,
     "complete-av-block": 8620,
@@ -185,7 +186,8 @@ def main():
         t_peak = t0 + int(np.argmax(np.linalg.norm(vcg[t0:t1], axis=1)))
         print(f"{key:24s} #{ecg_id:5d} beats {len(beats):2d} {kinds} R {np.round(vcg[r_med], 2)} T {np.round(vcg[t_peak], 2)} p {len(p_list) if p_list else '-'}")
 
-    thumbs = {k: thumbs[k] for k in EXAMPLES if k in thumbs}
+    # build_extra.py の見本（records にある）の絵は残す
+    thumbs = {k: v for k, v in thumbs.items() if k in EXAMPLES or os.path.exists(os.path.join(out_dir, f"{k}.json"))}
     with open(thumbs_path, "w") as f:
         json.dump(thumbs, f, separators=(",", ":"))
 

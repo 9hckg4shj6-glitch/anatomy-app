@@ -52,6 +52,7 @@ PATTERNS = {
     "old-inferior": (lambda r, x: only(r, {"IMI", "SR"}, {"NDT"}) and r["infarction_stadium1"].strip() in ("Stadium III", "Stadium II-III") and f(x, "Q_Amp_III", 0) <= -0.3, lambda r, x: f(x, "Q_Amp_aVF", 0)),
     "old-anterior": (lambda r, x: only(r, {"ASMI", "SR"}, {"NDT"}) and r["infarction_stadium1"].strip() in ("Stadium III", "Stadium II-III"), lambda r, x: f(x, "R_Amp_V2", 0) + f(x, "R_Amp_V3", 0)),
     "long-qt": (lambda r, x: "LNGQT" in r["codes"] and not {"CLBBB", "CRBBB", "AFIB"} & set(r["codes"]), lambda r, x: -f(x, "QT_IntCorr_Global")),
+    "psvt": (lambda r, x: bool({"PSVT", "SVTAC"} & set(r["codes"])) and not {"AFIB", "AFLT", "CLBBB", "CRBBB", "WPW"} & set(r["codes"]) and f(x, "HR_Ventr_Global") >= 140 and f(x, "QRS_Dur_Global") <= 110, lambda r, x: -f(x, "HR_Ventr_Global")),
     "lateral-mi": (lambda r, x: bool({"LMI", "ALMI"} & set(r["codes"])) and r["infarction_stadium1"].strip() in ("Stadium I", "Stadium I-II"), lambda r, x: -(f(x, "ST_Amp_I", 0) + f(x, "ST_Amp_aVL", 0) + f(x, "ST_Amp_V5", 0) + f(x, "ST_Amp_V6", 0))),
 }
 

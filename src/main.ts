@@ -325,7 +325,7 @@ async function boot(): Promise<void> {
     layout.classList.toggle("is-reading", name === "clinical");
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
     // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
-    const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor)/.test(arg));
+    const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor|drill)/.test(arg));
     layout.classList.toggle("is-motion", name === "motions" || ecg3d);
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);

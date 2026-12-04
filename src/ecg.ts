@@ -15,25 +15,40 @@ export const CHEST_LEADS: Lead[] = ["V1", "V2", "V3", "V4", "V5", "V6"];
 /** 器官系（将来アプリの中を循環器・消化器・泌尿器・生殖器・呼吸器などに分けるときの目印） */
 export const ECG_SYSTEM = "cardiovascular";
 
-/** public/ecg/records/<ID>.json（scripts/ecg/build.py） */
-export interface EcgRecord {
+/**
+ * モニターに流せる記録（public/ecg/records/<ID>.json）。12誘導の見本（EcgRecord）と、モニターだけの見本
+ * （心室頻拍・心室細動・心静止。12誘導の記録が無いので誘導は1つ。docs/心電図の追加.md）がある
+ */
+export interface LiveRecord {
   id: string;
-  source: { ptbxl: number; codes: Record<string, number> };
   /** 1秒の点の数（250） */
   fs: number;
   /** 整数 1 の mV（0.01） */
   unit: number;
-  /** 10秒の 12誘導（LEADS の順） */
+  /** 10秒の 12誘導（LEADS の順）。モニターだけの見本は、その1つの誘導だけ */
   leads: number[][];
-  /** R 波の時刻（秒）と種類（0 = 代表の拍と同じ形、1 = 形のちがう拍〈心室期外収縮など〉） */
+  /** R 波の時刻（秒）と種類（0 = 代表の拍と同じ形、1 = 形のちがう拍〈心室期外収縮・心室頻拍など〉）。心室細動・心静止は空 */
   beats: [number, 0 | 1][];
   /** R 波からの時刻（秒）。P 波の始まり・終わり、QRS の始まり・終わり、T 波の始まり・終わり。無いものは null */
   fid: Fiducials;
-  /** 房室解離の見本だけ: P 波の時刻（秒）と、見えるか（0 = QRS・T 波に重なる） */
-  p: [number, 0 | 1][] | null;
+  /**
+   * P 波を QRS とは別に探した見本だけ（房室解離・2度房室ブロック）: P 波の時刻（秒）、見えるか（0 = QRS・T 波に重なる）、
+   * 心室へ伝わったか（1 = 次の QRS 波を起こした。無ければ伝わらない）
+   */
+  p: [number, 0 | 1, (0 | 1)?][] | null;
+  /** くり返す所（記録の秒）。目で確かめて決めた見本だけ（2度房室ブロックの1周期など）。無ければ拍の並びから決める */
+  loop?: [number, number];
+  measures: Measures;
+  /** モニターだけの見本: どの記録のどこか（誘導の名前は記録に無いので「モニターの誘導」） */
+  monitor?: { db: string; record: string; start: number };
+}
+
+/** public/ecg/records/<ID>.json（scripts/ecg/build.py）の 12誘導の見本 */
+export interface EcgRecord extends LiveRecord {
+  /** PTB-XL の番号か、Chapman・紹興・寧波の記録の名前（JS…） */
+  source: { ptbxl?: number; ningbo?: string; codes: Record<string, number> };
   /** 代表の1拍（12SL）。1.2 秒。on は窓の初めからの秒、xyz はアプリの向き（x 本人の左・y 上・z 前）の電気の向き */
   median: { fs: number; r: number; on: Fiducials; leads: number[][]; xyz: number[][] };
-  measures: Measures;
 }
 
 export interface Fiducials {
@@ -56,6 +71,10 @@ export interface Measures {
   axis: number | null;
   pAxis: number | null;
   tAxis: number | null;
+  /** 計測したもの: 無ければ PTB-XL+ の 12SL（GE Healthcare の解析）、"app" はこのアプリの scripts/ecg（12SL の解析が無い記録） */
+  by?: "app";
+  /** 伝わった拍ごとの PQ（ms。2度房室ブロックの見本だけ。くり返す所の順） */
+  prs?: number[];
 }
 
 /** public/ecg/electrodes.json（scripts/ecg/electrodes.mjs）。体の座標 m */
@@ -85,6 +104,8 @@ function loadJson<T>(path: string): Promise<T> {
   return found;
 }
 export const loadEcgRecord = (id: string): Promise<EcgRecord> => loadJson<EcgRecord>(`records/${id}.json`);
+/** モニターに流す記録（12誘導の見本と、モニターだけの見本） */
+export const loadLiveRecord = (id: string): Promise<LiveRecord> => loadJson<LiveRecord>(`records/${id}.json`);
 export const loadElectrodes = (): Promise<Electrodes> => loadJson<Electrodes>("electrodes.json");
 
 /** 10秒の記録の誘導（mV） */
@@ -215,8 +236,8 @@ export function axisName(deg: number): string {
 
 // ---------------------------------------------------------------- 心電図の紙の上の印
 
-/** 印を付ける所: P 波・PQ・QRS・デルタ波・Q 波・ST・T 波・QT・拍ぜんたい・RR（R から次の R）・TP（T 波の終わりから次の P 波）・P 波の列（房室解離）・その列ぜんたい */
-export type MarkPart = "p" | "pq" | "qrs" | "delta" | "q" | "st" | "t" | "qt" | "beat" | "rr" | "tp" | "pfree" | "span";
+/** 印を付ける所: P 波・PQ・QRS・デルタ波・Q 波・ST・T 波・QT・拍ぜんたい・RR（R から次の R）・TP（T 波の終わりから次の P 波）・P 波の列（房室解離）・伝わらない P 波（2度房室ブロック）・その列ぜんたい */
+export type MarkPart = "p" | "pq" | "qrs" | "delta" | "q" | "st" | "t" | "qt" | "beat" | "rr" | "tp" | "pfree" | "pdrop" | "span";
 
 export interface EcgMark {
   /** 誘導。"rhythm" は下の長い記録（ふつう II） */
@@ -233,17 +254,32 @@ export interface EcgMark {
 export function markRange(record: EcgRecord, mark: EcgMark, from: number, to: number): [number, number][] | null {
   const f = record.fid;
   if (mark.part === "span") return [[from + 0.05, to - 0.05]];
-  if (mark.part === "pfree") {
-    const list = (record.p ?? []).filter(([t]) => t - 0.06 >= from && t + 0.06 < to);
+  if (mark.part === "pfree" || mark.part === "pdrop") {
+    const list = (record.p ?? []).filter(([t, , c]) => t - 0.06 >= from && t + 0.06 < to && (mark.part === "pfree" || c !== 1));
     return list.length ? list.map(([t]) => [t - 0.05, t + 0.05]) : null;
   }
+  // 2度房室ブロック: P 波は拍ごとに、その拍を起こした（伝わった）P 波
+  const conducted = record.p?.some(([, , c]) => c === 1);
+  const pBefore = (r: number) => record.p?.filter(([t, , c]) => c === 1 && r - t >= 0.1 && r - t <= 0.6).pop()?.[0] ?? null;
   const range = (r: number, next: number | undefined): [number, number] | null => {
     const at = (v: number | null) => (v === null ? null : r + v);
     const qrsOn = at(f.qrsOn) ?? r - 0.05;
     const qrsOff = at(f.qrsOff) ?? r + 0.05;
     switch (mark.part) {
-      case "p": return f.pOn !== null && f.pOff !== null ? [r + f.pOn, r + f.pOff] : null;
-      case "pq": return f.pOn !== null ? [r + f.pOn, qrsOn] : null;
+      case "p": {
+        if (conducted) {
+          const t = pBefore(r);
+          return t === null ? null : [t - 0.05, t + 0.05];
+        }
+        return f.pOn !== null && f.pOff !== null ? [r + f.pOn, r + f.pOff] : null;
+      }
+      case "pq": {
+        if (conducted) {
+          const t = pBefore(r);
+          return t === null ? null : [t - 0.05, qrsOn];
+        }
+        return f.pOn !== null ? [r + f.pOn, qrsOn] : null;
+      }
       case "qrs": return [qrsOn, qrsOff];
       case "delta": return [qrsOn, qrsOn + 0.05];
       case "q": return [qrsOn, qrsOn + 0.045];

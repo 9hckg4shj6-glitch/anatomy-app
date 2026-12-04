@@ -24,6 +24,10 @@ export interface HeartFrame {
   /** 今の P 波の始まりからの時刻（無ければ null）と、P 波の長さ */
   pRel: number | null;
   pDur: number;
+  /** 心房が房室結節の方から逆向きに興奮する（発作性上室頻拍。模式） */
+  pReverse?: boolean;
+  /** 心室がばらばらにふるえる（心室細動） */
+  fib?: boolean;
   /** 心房粗動: 回った回数（心房の拍数 × 時刻） */
   flutter: number;
   /** 今の拍の心室の広がり方。期外収縮・補充調律の拍は ectopic・escape */
@@ -109,6 +113,8 @@ const EXCITE_GLSL = /* glsl */ `
 uniform float uTime;
 uniform int uAtria;
 uniform vec2 uP;
+uniform float uPRev;
+uniform float uFib;
 uniform vec3 uFlutterC;
 uniform vec3 uFlutterE1;
 uniform vec3 uFlutterE2;
@@ -158,7 +164,8 @@ vec2 heartExcite() {
     } else if (uP.x >= 0.0) {
       // P 波: 洞房結節から広がる。先端は広がる時間の 1/4 ほどの幅の帯で、後ろへなじむ（今伝わっている所）
       float spread = uP.y * 0.92;
-      float reach = vAT * spread;
+      // 発作性上室頻拍: 房室結節の方（洞房結節から遠い所）から逆向きに（模式）
+      float reach = (uPRev > 0.5 ? 1.0 - vAT : vAT) * spread;
       if (uP.x >= reach) {
         excite = uP.x < uP.y ? 1.0 : clamp(1.0 - (uP.x - uP.y) / 0.15, 0.0, 1.0);
         front = 1.0 - smoothstep(0.0, max(0.018, spread * 0.24), uP.x - reach);
@@ -167,7 +174,12 @@ vec2 heartExcite() {
   } else {
     bool old;
     bool hurt = heartInjured(old);
-    if (uV.x > -5.0 && !(hurt && old)) {
+    if (uFib > 0.5) {
+      // 心室細動: 心室のあちこちが、ばらばらに小さく明滅する（心房細動より大きくゆっくりした波）
+      float v = sin(vModel.x * 0.9 + uTime * 23.0) + sin(vModel.y * 1.3 - uTime * 19.0) + sin((vModel.x + vModel.z) * 0.7 + uTime * 17.0);
+      excite = v > 0.9 ? 0.9 : 0.0;
+      front = v > 1.6 ? 0.7 : 0.0;
+    } else if (uV.x > -5.0 && !(hurt && old)) {
       float t0 = vVT * uV.y;
       if (uV.x >= t0) {
         front = 1.0 - smoothstep(0.0, max(0.016, uV.y * 0.24), uV.x - t0);
@@ -289,6 +301,8 @@ export async function loadRealHeart(): Promise<RealHeart> {
     uTime: { value: 0 },
     uAtria: { value: 0 },
     uP: { value: new THREE.Vector2(-1, 0.1) },
+    uPRev: { value: 0 },
+    uFib: { value: 0 },
     uFlutterC: { value: new THREE.Vector3(...p.center) },
     uFlutterE1: { value: e1 },
     uFlutterE2: { value: e2 },
@@ -477,6 +491,8 @@ void main() {
       uniforms.uNow.value = performance.now() / 1000;
       uniforms.uAtria.value = ATRIA_INDEX[frame.atria];
       uniforms.uP.value.set(frame.pRel ?? -1, Math.max(0.05, frame.pDur));
+      uniforms.uPRev.value = frame.pReverse ? 1 : 0;
+      uniforms.uFib.value = frame.fib ? 1 : 0;
       uniforms.uFlutter.value = frame.flutter;
       const k = MAP_INDEX[frame.map];
       uniforms.uSelA.value.set(k === 0 ? 1 : 0, k === 1 ? 1 : 0, k === 2 ? 1 : 0, k === 3 ? 1 : 0);
@@ -491,7 +507,7 @@ void main() {
         frame.condMap === "wpw" ? extras.wpwLead : 0,
         frame.condMap === "rbbb" ? 1 : frame.condMap === "lbbb" ? 2 : 0,
         frame.avn === "pass" ? 1 : frame.avn === "block" ? 2 : 0,
-        frame.atria === "sinus" && frame.pRel !== null ? frame.pRel : -1,
+        frame.atria === "sinus" && !frame.pReverse && frame.pRel !== null ? frame.pRel : -1,
       );
       uniforms.uKent.value = frame.condMap === "wpw" ? 1 : 0;
     },

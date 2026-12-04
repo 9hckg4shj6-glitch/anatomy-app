@@ -11,13 +11,17 @@ describe("1拍ずつ説明", () => {
   it("どの見本も、心室のコマ QRS → ST → T が順に並び、明るくする所は映す範囲の中", () => {
     for (const spec of LIVE_SPECS) {
       const l = live(spec.id);
+      // 心室細動・心静止は拍が無い（下の別のテスト）
+      if (spec.ventricles === "vf" || spec.ventricles === "asystole") continue;
       for (const near of [0, l.length / 2, l.length * 1.3]) {
         const tour = beatTour(l, near);
         const keys = tour.steps.map((s) => s.key);
         expect(keys.indexOf("qrs"), spec.id).toBeGreaterThanOrEqual(0);
-        expect(keys.indexOf("st"), spec.id).toBe(keys.indexOf("qrs") + 1);
-        expect(keys.indexOf("t"), spec.id).toBe(keys.indexOf("qrs") + 2);
-        expect(tour.beat.kind, spec.id).not.toBe("ectopic");
+        // 心室頻拍は QRS 波から T 波へそのままつながる（平らな ST が無い）
+        const vt = spec.ventricles === "vt";
+        expect(keys.indexOf("st"), spec.id).toBe(vt ? -1 : keys.indexOf("qrs") + 1);
+        expect(keys.indexOf("t"), spec.id).toBe(keys.indexOf("qrs") + (vt ? 1 : 2));
+        if (!vt) expect(tour.beat.kind, spec.id).not.toBe("ectopic");
         for (const step of tour.steps) {
           expect(step.spans.length, `${spec.id} ${step.key}`).toBeGreaterThan(0);
           for (const x of [...step.spans, ...step.brackets]) {
@@ -54,6 +58,39 @@ describe("1拍ずつ説明", () => {
     expect(keys("pvc")).toBe("p pq qrs st t pvc pause");
     expect(keys("complete-av-block")).toBe("p qrs st t dissociation");
     expect(keys("wpw")).toBe("p pq qrs st t");
+    expect(keys("wenckebach")).toBe("p pq qrs st t prolong drop");
+    expect(keys("psvt")).toBe("qrs st t rr nop");
+    expect(keys("vt")).toBe("qrs t rr nop");
+    expect(keys("vf")).toBe("vf count");
+    expect(keys("asystole")).toBe("flat check");
+  });
+
+  it("心室細動・心静止のコマは、止めた画面の範囲の中で、どのコマも全体を明るくする", () => {
+    for (const id of ["vf", "asystole"]) {
+      const l = live(id);
+      for (const near of [0.5, l.length / 2, l.length * 1.7]) {
+        const tour = beatTour(l, near);
+        expect(tour.steps.length, id).toBe(2);
+        for (const step of tour.steps) {
+          expect(step.spans, id).toHaveLength(1);
+          expect(step.spans[0].from >= tour.view[0] && step.spans[0].to <= tour.view[1], id).toBe(true);
+          expect(step.spans[0].to - step.spans[0].from, id).toBeGreaterThan(2);
+        }
+      }
+    }
+  });
+
+  it("ウェンケバッハ型: PQ のコマは拍ごとに長くなり、抜けるコマは伝わらない P 波", () => {
+    const l = live("wenckebach");
+    const tour = beatTour(l, 2);
+    const prolong = tour.steps.find((s) => s.key === "prolong")!;
+    const lengths = prolong.brackets.map((b) => b.to - b.from);
+    expect(lengths.length).toBeGreaterThanOrEqual(3);
+    for (let i = 1; i < lengths.length; i++) expect(lengths[i]).toBeGreaterThan(lengths[i - 1]);
+    const drop = tour.steps.find((s) => s.key === "drop")!;
+    const p = l.ps.find((x) => !x.conducted)!;
+    const at = (drop.spans[0].from + drop.spans[0].to) / 2;
+    expect(Math.abs((((at - p.on) % l.length) + l.length) % l.length - (p.off - p.on) / 2)).toBeLessThan(0.01);
   });
 
   it("1度房室ブロックの PQ は 0.20 秒より長く、WPW は 0.12 秒より短い", () => {
