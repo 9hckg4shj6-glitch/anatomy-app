@@ -1,11 +1,11 @@
 import { termById } from "../content";
 import { h } from "../dom";
 import {
-  ACTIVE, CONTRACTION, frameAt, jointQuestion, leanAt, loadJointMotion, musclesAt, poseAt, spanSummary,
+  ACTIVE, bodyAt, CONTRACTION, contractionOf, frameAt, jointQuestion, leanAt, loadJointMotion, movesLeft, musclesAt, poseAt, shareAt, spanSummary,
   type Contraction, type JointMotionData, type JointMotionInfo,
 } from "../joint-motions";
 import { spanAt, spanStart } from "../motions";
-import type { KineticLook, KineticStyle, SchematicTag } from "../viewer";
+import type { KineticBody, KineticLook, KineticStyle, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
 import { GUIDE_STOP, MotionCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
@@ -50,9 +50,13 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   ctx.hint("");
   viewer.setStage(null);
   viewer.highlight([]);
-  const hideLeft = info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
+  // 奥の左の手足は隠す（右の手足の動きに重ならないように）。左の手足も動かす動き（歩行・片脚立ち）は隠さない
+  const hideLeft = movesLeft(data) ? [] : info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
+  // 歩行: トレッドミルのベルト（床に着いている足と一緒に流れる。縞の間隔 16 cm）
+  const belt = data.ground ? { width: 0.52, length: 1.9, spacing: 0.16 } : undefined;
   viewer.setKineticStyle(style);
-  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft, focus: data.moving });
+  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft, focus: data.moving, ground: data.ground, belt });
+  const bodyOf = (u: number): KineticBody | undefined => bodyAt(data, u) ?? undefined;
   const drawn = new Set(viewer.kineticMuscles);
   const peak = new Map(data.muscles.map((m) => [m.term, Math.max(...m.act)]));
   const period = () => data.period;
@@ -62,8 +66,9 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   const spans = data.spans;
   const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period()),
     spans.map((span) => ({ label: info.spans[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
-  const poses = Array.from({ length: 12 }, (_, i) => ({ angles: poseAt(data, i / 12), lean: leanAt(data, i / 12) }));
-  const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9);
+  const poses = Array.from({ length: 12 }, (_, i) => ({ angles: poseAt(data, i / 12), lean: leanAt(data, i / 12), body: bodyOf(i / 12) }));
+  // 左右の手足を動かす動き（歩行・片脚立ち）は、体全体の釣り合いを見るので頭から足まで映す
+  const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9, movesLeft(data));
   frame();
   // 字幕の高さが決まってから映し直す（はじめは字幕の分を少なく見積もることがある）
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -74,6 +79,8 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   const nowNote = h("p", { class: "motion-now-note" });
   const nowLook = h("p", { class: "motion-look" });
   const nowWhy = h("p", { class: "motion-why" });
+  // 片脚立ち: 右脚にかかる体重。歩行: 右脚・左脚が床に着いているか（立脚期・遊脚期）
+  const nowState = h("p", { class: "motion-volume joint-state" });
   const flow = h("ol", { class: "motion-steps motion-flow joint-flow" }, ...spans.map((span, i) => h("li", {},
     h("button", { type: "button", class: "motion-flow-item", onClick: () => caption.go(i) }, info.spans[span.key]?.ja ?? span.key))));
   caption.onStep((index) => {
@@ -135,7 +142,11 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     const now = musclesAt(data, u);
     const looks: Record<string, KineticLook> = {};
     for (const m of now) looks[m.term] = bandLook(m.kind, m.act, peak.get(m.term) ?? 1, showRest, masked);
-    viewer.poseKinetic(pose, looks, leanAt(data, u));
+    viewer.poseKinetic(pose, looks, leanAt(data, u), bodyOf(u));
+    const share = shareAt(data, u);
+    const state = share !== null ? `右脚にかかる体重 ${Math.round(share * 100)}%（${Math.round(share * 70)} kg）`
+      : data.toeOff ? `右脚 ${stanceOf(u, data.toeOff)}・左脚 ${stanceOf(u - 0.5, data.toeOff)}` : "";
+    if (nowState.textContent !== state) nowState.textContent = state;
     const at = spanAt(spans, u);
     const text = info.spans[spans[at.index].key];
     caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
@@ -182,7 +193,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     h("p", { class: "motion-lead" }, info.setup),
     h("section", { class: "motion-goals", "aria-label": "この動きで学ぶこと" }, h("h3", {}, "この動きで学ぶこと"), h("ol", {}, ...info.goals.map((goal) => h("li", {}, goal)))),
     player.controls(period, "1回"),
-    h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy)),
+    h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy), nowState),
     h("h3", { class: "list-title" }, "今働いている筋"),
     live,
     legend,
@@ -219,6 +230,8 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     toggle("動く関節のほかの骨を透かす", viewer.kineticFaded, (on) => viewer.setKineticFade(on)),
     h("h3", { class: "list-title" }, "関係する語"),
     relatedTerms([...new Set([...main, ...info.antagonists])]),
+    data.toeOff ? h("p", { class: "plate-credit muted" },
+      `歩き方（関節の角度と関節のトルク）は、C. A. Fukuchi・R. K. Fukuchi・M. Duarte「A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals」（PeerJ 2018、データ figshare doi:10.6084/m9.figshare.5722711、CC BY 4.0）の若い成人 ${data.subjects ?? 24} 人が地面をふつうの速さで歩いたときの平均。トルクは床反力と体の部分の重さ・加速度から求めた値（逆動力学）。`) : "",
     h("p", { class: "plate-credit muted" },
       `筋の働きは MyoSuite の筋骨格モデル（myo_sim の ${data.limb === "upper" ? "MyoArm：MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から" : "MyoLeg：Rajagopal ら 2016 から"}、Apache License 2.0）を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`,
       added.length ? ` ${added.join("・")}はこのモデルに無いので、肩甲骨を回す分を受け持つ筋として足した。` : ""),
@@ -245,7 +258,9 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
     ...info.main.filter((t) => data.muscles.some((m) => m.term === t)),
     ...data.muscles.map((m) => m.term).filter((t) => !info.main.includes(t)),
   ].map((t) => data.muscles.find((m) => m.term === t)!).filter((m) => Math.max(...m.act) >= 0.05).slice(0, 10);
-  const top = 22;
+  // 歩行: いちばん上に右脚・左脚の立脚期（床に着いている間）の帯
+  const feet = data.toeOff ? 30 : 0;
+  const top = 22 + feet;
   const angleH = 56;
   const rowH = 17;
   const height = top + angleH + 10 + rows.length * rowH + 8;
@@ -255,8 +270,20 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
     svg.append(el("line", { x1: x(span.from), x2: x(span.from), y1: 0, y2: height, stroke: "#e3ddd2", "stroke-width": 1 }));
     if (span.to - span.from > 0.07) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, info.spans[span.key]?.ja ?? span.key));
   }
+  if (data.toeOff) {
+    const toeOff = data.toeOff;
+    [["右脚", 0], ["左脚", 0.5]].forEach(([label, shift], row) => {
+      const y0 = 22 + row * 14;
+      svg.append(el("text", { x: 4, y: y0 + 10, class: "motion-axis", fill: "#2b2a27" }, `${label}（立脚期）`));
+      // 立脚期: shift 〜 shift + toeOff（1 を越えた分は頭へ）
+      const from = Number(shift);
+      const parts: [number, number][] = from + toeOff <= 1 ? [[from, from + toeOff]] : [[from, 1], [0, from + toeOff - 1]];
+      for (const [a, b] of parts) svg.append(el("rect", { x: x(a), y: y0 + 2, width: x(b) - x(a), height: 10, rx: 3, fill: "#5b6573", "fill-opacity": 0.75 }));
+    });
+  }
   // 角度
-  const joint = data.moving.slice().sort((a, b) => range(data.pose[b]) - range(data.pose[a]))[0];
+  const joint = data.moving.filter((id) => !id.endsWith("-l") && !/^(shoulder|elbow|forearm)/.test(id))
+    .sort((a, b) => range(data.pose[b]) - range(data.pose[a]))[0];
   if (joint) {
     const values = data.pose[joint];
     const lo = Math.min(...values);
@@ -274,7 +301,7 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
     svg.append(el("text", { x: 4, y: y0 + 12, class: "motion-axis", fill: info.main.includes(m.term) ? "#2b2a27" : "#77736a" }, nameOf(m.term).slice(0, 11)));
     const peakAct = Math.max(...m.act);
     for (let k = 0; k < data.frames; k++) {
-      const kind = m.act[k] < ACTIVE ? "rest" : m.speed[k] < -0.004 ? "concentric" : m.speed[k] > 0.004 ? "eccentric" : "isometric";
+      const kind = contractionOf(m.act[k], m.speed[k], data.still);
       const opacity = kind === "rest" ? 0.12 : 0.25 + 0.75 * Math.min(1, m.act[k] / Math.max(0.12, Math.min(0.5, peakAct)));
       svg.append(el("rect", { x: x(k / data.frames), y: y0 + 2, width: (CHART_W - labelW - 8) / data.frames + 0.4, height: rowH - 4, fill: CONTRACTION[kind as Contraction].color, "fill-opacity": opacity.toFixed(2) }));
     }
@@ -290,3 +317,8 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
 }
 
 const range = (values: number[] | undefined) => (values ? Math.max(...values) - Math.min(...values) : 0);
+
+/** 歩行周期の位置 u（右の踵が着いた時が 0）で、その脚が床に着いているか */
+function stanceOf(u: number, toeOff: number): string {
+  return (((u % 1) + 1) % 1) < toeOff ? "立脚期" : "遊脚期";
+}

@@ -243,6 +243,15 @@ export interface KineticLook {
   flow?: number;
 }
 
+/**
+ * 関節と筋の動きの体全体の動き（°）。歩行の骨盤の左右の傾き roll（正で左が上がる）・回旋 yaw（正で右が前へ）・前傾 pitch
+ */
+export interface KineticBody {
+  roll?: number;
+  yaw?: number;
+  pitch?: number;
+}
+
 /** 関節と筋の動きの見せ方: 筋の形（曲げた筋の面）・透かして帯も・帯だけ */
 export type KineticStyle = "flesh" | "both" | "bands";
 
@@ -691,6 +700,15 @@ export class AnatomyViewer {
     hideLeft: string[]; hidden: Set<string>;
     /** 筋の形（筋系を読み込んでから作る）・見せ方・筋の語ごとの今の見え方・体の前傾 */
     skins: KineticSkin[]; style: KineticStyle; looks: Map<string, KineticLook>; lean: number;
+    /** 体全体の動き（歩行の骨盤の傾き・回旋・前傾 °）。ground のときは、どちらかの足がいつも床に着くよう上下にも動かす */
+    body: KineticBody;
+    /** 床に着ける足の点（足の骨の下の面の点。動かす前の位置）と、床の高さ・体を回す中心（左右の股関節の間） */
+    ground: { ids: string[]; points: THREE.Vector3[] }[] | null; groundY: number; hips: THREE.Vector3;
+    /**
+     * トレッドミルのベルト（歩行）。床に着いている足（いちばん低い点の足）が後ろへ動いた分だけ縞を流す（足がベルトの上ですべらない）。
+     * travel は流れた長さ（m）、last は前のコマの床に着いている足（左か右か）と、その点の前後の位置
+     */
+    belt: { spec: { width: number; length: number; spacing: number }; mesh: THREE.Mesh | null; travel: number; last: { left: boolean; z: number } | null };
     /** 動く関節（この関節で動く骨は明るく、ほかの骨は少し沈めて、見る所を目立たせる） */
     focus: Set<string>;
     /** 明るく見せる骨（動く関節で動く骨と、動く関節の中心がその骨の範囲に入る骨＝関節の反対側の骨。buildKinetic で決める） */
@@ -2643,7 +2661,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 関節と筋の動き（src/ui/joint-motions.ts）を始める（null でやめる）。骨格だけを見せ、joints の関節で動く骨を
    * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す
    */
-  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[] } | null): void {
+  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[]; ground?: boolean; belt?: { width: number; length: number; spacing: number } } | null): void {
     this.stopAction();
     this.setFigure(null);
     for (const root of this.kinetic?.roots ?? []) {
@@ -2658,6 +2676,13 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     this.kinetic?.geometry.belly.dispose();
     this.kinetic?.geometry.tendon.dispose();
+    const belt = this.kinetic?.belt.mesh;
+    if (belt) {
+      belt.removeFromParent();
+      belt.geometry.dispose();
+      (belt.material as THREE.MeshBasicMaterial).map?.dispose();
+      (belt.material as THREE.Material).dispose();
+    }
     this.kinetic = null;
     this.setFloor(null);
     if (spec) {
@@ -2672,6 +2697,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         muscles: spec.muscles, bands: new Map(), built: false, angles: {}, geometry: { belly: new THREE.LatheGeometry(profile, 18), tendon },
         plant: spec.plant, root: new THREE.Matrix4(), roots: [], hideLeft: spec.hideLeft ?? [], hidden: new Set(),
         skins: [], style: this.fleshStyle, looks: new Map(), lean: 0, focus: new Set(spec.focus ?? spec.joints), bright: new Set(),
+        body: {}, ground: spec.ground ? [] : null, groundY: 0, hips: new THREE.Vector3(),
+        belt: { spec: spec.belt ?? { width: 0, length: 0, spacing: 1 }, mesh: null, travel: 0, last: null },
       };
       const zero = Object.fromEntries(spec.joints.map((id) => [id, 0]));
       this.motion = { from: zero, to: { ...zero }, start: 0, size: 0.3, meshes: new Map(), external: true };
@@ -2720,6 +2747,50 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     if (!body.isEmpty()) {
       const center = body.getCenter(new THREE.Vector3());
       this.setFloor({ y: body.min.y, center, radius: Math.max(0.35, Math.hypot(body.max.x - body.min.x, body.max.z - body.min.z) / 2 + 0.2) });
+    }
+    // 歩行: 足の骨（足関節で動く骨）の下の面の点。毎コマ、いちばん低い点が床（動かす前の高さ）に着くよう体を上下させる
+    if (kinetic.ground) {
+      let lowest = Infinity;
+      for (const [mesh, ids] of this.motion.meshes) {
+        if (!ids.includes("ankle") && !ids.includes("ankle-l")) continue;
+        const position = mesh.geometry.getAttribute("position");
+        const rest = mesh.userData.rest as THREE.Matrix4;
+        const all: THREE.Vector3[] = [];
+        for (let i = 0; i < position.count; i++) all.push(new THREE.Vector3().fromBufferAttribute(position, i).applyMatrix4(rest));
+        const bottom = Math.min(...all.map((p) => p.y));
+        const near = all.filter((p) => p.y < bottom + 0.012);
+        const step = Math.max(1, Math.floor(near.length / 40));
+        const points = near.filter((_, i) => i % step === 0);
+        if (!points.length) continue;
+        kinetic.ground.push({ ids, points });
+        lowest = Math.min(lowest, bottom);
+      }
+      kinetic.groundY = Number.isFinite(lowest) ? lowest : body.min.y;
+      const hips = ["hip-flex", "hip-flex-l"].map((id) => new THREE.Vector3(...joints[id].pivot));
+      kinetic.hips = hips[0].add(hips[1]).multiplyScalar(0.5);
+      // トレッドミルのベルト（縞が後ろへ流れる。poseKinetic で床に着いている足と一緒に）
+      const { width, length, spacing } = kinetic.belt.spec;
+      if (width > 0) {
+        const canvas = document.createElement("canvas");
+        canvas.width = 64;
+        canvas.height = 256;
+        const g = canvas.getContext("2d")!;
+        g.fillStyle = "#2a2e34";
+        g.fillRect(0, 0, 64, 256);
+        g.fillStyle = "#3a4048";
+        for (let k = 0; k < 4; k++) g.fillRect(0, k * 64, 64, 10);
+        const texture = new THREE.CanvasTexture(canvas);
+        texture.wrapS = texture.wrapT = THREE.RepeatWrapping;
+        texture.repeat.set(1, length / spacing / 4);
+        texture.colorSpace = THREE.SRGBColorSpace;
+        const belt = new THREE.Mesh(new THREE.PlaneGeometry(width, length), new THREE.MeshBasicMaterial({ map: texture, transparent: true, opacity: 0.9, depthWrite: false }));
+        belt.rotation.x = -Math.PI / 2;
+        belt.position.set(kinetic.hips.x, kinetic.groundY - 0.004, kinetic.hips.z);
+        belt.renderOrder = -1;
+        belt.userData.pick = false;
+        this.scene.add(belt);
+        kinetic.belt.mesh = belt;
+      }
     }
     for (const id of kinetic.muscles) {
       const term = termById.get(id);
@@ -2892,8 +2963,19 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   }
 
   /** 床に固定する関節の中心が動かないよう、体全体を lean°（前へ倒す）回して動かす行列 */
-  private kineticRoot(angles: Record<string, number>, lean: number): THREE.Matrix4 {
-    const plant = this.kinetic?.plant;
+  private kineticRoot(angles: Record<string, number>, lean: number, body: KineticBody = this.kinetic?.body ?? {}): THREE.Matrix4 {
+    const kinetic = this.kinetic;
+    if (kinetic?.ground?.length) {
+      // 歩行: 左右の股関節の間を中心に骨盤の動きで体全体を回し、いちばん低い足の点が床に着く高さへ上下させる
+      const hips = kinetic.hips;
+      const rad = THREE.MathUtils.degToRad;
+      const turn = new THREE.Matrix4().makeTranslation(hips.x, hips.y, hips.z)
+        .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rad(body.pitch ?? 0), rad(body.yaw ?? 0), rad(body.roll ?? 0), "YZX")))
+        .multiply(new THREE.Matrix4().makeTranslation(-hips.x, -hips.y, -hips.z));
+      const { lowest } = this.groundContact(angles, turn);
+      return new THREE.Matrix4().makeTranslation(0, kinetic.groundY - lowest.y, 0).multiply(turn);
+    }
+    const plant = kinetic?.plant;
     if (!plant || !this.motion) return new THREE.Matrix4();
     const rest = new THREE.Vector3(...joints[plant].pivot);
     let chain: string[] = [];
@@ -2904,18 +2986,53 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       .multiply(new THREE.Matrix4().makeTranslation(-moved.x, -moved.y, -moved.z));
   }
 
+  /** 歩行の足のいちばん低い点（体全体を回したあと）と、それが左足か */
+  private groundContact(angles: Record<string, number>, turn: THREE.Matrix4): { lowest: THREE.Vector3; left: boolean } {
+    const lowest = new THREE.Vector3(0, Infinity, 0);
+    let left = false;
+    const p = new THREE.Vector3();
+    for (const { ids, points } of this.kinetic?.ground ?? []) {
+      const matrix = turn.clone().multiply(this.poseMatrix(ids, angles));
+      for (const point of points) {
+        p.copy(point).applyMatrix4(matrix);
+        if (p.y < lowest.y) {
+          lowest.copy(p);
+          left = ids.includes("ankle-l");
+        }
+      }
+    }
+    return { lowest, left };
+  }
+
   /** 帯の点（体全体の動きも掛ける） */
   private kineticPlaced(path: Anchor[], angles: Record<string, number>, root: THREE.Matrix4): THREE.Vector3[] {
     return this.placed(path, angles).map((point) => point.applyMatrix4(root));
   }
 
   /** 関節と筋の動きの姿勢（関節の角度°）と、筋の語ごとの帯の見え方（色・筋腹の半径 m・濃さ）。looks に無い筋は前のまま */
-  poseKinetic(angles: Record<string, number>, looks: Record<string, KineticLook>, lean = 0): void {
+  poseKinetic(angles: Record<string, number>, looks: Record<string, KineticLook>, lean = 0, body?: KineticBody): void {
     const kinetic = this.kinetic;
     const motion = this.motion;
     if (!kinetic || !motion?.external) return;
     kinetic.angles = angles;
     kinetic.lean = lean;
+    if (body) kinetic.body = body;
+    const belt = kinetic.belt.mesh;
+    if (belt) {
+      // 床に着いている足の点が前のコマから後ろへ動いた分だけ、ベルトを流す（足を替えたコマは数えない）
+      const rad = THREE.MathUtils.degToRad;
+      const hips = kinetic.hips;
+      const turn = new THREE.Matrix4().makeTranslation(hips.x, hips.y, hips.z)
+        .multiply(new THREE.Matrix4().makeRotationFromEuler(new THREE.Euler(rad(kinetic.body.pitch ?? 0), rad(kinetic.body.yaw ?? 0), rad(kinetic.body.roll ?? 0), "YZX")))
+        .multiply(new THREE.Matrix4().makeTranslation(-hips.x, -hips.y, -hips.z));
+      const { lowest, left } = this.groundContact(angles, turn);
+      const last = kinetic.belt.last;
+      if (last && last.left === left && Math.abs(lowest.z - last.z) < 0.08) kinetic.belt.travel += last.z - lowest.z;
+      kinetic.belt.last = { left, z: lowest.z };
+      // 縞の絵は1枚に4本。1本分（spacing m）= offset 1/4
+      (belt.material as THREE.MeshBasicMaterial).map!.offset.y = -(kinetic.belt.travel / kinetic.belt.spec.spacing) / 4;
+      this.dirty = true;
+    }
     for (const [id, look] of Object.entries(looks)) kinetic.looks.set(id, look);
     kinetic.root = this.kineticRoot(angles, lean);
     for (const root of kinetic.roots) {
@@ -3026,16 +3143,35 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     return [...(this.kinetic?.bands.keys() ?? [])];
   }
 
-  /** 関節と筋の動きの全体（poses のどの姿勢でも、動く骨と帯）が入るように from の向きから映す */
-  frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number }[], zoom = 1): void {
+  /**
+   * 関節と筋の動きの全体（poses のどの姿勢でも、動く骨と帯）が入るように from の向きから映す。
+   * whole なら体全体（頭から足まで。歩行・片脚立ちのように体全体の釣り合いを見る動き）も入れる
+   */
+  frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number; body?: KineticBody }[], zoom = 1, whole = false): void {
     const motion = this.motion;
     if (!this.kinetic || !motion?.external || !motion.meshes.size) return;
     const points: THREE.Vector3[] = [];
+    let skeleton: THREE.Box3 | null = null;
+    if (whole) {
+      skeleton = new THREE.Box3();
+      for (const root of this.kinetic.roots) {
+        const saved = root.matrix.clone();
+        root.matrix.identity();
+        root.updateMatrixWorld(true);
+        skeleton.union(new THREE.Box3().setFromObject(root));
+        root.matrix.copy(saved);
+        root.updateMatrixWorld(true);
+      }
+    }
     // 動く関節で動く骨（と関節の反対側の骨）と、筋腹（帯のいちばん長い区間）だけを入れる（起始が遠い筋で、映す所が広がりすぎないように）
     const bright = this.kinetic.bright;
     const focused = [...bright].map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
-    for (const { angles, lean } of poses) {
-      const root = this.kineticRoot(angles, lean);
+    for (const { angles, lean, body } of poses) {
+      const root = this.kineticRoot(angles, lean, body ?? {});
+      if (skeleton && !skeleton.isEmpty()) {
+        const { min, max } = skeleton;
+        for (let k = 0; k < 8; k++) points.push(new THREE.Vector3(k & 1 ? max.x : min.x, k & 2 ? max.y : min.y, k & 4 ? max.z : min.z).applyMatrix4(root));
+      }
       for (const [mesh, ids] of focused.length ? focused : [...motion.meshes]) {
         mesh.geometry.computeBoundingBox();
         const bb = mesh.geometry.boundingBox!;
@@ -3217,7 +3353,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         for (const element of this.index.terms[termId]?.elements ?? []) {
           if (joint.only && !joint.only.includes(element)) continue;
           const mesh = this.meshes.get(element);
-          if (!mesh || (!joint.mid && this.restCenter(mesh).x > 0)) continue;
+          // 右の関節は右の部品（x ≤ 0）、左の関節（side: "left"。scripts/joints.mjs で折り返したもの）は左の部品、正中の関節は全部
+          if (!mesh || (!joint.mid && (joint.side === "left" ? this.restCenter(mesh).x < 0 : this.restCenter(mesh).x > 0))) continue;
           const list = motion.meshes.get(mesh) ?? [];
           if (!list.includes(jointId)) list.push(jointId);
           motion.meshes.set(mesh, list);

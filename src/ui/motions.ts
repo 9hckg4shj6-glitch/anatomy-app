@@ -15,6 +15,19 @@ import { motionCheck } from "./motion-check";
 import { motionModelScene } from "./motion-models";
 import { JOINT_MOTIONS, jointMotionById } from "../joint-motions";
 import { jointMotionScene } from "./joint-motions";
+import { schematicMotionById } from "../schematic-motions";
+import { schematicScene } from "./schematic-scene";
+import { buildSarcomere } from "../motion-models/sarcomere";
+import { buildFetal } from "../motion-models/fetal";
+import { buildSwallow } from "../motion-models/swallow";
+import type { SchematicModel } from "../motion-models/schematic";
+
+/** 新しい模型の動きの模型を作る関数（src/motion-models/） */
+const SCHEMATIC_BUILDERS: Record<string, () => SchematicModel> = {
+  "muscle-contraction": buildSarcomere,
+  "fetal-circulation": buildFetal,
+  swallowing: buildSwallow,
+};
 import { segmented } from "./settings-kit";
 import { itemRow } from "./study-hub";
 
@@ -57,6 +70,9 @@ export async function motionScreen(ctx: AppContext, arg: string): Promise<void> 
   // 関節と筋の動き（src/ui/joint-motions.ts）
   if (joint) return jointMotionScene(ctx, player, joint);
   if (!item) return;
+  // 新しい模型の動き（骨格筋の収縮・嚥下・胎児循環。src/ui/schematic-scene.ts）
+  const schematic = schematicMotionById.get(item.id);
+  if (schematic && SCHEMATIC_BUILDERS[item.id]) return schematicScene(ctx, player, schematic, SCHEMATIC_BUILDERS[item.id]);
   // はじめは「わかりやすい模型」（src/ui/motion-models.ts）、#/motions/<ID>/real は実際の形（アプリの3Dの形を動かす）
   if (mode !== "real") return motionModelScene(ctx, player, item);
   if (item.id === "breathing") await breathingScene(ctx, player);
@@ -117,7 +133,7 @@ function motionList(ctx: AppContext): void {
           h("span", { class: "organ-name" }, motion.ja),
           h("span", { class: "organ-meta motion-lead" }, motion.lead)));
       }))),
-    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは MyoSuite の筋骨格モデル（Apache-2.0）から。くわしくは「出典・クレジット」に。"),
+    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは MyoSuite の筋骨格モデル（Apache-2.0）、歩行周期は Fukuchi ら 2018 の実測（CC BY 4.0）から。骨格筋の収縮・胎児循環・嚥下は教科書の模式図にならった模型。くわしくは「出典・クレジット」に。"),
   );
 }
 

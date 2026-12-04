@@ -59,6 +59,22 @@ describe("関節の向き（scripts/joints.mjs）", () => {
     expect(move("neck-side", 24, [0, 1.62, 0.06]).x).toBeLessThan(-0.04); // 側屈（正）: 頭のてっぺんが右（-x）へ傾く
   });
 
+  it("左の関節（<ID>-l）は右の関節を正中面で折り返したもの: 同じ角度で、鏡に映した同じ運動になる", () => {
+    const mirror = (p: THREE.Vector3) => new THREE.Vector3(-p.x, p.y, p.z);
+    const points: [string, [number, number, number]][] = [["hip-abd", [-0.12, -0.06, 0.2]], ["hip-flex", [-0.08, 0.4, 0.08]], ["knee", [-0.07, 0.0, 0.08]],
+      ["ankle", [-0.12, -0.06, 0.2]], ["hip-rot", [-0.12, -0.06, 0.2]], ["shoulder-flex", [-0.26, 0.75, 0.13]], ["elbow", [-0.26, 0.75, 0.13]]];
+    for (const [id, point] of points) {
+      expect(all[`${id}-l`], id).toBeDefined();
+      const right = move(id, 30, point);
+      const left = move(`${id}-l`, 30, [-point[0], point[1], point[2]]);
+      expect(left.distanceTo(mirror(right)), id).toBeLessThan(1e-3);
+    }
+    expect(move("hip-abd-l", 30, [0.12, -0.06, 0.2]).x).toBeGreaterThan(0.3); // 左の外転: 足が左（+x）へ
+    const order = Object.keys(all);
+    expect(order.indexOf("hip-flex-l")).toBeLessThan(order.indexOf("knee-l"));
+    expect(order.indexOf("knee-l")).toBeLessThan(order.indexOf("ankle-l"));
+  });
+
   it("動かす骨は根元から先の順に並び、基本の用語が使う関節はすべてある", () => {
     const used = basics.units.flatMap((unit) => unit.terms.flatMap((term) => Object.keys({ ...term.figure?.motion?.from, ...term.figure?.motion?.to })));
     for (const id of used) expect(all[id], id).toBeDefined();

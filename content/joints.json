@@ -286,5 +286,160 @@
   "axis": [0, 0, 1],
   "mid": true,
   "plus": "右への側屈"
+ },
+ "girdle-l": {
+  "ja": "胸鎖関節",
+  "moves": ["clavicle"],
+  "pivot": [0.0177, 1.3218, 0.1287],
+  "axis": [0, 0, 1],
+  "plus": "挙上",
+  "side": "left"
+ },
+ "girdle-protract-l": {
+  "ja": "胸鎖関節",
+  "moves": ["clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.0177, 1.3218, 0.1287],
+  "axis": [0, -1, 0],
+  "plus": "前方突出（外転）",
+  "side": "left"
+ },
+ "girdle-lift-l": {
+  "ja": "肩甲骨",
+  "moves": ["scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.1753, 1.3222, 0.0712],
+  "axis": [0, 1, 0],
+  "slide": true,
+  "plus": "挙上（mm）",
+  "side": "left"
+ },
+ "scapula-rot-l": {
+  "ja": "肩甲骨",
+  "moves": ["scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.1453, 1.3522, 0.0712],
+  "axis": [-0.5033, -0.2081, 0.8387],
+  "plus": "上方回旋",
+  "side": "left"
+ },
+ "shoulder-flex-l": {
+  "ja": "肩関節",
+  "moves": ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.1611, 1.3159, 0.0749],
+  "axis": [-1, 0, 0],
+  "plus": "屈曲",
+  "side": "left"
+ },
+ "shoulder-abd-l": {
+  "ja": "肩関節",
+  "moves": ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.1611, 1.3159, 0.0749],
+  "axis": [0, 0, 1],
+  "plus": "外転",
+  "side": "left"
+ },
+ "shoulder-rot-l": {
+  "ja": "肩関節",
+  "moves": ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.1611, 1.3159, 0.0749],
+  "axis": [-0.1902, 0.9815, 0.0217],
+  "plus": "外旋",
+  "side": "left"
+ },
+ "elbow-l": {
+  "ja": "肘関節",
+  "moves": ["radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2145, 1.0408, 0.0689],
+  "axis": [-0.9881, -0.1049, 0.1127],
+  "plus": "屈曲",
+  "side": "left"
+ },
+ "forearm-l": {
+  "ja": "上・下橈尺関節",
+  "moves": ["radius", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2339, 1.0291, 0.0732],
+  "axis": [0.0237, -0.98, 0.1975],
+  "plus": "回内",
+  "side": "left"
+ },
+ "wrist-flex-l": {
+  "ja": "手関節",
+  "moves": ["carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2564, 0.7934, 0.119],
+  "axis": [-1, 0, 0],
+  "plus": "屈曲（掌屈）",
+  "side": "left"
+ },
+ "wrist-dev-l": {
+  "ja": "手関節",
+  "moves": ["carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2564, 0.7934, 0.119],
+  "axis": [0, 0, 1],
+  "plus": "橈屈",
+  "side": "left"
+ },
+ "hip-flex-l": {
+  "ja": "股関節",
+  "moves": ["femur", "tibia", "fibula", "patella", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0872, 0.8114, 0.0789],
+  "axis": [-1, 0, 0],
+  "plus": "屈曲",
+  "side": "left"
+ },
+ "hip-abd-l": {
+  "ja": "股関節",
+  "moves": ["femur", "tibia", "fibula", "patella", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0872, 0.8114, 0.0789],
+  "axis": [0, 0, 1],
+  "plus": "外転",
+  "side": "left"
+ },
+ "hip-rot-l": {
+  "ja": "股関節",
+  "moves": ["femur", "tibia", "fibula", "patella", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0872, 0.8114, 0.0789],
+  "axis": [0.017, 0.9998, 0.0142],
+  "plus": "外旋",
+  "side": "left"
+ },
+ "knee-l": {
+  "ja": "膝関節",
+  "moves": ["tibia", "fibula", "patella", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0723, 0.3989, 0.0732],
+  "axis": [0.993, -0.0761, 0.0908],
+  "plus": "屈曲",
+  "side": "left"
+ },
+ "ankle-l": {
+  "ja": "距腿関節",
+  "moves": ["tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0733, -0.0076, 0.0673],
+  "axis": [-0.8554, 0.3934, 0.3368],
+  "plus": "背屈",
+  "side": "left"
+ },
+ "subtalar-l": {
+  "ja": "距骨下関節",
+  "moves": ["calcaneus", "navicular", "cuboid", "cuneiforms", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
+  "pivot": [0.0671, -0.0159, 0.1042],
+  "axis": [0.0984, -0.1476, -0.9841],
+  "plus": "内反",
+  "side": "left"
+ },
+ "hallux-l": {
+  "ja": "母趾の中足趾節関節",
+  "moves": ["phalanges-foot"],
+  "pivot": [0.0926, -0.0505, 0.1832],
+  "axis": [0.9889, 0, -0.1483],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3182", "FJ3329"]
+ },
+ "toes-l": {
+  "ja": "第2〜5趾の中足趾節関節",
+  "moves": ["phalanges-foot"],
+  "pivot": [0.128, -0.0559, 0.1622],
+  "axis": [0.9428, -0.0471, -0.33],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3179", "FJ3180", "FJ3181", "FJ3185", "FJ3293", "FJ3294", "FJ3295", "FJ3298", "FJ3311", "FJ3312", "FJ3315", "FJ3328"]
  }
 }

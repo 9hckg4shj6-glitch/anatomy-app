@@ -1,4 +1,4 @@
-"""関節と筋の動き（動きの図鑑。docs/動きの図鑑.md「関節と筋の動き」）のデータを作る。
+"""関節と筋の動き（動きの図鑑。docs/動きの図鑑.md「関節と筋の動き」「動きを増やす」）のデータを作る。
 
 MyoSuite の myo_sim（Apache-2.0）の MyoArm（右腕 63筋）と MyoLeg（脚 80筋）で、ふだんの動き（ダンベルを持ち上げる・
 腕を横に上げる・しゃがんで立ち上がる など）を決まった角度の時間変化で動かし、毎瞬「どの筋がどれだけ働くか」を
@@ -10,6 +10,9 @@ MyoSuite の myo_sim（Apache-2.0）の MyoArm（右腕 63筋）と MyoLeg（脚
 - 重さによるトルクは、体の部分の位置エネルギーを角度で微分して求める（ゆっくりの動きなので慣性は入れない）。
 - 両脚で立つ動き（しゃがむ・つま先立ち）は、体の重心が足の上に来るように体を前へ傾け（lean）、片脚に体重の半分の床反力を足の裏の点にかける。
 - 筋の速さ（長さの変わる向き）で、縮みながら（求心性）・伸ばされながら（遠心性）・長さを変えずに（等尺性）を分ける。
+- 片脚で立つ（single-leg）は、骨盤を水平に保ったまま右の股関節を内転させて、重心を右足の真上（両脚のときは体重の割合で分けた点）へ寄せる。
+- 歩く（gait）は、関節の角度と関節のトルク（逆動力学）を Fukuchi ら 2018 の実測の平均（data-raw/gait。scripts/joint-motions/fetch_gait.py）
+  からそのまま使い、そのトルクを出す筋の活動だけを求める。左脚は半周期ずらした同じ動き、腕の振りは股関節の動きからの目安。
 
 結果は public/motions/joints/<ID>.json（アプリの関節の角度・筋の語ごとの活動と速さ・区分）と、
 public/motions/joints/index.json（一覧）。モデルの筋 → アプリの筋の語は scripts/nerve-model/analyze.py の ARM・LEG。
@@ -220,7 +223,203 @@ MOTIONS = [
         "load": {"weight": ("calcn_r", (0.15, 0.0, 0.0), 1.0)},
         "segments": [seg(1.2, {"ankle_angle_r": 20}, "lift"), seg(0.8, {}, "hold"), seg(1.6, {"ankle_angle_r": -25}, "lower"), seg(0.6, {}, "rest")],
     },
+    # ---------------------------------------------------------------- 2026-12-04 に足した動き（docs/動きの図鑑.md「動きを増やす」）
+    {
+        # あおむけで、バーベル（片手 8 kg）を胸の上から天井へ押し上げる（ベンチプレス）。肩の水平内転と肘の伸展
+        "id": "bench-press", "model": "arm", "gravity": (-G, 0.0, 0.0), "supported": ARM_COORDS[4:7], "balance": ARM_COORDS[:4],
+        "start": {"elv_angle_r": 85, "shoulder_elv_r": 88, "elbow_flexion_r": 8, "pro_sup_r": 60, **HAND_RELAXED},
+        "load": {"weight": ("lunate_r", (0.0, 0.0, 0.0), 8.0)},
+        "segments": [seg(2.0, {"elv_angle_r": 15, "shoulder_elv_r": 75, "elbow_flexion_r": 95}, "lower"), seg(0.5, {}, "bottom"),
+                     seg(1.6, {"elv_angle_r": 85, "shoulder_elv_r": 88, "elbow_flexion_r": 8}, "press"), seg(0.8, {}, "top")],
+    },
+    {
+        # 腰かけて、前から引くケーブル（80 N）を、肘を曲げながら体へ引き寄せる（シーテッド・ロウ）
+        "id": "row", "model": "arm", "supported": [], "balance": ARM_COORDS[:7], "scapular": False,
+        "start": {"elv_angle_r": 90, "shoulder_elv_r": 80, "elbow_flexion_r": 5, "pro_sup_r": 0, **HAND_RELAXED},
+        "load": {"pull": ("lunate_r", (0.0, 0.0, 0.0), (80.0, 0.0, 0.0))},
+        "segments": [seg(1.6, {"shoulder_elv_r": 12, "elbow_flexion_r": 110}, "pull"), seg(0.8, {}, "hold"),
+                     seg(2.0, {"shoulder_elv_r": 80, "elbow_flexion_r": 5}, "return"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 前腕を台にのせ、手のひらを上にして、おもりを持った手首を曲げる（掌屈。リストカール）・下ろす
+        "id": "wrist-flex", "model": "arm", "supported": ARM_COORDS[:5], "balance": ["deviation_r", "flexion_r"],
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": -85, "flexion_r": -40, **HAND_RELAXED},
+        "load": {"weight": ("thirdmc_r", (0.0, -0.03, 0.0), 1.5)},
+        "segments": [seg(1.4, {"flexion_r": 45}, "lift"), seg(0.8, {}, "hold"), seg(1.8, {"flexion_r": -40}, "lower"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 肘を 90° に曲げ、親指を上にして前腕を台にのせ、ゴムバンドに逆らって手首を親指の側へ（橈屈）・小指の側へ（尺屈）倒す
+        "id": "wrist-dev", "model": "arm", "supported": ARM_COORDS[:5], "balance": ["deviation_r", "flexion_r"], "still": 0.0012,
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": 0, "deviation_r": 5, **HAND_RELAXED},
+        "segments": [
+            seg(1.4, {"deviation_r": 24}, "radial", torque={"deviation_r": -1.5}),
+            seg(1.6, {"deviation_r": 5}, "radial-back", torque={"deviation_r": -1.5}),
+            seg(0.6, {}, "switch"),
+            seg(1.4, {"deviation_r": -9}, "ulnar", torque={"deviation_r": 1.5}),
+            seg(1.6, {"deviation_r": 5}, "ulnar-back", torque={"deviation_r": 1.5}),
+            seg(0.6, {}, "rest"),
+        ],
+    },
+    {
+        # 左脚で立ち、横へ開いた右脚を、外へ引くケーブル（32 N·m）に逆らって内へ寄せ、左脚の前まで交差させる（股関節の内転）
+        "id": "hip-add", "model": "legs", "supported": ["subtalar_angle_r", "mtp_angle_r"], "balance": LEG_COORDS[:5],
+        "start": {"hip_flexion_r": 8, "hip_adduction_r": -25, "knee_angle_r": 3},
+        "segments": [seg(1.4, {"hip_adduction_r": 8}, "pull", torque={"hip_adduction_r": -32.0}), seg(0.6, {}, "hold", torque={"hip_adduction_r": -32.0}),
+                     seg(1.8, {"hip_adduction_r": -25}, "return", torque={"hip_adduction_r": -32.0}), seg(0.6, {}, "rest", torque={"hip_adduction_r": -32.0})],
+    },
+    {
+        # いすに腰かけて足を少し浮かせ、ゴムバンドに逆らって足の裏を内へ向ける（内がえし）・外へ向ける（外がえし）
+        "id": "foot-inv", "model": "legs", "supported": LEG_COORDS[:4] + ["mtp_angle_r"], "balance": ["ankle_angle_r", "subtalar_angle_r"],
+        "start": {"hip_flexion_r": 90, "knee_angle_r": 75, "ankle_angle_r": -10, "subtalar_angle_r": 0},
+        "segments": [
+            seg(1.3, {"subtalar_angle_r": 18}, "invert", torque={"subtalar_angle_r": -4.0}),
+            seg(1.5, {"subtalar_angle_r": 0}, "invert-back", torque={"subtalar_angle_r": -4.0}),
+            seg(0.6, {}, "switch"),
+            seg(1.3, {"subtalar_angle_r": -15}, "evert", torque={"subtalar_angle_r": 4.0}),
+            seg(1.5, {"subtalar_angle_r": 0}, "evert-back", torque={"subtalar_angle_r": 4.0}),
+            seg(0.6, {}, "rest"),
+        ],
+    },
+    {
+        # 両脚で立ち、体重を右脚へ移して、左脚を上げて右脚1本で立つ（中殿筋・小殿筋が骨盤を水平に保つ）。_share は右脚にかかる体重の割合
+        "id": "single-leg", "model": "legs", "stand": "single", "supported": ["mtp_angle_r"], "balance": LEG_COORDS[:6],
+        "start": {"knee_angle_r": 3, "ankle_angle_r": 0, "knee_angle_l": 3, "_share": 0.5},
+        "segments": [seg(1.6, {"_share": 1.0}, "shift"), seg(1.4, {"hip_flexion_l": 45, "knee_angle_l": 75, "ankle_angle_l": -10}, "lift"), seg(1.6, {}, "hold"),
+                     seg(1.4, {"hip_flexion_l": 0, "knee_angle_l": 3, "ankle_angle_l": 0}, "lower"), seg(1.6, {"_share": 0.5}, "back")],
+    },
+    {
+        # 歩く（歩行周期。右脚の踵が着いてから、次に右脚の踵が着くまで）。関節の角度と関節のトルクは実測（Fukuchi ら 2018）
+        "id": "gait", "model": "legs", "gait": True, "supported": ["subtalar_angle_r", "mtp_angle_r"], "balance": LEG_COORDS[:5],
+    },
 ]
+
+# 指先つまみの姿勢と力（pinch_pose で母指の先と示指の先が合うように決める）
+PINCH: dict[str, float] = {}
+PINCH_FORCE: dict[str, float] = {}
+
+# ---------------------------------------------------------------- 歩行（Fukuchi ら 2018、CC BY 4.0）
+
+GAIT_DIR = os.path.join(ROOT, "data-raw/gait/wbds")
+# 1歩行周期の長さ（秒）。平均の歩く速さ 1.26 m/s の目安（ストライド 約 1.36 m、毎分 約 111 歩）
+GAIT_PERIOD = 1.08
+
+
+TIP_AXIS: dict[str, np.ndarray] = {}
+
+
+def finger_tips(M: Model, angles: dict[str, float]) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """母指の先・示指の先（末節骨の付け根から、骨の向きに 2.4 cm・1.7 cm）と、示指の先が曲がる向き。
+    骨の向きは、まっすぐの姿勢で1つ手前の骨の付け根から末節骨の付け根へ向かう向きを、末節骨の座標で覚えておく"""
+    m, d = M.m, M.d
+    if not TIP_AXIS:
+        M.pose({})
+        mujoco.mj_kinematics(m, d)
+        for tip, base in (("distal_thumb_r", "proximal_thumb_r"), ("distph2_r", "midph2_r")):
+            v = d.xpos[m.body(tip).id] - d.xpos[m.body(base).id]
+            TIP_AXIS[tip] = d.xmat[m.body(tip).id].reshape(3, 3).T @ (v / np.linalg.norm(v))
+
+    def tips(a: dict[str, float]) -> tuple[np.ndarray, np.ndarray]:
+        M.pose(a)
+        mujoco.mj_kinematics(m, d)
+        out = []
+        for name, length in (("distal_thumb_r", 0.024), ("distph2_r", 0.017)):
+            b = m.body(name).id
+            out.append(d.xpos[b] + length * d.xmat[b].reshape(3, 3) @ TIP_AXIS[name])
+        return out[0], out[1]
+
+    thumb_tip, index_tip = tips(angles)
+    _, bent = tips(dict(angles, **{DIP[2]: angles.get(DIP[2], 0) + 5, PIP[2]: angles.get(PIP[2], 0) + 5}))
+    moved = bent - index_tip
+    return thumb_tip, index_tip, moved / (np.linalg.norm(moved) + 1e-9)
+
+
+def pinch_setup(M: Model, base: dict[str, float]) -> None:
+    """指先つまみ: 示指を曲げた形（MCP 45°・PIP 55°・DIP 25°）に、母指の先が届く母指の姿勢を探し（PINCH）、
+    つまむ力 10 N（示指の先を押し返し、母指の先を押し返す）を関節のトルクにする（PINCH_FORCE。力の仕事を角度で微分）"""
+    index = {MCP[2]: 45, PIP[2]: 55, DIP[2]: 25}
+    best = None
+    for cf in range(-45, 11, 5):
+        for ca in range(-25, 41, 5):
+            for mp in (-30, -20, -10, 0):
+                for ip in (-30, -20, -10, 0):
+                    a = dict(base, cmc_flexion=cf, cmc_abduction=ca, mp_flexion_r=mp, ip_flexion_r=ip, **index)
+                    t, i, _ = finger_tips(M, a)
+                    d = float(np.linalg.norm(t - i))
+                    if best is None or d < best[0]:
+                        best = (d, {"cmc_flexion": cf, "cmc_abduction": ca, "mp_flexion_r": mp, "ip_flexion_r": ip, **index})
+    PINCH.clear()
+    PINCH.update(best[1])
+    pose = dict(base, **PINCH)
+    _, _, n = finger_tips(M, pose)
+    force = 10.0
+    PINCH_FORCE.clear()
+    for c in ["cmc_flexion", "cmc_abduction", "mp_flexion_r", "ip_flexion_r", MCP[2], PIP[2], DIP[2], ABD[2], "flexion_r", "deviation_r"]:
+        w = []
+        for sign in (1, -1):
+            t, i, _ = finger_tips(M, dict(pose, **{c: pose.get(c, 0) + sign * 0.4}))
+            # 示指の先には曲がる向きと逆の力、母指の先には同じ大きさで逆向き（曲がる向き）の力
+            w.append(float((-force * n) @ i + (force * n) @ t))
+        PINCH_FORCE[c] = (w[0] - w[1]) / math.radians(0.8)
+    print(f"   つまむ姿勢 {PINCH}（先の間 {best[0] * 1000:.1f} mm）、トルク {{{', '.join(f'{k}: {v:.2f}' for k, v in PINCH_FORCE.items())}}}")
+
+
+def gait_curves() -> dict:
+    """若い成人（24人）が地面をふつうの速さで歩いたときの、右脚の関節の角度（°）と関節のトルク（N·m/kg）の平均。
+    1歩行周期（右の踵が着いた時を 0%）を FRAMES 点に。WBDS の walkOC（Visual3D の値。時間で 0〜100% の 101 点）"""
+    import csv
+    info = list(csv.DictReader(open(os.path.join(GAIT_DIR, "WBDSinfo.csv"))))
+    young = {int(r["Subject"]) for r in info if r["AgeGroup"] == "Young"}
+
+    def mean(kind: str) -> tuple[list[str], np.ndarray]:
+        arr, head = [], []
+        for p in sorted(glob.glob(os.path.join(GAIT_DIR, f"WBDS*walkOC{kind}.txt"))):
+            if int(os.path.basename(p)[4:6]) not in young:
+                continue
+            rows = [line.rstrip("\n").split("\t") for line in open(p)]
+            head = rows[0]
+            arr.append([[float(x) for x in r] for r in rows[1:]])
+        return head, np.nanmean(np.array(arr), axis=0)
+
+    ha, A = mean("ang")
+    hk, K = mean("knt")
+    x = np.arange(FRAMES) / FRAMES * 100
+
+    def col(head: list[str], X: np.ndarray, name: str) -> np.ndarray:
+        return np.interp(x, np.arange(101), X[:, head.index(name)])
+
+    out = {
+        "n": len(young),
+        # 角度: Visual3D の股関節 Z＝屈曲・X＝内転・Y＝内旋、膝 Z＝屈曲、足首 Z＝背屈
+        "hip_flexion_r": col(ha, A, "RHipAngleZ"), "hip_adduction_r": col(ha, A, "RHipAngleX"),
+        "hip_rotation_r": col(ha, A, "RHipAngleY") - float(np.mean(A[:, ha.index("RHipAngleY")])),
+        "knee_angle_r": col(ha, A, "RKneeAngleZ"), "ankle_angle_r": col(ha, A, "RAnkleAngleZ"),
+        # 骨盤（右の周期）: X＝傾き（左右）・Y＝回旋・Z＝前傾
+        "pelvis_list": col(ha, A, "RPelvisAngleX"), "pelvis_rot": col(ha, A, "RPelvisAngleY"),
+        "pelvis_tilt": col(ha, A, "RPelvisAngleZ") - float(np.mean(A[:, ha.index("RPelvisAngleZ")])),
+        # 関節のトルク（内部モーメント、N·m/kg）→ モデルの関節の正の向き。股関節 Z＝屈筋・X＝外転筋・Y＝内旋筋、膝 Z＝伸筋、足首 Z＝底屈筋
+        "tau": {
+            "hip_flexion_r": col(hk, K, "RHipMomentZ"), "hip_adduction_r": -col(hk, K, "RHipMomentX"), "hip_rotation_r": col(hk, K, "RHipMomentY"),
+            "knee_angle_r": -col(hk, K, "RKneeMomentZ"), "ankle_angle_r": -col(hk, K, "RAnkleMomentZ"),
+        },
+        "grf": col(hk, K, "RGRFY"),
+    }
+    stance = out["grf"] > 0.5
+    out["toe_off"] = float(next(i for i in range(FRAMES // 3, FRAMES) if not stance[i]) / FRAMES)
+    return out
+
+
+def gait_timeline(motion: dict) -> tuple[np.ndarray, list[dict[str, float]], list[dict], list[tuple[float, float, str]], dict]:
+    """歩行の時刻・右脚の角度・区分（Perry の8つのうち初期接地を除く7つ。右脚で）・関節のトルク（N·m）"""
+    g = gait_curves()
+    times = np.arange(FRAMES) / FRAMES * GAIT_PERIOD
+    keys = ["hip_flexion_r", "hip_adduction_r", "hip_rotation_r", "knee_angle_r", "ankle_angle_r"]
+    poses = [{k: float(g[k][i]) for k in keys} for i in range(FRAMES)]
+    to = g["toe_off"]
+    # 左のつま先が離れる＝荷重応答期の終わり（左の踵が着く 50% の 12% 前のつま先離地と同じ割合で、0% から to−0.5 のところ）
+    spans = [(0.0, to - 0.5, "loading"), (to - 0.5, 0.31, "midstance"), (0.31, 0.5, "terminal-stance"), (0.5, to, "preswing"),
+             (to, to + (1 - to) / 3, "initial-swing"), (to + (1 - to) / 3, to + 2 * (1 - to) / 3, "midswing"), (to + 2 * (1 - to) / 3, 1.0, "terminal-swing")]
+    tau = {k: v * BODY_MASS for k, v in g["tau"].items()}
+    return times, poses, [{}] * FRAMES, spans, {"tau": tau, "curves": g}
 
 # ---------------------------------------------------------------- 時間変化
 
@@ -229,7 +428,8 @@ def timeline(motion: dict) -> tuple[np.ndarray, list[dict[str, float]], list[dic
     """FRAMES 点の時刻・角度・その時刻の区分（torque など）・区分の [初め, 終わり, key]（1周を 0〜1 で）"""
     keys = [dict(motion["start"])]
     for s in motion["segments"]:
-        keys.append({**keys[-1], **s["to"]})
+        to = PINCH if s["to"] == "PINCH" else s["to"]
+        keys.append({**keys[-1], **to})
     total = sum(s["seconds"] for s in motion["segments"])
     spans, t0 = [], 0.0
     for s in motion["segments"]:
@@ -344,7 +544,7 @@ def lean_for(limb: Limb, angles: dict[str, float], support: np.ndarray) -> float
 
 def support_point(limb: Limb, stand: str) -> np.ndarray:
     """足の支える点（足の中ほど＝しゃがむ、母趾球＝つま先立ち）。pose のあとに呼ぶ"""
-    if stand == "midfoot":
+    if stand in ("midfoot", "single"):
         return 0.35 * limb.point("calcn_r", (0, 0, 0)) + 0.65 * limb.point("toes_r", (0, 0, 0))
     return limb.point("toes_r", (0, 0, 0))
 
@@ -365,6 +565,53 @@ def stand_pose(limb: Limb, stand: str, angles: dict[str, float]) -> tuple[dict[s
     if stand == "ball":
         a["mtp_angle_r"] = max(-30.0, min(30.0, a.get("ankle_angle_r", 0) - math.degrees(lean)))
     return a, lean
+
+
+def body_com(limb: Limb, angles: dict[str, float]) -> np.ndarray:
+    """両脚（左右それぞれの姿勢）＋骨盤＋上半身（体重の 0.62。骨盤の上 0.33 m）の重心（骨盤の座標）"""
+    M = limb.M
+    M.pose(angles)
+    mujoco.mj_kinematics(M.m, M.d)
+    mujoco.mj_comPos(M.m, M.d)
+    m, d = M.m, M.d
+    mass, moment = 0.0, np.zeros(3)
+    for b in range(m.nbody):
+        name = m.body(b).name
+        if name in ("world", "root"):
+            continue
+        mass += m.body_mass[b]
+        moment += m.body_mass[b] * d.xipos[b]
+    pelvis = d.xpos[m.body("pelvis").id]
+    hat = 0.62 * BODY_MASS
+    return (moment + hat * (pelvis + np.array([0, 0, 0.33]))) / (mass + hat)
+
+
+def left_support(limb: Limb) -> np.ndarray:
+    """左足の中ほど（pose のあとに呼ぶ）"""
+    return 0.35 * limb.point("calcn_l", (0, 0, 0)) + 0.65 * limb.point("toes_l", (0, 0, 0))
+
+
+def single_pose(limb: Limb, angles: dict[str, float]) -> tuple[dict[str, float], float, float]:
+    """右脚で立つ姿勢。右脚にかかる体重の割合 share（0.5＝両脚に半分ずつ、1＝右脚だけ）に合わせて、
+    骨盤を水平に保ったまま右へ寄せ（右の股関節の内転＝左の股関節の外転 α°。足の裏は距骨下関節で床に平らに）、
+    重心が「右足と左足を share で分けた点」の真上に来るようにする。前後は体を前へ傾ける（lean。しゃがむと同じ）"""
+    a = dict(angles)
+    share = a.pop("_share", 1.0)
+    alpha = 0.0
+    lean = 0.0
+    for _ in range(60):
+        a["hip_adduction_r"] = alpha
+        a["hip_adduction_l"] = -alpha
+        a["subtalar_angle_r"] = max(-20.0, min(20.0, -alpha))
+        a["hip_flexion_r"] = a.get("knee_angle_r", 0) - a.get("ankle_angle_r", 0) + math.degrees(lean)
+        com = body_com(limb, a)
+        right = support_point(limb, "midfoot")
+        target = share * right + (1 - share) * left_support(limb)
+        # 左右: 重心が目標より左（+x）なら、右足をもっと内（+x）へ＝内転を増やす（脚の長さ 0.85 m で角度へ）
+        alpha += math.degrees((com[0] - target[0]) / 0.85) * 0.6
+        v = com - target
+        lean = 0.5 * lean + 0.5 * math.atan2(v[1], v[2])
+    return a, lean, share
 
 
 def rot_x(phi: float) -> np.ndarray:
@@ -396,10 +643,21 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         muscles = [i for i in muscles if np.max(np.abs(dL0[i])) < 0.004]
     coords = list(balance)
     limb = Limb(M, coords, muscles, bodies)
-    times, poses, segs, spans = timeline(motion)
+    extra: dict = {}
+    if motion.get("gait"):
+        times, poses, segs, spans, extra = gait_timeline(motion)
+    else:
+        times, poses, segs, spans = timeline(motion)
     total = times[1] * FRAMES
     dt = times[1]
-    stood = [stand_pose(limb, motion["stand"], p) for p in poses] if motion.get("stand") else []
+    shares = None
+    if motion.get("stand") == "single":
+        single = [single_pose(limb, p) for p in poses]
+        poses = [p for p, _, _ in single]
+        stood = [(p, lean) for p, lean, _ in single]
+        shares = [s for _, _, s in single]
+    else:
+        stood = [stand_pose(limb, motion["stand"], p) for p in poses] if motion.get("stand") else []
     if stood:
         poses = [p for p, _ in stood]
     qs = [limb.qpos(p) for p in poses]
@@ -408,7 +666,8 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
     speed = np.zeros((FRAMES, M.m.nu))
     resid = np.zeros(FRAMES)
     leans = np.zeros(FRAMES)
-    virtual = SCAPULAR if arm and "shoulder_elv_r" in coords else []
+    # 肩甲骨を寄せる（内転）動き（ロウ）は、上方・下方回旋の代わりの筋を足さない
+    virtual = SCAPULAR if arm and "shoulder_elv_r" in coords and motion.get("scapular", True) else []
     vact = np.zeros((FRAMES, len(virtual)))
     vspeed = np.zeros((FRAMES, len(virtual)))
     for k, angles in enumerate(poses):
@@ -436,9 +695,14 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
                 mujoco.mj_kinematics(M.m, M.d)
                 b = M.m.body("calcn_r").id
                 local = tuple(M.d.xmat[b].reshape(3, 3).T @ (support - M.d.xpos[b]))
-            forces.append((body, local, up * BODY_MASS * G / 2))
+            forces.append((body, local, up * BODY_MASS * G * (shares[k] if shares else 0.5)))
         torque = segs[k].get("torque", {})
+        if torque == "PINCH_FORCE":
+            torque = PINCH_FORCE
         tau, dL = frame_terms(limb, angles, gravity, forces, torque)
+        if "tau" in extra:
+            # 歩行: 関節のトルクは実測（逆動力学。床反力・体の部分の重さと加速度を含む）をそのまま使う
+            tau = np.array([extra["tau"][c][k] for c in coords])
         A, P, v = tensions(limb, angles, qvel)
         R = -dL  # 縮むと正の向きに回す
         idx = muscles
@@ -466,7 +730,8 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         resid[k] = float(np.max(np.abs(err)))
         if resid[k] > 0.5 and os.environ.get("DEBUG"):
             print("   ", k, {coords[c]: round(float(err[c]), 2) for c in range(len(coords)) if abs(err[c]) > 0.3})
-    return {"times": times, "poses": poses, "spans": spans, "act": act, "speed": speed, "resid": resid, "lean": leans, "period": total,
+    return {"times": times, "poses": poses, "spans": spans, "act": act, "speed": speed, "resid": resid, "lean": leans, "period": total, "extra": extra,
+            "shares": shares,
             "names": names, "map": ARM_MAP if arm else LEG_MAP, "fmax": tensions(limb, poses[0], np.zeros(M.m.nv))[0],
             "virtual": [(term, vact[:, j], vspeed[:, j]) for j, (term, _, _) in enumerate(virtual)]}
 
@@ -498,16 +763,64 @@ def app_pose(model: str, a: dict[str, float], rest: dict, lean: float = 0.0) -> 
             out[f"dip{k}"] = a.get(DIP[k], 0) - r["dip"]
         out["thumb-mp"] = -a.get("mp_flexion_r", 0)
         out["thumb-ip"] = -a.get("ip_flexion_r", 0)
+        # 母指の手根中手関節: モデルの屈曲（負＝手のひらの前へ回す対立の向き）→ アプリの屈曲（母指が手のひらを横切る）と掌側外転
+        out["thumb-flex"] = -a.get("cmc_flexion", 0) * THUMB_FLEX
+        out["thumb-abd"] = a.get("cmc_abduction", 0) * THUMB_ABD - a.get("cmc_flexion", 0) * THUMB_OPP
     else:
-        out["hip-flex"] = a.get("hip_flexion_r", 0)
-        out["hip-abd"] = -a.get("hip_adduction_r", 0)
-        out["hip-rot"] = -a.get("hip_rotation_r", 0)
-        out["knee"] = a.get("knee_angle_r", 0)
-        out["ankle"] = a.get("ankle_angle_r", 0)
-        out["subtalar"] = a.get("subtalar_angle_r", 0)
-        out["toes"] = a.get("mtp_angle_r", 0)
-        out["hallux"] = a.get("mtp_angle_r", 0)
+        # 左脚（片脚立ち・歩行）はアプリの左の関節（<ID>-l。scripts/joints.mjs で右を折り返したもの）
+        for side, suffix in (("_r", ""), ("_l", "-l")):
+            if side == "_l" and not any(k.endswith("_l") for k in a):
+                continue
+            out[f"hip-flex{suffix}"] = a.get(f"hip_flexion{side}", 0)
+            out[f"hip-abd{suffix}"] = -a.get(f"hip_adduction{side}", 0)
+            out[f"hip-rot{suffix}"] = -a.get(f"hip_rotation{side}", 0)
+            out[f"knee{suffix}"] = a.get(f"knee_angle{side}", 0)
+            out[f"ankle{suffix}"] = a.get(f"ankle_angle{side}", 0)
+            out[f"subtalar{suffix}"] = a.get(f"subtalar_angle{side}", 0)
+            out[f"toes{suffix}"] = a.get(f"mtp_angle{side}", 0)
+            out[f"hallux{suffix}"] = a.get(f"mtp_angle{side}", 0)
     return out
+
+
+# アプリの母指の手根中手関節の角度（モデルの角度に掛ける。画面で母指の先が示指の先に合うように決めた）
+THUMB_FLEX = 1.0
+THUMB_ABD = 1.0
+THUMB_OPP = 0.6
+
+
+def gait_app(r: dict) -> tuple[list[dict[str, float]], dict[str, list[float]]]:
+    """歩行のアプリの姿勢: 右脚は実測、左脚は半周期ずらした同じ動き、腕は反対の脚と一緒に前後へ振る（目安）。
+    体（骨盤）の傾き・回旋は半分の大きさで体全体に（アプリには腰椎の関節が無く、上半身も一緒に回るので）"""
+    g = r["extra"]["curves"]
+    n = FRAMES
+    half = n // 2
+    keys = ["hip_flexion_r", "hip_adduction_r", "hip_rotation_r", "knee_angle_r", "ankle_angle_r"]
+    hip_mean = float(np.mean(g["hip_flexion_r"]))
+    poses = []
+    for k in range(n):
+        a = {key: float(g[key][k]) for key in keys}
+        for key in keys:
+            a[key[:-2] + "_l"] = float(g[key][(k - half) % n])
+        # 足の指の付け根: 踵が上がってからつま先が離れるまで（周期の 40〜62%）そらす
+        for side, shift in (("_r", 0), ("_l", half)):
+            u = ((k - shift) % n) / n
+            lift = max(0.0, math.sin(math.pi * min(1.0, max(0.0, (u - 0.38) / (g["toe_off"] - 0.38)))))
+            a[f"mtp_angle{side}"] = -38.0 * lift ** 1.5
+        out = app_pose("legs", a, {})
+        # 腕の振り: 右腕は左脚と一緒（右の股関節が伸びているほど右腕が前へ）。肘は前へ振るほど少し曲がる
+        for side, shift, suffix in (("_r", 0, ""), ("_l", half, "-l")):
+            hip = float(g["hip_flexion_r"][(k - shift) % n]) - hip_mean
+            swing = -0.75 * hip
+            out[f"shoulder-flex{suffix}"] = swing
+            out[f"elbow{suffix}"] = 16 + 0.6 * max(0.0, swing)
+            out[f"forearm{suffix}"] = 80
+        poses.append(out)
+    body = {
+        "roll": [round(-0.5 * float(v), 2) for v in g["pelvis_list"]],
+        "yaw": [round(0.5 * float(v), 2) for v in g["pelvis_rot"]],
+        "pitch": [round(float(v), 2) for v in g["pelvis_tilt"]],
+    }
+    return poses, body
 
 
 def main() -> None:
@@ -548,9 +861,12 @@ def main() -> None:
                 continue
             muscles.append({"term": term, "act": [round(float(x), 3) for x in a], "speed": [round(float(x), 4) for x in s], **({"added": True} if t.get("virtual") else {})})
         muscles.sort(key=lambda m: -max(m["act"]))
-        joints_used = sorted({j for p in r["poses"] for j, v in app_pose(motion["model"], p, rest).items()
-                              if abs(v - app_pose(motion["model"], r["poses"][0], rest).get(j, 0)) > 0.5})
-        app = [app_pose(motion["model"], p, rest) for p in r["poses"]]
+        body = None
+        if motion.get("gait"):
+            app, body = gait_app(r)
+        else:
+            app = [app_pose(motion["model"], p, rest) for p in r["poses"]]
+        joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5})
         keep = sorted({j for p in app for j, v in p.items() if abs(v) > 0.5})
         out = {
             "id": motion["id"],
@@ -564,6 +880,18 @@ def main() -> None:
             "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") else None,
             "muscles": muscles,
         }
+        if body:
+            # 歩行: 骨盤の動き（°）。上下は画面で、どちらかの足がいつも床に着くように決める（ground）
+            out["body"] = body
+            out["ground"] = True
+            out["speed"] = 1.26
+            out["toeOff"] = round(r["extra"]["curves"]["toe_off"], 3)
+            out["subjects"] = r["extra"]["curves"]["n"]
+        if motion.get("still"):
+            # 筋の長さの変わる速さがこれより小さければ「長さを変えずに」（m/s。モーメントアームの小さい手首の横の動き）
+            out["still"] = motion["still"]
+        if r["shares"]:
+            out["share"] = [round(float(x), 3) for x in r["shares"]]
         with open(os.path.join(OUT, f"{motion['id']}.json"), "w") as f:
             f.write(json.dumps(out, ensure_ascii=False, separators=(",", ":")) + "\n")
         index.append(motion["id"])

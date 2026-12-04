@@ -200,6 +200,8 @@ export interface Joint {
   slide?: boolean;
   only?: string[];
   plus: string;
+  /** 左の手足の関節（<ID>-l。右の関節を正中面で折り返したもの。左の部品だけを動かす） */
+  side?: "left";
 }
 
 /**

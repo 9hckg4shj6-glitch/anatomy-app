@@ -24,9 +24,17 @@ const SHOTS = [
   { id: "heartbeat", span: 1, crop: 0.92 },
   { id: "conduction", span: 4, crop: 0.92 },
   { id: "circulation", span: null, crop: 1 },
+  // 2026-12-04 に足した模型（src/ui/schematic-scene.ts）
+  { id: "muscle-contraction", span: 4, crop: 0.95 },
+  { id: "fetal-circulation", span: 2, crop: 0.95 },
+  { id: "swallowing", span: 3, crop: 0.95 },
   // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
   ...["elbow-flex", "elbow-ext", "shoulder-abd", "shoulder-flex", "shoulder-ext", "shoulder-rot", "forearm-rot", "wrist-ext", "grip",
-    "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df"].map((id) => ({ id, span: 1, crop: 0.95, joint: true })),
+    "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df",
+    "bench-press", "row", "wrist-flex", "wrist-dev", "hip-add", "foot-inv"].map((id) => ({ id, span: 1, crop: 0.95, joint: true })),
+  // 片脚立ちは片脚で立つ所、歩行は踵が着く所（体全体を映すので明るい所で切らない）
+  { id: "single-leg", span: 2, crop: 0.95, joint: true },
+  { id: "gait", span: 3, crop: 0.95, joint: true },
 ].filter((shot) => !process.env.ONLY || process.env.ONLY.split(",").includes(shot.id));
 
 // Mac では GPU（Metal）で描く（映画のような描画の陰り・光のにじみは、ソフトウェアの描画では重くて自動で軽くされるので）

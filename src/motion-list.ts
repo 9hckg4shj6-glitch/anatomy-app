@@ -36,4 +36,19 @@ export const MOTIONS: MotionItem[] = [
     lead: "血液が心臓から全身・肺を回って戻る道。動脈血（赤）と静脈血（青）が入れかわる所に注目。",
     icon: `<path d="M12 4a8 8 0 1 1-7.4 5"/><path d="m4 5 .6 4 4-.6"/><circle cx="12" cy="12" r="2.4"/>`,
   },
+  {
+    id: "fetal-circulation", ja: "胎児循環と生まれたときの変化", en: "fetal circulation", color: "#b2475a",
+    lead: "胎盤から来た酸素の多い血液が、静脈管・卵円孔・動脈管の3つの近道を通って回る。生まれると肺が広がり、近道が閉じる。",
+    icon: `<circle cx="12" cy="8" r="3.2"/><path d="M12 11.2c-3.5 0-5 2.6-5 5.2 0 2.4 2.2 3.6 5 3.6s5-1.2 5-3.6c0-2.6-1.5-5.2-5-5.2Z"/><path d="M15.5 17c2 .5 3.5 1.5 4.5 3"/>`,
+  },
+  {
+    id: "swallowing", ja: "ものを飲み込む（嚥下）", en: "swallowing", color: "#d0803a",
+    lead: "舌が食べ物を送り、軟口蓋・喉頭蓋・声門が閉じて息が止まり、食道入口部が開いて食道へ。誤嚥が起きるしくみも。",
+    icon: `<path d="M8 3c4 0 8 2 8 6v12"/><path d="M8 3c-2 3-2 6 0 9l3 2"/><circle cx="13" cy="9" r="1.6"/>`,
+  },
+  {
+    id: "muscle-contraction", ja: "骨格筋の収縮（滑走説）", en: "sliding filament mechanism", color: "#c0603f",
+    lead: "サルコメアの中で、ミオシン頭部がアクチンをたぐり寄せて筋が縮む。Ca²⁺・トロポニン・ATP の役割と、A帯・I帯・H帯の変化。",
+    icon: `<path d="M3 6v12M21 6v12"/><path d="M3 9h7M3 15h7M14 9h7M14 15h7"/><path d="M8 12h8"/>`,
+  },
 ];

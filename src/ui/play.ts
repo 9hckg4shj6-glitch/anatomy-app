@@ -22,7 +22,7 @@ export async function playHub(ctx: AppContext): Promise<void> {
     h("ul", { class: "home-card home-list" },
       itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号になって、からだの中を進む。クイズで進むこともできる"),
       itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、止まる筋が灰色に。下垂手・猿手などの形と、症状から神経を当てる問い"),
-      itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓の拍動・刺激伝導・肺循環と体循環・関節と筋の動きを、模型を動かして"),
+      itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・循環・胎児循環・嚥下・筋の収縮・関節と筋の動き（歩行も）を、模型を動かして"),
     ),
   ));
 }

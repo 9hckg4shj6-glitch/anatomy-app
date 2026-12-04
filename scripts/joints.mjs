@@ -253,6 +253,28 @@ const joints = {
   // 首の側屈: 頭を前後の軸のまわりに傾ける（本当は頚椎全体が少しずつ曲がるが、基本の用語の図では頭と環椎だけを傾けて示す）。正で右へ
   "neck-side": { ja: "頚椎", moves: ["atlas", ...skull], pivot: add(pin("dens-of-axis"), [0, -0.035, 0]), axis: [0, 0, 1], mid: true, plus: "右への側屈" },
 };
+// 左の手足の関節（<ID>-l。動きの図鑑の歩行・片脚立ちで左脚と腕の振りを動かす。docs/動きの図鑑.md「動きを増やす」）。
+// 右の関節を体の正中面で折り返す: 中心は x を反対に、回す軸は (x, -y, -z)（鏡に映した回転は向きが逆になるので、軸も反対にして
+// 同じ角度で同じ名前の運動になるように）、slide の向きは (-x, y, z)。side: "left" の関節は左の部品（x > 0）だけを動かす。
+// 手の指は折り返さない（使わない）。足の指の骨は左の部品の ID で絞る
+const leftToes = termMeshes("phalanges-foot", "left").filter(({ name }) => /\bleft\b/i.test(name));
+const LEFT_ONLY = {
+  hallux: leftToes.filter(({ name }) => /big toe/i.test(name)).map(({ id }) => id),
+  toes: leftToes.filter(({ name }) => !/big toe/i.test(name)).map(({ id }) => id),
+};
+const MIRRORED = ["girdle", "girdle-protract", "girdle-lift", "scapula-rot", "shoulder-flex", "shoulder-abd", "shoulder-rot", "elbow", "forearm",
+  "wrist-flex", "wrist-dev", "hip-flex", "hip-abd", "hip-rot", "knee", "ankle", "subtalar", "hallux", "toes"];
+for (const id of MIRRORED) {
+  const joint = joints[id];
+  const { only: _only, ...rest } = joint;
+  joints[`${id}-l`] = {
+    ...rest,
+    pivot: [-joint.pivot[0], joint.pivot[1], joint.pivot[2]],
+    axis: joint.slide ? [-joint.axis[0], joint.axis[1], joint.axis[2]] : [joint.axis[0], -joint.axis[1], -joint.axis[2]],
+    side: "left",
+    ...(LEFT_ONLY[id] ? { only: LEFT_ONLY[id] } : {}),
+  };
+}
 for (const joint of Object.values(joints)) {
   joint.pivot = round(joint.pivot);
   joint.axis = round(joint.axis);

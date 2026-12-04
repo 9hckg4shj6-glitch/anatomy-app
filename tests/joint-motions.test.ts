@@ -64,8 +64,9 @@ describe("関節と筋の動きのデータ", () => {
       for (const joint of d.moving) expect(d.pose[joint], `${info.id} ${joint}`).toBeTruthy();
       if (info.plant) expect(joints[info.plant]).toBeTruthy();
       for (const m of d.muscles) expect(termById.get(m.term)?.system, `${info.id} ${m.term}`).toBe("muscular");
-      // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。骨間筋・虫様筋は起始・停止の点が無いので一覧だけ
-      const shown = d.muscles.filter((m) => info.main.includes(m.term) || (Math.max(...m.act) >= 0.1 && !/interossei|lumbricals/.test(m.term)));
+      // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。骨間筋・虫様筋は起始・停止の点が無く、
+      // 長掌筋は骨に付かない（手掌腱膜。scripts/pins/rules/attach.mjs は示さない）ので一覧だけ
+      const shown = d.muscles.filter((m) => !/interossei|lumbricals|palmaris-longus/.test(m.term) && (info.main.includes(m.term) || Math.max(...m.act) >= 0.1));
       for (const m of shown) {
         expect(ends(m.term, "origin").length, `${m.term} の起始`).toBeGreaterThan(0);
         expect(ends(m.term, "insertion").length, `${m.term} の停止`).toBeGreaterThan(0);
@@ -172,6 +173,93 @@ describe("教科書どおりの働き方", () => {
     expect(data.get("heel-raise")!.muscles.some((m) => m.term === "tibialis-anterior")).toBe(false);
     expect(kindIn("ankle-df", "hold", "tibialis-anterior")).toBe("isometric");
     expect(data.get("ankle-df")!.muscles.some((m) => m.term === "soleus")).toBe(false);
+  });
+});
+
+describe("足した動きも教科書どおり（2026-12-04）", () => {
+  it("ベンチプレス: 三角筋の前部・上腕三頭筋は下ろすと伸ばされながら、押し上げると縮みながら。大胸筋も押し上げると縮む", () => {
+    for (const term of ["clavicular-part-of-deltoid", "lateral-head-of-triceps-brachii"]) {
+      expect(kindIn("bench-press", "press", term), term).toBe("concentric");
+      expect(kindIn("bench-press", "lower", term), term).toBe("eccentric");
+    }
+    expect(kindIn("bench-press", "press", "sternocostal-part-of-pectoralis-major")).toBe("concentric");
+    expect(actIn("bench-press", "bottom", "sternocostal-part-of-pectoralis-major")).toBeGreaterThan(0.15);
+    expect(actIn("bench-press", "press", "latissimus-dorsi")).toBeLessThan(actIn("bench-press", "press", "sternocostal-part-of-pectoralis-major"));
+  });
+
+  it("ロウ: 引くと広背筋・大円筋・上腕筋が働き、肘を伸ばす上腕三頭筋の外側頭は休む", () => {
+    for (const term of ["latissimus-dorsi", "teres-major", "brachialis"]) expect(actIn("row", "hold", term), term).toBeGreaterThan(0.15);
+    expect(kindIn("row", "pull", "brachialis")).toBe("concentric");
+    expect(kindIn("row", "return", "brachialis")).toBe("eccentric");
+    expect(data.get("row")!.muscles.some((m) => m.term === "lateral-head-of-triceps-brachii")).toBe(false);
+  });
+
+  it("手首を曲げる: 手根屈筋が縮み・伸ばされながら働き、手根伸筋は持ち上げる間ほとんど休む", () => {
+    for (const term of ["flexor-carpi-radialis", "flexor-carpi-ulnaris"]) {
+      expect(kindIn("wrist-flex", "lift", term), term).toBe("concentric");
+      expect(kindIn("wrist-flex", "lower", term), term).toBe("eccentric");
+    }
+    expect(actIn("wrist-flex", "lift", "flexor-carpi-ulnaris")).toBeGreaterThan(actIn("wrist-flex", "lift", "extensor-carpi-radialis-longus") * 2);
+  });
+
+  it("橈屈は橈側の伸筋と屈筋、尺屈は尺側手根伸筋（反対の側は休む）", () => {
+    for (const term of ["extensor-carpi-radialis-longus", "flexor-carpi-radialis"]) {
+      expect(actIn("wrist-dev", "radial", term), term).toBeGreaterThan(0.1);
+      expect(actIn("wrist-dev", "ulnar", term), term).toBeLessThan(ACTIVE);
+    }
+    expect(kindIn("wrist-dev", "radial", "extensor-carpi-radialis-longus")).toBe("concentric");
+    expect(kindIn("wrist-dev", "ulnar", "extensor-carpi-ulnaris")).toBe("concentric");
+    expect(actIn("wrist-dev", "radial", "extensor-carpi-ulnaris")).toBeLessThan(ACTIVE);
+  });
+
+  it("脚を内へ寄せる: 長内転筋・短内転筋が縮み、戻すと伸ばされながら。中殿筋は働かない", () => {
+    for (const term of ["adductor-longus", "adductor-brevis"]) {
+      expect(kindIn("hip-add", "pull", term), term).toBe("concentric");
+      expect(kindIn("hip-add", "return", term), term).toBe("eccentric");
+    }
+    expect(data.get("hip-add")!.muscles.some((m) => m.term === "gluteus-medius" && Math.max(...m.act) >= ACTIVE)).toBe(false);
+  });
+
+  it("内がえしは後脛骨筋・前脛骨筋、外がえしは長・短腓骨筋（反対は休む）", () => {
+    expect(kindIn("foot-inv", "invert", "tibialis-posterior")).toBe("concentric");
+    expect(actIn("foot-inv", "invert", "tibialis-anterior")).toBeGreaterThan(ACTIVE);
+    expect(actIn("foot-inv", "invert", "fibularis-longus")).toBeLessThan(ACTIVE);
+    expect(kindIn("foot-inv", "evert", "fibularis-longus")).toBe("concentric");
+    expect(actIn("foot-inv", "evert", "fibularis-brevis")).toBeGreaterThan(ACTIVE);
+    expect(actIn("foot-inv", "evert", "tibialis-posterior")).toBeLessThan(ACTIVE);
+  });
+
+  it("片脚で立つ: 体重が右脚に移るほど中殿筋が働き、片脚の間はいちばん強く働く筋", () => {
+    const d = data.get("single-leg")!;
+    expect(d.share![0]).toBeCloseTo(0.5, 2);
+    expect(Math.max(...d.share!)).toBeCloseTo(1, 2);
+    expect(actIn("single-leg", "hold", "gluteus-medius")).toBeGreaterThan(actIn("single-leg", "shift", "gluteus-medius") * 1.5);
+    const mid = (span("single-leg", "hold").from + span("single-leg", "hold").to) / 2;
+    expect([...musclesAt(d, mid)].sort((a, b) => b.act - a.act)[0].term).toBe("gluteus-medius");
+    // 左脚を上げる・骨盤は水平のまま体全体が右へ寄る（右の股関節がわずかに内転＝アプリの外転が負）
+    expect(Math.max(...d.pose["hip-flex-l"])).toBeGreaterThan(40);
+    expect(Math.min(...d.pose["hip-abd"])).toBeLessThan(-1);
+  });
+
+  it("歩行: 立脚期は約 6 割。時期ごとに教科書の筋が働く", () => {
+    const d = data.get("gait")!;
+    expect(d.toeOff!).toBeGreaterThan(0.58);
+    expect(d.toeOff!).toBeLessThan(0.66);
+    // 踵が着く: 前脛骨筋が伸ばされながら（足の裏をゆっくり下ろす）
+    expect(kindIn("gait", "loading", "tibialis-anterior")).toBe("eccentric");
+    // 立脚中期: 中殿筋（骨盤を水平に）
+    expect(actIn("gait", "midstance", "gluteus-medius")).toBeGreaterThan(0.15);
+    expect(actIn("gait", "midstance", "gluteus-medius")).toBeGreaterThan(actIn("gait", "midswing", "gluteus-medius") * 5);
+    // 立脚終期は下腿三頭筋が伸ばされながら、前遊脚期（蹴り出し）は縮みながら
+    expect(kindIn("gait", "terminal-stance", "medial-head-of-gastrocnemius")).toBe("eccentric");
+    expect(kindIn("gait", "preswing", "soleus")).toBe("concentric");
+    // 振り出し: 腸骨筋が縮みながら。遊脚期は下腿三頭筋が休む
+    expect(kindIn("gait", "initial-swing", "iliacus")).toBe("concentric");
+    expect(actIn("gait", "midswing", "soleus")).toBeLessThan(ACTIVE);
+    // 左脚は半周期ずれた同じ動き
+    const k = 10;
+    expect(d.pose["knee-l"][(k + d.frames / 2) % d.frames]).toBeCloseTo(d.pose.knee[k], 0);
+    expect(d.body!.roll).toHaveLength(d.frames);
   });
 });
 

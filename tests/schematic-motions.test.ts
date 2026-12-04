@@ -1,0 +1,181 @@
+import { termById } from "../src/content";
+import { MOTIONS } from "../src/motion-list";
+import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
+import { buildSarcomere, sarcomereState } from "../src/motion-models/sarcomere";
+import type { SchematicModel } from "../src/motion-models/schematic";
+import { buildSwallow, swallowState } from "../src/motion-models/swallow";
+import { SCHEMATIC_MOTIONS, schematicQuestion } from "../src/schematic-motions";
+
+/** 動きの図鑑の新しい模型（骨格筋の収縮・胎児循環・嚥下。docs/動きの図鑑.md「動きを増やす」） */
+
+const BUILDERS: Record<string, () => SchematicModel> = { "muscle-contraction": buildSarcomere, "fetal-circulation": buildFetal, swallowing: buildSwallow };
+
+/** 粒を書きこむ入れ物（viewer の setDots の代わり） */
+function dotsFor(model: SchematicModel) {
+  const n = model.dots?.capacity ?? 0;
+  return { capacity: n, position: new Float32Array(n * 3), color: new Float32Array(n * 3), size: new Float32Array(n), glow: new Float32Array(n) };
+}
+
+describe("新しい模型の動きの内容", () => {
+  it("一覧にあり、模型を作る関数がある", () => {
+    for (const info of SCHEMATIC_MOTIONS) {
+      expect(MOTIONS.some((m) => m.id === info.id), info.id).toBe(true);
+      expect(BUILDERS[info.id], info.id).toBeDefined();
+    }
+  });
+
+  it("区分は 0〜1 をすきまなく埋め、どの区分にも名前・何が起きる・ここを見る・なぜがある", () => {
+    for (const info of SCHEMATIC_MOTIONS) {
+      const spans = info.spans;
+      expect(spans[0].from).toBe(0);
+      expect(spans[spans.length - 1].to).toBe(1);
+      for (let i = 1; i < spans.length; i++) expect(spans[i].from).toBeCloseTo(spans[i - 1].to, 6);
+      expect(Object.keys(info.text).sort()).toEqual(spans.map((s) => s.key).sort());
+      for (const s of spans) {
+        const t = info.text[s.key];
+        for (const field of [t.ja, t.note, t.look, t.why]) expect(field, `${info.id} ${s.key}`).toBeTruthy();
+      }
+      expect(info.goals.length).toBeGreaterThanOrEqual(3);
+      expect(info.points.length).toBeGreaterThanOrEqual(4);
+    }
+  });
+
+  it("光らせる札は模型の札にあり、関係する語は図鑑の語", () => {
+    for (const info of SCHEMATIC_MOTIONS) {
+      const keys = new Set(BUILDERS[info.id]().tags.map((t) => t.key));
+      for (const t of Object.values(info.text)) for (const key of t.focus ?? []) expect(keys.has(key), `${info.id} ${key}`).toBe(true);
+      for (const id of info.related) expect(termById.has(id), `${info.id} ${id}`).toBe(true);
+    }
+  });
+
+  it("確かめるの問題: 4択で選択肢が重ならず、正解の区分がある・止める時点はその区分の中", () => {
+    let seed = 3;
+    const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
+    for (const info of SCHEMATIC_MOTIONS) {
+      for (const q of info.questions) {
+        expect(q.choices).toHaveLength(4);
+        expect(new Set(q.choices).size).toBe(4);
+        expect(info.spans.some((s) => s.key === q.span), `${info.id} ${q.span}`).toBe(true);
+      }
+      for (let i = 0; i < 40; i++) {
+        const q = schematicQuestion(rng, info);
+        expect(q.choices).toHaveLength(4);
+        expect(new Set(q.choices).size).toBe(4);
+        expect(q.answer).toBeGreaterThanOrEqual(0);
+        if (q.prompt === "止めた時点で起きていることは？") {
+          const span = info.spans.find((s) => q.u! >= s.from && q.u! < s.to)!;
+          expect(q.choices[q.answer]).toBe(info.text[span.key].ja);
+        } else {
+          const known = info.questions.find((x) => x.prompt === q.prompt)!;
+          expect(q.choices[q.answer]).toBe(known.choices[0]);
+          const span = info.spans.find((s) => s.key === known.span)!;
+          expect(q.u!).toBeGreaterThanOrEqual(span.from);
+          expect(q.u!).toBeLessThan(span.to);
+        }
+      }
+    }
+  });
+
+  it("模型は1周どこでも動かせ、粒・札の位置がこわれない（数でない値が出ない）", () => {
+    for (const info of SCHEMATIC_MOTIONS) {
+      const model = BUILDERS[info.id]();
+      const dots = dotsFor(model);
+      for (const option of [model.options?.initial ?? "", ...(model.options?.values.map((v) => v.value) ?? [])]) {
+        for (let i = 0; i < 60; i++) {
+          const result = model.update(i / 60, 1 / 30, { dots, option, quiz: false }) ?? {};
+          expect(result.count ?? 0).toBeLessThanOrEqual(dots.capacity);
+          for (const v of dots.position) expect(Number.isFinite(v)).toBe(true);
+          for (const t of model.tags) for (const v of t.at) expect(Number.isFinite(v), `${info.id} ${t.key}`).toBe(true);
+        }
+      }
+      for (const s of info.series ?? []) for (let i = 0; i < 50; i++) expect(Number.isFinite(s.value(i / 50))).toBe(true);
+    }
+  });
+});
+
+describe("骨格筋の収縮: 滑走説のとおり", () => {
+  it("弛緩 2.6 µm → 縮むと 2.0 µm。Ca²⁺ が出てから結合し、結合が外れてから元の長さへ戻る", () => {
+    expect(sarcomereState(0.05).length).toBeCloseTo(26, 3);
+    expect(sarcomereState(0.75).length).toBeCloseTo(20, 1);
+    expect(sarcomereState(0.999).length).toBeGreaterThan(25.5);
+    // 興奮 → Ca²⁺ → 結合の順
+    expect(sarcomereState(0.15).excite).toBeGreaterThan(0.5);
+    expect(sarcomereState(0.15).calcium).toBe(0);
+    expect(sarcomereState(0.26).calcium).toBeGreaterThan(0.5);
+    expect(sarcomereState(0.26).active).toBe(0);
+    // 縮んでいる間は Ca²⁺ と結合がある。Ca²⁺ が戻ると結合も外れ、そのあとで長さが戻る
+    expect(sarcomereState(0.6).active).toBe(1);
+    expect(sarcomereState(0.84).calcium).toBe(0);
+    expect(sarcomereState(0.84).active).toBe(0);
+    expect(sarcomereState(0.84).length).toBeCloseTo(20, 1);
+  });
+
+  it("縮んだとき細いフィラメントの先が M線で出会い（H帯が消える）、A帯（太いフィラメント 1.6 µm）は変わらない", () => {
+    const z = sarcomereState(0.75).length / 2;
+    expect(z - 10).toBeCloseTo(0, 1); // 細いフィラメント 1.0 µm がちょうど中央まで
+    expect(2 * z - 16).toBeGreaterThan(0); // I帯はまだ残る
+  });
+});
+
+describe("胎児循環: 流れがつり合い、生まれると短絡が閉じる", () => {
+  const sum = (keys: string[], k: 0 | 1) => keys.reduce((s, key) => s + FETAL_FLOWS[key][k], 0);
+  it("どの合流・分かれ目でも入る量と出る量が同じ（胎児と生まれた後）", () => {
+    for (const k of [0, 1] as const) {
+      expect(sum(["dv", "liver", "ivc-low"], k)).toBe(FETAL_FLOWS.ivc[k]); // 下大静脈
+      expect(sum(["ivc", "svc"], k)).toBe(sum(["tv", "fo"], k)); // 右心房
+      expect(FETAL_FLOWS.tv[k]).toBe(FETAL_FLOWS.pt[k]); // 右心室
+      expect(FETAL_FLOWS.pt[k]).toBe(sum(["da", "pa-r", "pa-l"], k)); // 肺動脈の分かれ目
+      expect(sum(["fo", "pv-r", "pv-l"], k)).toBe(FETAL_FLOWS.mv[k]); // 左心房
+      expect(FETAL_FLOWS.mv[k]).toBe(FETAL_FLOWS.aao[k]); // 左心室
+      expect(FETAL_FLOWS.aao[k]).toBe(sum(["head", "isthmus"], k)); // 大動脈弓
+      expect(sum(["isthmus", "da"], k)).toBe(FETAL_FLOWS.dao[k]); // 下行大動脈
+      expect(FETAL_FLOWS.dao[k]).toBe(sum(["ua-r", "ua-l", "legs"], k));
+      expect(sum(["ua-r", "ua-l"], k)).toBe(FETAL_FLOWS.uv[k]); // 胎盤
+      expect(FETAL_FLOWS.head[k]).toBe(FETAL_FLOWS.svc[k]);
+      expect(FETAL_FLOWS.legs[k]).toBe(FETAL_FLOWS["ivc-low"][k] + (k ? FETAL_FLOWS.liver[1] : 0));
+    }
+  });
+
+  it("胎児では胎盤 約 40%・動脈管 約 45%・卵円孔 約 30%・肺 約 10%。生まれた後は短絡が 0 で肺へ右心室の全部", () => {
+    expect(FETAL_FLOWS.uv[0]).toBe(40);
+    expect(FETAL_FLOWS.da[0]).toBe(45);
+    expect(FETAL_FLOWS.fo[0]).toBe(30);
+    expect(sum(["pa-r", "pa-l"], 0)).toBe(10);
+    for (const key of ["uv", "dv", "fo", "da", "ua-r", "ua-l"]) expect(FETAL_FLOWS[key][1], key).toBe(0);
+    expect(sum(["pa-r", "pa-l"], 1)).toBe(FETAL_FLOWS.tv[1]);
+  });
+
+  it("生まれるとき: 臍帯 → 肺 → 卵円孔 → 動脈管 の順に変わり、胎児の区分の間は変わらない", () => {
+    expect(birthState(0.7)).toEqual({ cord: 0, lungs: 0, foramen: 0, ductus: 0, after: 0 });
+    const order = (f: (u: number) => number) => [0.76, 0.78, 0.8, 0.82, 0.84, 0.86, 0.88, 0.9].findIndex((u) => f(u) > 0.5);
+    const b = (key: keyof ReturnType<typeof birthState>) => order((u) => birthState(u)[key]);
+    expect(b("cord")).toBeLessThanOrEqual(b("lungs"));
+    expect(b("lungs")).toBeLessThan(b("foramen"));
+    expect(b("foramen")).toBeLessThan(b("ductus"));
+    expect(birthState(0.95)).toEqual({ cord: 1, lungs: 1, foramen: 1, ductus: 1, after: 1 });
+  });
+});
+
+describe("嚥下: 守りの順番", () => {
+  it("軟口蓋が鼻咽頭をふさぎ、喉頭が上がってから喉頭蓋が倒れ、そのあと食道入口部が開く", () => {
+    const first = (f: (u: number) => number) => {
+      for (let u = 0; u < 1; u += 0.002) if (f(u) > 0.5) return u;
+      return 1;
+    };
+    const s = (key: keyof ReturnType<typeof swallowState>) => first((u) => swallowState(u)[key] as number);
+    expect(s("velum")).toBeLessThan(s("epiglottis"));
+    expect(s("elevate")).toBeLessThan(s("epiglottis"));
+    expect(s("glottis")).toBeLessThan(s("ues"));
+    expect(s("epiglottis")).toBeLessThan(s("ues"));
+  });
+
+  it("食道入口部が開いている間と、喉頭蓋が倒れている間は、息が止まっている（嚥下性無呼吸）。そのあとは吐くことから", () => {
+    for (let u = 0; u < 1; u += 0.005) {
+      const s = swallowState(u);
+      if (s.ues > 0.1 || s.epiglottis > 0.1) expect(s.apnea, `u=${u}`).toBeGreaterThan(0.9);
+    }
+    // 無呼吸が終わったすぐあとは吐く（breath が負）
+    expect(swallowState(0.63).breath).toBeLessThan(0);
+    expect(swallowState(0.95).breath).toBeGreaterThan(0);
+  });
+});

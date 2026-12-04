@@ -1,0 +1,167 @@
+import type * as THREE from "three";
+import { termById } from "../content";
+import { h } from "../dom";
+import { spanAt, spanStart } from "../motions";
+import { tag as tagElement } from "../motion-models/common";
+import type { SchematicModel, SchematicTagSpec } from "../motion-models/schematic";
+import { schematicQuestion, type SchematicMotionInfo } from "../schematic-motions";
+import type { SchematicTag } from "../viewer";
+import type { AppContext } from "./context";
+import { GUIDE_STOP, MotionCaption } from "./motion-caption";
+import { motionCheck } from "./motion-check";
+import { focusTags } from "./motion-lesson";
+import { stageModel, viewChips } from "./motion-models";
+import { axisLabel, chart, CHART_W, el, relatedTerms, toggle, type Player } from "./motions";
+import { segmented } from "./settings-kit";
+
+/**
+ * 動きの図鑑の新しい模型の動き（骨格筋の収縮・嚥下・胎児循環。docs/動きの図鑑.md「動きを増やす」）の共通の画面。
+ * 模型（src/motion-models/ の SchematicModel）を1周の位置 u で動かし、字幕・学ぶ流れ（何が起きる・ここを見る・なぜ）・
+ * グラフ・札・覚えること・確かめるを、内容（src/schematic-motions.ts）から作る。関節と筋の動きの画面と同じ並び
+ */
+export async function schematicScene(ctx: AppContext, player: Player, info: SchematicMotionInfo, build: () => SchematicModel): Promise<void> {
+  const { viewer, panel } = ctx;
+  const model = build();
+  const root = stageModel(ctx, model.root);
+  const period = () => info.period;
+  player.defaultSpeed(info.speed);
+  let option = model.options?.initial ?? "";
+  let named = true;
+  let quiz = false;
+
+  // ---------------------------------------------------------------- 字幕と学ぶ流れ
+  const spans = info.spans;
+  const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period()),
+    spans.map((span) => ({ label: info.text[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
+  const frame = (from = model.views[0][1], only?: THREE.Object3D, zoom?: number) => viewer.frameSchematic(from, zoom ?? model.zoom ?? 1, only);
+  frame();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!ctx.signal.aborted) frame();
+  }));
+
+  // ---------------------------------------------------------------- 札
+  const tags = new Map<SchematicTagSpec, { element: HTMLElement; text: string; note: HTMLElement; noteText: string | undefined }>();
+  const list: SchematicTag[] = model.tags.map((spec) => {
+    const element = tagElement(spec.text, spec.kind);
+    if (spec.minor) element.classList.add("minor");
+    const note = h("small", {}, spec.note ?? "");
+    note.hidden = !spec.note;
+    element.append(note);
+    tags.set(spec, { element, text: spec.text, note, noteText: spec.note });
+    return { element, at: spec.at, object: root };
+  });
+  viewer.setTags(list);
+  const byKey = () => [...tags].map(([spec, t]): [{ text: string }, HTMLElement] => [{ text: spec.key }, t.element]);
+
+  // ---------------------------------------------------------------- 粒
+  const dots = model.dots ? viewer.setDots(model.dots.capacity, model.dots.radius, model.dots.style) : null;
+
+  // ---------------------------------------------------------------- 今の時期
+  const nowName = h("strong", { class: "motion-now-name" });
+  const nowNote = h("p", { class: "motion-now-note" });
+  const nowLook = h("p", { class: "motion-look" });
+  const nowWhy = h("p", { class: "motion-why" });
+  const flow = h("ol", { class: "motion-steps motion-flow joint-flow" }, ...spans.map((span, i) => h("li", {},
+    h("button", { type: "button", class: "motion-flow-item", onClick: () => caption.go(i) }, info.text[span.key]?.ja ?? span.key))));
+  let focus: string[] | undefined;
+  caption.onStep((index) => {
+    const text = info.text[spans[index].key];
+    nowName.textContent = text?.ja ?? "";
+    nowNote.textContent = text?.note ?? "";
+    nowLook.replaceChildren(...(text?.look ? [h("b", {}, "ここを見る"), text.look] : []));
+    nowWhy.replaceChildren(...(text?.why ? [h("b", {}, "なぜ"), text.why] : []));
+    for (const [i, li] of [...flow.children].entries()) {
+      li.classList.toggle("on", i === index);
+      li.classList.toggle("done", i < index);
+    }
+    focus = text?.focus;
+    focusTags(byKey(), quiz ? undefined : focus);
+  });
+
+  // ---------------------------------------------------------------- グラフ
+  const series = info.series ?? [];
+  const rowH = 64;
+  const graph = series.length ? chart(24 + series.length * (rowH + 12), series.map((s, k) => ({
+    values: Array.from({ length: 96 }, (_, i) => s.value(i / 96)), color: s.color, min: s.min, max: s.max, top: 24 + k * (rowH + 12), height: rowH, width: 2.4,
+  })), (svg, x) => {
+    for (const span of spans) {
+      svg.append(el("line", { x1: x(span.from), x2: x(span.from), y1: 0, y2: 24 + series.length * (rowH + 12), stroke: "#e3ddd2", "stroke-width": 1 }));
+      if (span.to - span.from > 0.09) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, (info.text[span.key]?.ja ?? span.key).slice(0, 7)));
+    }
+    series.forEach((s, k) => {
+      axisLabel(svg, s.label, 24 + k * (rowH + 12) + rowH / 2 + 4, s.color);
+      svg.append(el("text", { x: CHART_W - 10, y: 24 + k * (rowH + 12) + 12, class: "motion-legend", "text-anchor": "end", fill: s.color }, s.legend));
+    });
+  }, (u) => player.seek(u, period()), `${info.ja}の1周のグラフ`) : null;
+
+  // ---------------------------------------------------------------- 毎コマ
+  const values = h("p", { class: "motion-volume" });
+  player.onFrame((time, dt) => {
+    const u = (time / period()) % 1;
+    const result = model.update(u, dt, { dots, option, quiz }) ?? {};
+    if (dots) viewer.dotsChanged(result.count ?? dots.capacity);
+    const at = spanAt(spans, u);
+    const text = info.text[spans[at.index].key];
+    caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
+    graph?.cursor(u);
+    for (const [k, [spec, t]] of [...tags].entries()) {
+      // 模型は札の位置を新しい配列に置きかえることがあるので、毎コマ渡し直す
+      list[k].at = spec.at;
+      const hidden = !named || !spec.text || (!!spec.only && spec.only !== option);
+      if (t.element.hidden !== hidden) t.element.hidden = hidden;
+      if (spec.text !== t.text) {
+        t.text = spec.text;
+        t.element.firstChild!.textContent = spec.text;
+      }
+      if (spec.note !== t.noteText) {
+        t.noteText = spec.note;
+        t.note.textContent = spec.note ?? "";
+        t.note.hidden = !spec.note;
+      }
+    }
+  });
+
+  // ---------------------------------------------------------------- 欄
+  const picked = h("p", { class: "motion-picked muted" }, "模型をタップすると、名前が出ます。");
+  viewer.onSchematicPick = (id) => {
+    const found = id ? model.picks[id] : null;
+    if (!found) return;
+    const [ja, termId] = found;
+    const term = termId ? termById.get(termId) : undefined;
+    picked.replaceChildren("タップした所：", h("b", {}, ja), ...(term ? [h("span", { class: "muted", lang: "en" }, ` ${term.en} `), h("a", { href: `#/explore/${term.id}` }, "図鑑で見る ›")] : []));
+  };
+  const related = info.related.filter((id) => termById.has(id));
+  panel.replaceChildren(
+    h("div", { class: "motion-head" }, h("h2", {}, info.ja), h("span", { class: "muted", lang: "en" }, info.en)),
+    h("p", { class: "motion-lead" }, info.setup),
+    h("section", { class: "motion-goals", "aria-label": "この動きで学ぶこと" }, h("h3", {}, "この動きで学ぶこと"), h("ol", {}, ...info.goals.map((goal) => h("li", {}, goal)))),
+    player.controls(period, info.unit),
+    h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy), values),
+    model.options ? h("div", { class: "motion-switch" }, segmented(model.options.label, model.options.values, option, (value) => {
+      option = value;
+    })) : "",
+    h("h3", { class: "list-title" }, "学ぶ流れ"),
+    flow,
+    graph?.svg ?? "",
+    h("h3", { class: "list-title" }, "覚えること"),
+    h("ul", { class: "motion-points" }, ...info.points.map((point) => h("li", {}, point))),
+    h("h3", { class: "list-title" }, "確かめる"),
+    motionCheck(ctx, {
+      make: (rng) => schematicQuestion(rng, info),
+      show: (q) => player.seek(q.u ?? 0, period()),
+      mask: (on) => {
+        quiz = on;
+        caption.mask(on);
+        focusTags(byKey(), on ? undefined : focus);
+      },
+    }),
+    h("h3", { class: "list-title" }, "見方"),
+    viewChips(model.views.map(([label, from, only, zoom]) => [label, () => frame(from, only, zoom)])),
+    toggle("名前を出す", named, (on) => (named = on)),
+    picked,
+    ...(info.facts?.length ? [h("h3", { class: "list-title" }, "数値の目安"), h("dl", { class: "motion-facts" }, ...info.facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))] : []),
+    ...(related.length ? [h("h3", { class: "list-title" }, "関係する語"), relatedTerms(related)] : []),
+    h("p", { class: "plate-credit muted" }, info.credit),
+  );
+  player.startHint();
+}

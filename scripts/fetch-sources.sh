@@ -78,3 +78,9 @@ if [ ! -d "$NM/myo_sim-$MYO_SIM/myo_sim/models" ]; then
   curl -fSL "https://github.com/MyoHub/myo_sim/archive/$MYO_SIM.tar.gz" -o "$NM/myo_sim.tar.gz"
   (cd "$NM" && tar xzf myo_sim.tar.gz && rm myo_sim.tar.gz)
 fi
+
+# 動きの図鑑の歩行周期（docs/動きの図鑑.md「動きを増やす」）: Fukuchi ら 2018（figshare、CC BY 4.0）の関節の角度とトルク。
+# 約 690 MB の zip から要るファイルだけを Range で取る。そのあと python3 scripts/joint-motions/solve.py gait
+if [ ! -f "data-raw/gait/wbds/WBDSinfo.csv" ]; then
+  python3 scripts/joint-motions/fetch_gait.py
+fi
