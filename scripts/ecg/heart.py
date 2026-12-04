@@ -32,6 +32,9 @@ sys.path.insert(0, os.path.join(HERE, "..", "heart"))
 import heart as HT  # noqa: E402
 from nasalseg import surface_nets, taubin  # noqa: E402
 import kidney  # noqa: E402
+sys.path.insert(0, HERE)
+import conduction as CD  # noqa: E402
+import context as CX  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(HERE, "..", ".."))
 OUT = os.path.join(ROOT, "data-raw", "ecg")
@@ -196,7 +199,16 @@ def conduction_timing(cond, cav_side):
     t_end = his_t[-1]
     rbb_path, rbb_r = cond["rbb"][0]
     rbb_t = path_times([rbb_path], [t_end], V_BUNDLE)[0]
-    lbb = [(p, r, t) for (p, r), t in zip(cond["lbb"], path_times([p for p, _ in cond["lbb"]], [t_end] * len(cond["lbb"]), V_BUNDLE))]
+    # 左脚: 幹（初めの道）は房室束の終わりから、前枝・後枝・中隔枝・扇の線維は、それまでに時刻の決まった道のいちばん近い点から
+    lbb = []
+    for path, r in cond["lbb"]:
+        if not lbb:
+            t0 = t_end
+        else:
+            pts = np.vstack([p for p, _, _ in lbb])
+            ts = np.concatenate([t for _, _, t in lbb])
+            t0 = ts[int(np.argmin(np.linalg.norm(pts - path[0], axis=1)))]
+        lbb.append((path, r, path_times([path], [t0], V_BUNDLE)[0]))
     timed = [(rbb_path, rbb_t, "R"), *[(p, t, "L") for p, _, t in lbb]]
     purk = []
     for path, r in cond["purkinje"]:
@@ -267,6 +279,9 @@ def main():
         m = grid.voxelize(*HT.load(data[key]))
         labels[m & (labels == 0)] = PAP
     myo = labels > 0
+    # 左脚・右脚・プルキンエ線維を解剖の形に引き直す（scripts/ecg/conduction.py）
+    SD = grid.dist(myo) - grid.dist(~myo)
+    cond = CD.rebuild(grid, labels, cav, geo, data, cond, SD, PAP)
 
     # 四腔断面
     normal = unit(np.cross(base_lv - apex_lv, base_rv - apex_lv))
@@ -291,9 +306,10 @@ def main():
     timing = conduction_timing(cond, None)
     # プルキンエ線維の左右（つながる脚から）
     purk = timing["purkinje"]
-    lbb_pts = [(p[8:], t[8:]) for p, _, t in timing["lbb"]]  # 左脚は中隔の左の面を初めから（中隔は左から右へ興奮する）
+    # 左脚は中隔の左の面を初めから（中隔は左から右へ興奮する）。幹の初めの 4mm は中隔の上の縁なので除く
+    lbb_pts = [(p[8:], t[8:]) if i == 0 else (p, t) for i, (p, _, t) in enumerate(timing["lbb"])]
     rbb_p, _, rbb_t = timing["rbb"]
-    k = int(len(rbb_p) * 0.7)  # 右脚は中隔縁柱に入るまで心筋に触れない（絶縁されている）
+    k = cond["rbb_free"]  # 右脚は中隔縁柱に入るまで心筋に触れない（絶縁されている）
     sources = {
         "L": [(p, t) for p, t in lbb_pts] + [(p, t) for p, _, t, side in purk if side == "L"],
         "R": [(rbb_p[k:], rbb_t[k:])] + [(p, t) for p, _, t, side in purk if side == "R"],
@@ -464,6 +480,9 @@ def main():
         for name, parts in ((f"{side}-leaflets", leaf), (f"{side}-chordae", chord)):
             Pm, Fm = HT.join([(p_ / 1000.0, f_) for p_, f_ in parts])
             Pm, Fm = clip_faces(Pm * 1000.0, Fm, plane, -1, margin=1.5)
+            if name.endswith("chordae"):
+                # 腱索は帯の形なので、幅を 3 割にしてひもらしく（実物は直径 1mm ほどの細いひも）
+                Pm = CX.thin_ribbons(Pm, Fm)
             meshes[name] = (Pm, Fm, attributes(Pm, np.full(len(Pm), reg_value, np.uint8)))
             print(f"  {name}: {len(Pm)} 点 {len(Fm)} 三角形")
 
@@ -488,8 +507,16 @@ def main():
     add_tube(rbb_p, rbb_r * 1.25, rbb_t, BR["rbb"], 12)
     for path, r, t in timing["lbb"]:
         add_tube(path, r * 1.25, t, BR["lbb"], 12)
+    # プルキンエ線維は、切り取った上の半分の壁にある所は描かない（宙に浮いて見え、切り口をふさぐので。興奮の時刻には使っている）
+    n_purk = 0
     for path, r, t, side in timing["purkinje"]:
-        add_tube(path, r * 1.4, t, BR["purkinje-l" if side == "L" else "purkinje-r"], 6)
+        below = ((path - p0) @ normal) < 1.5
+        runs = np.split(np.arange(len(path)), np.nonzero(np.diff(below.astype(np.int8)))[0] + 1)
+        for run in runs:
+            if below[run[0]] and len(run) >= 4:
+                add_tube(path[run], np.asarray(r)[run] * 1.4, np.asarray(t)[run], BR["purkinje-l" if side == "L" else "purkinje-r"], 6)
+                n_purk += 1
+    print(f"  プルキンエ線維: 描く道 {n_purk} 本（全部で {len(timing['purkinje'])} 本）")
     # 副伝導路（WPW 症候群だけで出す）: 心房の側から弁輪を越えて心室の側へ
     kent_ring, kent_v = kent_ring, kent_v
     out_dir = unit(kent_ring - (base_rv + base_lv) / 2)
@@ -509,6 +536,60 @@ def main():
     meshes["conduction"] = (Pc, Fc, cond_attr)
     print(f"  刺激伝導系: {len(Pc)} 点 {len(Fc)} 三角形")
 
+    # ---------------------------------------------------------------- まわりの目印（scripts/ecg/context.py）
+    surf_idx = np.argwhere(whole & ~ndi.binary_erosion(whole))
+    heart_tree = cKDTree(grid.lo + (surf_idx[::3] + 0.5) * H)
+    vparts, vspots, vinfo = CX.vessel_stumps(data, heart_tree, HT.load, plane)
+    vjson = json.load(open(os.path.join(OUT, "vessels.json")))
+    vparts += CX.veins(vjson, HT.load)
+    Pv, Fv, kv = CX.join(vparts)
+    V = CX.VESSEL
+    reg_v = region_of(Pv)
+    reg_v[np.isin(kv, (V["svc"], V["ivc"]))] = R["RA"]
+    reg_v[kv == V["pv"]] = R["LA"]
+    reg_v[np.isin(kv, (V["aorta"], V["aortic-cusp"]))] = R["LV"]
+    reg_v[np.isin(kv, (V["pt"], V["pulmonary-cusp"]))] = R["RV"]
+
+    def context_attr(P, reg, k1, k2=None):
+        out = attributes(P, reg)
+        # 心臓から離れた所は縮みにつられて動かない（血管の根もとは心臓の表面の動きを少しずつ受ける）
+        d, _ = heart_tree.query(P)
+        fall = np.exp(-np.maximum(0, d - 1.0) / 10.0).astype(np.float32)[:, None]
+        out["dv"] = out["dv"] * fall
+        out["da"] = out["da"] * fall
+        out["k1"] = np.asarray(k1, np.uint8)
+        out["k2"] = np.zeros(len(P), np.uint8) if k2 is None else np.asarray(k2, np.uint8)
+        return out
+
+    meshes["vessels"] = (Pv, Fv, context_attr(Pv, reg_v, kv))
+    print(f"  大血管の根もと・静脈: {len(Pv)} 点 {len(Fv)} 三角形")
+    aorta_pts = np.vstack([HT.load(data["aorta"])[0]] + [HT.load(v)[0] for v in data["vessels"] if "cusp of aortic valve" in v["name"].lower()])
+    Pk, Fk, art, along, occl, cnames = CX.coronaries(vjson, aorta_pts, HT.load)
+    meshes["coronary"] = (Pk, Fk, context_attr(Pk, region_of(Pk), art, np.clip(np.round(along), 0, 255)))
+    rparts, rspots, rinfo = CX.skeleton(data, geo, cond["his"][0][0], HT.load)
+    # 線維輪（管）と線維三角（房室束が貫くので半ば透かして描く）は別の部品に
+    for name, sel in (("rings", lambda k: k != CX.RING["trigone"]), ("trigones", lambda k: k == CX.RING["trigone"])):
+        Pr, Fr, kr = CX.join([p_ for p_ in rparts if sel(p_[2])])
+        meshes[name] = (Pr, Fr, context_attr(Pr, region_of(Pr), kr))
+        print(f"  {name}: {len(Pr)} 点 {len(Fr)} 三角形")
+    # 心外膜の脂肪: 心臓の外の面のうち、冠状動脈・心臓の静脈の通る溝（房室間溝・室間溝）のまわりを黄色く
+    vein_pts = Pv[np.isin(kv, (V["cs"], V["vein"]))]
+    groove = cKDTree(np.vstack([Pk, vein_pts]))
+    outside = grid.dist(~whole)
+    for name in ("myo", "ghost"):
+        Pm, _, attr = meshes[name]
+        d, _ = groove.query(Pm)
+        outer = grid.sample(outside, Pm) < 1.6 if name == "myo" else np.ones(len(Pm), bool)
+        fat = np.clip((7.0 - d) / 4.5, 0, 1) * outer
+        attr["k1"] = np.round(fat * 255).astype(np.uint8)
+        attr["k2"] = np.zeros(len(Pm), np.uint8)
+    for name in [k for k in meshes if k.endswith("leaflets") or k.endswith("chordae") or k == "conduction"]:
+        attr = meshes[name][2]
+        attr["k1"] = np.zeros(len(meshes[name][0]), np.uint8)
+        attr["k2"] = np.zeros(len(meshes[name][0]), np.uint8)
+    dRA_field = grid.dist(cav["cavRA"])
+    cs_mouth = CX.cs_ostium(data, HT.load, lambda P: grid.sample(dRA_field, P))
+
     # ---------------------------------------------------------------- 札の場所（mm）
     def cavity_spot(key, depth=(2.0, 14.0)):
         X, _ = grid.coords(cav[key])
@@ -519,9 +600,13 @@ def main():
     tags = {
         "ra": cavity_spot("cavRA"), "la": cavity_spot("cavLA"), "rv": cavity_spot("cavRV"), "lv": cavity_spot("cavLV"),
         "san": san_p.mean(0), "avn": avn_p.mean(0), "his": his_p[len(his_p) // 2], "rbb": rbb_p[int(len(rbb_p) * 0.55)],
-        "lbb": timing["lbb"][0][0][int(len(timing["lbb"][0][0]) * 0.5)],
+        # 左脚: 扇に広がった後枝の中ほど（幹は 6mm と短く、房室束の札と重なるので）
+        "lbb": timing["lbb"][2][0][int(len(timing["lbb"][2][0]) * 0.45)],
         "purkinje": max((p for p, _, _, side in timing["purkinje"] if side == "L"), key=lambda p: p_l(p[-1:])[0])[-1],
         "kent": kent_path[len(kent_path) // 2], "ectopic": ectopic, "escape": escape,
+        "svc": vspots["svc"], "ivc": vspots["ivc"], "aorta": vspots["aorta"], "pt": vspots["pt"], "pv": vspots["pv"], "cs": cs_mouth,
+        "ring": rspots["ring"], "cfb": rspots["cfb"], "rca": cnames["rca"], "lad": cnames["lad"], "cx": cnames["cx"],
+        "occl-anterior": occl["anterior"][2], "occl-inferior": occl["inferior"][2],
     }
 
     # ---------------------------------------------------------------- 書き出し
@@ -530,7 +615,9 @@ def main():
               "spans": {k: float(v[1] - v[0]) for k, v in spans.items()}, "atria_ms": float(np.nanpercentile(t_atria, 97)),
               "his_ms": float(timing["his"][2][-1]),
               "norm": {k: [float(np.nanmin(t)), float(np.nanpercentile(t, 97))] for k, t in maps.items()}, "wpw_lead": WPW_LEAD,
-              "flutter": {"center": base_rv.tolist(), "axis": ax_rv.tolist()}, "tags": {k: np.asarray(v).tolist() for k, v in tags.items()}, "meshes": {}}
+              "flutter": {"center": base_rv.tolist(), "axis": ax_rv.tolist()}, "tags": {k: np.asarray(v).tolist() for k, v in tags.items()},
+              "vessel": CX.VESSEL, "ring": CX.RING, "artery": CX.ARTERY,
+              "occlusion": {k: {"artery": int(a), "mm": float(mm)} for k, (a, mm, _) in occl.items()}, "meshes": {}}
 
     def put(array):
         array = np.ascontiguousarray(array)

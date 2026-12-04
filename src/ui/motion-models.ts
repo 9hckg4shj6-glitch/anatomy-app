@@ -65,7 +65,7 @@ function pickBox(ctx: AppContext, name: (id: string, point: Vec3) => [string, st
 
 /** 札（HTML）を作り、viewer に渡す */
 /** 札の優先（重なるときは小さい方を先に置き、大きい方をずらす・隠す。src/tag-layout.ts） */
-const TAG_RANK: Record<string, number> = { tracer: -1, chamber: 0, conduction: 0, organ: 1, valve: 1, vessel: 2, note: 3 };
+const TAG_RANK: Record<string, number> = { tracer: -1, chamber: 0, conduction: 0, "vessel culprit": 0, organ: 1, valve: 1, vessel: 2, note: 3 };
 
 export function placeTags<T extends { text: string; note?: string; at: Vec3; kind: string; valve?: ValveKey; phase?: string }>(ctx: AppContext, root: THREE.Object3D, tags: T[]): Map<T, HTMLElement> {
   const elements = new Map<T, HTMLElement>();

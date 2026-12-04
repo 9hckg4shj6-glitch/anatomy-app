@@ -2152,6 +2152,12 @@ p.motion-lead { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
 .stage-tag-state { padding: 0 5px; border-radius: 5px; background: #6b665c; color: #fff; font-size: 12px; }
 .stage-tag.valve.open .stage-tag-state { background: var(--ok); }
 .stage-tag.conduction { background: rgb(255 210 63 / 0.95); color: #3a2c00; border-color: rgb(0 0 0 / 0.15); }
+/* 心電図の心臓の位置の目印（src/ui/ecg-monitor.ts）。左の色の帯: 動脈血＝赤・静脈血＝青・線維輪＝象牙色。詰まった冠状動脈は濃い紫 */
+.stage-tag.vessel { font-size: 12px; font-weight: 600; background: rgb(30 29 27 / 0.5); box-shadow: inset 4px 0 0 var(--vessel, #faf7f1); padding-left: 10px; }
+.stage-tag.vessel.artery { --vessel: #e2574c; }
+.stage-tag.vessel.vein { --vessel: #6f8fe6; }
+.stage-tag.vessel.ring { --vessel: #efe6d2; }
+.stage-tag.vessel.culprit { font-size: 13px; background: rgb(74 28 92 / 0.92); --vessel: #ffd86b; }
 .stage-tag.organ { font-size: 14px; background: rgb(30 29 27 / 0.62); }
 .stage-tag.note { font-size: 12px; font-weight: 600; background: rgb(255 255 255 / 0.9); color: #2b2a27; }
 .stage-tag.tracer { font-size: 12px; background: #ffd23f; color: #3a2c00; border-color: rgb(0 0 0 / 0.2); box-shadow: 0 0 0 3px rgb(255 210 63 / 0.3); }

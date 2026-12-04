@@ -30,7 +30,7 @@ const MARK_COLOR: Record<LiveMark["kind"], string> = { p: "#ffd23f", qrs: "#ff6b
 const MARK_LABEL: Record<LiveMark["kind"], string> = { p: "P", qrs: "QRS", t: "T", pvc: "PVC" };
 /** 速さ（アプリを開いている間だけ覚えておく） */
 const SPEEDS = [{ value: 1, label: "ふつう" }, { value: 0.5, label: "ゆっくり" }, { value: 0.25, label: "とてもゆっくり" }];
-const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false, ladder: true, slow: true };
+const remembered = { speed: 0.5, labels: true, beep: false, model: "real" as HeartKind, zoom: 1, big: false, ladder: true, slow: true, context: true };
 /** 心臓の形: 本物の形（BodyParts3D を四腔断面で切ったもの。src/ecg-heart.ts）・模式図（動きの図鑑の「わかりやすい模型」） */
 type HeartKind = "real" | "schematic";
 /** 時間の幅（1画面の秒数を割る数）。大きくしたときに選べる */
@@ -723,9 +723,12 @@ interface HeartStage {
   focus(keys: HeartFocus[] | null): void;
   /** 再生中: 今合図がある所の札を光らせる（src/ecg-live.ts の signalAt）。null で戻す */
   now(keys: HeartFocus[] | null): void;
+  /** 位置の目印（大血管の根もと・冠状動脈・線維輪）を出すか（本物の形だけ。札は tags で付け直す） */
+  context?(on: boolean): void;
 }
 
-type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"]; term?: string; easy?: boolean; key?: HeartFocus };
+/** kind は札の色分け（chamber・conduction・vessel。vessel には artery・vein・ring・culprit を足す） */
+type StageTag = { text: string; note?: string; at: Vec3; kind: HeartTag["kind"] | `vessel ${string}`; term?: string; easy?: boolean; key?: HeartFocus };
 
 /** 札の印を付け直す道具（札を置き直しても、今の印を付け直す） */
 function tagFocus() {
@@ -775,9 +778,19 @@ const beatMap = (spec: LiveSpec, beat: LiveBeat | null): HeartMap =>
   beat?.kind === "ectopic" ? "ectopic" : beat?.kind === "escape" ? "escape" : VENT_MAP[spec.ventricles];
 const conducting = (beat: LiveBeat | null): beat is LiveBeat => !!beat && beat.kind !== "ectopic" && beat.kind !== "escape";
 
+/** 梗塞で詰まった冠状動脈の札（前壁中隔＝前下行枝・下壁＝右冠状動脈。どちらも例） */
+const CULPRIT: Record<NonNullable<LiveSpec["injury"]>, { text: string; note: string; spot: HeartSpot; term: string }> = {
+  anterior: { text: "前下行枝", note: "ここで詰まった（例）", spot: "occl-anterior", term: "anterior-interventricular-branch" },
+  inferior: { text: "右冠状動脈", note: "ここで詰まった（例）", spot: "occl-inferior", term: "right-coronary-artery" },
+  "old-anterior": { text: "前下行枝", note: "前に詰まった所（例）", spot: "occl-anterior", term: "anterior-interventricular-branch" },
+  "old-inferior": { text: "右冠状動脈", note: "前に詰まった所（例）", spot: "occl-inferior", term: "right-coronary-artery" },
+};
+
 /** 本物の形（BodyParts3D の心臓を四腔断面で切った下の半分。src/ecg-heart.ts） */
 async function realStage(ctx: AppContext): Promise<HeartStage> {
   const heart: RealHeart = await loadRealHeart();
+  let showContext = remembered.context;
+  heart.setContext(showContext);
   if (ctx.signal.aborted) throw new Error("aborted");
   ctx.viewer.setDots(null);
   const root = stageModel(ctx, heart.root);
@@ -808,6 +821,9 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
     }
     p.set(...spot("san"));
     take();
+    // 上大静脈の札（洞房結節のすぐ上）も入るように
+    p.set(...spot("svc"));
+    take();
     const center = right.clone().multiplyScalar((box.x0 + box.x1) / 2).addScaledVector(upright, (box.y0 + box.y1) / 2);
     fit.position.copy(center);
     fit.scale.setScalar(Math.max(box.x1 - box.x0, box.y1 - box.y0) / 2 * 1.02);
@@ -833,12 +849,30 @@ async function realStage(ctx: AppContext): Promise<HeartStage> {
       if (spec.pvc) list.push({ text: "出た所（例）", note: "期外収縮", at: spot("ectopic"), kind: "conduction", easy: true, key: "ectopic" });
       if (spec.ventricles === "vt") list.push({ text: "出た所（例）", note: "心室頻拍", at: spot("ectopic"), kind: "conduction", easy: true, key: "ectopic" });
       if (spec.atria === "dissociated") list.push({ text: "出た所（例）", note: "補充調律", at: spot("escape"), kind: "conduction", easy: true, key: "escape" });
+      if (showContext) {
+        // 位置の目印（くわしく）: 洞房結節は上大静脈の入口、房室結節は冠状静脈洞の口のそば。心房と心室の間は線維輪で電気が通らない
+        list.push(
+          { text: "上大静脈", at: spot("svc"), kind: "vessel vein", term: "superior-vena-cava" },
+          { text: "下大静脈", at: spot("ivc"), kind: "vessel vein", term: "inferior-vena-cava" },
+          { text: "冠状静脈洞", at: spot("cs"), kind: "vessel vein", term: "coronary-sinus" },
+          { text: "肺静脈", at: spot("pv"), kind: "vessel artery", term: "pulmonary-veins" },
+          // 大動脈・肺動脈の根もとは切り口より手前（上）のガラスなので、上から見ると心房・左心室の上に重なる。札は付けない
+          { text: "線維輪", note: "電気を通さない", at: spot("ring"), kind: "vessel ring", term: "fibrous-rings-of-heart" },
+        );
+        // 心筋梗塞: 詰まった冠状動脈（やさしく でも出す）
+        const culprit = spec.injury ? CULPRIT[spec.injury] : null;
+        if (culprit) list.push({ text: culprit.text, note: culprit.note, at: spot(culprit.spot), kind: "vessel culprit", term: culprit.term, easy: true });
+      }
       const shown = list.filter((t) => level === "detail" || t.easy);
       const elements = placeTags(ctx, root, shown);
       marks.place(shown.map((t) => [t.key, elements.get(t)!]));
     },
     focus: marks.focus,
     now: marks.now,
+    context(on) {
+      showContext = on;
+      heart.setContext(on);
+    },
     frame(at, state, live) {
       const s = live.spec;
       const beat = state.beat;
@@ -1553,6 +1587,15 @@ export async function monitorScene(ctx: AppContext, player: Player, specId: stri
       void useHeart(value);
     })),
     h("p", { class: "home-note" }, "本物の形: 人の心臓（BodyParts3D）を、4つの部屋が1度に見える面（四腔断面）で切り、上前から見たもの。上の半分はうすい輪郭だけ。模式図: 教科書の図のように前から切った板。"),
+    toggle("位置の目印を出す（大血管の根もと・冠状動脈・線維輪。本物の形だけ）", remembered.context, (on) => {
+      remembered.context = on;
+      stage?.context?.(on);
+      stage?.tags(screen.level(), shownSpec());
+    }),
+    detailOnly(h("p", { class: "home-note" },
+      "洞房結節は上大静脈が右心房に入る所（分界溝の上端の心外膜の下）。房室結節は、冠状静脈洞の口・三尖弁の中隔尖の付け根・トダロ索で囲まれるコッホの三角の頂（中心線維体のそば）。心房と心室の間は線維輪（白い輪）で電気が通らず、房室束だけが中心線維体を貫いて、大動脈弁の右冠尖と無冠尖の間の下で左脚・右脚に分かれる。切り口より手前（上）にある血管はガラスのように透かしている。")),
+    easyOnly(h("p", { class: "home-note" },
+      "青い管は酸素の少ない血、赤い管は酸素の多い血が通る血管（図譜と同じ色分け）。心房と心室の間の白い輪（線維輪）は電気を通さないので、合図は房室結節だけを通って心室へ行きます。心筋梗塞を選ぶと、詰まった冠状動脈とその先が暗くなります。")),
     toggle("波の名前と色を出す（P 黄・QRS 赤・T 青）", remembered.labels, (on) => {
       monitor.labels = on;
       remembered.labels = on;

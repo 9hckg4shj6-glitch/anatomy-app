@@ -3,11 +3,12 @@
 // 出力: public/models/ecg-heart.<ハッシュ>.glb と src/ecg-heart-file.ts（cm・心臓の真ん中が原点。体の向きのまま＝x 本人の左・y 上・z 前）
 // 使い方: python3 -E scripts/ecg/heart.py && node scripts/ecg/heart.mjs
 //
-// 部品（node の名前）: myo（切った心筋の下の半分）・ghost（上の半分。輪郭だけ透かす）・mitral-leaflets など（房室弁）・conduction（刺激伝導系）。
+// 部品（node の名前）: myo（切った心筋の下の半分）・ghost（上の半分。輪郭だけ透かす）・mitral-leaflets など（房室弁）・conduction（刺激伝導系）・
+//   vessels（大血管の根もと・冠状静脈洞・心臓の静脈）・coronary（冠状動脈）・rings（線維輪）・trigones（線維三角）。切り口より上は src/ecg-heart.ts が透かす。
 // 点ごとの値（src/ecg-heart.ts が読む）:
 //   _VA  = 心室の興奮の時刻（0〜1。正常・右脚ブロック・左脚ブロック・WPW）
 //   _VB  = （期外収縮・補充調律・心房の興奮の時刻・くぼみの明るさ）
-//   _INFO = （部屋の番号・印〈1 前壁中隔・2 下壁・4 切り口〉）
+//   _INFO = （部屋の番号・印〈1 前壁中隔・2 下壁・4 切り口〉・心筋は心外膜の脂肪／目印は種類・冠状動脈の入口からの道のり mm）
 //   _DV・_DA = 心室・心房が縮みきったときに動く量（cm を scene.extras.move で割った値）
 //   _COND = 刺激伝導系の（枝の番号・房室束の初めからの時刻 ms×10・道の上の割合×1000）
 // BodyParts3D の形だけから作るので CC BY 4.0。
@@ -35,7 +36,12 @@ const read = ({ offset, dtype, shape }) => {
 };
 
 /** 三角形の数の目安（減らしたあと） */
-const TARGET = { myo: 120000, ghost: 30000, "mitral-leaflets": 2400, "tricuspid-leaflets": 5000, "mitral-chordae": 4200, "tricuspid-chordae": 5600, conduction: 36000 };
+const TARGET = {
+  myo: 120000, ghost: 30000, "mitral-leaflets": 2400, "tricuspid-leaflets": 5000, "mitral-chordae": 4200, "tricuspid-chordae": 5600, conduction: 40000,
+  vessels: 16000, coronary: 20000, rings: 3000, trigones: 1000,
+};
+/** まわりの目印の部品（点ごとの種類 k1・道のり k2 を持つ。興奮の時刻は使わない） */
+const CONTEXT = new Set(["vessels", "coronary", "rings", "trigones"]);
 const plane = { point: header.plane.point, normal: header.plane.normal };
 
 // 原点（cm）: 切った心筋の点の範囲の真ん中
@@ -116,10 +122,15 @@ for (const [name, entry] of Object.entries(header.meshes)) {
   const sd = read(entry.sd);
   const n = positions.length / 3;
   const mapCol = (k) => Float32Array.from({ length: n }, (_, i) => vmaps[i * 6 + k]);
-  const { keep, indices: tri } = reduce(positions, indices, TARGET[name] ?? 50000, name === "conduction" ? [] : [mapCol(0), atria, Float32Array.from(region, (r) => r / 5)]);
+  const k1 = read(entry.k1);
+  const k2 = read(entry.k2);
+  const weights = CONTEXT.has(name) ? [Float32Array.from(k1, (v) => v / 255), Float32Array.from(k2, (v) => v / 255)]
+    : name === "conduction" ? [] : [mapCol(0), atria, Float32Array.from(region, (r) => r / 5)];
+  const { keep, indices: tri } = reduce(positions, indices, TARGET[name] ?? 50000, weights);
   let mesh = {
     positions: pick(positions, keep, 3), indices: tri, region: pick(region, keep, 1), flags: pick(flags, keep, 1), atria: pick(atria, keep, 1),
     vmaps: pick(vmaps, keep, 6), sd: pick(sd, keep, 1), dv: pick(toMove(read(entry.dv)), keep, 3), da: pick(toMove(read(entry.da)), keep, 3),
+    k1: pick(k1, keep, 1), k2: pick(k2, keep, 1),
     cond: name === "conduction" ? { branch: pick(read(entry.branch), keep, 1), ms: pick(read(entry.ms), keep, 1), along: pick(read(entry.along), keep, 1) } : null,
   };
   if (name === "myo") mesh = splitCut(mesh);
@@ -155,6 +166,9 @@ for (const [name, mesh] of Object.entries(built)) {
     vb[i * 4 + 3] = q(mesh.ao ? mesh.ao[i] : 1);
     info[i * 4] = mesh.region[i];
     info[i * 4 + 1] = mesh.flags[i];
+    // 3つめ: 心筋は心外膜の脂肪（0〜255）、まわりの目印は種類（血管・枝・輪）。4つめ: 冠状動脈の入口からの道のり（mm）
+    info[i * 4 + 2] = mesh.k1[i];
+    info[i * 4 + 3] = mesh.k2[i];
     for (let k = 0; k < 3; k++) {
       dv[i * 4 + k] = s(mesh.dv[i * 3 + k]);
       da[i * 4 + k] = s(mesh.da[i * 3 + k]);
@@ -191,6 +205,7 @@ scene.setExtras({
   spans: header.spans, atriaMs: header.atria_ms, hisMs: header.his_ms, norm: header.norm, wpwLead: header.wpw_lead,
   flutter: { center: cm(header.flutter.center), axis: header.flutter.axis.map((v) => +v.toFixed(4)) },
   tags: Object.fromEntries(Object.entries(header.tags).map(([k, p]) => [k, cm(p)])),
+  vessel: header.vessel, ring: header.ring, artery: header.artery, occlusion: header.occlusion,
 });
 await doc.transform(
   quantize({ pattern: /^(POSITION|NORMAL)$/, quantizePosition: 14, quantizeNormal: 10 }),
@@ -243,7 +258,7 @@ function splitCut(mesh) {
   };
   const out = {
     ...mesh, indices, positions: grow(mesh.positions, 3), region: grow(mesh.region, 1), flags: grow(mesh.flags, 1), atria: grow(mesh.atria, 1),
-    vmaps: grow(mesh.vmaps, 6), sd: grow(mesh.sd, 1), dv: grow(mesh.dv, 3), da: grow(mesh.da, 3),
+    vmaps: grow(mesh.vmaps, 6), sd: grow(mesh.sd, 1), dv: grow(mesh.dv, 3), da: grow(mesh.da, 3), k1: grow(mesh.k1, 1), k2: grow(mesh.k2, 1),
   };
   for (let j = 0; j < extra.length; j++) out.flags[n + j] |= 4;
   console.log(`  切り口 ${extra.length} 点`);

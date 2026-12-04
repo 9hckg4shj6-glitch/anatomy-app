@@ -48,8 +48,9 @@ export interface HeartFrame {
   avn: "pass" | "block" | null;
 }
 
-/** 札を置く所（cm） */
-export type HeartSpot = "ra" | "la" | "rv" | "lv" | "san" | "avn" | "his" | "rbb" | "lbb" | "purkinje" | "kent" | "ectopic" | "escape";
+/** 札を置く所（cm）。後ろの半分は位置の目印（大血管の根もと・冠状静脈洞の口・線維輪・中心線維体・冠状動脈・梗塞で詰まる所の例） */
+export type HeartSpot = "ra" | "la" | "rv" | "lv" | "san" | "avn" | "his" | "rbb" | "lbb" | "purkinje" | "kent" | "ectopic" | "escape"
+  | "svc" | "ivc" | "aorta" | "pt" | "pv" | "cs" | "ring" | "cfb" | "rca" | "lad" | "cx" | "occl-anterior" | "occl-inferior";
 
 export interface RealHeart {
   root: THREE.Group;
@@ -57,6 +58,8 @@ export interface RealHeart {
   /** 心臓からカメラへの向き（四腔断面の法線。上前） */
   view: Vec3;
   paint(frame: HeartFrame): void;
+  /** 位置の目印（大血管の根もと・冠状動脈・線維輪・心外膜の脂肪）を出すか */
+  setContext(on: boolean): void;
 }
 
 interface Extras {
@@ -67,6 +70,8 @@ interface Extras {
   wpwLead: number;
   flutter: { center: Vec3; axis: Vec3 };
   tags: Record<HeartSpot, Vec3>;
+  /** 梗塞で詰まる所の例（冠状動脈の枝の番号と入口からの道のり mm） */
+  occlusion: Record<"anterior" | "inferior", { artery: number; mm: number }>;
 }
 
 let loading: Promise<{ scene: THREE.Group; extras: Extras }> | null = null;
@@ -202,12 +207,17 @@ uniform vec2 uContract;
 uniform float uMove;
 uniform vec4 uSelA;
 uniform vec2 uSelB;
+uniform vec3 uPlaneP;
+uniform vec3 uPlaneN;
 varying float vVT;
 varying float vAT;
 varying float vRegion;
 varying float vFlags;
 varying float vAo;
 varying vec3 vModel;
+varying float vK1;
+varying float vK2;
+varying float vSd;
 `;
 
 const VARYINGS_ASSIGN = /* glsl */ `
@@ -216,7 +226,10 @@ vAT = _vb.z;
 vAo = _vb.w;
 vRegion = _info.x;
 vFlags = _info.y;
+vK1 = _info.z;
+vK2 = _info.w;
 vModel = position;
+vSd = dot(position - uPlaneP, uPlaneN);
 `;
 
 const MOVE = /* glsl */ `transformed += (_dv.xyz * uContract.y + _da.xyz * uContract.x) * uMove;`;
@@ -281,12 +294,60 @@ const vec3 HEART_EXCITED = vec3(1.0, 0.644, 0.050);
 const vec3 HEART_FRONT = vec3(1.0, 0.922, 0.578);
 const vec3 HEART_ACUTE = vec3(0.270, 0.058, 0.418);
 const vec3 HEART_SCAR = vec3(0.361, 0.337, 0.305);
+const vec3 HEART_FAT = vec3(0.80, 0.66, 0.42);
 `;
 /** ガラスの輪郭は光の計算を通さずに画面の色で書く */
 const GHOST_GLSL = /* glsl */ `
 const vec3 GHOST_BASE = vec3(0.93, 0.80, 0.76);
 const vec3 GHOST_EXCITED = vec3(1.0, 0.82, 0.25);
 const vec3 GHOST_FRONT = vec3(1.0, 0.96, 0.78);
+`;
+
+/**
+ * 位置の目印の色（CTX_MODE 0 大血管・静脈、1 冠状動脈、2 線維輪）。光の計算の中で使う線形の値と、ガラスの画面の色。
+ * 静脈血の通る所（上・下大静脈・冠状静脈洞・心臓の静脈・肺動脈）は青、動脈血の通る所（肺静脈・大動脈）は赤（図譜と同じ決まり）。
+ * 心筋梗塞のときは、詰まった枝の詰まった所から先を暗く（血が流れない）、詰まった所を光らせる（陳旧性は灰色）
+ */
+const CONTEXT_GLSL = /* glsl */ `
+uniform vec3 uOccl;
+const vec3 CTX_VENOUS = vec3(0.047, 0.125, 0.584);
+const vec3 CTX_PULMONARY = vec3(0.078, 0.104, 0.565);
+const vec3 CTX_ARTERIAL = vec3(0.644, 0.044, 0.044);
+const vec3 CTX_CORONARY = vec3(0.745, 0.060, 0.042);
+const vec3 CTX_RING = vec3(0.863, 0.791, 0.644);
+const vec3 CTX_DEAD = vec3(0.12, 0.05, 0.16);
+const vec3 CTX_OLD = vec3(0.36, 0.34, 0.31);
+// 大動脈・肺動脈の根もとは、切り口より下の所もガラスにする（弁洞の袋が心房の間に赤い玉のように見えて紛らわしいので）
+bool ctxGlassOnly() {
+#if CTX_MODE == 0
+  int k = int(vK1 + 0.5);
+  return k == 5 || k == 6;
+#else
+  return false;
+#endif
+}
+// 線形の色・ガラスの色（画面）・詰まった先か・詰まった所か
+void ctxPaint(out vec3 lin, out vec3 screen, out float dead, out float plug) {
+  dead = 0.0;
+  plug = 0.0;
+#if CTX_MODE == 0
+  int k = int(vK1 + 0.5);
+  bool arterial = k == 4 || k == 5;
+  lin = arterial ? CTX_ARTERIAL : (k == 6 ? CTX_PULMONARY : CTX_VENOUS);
+  screen = arterial ? vec3(1.0, 0.55, 0.52) : vec3(0.58, 0.68, 1.0);
+#elif CTX_MODE == 1
+  lin = CTX_CORONARY;
+  screen = vec3(1.0, 0.5, 0.42);
+  int target = int(uOccl.x + 0.5);
+  if (target > 0 && int(vK1 + 0.5) == target) {
+    dead = smoothstep(uOccl.y + 0.5, uOccl.y + 3.0, vK2);
+    plug = 1.0 - smoothstep(0.5, 2.6, abs(vK2 - uOccl.y));
+  }
+#else
+  lin = CTX_RING;
+  screen = vec3(1.0, 0.97, 0.9);
+#endif
+}
 `;
 
 export async function loadRealHeart(): Promise<RealHeart> {
@@ -320,6 +381,13 @@ export async function loadRealHeart(): Promise<RealHeart> {
     uKent: { value: 0 },
     // 実際の時計（秒。光の輪の明滅。モニターの時刻はスローで遅くなるので別に持つ）
     uNow: { value: 0 },
+    // 四腔断面（cm）。まわりの目印はこれより上を透かす
+    uPlaneP: { value: new THREE.Vector3(...extras.plane.point) },
+    uPlaneN: { value: new THREE.Vector3(...extras.plane.normal) },
+    // 梗塞で詰まった冠状動脈: x 枝の番号（0 なし）・y 入口からの道のり mm・z 陳旧性なら 1
+    uOccl: { value: new THREE.Vector3(0, 0, 0) },
+    // 心外膜の脂肪の色を付けるか（目印を消すときは消す）
+    uFat: { value: 1 },
   };
 
   const muscle = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.55, metalness: 0 });
@@ -330,7 +398,7 @@ export async function loadRealHeart(): Promise<RealHeart> {
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${MOVE}\n${VARYINGS_ASSIGN}`)
       .replace("#include <beginnormal_vertex>", "#include <beginnormal_vertex>");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${COLORS_GLSL}\n${EXCITE_GLSL}\nvarying float vAo;`)
+      .replace("#include <common>", `#include <common>\n${COLORS_GLSL}\n${EXCITE_GLSL}\nvarying float vAo;\nvarying float vK1;\nuniform float uFat;`)
       .replace("#include <color_fragment>", /* glsl */ `#include <color_fragment>
 {
   int f = int(vFlags + 0.5);
@@ -341,6 +409,8 @@ export async function loadRealHeart(): Promise<RealHeart> {
   col = mix(col, HEART_FRONT, 0.92 * ex.y);
   bool old;
   if (!heartAtrial() && heartInjured(old)) col = mix(col, old ? HEART_SCAR : HEART_ACUTE, old ? 0.78 : 0.55);
+  // 心外膜の脂肪（冠状動脈・静脈の通る溝）。脂肪は興奮しないので、上から覆う
+  if (!cut) col = mix(col, HEART_FAT, 0.6 * uFat * vK1 / 255.0);
   // くぼみの奥は暗く（切り口は平らなので暗くしない）
   col *= cut ? 1.0 : mix(0.42, 1.0, vAo);
   diffuseColor.rgb = col;
@@ -355,6 +425,12 @@ export async function loadRealHeart(): Promise<RealHeart> {
       .replace("#include <common>", `#include <common>\n${VARYINGS_VERTEX}`)
       .replace("#include <begin_vertex>", `#include <begin_vertex>\n${MOVE}\n${VARYINGS_ASSIGN}`);
   };
+
+  // 腱索: 弁の尖より少し暗く（細いひもが主役にならないように）
+  const chordae = valve.clone();
+  chordae.color.set("#ddcdb6");
+  chordae.roughness = 0.6;
+  chordae.onBeforeCompile = valve.onBeforeCompile;
 
   // 上の半分: 輪郭だけ光るガラス（興奮すると黄色く）
   const ghost = new THREE.ShaderMaterial({
@@ -457,12 +533,107 @@ void main() {
 }`,
   });
 
+  // 位置の目印: 切り口より下は不透明（内側は暗く＝管の中）、上はガラスのように輪郭だけ
+  const contextSolid = (mode: number) => {
+    const material = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: mode === 2 ? 0.6 : 0.42, metalness: 0, side: THREE.DoubleSide });
+    material.defines = { ...material.defines, CTX_MODE: mode };
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, uniforms);
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", `#include <common>\n${VARYINGS_VERTEX}`)
+        .replace("#include <begin_vertex>", `#include <begin_vertex>\n${MOVE}\n${VARYINGS_ASSIGN}`);
+      shader.fragmentShader = shader.fragmentShader
+        .replace("#include <common>", `#include <common>\nvarying float vK1;\nvarying float vK2;\nvarying float vSd;\nuniform float uNow;\n${CONTEXT_GLSL}`)
+        .replace("#include <color_fragment>", /* glsl */ `#include <color_fragment>
+{
+  if (vSd > 0.0 || ctxGlassOnly()) discard;
+  vec3 lin;
+  vec3 screen;
+  float dead;
+  float plug;
+  ctxPaint(lin, screen, dead, plug);
+  bool old = uOccl.z > 0.5;
+  lin = mix(lin, old ? CTX_OLD : CTX_DEAD, dead * 0.85);
+  if (!gl_FrontFacing) lin *= 0.42;
+  diffuseColor.rgb = lin;
+  float pulse = 0.6 + 0.4 * sin(uNow * 5.0);
+  totalEmissiveRadiance += plug * (old ? vec3(0.05) : vec3(1.0, 0.85, 0.35) * pulse);
+}`);
+    };
+    // 部品ごとに CTX_MODE がちがうので、別のプログラムにする
+    material.customProgramCacheKey = () => `ecg-context-${mode}`;
+    return material;
+  };
+  const contextGhost = (mode: number) => new THREE.ShaderMaterial({
+    uniforms,
+    defines: { CTX_MODE: mode },
+    transparent: true,
+    depthWrite: false,
+    vertexShader: /* glsl */ `
+${VARYINGS_VERTEX}
+varying vec3 vN;
+varying vec3 vView;
+void main() {
+  vec3 transformed = position;
+  ${MOVE}
+  ${VARYINGS_ASSIGN}
+  vec4 mv = modelViewMatrix * vec4(transformed, 1.0);
+  vN = normalize(normalMatrix * normal);
+  vView = -mv.xyz;
+  gl_Position = projectionMatrix * mv;
+}`,
+    fragmentShader: /* glsl */ `
+varying float vK1;
+varying float vK2;
+varying float vSd;
+varying vec3 vN;
+varying vec3 vView;
+uniform float uNow;
+${CONTEXT_GLSL}
+void main() {
+  if (vSd <= 0.0 && !ctxGlassOnly()) discard;
+  vec3 lin;
+  vec3 col;
+  float dead;
+  float plug;
+  ctxPaint(lin, col, dead, plug);
+  float rim = 1.0 - abs(dot(normalize(vN), normalize(vView)));
+  // 冠状動脈は細いので濃いめに（前下行枝が前室間溝を走るのが透けて見える）
+  float a = CTX_MODE == 1 ? 0.3 + 0.45 * rim : pow(rim, 2.0) * 0.42 + 0.035;
+  bool old = uOccl.z > 0.5;
+  col = mix(col, old ? vec3(0.55, 0.53, 0.5) : vec3(0.25, 0.12, 0.32), dead);
+  a = mix(a, 0.75, dead);
+  float pulse = 0.6 + 0.4 * sin(uNow * 5.0);
+  col = mix(col, old ? vec3(0.4) : vec3(1.0, 0.9, 0.5), plug);
+  a = max(a, plug * (old ? 0.8 : 0.95 * pulse));
+  gl_FragColor = vec4(col, a);
+}`,
+  });
+  // 線維三角（中心線維体）: 房室束が貫くのが見えるように半ば透かす
+  const trigone = new THREE.MeshStandardMaterial({ color: "#efe6d2", roughness: 0.6, metalness: 0, transparent: true, opacity: 0.55, depthWrite: false });
+  const CONTEXT_MODE: Record<string, number> = { vessels: 0, coronary: 1, rings: 2 };
+  const contextParts: THREE.Object3D[] = [];
+
   for (const child of [...scene.children]) {
     const mesh = child as THREE.Mesh;
     if (!mesh.isMesh) continue;
     const geometry = bake(mesh);
     const name = mesh.name;
-    const material = name === "myo" ? muscle : name === "ghost" ? ghost : name === "conduction" ? conduction : valve;
+    if (name in CONTEXT_MODE || name === "trigones") {
+      const mode = CONTEXT_MODE[name];
+      const pieces: [THREE.Material, number][] = name === "trigones" ? [[trigone, 7]] : [[contextSolid(mode), 0], [contextGhost(mode), 7]];
+      for (const [material, order] of pieces) {
+        const part = new THREE.Mesh(geometry, material);
+        part.name = name;
+        part.frustumCulled = false;
+        part.userData.pick = false;
+        part.renderOrder = order;
+        root.add(part);
+        contextParts.push(part);
+      }
+      continue;
+    }
+    const material = name === "myo" ? muscle : name === "ghost" ? ghost : name === "conduction" ? conduction : name.endsWith("chordae") ? chordae : valve;
     const part = new THREE.Mesh(geometry, material);
     part.name = name;
     // 形は GPU で動かすので、動かす前の箱で切ると端が欠けることがある
@@ -482,10 +653,15 @@ void main() {
   }
 
   const norm = extras.norm;
+  let fat = true;
   return {
     root,
     spots: extras.tags,
     view: extras.plane.normal,
+    setContext(on) {
+      for (const part of contextParts) part.visible = on;
+      fat = on;
+    },
     paint(frame) {
       uniforms.uTime.value = frame.time;
       uniforms.uNow.value = performance.now() / 1000;
@@ -510,6 +686,10 @@ void main() {
         frame.atria === "sinus" && !frame.pReverse && frame.pRel !== null ? frame.pRel : -1,
       );
       uniforms.uKent.value = frame.condMap === "wpw" ? 1 : 0;
+      // 梗塞: 前壁中隔は前下行枝の近位、下壁は右冠状動脈の中ほどが詰まった例
+      const occl = frame.injury ? extras.occlusion?.[frame.injury.endsWith("anterior") ? "anterior" : "inferior"] : undefined;
+      uniforms.uOccl.value.set(occl ? occl.artery : 0, occl ? occl.mm : 0, frame.injury?.startsWith("old") ? 1 : 0);
+      uniforms.uFat.value = fat ? 1 : 0;
     },
   };
 }
