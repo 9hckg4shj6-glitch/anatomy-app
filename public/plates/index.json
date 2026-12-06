@@ -931,8 +931,8 @@
     },
     {
      "at": [
-      0.4461,
-      0.2186
+      0.4411,
+      0.233
      ],
      "term": "left-hepatic-duct"
     },
@@ -1008,8 +1008,8 @@
     },
     {
      "at": [
-      0.1771,
-      0.5773
+      0.181,
+      0.6701
      ],
      "term": "major-duodenal-papilla"
     },
@@ -1148,8 +1148,8 @@
     },
     {
      "at": [
-      0.3286,
-      0.1907
+      0.3314,
+      0.2082
      ],
      "term": "renal-pelvis"
     },
@@ -1204,8 +1204,8 @@
     },
     {
      "at": [
-      0.8738,
-      0.3389
+      0.8828,
+      0.3431
      ],
      "term": "parieto-occipital-sulcus"
     },
@@ -1449,8 +1449,8 @@
     },
     {
      "at": [
-      0.4883,
-      0.4905
+      0.4568,
+      0.497
      ],
      "term": "prostate"
     },
@@ -1519,15 +1519,15 @@
     },
     {
      "at": [
-      0.0335,
-      0.8381
+      0.0398,
+      0.844
      ],
      "term": "prepuce-of-penis"
     },
     {
      "at": [
-      0.127,
-      0.9026
+      0.1236,
+      0.8903
      ],
      "term": "external-urethral-orifice"
     },
@@ -1589,8 +1589,8 @@
     },
     {
      "at": [
-      0.7185,
-      0.5908
+      0.6759,
+      0.6011
      ],
      "term": "gray-commissure"
     },
@@ -1792,42 +1792,42 @@
     },
     {
      "at": [
-      0.891,
-      0.4457
+      0.9082,
+      0.4354
      ],
      "term": "choroid"
     },
     {
      "at": [
       0.7626,
-      0.6732
+      0.7042
      ],
      "term": "retina"
     },
     {
      "at": [
-      0.6255,
-      0.7275
+      0.6198,
+      0.7611
      ],
      "term": "macula"
     },
     {
      "at": [
-      0.5484,
-      0.7585
+      0.5513,
+      0.7688
      ],
      "term": "fovea-centralis"
     },
     {
      "at": [
-      0.3543,
-      0.7223
+      0.3628,
+      0.7352
      ],
      "term": "optic-disc"
     },
     {
      "at": [
-      0.2915,
+      0.3114,
       0.7895
      ],
      "term": "central-retinal-artery"
@@ -2004,15 +2004,15 @@
     },
     {
      "at": [
-      0.59,
-      0.4784
+      0.5654,
+      0.4667
      ],
      "term": "incus"
     },
     {
      "at": [
-      0.6515,
-      0.5215
+      0.67,
+      0.5157
      ],
      "term": "stapes"
     },
@@ -2305,8 +2305,8 @@
     },
     {
      "at": [
-      0.1705,
-      0.6159
+      0.2017,
+      0.6022
      ],
      "term": "conus-elasticus"
     },
@@ -2410,8 +2410,8 @@
     },
     {
      "at": [
-      0.464,
-      0.6375
+      0.4839,
+      0.5867
      ],
      "term": "lesser-curvature"
     },
@@ -2620,15 +2620,15 @@
     },
     {
      "at": [
-      0.4927,
-      0.6875
+      0.4869,
+      0.8588
      ],
      "term": "lymphatic-vessel"
     },
     {
      "at": [
-      0.1399,
-      0.8912
+      0.1166,
+      0.9329
      ],
      "term": "submucosa"
     },
@@ -2825,8 +2825,8 @@
     },
     {
      "at": [
-      0.8921,
-      0.1568
+      0.9247,
+      0.1973
      ],
      "term": "vestibulocochlear-nerve"
     }
@@ -2932,8 +2932,8 @@
     },
     {
      "at": [
-      0.6679,
-      0.383
+      0.687,
+      0.3904
      ],
      "term": "cribriform-plate"
     },
@@ -2988,15 +2988,15 @@
     },
     {
      "at": [
-      0.6425,
-      0.4915
+      0.6616,
+      0.4904
      ],
      "term": "superior-nasal-concha"
     },
     {
      "at": [
-      0.7379,
-      0.5489
+      0.6552,
+      0.5181
      ],
      "term": "superior-nasal-meatus"
     },
@@ -3023,8 +3023,8 @@
     },
     {
      "at": [
-      0.7125,
-      0.7106
+      0.5725,
+      0.7043
      ],
      "term": "inferior-nasal-meatus"
     },
@@ -3079,22 +3079,22 @@
     },
     {
      "at": [
-      0.4105,
-      0.4159
+      0.3979,
+      0.4091
      ],
      "term": "nasal-middle-concha"
     },
     {
      "at": [
-      0.3642,
-      0.6318
+      0.4021,
+      0.65
      ],
      "term": "middle-nasal-meatus"
     },
     {
      "at": [
-      0.3853,
-      0.8409
+      0.3937,
+      0.8159
      ],
      "term": "nasal-inferior-concha"
     },
@@ -3235,14 +3235,14 @@
     },
     {
      "at": [
-      0.5298,
+      0.5145,
       0.3034
      ],
      "term": "middle-colic-artery"
     },
     {
      "at": [
-      0.3295,
+      0.3366,
       0.4736
      ],
      "term": "right-colic-artery"
@@ -3263,8 +3263,8 @@
     },
     {
      "at": [
-      0.4181,
-      0.6911
+      0.357,
+      0.6946
      ],
      "term": "ileal-arteries"
     },
@@ -3571,8 +3571,8 @@
     },
     {
      "at": [
-      0.5012,
-      0.813
+      0.5409,
+      0.783
      ],
      "term": "stratum-basale"
     },
@@ -3732,8 +3732,8 @@
     },
     {
      "at": [
-      0.4449,
-      0.3548
+      0.4511,
+      0.3615
      ],
      "term": "endometrium"
     },
@@ -3838,21 +3838,21 @@
     {
      "at": [
       0.4399,
-      0.3613
+      0.3738
      ],
      "term": "vesicouterine-pouch"
     },
     {
      "at": [
-      0.675,
-      0.359
+      0.6821,
+      0.35
      ],
      "term": "rectouterine-pouch"
     },
     {
      "at": [
-      0.6413,
-      0.3869
+      0.6361,
+      0.3681
      ],
      "term": "cervix-of-uterus"
     },
@@ -4067,8 +4067,8 @@
    "labels": [
     {
      "at": [
-      0.2706,
-      0.23
+      0.2902,
+      0.22
      ],
      "term": "adrenal-gland"
     },
@@ -5060,7 +5060,7 @@
     },
     {
      "at": [
-      0.8924,
+      0.9011,
       0.2997
      ],
      "term": "parietal-pleura",
@@ -5068,8 +5068,8 @@
     },
     {
      "at": [
-      0.8866,
-      0.4865
+      0.8935,
+      0.4882
      ],
      "term": "visceral-pleura"
     },
@@ -5404,8 +5404,8 @@
     },
     {
      "at": [
-      0.557,
-      0.3802
+      0.498,
+      0.3921
      ],
      "term": "optic-chiasm"
     },
@@ -5572,7 +5572,7 @@
     },
     {
      "at": [
-      0.6296,
+      0.6504,
       0.3195
      ],
      "term": "posterior-communicating-artery"
@@ -5593,8 +5593,8 @@
     },
     {
      "at": [
-      0.3669,
-      0.5379
+      0.4003,
+      0.548
      ],
      "term": "pontine-arteries"
     },
@@ -5614,8 +5614,8 @@
     },
     {
      "at": [
-      0.6463,
-      0.8026
+      0.6546,
+      0.8301
      ],
      "term": "posterior-inferior-cerebellar-artery"
     },
@@ -5684,8 +5684,8 @@
     },
     {
      "at": [
-      0.1825,
-      0.5061
+      0.2201,
+      0.5177
      ],
      "term": "anterior-mediastinum"
     },
@@ -6156,7 +6156,7 @@
     },
     {
      "at": [
-      0.2818,
+      0.2673,
       0.7297
      ],
      "term": "hepatorenal-recess"
@@ -6317,15 +6317,15 @@
     },
     {
      "at": [
-      0.5791,
-      0.7256
+      0.5845,
+      0.7318
      ],
      "term": "right-bundle-branch"
     },
     {
      "at": [
-      0.6286,
-      0.7124
+      0.6179,
+      0.7186
      ],
      "term": "left-bundle-branch"
     },
@@ -6817,8 +6817,8 @@
     },
     {
      "at": [
-      0.8036,
-      0.4827
+      0.7643,
+      0.4314
      ],
      "term": "oral-cavity-proper"
     },
@@ -7231,7 +7231,7 @@
      ],
      "ja": "呼吸器憩室",
      "en": "respiratory diverticulum",
-     "note": "肺芽（lung bud）とも。前腸（foregut）の腹側から出て、喉頭（larynx）・気管（trachea）・肺（lung）になる"
+     "note": "肺芽（lung bud）とも。前腸（foregut）の腹側（ventral）から出て、喉頭（larynx）・気管（trachea）・肺（lung）になる"
     },
     {
      "at": [
@@ -7261,7 +7261,7 @@
       0.4782
      ],
      "term": "septum-transversum",
-     "note": "茶の肝臓（liver）と胆嚢（gallbladder）は横中隔の中で育つ。横中隔は横隔膜（diaphragm）の腱中心にもなる"
+     "note": "茶の肝臓（liver）と胆嚢（gallbladder）は横中隔の中で育つ。横中隔は横隔膜（diaphragm）の腱中心（central tendon）にもなる"
     },
     {
      "at": [
@@ -7279,15 +7279,15 @@
     },
     {
      "at": [
-      0.7332,
-      0.379
+      0.6994,
+      0.4008
      ],
      "term": "midgut"
     },
     {
      "at": [
-      0.6591,
-      0.4435
+      0.6669,
+      0.4504
      ],
      "term": "vitelline-duct"
     },
@@ -7314,12 +7314,12 @@
     },
     {
      "at": [
-      0.6909,
-      0.4802
+      0.6994,
+      0.4673
      ],
      "ja": "尿膜",
      "en": "allantois",
-     "note": "総排泄腔（cloaca）から臍帯へのびる管。のちに膀胱（urinary bladder）の上の尿膜管（正中臍索）になる"
+     "note": "総排泄腔（cloaca）から臍帯へのびる管。のちに膀胱（urinary bladder）の上の尿膜管（urachus）（正中臍索（median umbilical ligament））になる"
     }
    ]
   },
@@ -7706,8 +7706,8 @@
     },
     {
      "at": [
-      0.828,
-      0.2193
+      0.8697,
+      0.2385
      ],
      "ja": "骨格筋の横断面",
      "en": "skeletal muscle, cross section"
@@ -7785,8 +7785,8 @@
     },
     {
      "at": [
-      0.7855,
-      0.4203
+      0.7869,
+      0.4058
      ],
      "term": "node-of-ranvier"
     },
@@ -7972,15 +7972,15 @@
     },
     {
      "at": [
-      0.7094,
-      0.68
+      0.7151,
+      0.6893
      ],
      "term": "elastic-fiber"
     },
     {
      "at": [
       0.3661,
-      0.08
+      0.1027
      ],
      "ja": "細網線維",
      "en": "reticular fiber"
@@ -8070,8 +8070,8 @@
     },
     {
      "at": [
-      0.8962,
-      0.7557
+      0.9075,
+      0.7576
      ],
      "term": "elastic-fiber"
     }
@@ -8130,7 +8130,7 @@
     },
     {
      "at": [
-      0.2893,
+      0.3105,
       0.4376
      ],
      "ja": "骨膜",
@@ -8533,8 +8533,8 @@
     },
     {
      "at": [
-      0.2105,
-      0.6863
+      0.2617,
+      0.6259
      ],
      "term": "inferior-vena-cava"
     },
@@ -8612,8 +8612,8 @@
    "labels": [
     {
      "at": [
-      0.0775,
-      0.5761
+      0.0685,
+      0.5842
      ],
      "term": "hepatic-diverticulum",
      "note": "枝分かれして肝臓（liver）（肝索）になる"
@@ -8902,8 +8902,8 @@
     },
     {
      "at": [
-      0.6012,
-      0.1728
+      0.4494,
+      0.2034
      ],
      "term": "right-gastric-vein"
     },
@@ -8930,8 +8930,8 @@
     },
     {
      "at": [
-      0.4106,
-      0.31
+      0.42,
+      0.3129
      ],
      "term": "right-gastro-omental-vein"
     },
@@ -8946,7 +8946,7 @@
     },
     {
      "at": [
-      0.2941,
+      0.3059,
       0.4126
      ],
      "ja": "膵十二指腸静脈",
@@ -9020,8 +9020,8 @@
    "labels": [
     {
      "at": [
-      0.443,
-      0.1389
+      0.4609,
+      0.1414
      ],
      "term": "pharyngeal-tonsil"
     },
@@ -9034,7 +9034,7 @@
     },
     {
      "at": [
-      0.443,
+      0.4544,
       0.2244
      ],
      "term": "right-lymphatic-duct"
@@ -9743,8 +9743,8 @@
     },
     {
      "at": [
-      0.5777,
-      0.3804
+      0.6129,
+      0.3301
      ],
      "term": "posterior-divisions-of-brachial-plexus"
     },
@@ -9969,21 +9969,21 @@
     },
     {
      "at": [
-      0.2626,
-      0.6375
+      0.2806,
+      0.6401
      ],
      "term": "superior-parathyroid-gland"
     },
     {
      "at": [
-      0.2662,
-      0.7532
+      0.2842,
+      0.7635
      ],
      "term": "inferior-parathyroid-gland"
     },
     {
      "at": [
-      0.205,
+      0.2158,
       0.8329
      ],
      "term": "inferior-thyroid-artery"
@@ -10470,8 +10470,8 @@
     },
     {
      "at": [
-      0.6608,
-      0.6878
+      0.6813,
+      0.707
      ],
      "term": "lesser-trochanter"
     },
@@ -10925,8 +10925,8 @@
     },
     {
      "at": [
-      0.3775,
-      0.6377
+      0.3791,
+      0.5918
      ],
      "term": "medial-arcuate-ligament"
     },
@@ -11215,8 +11215,8 @@
     },
     {
      "at": [
-      0.0872,
-      0.3655
+      0.0587,
+      0.3409
      ],
      "term": "pons"
     },
@@ -11737,7 +11737,7 @@
     },
     {
      "at": [
-      0.2396,
+      0.2629,
       0.2573
      ],
      "term": "inferior-epigastric-artery"
@@ -11885,7 +11885,7 @@
     {
      "at": [
       0.5352,
-      0.4543
+      0.4371
      ],
      "term": "lesser-splanchnic-nerve"
     },
@@ -11934,7 +11934,7 @@
     {
      "at": [
       0.5803,
-      0.15
+      0.1593
      ],
      "term": "glossopharyngeal-nerve"
     },
@@ -12066,8 +12066,8 @@
     },
     {
      "at": [
-      0.4429,
-      0.7996
+      0.4422,
+      0.8231
      ],
      "ja": "内臓神経",
      "en": "splanchnic nerve",
@@ -12082,7 +12082,7 @@
    "labels": [
     {
      "at": [
-      0.414,
+      0.4031,
       0.4191
      ],
      "term": "cervical-plexus"
@@ -12214,7 +12214,7 @@
     {
      "at": [
       0.162,
-      0.6002
+      0.593
      ],
      "ja": "舌骨下筋への枝",
      "en": "branches to infrahyoid muscles",
@@ -12272,8 +12272,8 @@
     },
     {
      "at": [
-      0.6286,
-      0.557
+      0.6311,
+      0.567
      ],
      "ja": "食道への枝",
      "en": "esophageal branches"
@@ -12302,14 +12302,14 @@
     {
      "at": [
       0.4072,
-      0.1762
+      0.1803
      ],
      "term": "iliohypogastric-nerve"
     },
     {
      "at": [
       0.3739,
-      0.2172
+      0.2049
      ],
      "term": "ilio-inguinal-nerve"
     },
@@ -12399,8 +12399,8 @@
     },
     {
      "at": [
-      0.0679,
-      0.7213
+      0.0745,
+      0.7439
      ],
      "ja": "大腰筋・腸骨筋への枝",
      "en": "branches to psoas and iliacus"
@@ -12572,7 +12572,7 @@
     },
     {
      "at": [
-      0.763,
+      0.777,
       0.9569
      ],
      "ja": "肛門尾骨神経",
@@ -12649,7 +12649,7 @@
      ],
      "ja": "顔（三叉神経）",
      "en": "face (trigeminal nerve)",
-     "note": "顔の皮膚は三叉神経の3つの枝（眼神経・上顎神経・下顎神経）が受けもつ。脊髄神経の皮膚分節ではない。"
+     "note": "顔（face）の皮膚（skin）は三叉神経（trigeminal nerve）の3つの枝（branch）（眼神経（ophthalmic nerve）・上顎神経（maxillary nerve）・下顎神経（mandibular nerve））が受けもつ。脊髄神経（spinal nerve）の皮膚分節ではない。"
     },
     {
      "at": [
@@ -12658,7 +12658,7 @@
      ],
      "ja": "C2",
      "en": "C2",
-     "note": "後頭部（大後頭神経）。"
+     "note": "後頭部（occipital region）（大後頭神経（greater occipital nerve））。"
     },
     {
      "at": [
@@ -12667,7 +12667,7 @@
      ],
      "ja": "C3",
      "en": "C3",
-     "note": "頚の上部。"
+     "note": "頚（neck）の上部。"
     },
     {
      "at": [
@@ -12676,7 +12676,7 @@
      ],
      "ja": "C4",
      "en": "C4",
-     "note": "鎖骨の上と肩の上。"
+     "note": "鎖骨（clavicle）の上と肩（shoulder）の上。"
     },
     {
      "at": [
@@ -12685,7 +12685,7 @@
      ],
      "ja": "C5",
      "en": "C5",
-     "note": "肩の外側と上腕の外側。"
+     "note": "肩（shoulder）の外側（lateral）と上腕（arm）の外側。"
     },
     {
      "at": [
@@ -12694,7 +12694,7 @@
      ],
      "ja": "C6",
      "en": "C6",
-     "note": "前腕の外側（母指側）と母指・示指。"
+     "note": "前腕（forearm）の外側（lateral）（母指側（radial side））と母指（thumb）・示指（index finger）。"
     },
     {
      "at": [
@@ -12703,7 +12703,7 @@
      ],
      "ja": "C7",
      "en": "C7",
-     "note": "中指（手のひらと手の甲の中央）。"
+     "note": "中指（middle finger）（手のひら（palm）と手の甲（back of hand）の中央）。"
     },
     {
      "at": [
@@ -12712,7 +12712,7 @@
      ],
      "ja": "C8",
      "en": "C8",
-     "note": "小指と、手と前腕の内側（尺側）の下部。"
+     "note": "小指（little finger）と、手（hand）と前腕（forearm）の内側（medial）（尺側（ulnar））の下部。"
     },
     {
      "at": [
@@ -12721,7 +12721,7 @@
      ],
      "ja": "T1",
      "en": "T1",
-     "note": "前腕の内側（尺側）。"
+     "note": "前腕（forearm）の内側（medial）（尺側（ulnar））。"
     },
     {
      "at": [
@@ -12730,7 +12730,7 @@
      ],
      "ja": "T2",
      "en": "T2",
-     "note": "上腕の内側と腋窩。"
+     "note": "上腕（arm）の内側（medial）と腋窩（axilla）。"
     },
     {
      "at": [
@@ -12739,7 +12739,7 @@
      ],
      "ja": "T4",
      "en": "T4",
-     "note": "乳頭の高さ。"
+     "note": "乳頭（nipple）の高さ。"
     },
     {
      "at": [
@@ -12748,7 +12748,7 @@
      ],
      "ja": "T10",
      "en": "T10",
-     "note": "臍の高さ。"
+     "note": "臍（umbilicus）の高さ。"
     },
     {
      "at": [
@@ -12757,7 +12757,7 @@
      ],
      "ja": "L1",
      "en": "L1",
-     "note": "鼡径部（鼡径靱帯のあたり）。"
+     "note": "鼡径部（鼡径靱帯（inguinal ligament）のあたり）。"
     },
     {
      "at": [
@@ -12766,7 +12766,7 @@
      ],
      "ja": "L2",
      "en": "L2",
-     "note": "大腿の前面の上部。"
+     "note": "大腿（thigh）の前面（anterior surface）の上部。"
     },
     {
      "at": [
@@ -12775,7 +12775,7 @@
      ],
      "ja": "L3",
      "en": "L3",
-     "note": "大腿の前内側と膝の内側。"
+     "note": "大腿（thigh）の前内側（anteromedial）と膝（knee）の内側（medial）。"
     },
     {
      "at": [
@@ -12784,7 +12784,7 @@
      ],
      "ja": "L4",
      "en": "L4",
-     "note": "下腿の内側と内果（膝蓋腱反射も L4 が中心）。"
+     "note": "下腿（leg）の内側（medial）と内果（medial malleolus）（膝蓋腱反射（patellar reflex）も L4 が中心）。"
     },
     {
      "at": [
@@ -12793,16 +12793,16 @@
      ],
      "ja": "L5",
      "en": "L5",
-     "note": "下腿の外側、足の甲と母趾。"
+     "note": "下腿（leg）の外側（lateral）、足の甲（dorsum of foot）と母趾（great toe）。"
     },
     {
      "at": [
-      0.3707,
-      0.902
+      0.3784,
+      0.9031
      ],
      "ja": "S1",
      "en": "S1",
-     "note": "足の外側縁・小趾と踵（アキレス腱反射も S1）。"
+     "note": "足（foot）の外側縁（lateral border）・小趾（little toe）と踵（heel）（アキレス腱反射も S1）。"
     },
     {
      "at": [
@@ -12811,7 +12811,7 @@
      ],
      "ja": "S2",
      "en": "S2",
-     "note": "大腿と下腿の後面。"
+     "note": "大腿（thigh）と下腿（leg）の後面（posterior surface）。"
     },
     {
      "at": [
@@ -12820,7 +12820,7 @@
      ],
      "ja": "S3〜S5",
      "en": "S3–S5",
-     "note": "肛門と会陰のまわり（同心円状に並ぶ）。"
+     "note": "肛門（anus）と会陰（perineum）のまわり（同心円状に並ぶ）。"
     }
    ]
   },
@@ -12859,8 +12859,8 @@
     },
     {
      "at": [
-      0.4572,
-      0.4499
+      0.4777,
+      0.4618
      ],
      "term": "femoral-triangle"
     },
@@ -14154,8 +14154,8 @@
     },
     {
      "at": [
-      0.3678,
-      0.0385
+      0.3893,
+      0.0635
      ],
      "term": "central-sulcus"
     },
@@ -14271,7 +14271,7 @@
      ],
      "ja": "鈎",
      "en": "uncus",
-     "note": "海馬傍回（parahippocampal gyrus）の前の端が内側へかぎの形に曲がった所。においの中枢（嗅覚野）の一部で、頭の中の圧が高まると小脳テント（tentorium cerebelli）の切れ目へはみ出し、動眼神経（oculomotor nerve）を圧迫する（鈎ヘルニア）。"
+     "note": "海馬傍回（parahippocampal gyrus）の前の端が内側（medial）へかぎの形に曲がった所。においの中枢（center）（嗅覚野）の一部で、頭の中の圧が高まると小脳テント（tentorium cerebelli）の切れ目へはみ出し、動眼神経（oculomotor nerve）を圧迫する（鈎ヘルニア）。"
     }
    ]
   },
@@ -14331,8 +14331,8 @@
     },
     {
      "at": [
-      0.1826,
-      0.5084
+      0.2339,
+      0.5137
      ],
      "term": "trigeminal-nerve"
     },
@@ -14345,12 +14345,12 @@
     },
     {
      "at": [
-      0.4685,
-      0.5819
+      0.4721,
+      0.6528
      ],
      "ja": "顔面神経丘",
      "en": "facial colliculus",
-     "note": "菱形窩（rhomboid fossa）の上半分（橋（pons）の背面）の正中のそばのふくらみ。下に外転神経核（abducens nucleus）があり、そのまわりを顔面神経（facial nerve）の線維が回る（顔面神経膝）。ここが傷むと外転神経と顔面神経がいっしょにまひする。"
+     "note": "菱形窩（rhomboid fossa）の上半分（橋（pons）の背面（dorsal surface））の正中（median）のそばのふくらみ。下に外転神経核（abducens nucleus）があり、そのまわりを顔面神経（facial nerve）の線維（fiber）が回る（顔面神経膝）。ここが傷むと外転神経（abducens nerve）と顔面神経がいっしょにまひする。"
     },
     {
      "at": [
@@ -14368,7 +14368,7 @@
      ],
      "ja": "舌下神経三角",
      "en": "hypoglossal trigone",
-     "note": "菱形窩（rhomboid fossa）の下半分の正中のそばの細長い三角。下に舌下神経核（hypoglossal nucleus）がある。そのすぐ外側の迷走神経三角（灰白翼）の下には迷走神経背側核（dorsal nucleus of vagus nerve）がある。"
+     "note": "菱形窩（rhomboid fossa）の下半分の正中（median）のそばの細長い三角。下に舌下神経核（hypoglossal nucleus）がある。そのすぐ外側（lateral）の迷走神経三角（vagal trigone）（灰白翼）の下には迷走神経背側核（dorsal nucleus of vagus nerve）がある。"
     },
     {
      "at": [
@@ -14479,7 +14479,7 @@
     },
     {
      "at": [
-      0.355,
+      0.3373,
       0.1761
      ],
      "term": "gastric-pits"
@@ -14714,15 +14714,15 @@
     },
     {
      "at": [
-      0.2026,
-      0.5236
+      0.1916,
+      0.5655
      ],
      "term": "lactiferous-sinus"
     },
     {
      "at": [
-      0.1413,
-      0.5849
+      0.1212,
+      0.56
      ],
      "term": "lactiferous-ducts"
     },
@@ -14742,8 +14742,8 @@
     },
     {
      "at": [
-      0.3575,
-      0.2576
+      0.4057,
+      0.3019
      ],
      "term": "suspensory-ligaments-of-breast"
     },
@@ -14779,8 +14779,8 @@
     },
     {
      "at": [
-      0.3725,
-      0.2365
+      0.3952,
+      0.2669
      ],
      "term": "skin"
     }
@@ -15090,7 +15090,7 @@
       0.2545
      ],
      "term": "ventral-mesentery",
-     "note": "胃の前の腹側胃間膜。中で肝臓（liver）が育ち、小網（lesser omentum）と肝鎌状間膜（falciform ligament）になる"
+     "note": "胃（stomach）の前の腹側胃間膜。中で肝臓（liver）が育ち、小網（lesser omentum）と肝鎌状間膜（falciform ligament）になる"
     },
     {
      "at": [
@@ -15099,7 +15099,7 @@
      ],
      "ja": "背側胃間膜",
      "en": "dorsal mesogastrium",
-     "note": "胃の背側腸間膜（dorsal mesentery）。大網（greater omentum）になり、中に脾臓（spleen）ができる"
+     "note": "胃（stomach）の背側腸間膜（dorsal mesentery）。大網（greater omentum）になり、中に脾臓（spleen）ができる"
     },
     {
      "at": [
@@ -15107,12 +15107,12 @@
       0.6818
      ],
      "term": "dorsal-mesentery",
-     "note": "中腸の背側腸間膜。のちの小腸の腸間膜（mesentery）"
+     "note": "中腸（midgut）の背側腸間膜。のちの小腸（small intestine）の腸間膜（mesentery）"
     },
     {
      "at": [
-      0.8272,
-      0.2432
+      0.7588,
+      0.2273
      ],
      "term": "spleen"
     },
@@ -15157,7 +15157,7 @@
       0.8318
      ],
      "term": "cecum",
-     "note": "この時期は盲腸（cecum）の芽"
+     "note": "この時期は盲腸の芽"
     },
     {
      "at": [
@@ -15268,8 +15268,8 @@
     },
     {
      "at": [
-      0.357,
-      0.875
+      0.3579,
+      0.8788
      ],
      "term": "appendix"
     }
