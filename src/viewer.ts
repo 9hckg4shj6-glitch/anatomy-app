@@ -10,6 +10,7 @@ import { layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type Ta
 import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
 import type { Cinematic, CinemaLevel } from "./cinematic";
 import { GLOW_GAIN, GLOW_ON, glowing } from "./glow";
+import { expandRhythm, withFollowers } from "./joint-rhythm";
 
 /** ダブルタップで寄るときの、いちばん近い距離（m。以前の controls.minDistance 0.08 の2倍のまま） */
 const ZOOM_FLOOR = 0.16;
@@ -2696,7 +2697,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       this.kinetic = {
         muscles: spec.muscles, bands: new Map(), built: false, angles: {}, geometry: { belly: new THREE.LatheGeometry(profile, 18), tendon },
         plant: spec.plant, root: new THREE.Matrix4(), roots: [], hideLeft: spec.hideLeft ?? [], hidden: new Set(),
-        skins: [], style: this.fleshStyle, looks: new Map(), lean: 0, focus: new Set(spec.focus ?? spec.joints), bright: new Set(),
+        skins: [], style: this.fleshStyle, looks: new Map(), lean: 0, focus: new Set(withFollowers(joints, spec.focus ?? spec.joints)), bright: new Set(),
         body: {}, ground: spec.ground ? [] : null, groundY: 0, hips: new THREE.Vector3(),
         belt: { spec: spec.belt ?? { width: 0, length: 0, spacing: 1 }, mesh: null, travel: 0, last: null },
       };
@@ -3014,6 +3015,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const kinetic = this.kinetic;
     const motion = this.motion;
     if (!kinetic || !motion?.external) return;
+    // 連動する関節（肩甲上腕リズム・膝蓋骨など）の角度を足す
+    angles = expandRhythm(joints, angles);
     kinetic.angles = angles;
     kinetic.lean = lean;
     if (body) kinetic.body = body;
@@ -3166,7 +3169,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     // 動く関節で動く骨（と関節の反対側の骨）と、筋腹（帯のいちばん長い区間）だけを入れる（起始が遠い筋で、映す所が広がりすぎないように）
     const bright = this.kinetic.bright;
     const focused = [...bright].map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
-    for (const { angles, lean, body } of poses) {
+    for (const pose of poses) {
+      const { lean, body } = pose;
+      const angles = expandRhythm(joints, pose.angles);
       const root = this.kineticRoot(angles, lean, body ?? {});
       if (skeleton && !skeleton.isEmpty()) {
         const { min, max } = skeleton;
@@ -3347,8 +3352,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private prepareMotion(): void {
     const motion = this.motion;
     if (!motion || motion.meshes.size) return;
+    // 連動する関節（肩甲上腕リズム・膝蓋骨・頚椎。src/joint-rhythm.ts）も動かす
+    const active = new Set(withFollowers(joints, [...Object.keys(motion.from), ...Object.keys(motion.to)]));
     for (const [jointId, joint] of Object.entries(joints)) {
-      if (!(jointId in motion.from) && !(jointId in motion.to)) continue;
+      if (!active.has(jointId)) continue;
       for (const termId of joint.moves) {
         for (const element of this.index.terms[termId]?.elements ?? []) {
           if (joint.only && !joint.only.includes(element)) continue;
@@ -3383,7 +3390,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       mesh.userData.rest = mesh.matrix.clone();
       mesh.matrixAutoUpdate = false;
       const center = this.restCenter(mesh);
-      const moved = center.clone().applyMatrix4(this.poseMatrix(ids, motion.from)).distanceTo(center.clone().applyMatrix4(this.poseMatrix(ids, motion.to)));
+      const moved = center.clone().applyMatrix4(this.poseMatrix(ids, this.poseAt(0))).distanceTo(center.clone().applyMatrix4(this.poseMatrix(ids, this.poseAt(1))));
       if (!tip || moved > tip.moved) tip = { center, joints: ids, moved };
     }
     const points = Array.from({ length: 25 }, (_, i) => tip!.center.clone().applyMatrix4(this.poseMatrix(tip!.joints, this.poseAt(i / 24))));
@@ -3418,7 +3425,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const { from, to } = this.motion!;
     const angles: Record<string, number> = {};
     for (const id of new Set([...Object.keys(from), ...Object.keys(to)])) angles[id] = (from[id] ?? 0) + ((to[id] ?? 0) - (from[id] ?? 0)) * t;
-    return angles;
+    return expandRhythm(joints, angles);
   }
 
   /** 部品に効く関節を、先の関節から順に回してから根元の関節で回す（joints は根元から先の順） */

@@ -313,14 +313,14 @@
           "id": "elevation", "ja": "挙上", "yomi": "きょじょう", "en": "elevation", "la": "elevatio", "level": 1,
           "kanji": "挙げて上へ", "etym": "ラテン語 e-（外へ）＋levare（持ち上げる）。elevator と同じ",
           "note": "肩甲骨（scapula）（肩（shoulder））を上へ引き上げる動き。肩をすくめる。僧帽筋（trapezius）の上部・肩甲挙筋（levator scapulae）が働く。下顎骨（mandible）を上げて口を閉じる動きも挙上と言う。",
-          "figure": { "motion": { "to": { "girdle": 25, "girdle-lift": 54 } }, "view": { "target": [-0.12, 1.22, 0.1], "from": [-0.1, 0.1, 1], "size": 0.22 } },
+          "figure": { "motion": { "to": { "girdle": 25 } }, "view": { "target": [-0.12, 1.22, 0.1], "from": [-0.1, 0.1, 1], "size": 0.22 } },
           "foils": ["depression", "pronation", "supination", "dorsiflexion", "plantar-flexion", "inversion"]
         },
         {
           "id": "depression", "ja": "下制", "yomi": "かせい", "en": "depression", "la": "depressio", "level": 1,
           "kanji": "下へ押さえる", "etym": "ラテン語 de-（下へ）＋premere（押す）。press と同じ",
           "note": "挙上（elevation）の反対。肩甲骨（scapula）（肩（shoulder））を下へ下げる動き。下顎骨（mandible）を下げて口を開く動きも下制と言う。",
-          "figure": { "motion": { "from": { "girdle": 15, "girdle-lift": 33 }, "to": { "girdle": -6, "girdle-lift": -13 } }, "view": { "target": [-0.12, 1.22, 0.1], "from": [-0.1, 0.1, 1], "size": 0.22 } },
+          "figure": { "motion": { "from": { "girdle": 15 }, "to": { "girdle": -6 } }, "view": { "target": [-0.12, 1.22, 0.1], "from": [-0.1, 0.1, 1], "size": 0.22 } },
           "foils": ["elevation", "pronation", "supination", "dorsiflexion", "plantar-flexion", "inversion"]
         },
         {

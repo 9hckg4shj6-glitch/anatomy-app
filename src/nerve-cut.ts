@@ -81,7 +81,7 @@ const FOOT_DROP = {
  * アプリの3Dの手（BodyParts3D）が、はじめから曲がっている角度（指ごとの MCP・PIP・DIP。scripts/nerve-model/hand-rest.mjs で測った。
  * content/nerve-model.json の handRest と同じことを tests/nerve-model.test.ts で確かめる）。指の形はまっすぐを 0° として書き、これを引いて関節の角度にする
  */
-export const HAND_REST: Record<2 | 3 | 4 | 5, [number, number, number]> = { 2: [12, 22, 25], 3: [17, 5, 15], 4: [5, 15, 27], 5: [15, 8, -4] };
+export const HAND_REST: Record<2 | 3 | 4 | 5, [number, number, number]> = { 2: [15, 23, 6], 3: [16, 7, 17], 4: [13, 16, 23], 5: [9, 11, 9] };
 /** 指の形（指ごとに MCP・PIP・DIP の角度。まっすぐが 0°、正で屈曲）→ 関節の角度（content/joints.json の mcp2〜dip5） */
 export function fingerPose(shape: Partial<Record<2 | 3 | 4 | 5, [number, number, number]>>): Record<string, number> {
   const out: Record<string, number> = {};

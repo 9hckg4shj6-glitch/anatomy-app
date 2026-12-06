@@ -202,6 +202,11 @@ export interface Joint {
   plus: string;
   /** 左の手足の関節（<ID>-l。右の関節を正中面で折り返したもの。左の部品だけを動かす） */
   side?: "left";
+  /**
+   * 連動（src/joint-rhythm.ts）: { 先導する関節（"elevation" は上肢の挙上の角度）: 多項式の係数 }。先導する関節の角度（ラジアン）から
+   * Σ c_k x^k（ラジアン。slide は m）をこの関節に足す。肩甲上腕リズム・膝蓋骨・頚椎の高さごとの分け方
+   */
+  follow?: Record<string, number[]>;
 }
 
 /**

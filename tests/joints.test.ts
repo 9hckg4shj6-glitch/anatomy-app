@@ -37,7 +37,7 @@ describe("関節の向き（scripts/joints.mjs）", () => {
     expect(protracted.x).toBeLessThan(border[0] - 0.02); // 前方突出: 内側縁が外側へ
     expect(protracted.z).toBeGreaterThan(border[2] + 0.01); // 胸郭に沿って前へ
     const angle: [number, number, number] = [-0.0944, 1.184, 0.0053];
-    expect(move("scapula-rot", 30, angle).x).toBeLessThan(angle[0] - 0.05); // 上方回旋: 下角が外側へ
+    expect(move("scap-r3", 30, angle).x).toBeLessThan(angle[0] - 0.05); // 上方回旋: 下角が外側へ（scapula-rot の角度で scap-r1〜r3 が回る）
     const thumbTip: [number, number, number] = [-0.317, 0.73, 0.165];
     expect(move("thumb-abd", 30, thumbTip).z).toBeGreaterThan(thumbTip[2] + 0.02); // 掌側外転: 母指が手のひらから前へ離れる
     expect(move("thumb-flex", 30, thumbTip).x).toBeGreaterThan(thumbTip[0] + 0.02); // 屈曲: 母指が手のひらを横切って内側へ
@@ -55,8 +55,9 @@ describe("関節の向き（scripts/joints.mjs）", () => {
     expect(move("subtalar", 25, sole).x).toBeGreaterThan(sole[0]); // 内反: 足の裏が内側へ
     expect(move("hallux", 30, [-0.09, -0.055, 0.23]).y).toBeLessThan(-0.07); // 屈曲: 母趾の先が下へ
     expect(move("toes", -30, [-0.13, -0.06, 0.2]).y).toBeGreaterThan(-0.045); // 伸展（負）: 指の先が上へ
-    expect(move("neck", 60, [0, 1.52, 0.17]).x).toBeGreaterThan(0.05); // 回旋（正）: 顔が左（+x）を向く
-    expect(move("neck-side", 24, [0, 1.62, 0.06]).x).toBeLessThan(-0.04); // 側屈（正）: 頭のてっぺんが右（-x）へ傾く
+    // 首の回旋・側屈は頚椎の高さごとの関節が分けて動かす（src/joint-rhythm.ts。割合は tests/joint-rhythm.test.ts）
+    expect(move("neck-c1", 60, [0, 1.52, 0.17]).x).toBeGreaterThan(0.05); // 回旋（正）: 顔が左（+x）を向く
+    expect(move("neck-side-c4", 24, [0, 1.62, 0.06]).x).toBeLessThan(-0.04); // 側屈（正）: 頭のてっぺんが右（-x）へ傾く
   });
 
   it("左の関節（<ID>-l）は右の関節を正中面で折り返したもの: 同じ角度で、鏡に映した同じ運動になる", () => {

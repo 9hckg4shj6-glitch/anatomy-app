@@ -29,7 +29,7 @@ import sys
 
 import mujoco
 import numpy as np
-from scipy.optimize import lsq_linear
+from scipy.optimize import least_squares, lsq_linear
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, "../.."))
@@ -739,19 +739,51 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
 # ---------------------------------------------------------------- アプリの関節へ
 
 
+# ---------------------------------------------------------------- 肩の角度をアプリの関節に分ける
+# MyoArm の胸郭の座標での軸（挙上の面・回旋は上腕骨の長軸のまわり、挙上は面に直角）。OpenSim の座標（x 前・y 上・z 右）→ アプリ（x 左・y 上・z 前）
+ELV_AXIS = np.array([0.0048, 0.9991, 0.0424])
+EV_AXIS = np.array([-0.9983, 0.0023, 0.0589])
+OS_TO_APP = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], dtype=float)
+with open(os.path.join(ROOT, "content/joints.json"), encoding="utf-8") as _f:
+    _J = json.load(_f)
+APP_AXES = [np.array(_J["shoulder-flex"]["axis"], dtype=float), np.array(_J["shoulder-abd"]["axis"], dtype=float), np.array(_J["shoulder-rot"]["axis"], dtype=float)]
+_shoulder_prev = [np.zeros(3)]
+
+
+def rotm(axis: np.ndarray, deg: float) -> np.ndarray:
+    a = axis / np.linalg.norm(axis)
+    t = math.radians(deg)
+    K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]])
+    return np.eye(3) + math.sin(t) * K + (1 - math.cos(t)) * K @ K
+
+
+def shoulder_app(plane: float, elevation: float, rotation: float) -> dict[str, float]:
+    """MyoArm の肩（挙上の面・挙上・回旋 °）→ アプリの肩関節の屈曲・外転・回旋（°）。上腕骨の向き（胸郭に対する回転）が同じになるように解く"""
+    R = rotm(ELV_AXIS, plane) @ rotm(EV_AXIS, elevation) @ rotm(ELV_AXIS, -plane) @ rotm(ELV_AXIS, rotation)
+    target = OS_TO_APP @ R @ OS_TO_APP.T
+
+    def resid(x: np.ndarray) -> np.ndarray:
+        return (rotm(APP_AXES[0], x[0]) @ rotm(APP_AXES[1], x[1]) @ rotm(APP_AXES[2], x[2]) - target).ravel()
+
+    best = None
+    for guess in (_shoulder_prev[0], np.zeros(3), np.array([elevation, 0, 0]), np.array([0, elevation, 0]), np.array([0, 0, rotation]), np.array([0, 0, -rotation])):
+        r = least_squares(resid, guess)
+        # 同じ向きになる角度の組は1つではない（180° 反転した組など）。向きが合う組のうち、角度の小さい・前のコマに近い組を選ぶ
+        score = 1e3 * r.cost + 1e-4 * float(np.sum(r.x ** 2) + 0.5 * np.sum((r.x - _shoulder_prev[0]) ** 2))
+        if best is None or score < best[0]:
+            best = (score, r.x)
+    _shoulder_prev[0] = best[1]
+    flex, abd, rot = (float(v) for v in best[1])
+    return {"shoulder-flex": flex, "shoulder-abd": abd, "shoulder-rot": rot}
+
+
 def app_pose(model: str, a: dict[str, float], rest: dict, lean: float = 0.0) -> dict[str, float]:
     """モデルの関節の角度 → アプリの関節（content/joints.json）の角度"""
     out: dict[str, float] = {}
     if model == "arm":
-        E = a.get("shoulder_elv_r", 0)
-        plane = a.get("elv_angle_r", 0)
-        # 肩甲上腕リズム: 腕を上げる角度の 1/3 は肩甲骨の上方回旋、2/3 は肩関節（肩甲骨は MyoArm でも肩の挙上に連動して動く）
-        w = min(1.0, max(0.0, plane / 90))
-        out["scapula-rot"] = E / 3
-        out["girdle"] = E / 12
-        out["shoulder-abd"] = (1 - w) * E * 2 / 3 + w * E * 0.08
-        out["shoulder-flex"] = w * E * 0.8
-        out["shoulder-rot"] = -a.get("shoulder_rot_r", 0)
+        # 肩: MyoArm の上腕骨の胸郭に対する向き（挙上の面・挙上・回旋）を、アプリの肩関節の屈曲・外転・回旋に分ける。
+        # 鎖骨と肩甲骨の動き（肩甲上腕リズム）はアプリが挙上の角度から足す（src/joint-rhythm.ts。MyoArm と同じ係数）
+        out.update(shoulder_app(a.get("elv_angle_r", 0), a.get("shoulder_elv_r", 0), a.get("shoulder_rot_r", 0)))
         out["elbow"] = a.get("elbow_flexion_r", 0)
         out["forearm"] = a.get("pro_sup_r", 0) + 80
         out["wrist-flex"] = a.get("flexion_r", 0)
@@ -790,7 +822,8 @@ THUMB_OPP = 0.6
 
 def gait_app(r: dict) -> tuple[list[dict[str, float]], dict[str, list[float]]]:
     """歩行のアプリの姿勢: 右脚は実測、左脚は半周期ずらした同じ動き、腕は反対の脚と一緒に前後へ振る（目安）。
-    体（骨盤）の傾き・回旋は半分の大きさで体全体に（アプリには腰椎の関節が無く、上半身も一緒に回るので）"""
+    体全体（body）は骨盤の実測の傾き・回旋・前傾で動かし、胸郭と頭は腰椎（trunk-…）で戻す: 左右の傾きと前傾は打ち消して水平・まっすぐに、
+    回旋は骨盤と反対向きに半分（胸郭は骨盤と逆に回る）"""
     g = r["extra"]["curves"]
     n = FRAMES
     half = n // 2
@@ -814,10 +847,14 @@ def gait_app(r: dict) -> tuple[list[dict[str, float]], dict[str, list[float]]]:
             out[f"shoulder-flex{suffix}"] = swing
             out[f"elbow{suffix}"] = 16 + 0.6 * max(0.0, swing)
             out[f"forearm{suffix}"] = 80
+        roll, yaw, pitch = -float(g["pelvis_list"][k]), float(g["pelvis_rot"][k]), float(g["pelvis_tilt"][k])
+        out["trunk-side"] = -roll
+        out["trunk-rot"] = -1.5 * yaw
+        out["trunk-flex"] = -pitch
         poses.append(out)
     body = {
-        "roll": [round(-0.5 * float(v), 2) for v in g["pelvis_list"]],
-        "yaw": [round(0.5 * float(v), 2) for v in g["pelvis_rot"]],
+        "roll": [round(-float(v), 2) for v in g["pelvis_list"]],
+        "yaw": [round(float(v), 2) for v in g["pelvis_rot"]],
         "pitch": [round(float(v), 2) for v in g["pelvis_tilt"]],
     }
     return poses, body
@@ -839,6 +876,7 @@ def main() -> None:
         if only and motion["id"] not in only:
             continue
         r = solve_motion(motion, M)
+        _shoulder_prev[0] = np.zeros(3)
         names, mp = r["names"], r["map"]
         # 筋の語ごと: 活動は張力（最大の力）で重みをつけた平均、速さは同じ重みの平均（筋の長さの変わる速さ m/s）
         terms: dict[str, dict] = {}
@@ -866,7 +904,8 @@ def main() -> None:
             app, body = gait_app(r)
         else:
             app = [app_pose(motion["model"], p, rest) for p in r["poses"]]
-        joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5})
+        # 動く関節（明るく見せる骨）。体幹（歩行で胸郭を戻す腰椎）は見せたい動きではないので入れない
+        joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5 and not j.startswith("trunk-")})
         keep = sorted({j for p in app for j, v in p.items() if abs(v) > 0.5})
         out = {
             "id": motion["id"],

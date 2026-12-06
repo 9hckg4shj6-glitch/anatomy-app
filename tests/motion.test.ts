@@ -5,6 +5,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import ownAttachmentsJson from "../content/attachments.json";
 import jointsJson from "../content/joints.json";
+import { expandRhythm } from "../src/joint-rhythm";
 import pinsJson from "../content/pins.json";
 import muscularJson from "../content/terms/muscular.json";
 import skeletalJson from "../content/terms/skeletal.json";
@@ -85,8 +86,9 @@ describe("筋の作用の動き（content/terms/muscular.json の motion）", ()
     expect(muscles.length).toBeGreaterThan(40);
     const lengthened: string[] = [];
     for (const muscle of muscles) {
-      const from = muscle.motion!.from ?? {};
-      const to = muscle.motion!.to;
+      // 連動する関節（肩甲上腕リズム・膝蓋骨など）も、アプリと同じく足す
+      const from = expandRhythm(joints, muscle.motion!.from ?? {});
+      const to = expandRhythm(joints, muscle.motion!.to);
       // アプリと同じく、いちばん長さの変わる帯で見る
       // 帯は via の骨の部位（くるぶしなど）を通る
       const via = (muscle.motion!.via ?? []).map((id) => {

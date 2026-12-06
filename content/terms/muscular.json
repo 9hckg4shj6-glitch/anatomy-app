@@ -30,7 +30,7 @@
           "insertionAt": ["coracoid-process"],
           "nerve": "内側・外側胸筋神経（おもに内側）",
           "action": "肩甲骨を前下方へ引く",
-          "motion": { "to": { "girdle-protract": 10, "girdle-lift": -10, "girdle": -5 } }
+          "motion": { "to": { "girdle-protract": 10, "girdle": -5 } }
         },
         {
           "id": "serratus-anterior", "ja": "前鋸筋", "yomi": "ぜんきょきん", "en": "serratus anterior", "la": "musculus serratus anterior",
@@ -114,7 +114,7 @@
           "insertionAt": ["acromial-end-of-clavicle", "acromion", "spine-of-scapula"],
           "nerve": "副神経・頚神経叢（C2〜4）",
           "action": "肩甲骨の挙上・内転・上方回旋",
-          "motion": { "to": { "girdle": 6, "girdle-lift": 10, "scapula-rot": 20, "shoulder-abd": -20 }, "view": "back" }
+          "motion": { "to": { "girdle": 6, "scapula-rot": 20, "shoulder-abd": -20 }, "view": "back" }
         },
         {
           "id": "levator-scapulae", "ja": "肩甲挙筋", "yomi": "けんこうきょきん", "en": "levator scapulae", "la": "musculus levator scapulae",
@@ -127,7 +127,7 @@
           "insertionAt": ["superior-angle-of-scapula"],
           "nerve": "肩甲背神経",
           "action": "肩甲骨の挙上・下方回旋",
-          "motion": { "to": { "girdle": 8, "girdle-lift": 15 }, "view": "back" }
+          "motion": { "to": { "girdle": 8 }, "view": "back" }
         },
         {
           "id": "rhomboid-major", "ja": "大菱形筋", "yomi": "だいりょうけいきん", "en": "rhomboid major", "la": "musculus rhomboideus major",
@@ -140,7 +140,7 @@
           "insertionAt": ["medial-border-of-scapula"],
           "nerve": "肩甲背神経",
           "action": "肩甲骨の内転（背骨へ寄せる）・挙上・下方回旋",
-          "motion": { "from": { "girdle-protract": 10 }, "to": { "girdle-protract": -10, "girdle-lift": 8 }, "view": "back" }
+          "motion": { "from": { "girdle-protract": 10 }, "to": { "girdle-protract": -10, "girdle": 3 }, "view": "back" }
         },
         {
           "id": "rhomboid-minor", "ja": "小菱形筋", "yomi": "しょうりょうけいきん", "en": "rhomboid minor", "la": "musculus rhomboideus minor",
@@ -153,7 +153,7 @@
           "insertionAt": ["medial-border-of-scapula"],
           "nerve": "肩甲背神経",
           "action": "肩甲骨の内転（背骨へ寄せる）・挙上・下方回旋",
-          "motion": { "from": { "girdle-protract": 10 }, "to": { "girdle-protract": -10, "girdle-lift": 8 }, "view": "back" }
+          "motion": { "from": { "girdle-protract": 10 }, "to": { "girdle-protract": -10, "girdle": 3 }, "view": "back" }
         },
         {
           "id": "erector-spinae", "ja": "脊柱起立筋", "yomi": "せきちゅうきりつきん", "en": "erector spinae", "la": "musculus erector spinae",
@@ -929,7 +929,7 @@
           "insertion": "橈骨の前面（下1/4）",
           "nerve": "正中神経",
           "action": "前腕の回内（回内の主力）",
-          "motion": { "from": { "forearm": -10 }, "to": { "forearm": 70 } }
+          "motion": { "from": { "forearm": -10 }, "to": { "forearm": 40 } }
         },
         {
           "id": "supinator", "ja": "回外筋", "yomi": "かいがいきん", "en": "supinator", "la": "musculus supinator",
@@ -1346,7 +1346,7 @@
           "insertionAt": ["acromial-end-of-clavicle"],
           "nerve": "副神経・頚神経叢（C2〜4）",
           "action": "肩甲骨の挙上・上方回旋",
-          "motion": { "to": { "girdle": 8, "girdle-lift": 15, "scapula-rot": 10, "shoulder-abd": -10 }, "view": "back" }
+          "motion": { "to": { "girdle": 8, "scapula-rot": 10, "shoulder-abd": -10 }, "view": "back" }
         },
         {
           "id": "transverse-part-of-trapezius", "ja": "僧帽筋横行部", "yomi": "そうぼうきんおうこうぶ", "en": "transverse part of trapezius", "enAlt": ["middle fibers of trapezius", "middle part of trapezius"], "la": "pars transversa musculi trapezii",
@@ -1372,7 +1372,7 @@
           "insertionAt": ["spine-of-scapula"],
           "nerve": "副神経・頚神経叢（C2〜4）",
           "action": "肩甲骨の下制・上方回旋",
-          "motion": { "to": { "girdle-lift": -8, "scapula-rot": 20, "shoulder-abd": -20 }, "view": "back" }
+          "motion": { "to": { "girdle": -3, "scapula-rot": 20, "shoulder-abd": -20 }, "view": "back" }
         },
         {
           "id": "clavicular-part-of-pectoralis-major", "ja": "大胸筋鎖骨部", "yomi": "だいきょうきんさこつぶ", "en": "clavicular part of pectoralis major", "enAlt": ["clavicular head of pectoralis major"], "la": "pars clavicularis musculi pectoralis majoris",
