@@ -1,17 +1,24 @@
 import * as THREE from "three";
 import type { Vec3 } from "../landmarks";
-import { Polyline } from "../motions";
 import type { Dots } from "../viewer";
-import { clear, plastic, slab, smoothLoop, smoothstep, type P2 } from "./common";
+import { smoothLoop, smoothstep, type P2 } from "./common";
 import type { SchematicModel, SchematicTagSpec } from "./schematic";
+import SECTION from "./swallow-section.json";
 
 /**
- * 動きの図鑑「ものを飲み込む（嚥下）」の模型（docs/動きの図鑑.md「動きを増やす」）。頭と首を正中で切った断面（矢状断）を、
- * 右から見た教科書の模式図にならって立体の板にした作り物（cm。a＝前、y＝上の平面に作り、x の向きに厚みをつける）。
- * 準備期・口腔期（舌が食塊を後ろへ送る）→ 咽頭期（嚥下反射: 軟口蓋が鼻咽頭をふさぎ、舌骨と喉頭が前上へ動き、喉頭蓋が倒れ、
- * 声門が閉じ、咽頭収縮筋が絞り、食道入口部が開く。この間は息が止まる）→ 食道期（蠕動で胃へ）→ 息を吐いて呼吸に戻る、を1周で見せる。
- * 「誤嚥」を選ぶと、喉頭が十分に上がらず喉頭蓋・声門が閉じきらないため、食塊の一部が気管へ入り、むせる（咳で出す）。
- * 時間は順番が分かるように引き延ばした模式（実際の咽頭期は 0.5〜1 秒、食道を通るのは数秒）
+ * 動きの図鑑「ものを飲み込む（嚥下）」の模型（docs/動きの図鑑.md「嚥下の模型の作り直し」）。
+ * 頭と首を正中で切った断面（矢状断）を、右から見た厚い板にした。断面の形はアプリの3Dの形（BodyParts3D・Z-Anatomy・自作の喉頭と口蓋）を
+ * 正中の近くで切った本物の切り口（scripts/swallow/section.py → swallow-section.json。cm、a＝前・y＝上、原点は舌骨の高さの咽頭の前）。
+ *
+ * 動かし方: 断面のすべての区分（舌・咽頭の壁・喉頭・気管・食道・まわりの組織）を、1つのなめらかな「ずらしの場」でずらす。
+ * 区分どうしは境目を共有しているので、場が連続なら動かしても割れ目やすき間ができない。場は次の重ね合わせ:
+ *  - 舌骨・喉頭の挙上（前上へ。下顎・頸椎・胸の方へ向かってなめらかに 0 に）
+ *  - 舌の押し上げ（舌の先から後ろへ、口蓋に押しつける所が移る）と、舌根を後ろへ引く動き
+ *  - 咽頭収縮筋の絞る波（食塊のすぐ上で、咽頭の後ろの壁が前へ）と、軟口蓋が上がるときの後ろの壁のふくらみ（Passavant 隆起）
+ *  - 食塊の通る所が開く（道すじから外へ押し広げる。食道入口部・食道はふだん閉じている）と、食道の蠕動（食塊の後ろが縮む）
+ * 軟口蓋・喉頭蓋・声帯・食塊は大きく回る・動くので、場とは別の板にした（付け根は場について行く）。
+ * 準備期・口腔期 → 咽頭期（嚥下反射）→ 食道期 → 息を吐いて呼吸に戻る を1周で見せる。「誤嚥」を選ぶと、喉頭が十分に上がらず
+ * 喉頭蓋・声門が閉じきらないため、食塊の一部が気管へ入り、むせる。時間は順番が分かるように引き延ばした模式
  */
 
 export const SWALLOW_SPANS = [
@@ -26,7 +33,7 @@ export const SWALLOW_SPANS = [
 /** u の時点の動きの大きさ（0〜1）: 舌の先・舌の山の位置・舌根・軟口蓋・喉頭の挙上・喉頭蓋・声門・食道入口部・息 */
 export function swallowState(u: number) {
   const tip = smoothstep(0.12, 0.18, u) * (1 - smoothstep(0.5, 0.6, u));
-  const hump = smoothstep(0.14, 0.32, u); // 舌の山が前 → 後ろへ
+  const hump = smoothstep(0.14, 0.32, u); // 舌が口蓋に押しつける所が前 → 後ろへ
   const humpOn = smoothstep(0.13, 0.17, u) * (1 - smoothstep(0.42, 0.5, u));
   const base = smoothstep(0.3, 0.4, u) * (1 - smoothstep(0.5, 0.6, u));
   const velum = smoothstep(0.24, 0.32, u) * (1 - smoothstep(0.5, 0.58, u));
@@ -44,17 +51,245 @@ export function swallowState(u: number) {
   return { tip, hump, humpOn, base, velum, elevate, epiglottis, glottis, ues, apnea, breath };
 }
 
-/** 食塊の位置（a, y）と、細長さ（1＝丸い）。esophagus は食道の中にいるか */
-const BOLUS_PATH: [number, number, number][] = [
-  // [u, a, y]
-  [0, 2.7, 4.35], [0.12, 2.7, 4.35], [0.2, 1.6, 4.25], [0.27, 0.4, 3.5], [0.33, -0.9, 2.2], [0.38, -1.35, 0.4],
-  [0.43, -1.5, -3.2], [0.48, -1.45, -6.4], [0.53, -1.4, -8.2], [0.84, -1.4, -15.6], [0.86, -1.4, -16.4], [1, -1.4, -16.4],
+// ---------------------------------------------------------------- 断面のデータ
+
+interface SectionShape {
+  outer: number[][];
+  holes: number[][][];
+}
+const REGIONS = SECTION.regions as { cat: string; shapes: SectionShape[] }[];
+const shapesOfCat = (cat: string): SectionShape[] => REGIONS.find((r) => r.cat === cat)?.shapes ?? [];
+
+/** 板の厚さ（cm）。切り口（手前の面）が z = 0、組織は奥（本人の左）へ D まで */
+const D = 2.6;
+
+/** 輪郭の辺が、a = value（縦の線）または y = value（横の線）と交わる所の、もう一方の座標 */
+function crossings(shapes: SectionShape[], axis: 0 | 1, value: number): number[] {
+  const out: number[] = [];
+  const other = 1 - axis;
+  for (const shape of shapes) {
+    for (const loop of [shape.outer, ...shape.holes]) {
+      for (let i = 0; i < loop.length; i++) {
+        const p = loop[i];
+        const q = loop[(i + 1) % loop.length];
+        if ((p[axis] - value) * (q[axis] - value) < 0) {
+          const t = (value - p[axis]) / (q[axis] - p[axis]);
+          out.push(p[other] + (q[other] - p[other]) * t);
+        }
+      }
+    }
+  }
+  return out.sort((x, y) => x - y);
+}
+
+/** 等間隔の表（from から step ごと）を線でつないで読む */
+class Table {
+  constructor(readonly from: number, readonly step: number, readonly values: number[]) {}
+  static build(from: number, to: number, step: number, f: (x: number) => number): Table {
+    const values: number[] = [];
+    for (let x = from; x <= to + 1e-9; x += step) values.push(f(x));
+    // 求まらなかった所（NaN）は、となりの値で埋める
+    for (let i = 1; i < values.length; i++) if (!Number.isFinite(values[i])) values[i] = values[i - 1];
+    for (let i = values.length - 2; i >= 0; i--) if (!Number.isFinite(values[i])) values[i] = values[i + 1];
+    return new Table(from, step, values);
+  }
+  at(x: number): number {
+    const f = (x - this.from) / this.step;
+    const i = Math.max(0, Math.min(this.values.length - 2, Math.floor(f)));
+    const t = Math.max(0, Math.min(1, f - i));
+    return this.values[i] + (this.values[i + 1] - this.values[i]) * t;
+  }
+}
+
+const TONGUE = shapesOfCat("tongue");
+const AIR = shapesOfCat("air");
+/** 舌背の高さ（a ごとの、舌のいちばん上） */
+const DORSUM = Table.build(0.6, 7.6, 0.1, (a) => {
+  const c = crossings(TONGUE, 0, a);
+  return c.length ? c[c.length - 1] : NaN;
+});
+/** 舌根の後ろの面（y ごとの、舌のいちばん後ろ） */
+const TONGUE_BACK = Table.build(0, 4, 0.1, (y) => crossings(TONGUE, 1, y)[0] ?? NaN);
+/** 口蓋の下の面（硬口蓋の骨の下。口の中のすき間の天井） */
+const ROOF = 4.45;
+/** 咽頭の空気の道の、後ろの壁と前の端（y ごと。後ろから数えて最初の空気の所） */
+const LUMEN = (() => {
+  const wall: number[] = [];
+  const front: number[] = [];
+  const ys: number[] = [];
+  for (let y = -3.4; y <= 5.2 + 1e-9; y += 0.1) {
+    const c = crossings(AIR, 1, y);
+    let w = NaN;
+    let f = NaN;
+    for (let i = 0; i + 1 < c.length; i += 2) {
+      if (c[i + 1] > -1.2 && c[i] > -2.6) {
+        w = c[i];
+        f = Math.min(c[i + 1], 1.9);
+        break;
+      }
+    }
+    ys.push(y);
+    wall.push(w);
+    front.push(f);
+  }
+  // 喉頭の入口の上下などで空気の幅が段になるので、上下 0.4cm でならす（場の段＝折れ返りを防ぐ）
+  fill(wall);
+  fill(front);
+  return {
+    wall: new Table(-3.4, 0.1, blur(wall, 4)), front: new Table(-3.4, 0.1, blur(front, 4)),
+    // 絞る波の押す範囲に使う、さらにならした前の端（喉頭の入口で前の端が 1.5cm 跳ぶ。波がそこで上下に急に変わらないように）
+    frontSoft: new Table(-3.4, 0.1, blur(front, 10)),
+  };
+})();
+function blur(values: number[], radius: number): number[] {
+  return values.map((_, i) => {
+    let sum = 0;
+    let weight = 0;
+    for (let k = -radius; k <= radius; k++) {
+      const v = values[Math.max(0, Math.min(values.length - 1, i + k))];
+      const w = radius + 1 - Math.abs(k);
+      sum += v * w;
+      weight += w;
+    }
+    return sum / weight;
+  });
+}
+function fill(values: number[]): number[] {
+  for (let i = 1; i < values.length; i++) if (!Number.isFinite(values[i])) values[i] = values[i - 1];
+  for (let i = values.length - 2; i >= 0; i--) if (!Number.isFinite(values[i])) values[i] = values[i + 1];
+  return values;
+}
+
+// ---------------------------------------------------------------- 食塊の道すじ
+
+/** 2次元の折れ線（長さで点を取る・向き） */
+class Path2 {
+  readonly s: number[] = [0];
+  constructor(readonly points: P2[]) {
+    for (let i = 1; i < points.length; i++) this.s.push(this.s[i - 1] + Math.hypot(points[i][0] - points[i - 1][0], points[i][1] - points[i - 1][1]));
+  }
+  get length(): number {
+    return this.s[this.s.length - 1];
+  }
+  index(s: number): number {
+    let lo = 0;
+    let hi = this.s.length - 1;
+    while (hi - lo > 1) {
+      const mid = (lo + hi) >> 1;
+      if (this.s[mid] <= s) lo = mid;
+      else hi = mid;
+    }
+    return lo;
+  }
+  at(s: number): P2 {
+    const k = this.index(Math.max(0, Math.min(this.length, s)));
+    const t = Math.max(0, Math.min(1, (s - this.s[k]) / (this.s[k + 1] - this.s[k] || 1)));
+    const p = this.points[k];
+    const q = this.points[k + 1];
+    return [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+  }
+  /** 左の法線（進む向きを 90° 左へ）。点ごとの法線（となりの辺の平均）を線でつなぐので、辺の継ぎ目で向きが跳ばない */
+  normal(s: number): P2 {
+    const k = this.index(Math.max(0, Math.min(this.length - 1e-6, s)));
+    const t = Math.max(0, Math.min(1, (s - this.s[k]) / (this.s[k + 1] - this.s[k] || 1)));
+    const n0 = this.vertexNormal(k);
+    const n1 = this.vertexNormal(k + 1);
+    const x = n0[0] + (n1[0] - n0[0]) * t;
+    const y = n0[1] + (n1[1] - n0[1]) * t;
+    const L = Math.hypot(x, y) || 1;
+    return [x / L, y / L];
+  }
+  private normals: P2[] | null = null;
+  private vertexNormal(i: number): P2 {
+    if (!this.normals) {
+      const seg = this.points.slice(0, -1).map((p, k): P2 => {
+        const q = this.points[k + 1];
+        const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+        return [-(q[1] - p[1]) / L, (q[0] - p[0]) / L];
+      });
+      this.normals = this.points.map((_, k): P2 => {
+        const a = seg[Math.max(0, k - 1)];
+        const b = seg[Math.min(seg.length - 1, k)];
+        const L = Math.hypot(a[0] + b[0], a[1] + b[1]) || 1;
+        return [(a[0] + b[0]) / L, (a[1] + b[1]) / L];
+      });
+    }
+    return this.normals[i];
+  }
+  /**
+   * いちばん近い所の長さ s と、法線の向きの符号つきの距離。やわらかい「いちばん近い所」: 近い順に重みをかけて s を平均する（重み exp(-(d²-d最小²)/2σ²)）。
+   * 道すじの曲がりの内側では、ふつうの最も近い所が途中で跳ぶ（場が段になり、面が折れ返る）。平均すると、なめらかに移る
+   */
+  softNearest(a: number, y: number, sigma = 0.35): [number, number] {
+    const d2s: number[] = [];
+    let min = Infinity;
+    for (const [pa, py] of this.points) {
+      const d2 = (a - pa) ** 2 + (y - py) ** 2;
+      d2s.push(d2);
+      if (d2 < min) min = d2;
+    }
+    let sum = 0;
+    let weight = 0;
+    const k2 = 2 * sigma * sigma;
+    for (let k = 0; k < d2s.length; k++) {
+      const w = Math.exp(-(d2s[k] - min) / k2);
+      if (w < 1e-6) continue;
+      sum += w * this.s[k];
+      weight += w;
+    }
+    const s = sum / weight;
+    const p = this.at(s);
+    const n = this.normal(s);
+    return [s, (a - p[0]) * n[0] + (y - p[1]) * n[1]];
+  }
+}
+
+/** 点をなめらかに通る線を、ほぼ等間隔に取りなおす */
+function resample(points: P2[], spacing: number): P2[] {
+  const curve = new THREE.CatmullRomCurve3(points.map(([a, y]) => new THREE.Vector3(a, y, 0)), false, "centripetal");
+  const n = Math.max(2, Math.round(curve.getLength() / spacing));
+  return curve.getSpacedPoints(n).map((p) => [p.x, p.y]);
+}
+
+// 口の中（舌背の上）→ 舌根の後ろ → 咽頭（真ん中）→ 喉頭の後ろ（下咽頭）→ 食道入口部 → 食道（切り口の食道の真ん中）
+const ORAL: P2[] = [5.0, 4.4, 3.8, 3.2, 2.6, 2.1].map((a) => [a, DORSUM.at(a) + 0.38]);
+// 咽頭: 舌根の後ろ → 喉頭蓋の後ろ → 披裂部の後ろ（正中では、食塊は喉頭の入口の後ろを通って食道入口部へ）。
+// 下の4点は scripts/swallow/section.py の UES_SLIT（ふだん閉じている所に切ったすき間）と同じ
+const PHARYNX: P2[] = [[0.75, 2.2], [0.45, 1.2], [0.35, 0.4], [0.15, -0.4], [-0.2, -1.2], [-0.49, -1.7], [-0.54, -2.1], [-0.66, -2.6], [-0.8, -3.0], [-0.85, -3.5]];
+const ESOPHAGUS: P2[] = (SECTION.esophagus as number[][]).map(([a, y]) => [a, y]);
+const PATH = new Path2(resample([...ORAL, ...PHARYNX, ...ESOPHAGUS.filter(([, y]) => y < -4.2), [-2.45, -14.6]], 0.15));
+const sAtY = (y: number): number => {
+  for (let k = 1; k < PATH.points.length; k++) if (PATH.points[k][1] < y && PATH.points[k - 1][1] >= y && PATH.s[k] > 3) return PATH.s[k];
+  return PATH.length;
+};
+const S_PHARYNX = sAtY(2.4);
+const S_UES = sAtY(-3.5);
+/**
+ * 道すじの所ごとの、ふだんの空気の道の半分の幅。咽頭は前後の壁の間の半分、下咽頭から下（食道入口部・食道）はふだん閉じているので細く。
+ * 場が割れないよう、長さに沿ってなめらかに変える（途中で跳ぶと、そこで横に割れ目ができた）
+ */
+const HALF_WIDTH = (() => {
+  const raw = (y: number) => Math.max(0.06, (LUMEN.front.at(y) - LUMEN.wall.at(y)) / 2);
+  const table = Table.build(0, PATH.length, 0.1, (s) => {
+    const y = PATH.at(Math.max(s, S_PHARYNX))[1];
+    return raw(y) + (0.06 - raw(y)) * smoothstep(-2.0, -3.0, y);
+  });
+  // ならす（幅の変わり目で、開く大きさが急に変わらないように）
+  const v = table.values;
+  for (let pass = 0; pass < 4; pass++) for (let i = 1; i + 1 < v.length; i++) v[i] = (v[i - 1] + 2 * v[i] + v[i + 1]) / 4;
+  return (s: number) => table.at(s);
+})();
+
+/** 食塊の真ん中の、道すじの上の位置（u ごとの点）。単調な3次の曲線（Fritsch–Carlson）でつなぐ（点ごとに止まりかけない） */
+const BOLUS_KEYS: [number, number][] = [
+  [0, 0.7], [0.12, 0.7], [0.27, S_PHARYNX - 0.4], [0.33, sAtY(0.6)], [0.38, sAtY(-1.4)], [0.43, S_UES + 0.9], [0.48, sAtY(-6.0)],
+  [0.53, sAtY(-7.4)], [0.84, sAtY(-12.6)], [0.86, PATH.length - 0.6], [1, PATH.length - 0.6],
 ];
-/** BOLUS_PATH の a・y の、点ごとの傾き（単調な3次の曲線〈Fritsch–Carlson〉。止まる所・向きが変わる所は 0 で行き過ぎない） */
-const BOLUS_SLOPES = [1, 2].map((c) => {
-  const n = BOLUS_PATH.length;
-  const d = BOLUS_PATH.slice(0, -1).map((p, k) => (BOLUS_PATH[k + 1][c] - p[c]) / (BOLUS_PATH[k + 1][0] - p[0]));
-  const m = BOLUS_PATH.map((_, k) => (k === 0 || k === n - 1 ? 0 : d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2));
+const BOLUS_SLOPES = (() => {
+  const P = BOLUS_KEYS;
+  const n = P.length;
+  const d = P.slice(0, -1).map((p, k) => (P[k + 1][1] - p[1]) / (P[k + 1][0] - p[0]));
+  const m = P.map((_, k) => (k === 0 || k === n - 1 ? 0 : d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2));
   for (let k = 0; k < n - 1; k++) {
     if (d[k] === 0) continue;
     const a = m[k] / d[k];
@@ -67,243 +302,831 @@ const BOLUS_SLOPES = [1, 2].map((c) => {
     }
   }
   return m;
-});
-
-/**
- * 食塊の位置（a, y）と、細長さ（1＝丸い）・見える大きさ（0〜1）。通る点のあいだを単調な3次の曲線でつなぐ
- * （点ごとに smoothstep でつなぐと、点を通るたびに止まりかけて、食塊が「進んでは止まる」動きに見えた）
- */
-function bolusAt(u: number): { a: number; y: number; stretch: number; show: number } {
+})();
+function bolusS(u: number): number {
+  const P = BOLUS_KEYS;
   let k = 0;
-  while (k < BOLUS_PATH.length - 2 && u > BOLUS_PATH[k + 1][0]) k++;
-  const [u0] = BOLUS_PATH[k];
-  const [u1] = BOLUS_PATH[k + 1];
-  const h = u1 - u0;
-  const t = h > 0 ? Math.min(1, Math.max(0, (u - u0) / h)) : 0;
+  while (k < P.length - 2 && u > P[k + 1][0]) k++;
+  const h = P[k + 1][0] - P[k][0];
+  const t = h > 0 ? Math.min(1, Math.max(0, (u - P[k][0]) / h)) : 0;
   const t2 = t * t;
   const t3 = t2 * t;
-  const hermite = (c: 1 | 2) => {
-    const m = BOLUS_SLOPES[c - 1];
-    return (2 * t3 - 3 * t2 + 1) * BOLUS_PATH[k][c] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * BOLUS_PATH[k + 1][c] + (t3 - t2) * h * m[k + 1];
+  const m = BOLUS_SLOPES;
+  return (2 * t3 - 3 * t2 + 1) * P[k][1] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * P[k + 1][1] + (t3 - t2) * h * m[k + 1];
+}
+
+/** 食塊の形: 長さ・道すじに直角の半径・左右の半径。口の中では平たく、咽頭・食道では細長く（体積はほぼ同じ） */
+function bolusShape(s: number): { length: number; r: number; rx: number } {
+  const k = smoothstep(S_PHARYNX - 1.2, S_PHARYNX + 0.6, s);
+  const e = smoothstep(S_UES - 0.4, S_UES + 1.0, s);
+  return {
+    length: 2.3 + 0.6 * k + 0.5 * e,
+    r: 0.42 + 0.18 * k - 0.1 * e,
+    rx: 1.05 - 0.35 * k - 0.15 * e,
   };
-  const stretch = 1 + 0.9 * smoothstep(0.34, 0.4, u) * (1 - smoothstep(0.84, 0.86, u));
-  // 1周の初めに口の中で大きくなって現れ、胃へ入ると小さくなって消える
-  return { a: hermite(1), y: hermite(2), stretch, show: smoothstep(0, 0.012, u) * (1 - smoothstep(0.85, 0.87, u)) };
 }
 
-const DEPTH = 3.2;
+// ---------------------------------------------------------------- ずらしの場
 
-/** 板（a, y の輪郭を x の厚みに）。毎コマ形を作り直せる */
-class Plate {
-  readonly mesh: THREE.Mesh;
-  constructor(parent: THREE.Object3D, material: THREE.Material, pick: string, private readonly depth = DEPTH) {
-    this.mesh = new THREE.Mesh(new THREE.BufferGeometry(), material);
-    this.mesh.userData.pick = pick;
-    parent.add(this.mesh);
+/** ある時点の場の強さ */
+interface Field {
+  /** 舌骨・喉頭の挙上（cm）。前・上 */
+  ta: number;
+  ty: number;
+  /** 舌が口蓋に押しつける所（a）と強さ、舌の先 */
+  contact: number;
+  press: number;
+  tip: number;
+  /** 舌根を後ろへ */
+  base: number;
+  /** 咽頭の後ろの壁の絞る波（y と強さ）・Passavant 隆起 */
+  waveY: number;
+  wave: number;
+  ridge: number;
+  /** 食塊の通る所を開く（道すじの長さの範囲と強さ）・食道入口部・蠕動 */
+  tail: number;
+  head: number;
+  open: number;
+  ues: number;
+  peri: number;
+  /** 食塊の半径（道すじに直角） */
+  r: number;
+}
+
+/** 下顎（正中ではオトガイ）の中心の線分までの距離。舌骨・喉頭の挙上はここへ向かって 0 にする（下顎は動かない） */
+function mandibleDistance(a: number, y: number): number {
+  const [x0, y0, x1, y1] = [6.4, -1.4, 7.0, 3.2];
+  const dx = x1 - x0;
+  const dy = y1 - y0;
+  const t = Math.max(0, Math.min(1, ((a - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy)));
+  return Math.max(0, Math.hypot(a - x0 - dx * t, y - y0 - dy * t) - 0.7);
+}
+
+/** 舌骨・喉頭の挙上の効き（頭の上と胸の下では 0、下顎の骨の近くでは弱める） */
+function elevationWeight(a: number, y: number): number {
+  const wy = y > 0.3 ? 1 - smoothstep(0.3, 4.2, y) : y < -4.5 ? smoothstep(-12.5, -4.5, y) : 1;
+  if (wy <= 0) return 0;
+  return wy * smoothstep(-1.9, -0.2, a) * (1 - 0.65 * smoothstep(3.2, 8.5, a)) * smoothstep(0, 3.6, mandibleDistance(a, y));
+}
+/** 食塊の所を開く以外のずれ（挙上・舌・舌根・咽頭の壁）。どれも場所だけで決まる */
+function moveRest(f: Field, a: number, y: number, out: P2): P2 {
+  let dx = 0;
+  let dy = 0;
+  // 舌骨・喉頭の挙上
+  if (f.ty !== 0) {
+    const w = elevationWeight(a, y);
+    dx += w * f.ta * smoothstep(-0.3, 1.5, a);
+    dy += w * f.ty;
   }
-  set(outline: P2[]): void {
-    this.mesh.geometry.dispose();
-    this.mesh.geometry = slab(outline, [], this.depth, 0.18);
+  // 舌を口蓋へ押し上げる（口腔期）。押しつける所より前が上がり、舌背と口蓋の間のすき間がつぶれる
+  if ((f.press > 0 || f.tip > 0) && a > 0.6 && a < 7.8 && y < ROOF) {
+    const dor = DORSUM.at(a);
+    // 舌の後ろの下り坂では口蓋まで遠いので、押し上げる量に上限（前後で急に変わると、舌根を後ろへ引く動きと合わさって面が折れ返る）
+    const gap = Math.min(1.0, Math.max(0, ROOF - dor));
+    let lift = 0.8 * gap * Math.max(f.press * smoothstep(f.contact - 0.9, f.contact + 1.1, a), f.tip * smoothstep(5.3, 6.2, a)) *
+      smoothstep(1.4, 3.0, a) * (1 - smoothstep(7.0, 7.8, a));
+    // 挙上も上ほど弱いので舌背と口蓋の間を縮める（傾き 最大 1.5/3.9）。合わせて縮む割合を 0.62 までにする（越えると面が折れ返る）
+    if (lift > 0 && f.ty !== 0) lift = Math.min(lift, Math.max(0, 0.62 - (1.5 / 3.9) * f.ty * elevationWeight(a, 0.3)) * gap);
+    if (lift > 0) dy += lift * (y <= dor ? smoothstep(dor - 2.8, dor, y) : (ROOF - y) / (ROOF - dor));
+  }
+  // 舌根を後ろへ（咽頭期）: 舌根の後ろの面が後ろの壁へ近づく。間の空気がつぶれる
+  if (f.base > 0 && y > -0.4 && y < 4.2) {
+    const back = TONGUE_BACK.at(Math.max(0.2, y));
+    const wall = LUMEN.wall.at(y);
+    const amount = 0.42 * f.base * Math.max(0, back - wall) * smoothstep(-0.4, 0.5, y) * (1 - smoothstep(1.6, 4.2, y));
+    if (a >= back) dx -= amount * (1 - smoothstep(back, back + 3.2, a));
+    else if (a > wall) dx -= (amount * (a - wall)) / (back - wall);
+  }
+  // 咽頭の後ろの壁を前へ（絞る波・Passavant 隆起）
+  const push = (amount: number, wall: number, front: number) => {
+    if (a <= wall) dx += amount * smoothstep(wall - 1.4, wall, a);
+    else if (a < front) dx += (amount * (front - a)) / (front - wall);
+  };
+  if (f.wave > 0 && y > -4.4 && y < 5) {
+    // 下の端（食道入口部）は段にならないよう 0 へ近づける
+    const g = Math.exp(-(((y - f.waveY) / 1.3) ** 2)) * smoothstep(-4.4, -3.3, y);
+    if (g > 0.01) {
+      const wall = LUMEN.wall.at(y);
+      const front = Math.max(wall + 0.3, LUMEN.frontSoft.at(y));
+      // 押す量は空気の幅で決めるが、喉頭の入口の高さでは喉頭の中の空気まで幅に入って急に変わるので 0.9cm で頭打ち
+      push(0.36 * f.wave * g * Math.min(0.9, Math.max(0, front - wall)), wall, front);
+    }
+  }
+  if (f.ridge > 0 && y > 3 && y < 5.6) {
+    const wall = LUMEN.wall.at(y);
+    push(0.32 * f.ridge * Math.exp(-(((y - 4.35) / 0.5) ** 2)), wall, wall + 1.2);
+  }
+  out[0] = dx;
+  out[1] = dy;
+  return out;
+}
+
+/** 食塊の所を開く・蠕動のずれ（道すじからの s0・d0 で決まる） */
+function moveOpen(f: Field, s0: number, d0: number, out: P2): P2 {
+  let dx = 0;
+  let dy = 0;
+  // 食塊の通る所を開く・食道の蠕動。道すじの両側を外へ押し広げる（道すじの上は 0、空気の道の壁で最大。壁より外は 1.1cm で 0 に）
+  if (Number.isFinite(s0) && s0 > S_PHARYNX - 0.5) {
+    const hw = HALF_WIDTH(s0);
+    const along = s0 < f.tail ? smoothstep(f.tail - 1.4, f.tail, s0) : s0 > f.head ? 1 - smoothstep(f.head, f.head + 1.0, s0) : 1;
+    let amount = f.open * along * (Math.max(0, f.r - hw) + 0.12);
+    amount += f.ues * 0.22 * Math.exp(-(((s0 - S_UES) / 0.7) ** 2));
+    amount *= smoothstep(S_PHARYNX - 0.5, S_PHARYNX + 0.4, s0);
+    const ad = Math.abs(d0);
+    // 開く量は、空気の壁より少し内側（幅の 6 割）で全部にする。壁の上で伸ばすと、輪郭の 0.2mm ほどのゆれが何倍にも伸びて、とげになった
+    const edge = Math.max(0.6 * hw, 0.03);
+    // 外へ減る幅は押す量の 1.8 倍以上（傾きが 1 を越えると、外の面が押されて折れ返る）
+    const fall = Math.max(1.1, 1.8 * amount);
+    let move = amount * (ad <= edge ? ad / edge : 1 - smoothstep(edge, edge + fall, ad));
+    // 蠕動: 食塊のすぐ上（後ろ）の食道が縮む。内へ寄せる量は道すじからの距離に比べて小さく（壁が真ん中を越えて折れ返らない）
+    if (f.peri > 0 && s0 > S_UES + 0.1) {
+      const g = f.peri * 0.2 * Math.exp(-(((s0 - (f.tail - 0.9)) / 0.6) ** 2)) * smoothstep(S_UES + 0.1, S_UES + 0.8, s0);
+      move -= g * Math.min(1, ad / 0.45) * (1 - smoothstep(0.9, 1.5, ad));
+    }
+    if (move !== 0) {
+      const n = PATH.normal(s0);
+      const sign = d0 < 0 ? -1 : 1;
+      dx += n[0] * sign * move;
+      dy += n[1] * sign * move;
+    }
+  }
+  out[0] = dx;
+  out[1] = dy;
+  return out;
+}
+
+const restTmp: P2 = [0, 0];
+/**
+ * 点（安静の位置 a, y）のずれ。s0・d0 は道すじのいちばん近い所の長さと符号つきの距離（遠い点は NaN）。
+ * withOpen が false なら、食塊の所を開く・蠕動の項を入れない（道すじそのもの・粒・札の置き場）。
+ * 足し合わせると、それぞれは折れ返らなくても、向きの違うずれ（挙上の上下のずれと、開く前後のずれ）が重なって折れ返る。
+ * そこで「開く → ほかのずれ」の順に重ねる（重ねた写像のヤコビアンは、それぞれの積なので正のまま）。
+ * 道すじの上では開くずれが 0 なので、食塊・粒（withOpen なし）とずれない
+ */
+function displace(f: Field, a: number, y: number, s0: number, d0: number, out: P2, withOpen = true): P2 {
+  let ox = 0;
+  let oy = 0;
+  if (withOpen) {
+    moveOpen(f, s0, d0, out);
+    ox = out[0];
+    oy = out[1];
+  }
+  moveRest(f, a + ox, y + oy, restTmp);
+  out[0] = ox + restTmp[0];
+  out[1] = oy + restTmp[1];
+  return out;
+}
+
+/** 場が働く所（ここの外の点は動かさない） */
+const SUPPORT = { a0: -2.6, a1: 10.5, y0: -14, y1: 5.8 };
+/** 三角形をとくに細かくする所（食塊の道すじのまわりの、下咽頭から食道の上まで） */
+const FINE = { a0: -1.9, a1: 0.8, y0: -5.2, y1: -0.8 };
+const inSupport = (a: number, y: number) => a > SUPPORT.a0 && a < SUPPORT.a1 && y > SUPPORT.y0 && y < SUPPORT.y1;
+
+/** u の時点の場と、食塊の位置・形 */
+function fieldAt(u: number, option: string) {
+  const asp = option === "aspiration";
+  const s = swallowState(u);
+  const elev = s.elevate * (asp ? 0.45 : 1);
+  const show = smoothstep(0, 0.012, u) * (1 - smoothstep(0.85, 0.87, u));
+  const sc = bolusS(u);
+  const shape = bolusShape(sc);
+  const tail = Math.max(0.05, sc - shape.length / 2);
+  const head = Math.min(PATH.length - 0.05, sc + shape.length / 2);
+  const tailY = PATH.at(tail)[1];
+  const field: Field = {
+    ta: 0.8 * elev, ty: 1.5 * elev, contact: 6.6 - 5.0 * s.hump, press: s.humpOn, tip: s.tip, base: s.base,
+    wave: smoothstep(0.36, 0.39, u) * (1 - smoothstep(0.46, 0.5, u)), waveY: Math.max(-3.2, tailY + 1.1), ridge: s.velum,
+    tail, head, open: show * smoothstep(S_PHARYNX - 0.6, S_PHARYNX + 0.3, head), ues: s.ues * (asp ? 0.6 : 1),
+    peri: smoothstep(0.42, 0.46, u) * (1 - smoothstep(0.82, 0.86, u)), r: shape.r,
+  };
+  return { s, field, show, sc, shape, tail, head, tailY, elev, epi: s.epiglottis * (asp ? 0.35 : 1), glot: s.glottis * (asp ? 0.2 : 1) };
+}
+
+/** 道すじからの s0・d0。開く場の届かない点（遠い・口の前の方）は NaN */
+function pathNear(a: number, y: number): [number, number] {
+  const [s, d] = PATH.softNearest(a, y);
+  return Math.abs(d) > 3.4 || s < S_PHARYNX - 0.6 ? [NaN, NaN] : [s, d];
+}
+
+/** 場でずらす部品（頂点の安静の位置と、道すじに近い点の s0・d0 を覚えておく） */
+class Warped {
+  /** 動かす頂点と、その頂点の (a, y) の番号（手前・奥・横の面の頂点は同じ (a, y) を持つので、ずれは1度だけ求める） */
+  private readonly index: Uint32Array;
+  private readonly point: Uint32Array;
+  private readonly rest: Float32Array;
+  private readonly near: Float32Array;
+  private readonly moved: Float32Array;
+  constructor(readonly mesh: THREE.Mesh) {
+    const attribute = mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+    attribute.setUsage(THREE.DynamicDrawUsage);
+    const array = attribute.array as Float32Array;
+    const index: number[] = [];
+    const point: number[] = [];
+    const rest: number[] = [];
+    const ids = new Map<string, number>();
+    for (let i = 0; i < attribute.count; i++) {
+      const a = array[i * 3];
+      const y = array[i * 3 + 1];
+      if (!inSupport(a, y)) continue;
+      const key = `${a},${y}`;
+      let id = ids.get(key);
+      if (id === undefined) {
+        id = rest.length / 2;
+        ids.set(key, id);
+        rest.push(a, y);
+      }
+      index.push(i);
+      point.push(id);
+    }
+    this.index = Uint32Array.from(index);
+    this.point = Uint32Array.from(point);
+    this.rest = Float32Array.from(rest);
+    this.near = new Float32Array(rest.length);
+    this.moved = new Float32Array(rest.length);
+    for (let k = 0; k < rest.length / 2; k++) {
+      const [s, d] = pathNear(rest[k * 2], rest[k * 2 + 1]);
+      this.near[k * 2] = s;
+      this.near[k * 2 + 1] = d;
+    }
+    mesh.frustumCulled = false;
+  }
+  get moving(): boolean {
+    return this.index.length > 0;
+  }
+  apply(f: Field): void {
+    if (!this.index.length) return;
+    const out: P2 = [0, 0];
+    const { rest, near, moved } = this;
+    for (let k = 0; k < rest.length / 2; k++) {
+      displace(f, rest[k * 2], rest[k * 2 + 1], near[k * 2], near[k * 2 + 1], out);
+      moved[k * 2] = rest[k * 2] + out[0];
+      moved[k * 2 + 1] = rest[k * 2 + 1] + out[1];
+    }
+    const attribute = this.mesh.geometry.getAttribute("position") as THREE.BufferAttribute;
+    const array = attribute.array as Float32Array;
+    for (let k = 0; k < this.index.length; k++) {
+      const i = this.index[k] * 3;
+      const p = this.point[k] * 2;
+      array[i] = moved[p];
+      array[i + 1] = moved[p + 1];
+    }
+    attribute.needsUpdate = true;
   }
 }
+
+// ---------------------------------------------------------------- 形と材質
+
+/**
+ * 輪郭を奥へ厚みをつけた板（手前の面が z = front、奥へ depth）。材質の 0 は手前と奥の面（切り口）、1 は横の面。
+ * 場でずらす所（SUPPORT）では、三角形の辺が maxEdge より長くならないよう細かく分ける（辺ごとに分けるので、となりの三角形と割れ目ができない）。
+ * 大きな三角形のままだと、場の細かい動き（食塊の所が開く・壁が絞る）が頂点の間で失われ、形が裂けて見えた
+ */
+function slab(list: SectionShape[], depth: number, front = 0, maxEdge = 0.28, sides = true): THREE.BufferGeometry {
+  const P: number[] = [];
+  let T: number[] = [];
+  for (const shape of list) {
+    const contour = shape.outer.map(([a, y]) => new THREE.Vector2(a, y));
+    const holes = shape.holes.map((h) => h.map(([a, y]) => new THREE.Vector2(a, y)));
+    const base = P.length / 2;
+    for (const v of [contour, ...holes].flat()) P.push(v.x, v.y);
+    for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(contour, holes)) T.push(base + i, base + j, base + k);
+  }
+  // 三角形を左回りにそろえる
+  for (let t = 0; t < T.length; t += 3) {
+    const [i, j, k] = [T[t], T[t + 1], T[t + 2]];
+    const cross = (P[j * 2] - P[i * 2]) * (P[k * 2 + 1] - P[i * 2 + 1]) - (P[j * 2 + 1] - P[i * 2 + 1]) * (P[k * 2] - P[i * 2]);
+    if (cross < 0) [T[t + 1], T[t + 2]] = [k, j];
+  }
+  // 細かく分ける
+  const mids = new Map<number, number>();
+  const BIG = 1 << 20;
+  const need = (i: number, j: number) => {
+    const da = P[j * 2] - P[i * 2];
+    const dy = P[j * 2 + 1] - P[i * 2 + 1];
+    const ma = (P[i * 2] + P[j * 2]) / 2;
+    const my = (P[i * 2 + 1] + P[j * 2 + 1]) / 2;
+    if (!inSupport(ma, my)) return false;
+    // 下咽頭・食道入口部・食道の上は、開く・絞る場が細かいので、さらに細かく（粗いと輪郭が歯のようにとがった）
+    const limit = ma > FINE.a0 && ma < FINE.a1 && my > FINE.y0 && my < FINE.y1 ? Math.min(maxEdge, 0.13) : maxEdge;
+    return da * da + dy * dy > limit * limit;
+  };
+  const mid = (i: number, j: number) => {
+    const key = Math.min(i, j) * BIG + Math.max(i, j);
+    let m = mids.get(key);
+    if (m === undefined) {
+      m = P.length / 2;
+      P.push((P[i * 2] + P[j * 2]) / 2, (P[i * 2 + 1] + P[j * 2 + 1]) / 2);
+      mids.set(key, m);
+    }
+    return m;
+  };
+  for (let pass = 0; pass < 12; pass++) {
+    const next: number[] = [];
+    let changed = false;
+    for (let t = 0; t < T.length; t += 3) {
+      const i = T[t];
+      const j = T[t + 1];
+      const k = T[t + 2];
+      const sij = need(i, j);
+      const sjk = need(j, k);
+      const ski = need(k, i);
+      const n = +sij + +sjk + +ski;
+      if (!n) {
+        next.push(i, j, k);
+        continue;
+      }
+      changed = true;
+      if (n === 3) {
+        const a = mid(i, j);
+        const b = mid(j, k);
+        const c = mid(k, i);
+        next.push(i, a, c, a, j, b, c, b, k, a, b, c);
+      } else if (n === 1) {
+        if (sij) next.push(i, mid(i, j), k, mid(i, j), j, k);
+        else if (sjk) next.push(j, mid(j, k), i, mid(j, k), k, i);
+        else next.push(k, mid(k, i), j, mid(k, i), i, j);
+      } else {
+        // 2つの辺: 分けない辺の向かいの点から
+        const [x, y, z] = !sij ? [k, i, j] : !sjk ? [i, j, k] : [j, k, i]; // x→y と z→x を分ける（y→z は分けない）
+        const m1 = mid(x, y);
+        const m2 = mid(z, x);
+        next.push(x, m1, m2, m1, y, z, m1, z, m2);
+      }
+    }
+    T = next;
+    if (!changed) break;
+  }
+  const nv = P.length / 2;
+  const position: number[] = [];
+  const normal: number[] = [];
+  const uv: number[] = [];
+  const index: number[] = [];
+  // 手前の面と奥の面
+  for (const [z, nz] of [[front, 1], [front - depth, -1]] as const) {
+    for (let v = 0; v < nv; v++) {
+      position.push(P[v * 2], P[v * 2 + 1], z);
+      normal.push(0, 0, nz);
+      uv.push(P[v * 2], P[v * 2 + 1]);
+    }
+  }
+  for (let t = 0; t < T.length; t += 3) index.push(T[t], T[t + 1], T[t + 2], nv + T[t], nv + T[t + 2], nv + T[t + 1]);
+  const capCount = index.length;
+  if (sides) {
+    // 横の面: 1つの三角形にしか使われない辺（輪郭）。左回りの三角形の辺 i→j の外向きは右
+    const used = new Map<number, number>();
+    for (let t = 0; t < T.length; t += 3) {
+      for (const [i, j] of [[T[t], T[t + 1]], [T[t + 1], T[t + 2]], [T[t + 2], T[t]]]) {
+        const key = Math.min(i, j) * BIG + Math.max(i, j);
+        used.set(key, (used.get(key) ?? 0) + 1);
+      }
+    }
+    const edges: [number, number][] = [];
+    for (let t = 0; t < T.length; t += 3) {
+      for (const [i, j] of [[T[t], T[t + 1]], [T[t + 1], T[t + 2]], [T[t + 2], T[t]]]) if (used.get(Math.min(i, j) * BIG + Math.max(i, j)) === 1) edges.push([i, j]);
+    }
+    // 点ごとの外向き（となりの辺の平均。なめらかな横の面）
+    const vn = new Map<number, [number, number]>();
+    for (const [i, j] of edges) {
+      const da = P[j * 2] - P[i * 2];
+      const dy = P[j * 2 + 1] - P[i * 2 + 1];
+      const L = Math.hypot(da, dy) || 1;
+      for (const v of [i, j]) {
+        const n = vn.get(v) ?? [0, 0];
+        n[0] += dy / L;
+        n[1] += -da / L;
+        vn.set(v, n);
+      }
+    }
+    let along = 0;
+    for (const [i, j] of edges) {
+      const base = position.length / 3;
+      const L = Math.hypot(P[j * 2] - P[i * 2], P[j * 2 + 1] - P[i * 2 + 1]);
+      // 横の面は手前の面より少し奥から（となりの区分と少し重ねてあるので、手前の面の高さで横の面がちらつかないように）
+      const top = front - Math.min(0.03, depth * 0.1);
+      for (const [v, z, s] of [[i, top, along], [j, top, along + L], [i, front - depth, along], [j, front - depth, along + L]] as const) {
+        const n = vn.get(v)!;
+        const nl = Math.hypot(n[0], n[1]) || 1;
+        position.push(P[v * 2], P[v * 2 + 1], z);
+        normal.push(n[0] / nl, n[1] / nl, 0);
+        uv.push(s, z);
+      }
+      along += L;
+      index.push(base, base + 2, base + 1, base + 1, base + 2, base + 3);
+    }
+  }
+  const geometry = new THREE.BufferGeometry();
+  geometry.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  geometry.setAttribute("normal", new THREE.Float32BufferAttribute(normal, 3));
+  geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+  geometry.setIndex(index);
+  geometry.addGroup(0, capCount, 0);
+  if (index.length > capCount) geometry.addGroup(capCount, index.length - capCount, 1);
+  return geometry;
+}
+
+const outlineShape = (outline: P2[]): SectionShape[] => [{ outer: outline, holes: [] }];
+
+/** 断面の手ざわり（筋の線維・骨の小さな穴・脳のまだら・やわらかい組織のむら）。色に掛ける白っぽい模様 */
+type Grain = "fiber" | "bone" | "mottle" | "soft";
+const grainCache = new Map<Grain, THREE.Texture | null>();
+function grain(kind: Grain): THREE.Texture | null {
+  if (grainCache.has(kind)) return grainCache.get(kind)!;
+  let texture: THREE.Texture | null = null;
+  const canvas = typeof document !== "undefined" && !/jsdom/i.test(navigator.userAgent) ? document.createElement("canvas") : null;
+  const g = canvas?.getContext("2d");
+  if (canvas && g) {
+    const N = 256;
+    canvas.width = canvas.height = N;
+    g.fillStyle = "#fff";
+    g.fillRect(0, 0, N, N);
+    let seed = 7;
+    const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+    // 端がつながるよう、はみ出した分は反対側にも描く
+    const wrap = (draw: (dx: number, dy: number) => void) => {
+      for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) draw(dx, dy);
+    };
+    if (kind === "fiber") {
+      for (let i = 0; i < 140; i++) {
+        const y = rnd() * N;
+        const x = rnd() * N;
+        const len = 60 + rnd() * 140;
+        const shade = Math.round(200 + rnd() * 45);
+        g.strokeStyle = `rgba(${shade},${shade},${shade},0.55)`;
+        g.lineWidth = 0.8 + rnd() * 1.6;
+        wrap((dx, dy) => {
+          g.beginPath();
+          g.moveTo(x + dx, y + dy);
+          g.bezierCurveTo(x + len / 3 + dx, y + 3 + dy, x + (2 * len) / 3 + dx, y - 3 + dy, x + len + dx, y + dy);
+          g.stroke();
+        });
+      }
+    } else if (kind === "bone") {
+      for (let i = 0; i < 220; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 0.8 + rnd() * 3;
+        const shade = Math.round(222 + rnd() * 26);
+        g.fillStyle = `rgba(${shade},${shade - 5},${shade - 14},0.45)`;
+        wrap((dx, dy) => {
+          g.beginPath();
+          g.ellipse(x + dx, y + dy, r, r * (0.6 + rnd() * 0.6), rnd() * Math.PI, 0, Math.PI * 2);
+          g.fill();
+        });
+      }
+    } else {
+      const count = kind === "mottle" ? 90 : 60;
+      for (let i = 0; i < count; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = (kind === "mottle" ? 8 : 14) + rnd() * 26;
+        const shade = Math.round((kind === "mottle" ? 222 : 236) + rnd() * 16);
+        wrap((dx, dy) => {
+          const gradient = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+          gradient.addColorStop(0, `rgba(${shade},${shade},${shade},0.6)`);
+          gradient.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = gradient;
+          g.fillRect(x + dx - r, y + dy - r, r * 2, r * 2);
+        });
+      }
+    }
+    const t = new THREE.CanvasTexture(canvas);
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.colorSpace = THREE.SRGBColorSpace;
+    const scale = kind === "fiber" ? 0.45 : kind === "bone" ? 0.35 : 0.25;
+    t.repeat.set(scale, scale);
+    t.anisotropy = 4;
+    texture = t;
+  }
+  grainCache.set(kind, texture);
+  return texture;
+}
+
+/** 区分ごとの切り口の色と手ざわり。動きの主役（舌・咽頭・喉頭・食道）ははっきり、まわり（脳・首の筋）は落ち着いた色に */
+const LOOK: Record<string, { color: string; grain?: Grain; roughness?: number; clearcoat?: number }> = {
+  soft: { color: "#eec7ae", grain: "soft", roughness: 0.75 },
+  skin: { color: "#e2a98f", roughness: 0.6 },
+  "muscle-neck": { color: "#ad6a60", grain: "fiber", roughness: 0.65 },
+  "muscle-prevertebral": { color: "#ac5c55", grain: "fiber", roughness: 0.65 },
+  brain: { color: "#cfb0aa", grain: "mottle", roughness: 0.7 },
+  cerebellum: { color: "#c3a09a", grain: "mottle", roughness: 0.7 },
+  brainstem: { color: "#e5d3c7", grain: "mottle", roughness: 0.7 },
+  white: { color: "#f2ebe1", grain: "soft", roughness: 0.7 },
+  csf: { color: "#b6d0de", roughness: 0.25, clearcoat: 0.6 },
+  dura: { color: "#d1c6b3", roughness: 0.6 },
+  cord: { color: "#ecdfd0", grain: "soft", roughness: 0.7 },
+  ligament: { color: "#e8e0cc", grain: "fiber", roughness: 0.55 },
+  bone: { color: "#f5edda", grain: "bone", roughness: 0.7 },
+  mandible: { color: "#f5edda", grain: "bone", roughness: 0.7 },
+  hyoid: { color: "#f3e7cc", grain: "bone", roughness: 0.6 },
+  disc: { color: "#c5d6dd", grain: "fiber", roughness: 0.45 },
+  tooth: { color: "#fbf7ec", roughness: 0.28, clearcoat: 0.5 },
+  gingiva: { color: "#dd8f8f", roughness: 0.4, clearcoat: 0.4 },
+  "muscle-hyoid": { color: "#b9443f", grain: "fiber", roughness: 0.55 },
+  tongue: { color: "#cc4f4a", grain: "fiber", roughness: 0.5 },
+  pharynx: { color: "#c0433f", grain: "fiber", roughness: 0.5 },
+  esophagus: { color: "#c8665a", grain: "fiber", roughness: 0.5 },
+  gland: { color: "#9d4740", grain: "mottle", roughness: 0.55 },
+  cartilage: { color: "#cfe0e2", roughness: 0.32, clearcoat: 0.45 },
+  trachea: { color: "#d2e2e4", roughness: 0.32, clearcoat: 0.45 },
+  "larynx-muscle": { color: "#b04b45", grain: "fiber", roughness: 0.55 },
+  fold: { color: "#f1c4b4", roughness: 0.35, clearcoat: 0.5 },
+};
+
+/** 区分 → タップしたときの名前（と図鑑の語） */
+const CAT_PICK: Record<string, string> = {
+  soft: "soft", skin: "skin", "muscle-neck": "neck-muscles", "muscle-prevertebral": "prevertebral", brain: "brain", cerebellum: "cerebellum",
+  brainstem: "brainstem", white: "brain", csf: "ventricles", dura: "dura", cord: "spinal-cord", ligament: "ligament", bone: "bone", mandible: "mandible",
+  hyoid: "hyoid-bone", disc: "disc", tooth: "teeth", gingiva: "gingiva", "muscle-hyoid": "suprahyoid", tongue: "tongue", pharynx: "pharynx",
+  esophagus: "esophagus", gland: "thyroid-gland", cartilage: "larynx-cartilage", trachea: "trachea", "larynx-muscle": "larynx", fold: "vocal-fold",
+};
+
+function physical(color: string, roughness: number, clearcoat = 0, map: THREE.Texture | null = null): THREE.MeshPhysicalMaterial {
+  return new THREE.MeshPhysicalMaterial({ color, roughness, metalness: 0, clearcoat, clearcoatRoughness: 0.28, map });
+}
+
+/** 中心線と太さから板の輪郭（両側へ太さの半分ずつ。先は丸く） */
+function ribbon(center: P2[], width: number[], samples = 28): P2[] {
+  const curve = new THREE.CatmullRomCurve3(center.map(([a, y]) => new THREE.Vector3(a, y, 0)), false, "centripetal");
+  const left: P2[] = [];
+  const right: P2[] = [];
+  const widthAt = (t: number) => {
+    const f = t * (width.length - 1);
+    const i = Math.min(width.length - 2, Math.floor(f));
+    const k = f - i;
+    return width[i] + (width[i + 1] - width[i]) * (k * k * (3 - 2 * k));
+  };
+  for (let i = 0; i <= samples; i++) {
+    const t = i / samples;
+    const p = curve.getPointAt(t);
+    const d = curve.getTangentAt(t);
+    const w = widthAt(t) / 2;
+    left.push([p.x - d.y * w, p.y + d.x * w]);
+    right.push([p.x + d.y * w, p.y - d.x * w]);
+  }
+  const end = curve.getPointAt(1);
+  const d = curve.getTangentAt(1);
+  const tipR = widthAt(1) / 2;
+  const cap: P2[] = [];
+  for (let k = 1; k < 6; k++) {
+    const ang = Math.PI / 2 - (Math.PI * k) / 6;
+    // 先の丸み: 左から右へ前を回る
+    const cx = Math.cos(ang);
+    const sx = Math.sin(ang);
+    cap.push([end.x + d.x * tipR * cx - d.y * tipR * sx, end.y + d.y * tipR * cx + d.x * tipR * sx]);
+  }
+  return [...left, ...cap, ...right.reverse()];
+}
+
+// ---------------------------------------------------------------- 模型
 
 export function buildSwallow(): SchematicModel {
-  // 板は a（前）・y（上）の平面に作り、y 軸のまわりに -90° 回して a を体の前（+z）、厚みを左右（x）にする
+  // 板は a（前）・y（上）の平面に作り、y 軸のまわりに -90° 回して a を体の前（+z）、奥行き（本人の左）を +x にする
   const root = new THREE.Group();
   const plane = new THREE.Group();
   plane.rotation.y = -Math.PI / 2;
   root.add(plane);
+  /** 板の (a, y, 手前からの高さ z) → 体の座標（plane の回転: 板の z → 体の -x） */
+  const toWorld = (a: number, y: number, z = 0.4): Vec3 => [-z, y, a];
   const tags: SchematicTagSpec[] = [];
-  const tag = (key: string, text: string, kind: string, at: [number, number], note?: string, only?: string) => {
-    const t: SchematicTagSpec = { key, text, kind, at: toWorld(at[0], at[1], 1.8), note, only, minor: ["hard-palate", "nasal", "spine", "trachea"].includes(key) };
+  const tag = (key: string, text: string, kind: string, at: P2, note?: string, only?: string) => {
+    const t: SchematicTagSpec = { key, text, kind, at: toWorld(at[0], at[1]), note, only, minor: ["hard-palate", "nasal", "spine", "trachea"].includes(key) };
     tags.push(t);
     return t;
   };
 
-  // ---------------------------------------------------------------- 形の材質
-  const bone = plastic("#efe6d6");
-  const cartilage = plastic("#dccfae");
-  const mucosa = plastic("#d47a7a", { roughness: 0.55 });
-  const muscle = plastic("#c15f5f", { roughness: 0.6 });
-  const tongueMat = plastic("#d86c6c", { roughness: 0.5 });
-  const skin = clear("#f6dccf", 0.05);
-
-  // 輪郭（顔と首。うすく）
-  const profile = new Plate(plane, skin, "skin", DEPTH * 3.2);
-  profile.set(smoothLoop([[8.2, 7.2], [7.0, 10.5], [3.6, 13.4], [-2.4, 14.4], [-7.6, 12.4], [-9.4, 6], [-8.6, -2], [-7.4, -17], [4.2, -17], [4.2, -6.4], [5.2, -2.2], [7.4, -0.6], [7.8, 1.6], [7.2, 3.0], [8.0, 4.6], [9.4, 6.6]], 80));
-  profile.mesh.position.z = 0;
-  // 頸椎（椎体）
-  for (let k = 0; k < 7; k++) {
-    const y = 6.4 - k * 2.9;
-    const v = new Plate(plane, bone, "cervical-vertebrae");
-    v.set([[-3.9, y + 1.1], [-5.9, y + 1.1], [-5.9, y - 1.1], [-3.9, y - 1.1]]);
+  // ---------------------------------------------------------------- 断面の板
+  const wall = physical("#b9625c", 0.36, 0.55);
+  const skinSide = physical("#e2a98f", 0.55, 0.1);
+  const warped: Warped[] = [];
+  for (const [order, region] of REGIONS.entries()) {
+    if (region.cat === "air" || region.cat === "sinus") continue;
+    const look = LOOK[region.cat] ?? { color: "#ff00ff" };
+    const cap = physical(look.color, look.roughness ?? 0.6, look.clearcoat ?? 0, look.grain ? grain(look.grain) : null);
+    const mesh = new THREE.Mesh(slab(region.shapes, D), [cap, region.cat === "skin" ? skinSide : wall]);
+    mesh.userData.pick = CAT_PICK[region.cat] ?? region.cat;
+    // 区分は 0.25mm ずつ重ねてあるので、塗る順の後の区分を少し手前に（重なった所がちらつかない）。皮膚は外の縁なので手前に
+    mesh.position.z = (region.cat === "skin" ? REGIONS.length : order) * 0.001;
+    plane.add(mesh);
+    const w = new Warped(mesh);
+    if (w.moving) warped.push(w);
   }
-  // 硬口蓋（鼻腔の床・口の天井）と上の歯
-  new Plate(plane, bone, "hard-palate").set(smoothLoop([[6.2, 5.6], [3.6, 5.5], [0.8, 5.25], [0.6, 4.7], [3.6, 4.85], [6.2, 4.9]], 40));
-  new Plate(plane, bone, "teeth").set([[6.3, 4.9], [5.6, 4.9], [5.7, 3.6], [6.4, 3.6]]);
-  // 下顎（オトガイと体。舌の下）
-  new Plate(plane, bone, "mandible").set(smoothLoop([[6.6, 3.2], [7.0, 0.2], [5.4, -1.0], [2.6, -0.6], [2.4, 0.1], [5.0, -0.2], [5.8, 0.8], [5.8, 3.2]], 50));
-  // 鼻腔の天井と鼻咽頭の後ろ（咽頭の上の壁）
-  new Plate(plane, mucosa, "nasal-cavity").set(smoothLoop([[7.2, 9.2], [3.2, 10.4], [-1.0, 10.2], [-3.2, 8.6], [-3.4, 7.8], [-1.2, 9.2], [3.0, 9.6], [7.0, 8.6]], 50));
+  // 空気の道と副鼻腔の奥の壁（本人の左の、咽頭・鼻腔の外側の壁の粘膜）。ぬれた粘膜のつや
+  const farWall = new THREE.Mesh(slab([...shapesOfCat("air"), ...shapesOfCat("sinus")], 0.01, -D + 0.005, 0.28, false), physical("#8f3b3a", 0.5, 0.35));
+  farWall.userData.pick = "lumen";
+  plane.add(farWall);
+  warped.push(new Warped(farWall));
+  // 鼻腔の外側の壁の鼻甲介（正中から 1.1cm 外の切り口の形を、奥の壁に浮き出させる）
+  const conchae = new THREE.Mesh(slab(SECTION.conchae as SectionShape[], 1.0, -D + 1.0, 99), [physical("#c0625e", 0.32, 0.8), physical("#b2544f", 0.34, 0.7)]);
+  conchae.userData.pick = "nasal-concha";
+  plane.add(conchae);
 
-  // ---------------------------------------------------------------- 動く板
-  const tongue = new Plate(plane, tongueMat, "tongue");
-  const velum = new Plate(plane, mucosa, "soft-palate");
-  const back = new Plate(plane, muscle, "pharynx");
-  const front = new Plate(plane, muscle, "esophagus");
-  const epiglottis = new Plate(plane, cartilage, "epiglottis", DEPTH * 0.8);
-  const hyoid = new Plate(plane, bone, "hyoid-bone", DEPTH * 1.4);
-  const thyroid = new Plate(plane, cartilage, "thyroid-cartilage");
-  const cricoid = new Plate(plane, cartilage, "cricoid-cartilage");
-  const arytenoid = new Plate(plane, mucosa, "larynx");
-  const folds = new Plate(plane, plastic("#e8d6c4"), "vocal-fold", DEPTH * 0.8);
-  const trachea = new Plate(plane, clear("#dccfae", 0.75), "trachea");
-  const bolusMesh = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 18), plastic("#e8b450", { roughness: 0.35 }));
+  // ---------------------------------------------------------------- 別の板（軟口蓋・喉頭蓋・声帯・前庭ひだ・食塊）
+  const mucosa = physical("#df9188", 0.3, 0.8);
+  const velum = new THREE.Mesh(new THREE.BufferGeometry(), [physical("#d9776f", 0.42, 0.3, grain("fiber")), mucosa]);
+  velum.userData.pick = "soft-palate";
+  velum.frustumCulled = false;
+  plane.add(velum);
+  // 喉頭蓋: 切り口の形（軟骨）を、粘膜の厚みの分だけ太らせる（付け根から先への線に直角に 1.8 倍。細いままだと見えにくかった）
+  const epiCut = (SECTION.epiglottis as SectionShape[])[0].outer.map(([a, y]): P2 => [a, y]);
+  const epiPivot = epiCut.reduce((p, q) => (q[1] < p[1] ? q : p));
+  const epiTip = epiCut.reduce((p, q) => (q[1] > p[1] ? q : p));
+  const epiLen = Math.hypot(epiTip[0] - epiPivot[0], epiTip[1] - epiPivot[1]);
+  const epiAxis: P2 = [(epiTip[0] - epiPivot[0]) / epiLen, (epiTip[1] - epiPivot[1]) / epiLen];
+  const epiMidOff = epiCut.reduce((m, [a, y]) => m + ((a - epiPivot[0]) * -epiAxis[1] + (y - epiPivot[1]) * epiAxis[0]) / epiCut.length, 0);
+  const epiRest = epiCut.map(([a, y]): P2 => {
+    const along = (a - epiPivot[0]) * epiAxis[0] + (y - epiPivot[1]) * epiAxis[1];
+    const across = (a - epiPivot[0]) * -epiAxis[1] + (y - epiPivot[1]) * epiAxis[0];
+    const wide = epiMidOff + (across - epiMidOff) * 1.8;
+    return [epiPivot[0] + epiAxis[0] * along - epiAxis[1] * wide, epiPivot[1] + epiAxis[1] * along + epiAxis[0] * wide];
+  });
+  const epiglottis = new THREE.Mesh(new THREE.BufferGeometry(), [physical("#f0cf9e", 0.34, 0.6), mucosa]);
+  epiglottis.userData.pick = "epiglottis";
+  epiglottis.frustumCulled = false;
+  plane.add(epiglottis);
+  // 声帯・前庭ひだ: 喉頭の外側の壁から真ん中へ寄る（声門が閉じると、切り口の声門裂を埋める）
+  const vocal = new THREE.Mesh(slab(outlineShape(smoothLoop([[-0.05, -2.42], [0.5, -2.36], [1.05, -2.4], [1.0, -2.6], [0.45, -2.62], [-0.05, -2.56]], 24)), 0.9, 0, 99),
+    [physical("#f4d7c8", 0.3, 0.7), mucosa]);
+  vocal.userData.pick = "vocal-fold";
+  const vestibular = new THREE.Mesh(slab(outlineShape(smoothLoop([[-0.05, -2.08], [0.55, -2.04], [1.1, -2.1], [1.05, -2.24], [0.5, -2.25], [-0.05, -2.2]], 24)), 0.9, 0, 99),
+    [physical("#e3a596", 0.32, 0.7), mucosa]);
+  vestibular.userData.pick = "vestibular-fold";
+  plane.add(vocal, vestibular);
+
+  const BOLUS_RINGS = 30;
+  const BOLUS_SEG = 18;
+  const bolusGeometry = new THREE.BufferGeometry();
+  const bolusPos = new Float32Array((BOLUS_RINGS + 1) * BOLUS_SEG * 3);
+  bolusGeometry.setAttribute("position", new THREE.BufferAttribute(bolusPos, 3).setUsage(THREE.DynamicDrawUsage));
+  const bolusIndex: number[] = [];
+  for (let i = 0; i < BOLUS_RINGS; i++) {
+    for (let j = 0; j < BOLUS_SEG; j++) {
+      const a = i * BOLUS_SEG + j;
+      const b = i * BOLUS_SEG + ((j + 1) % BOLUS_SEG);
+      const c = a + BOLUS_SEG;
+      const d = b + BOLUS_SEG;
+      bolusIndex.push(a, c, b, b, c, d);
+    }
+  }
+  bolusGeometry.setIndex(bolusIndex);
+  const bolusMesh = new THREE.Mesh(bolusGeometry, new THREE.MeshPhysicalMaterial({
+    color: "#e9ad3e", roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.12, sheen: 0.4, sheenColor: new THREE.Color("#fff1c8"), emissive: "#3a2200",
+  }));
   bolusMesh.userData.pick = "bolus";
+  bolusMesh.frustumCulled = false;
   plane.add(bolusMesh);
-  const cough = new THREE.Mesh(new THREE.SphereGeometry(1, 16, 12), clear("#ff6b6b", 0.35, { emissive: "#5a0a0a" }));
+  const cough = new THREE.Mesh(new THREE.SphereGeometry(1, 20, 14), new THREE.MeshStandardMaterial({
+    color: "#ff8a7a", transparent: true, opacity: 0.32, depthWrite: false, emissive: "#5a0a0a", roughness: 0.3,
+  }));
   cough.visible = false;
   plane.add(cough);
 
+  // 見る所の枠（見えない箱。frameSchematic はこれを囲むように映す）
+  const frameBox = (a0: number, a1: number, y0: number, y1: number) => {
+    const box = new THREE.Mesh(new THREE.BoxGeometry(a1 - a0, y1 - y0, D), new THREE.MeshBasicMaterial());
+    box.position.set((a0 + a1) / 2, (y0 + y1) / 2, -D / 2);
+    box.visible = false;
+    box.userData.pick = false;
+    plane.add(box);
+    return box;
+  };
+  const frameMain = frameBox(-4.5, 10, -11, 8.8);
+  const frameThroat = frameBox(-2.6, 4.6, -5.2, 5.8);
+
   // ---------------------------------------------------------------- 札
-  tag("tongue", "舌", "organ", [3.4, 2.4]);
-  tag("hard-palate", "硬口蓋", "note", [3.6, 6.1]);
-  const velumTag = tag("soft-palate", "軟口蓋", "valve", [0, 3.4]);
-  tag("nasal", "鼻腔", "note", [3.2, 8.1]);
-  const pharynxTag = tag("pharynx", "咽頭", "vessel", [-2.2, 3.4]);
-  const epiTag = tag("epiglottis", "喉頭蓋", "valve", [0.3, 0.8]);
-  const hyoidTag = tag("hyoid", "舌骨", "chamber", [1.8, -1.4]);
-  const larynxTag = tag("larynx", "喉頭（声門）", "chamber", [1.0, -4.6]);
-  tag("trachea", "気管", "vessel", [1.4, -10]);
-  const uesTag = tag("ues", "食道入口部（輪状咽頭筋）", "valve", [-1.4, -6.6]);
-  tag("esophagus", "食道", "vessel", [-1.4, -12]);
-  const bolusTag = tag("bolus", "食塊", "tracer", [2.8, 4.7]);
-  tag("spine", "頸椎", "note", [-4.9, -3]);
-  const aspTag = tag("aspiration", "気管へ入る（誤嚥）", "tracer", [1.0, -6], undefined, "aspiration");
-  const coughTag = tag("cough", "むせる（咳で出す）", "tracer", [1.2, -3], undefined, "aspiration");
-  const breathTag = tag("breath", "息", "note", [1.0, -8.2]);
+  tag("tongue", "舌", "organ", [3.6, 2.0]);
+  tag("hard-palate", "硬口蓋", "note", [4.6, 4.85]);
+  const velumTag = tag("soft-palate", "軟口蓋", "valve", [1.8, 3.6]);
+  tag("nasal", "鼻腔", "note", [5.4, 6.9]);
+  const pharynxTag = tag("pharynx", "咽頭", "vessel", [-0.2, 2.6]);
+  const epiTag = tag("epiglottis", "喉頭蓋", "valve", [1.1, 0.4]);
+  const hyoidTag = tag("hyoid", "舌骨", "chamber", [2.5, -0.2]);
+  const larynxTag = tag("larynx", "喉頭（声門）", "chamber", [0.6, -2.45]);
+  tag("trachea", "気管", "vessel", [0.25, -7.5]);
+  const uesTag = tag("ues", "食道入口部（輪状咽頭筋）", "valve", [-0.8, -3.7]);
+  tag("esophagus", "食道", "vessel", [-1.7, -9.5]);
+  const bolusTag = tag("bolus", "食塊", "tracer", [4.4, 4.1]);
+  tag("spine", "頸椎", "note", [-3.2, -1.0]);
+  const aspTag = tag("aspiration", "気管へ入る（誤嚥）", "tracer", [0.4, -3.8], undefined, "aspiration");
+  const coughTag = tag("cough", "むせる（咳で出す）", "tracer", [0.6, -1.5], undefined, "aspiration");
+  const breathTag = tag("breath", "息", "note", [0.9, -10.5]);
 
-  // 空気の道（鼻から気管へ）と、誤嚥の粒の道（咽頭 → 喉頭 → 気管）
-  const airPath = Polyline.of(([[7.4, 7.4], [4.0, 7.6], [0.4, 7.8], [-2.0, 6.4], [-1.8, 2.8], [-1.2, 0], [0.6, -2.4], [1.0, -4.4], [1.2, -7], [1.2, -12.5]] as P2[]).map(([a, y]) => [a, y, 0] as Vec3));
-  const aspPath = Polyline.of(([[-1.3, 0.4], [-0.4, -1.6], [0.8, -3.6], [1.1, -6], [1.2, -9]] as P2[]).map(([a, y]) => [a, y, 0] as Vec3));
-  const AIR = 34;
-  const ASP = 10;
-  const air = Array.from({ length: AIR }, (_, i) => (i + 0.37 * (i % 3)) / AIR);
-  const tmp = new Float32Array(3);
-  const v = new THREE.Vector3();
+  // 空気の道（鼻の穴 → 鼻腔 → 鼻咽頭 → 中咽頭 → 喉頭 → 気管）と、誤嚥の粒の道（喉頭の入口 → 声門 → 気管）
+  const airRest = new Path2(resample([[9.5, 4.72], [8.6, 5.5], [6.6, 6.2], [4.2, 6.4], [2.2, 6.2], [0.9, 5.5], [0.4, 4.2], [0.45, 2.6], [0.5, 1.0],
+    [0.45, -0.8], [0.5, -2.0], [0.5, -2.45], [0.3, -3.4], [0.2, -5.0], [0.2, -8.5], [0.2, -12.6]], 0.2));
+  const aspRest = new Path2(resample([[0.3, -0.6], [0.35, -1.8], [0.5, -2.45], [0.3, -3.4], [0.2, -5.0], [0.2, -8.0]], 0.2));
+  const AIR_DOTS = 40;
+  const ASP_DOTS = 12;
+  const air = Array.from({ length: AIR_DOTS }, (_, i) => (i + 0.37 * (i % 3)) / AIR_DOTS);
+  const tmp: P2 = [0, 0];
 
-  function toWorld(a: number, y: number, x = 0): Vec3 {
-    // plane の回転（y 軸のまわりに -90°）: 板の (a, y, z) → 体の (x = -z, y, z = a)
-    return [-x, y, a];
-  }
+  const field: Field = { ta: 0, ty: 0, contact: 7, press: 0, tip: 0, base: 0, waveY: 0, wave: 0, ridge: 0, tail: 0, head: 0, open: 0, ues: 0, peri: 0, r: 0.5 };
+  /** 安静の点（a, y）を、場でずらした所（食塊の所を開く項は入れない） */
+  const moved = (a: number, y: number): P2 => {
+    displace(field, a, y, NaN, NaN, tmp, false);
+    return [a + tmp[0], y + tmp[1]];
+  };
+  const setPlate = (mesh: THREE.Mesh, outline: P2[], depth: number, front = 0) => {
+    mesh.geometry.dispose();
+    mesh.geometry = slab(outlineShape(outline), depth, front, 99);
+  };
 
   return {
     root,
     tags,
-    views: [["右から", [-1, 0.06, 0.05]], ["斜め", [-0.85, 0.25, 0.5]], ["のど", [-1, 0.06, 0.05], undefined, 1.7]],
-    zoom: 1.08,
-    dots: { capacity: AIR + ASP, radius: 0.0026, style: "plain" },
+    views: [["右から", [-1, 0.06, 0.05], frameMain], ["のど", [-1, 0.06, 0.05], frameThroat], ["頭全体", [-1, 0.06, 0.05]], ["斜め", [-0.8, 0.28, 0.55], frameMain]],
+    zoom: 1,
+    dots: { capacity: AIR_DOTS + ASP_DOTS, radius: 0.0022, style: "plain" },
     options: { label: "飲み込み方", values: [{ value: "normal", label: "ふつう" }, { value: "aspiration", label: "誤嚥（喉頭が閉じきらない）" }], initial: "normal" },
     picks: {
-      tongue: ["舌", "tongue"], "soft-palate": ["軟口蓋", "soft-palate"], "hard-palate": ["硬口蓋", "hard-palate"], pharynx: ["咽頭の後ろの壁（咽頭収縮筋）", "pharynx"],
-      esophagus: ["食道", "esophagus"], epiglottis: ["喉頭蓋", "epiglottis"], "hyoid-bone": ["舌骨", "hyoid-bone"], "thyroid-cartilage": ["甲状軟骨", "thyroid-cartilage"],
-      "cricoid-cartilage": ["輪状軟骨", "cricoid-cartilage"], larynx: ["喉頭", "larynx"], "vocal-fold": ["声帯（声門）", "vocal-fold"], trachea: ["気管", "trachea"],
-      bolus: ["食塊（飲み込む食べ物）"], "cervical-vertebrae": ["頸椎", "cervical-vertebrae"], mandible: ["下顎骨", "mandible"], teeth: ["歯"], "nasal-cavity": ["鼻腔", "nasal-cavity"], skin: ["顔と首の輪郭"],
+      tongue: ["舌", "tongue"], "soft-palate": ["軟口蓋", "soft-palate"], bone: ["骨（頭蓋骨・頸椎・胸骨）"], pharynx: ["咽頭収縮筋（咽頭の後ろの壁）", "pharynx"],
+      esophagus: ["食道", "esophagus"], epiglottis: ["喉頭蓋", "epiglottis"], "hyoid-bone": ["舌骨", "hyoid-bone"], "larynx-cartilage": ["喉頭の軟骨（甲状軟骨・輪状軟骨・披裂軟骨）", "larynx"],
+      larynx: ["喉頭の筋", "larynx"], "vocal-fold": ["声帯", "vocal-fold"], "vestibular-fold": ["前庭ひだ（仮声帯）", "vestibular-fold"], trachea: ["気管（気管軟骨）", "trachea"],
+      bolus: ["食塊（飲み込む食べ物）"], mandible: ["下顎骨（オトガイ）", "mandible"], teeth: ["歯（切歯）"], gingiva: ["歯肉"], "nasal-concha": ["鼻甲介（鼻腔の外側の壁）", "nasal-cavity"],
+      skin: ["皮膚"], soft: ["皮下組織・結合組織"], "neck-muscles": ["首・背中・顔の筋"], prevertebral: ["椎前筋（頸長筋・頭長筋）"], brain: ["大脳"],
+      cerebellum: ["小脳", "cerebellum"], brainstem: ["脳幹・間脳"], ventricles: ["脳室（脳脊髄液）"], dura: ["硬膜・大脳鎌"], "spinal-cord": ["脊髄", "spinal-cord"],
+      ligament: ["靱帯"], disc: ["椎間板", "intervertebral-disc"], suprahyoid: ["舌骨上筋（オトガイ舌骨筋・顎舌骨筋）", "geniohyoid"], "thyroid-gland": ["甲状腺", "thyroid-gland"],
+      lumen: ["空気の道の外側の壁（粘膜）"],
     },
     update(u: number, dt: number, ctx: { dots: Dots | null; option: string }) {
       const asp = ctx.option === "aspiration";
-      const s = swallowState(u);
-      const elev = s.elevate * (asp ? 0.45 : 1);
-      const epi = s.epiglottis * (asp ? 0.35 : 1);
-      const glot = s.glottis * (asp ? 0.2 : 1);
-      const dA = 0.9 * elev;
-      const dY = 2.0 * elev;
-      const b = bolusAt(u);
+      const now = fieldAt(u, ctx.option);
+      const { s, show, sc, shape, tail, head, tailY, elev, epi, glot } = now;
+      Object.assign(field, now.field);
+      for (const w of warped) w.apply(field);
 
-      // 舌: 先が口蓋へ、山が前から後ろへ動いて食塊を押し、舌根が後ろへ
-      const humpA = 4.4 - 4.2 * s.hump;
-      const raise = (a: number) => s.humpOn * 1.1 * Math.exp(-(((a - humpA) / 1.0) ** 2));
-      const tongueOutline: P2[] = [
-        [5.6, 2.9 + 1.4 * s.tip], [4.6, 3.6 + 0.85 * s.tip + raise(4.6)], [3.6, 3.75 + raise(3.6)], [2.6, 3.65 + raise(2.6)], [1.6, 3.55 + raise(1.6)],
-        [0.7 - 1.2 * s.base, 3.0 + raise(0.7)], [0.05 - 1.4 * s.base, 1.7 + 0.3 * dY], [-0.1 - 1.0 * s.base + dA * 0.4, 0.5 + 0.5 * dY],
-        [0.7 + dA, -0.6 + 0.6 * dY], [2.6 + dA * 0.4, -0.5 + 0.3 * dY], [4.6, 0.4], [5.6, 2.0 + 0.6 * s.tip],
-      ];
-      tongue.set(smoothLoop(tongueOutline, 64));
-      // 軟口蓋: 硬口蓋の後ろの端を軸に、垂れた所から後ろ上へ（鼻咽頭をふさぐ）
-      const ang = THREE.MathUtils.degToRad(-125 - 50 * s.velum);
-      const pivot: P2 = [0.8, 4.9];
-      const dir: P2 = [Math.cos(ang), Math.sin(ang)];
-      const nrm: P2 = [-dir[1], dir[0]];
-      const len = 3.2;
-      velum.set(smoothLoop([
-        [pivot[0] + nrm[0] * 0.35, pivot[1] + nrm[1] * 0.35], [pivot[0] + dir[0] * len * 0.6 + nrm[0] * 0.42, pivot[1] + dir[1] * len * 0.6 + nrm[1] * 0.42],
-        [pivot[0] + dir[0] * len, pivot[1] + dir[1] * len], [pivot[0] + dir[0] * len * 0.6 - nrm[0] * 0.42, pivot[1] + dir[1] * len * 0.6 - nrm[1] * 0.42],
-        [pivot[0] - nrm[0] * 0.35, pivot[1] - nrm[1] * 0.35],
-      ], 30));
-      velumTag.at = toWorld(pivot[0] + dir[0] * len * 0.7, pivot[1] + dir[1] * len * 0.7, 1.8);
+      // 軟口蓋: 硬口蓋の後ろの端から垂れた所 → 後ろ上へ上がって、Passavant 隆起と合わさり鼻咽頭をふさぐ
+      const v = s.velum;
+      const rest: P2[] = [[2.95, 4.62], [2.15, 4.18], [1.55, 3.45], [1.15, 2.7]];
+      const up: P2[] = [[2.95, 4.62], [1.95, 4.62], [0.95, 4.5], [0.28, 4.3]];
+      const knee = Math.sin(Math.PI * v) * 0.18;
+      const center = rest.map((p, i): P2 => [p[0] + (up[i][0] - p[0]) * v, p[1] + (up[i][1] - p[1]) * v + (i === 2 ? knee : 0)]);
+      setPlate(velum, ribbon(center, [0.62, 0.95, 0.82, 0.5 + 0.1 * (1 - v)]), D);
+      velumTag.at = toWorld(center[2][0], center[2][1] + 0.6);
+      velumTag.note = v > 0.5 ? "鼻へ行く道をふさぐ" : undefined;
 
-      // 咽頭の後ろの壁と食道の後ろの壁: 上から下へ絞る波（咽頭収縮筋）、食塊の所だけ開く。食道入口部は閉じていて、咽頭期だけ開く
-      // 食道の前の壁は、食塊が食道へ入ると上の方まで開く
-      const frontOpen = smoothstep(-5.0, -6.6, b.y);
-      const R = 0.55 * (1 + 0.2 * (b.stretch - 1));
-      // 食塊の所で壁が開く: 食塊が咽頭へ下りてくると開きはじめ、胃へ入ると閉じる（切りかえずに大きさで）
-      const openWeight = b.show * (1 - smoothstep(0.4, 1.6, b.y));
-      const open = (y: number) => (openWeight > 0 ? openWeight * R * Math.exp(-(((y - b.y) / (R * 1.6 * b.stretch)) ** 2)) : 0);
-      // 咽頭収縮筋の絞る波: 咽頭期に起こり、食塊が胃へ入るとおさまる
-      const wave = smoothstep(0.36, 0.39, u) * (1 - smoothstep(0.82, 0.86, u));
-      const squeeze = (y: number) => wave * 0.9 * Math.exp(-(((y - (b.y + 1.5 * b.stretch)) / 0.9) ** 2));
-      const backEdge = (y: number) => {
-        const pharynx = -2.55;
-        const eso = -1.5;
-        const t = smoothstep(-5.2, -6.6, y);
-        const base = pharynx + (eso - pharynx) * t;
-        const uesOpen = s.ues * (asp ? 0.6 : 1) * 0.7 * Math.exp(-(((y + 6.2) / 0.9) ** 2));
-        return base + squeeze(y) * (y < 6 ? 1 : 0) - open(y) - uesOpen;
-      };
-      const ys: number[] = [];
-      for (let y = 8; y >= -16.5; y -= 0.35) ys.push(y);
-      back.set([...ys.map((y): P2 => [backEdge(y), y]), [-3.4, -16.5], [-3.4, 8]]);
-      // 食道の前の壁（気管の後ろ）: 輪状軟骨の下から
-      const frontEdge = (y: number) => -1.3 + open(y) * (y < -5.6 ? 1 : frontOpen) + s.ues * (asp ? 0.6 : 1) * 0.5 * Math.exp(-(((y + 6.2) / 0.9) ** 2)) - squeeze(y) * (y < -6 ? 0.8 : 0);
-      const fys = ys.filter((y) => y <= -5.8 + dY * 0.4);
-      front.set([...fys.map((y): P2 => [frontEdge(y), y]), [-0.2, -16.5], [-0.2, fys[0]]]);
+      // 喉頭蓋: 付け根（場について行く）を中心に、後ろ下へ倒れて喉頭の入口をふさぐ。先ほど多く曲がる
+      const pivot = moved(epiPivot[0], epiPivot[1]);
+      const theta = THREE.MathUtils.degToRad(102) * epi;
+      const epiOutline = epiRest.map(([a, y]): P2 => {
+        const ra = a - epiPivot[0];
+        const ry = y - epiPivot[1];
+        const along = Math.max(0, Math.min(1, (ra * (epiTip[0] - epiPivot[0]) + ry * (epiTip[1] - epiPivot[1])) / (epiLen * epiLen)));
+        const t = theta * (0.82 + 0.3 * along);
+        return [pivot[0] + ra * Math.cos(t) - ry * Math.sin(t), pivot[1] + ra * Math.sin(t) + ry * Math.cos(t)];
+      });
+      setPlate(epiglottis, epiOutline, 1.5);
+      const epiMid = epiOutline.reduce((acc, p) => [acc[0] + p[0] / epiOutline.length, acc[1] + p[1] / epiOutline.length], [0, 0]);
+      epiTag.at = toWorld(epiMid[0], epiMid[1]);
+      epiTag.note = epi > 0.5 ? "倒れて喉頭の入口をふさぐ" : undefined;
 
-      // 舌骨・喉頭（甲状軟骨・輪状軟骨・披裂部・声帯）・気管: 一緒に前上へ
-      const m = (pts: P2[]) => pts.map(([a, y]): P2 => [a + dA, y + dY]);
-      hyoid.set(smoothLoop(m([[0.6, -0.8], [1.9, -0.7], [2.1, -1.2], [0.7, -1.4]]), 20));
-      thyroid.set(smoothLoop(m([[1.4, -1.9], [2.6, -2.3], [2.5, -4.6], [1.9, -4.8], [1.9, -2.6]]), 30));
-      cricoid.set(smoothLoop(m([[0.2, -4.9], [2.2, -5.0], [2.1, -6.1], [0.2, -6.4], [-0.25, -5.6]]), 30));
-      arytenoid.set(smoothLoop(m([[-0.3, -2.0], [0.2, -2.2], [0.1, -4.7], [-0.5, -4.6]]), 24));
-      // 声門: 閉じると声帯が真ん中で合わさる
-      const gap = 0.55 * (1 - glot);
-      folds.set(m([[0.15, -4.25], [1.0 - gap, -4.4], [0.15, -4.55]]));
-      trachea.set(m([[0.35, -6.4], [2.0, -6.4], [2.0, -16.5 - dY], [0.35, -16.5 - dY]]));
-      // 喉頭蓋: 付け根（甲状軟骨の内側）を軸に、立った所から後ろ下へ倒れて喉頭の入口をふさぐ
-      const eBase: P2 = [1.1 + dA, -2.3 + dY];
-      const eAng = THREE.MathUtils.degToRad(103 + 92 * epi);
-      const eDir: P2 = [Math.cos(eAng), Math.sin(eAng)];
-      const eN: P2 = [-eDir[1], eDir[0]];
-      const eLen = 3.4;
-      epiglottis.set(smoothLoop([
-        [eBase[0] + eN[0] * 0.15, eBase[1] + eN[1] * 0.15], [eBase[0] + eDir[0] * eLen * 0.55 + eN[0] * 0.32, eBase[1] + eDir[1] * eLen * 0.55 + eN[1] * 0.32],
-        [eBase[0] + eDir[0] * eLen, eBase[1] + eDir[1] * eLen], [eBase[0] + eDir[0] * eLen * 0.55 - eN[0] * 0.22, eBase[1] + eDir[1] * eLen * 0.55 - eN[1] * 0.22],
-        [eBase[0] - eN[0] * 0.15, eBase[1] - eN[1] * 0.15],
-      ], 30));
-      epiTag.at = toWorld(eBase[0] + eDir[0] * eLen * 0.75, eBase[1] + eDir[1] * eLen * 0.75, 1.8);
-      hyoidTag.at = toWorld(1.8 + dA, -1.4 + dY, 1.8);
+      // 声帯・前庭ひだ: 喉頭と一緒に上がり、声門が閉じると真ん中（切り口）へ寄る
+      const glottisAt = moved(0.5, -2.45);
+      vocal.position.set(glottisAt[0] - 0.5, glottisAt[1] + 2.45, -0.04 - 1.25 * (1 - glot));
+      vestibular.position.set(glottisAt[0] - 0.5, glottisAt[1] + 2.45, -0.2 - 1.05 * (1 - glot * 0.85));
+
+      // 食塊: 道すじに沿った管（真ん中が太く、両端は丸い）。左右へは切り口から奥へ
+      bolusMesh.visible = show > 0.02;
+      // 胃へ入って消えたら札も消す
+      bolusTag.text = show > 0.3 ? "食塊" : "";
+      if (bolusMesh.visible) {
+        const c = moved(...PATH.at(sc));
+        bolusMesh.position.set(c[0], c[1], -shape.rx * show - 0.06);
+        for (let i = 0; i <= BOLUS_RINGS; i++) {
+          const t = i / BOLUS_RINGS;
+          const si = tail + (head - tail) * t;
+          const p = moved(...PATH.at(si));
+          const q = moved(...PATH.at(si + 0.05));
+          const L = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+          const n: P2 = [-(q[1] - p[1]) / L, (q[0] - p[0]) / L];
+          // 輪の大きさ: 両端で 0 になる丸み（頭の方が少し太い）
+          const x = 2 * t - 1;
+          const prof = Math.pow(Math.max(0, 1 - x * x), 0.55) * (1 + 0.12 * x);
+          const r = shape.r * prof * show;
+          const rx = shape.rx * prof * show;
+          for (let j = 0; j < BOLUS_SEG; j++) {
+            const ang = (j / BOLUS_SEG) * Math.PI * 2;
+            const k = (i * BOLUS_SEG + j) * 3;
+            bolusPos[k] = p[0] + n[0] * r * Math.cos(ang) - c[0];
+            bolusPos[k + 1] = p[1] + n[1] * r * Math.cos(ang) - c[1];
+            bolusPos[k + 2] = rx * Math.sin(ang);
+          }
+        }
+        bolusGeometry.attributes.position.needsUpdate = true;
+        bolusGeometry.computeVertexNormals();
+        bolusTag.at = toWorld(c[0], c[1]);
+      }
+
+      // 札
+      const hy = moved(2.5, -0.2);
+      hyoidTag.at = toWorld(hy[0], hy[1]);
       hyoidTag.note = elev > 0.3 ? "前上へ" : undefined;
-      larynxTag.at = toWorld(1.0 + dA, -4.4 + dY, 1.8);
+      larynxTag.at = toWorld(glottisAt[0] + 0.3, glottisAt[1]);
       larynxTag.note = glot > 0.5 ? "声門が閉じる" : undefined;
-      velumTag.note = s.velum > 0.5 ? "鼻へ行く道をふさぐ" : undefined;
+      const ues = moved(-0.85, -3.7);
+      uesTag.at = toWorld(ues[0], ues[1]);
       uesTag.note = s.ues > 0.3 ? "開く" : "閉じている";
-      pharynxTag.note = wave > 0 && b.y > -6 ? "上から絞る" : undefined;
-
-      // 食塊
-      bolusMesh.visible = b.show > 0.02;
-      v.set(b.a, b.y, 0);
-      bolusMesh.position.copy(v);
-      bolusMesh.scale.set(b.show / Math.sqrt(b.stretch), 0.62 * b.stretch * b.show, DEPTH * 0.36 * b.show);
-      bolusTag.at = toWorld(b.a, b.y, 1.8);
+      pharynxTag.note = field.wave > 0.3 && tailY > -3.4 ? "上から絞る" : undefined;
 
       // 誤嚥: 食塊の一部が喉頭から気管へ入り、咳で押し戻される
       const aspIn = asp ? smoothstep(0.39, 0.47, u) * (1 - smoothstep(0.56, 0.64, u)) : 0;
@@ -311,41 +1134,58 @@ export function buildSwallow(): SchematicModel {
       cough.visible = coughing;
       if (coughing) {
         const t = (u - 0.55) / 0.13;
-        cough.position.set(1.0 + dA, -3 + 6 * t, 0);
-        cough.scale.setScalar(2.2 * Math.sin(Math.PI * t));
+        const at = moved(0.45, -3.4 + 5 * t);
+        cough.position.set(at[0], at[1], -0.6);
+        cough.scale.setScalar(1.6 * Math.sin(Math.PI * t));
       }
 
       // 粒: 息（鼻 → 気管。吸うと下へ・吐くと上へ。嚥下の間は止まる）と、誤嚥した食べ物
       const dots = ctx.dots;
       if (dots) {
         const flowing = (1 - s.apnea) * Math.abs(s.breath);
-        for (let i = 0; i < AIR; i++) {
-          air[i] = (air[i] + (Math.sign(s.breath) * flowing * Math.min(dt, 0.1) * 0.9 + 1)) % 1;
-          airPath.at(air[i] * airPath.length, tmp);
-          const p = toWorld(tmp[0] + (tmp[1] < -2 ? dA : 0), tmp[1] + (tmp[1] < -2 ? dY : 0), 0);
-          dots.position.set([p[0] * 0.01, p[1] * 0.01, p[2] * 0.01], i * 3);
+        const inhale = smoothstep(-0.15, 0.15, s.breath);
+        for (let i = 0; i < AIR_DOTS; i++) {
+          air[i] = (air[i] + (Math.sign(s.breath) * flowing * Math.min(dt, 0.1) * 0.8 + 1)) % 1;
+          const p = moved(...airRest.at(air[i] * airRest.length));
+          const w = toWorld(p[0], p[1], -0.5 - 0.6 * ((i * 7) % 5) / 5);
+          dots.position.set([w[0] * 0.01, w[1] * 0.01, w[2] * 0.01], i * 3);
           // 吸う（水色）・吐く（灰色）の色と大きさを、流れに合わせてなめらかに（流れが止まると小さくなって消える）
-          const inhale = smoothstep(-0.15, 0.15, s.breath);
-          dots.color.set([0.62 - 0.2 * inhale, 0.66 + 0.12 * inhale, 0.72 + 0.26 * inhale], i * 3);
+          dots.color.set([0.66 - 0.22 * inhale, 0.7 + 0.12 * inhale, 0.76 + 0.22 * inhale], i * 3);
           dots.size[i] = smoothstep(0.02, 0.14, flowing);
           dots.glow[i] = 0;
         }
-        for (let j = 0; j < ASP; j++) {
-          const k = AIR + j;
-          const f = Math.min(1, aspIn * (0.4 + 0.6 * ((j * 37) % 10) / 10)) * (coughing ? 1 - (u - 0.55) / 0.13 : 1);
-          aspPath.at(f * aspPath.length, tmp);
-          const p = toWorld(tmp[0] + dA * 0.6, tmp[1] + dY * 0.6, ((j % 3) - 1) * 0.5);
-          dots.position.set([p[0] * 0.01, p[1] * 0.01, p[2] * 0.01], k * 3);
+        for (let j = 0; j < ASP_DOTS; j++) {
+          const k = AIR_DOTS + j;
+          const f = Math.min(1, aspIn * (0.4 + (0.6 * ((j * 37) % 10)) / 10)) * (coughing ? 1 - (u - 0.55) / 0.13 : 1);
+          const p = moved(...aspRest.at(f * aspRest.length));
+          const w = toWorld(p[0], p[1], -0.3 - 0.4 * (j % 3));
+          dots.position.set([w[0] * 0.01, w[1] * 0.01, w[2] * 0.01], k * 3);
           dots.color.set([0.95, 0.66, 0.2], k * 3);
           dots.size[k] = asp ? 1.3 * smoothstep(0, 0.08, aspIn) : 0;
           dots.glow[k] = 0;
         }
       }
-      aspTag.at = toWorld(1.4 + dA * 0.6, -6.6 + dY * 0.6, 1.8);
+      const aspAt = moved(0.4, -3.8);
+      aspTag.at = toWorld(aspAt[0], aspAt[1]);
       aspTag.text = aspIn > 0.1 ? "気管へ入る（誤嚥）" : "";
       coughTag.text = coughing ? "むせる（咳で出す）" : "";
       breathTag.note = s.apnea > 0.5 ? "止まる（嚥下性無呼吸）" : s.breath > 0.15 ? "吸う" : s.breath < -0.15 ? "吐く" : undefined;
-      return { count: AIR + ASP };
+      return { count: AIR_DOTS + ASP_DOTS };
     },
+  };
+}
+
+/**
+ * テスト用: 点（安静の位置）の並びを、u の時点の場でずらした位置を返す関数。
+ * 道すじからの距離は1度だけ求める（模型の頂点と同じ求め方）
+ */
+export function swallowWarp(points: P2[], option = "normal"): (u: number) => P2[] {
+  const near = points.map(([a, y]) => pathNear(a, y));
+  return (u) => {
+    const { field } = fieldAt(u, option);
+    return points.map(([a, y], k): P2 => {
+      const [dx, dy] = displace(field, a, y, near[k][0], near[k][1], [0, 0]);
+      return [a + dx, y + dy];
+    });
   };
 }

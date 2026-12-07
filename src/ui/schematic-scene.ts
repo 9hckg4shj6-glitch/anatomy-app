@@ -34,9 +34,11 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period()),
     spans.map((span) => ({ label: info.text[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
   const frame = (from = model.views[0][1], only?: THREE.Object3D, zoom?: number) => viewer.frameSchematic(from, zoom ?? model.zoom ?? 1, only);
-  frame();
+  // 初めは見る向きの1つめ（寄せて映す部品があればそれを）
+  const first = () => frame(model.views[0][1], model.views[0][2], model.views[0][3]);
+  first();
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!ctx.signal.aborted) frame();
+    if (!ctx.signal.aborted) first();
   }));
 
   // ---------------------------------------------------------------- 札

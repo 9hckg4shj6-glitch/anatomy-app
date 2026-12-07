@@ -3,7 +3,7 @@ import { MOTIONS } from "../src/motion-list";
 import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
 import { buildSarcomere, sarcomereState } from "../src/motion-models/sarcomere";
 import type { SchematicModel } from "../src/motion-models/schematic";
-import { buildSwallow, swallowState } from "../src/motion-models/swallow";
+import { buildSwallow, swallowState, swallowWarp } from "../src/motion-models/swallow";
 import { SCHEMATIC_MOTIONS, schematicQuestion } from "../src/schematic-motions";
 
 /** 動きの図鑑の新しい模型（骨格筋の収縮・胎児循環・嚥下。docs/動きの図鑑.md「動きを増やす」） */
@@ -90,7 +90,8 @@ describe("新しい模型の動きの内容", () => {
       }
       for (const s of info.series ?? []) for (let i = 0; i < 50; i++) expect(Number.isFinite(s.value(i / 50))).toBe(true);
     }
-  });
+    // 嚥下の断面の模型（約 13 万頂点）を 180 回動かすので、ほかのテストと並ぶと 5 秒を越えることがある
+  }, 30000);
 });
 
 describe("骨格筋の収縮: 滑走説のとおり", () => {
@@ -178,4 +179,27 @@ describe("嚥下: 守りの順番", () => {
     expect(swallowState(0.63).breath).toBeLessThan(0);
     expect(swallowState(0.95).breath).toBeGreaterThan(0);
   });
+
+  // 断面は1つの場でずらす。どこかで面積が負（ヤコビアンの行列式が 0 以下）になると、面が裏返って裂けたように見える
+  it.each(["normal", "aspiration"])("断面をずらす場が、1周のどの時点でも折れ返らない（%s）", (option) => {
+    // 差分の幅は小さく（食道入口部では道すじの両側を細いすき間から広げるので、道すじをまたぐ大きな幅だと見かけの裏返りが出る）
+    const h = 0.01;
+    const grid: [number, number][] = [];
+    for (let a = -2.5; a <= 9; a += 0.15) for (let y = -12; y <= 5.6; y += 0.15) grid.push([a, y], [a + h, y], [a, y + h]);
+    const warp = swallowWarp(grid, option);
+    let worst = Infinity;
+    let at = "";
+    for (let u = 0; u < 1; u += 0.01) {
+      const q = warp(u);
+      for (let i = 0; i < q.length; i += 3) {
+        const [p, pa, py] = [q[i], q[i + 1], q[i + 2]];
+        const det = ((pa[0] - p[0]) * (py[1] - p[1]) - (pa[1] - p[1]) * (py[0] - p[0])) / (h * h);
+        if (det < worst) {
+          worst = det;
+          at = `u=${u.toFixed(2)} a=${grid[i][0].toFixed(2)} y=${grid[i][1].toFixed(2)}`;
+        }
+      }
+    }
+    expect(worst, at).toBeGreaterThan(0.05);
+  }, 120000);
 });

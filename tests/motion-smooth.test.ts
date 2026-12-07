@@ -134,7 +134,8 @@ describe("模型の動き", () => {
     }
     expect(maxStep((u) => swallowState(u).breath, 0.001)).toBeLessThan(0.05);
     expect(Math.abs(swallowState(0.9999).breath - swallowState(0).breath)).toBeLessThan(0.05);
-  });
+    // 断面の模型（約 13 万頂点）を 350 回動かすので、ほかのテストと並ぶと 5 秒を越えることがある
+  }, 30000);
 
   it("胎児循環: 1周の終わりに、生まれた後の形から次の周の初めの形へゆっくり戻る", () => {
     const model = buildFetal();
