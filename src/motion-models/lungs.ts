@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { Vec3 } from "../landmarks";
-import { arrow, clear, curvePoints, Deformer, marker, plastic, pointArrow, smoothstep, tube } from "./common";
+import { arrow, clear, curvePoints, Deformer, growArrows, marker, plastic, pointArrow, smoothstep, tube } from "./common";
 
 /**
  * 呼吸の「わかりやすい模型」: 胸郭（肋骨・肋軟骨・胸骨・脊柱）・左右の肺・気管と気管支・横隔膜・肝臓と胃。cm で作る
@@ -364,10 +364,14 @@ export function buildLungs(): LungModel {
       abdomen.position.y = -BREATH.diaphragm * 0.85 * breath;
       abdomen.position.z = 0.5 * breath;
       // 矢印は流れているときだけ（吸うと黄、吐くと灰）
+      // 流れの強さに合わせて根もとからのばす（向きが変わる所で一瞬で入れかわらないように）
       const strength = Math.min(1, Math.abs(flow) * 1.6);
-      inhale.visible = flow > 0.04;
-      exhale.visible = flow < -0.04;
-      for (const group of [inhale, exhale]) group.scale.setScalar(0.6 + 0.4 * strength);
+      const grow = (x: number) => {
+        const t = Math.min(1, Math.max(0, (x - 0.02) / 0.16));
+        return t * t * (3 - 2 * t) * (0.6 + 0.4 * strength);
+      };
+      growArrows(inhale, grow(flow));
+      growArrows(exhale, grow(-flow));
       lungMaterial.opacity = 0.56 + 0.12 * breath;
     },
     airways: [

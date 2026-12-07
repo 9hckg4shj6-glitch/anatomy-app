@@ -47,12 +47,22 @@ interface Dot {
   from: Vec3;
   /** 道へ出たときの初めの位置からなめらかにつなぐ長さ */
   blend: number;
+  /** 離れた所から移ってきた（つながない）粒。道の初めで小さい所から大きくする */
+  jumped?: boolean;
 }
+
+/** 離れた所へ移る（つながない）粒を、道の端で小さくして消し・初めで大きくして出す長さ（cm）。一瞬で跳んで見えないように */
+export const JUMP_FADE = 1.4;
+
+const fade01 = (x: number): number => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+};
 
 export class FlowNet {
   readonly count: number;
   /** 道とたまり（Tracer も読む） */
-  readonly paths = new Map<string, { spec: FlowPath; line: Polyline; width: number }>();
+  readonly paths = new Map<string, { spec: FlowPath; line: Polyline; width: number; farEnd?: boolean }>();
   readonly pools = new Map<string, { spec: FlowPool; queue: Dot[]; debt: number }>();
   private readonly dots: Dot[] = [];
   private seed = 12345;
@@ -66,6 +76,16 @@ export class FlowNet {
     this.gap = perDot * cmPerMl;
     for (const [id, spec] of Object.entries(paths)) this.paths.set(id, { spec, line: Polyline.of(spec.points), width: spec.width ?? 1 });
     for (const [id, spec] of Object.entries(pools)) this.pools.set(id, { spec, queue: [], debt: 0 });
+    // 終わりから離れた道へ移る道（心臓だけの模型の動脈の端 → 静脈の初め）は、端で粒を小さくして消す
+    for (const path of this.paths.values()) {
+      const to = path.spec.to;
+      if ("pool" in to) continue;
+      const end = path.spec.points[path.spec.points.length - 1];
+      path.farEnd = to.paths.some(([id]) => {
+        const start = this.paths.get(id)?.spec.points[0];
+        return !!start && Math.hypot(start[0] - end[0], start[1] - end[1], start[2] - end[2]) >= 2.5;
+      });
+    }
     // はじめの粒: 道には同じ間で、たまりには量に合わせて
     for (const [id, { line, width }] of this.paths) {
       const gap = this.gap / width;
@@ -116,6 +136,7 @@ export class FlowNet {
     // 近くの道へ移るときは、なめらかにつなぐ（離れた所へ戻すとき＝心臓だけの模型で動脈の端から静脈の初めへは、つながない）
     const start = this.paths.get(dot.path)!.spec.points[0];
     dot.blend = Math.hypot(start[0] - at[0], start[1] - at[1], start[2] - at[2]) < 2.5 ? 1.6 : 0;
+    dot.jumped = dot.blend === 0;
   }
 
   /** dt 秒進める（u は1拍の中の位置） */
@@ -175,7 +196,10 @@ export class FlowNet {
         const f = path.line.length ? dot.s / path.line.length : 0;
         const [a, b] = path.spec.color;
         c = [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f, a[2] + (b[2] - a[2]) * f];
-        size[i] = !visible || visible(dot.path) ? 1 : 0;
+        // 離れた所へ移る道の端では小さくして消し、移ってきた道の初めでは小さい所から出す
+        const fadeOut = path.farEnd ? fade01((path.line.length - dot.s) / JUMP_FADE) : 1;
+        const fadeIn = dot.jumped ? fade01(dot.s / JUMP_FADE) : 1;
+        size[i] = !visible || visible(dot.path) ? Math.min(fadeOut, fadeIn) : 0;
       } else {
         const pool = this.pools.get(dot.pool!)!;
         this.slotPosition(pool.spec, dot, at);

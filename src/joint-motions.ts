@@ -5,7 +5,7 @@
  * ここは3Dに依らない内容と計算だけ（画面は src/ui/joint-motions.ts、確かめは tests/joint-motions.test.ts）
  */
 import type { Vec3 } from "./landmarks";
-import type { CycleSpan } from "./motions";
+import { catmullRom, type CycleSpan } from "./motions";
 import type { MotionQuestion, Rng } from "./motion-quiz";
 
 /** 計算したデータ（1周を frames 点。angles はアプリの関節 content/joints.json の角度°） */
@@ -68,11 +68,20 @@ export function frameAt(data: JointMotionData, u: number): { k: number; next: nu
 
 const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/**
+ * 動きの並び（1周を frames 点）の u の所の値。点と点の間は曲線（Catmull-Rom）でつなぐ（直線では点ごとに速さが折れ、
+ * ¼ の速さでは 1点が 0.2 秒ほどになって動きがかくついて見える）。くり返す動きなので両端はつながっている
+ */
+function curveAt(values: number[], k: number, next: number, t: number): number {
+  const n = values.length;
+  return catmullRom(values[(k - 1 + n) % n], values[k], values[next], values[(next + 1) % n], t);
+}
+
 /** u の時点のアプリの関節の角度 */
 export function poseAt(data: JointMotionData, u: number): Record<string, number> {
   const { k, next, t } = frameAt(data, u);
   const out: Record<string, number> = {};
-  for (const [joint, values] of Object.entries(data.pose)) out[joint] = lerp(values[k], values[next], t);
+  for (const [joint, values] of Object.entries(data.pose)) out[joint] = curveAt(values, k, next, t);
   return out;
 }
 
@@ -80,7 +89,7 @@ export function poseAt(data: JointMotionData, u: number): Record<string, number>
 export function leanAt(data: JointMotionData, u: number): number {
   if (!data.lean) return 0;
   const { k, next, t } = frameAt(data, u);
-  return lerp(data.lean[k], data.lean[next], t);
+  return curveAt(data.lean, k, next, t);
 }
 
 /** u の時点の体全体の動き（歩行の骨盤。°）。無い動きは null */
@@ -88,26 +97,59 @@ export function bodyAt(data: JointMotionData, u: number): { roll: number; yaw: n
   if (!data.body) return null;
   const { k, next, t } = frameAt(data, u);
   const { roll, yaw, pitch } = data.body;
-  return { roll: lerp(roll[k], roll[next], t), yaw: lerp(yaw[k], yaw[next], t), pitch: lerp(pitch[k], pitch[next], t) };
+  return { roll: curveAt(roll, k, next, t), yaw: curveAt(yaw, k, next, t), pitch: curveAt(pitch, k, next, t) };
 }
 
 /** u の時点で右脚にかかる体重の割合（片脚立ち。無い動きは null） */
 export function shareAt(data: JointMotionData, u: number): number | null {
   if (!data.share) return null;
   const { k, next, t } = frameAt(data, u);
-  return lerp(data.share[k], data.share[next], t);
+  return Math.min(1, Math.max(0, curveAt(data.share, k, next, t)));
 }
 
 /** 左の手足も動かす動き（歩行・片脚立ち。アプリの左の関節 <ID>-l を使う） */
 export const movesLeft = (data: JointMotionData): boolean => Object.keys(data.pose).some((joint) => joint.endsWith("-l"));
 
-/** u の時点の筋ごとの活動・速さ・働き方 */
+/** 働き方がこれより短く（点の数）切り替わるときは、となりの働き方にまとめる（境目の近くで色がちらつかないように） */
+export const MIN_KIND_RUN = 3;
+
+const kindCache = new WeakMap<object, Contraction[]>();
+
+/**
+ * 筋の1周の点ごとの働き方。活動・速さが境目（休みの 3%・長さを変えない ±4 mm/秒）のあたりを行き来すると、
+ * 1〜2点だけ働き方が変わって帯の色・縞・札が点滅するので、MIN_KIND_RUN より短い続きは長い方のとなりにまとめる（くり返す動きなので両端もつなぐ）
+ */
+export function kindsOf(data: JointMotionData, muscle: JointMotionData["muscles"][number]): Contraction[] {
+  const hit = kindCache.get(muscle);
+  if (hit) return hit;
+  const n = muscle.act.length;
+  const kinds = muscle.act.map((act, k) => contractionOf(act, muscle.speed[k], data.still));
+  for (let guard = 0; guard < n; guard++) {
+    // 続き（同じ働き方の並び）を、1周をつないで数える
+    const starts: number[] = [];
+    for (let k = 0; k < n; k++) if (kinds[k] !== kinds[(k - 1 + n) % n]) starts.push(k);
+    if (starts.length < 2) break;
+    const runs = starts.map((from, i) => ({ from, length: ((starts[(i + 1) % starts.length] - from + n - 1) % n) + 1 }));
+    let shortest = 0;
+    for (let i = 1; i < runs.length; i++) if (runs[i].length < runs[shortest].length) shortest = i;
+    const run = runs[shortest];
+    if (run.length >= MIN_KIND_RUN) break;
+    const before = runs[(shortest - 1 + runs.length) % runs.length];
+    const after = runs[(shortest + 1) % runs.length];
+    const into = after.length > before.length ? kinds[after.from] : kinds[before.from];
+    for (let j = 0; j < run.length; j++) kinds[(run.from + j) % n] = into;
+  }
+  kindCache.set(muscle, kinds);
+  return kinds;
+}
+
+/** u の時点の筋ごとの活動・速さ・働き方（働き方は近い点の kindsOf） */
 export function musclesAt(data: JointMotionData, u: number): { term: string; act: number; speed: number; kind: Contraction; added?: boolean }[] {
   const { k, next, t } = frameAt(data, u);
   return data.muscles.map((m) => {
     const act = lerp(m.act[k], m.act[next], t);
     const speed = lerp(m.speed[k], m.speed[next], t);
-    return { term: m.term, act, speed, kind: contractionOf(act, speed, data.still), added: m.added };
+    return { term: m.term, act, speed, kind: kindsOf(data, m)[t < 0.5 ? k : next], added: m.added };
   });
 }
 
@@ -115,13 +157,14 @@ export function musclesAt(data: JointMotionData, u: number): { term: string; act
 export function spanSummary(data: JointMotionData, span: CycleSpan, term: string): { kind: Contraction; act: number } {
   const m = data.muscles.find((x) => x.term === term);
   if (!m) return { kind: "rest", act: 0 };
+  const kinds = kindsOf(data, m);
   const count: Record<Contraction, number> = { concentric: 0, eccentric: 0, isometric: 0, rest: 0 };
   let sum = 0;
   let n = 0;
   for (let k = 0; k < data.frames; k++) {
     const u = (k + 0.5) / data.frames;
     if (u < span.from || u >= span.to) continue;
-    count[contractionOf(m.act[k], m.speed[k], data.still)]++;
+    count[kinds[k]]++;
     sum += m.act[k];
     n++;
   }

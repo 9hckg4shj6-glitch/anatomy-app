@@ -90,6 +90,23 @@ export function pointArrow(group: THREE.Object3D, from: Vec3, to: Vec3): void {
   group.position.set(...from);
   group.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), direction.normalize());
   group.scale.set(1, length, 1);
+  group.userData.length = length;
+}
+
+/**
+ * 矢印の組（pointArrow で置いた矢印をまとめた Group）を、amount（0〜1）に合わせて根もとからのばす・縮める。
+ * 出す・消すを一瞬で切り替えると点滅して見えるので、動きの強さに合わせてなめらかに出し入れする
+ */
+export function growArrows(group: THREE.Object3D, amount: number): void {
+  const k = Math.min(1, Math.max(0, amount));
+  group.visible = k > 0.02;
+  if (!group.visible) return;
+  for (const child of group.children) {
+    const length = child.userData.length as number | undefined;
+    if (length === undefined) continue;
+    const width = 0.35 + 0.65 * k;
+    child.scale.set(width, length * k, width);
+  }
 }
 
 /**

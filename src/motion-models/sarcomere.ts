@@ -320,8 +320,12 @@ export function buildSarcomere(): SchematicModel {
       troponinMat.color.set("#6d7f8f").lerp(troponinLit, calcium);
       troponinMat.emissive.set("#000000").lerp(troponinEmissive, calcium);
       // 興奮: 膜の上を光が走り（左から右）、T管を下りる
-      wave.visible = excite > 0;
-      if (excite > 0) wave.position.set(-22 + 44 * ((u - 0.1) / 0.12), 7.6, 0.6);
+      // 光は走りはじめに大きくなり、T管を下りきると小さくなって消える（一瞬で出たり消えたりしない）
+      wave.visible = excite > 0.01;
+      if (wave.visible) {
+        wave.position.set(-22 + 44 * ((u - 0.1) / 0.12), 7.6, 0.6);
+        wave.scale.setScalar(Math.min(1, excite * 2.5));
+      }
       tMat.emissive.set("#123e5c").lerp(tLit, Math.max(excite, 0));
       srMat.opacity = 0.22 + 0.25 * smoothstep(0.17, 0.24, u) * (1 - smoothstep(0.3, 0.4, u));
 
@@ -331,18 +335,22 @@ export function buildSarcomere(): SchematicModel {
       heads.forEach((head, i) => {
         // 細いフィラメントの先が届いている所だけ結合できる
         const tip = Z - THIN; // 細いフィラメントの先（中央からの距離）
-        const reach = Math.abs(head.x) >= tip - 0.2;
+        // 届く度合い（0〜1）: 細いフィラメントが滑ってきて先が頭部の所に来ると、少しずつ首振りに加わる。
+        // 加わる・抜けるを一瞬で切りかえると、頭部の向きが1コマで跳んで見えた
+        const reach = smoothstep(tip - 0.6, tip + 0.1, Math.abs(head.x));
+        const join = smoothstep(0.02, 0.35, active) * reach;
         let angle = COCKED;
         let gap = 0.55; // 細いフィラメントまでの残り（離れている）
         let state: keyof typeof HEAD_COLOR = "cocked";
-        if (active > 0.02 && reach) {
+        if (join > 0) {
           const phase = (((cycle + head.offset) % 1) + 1) % 1;
           const h = headAngle(phase);
-          angle = h.angle;
-          gap = 0.55 * (1 - h.attached * active);
-          state = active > 0.5 ? h.state : "cocked";
-          if (h.attached > 0.5 && active > 0.5) attached++;
-        } else if (u > 0.7 && u < 0.86) {
+          angle = COCKED + (h.angle - COCKED) * join;
+          gap = 0.55 * (1 - h.attached * active * reach);
+          state = active > 0.5 && join > 0.5 ? h.state : "cocked";
+          if (h.attached > 0.5 && active > 0.5 && join > 0.5) attached++;
+        }
+        if (join <= 0.5 && u > 0.7 && u < 0.86) {
           // 弛緩の初め: ATP が結合して離れ、構え直す
           state = "atp";
         }
@@ -397,7 +405,7 @@ export function buildSarcomere(): SchematicModel {
           dots.position[k * 3 + 1] = (home.y + (site.y + 0.75 - home.y) * out) * 0.01;
           dots.position[k * 3 + 2] = (home.z + (0.4 - home.z) * out) * 0.01;
           dots.color.set([0.78, 1, 0.4], k * 3);
-          dots.size[k] = calcium > 0.02 || out > 0 ? 1 : 0;
+          dots.size[k] = smoothstep(0, 0.06, calcium);
           dots.glow[k] = 1;
         });
       }

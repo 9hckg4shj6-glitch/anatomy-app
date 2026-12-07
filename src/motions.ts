@@ -100,6 +100,25 @@ export function cyclic(series: number[], u: number): number {
   return series[i % n] * (1 - f) + series[(i + 1) % n] * f;
 }
 
+/**
+ * cyclic と同じだが、となりの値との間を曲線（周期の Catmull-Rom）で補う。直線でつなぐと点ごとに速さが折れ、
+ * 点の少ない並び（呼吸の 24 位相）や遅い再生（¼）では動きがかくかく止まりかけて見えるので、形を動かす値はこちらで。
+ * 1周の平均（積分）は直線と同じ
+ */
+export function smoothCyclic(series: ArrayLike<number>, u: number): number {
+  const n = series.length;
+  const x = (((u % 1) + 1) % 1) * n;
+  const i = Math.floor(x) % n;
+  return catmullRom(series[(i - 1 + n) % n], series[i], series[(i + 1) % n], series[(i + 2) % n], x - Math.floor(x));
+}
+
+/** p1 → p2 の間の t（0〜1）の値（p0・p3 は両どなり） */
+export function catmullRom(p0: number, p1: number, p2: number, p3: number, t: number): number {
+  const t2 = t * t;
+  const t3 = t2 * t;
+  return 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3);
+}
+
 const clamp01 = (x: number): number => Math.min(1, Math.max(0, x));
 const smoothstep = (a: number, b: number, x: number): number => {
   const t = clamp01((x - a) / (b - a));
@@ -207,6 +226,34 @@ export interface HeartState {
   open: Record<ValveKey, number>;
 }
 
+/** 弁が開く・閉じるのにかける時間（秒。心周期の時間で）。流れの山の 1/4 で開ききるだけだと、数 ms で開いて ¼ の速さでも1コマで跳んで見えた */
+export const VALVE_EASE = 0.04;
+
+const valveCache = new WeakMap<CardiacCycle, Record<ValveKey, number[]>>();
+
+/**
+ * 弁の開き（0〜1）の1拍の並び。流れが山の 1/4 で開ききるとし、VALVE_EASE の幅でならして、なめらかに（smoothstep）開き閉じさせる
+ */
+function valveSeries(cycle: CardiacCycle): Record<ValveKey, number[]> {
+  const hit = valveCache.get(cycle);
+  if (hit) return hit;
+  const out = {} as Record<ValveKey, number[]>;
+  for (const key of ["mi", "ao", "ti", "po"] as ValveKey[]) {
+    const flow = cycle.flow[key];
+    const n = flow.length;
+    const peak = Math.max(...flow);
+    const raw = flow.map((f) => clamp01((f / peak) * 4));
+    const half = Math.max(1, Math.round((VALVE_EASE / cycle.period) * n / 2));
+    out[key] = raw.map((_, i) => {
+      let sum = 0;
+      for (let j = -half; j <= half; j++) sum += raw[(i + j + n) % n];
+      return smoothstep(0, 1, sum / (2 * half + 1));
+    });
+  }
+  valveCache.set(cycle, out);
+  return out;
+}
+
 export function heartState(cycle: CardiacCycle, u: number): HeartState {
   const squeeze = (key: "lv" | "rv") => {
     const list = cycle.volume[key];
@@ -214,10 +261,8 @@ export function heartState(cycle: CardiacCycle, u: number): HeartState {
     const min = Math.min(...list);
     return clamp01((max - cyclic(list, u)) / (max - min));
   };
-  const opening = (key: ValveKey) => {
-    const peak = Math.max(...cycle.flow[key]);
-    return clamp01((cyclic(cycle.flow[key], u) / peak) * 4);
-  };
+  const valves = valveSeries(cycle);
+  const opening = (key: ValveKey) => cyclic(valves[key], u);
   return {
     cvL: squeeze("lv"), cvR: squeeze("rv"),
     caL: cyclic(cycle.activation.la, u), caR: cyclic(cycle.activation.ra, u),
@@ -336,7 +381,7 @@ export function conductionStep(u: number): ConductionStep {
 /** 呼吸の位相 u（0〜1。0 が呼気の終わり）の、場の2つの形の重み */
 export function breathWeights(data: BreathingData, field: "lung" | "chest", u: number): [number, number] {
   const w = data.fields[field].weights;
-  return [cyclic(w.map((row) => row[0]), u), cyclic(w.map((row) => row[1]), u)];
+  return [smoothCyclic(w.map((row) => row[0]), u), smoothCyclic(w.map((row) => row[1]), u)];
 }
 
 /** 場の形 mode の、点 (x, y, z) の値（m）を out に（格子の外は 0） */

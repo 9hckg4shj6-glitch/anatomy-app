@@ -207,10 +207,27 @@ const PATH_COLOR = "#0c8599";
 const MUTED = "#8c8580";
 /** 筋の動きを見せるとき、起始と停止を結ぶ帯の色 */
 const BAND_COLOR = "#d9483b";
-/** 関節の動きの1回分（秒）: 初めの姿勢で止まる → 動く → 終わりの姿勢で止まる → 初めに戻る */
+/**
+ * 関節の動きの1回分（秒）: 初めの姿勢で止まる → 動く → 終わりの姿勢で止まる → 初めへゆっくり戻る。
+ * 戻りを一瞬にすると、骨が初めの姿勢へ跳んで見える（前はそうだった）ので、動きより少し速く、なめらかに戻す
+ */
 const MOTION_HOLD = 0.6;
 const MOTION_MOVE = 1.6;
-const MOTION_CYCLE = 3.4;
+const MOTION_END_HOLD = 0.7;
+const MOTION_RETURN = 1.1;
+const MOTION_CYCLE = MOTION_HOLD + MOTION_MOVE + MOTION_END_HOLD + MOTION_RETURN;
+
+/** 0〜1 のなめらかな進み（初めと終わりの速さが 0） */
+const easeInOut = (t: number): number => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+/** 関節の動きの1回分の時刻（秒）→ 初めの姿勢（0）から終わりの姿勢（1）までの進み */
+export function motionProgress(time: number): number {
+  const t = ((time % MOTION_CYCLE) + MOTION_CYCLE) % MOTION_CYCLE;
+  if (t < MOTION_HOLD) return 0;
+  if (t < MOTION_HOLD + MOTION_MOVE) return easeInOut((t - MOTION_HOLD) / MOTION_MOVE);
+  if (t < MOTION_HOLD + MOTION_MOVE + MOTION_END_HOLD) return 1;
+  return 1 - easeInOut((t - MOTION_HOLD - MOTION_MOVE - MOTION_END_HOLD) / MOTION_RETURN);
+}
 
 /** 強調の色。null はその語のふだんの色（骨の部位を探す問題で、骨だけを見せるとき） */
 type Highlight = Map<string, string | null>;
@@ -262,7 +279,9 @@ interface KineticSkin {
   mesh: THREE.Mesh;
   material: THREE.MeshPhysicalMaterial;
   /** 光の縞（MUSCLE_FLOW_*）の値 */
-  flow: { flowColor: { value: THREE.Color }; flowLevel: { value: number }; flowDir: { value: number }; flowTime: { value: number } };
+  flow: { flowColor: { value: THREE.Color }; flowLevel: { value: number }; flowDir: { value: number }; flowTime: { value: number }; flowShift: { value: number } };
+  /** 縞を流した時刻（秒。flowShift を積み上げる） */
+  flowAt?: number;
   binding: SkinBinding;
   paths: SkinAnchor[][];
   position: THREE.BufferAttribute;
@@ -389,6 +408,8 @@ uniform vec3 flowColor;
 uniform float flowLevel;
 uniform float flowDir;
 uniform float flowTime;
+// 縞の流れた量（flowDir × 時間を積み上げたもの。向きが変わっても縞が飛ばないように）
+uniform float flowShift;
 varying float vMuscleAlong;
 varying float vMuscleBell;
 #endif
@@ -470,7 +491,7 @@ vSpotNormal = normalize(mat3(modelMatrix) * objectNormal);
 #ifdef SURF_REST
 if (flowLevel > 0.001) {
   float flowIso = 1.0 - abs(flowDir);
-  float flowPhase = abs(vMuscleAlong) * 9.0 + flowTime * flowDir * 1.1;
+  float flowPhase = abs(vMuscleAlong) * 9.0 + flowShift;
   float flowStripe = pow(0.5 + 0.5 * sin(6.2831853 * flowPhase), 6.0);
   float flowBeat = 0.5 + 0.5 * sin(flowTime * 4.5);
   float flowK = mix(flowStripe, 0.25 + 0.35 * flowBeat, flowIso) * (0.35 + 0.65 * vMuscleBell);
@@ -2331,7 +2352,7 @@ export class AnatomyViewer {
         surfFiberScale: { value: kind.fiberScale ?? 1 },
       };
       // 曲げる筋の形は、働き方の光の縞（muscleFlow）の値も持つ
-      const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 } } : {};
+      const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 }, flowShift: { value: 0 } } : {};
       if (rest) {
         material.userData.flow = flow;
         Object.assign(material, { defaultAttributeValues: { surfaceAo: [1], surfaceFiber: [0, 0, 0], muscleAlong: [0], muscleBell: [0] } });
@@ -3102,6 +3123,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       skin.mesh.visible = kinetic.style !== "bands" && (look?.opacity ?? 1) > 0;
       if (!skin.mesh.visible) continue;
       const flow = skin.flow;
+      // 縞の流れ: 向き（flowDir）× 経った時間を積み上げる（向きが少しずつ変わっても縞が跳ばない）
+      if (!STILL) flow.flowShift.value += Math.min(0.1, Math.max(0, now - (skin.flowAt ?? now))) * flow.flowDir.value * 1.1;
+      skin.flowAt = now;
       flow.flowTime.value = now;
       if (!look || look.masked) {
         skin.material.color.copy(natural);
@@ -3113,12 +3137,13 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         flow.flowLevel.value = 0;
       } else {
         const tint = new THREE.Color(look.color);
-        skin.material.color.copy(base).lerp(tint, 0.3 + 0.45 * level);
+        // 休み（くすんだ筋の色）から、活動 0.1 までのあいだに働き方の色へ移る（働きはじめ・休みに入るときに色が跳ばない）
+        skin.material.color.copy(base).lerp(tint, 0.3 + 0.45 * level).lerp(rest, Math.max(0, 1 - level / 0.1));
         skin.material.emissive.copy(tint);
         skin.material.emissiveIntensity = 0.08 * level;
         // 光の縞: 働き方の色で、活動が大きいほど強く（縞の向きが無い見え方では出さない）
         flow.flowColor.value.copy(tint);
-        flow.flowLevel.value = look.flow === undefined ? 0 : 0.25 + 0.75 * level;
+        flow.flowLevel.value = look.flow === undefined ? 0 : (0.25 + 0.75 * level) * Math.min(1, level / 0.1);
         flow.flowDir.value = look.flow ?? 0;
       }
       const poses: SkinPathPose[] = skin.paths.map((path) => {
@@ -3450,9 +3475,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private animateMotion(): void {
     const motion = this.motion;
     if (!motion?.meshes.size || motion.external) return;
-    const time = ((performance.now() - motion.start) / 1000) % MOTION_CYCLE;
-    const t = Math.min(1, Math.max(0, (time - MOTION_HOLD) / MOTION_MOVE));
-    const angles = this.poseAt(t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+    const angles = this.poseAt(motionProgress((performance.now() - motion.start) / 1000));
     for (const [mesh, ids] of motion.meshes) {
       mesh.matrix.multiplyMatrices(this.poseMatrix(ids, angles), mesh.userData.rest as THREE.Matrix4);
       mesh.matrixWorldNeedsUpdate = true;

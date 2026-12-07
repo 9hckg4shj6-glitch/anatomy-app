@@ -9,7 +9,7 @@ import {
   type BeatStep, type BeatTour, type HeartFocus, type Injury, type LadderLine, type Live, type LiveBeat, type LiveMark, type LiveSpec, type LiveState,
 } from "../ecg-live";
 import { loadRealHeart, type HeartFrame, type HeartMap, type HeartSpot, type RealHeart } from "../ecg-heart";
-import { CM } from "../motion-models/common";
+import { CM, growArrows } from "../motion-models/common";
 import { buildHeart, CONDUCTION_PATHS, MUSCLE, type HeartTag } from "../motion-models/heart";
 import type { Chamber, ValveKey } from "../motions";
 import type { AppContext } from "./context";
@@ -17,6 +17,12 @@ import { detailOnly, easyOnly, levelScreen, type EcgLevel } from "./ecg-level";
 import { placeTags, stageModel } from "./motion-models";
 import { hex, type Player, toggle } from "./motions";
 import { segmented } from "./settings-kit";
+
+/** 0〜1 のなめらかな段 */
+const smooth01 = (x: number): number => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+};
 
 /**
  * 心電図モニター（#/ecg・#/ecg/monitor/<見本>。docs/心電図の作り直し.md）。
@@ -1067,10 +1073,11 @@ function schematicStage(ctx: AppContext): HeartStage {
       contract.ra = contract.la = state.atrium;
       contract.rv = contract.lv = state.ventricle;
       open.ti = open.mi = clamp01(1 - state.ventricle * 5);
-      open.ao = open.po = state.ventricle > 0.3 ? 1 : 0;
+      open.ao = open.po = smooth01((state.ventricle - 0.2) / 0.2);
       heart.update(contract, open);
-      heart.arrows.atria.visible = state.atrium > 0.25;
-      heart.arrows.ventricles.visible = state.ventricle > 0.25;
+      // 縮む向きの矢印: 縮みに合わせて根もとからのばす（点滅させない）
+      growArrows(heart.arrows.atria, smooth01((state.atrium - 0.1) / 0.3));
+      growArrows(heart.arrows.ventricles, smooth01((state.ventricle - 0.1) / 0.3));
     },
     reframe(inset) {
       viewer.setFrameInset(inset);

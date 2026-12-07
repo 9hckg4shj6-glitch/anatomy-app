@@ -70,6 +70,9 @@ export function birthState(u: number): { cord: number; lungs: number; foramen: n
   };
 }
 
+/** 1周の終わりに、生まれた後の模型を次の周（生まれる前）へ戻す間（u） */
+export const REWIND: [number, number] = [0.962, 0.996];
+
 /** 酸素飽和度（0.4〜1）→ 色（青 → 紫 → 赤） */
 function satColor(sat: number, out: THREE.Color): THREE.Color {
   const t = Math.min(1, Math.max(0, (sat - 0.4) / 0.5));
@@ -359,7 +362,10 @@ export function buildFetal(): SchematicModel {
       "pulmonary-veins": ["肺静脈", "pulmonary-veins"], aorta: ["大動脈", "aorta"], "head-arteries": ["頭・腕へ行く動脈"], lung: ["肺", "lung"], body: ["胎児の体"],
     },
     update(u: number, dt: number, ctx: { dots: Dots | null }) {
-      const b = birthState(u);
+      // 1周の終わり（REWIND の間）に、生まれた後の形から次の周の胎児の形へゆっくり戻す（一瞬で戻すと、胎盤・肺・弁が跳んで見えた）
+      const back = 1 - smoothstep(REWIND[0], REWIND[1], u);
+      const b0 = birthState(u);
+      const b = { cord: b0.cord * back, lungs: b0.lungs * back, foramen: b0.foramen * back, ductus: b0.ductus * back, after: b0.after * back };
       // 臍帯を止める・胎盤が離れる
       placenta.visible = b.cord < 0.98;
       (placenta.material as THREE.MeshStandardMaterial).opacity = 0.55 * (1 - b.cord);

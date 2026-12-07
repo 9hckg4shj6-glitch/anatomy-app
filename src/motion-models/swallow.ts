@@ -37,7 +37,10 @@ export function swallowState(u: number) {
   // 息: 準備期・口腔期はふつうの呼吸、嚥下反射から食塊が食道へ入るまで止まる（嚥下性無呼吸）、そのあと吐いてから吸う
   // 喉頭蓋が起き上がって空気の道が開いてから、息を再開する
   const apnea = smoothstep(0.26, 0.29, u) * (1 - smoothstep(0.57, 0.6, u));
-  const breath = u < 0.27 ? Math.sin(((u / 0.27) * 2 - 0.5) * Math.PI) : u > 0.58 ? -Math.cos(((u - 0.58) / 0.42) * Math.PI) : 0;
+  // 息の流れ（正＝吸う・負＝吐く）。嚥下が終わった 0.58 から次の周の 0.27 まで（1周をまたいでつながる）を、吐く → 吸う → 吐く の1回半の波にする。
+  // 両端で 0 になるので、止まる所・再開する所・1周の境目で流れが跳ばない（嚥下はふつう吐く途中で起こり、終わると吐いて再開する）
+  const resume = (((u - 0.58) % 1) + 1) % 1;
+  const breath = resume < 0.69 ? -Math.sin(3 * Math.PI * (resume / 0.69)) : 0;
   return { tip, hump, humpOn, base, velum, elevate, epiglottis, glottis, ues, apnea, breath };
 }
 
@@ -47,15 +50,45 @@ const BOLUS_PATH: [number, number, number][] = [
   [0, 2.7, 4.35], [0.12, 2.7, 4.35], [0.2, 1.6, 4.25], [0.27, 0.4, 3.5], [0.33, -0.9, 2.2], [0.38, -1.35, 0.4],
   [0.43, -1.5, -3.2], [0.48, -1.45, -6.4], [0.53, -1.4, -8.2], [0.84, -1.4, -15.6], [0.86, -1.4, -16.4], [1, -1.4, -16.4],
 ];
+/** BOLUS_PATH の a・y の、点ごとの傾き（単調な3次の曲線〈Fritsch–Carlson〉。止まる所・向きが変わる所は 0 で行き過ぎない） */
+const BOLUS_SLOPES = [1, 2].map((c) => {
+  const n = BOLUS_PATH.length;
+  const d = BOLUS_PATH.slice(0, -1).map((p, k) => (BOLUS_PATH[k + 1][c] - p[c]) / (BOLUS_PATH[k + 1][0] - p[0]));
+  const m = BOLUS_PATH.map((_, k) => (k === 0 || k === n - 1 ? 0 : d[k - 1] * d[k] <= 0 ? 0 : (d[k - 1] + d[k]) / 2));
+  for (let k = 0; k < n - 1; k++) {
+    if (d[k] === 0) continue;
+    const a = m[k] / d[k];
+    const b = m[k + 1] / d[k];
+    const r = a * a + b * b;
+    if (r > 9) {
+      const t = 3 / Math.sqrt(r);
+      m[k] = t * a * d[k];
+      m[k + 1] = t * b * d[k];
+    }
+  }
+  return m;
+});
+
+/**
+ * 食塊の位置（a, y）と、細長さ（1＝丸い）・見える大きさ（0〜1）。通る点のあいだを単調な3次の曲線でつなぐ
+ * （点ごとに smoothstep でつなぐと、点を通るたびに止まりかけて、食塊が「進んでは止まる」動きに見えた）
+ */
 function bolusAt(u: number): { a: number; y: number; stretch: number; show: number } {
   let k = 0;
   while (k < BOLUS_PATH.length - 2 && u > BOLUS_PATH[k + 1][0]) k++;
-  const [u0, a0, y0] = BOLUS_PATH[k];
-  const [u1, a1, y1] = BOLUS_PATH[k + 1];
-  const t = u1 > u0 ? Math.min(1, Math.max(0, (u - u0) / (u1 - u0))) : 0;
-  const e = t * t * (3 - 2 * t);
+  const [u0] = BOLUS_PATH[k];
+  const [u1] = BOLUS_PATH[k + 1];
+  const h = u1 - u0;
+  const t = h > 0 ? Math.min(1, Math.max(0, (u - u0) / h)) : 0;
+  const t2 = t * t;
+  const t3 = t2 * t;
+  const hermite = (c: 1 | 2) => {
+    const m = BOLUS_SLOPES[c - 1];
+    return (2 * t3 - 3 * t2 + 1) * BOLUS_PATH[k][c] + (t3 - 2 * t2 + t) * h * m[k] + (-2 * t3 + 3 * t2) * BOLUS_PATH[k + 1][c] + (t3 - t2) * h * m[k + 1];
+  };
   const stretch = 1 + 0.9 * smoothstep(0.34, 0.4, u) * (1 - smoothstep(0.84, 0.86, u));
-  return { a: a0 + (a1 - a0) * e, y: y0 + (y1 - y0) * e, stretch, show: 1 - smoothstep(0.85, 0.87, u) };
+  // 1周の初めに口の中で大きくなって現れ、胃へ入ると小さくなって消える
+  return { a: hermite(1), y: hermite(2), stretch, show: smoothstep(0, 0.012, u) * (1 - smoothstep(0.85, 0.87, u)) };
 }
 
 const DEPTH = 3.2;
@@ -210,10 +243,14 @@ export function buildSwallow(): SchematicModel {
       velumTag.at = toWorld(pivot[0] + dir[0] * len * 0.7, pivot[1] + dir[1] * len * 0.7, 1.8);
 
       // 咽頭の後ろの壁と食道の後ろの壁: 上から下へ絞る波（咽頭収縮筋）、食塊の所だけ開く。食道入口部は閉じていて、咽頭期だけ開く
-      const inEso = b.y < -6;
+      // 食道の前の壁は、食塊が食道へ入ると上の方まで開く
+      const frontOpen = smoothstep(-5.0, -6.6, b.y);
       const R = 0.55 * (1 + 0.2 * (b.stretch - 1));
-      const open = (y: number) => (b.show > 0.05 && b.y < 1 ? R * Math.exp(-(((y - b.y) / (R * 1.6 * b.stretch)) ** 2)) : 0);
-      const wave = u > 0.36 && u < 0.86 ? Math.min(1, (u - 0.36) / 0.03) : 0;
+      // 食塊の所で壁が開く: 食塊が咽頭へ下りてくると開きはじめ、胃へ入ると閉じる（切りかえずに大きさで）
+      const openWeight = b.show * (1 - smoothstep(0.4, 1.6, b.y));
+      const open = (y: number) => (openWeight > 0 ? openWeight * R * Math.exp(-(((y - b.y) / (R * 1.6 * b.stretch)) ** 2)) : 0);
+      // 咽頭収縮筋の絞る波: 咽頭期に起こり、食塊が胃へ入るとおさまる
+      const wave = smoothstep(0.36, 0.39, u) * (1 - smoothstep(0.82, 0.86, u));
       const squeeze = (y: number) => wave * 0.9 * Math.exp(-(((y - (b.y + 1.5 * b.stretch)) / 0.9) ** 2));
       const backEdge = (y: number) => {
         const pharynx = -2.55;
@@ -227,7 +264,7 @@ export function buildSwallow(): SchematicModel {
       for (let y = 8; y >= -16.5; y -= 0.35) ys.push(y);
       back.set([...ys.map((y): P2 => [backEdge(y), y]), [-3.4, -16.5], [-3.4, 8]]);
       // 食道の前の壁（気管の後ろ）: 輪状軟骨の下から
-      const frontEdge = (y: number) => -1.3 + open(y) * (inEso || y < -5.6 ? 1 : 0) + s.ues * (asp ? 0.6 : 1) * 0.5 * Math.exp(-(((y + 6.2) / 0.9) ** 2)) - squeeze(y) * (y < -6 ? 0.8 : 0);
+      const frontEdge = (y: number) => -1.3 + open(y) * (y < -5.6 ? 1 : frontOpen) + s.ues * (asp ? 0.6 : 1) * 0.5 * Math.exp(-(((y + 6.2) / 0.9) ** 2)) - squeeze(y) * (y < -6 ? 0.8 : 0);
       const fys = ys.filter((y) => y <= -5.8 + dY * 0.4);
       front.set([...fys.map((y): P2 => [frontEdge(y), y]), [-0.2, -16.5], [-0.2, fys[0]]]);
 
@@ -265,7 +302,7 @@ export function buildSwallow(): SchematicModel {
       bolusMesh.visible = b.show > 0.02;
       v.set(b.a, b.y, 0);
       bolusMesh.position.copy(v);
-      bolusMesh.scale.set(1.0 / Math.sqrt(b.stretch), 0.62 * b.stretch, DEPTH * 0.36);
+      bolusMesh.scale.set(b.show / Math.sqrt(b.stretch), 0.62 * b.stretch * b.show, DEPTH * 0.36 * b.show);
       bolusTag.at = toWorld(b.a, b.y, 1.8);
 
       // 誤嚥: 食塊の一部が喉頭から気管へ入り、咳で押し戻される
@@ -275,7 +312,7 @@ export function buildSwallow(): SchematicModel {
       if (coughing) {
         const t = (u - 0.55) / 0.13;
         cough.position.set(1.0 + dA, -3 + 6 * t, 0);
-        cough.scale.setScalar(0.6 + 1.6 * Math.sin(Math.PI * t));
+        cough.scale.setScalar(2.2 * Math.sin(Math.PI * t));
       }
 
       // 粒: 息（鼻 → 気管。吸うと下へ・吐くと上へ。嚥下の間は止まる）と、誤嚥した食べ物
@@ -287,8 +324,10 @@ export function buildSwallow(): SchematicModel {
           airPath.at(air[i] * airPath.length, tmp);
           const p = toWorld(tmp[0] + (tmp[1] < -2 ? dA : 0), tmp[1] + (tmp[1] < -2 ? dY : 0), 0);
           dots.position.set([p[0] * 0.01, p[1] * 0.01, p[2] * 0.01], i * 3);
-          dots.color.set(s.breath > 0 ? [0.42, 0.78, 0.98] : [0.62, 0.66, 0.72], i * 3);
-          dots.size[i] = flowing > 0.08 ? 1 : 0;
+          // 吸う（水色）・吐く（灰色）の色と大きさを、流れに合わせてなめらかに（流れが止まると小さくなって消える）
+          const inhale = smoothstep(-0.15, 0.15, s.breath);
+          dots.color.set([0.62 - 0.2 * inhale, 0.66 + 0.12 * inhale, 0.72 + 0.26 * inhale], i * 3);
+          dots.size[i] = smoothstep(0.02, 0.14, flowing);
           dots.glow[i] = 0;
         }
         for (let j = 0; j < ASP; j++) {
@@ -298,7 +337,7 @@ export function buildSwallow(): SchematicModel {
           const p = toWorld(tmp[0] + dA * 0.6, tmp[1] + dY * 0.6, ((j % 3) - 1) * 0.5);
           dots.position.set([p[0] * 0.01, p[1] * 0.01, p[2] * 0.01], k * 3);
           dots.color.set([0.95, 0.66, 0.2], k * 3);
-          dots.size[k] = asp && aspIn > 0.02 ? 1.3 : 0;
+          dots.size[k] = asp ? 1.3 * smoothstep(0, 0.08, aspIn) : 0;
           dots.glow[k] = 0;
         }
       }

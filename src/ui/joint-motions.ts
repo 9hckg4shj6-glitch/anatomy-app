@@ -1,7 +1,7 @@
 import { termById } from "../content";
 import { h } from "../dom";
 import {
-  ACTIVE, bodyAt, CONTRACTION, contractionOf, frameAt, jointQuestion, leanAt, loadJointMotion, movesLeft, musclesAt, poseAt, shareAt, spanSummary,
+  ACTIVE, bodyAt, CONTRACTION, frameAt, kindsOf, jointQuestion, leanAt, loadJointMotion, movesLeft, musclesAt, poseAt, shareAt, spanSummary,
   type Contraction, type JointMotionData, type JointMotionInfo,
 } from "../joint-motions";
 import { spanAt, spanStart } from "../motions";
@@ -33,6 +33,50 @@ function bandLook(kind: Contraction, act: number, peak: number, showRest: boolea
   const flow = kind === "concentric" ? 1 : kind === "eccentric" ? -1 : 0;
   return { color: masked ? "#e9e4da" : CONTRACTION[kind].color, width: 0.0025 + 0.0055 * Math.sqrt(level), opacity: 0.55 + 0.33 * level, level, masked, flow };
 }
+
+/** 働き方が変わったときに、色・縞の向き・太さ・濃さを移す速さ（秒。指数で近づく時定数） */
+const LOOK_EASE = 0.16;
+
+/**
+ * 帯と筋の形の見え方を、筋ごとに前のコマの見え方から少しずつ移す（働き方が変わる境目で色・縞・太さが一瞬で切り替わらないように）。
+ * 問題の間（masked）は色を伏せるので移さずにすぐ変える
+ */
+export class LookEase {
+  private readonly now = new Map<string, { rgb: [number, number, number]; width: number; opacity: number; level: number; flow: number }>();
+  private last = 0;
+
+  step(target: Record<string, KineticLook>, time = performance.now() / 1000): Record<string, KineticLook> {
+    const dt = this.last ? Math.min(0.25, Math.max(0, time - this.last)) : 0;
+    this.last = time;
+    const a = dt > 0 ? 1 - Math.exp(-dt / LOOK_EASE) : 1;
+    const out: Record<string, KineticLook> = {};
+    for (const [term, look] of Object.entries(target)) {
+      const rgb = hexRgb(look.color);
+      let s = this.now.get(term);
+      if (!s || look.masked) {
+        s = { rgb, width: look.width, opacity: look.opacity, level: look.level ?? 0, flow: look.flow ?? 0 };
+        this.now.set(term, s);
+      } else {
+        for (let k = 0; k < 3; k++) s.rgb[k] += (rgb[k] - s.rgb[k]) * a;
+        s.width += (look.width - s.width) * a;
+        s.opacity += (look.opacity - s.opacity) * a;
+        s.level += ((look.level ?? 0) - s.level) * a;
+        s.flow += ((look.flow ?? 0) - s.flow) * a;
+      }
+      // 休みへ移り終えたら休みの見え方に（level 0）。縞の向きが無い見え方（休み）でも、移る間は縞を弱めながら残す
+      const level = s.level < 0.002 ? 0 : s.level;
+      out[term] = { ...look, color: rgbHex(s.rgb), width: s.width, opacity: s.opacity, level, flow: look.flow === undefined && level === 0 ? undefined : s.flow };
+    }
+    return out;
+  }
+}
+
+const hexRgb = (hex: string): [number, number, number] => {
+  const n = parseInt(hex.slice(1), 16);
+  return [(n >> 16) & 255, (n >> 8) & 255, n & 255];
+};
+const rgbHex = ([r, g, b]: [number, number, number]): string =>
+  `#${[r, g, b].map((v) => Math.round(Math.min(255, Math.max(0, v))).toString(16).padStart(2, "0")).join("")}`;
 
 const STYLES: { value: KineticStyle; label: string }[] = [
   { value: "flesh", label: "筋の形" },
@@ -136,13 +180,15 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   const graph = timeline(data, info, (u) => player.seek(u, period()));
 
   let lastK = -1;
+  const ease = new LookEase();
+  let shownTags = new Set<string>();
   player.onFrame((time) => {
     const u = (time / period()) % 1;
     const pose = poseAt(data, u);
     const now = musclesAt(data, u);
     const looks: Record<string, KineticLook> = {};
     for (const m of now) looks[m.term] = bandLook(m.kind, m.act, peak.get(m.term) ?? 1, showRest, masked);
-    viewer.poseKinetic(pose, looks, leanAt(data, u), bodyOf(u));
+    viewer.poseKinetic(pose, ease.step(looks), leanAt(data, u), bodyOf(u));
     const share = shareAt(data, u);
     const state = share !== null ? `右脚にかかる体重 ${Math.round(share * 100)}%（${Math.round(share * 70)} kg）`
       : data.toeOff ? `右脚 ${stanceOf(u, data.toeOff)}・左脚 ${stanceOf(u - 0.5, data.toeOff)}` : "";
@@ -151,8 +197,15 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     const text = info.spans[spans[at.index].key];
     caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
     graph.cursor(u);
-    // 札: 大きい順に5つ（問題の間は出さない）
-    const top = new Set(masked || !showTags ? [] : [...now].filter((m) => m.act >= 0.04 && tags.has(m.term)).sort((a, b) => b.act - a.act).slice(0, 5).map((m) => m.term));
+    // 札: 大きい順に5つ（問題の間は出さない）。順位が入れかわる境目で札が出たり消えたりをくり返さないよう、
+    // 出ている札は 7番目までにいるうちは残し（活動 3% 以上）、空いた所に大きい順に足す
+    const ranked = masked || !showTags ? [] : [...now].filter((m) => m.act >= ACTIVE && tags.has(m.term)).sort((a, b) => b.act - a.act);
+    const top = new Set(ranked.slice(0, 7).filter((m) => shownTags.has(m.term)).slice(0, 5).map((m) => m.term));
+    for (const m of ranked) {
+      if (top.size >= 5) break;
+      if (m.act >= 0.04) top.add(m.term);
+    }
+    shownTags = top;
     for (const m of now) {
       const t = tags.get(m.term);
       if (!t) continue;
@@ -300,8 +353,9 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
     const y0 = top + angleH + 10 + r * rowH;
     svg.append(el("text", { x: 4, y: y0 + 12, class: "motion-axis", fill: info.main.includes(m.term) ? "#2b2a27" : "#77736a" }, nameOf(m.term).slice(0, 11)));
     const peakAct = Math.max(...m.act);
+    const kinds = kindsOf(data, m);
     for (let k = 0; k < data.frames; k++) {
-      const kind = contractionOf(m.act[k], m.speed[k], data.still);
+      const kind = kinds[k];
       const opacity = kind === "rest" ? 0.12 : 0.25 + 0.75 * Math.min(1, m.act[k] / Math.max(0.12, Math.min(0.5, peakAct)));
       svg.append(el("rect", { x: x(k / data.frames), y: y0 + 2, width: (CHART_W - labelW - 8) / data.frames + 0.4, height: rowH - 4, fill: CONTRACTION[kind as Contraction].color, "fill-opacity": opacity.toFixed(2) }));
     }

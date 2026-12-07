@@ -129,7 +129,12 @@ export class MotionCaption {
     }
     if (this.pendingStop && (frac >= this.stopInside || !this.player.playing || !this.player.guided)) {
       this.pendingStop = false;
+      this.player.brake = 1;
       if (this.player.playing && this.player.guided) this.player.set(false);
+    } else if (this.pendingStop) {
+      // 止まる所へ近づくにつれて遅くする（区分に入った所で 1 → 止まる所で 0.25。そこで止める）
+      const left = Math.min(1, Math.max(0, 1 - frac / this.stopInside));
+      this.player.brake = 0.25 + 0.75 * left * left * (3 - 2 * left);
     }
     if (this.masked) return;
     if (this.title.textContent !== title) this.title.textContent = title;

@@ -4,7 +4,7 @@ import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import {
   breathWeights, CARDIAC_PHASES, cardiacTimeline, CONDUCTION, CONDUCTION_STEPS, conductionStep, cyclic, ecg, heartDisplace, heartState, inhaling,
-  loadMotionData, phaseAt, Polyline, ROUTE_SHARE, routeLine, sampleField,
+  loadMotionData, phaseAt, Polyline, ROUTE_SHARE, routeLine, sampleField, smoothCyclic,
   type BreathingData, type CardiacCycle, type CardiacTimeline, type CirculationData, type ConductionStep, type HeartData, type HeartPart, type HeartState, type Route,
 } from "../motions";
 import type { AnatomyViewer, Deformable, StageSpec } from "../viewer";
@@ -141,6 +141,9 @@ function motionList(ctx: AppContext): void {
 // ---------------------------------------------------------------- 再生
 
 /** 再生の時計と、3Dの後片付け。time は実際の時間（秒）で、速さを掛けて進む */
+/** 再生しはじめてから、いつもの速さになるまで（秒） */
+const RAMP_SECONDS = 0.4;
+
 export class Player {
   time = 0;
   playing = !matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -155,6 +158,13 @@ export class Player {
   spanSeconds: number | null = null;
   /** 時刻ごとの進み方（速さに掛ける。心電図モニターの「伝わる所でスロー」。null はそのまま） */
   rateAt: ((time: number) => number) | null = null;
+  /**
+   * 止まる前のゆるめ（0〜1。速さに掛ける）。1つずつで次の区分の止まる所へ近づくと、字幕（MotionCaption）が少しずつ下げる。
+   * 急に止まると、動いていた物がその場で固まって見えるので
+   */
+  brake = 1;
+  /** 再生しはじめてからの立ち上がり（0〜1。RAMP_SECONDS で 1） */
+  private ramp = 1;
   private last = 0;
   private readonly frames: ((time: number, dt: number) => void)[] = [];
   private readonly listeners: (() => void)[] = [];
@@ -163,7 +173,9 @@ export class Player {
     ctx.viewer.onTick = (now) => {
       const dt = this.last ? Math.min(0.1, (now - this.last) / 1000) : 0;
       this.last = now;
-      const step = this.playing ? dt * playRate(this.speed, this.guided, this.spanSeconds) * (this.rateAt?.(this.time) ?? 1) : 0;
+      if (this.playing) this.ramp = Math.min(1, this.ramp + dt / RAMP_SECONDS);
+      const ease = this.ramp * this.ramp * (3 - 2 * this.ramp);
+      const step = this.playing ? dt * playRate(this.speed, this.guided, this.spanSeconds) * (this.rateAt?.(this.time) ?? 1) * ease * this.brake : 0;
       this.time += step;
       for (const frame of this.frames) frame(this.time, step);
     };
@@ -179,6 +191,9 @@ export class Player {
   }
 
   set(playing: boolean): void {
+    // 止まっていた所から動かすときは、少しずつ速くする（いきなり全速で動きださない）
+    if (playing && !this.playing) this.ramp = 0;
+    this.brake = 1;
     this.playing = playing;
     for (const listener of this.listeners) listener();
   }
@@ -329,6 +344,14 @@ export const hex = (color: string): [number, number, number] => {
   const n = parseInt(color.slice(1), 16);
   return [(n >> 16) / 255, ((n >> 8) & 255) / 255, (n & 255) / 255];
 };
+/** 0〜1 のなめらかな段（x を 0〜1 に切ってから smoothstep） */
+export const smoothstep01 = (x: number): number => {
+  const t = Math.min(1, Math.max(0, x));
+  return t * t * (3 - 2 * t);
+};
+/** 2つの色（0〜1 の rgb）の間 */
+export const mixRgb = (a: [number, number, number], b: [number, number, number], t: number): [number, number, number] =>
+  [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 const mix = (a: [number, number, number], b: [number, number, number], t: number, out: Float32Array, o: number) => {
   out[o] = a[0] + (b[0] - a[0]) * t;
   out[o + 1] = a[1] + (b[1] - a[1]) * t;
@@ -911,9 +934,10 @@ async function breathingScene(ctx: AppContext, player: Player): Promise<void> {
     weights[2] = c0 * amp;
     weights[3] = c1 * amp;
     deform.apply(weights);
-    const flow = (cyclic(data.volume, u + 0.01) - cyclic(data.volume, u - 0.01)) / 0.02; // mL / 位相
+    const flow = (smoothCyclic(data.volume, u + 0.004) - smoothCyclic(data.volume, u - 0.004)) / 0.008; // mL / 位相
     const speed = (flow / Math.max(...data.volume)) * 0.08 * amp;
-    const color = flow >= 0 ? fresh : stale;
+    // 吸う（水色）と吐く（灰色）の間を、流れが向きを変えるあたりで移す
+    const color = mixRgb(stale, fresh, smoothstep01((flow + 300) / 600));
     for (const [i, particle] of air.entries()) {
       const line = airLines[particle.k];
       particle.s += (dt / period()) * speed * 10;
@@ -921,7 +945,7 @@ async function breathingScene(ctx: AppContext, player: Player): Promise<void> {
       if (particle.s < 0) particle.s += line.length;
       line.at(particle.s, dots.position, i * 3);
       dots.color.set(color, i * 3);
-      dots.size[i] = Math.abs(flow) > 30 ? 1 : 0.55;
+      dots.size[i] = 0.55 + 0.45 * smoothstep01((Math.abs(flow) - 10) / 40);
     }
     viewer.dotsChanged(dots.capacity);
     graph.cursor(u);
@@ -940,7 +964,7 @@ async function breathingScene(ctx: AppContext, player: Player): Promise<void> {
           : "安静の呼気は受け身: 横隔膜と外肋間筋がゆるみ、肺と胸郭が自らの弾性で縮んで空気が出る（灰色の粒）。"
       ;
     }
-    volumeText.textContent = `肺の容積 ＋${Math.round(cyclic(data.volume, u) * amp)} mL`;
+    volumeText.textContent = `肺の容積 ＋${Math.round(smoothCyclic(data.volume, u) * amp)} mL`;
   });
 
   const viewChips = h("div", { class: "chip-list" }, ...views.map(([label, from]) => h("button", {

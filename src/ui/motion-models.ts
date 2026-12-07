@@ -3,14 +3,14 @@ import { termById } from "../content";
 import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import {
-  CARDIAC_PHASES, cardiacTimeline, CONDUCTION, CONDUCTION_STEPS, conductionStep, cyclic, heartState, inhaling, loadMotionData, phaseAt,
+  CARDIAC_PHASES, cardiacTimeline, CONDUCTION, CONDUCTION_STEPS, conductionStep, cyclic, heartState, inhaling, loadMotionData, phaseAt, smoothCyclic,
   type BreathingData, type CardiacCycle, type Chamber, type ValveKey,
 } from "../motions";
 import { breathQuestion, circulationQuestion, conductionQuestion, heartQuestion } from "../motion-quiz";
 import { DESTINATIONS, loopRoute, stationsOf } from "../motion-models/route";
 import { breathCaption, heartCaption, MotionCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
-import { CM, tag } from "../motion-models/common";
+import { CM, growArrows, tag } from "../motion-models/common";
 import { FlowNet, normalizeFlow, Tracer, type FlowPath, type FlowPool, type RGB } from "../motion-models/flow";
 import { ARTERIAL, buildHeart, CHAMBERS, CONDUCTION_PATHS, heartRegion, MUSCLE, VENOUS, VESSELS, type HeartModel, type HeartTag } from "../motion-models/heart";
 import type { AnatomyViewer, SchematicTag } from "../viewer";
@@ -20,7 +20,7 @@ import { buildLungs, BREATH, type LungTag } from "../motion-models/lungs";
 import { segmented } from "./settings-kit";
 import { goalsBox, LessonSteps, pointsBox } from "./motion-lesson";
 import { stepLesson } from "../motion-lessons";
-import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, modeSwitch, Player, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
+import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, mixRgb, modeSwitch, Player, smoothstep01, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
 
 /**
  * 動きの図鑑の「わかりやすい模型」（docs/動きの図鑑.md「わかりやすい模型」）。
@@ -272,17 +272,21 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
         dots.size[i] = 0;
         return;
       }
-      sparkAt(points, (t - a) / (b - a), dots.position, i * 3);
+      const f = (t - a) / (b - a);
+      sparkAt(points, f, dots.position, i * 3);
       dots.color.set(hex("#fffbe0"), i * 3);
-      dots.size[i] = 1;
+      // 道の初めで大きくなって出て、終わりで小さくなって消える（一瞬で出たり消えたりしない）
+      dots.size[i] = smoothstep01(Math.min(f, 1 - f) / 0.08);
     });
-    // 洞房結節・房室結節の明滅
-    const nodes: [Vec3, boolean][] = [[CONDUCTION_PATHS.san, t >= c.san && t < c.san + 0.03], [CONDUCTION_PATHS.avn, t >= c.avn && t < c.his]];
-    nodes.forEach(([at, on], k) => {
+    // 洞房結節・房室結節の明滅（その間の初めにふくらみ、終わりにしぼむ）
+    const nodes: [Vec3, number, number][] = [[CONDUCTION_PATHS.san, c.san, c.san + 0.03], [CONDUCTION_PATHS.avn, c.avn, c.his]];
+    nodes.forEach(([at, from, to], k) => {
       const i = sparkPolylines.length + k;
       dots.position.set([at[0] * CM, at[1] * CM, (at[2] + 0.3) * CM], i * 3);
       dots.color.set(hex("#fff3b0"), i * 3);
-      dots.size[i] = on ? 1.6 + Math.sin(t * 300) * 0.3 : 0;
+      const f = (t - from) / (to - from);
+      const on = f >= 0 && f < 1 ? Math.sqrt(Math.sin(Math.PI * f)) : 0;
+      dots.size[i] = on * (1.6 + Math.sin(t * 300) * 0.3);
     });
   };
 
@@ -319,8 +323,9 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
       net!.step(u, dt);
       net!.write(dots.position, dots.color, dots.size, CM, () => showBlood);
     }
-    heart.arrows.atria.visible = Math.max(cyclic(cycle.activation.la, u), cyclic(cycle.activation.ra, u)) > 0.25;
-    heart.arrows.ventricles.visible = cyclic(cycle.activation.lv, u) > 0.25;
+    // 縮む向きの矢印: 縮み（活性化）に合わせて根もとからのばす
+    growArrows(heart.arrows.atria, smoothstep01((Math.max(cyclic(cycle.activation.la, u), cyclic(cycle.activation.ra, u)) - 0.1) / 0.3));
+    growArrows(heart.arrows.ventricles, smoothstep01((cyclic(cycle.activation.lv, u) - 0.1) / 0.3));
     viewer.dotsChanged(dots.capacity);
     graph.cursor(u);
     const phase = phaseAt(timeline, u);
@@ -437,7 +442,9 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   frame(views[0][1]);
   const vmax = Math.max(...data.volume);
   const n = data.volume.length;
-  const slope = (u: number) => (cyclic(data.volume, u + 0.5 / n) - cyclic(data.volume, u - 0.5 / n)) * n;
+  // 容積は 24 位相の並びなので、曲線でつなぐ（直線では位相ごとに速さが折れ、横隔膜と肋骨の動きがかくついて見えた）
+  const volumeAt = (u: number) => smoothCyclic(data.volume, u);
+  const slope = (u: number) => (volumeAt(u + 0.1 / n) - volumeAt(u - 0.1 / n)) * n * 5;
   let maxSlope = 0;
   for (let i = 0; i < 200; i++) maxSlope = Math.max(maxSlope, Math.abs(slope(i / 200)));
 
@@ -456,8 +463,8 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
 
   // グラフ: 肺の容積・肺胞内圧・胸腔内圧（圧は容積の変化からの模式。安静呼吸）
   const alveolar = Array.from({ length: 96 }, (_, i) => -slope(i / 96) / maxSlope);
-  const pleural = Array.from({ length: 96 }, (_, i) => alveolar[i] - (5 + 2.5 * (cyclic(data.volume, i / 96) / vmax)));
-  const volume = Array.from({ length: 96 }, (_, i) => cyclic(data.volume, i / 96));
+  const pleural = Array.from({ length: 96 }, (_, i) => alveolar[i] - (5 + 2.5 * (volumeAt(i / 96) / vmax)));
+  const volume = Array.from({ length: 96 }, (_, i) => volumeAt(i / 96));
   const graph = chart(268, [
     { values: volume, color: "#c2493a", min: 0, max: vmax * 1.12, top: 26, height: 82, width: 2.6 },
     { values: alveolar, color: "#2f6f9f", min: -1.3, max: 1.3, top: 128, height: 52, width: 2.2 },
@@ -496,10 +503,11 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   player.onFrame((time, dt) => {
     const u = (time / period()) % 1;
     const amp = deep ? DEEP.amplitude : 1;
-    const breath = (cyclic(data.volume, u) / vmax) * amp;
+    const breath = (volumeAt(u) / vmax) * amp;
     const flow = slope(u) / maxSlope; // -1〜1（吸うと +）
     lungs.update(breath, flow);
-    const color = flow >= 0 ? fresh : stale;
+    // 粒の色: 吸う（水色）と吐く（灰色）の間を、流れが向きを変えるあたりで移す（一斉に色が跳ばないように）
+    const color = mixRgb(stale, fresh, smoothstep01((flow + 0.12) / 0.24));
     for (const [i, particle] of air.entries()) {
       const line = lines[particle.k];
       particle.f += (dt / period()) * flow * 1.1 * (deep ? 1.4 : 1);
@@ -516,7 +524,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
       dots.color.set(color, i * 3);
       // 気管の入口と肺の奥では小さく（入って消える・出てくる）
       const fade = Math.min(1, particle.f / 0.06, (1 - particle.f) / 0.18);
-      dots.size[i] = (Math.abs(flow) > 0.08 ? 1 : 0.6) * Math.max(0, fade);
+      dots.size[i] = (0.6 + 0.4 * smoothstep01((Math.abs(flow) - 0.03) / 0.1)) * Math.max(0, fade);
     }
     viewer.dotsChanged(dots.capacity);
     graph.cursor(u);
@@ -538,7 +546,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
           ? "強く吐くときは、内肋間筋が肋骨を引き下げ、腹筋が腹圧を上げて横隔膜を押し上げる。"
           : "安静の呼気は受け身: 横隔膜と外肋間筋がゆるみ、肺と胸郭が自分の弾性で縮む。肺胞内圧が大気より高くなって空気が出る（灰色の粒）。";
     }
-    volumeText.textContent = `肺の容積 ＋${Math.round(cyclic(data.volume, u) * amp)} mL`;
+    volumeText.textContent = `肺の容積 ＋${Math.round(volumeAt(u) * amp)} mL`;
   });
 
   const tidal = Math.round(vmax);

@@ -747,7 +747,9 @@ OS_TO_APP = np.array([[0, 0, -1], [0, 1, 0], [1, 0, 0]], dtype=float)
 with open(os.path.join(ROOT, "content/joints.json"), encoding="utf-8") as _f:
     _J = json.load(_f)
 APP_AXES = [np.array(_J["shoulder-flex"]["axis"], dtype=float), np.array(_J["shoulder-abd"]["axis"], dtype=float), np.array(_J["shoulder-rot"]["axis"], dtype=float)]
-_shoulder_prev = [np.zeros(3)]
+_shoulder_prev: list = [None]
+# 肩の角度を前のコマからなめらかにつなぐ重み（shoulder_app。向きのずれ〈回転行列の差〉に対する、角度の変化〈ラジアン〉の重み）
+SHOULDER_SMOOTH = 0.3
 
 
 def rotm(axis: np.ndarray, deg: float) -> np.ndarray:
@@ -758,18 +760,27 @@ def rotm(axis: np.ndarray, deg: float) -> np.ndarray:
 
 
 def shoulder_app(plane: float, elevation: float, rotation: float) -> dict[str, float]:
-    """MyoArm の肩（挙上の面・挙上・回旋 °）→ アプリの肩関節の屈曲・外転・回旋（°）。上腕骨の向き（胸郭に対する回転）が同じになるように解く"""
+    """MyoArm の肩（挙上の面・挙上・回旋 °）→ アプリの肩関節の屈曲・外転・回旋（°）。上腕骨の向き（胸郭に対する回転）が同じになるように解く。
+    アプリの肩は 屈曲・外転・回旋 の順に回すので、外転 90° の近くでは屈曲と回旋の軸がそろい（ジンバルロック）、向きをぴったり合わせる解は
+    1コマで屈曲・回旋が ±70° 跳ぶ（腕を横に上げるで、上腕が1コマでねじれて見えた）。そこで前のコマからの変化にも小さな重み（SHOULDER_SMOOTH）を
+    かけて解き、向きのずれをわずかに許して角度がなめらかにつながるようにする（ふだんの遅れは1コマの変化の 5% ほど）"""
     R = rotm(ELV_AXIS, plane) @ rotm(EV_AXIS, elevation) @ rotm(ELV_AXIS, -plane) @ rotm(ELV_AXIS, rotation)
     target = OS_TO_APP @ R @ OS_TO_APP.T
+    # 動きの初めのコマ（前のコマが無い）は向きだけで解く
+    prev = _shoulder_prev[0]
+    smooth = 0.0 if prev is None else SHOULDER_SMOOTH
+    if prev is None:
+        prev = np.zeros(3)
 
     def resid(x: np.ndarray) -> np.ndarray:
-        return (rotm(APP_AXES[0], x[0]) @ rotm(APP_AXES[1], x[1]) @ rotm(APP_AXES[2], x[2]) - target).ravel()
+        orient = (rotm(APP_AXES[0], x[0]) @ rotm(APP_AXES[1], x[1]) @ rotm(APP_AXES[2], x[2]) - target).ravel()
+        return np.concatenate([orient, smooth * np.radians(x - prev)])
 
     best = None
-    for guess in (_shoulder_prev[0], np.zeros(3), np.array([elevation, 0, 0]), np.array([0, elevation, 0]), np.array([0, 0, rotation]), np.array([0, 0, -rotation])):
+    for guess in (prev, np.zeros(3), np.array([elevation, 0, 0]), np.array([0, elevation, 0]), np.array([0, 0, rotation]), np.array([0, 0, -rotation])):
         r = least_squares(resid, guess)
-        # 同じ向きになる角度の組は1つではない（180° 反転した組など）。向きが合う組のうち、角度の小さい・前のコマに近い組を選ぶ
-        score = 1e3 * r.cost + 1e-4 * float(np.sum(r.x ** 2) + 0.5 * np.sum((r.x - _shoulder_prev[0]) ** 2))
+        # 同じ向きになる角度の組は1つではない（180° 反転した組など）。向きが合い、前のコマに近い・角度の小さい組を選ぶ
+        score = r.cost + 1e-7 * float(np.sum(r.x ** 2) + 0.5 * np.sum((r.x - prev) ** 2))
         if best is None or score < best[0]:
             best = (score, r.x)
     _shoulder_prev[0] = best[1]
@@ -876,7 +887,7 @@ def main() -> None:
         if only and motion["id"] not in only:
             continue
         r = solve_motion(motion, M)
-        _shoulder_prev[0] = np.zeros(3)
+        _shoulder_prev[0] = None
         names, mp = r["names"], r["map"]
         # 筋の語ごと: 活動は張力（最大の力）で重みをつけた平均、速さは同じ重みの平均（筋の長さの変わる速さ m/s）
         terms: dict[str, dict] = {}
