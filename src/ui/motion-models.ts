@@ -17,10 +17,10 @@ import type { AnatomyViewer, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
 import { BODY_PATHS, buildBody, ORGANS } from "../motion-models/body";
 import { buildLungs, BREATH, type LungTag } from "../motion-models/lungs";
-import { segmented } from "./settings-kit";
-import { goalsBox, LessonSteps, pointsBox } from "./motion-lesson";
-import { stepLesson } from "../motion-lessons";
-import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, mixRgb, modeSwitch, Player, smoothstep01, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
+import { LessonSteps } from "./motion-lesson";
+import { LESSONS, stepLesson } from "../motion-lessons";
+import { choice, organPanel, pickedBox } from "./motion-panel";
+import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, mixRgb, Player, smoothstep01, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
 
 /**
  * 動きの図鑑の「わかりやすい模型」（docs/動きの図鑑.md「わかりやすい模型」）。
@@ -52,7 +52,7 @@ const CHAMBER_NAMES: Record<Chamber, [string, string]> = {
 
 /** タップした所の名前を出す欄（図鑑へのリンクつき） */
 function pickBox(ctx: AppContext, name: (id: string, point: Vec3) => [string, string?] | null): HTMLElement {
-  const box = h("p", { class: "motion-picked muted" }, "模型をタップすると、名前が出ます。");
+  const box = pickedBox();
   ctx.viewer.onSchematicPick = (id, point) => {
     const found = id && point ? name(id, point) : null;
     if (!found) return;
@@ -91,11 +91,6 @@ export function stageModel(ctx: AppContext, model: THREE.Object3D): THREE.Group 
   ctx.viewer.setStage({ solid: [] });
   ctx.viewer.setSchematic(root);
   return root;
-}
-
-/** 確かめるの欄（見出しつき） */
-function checkSection(...nodes: HTMLElement[]): HTMLElement[] {
-  return [h("h3", { class: "list-title" }, "確かめる"), ...nodes];
 }
 
 export function viewChips(views: [string, () => void][]): HTMLElement {
@@ -175,7 +170,7 @@ function contraction(cycle: CardiacCycle): (u: number, out: Record<Chamber, numb
 }
 
 async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem): Promise<void> {
-  const { viewer, panel } = ctx;
+  const { viewer } = ctx;
   const conduction = item.id === "conduction";
   ctx.hint("読み込み中…");
   const cycle = await loadMotionData<CardiacCycle>("cardiac-cycle");
@@ -208,15 +203,11 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
     { text: "プルキンエ線維", at: [6.4, -7.6, 1.8], kind: "conduction", term: "purkinje-fibers" },
   ] : [];
   const tagList = [...heart.tags.filter((t) => !conduction || t.kind === "chamber"), ...conductionTags];
-  let named = true;
   const tagElements = placeTags(ctx, root, tagList);
   // 学ぶ流れ: 心周期の7つの時期／刺激伝導の6つの段階。今の区分の「ここを見る」「なぜ」と、見る所の札を光らせる
   const steps = new LessonSteps(conduction ? "conduction" : "heartbeat", caption, caption.go, conduction
     ? stepSpans.map((span) => ({ key: span.key, title: CONDUCTION_STEPS[span.key].ja }))
     : phaseSpans.map((span) => ({ key: span.key, title: `${CARDIAC_PHASES[span.key].ja}（${CARDIAC_PHASES[span.key].systole ? "収縮期" : "拡張期"}）` })), tagElements);
-  const showTags = () => {
-    for (const element of tagElements.values()) element.hidden = !named;
-  };
 
   // 血液の粒
   const flow = conduction ? null : heartFlow(heart, cycle);
@@ -364,52 +355,55 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
   const lv = cycle.volume.lv;
   const sv = timeline.edv - timeline.esv;
   const sas = cycle.pressure.sas;
-  panel.replaceChildren(
-    modeSwitch(item, false),
-    h("div", { class: "motion-head" }, h("h2", {}, conduction ? "刺激伝導系と心電図" : "心臓の拍動と心周期"), h("span", { class: "muted", lang: "en" }, conduction ? "cardiac conduction system" : "cardiac cycle")),
-    goalsBox(conduction ? "conduction" : "heartbeat"),
-    h("p", { class: "motion-lead" }, conduction
-      ? "心臓を前から切った模型です。黄色の線が刺激伝導系、壁が黄色くなっている所が興奮している所。洞房結節 → 心房 → 房室結節（少し待つ）→ ヒス束 → 右脚・左脚 → プルキンエ線維と進み、心室は心尖から心底へ興奮します。下の心電図の今の位置と見比べてください。"
-      : "心臓を前から切った模型です。青の粒は静脈血（右心系）、赤の粒は動脈血（左心系）。血液は心房にたまり、弁が開いた間だけ次の部屋・血管へ流れます。縮んでいる部屋は橙色に。グラフを押すと、その時点で止まります。"),
-    player.controls(() => cycle.period, "1拍"),
-    h("div", { class: "motion-now" }, phaseName, phaseNote, steps.detail, conduction ? "" : valveRow),
-    h("h3", { class: "list-title" }, conduction ? "学ぶ流れ（6つの段階）" : "学ぶ流れ（7つの時期）"),
-    steps.list,
-    graph.svg,
-    conduction ? h("p", { class: "home-note" }, "この心電図は模式です。実際の 12誘導と、心臓の電気の向きは ", h("a", { href: "#/ecg/vector" }, "心電図 › 心臓の電気の向きと 12誘導"), " で。") : "",
-    ...pointsBox(conduction ? "conduction" : "heartbeat"),
-    ...checkSection(motionCheck(ctx, {
+  const lessonId = conduction ? "conduction" : "heartbeat";
+  const picked = pickBox(ctx, (id, point) => {
+    if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
+    return PICK_NAMES[id] ?? null;
+  });
+  organPanel(ctx, player, caption, {
+    title: conduction ? "刺激伝導系と心電図" : "心臓の拍動と心周期",
+    en: conduction ? "cardiac conduction system" : "cardiac cycle",
+    item,
+    now: [phaseName, phaseNote, steps.detail, conduction ? "" : valveRow],
+    see: [
+      graph.svg,
+      conduction ? h("p", { class: "home-note" }, "この心電図は模式です。実際の 12誘導と、心臓の電気の向きは ", h("a", { href: "#/ecg/vector" }, "心電図 › 心臓の電気の向きと 12誘導"), " で。") : "",
+    ],
+    goals: LESSONS[lessonId].goals,
+    flowTitle: conduction ? "流れ（6つの段階）" : "流れ（7つの時期）",
+    flow: steps.list,
+    points: LESSONS[lessonId].points,
+    check: motionCheck(ctx, {
       make: (rng) => (conduction ? conductionQuestion(rng, stepSpans) : heartQuestion(rng, phaseSpans)),
       show: (q) => player.seek(q.u ?? 0, cycle.period),
       mask: (on) => caption.mask(on),
-    })),
-    h("h3", { class: "list-title" }, "見方"),
-    viewChips(views.map(([label, from]) => [label, () => frame(from)])),
-    toggle("名前を出す", named, (on) => {
-      named = on;
-      showTags();
     }),
-    conduction ? "" : toggle("血液の粒を出す", showBlood, (on) => (showBlood = on)),
-    conduction ? "" : toggle("心音を鳴らす（Ⅰ音・Ⅱ音）", false, (on) => sound.enable(on)),
-    pickBox(ctx, (id, point) => {
-      if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
-      return PICK_NAMES[id] ?? null;
-    }),
-    conduction ? "" : h("h3", { class: "list-title" }, "この1拍の数値（モデルの値）"),
-    conduction ? "" : h("dl", { class: "motion-facts" },
-      h("dt", {}, "心拍数"), h("dd", {}, `${Math.round(60 / cycle.period)} 回/分`),
-      h("dt", {}, "左心室の容積"), h("dd", {}, `拡張末期 ${Math.round(timeline.edv)} mL → 収縮末期 ${Math.round(timeline.esv)} mL`),
-      h("dt", {}, "1回拍出量・駆出率"), h("dd", {}, `${Math.round(sv)} mL・${Math.round((sv / Math.max(...lv)) * 100)}%`),
-      h("dt", {}, "大動脈圧"), h("dd", {}, `${Math.round(Math.max(...sas))} / ${Math.round(Math.min(...sas))} mmHg`),
-    ),
-    h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms(conduction
-      ? ["sinuatrial-node", "atrioventricular-node", "atrioventricular-bundle", "right-bundle-branch", "left-bundle-branch", "purkinje-fibers", "interventricular-septum", "crista-terminalis"]
-      : ["right-atrium", "right-ventricle", "left-atrium", "left-ventricle", "tricuspid-valve", "pulmonary-valve", "mitral-valve", "aortic-valve", "chordae-tendineae", "papillary-muscles"]),
-    h("p", { class: "plate-credit muted" },
-      "模型は教科書の模式図にならった作り物です（部屋の大きさ・弁の位置は分かりやすさを優先）。部屋の縮み・弁の開き・血液の流れる量は ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) の4つの部屋のモデルを解いた値。心電図は模式です。実際の心臓の形で見るときは、上の「実際の形」を。"),
-  );
-  player.startHint();
+    views: viewChips(views.map(([label, from]) => [label, () => frame(from)])),
+    toggles: conduction ? [] : [
+      toggle("血液の粒を出す", showBlood, (on) => (showBlood = on)),
+      toggle("心音を鳴らす（Ⅰ音・Ⅱ音）", false, (on) => sound.enable(on)),
+    ],
+    period: () => cycle.period,
+    unit: "1拍",
+    about: conduction
+      ? "心臓を前から切った模型です。黄色の線が刺激伝導系、壁が黄色くなっている所が興奮している所。洞房結節 → 心房 → 房室結節（少し待つ）→ ヒス束 → 右脚・左脚 → プルキンエ線維と進み、心室は心尖から心底へ興奮します。"
+      : "心臓を前から切った模型です。青の粒は静脈血（右心系）、赤の粒は動脈血（左心系）。血液は心房にたまり、弁が開いた間だけ次の部屋・血管へ流れます。縮んでいる部屋は橙色に。グラフを押すと、その時点で止まります。",
+    more: [
+      conduction ? "" : h("h3", { class: "list-title" }, "この1拍の数値（モデルの値）"),
+      conduction ? "" : h("dl", { class: "motion-facts" },
+        h("dt", {}, "心拍数"), h("dd", {}, `${Math.round(60 / cycle.period)} 回/分`),
+        h("dt", {}, "左心室の容積"), h("dd", {}, `拡張末期 ${Math.round(timeline.edv)} mL → 収縮末期 ${Math.round(timeline.esv)} mL`),
+        h("dt", {}, "1回拍出量・駆出率"), h("dd", {}, `${Math.round(sv)} mL・${Math.round((sv / Math.max(...lv)) * 100)}%`),
+        h("dt", {}, "大動脈圧"), h("dd", {}, `${Math.round(Math.max(...sas))} / ${Math.round(Math.min(...sas))} mmHg`),
+      ),
+      h("h3", { class: "list-title" }, "関係する語"),
+      relatedTerms(conduction
+        ? ["sinuatrial-node", "atrioventricular-node", "atrioventricular-bundle", "right-bundle-branch", "left-bundle-branch", "purkinje-fibers", "interventricular-septum", "crista-terminalis"]
+        : ["right-atrium", "right-ventricle", "left-atrium", "left-ventricle", "tricuspid-valve", "pulmonary-valve", "mitral-valve", "aortic-valve", "chordae-tendineae", "papillary-muscles"]),
+      h("p", { class: "plate-credit muted" },
+        "模型は教科書の模式図にならった作り物です（部屋の大きさ・弁の位置は分かりやすさを優先）。部屋の縮み・弁の開き・血液の流れる量は ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) の4つの部屋のモデルを解いた値。心電図は模式です。実際の心臓の形で見るときは、上の「形」で「実際の形」を。"),
+    ],
+  }, picked);
 }
 
 // ---------------------------------------------------------------- 呼吸
@@ -422,7 +416,7 @@ const LUNG_PICKS: Record<string, [string, string?]> = {
 };
 
 async function breathingModelScene(ctx: AppContext, player: Player, item: MotionItem): Promise<void> {
-  const { viewer, panel } = ctx;
+  const { viewer } = ctx;
   ctx.hint("読み込み中…");
   const data = await loadMotionData<BreathingData>("breathing");
   if (ctx.signal.aborted) return;
@@ -433,7 +427,6 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   const frame = (from: Vec3) => viewer.frameSchematic(from, 1.12);
 
   let deep = false;
-  let named = true;
   let quiz = false;
   const period = () => data.period * (deep ? DEEP.period : 1);
   // 3Dの下の字幕: 吸気と呼気
@@ -531,7 +524,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
     const inhale = inhaling(data, u);
     const moving = Math.abs(flow) > 0.12;
     for (const [t, element] of tagElements) {
-      element.hidden = !named || (t.phase ? quiz || !moving || (t.phase === "in") !== inhale : false);
+      element.hidden = t.phase ? quiz || !moving || (t.phase === "in") !== inhale : false;
     }
     captionAt(u, deep);
     const key = `${inhale}:${deep}`;
@@ -550,51 +543,57 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   });
 
   const tidal = Math.round(vmax);
-  panel.replaceChildren(
-    modeSwitch(item, false),
-    h("div", { class: "motion-head" }, h("h2", {}, "呼吸"), h("span", { class: "muted", lang: "en" }, "breathing")),
-    goalsBox("breathing"),
-    h("p", { class: "motion-lead" }, "胸の模型です。息を吸うと、横隔膜のドームが下がり、肋骨が上がって胸郭が前と横へ広がり、肺がふくらんで空気が入ります。肝臓と胃も押し下げられます。「右から」で見ると、胸骨が前へ出る動きと横隔膜の下がり方がよく分かります。"),
-    player.controls(period, "1呼吸"),
-    h("div", { class: "motion-now" }, phaseName, phaseNote, steps.detail, volumeText),
-    h("h3", { class: "list-title" }, "学ぶ流れ（吸気と呼気）"),
-    steps.list,
-    graph.svg,
-    h("div", { class: "motion-switch" }, segmented<boolean>("呼吸の深さ", [{ value: false, label: "安静呼吸" }, { value: true, label: "深呼吸（目安）" }], deep, (value) => {
-      deep = value;
-      phaseName.dataset.key = "";
-    })),
-    ...pointsBox("breathing"),
-    ...checkSection(motionCheck(ctx, {
+  // 心臓と腹の臓器は、ふだん（大事な所だけ）は札を出さない
+  for (const [t, element] of tagElements) if (["心臓", "肝臓", "胃"].includes(t.text)) element.classList.add("minor");
+  organPanel(ctx, player, caption, {
+    title: "呼吸",
+    en: "breathing",
+    item,
+    now: [phaseName, phaseNote, steps.detail, volumeText],
+    see: [
+      choice<boolean>("呼吸の深さ", [{ value: false, label: "安静呼吸" }, { value: true, label: "深呼吸（目安）" }], deep, (value) => {
+        deep = value;
+        phaseName.dataset.key = "";
+      }),
+      graph.svg,
+    ],
+    goals: LESSONS.breathing.goals,
+    flowTitle: "流れ（吸気と呼気）",
+    flow: steps.list,
+    points: LESSONS.breathing.points,
+    check: motionCheck(ctx, {
       make: (rng) => breathQuestion(rng, spans),
       show: (q) => player.seek(q.u ?? 0, period()),
       mask: (on) => {
         quiz = on;
         caption.mask(on);
       },
-    })),
-    h("h3", { class: "list-title" }, "見方"),
-    viewChips(views.map(([label, from]) => [label, () => frame(from)])),
-    toggle("名前を出す", named, (on) => (named = on)),
-    toggle("肋骨を出す", true, (on) => (lungs.parts.ribs.visible = on)),
-    toggle("心臓と腹の臓器（肝臓・胃）を出す", true, (on) => {
-      lungs.parts.heart.visible = on;
-      lungs.parts.abdomen.visible = on;
     }),
-    pickBox(ctx, (id) => LUNG_PICKS[id] ?? null),
-    h("h3", { class: "list-title" }, "この呼吸の数値（被験者の実測）"),
-    h("dl", { class: "motion-facts" },
-      h("dt", {}, "1回換気量"), h("dd", {}, `約 ${tidal} mL（安静呼吸。成人の目安は約 500 mL）`),
-      h("dt", {}, "1呼吸の長さ"), h("dd", {}, `約 ${data.period.toFixed(1)} 秒（毎分 約 ${Math.round(60 / data.period)} 回）`),
-      h("dt", {}, "吸気と呼気"), h("dd", {}, "吸気の方が短い（呼気は受け身でゆっくり）"),
-    ),
-    h("p", { class: "home-note" }, `模型の動きは見やすいよう大きくしています（安静呼吸で横隔膜 ${BREATH.diaphragm} cm。実際は約 1.5 cm）。深呼吸は安静呼吸の ${DEEP.amplitude} 倍・周期 ${DEEP.period} 倍の目安です。肺胞内圧・胸腔内圧は容積の変化から描いた模式です。`),
-    h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms(["diaphragm", "external-intercostal", "internal-intercostal", "lung", "trachea", "main-bronchus", "pleural-cavity", "costodiaphragmatic-recess", "sternocleidomastoid"]),
-    h("p", { class: "plate-credit muted" },
-      "模型は教科書の模式図にならった作り物です。呼吸の時間の流れ（吸気と呼気の長さ・容積の変化）は 4DMRI moving meshes（A. Duetschler ほか, Zenodo 2022, doi:10.5281/zenodo.7052607, CC BY 4.0）の自由呼吸 47 回の平均。実際の肺と胸郭の形で見るときは、上の「実際の形」を。"),
-  );
-  player.startHint();
+    views: viewChips(views.map(([label, from]) => [label, () => frame(from)])),
+    toggles: [
+      toggle("肋骨を出す", true, (on) => (lungs.parts.ribs.visible = on)),
+      toggle("心臓と腹の臓器（肝臓・胃）を出す", true, (on) => {
+        lungs.parts.heart.visible = on;
+        lungs.parts.abdomen.visible = on;
+      }),
+    ],
+    period,
+    unit: "1呼吸",
+    about: "胸の模型です。息を吸うと、横隔膜のドームが下がり、肋骨が上がって胸郭が前と横へ広がり、肺がふくらんで空気が入ります。肝臓と胃も押し下げられます。「右から」で見ると、胸骨が前へ出る動きと横隔膜の下がり方がよく分かります。",
+    more: [
+      h("h3", { class: "list-title" }, "この呼吸の数値（被験者の実測）"),
+      h("dl", { class: "motion-facts" },
+        h("dt", {}, "1回換気量"), h("dd", {}, `約 ${tidal} mL（安静呼吸。成人の目安は約 500 mL）`),
+        h("dt", {}, "1呼吸の長さ"), h("dd", {}, `約 ${data.period.toFixed(1)} 秒（毎分 約 ${Math.round(60 / data.period)} 回）`),
+        h("dt", {}, "吸気と呼気"), h("dd", {}, "吸気の方が短い（呼気は受け身でゆっくり）"),
+      ),
+      h("p", { class: "home-note" }, `模型の動きは見やすいよう大きくしています（安静呼吸で横隔膜 ${BREATH.diaphragm} cm。実際は約 1.5 cm）。深呼吸は安静呼吸の ${DEEP.amplitude} 倍・周期 ${DEEP.period} 倍の目安です。肺胞内圧・胸腔内圧は容積の変化から描いた模式です。`),
+      h("h3", { class: "list-title" }, "関係する語"),
+      relatedTerms(["diaphragm", "external-intercostal", "internal-intercostal", "lung", "trachea", "main-bronchus", "pleural-cavity", "costodiaphragmatic-recess", "sternocleidomastoid"]),
+      h("p", { class: "plate-credit muted" },
+        "模型は教科書の模式図にならった作り物です。呼吸の時間の流れ（吸気と呼気の長さ・容積の変化）は 4DMRI moving meshes（A. Duetschler ほか, Zenodo 2022, doi:10.5281/zenodo.7052607, CC BY 4.0）の自由呼吸 47 回の平均。実際の肺と胸郭の形で見るときは、上の「形」で「実際の形」を。"),
+    ],
+  }, pickBox(ctx, (id) => LUNG_PICKS[id] ?? null));
 }
 
 // ---------------------------------------------------------------- 肺循環と体循環
@@ -710,7 +709,7 @@ export async function circulationWorld(ctx: AppContext): Promise<CirculationWorl
 }
 
 async function circulationModelScene(ctx: AppContext, player: Player, item: MotionItem): Promise<void> {
-  const { viewer, panel } = ctx;
+  const { viewer } = ctx;
   const world = await circulationWorld(ctx);
   if (!world) return;
   const { heart, body, root, net, cycle, mean, circuit, dots, views } = world;
@@ -743,7 +742,6 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
     { text: "毛細血管で 動脈血 → 静脈血", at: [-14.6, -48.4, 0], kind: "note" },
     { text: "1滴", at: tracerAt, kind: "tracer" },
   ];
-  let named = true;
   const tagElements = placeTags(ctx, root, tags);
   // 全身は細長いので、スマホの3Dでは血管と注の札を出さない（臓器・心臓・1滴だけ。CSS の .minor）
   for (const [t, element] of tagElements) if (t.kind === "vessel" || t.kind === "note") element.classList.add("minor");
@@ -815,58 +813,54 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
   };
   describe();
 
-  panel.replaceChildren(
-    modeSwitch(item, false),
-    h("div", { class: "motion-head" }, h("h2", {}, "肺循環と体循環"), h("span", { class: "muted", lang: "en" }, "pulmonary and systemic circulation")),
-    goalsBox("circulation"),
-    h("p", { class: "motion-lead" }, "全身の血液の通り道の模型です。真ん中が心臓（前から切った模型）、まわりが肺と全身の臓器。粒が血液で、拍動につれて動脈の中で速くなり、毛細血管でゆっくりになって色が変わります（実際は1周に約1分）。光る大きな粒（1滴）を目で追うと、8の字の道順が分かります。"),
-    player.controls(() => cycle.period),
-    h("div", { class: "motion-now" }, stationName, stationNote, steps.detail),
-    h("h3", { class: "list-title" }, "学ぶ流れ（1滴の道順）"),
-    h("p", { class: "home-note" }, "光る大きな粒（1滴）が、右心房から肺を回り、全身の臓器を回って戻ります。1つずつなら駅ごとに止まります。"),
-    h("p", { class: "journey-link" }, h("a", { href: "#/journey/blood" }, "1滴になって、全身の血管を進む（からだの旅）›")),
-    h("div", { class: "motion-switch" }, segmented<number>("1滴の行き先", [{ value: -1, label: "順番に" }, ...DESTINATIONS.map((d, i) => ({ value: i, label: d.ja }))], destination, (value) => {
-      destination = value;
-      reroute();
-      tracer.place(0);
-    })),
-    steps.list,
-    h("h3", { class: "list-title" }, "肺循環と体循環を分けて見る"),
-    h("div", { class: "motion-switch" }, segmented<typeof filter>("見せる流れ", [{ value: "both", label: "両方" }, { value: "pulmonary", label: "肺循環" }, { value: "systemic", label: "体循環" }], filter, (value) => {
-      filter = value;
-      describe();
-    })),
-    legend,
-    ...pointsBox("circulation"),
-    ...checkSection(motionCheck(ctx, {
+  organPanel(ctx, player, caption, {
+    title: "肺循環と体循環",
+    en: "pulmonary and systemic circulation",
+    item,
+    now: [stationName, stationNote, steps.detail],
+    see: [
+      choice<number>("1滴の行き先", [{ value: -1, label: "順番に" }, ...DESTINATIONS.map((d, i) => ({ value: i, label: d.ja }))], destination, (value) => {
+        destination = value;
+        reroute();
+        tracer.place(0);
+      }),
+      choice<typeof filter>("見せる流れ", [{ value: "both", label: "両方" }, { value: "pulmonary", label: "肺循環だけ" }, { value: "systemic", label: "体循環だけ" }], filter, (value) => {
+        filter = value;
+        describe();
+      }),
+      legend,
+    ],
+    goals: LESSONS.circulation.goals,
+    flowTitle: "流れ（1滴の道順）",
+    flow: steps.list,
+    points: LESSONS.circulation.points,
+    check: motionCheck(ctx, {
       make: (rng) => circulationQuestion(rng, stations),
       show: (q) => goStation(q.station ?? 0, 0.5),
       mask: (on) => caption.mask(on),
-    })),
-    h("h3", { class: "list-title" }, "見る所"),
-    viewChips(views),
-    toggle("名前を出す", named, (on) => {
-      named = on;
-      for (const element of tagElements.values()) element.hidden = !on;
     }),
-    pickBox(ctx, (id, point) => {
-      if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
-      const organ = ORGANS.find((o) => o.id === id);
-      if (organ) return [organ.ja, organ.term];
-      return BODY_PICKS[id] ?? PICK_NAMES[id] ?? null;
-    }),
-    h("h3", { class: "list-title" }, "心拍出量の分かれ方（安静時の目安）"),
-    h("p", { class: "home-note" }, "体循環の粒は、この割合で行き先を選んでいます。肺循環には心拍出量の全部が流れます。"),
-    h("dl", { class: "motion-facts" },
-      h("dt", {}, "脳（頭）"), h("dd", {}, "15%"),
-      h("dt", {}, "腕"), h("dd", {}, "左右 7% ずつ"),
-      h("dt", {}, "消化管 → 門脈 → 肝臓"), h("dd", {}, "25%"),
-      h("dt", {}, "腎臓"), h("dd", {}, "20%（左右 10% ずつ）"),
-      h("dt", {}, "脚（筋と皮膚など）"), h("dd", {}, "左右 13% ずつ"),
-    ),
-    h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms(["left-ventricle", "ascending-aorta", "aortic-arch", "pulmonary-trunk", "pulmonary-veins", "superior-vena-cava", "inferior-vena-cava", "hepatic-portal-vein", "right-atrium", "left-atrium", "capillary"]),
-    h("p", { class: "plate-credit muted" }, "模型は教科書の模式図にならった作り物です（臓器の位置・血管の道すじは分かりやすさを優先）。拍動と弁を流れる量は ModularCirc（MIT）の Korakianitis & Shi (2006) のモデルの値。実際の血管の形で見るときは、上の「実際の形」を。"),
-  );
-  player.startHint();
+    views: viewChips(views),
+    period: () => cycle.period,
+    about: "全身の血液の通り道の模型です。真ん中が心臓（前から切った模型）、まわりが肺と全身の臓器。粒が血液で、拍動につれて動脈の中で速くなり、毛細血管でゆっくりになって色が変わります（実際は1周に約1分）。光る大きな粒（1滴）が、右心房から肺を回り、全身の臓器を回って戻ります。目で追うと、8の字の道順が分かります。",
+    more: [
+      h("p", { class: "journey-link" }, h("a", { href: "#/journey/blood" }, "1滴になって、全身の血管を進む（からだの旅）›")),
+      h("h3", { class: "list-title" }, "心拍出量の分かれ方（安静時の目安）"),
+      h("p", { class: "home-note" }, "体循環の粒は、この割合で行き先を選んでいます。肺循環には心拍出量の全部が流れます。"),
+      h("dl", { class: "motion-facts" },
+        h("dt", {}, "脳（頭）"), h("dd", {}, "15%"),
+        h("dt", {}, "腕"), h("dd", {}, "左右 7% ずつ"),
+        h("dt", {}, "消化管 → 門脈 → 肝臓"), h("dd", {}, "25%"),
+        h("dt", {}, "腎臓"), h("dd", {}, "20%（左右 10% ずつ）"),
+        h("dt", {}, "脚（筋と皮膚など）"), h("dd", {}, "左右 13% ずつ"),
+      ),
+      h("h3", { class: "list-title" }, "関係する語"),
+      relatedTerms(["left-ventricle", "ascending-aorta", "aortic-arch", "pulmonary-trunk", "pulmonary-veins", "superior-vena-cava", "inferior-vena-cava", "hepatic-portal-vein", "right-atrium", "left-atrium", "capillary"]),
+      h("p", { class: "plate-credit muted" }, "模型は教科書の模式図にならった作り物です（臓器の位置・血管の道すじは分かりやすさを優先）。拍動と弁を流れる量は ModularCirc（MIT）の Korakianitis & Shi (2006) のモデルの値。実際の血管の形で見るときは、上の「形」で「実際の形」を。"),
+    ],
+  }, pickBox(ctx, (id, point) => {
+    if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
+    const organ = ORGANS.find((o) => o.id === id);
+    if (organ) return [organ.ja, organ.term];
+    return BODY_PICKS[id] ?? PICK_NAMES[id] ?? null;
+  }));
 }

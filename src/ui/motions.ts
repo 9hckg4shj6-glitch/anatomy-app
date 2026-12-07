@@ -96,7 +96,7 @@ function motionList(ctx: AppContext): void {
   ctx.viewer.overview();
   ctx.panel.replaceChildren(
     h("h2", {}, "動きの図鑑"),
-    h("p", { class: "muted" }, "体の中の動きを、3Dの模型を動かして学びます。はじめに「この動きで学ぶこと」を読み、「1つずつ（解説つき）」で時期ごとに止めながら、何が起きるか・どこを見るか・なぜそうなるかを確かめます。最後に「覚えること」と「確かめる」の4択で仕上げます。"),
+    h("p", { class: "muted" }, "体の中の動きを、3Dの模型を動かして学びます。3Dの下の ▶ を押すと、時期ごとに止まりながら動きます。黄色の字（ここを見る）の所を見て、欄の「見る」で何が起きるかを読み、「覚える」の4択で仕上げます。"),
     h("ul", { class: "organ-grid motion-grid" }, ...MOTIONS.map((motion) => {
       // 絵はわかりやすい模型を撮ったもの（scripts/motions/thumbs.mjs）。読めないときは記号の絵
       const art = h("img", { class: "organ-thumb motion-photo", src: `${import.meta.env.BASE_URL}motions/thumbs/${motion.id}.webp`, alt: "", loading: "lazy", decoding: "async" });
@@ -255,8 +255,8 @@ export class Player {
       this.time = Math.max(0, this.time + sign * period() / 40);
     };
     const mode = this.stepped ? h("div", { class: "motion-switch motion-guide-switch" },
-      segmented<boolean>("見せ方", [{ value: true, label: "1つずつ（解説つき）" }, { value: false, label: "続けて見る" }], this.guided, (value) => this.setGuided(value)),
-      h("p", { class: "home-note" }, "1つずつ: 区切り（3Dの下の帯の1つ）ごとに止まります。説明を読んでから ▶ を押すと、次の区切りまでをゆっくり見せます（短い時期も 4 秒以上かけて）。"),
+      segmented<boolean>("見せ方", [{ value: true, label: "1つずつ止まる" }, { value: false, label: "続けて見る" }], this.guided, (value) => this.setGuided(value)),
+      h("p", { class: "home-note" }, "1つずつ止まる: 区切り（3Dの下の帯の1つ）ごとに止まります。説明を読んでから ▶ を押すと、次の区切りまでをゆっくり見せます（短い時期も 4 秒以上かけて）。"),
     ) : "";
     return h("div", { class: "motion-controls-box" },
       mode,
@@ -264,6 +264,31 @@ export class Player {
         play,
         h("button", { class: "ghost-button motion-step", type: "button", "aria-label": "少し戻す", onClick: () => step(-1) }, "‹"),
         h("button", { class: "ghost-button motion-step", type: "button", "aria-label": "少し進める", onClick: () => step(1) }, "›"),
+        segmented("速さ", SPEEDS, this.speed, (value) => {
+          this.speed = value;
+          remembered.speed = value;
+          show();
+        }),
+        length,
+      ),
+    );
+  }
+
+  /**
+   * 見せ方（1つずつ／続けて）と速さだけ（再生・止める・前後は3Dの下の字幕にある）。臓器の模型の欄の「見方・資料」に置く
+   * （src/ui/motion-panel.ts）
+   */
+  settings(period: () => number, unit?: string): HTMLElement {
+    const length = h("span", { class: "motion-length muted" });
+    const show = () => {
+      if (unit) length.textContent = `${unit} 約${(period() / this.speed).toFixed(period() / this.speed < 10 ? 1 : 0)}秒`;
+    };
+    this.onChange(show);
+    show();
+    return h("div", { class: "motion-settings" },
+      h("div", { class: "motion-switch" }, segmented<boolean>("見せ方", [{ value: true, label: "1つずつ止まる" }, { value: false, label: "続けて見る" }], this.guided, (value) => this.setGuided(value))),
+      h("p", { class: "home-note" }, "1つずつ止まる: ▶ を押すと次の時期までゆっくり動いて止まります（短い時期も 4 秒以上かけて）。"),
+      h("div", { class: "motion-speed" },
         segmented("速さ", SPEEDS, this.speed, (value) => {
           this.speed = value;
           remembered.speed = value;

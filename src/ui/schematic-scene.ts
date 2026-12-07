@@ -11,8 +11,8 @@ import { GUIDE_STOP, MotionCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
 import { focusTags } from "./motion-lesson";
 import { stageModel, viewChips } from "./motion-models";
-import { axisLabel, chart, CHART_W, el, relatedTerms, toggle, type Player } from "./motions";
-import { segmented } from "./settings-kit";
+import { axisLabel, chart, CHART_W, el, relatedTerms, type Player } from "./motions";
+import { choice, organPanel, pickedBox, whyBox } from "./motion-panel";
 
 /**
  * 動きの図鑑の新しい模型の動き（骨格筋の収縮・嚥下・胎児循環。docs/動きの図鑑.md「動きを増やす」）の共通の画面。
@@ -20,13 +20,12 @@ import { segmented } from "./settings-kit";
  * グラフ・札・覚えること・確かめるを、内容（src/schematic-motions.ts）から作る。関節と筋の動きの画面と同じ並び
  */
 export async function schematicScene(ctx: AppContext, player: Player, info: SchematicMotionInfo, build: () => SchematicModel): Promise<void> {
-  const { viewer, panel } = ctx;
+  const { viewer } = ctx;
   const model = build();
   const root = stageModel(ctx, model.root);
   const period = () => info.period;
   player.defaultSpeed(info.speed);
   let option = model.options?.initial ?? "";
-  let named = true;
   let quiz = false;
 
   // ---------------------------------------------------------------- 字幕と学ぶ流れ
@@ -64,8 +63,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   // ---------------------------------------------------------------- 今の時期
   const nowName = h("strong", { class: "motion-now-name" });
   const nowNote = h("p", { class: "motion-now-note" });
-  const nowLook = h("p", { class: "motion-look" });
-  const nowWhy = h("p", { class: "motion-why" });
+  const nowWhy = whyBox();
   const flow = h("ol", { class: "motion-steps motion-flow joint-flow" }, ...spans.map((span, i) => h("li", {},
     h("button", { type: "button", class: "motion-flow-item", onClick: () => caption.go(i) }, info.text[span.key]?.ja ?? span.key))));
   let focus: string[] | undefined;
@@ -73,8 +71,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     const text = info.text[spans[index].key];
     nowName.textContent = text?.ja ?? "";
     nowNote.textContent = text?.note ?? "";
-    nowLook.replaceChildren(...(text?.look ? [h("b", {}, "ここを見る"), text.look] : []));
-    nowWhy.replaceChildren(...(text?.why ? [h("b", {}, "なぜ"), text.why] : []));
+    nowWhy.set(text?.why);
     for (const [i, li] of [...flow.children].entries()) {
       li.classList.toggle("on", i === index);
       li.classList.toggle("done", i < index);
@@ -133,7 +130,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
       list[k].at = spec.at;
       // 置き場が足りないときに残す順: 今の時期で光らせる札 → 番号・旅をするもの → ほか → スマホで出さない札
       list[k].rank = t.element.classList.contains("focus") ? 0 : spec.kind === "step" || spec.kind === "tracer" ? 1 : spec.minor ? 3 : 2;
-      const hidden = !named || !spec.text || (!!spec.only && spec.only !== option) || (few && list[k].rank! > 1);
+      const hidden = !spec.text || (!!spec.only && spec.only !== option) || (few && list[k].rank! > 1);
       if (t.element.hidden !== hidden) t.element.hidden = hidden;
       if (spec.text !== t.text) {
         t.text = spec.text;
@@ -149,7 +146,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   });
 
   // ---------------------------------------------------------------- 欄
-  const picked = h("p", { class: "motion-picked muted" }, "模型をタップすると、名前が出ます。");
+  const picked = pickedBox();
   viewer.onSchematicPick = (id) => {
     const found = id ? model.picks[id] : null;
     if (!found) return;
@@ -158,23 +155,22 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     picked.replaceChildren("タップした所：", h("b", {}, ja), ...(term ? [h("span", { class: "muted", lang: "en" }, ` ${term.en} `), h("a", { href: `#/explore/${term.id}` }, "図鑑で見る ›")] : []));
   };
   const related = info.related.filter((id) => termById.has(id));
-  panel.replaceChildren(
-    h("div", { class: "motion-head" }, h("h2", {}, info.ja), h("span", { class: "muted", lang: "en" }, info.en)),
-    h("p", { class: "motion-lead" }, info.setup),
-    h("section", { class: "motion-goals", "aria-label": "この動きで学ぶこと" }, h("h3", {}, "この動きで学ぶこと"), h("ol", {}, ...info.goals.map((goal) => h("li", {}, goal)))),
-    player.controls(period, info.unit),
-    h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy), values),
-    stepBox,
-    model.options ? h("div", { class: "motion-switch" }, segmented(model.options.label, model.options.values, option, (value) => {
-      option = value;
-    })) : "",
-    h("h3", { class: "list-title" }, "学ぶ流れ"),
+  organPanel(ctx, player, caption, {
+    title: info.ja,
+    en: info.en,
+    now: [nowName, nowNote, nowWhy.element, values],
+    see: [
+      stepBox,
+      model.options ? choice(model.options.label, model.options.values, option, (value) => {
+        option = value;
+      }) : "",
+      graph?.svg ?? "",
+    ],
+    goals: info.goals,
+    flowTitle: "流れ",
     flow,
-    graph?.svg ?? "",
-    h("h3", { class: "list-title" }, "覚えること"),
-    h("ul", { class: "motion-points" }, ...info.points.map((point) => h("li", {}, point))),
-    h("h3", { class: "list-title" }, "確かめる"),
-    motionCheck(ctx, {
+    points: info.points,
+    check: motionCheck(ctx, {
       make: (rng) => schematicQuestion(rng, info),
       show: (q) => player.seek(q.u ?? 0, period()),
       mask: (on) => {
@@ -183,13 +179,14 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
         focusTags(byKey(), on ? undefined : focus);
       },
     }),
-    h("h3", { class: "list-title" }, "見方"),
-    viewChips(model.views.map(([label, from, only, zoom]) => [label, () => frame(from, only, zoom)])),
-    toggle("名前を出す", named, (on) => (named = on)),
-    picked,
-    ...(info.facts?.length ? [h("h3", { class: "list-title" }, "数値の目安"), h("dl", { class: "motion-facts" }, ...info.facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))] : []),
-    ...(related.length ? [h("h3", { class: "list-title" }, "関係する語"), relatedTerms(related)] : []),
-    h("p", { class: "plate-credit muted" }, info.credit),
-  );
-  player.startHint();
+    views: viewChips(model.views.map(([label, from, only, zoom]) => [label, () => frame(from, only, zoom)])),
+    period,
+    unit: info.unit,
+    about: info.setup,
+    more: [
+      ...(info.facts?.length ? [h("h3", { class: "list-title" }, "数値の目安"), h("dl", { class: "motion-facts" }, ...info.facts.flatMap(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]))] : []),
+      ...(related.length ? [h("h3", { class: "list-title" }, "関係する語"), relatedTerms(related)] : []),
+      h("p", { class: "plate-credit muted" }, info.credit),
+    ],
+  }, picked);
 }

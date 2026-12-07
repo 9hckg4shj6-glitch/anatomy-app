@@ -882,52 +882,51 @@ const MOTION_STEPS: DemoStep[] = [
       </div>`,
   },
   {
-    title: "学ぶことを読む",
-    text: "開くと、はじめは止まっています。まず欄の頭の「この動きで学ぶこと」（目当て3つ）を読み、何ができるようになればよいかをつかみます。",
-    screen: `${topBar("動きの図鑑")}
-      <div class="gd-stage gd-stage-img gd-motion-stage"><img src="${MOTION_IMG}heartbeat.webp" alt="" draggable="false"></div>
-      <div class="gd-pad">
-        <div class="gd-goals">
-          <b>この動きで学ぶこと</b>
-          <ol><li>心周期の7つの時期を、収縮期と拡張期に分けて順に言える</li><li>時期ごとに、どの弁が開き・閉じているかを説明できる</li><li>Ⅰ音・Ⅱ音と心電図の波が、心周期のどこか分かる</li></ol>
-        </div>
-      </div>`,
-  },
-  {
-    title: "1つずつ見る",
-    text: "見せ方は「1つずつ（解説つき）」。▶ を押すと次の時期までゆっくり動いて止まります。3Dの下の字幕と欄の「ここを見る」で目を向ける所を、「なぜ」でわけを読みます。見る所の札は黄色の縁で光ります。",
+    title: "▶ で1つずつ見る",
+    text: "操作は3Dの下の字幕だけ。開くと1つめの時期で止まっています。黄色の ▶ を押すと、次の時期までゆっくり動いて止まります。‹ › と帯で時期を選べます。字幕の黄色の字（ここを見る）が3Dで目を向ける所で、その札は黄色の縁で光ります。",
     screen: `${topBar("動きの図鑑")}
       <div class="gd-stage gd-stage-img gd-motion-stage"><img src="${MOTION_IMG}heartbeat.webp" alt="" draggable="false"><span class="gd-focus" style="left:34%;top:52%">閉</span><span class="gd-focus" style="left:58%;top:52%">閉</span></div>
       ${motionCaption("等容性収縮期", "4つの弁がすべて「閉」。容積は平らのまま。", 0)}
       <div class="gd-pad">
-        <div class="gd-why"><i>なぜ</i>心室の圧が心房より高くなり房室弁が閉じる（Ⅰ音）。まだ大動脈より低いので、動脈弁は開かない。</div>
-        <div class="gd-btn gd-btn-sm gd-btn-play">▶ この時期を見る${finger()}${ripple()}</div>
+        <div class="gd-seg"><span class="on">見る</span><span>覚える</span><span>見方・資料</span></div>
       </div>`,
   },
   {
-    title: "速さと見せ方",
-    text: "速さは ⅛・¼・½・1倍（ふだんは ¼）。「続けて見る」にすると止まらずに流れます。グラフを押すとその時点で止まります。「わかりやすい模型」と、実際の体の形で動かす「実際の形」も切りかえられます。肺循環と体循環では、1滴の血液を追えます。",
+    title: "欄の「見る」",
+    text: "欄は「見る」「覚える」「見方・資料」の3つのタブ。「見る」には、今の時期に何が起きるかとグラフだけ。わけを知りたいときは「なぜ？」を押すと開きます。グラフを押すと、その時点で止まります。",
     screen: `${topBar("動きの図鑑")}
       <div class="gd-pad">
-        <p class="gd-label">見せ方</p>
-        <div class="gd-seg"><span class="on">1つずつ（解説つき）</span><span>続けて見る</span></div>
-        <div class="gd-seg"><span class="on">わかりやすい模型</span><span>実際の形</span></div>
-        <p class="gd-label">速さ <small>1拍 約4.0秒</small></p>
-        <div class="gd-toggles"><span>⅛</span><span class="on">¼</span><span>½</span><span>1倍</span></div>
+        <div class="gd-seg"><span class="on">見る</span><span>覚える</span><span>見方・資料</span></div>
+        <div class="gd-why"><i>等容性収縮期（収縮期）</i>心室が縮みはじめ、房室弁が閉じる（Ⅰ音）。動脈弁はまだ閉じていて、容積は変わらずに圧だけが上がる。</div>
+        <div class="gd-btn gd-btn-sm">なぜ？ ›${finger()}${ripple()}</div>
         <svg class="gd-graph" viewBox="0 0 200 64" aria-hidden="true">
           <path class="gd-graph-p" d="M0 54 L30 54 C40 54 42 12 60 10 S84 30 92 50 L120 54 L200 54"/>
           <path class="gd-graph-v" d="M0 20 L30 20 L40 20 C52 20 70 48 92 48 L110 48 C130 48 140 22 170 21 L200 20"/>
           <line class="gd-graph-now" x1="70" x2="70" y1="2" y2="62"/>
         </svg>
-        <p class="gd-note">グラフを押すと、その時点で止まる</p>
-        <div class="gd-trace"><img src="${MOTION_IMG}circulation.webp" alt="" draggable="false"><span>1滴を追う：右心房 → 肺 → 左心室 → 脳 …</span></div>
+      </div>`,
+  },
+  {
+    title: "見方・資料",
+    text: "速さ（⅛・¼・½・1倍。ふだんは ¼）、止まらずに流す「続けて見る」、見る向き、名前の札（ふだんは大事な所だけ。すべて・出さないも選べる）、「わかりやすい模型」と実際の体の形で動かす「実際の形」は「見方・資料」に。名前の出ていない所は、模型をタップすると名前が出ます。",
+    screen: `${topBar("動きの図鑑")}
+      <div class="gd-pad">
+        <div class="gd-seg"><span>見る</span><span>覚える</span><span class="on">見方・資料</span></div>
+        <p class="gd-label">名前の札</p>
+        <div class="gd-seg"><span class="on">大事な所だけ</span><span>すべて</span><span>出さない</span></div>
+        <p class="gd-label">動かし方 <small>1拍 約4.0秒</small></p>
+        <div class="gd-seg"><span class="on">1つずつ止まる</span><span>続けて見る</span></div>
+        <div class="gd-toggles"><span>⅛</span><span class="on">¼</span><span>½</span><span>1倍</span></div>
+        <p class="gd-label">形</p>
+        <div class="gd-seg"><span class="on">わかりやすい模型</span><span>実際の形</span></div>
       </div>`,
   },
   {
     title: "覚えて確かめる",
-    text: "最後に「覚えること」（試験に出る要点4〜5つ）を読み、「確かめる」で5問の4択に答えます。問題の間は答えの見える字幕・札が伏せられます。まちがえた所は ▶ で動かして確かめ直しましょう。",
+    text: "「覚える」のタブに、この動きで学ぶこと（目当て3つ）・時期の流れ・覚えること（試験に出る要点4〜5つ）・確かめる（5問の4択）。問題の間は答えの見える字幕・札が伏せられます。まちがえた所は ▶ で動かして確かめ直しましょう。",
     screen: `${topBar("動きの図鑑")}
       <div class="gd-pad">
+        <div class="gd-seg"><span>見る</span><span class="on">覚える</span><span>見方・資料</span></div>
         <div class="gd-goals gd-goals-point">
           <b>覚えること</b>
           <ul><li>弁は圧の差だけで開閉する。</li><li>4つの弁がすべて閉じるのは等容性収縮期と等容性弛緩期。</li><li>Ⅰ音＝房室弁が閉じる音、Ⅱ音＝動脈弁が閉じる音。</li></ul>

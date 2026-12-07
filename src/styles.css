@@ -3206,3 +3206,53 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
   .ecg-intro-text > span { font-size: 12.5px; }
   .ecg-cap-wave { height: 34px; }
 }
+
+/* 動きの図鑑の臓器の模型の欄（src/ui/motion-panel.ts・docs/動きの図鑑.md「見やすく・操作しやすく」）。
+   操作は3Dの下の字幕だけ、欄は 見る／覚える／見方・資料 のタブ、「なぜ」は押すと開く、札はふだん大事な所だけ */
+.motion-tabs { margin: 4px 0 12px; }
+.motion-tabs .seg-item { font-size: 15px; }
+@media (min-width: 768px), (orientation: landscape) and (max-height: 540px) {
+  .motion-tabs { position: sticky; top: -16px; z-index: 3; margin: 0 -4px 12px; padding: 8px 4px; background: var(--bg); }
+}
+.motion-pane[hidden] { display: none; }
+.motion-pane > .motion-now { margin-bottom: 14px; padding: 12px 14px; }
+.motion-pane > .motion-now .motion-now-name { font-size: 18px; }
+.motion-pane > .motion-now .motion-now-note { font-size: 15px; line-height: 1.65; }
+.motion-pane > .motion-switch { margin: 0 0 10px; }
+.motion-pane-next { margin: 14px 0 0; font-size: 13px; }
+.motion-picked:empty { display: none; }
+.motion-picked { margin: 0 0 10px; padding: 8px 10px; border-radius: 10px; background: var(--surface); font-size: 14px; }
+/* 「なぜ？」（押すと開く） */
+.motion-why-box { margin: 10px 0 0; }
+.motion-why-box[hidden] { display: none; }
+.motion-why-box summary {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 2px 12px; border-radius: 999px; cursor: pointer; list-style: none;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-size: 14px; font-weight: 700;
+}
+.motion-why-box summary::-webkit-details-marker { display: none; }
+.motion-why-box summary::after { content: "›"; font-size: 16px; transition: rotate 0.2s; }
+.motion-why-box[open] summary::after { rotate: 90deg; }
+.motion-why-box p { margin: 8px 0 0; font-size: 14.5px; line-height: 1.65; }
+/* 見方・資料の速さ */
+.motion-settings .home-note { margin: 4px 2px 10px; font-size: 13.5px; }
+.motion-speed { display: flex; align-items: center; gap: 10px; }
+.motion-speed .seg { flex: 1; }
+/* 字幕は名前と「ここを見る」だけ（何が起きるかは欄のカード） */
+.motion-caption.compact .motion-caption-note:has(+ .motion-caption-look:not(:empty)) { display: none; }
+.motion-caption.compact .motion-caption-look { font-size: 14px; }
+@media (max-width: 720px) { .motion-caption.compact .motion-caption-look { font-size: 12.5px; } }
+/* 名前の札: 大事な所だけ（血管・注・小さい札は、今の時期で見る所のときだけ）／出さない */
+body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase), .minor):not(.focus) { display: none; }
+body.motion-names-none .stage-tag { display: none; }
+/* 番号つきの動きの一覧（嚥下の①〜⑥）は名前だけにし、説明はいちばん新しく始まった動きにだけ出す */
+.motion-pane .motion-numbered ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.motion-pane .motion-numbered li.now { grid-column: 1 / -1; }
+.motion-pane .motion-numbered li:not(.now) small { display: none; }
+@media (max-width: 720px) {
+  /* 字幕の名前は1行（ここを見るを2行まで） */
+  .motion-caption.compact .motion-caption-head { white-space: nowrap; }
+  .motion-caption.compact .motion-caption-title { overflow: hidden; text-overflow: ellipsis; }
+  .motion-caption.compact.open .motion-caption-head { white-space: normal; }
+}
+.motion-choice-label { display: block; margin: 0 0 4px 2px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.motion-pane .motion-check { scroll-margin-top: 72px; }

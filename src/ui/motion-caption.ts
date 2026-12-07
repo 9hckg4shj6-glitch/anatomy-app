@@ -165,6 +165,11 @@ export class MotionCaption {
 
 /** 1つずつで止める所（区分の中の割合）。区分へ移る（帯・‹ ›）ときも同じ所へ */
 export const GUIDE_STOP = 0.12;
+/**
+ * 心周期の時期の止める所。時期の境目は弁を流れる量で決めるが、弁はなめらかに開き閉じして見せるので（VALVE_EASE）、
+ * 0.12 では等容性収縮期に三尖弁がまだ開いて見えた（「4つの弁がすべて閉」と合わない）。どの時期も中ほどの手前で止める
+ */
+export const PHASE_STOP = 0.35;
 
 const STEP_LABELS: Record<ConductionStep, string> = { sa: "洞房結節", atria: "心房", av: "房室結節", bundle: "ヒス束・脚", purkinje: "プルキンエ", rest: "収縮・休み" };
 
@@ -173,10 +178,11 @@ export function heartCaption(ctx: AppContext, player: Player, cycle: CardiacCycl
   const phaseSpans = cardiacSpans(timeline);
   const stepSpans = conductionSpans();
   const spans: CycleSpan[] = conduction ? stepSpans : phaseSpans;
-  const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), cycle.period), conduction
+  const stop = conduction ? GUIDE_STOP : PHASE_STOP;
+  const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? stop : undefined), cycle.period), conduction
     ? stepSpans.map((span) => ({ label: STEP_LABELS[span.key], width: 1, share: span.to - span.from }))
     : phaseSpans.map((span) => ({ label: CARDIAC_PHASES[span.key].short, width: span.to - span.from, share: span.to - span.from, tone: CARDIAC_PHASES[span.key].systole ? "systole" : "diastole" })),
-  () => cycle.period);
+  () => cycle.period, stop);
   const update = (u: number) => {
     const at = spanAt(spans, u);
     if (conduction) {
