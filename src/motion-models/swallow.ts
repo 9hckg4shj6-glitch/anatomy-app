@@ -30,17 +30,23 @@ export const SWALLOW_SPANS = [
   { key: "breathe", from: 0.86, to: 1 },
 ];
 
-/** u の時点の動きの大きさ（0〜1）: 舌の先・舌の山の位置・舌根・軟口蓋・喉頭の挙上・喉頭蓋・声門・食道入口部・息 */
+/**
+ * u の時点の動きの大きさ（0〜1）: 舌の先・舌の山の位置・舌背の挙上・軟口蓋・喉頭の挙上・喉頭蓋・声門・咽頭の収縮・食道入口部・息。
+ * 咽頭期は、嚥下の図（咽頭期を中心に）でよく使う番号の順に始まる:
+ * ①鼻咽腔閉鎖（velum）→ ②舌背挙上（dorsum）→ ③喉頭挙上（elevate）→ ④声門閉鎖（glottis）→ ⑤咽頭収縮（squeeze）→ ⑥食道入口部開大（ues）
+ */
 export function swallowState(u: number) {
   const tip = smoothstep(0.12, 0.18, u) * (1 - smoothstep(0.5, 0.6, u));
-  const hump = smoothstep(0.14, 0.32, u); // 舌が口蓋に押しつける所が前 → 後ろへ
-  const humpOn = smoothstep(0.13, 0.17, u) * (1 - smoothstep(0.42, 0.5, u));
-  const base = smoothstep(0.3, 0.4, u) * (1 - smoothstep(0.5, 0.6, u));
-  const velum = smoothstep(0.24, 0.32, u) * (1 - smoothstep(0.5, 0.58, u));
+  const hump = smoothstep(0.14, 0.3, u); // 舌が口蓋に押しつける所が前 → 後ろへ
+  // 舌は咽頭期の終わりまで口蓋に押しつけたまま（口へ戻らないように口の側をふさぐ）
+  const humpOn = smoothstep(0.13, 0.17, u) * (1 - smoothstep(0.46, 0.52, u));
+  const dorsum = smoothstep(0.27, 0.31, u) * (1 - smoothstep(0.46, 0.52, u));
+  const velum = smoothstep(0.255, 0.295, u) * (1 - smoothstep(0.5, 0.58, u));
   const elevate = smoothstep(0.29, 0.37, u) * (1 - smoothstep(0.5, 0.6, u));
   const epiglottis = smoothstep(0.35, 0.4, u) * (1 - smoothstep(0.5, 0.57, u));
-  const glottis = smoothstep(0.3, 0.34, u) * (1 - smoothstep(0.52, 0.56, u));
-  const ues = smoothstep(0.38, 0.41, u) * (1 - smoothstep(0.5, 0.53, u));
+  const glottis = smoothstep(0.325, 0.355, u) * (1 - smoothstep(0.52, 0.56, u));
+  const squeeze = smoothstep(0.355, 0.385, u) * (1 - smoothstep(0.47, 0.52, u));
+  const ues = smoothstep(0.375, 0.405, u) * (1 - smoothstep(0.5, 0.53, u));
   // 息: 準備期・口腔期はふつうの呼吸、嚥下反射から食塊が食道へ入るまで止まる（嚥下性無呼吸）、そのあと吐いてから吸う
   // 喉頭蓋が起き上がって空気の道が開いてから、息を再開する
   const apnea = smoothstep(0.26, 0.29, u) * (1 - smoothstep(0.57, 0.6, u));
@@ -48,8 +54,18 @@ export function swallowState(u: number) {
   // 両端で 0 になるので、止まる所・再開する所・1周の境目で流れが跳ばない（嚥下はふつう吐く途中で起こり、終わると吐いて再開する）
   const resume = (((u - 0.58) % 1) + 1) % 1;
   const breath = resume < 0.69 ? -Math.sin(3 * Math.PI * (resume / 0.69)) : 0;
-  return { tip, hump, humpOn, base, velum, elevate, epiglottis, glottis, ues, apnea, breath };
+  return { tip, hump, humpOn, dorsum, velum, elevate, epiglottis, glottis, squeeze, ues, apnea, breath };
 }
+
+/** 咽頭期の6つの動き（嚥下の図でよく使う番号）。key は swallowState の値、at はその動きが見えるところ（u） */
+export const SWALLOW_STEPS = [
+  { mark: "①", label: "鼻咽腔閉鎖", key: "velum", at: 0.3, note: "軟口蓋が後ろ上へ上がり、咽頭の後ろの壁と合わさって鼻へ行く道をふさぐ" },
+  { mark: "②", label: "舌背挙上", key: "dorsum", at: 0.315, note: "舌の背が口蓋に押しつけられ、食塊を咽頭へ押し出し、口へ戻る道をふさぐ" },
+  { mark: "③", label: "喉頭挙上", key: "elevate", at: 0.335, note: "舌骨上筋群が舌骨と喉頭を前上へ引き上げる（喉頭が舌根の下へ入る）" },
+  { mark: "④", label: "声門閉鎖", key: "glottis", at: 0.355, note: "声帯ひだ・前庭ひだが真ん中へ寄って声門が閉じる（喉頭蓋も倒れる）" },
+  { mark: "⑤", label: "咽頭収縮", key: "squeeze", at: 0.4, note: "舌根が後ろへ、咽頭の後ろの壁が前へ寄り、食塊の上から絞って下へ送る" },
+  { mark: "⑥", label: "食道入口部開大", key: "ues", at: 0.42, note: "輪状咽頭筋がゆるみ、喉頭が前へ引かれて食道の入口が開く" },
+] as const;
 
 // ---------------------------------------------------------------- 断面のデータ
 
@@ -108,8 +124,6 @@ const DORSUM = Table.build(0.6, 7.6, 0.1, (a) => {
   const c = crossings(TONGUE, 0, a);
   return c.length ? c[c.length - 1] : NaN;
 });
-/** 舌根の後ろの面（y ごとの、舌のいちばん後ろ） */
-const TONGUE_BACK = Table.build(0, 4, 0.1, (y) => crossings(TONGUE, 1, y)[0] ?? NaN);
 /** 口蓋の下の面（硬口蓋の骨の下。口の中のすき間の天井） */
 const ROOF = 4.45;
 /** 咽頭の空気の道の、後ろの壁と前の端（y ごと。後ろから数えて最初の空気の所） */
@@ -337,11 +351,9 @@ interface Field {
   contact: number;
   press: number;
   tip: number;
-  /** 舌根を後ろへ */
-  base: number;
-  /** 咽頭の後ろの壁の絞る波（y と強さ）・Passavant 隆起 */
-  waveY: number;
-  wave: number;
+  /** 咽頭の収縮（⑤。食塊の後ろの端の高さ tailY より上を、前〈舌根〉と後ろ〈咽頭の後ろの壁〉から絞る）・Passavant 隆起 */
+  tailY: number;
+  sq: number;
   ridge: number;
   /** 食塊の通る所を開く（道すじの長さの範囲と強さ）・食道入口部・蠕動 */
   tail: number;
@@ -389,36 +401,41 @@ function moveRest(f: Field, a: number, y: number, out: P2): P2 {
     if (lift > 0 && f.ty !== 0) lift = Math.min(lift, Math.max(0, 0.62 - (1.5 / 3.9) * f.ty * elevationWeight(a, 0.3)) * gap);
     if (lift > 0) dy += lift * (y <= dor ? smoothstep(dor - 2.8, dor, y) : (ROOF - y) / (ROOF - dor));
   }
-  // 舌根を後ろへ（咽頭期）: 舌根の後ろの面が後ろの壁へ近づく。間の空気がつぶれる
-  if (f.base > 0 && y > -0.4 && y < 4.2) {
-    const back = TONGUE_BACK.at(Math.max(0.2, y));
-    const wall = LUMEN.wall.at(y);
-    const amount = 0.42 * f.base * Math.max(0, back - wall) * smoothstep(-0.4, 0.5, y) * (1 - smoothstep(1.6, 4.2, y));
-    if (a >= back) dx -= amount * (1 - smoothstep(back, back + 3.2, a));
-    else if (a > wall) dx -= (amount * (a - wall)) / (back - wall);
-  }
-  // 咽頭の後ろの壁を前へ（絞る波・Passavant 隆起）
-  const push = (amount: number, wall: number, front: number) => {
-    if (a <= wall) dx += amount * smoothstep(wall - 1.4, wall, a);
-    else if (a < front) dx += (amount * (front - a)) / (front - wall);
-  };
-  if (f.wave > 0 && y > -4.4 && y < 5) {
-    // 下の端（食道入口部）は段にならないよう 0 へ近づける
-    const g = Math.exp(-(((y - f.waveY) / 1.3) ** 2)) * smoothstep(-4.4, -3.3, y);
-    if (g > 0.01) {
-      const wall = LUMEN.wall.at(y);
-      const front = Math.max(wall + 0.3, LUMEN.frontSoft.at(y));
-      // 押す量は空気の幅で決めるが、喉頭の入口の高さでは喉頭の中の空気まで幅に入って急に変わるので 0.9cm で頭打ち
-      push(0.36 * f.wave * g * Math.min(0.9, Math.max(0, front - wall)), wall, front);
-    }
-  }
+  // 軟口蓋が上がるときの、咽頭の後ろの壁のふくらみ（Passavant 隆起）
   if (f.ridge > 0 && y > 3 && y < 5.6) {
     const wall = LUMEN.wall.at(y);
-    push(0.32 * f.ridge * Math.exp(-(((y - 4.35) / 0.5) ** 2)), wall, wall + 1.2);
+    const amount = 0.32 * f.ridge * Math.exp(-(((y - 4.35) / 0.5) ** 2));
+    if (a <= wall) dx += amount * smoothstep(wall - 1.4, wall, a);
+    else if (a < wall + 1.2) dx += (amount * (wall + 1.2 - a)) / 1.2;
   }
   out[0] = dx;
   out[1] = dy;
   return out;
+}
+
+/**
+ * ⑤咽頭収縮: 食塊の後ろの端より上で、咽頭の後ろの壁を前へ、舌根を後ろへ寄せて、空気の道（咽頭腔）を絞る（前後ろのずれ dx だけ）。
+ * y ごとに a の向きの単調な写像（後ろの壁の後ろ → 壁と前の端の間 → 前の端の前）なので、どれだけ寄せても折れ返らない
+ * （壁と前の端の間は 1 −（寄せる量）/（幅）≧ 0.1 に縮む）。舌根を後ろへ引くのは咽頭口部（喉頭蓋より上）だけ
+ */
+function squeezeShift(f: Field, a: number, y: number): number {
+  if (f.sq <= 0 || y < -4.4 || y > 4.0) return 0;
+  const band = f.sq * smoothstep(f.tailY - 0.2, f.tailY + 0.6, y) * (1 - smoothstep(2.8, 4.0, y)) * smoothstep(-4.4, -3.3, y);
+  if (band <= 0) return 0;
+  const wall = LUMEN.wall.at(y);
+  // 前の端: 咽頭口部は舌根の後ろの面。喉頭の入口から下は喉頭の中の空気まで入って跳ぶので、ならした前の端
+  const oro = smoothstep(-0.8, 0.4, y);
+  const soft = LUMEN.frontSoft.at(y);
+  const front = Math.max(wall + 0.3, soft + (LUMEN.front.at(y) - soft) * oro);
+  const width = front - wall;
+  // 寄せる量の元にする幅（1.8cm まで）
+  const base = Math.min(width, 1.8);
+  const back = 0.45 * band * base;
+  // 前からは、舌根と、倒れた喉頭蓋の上（喉頭の入口）まで。喉頭が舌根の下へ入って、喉頭の入口の上のすき間もつぶれる
+  const fwd = 0.45 * band * smoothstep(-2.0, -1.0, y) * base;
+  if (a <= wall) return back * smoothstep(wall - 1.4, wall, a);
+  if (a < front) return back - ((back + fwd) * (a - wall)) / width;
+  return -fwd * (1 - smoothstep(front, front + 2.2, a));
 }
 
 /** 食塊の所を開く・蠕動のずれ（道すじからの s0・d0 で決まる） */
@@ -471,8 +488,10 @@ function displace(f: Field, a: number, y: number, s0: number, d0: number, out: P
     ox = out[0];
     oy = out[1];
   }
-  moveRest(f, a + ox, y + oy, restTmp);
-  out[0] = ox + restTmp[0];
+  // 開く → 咽頭を絞る → ほかのずれ の順に重ねる
+  const sx = squeezeShift(f, a + ox, y + oy);
+  moveRest(f, a + ox + sx, y + oy, restTmp);
+  out[0] = ox + sx + restTmp[0];
   out[1] = oy + restTmp[1];
   return out;
 }
@@ -495,8 +514,8 @@ function fieldAt(u: number, option: string) {
   const head = Math.min(PATH.length - 0.05, sc + shape.length / 2);
   const tailY = PATH.at(tail)[1];
   const field: Field = {
-    ta: 0.8 * elev, ty: 1.5 * elev, contact: 6.6 - 5.0 * s.hump, press: s.humpOn, tip: s.tip, base: s.base,
-    wave: smoothstep(0.36, 0.39, u) * (1 - smoothstep(0.46, 0.5, u)), waveY: Math.max(-3.2, tailY + 1.1), ridge: s.velum,
+    ta: 0.8 * elev, ty: 1.5 * elev, contact: 6.6 - 5.0 * s.hump, press: s.humpOn, tip: s.tip,
+    sq: s.squeeze, tailY, ridge: s.velum,
     tail, head, open: show * smoothstep(S_PHARYNX - 0.6, S_PHARYNX + 0.3, head), ues: s.ues * (asp ? 0.6 : 1),
     peri: smoothstep(0.42, 0.46, u) * (1 - smoothstep(0.82, 0.86, u)), r: shape.r,
   };
@@ -878,6 +897,23 @@ function ribbon(center: P2[], width: number[], samples = 28): P2[] {
   return [...left, ...cap, ...right.reverse()];
 }
 
+/** 平らな形（位置と番号だけ）をまとめて1つにする */
+function mergeParts(parts: THREE.BufferGeometry[]): THREE.BufferGeometry {
+  const position: number[] = [];
+  const index: number[] = [];
+  for (const g of parts) {
+    const base = position.length / 3;
+    position.push(...(g.getAttribute("position").array as Float32Array));
+    const idx = g.getIndex();
+    if (idx) for (let k = 0; k < idx.count; k++) index.push(base + idx.getX(k));
+    g.dispose();
+  }
+  const out = new THREE.BufferGeometry();
+  out.setAttribute("position", new THREE.Float32BufferAttribute(position, 3));
+  out.setIndex(index);
+  return out;
+}
+
 // ---------------------------------------------------------------- 模型
 
 export function buildSwallow(): SchematicModel {
@@ -981,6 +1017,79 @@ export function buildSwallow(): SchematicModel {
   cough.visible = false;
   plane.add(cough);
 
+  // ---------------------------------------------------------------- 咽頭期の6つの動きの印（嚥下の図でよく使う赤い矢印と点線の丸）
+  // 切り口の少し手前に、平らな赤い矢印・点線の丸を置く（白い縁取りで、赤い筋の上でも見える）。位置は場について行く
+  const STEP_Z = 0.12;
+  const stepMaterial = (color: string) =>
+    new THREE.MeshBasicMaterial({ color, transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+  /** 白い縁取りと赤の2枚を重ねた印（縁取りを先に描く） */
+  const stepMark = (make: (pad: number) => THREE.BufferGeometry) => {
+    const group = new THREE.Group();
+    const edge = new THREE.Mesh(make(0.055), stepMaterial("#ffffff"));
+    const red = new THREE.Mesh(make(0), stepMaterial("#e0261c"));
+    edge.renderOrder = 30;
+    red.renderOrder = 31;
+    for (const m of [edge, red]) m.userData.pick = false;
+    group.add(edge, red);
+    group.position.z = STEP_Z;
+    group.visible = false;
+    plane.add(group);
+    return group;
+  };
+  /** 長さ 1 の矢印（+a の向き。根もと 0・先 1）。pad だけ太らせると縁取りになる */
+  const arrowShape = (pad: number) => {
+    const w = 0.09 + pad;
+    const hw = 0.26 + pad * 1.6;
+    const hl = 0.42;
+    const shape = new THREE.Shape();
+    shape.moveTo(-pad, -w);
+    shape.lineTo(1 - hl, -w);
+    shape.lineTo(1 - hl, -hw);
+    shape.lineTo(1 + pad * 1.8, 0);
+    shape.lineTo(1 - hl, hw);
+    shape.lineTo(1 - hl, w);
+    shape.lineTo(-pad, w);
+    shape.closePath();
+    return new THREE.ShapeGeometry(shape);
+  };
+  /** 半径 1 の点線の丸（線の太さは半径に対する割合なので、置くときに大きさで割る） */
+  const ringShape = (radius: number) => (pad: number) => {
+    const parts: THREE.BufferGeometry[] = [];
+    const n = 14;
+    const t = (0.055 + pad) / radius;
+    for (let k = 0; k < n; k++) {
+      const start = (k / n) * Math.PI * 2;
+      parts.push(new THREE.RingGeometry(1 - t, 1 + t, 6, 1, start - pad * 0.4, (Math.PI * 2) / n * 0.58 + pad * 0.8));
+    }
+    return mergeParts(parts);
+  };
+  const arrowMark = () => stepMark(arrowShape);
+  /** 矢印を from から to へ（長さに合わせて伸ばす。太さは変えない） */
+  const pointMark = (mark: THREE.Group, from: P2, to: P2, grow: number) => {
+    const L = Math.hypot(to[0] - from[0], to[1] - from[1]) * grow;
+    mark.position.set(from[0], from[1], STEP_Z);
+    mark.rotation.z = Math.atan2(to[1] - from[1], to[0] - from[0]);
+    for (const child of mark.children) child.scale.set(Math.max(L, 1e-3), 1, 1);
+  };
+  const STEP_R = { nasal: 0.9, glottis: 0.85, ues: 0.75 };
+  const ringNasal = stepMark(ringShape(STEP_R.nasal));
+  const ringGlottis = stepMark(ringShape(STEP_R.glottis));
+  const ringUes = stepMark(ringShape(STEP_R.ues));
+  const arrowDorsum = arrowMark();
+  const arrowLarynx = arrowMark();
+  const arrowBack = arrowMark();
+  const arrowFront = arrowMark();
+  const placeRing = (mark: THREE.Group, at: P2, radius: number, show: number) => {
+    mark.visible = show > 0.02;
+    mark.position.set(at[0], at[1], STEP_Z);
+    // 出るときは少し大きい所から縮んでくる
+    mark.scale.setScalar(radius * (1 + 0.35 * (1 - show)));
+    for (const child of mark.children) ((child as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = show;
+  };
+  const fadeMark = (mark: THREE.Group, show: number) => {
+    mark.visible = show > 0.02;
+    for (const child of mark.children) ((child as THREE.Mesh).material as THREE.MeshBasicMaterial).opacity = Math.min(1, show * 1.5);
+  };
   // 見る所の枠（見えない箱。frameSchematic はこれを囲むように映す）
   const frameBox = (a0: number, a1: number, y0: number, y1: number) => {
     const box = new THREE.Mesh(new THREE.BoxGeometry(a1 - a0, y1 - y0, D), new THREE.MeshBasicMaterial());
@@ -994,7 +1103,7 @@ export function buildSwallow(): SchematicModel {
   const frameThroat = frameBox(-2.6, 4.6, -5.2, 5.8);
 
   // ---------------------------------------------------------------- 札
-  tag("tongue", "舌", "organ", [3.6, 2.0]);
+  tag("tongue", "舌", "organ", [4.8, 2.3]);
   tag("hard-palate", "硬口蓋", "note", [4.6, 4.85]);
   const velumTag = tag("soft-palate", "軟口蓋", "valve", [1.8, 3.6]);
   tag("nasal", "鼻腔", "note", [5.4, 6.9]);
@@ -1010,6 +1119,11 @@ export function buildSwallow(): SchematicModel {
   const aspTag = tag("aspiration", "気管へ入る（誤嚥）", "tracer", [0.4, -3.8], undefined, "aspiration");
   const coughTag = tag("cough", "むせる（咳で出す）", "tracer", [0.6, -1.5], undefined, "aspiration");
   const breathTag = tag("breath", "息", "note", [0.9, -10.5]);
+  // 咽頭期の6つの動きの番号（①〜⑥）。動きが見えている間だけ出す
+  const stepTags = SWALLOW_STEPS.map((step, i) => tag(`step${i + 1}`, "", "step", [0, 0], step.label));
+  // 咽頭の3つの部分（飲み込んでいない間だけ。「咽頭」の札の代わりに出す）
+  const PARTS: [string, string, P2][] = [["naso", "咽頭鼻部", [0.75, 5.35]], ["oro", "咽頭口部", [0.45, 1.5]], ["laryngo", "咽頭喉頭部", [0.05, -1.25]]];
+  const partTags = PARTS.map(([key, text, at]) => tag(`pharynx-${key}`, text, "note", at));
 
   // 空気の道（鼻の穴 → 鼻腔 → 鼻咽頭 → 中咽頭 → 喉頭 → 気管）と、誤嚥の粒の道（喉頭の入口 → 声門 → 気管）
   const airRest = new Path2(resample([[9.5, 4.72], [8.6, 5.5], [6.6, 6.2], [4.2, 6.4], [2.2, 6.2], [0.9, 5.5], [0.4, 4.2], [0.45, 2.6], [0.5, 1.0],
@@ -1020,7 +1134,7 @@ export function buildSwallow(): SchematicModel {
   const air = Array.from({ length: AIR_DOTS }, (_, i) => (i + 0.37 * (i % 3)) / AIR_DOTS);
   const tmp: P2 = [0, 0];
 
-  const field: Field = { ta: 0, ty: 0, contact: 7, press: 0, tip: 0, base: 0, waveY: 0, wave: 0, ridge: 0, tail: 0, head: 0, open: 0, ues: 0, peri: 0, r: 0.5 };
+  const field: Field = { ta: 0, ty: 0, contact: 7, press: 0, tip: 0, tailY: 0, sq: 0, ridge: 0, tail: 0, head: 0, open: 0, ues: 0, peri: 0, r: 0.5 };
   /** 安静の点（a, y）を、場でずらした所（食塊の所を開く項は入れない） */
   const moved = (a: number, y: number): P2 => {
     displace(field, a, y, NaN, NaN, tmp, false);
@@ -1052,6 +1166,9 @@ export function buildSwallow(): SchematicModel {
       const asp = ctx.option === "aspiration";
       const now = fieldAt(u, ctx.option);
       const { s, show, sc, shape, tail, head, tailY, elev, epi, glot } = now;
+      // 咽頭期の6つの動きの印の濃さ。図のとおり、①〜④（前半）と ⑤⑥（後半）を分けて出す
+      const early = 1 - smoothstep(0.365, 0.385, u);
+      const mark = [s.velum * early, s.dorsum * early, s.elevate * early, s.glottis * early, s.squeeze, s.ues];
       Object.assign(field, now.field);
       for (const w of warped) w.apply(field);
 
@@ -1062,8 +1179,10 @@ export function buildSwallow(): SchematicModel {
       const knee = Math.sin(Math.PI * v) * 0.18;
       const center = rest.map((p, i): P2 => [p[0] + (up[i][0] - p[0]) * v, p[1] + (up[i][1] - p[1]) * v + (i === 2 ? knee : 0)]);
       setPlate(velum, ribbon(center, [0.62, 0.95, 0.82, 0.5 + 0.1 * (1 - v)]), D);
-      velumTag.at = toWorld(center[2][0], center[2][1] + 0.6);
-      velumTag.note = v > 0.5 ? "鼻へ行く道をふさぐ" : undefined;
+      // 上がると ① の点線の丸にかからないよう、軟口蓋の下（口の側）へ
+      velumTag.at = toWorld(center[2][0] + 1.3 * v, center[2][1] + 0.6 - 1.25 * v);
+      // 番号の札（① 鼻咽腔閉鎖）が出ている間は、言葉を重ねない
+      velumTag.note = v > 0.5 && mark[0] < 0.3 ? "鼻へ行く道をふさぐ" : undefined;
 
       // 喉頭蓋: 付け根（場について行く）を中心に、後ろ下へ倒れて喉頭の入口をふさぐ。先ほど多く曲がる
       const pivot = moved(epiPivot[0], epiPivot[1]);
@@ -1120,13 +1239,66 @@ export function buildSwallow(): SchematicModel {
       // 札
       const hy = moved(2.5, -0.2);
       hyoidTag.at = toWorld(hy[0], hy[1]);
-      hyoidTag.note = elev > 0.3 ? "前上へ" : undefined;
-      larynxTag.at = toWorld(glottisAt[0] + 0.3, glottisAt[1]);
-      larynxTag.note = glot > 0.5 ? "声門が閉じる" : undefined;
-      const ues = moved(-0.85, -3.7);
+      hyoidTag.note = elev > 0.3 && mark[2] < 0.3 ? "前上へ" : undefined;
+      // 喉頭・食道入口部の札は、④・⑥ の点線の丸にかからないよう前・下へ
+      larynxTag.at = toWorld(glottisAt[0] + 2.2, glottisAt[1] - 1.2);
+      larynxTag.note = glot > 0.5 && mark[3] < 0.3 ? "声門が閉じる" : undefined;
+      const ues = moved(-0.85, -4.75);
       uesTag.at = toWorld(ues[0], ues[1]);
       uesTag.note = s.ues > 0.3 ? "開く" : "閉じている";
-      pharynxTag.note = field.wave > 0.3 && tailY > -3.4 ? "上から絞る" : undefined;
+      // ⑤ の番号と矢印が出ている間は、言葉を重ねず、札を矢印の上（咽頭の上の方）へよける
+      pharynxTag.note = field.sq > 0.3 && tailY > -3.4 && mark[4] < 0.3 ? "前後から絞る" : undefined;
+      const pharynxAt = moved(-0.2, 2.6 + 1.0 * smoothstep(0.3, 0.6, mark[4]));
+      pharynxTag.at = toWorld(pharynxAt[0], pharynxAt[1]);
+      const resting = u < 0.24 || u > 0.62;
+      pharynxTag.text = resting ? "" : "咽頭";
+      for (const [i, t] of partTags.entries()) {
+        const p = moved(...PARTS[i][2]);
+        t.at = toWorld(p[0], p[1]);
+        t.text = resting ? PARTS[i][1] : "";
+      }
+
+      // 咽頭期の6つの動きの印
+      // ① 鼻咽腔閉鎖: 上がった軟口蓋と咽頭の後ろの壁が合わさる所
+      const nasalAt = moved(0.3, 4.38);
+      placeRing(ringNasal, nasalAt, STEP_R.nasal, mark[0]);
+      // ② 舌背挙上: 舌の真ん中から口蓋へ
+      const dorsumFrom = moved(3.4, 1.9);
+      fadeMark(arrowDorsum, mark[1]);
+      pointMark(arrowDorsum, dorsumFrom, moved(3.4, 3.3), 0.4 + 0.6 * mark[1]);
+      // ③ 喉頭挙上: 喉頭の前から前上へ（舌骨・喉頭が引かれる向き）
+      const larynxFrom = moved(2.0, -2.3);
+      fadeMark(arrowLarynx, mark[2]);
+      pointMark(arrowLarynx, larynxFrom, [larynxFrom[0] + 0.75, larynxFrom[1] + 1.15], 0.4 + 0.6 * mark[2]);
+      // ④ 声門閉鎖
+      placeRing(ringGlottis, [glottisAt[0], glottisAt[1] + 0.05], STEP_R.glottis, mark[3]);
+      // ⑤ 咽頭収縮: 食塊のすぐ上で、後ろの壁から前へ・舌根から後ろへ
+      const yv = Math.max(-0.2, Math.min(2.0, tailY + 1.2));
+      const wallAt = LUMEN.wall.at(yv);
+      const frontAt = LUMEN.front.at(yv);
+      // 矢印の先を壁の所に置き、向きは決めておく（根もとまで場でずらすと、挙上の強さの違いで矢印が傾いた）
+      const backTo = moved(wallAt - 0.15, yv);
+      const backFrom: P2 = [backTo[0] - 1.3, backTo[1] + 0.4];
+      const frontTo = moved(frontAt + 0.2, yv);
+      const frontFrom: P2 = [frontTo[0] + 1.3, frontTo[1] + 0.4];
+      fadeMark(arrowBack, mark[4]);
+      fadeMark(arrowFront, mark[4]);
+      const pulse = 0.85 + 0.15 * Math.sin(u * 220);
+      pointMark(arrowBack, backFrom, backTo, (0.4 + 0.6 * mark[4]) * pulse);
+      pointMark(arrowFront, frontFrom, frontTo, (0.4 + 0.6 * mark[4]) * pulse);
+      // ⑥ 食道入口部開大
+      const uesAt = moved(-0.85, -3.55);
+      placeRing(ringUes, uesAt, STEP_R.ues, mark[5]);
+      const stepAt: P2[] = [
+        [nasalAt[0] - 1.2, nasalAt[1] + 1.15], [dorsumFrom[0] - 0.9, dorsumFrom[1] + 0.7], [larynxFrom[0] + 0.85, larynxFrom[1] - 0.2],
+        [glottisAt[0] + 0.15, glottisAt[1] - 1.4], [backFrom[0] - 0.2, backFrom[1] + 0.75], [uesAt[0] - 1.6, uesAt[1] + 0.45],
+      ];
+      for (const [i, t] of stepTags.entries()) {
+        t.text = mark[i] > 0.3 ? SWALLOW_STEPS[i].mark : "";
+        // 誤嚥では、喉頭が上がりきらず声門も閉じきらない
+        t.note = asp && (i === 2 || i === 3) ? `${SWALLOW_STEPS[i].label}（不十分）` : SWALLOW_STEPS[i].label;
+        t.at = toWorld(stepAt[i][0], stepAt[i][1], STEP_Z);
+      }
 
       // 誤嚥: 食塊の一部が喉頭から気管へ入り、咳で押し戻される
       const aspIn = asp ? smoothstep(0.39, 0.47, u) * (1 - smoothstep(0.56, 0.64, u)) : 0;

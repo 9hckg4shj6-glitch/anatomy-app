@@ -2108,6 +2108,23 @@ p.motion-lead { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
 .motion-now { margin: 0 0 10px; padding: 10px 12px; border-left: 4px solid var(--accent); border-radius: 0 10px 10px 0; background: var(--surface); }
 .motion-now-name { display: block; font-size: 17px; }
 .motion-now-note { margin: 4px 0 0; font-size: 14px; line-height: 1.55; }
+/* 番号つきの動きの一覧（嚥下の咽頭期の ①〜⑥。src/ui/schematic-scene.ts）。いまの動きを光らせる */
+.motion-numbered { --step-red: #c41d14; margin: 0 0 12px; padding: 10px 10px 8px; border: 1px solid color-mix(in srgb, var(--step-red) 30%, transparent); border-radius: 10px; background: var(--surface); }
+:root[data-theme="dark"] .motion-numbered { --step-red: #ff7a6e; }
+.motion-numbered h3 { margin: 0 0 2px 2px; font-size: 15px; }
+.motion-numbered-lead { margin: 0 0 6px 2px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.motion-numbered ol { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.motion-numbered button { display: flex; gap: 8px; align-items: flex-start; width: 100%; padding: 5px 8px; border: none; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+.motion-numbered-mark { flex: none; color: var(--step-red); font-size: 19px; line-height: 1.15; }
+.motion-numbered strong { display: block; font-size: 14px; }
+.motion-numbered small { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.45; }
+.motion-numbered li.on button { background: color-mix(in srgb, var(--step-red) 13%, var(--surface)); }
+.motion-numbered li.on strong { color: var(--step-red); }
+/* いちばん新しく始まった動き */
+.motion-numbered li.now button { box-shadow: inset 0 0 0 2px var(--step-red); }
+body.motion-quiz .motion-numbered small { visibility: hidden; }
+body.motion-quiz .motion-numbered li.on button { background: none; box-shadow: none; }
+body.motion-quiz .motion-numbered li.on strong { color: inherit; }
 .motion-volume { display: block; margin-top: 6px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .motion-valves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 8px; margin-top: 8px; }
 .motion-valve { display: flex; justify-content: space-between; padding: 3px 8px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 7%, var(--surface)); font-size: 14px; }
@@ -2161,6 +2178,10 @@ p.motion-lead { margin: 0 0 12px; font-size: 14px; color: var(--muted); }
 .stage-tag.organ { font-size: 14px; background: rgb(30 29 27 / 0.62); }
 .stage-tag.note { font-size: 12px; font-weight: 600; background: rgb(255 255 255 / 0.9); color: #2b2a27; }
 .stage-tag.tracer { font-size: 12px; background: #ffd23f; color: #3a2c00; border-color: rgb(0 0 0 / 0.2); box-shadow: 0 0 0 3px rgb(255 210 63 / 0.3); }
+/* 嚥下の咽頭期の6つの動きの番号（①〜⑥。赤い矢印・点線の丸の横） */
+.stage-tag.step { flex-direction: row; align-items: baseline; gap: 4px; padding: 1px 7px 1px 5px; background: #fff; color: #c41d14; border: 1.5px solid #e0261c; font-size: 16px; font-weight: 800; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
+.stage-tag.step small { color: #2b2a27; font-size: 12px; font-weight: 700; opacity: 1; }
+body.motion-quiz .stage-tag.step small { visibility: hidden; }
 .motion-mode { margin-bottom: 12px; }
 /* 動きの図鑑の3Dの下の字幕（src/ui/motion-caption.ts）。今の時期・1周の区分の帯・再生と前後の時期 */
 .motion-caption {
@@ -2271,6 +2292,9 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   .stage-tag { font-size: 11.5px; padding: 1px 6px; }
   .stage-tag.chamber { font-size: 13px; }
   .stage-tag small { font-size: 10px; }
+  /* スマホの3Dは低いので、番号だけ（名前は欄の「咽頭期の6つの動き」に） */
+  .stage-tag.step { padding: 0 5px; font-size: 15px; }
+  .stage-tag.step small { display: none; }
 }
 
 /* 「ホーム画面に追加」の案内（iPhone・iPad のブラウザで、はじめの前。src/ui/install-guide.ts） */

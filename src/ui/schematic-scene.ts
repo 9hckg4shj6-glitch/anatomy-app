@@ -45,6 +45,8 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   const tags = new Map<SchematicTagSpec, { element: HTMLElement; text: string; note: HTMLElement; noteText: string | undefined }>();
   const list: SchematicTag[] = model.tags.map((spec) => {
     const element = tagElement(spec.text, spec.kind);
+    // 初めは字の無い札（あとで字が出る）にも字の置き場を作る（無いと、毎コマ書き換える字が小さい字〈note〉の方に入った）
+    if (!element.firstChild) element.append(document.createTextNode(""));
     if (spec.minor) element.classList.add("minor");
     const note = h("small", {}, spec.note ?? "");
     note.hidden = !spec.note;
@@ -80,6 +82,13 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     focusTags(byKey(), quiz ? undefined : focus);
   });
 
+  // ---------------------------------------------------------------- 番号つきの動きの一覧（嚥下の咽頭期の ①〜⑥ など）
+  const stepItems = info.steps?.items ?? [];
+  const stepRows = stepItems.map((item) => h("li", {}, h("button", { type: "button", onClick: () => player.seek(item.at, period()) },
+    h("b", { class: "motion-numbered-mark" }, item.mark), h("span", {}, h("strong", {}, item.label), h("small", {}, item.note)))));
+  const stepBox = info.steps ? h("section", { class: "motion-numbered", "aria-label": info.steps.title }, h("h3", {}, info.steps.title),
+    info.steps.lead ? h("p", { class: "motion-numbered-lead" }, info.steps.lead) : "", h("ol", {}, ...stepRows)) : "";
+
   // ---------------------------------------------------------------- グラフ
   const series = info.series ?? [];
   const rowH = 64;
@@ -88,7 +97,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   })), (svg, x) => {
     for (const span of spans) {
       svg.append(el("line", { x1: x(span.from), x2: x(span.from), y1: 0, y2: 24 + series.length * (rowH + 12), stroke: "#e3ddd2", "stroke-width": 1 }));
-      if (span.to - span.from > 0.09) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, (info.text[span.key]?.ja ?? span.key).slice(0, 7)));
+      if (span.to - span.from > 0.09) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, (info.text[span.key]?.ja ?? span.key).split("（")[0].slice(0, 7)));
     }
     series.forEach((s, k) => {
       axisLabel(svg, s.label, 24 + k * (rowH + 12) + rowH / 2 + 4, s.color);
@@ -106,6 +115,13 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     const text = info.text[spans[at.index].key];
     caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
     graph?.cursor(u);
+    let latest = -1;
+    for (const [i, item] of stepItems.entries()) {
+      const on = item.value(u) > 0.5;
+      if (on) latest = i;
+      if (stepRows[i].classList.contains("on") !== on) stepRows[i].classList.toggle("on", on);
+    }
+    for (const [i, row] of stepRows.entries()) if (row.classList.contains("now") !== (i === latest)) row.classList.toggle("now", i === latest);
     for (const [k, [spec, t]] of [...tags].entries()) {
       // 模型は札の位置を新しい配列に置きかえることがあるので、毎コマ渡し直す
       list[k].at = spec.at;
@@ -139,6 +155,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     h("section", { class: "motion-goals", "aria-label": "この動きで学ぶこと" }, h("h3", {}, "この動きで学ぶこと"), h("ol", {}, ...info.goals.map((goal) => h("li", {}, goal)))),
     player.controls(period, info.unit),
     h("div", { class: "motion-now" }, nowName, nowNote, h("div", { class: "motion-lesson" }, nowLook, nowWhy), values),
+    stepBox,
     model.options ? h("div", { class: "motion-switch" }, segmented(model.options.label, model.options.values, option, (value) => {
       option = value;
     })) : "",

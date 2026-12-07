@@ -3,7 +3,7 @@ import { MOTIONS } from "../src/motion-list";
 import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
 import { buildSarcomere, sarcomereState } from "../src/motion-models/sarcomere";
 import type { SchematicModel } from "../src/motion-models/schematic";
-import { buildSwallow, swallowState, swallowWarp } from "../src/motion-models/swallow";
+import { buildSwallow, SWALLOW_SPANS, SWALLOW_STEPS, swallowState, swallowWarp } from "../src/motion-models/swallow";
 import { SCHEMATIC_MOTIONS, schematicQuestion } from "../src/schematic-motions";
 
 /** 動きの図鑑の新しい模型（骨格筋の収縮・胎児循環・嚥下。docs/動きの図鑑.md「動きを増やす」） */
@@ -168,6 +168,23 @@ describe("嚥下: 守りの順番", () => {
     expect(s("elevate")).toBeLessThan(s("epiglottis"));
     expect(s("glottis")).toBeLessThan(s("ues"));
     expect(s("epiglottis")).toBeLessThan(s("ues"));
+  });
+
+  it("咽頭期の6つの動き（①鼻咽腔閉鎖〜⑥食道入口部開大）が番号の順に始まり、どれも咽頭期（嚥下反射のあと）に起こる", () => {
+    const first = (f: (u: number) => number) => {
+      for (let u = 0; u < 1; u += 0.001) if (f(u) > 0.5) return u;
+      return 1;
+    };
+    const onsets = SWALLOW_STEPS.map((step) => first((u) => swallowState(u)[step.key]));
+    for (let i = 1; i < onsets.length; i++) expect(onsets[i], SWALLOW_STEPS[i].label).toBeGreaterThan(onsets[i - 1]);
+    const from = SWALLOW_SPANS.find((span) => span.key === "trigger")!.from;
+    const to = SWALLOW_SPANS.find((span) => span.key === "pharyngeal")!.to;
+    for (const [i, step] of SWALLOW_STEPS.entries()) {
+      expect(onsets[i], step.label).toBeGreaterThan(from - 0.02);
+      expect(onsets[i], step.label).toBeLessThan(to);
+      // 一覧を押して移る所では、その動きが起きている
+      expect(swallowState(step.at)[step.key], step.label).toBeGreaterThan(0.5);
+    }
   });
 
   it("食道入口部が開いている間と、喉頭蓋が倒れている間は、息が止まっている（嚥下性無呼吸）。そのあとは吐くことから", () => {
