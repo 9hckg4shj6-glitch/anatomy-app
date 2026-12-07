@@ -155,7 +155,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     picked.replaceChildren("タップした所：", h("b", {}, ja), ...(term ? [h("span", { class: "muted", lang: "en" }, ` ${term.en} `), h("a", { href: `#/explore/${term.id}` }, "図鑑で見る ›")] : []));
   };
   const related = info.related.filter((id) => termById.has(id));
-  organPanel(ctx, player, caption, {
+  organPanel(ctx, caption, {
     title: info.ja,
     en: info.en,
     now: [nowName, nowNote, nowWhy.element, values],

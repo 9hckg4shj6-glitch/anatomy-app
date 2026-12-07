@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { h } from "../src/dom";
 import type { AppContext } from "../src/ui/context";
-import type { MotionCaption } from "../src/ui/motion-caption";
+import { MotionCaption } from "../src/ui/motion-caption";
 import { organPanel, pickedBox, whyBox } from "../src/ui/motion-panel";
 import type { Player } from "../src/ui/motions";
 
@@ -11,9 +11,8 @@ describe("臓器の模型の欄", () => {
     const controller = new AbortController();
     const panel = h("div", {});
     const ctx = { panel, signal: controller.signal } as unknown as AppContext;
-    const player = { settings: () => h("div", { class: "motion-settings" }) } as unknown as Player;
-    const caption = { element: h("div", { class: "motion-caption" }) } as unknown as MotionCaption;
-    organPanel(ctx, player, caption, {
+    const caption = { element: h("div", { class: "motion-caption" }), addModes: () => {} } as unknown as MotionCaption;
+    organPanel(ctx, caption, {
       title: "心臓の拍動と心周期", en: "cardiac cycle",
       now: [h("strong", {}, "等容性収縮期")], see: [h("svg" as "div", {})],
       goals: ["目当て"], flowTitle: "流れ", flow: h("ol", {}), points: ["要点"], check: h("div", { class: "motion-check" }),
@@ -57,6 +56,41 @@ describe("臓器の模型の欄", () => {
   it("大事な所だけのときに隠す札は、血管・注・小さい札で、今の時期で見る所（focus）は隠さない", () => {
     const css = readFileSync("src/styles.css", "utf8");
     expect(css).toContain("body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase), .minor):not(.focus) { display: none; }");
+  });
+
+  it("1つずつ止まる／続けて見ると速さは、字幕（▶ のすぐ下）にある。続けて見るを選ぶとそのまま流れ、速さは − ＋ で言葉が変わる", () => {
+    const listeners: (() => void)[] = [];
+    const player = {
+      playing: false, guided: true, speed: 0.25, stepped: false, spanSeconds: null, brake: 1,
+      onChange: (listener: () => void) => listeners.push(listener),
+      set(playing: boolean) { this.playing = playing; listeners.forEach((l) => l()); },
+      setGuided(guided: boolean) { this.guided = guided; listeners.forEach((l) => l()); },
+      setSpeed(speed: number) { this.speed = speed; listeners.forEach((l) => l()); },
+    };
+    const tools = h("div", {});
+    const ctx = { tools, viewer: { setFrameInset: () => {} } } as unknown as AppContext;
+    const caption = new MotionCaption(ctx, player as unknown as Player, () => {}, [{ label: "a", width: 1 }], () => 1);
+    caption.addModes(() => 1, "1拍");
+    const modes = caption.element.querySelector(".motion-caption-modes")!;
+    const [one, run] = [...modes.querySelectorAll<HTMLButtonElement>(".motion-caption-mode-item")];
+    expect(one.getAttribute("aria-checked")).toBe("true");
+    run.click();
+    expect(player.guided).toBe(false);
+    expect(player.playing).toBe(true);
+    expect(run.getAttribute("aria-checked")).toBe("true");
+    const word = modes.querySelector(".motion-caption-speed-word")!;
+    expect(word.textContent).toBe("ゆっくり");
+    const [slower, faster] = [...modes.querySelectorAll<HTMLButtonElement>(".motion-caption-speed-step")];
+    slower.click();
+    expect(player.speed).toBe(0.125);
+    expect(word.textContent).toBe("とてもゆっくり");
+    expect(slower.disabled).toBe(true);
+    faster.click();
+    faster.click();
+    faster.click();
+    expect(word.textContent).toBe("本当の速さ");
+    expect(faster.disabled).toBe(true);
+    expect(word.getAttribute("title")).toBe("1拍 約1.0秒");
   });
 
   it("「なぜ」は押すと開く。無い時期は出さない", () => {

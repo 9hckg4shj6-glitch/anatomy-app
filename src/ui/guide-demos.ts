@@ -859,11 +859,15 @@ const ORGAN_STEPS: DemoStep[] = [
 export const organDemo = (signal: AbortSignal): HTMLElement => stepDemo(ORGAN_STEPS, signal, { cls: "gd-organ", label: "臓器の図の段", every: 8000 });
 
 /** 動きの図鑑の3Dの下の字幕（時期の名前・1周の区分の帯・ここを見る） */
-const motionCaption = (name: string, look: string, at: number) => `
+const motionCaption = (name: string, look: string, at: number, run = false, point = "") => `
   <div class="gd-mcap">
-    <div class="gd-mcap-row"><span class="gd-play">▶</span><b>${name}</b></div>
-    <div class="gd-band">${Array.from({ length: 7 }, (_, i) => `<i class="${i === at ? "on" : i < at ? "done" : ""}"></i>`).join("")}</div>
+    <div class="gd-mcap-row"><span class="gd-play">${run ? "❚❚" : "▶"}</span><b>${name}</b></div>
     <p><i>ここを見る</i>${look}</p>
+    <div class="gd-band">${Array.from({ length: 7 }, (_, i) => `<i class="${i === at ? "on" : i < at ? "done" : ""}"></i>`).join("")}</div>
+    <div class="gd-mcap-modes">
+      <span class="gd-mcap-mode"><span class="${run ? "" : "on"}">1つずつ</span><span class="${run ? "on" : ""}">続けて${point === "run" ? `${finger()}${ripple()}` : ""}</span></span>
+      <span class="gd-mcap-speed">速さ <b>−</b> ゆっくり <b>＋${point === "speed" ? `${finger()}${ripple()}` : ""}</b></span>
+    </div>
   </div>`;
 
 const MOTION_STEPS: DemoStep[] = [
@@ -883,13 +887,20 @@ const MOTION_STEPS: DemoStep[] = [
   },
   {
     title: "▶ で1つずつ見る",
-    text: "操作は3Dの下の字幕だけ。開くと1つめの時期で止まっています。黄色の ▶ を押すと、次の時期までゆっくり動いて止まります。‹ › と帯で時期を選べます。字幕の黄色の字（ここを見る）が3Dで目を向ける所で、その札は黄色の縁で光ります。",
+    text: "操作は3Dの下の字幕にまとまっています。開くと1つめの時期で止まっています。黄色の ▶ を押すと、次の時期までゆっくり動いて止まります。‹ › と帯で時期を選べます。字幕の黄色の字（ここを見る）が3Dで目を向ける所で、その札は黄色の縁で光ります。",
     screen: `${topBar("動きの図鑑")}
       <div class="gd-stage gd-stage-img gd-motion-stage"><img src="${MOTION_IMG}heartbeat.webp" alt="" draggable="false"><span class="gd-focus" style="left:34%;top:52%">閉</span><span class="gd-focus" style="left:58%;top:52%">閉</span></div>
       ${motionCaption("等容性収縮期", "4つの弁がすべて「閉」。容積は平らのまま。", 0)}
       <div class="gd-pad">
         <div class="gd-seg"><span class="on">見る</span><span>覚える</span><span>見方・資料</span></div>
       </div>`,
+  },
+  {
+    title: "続けて見る・速さ",
+    text: "字幕のいちばん下の行で、見せ方と速さを変えられます。「続けて見る」を押すと、時期ごとに止まらずに流れます（もう一度「1つずつ止まる」を押すと、次の時期で止まります）。速さは − ＋ で「とてもゆっくり・ゆっくり・少しゆっくり・本当の速さ」から。選んだ見せ方と速さは、ほかの動きでも同じです。",
+    screen: `${topBar("動きの図鑑")}
+      <div class="gd-stage gd-stage-img gd-motion-stage"><img src="${MOTION_IMG}heartbeat.webp" alt="" draggable="false"></div>
+      ${motionCaption("急速駆出期", "大動脈弁・肺動脈弁が「開」。血液が動脈へ。", 1, true, "run")}`,
   },
   {
     title: "欄の「見る」",
@@ -908,15 +919,12 @@ const MOTION_STEPS: DemoStep[] = [
   },
   {
     title: "見方・資料",
-    text: "速さ（⅛・¼・½・1倍。ふだんは ¼）、止まらずに流す「続けて見る」、見る向き、名前の札（ふだんは大事な所だけ。すべて・出さないも選べる）、「わかりやすい模型」と実際の体の形で動かす「実際の形」は「見方・資料」に。名前の出ていない所は、模型をタップすると名前が出ます。",
+    text: "見る向き、名前の札（ふだんは大事な所だけ。すべて・出さないも選べる）、「わかりやすい模型」と実際の体の形で動かす「実際の形」は「見方・資料」に。名前の出ていない所は、模型をタップすると名前が出ます。",
     screen: `${topBar("動きの図鑑")}
       <div class="gd-pad">
         <div class="gd-seg"><span>見る</span><span>覚える</span><span class="on">見方・資料</span></div>
         <p class="gd-label">名前の札</p>
         <div class="gd-seg"><span class="on">大事な所だけ</span><span>すべて</span><span>出さない</span></div>
-        <p class="gd-label">動かし方 <small>1拍 約4.0秒</small></p>
-        <div class="gd-seg"><span class="on">1つずつ止まる</span><span>続けて見る</span></div>
-        <div class="gd-toggles"><span>⅛</span><span class="on">¼</span><span>½</span><span>1倍</span></div>
         <p class="gd-label">形</p>
         <div class="gd-seg"><span class="on">わかりやすい模型</span><span>実際の形</span></div>
       </div>`,

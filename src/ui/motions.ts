@@ -41,6 +41,13 @@ const CONDUCTION_COLOR = "#e0a800";
 
 /** 速さ（1倍＝実際の速さ）。ふだんは ¼（心臓は1拍 4 秒） */
 const SPEEDS = [{ value: 0.125, label: "⅛" }, { value: 0.25, label: "¼" }, { value: 0.5, label: "½" }, { value: 1, label: "1倍" }];
+/** 臓器の模型の字幕の速さ（− ＋ で1段ずつ。数でなく言葉で）。value は SPEEDS と同じ */
+export const SPEED_WORDS = [
+  { value: 0.125, label: "とてもゆっくり" },
+  { value: 0.25, label: "ゆっくり" },
+  { value: 0.5, label: "少しゆっくり" },
+  { value: 1, label: "本当の速さ" },
+];
 
 /**
  * 「1つずつ（解説つき）」で、短い区分（等容性収縮期・洞房結節の興奮など）を引き延ばして見せる最短の長さ（秒）。
@@ -205,6 +212,13 @@ export class Player {
     for (const listener of this.listeners) listener();
   }
 
+  /** 速さを変える（アプリを開いている間は次の動きでも同じ） */
+  setSpeed(speed: number): void {
+    this.speed = speed;
+    remembered.speed = speed;
+    for (const listener of this.listeners) listener();
+  }
+
   /** はじめの案内（止まっているとき）。再生すると消す */
   startHint(): void {
     if (this.playing) return;
@@ -264,31 +278,6 @@ export class Player {
         play,
         h("button", { class: "ghost-button motion-step", type: "button", "aria-label": "少し戻す", onClick: () => step(-1) }, "‹"),
         h("button", { class: "ghost-button motion-step", type: "button", "aria-label": "少し進める", onClick: () => step(1) }, "›"),
-        segmented("速さ", SPEEDS, this.speed, (value) => {
-          this.speed = value;
-          remembered.speed = value;
-          show();
-        }),
-        length,
-      ),
-    );
-  }
-
-  /**
-   * 見せ方（1つずつ／続けて）と速さだけ（再生・止める・前後は3Dの下の字幕にある）。臓器の模型の欄の「見方・資料」に置く
-   * （src/ui/motion-panel.ts）
-   */
-  settings(period: () => number, unit?: string): HTMLElement {
-    const length = h("span", { class: "motion-length muted" });
-    const show = () => {
-      if (unit) length.textContent = `${unit} 約${(period() / this.speed).toFixed(period() / this.speed < 10 ? 1 : 0)}秒`;
-    };
-    this.onChange(show);
-    show();
-    return h("div", { class: "motion-settings" },
-      h("div", { class: "motion-switch" }, segmented<boolean>("見せ方", [{ value: true, label: "1つずつ止まる" }, { value: false, label: "続けて見る" }], this.guided, (value) => this.setGuided(value))),
-      h("p", { class: "home-note" }, "1つずつ止まる: ▶ を押すと次の時期までゆっくり動いて止まります（短い時期も 4 秒以上かけて）。"),
-      h("div", { class: "motion-speed" },
         segmented("速さ", SPEEDS, this.speed, (value) => {
           this.speed = value;
           remembered.speed = value;

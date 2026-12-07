@@ -3256,3 +3256,29 @@ body.motion-names-none .stage-tag { display: none; }
 }
 .motion-choice-label { display: block; margin: 0 0 4px 2px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .motion-pane .motion-check { scroll-margin-top: 72px; }
+/* 字幕の下の行: 1つずつ止まる／続けて見る と 速さ（− ことば ＋）。▶ のすぐ近くで、誰でも見つかるように */
+.motion-caption-modes { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 8px; }
+.motion-caption-mode { display: flex; padding: 2px; border-radius: 999px; background: rgb(255 255 255 / 0.1); border: 1px solid rgb(255 255 255 / 0.18); }
+.motion-caption-mode-item {
+  min-height: 32px; padding: 0 12px; border: none; border-radius: 999px; background: transparent; color: rgb(241 238 232 / 0.85);
+  font-size: 13px; font-weight: 600; cursor: pointer; white-space: nowrap;
+}
+.motion-caption-mode-item[aria-checked="true"] { background: #f7f4ee; color: #1f1d1a; }
+.motion-caption-speed { display: flex; align-items: center; gap: 4px; }
+.motion-caption-speed-label { font-size: 12.5px; opacity: 0.8; margin-right: 2px; }
+.motion-caption-speed-step {
+  flex: none; width: 32px; height: 32px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.28); background: rgb(255 255 255 / 0.1);
+  color: #f1eee8; font-size: 17px; line-height: 1; cursor: pointer;
+}
+.motion-caption-speed-step:disabled { opacity: 0.35; cursor: default; }
+.motion-caption-speed-word { min-width: 7.2em; text-align: center; font-size: 13px; font-weight: 700; }
+.motion-caption-mode-item:focus-visible, .motion-caption-speed-step:focus-visible { outline: 2px solid #ffd23f; outline-offset: 1px; }
+.motion-caption.masked .motion-caption-modes { visibility: visible; }
+@media (max-width: 720px) {
+  .motion-caption-modes { margin-top: 6px; gap: 6px; }
+  .motion-caption-long { display: none; }
+  .motion-caption-mode-item { min-height: 30px; padding: 0 10px; font-size: 12.5px; }
+  .motion-caption-speed-step { width: 30px; height: 30px; }
+  .motion-caption-speed-word { min-width: 7em; font-size: 12.5px; }
+}
+@media (max-width: 360px) { .motion-caption-speed-label { display: none; } }

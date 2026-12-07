@@ -5,7 +5,7 @@ import {
 } from "../motions";
 import { stepLesson } from "../motion-lessons";
 import type { AppContext } from "./context";
-import type { Player } from "./motions";
+import { SPEED_WORDS, type Player } from "./motions";
 
 /**
  * 動きの図鑑の3Dの下の字幕（docs/動きの図鑑.md「品質の見直し」）。今の時期の名前と一言、1周の区分の帯と今の位置、
@@ -49,7 +49,7 @@ export class MotionCaption {
    * go(index): その区分へ移って止める。period は1周の長さ（秒。区分の share と掛けて、1つずつのときの引き延ばしに使う）。
    * 1つずつ（player.guided）のときは、再生中に次の区分へ入ったらそこで止め、はじめは1つめの区分の初めで止めておく
    */
-  constructor(ctx: AppContext, private readonly player: Player, readonly go: (index: number) => void, spans: CaptionSpan[], private readonly period?: () => number, private readonly stopInside = GUIDE_STOP) {
+  constructor(private readonly ctx: AppContext, private readonly player: Player, readonly go: (index: number) => void, spans: CaptionSpan[], private readonly period?: () => number, private readonly stopInside = GUIDE_STOP) {
     player.stepped = true;
     const play = h("button", { class: "motion-caption-play", type: "button", onClick: () => player.set(!player.playing) });
     const show = () => {
@@ -84,6 +84,54 @@ export class MotionCaption {
     if (player.guided) go(0);
     // 模型は字幕の上の所に入るように映す
     ctx.viewer.setFrameInset(this.element.offsetHeight + 12);
+  }
+
+  /**
+   * 区分の帯の下に「1つずつ止まる／続けて見る」と速さ（− ゆっくり ＋）を出す（臓器の模型。docs/動きの図鑑.md「速さと続けて見るを字幕に」）。
+   * 見方・資料のタブの奥にあると見つからないので、▶ のすぐ近くに置く。period・unit は1周の長さ（速さの言葉の横に「1拍 約4秒」）
+   */
+  addModes(period?: () => number, unit?: string): void {
+    const player = this.player;
+    const modeButton = (guided: boolean, short: string, rest: string, tip: string) => h("button", {
+      class: "motion-caption-mode-item", type: "button", role: "radio", title: tip,
+      onClick: () => {
+        player.setGuided(guided);
+        // 「続けて見る」を選んだら、そのまま流す
+        if (!guided && !player.playing) player.set(true);
+      },
+    }, short, h("span", { class: "motion-caption-long" }, rest));
+    const one = modeButton(true, "1つずつ", "止まる", "時期ごとに止まります。▶ で次の時期へ");
+    const run = modeButton(false, "続けて", "見る", "止まらずに流します");
+    const word = h("output", { class: "motion-caption-speed-word", "aria-live": "polite" });
+    const at = () => {
+      const index = SPEED_WORDS.findIndex((option) => option.value === player.speed);
+      return index < 0 ? SPEED_WORDS.findIndex((option) => option.value > player.speed) : index;
+    };
+    const change = (sign: number) => {
+      const next = SPEED_WORDS[Math.min(SPEED_WORDS.length - 1, Math.max(0, at() + sign))];
+      player.setSpeed(next.value);
+    };
+    const slower = h("button", { class: "motion-caption-speed-step", type: "button", "aria-label": "遅くする", title: "遅くする", onClick: () => change(-1) }, "−");
+    const faster = h("button", { class: "motion-caption-speed-step", type: "button", "aria-label": "速くする", title: "速くする", onClick: () => change(1) }, "＋");
+    const show = () => {
+      one.setAttribute("aria-checked", String(player.guided));
+      run.setAttribute("aria-checked", String(!player.guided));
+      const index = at();
+      word.textContent = SPEED_WORDS[index]?.label ?? `${player.speed}倍`;
+      const seconds = period && unit ? period() / player.speed : null;
+      word.title = seconds ? `${unit} 約${seconds.toFixed(seconds < 10 ? 1 : 0)}秒` : "";
+      slower.toggleAttribute("disabled", index <= 0);
+      faster.toggleAttribute("disabled", index >= SPEED_WORDS.length - 1);
+    };
+    this.player.onChange(show);
+    show();
+    this.element.append(h("div", { class: "motion-caption-modes" },
+      h("div", { class: "motion-caption-mode", role: "radiogroup", "aria-label": "見せ方" }, one, run),
+      h("div", { class: "motion-caption-speed", role: "group", "aria-label": "速さ" },
+        h("span", { class: "motion-caption-speed-label" }, "速さ"), slower, word, faster),
+    ));
+    // 字幕が高くなったので、模型を映す所を合わせ直す
+    this.ctx.viewer.setFrameInset(this.element.offsetHeight + 12);
   }
 
   setSpans(spans: CaptionSpan[]): void {

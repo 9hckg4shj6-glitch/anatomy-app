@@ -360,7 +360,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
     if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
     return PICK_NAMES[id] ?? null;
   });
-  organPanel(ctx, player, caption, {
+  organPanel(ctx, caption, {
     title: conduction ? "刺激伝導系と心電図" : "心臓の拍動と心周期",
     en: conduction ? "cardiac conduction system" : "cardiac cycle",
     item,
@@ -545,7 +545,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   const tidal = Math.round(vmax);
   // 心臓と腹の臓器は、ふだん（大事な所だけ）は札を出さない
   for (const [t, element] of tagElements) if (["心臓", "肝臓", "胃"].includes(t.text)) element.classList.add("minor");
-  organPanel(ctx, player, caption, {
+  organPanel(ctx, caption, {
     title: "呼吸",
     en: "breathing",
     item,
@@ -813,7 +813,7 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
   };
   describe();
 
-  organPanel(ctx, player, caption, {
+  organPanel(ctx, caption, {
     title: "肺循環と体循環",
     en: "pulmonary and systemic circulation",
     item,

@@ -1,14 +1,14 @@
 import { h, type Child } from "../dom";
 import type { AppContext } from "./context";
 import type { MotionCaption } from "./motion-caption";
-import { modeSwitch, type MotionItem, type Player } from "./motions";
+import { modeSwitch, type MotionItem } from "./motions";
 import { segmented } from "./settings-kit";
 
 /**
  * 動きの図鑑の臓器の模型（心臓の拍動・刺激伝導系・呼吸・肺循環と体循環・骨格筋の収縮・胎児循環・嚥下）の欄の形
  * （docs/動きの図鑑.md「見やすく・操作しやすく」）。
  *
- * - 操作は3Dの下の字幕の1か所（▶ ‹ › と区分の帯）。欄には再生のボタンを置かない
+ * - 操作は3Dの下の字幕の1か所（▶ ‹ › と区分の帯・1つずつ／続けて・速さ）。欄には再生のボタンを置かない
  * - 欄は3つのタブ: 見る（今の時期のカード・グラフ）／覚える（学ぶこと・流れ・覚えること・確かめる）／見方・資料
  * - 字幕は「時期の名前＋ここを見る」、欄のカードは「何が起きる」、「なぜ」は押すと開く（同じ説明を2か所に出さない）
  * - 3Dの札は、ふだんは大事な所だけ（今の時期で光らせる札・部屋・弁・番号・1滴など）
@@ -65,7 +65,7 @@ export interface OrganPanelSpec {
   views: HTMLElement;
   /** 見方・資料: 札のほかの出す・出さない（血液の粒・心音・肋骨など） */
   toggles?: Child[];
-  /** 1周の長さの呼び名（「1拍」）。速さの横に今の速さでの長さを出す */
+  /** 1周の長さの呼び名（「1拍」）。字幕の速さの言葉に、今の速さでの長さを添える */
   period: () => number;
   unit?: string;
   /** この模型について（何の模型か・色の意味） */
@@ -87,9 +87,11 @@ export function pickedBox(): HTMLElement {
 /**
  * 欄を組み立てる。picked はタップした所の名前の欄（タブの上。タップするまで空）
  */
-export function organPanel(ctx: AppContext, player: Player, caption: MotionCaption, spec: OrganPanelSpec, picked: HTMLElement): void {
+export function organPanel(ctx: AppContext, caption: MotionCaption, spec: OrganPanelSpec, picked: HTMLElement): void {
   // 字幕は名前と「ここを見る」だけ（何が起きるかは欄のカードに）
   caption.element.classList.add("compact");
+  // 1つずつ／続けてと速さは ▶ のすぐ近く（字幕の下の行）に
+  caption.addModes(spec.period, spec.unit);
   setNames(remembered.names);
   ctx.signal.addEventListener("abort", () => setNames(null), { once: true });
 
@@ -118,8 +120,6 @@ export function organPanel(ctx: AppContext, player: Player, caption: MotionCapti
       })),
       h("p", { class: "home-note" }, "大事な所だけ: 今の時期で見る所（黄色の縁）と、部屋・弁などの目印だけ。ほかの所は、模型をタップすると名前が出ます。"),
       ...(spec.toggles ?? []),
-      h("h3", { class: "list-title" }, "動かし方"),
-      player.settings(spec.period, spec.unit),
       spec.item ? h("h3", { class: "list-title" }, "形") : "",
       spec.item ? modeSwitch(spec.item, false) : "",
       h("h3", { class: "list-title" }, "この模型について"),

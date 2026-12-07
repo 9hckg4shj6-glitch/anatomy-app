@@ -627,3 +627,9 @@
   .gd-steps .gd-later { opacity: 1; }
   .gd-typing { width: auto; }
 }
+.gd-mcap-modes { white-space: nowrap; display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 9px; }
+.gd-mcap-mode { display: flex; padding: 1px; border-radius: 999px; background: rgb(255 255 255 / 0.12); }
+.gd-mcap-mode > span { position: relative; padding: 2px 7px; border-radius: 999px; color: rgb(243 239 230 / 0.8); }
+.gd-mcap-mode > span.on { background: #f3efe6; color: #1f2227; font-weight: 800; }
+.gd-mcap-speed { display: flex; align-items: center; gap: 4px; }
+.gd-mcap-speed b { position: relative; display: grid; place-items: center; width: 15px; height: 15px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.3); font-weight: 400; }
