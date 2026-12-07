@@ -149,3 +149,82 @@ export function layoutCallouts(tags: TagBox[], avoid: Rect[], width: number, hei
   });
   return { places, side: chosen };
 }
+
+/** layoutAround のよける所の横へ出したときの choice（100 + 側 × 40 + 上下のずらしの番号） */
+const AROUND = 100;
+/** よける所の横での上下のずらし（札の高さ＋すき間に対する倍率） */
+const SHIFTS = [0, -1, 1, -2, 2, -3, 3, -4, 4, -5, 5, -6, 6, -7, 7, -8, 8];
+
+/** 点 (ax, ay) から (bx, by) への線のうち、四角の中を通る長さ（12 に分けて数える） */
+function lengthInside(ax: number, ay: number, bx: number, by: number, rects: Rect[]): number {
+  const n = 12;
+  let count = 0;
+  for (let k = 0; k < n; k++) {
+    const t = (k + 0.5) / n;
+    const x = ax + (bx - ax) * t;
+    const y = ay + (by - ay) * t;
+    if (rects.some((r) => x >= r.x && x <= r.x + r.w && y >= r.y && y <= r.y + r.h)) count++;
+  }
+  return (Math.hypot(bx - ax, by - ay) * count) / n;
+}
+
+/** 線分 ab と cd が交わるか（端が触れるだけのものは数えない） */
+function crosses(a: [number, number], b: [number, number], c: [number, number], d: [number, number]): boolean {
+  const side = (p: [number, number], q: [number, number], r: [number, number]) => (q[0] - p[0]) * (r[1] - p[1]) - (q[1] - p[1]) * (r[0] - p[0]);
+  return side(a, b, c) * side(a, b, d) < 0 && side(c, d, a) * side(c, d, b) < 0;
+}
+
+/**
+ * 動く所をよけて札を置く（docs/動きの図鑑.md「動く所に札を置かない」。嚥下の模型）。
+ * clear は札を決して置かない所（画面の px の四角。動いて見せたい所）。札は、点のそば（layoutTags と同じずらし方）か、
+ * 札の高さで clear を横に切った帯の左か右の外（上下へもずらす）の中から、引き出し線が短く、線が clear の上を通る長さが短い所を選ぶ
+ * （のどを横切る線を少なくする）。先に引いた線と交わる所は避ける。前のフレームと同じ所を少し好むので、点が動いても札は跳ねない。
+ * 先に置いた札と大きく重なる所しか無い札・線がとても長くなる札・点がボタンや字幕の下にある札は隠す（呼んだ側が大事な順に並べる）
+ */
+export function layoutAround(tags: TagBox[], avoid: Rect[], clear: Rect[], width: number, height: number, margin = 3): TagPlace[] {
+  const placed: Rect[] = [];
+  const lines: [[number, number], [number, number]][] = [];
+  const maxLine = Math.max(width, height) * 0.45;
+  return tags.map((tag) => {
+    const w = tag.w + margin * 2;
+    const h = tag.h + margin * 2;
+    if (avoid.some((r) => tag.x >= r.x && tag.x <= r.x + r.w && tag.y >= r.y && tag.y <= r.y + r.h)) return { x: tag.x, y: tag.y, choice: 0, hidden: true };
+    let best: { x: number; y: number; choice: number; cost: number; overlap: number } | null = null;
+    const consider = (choice: number, x: number, y: number) => {
+      const cx = Math.min(width - w / 2, Math.max(w / 2, x));
+      const cy = Math.min(height - h / 2, Math.max(h / 2, y));
+      const rect = { x: cx - w / 2, y: cy - h / 2, w, h };
+      // よける所には少しも重ねない
+      if (clear.some((r) => overlap(rect, r) > 0)) return;
+      let over = 0;
+      for (const other of placed) over += overlap(rect, other);
+      for (const other of avoid) over += overlap(rect, other) * 1.5;
+      const line = Math.hypot(cx - tag.x, cy - tag.y);
+      if (line > maxLine) return;
+      let cost = over * 4 + line + lengthInside(tag.x, tag.y, cx, cy, clear) * 2;
+      for (const [a, b] of lines) if (crosses([tag.x, tag.y], [cx, cy], a, b)) cost += 80;
+      if (choice === tag.last) cost -= 24;
+      if (!best || cost < best.cost) best = { x: cx, y: cy, choice, cost, overlap: over };
+    };
+    for (const [i, [ox, oy]] of OFFSETS.entries()) consider(i, tag.x + ox * (w * 0.5 + 6), tag.y + oy * (h + 2));
+    for (const [k, shift] of SHIFTS.entries()) {
+      const cy = tag.y + shift * (h + 2);
+      // 札の高さの帯にかかる clear の左右の端
+      const band = clear.filter((r) => r.y < cy + h / 2 + 2 && r.y + r.h > cy - h / 2 - 2);
+      if (!band.length) {
+        consider(AROUND + k, tag.x, cy);
+        continue;
+      }
+      consider(AROUND + k, Math.min(...band.map((r) => r.x)) - 10 - w / 2, cy);
+      consider(AROUND + 40 + k, Math.max(...band.map((r) => r.x + r.w)) + 10 + w / 2, cy);
+    }
+    const chosen = best as { x: number; y: number; choice: number; cost: number; overlap: number } | null;
+    if (!chosen) return { x: tag.x, y: tag.y, choice: 0, hidden: true };
+    const hidden = chosen.overlap > w * h * 0.2;
+    if (!hidden) {
+      placed.push({ x: chosen.x - w / 2, y: chosen.y - h / 2, w, h });
+      lines.push([[tag.x, tag.y], [chosen.x, chosen.y]]);
+    }
+    return { x: chosen.x, y: chosen.y, choice: chosen.choice, hidden };
+  });
+}

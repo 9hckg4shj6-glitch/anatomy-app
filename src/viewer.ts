@@ -6,7 +6,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
-import { layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
+import { layoutAround, layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
 import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
 import type { Cinematic, CinemaLevel } from "./cinematic";
 import { GLOW_GAIN, GLOW_ON, glowing } from "./glow";
@@ -182,6 +182,8 @@ export interface SchematicTag {
   object?: THREE.Object3D;
   /** 物の横に縦1列に並べ、引き出し線で結ぶ（物を隠さない。関節と筋の動きの筋の名前） */
   callout?: boolean;
+  /** 置く順（小さいほど先。よける所〈setTagClear〉があるとき、置き場が足りなければ後の札から隠れる）。無ければ 2 */
+  rank?: number;
 }
 
 /** 骨学試験 D の図: terms の部品だけを side の側で見せ（ほかは隠す）、cut で切る */
@@ -794,6 +796,8 @@ export class AnatomyViewer {
   private frameInset = 0;
   /** 吹き出しの札の列の側（-1 左・1 右・0 まだ決めていない） */
   private calloutSide: -1 | 1 | 0 = 0;
+  /** 札を置かない所（動きの図鑑の模型の、動いて見せたい所。見えない箱で、画面に映した四角をよける） */
+  private tagClear: THREE.Object3D[] = [];
   /** 模型をタップしたとき（userData.pick のある部品。外れたら null） */
   onSchematicPick: ((id: string | null, point: Vec3 | null) => void) | null = null;
   /** 毎フレーム、描く前に呼ぶ（動きの図鑑の再生。null で止める）。now は performance.now() */
@@ -1816,6 +1820,7 @@ export class AnatomyViewer {
   /** 3Dの上に名前の札を置く（null で消す）。札の要素は呼んだ側が作る（文字・色・リンクを替えてよい） */
   setTags(tags: SchematicTag[] | null): void {
     this.tags = tags ?? [];
+    if (!tags) this.tagClear = [];
     this.tagState = this.tags.map(() => {
       const line = document.createElement("div");
       line.className = "stage-tag-line";
@@ -1824,6 +1829,30 @@ export class AnatomyViewer {
     });
     this.tagLayer.replaceChildren(...this.tagState.map((state) => state.line), ...this.tags.map((tag) => tag.element));
     this.dirty = true;
+  }
+
+  /** 札を置かない所（見えない箱。null で無し）。札はその外へ出して引き出し線で結ぶ（docs/動きの図鑑.md「動く所に札を置かない」） */
+  setTagClear(objects: THREE.Object3D[] | null): void {
+    this.tagClear = objects ?? [];
+    this.dirty = true;
+  }
+
+  /** 箱（見えない物）を画面に映した四角（px）。画面の外なら null */
+  private screenRect(object: THREE.Object3D, width: number, height: number): Rect | null {
+    const mesh = object as THREE.Mesh;
+    const bb = mesh.geometry ? (mesh.geometry.boundingBox ?? (mesh.geometry.computeBoundingBox(), mesh.geometry.boundingBox!)) : new THREE.Box3().setFromObject(object);
+    const matrix = mesh.geometry ? object.matrixWorld : new THREE.Matrix4();
+    const v = new THREE.Vector3();
+    let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+    for (let k = 0; k < 8; k++) {
+      v.set(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(matrix).project(this.camera);
+      x0 = Math.min(x0, ((v.x + 1) / 2) * width);
+      x1 = Math.max(x1, ((v.x + 1) / 2) * width);
+      y0 = Math.min(y0, ((1 - v.y) / 2) * height);
+      y1 = Math.max(y1, ((1 - v.y) / 2) * height);
+    }
+    if (x1 < 0 || x0 > width || y1 < 0 || y0 > height) return null;
+    return { x: x0, y: y0, w: x1 - x0, h: y1 - y0 };
   }
 
   /** 3Dの下を字幕などが覆う高さ（px）。frameSchematic はその上の所に模型が入るように映す */
@@ -1839,7 +1868,7 @@ export class AnatomyViewer {
     // 先に読む（札の大きさ・避ける所）。書くのはそのあと（読み書きを交互にすると、札ごとに配置を計算し直すので）
     const hostRect = this.host.getBoundingClientRect();
     const avoid: Rect[] = [];
-    for (const node of this.host.querySelectorAll<HTMLElement>(":scope > button:not([hidden]), .stage-compass:not([hidden]), .stage-hint:not(:empty), .stage-tools > *, .stage-tip")) {
+    for (const node of this.host.querySelectorAll<HTMLElement>(":scope > button:not([hidden]), .stage-compass:not([hidden]), .stage-compass:not([hidden]) .stage-compass-caption:not(:empty), .stage-hint:not(:empty), .stage-tools > *, .stage-tip")) {
       const r = node.getBoundingClientRect();
       if (r.width && r.height) avoid.push({ x: r.left - hostRect.left, y: r.top - hostRect.top, w: r.width, h: r.height });
     }
@@ -1868,7 +1897,13 @@ export class AnatomyViewer {
     this.calloutSide = callouts.length ? column.side : 0;
     const placeOf = new Map<(typeof items)[number], TagPlace>();
     callouts.forEach((item, k) => placeOf.set(item, column.places[k]));
-    const others = layoutTags(plain.map((item) => item.box), [...avoid, ...column.places.map((p, k) => ({ x: p.x - callouts[k].box.w / 2, y: p.y - callouts[k].box.h / 2, w: callouts[k].box.w, h: callouts[k].box.h }))], width, height);
+    const columnRects = column.places.map((p, k) => ({ x: p.x - callouts[k].box.w / 2, y: p.y - callouts[k].box.h / 2, w: callouts[k].box.w, h: callouts[k].box.h }));
+    // よける所があれば、大事な札（rank の小さい札）から順に、その外へ置く
+    const clear = this.tagClear.flatMap((object) => this.screenRect(object, width, height) ?? []);
+    if (clear.length) plain.sort((a, b) => (this.tags[a.index].rank ?? 2) - (this.tags[b.index].rank ?? 2));
+    const others = clear.length
+      ? layoutAround(plain.map((item) => item.box), [...avoid, ...columnRects], clear, width, height)
+      : layoutTags(plain.map((item) => item.box), [...avoid, ...columnRects], width, height);
     plain.forEach((item, k) => placeOf.set(item, others[k]));
     const places = items.map((item) => placeOf.get(item)!);
     const shown = new Set<number>();

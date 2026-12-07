@@ -1101,6 +1101,16 @@ export function buildSwallow(): SchematicModel {
   };
   const frameMain = frameBox(-4.5, 10, -11, 8.8);
   const frameThroat = frameBox(-2.6, 4.6, -5.2, 5.8);
+  // 札を置かない所（食塊が通り、壁が動く所）: 口の中・咽頭と喉頭・食道。札はこの外へ出して引き出し線で結ぶ
+  const clearBox = (a0: number, a1: number, y0: number, y1: number) => {
+    const box = new THREE.Mesh(new THREE.BoxGeometry(a1 - a0, y1 - y0, 0.2), new THREE.MeshBasicMaterial());
+    box.position.set((a0 + a1) / 2, (y0 + y1) / 2, 0);
+    box.visible = false;
+    box.userData.pick = false;
+    plane.add(box);
+    return box;
+  };
+  const clear = [clearBox(-2.0, 3.2, -4.6, 5.4), clearBox(3.2, 6.0, 1.6, 4.9), clearBox(-3.0, 0.9, -12.5, -4.6)];
 
   // ---------------------------------------------------------------- 札
   tag("tongue", "舌", "organ", [4.8, 2.3]);
@@ -1150,6 +1160,7 @@ export function buildSwallow(): SchematicModel {
     tags,
     views: [["右から", [-1, 0.06, 0.05], frameMain], ["のど", [-1, 0.06, 0.05], frameThroat], ["頭全体", [-1, 0.06, 0.05]], ["斜め", [-0.8, 0.28, 0.55], frameMain]],
     zoom: 1,
+    clear,
     dots: { capacity: AIR_DOTS + ASP_DOTS, radius: 0.0022, style: "plain" },
     options: { label: "飲み込み方", values: [{ value: "normal", label: "ふつう" }, { value: "aspiration", label: "誤嚥（喉頭が閉じきらない）" }], initial: "normal" },
     picks: {
@@ -1179,8 +1190,7 @@ export function buildSwallow(): SchematicModel {
       const knee = Math.sin(Math.PI * v) * 0.18;
       const center = rest.map((p, i): P2 => [p[0] + (up[i][0] - p[0]) * v, p[1] + (up[i][1] - p[1]) * v + (i === 2 ? knee : 0)]);
       setPlate(velum, ribbon(center, [0.62, 0.95, 0.82, 0.5 + 0.1 * (1 - v)]), D);
-      // 上がると ① の点線の丸にかからないよう、軟口蓋の下（口の側）へ
-      velumTag.at = toWorld(center[2][0] + 1.3 * v, center[2][1] + 0.6 - 1.25 * v);
+      velumTag.at = toWorld(center[2][0], center[2][1]);
       // 番号の札（① 鼻咽腔閉鎖）が出ている間は、言葉を重ねない
       velumTag.note = v > 0.5 && mark[0] < 0.3 ? "鼻へ行く道をふさぐ" : undefined;
 
@@ -1240,15 +1250,14 @@ export function buildSwallow(): SchematicModel {
       const hy = moved(2.5, -0.2);
       hyoidTag.at = toWorld(hy[0], hy[1]);
       hyoidTag.note = elev > 0.3 && mark[2] < 0.3 ? "前上へ" : undefined;
-      // 喉頭・食道入口部の札は、④・⑥ の点線の丸にかからないよう前・下へ
-      larynxTag.at = toWorld(glottisAt[0] + 2.2, glottisAt[1] - 1.2);
+      larynxTag.at = toWorld(glottisAt[0] + 0.5, glottisAt[1] - 0.3);
       larynxTag.note = glot > 0.5 && mark[3] < 0.3 ? "声門が閉じる" : undefined;
       const ues = moved(-0.85, -4.75);
       uesTag.at = toWorld(ues[0], ues[1]);
       uesTag.note = s.ues > 0.3 ? "開く" : "閉じている";
-      // ⑤ の番号と矢印が出ている間は、言葉を重ねず、札を矢印の上（咽頭の上の方）へよける
+      // ⑤ の番号が出ている間は、言葉を重ねない
       pharynxTag.note = field.sq > 0.3 && tailY > -3.4 && mark[4] < 0.3 ? "前後から絞る" : undefined;
-      const pharynxAt = moved(-0.2, 2.6 + 1.0 * smoothstep(0.3, 0.6, mark[4]));
+      const pharynxAt = moved(-0.2, 2.6);
       pharynxTag.at = toWorld(pharynxAt[0], pharynxAt[1]);
       const resting = u < 0.24 || u > 0.62;
       pharynxTag.text = resting ? "" : "咽頭";
@@ -1289,9 +1298,10 @@ export function buildSwallow(): SchematicModel {
       // ⑥ 食道入口部開大
       const uesAt = moved(-0.85, -3.55);
       placeRing(ringUes, uesAt, STEP_R.ues, mark[5]);
+      // 番号の札は印そのものを指す（札は動く所の外へ出て、引き出し線で結ぶ）。丸は縁、矢印は根もと
       const stepAt: P2[] = [
-        [nasalAt[0] - 1.2, nasalAt[1] + 1.15], [dorsumFrom[0] - 0.9, dorsumFrom[1] + 0.7], [larynxFrom[0] + 0.85, larynxFrom[1] - 0.2],
-        [glottisAt[0] + 0.15, glottisAt[1] - 1.4], [backFrom[0] - 0.2, backFrom[1] + 0.75], [uesAt[0] - 1.6, uesAt[1] + 0.45],
+        [nasalAt[0] - STEP_R.nasal * 0.7, nasalAt[1] + STEP_R.nasal * 0.7], dorsumFrom, larynxFrom,
+        [glottisAt[0] + STEP_R.glottis, glottisAt[1] + 0.05], backFrom, [uesAt[0] - STEP_R.ues, uesAt[1]],
       ];
       for (const [i, t] of stepTags.entries()) {
         t.text = mark[i] > 0.3 ? SWALLOW_STEPS[i].mark : "";

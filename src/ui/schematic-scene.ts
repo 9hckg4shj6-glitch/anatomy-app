@@ -55,6 +55,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     return { element, at: spec.at, object: root };
   });
   viewer.setTags(list);
+  viewer.setTagClear(model.clear ?? null);
   const byKey = () => [...tags].map(([spec, t]): [{ text: string }, HTMLElement] => [{ text: spec.key }, t.element]);
 
   // ---------------------------------------------------------------- 粒
@@ -106,6 +107,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   }, (u) => player.seek(u, period()), `${info.ja}の1周のグラフ`) : null;
 
   // ---------------------------------------------------------------- 毎コマ
+  const narrow = matchMedia("(max-width: 720px)");
   const values = h("p", { class: "motion-volume" });
   player.onFrame((time, dt) => {
     const u = (time / period()) % 1;
@@ -122,19 +124,26 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
       if (stepRows[i].classList.contains("on") !== on) stepRows[i].classList.toggle("on", on);
     }
     for (const [i, row] of stepRows.entries()) if (row.classList.contains("now") !== (i === latest)) row.classList.toggle("now", i === latest);
+    // 動く所をよける模型は、再生している間は札を名前だけに（説明は字幕にある）。止めると説明も出す
+    const quiet = !!model.clear && player.playing;
+    // スマホ（3Dが小さい）で再生している間は、今の時期で光らせる札・番号・旅をするものだけ（引き出し線がのどの上に増えないように）
+    const few = quiet && narrow.matches;
     for (const [k, [spec, t]] of [...tags].entries()) {
       // 模型は札の位置を新しい配列に置きかえることがあるので、毎コマ渡し直す
       list[k].at = spec.at;
-      const hidden = !named || !spec.text || (!!spec.only && spec.only !== option);
+      // 置き場が足りないときに残す順: 今の時期で光らせる札 → 番号・旅をするもの → ほか → スマホで出さない札
+      list[k].rank = t.element.classList.contains("focus") ? 0 : spec.kind === "step" || spec.kind === "tracer" ? 1 : spec.minor ? 3 : 2;
+      const hidden = !named || !spec.text || (!!spec.only && spec.only !== option) || (few && list[k].rank! > 1);
       if (t.element.hidden !== hidden) t.element.hidden = hidden;
       if (spec.text !== t.text) {
         t.text = spec.text;
         t.element.firstChild!.textContent = spec.text;
       }
-      if (spec.note !== t.noteText) {
-        t.noteText = spec.note;
-        t.note.textContent = spec.note ?? "";
-        t.note.hidden = !spec.note;
+      const note = quiet && spec.kind !== "step" ? undefined : spec.note;
+      if (note !== t.noteText) {
+        t.noteText = note;
+        t.note.textContent = note ?? "";
+        t.note.hidden = !note;
       }
     }
   });

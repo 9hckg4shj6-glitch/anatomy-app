@@ -38,6 +38,11 @@ export interface SchematicModel {
   dots?: { capacity: number; radius: number; style: DotStyle };
   /** タップした部品（userData.pick）の名前と図鑑の語 */
   picks: Record<string, [string, string?]>;
+  /**
+   * 札を置かない所（動いて見せたい所を囲む見えない箱）。あれば札はその外へ出して引き出し線で結び、
+   * 再生している間は札の説明の小さい字（note）を出さない（字幕に同じことがある）。docs/動きの図鑑.md「動く所に札を置かない」
+   */
+  clear?: THREE.Object3D[];
   /** 見せ方を選ぶ（生まれる前・後、誤嚥 など） */
   options?: { label: string; values: { value: string; label: string }[]; initial: string };
   update(u: number, dt: number, ctx: { dots: Dots | null; option: string; quiz: boolean }): SchematicFrame | void;
