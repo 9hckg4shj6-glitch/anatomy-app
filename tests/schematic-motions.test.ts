@@ -1,3 +1,4 @@
+import type * as THREE from "three";
 import { termById } from "../src/content";
 import { MOTIONS } from "../src/motion-list";
 import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
@@ -219,4 +220,56 @@ describe("嚥下: 守りの順番", () => {
     }
     expect(worst, at).toBeGreaterThan(0.05);
   }, 120000);
+
+  it("嚥下の空気の流れ: 吸うと下へ・吐くと上へ流れ、飲み込んでいる間（嚥下性無呼吸）は消える。筋は空気の道（咽頭）の幅の中", () => {
+    const model = buildSwallow();
+    const flow = model.root.getObjectByName("air-flow") as THREE.Mesh;
+    const pos = flow.geometry.getAttribute("position");
+    const col = flow.geometry.getAttribute("color");
+    /** 咽頭（y が 3〜-2）にある筋の頭の、y の平均と見えている量 */
+    const look = () => {
+      let y = 0;
+      let n = 0;
+      let alpha = 0;
+      for (let v = 0; v < pos.count; v += 16) {
+        alpha += col.getW(v);
+        if (pos.getY(v) < 3 && pos.getY(v) > -2) {
+          y += pos.getY(v);
+          n++;
+        }
+      }
+      return { y: y / Math.max(1, n), alpha };
+    };
+    // 頭（v）と尾（v + 14）の y の差で向きを見る: 吸う（下へ）なら頭が尾より下
+    const heading = () => {
+      let down = 0;
+      let up = 0;
+      for (let v = 0; v < pos.count; v += 16) {
+        if (col.getW(v) < 0.05 || pos.getX(v) > 1.6) continue;
+        const dy = pos.getY(v) - pos.getY(v + 14);
+        if (dy < -0.05) down++;
+        if (dy > 0.05) up++;
+      }
+      return { down, up };
+    };
+    const run = (u: number) => {
+      for (let k = 0; k < 30; k++) model.update(u, 1 / 60, { dots: null, option: "normal", quiz: false });
+    };
+    // 吸う（呼吸に戻るの終わり）
+    const inhaleU = [...Array(100)].map((_, i) => 0.86 + i * 0.0014).find((u) => swallowState(u).breath > 0.6 && swallowState(u).apnea < 0.05)!;
+    run(inhaleU);
+    const inhale = heading();
+    expect(inhale.down).toBeGreaterThan(inhale.up * 3);
+    // 吐く
+    const exhaleU = [...Array(400)].map((_, i) => 0.58 + i * 0.001).find((u) => swallowState(u).breath < -0.6 && swallowState(u).apnea < 0.05)!;
+    run(exhaleU);
+    const exhale = heading();
+    expect(exhale.up).toBeGreaterThan(exhale.down * 3);
+    expect(look().alpha).toBeGreaterThan(1);
+    // 嚥下性無呼吸（咽頭期）は消える
+    run(0.4);
+    expect(swallowState(0.4).apnea).toBeGreaterThan(0.9);
+    expect(look().alpha).toBeLessThan(0.01);
+    expect(flow.visible).toBe(false);
+  });
 });

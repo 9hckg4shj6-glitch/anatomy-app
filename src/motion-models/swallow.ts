@@ -1128,21 +1128,150 @@ export function buildSwallow(): SchematicModel {
   tag("spine", "頸椎", "note", [-3.2, -1.0]);
   const aspTag = tag("aspiration", "気管へ入る（誤嚥）", "tracer", [0.4, -3.8], undefined, "aspiration");
   const coughTag = tag("cough", "むせる（咳で出す）", "tracer", [0.6, -1.5], undefined, "aspiration");
-  // 息の粒（白っぽい点々）が何かを、どの時期でも出しておく（keep: 名前の札を「大事な所だけ」にしても隠さない）
-  const breathTag = tag("breath", "息の粒", "note keep", [0.45, 2.6]);
+  // 空気の流れ（筋と矢印）が何かを、どの時期でも出しておく（keep: 名前の札を「大事な所だけ」にしても隠さない）
+  const breathTag = tag("breath", "空気の流れ", "note keep", [0.45, 2.6]);
   // 咽頭期の6つの動きの番号（①〜⑥）。動きが見えている間だけ出す
   const stepTags = SWALLOW_STEPS.map((step, i) => tag(`step${i + 1}`, "", "step", [0, 0], step.label));
   // 咽頭の3つの部分（飲み込んでいない間だけ。「咽頭」の札の代わりに出す）
   const PARTS: [string, string, P2][] = [["naso", "咽頭鼻部", [0.75, 5.35]], ["oro", "咽頭口部", [0.45, 1.5]], ["laryngo", "咽頭喉頭部", [0.05, -1.25]]];
   const partTags = PARTS.map(([key, text, at]) => tag(`pharynx-${key}`, text, "note", at));
 
-  // 空気の道（鼻の穴 → 鼻腔 → 鼻咽頭 → 中咽頭 → 喉頭 → 気管）と、誤嚥の粒の道（喉頭の入口 → 声門 → 気管）
-  const airRest = new Path2(resample([[9.5, 4.72], [8.6, 5.5], [6.6, 6.2], [4.2, 6.4], [2.2, 6.2], [0.9, 5.5], [0.4, 4.2], [0.45, 2.6], [0.5, 1.0],
-    [0.45, -0.8], [0.5, -2.0], [0.5, -2.45], [0.3, -3.4], [0.2, -5.0], [0.2, -8.5], [0.2, -12.6]], 0.2));
+  // 誤嚥の粒の道（喉頭の入口 → 声門 → 気管）
   const aspRest = new Path2(resample([[0.3, -0.6], [0.35, -1.8], [0.5, -2.45], [0.3, -3.4], [0.2, -5.0], [0.2, -8.0]], 0.2));
-  const AIR_DOTS = 40;
   const ASP_DOTS = 12;
-  const air = Array.from({ length: AIR_DOTS }, (_, i) => (i + 0.37 * (i % 3)) / AIR_DOTS);
+
+  // ---------------------------------------------------------------- 空気の流れ（docs/動きの図鑑.md「嚥下の空気の流れ」）
+  // 鼻の穴の外 → 鼻腔 → 鼻咽頭 → 中咽頭 → 喉頭 → 気管。1列の点ではなく、空気の道の幅いっぱいに広がって尾を引く「流れの筋」と、
+  // 流れる向きの矢印で見せる。狭い所ほど速く流れる。吸う＝水色（鼻から下へ）・吐く＝灰色（気管から上へ）、飲み込む間は止まって消える
+  const AIR_PATH = new Path2(resample([[11.0, 4.15], [10.2, 4.42], [9.5, 4.72], [8.6, 5.5], [6.6, 6.2], [4.2, 6.4], [2.2, 6.2], [0.9, 5.5], [0.4, 4.2],
+    [0.45, 2.6], [0.5, 1.0], [0.45, -0.8], [0.5, -2.0], [0.5, -2.45], [0.3, -3.4], [0.2, -5.0], [0.2, -6.0]], 0.1));
+  const AIR_LOOPS = AIR.flatMap((shape) => [shape.outer, ...shape.holes]);
+  const inAir = (a: number, y: number) => {
+    let inside = false;
+    for (const loop of AIR_LOOPS) {
+      for (let i = 0, j = loop.length - 1; i < loop.length; j = i++) {
+        const [xi, yi] = loop[i];
+        const [xj, yj] = loop[j];
+        if (yi > y !== yj > y && a < xi + ((y - yi) / (yj - yi)) * (xj - xi)) inside = !inside;
+      }
+    }
+    return inside;
+  };
+  // 道すじの左右（法線の +・-）に、空気の所がどこまで続くか（安静の形で 0.2cm ごと。広すぎる所は 0.55cm で切る）
+  const WIDTH_STEP = 0.2;
+  const widthAt = (() => {
+    const n = Math.ceil(AIR_PATH.length / WIDTH_STEP) + 1;
+    const raw = [new Float32Array(n), new Float32Array(n)];
+    for (let i = 0; i < n; i++) {
+      const p = AIR_PATH.at(i * WIDTH_STEP);
+      const nrm = AIR_PATH.normal(i * WIDTH_STEP);
+      for (const [side, sign] of [[0, 1], [1, -1]] as const) {
+        if (!inAir(p[0], p[1])) {
+          raw[side][i] = 0.22; // 鼻の穴の外・気管（空気の所として切っていない）
+          continue;
+        }
+        let k = 1;
+        while (k < 24 && inAir(p[0] + sign * nrm[0] * k * 0.025, p[1] + sign * nrm[1] * k * 0.025)) k++;
+        raw[side][i] = Math.min(0.55, Math.max(0.12, (k - 1) * 0.025));
+      }
+    }
+    // となりとならして、筋が横へ跳ばないように
+    const smooth = raw.map((w) => w.map((_, i) => (w[Math.max(0, i - 1)] + 2 * w[i] + w[Math.min(w.length - 1, i + 1)]) / 4));
+    return (side: 0 | 1, s: number) => {
+      const f = Math.max(0, Math.min(smooth[side].length - 1.001, s / WIDTH_STEP));
+      const i = Math.floor(f);
+      return smooth[side][i] + (smooth[side][i + 1] - smooth[side][i]) * (f - i);
+    };
+  })();
+  /** 狭い所ほど速い（流れる量は同じなので）。ふつうの幅（左右で 0.7cm）で 1 */
+  const speedAt = (s: number) => Math.max(0.6, Math.min(1.8, 0.7 / (widthAt(0, s) + widthAt(1, s))));
+
+  const STREAKS = 84;
+  const SEG = 7;
+  const rand = (k: number) => {
+    const x = Math.sin(k * 127.1 + 311.7) * 43758.5453;
+    return x - Math.floor(x);
+  };
+  const streaks = Array.from({ length: STREAKS }, (_, i) => ({
+    s: (i / STREAKS) * AIR_PATH.length,
+    lane: (rand(i) * 2 - 1) * 0.85,
+    z: -0.15 - 1.5 * rand(i + 500),
+    pace: 0.8 + 0.4 * rand(i + 900),
+    long: 0.75 + 0.5 * rand(i + 1300),
+  }));
+  const flowGeometry = new THREE.BufferGeometry();
+  const flowPos = new Float32Array(STREAKS * (SEG + 1) * 2 * 3);
+  const flowCol = new Float32Array(STREAKS * (SEG + 1) * 2 * 4);
+  flowGeometry.setAttribute("position", new THREE.BufferAttribute(flowPos, 3).setUsage(THREE.DynamicDrawUsage));
+  flowGeometry.setAttribute("color", new THREE.BufferAttribute(flowCol, 4).setUsage(THREE.DynamicDrawUsage));
+  const flowIndex: number[] = [];
+  for (let i = 0; i < STREAKS; i++) {
+    for (let j = 0; j < SEG; j++) {
+      const v = (i * (SEG + 1) + j) * 2;
+      flowIndex.push(v, v + 1, v + 2, v + 1, v + 3, v + 2);
+    }
+  }
+  flowGeometry.setIndex(flowIndex);
+  const flow = new THREE.Mesh(flowGeometry, new THREE.MeshBasicMaterial({
+    vertexColors: true, transparent: true, depthWrite: false, side: THREE.DoubleSide, toneMapped: false,
+  }));
+  flow.frustumCulled = false;
+  flow.renderOrder = 20;
+  flow.userData.pick = false;
+  flow.name = "air-flow";
+  plane.add(flow);
+
+  // 流れる向きの矢印（鼻の穴の外・鼻腔・咽頭・声門の下）。順に明るくなる波で、どちらへ流れているかを見せる
+  const nearestS = (a: number, y: number) => {
+    let best = 0;
+    let dist = Infinity;
+    for (let s = 0; s <= AIR_PATH.length; s += 0.05) {
+      const p = AIR_PATH.at(s);
+      const d = Math.hypot(p[0] - a, p[1] - y);
+      if (d < dist) {
+        dist = d;
+        best = s;
+      }
+    }
+    return best;
+  };
+  const ARROW_AT = ([[10.5, 4.3], [5.6, 6.3], [0.5, 0.4], [0.3, -3.9]] as P2[]).map(([a, y]) => nearestS(a, y));
+  /** 太い矢印（長さ 1・+x の向き・根もと 0）。pad だけ太らせると縁取り */
+  const airArrowShape = (pad: number) => {
+    const w = 0.13 + pad;
+    const hw = 0.32 + pad * 1.5;
+    const hl = 0.45;
+    const shape = new THREE.Shape();
+    shape.moveTo(-pad, -w);
+    shape.lineTo(1 - hl, -w);
+    shape.lineTo(1 - hl, -hw);
+    shape.lineTo(1 + pad * 1.8, 0);
+    shape.lineTo(1 - hl, hw);
+    shape.lineTo(1 - hl, w);
+    shape.lineTo(-pad, w);
+    shape.closePath();
+    return new THREE.ShapeGeometry(shape);
+  };
+  const airArrows = ARROW_AT.map(() => {
+    const group = new THREE.Group();
+    const edgeMaterial = new THREE.MeshBasicMaterial({ color: "#ffffff", transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const fillMaterial = new THREE.MeshBasicMaterial({ color: "#3cb7ef", transparent: true, depthTest: false, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+    const edge = new THREE.Mesh(airArrowShape(0.05), edgeMaterial);
+    const fill = new THREE.Mesh(airArrowShape(0), fillMaterial);
+    edge.renderOrder = 26;
+    fill.renderOrder = 27;
+    for (const m of [edge, fill]) m.userData.pick = false;
+    group.add(edge, fill);
+    group.scale.setScalar(1.05);
+    group.visible = false;
+    plane.add(group);
+    return { group, edgeMaterial, fillMaterial };
+  });
+  let airPhase = 0;
+  const INHALE_RGB = [0.42, 0.84, 1.0];
+  const EXHALE_RGB = [0.88, 0.9, 0.93];
+  const flowTmp: P2[] = Array.from({ length: SEG + 1 }, (): P2 => [0, 0]);
+
   const tmp: P2 = [0, 0];
 
   const field: Field = { ta: 0, ty: 0, contact: 7, press: 0, tip: 0, tailY: 0, sq: 0, ridge: 0, tail: 0, head: 0, open: 0, ues: 0, peri: 0, r: 0.5 };
@@ -1162,7 +1291,7 @@ export function buildSwallow(): SchematicModel {
     views: [["右から", [-1, 0.06, 0.05], frameMain], ["のど", [-1, 0.06, 0.05], frameThroat], ["頭全体", [-1, 0.06, 0.05]], ["斜め", [-0.8, 0.28, 0.55], frameMain]],
     zoom: 1,
     clear,
-    dots: { capacity: AIR_DOTS + ASP_DOTS, radius: 0.0022, style: "plain" },
+    dots: { capacity: ASP_DOTS, radius: 0.0022, style: "plain" },
     options: { label: "飲み込み方", values: [{ value: "normal", label: "ふつう" }, { value: "aspiration", label: "誤嚥（喉頭が閉じきらない）" }], initial: "normal" },
     picks: {
       tongue: ["舌", "tongue"], "soft-palate": ["軟口蓋", "soft-palate"], bone: ["骨（頭蓋骨・頸椎・胸骨）"], pharynx: ["咽頭収縮筋（咽頭の後ろの壁）", "pharynx"],
@@ -1322,23 +1451,86 @@ export function buildSwallow(): SchematicModel {
         cough.scale.setScalar(1.6 * Math.sin(Math.PI * t));
       }
 
-      // 粒: 息（鼻 → 気管。吸うと下へ・吐くと上へ。嚥下の間は止まる）と、誤嚥した食べ物
+      // 空気の流れ（鼻 → 気管。吸うと下へ・吐くと上へ。嚥下の間は止まる）
+      const flowing = (1 - s.apnea) * Math.abs(s.breath);
+      const inhale = smoothstep(-0.15, 0.15, s.breath);
+      const dir = s.breath >= 0 ? 1 : -1;
+      const seen = smoothstep(0.03, 0.2, flowing);
+      const rgb = [0, 1, 2].map((c) => EXHALE_RGB[c] + (INHALE_RGB[c] - EXHALE_RGB[c]) * inhale);
+      const L = AIR_PATH.length;
+      const step = Math.min(dt, 0.1);
+      const lateral = (lane: number, at: number) => lane >= 0 ? lane * widthAt(0, at) : lane * widthAt(1, at);
+      for (let i = 0; i < STREAKS; i++) {
+        const st = streaks[i];
+        st.s += dir * flowing * 13 * speedAt(st.s) * st.pace * step;
+        if (st.s > L) st.s -= L;
+        if (st.s < 0) st.s += L;
+        const len = (0.35 + 1.1 * flowing) * st.long * speedAt(st.s);
+        for (let j = 0; j <= SEG; j++) {
+          const at = Math.max(0, Math.min(L, st.s - dir * len * (j / SEG)));
+          const p = AIR_PATH.at(at);
+          const nrm = AIR_PATH.normal(at);
+          const off = lateral(st.lane, at);
+          const m = moved(p[0] + nrm[0] * off, p[1] + nrm[1] * off);
+          flowTmp[j][0] = m[0];
+          flowTmp[j][1] = m[1];
+        }
+        // 鼻の穴の外と気管の奥では薄くして消す（流れが途切れて見えないように、入ってくる・出ていく所をぼかす）
+        const fade = smoothstep(0, 1.4, st.s) * (1 - smoothstep(L - 1.6, L, st.s)) * seen;
+        for (let j = 0; j <= SEG; j++) {
+          const q0 = flowTmp[Math.max(0, j - 1)];
+          const q1 = flowTmp[Math.min(SEG, j + 1)];
+          let tx = q1[0] - q0[0];
+          let ty = q1[1] - q0[1];
+          const tl = Math.hypot(tx, ty) || 1;
+          tx /= tl;
+          ty /= tl;
+          const t = j / SEG;
+          const half = 0.062 * Math.pow(1 - t, 0.6) + 0.008;
+          const v = (i * (SEG + 1) + j) * 2;
+          for (const [k, sign] of [[0, 1], [1, -1]] as const) {
+            flowPos[(v + k) * 3] = flowTmp[j][0] - ty * half * sign;
+            flowPos[(v + k) * 3 + 1] = flowTmp[j][1] + tx * half * sign;
+            flowPos[(v + k) * 3 + 2] = st.z;
+            // 頭は明るく、尾は消える
+            flowCol[(v + k) * 4] = rgb[0] + (1 - rgb[0]) * (1 - t) * 0.35;
+            flowCol[(v + k) * 4 + 1] = rgb[1] + (1 - rgb[1]) * (1 - t) * 0.35;
+            flowCol[(v + k) * 4 + 2] = rgb[2] + (1 - rgb[2]) * (1 - t) * 0.35;
+            flowCol[(v + k) * 4 + 3] = fade * 0.9 * Math.pow(1 - t, 1.4);
+          }
+        }
+      }
+      flowGeometry.getAttribute("position").needsUpdate = true;
+      flowGeometry.getAttribute("color").needsUpdate = true;
+      flow.visible = seen > 0.001;
+
+      // 向きの矢印: 流れの向きへ、順に明るくなる波（吸うときは鼻から、吐くときは気管から）
+      airPhase = (airPhase + flowing * step * 0.9) % 1;
+      airArrows.forEach((arrow, k) => {
+        arrow.group.visible = seen > 0.001;
+        if (!arrow.group.visible) return;
+        const at = ARROW_AT[k];
+        const back = moved(...AIR_PATH.at(Math.max(0, at - 0.45)));
+        const front = moved(...AIR_PATH.at(Math.min(L, at + 0.45)));
+        const angle = Math.atan2(front[1] - back[1], front[0] - back[0]) + (dir > 0 ? 0 : Math.PI);
+        const center = moved(...AIR_PATH.at(at));
+        const order = dir > 0 ? k : ARROW_AT.length - 1 - k;
+        const wave = 0.5 + 0.5 * Math.cos(2 * Math.PI * (airPhase - order * 0.22));
+        // 矢印の真ん中を道すじの点に合わせる（長さ 1.05 の半分だけ戻す）
+        arrow.group.position.set(center[0] - Math.cos(angle) * 0.52, center[1] - Math.sin(angle) * 0.52, STEP_Z);
+        arrow.group.rotation.z = angle;
+        arrow.fillMaterial.color.setRGB(0.24 + (0.62 - 0.24) * (1 - inhale), 0.72 + (0.66 - 0.72) * (1 - inhale), 0.94 + (0.72 - 0.94) * (1 - inhale));
+        arrow.edgeMaterial.color.set(inhale > 0.5 ? "#ffffff" : "#2c333d");
+        const alpha = seen * (0.55 + 0.45 * wave);
+        arrow.fillMaterial.opacity = alpha;
+        arrow.edgeMaterial.opacity = alpha;
+      });
+
+      // 誤嚥した食べ物の粒
       const dots = ctx.dots;
       if (dots) {
-        const flowing = (1 - s.apnea) * Math.abs(s.breath);
-        const inhale = smoothstep(-0.15, 0.15, s.breath);
-        for (let i = 0; i < AIR_DOTS; i++) {
-          air[i] = (air[i] + (Math.sign(s.breath) * flowing * Math.min(dt, 0.1) * 0.8 + 1)) % 1;
-          const p = moved(...airRest.at(air[i] * airRest.length));
-          const w = toWorld(p[0], p[1], -0.5 - 0.6 * ((i * 7) % 5) / 5);
-          dots.position.set([w[0] * 0.01, w[1] * 0.01, w[2] * 0.01], i * 3);
-          // 吸う（水色）・吐く（灰色）の色と大きさを、流れに合わせてなめらかに（流れが止まると小さくなって消える）
-          dots.color.set([0.66 - 0.22 * inhale, 0.7 + 0.12 * inhale, 0.76 + 0.22 * inhale], i * 3);
-          dots.size[i] = smoothstep(0.02, 0.14, flowing);
-          dots.glow[i] = 0;
-        }
         for (let j = 0; j < ASP_DOTS; j++) {
-          const k = AIR_DOTS + j;
+          const k = j;
           const f = Math.min(1, aspIn * (0.4 + (0.6 * ((j * 37) % 10)) / 10)) * (coughing ? 1 - (u - 0.55) / 0.13 : 1);
           const p = moved(...aspRest.at(f * aspRest.length));
           const w = toWorld(p[0], p[1], -0.3 - 0.4 * (j % 3));
@@ -1355,8 +1547,8 @@ export function buildSwallow(): SchematicModel {
       // 札は咽頭の中（鼻咽頭と口部の境、粒の通り道）につけ、壁といっしょに動かす（気管の下の方はスマホでは字幕に隠れる）
       const breathAt = moved(0.45, 2.6);
       breathTag.at = toWorld(breathAt[0], breathAt[1]);
-      breathTag.note = s.apnea > 0.5 ? "止まる（嚥下性無呼吸）" : s.breath > 0.15 ? "吸う" : s.breath < -0.15 ? "吐く" : undefined;
-      return { count: AIR_DOTS + ASP_DOTS };
+      breathTag.note = s.apnea > 0.5 ? "止まる（嚥下性無呼吸）" : s.breath > 0.05 ? "吸う（鼻 → 気管）" : s.breath < -0.05 ? "吐く（気管 → 鼻）" : undefined;
+      return { count: ASP_DOTS };
     },
   };
 }

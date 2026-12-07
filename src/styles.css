@@ -3282,7 +3282,7 @@ body.motion-names-none .stage-tag { display: none; }
   .motion-caption-speed-word { min-width: 7em; font-size: 12.5px; }
 }
 @media (max-width: 360px) { .motion-caption-speed-label { display: none; } }
-/* 3Dで動く点の色の意味（嚥下の息の粒など。src/ui/schematic-scene.ts） */
+/* 3Dで動く流れ・点の色の意味（嚥下の空気の流れなど。src/ui/schematic-scene.ts） */
 .motion-marks { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
 .motion-marks h3 { margin: 0 0 6px; font-size: 14px; }
 .motion-marks ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }

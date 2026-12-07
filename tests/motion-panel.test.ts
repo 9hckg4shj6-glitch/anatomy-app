@@ -94,11 +94,11 @@ describe("臓器の模型の欄", () => {
     expect(word.getAttribute("title")).toBe("1拍 約1.0秒");
   });
 
-  it("嚥下の白っぽい点々（息の粒）は、何かがわかるように「息の粒」の札をいつも出し、見るのタブに点の色を書く", () => {
-    expect(readFileSync("src/motion-models/swallow.ts", "utf8")).toContain('tag("breath", "息の粒", "note keep"');
+  it("嚥下の空気の流れは、何かがわかるように「空気の流れ」の札をいつも出し、見るのタブに色の意味を書く", () => {
+    expect(readFileSync("src/motion-models/swallow.ts", "utf8")).toContain('tag("breath", "空気の流れ", "note keep"');
     const marks = schematicMotionById.get("swallowing")!.marks!;
-    expect(marks.map((mark) => mark.label).join("")).toContain("吸う息");
-    expect(marks.map((mark) => mark.label).join("")).toContain("吐く息");
+    expect(marks.map((mark) => mark.label).join("")).toContain("吸う空気");
+    expect(marks.map((mark) => mark.label).join("")).toContain("吐く空気");
   });
 
   it("「なぜ」は押すと開く。無い時期は出さない", () => {
