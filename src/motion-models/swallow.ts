@@ -1128,7 +1128,8 @@ export function buildSwallow(): SchematicModel {
   tag("spine", "頸椎", "note", [-3.2, -1.0]);
   const aspTag = tag("aspiration", "気管へ入る（誤嚥）", "tracer", [0.4, -3.8], undefined, "aspiration");
   const coughTag = tag("cough", "むせる（咳で出す）", "tracer", [0.6, -1.5], undefined, "aspiration");
-  const breathTag = tag("breath", "息", "note", [0.9, -10.5]);
+  // 息の粒（白っぽい点々）が何かを、どの時期でも出しておく（keep: 名前の札を「大事な所だけ」にしても隠さない）
+  const breathTag = tag("breath", "息の粒", "note keep", [0.45, 2.6]);
   // 咽頭期の6つの動きの番号（①〜⑥）。動きが見えている間だけ出す
   const stepTags = SWALLOW_STEPS.map((step, i) => tag(`step${i + 1}`, "", "step", [0, 0], step.label));
   // 咽頭の3つの部分（飲み込んでいない間だけ。「咽頭」の札の代わりに出す）
@@ -1351,6 +1352,9 @@ export function buildSwallow(): SchematicModel {
       aspTag.at = toWorld(aspAt[0], aspAt[1]);
       aspTag.text = aspIn > 0.1 ? "気管へ入る（誤嚥）" : "";
       coughTag.text = coughing ? "むせる（咳で出す）" : "";
+      // 札は咽頭の中（鼻咽頭と口部の境、粒の通り道）につけ、壁といっしょに動かす（気管の下の方はスマホでは字幕に隠れる）
+      const breathAt = moved(0.45, 2.6);
+      breathTag.at = toWorld(breathAt[0], breathAt[1]);
       breathTag.note = s.apnea > 0.5 ? "止まる（嚥下性無呼吸）" : s.breath > 0.15 ? "吸う" : s.breath < -0.15 ? "吐く" : undefined;
       return { count: AIR_DOTS + ASP_DOTS };
     },

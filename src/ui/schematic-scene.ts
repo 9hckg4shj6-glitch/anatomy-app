@@ -161,6 +161,10 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     now: [nowName, nowNote, nowWhy.element, values],
     see: [
       stepBox,
+      // 3Dで動く点の色の意味（嚥下の息の粒など）
+      info.marks ? h("section", { class: "motion-marks", "aria-label": "3Dの点の色" }, h("h3", {}, "3Dの点の色"),
+        h("ul", {}, ...info.marks.map((mark) => h("li", { class: mark.color ? "" : "plain" },
+          mark.color ? h("i", { style: `background:${mark.color}`, "aria-hidden": "true" }) : "", mark.label)))) : "",
       model.options ? choice(model.options.label, model.options.values, option, (value) => {
         option = value;
       }) : "",

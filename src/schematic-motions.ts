@@ -59,6 +59,8 @@ export interface SchematicMotionInfo {
   credit: string;
   /** 番号つきの動きの一覧（嚥下の咽頭期の ①〜⑥ など）。value が 0.5 を越えている間を「いま」として光らせ、押すと at（u）へ */
   steps?: { title: string; lead?: string; items: { mark: string; label: string; note: string; at: number; value: (u: number) => number }[] };
+  /** 3Dで動く点の色の意味（嚥下の息の粒など）。「見る」のタブに出す。color が無い行は説明だけ */
+  marks?: { color?: string; label: string }[];
 }
 
 // ---------------------------------------------------------------- 骨格筋の収縮（滑走説）
@@ -282,6 +284,12 @@ const swallowing: SchematicMotionInfo = {
     { span: "trigger", prompt: "嚥下反射の中枢があるのは？", choices: ["延髄", "大脳皮質の運動野", "小脳", "脊髄の頸髄"], explain: "延髄の嚥下中枢（孤束核・疑核など）が、多くの筋を決まった順番で働かせる。" },
     { span: "esophageal", prompt: "食塊を胃へ運ぶ食道の動きは？", choices: ["蠕動", "分節運動", "振子運動", "重力だけで落ちる"], explain: "食塊の後ろが縮み前がゆるむ波（蠕動）が下へ進む。逆立ちしても食べ物は胃へ進む。" },
     { span: "breathe", prompt: "飲み込んだあと、呼吸はふつうどちらから始まる？", choices: ["吐く", "吸う", "どちらでも同じ", "しばらく止まったまま"], explain: "吐くことから始めると、のどに残った物を気管へ吸いこみにくい。" },
+  ],
+  marks: [
+    { color: "#70d1fa", label: "水色の点: 吸う息（鼻から気管へ、下へ流れる）" },
+    { color: "#a8b3c2", label: "白っぽい点: 吐く息（気管から鼻へ、上へ流れる）" },
+    { label: "飲み込んでいる間は息が止まるので、点も止まって消えます（嚥下性無呼吸）。" },
+    { color: "#f2a833", label: "橙の点: 気管へ入った食べ物（「誤嚥」を選んだとき）" },
   ],
   steps: {
     title: "咽頭期の6つの動き",

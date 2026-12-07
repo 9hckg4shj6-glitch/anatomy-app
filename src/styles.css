@@ -3242,7 +3242,7 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .motion-caption.compact .motion-caption-look { font-size: 14px; }
 @media (max-width: 720px) { .motion-caption.compact .motion-caption-look { font-size: 12.5px; } }
 /* 名前の札: 大事な所だけ（血管・注・小さい札は、今の時期で見る所のときだけ）／出さない */
-body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase), .minor):not(.focus) { display: none; }
+body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase, .keep), .minor):not(.focus) { display: none; }
 body.motion-names-none .stage-tag { display: none; }
 /* 番号つきの動きの一覧（嚥下の①〜⑥）は名前だけにし、説明はいちばん新しく始まった動きにだけ出す */
 .motion-pane .motion-numbered ol { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -3282,3 +3282,10 @@ body.motion-names-none .stage-tag { display: none; }
   .motion-caption-speed-word { min-width: 7em; font-size: 12.5px; }
 }
 @media (max-width: 360px) { .motion-caption-speed-label { display: none; } }
+/* 3Dで動く点の色の意味（嚥下の息の粒など。src/ui/schematic-scene.ts） */
+.motion-marks { margin: 0 0 12px; padding: 10px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--line); }
+.motion-marks h3 { margin: 0 0 6px; font-size: 14px; }
+.motion-marks ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 4px; }
+.motion-marks li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.5; }
+.motion-marks li i { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); transform: translateY(1px); }
+.motion-marks li.plain { padding-left: 18px; color: var(--muted); font-size: 13px; }

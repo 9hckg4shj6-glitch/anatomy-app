@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { h } from "../src/dom";
+import { schematicMotionById } from "../src/schematic-motions";
 import type { AppContext } from "../src/ui/context";
 import { MotionCaption } from "../src/ui/motion-caption";
 import { organPanel, pickedBox, whyBox } from "../src/ui/motion-panel";
@@ -55,7 +56,7 @@ describe("臓器の模型の欄", () => {
 
   it("大事な所だけのときに隠す札は、血管・注・小さい札で、今の時期で見る所（focus）は隠さない", () => {
     const css = readFileSync("src/styles.css", "utf8");
-    expect(css).toContain("body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase), .minor):not(.focus) { display: none; }");
+    expect(css).toContain("body.motion-names-key .stage-tag:is(.vessel, .note:not(.phase, .keep), .minor):not(.focus) { display: none; }");
   });
 
   it("1つずつ止まる／続けて見ると速さは、字幕（▶ のすぐ下）にある。続けて見るを選ぶとそのまま流れ、速さは − ＋ で言葉が変わる", () => {
@@ -91,6 +92,13 @@ describe("臓器の模型の欄", () => {
     expect(word.textContent).toBe("本当の速さ");
     expect(faster.disabled).toBe(true);
     expect(word.getAttribute("title")).toBe("1拍 約1.0秒");
+  });
+
+  it("嚥下の白っぽい点々（息の粒）は、何かがわかるように「息の粒」の札をいつも出し、見るのタブに点の色を書く", () => {
+    expect(readFileSync("src/motion-models/swallow.ts", "utf8")).toContain('tag("breath", "息の粒", "note keep"');
+    const marks = schematicMotionById.get("swallowing")!.marks!;
+    expect(marks.map((mark) => mark.label).join("")).toContain("吸う息");
+    expect(marks.map((mark) => mark.label).join("")).toContain("吐く息");
   });
 
   it("「なぜ」は押すと開く。無い時期は出さない", () => {
