@@ -85,9 +85,10 @@ describe("標準のコース", () => {
 
   it("語が3つ以下のレッスンは近いレッスンとまとめ、前のレッスンID でもまとめた先を開く（案6）", async () => {
     await setCourse("standard");
-    // 学ぶの道すじに、語が3つ以下のレッスンは残らない（骨盤底の筋は、まとめる先が臓器の場面のレッスンだけなのでそのまま）
+    // 学ぶの道すじに、語が3つ以下のレッスンは残らない（骨盤底の筋は、まとめる先が臓器の場面のレッスンだけなのでそのまま。
+    // 横隔膜の腱中心と脚は 2026-12-08 にピンにして図のレッスンでなくなった。臓器の図「横隔膜と骨盤底・会陰」の中で、ほかは図のレッスンなのでまとめない）
     const tiny = pathUnits().filter((unit) => unit.terms.length <= 3).map((unit) => unit.id);
-    expect(tiny).toEqual(["uro-pelvic-floor"]);
+    expect(tiny).toEqual(["mus-diaphragm-parts", "uro-pelvic-floor"]);
     // 膝の動脈（1語）は「下肢の動脈の枝と静脈」に入る
     const merged = courseLesson("cv-knee-arteries")!;
     expect(merged.id).toBe("cv-branch-leg");

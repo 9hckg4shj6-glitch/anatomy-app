@@ -326,7 +326,8 @@ export interface ModelIndex {
   version: number;
   /** za は Z-Anatomy 由来の形（CC BY-SA 4.0）だけを入れた別の GLB。同じ系統として一緒に読む */
   systems: Record<string, { url: string; bytes: number; elements: number; za?: { url: string; bytes: number; elements: number } }>;
-  terms: Record<string, { system: string; elements: string[]; center: [number, number, number]; radius: number }>;
+  /** homes: 部品がほかの系統の GLB に入っている語の、その系統（図鑑で一緒に読み込む） */
+  terms: Record<string, { system: string; elements: string[]; center: [number, number, number]; radius: number; homes?: string[] }>;
   neighbors: Record<string, string[]>;
   /** 付着面・付着のピンが乗っている、まとめた骨の語（肋骨など）の中の1本ずつの骨（"筋の語ID@origin" → 骨の語ID）。scripts/attach-bones.mjs */
   attachedBones?: Record<string, string[]>;

@@ -2055,10 +2055,10 @@
           "note": "脾動脈（splenic artery）の終わりの方（脾門（splenic hilum）の近く）から出る数本の細い動脈（artery）。胃脾間膜（gastrosplenic ligament）を通って胃底（fundus of stomach）と大弯（greater curvature）の上部へ行く。ほかの胃（stomach）の動脈と違って吻合（anastomosis）が少ない。"
         },
         {
-          "id": "ileal-arteries", "ja": "回腸動脈", "yomi": "かいちょうどうみゃく", "en": "ileal arteries", "la": "arteriae ileales", "plate": "intestine-arteries", "level": 2,
+          "id": "ileal-arteries", "ja": "回腸動脈", "yomi": "かいちょうどうみゃく", "en": "ileal arteries", "la": "arteriae ileales", "parts": ["ileal artery"], "level": 2,
           "kanji": "回腸へ行く動脈",
           "etym": "ileum ← ギリシャ語 eilein「巻く」",
-          "note": "上腸間膜動脈（superior mesenteric artery）の左（凸の側）から出て腸間膜（mesentery）の中を回腸（ileum）へ行く十数本の枝（branch）。空腸（jejunum）へは空腸動脈（jejunal arteries）が同じように出る。枝どうしがつながって動脈弓（arterial arch）をつくり、回腸では何段にも重なる（空腸では1〜2段）。"
+          "note": "上腸間膜動脈（superior mesenteric artery）の左（凸の側）から出て腸間膜（mesentery）の中を回腸（ileum）へ行く十数本の枝（branch）。空腸（jejunum）へは空腸動脈（jejunal arteries）が同じように出る。枝どうしがつながって動脈弓（arterial arch）をつくり、回腸では何段にも重なる（空腸では1〜2段）。3Dでは十数本のうちの1本を示す。"
         },
         {
           "id": "vasa-recta", "ja": "直動脈", "yomi": "ちょくどうみゃく", "en": "vasa recta", "enAlt": ["straight arteries"], "la": "arteriae rectae", "plate": "intestine-arteries", "level": 3,

@@ -954,10 +954,10 @@
         },
         {
           "id": "cerebral-arterial-circle", "ja": "大脳動脈輪", "yomi": "だいのうどうみゃくりん", "en": "cerebral arterial circle", "enAlt": ["circle of willis", "arterial circle of willis"], "la": "circulus arteriosus cerebri",
-          "plate": "circle-of-willis", "level": 1,
+          "parts": ["anterior cerebral artery", "anterior communicating artery", "posterior communicating artery", "precommunicating part of posterior cerebral artery"], "level": 1, "color": "#c8323c", "from": [0, -1, 0.3],
           "kanji": "大脳の下の動脈の輪",
           "etym": "cerebral「大脳の」＋ arterial「動脈の」＋ circle「輪」。イギリスの医師 Thomas Willis にちなみ「ウィリス動脈輪」とも",
-          "note": "脳（brain）の底面で、視交叉（optic chiasm）・漏斗（infundibulum）・乳頭体（mammillary body）を囲む動脈（artery）の輪。前は左右の前大脳動脈（anterior cerebral artery）を前交通動脈（anterior communicating artery）がつなぎ、横は内頚動脈（internal carotid artery）と後大脳動脈（posterior cerebral artery）を後交通動脈（posterior communicating artery）がつなぎ、後ろは脳底動脈（basilar artery）が左右の後大脳動脈に分かれる所でできる。内頚動脈の系統（前）と椎骨動脈（vertebral artery）の系統（後ろ）が輪でつながるので、一つの道がゆっくり狭くなっても血液（blood）が回り込める。輪の枝（branch）の分かれ目は動脈瘤ができやすく、破れるとくも膜下出血になる。"
+          "note": "脳（brain）の底面で、視交叉（optic chiasm）・漏斗（infundibulum）・乳頭体（mammillary body）を囲む動脈（artery）の輪。前は左右の前大脳動脈（anterior cerebral artery）を前交通動脈（anterior communicating artery）がつなぎ、横は内頚動脈（internal carotid artery）と後大脳動脈（posterior cerebral artery）を後交通動脈（posterior communicating artery）がつなぎ、後ろは脳底動脈（basilar artery）が左右の後大脳動脈に分かれる所でできる。内頚動脈の系統（前）と椎骨動脈（vertebral artery）の系統（後ろ）が輪でつながるので、一つの道がゆっくり狭くなっても血液（blood）が回り込める。輪の枝（branch）の分かれ目は動脈瘤ができやすく、破れるとくも膜下出血になる。3Dでは輪をつくる4本（前大脳動脈と後大脳動脈は前交通動脈・後交通動脈とつながるまでのはじめの部分）を示し、内頚動脈は横から、脳底動脈は後ろから輪に入る。"
         }
       ]
     },

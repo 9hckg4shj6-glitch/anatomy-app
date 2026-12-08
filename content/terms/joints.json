@@ -638,7 +638,7 @@
         },
         {
           "id": "subtendinous-bursa-of-triceps-brachii", "ja": "上腕三頭筋腱下包", "yomi": "じょうわんさんとうきんけんかほう", "en": "subtendinous bursa of triceps brachii", "la": "bursa subtendinea musculi tricipitis brachii",
-          "plate": "elbow-sagittal", "level": 3,
+          "parts": ["za:subtendinous bursa of triceps brachii muscle"], "level": 3, "color": "#9fc2da",
           "kanji": "上腕三頭筋の腱の下の滑液包",
           "etym": "subtendinous「腱の下の」＋ triceps brachii「上腕三頭筋」",
           "note": "上腕三頭筋（triceps brachii）の腱（tendon）が肘頭（olecranon）に付く所の下（腱と肘頭・関節包（joint capsule）の間）にある滑液包（bursa）。腱が骨（bone）の上を滑らかに動くようにする。"

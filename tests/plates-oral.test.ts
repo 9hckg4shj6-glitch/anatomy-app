@@ -23,7 +23,8 @@ describe("口腔・横隔膜と骨盤底の臓器の図と平面図", () => {
   });
 
   it("新しいレッスンは図のレッスンで、その臓器の図に入る（場面は全身のまま）", () => {
-    const lessons = { "dig-tooth-structure": "mouth", "sens-taste": "mouth", "mus-diaphragm-parts": "diaphragms", "uro-perineal-muscles": "diaphragms" };
+    // 横隔膜の腱中心と脚は 2026-12-08 に横隔膜の上のピンにした（docs/模型とピンの欠け.md）ので、図のレッスンではなくなった
+    const lessons = { "dig-tooth-structure": "mouth", "sens-taste": "mouth", "uro-perineal-muscles": "diaphragms" };
     for (const [id, organ] of Object.entries(lessons)) {
       const unit = units.find((item) => item.id === id)!;
       expect(unit, id).toBeTruthy();
@@ -41,8 +42,12 @@ describe("口腔・横隔膜と骨盤底の臓器の図と平面図", () => {
     expect(on("deciduous-teeth")).toBe("teeth");
     expect(on("vallate-papillae")).toBe("tongue-dorsum");
     expect(on("gustatory-cell")).toBe("taste-bud");
-    expect(on("central-tendon-of-diaphragm")).toBe("diaphragm-inferior");
-    expect(on("right-crus-of-diaphragm")).toBe("diaphragm-inferior");
+    // 横隔膜の腱中心と脚は3Dのピン（平面図 diaphragm-inferior には名前として残る）
+    expect(termById.get("central-tendon-of-diaphragm")?.of).toBe("diaphragm");
+    expect(on("central-tendon-of-diaphragm")).toBeUndefined();
+    const diaphragm = units.find((item) => item.id === "mus-diaphragm-parts")!;
+    expect(isPlateUnit(diaphragm)).toBe(false);
+    expect(organOfLesson(diaphragm)?.id).toBe("diaphragms");
     expect(on("perineal-body")).toBe("perineum-muscles");
     expect(on("bulbospongiosus")).toBe("perineum-muscles");
   });

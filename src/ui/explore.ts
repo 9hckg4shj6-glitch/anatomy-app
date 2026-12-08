@@ -272,7 +272,8 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     else plateOverlay(ctx).hide();
     if (term) {
       // 基本の用語（方向・面・運動）は骨格の上に図を描く。局所解剖は境界と中を通る語の系統と骨格を見せる
-      const needed = term.figure ? ["skeletal"] : term.region ? [term.system, "skeletal", ...regionSystems(term.region)] : [term.system];
+      // 部品がほかの系統の GLB にある語（大脳動脈輪・心膜など）は、その系統も読み込む（index.json の homes）
+      const needed = term.figure ? ["skeletal"] : term.region ? [term.system, "skeletal", ...regionSystems(term.region)] : [term.system, ...(index.terms[term.id]?.homes ?? [])];
       if (needed.some((system) => !shown.has(system))) {
         for (const system of needed) shown.add(system);
         void apply();

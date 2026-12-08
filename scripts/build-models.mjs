@@ -414,9 +414,11 @@ async function main() {
   if (errors.length) throw new Error(errors.join("\n"));
   if (za) for (const [id, name] of za.names) elementNames.set(id, name);
 
-  // 古い GLB を消す（筋の付着面 attachments-za.json は scripts/za/attachments.mjs が作るので残す）
+  // 古い GLB を消す（筋の付着面 attachments-za.json は scripts/za/attachments.mjs が作るので残す）。
+  // 消すのはここで作る系統の GLB と body だけ。呼吸の模型（breathing-3d、scripts/breathing/glb3d.mjs）・心電図の心臓（ecg-heart、scripts/ecg/）は別の道具が作るので残す
   fs.mkdirSync(OUT, { recursive: true });
-  for (const file of fs.readdirSync(OUT)) if (file.endsWith(".glb")) fs.rmSync(path.join(OUT, file));
+  const ours = new RegExp(`^(${[...systems.map((s) => s.id), "body"].join("|")})(-za)?\\.[0-9a-f]+\\.glb$`);
+  for (const file of fs.readdirSync(OUT)) if (ours.test(file)) fs.rmSync(path.join(OUT, file));
 
   // 部品は最初に使った語の系統の GLB に入れる（同じ部品を2つのファイルに重複させない）。
   // ただし、ほかの系統の器官をまとめて指す語（消化器の「腹膜後器官」＝腎臓・副腎・尿管など）が先にあっても、
@@ -492,7 +494,10 @@ async function main() {
     // 左右まとめた中心だと体の正中に来てしまい、どちらの腕でもない所を指す。
     const right = ids.filter((id) => /\bright\b/i.test(elementNames.get(id)));
     const focus = sphere(right.length && right.length < ids.length ? right : ids);
-    index.terms[term.id] = { system: term.system, elements: ids, ...focus };
+    // 部品がほかの系統の GLB に入っている語（神経系の大脳動脈輪＝循環器の動脈、局所解剖の心膜＝循環器の心膜など）は、
+    // その系統を homes に書く。図鑑はその系統も読み込む（docs/模型とピンの欠け.md）
+    const homes = [...new Set(ids.map((id) => elementSystem.get(id)).filter((system) => system && system !== term.system))].sort();
+    index.terms[term.id] = { system: term.system, elements: ids, ...focus, ...(homes.length ? { homes } : {}) };
   }
   // 4択の選択肢に使う「3Dで近くにある同じ系統の語」。近い順に8つ。
   // 骨の部位は骨と同じ部品なので含めない（部位どうしの近さはアプリがピンの位置から求める）。
