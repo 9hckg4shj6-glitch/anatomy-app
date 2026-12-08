@@ -424,14 +424,16 @@ async function main() {
   // ただし、ほかの系統の器官をまとめて指す語（消化器の「腹膜後器官」＝腎臓・副腎・尿管など）が先にあっても、
   // その一部だけを指すほかの系統の語（腎臓・副腎・尿管）があれば、その語の系統に入れる。系統の場面はその系統の GLB しか
   // 読み込まないので、腎臓が消化器の GLB に入ると、泌尿器のレッスンや問題の3Dに腎臓が出なくなる（tests/scene-elements.test.ts）
+  // 骨・器官の部位（of のある語）は親の形の上のピンなので、部品の置き場を決めない（ほかの系統の部位の語が先に使っても、
+  // 親の器官の系統の GLB に入れる。呼吸器の「切歯管」が上顎骨を、消化器の「肛門」が外肛門括約筋を呼吸器・消化器へ動かしていた）
   const elementSystem = new Map();
   const elementOwner = new Map();
-  for (const term of terms) {
+  for (const term of [...terms.filter((t) => !t.of), ...terms.filter((t) => t.of)]) {
     const own = resolved.get(term.id);
     for (const id of own) {
       const before = elementOwner.get(id);
       const wider = before && before.system !== term.system ? resolved.get(before.id) : null;
-      if (before && !(wider && own.length < wider.length && own.every((other) => wider.includes(other)))) continue;
+      if (before && (term.of || !(wider && own.length < wider.length && own.every((other) => wider.includes(other))))) continue;
       elementOwner.set(id, term);
       elementSystem.set(id, term.system);
     }

@@ -690,16 +690,16 @@
       "intro": ["結腸（colon）の外形（ひも・膨起・腹膜垂（omental appendices））と、直腸（rectum）から肛門（anus）までのつくりを、上腸間膜動脈（superior mesenteric artery）と結腸の図・直腸と肛門管（anal canal）の断面（section）の図で示す。肛門管は櫛状線（pectinate line）を境に、上が内臓（viscera）（粘膜（mucosa）・門脈系（portal system）・痛みを感じにくい）、下が体壁（皮膚（skin）に近い上皮（epithelium）・大静脈系（caval system）・痛みを感じる）のつくりになる。"],
       "terms": [
         {
-          "id": "haustra-of-colon", "ja": "結腸膨起", "yomi": "けっちょうぼうき", "en": "haustra of colon", "la": "haustra coli", "plate": "intestine-arteries", "level": 2,
+          "id": "haustra-of-colon", "ja": "結腸膨起", "yomi": "けっちょうぼうき", "en": "haustra of colon", "la": "haustra coli", "of": "colon", "level": 2,
           "kanji": "結腸のふくらんで起き上がった所",
           "etym": "haustrum「水くみのおけ」（ラテン語）。複数形 haustra",
-          "note": "結腸ひも（taeniae coli）が縦に引くので、結腸（colon）の壁が袋のように並んでふくらんだ所。間を内面（internal surface）の半月ひだ（semilunar fold）が仕切る。X線（X-ray）（注腸造影）で結腸と小腸（small intestine）を見分ける目印。"
+          "note": "結腸ひも（taeniae coli）が縦に引くので、結腸（colon）の壁が袋のように並んでふくらんだ所。間を内面（internal surface）の半月ひだ（semilunar fold）が仕切る。X線（X-ray）（注腸造影）で結腸と小腸（small intestine）を見分ける目印。3Dでは横行結腸（transverse colon）と上行結腸（ascending colon）のふくらみで示す。"
         },
         {
-          "id": "omental-appendices", "ja": "腹膜垂", "yomi": "ふくまくすい", "en": "omental appendices", "enAlt": ["epiploic appendices"], "la": "appendices omentales", "plate": "intestine-arteries", "level": 2,
+          "id": "omental-appendices", "ja": "腹膜垂", "yomi": "ふくまくすい", "en": "omental appendices", "enAlt": ["epiploic appendices"], "la": "appendices omentales", "of": "colon", "level": 2,
           "kanji": "腹膜が垂れ下がったもの",
           "etym": "appendix「付属物」（ラテン語）。epiploon「大網」（ギリシャ語）",
-          "note": "結腸ひも（taeniae coli）にそって垂れる、腹膜（peritoneum）に包まれた脂肪（fat）の小さな袋。結腸（colon）にだけあり、小腸（small intestine）との見分けの目印になる。"
+          "note": "結腸ひも（taeniae coli）にそって垂れる、腹膜（peritoneum）に包まれた脂肪（fat）の小さな袋。結腸（colon）にだけあり、小腸（small intestine）との見分けの目印になる。3Dでは下行結腸（descending colon）とS状結腸（sigmoid colon）の前の列で示す（脂肪の袋そのものの形は無い）。"
         },
         {
           "id": "transverse-rectal-folds", "ja": "直腸横ひだ", "yomi": "ちょくちょうおうひだ", "en": "transverse rectal folds", "enAlt": ["houston's valves"], "la": "plicae transversae recti", "plate": "rectum-anal", "level": 3,
@@ -726,10 +726,10 @@
           "note": "肛門柱（anal columns）の下の端をつなぐぎざぎざの線（歯状線（dentate line））。上は内胚葉（endoderm）からできた粘膜（mucosa）（円柱上皮、内臓（viscera）の神経（nerve）・門脈系（portal system）の静脈（vein））、下は外胚葉（ectoderm）からできた重層扁平上皮（stratified squamous epithelium）（体の神経（陰部神経（pudendal nerve））・大静脈系（caval system）の静脈）。このため櫛状線より上の内痔核（internal hemorrhoid）は痛みが少なく、下の外痔核（external hemorrhoid）は痛む。"
         },
         {
-          "id": "anus", "ja": "肛門", "yomi": "こうもん", "en": "anus", "la": "anus", "plate": "rectum-anal", "level": 1,
+          "id": "anus", "ja": "肛門", "yomi": "こうもん", "en": "anus", "la": "anus", "of": "external-anal-sphincter", "level": 1,
           "kanji": "肛（しりの穴）の門",
           "etym": "anus「輪」（ラテン語）",
-          "note": "消化管（digestive tract）の出口で、肛門管（anal canal）の下の口。ふだんは内・外肛門括約筋（external anal sphincter）と恥骨直腸筋（puborectalis）で閉じている。会陰（perineum）の肛門三角（anal triangle）の真ん中にある。"
+          "note": "消化管（digestive tract）の出口で、肛門管（anal canal）の下の口。ふだんは内・外肛門括約筋（external anal sphincter）と恥骨直腸筋（puborectalis）で閉じている。会陰（perineum）の肛門三角（anal triangle）の真ん中にある。3Dでは外肛門括約筋の輪の内側（medial）で示す。"
         },
         {
           "id": "ischioanal-fossa", "ja": "坐骨肛門窩", "yomi": "ざこつこうもんか", "en": "ischioanal fossa", "enAlt": ["ischiorectal fossa"], "la": "fossa ischioanalis", "plate": "rectum-anal", "level": 2,
@@ -1663,17 +1663,17 @@
       "terms": [
         {
           "id": "crown-of-tooth", "ja": "歯冠", "yomi": "しかん", "en": "crown of tooth", "enAlt": ["dental crown"], "la": "corona dentis",
-          "plate": "tooth-structure", "level": 1,
+          "of": "first-molar", "level": 1,
           "kanji": "歯の冠（かんむり）",
           "etym": "crown「冠」（ラテン語 corona）＋ tooth（ラテン語 dens）",
-          "note": "歯（tooth）のうち、歯肉（gingiva）から口の中に出ている部分。表面はエナメル質（enamel）におおわれ、かむ面には山（咬頭（cusp））と溝がある。歯冠と歯根（root of tooth）の境のくびれを歯頚といい、ここを歯肉が囲む。"
+          "note": "歯（tooth）のうち、歯肉（gingiva）から口の中に出ている部分。表面はエナメル質（enamel）におおわれ、かむ面には山（咬頭（cusp））と溝がある。歯冠と歯根（root of tooth）の境のくびれを歯頚といい、ここを歯肉が囲む。3Dでは上下の第1大臼歯（first molar）で示す。"
         },
         {
           "id": "root-of-tooth", "ja": "歯根", "yomi": "しこん", "en": "root of tooth", "enAlt": ["dental root"], "la": "radix dentis",
-          "plate": "tooth-structure", "level": 1,
+          "of": "first-molar", "level": 1,
           "kanji": "歯の根",
           "etym": "root「根」（ラテン語 radix）",
-          "note": "歯（tooth）のうち、歯槽（dental alveolus）（上顎骨（maxilla）・下顎骨（mandible）の歯槽突起（alveolar process）のくぼみ）に埋まっている部分。表面はセメント質（cementum）で、歯根膜（periodontal ligament）によって歯槽骨（alveolar bone）につながれる（釘植という線維（fiber）の連結）。数は切歯（incisors）・犬歯（canines）が1本、上の大臼歯（molars）は3本、下の大臼歯は2本がふつう。先の根尖孔から神経（nerve）と血管（blood vessel）が歯髄（dental pulp）へ入る。"
+          "note": "歯（tooth）のうち、歯槽（dental alveolus）（上顎骨（maxilla）・下顎骨（mandible）の歯槽突起（alveolar process）のくぼみ）に埋まっている部分。表面はセメント質（cementum）で、歯根膜（periodontal ligament）によって歯槽骨（alveolar bone）につながれる（釘植という線維（fiber）の連結）。数は切歯（incisors）・犬歯（canines）が1本、上の大臼歯（molars）は3本、下の大臼歯は2本がふつう。先の根尖孔から神経（nerve）と血管（blood vessel）が歯髄（dental pulp）へ入る。3Dでは上下の第1大臼歯（first molar）で示す（上は3本・下は2本の根）。"
         },
         {
           "id": "enamel", "ja": "エナメル質", "yomi": "えなめるしつ", "en": "enamel", "enAlt": ["dental enamel"], "la": "enamelum",
@@ -1803,7 +1803,7 @@
       "intro": ["口腔（oral cavity）は前が口裂（oral fissure）、後ろが口峡（fauces）で咽頭（pharynx）へ続く。上は口蓋（palate）（前2/3が骨（bone）のある硬口蓋（hard palate）、後ろ1/3が筋（muscle）の軟口蓋（soft palate）と口蓋垂（uvula））、下は舌（tongue）、外側（lateral）は頬（cheek）。","歯列（dental arch）（歯（tooth）と歯肉（gingiva）の並び）の外の、唇（lip）・頬との間が口腔前庭（oral vestibule）、内側（medial）が固有口腔（oral cavity proper）。口峡の両わきには前の口蓋舌弓（palatoglossal arch）と後ろの口蓋咽頭弓（palatopharyngeal arch）があり、その間に口蓋扁桃（palatine tonsil）がはさまる。"],
       "terms": [
         {
-          "id": "oral-fissure", "ja": "口裂", "yomi": "こうれつ", "en": "oral fissure", "enAlt": ["oral orifice"], "la": "rima oris", "plate": "mouth-open", "level": 2,
+          "id": "oral-fissure", "ja": "口裂", "yomi": "こうれつ", "en": "oral fissure", "enAlt": ["oral orifice"], "la": "rima oris", "of": "lip", "level": 2,
           "kanji": "口の裂け目（開く所）",
           "etym": "oral「口の」（ラテン語 os, oris）＋ fissure「裂け目」",
           "note": "上唇（upper lip）と下唇（lower lip）の間の、口腔（oral cavity）の入口のすき間。口腔の前の境。両端が口角（angle of mouth）。"
@@ -1821,10 +1821,10 @@
           "note": "歯列（dental arch）の内側（medial）の口腔（oral cavity）。上は口蓋（palate）、下は舌（tongue）と口腔底（floor of mouth）で、後ろは口峡（fauces）で咽頭口部（oropharynx）へ続く。口腔底の舌下小丘（sublingual caruncle）に顎下腺管（submandibular duct）と舌下腺管が開く。"
         },
         {
-          "id": "fauces", "ja": "口峡", "yomi": "こうきょう", "en": "fauces", "enAlt": ["oropharyngeal isthmus"], "la": "fauces", "plate": "mouth-open", "level": 1,
+          "id": "fauces", "ja": "口峡", "yomi": "こうきょう", "en": "fauces", "enAlt": ["oropharyngeal isthmus"], "la": "fauces", "of": "soft-palate", "parts": ["za:soft palate", "za:uvula of palate", "tongue"], "level": 1,
           "kanji": "口の奥のせまい所（峡）",
           "etym": "fauces「のど」（ラテン語）",
-          "note": "口腔（oral cavity）と咽頭口部（oropharynx）の境のせまい通り道。上は軟口蓋（soft palate）と口蓋垂（uvula）、両わきは口蓋舌弓（palatoglossal arch）、下は舌根（root of tongue）で囲まれる。飲み込むとき（嚥下の咽頭期）は軟口蓋が上がって咽頭鼻部（nasopharynx）をふさぎ、食べ物が鼻（nose）へ逆流しない。"
+          "note": "口腔（oral cavity）と咽頭口部（oropharynx）の境のせまい通り道。上は軟口蓋（soft palate）と口蓋垂（uvula）、両わきは口蓋舌弓（palatoglossal arch）、下は舌根（root of tongue）で囲まれる。飲み込むとき（嚥下の咽頭期）は軟口蓋が上がって咽頭鼻部（nasopharynx）をふさぎ、食べ物が鼻（nose）へ逆流しない。3Dでは口蓋垂の先・軟口蓋の下の縁・舌（tongue）の外側縁（lateral border）の後ろ（口蓋舌弓の付く所）で囲む輪として示す。"
         },
         {
           "id": "palatoglossal-arch", "ja": "口蓋舌弓", "yomi": "こうがいぜっきゅう", "en": "palatoglossal arch", "enAlt": ["anterior pillar of fauces"], "la": "arcus palatoglossus", "plate": "mouth-open", "level": 1,

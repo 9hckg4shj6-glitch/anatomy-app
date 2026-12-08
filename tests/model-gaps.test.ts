@@ -17,9 +17,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(204);
+    expect(todo).toBeLessThanOrEqual(182);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -35,6 +35,36 @@ describe("模型とピンの欠けの台帳", () => {
     const terms = (indexJson as unknown as { terms: Record<string, { homes?: string[] }> }).terms;
     expect(terms["cerebral-arterial-circle"]?.homes).toEqual(["cardiovascular"]);
     expect(terms.pericardium?.homes).toEqual(["cardiovascular"]);
+  });
+
+  it("段階1 その2のピン22語は、ピンと3Dの形を持つ（台帳の pin は0）", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[] }> }).terms;
+    const ids = [
+      "venous-angle", "naris", "nasal-vestibule", "superior-nasal-meatus", "sphenoethmoidal-recess", "kiesselbach-area", "incisive-canal",
+      "pharyngeal-opening-of-auditory-tube", "cricothyroid-joint", "haustra-of-colon", "omental-appendices", "anus", "crown-of-tooth", "root-of-tooth",
+      "oral-fissure", "fauces", "perineal-body", "lacrimal-punctum", "vallate-papillae", "fungiform-papillae", "filiform-papillae", "foliate-papillae",
+    ];
+    for (const id of ids) {
+      expect((pins as Record<string, unknown>)[id], id).toBeTruthy();
+      expect(terms[id]?.elements.length, id).toBeGreaterThan(0);
+    }
+    expect(plate.filter((term) => term.kind === "pin")).toEqual([]);
+  });
+
+  it("ほかの系統の部位の語（切歯管・肛門・耳管咽頭口）が、親の器官の部品をほかの系統の GLB へ動かさない", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { homes?: string[] }> }).terms;
+    for (const id of ["maxilla", "external-anal-sphincter", "auditory-tube", "nasopharynx", "brachiocephalic-vein"]) expect(terms[id]?.homes, id).toBeUndefined();
+    expect(terms["incisive-canal"]?.homes).toEqual(["skeletal"]);
+    expect(terms.anus?.homes).toEqual(["urogenital"]);
+  });
+
+  it("舌乳頭の並び: 有郭乳頭は分界溝の前、茸状乳頭は舌尖寄り、葉状乳頭は外側縁", () => {
+    const P = pins as Record<string, { at: number[][] }>;
+    const meanZ = (id: string) => P[id].at.reduce((s, p) => s + p[2], 0) / P[id].at.length;
+    // 前が +z
+    expect(meanZ("vallate-papillae")).toBeGreaterThan(meanZ("terminal-sulcus-of-tongue"));
+    expect(meanZ("fungiform-papillae")).toBeGreaterThan(meanZ("vallate-papillae") + 0.02);
+    expect(Math.abs(P["foliate-papillae"].at[0][0])).toBeGreaterThan(0.015);
   });
 
   it("右脚は左脚より長く下へのびる（第3腰椎と第2腰椎）", () => {

@@ -82,7 +82,10 @@ export function motionPlayer(ctx: AppContext, term: Term, before?: () => Promise
 export function sceneFor(system: string, unitId?: string): SceneSpec {
   const organ = organOfUnit(unitId) ?? beginnerOrgan(unitId);
   if (organ) {
-    const others = organTerms(organ).map((id) => termById.get(id)?.system ?? "").filter((id) => id && id !== system);
+    const ids = organTerms(organ);
+    const others = [...ids, ...(unitId ? (courseLesson(unitId)?.terms ?? []).map((term) => term.id) : [])]
+      .flatMap((id) => { const term = termById.get(id); return term ? [term.system, ...landmarkHomes(term)] : []; })
+      .filter((id) => id && id !== system);
     return { systems: [system, ...new Set(others)], organ: organ.id };
   }
   if (system === "basics") {
@@ -99,5 +102,26 @@ export function sceneFor(system: string, unitId?: string): SceneSpec {
     const needed = regions.length ? [...new Set(regions.flatMap(regionSystems))] : ["muscular", "nervous", "cardiovascular", "joints", "lymphatic"];
     return { systems: needed, context: ["skeletal"], body: true, contextOpacity: 0.3 };
   }
-  return { systems: [system], context: system === "skeletal" ? [] : ["skeletal"], body: true };
+  // ほかの系統の器官の上のピンの語（舌の上の舌乳頭・腕頭静脈の静脈角など）があれば、その器官の系統を添える（その語の部品はタップで選べる。viewer の borrowed）
+  const homes = unitId ? [...new Set((courseLesson(unitId)?.terms ?? []).flatMap((term) => landmarkHomes(term)))].filter((id) => id !== system && id !== "skeletal") : [];
+  return { systems: [system], context: [...(system === "skeletal" ? [] : ["skeletal"]), ...homes], body: true };
+}
+
+let specSystem: Map<string, string> | null = null;
+/**
+ * 骨・器官の部位（of のある語）の部品が入る、語の系統のほかの系統: 親の器官の系統と、parts に書いたほかの器官の系統
+ * （部品はその部品を使う語の系統の GLB に入り、部位の語は置き場を決めない。scripts/build-models.mjs）
+ */
+export function landmarkHomes(term: Term): string[] {
+  if (!term.of) return [];
+  if (!specSystem) {
+    specSystem = new Map();
+    for (const other of terms) if (!other.of) for (const spec of other.parts ?? []) if (!specSystem.has(spec)) specSystem.set(spec, other.system);
+  }
+  const out = new Set<string>();
+  const host = termById.get(term.of);
+  if (host) out.add(host.system);
+  for (const spec of term.parts ?? []) { const system = specSystem.get(spec); if (system) out.add(system); }
+  out.delete(term.system);
+  return [...out];
 }

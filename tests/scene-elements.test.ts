@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import path from "node:path";
 import { describe, expect, it } from "vitest";
 import { organs, organTerms, termById } from "../src/content";
-import { sceneFor } from "../src/ui/context";
+import { landmarkHomes, sceneFor } from "../src/ui/context";
 import indexJson from "../public/models/index.json";
 
 /**
@@ -54,7 +54,7 @@ describe("語の部品はその語の場面に出る", () => {
     for (const organ of organs.filter((item) => item.box)) {
       // src/ui/organs.ts と同じく、臓器の語の系統を読み込む
       const ids = organTerms(organ);
-      const shown = new Set(ids.map((id) => termById.get(id)?.system ?? "").filter(Boolean));
+      const shown = new Set(ids.flatMap((id) => { const term = termById.get(id); return term ? [term.system, ...landmarkHomes(term)] : []; }));
       for (const id of ids) {
         const lost = (index.terms[id]?.elements ?? []).filter((element) => !shown.has(fileOf.get(element) ?? ""));
         if (lost.length) missing.push(`${organ.ja}の${termById.get(id)?.ja ?? id}: ${lost.join("、")}`);

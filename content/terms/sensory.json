@@ -295,7 +295,7 @@
           "note": "網膜（retina）の神経線維（nerve fiber）が集まって視神経（optic nerve）として眼球（eyeball）を出る所（視神経乳頭（optic disc））。黄斑（macula）より鼻（nose）の側にある。視細胞（photoreceptor cell）が無いので光を感じず、視野（visual field）の盲点（マリオット盲点）になる。網膜中心動静脈が出入りする。頭の中の圧が上がるとむくむ（うっ血乳頭）。"
         },
         {
-          "id": "lacrimal-punctum", "ja": "涙点", "yomi": "るいてん", "en": "lacrimal punctum", "la": "punctum lacrimale", "plate": "eye-lacrimal", "level": 2,
+          "id": "lacrimal-punctum", "ja": "涙点", "yomi": "るいてん", "en": "lacrimal punctum", "la": "punctum lacrimale", "of": "lacrimal-canaliculus", "level": 2,
           "kanji": "涙の（入る）点（小さな穴）",
           "etym": "punctum「点・刺した穴」（ラテン語）",
           "note": "上下のまぶた（eyelid）の縁の内側（medial）の端にある小さな穴（上涙点・下涙点）。涙（tears）はここから涙小管（lacrimal canaliculus）・涙嚢（lacrimal sac）・鼻涙管（nasolacrimal duct）を通って下鼻道（inferior nasal meatus）へ流れる。涙の多くは下涙点から入る。"
@@ -572,28 +572,28 @@
       "terms": [
         {
           "id": "vallate-papillae", "ja": "有郭乳頭", "yomi": "ゆうかくにゅうとう", "en": "vallate papillae", "enAlt": ["circumvallate papillae"], "la": "papillae vallatae",
-          "plate": "tongue-dorsum", "level": 1,
+          "of": "tongue", "level": 1,
           "kanji": "郭（堀）に囲まれた乳頭",
           "etym": "vallate「堀・土塁で囲まれた」（ラテン語 vallum「土塁」）＋ papilla「乳頭（小さな突起）」",
           "note": "分界溝（terminal sulcus of tongue）のすぐ前にV字に並ぶ、直径1〜2mmのいちばん大きな舌乳頭（lingual papillae）（8〜12個）。まわりを深い溝が囲み、溝の壁に味蕾（taste bud）が多い（1つに数百個）。溝の底にエブネル腺が開き、味の物質を洗い流す。舌（tongue）の後ろ1/3と同じく舌咽神経（glossopharyngeal nerve）が味を伝える。"
         },
         {
           "id": "fungiform-papillae", "ja": "茸状乳頭", "yomi": "じじょうにゅうとう", "en": "fungiform papillae", "la": "papillae fungiformes",
-          "plate": "tongue-dorsum", "level": 2,
+          "of": "tongue", "level": 2,
           "kanji": "茸（きのこ）の形の乳頭",
           "etym": "fungiform「きのこの形の」（ラテン語 fungus「きのこ」）",
-          "note": "糸状乳頭（filiform papillae）の間に点在する、きのこの形の舌乳頭（lingual papillae）。舌尖（apex of tongue）と舌（tongue）の縁に多く、上皮（epithelium）が薄いので血管（blood vessel）がすけて赤い点に見える。上面（superior surface）に数個の味蕾（taste bud）があり、味は顔面神経（facial nerve）（鼓索神経（chorda tympani））が伝える。"
+          "note": "糸状乳頭（filiform papillae）の間に点在する、きのこの形の舌乳頭（lingual papillae）。舌尖（apex of tongue）と舌（tongue）の縁に多く、上皮（epithelium）が薄いので血管（blood vessel）がすけて赤い点に見える。上面（superior surface）に数個の味蕾（taste bud）があり、味は顔面神経（facial nerve）（鼓索神経（chorda tympani））が伝える。3Dでは多い所（舌尖と前の縁）で示す。"
         },
         {
           "id": "filiform-papillae", "ja": "糸状乳頭", "yomi": "しじょうにゅうとう", "en": "filiform papillae", "la": "papillae filiformes",
-          "plate": "tongue-dorsum", "level": 2,
+          "of": "tongue", "level": 2,
           "kanji": "糸の形の乳頭",
           "etym": "filiform「糸の形の」（ラテン語 filum「糸」）",
-          "note": "舌体（body of tongue）の背面全体をおおう、いちばん数の多い細い舌乳頭（lingual papillae）。先が角化（keratinization）していて舌（tongue）の表面をざらざらにし、食べ物をなめとる。味蕾（taste bud）は無い（味ではなく触覚（touch）にかかわる）。はがれた角化上皮と細菌がたまると白く見える（舌苔）。"
+          "note": "舌体（body of tongue）の背面全体をおおう、いちばん数の多い細い舌乳頭（lingual papillae）。先が角化（keratinization）していて舌（tongue）の表面をざらざらにし、食べ物をなめとる。味蕾（taste bud）は無い（味ではなく触覚（touch）にかかわる）。はがれた角化上皮と細菌がたまると白く見える（舌苔）。3Dでは舌背（dorsum of tongue）の前2/3の真ん中で示す。"
         },
         {
           "id": "foliate-papillae", "ja": "葉状乳頭", "yomi": "ようじょうにゅうとう", "en": "foliate papillae", "la": "papillae foliatae",
-          "plate": "tongue-dorsum", "level": 2,
+          "of": "tongue", "level": 2,
           "kanji": "葉の形の乳頭",
           "etym": "foliate「葉の形の」（ラテン語 folium「葉」）",
           "note": "舌（tongue）の外側（lateral）の縁の後ろの方に並ぶ、縦のひだ（fold）の形の舌乳頭（lingual papillae）。ひだの間の溝の壁に味蕾（taste bud）がある。ヒトでは子どもの方がよく発達していて、大人では目立たない。"

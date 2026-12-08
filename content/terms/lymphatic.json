@@ -466,7 +466,7 @@
         },
         {
           "id": "venous-angle", "ja": "静脈角", "yomi": "じょうみゃくかく", "en": "venous angle", "enAlt": ["jugulosubclavian junction"], "la": "angulus venosus",
-          "plate": "thoracic-duct", "level": 1,
+          "of": "brachiocephalic-vein", "parts": ["brachiocephalic vein", "internal jugular vein", "subclavian vein"], "level": 1,
           "kanji": "静脈がつくる角",
           "etym": "venous「静脈の」＋ angle「角」。ピロゴフ角ともいう",
           "note": "首（neck）の付け根で、内頚静脈（internal jugular vein）と鎖骨下静脈（subclavian vein）が合わさって腕頭静脈（brachiocephalic vein）になる所の角。左の静脈角に胸管（thoracic duct）が、右の静脈角に右リンパ本幹（right lymphatic duct）が注ぎ、全身（whole body）のリンパ（lymph）が静脈（vein）に戻る。左の静脈角の近くの左鎖骨上リンパ節（ウィルヒョウ（Virchow）のリンパ節（lymph node））は、胃（stomach）がんなど腹（abdomen）のがんが胸管を通って転移（metastasis）する所として知られる。"

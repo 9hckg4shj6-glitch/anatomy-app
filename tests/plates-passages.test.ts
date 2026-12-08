@@ -41,7 +41,9 @@ describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根�
     expect(on("glottis")).toBeUndefined();
     expect(on("thoracic-duct")).toBe("thoracic-duct");
     expect(on("cisterna-chyli")).toBe("thoracic-duct");
-    expect(on("venous-angle")).toBe("thoracic-duct");
+    // 静脈角は 2026-12-08 に腕頭静脈の上のピンにした（docs/模型とピンの欠け.md。平面図には名前として残る）
+    expect(termById.get("venous-angle")?.of).toBe("brachiocephalic-vein");
+    expect(on("venous-angle")).toBeUndefined();
     expect(on("right-lymphatic-duct")).toBe("thoracic-duct");
     expect(on("deep-inguinal-ring")).toBe("inguinal-posterior");
     expect(on("inguinal-triangle")).toBe("inguinal-posterior");

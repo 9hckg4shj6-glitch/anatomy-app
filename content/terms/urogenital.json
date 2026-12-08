@@ -1094,10 +1094,10 @@
         },
         {
           "id": "perineal-body", "ja": "会陰腱中心", "yomi": "えいんけんちゅうしん", "en": "perineal body", "enAlt": ["central tendon of perineum"], "la": "centrum perinei",
-          "plate": "perineum-muscles", "level": 1,
+          "of": "external-anal-sphincter", "level": 1,
           "kanji": "会陰（の筋）の腱の中心",
           "etym": "perineal「会陰の」＋ body「塊」",
-          "note": "肛門（anus）と尿生殖三角（urogenital triangle）（男性では尿道球（bulb of penis）、女性では腟口（vaginal orifice））の間の、線維（fiber）と筋（muscle）の塊。球海綿体筋（bulbospongiosus）・浅会陰横筋（superficial transverse perineal muscle）・深会陰横筋・外肛門括約筋（external anal sphincter）・肛門挙筋（levator ani）がここに集まり、骨盤（pelvis）の底を支えるかなめになる。出産のときに裂けやすく、必要に応じて会陰切開をする。"
+          "note": "肛門（anus）と尿生殖三角（urogenital triangle）（男性では尿道球（bulb of penis）、女性では腟口（vaginal orifice））の間の、線維（fiber）と筋（muscle）の塊。球海綿体筋（bulbospongiosus）・浅会陰横筋（superficial transverse perineal muscle）・深会陰横筋・外肛門括約筋（external anal sphincter）・肛門挙筋（levator ani）がここに集まり、骨盤（pelvis）の底を支えるかなめになる。出産のときに裂けやすく、必要に応じて会陰切開をする。3Dでは外肛門括約筋の前の端（会陰腱中心に付く所）で示す。"
         },
         {
           "id": "anococcygeal-ligament", "ja": "肛門尾骨靱帯", "yomi": "こうもんびこつじんたい", "en": "anococcygeal ligament", "enAlt": ["anococcygeal body"], "la": "ligamentum anococcygeum",

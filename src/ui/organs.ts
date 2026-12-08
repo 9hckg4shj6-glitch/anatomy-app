@@ -4,7 +4,7 @@ import { organLessons } from "../course";
 import { db, nowIso } from "../db";
 import { h } from "../dom";
 import type { Section } from "../viewer";
-import { termAt, type AppContext } from "./context";
+import { landmarkHomes, termAt, type AppContext } from "./context";
 import { flowDiagram } from "./diagrams";
 import { drawPlate, labelLines, labelName, markElement, type LabelMode } from "./plate-view";
 import { checkTip, checkTipDone, plateChecker, resultText, HIDE_KINDS } from "./plate-check";
@@ -272,7 +272,9 @@ async function organPage(ctx: AppContext, organ: Organ, mode: string, startTerm:
   let colored = colorable;
   let cut: number | null = null;
   let selected: Term | null = null;
-  await viewer.show({ systems: [...new Set(organTerms(organ).map((id) => termById.get(id)?.system ?? "").filter(Boolean))], organ: organ.id });
+  // ほかの系統の器官の上のピンの語（耳管咽頭口・肛門など）は、その器官の系統も読み込む
+  const systems = organTerms(organ).flatMap((id) => { const term = termById.get(id); return term ? [term.system, ...landmarkHomes(term)] : []; });
+  await viewer.show({ systems: [...new Set(systems)], organ: organ.id });
   const paint = () => {
     viewer.colorTerms(colored ? new Map(Object.entries(organ.colors)) : null);
     // 隠れた部位（弁など）は、周りをガラスのように透かして見せる（切っているときは切り口で見える）
