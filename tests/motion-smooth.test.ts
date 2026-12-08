@@ -4,7 +4,7 @@ import { JOINT_MOTIONS, kindsOf, MIN_KIND_RUN, poseAt, type JointMotionData } fr
 import { buildFetal, REWIND } from "../src/motion-models/fetal";
 import { swallowState } from "../src/motion-models/swallow";
 import { buildSwallow } from "../src/motion-models/swallow";
-import { buildLungs } from "../src/motion-models/lungs";
+import { buildBreathing } from "../src/motion-models/breathing";
 import { catmullRom, heartState, smoothCyclic, type BreathingData, type CardiacCycle } from "../src/motions";
 import { motionProgress } from "../src/viewer";
 
@@ -100,18 +100,19 @@ describe("模型の動き", () => {
     }
   });
 
-  it("呼吸の矢印は流れの向きが変わる所でなめらかにのび縮みし、模型の外へずれない", () => {
-    const lungs = buildLungs();
-    const inhale = lungs.arrows.inhale;
-    const base = inhale.children.map((c) => c.position.clone());
-    let last = 0;
+  it("呼吸の矢印は流れの向きが変わる所でなめらかにのび縮みし、出る・消えるで一瞬に入れかわらない", () => {
+    const model = buildBreathing();
+    const length = (group: THREE.Object3D) => (group.visible ? group.children[0].scale.x : 0);
+    model.update(0.5, -0.3, 0.016);
+    let last = [length(model.arrows.inhale[0]), length(model.arrows.exhale[0])];
     for (let f = -0.3; f <= 0.3; f += 0.01) {
-      lungs.update(0.5, f);
-      const length = inhale.visible ? inhale.children[0].scale.y : 0;
-      expect(Math.abs(length - last), f.toFixed(2)).toBeLessThan(0.5);
-      last = length;
-      expect(inhale.scale.x).toBe(1);
-      inhale.children.forEach((c, i) => expect(c.position.distanceTo(base[i])).toBe(0));
+      model.update(0.5, f, 0.016);
+      const now = [length(model.arrows.inhale[0]), length(model.arrows.exhale[0])];
+      expect(Math.abs(now[0] - last[0]), f.toFixed(2)).toBeLessThan(0.5);
+      expect(Math.abs(now[1] - last[1]), f.toFixed(2)).toBeLessThan(0.5);
+      // 吸う矢印と吐く矢印は同時に出ない
+      expect(now[0] > 0 && now[1] > 0).toBe(false);
+      last = now;
     }
   });
 

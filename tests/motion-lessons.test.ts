@@ -3,7 +3,7 @@ import { LESSONS } from "../src/motion-lessons";
 import { CARDIAC_PHASES, CONDUCTION_STEPS, spanStart, type CycleSpan } from "../src/motions";
 import { STATIONS } from "../src/motion-models/route";
 import { buildHeart } from "../src/motion-models/heart";
-import { buildLungs } from "../src/motion-models/lungs";
+import { buildBreathing } from "../src/motion-models/breathing";
 import { ORGANS } from "../src/motion-models/body";
 import { MIN_STEP_SECONDS, playRate } from "../src/ui/motions";
 
@@ -37,7 +37,7 @@ describe("学ぶ流れの内容", () => {
   it("光らせる札（focus）は模型の札の文字にある", () => {
     const heart = buildHeart({ conduction: true });
     const heartTags = new Set([...heart.tags.map((t) => t.text), "洞房結節", "房室結節", "ヒス束", "右脚", "左脚", "プルキンエ線維"]);
-    const lungTags = new Set(buildLungs().tags.map((t) => t.text));
+    const lungTags = new Set(buildBreathing().tags.map((t) => t.text));
     const bodyTags = new Set([...ORGANS.map((o) => o.ja), "大動脈", "下大静脈", "上大静脈", "門脈", "肺動脈", "肺静脈", "心臓"]);
     const sets = { heartbeat: heartTags, conduction: heartTags, breathing: lungTags, circulation: bodyTags };
     for (const [id, lesson] of Object.entries(LESSONS) as [keyof typeof sets, (typeof LESSONS)[keyof typeof LESSONS]][]) {

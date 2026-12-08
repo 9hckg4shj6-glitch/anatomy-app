@@ -2289,6 +2289,7 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
 }
 @media (max-width: 720px) {
   .stage-tag.minor { display: none; }
+  .stage-tag.wide { display: none; }
   .stage-tag { font-size: 11.5px; padding: 1px 6px; }
   .stage-tag.chamber { font-size: 13px; }
   .stage-tag small { font-size: 10px; }

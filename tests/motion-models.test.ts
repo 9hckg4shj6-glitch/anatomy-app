@@ -3,7 +3,6 @@ import * as THREE from "three";
 import { BODY_PATHS, buildBody } from "../src/motion-models/body";
 import { FlowNet, normalizeFlow, type FlowPath, type FlowPool } from "../src/motion-models/flow";
 import { buildHeart, heartField, VESSELS } from "../src/motion-models/heart";
-import { buildLungs, diaphragmHeight } from "../src/motion-models/lungs";
 import { cyclic, type CardiacCycle } from "../src/motions";
 import type { Vec3 } from "../src/landmarks";
 
@@ -118,21 +117,5 @@ describe("わかりやすい模型（肺循環と体循環）", () => {
   it("全身の模型を組み立てられる", () => {
     const body = buildBody();
     expect(body.materials.length).toBeGreaterThan(Object.keys(BODY_PATHS).length);
-  });
-});
-
-describe("わかりやすい模型（呼吸）", () => {
-  it("横隔膜はドームの上が高く、吸うと肺の底と胸骨が動く", () => {
-    expect(diaphragmHeight(-6, 0)).toBeGreaterThan(diaphragmHeight(-14, 0) + 5);
-    expect(diaphragmHeight(-6, 0)).toBeGreaterThan(diaphragmHeight(6, 0));
-    const lungs = buildLungs();
-    const base: Vec3 = [-7, -4, 0];
-    const out: Vec3 = [0, 0, 0];
-    lungs.update(1, 1);
-    lungs.move(base, out);
-    expect(out[1]).toBeLessThan(base[1] - 1);
-    const apex: Vec3 = [-7, 13, 0];
-    lungs.move(apex, out);
-    expect(Math.abs(out[1] - apex[1])).toBeLessThan(0.3);
   });
 });
