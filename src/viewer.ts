@@ -816,6 +816,8 @@ export class AnatomyViewer {
     this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     this.renderer.setPixelRatio(this.fullRatio);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
+    // 材質ごとの切る面（呼吸の立体の模型で、見る側の胸壁だけを切り取る）
+    this.renderer.localClippingEnabled = true;
     host.prepend(this.renderer.domElement);
     // WebGL がいったん失われて戻ったとき（スマホでアプリを裏に回したときなど）は、描き直さないと画面が空のままになる
     this.renderer.domElement.addEventListener("webglcontextrestored", () => {
