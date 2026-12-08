@@ -16,7 +16,7 @@ import { ARTERIAL, buildHeart, CHAMBERS, CONDUCTION_PATHS, heartRegion, MUSCLE, 
 import type { AnatomyViewer, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
 import { BODY_PATHS, buildBody, ORGANS } from "../motion-models/body";
-import { BREATH_PICKS, BREATH_SECTION, buildBreathing, DEEP_SECTION, type BreathTag } from "../motion-models/breathing";
+import { BREATH_PICKS, BREATH_REAL, buildBreathing, DEEP_SECTION, MAGNIFY, type BreathTag } from "../motion-models/breathing";
 import { LessonSteps } from "./motion-lesson";
 import { LESSONS, stepLesson } from "../motion-lessons";
 import { choice, organPanel, pickedBox } from "./motion-panel";
@@ -419,6 +419,8 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   const root = stageModel(ctx, model.root);
 
   let deep = false;
+  /** 安静呼吸の動きを2倍で見る（既定は実際の大きさ） */
+  let magnify = false;
   let quiz = false;
   const period = () => data.period * (deep ? DEEP.period : 1);
   // 3Dの下の字幕: 吸気と呼気
@@ -491,14 +493,17 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
   player.onFrame((time, dt) => {
     const u = (time / period()) % 1;
     const amp = deep ? DEEP.amplitude : 1;
-    const breath = (volumeAt(u) / vmax) * (deep ? DEEP_SECTION : 1);
+    const fraction = volumeAt(u) / vmax;
+    const breath = fraction * (deep ? DEEP_SECTION : magnify ? MAGNIFY : 1);
     const flow = slope(u) / maxSlope; // -1〜1（吸うと +）
-    model.update(breath, flow * (deep ? 1.4 : 1), dt);
+    // 深呼吸では胸郭の広がり（バケツの柄・ポンプの柄）を足す
+    model.update(breath, flow * (deep ? 1.4 : 1), dt, deep ? fraction : 0);
     graph.cursor(u);
     const inhale = inhaling(data, u);
     const moving = Math.abs(flow) > 0.12;
     for (const [t, element] of tagElements) {
-      element.hidden = t.plane !== model.plane || (t.phase ? quiz || !moving || (t.phase === "in") !== inhale : false);
+      element.hidden = t.plane !== model.plane || (t.phase ? quiz || !moving || (t.phase === "in") !== inhale : false)
+        || (t.depth === "deep" && !deep) || (t.depth === "quiet" && deep);
     }
     captionAt(u, deep);
     const key = `${inhale}:${deep}`;
@@ -508,7 +513,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
       phaseNote.textContent = inhale
         ? deep
           ? "横隔膜が強く縮んで大きく下がり、外肋間筋に加えて胸鎖乳突筋・斜角筋なども肋骨と胸骨を引き上げる。胸腔が広がって内圧が下がり、肺がふくらむ。"
-          : "横隔膜が縮んでドームが下がり（主な吸気筋）、外肋間筋が肋骨を引き上げて胸郭が横と前へ広がる。胸腔内圧が下がって肺がふくらみ（肺は胸壁の内側をすべって肋骨横隔洞へ下りる）、肺胞内圧が大気より低くなって空気が入る（水色の流れ）。"
+          : "横隔膜が縮んでドームが下がる（主な吸気筋。安静吸気の約3/4）。肺は胸壁の内側をすべって下へふくらみ、肝臓も押し下げられる。安静呼吸では胸壁はほとんど動かない（外肋間筋は肋骨を支える程度）。胸腔内圧が下がって肺がふくらみ、肺胞内圧が大気より低くなって空気が入る（水色の流れ）。"
         : deep
           ? "強く吐くときは、内肋間筋が肋骨を引き下げ、腹筋が腹圧を上げて横隔膜を押し上げる。"
           : "安静の呼気は受け身: 横隔膜と外肋間筋がゆるみ、肺と胸郭が自分の弾性で縮む。肺胞内圧が大気より高くなって空気が出る（灰色の流れ）。";
@@ -525,17 +530,22 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
     see: [
       choice<boolean>("呼吸の深さ", [{ value: false, label: "安静呼吸" }, { value: true, label: "深呼吸（目安）" }], deep, (value) => {
         deep = value;
+        model.deep = value;
         phaseName.dataset.key = "";
       }),
+      choice<boolean>("動きの大きさ", [{ value: false, label: "実際の大きさ" }, { value: true, label: `${MAGNIFY}倍で見る` }], magnify, (value) => {
+        magnify = value;
+      }),
+      h("p", { class: "home-note" }, `実際の大きさ: 安静呼吸で横隔膜のドームが約 ${BREATH_REAL.diaphragm} cm 下がり、胸壁は数 mm。${MAGNIFY}倍で見るは安静呼吸だけ（深呼吸はそのまま）。`),
       choice<number>("断面", views.map((view, i) => ({ value: i, label: view.label })), 0, (i) => frame(views[i])),
       graph.svg,
       // 3Dの矢印・流れ・線の色の意味
       h("section", { class: "motion-marks", "aria-label": "3Dの色の意味" }, h("h3", {}, "3Dの色の意味"),
         h("ul", {}, ...([
-          ["#e0261c", "赤い矢印: 吸うときに働く筋の向き（横隔膜が下がる・肋骨が上がって胸郭が広がる）"],
+          ["#e0261c", "赤い矢印: 吸うときに働く筋の向き（横隔膜が下がる。深呼吸では肋骨が上がって胸郭が広がる）"],
           ["#8f9aa6", "灰色の矢印: 吐くときに戻る向き（安静では筋は働かず、肺と胸郭の弾性で戻る）"],
           ["#3cb7ef", "水色の流れ: 吸う空気（気管 → 主気管支 → 肺の奥。細い気管で速く、奥ほどゆっくり）。吐く空気は灰色"],
-          ["#9fd3ee", "肺のまわりの水色の線: 胸膜腔（吸うほど陰圧が強まり紫がかる）。肺の下の三角のすき間が肋骨横隔洞"],
+          ["#d7e7ee", "肺のまわりの光る薄い膜: 胸膜腔（壁側胸膜と臓側胸膜の間のわずかな漿液）。肺の下のすき間が肋骨横隔洞"],
         ] as const).map(([color, label]) => h("li", {}, h("i", { style: `background:${color}`, "aria-hidden": "true" }), label)))),
     ],
     goals: LESSONS.breathing.goals,
@@ -557,7 +567,7 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
     ],
     period,
     unit: "1呼吸",
-    about: "胸と上腹部を切った本物の断面です。「前から（前頭断）」は気管分岐部を通る面で、息を吸うと横隔膜の2つのドームが下がり、胸郭が横へ広がり（下の肋骨ほど大きい＝バケツの柄）、肺がふくらんで胸壁の内側をすべり、肋骨横隔洞へ下りていきます。「右から（矢状断）」は右肺を通る面で、胸の前の壁が前と上へ出る（ポンプの柄）動きと、肝臓が押し下げられて腹が前へ出る動きが分かります。",
+    about: "胸と上腹部を切った本物の断面を、実際の人の呼吸の動き（4DMRI の実測）で動かしています。「前から（前頭断）」は気管分岐部を通る面で、息を吸うと横隔膜の2つのドームが下がり（真ん中の腱中心は少し）、肺がふくらんで胸壁の内側をすべり下ります。肝臓・脾臓・腎臓も一緒に下がります。「右から（矢状断）」は右肺を通る面で、肝臓が押し下げられて腹が前へ出ます。安静呼吸では胸壁はほとんど動きません。深呼吸を選ぶと、胸郭が横（下の肋骨ほど大きい＝バケツの柄）と前（ポンプの柄）へ広がります。",
     more: [
       h("h3", { class: "list-title" }, "この呼吸の数値（被験者の実測）"),
       h("dl", { class: "motion-facts" },
@@ -565,12 +575,12 @@ async function breathingModelScene(ctx: AppContext, player: Player, item: Motion
         h("dt", {}, "1呼吸の長さ"), h("dd", {}, `約 ${data.period.toFixed(1)} 秒（毎分 約 ${Math.round(60 / data.period)} 回）`),
         h("dt", {}, "吸気と呼気"), h("dd", {}, "吸気の方が短い（呼気は受け身でゆっくり）"),
       ),
-      h("p", { class: "home-note" }, `模型の動きは見やすいよう大きくしています（安静呼吸で横隔膜のドーム ${BREATH_SECTION.diaphragm} cm。実際は約 1.5 cm）。深呼吸は安静の ${DEEP_SECTION} 倍の形・周期 ${DEEP.period} 倍の目安です。肺胞内圧・胸腔内圧は容積の変化から描いた模式です。前頭断は、気管分岐部より上だけ気管に沿って少し前の面で切っています（気管を上まで見せるため）。`),
+      h("p", { class: "home-note" }, `動きは実測の大きさです（安静呼吸で横隔膜のドーム 約 ${BREATH_REAL.diaphragm} cm。被験者の肺の動きをアプリの体の大きさに合わせた値）。「${MAGNIFY}倍で見る」で大きくできます。深呼吸は安静の ${DEEP_SECTION} 倍の形に胸郭の広がり（横 0.5 cm・前 0.8 cm。胸囲の差からの目安）を足したもので、周期は ${DEEP.period} 倍の目安です。肺胞内圧・胸腔内圧は容積の変化から描いた模式です。前頭断は、気管分岐部より上だけ気管に沿って少し前の面で切っています（気管を上まで見せるため）。`),
       h("h3", { class: "list-title" }, "関係する語"),
       relatedTerms(["diaphragm", "central-tendon-of-diaphragm", "external-intercostal", "internal-intercostal", "lung", "trachea", "tracheal-bifurcation", "main-bronchus",
         "pleural-cavity", "costodiaphragmatic-recess", "oblique-fissure", "pulmonary-alveolus", "sternocleidomastoid"]),
       h("p", { class: "plate-credit muted" },
-        "断面はこのアプリの3Dの形（BodyParts3D 4.0〈ライフサイエンス統合データベースセンター, CC BY-SA 2.1 JP〉・Z-Anatomy〈CC BY-SA 4.0〉・それをもとに作った肺区域と胸膜・心臓）を切った切り口。動きは見やすさを優先した模式の場。呼吸の時間の流れ（吸気と呼気の長さ・容積の変化）は 4DMRI moving meshes（A. Duetschler ほか, Zenodo 2022, doi:10.5281/zenodo.7052607, CC BY 4.0）の自由呼吸 47 回の平均。実際の肺と胸郭の形で見るときは、上の「形」で「実際の形」を。"),
+        "断面はこのアプリの3Dの形（BodyParts3D 4.0〈ライフサイエンス統合データベースセンター, CC BY-SA 2.1 JP〉・Z-Anatomy〈CC BY-SA 4.0〉・それをもとに作った肺区域と胸膜・心臓）を切った切り口。動きと呼吸の時間の流れ（吸気と呼気の長さ・容積の変化）は 4DMRI moving meshes（A. Duetschler ほか, Zenodo 2022, doi:10.5281/zenodo.7052607, CC BY 4.0）の自由呼吸 47 回の平均（肺と胸郭の点の実測の動きを断面に移した）。実際の肺と胸郭の形で見るときは、上の「形」で「実際の形」を。"),
     ],
   }, pickBox(ctx, (id) => BREATH_PICKS[id] ?? null));
 }

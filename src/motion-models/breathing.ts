@@ -12,35 +12,67 @@ import SECTION from "./breathing-section.json";
  *    肋骨横隔洞。気管は上ほど前にあるので、分岐部より上は気管の中心線に沿って前へ曲げた面で切った（平らに並べてある）。
  *    x は本人の左・y は上（体の 120cm の高さが 0）。板の手前の面が z = 0
  *  - 矢状断（sagittal）: 右肺を通る右から見た断面（体の x = -6.5cm）。a は前（体の z − 8.5cm）
- * 動かし方: 板のすべての頂点を、1つのなめらかな「ずらしの場」でずらす（区分の境目で裂けない）。場は吸気の大きさ T に比例するので、
- * 吸い終わり（T = 1）のずれを先に求めて形の重ね合わせ（morph target）にし、毎コマは重みを変えるだけ。場は次の和:
- *  - 胸壁（肋骨・肋間筋・皮膚）: 横へ広がる（バケツの柄。下の肋骨ほど大きい）・前へ出る（ポンプの柄。矢状断）・上がる。脊柱は動かない
- *  - 胸腔と腹腔の中（肺・心臓・横隔膜のドーム・腹の臓器）: 横隔膜のドームと一緒に下がる（肺尖は動かない）。横へは胸壁と一緒に広がる
- *  - 2つの境（壁側胸膜のあたり、1.5cm の帯）で重みを移す。肺は胸壁の内側をすべり、肺の下の縁は肋骨横隔洞へ下りる
- * 動きの大きさは見やすいよう実際（安静で横隔膜 約1.5cm）より大きくした
+ * 動かし方: 板のすべての頂点を、1つのなめらかな「ずらしの場」でずらす（区分の境目で裂けない）。場は実測（docs/動きの図鑑.md「呼吸の模型を実測の動きに」）:
+ *  - 4DMRI moving meshes の自由呼吸 47 回の平均の、吸い終わりの肺と胸郭の動きを断面の格子（0.5cm）に移したもの（scripts/breathing/field.py）。
+ *    被験者とアプリの体の形の違いは、列ごとに肺尖から肺の底までの高さの割合で読んで合わせた。後ろの肺底ほど大きく下がる・肺尖は動かない・
+ *    心臓は腱中心と一緒に少し・肝臓は横隔膜とほぼ同じ・胸壁はほとんど動かない（安静呼吸は主に横隔膜）、が実測のまま残る
+ *  - 深呼吸は実測の形の 2.4 倍に、胸郭の広がり（バケツの柄・ポンプの柄。胸囲の差からの目安で実測ではない）を足す
+ * 場は重みに比例するので、2つの形の重ね合わせ（morph target）にし、毎コマは重みを変えるだけ。既定は実際の大きさ（「2倍で見る」もある）
  */
 
 export type BreathPlane = "coronal" | "sagittal";
 
-/** 安静呼吸の吸い終わりの動き（cm）。横隔膜のドームの下がり・胸壁の横・前・上 */
-export const BREATH_SECTION = { diaphragm: 2.4, lateral: 1.1, forward: 1.2, rise: 0.85 };
-/** 深呼吸は安静呼吸の何倍の形にするか（模型の目安。安静をすでに大きくしてあるので、横隔膜は約 4.3cm 下がる） */
-export const DEEP_SECTION = 1.8;
+/** 深呼吸は安静呼吸の何倍の形か（src/ui/motions.ts の DEEP.amplitude と同じ。被験者の深呼吸の動きの目安） */
+export const DEEP_SECTION = 2.4;
+/** 「動きを2倍で見る」の倍率（安静呼吸だけ。深呼吸はそのままで十分に大きい） */
+export const MAGNIFY = 2;
 
 /** 矢状断の面の体の x（cm） */
 export const SAG_X = -6.5;
 /** 板の厚さ（cm） */
 const D = 2.4;
 
+interface Field {
+  h0: number;
+  y0: number;
+  step: number;
+  nh: number;
+  ny: number;
+  /** 安静呼吸の吸い終わりの実測の動き（0.1mm。行〈y〉ごとに横〈h〉の順） */
+  dh: number[];
+  dy: number[];
+  /** 深呼吸で足す胸郭の広がり（0.1mm。深呼吸の吸い終わりで 1） */
+  rh: number[];
+  ry: number[];
+}
 interface Region {
   cat: string;
   shapes: SectionShape[];
 }
-const DATA = SECTION as unknown as Record<BreathPlane, { regions: Region[]; frame: [number, number, number, number] }>;
+const DATA = SECTION as unknown as Record<BreathPlane, { regions: Region[]; frame: [number, number, number, number]; field: Field }>;
 const regions = (plane: BreathPlane) => DATA[plane].regions;
 const shapesOf = (plane: BreathPlane, ...cats: string[]) => regions(plane).filter((r) => cats.includes(r.cat)).flatMap((r) => r.shapes);
 
-// ---------------------------------------------------------------- 胸腔の広さ（場の重みに使う）
+/** 格子の値を線でつないで読む（cm） */
+function sampleField(f: Field, values: number[], h: number, y: number): number {
+  const fx = Math.max(0, Math.min(f.nh - 1.0001, (h - f.h0) / f.step));
+  const fy = Math.max(0, Math.min(f.ny - 1.0001, (y - f.y0) / f.step));
+  const i = Math.floor(fx);
+  const j = Math.floor(fy);
+  const tx = fx - i;
+  const ty = fy - j;
+  const k = j * f.nh + i;
+  const a = values[k] + (values[k + 1] - values[k]) * tx;
+  const b = values[k + f.nh] + (values[k + f.nh + 1] - values[k + f.nh]) * tx;
+  return (a + (b - a) * ty) / 100;
+}
+
+/** 実測の動きの大きさ（cm。安静呼吸の吸い終わり）: 横隔膜のドームのいちばんの下がり */
+export const BREATH_REAL = {
+  diaphragm: Math.round(-Math.min(...DATA.coronal.field.dy) / 10) / 10,
+};
+
+// ---------------------------------------------------------------- 胸腔の広さ（矢印・札の置き場所）
 
 /** y ごとの、胸腔（肺・胸膜腔・横隔膜）のいちばん端（lo・hi）。前頭断は右の端と左の端、矢状断は後ろの端と前の端 */
 function cavity(plane: BreathPlane): { lo: Table; hi: Table; dome: Table; y0: number; y1: number; h0: number; h1: number } {
@@ -60,7 +92,6 @@ function cavity(plane: BreathPlane): { lo: Table; hi: Table; dome: Table; y0: nu
     const c = crossings(dia, 0, h);
     top.push(c.length ? c[c.length - 1] : NaN);
   }
-  // 肺の底より下（腹）では、胸腔の端は腹腔の端としてそのまま続く。上から下へ見て、急に狭くならないように（1cm で 0.15cm まで）
   fill(lo);
   fill(hi);
   for (let i = lo.length - 2; i >= 0; i--) {
@@ -73,59 +104,16 @@ function cavity(plane: BreathPlane): { lo: Table; hi: Table; dome: Table; y0: nu
   };
 }
 const CAVITY = { coronal: cavity("coronal"), sagittal: cavity("sagittal") };
-/** 肺尖の高さ（ここより上は胸腔の中も下がらない） */
-const APEX = 16;
-
-/** 胸壁が横へ広がる大きさ（y ごと。下の肋骨〈バケツの柄〉ほど大きい） */
-const lateralAt = (y: number) => 0.3 + 0.8 * smoothstep(17, 2, y) * smoothstep(-24, -8, y);
-/** 胸壁が上がる大きさ */
-const riseAt = (y: number) => 0.3 + 0.55 * smoothstep(-18, -4, y) * smoothstep(19, 8, y);
-/** 胸の前の壁が前へ出る大きさ（ポンプの柄。胸骨の高さで大きい）と、腹の前の壁が前へ出る大きさ（下がった内臓に押される） */
-const forwardAt = (y: number) => 0.35 + 0.85 * smoothstep(-12, 2, y) * smoothstep(19, 9, y);
-const bellyAt = (y: number) => 0.9 * smoothstep(-4, -19, y);
-
-/** 胸腔の中が下がる割合（肺尖 0 → ドームの高さで 1 → 腹の下ほど少し減る） */
-function descentProfile(dome: number, y: number): number {
-  if (y > dome) return smoothstep(APEX, dome + 0.5, y);
-  return 0.3 + 0.7 * smoothstep(-21, -10, y);
-}
 
 /**
- * 吸気の大きさ T のときの、断面の点（h, y）のずれ（cm、面の上）。h は前頭断では x、矢状断では a。
- * T に比例するので、T = 1 のずれを重ね合わせの形にしてよい
+ * 断面の点（h, y）のずれ（cm、面の上）。h は前頭断では x、矢状断では a。
+ * T: 安静呼吸の実測の動きの重み（安静の吸い終わりで 1・深呼吸で 2.4・2倍で見ると 2）。
+ * ribs: 深呼吸で足す胸郭の広がりの重み（深呼吸の吸い終わりで 1）。どちらもずれに比例するので、2つの重ね合わせの形にしてよい
  */
-export function breathShift(plane: BreathPlane, h: number, y: number, T: number, out: P2 = [0, 0]): P2 {
-  const C = CAVITY[plane];
-  const dome = C.dome.at(h);
-  if (plane === "coronal") {
-    const ax = Math.abs(h);
-    const R = Math.max(4, h < 0 ? -C.lo.at(y) : C.hi.at(y));
-    const r = Math.min(1, ax / R);
-    const dx = Math.sign(h) * T * BREATH_SECTION.lateral * lateralAt(y) * r ** 1.3;
-    // 胸腔の中（1）と胸壁（0）。脊柱（椎体）は動かさない
-    // 境の帯（壁側胸膜のあたりの 1.6cm）。肺はここで胸壁の内側をすべる。帯の幅を高さで変えると、帯の傾きで縦に押しつぶされた
-    const w = 1 - smoothstep(R - 1.6, R - 0.1, ax);
-    // 脊柱の前の所（食道・大動脈）は、心臓の下からゆっくり動かなくなる（短い間で止めると縦に押しつぶされた）
-    const spine = (1 - smoothstep(2.2, 5, ax)) * smoothstep(0, -7, y);
-    const inner = w * (1 - spine);
-    // ドームの頂（x ≈ ±7）がいちばん下がり、腱中心（真ん中）は少し
-    const depth = BREATH_SECTION.diaphragm * (0.48 + 0.52 * Math.exp(-((ax - 7) ** 2) / 22));
-    const dyIn = -T * depth * descentProfile(dome, y);
-    const dyWall = T * BREATH_SECTION.rise * riseAt(y) * smoothstep(3, 13, ax);
-    out[0] = dx;
-    out[1] = inner * dyIn + (1 - inner) * dyWall;
-    return out;
-  }
-  const back = C.lo.at(y);
-  const front = Math.max(back + 4, C.hi.at(y));
-  const r = Math.min(1, Math.max(0, (h - back) / (front - back)));
-  const da = T * (BREATH_SECTION.forward * forwardAt(y) * r ** 1.2 + bellyAt(y) * r * r);
-  // 前と後ろの境の帯（2.4cm。前の壁は前へも出るので、胸の前頭断より広く）
-  const w = smoothstep(back + 0.1, back + 2.4, h) * (1 - smoothstep(front - 2.4, front - 0.1, h));
-  const dyIn = -T * BREATH_SECTION.diaphragm * descentProfile(dome, y);
-  const dyWall = T * BREATH_SECTION.rise * riseAt(y) * r;
-  out[0] = da;
-  out[1] = w * dyIn + (1 - w) * dyWall;
+export function breathShift(plane: BreathPlane, h: number, y: number, T: number, out: P2 = [0, 0], ribs = 0): P2 {
+  const f = DATA[plane].field;
+  out[0] = T * sampleField(f, f.dh, h, y) + ribs * sampleField(f, f.rh, h, y);
+  out[1] = T * sampleField(f, f.dy, h, y) + ribs * sampleField(f, f.ry, h, y);
   return out;
 }
 
@@ -133,32 +121,33 @@ export function breathShift(plane: BreathPlane, h: number, y: number, T: number,
 
 /** 区分ごとの切り口の色と手ざわり。動きの主役（肺・横隔膜・肋骨と肋間筋・胸膜腔・気管支）ははっきり、まわりは落ち着いた色に */
 const LOOK: Record<string, { color: string; grain?: Grain; roughness?: number; clearcoat?: number }> = {
-  soft: { color: "#efcdb3", grain: "soft", roughness: 0.75 },
-  skin: { color: "#e2a98f", roughness: 0.6 },
-  muscle: { color: "#a9625a", grain: "fiber", roughness: 0.65 },
-  intercostal: { color: "#b8463d", grain: "fiber", roughness: 0.55 },
-  diaphragm: { color: "#c0453b", grain: "fiber", roughness: 0.5, clearcoat: 0.25 },
-  tendon: { color: "#f0e6d2", grain: "fiber", roughness: 0.45, clearcoat: 0.3 },
-  lung: { color: "#eba3a5", grain: "alveoli", roughness: 0.78 },
-  fissure: { color: "#f6d2cf", roughness: 0.4, clearcoat: 0.3 },
-  "pleural-space": { color: "#86c8ee", roughness: 0.2, clearcoat: 0.9 },
-  bronchus: { color: "#d6e6e8", roughness: 0.32, clearcoat: 0.5 },
-  artery: { color: "#c63c38", roughness: 0.35, clearcoat: 0.6 },
-  vein: { color: "#4a5ba6", roughness: 0.35, clearcoat: 0.6 },
-  blood: { color: "#7d1d25", roughness: 0.3, clearcoat: 0.7 },
-  myocardium: { color: "#a7413d", grain: "fiber", roughness: 0.55 },
-  pericardium: { color: "#ebdcc6", roughness: 0.45, clearcoat: 0.3 },
-  bone: { color: "#f6eedb", grain: "bone", roughness: 0.6 },
-  marrow: { color: "#dcae86", grain: "marrow", roughness: 0.7 },
-  cartilage: { color: "#cfe0e2", roughness: 0.32, clearcoat: 0.45 },
+  // 本物の切り口の色に近づけた（脂肪は黄色の小葉・筋は暗い赤・肺は桃色の海綿・胸膜は漿液でぬれた薄い膜・腱中心は光る白）
+  soft: { color: "#ecd29a", grain: "fat", roughness: 0.55, clearcoat: 0.2 },
+  skin: { color: "#d9a58c", roughness: 0.6 },
+  muscle: { color: "#9a4d45", grain: "fiber", roughness: 0.6 },
+  intercostal: { color: "#a2463e", grain: "fiber", roughness: 0.55 },
+  diaphragm: { color: "#b4483e", grain: "fiber", roughness: 0.5, clearcoat: 0.25 },
+  tendon: { color: "#ede4d0", grain: "fiber", roughness: 0.35, clearcoat: 0.5 },
+  lung: { color: "#dc9c98", grain: "sponge", roughness: 0.85 },
+  fissure: { color: "#efe6e2", roughness: 0.3, clearcoat: 0.6 },
+  "pleural-space": { color: "#d7e7ee", roughness: 0.12, clearcoat: 1 },
+  bronchus: { color: "#dfe8e6", roughness: 0.32, clearcoat: 0.5 },
+  artery: { color: "#b8423c", roughness: 0.35, clearcoat: 0.6 },
+  vein: { color: "#4f5a92", roughness: 0.35, clearcoat: 0.6 },
+  blood: { color: "#6e1a22", roughness: 0.3, clearcoat: 0.7 },
+  myocardium: { color: "#9c3d38", grain: "fiber", roughness: 0.55 },
+  pericardium: { color: "#e8dcc8", roughness: 0.4, clearcoat: 0.4 },
+  bone: { color: "#efe6d0", grain: "bone", roughness: 0.6 },
+  marrow: { color: "#c98f6e", grain: "marrow", roughness: 0.7 },
+  cartilage: { color: "#d3e2e2", roughness: 0.3, clearcoat: 0.5 },
   disc: { color: "#c5d6dd", grain: "fiber", roughness: 0.45 },
-  liver: { color: "#8e4335", grain: "mottle", roughness: 0.45, clearcoat: 0.35 },
-  spleen: { color: "#7b3046", grain: "mottle", roughness: 0.5, clearcoat: 0.3 },
-  stomach: { color: "#d28c80", grain: "fiber", roughness: 0.5 },
-  esophagus: { color: "#c8665a", grain: "fiber", roughness: 0.5 },
+  liver: { color: "#7f3b2f", grain: "mottle", roughness: 0.45, clearcoat: 0.35 },
+  spleen: { color: "#6e2c40", grain: "mottle", roughness: 0.5, clearcoat: 0.3 },
+  stomach: { color: "#c98377", grain: "fiber", roughness: 0.5 },
+  esophagus: { color: "#b8665a", grain: "fiber", roughness: 0.5 },
   lumen: { color: "#9b4a45", roughness: 0.3, clearcoat: 0.6 },
-  kidney: { color: "#94463f", grain: "mottle", roughness: 0.55 },
-  gut: { color: "#d4a18f", grain: "soft", roughness: 0.55 },
+  kidney: { color: "#8a4038", grain: "mottle", roughness: 0.55 },
+  gut: { color: "#cf9a88", grain: "soft", roughness: 0.55 },
 };
 /** 塗る順（後ほど手前。板は区分どうし少し重ねてある） */
 const ORDER = ["soft", "muscle", "gut", "kidney", "spleen", "liver", "stomach", "lumen", "esophagus", "pericardium", "myocardium", "blood", "pleural-space", "lung",
@@ -187,6 +176,8 @@ export interface BreathTag {
   phase?: "in" | "out";
   /** 大事な所だけのときに隠す札 */
   minor?: boolean;
+  /** 深呼吸のときだけ（deep）・安静呼吸のときだけ（quiet）出す札 */
+  depth?: "deep" | "quiet";
   /** スマホ（3Dが小さい）では出さない札（矢印・流れが同じことを見せている札、ほかの断面にもある札） */
   wide?: boolean;
   /** 動きにつれて札を動かす元の点（面の上の h, y と、手前への浮き） */
@@ -202,10 +193,15 @@ export interface BreathModel {
   clear: Record<BreathPlane, THREE.Object3D[]>;
   plane: BreathPlane;
   setPlane(plane: BreathPlane): void;
-  /** breath: 吸気の大きさ（0〜、吸い終わりで 1。深呼吸は 2.4 倍まで）。flow: 流れ（-1〜1、吸うと +）。dt: 秒 */
-  update(breath: number, flow: number, dt: number): void;
+  /**
+   * breath: 実測の動きの重み（0〜。安静の吸い終わりで 1・深呼吸は 2.4 倍・2倍で見ると 2）。flow: 流れ（-1〜1、吸うと +）。dt: 秒。
+   * ribs: 深呼吸で足す胸郭の広がりの重み（深呼吸の吸い終わりで 1）
+   */
+  update(breath: number, flow: number, dt: number, ribs?: number): void;
   /** 空気の流れ・矢印を出すか */
   show: { flow: boolean; arrows: boolean };
+  /** 深呼吸か（胸壁の矢印は深呼吸のときだけ。安静呼吸の胸壁はほとんど動かない） */
+  deep: boolean;
   /** 前頭断の矢印（吸う・吐く。テストで見る） */
   arrows: { inhale: THREE.Object3D[]; exhale: THREE.Object3D[] };
 }
@@ -315,19 +311,21 @@ export function buildBreathing(): BreathModel {
   const toModel = (plane: BreathPlane, h: number, y: number, z = 0.3): Vec3 => (plane === "coronal" ? [h, y, z] : [SAG_X - z, y, h]);
 
   const lungMaterials: THREE.MeshPhysicalMaterial[] = [];
-  const pleuraMaterials: THREE.MeshPhysicalMaterial[] = [];
   const morphed: THREE.Mesh[] = [];
   const shift: P2 = [0, 0];
-  /** 板の頂点の、吸い終わり（T = 1）のずれ（重ね合わせの形） */
+  /** 板の頂点の、2つの形のずれ（重ね合わせ）: 安静呼吸の吸い終わりの実測の動き・深呼吸で足す胸郭の広がり */
   const addMorph = (plane: BreathPlane, geometry: THREE.BufferGeometry) => {
     const position = geometry.getAttribute("position") as THREE.BufferAttribute;
-    const delta = new Float32Array(position.count * 3);
-    for (let i = 0; i < position.count; i++) {
-      breathShift(plane, position.getX(i), position.getY(i), 1, shift);
-      delta[i * 3] = shift[0];
-      delta[i * 3 + 1] = shift[1];
-    }
-    geometry.morphAttributes.position = [new THREE.Float32BufferAttribute(delta, 3)];
+    const targets = [[1, 0], [0, 1]].map(([T, R]) => {
+      const delta = new Float32Array(position.count * 3);
+      for (let i = 0; i < position.count; i++) {
+        breathShift(plane, position.getX(i), position.getY(i), T, shift, R);
+        delta[i * 3] = shift[0];
+        delta[i * 3 + 1] = shift[1];
+      }
+      return new THREE.Float32BufferAttribute(delta, 3);
+    });
+    geometry.morphAttributes.position = targets;
     geometry.morphTargetsRelative = true;
     geometry.computeBoundingSphere();
     if (geometry.boundingSphere) geometry.boundingSphere.radius += 6;
@@ -340,7 +338,6 @@ export function buildBreathing(): BreathModel {
       const look = LOOK[region.cat] ?? { color: "#ff00ff" };
       const cap = physical(look.color, look.roughness ?? 0.6, look.clearcoat ?? 0, look.grain ? grain(look.grain) : null);
       if (region.cat === "lung") lungMaterials.push(cap);
-      if (region.cat === "pleural-space") pleuraMaterials.push(cap);
       const geometry = slab(region.shapes, D, 0, 0.42, true, () => 0.42);
       addMorph(plane, geometry);
       const mesh = new THREE.Mesh(geometry, [cap, region.cat === "skin" ? skinSide : sideWall]);
@@ -399,9 +396,11 @@ export function buildBreathing(): BreathModel {
   }
   const chestFront: P2 = [C.sagittal.hi.at(2) + 2.2, 2];
   const bellyFront: P2 = [C.sagittal.hi.at(-14) + 1.4, -14];
+  /** 深呼吸で足す胸郭の広がりの今の重み */
+  let R = 0;
   /** 面の上の点 p を今のずれで動かした所 */
   const moved = (plane: BreathPlane, p: P2, T: number): P2 => {
-    breathShift(plane, p[0], p[1], T, shift);
+    breathShift(plane, p[0], p[1], T, shift, R);
     return [p[0] + shift[0], p[1] + shift[1]];
   };
   const add = (p: P2, d: P2): P2 => [p[0] + d[0], p[1] + d[1]];
@@ -436,10 +435,11 @@ export function buildBreathing(): BreathModel {
   tag("coronal", "脾臓", "organ", centroid("coronal", "spleen"), { term: "spleen", minor: true });
   tag("coronal", "胃", "organ", centroid("coronal", "stomach"), { term: "stomach", minor: true });
   tag("coronal", "横隔膜が縮んで下がる", "note", add(domeL, [0, -4.2]), { phase: "in" });
-  tag("coronal", "肋骨が上がり、胸郭が広がる", "note", add(wallR, [-1.2, 3.6]), { phase: "in", wide: true });
+  tag("coronal", "肋骨が上がり、胸郭が広がる", "note", add(wallR, [-1.2, 3.6]), { phase: "in", wide: true, depth: "deep" });
+  tag("coronal", "胸壁はほとんど動かない", "note", add(wallR, [-1.2, 3.6]), { phase: "in", wide: true, depth: "quiet", note: "安静呼吸は主に横隔膜" });
   tag("coronal", "空気が入る", "note", [2.6, 20.6], { phase: "in", wide: true });
   tag("coronal", "横隔膜がゆるんで上がる", "note", add(domeL, [0, -4.2]), { phase: "out" });
-  tag("coronal", "胸郭が弾性で戻る", "note", add(wallR, [-1.2, 3.6]), { phase: "out", wide: true });
+  tag("coronal", "胸郭が弾性で戻る", "note", add(wallR, [-1.2, 3.6]), { phase: "out", wide: true, depth: "deep" });
   tag("coronal", "空気が出る", "note", [2.6, 20.6], { phase: "out", wide: true });
   // 矢状断
   tag("sagittal", "右肺", "chamber", [2, 8], { term: "lung" });
@@ -450,10 +450,11 @@ export function buildBreathing(): BreathModel {
   tag("sagittal", "肋骨横隔洞", "organ", nearestOn("sagittal", "pleural-space", [-8, -12]), { term: "costodiaphragmatic-recess", note: "胸膜腔のすき間" });
   tag("sagittal", "斜裂", "note", nearestOn("sagittal", "fissure", [0, 0]), { term: "oblique-fissure", minor: true });
   tag("sagittal", "横隔膜が縮んで下がる", "note", add(domeS, [0, -4.4]), { phase: "in" });
-  tag("sagittal", "肋骨が上がり、胸郭が広がる", "note", add(chestFront, [0.6, 3.4]), { phase: "in", note: "胸の前の壁が前・上へ" });
+  tag("sagittal", "肋骨が上がり、胸郭が広がる", "note", add(chestFront, [0.6, 3.4]), { phase: "in", note: "胸の前の壁が前・上へ", depth: "deep" });
+  tag("sagittal", "胸壁はほとんど動かない", "note", add(chestFront, [0.6, 3.4]), { phase: "in", note: "安静呼吸は主に横隔膜", depth: "quiet" });
   tag("sagittal", "腹が前へ出る", "note", add(bellyFront, [1.2, -1.8]), { phase: "in", minor: true });
   tag("sagittal", "横隔膜がゆるんで上がる", "note", add(domeS, [0, -4.4]), { phase: "out" });
-  tag("sagittal", "胸郭が弾性で戻る", "note", add(chestFront, [0.6, 3.4]), { phase: "out" });
+  tag("sagittal", "胸郭が弾性で戻る", "note", add(chestFront, [0.6, 3.4]), { phase: "out", depth: "deep" });
 
   // ---------------------------------------------------------------- 空気の流れ（前頭断の気管・気管支）
   const airShapes = shapesOf("coronal", "air");
@@ -499,7 +500,7 @@ export function buildBreathing(): BreathModel {
   /** 流れる速さ（細い所ほど速い: 気管 > 気管支 > 肺の奥） */
   const paceAt = (path: Path2, s: number) => (s < tracheaLength ? 1.5 : 1.5 - 1.0 * smoothstep(tracheaLength, path.length * 0.85, s));
   const INHALE_RGB = [0.42, 0.84, 1.0];
-  const INFLATED = new THREE.Color("#fbd0cf");
+  const INFLATED = new THREE.Color("#f0c0bb");
   const EXHALE_RGB = [0.88, 0.9, 0.93];
   let airMix = 1;
 
@@ -535,22 +536,23 @@ export function buildBreathing(): BreathModel {
     clear,
     plane: "coronal",
     show: { flow: true, arrows: true },
+    deep: false,
     arrows: { inhale: arrows.coronal.inhale.map((a) => a.group), exhale: arrows.coronal.exhale.map((a) => a.group) },
     setPlane(plane) {
       model.plane = plane;
       groups.coronal.visible = plane === "coronal";
       groups.sagittal.visible = plane === "sagittal";
     },
-    update(breath, flow, dt) {
+    update(breath, flow, dt, ribs = 0) {
       const T = breath;
-      for (const mesh of morphed) mesh.morphTargetInfluences![0] = T;
-      // 肺は空気が入ると明るく（肺胞がふくらむ）、胸膜腔は吸うほど陰圧（紫がかる）
-      const fullness = Math.min(1, Math.max(0, T));
-      for (const m of lungMaterials) m.color.set("#e8a3a4").lerp(INFLATED, fullness * 0.9);
-      for (const m of pleuraMaterials) {
-        m.emissive.set("#5b3fc4");
-        m.emissiveIntensity = 0.1 + 0.45 * fullness;
+      R = ribs;
+      for (const mesh of morphed) {
+        mesh.morphTargetInfluences![0] = T;
+        mesh.morphTargetInfluences![1] = R;
       }
+      // 肺は空気が入ると少し明るく（肺胞がふくらむ。深呼吸でいちばん）
+      const fullness = Math.min(1, Math.max(0, T / DEEP_SECTION));
+      for (const m of lungMaterials) m.color.set(LOOK.lung.color).lerp(INFLATED, fullness * 0.75);
       // 矢印: 吸うとき（赤・水色）／吐くとき（灰色）。流れの強さに合わせて出し入れ
       const strength = Math.min(1, Math.abs(flow) * 1.6);
       const grow = (x: number) => {
@@ -559,6 +561,9 @@ export function buildBreathing(): BreathModel {
       };
       const gin = grow(flow);
       const gout = grow(-flow);
+      // 胸壁の矢印は深呼吸のときだけ
+      const wallIn = model.deep ? gin : 0;
+      const wallOut = model.deep ? gout : 0;
       const cor = arrows.coronal;
       const dR = moved("coronal", domeR, T);
       const dL = moved("coronal", domeL, T);
@@ -566,23 +571,23 @@ export function buildBreathing(): BreathModel {
       const wL = moved("coronal", wallL, T);
       cor.inhale[0].set(add(dR, [0, 0.6]), add(dR, [0, -2.6]), gin);
       cor.inhale[1].set(add(dL, [0, 0.6]), add(dL, [0, -2.6]), gin);
-      cor.inhale[2].set(wR, add(wR, [-2.4, 1.2]), gin);
-      cor.inhale[3].set(wL, add(wL, [2.4, 1.2]), gin);
+      cor.inhale[2].set(wR, add(wR, [-2.4, 1.2]), wallIn);
+      cor.inhale[3].set(wL, add(wL, [2.4, 1.2]), wallIn);
       cor.inhale[4].set([0, 23.6], [0, 19.4], gin);
       cor.exhale[0].set(add(dR, [0, -2.6]), add(dR, [0, 0.4]), gout);
       cor.exhale[1].set(add(dL, [0, -2.6]), add(dL, [0, 0.4]), gout);
-      cor.exhale[2].set(add(wR, [-2.4, 1.2]), wR, gout);
-      cor.exhale[3].set(add(wL, [2.4, 1.2]), wL, gout);
+      cor.exhale[2].set(add(wR, [-2.4, 1.2]), wR, wallOut);
+      cor.exhale[3].set(add(wL, [2.4, 1.2]), wL, wallOut);
       cor.exhale[4].set([0, 19.4], [0, 23.6], gout);
       const sag = arrows.sagittal;
       const dS = moved("sagittal", domeS, T);
       const cF = moved("sagittal", chestFront, T);
       const bF = moved("sagittal", bellyFront, T);
       sag.inhale[0].set(add(dS, [0, 0.6]), add(dS, [0, -2.6]), gin);
-      sag.inhale[1].set(cF, add(cF, [2.2, 1.2]), gin);
+      sag.inhale[1].set(cF, add(cF, [2.2, 1.2]), wallIn);
       sag.inhale[2].set(bF, add(bF, [2.0, 0]), gin * 0.9);
       sag.exhale[0].set(add(dS, [0, -2.6]), add(dS, [0, 0.4]), gout);
-      sag.exhale[1].set(add(cF, [2.2, 1.2]), cF, gout);
+      sag.exhale[1].set(add(cF, [2.2, 1.2]), cF, wallOut);
       sag.exhale[2].set(add(bF, [2.0, 0]), bF, gout * 0.9);
 
       // 札は動く形について行く

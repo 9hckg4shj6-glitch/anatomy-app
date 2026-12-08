@@ -306,8 +306,11 @@ export function slab(list: SectionShape[], depth: number, front = 0, maxEdge = 0
   return geometry;
 }
 
-/** 断面の手ざわり（筋の線維・骨の小さな穴・脳のまだら・やわらかい組織のむら）。色に掛ける白っぽい模様 */
-export type Grain = "fiber" | "bone" | "mottle" | "soft" | "alveoli" | "marrow";
+/**
+ * 断面の手ざわり（筋の線維・骨の小さな穴・脳のまだら・やわらかい組織のむら）。色に掛ける白っぽい模様。
+ * fat: 脂肪の小葉（丸い粒と細い隔壁）。sponge: 肺の切り口（ふぞろいな小さな空気の穴と細気管支・小さな血管、明るさのむら）
+ */
+export type Grain = "fiber" | "bone" | "mottle" | "soft" | "alveoli" | "marrow" | "fat" | "sponge";
 
 const grainCache = new Map<Grain, THREE.Texture | null>();
 
@@ -361,6 +364,83 @@ export function grain(kind: Grain): THREE.Texture | null {
           g.stroke();
         });
       }
+    } else if (kind === "fat") {
+      // 脂肪の小葉: 少しずつ色の違う丸い粒が詰まり、そのすき間が細い隔壁（結合組織）になる
+      for (let i = 0; i < 150; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 9 + rnd() * 13;
+        const ry = r * (0.75 + rnd() * 0.4);
+        const turn = rnd() * Math.PI;
+        const shade = Math.round(238 + rnd() * 17);
+        wrap((dx, dy) => {
+          g.fillStyle = `rgb(${shade},${shade - 2},${shade - 10})`;
+          g.strokeStyle = "rgba(196,170,140,0.55)";
+          g.lineWidth = 1.1;
+          g.beginPath();
+          g.ellipse(x + dx, y + dy, r, ry, turn, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        });
+      }
+    } else if (kind === "sponge") {
+      // 肺の切り口: 明るさのむら（空気の多い所・少ない所）の上に、ふぞろいな小さな空気の穴（肺胞・肺胞管）、
+      // ところどころ細気管支（白い壁の小さな輪）と小さな血管（赤い点）
+      for (let i = 0; i < 70; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 14 + rnd() * 30;
+        const light = rnd() < 0.5;
+        wrap((dx, dy) => {
+          const gradient = g.createRadialGradient(x + dx, y + dy, 0, x + dx, y + dy, r);
+          gradient.addColorStop(0, light ? "rgba(255,255,255,0.7)" : "rgba(214,196,196,0.45)");
+          gradient.addColorStop(1, "rgba(255,255,255,0)");
+          g.fillStyle = gradient;
+          g.fillRect(x + dx - r, y + dy - r, r * 2, r * 2);
+        });
+      }
+      for (let i = 0; i < 2600; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 0.6 + rnd() * rnd() * 2.6;
+        const ry = r * (0.5 + rnd() * 0.7);
+        const turn = rnd() * Math.PI;
+        const shade = Math.round(150 + rnd() * 60);
+        wrap((dx, dy) => {
+          g.fillStyle = `rgba(${shade},${shade - 40},${shade - 38},0.42)`;
+          g.beginPath();
+          g.ellipse(x + dx, y + dy, r, ry, turn, 0, Math.PI * 2);
+          g.fill();
+        });
+      }
+      for (let i = 0; i < 14; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 2.4 + rnd() * 3;
+        const ry = r * (0.6 + rnd() * 0.4);
+        const turn = rnd() * Math.PI;
+        wrap((dx, dy) => {
+          g.fillStyle = "rgba(120,70,70,0.55)";
+          g.strokeStyle = "rgba(255,250,245,0.9)";
+          g.lineWidth = 1.2;
+          g.beginPath();
+          g.ellipse(x + dx, y + dy, r, ry, turn, 0, Math.PI * 2);
+          g.fill();
+          g.stroke();
+        });
+      }
+      for (let i = 0; i < 26; i++) {
+        const x = rnd() * N;
+        const y = rnd() * N;
+        const r = 0.9 + rnd() * 1.6;
+        const color = rnd() < 0.6 ? "rgba(176,52,52,0.6)" : "rgba(92,84,150,0.5)";
+        wrap((dx, dy) => {
+          g.fillStyle = color;
+          g.beginPath();
+          g.ellipse(x + dx, y + dy, r, r * 0.8, 0, 0, Math.PI * 2);
+          g.fill();
+        });
+      }
     } else if (kind === "marrow") {
       // 海綿質: 骨梁の網目（白い細い線）のすき間に赤みのある髄
       for (let i = 0; i < 260; i++) {
@@ -409,7 +489,7 @@ export function grain(kind: Grain): THREE.Texture | null {
     const t = new THREE.CanvasTexture(canvas);
     t.wrapS = t.wrapT = THREE.RepeatWrapping;
     t.colorSpace = THREE.SRGBColorSpace;
-    const scale = kind === "fiber" ? 0.45 : kind === "bone" ? 0.35 : kind === "alveoli" ? 0.5 : kind === "marrow" ? 0.6 : 0.25;
+    const scale = kind === "fiber" ? 0.45 : kind === "bone" ? 0.35 : kind === "alveoli" ? 0.5 : kind === "marrow" ? 0.6 : kind === "fat" ? 0.4 : kind === "sponge" ? 0.3 : 0.25;
     t.repeat.set(scale, scale);
     t.anisotropy = 4;
     texture = t;
