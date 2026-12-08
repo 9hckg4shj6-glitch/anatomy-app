@@ -10,6 +10,7 @@ import { loadKidney } from "../kidney/index.mjs";
 import { loadLung } from "../lung/index.mjs";
 import { loadEar } from "../ear/index.mjs";
 import { gangliaNames, makeGanglia } from "../nerves/ganglia.mjs";
+import { pathNames, makePaths } from "../paths/index.mjs";
 
 const VERSION = 1;
 const CACHE = path.join(ZA_DIR, "anchors.json");
@@ -101,6 +102,9 @@ function clip(positions, indices, keep) {
  * 返り値: { names: 部品ID → 名前, mesh(id): 骨に合わせた形, all: 読んだ形すべて（合わせ込み前）, pairs: 合わせた骨の組 }
  */
 export async function loadZa(bpNames, bpMesh) {
+  // 呼んだ側があとで Z-Anatomy の名前を同じ Map に足すので、BodyParts3D の名前をここで写しておく（道すじの目印を名前で引くため）
+  // （2回目に呼ばれるときは混ざっていることがあるので、Z-Anatomy から作った部品 ZA_・ZS_・ZP_・ZK_・ZL_・ZE_ を除く）
+  const bpOnly = new Map([...bpNames].filter(([id]) => !/^Z[A-Z]_/.test(id)));
   const all = [];
   const ids = new Set();
   for (const file of ZA_FILES) all.push(...(await readZaFile(file, ids)));
@@ -142,6 +146,45 @@ export async function loadZa(bpNames, bpMesh) {
   // 交感神経幹の神経節の模式の形（Z-Anatomy の幹の上に作る。scripts/nerves/ganglia.mjs）
   const ganglia = gangliaNames();
   for (const [id, name] of ganglia) names.set(id, name);
+  // 道すじの管（横隔神経・反回神経など。今ある形の位置から道すじを決めて作る。scripts/paths/）
+  const pathIds = pathNames();
+  for (const [id, name] of pathIds) names.set(id, name);
+  let pathShapes = null;
+  const pathOf = (id) => {
+    if (!pathShapes) {
+      // 目印の形を名前で引く（BodyParts3D を先に。同じ名前の部品はまとめる。無ければ Z-Anatomy の骨に合わせた形）
+      const bpIds = new Map();
+      for (const [bpId, name] of bpOnly) bpIds.set(name.toLowerCase(), [...(bpIds.get(name.toLowerCase()) ?? []), bpId]);
+      const shape = (name) => {
+        const list = bpIds.get(name);
+        if (list) {
+          const meshes = list.map(bpMesh);
+          const indices = [];
+          let offset = 0;
+          for (const m of meshes) {
+            for (const i of m.indices) indices.push(i + offset);
+            offset += m.positions.length / 3;
+          }
+          return { positions: concat(meshes), indices };
+        }
+        const za = all.find((m) => m.name === name);
+        if (!za) throw new Error(`道すじ: 目印の形「${name}」がありません`);
+        return whole(za.id);
+      };
+      pathShapes = new Map();
+      for (const [pid, made] of makePaths(shape)) {
+        const positions = new Float32Array(made.positions);
+        const indices = orient(positions, new Uint32Array(made.indices));
+        const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+        for (let i = 0; i < positions.length; i++) {
+          lo[i % 3] = Math.min(lo[i % 3], positions[i]);
+          hi[i % 3] = Math.max(hi[i % 3], positions[i]);
+        }
+        pathShapes.set(pid, { name: pathIds.get(pid), positions, indices, normals: vertexNormals(positions, indices), bounds: [lo, hi], lines: made.lines });
+      }
+    }
+    return pathShapes.get(id);
+  };
   const warped = new Map();
   const gangliaOf = (side) => {
     const key = `ganglia:${side}`;
@@ -165,6 +208,7 @@ export async function loadZa(bpNames, bpMesh) {
     if (kidney.has(id)) return kidney.mesh(id);
     if (lung.has(id)) return lung.mesh(id);
     if (ear.has(id)) return ear.mesh(id);
+    if (pathIds.has(id)) return pathOf(id);
     if (ganglia.has(id)) {
       const [, slug, side] = id.match(/^ZS_(.+)_([rl])$/);
       return { name: ganglia.get(id), ...gangliaOf(side === "r" ? "right" : "left")[slug] };

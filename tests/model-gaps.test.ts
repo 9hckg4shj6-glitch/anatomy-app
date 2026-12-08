@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error 型定義の無いビルド用スクリプト
 import { gapReport } from "../scripts/model-gaps.mjs";
+// @ts-expect-error 型定義の無いビルド用スクリプト
+import { pathNames, pathSystems } from "../scripts/paths/index.mjs";
 import pins from "../content/pins.json";
 import indexJson from "../public/models/index.json";
 
@@ -17,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(181);
+    expect(todo).toBeLessThanOrEqual(176);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -65,6 +67,32 @@ describe("模型とピンの欠けの台帳", () => {
     expect(meanZ("vallate-papillae")).toBeGreaterThan(meanZ("terminal-sulcus-of-tongue"));
     expect(meanZ("fungiform-papillae")).toBeGreaterThan(meanZ("vallate-papillae") + 0.02);
     expect(Math.abs(P["foliate-papillae"].at[0][0])).toBeGreaterThan(0.015);
+  });
+
+  it("段階2 その1の道すじの管（横隔神経・心膜横隔動脈・反回神経・上喉頭神経・動脈管索）は形を持ち、局所解剖の語の部品は神経系・循環器系の GLB にある", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; homes?: string[] }> }).terms;
+    const want: Record<string, number> = {
+      "phrenic-nerve": 2, "pericardiacophrenic-artery": 2, "recurrent-laryngeal-nerve": 2, "superior-laryngeal-nerve": 2, "ligamentum-arteriosum": 1,
+    };
+    for (const [id, n] of Object.entries(want)) {
+      expect(terms[id]?.elements.length, id).toBe(n);
+      expect(terms[id].elements.every((e) => e.startsWith("ZP_")), id).toBe(true);
+    }
+    expect(terms["phrenic-nerve"].homes).toEqual(["nervous"]);
+    expect(terms["pericardiacophrenic-artery"].homes).toEqual(["cardiovascular"]);
+    expect(terms["ligamentum-arteriosum"].homes).toEqual(["cardiovascular"]);
+    expect(terms["recurrent-laryngeal-nerve"].homes).toBeUndefined();
+    // 局所解剖の GLB は作らない
+    expect((indexJson as unknown as { systems: Record<string, unknown> }).systems.regional).toBeUndefined();
+  });
+
+  it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {
+    const names = pathNames() as Map<string, string>;
+    const systems = pathSystems() as Map<string, string>;
+    expect([...names.keys()].sort()).toEqual([...systems.keys()].sort());
+    expect(names.get("ZP_phrenic_nerve_r")).toBe("right phrenic nerve");
+    expect(names.get("ZP_ligamentum_arteriosum")).toBe("ligamentum arteriosum");
+    expect(systems.get("ZP_pericardiacophrenic_artery_l")).toBe("cardiovascular");
   });
 
   it("右脚は左脚より長く下へのびる（第3腰椎と第2腰椎）", () => {

@@ -32,8 +32,9 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
     expect(on("cervical-plexus")).toBe("cervical-plexus");
     expect(on("ansa-cervicalis")).toBe("cervical-plexus");
-    expect(on("recurrent-laryngeal-nerve")).toBe("recurrent-laryngeal");
-    expect(on("superior-laryngeal-nerve")).toBe("recurrent-laryngeal");
+    // 反回神経・上喉頭神経は 2026-12-08 から道すじの管（3D。docs/模型とピンの欠け.md 段階2）。平面図の名前としては残る
+    expect(on("recurrent-laryngeal-nerve")).toBeUndefined();
+    expect(on("superior-laryngeal-nerve")).toBeUndefined();
     expect(on("lumbar-plexus")).toBe("lumbar-plexus");
     expect(on("subcostal-nerve")).toBe("lumbar-plexus");
     expect(on("sacral-plexus")).toBe("sacral-plexus");

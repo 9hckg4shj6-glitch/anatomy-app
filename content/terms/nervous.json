@@ -1981,17 +1981,17 @@
         },
         {
           "id": "recurrent-laryngeal-nerve", "ja": "反回神経", "yomi": "はんかいしんけい", "en": "recurrent laryngeal nerve", "enAlt": ["inferior laryngeal nerve"], "la": "nervus laryngeus recurrens",
-          "plate": "recurrent-laryngeal", "level": 1,
+          "parts": ["za:recurrent laryngeal nerve"], "level": 1, "schematic": true,
           "kanji": "反り返って回る（上へ戻る）神経",
           "etym": "recurrent ← re-「戻る」＋ currere「走る」（ラテン語）、laryngeal「喉頭の」",
-          "note": "迷走神経（vagus nerve）の枝（branch）。左は大動脈弓（arch of aorta）（動脈管索（ligamentum arteriosum）のすぐ外側（lateral））の下を、右は右鎖骨下動脈（right subclavian artery）の下を後ろへ回って反転し、気管（trachea）と食道（esophagus）の間の溝を上って喉頭（larynx）に入る（喉頭に入ってからを下喉頭神経という）。輪状甲状筋以外のすべての喉頭の筋（muscle）を動かし、声門（glottis）より下の喉頭の粘膜（mucosa）の感覚（sensation）を伝える。左は長く胸（chest）の中を通るので、大動脈瘤・肺癌のリンパ節転移（lymph node metastasis）・甲状腺（thyroid gland）の手術で傷みやすく、傷むと声帯（vocal cord）が動かず声がかすれる（嗄声。反回神経まひ）。"
+          "note": "迷走神経（vagus nerve）の枝（branch）。左は大動脈弓（arch of aorta）（動脈管索（ligamentum arteriosum）のすぐ外側（lateral））の下を、右は右鎖骨下動脈（right subclavian artery）の下を後ろへ回って反転し、気管（trachea）と食道（esophagus）の間の溝を上って喉頭（larynx）に入る（喉頭に入ってからを下喉頭神経という）。輪状甲状筋以外のすべての喉頭の筋（muscle）を動かし、声門（glottis）より下の喉頭の粘膜（mucosa）の感覚（sensation）を伝える。左は長く胸（chest）の中を通るので、大動脈瘤・肺癌のリンパ節転移（lymph node metastasis）・甲状腺（thyroid gland）の手術で傷みやすく、傷むと声帯（vocal cord）が動かず声がかすれる（嗄声。反回神経まひ）。3Dでは、迷走神経から出て右は右鎖骨下動脈の下、左は動脈管索の外側で大動脈弓の下をくぐり、気管と食道の間の溝を上る模式の管で示す。"
         },
         {
           "id": "superior-laryngeal-nerve", "ja": "上喉頭神経", "yomi": "じょうこうとうしんけい", "en": "superior laryngeal nerve", "la": "nervus laryngeus superior",
-          "plate": "recurrent-laryngeal", "level": 2,
+          "parts": ["za:superior laryngeal nerve"], "level": 2, "schematic": true,
           "kanji": "喉頭の上の方へ行く神経",
           "etym": "superior「上の」＋ laryngeal「喉頭の」",
-          "note": "迷走神経（vagus nerve）が頚静脈孔（jugular foramen）のすぐ下の下神経節から出す枝（branch）。内頚動脈（internal carotid artery）の後ろを内下方（inferomedial）へ下り、喉頭（larynx）の上で内枝（internal branch）と外枝（external branch）に分かれる。太い内枝は甲状舌骨膜（thyrohyoid membrane）を貫いて、声門（glottis）より上の喉頭の粘膜（mucosa）の感覚（sensation）を伝える（異物が触れると咳が出る）。細い外枝は輪状甲状筋（cricothyroid）を動かして声帯（vocal cord）を張る（高い声）。"
+          "note": "迷走神経（vagus nerve）が頚静脈孔（jugular foramen）のすぐ下の下神経節から出す枝（branch）。内頚動脈（internal carotid artery）の後ろを内下方（inferomedial）へ下り、喉頭（larynx）の上で内枝（internal branch）と外枝（external branch）に分かれる。太い内枝は甲状舌骨膜（thyrohyoid membrane）を貫いて、声門（glottis）より上の喉頭の粘膜（mucosa）の感覚（sensation）を伝える（異物が触れると咳が出る）。細い外枝は輪状甲状筋（cricothyroid）を動かして声帯（vocal cord）を張る（高い声）。3Dでは、内枝と外枝に分かれる模式の管で示す。"
         }
       ]
     },

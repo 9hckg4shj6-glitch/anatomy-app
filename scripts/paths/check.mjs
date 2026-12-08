@@ -1,0 +1,96 @@
+// 道すじの管（scripts/paths/index.mjs）を確かめる絵: node scripts/paths/check.mjs [名前の一部] → data-raw/paths/<場面>-<向き>.png
+// 目印の形（筋・血管・器官）と一緒に、作った管を濃い色で描く。座標は scripts/pins/geometry.mjs と同じ。
+import fs from "node:fs";
+import path from "node:path";
+import { loadDb, db, makeFrame, render } from "../pins/geometry.mjs";
+import { pathNames } from "./index.mjs";
+
+const ROOT = path.resolve(import.meta.dirname, "../..");
+const OUT = path.join(ROOT, "data-raw/paths");
+fs.mkdirSync(OUT, { recursive: true });
+await loadDb({ za: true });
+const { elementNames, mesh } = db();
+const ids = new Map();
+for (const [id, name] of elementNames) ids.set(name.toLowerCase(), [...(ids.get(name.toLowerCase()) ?? []), id]);
+const byName = (name, color) => {
+  const list = ids.get(name);
+  if (!list) throw new Error(`no ${name}`);
+  return list.map((id) => ({ ...mesh(id), color }));
+};
+const C = { muscle: "#c9a08f", artery: "#d77a7a", vein: "#7d93c9", nerve: "#e6cf8a", organ: "#d8cbb8", bone: "#ece4d2", air: "#b9d2e6", path: "#1a7f37", path2: "#7b2cbf" };
+const sides = (fn) => ["right", "left"].flatMap(fn);
+
+const SCENES = [
+  {
+    name: "phrenic",
+    views: ["ant", "lat", { f: [-1, 0, 0], u: [0, 1, 0] }],
+    frame: [-0.09, 1.0, 0.09, 1.45],
+    context: () => [
+      ...sides((s) => byName(`${s} scalenus anterior`, C.muscle)),
+      ...sides((s) => byName(`${s} subclavian artery`, C.artery)),
+      ...sides((s) => byName(`${s} subclavian vein`, C.vein)),
+      ...sides((s) => byName(`${s} brachiocephalic vein`, C.vein)),
+      ...byName("superior vena cava", C.vein),
+      ...byName("arch of aorta", C.artery),
+      ...byName("fibrous pericardium", C.organ),
+      ...byName("diaphragm", C.muscle),
+      ...byName("inferior vena cava", C.vein),
+      ...sides((s) => byName(`${s} internal thoracic artery`, C.artery)),
+      ...sides((s) => byName(`${s} vagus nerve (x)`, C.nerve)),
+    ],
+    paths: [["phrenic_nerve", C.path], ["pericardiacophrenic_artery", C.path2]],
+  },
+  {
+    name: "recurrent",
+    views: ["ant", "post", "lat", { f: [-1, 0, 0], u: [0, 1, 0] }],
+    frame: [-0.05, 1.25, 0.05, 1.42],
+    context: () => [
+      ...byName("trachea", C.air),
+      ...byName("esophagus", C.organ),
+      ...byName("cricoid cartilage", C.bone),
+      ...byName("thyroid cartilage", C.bone),
+      ...byName("arch of aorta", C.artery),
+      ...byName("brachiocephalic artery", C.artery),
+      ...sides((s) => byName(`${s} subclavian artery`, C.artery)),
+      ...sides((s) => byName(`${s} common carotid artery`, C.artery)),
+      ...byName("pulmonary trunk", C.artery),
+      ...byName("left pulmonary artery", C.artery),
+      ...sides((s) => byName(`${s} vagus nerve (x)`, C.nerve)),
+    ],
+    paths: [["recurrent_laryngeal_nerve", C.path], ["ligamentum_arteriosum", C.path2]],
+  },
+  {
+    name: "superior-laryngeal",
+    views: ["ant", "lat", { f: [-1, 0, 0], u: [0, 1, 0] }],
+    frame: [-0.04, 1.37, 0.04, 1.5],
+    context: () => [
+      ...byName("thyroid cartilage", C.bone),
+      ...byName("cricoid cartilage", C.bone),
+      ...byName("hyoid bone", C.bone),
+      ...sides((s) => byName(`${s} thyrohyoid membrane`, C.organ)),
+      ...sides((s) => byName(`oblique part of ${s} cricothyroid`, C.muscle)),
+      ...sides((s) => byName(`straight part of ${s} cricothyroid`, C.muscle)),
+      ...sides((s) => byName(`${s} internal carotid artery`, C.artery)),
+      ...sides((s) => byName(`${s} vagus nerve (x)`, C.nerve)),
+    ],
+    paths: [["superior_laryngeal_nerve", C.path], ["recurrent_laryngeal_nerve", C.path2]],
+  },
+];
+
+const only = process.argv[2];
+const pathIds = [...pathNames().keys()];
+for (const scene of SCENES) {
+  if (only && !scene.name.includes(only)) continue;
+  const context = scene.context();
+  const made = scene.paths.flatMap(([slug, color]) => pathIds.filter((id) => id === `ZP_${slug}` || id.startsWith(`ZP_${slug}_`)).map((id) => ({ ...mesh(id), color })));
+  const [x0, y0, x1, y1] = scene.frame;
+  const box = { positions: new Float32Array([x0, y0, 0.03, x1, y1, 0.2, x0, y1, 0.03, x1, y0, 0.2]) };
+  for (const [k, view] of scene.views.entries()) {
+    const frame = makeFrame([box], view, 900, 0.02);
+    const tag = typeof view === "string" ? view : `v${k}`;
+    // 管は奥行きで隠れないよう、目印を半透明（ghost）にして管を上に描いた絵と、ふつうの絵の2枚
+    await render({ meshes: [...context, ...made], frame, out: path.join(OUT, `${scene.name}-${tag}.png`), title: `${scene.name} ${tag}` });
+    await render({ meshes: made, ghost: context, frame, out: path.join(OUT, `${scene.name}-${tag}-xray.png`), title: `${scene.name} ${tag} xray` });
+  }
+  console.log(scene.name);
+}

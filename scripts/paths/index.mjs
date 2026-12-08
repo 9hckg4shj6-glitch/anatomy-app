@@ -1,0 +1,510 @@
+// 道すじの管（docs/模型とピンの欠け.md 段階2）: BodyParts3D・Z-Anatomy に形の無い神経・血管を、今ある骨・筋・血管・器官の形の位置から
+// 道すじを決めて、太さを持つ管として作る（scripts/za/index.mjs の loadZa から使う。部品ID は ZP_<slug>_<r|l>、名前は "right phrenic nerve"）。
+// - 道すじの点は座標を手で置かず、目印の形の断面（ある高さの点の範囲）・上下の面から求める（下の PATHS の build）。
+// - 迷走神経（Z-Anatomy）から出る枝があるので、まとめて Z-Anatomy の GLB（CC BY-SA 4.0）に入れる。実物の太さ・枝の数を写したものではない
+//   （語は schematic。説明に「3Dでは…を示す」）。
+// - system: 局所解剖の語（横隔神経・心膜横隔動脈・動脈管索）は局所解剖の GLB が無いので、部品はこの系統の GLB に入れる（scripts/build-models.mjs）。
+// 確かめる絵: node scripts/paths/check.mjs → data-raw/paths/*.png
+import { smooth, tube, merge, add, sub, mul, dot, cross } from "./tube.mjs";
+
+const SIDES = ["right", "left"];
+const sign = (side) => (side === "right" ? -1 : 1);
+const lerp = (a, b, t) => a + (b - a) * t;
+
+/**
+ * 形を名前で引いて、断面などを求める道具。shape(name) は { positions, indices }（モデル座標）を返す。
+ * 名前は小文字（BodyParts3D の "right scalenus anterior"、Z-Anatomy の "right vagus nerve (x)" など）
+ */
+function geometry(shape) {
+  const cache = new Map();
+  const pts = (name) => {
+    if (!cache.has(name)) cache.set(name, shape(name).positions);
+    return cache.get(name);
+  };
+  /** 高さ y の平面と三角形の辺の交わり（形の輪郭の点）。三角形が無い形は ±0.5mm の頂点 */
+  const contour = (name, y) => {
+    const p = pts(name), t = shape(name).indices;
+    const xs = [], zs = [];
+    if (!t) {
+      for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1] - y) <= 0.0005) { xs.push(p[i]); zs.push(p[i + 2]); }
+      return { xs, zs };
+    }
+    for (let i = 0; i < t.length; i += 3) {
+      for (const [a, b] of [[t[i], t[i + 1]], [t[i + 1], t[i + 2]], [t[i + 2], t[i]]]) {
+        const ya = p[a * 3 + 1] - y, yb = p[b * 3 + 1] - y;
+        if ((ya < 0) === (yb < 0) || ya === yb) continue;
+        const f = ya / (ya - yb);
+        xs.push(p[a * 3] + (p[b * 3] - p[a * 3]) * f);
+        zs.push(p[a * 3 + 2] + (p[b * 3 + 2] - p[a * 3 + 2]) * f);
+      }
+    }
+    return { xs, zs };
+  };
+  /** 高さ y の断面（輪郭の点）。点が無ければ ±band の頂点（細い神経の形など）、それも無ければ band を広げる */
+  const sec = (name, y, band = 0.0015) => {
+    const p = pts(name);
+    const exact = contour(name, y);
+    for (let b = band; b <= 0.006; b *= 1.5) {
+      const xs = [...exact.xs], zs = [...exact.zs];
+      if (xs.length < 3) for (let i = 0; i < p.length; i += 3) if (Math.abs(p[i + 1] - y) <= b) { xs.push(p[i]); zs.push(p[i + 2]); }
+      if (xs.length >= 3) {
+        const avg = (a) => a.reduce((s, v) => s + v, 0) / a.length;
+        return { x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs), cx: avg(xs), cz: avg(zs), xs, zs };
+      }
+    }
+    throw new Error(`道すじ: ${name} に高さ ${y.toFixed(3)} の断面がありません`);
+  };
+  /** 左右の面 x = v の近くの点（±band）の範囲（鎖骨下動脈のように横へ走る管の断面） */
+  const across = (name, v, band = 0.002) => {
+    const p = pts(name);
+    let y0 = Infinity, y1 = -Infinity, z0 = Infinity, z1 = -Infinity;
+    for (let i = 0; i < p.length; i += 3) {
+      if (Math.abs(p[i] - v) > band) continue;
+      y0 = Math.min(y0, p[i + 1]); y1 = Math.max(y1, p[i + 1]); z0 = Math.min(z0, p[i + 2]); z1 = Math.max(z1, p[i + 2]);
+    }
+    if (y0 === Infinity) throw new Error(`道すじ: ${name} に x = ${v.toFixed(3)} の断面がありません`);
+    return { y0, y1, z0, z1, cy: (y0 + y1) / 2, cz: (z0 + z1) / 2 };
+  };
+  /** (x, z) の真上・真下の面の高さ（半径 r の中の点の最大・最小の y）。無ければ null */
+  const column = (name, x, z, r = 0.003) => {
+    const p = pts(name);
+    let lo = Infinity, hi = -Infinity;
+    for (let i = 0; i < p.length; i += 3) {
+      if (Math.hypot(p[i] - x, p[i + 2] - z) > r) continue;
+      lo = Math.min(lo, p[i + 1]); hi = Math.max(hi, p[i + 1]);
+    }
+    return lo === Infinity ? null : { lo, hi };
+  };
+  /** 形の点の平均（filter で点を選べる） */
+  const center = (name, filter = () => true) => {
+    const p = pts(name);
+    const s = [0, 0, 0];
+    let n = 0;
+    for (let i = 0; i < p.length; i += 3) {
+      if (!filter(p[i], p[i + 1], p[i + 2])) continue;
+      s[0] += p[i]; s[1] += p[i + 1]; s[2] += p[i + 2]; n++;
+    }
+    if (!n) throw new Error(`道すじ: ${name} に条件に合う点がありません`);
+    return s.map((v) => v / n);
+  };
+  const bounds = (name) => {
+    const p = pts(name);
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+    for (let i = 0; i < p.length; i++) { lo[i % 3] = Math.min(lo[i % 3], p[i]); hi[i % 3] = Math.max(hi[i % 3], p[i]); }
+    return { lo, hi };
+  };
+  /** 断面の中で、向き (dx, dz) にいちばん出ている所（その近く 1.5mm の点の平均） */
+  const extreme = (name, y, dx, dz) => {
+    const s = sec(name, y);
+    let best = -Infinity;
+    for (let i = 0; i < s.xs.length; i++) best = Math.max(best, s.xs[i] * dx + s.zs[i] * dz);
+    let x = 0, z = 0, n = 0;
+    for (let i = 0; i < s.xs.length; i++) if (s.xs[i] * dx + s.zs[i] * dz > best - 0.0015) { x += s.xs[i]; z += s.zs[i]; n++; }
+    return [x / n, y, z / n];
+  };
+  /** 断面の中で、前後の位置 z の近く（±band）の点のうち、s の側（右 -1・左 +1）にいちばん出ている x。無ければ null */
+  const sideAt = (name, y, z, s, band = 0.005) => {
+    const c = sec(name, y);
+    let best = null;
+    for (let i = 0; i < c.xs.length; i++) if (Math.abs(c.zs[i] - z) <= band && (best === null || c.xs[i] * s > best * s)) best = c.xs[i];
+    return best;
+  };
+  return { shape, pts, sec, across, column, center, bounds, extreme, sideAt };
+}
+
+/** 点 p にいちばん近い三角形 (a, b, c) の上の点（Ericson『Real-Time Collision Detection』5.1.5） */
+function closestOnTriangle(p, a, b, c) {
+  const ab = sub(b, a), ac = sub(c, a), ap = sub(p, a);
+  const d1 = dot(ab, ap), d2 = dot(ac, ap);
+  if (d1 <= 0 && d2 <= 0) return a;
+  const bp = sub(p, b), d3 = dot(ab, bp), d4 = dot(ac, bp);
+  if (d3 >= 0 && d4 <= d3) return b;
+  const vc = d1 * d4 - d3 * d2;
+  if (vc <= 0 && d1 >= 0 && d3 <= 0) return add(a, mul(ab, d1 / (d1 - d3)));
+  const cp = sub(p, c), d5 = dot(ab, cp), d6 = dot(ac, cp);
+  if (d6 >= 0 && d5 <= d6) return c;
+  const vb = d5 * d2 - d1 * d6;
+  if (vb <= 0 && d2 >= 0 && d6 <= 0) return add(a, mul(ac, d2 / (d2 - d6)));
+  const va = d3 * d6 - d5 * d4;
+  if (va <= 0 && d4 - d3 >= 0 && d5 - d6 >= 0) return add(b, mul(sub(c, b), (d4 - d3) / (d4 - d3 + (d5 - d6))));
+  const denom = 1 / (va + vb + vc);
+  return add(a, add(mul(ab, vb * denom), mul(ac, vc * denom)));
+}
+
+/** 光線 p + t·d（t > 0）が三角形を通る数 */
+function crossings(P, T, p, d) {
+  let n = 0;
+  for (let i = 0; i < T.length; i += 3) {
+    const a = T[i] * 3, b = T[i + 1] * 3, c = T[i + 2] * 3;
+    const e1 = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]];
+    const e2 = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    const q = cross(d, e2);
+    const det = dot(e1, q);
+    if (Math.abs(det) < 1e-14) continue;
+    const w = [p[0] - P[a], p[1] - P[a + 1], p[2] - P[a + 2]];
+    const u = dot(w, q) / det;
+    if (u < 0 || u > 1) continue;
+    const r = cross(w, e1);
+    const v = dot(d, r) / det;
+    if (v < 0 || u + v > 1) continue;
+    if (dot(e2, r) / det > 0) n++;
+  }
+  return n;
+}
+const RAYS = [[0.57, 0.62, 0.53], [-0.61, 0.5, -0.61], [0.48, -0.66, -0.58]];
+
+/**
+ * よける形: 中心線の点が形の中にあるか、面から clear より近ければ、いちばん近い面の点から外へ clear の所へ押し出す。
+ * 中か外かは斜めの3本の光線の交わりの数の偶奇の多数決（端の開いた血管の管でも取り違えにくい）
+ */
+function avoider(shape) {
+  const boxes = new Map();
+  const info = (name) => {
+    if (!boxes.has(name)) {
+      const { positions: P, indices: T } = shape(name);
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < P.length; i++) { lo[i % 3] = Math.min(lo[i % 3], P[i]); hi[i % 3] = Math.max(hi[i % 3], P[i]); }
+      boxes.set(name, { P, T, lo, hi });
+    }
+    return boxes.get(name);
+  };
+  return (p, names, clear) => {
+    let q = p;
+    for (const name of names) {
+      const { P, T, lo, hi } = info(name);
+      if (q.some((v, k) => v < lo[k] - clear || v > hi[k] + clear)) continue;
+      let best = null, bestD = Infinity;
+      for (let i = 0; i < T.length; i += 3) {
+        const a = [P[T[i] * 3], P[T[i] * 3 + 1], P[T[i] * 3 + 2]];
+        const b = [P[T[i + 1] * 3], P[T[i + 1] * 3 + 1], P[T[i + 1] * 3 + 2]];
+        const c = [P[T[i + 2] * 3], P[T[i + 2] * 3 + 1], P[T[i + 2] * 3 + 2]];
+        const x = closestOnTriangle(q, a, b, c);
+        const d = Math.hypot(...sub(q, x));
+        if (d < bestD) { bestD = d; best = x; }
+      }
+      if (!best) continue;
+      const inside = RAYS.filter((d) => crossings(P, T, q, d) % 2 === 1).length >= 2;
+      if (!inside && bestD >= clear) continue;
+      const dir = inside ? sub(best, q) : sub(q, best);
+      const len = Math.hypot(...dir);
+      if (len < 1e-9) continue;
+      q = add(best, mul(dir, clear / len));
+    }
+    return q;
+  };
+}
+
+/** 点の列を、よける形から押し出してから軽くならす（両端は動かさない） */
+function steer(line, push, names, clear) {
+  let out = line;
+  for (let round = 0; round < 3; round++) {
+    out = out.map((p, i) => (i === 0 || i === out.length - 1 ? p : push(p, names, clear)));
+    out = out.map((p, i) => (i < 2 || i > out.length - 3 ? p : mul(add(add(add(out[i - 2], out[i - 1]), add(p, out[i + 1])), out[i + 2]), 1 / 5)));
+  }
+  return out.map((p, i) => (i === 0 || i === out.length - 1 ? p : push(p, names, clear)));
+}
+
+/** 横隔膜の上の面に沿う点（上の面 + lift）。横隔膜の外なら null */
+function onDiaphragm(g, x, z, lift = 0.0012) {
+  const c = g.column("diaphragm", x, z, 0.004);
+  return c ? [x, c.hi + lift, z] : null;
+}
+
+/** 横隔膜の上の面を、from から (dx, dz) の向きへ len だけ這う枝（横隔膜の縁や、ドームの横の斜面を 2cm より下る所で止める） */
+function diaphragmBranch(g, from, dx, dz, len, steps = 6) {
+  const l = Math.hypot(dx, dz);
+  const line = [from];
+  for (let i = 1; i <= steps; i++) {
+    const p = onDiaphragm(g, from[0] + (dx / l) * ((len * i) / steps), from[2] + (dz / l) * ((len * i) / steps));
+    if (!p || p[1] < from[1] - 0.02) break;
+    line.push(p);
+  }
+  return line;
+}
+
+/**
+ * 横隔神経（右・左）。C3〜C5 の前枝が合わさり、前斜角筋の外側縁から筋の前面を内下方へ斜めに下る → 鎖骨下動脈の前・鎖骨下静脈の後ろ →
+ * 右は右腕頭静脈・上大静脈の外側、左は大動脈弓の左側（迷走神経の前）→ 肺根の前で線維性心膜の外側の面 → 横隔膜。
+ * 横隔膜の上で前・外側・後ろへ枝を広げる（右は下大静脈の外側、左は心尖の外側で横隔膜に入る）
+ */
+function phrenic(g, side) {
+  const s = sign(side);
+  const AS = `${side} scalenus anterior`;
+  const top = g.bounds(AS).hi[1];
+  const at = (y, t, out = 0.0014) => {
+    const c = g.sec(AS, y);
+    const lateral = s < 0 ? c.x0 : c.x1, medial = s < 0 ? c.x1 : c.x0;
+    return [lerp(lateral, medial, t), y, c.z1 + out];
+  };
+  const neck = [
+    at(top - 0.006, -0.1, 0), // 中斜角筋との間（第4頚神経の前枝）から出る
+    at(top - 0.016, 0.15),
+    at(top - 0.036, 0.55),
+    at(top - 0.056, 0.95),
+  ];
+  // 胸郭上口: 鎖骨下動脈の前（静脈の後ろ）を、前斜角筋の下端の内側で
+  const low = neck.at(-1);
+  const artery = g.across(`${side} subclavian artery`, low[0] - s * 0.004);
+  const inlet = [low[0] - s * 0.004, artery.y1 - 0.004, artery.z1 + 0.0015];
+  const chest = [];
+  if (side === "right") {
+    // 右腕頭静脈と上大静脈の外側
+    for (const [name, y] of [["right brachiocephalic vein", 1.318], ["superior vena cava", 1.292]]) {
+      const c = g.sec(name, y);
+      chest.push([c.x0 - 0.0025, y, lerp(c.z0, c.z1, 0.55)]);
+    }
+  } else {
+    // 大動脈弓の左の面（迷走神経より前）
+    const y = g.bounds("arch of aorta").hi[1] - 0.012;
+    const p = g.extreme("arch of aorta", y, 1, 0.25);
+    chest.push([p[0] + 0.003, y, p[2] + 0.004]);
+  }
+  // 線維性心膜の外側の面（肺根の前）。前後の位置は入口から終わりまでまっすぐ移し、その位置で心膜のいちばん外側の面に沿わせる
+  const P = "fibrous pericardium";
+  const pb = g.bounds(P);
+  // 横隔膜に入る所: 右は下大静脈の外側、左は心尖の外側（心膜の下の方の前外側の縁より少し内側）
+  let end;
+  if (side === "right") {
+    const v = g.sec("inferior vena cava", g.bounds("inferior vena cava").hi[1] - 0.006);
+    end = onDiaphragm(g, v.x0 - 0.006, v.cz);
+  } else {
+    const apex = g.extreme(P, pb.lo[1] + 0.03, 1, 0.6);
+    end = onDiaphragm(g, apex[0] - 0.004, apex[2] - 0.004);
+  }
+  if (!end) throw new Error(`横隔神経（${side}）: 横隔膜に入る所が横隔膜の上にありません`);
+  const from = chest.at(-1);
+  const heart = [];
+  const yTop = pb.hi[1] - 0.014, yLow = Math.max(end[1] + 0.012, pb.lo[1] + 0.012);
+  for (let k = 0; k <= 5; k++) {
+    const f = k / 5;
+    const y = lerp(yTop, yLow, f);
+    const z = lerp(from[2], end[2], 0.15 + 0.85 * f);
+    const x = g.sideAt(P, y, z, s);
+    if (x !== null) heart.push([x + s * 0.0018, y, z]);
+  }
+  const trunk = [...neck, inlet, ...chest, ...heart, end];
+  const branches = [
+    diaphragmBranch(g, end, 0.15 * s, 1, 0.032),
+    diaphragmBranch(g, end, s, 0.1, 0.034),
+    diaphragmBranch(g, end, 0.3 * s, -1, 0.03),
+  ].filter((b) => b.length >= 3);
+  return { trunk, branches };
+}
+
+/** 迷走神経（Z-Anatomy）の高さ y の点。断面に内側へ向かう枝も入るので、幹（いちばん外側の点から 2.5mm の中）の中心 */
+function vagusAt(g, side, y) {
+  const s = sign(side);
+  const c = g.sec(`${side} vagus nerve (x)`, y, 0.001);
+  let k = 0;
+  for (let i = 1; i < c.xs.length; i++) if (c.xs[i] * s > c.xs[k] * s) k = i;
+  let x = 0, z = 0, n = 0;
+  for (let i = 0; i < c.xs.length; i++) {
+    if (Math.hypot(c.xs[i] - c.xs[k], c.zs[i] - c.zs[k]) > 0.0025) continue;
+    x += c.xs[i]; z += c.zs[i]; n++;
+  }
+  return [x / n, y, z / n];
+}
+
+/** 気管と食道の間の溝（気管の後ろの外側の縁）の高さ y の点 */
+function grooveAt(g, side, y) {
+  const s = sign(side);
+  const c = g.sec("trachea", y);
+  const edge = s < 0 ? c.x0 : c.x1;
+  return [edge - s * 0.0025, y, c.z0 + 0.0015];
+}
+
+/** 反回神経が喉頭に入る所（輪状甲状関節の後ろ、下咽頭収縮筋の下の縁） */
+function laryngealEntry(g, side) {
+  const s = sign(side);
+  const cb = g.bounds("cricoid cartilage");
+  const y = lerp(cb.lo[1], cb.hi[1], 0.55);
+  const c = g.sec("cricoid cartilage", y);
+  const edge = s < 0 ? c.x0 : c.x1;
+  return [edge - s * 0.0005, y, lerp(c.z0, c.z1, 0.3)];
+}
+
+/**
+ * 反回神経。右は迷走神経が右鎖骨下動脈の前を横切る所で出て、動脈の下を前から後ろへくぐり、
+ * 左は迷走神経が大動脈弓の左を下る所で出て、動脈管索のすぐ外側で弓の下を後ろへくぐる。どちらも気管と食道の間の溝を上り、喉頭に入る
+ */
+function recurrent(g, side, ligament) {
+  const s = sign(side);
+  const entry = laryngealEntry(g, side);
+  const groove = (y0) => {
+    const out = [];
+    for (let y = y0; y < entry[1] - 0.012; y += 0.012) out.push(grooveAt(g, side, y));
+    return out;
+  };
+  if (side === "right") {
+    const art = g.bounds("right subclavian artery");
+    const v0 = vagusAt(g, side, art.hi[1] + 0.006);
+    const a = g.across("right subclavian artery", v0[0], 0.0025);
+    const x = v0[0];
+    return [[
+      v0,
+      [x, a.cy + 0.002, a.z1 + 0.0015], // 動脈の前
+      [x + s * 0.001, a.y0 - 0.0025, a.cz], // 下をくぐる
+      [x - s * 0.002, a.cy, a.z0 - 0.002], // 後ろへ
+      ...groove(a.y1 + 0.004),
+      entry,
+    ]];
+  }
+  // 左: 動脈管索の外側で大動脈弓の下をくぐる
+  const [, top] = ligament;
+  const xh = top[0] + 0.005;
+  const under = g.column("arch of aorta", xh, top[2], 0.004);
+  const yb = (under?.lo ?? top[1]) - 0.003;
+  const v0 = vagusAt(g, side, yb + 0.012);
+  const back = g.column("arch of aorta", xh - 0.004, top[2] - 0.016, 0.005);
+  return [[
+    v0,
+    [lerp(v0[0], xh, 0.6), yb + 0.004, lerp(v0[2], top[2], 0.6) + 0.002],
+    [xh, yb, top[2]], // 弓の下（動脈管索の外側）
+    [xh - 0.002, yb + 0.001, top[2] - 0.009],
+    [xh - 0.004, (back?.lo ?? yb) - 0.002, top[2] - 0.016], // 弓の後ろの下
+    ...groove((back?.hi ?? yb) + 0.006),
+    entry,
+  ]];
+}
+
+/**
+ * 動脈管索: 左肺動脈の根もと（肺動脈幹の分かれ目）の上の面から、真上の大動脈弓の下の面まで
+ */
+function ligamentum(g) {
+  const lpa = g.bounds("left pulmonary artery");
+  const base = g.center("left pulmonary artery", (x, y) => y > lpa.hi[1] - 0.004);
+  const start = [base[0], lpa.hi[1] - 0.0005, base[2]];
+  const above = g.column("arch of aorta", start[0], start[2], 0.004);
+  if (!above) throw new Error("動脈管索: 左肺動脈の上に大動脈弓がありません");
+  const end = [start[0], above.lo + 0.0005, start[2]];
+  return [start, [lerp(start[0], end[0], 0.5) - 0.0005, lerp(start[1], end[1], 0.5), start[2] + 0.0008], end];
+}
+
+/**
+ * 上喉頭神経。迷走神経の下神経節（第1〜2頚椎の高さ）から出て内頚動脈の後ろを内下方へ下り、
+ * 舌骨の大角の高さで内枝（甲状舌骨膜を貫く）と外枝（下咽頭収縮筋の外側を下って輪状甲状筋へ）に分かれる
+ */
+function superiorLaryngeal(g, side) {
+  const s = sign(side);
+  const axis = g.center("axis");
+  const v0 = vagusAt(g, side, axis[1] + 0.004);
+  const mem = g.bounds(`${side} thyrohyoid membrane`);
+  const mid = g.sec(`${side} thyrohyoid membrane`, lerp(mem.lo[1], mem.hi[1], 0.7));
+  const memLat = s < 0 ? mid.x0 : mid.x1;
+  const ica = g.sec(`${side} internal carotid artery`, v0[1] - 0.012);
+  const behind = [lerp(v0[0], memLat, 0.4), v0[1] - 0.012, Math.min(ica.z0 - 0.002, lerp(v0[2], mid.cz, 0.4))];
+  const fork = [memLat + s * 0.004, lerp(mem.lo[1], mem.hi[1], 0.85), lerp(mid.z0, mid.z1, 0.35)];
+  const trunk = [v0, behind, fork];
+  // 内枝: 甲状舌骨膜の後ろ寄りを貫く
+  const pierce = [memLat + s * 0.0005, lerp(mem.lo[1], mem.hi[1], 0.7), lerp(mid.z0, mid.z1, 0.45)];
+  const internal = [fork, pierce, [memLat - s * 0.004, pierce[1] - 0.002, pierce[2] + 0.002]];
+  // 外枝: 輪状甲状筋の外側の面へ
+  const ct = `oblique part of ${side} cricothyroid`;
+  const cb = g.bounds(ct);
+  const c = g.sec(ct, lerp(cb.lo[1], cb.hi[1], 0.5));
+  const ctLat = s < 0 ? c.x0 : c.x1;
+  const thy = g.sec("thyroid cartilage", lerp(cb.hi[1], mem.lo[1], 0.5));
+  const thyLat = s < 0 ? thy.x0 : thy.x1;
+  const external = [fork, [thyLat + s * 0.002, lerp(cb.hi[1], mem.lo[1], 0.5), lerp(thy.z0, thy.z1, 0.2)], [ctLat + s * 0.0008, lerp(cb.lo[1], cb.hi[1], 0.5), c.cz]];
+  return { trunk, internal, external };
+}
+
+/** 心膜横隔動脈: 内胸動脈の上の方から出て、横隔神経の前に並んで横隔膜まで */
+function pericardiacophrenic(g, side, nerve) {
+  const s = sign(side);
+  const ita = g.bounds(`${side} internal thoracic artery`);
+  const y0 = ita.hi[1] - 0.012;
+  const c = g.sec(`${side} internal thoracic artery`, y0);
+  const start = [c.cx, y0, c.cz];
+  // 横隔神経の胸の部分（入口より下）に、前へ 2mm ずらして沿う
+  const along = nerve.trunk.filter((p) => p[1] < y0 - 0.012).map((p) => [p[0] - s * 0.0004, p[1], p[2] + 0.0022]);
+  return [start, ...along.slice(0, -1), add(along.at(-1), [0, 0.0005, 0])];
+}
+
+/**
+ * 道すじの一覧。slug → { name（英語、左右の前）, system（部品を入れる系統の GLB）, build(g, side) → 線の列 [[点の列, 太さ, 先の太さの割合]] }
+ * 太さは Z-Anatomy の神経（迷走神経の頚部 約1mm）とそろえる
+ */
+export const PATHS = [
+  {
+    slug: "phrenic_nerve", name: "phrenic nerve", system: "nervous",
+    avoid: (side) => [`${side} common carotid artery`, `${side} scalenus anterior`, `${side} subclavian artery`, `${side} subclavian vein`, ...(side === "right" ? ["right brachiocephalic vein", "superior vena cava", "inferior vena cava"] : ["arch of aorta", "left brachiocephalic vein"]), "fibrous pericardium", "diaphragm"],
+    build: (g, side, cache) => {
+      const n = cache.phrenic[side];
+      return [[n.trunk, 0.0007, 0.9], ...n.branches.map((b) => [b, 0.0005, 0.4])];
+    },
+  },
+  {
+    slug: "pericardiacophrenic_artery", name: "pericardiacophrenic artery", system: "cardiovascular",
+    avoid: (side) => [`${side} subclavian vein`, ...(side === "right" ? ["right brachiocephalic vein", "superior vena cava", "inferior vena cava"] : ["arch of aorta", "left brachiocephalic vein"]), "fibrous pericardium", "diaphragm"],
+    build: (g, side, cache) => [[pericardiacophrenic(g, side, cache.phrenic[side]), 0.0005, 0.8]],
+  },
+  {
+    slug: "recurrent_laryngeal_nerve", name: "recurrent laryngeal nerve", system: "nervous",
+    avoid: (side) => ["trachea", "esophagus", "arch of aorta", "brachiocephalic artery", `${side} subclavian artery`, `${side} common carotid artery`, "left pulmonary artery", "thyroid cartilage", "cricoid cartilage"],
+    build: (g, side, cache) => recurrent(g, side, cache.ligament).map((line) => [line, 0.0006, 0.8]),
+  },
+  {
+    slug: "superior_laryngeal_nerve", name: "superior laryngeal nerve", system: "nervous",
+    avoid: (side) => ["thyroid cartilage", `${side} internal carotid artery`, "hyoid bone"],
+    build: (g, side) => {
+      const n = superiorLaryngeal(g, side);
+      return [[n.trunk, 0.0006, 1], [n.internal, 0.0005, 0.6], [n.external, 0.0003, 0.6]];
+    },
+  },
+  {
+    // 動脈管索は左だけ（左右の無い1本）
+    slug: "ligamentum_arteriosum", name: "ligamentum arteriosum", system: "cardiovascular", single: true,
+    build: (g, side, cache) => [[cache.ligament, 0.0016, 1]],
+  },
+];
+
+/** 部品ID → 名前（形はまだ作らない） */
+export function pathNames() {
+  const names = new Map();
+  for (const p of PATHS) {
+    if (p.single) names.set(`ZP_${p.slug}`, p.name);
+    else for (const side of SIDES) names.set(`ZP_${p.slug}_${side[0]}`, `${side} ${p.name}`);
+  }
+  return names;
+}
+
+/** 部品ID → 系統（局所解剖の語だけが使う部品の置き場。scripts/build-models.mjs） */
+export function pathSystems() {
+  const systems = new Map();
+  for (const p of PATHS) {
+    if (p.single) systems.set(`ZP_${p.slug}`, p.system);
+    else for (const side of SIDES) systems.set(`ZP_${p.slug}_${side[0]}`, p.system);
+  }
+  return systems;
+}
+
+/**
+ * すべての道すじの形を作る。shape(name) は目印の形（{ positions }）を名前で返す。
+ * 返り値: 部品ID → { positions, indices, lines（確かめる絵用の中心線） }
+ */
+export function makePaths(shape) {
+  const shapes = new Map();
+  const g = geometry((name) => {
+    if (!shapes.has(name)) shapes.set(name, shape(name));
+    return shapes.get(name);
+  });
+  const cache = { phrenic: {}, ligament: ligamentum(g) };
+  for (const side of SIDES) cache.phrenic[side] = phrenic(g, side);
+  const push = avoider((name) => g.shape(name));
+  const out = new Map();
+  for (const p of PATHS) {
+    for (const side of p.single ? ["left"] : SIDES) {
+      const avoid = p.avoid?.(side) ?? [];
+      const lines = p.build(g, side, cache).map(([points, radius, taper]) => {
+        const line = smooth(points);
+        return { points: avoid.length ? steer(line, push, avoid, radius + 0.0004) : line, radius, taper };
+      });
+      const shapeOut = merge(lines.map((l) => tube(l.points, l.radius, { taper: l.taper })));
+      out.set(p.single ? `ZP_${p.slug}` : `ZP_${p.slug}_${side[0]}`, { ...shapeOut, lines });
+    }
+  }
+  return out;
+}
+
+export { sub, mul };

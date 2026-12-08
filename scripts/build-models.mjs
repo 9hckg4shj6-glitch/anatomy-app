@@ -26,6 +26,7 @@ import { heartNames, loadHeart, REPLACES as HEART_REPLACES } from "./heart/index
 import { loadMade, madeDetail, madeNames } from "./made/index.mjs";
 import { bakeAo, dropStrays, muscleFibers, nerveFibers, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
 import { loadZa } from "./za/index.mjs";
+import { pathSystems } from "./paths/index.mjs";
 import { EAR_DETAIL } from "./ear/index.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
@@ -438,6 +439,10 @@ async function main() {
       elementSystem.set(id, term.system);
     }
   }
+  // 局所解剖は系統の GLB を持たない（語は境界と中の語・ほかの系統の部品で示す）。局所解剖の語だけが使う道すじの管
+  // （横隔神経・心膜横隔動脈・動脈管索。scripts/paths/）は、作り手が決めた系統（神経系・循環器系）の GLB に入れる
+  const pathHome = pathSystems();
+  for (const [id, system] of elementSystem) if (system === "regional" && pathHome.has(id)) elementSystem.set(id, pathHome.get(id));
 
   const fiberOf = fibers(terms, resolved);
   const veiled = new Set(terms.filter((term) => term.veil).flatMap((term) => resolved.get(term.id)));
