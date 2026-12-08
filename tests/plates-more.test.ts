@@ -57,7 +57,9 @@ describe("主要な臓器と大事な所の平面図", () => {
     expect(on("seminiferous-tubules")).toBe("testis");
     expect(on("parafollicular-cell")).toBe("thyroid-follicles");
     expect(on("zona-fasciculata")).toBe("adrenal-layers");
-    expect(on("lymph-node")).toBe("lymph-node");
+    // リンパ節（総称）は 2026-12-08 から全身のリンパ節の形の組み合わせ（3D）。平面図の名前としては残る
+    expect(on("lymph-node")).toBeUndefined();
+    expect(termById.get("lymph-node")?.parts?.length).toBeGreaterThan(40);
     expect(on("white-pulp")).toBe("spleen-pulp");
     expect(on("lateral-cord-of-brachial-plexus")).toBe("brachial-plexus");
     expect(on("synovial-membrane")).toBe("shoulder-coronal");
