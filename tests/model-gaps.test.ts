@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(176);
+    expect(todo).toBeLessThanOrEqual(174);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -84,6 +84,27 @@ describe("模型とピンの欠けの台帳", () => {
     expect(terms["recurrent-laryngeal-nerve"].homes).toBeUndefined();
     // 局所解剖の GLB は作らない
     expect((indexJson as unknown as { systems: Record<string, unknown> }).systems.regional).toBeUndefined();
+  });
+
+  it("段階2 その2の胸管・乳び槽・右リンパ本幹は道すじの管の形を持ち、リンパ系の GLB に入る", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; homes?: string[]; center: number[]; radius: number }> }).terms;
+    const want: Record<string, string> = { "thoracic-duct": "ZP_thoracic_duct", "cisterna-chyli": "ZP_cisterna_chyli", "right-lymphatic-duct": "ZP_right_lymphatic_duct" };
+    for (const [id, part] of Object.entries(want)) {
+      expect(terms[id]?.elements, id).toEqual([part]);
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    // 胸管は腰から首の付け根まで（長さ 30cm 以上）、乳び槽は腰（第1〜2腰椎）の正中のすぐ右、右リンパ本幹は右の首の付け根
+    const duct = terms["thoracic-duct"], cisterna = terms["cisterna-chyli"], right = terms["right-lymphatic-duct"];
+    expect(duct.radius).toBeGreaterThan(0.15);
+    expect(cisterna.center[1]).toBeGreaterThan(1.0);
+    expect(cisterna.center[1]).toBeLessThan(1.07);
+    expect(cisterna.center[0]).toBeLessThan(0);
+    expect(cisterna.center[0]).toBeGreaterThan(-0.01);
+    expect(right.center[0]).toBeLessThan(-0.015);
+    expect(right.center[1]).toBeGreaterThan(1.33);
+    expect(right.center[1]).toBeLessThan(1.38);
+    const systems = pathSystems() as Map<string, string>;
+    for (const part of Object.values(want)) expect(systems.get(part), part).toBe("lymphatic");
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

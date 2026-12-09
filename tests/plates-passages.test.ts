@@ -23,7 +23,8 @@ describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根�
   });
 
   it("新しいレッスンは図のレッスンで、その臓器の図に入る（場面は立体のある臓器ならその臓器、無ければ全身）", () => {
-    const lessons = { "resp-larynx-cavity": "larynx", "lymph-thoracic-duct": "lymph", "reg-inguinal-ring": "passages" };
+    // 胸管と乳び槽は 2026-12-09 に3語とも道すじの管になり、3Dのレッスンになった（docs/模型とピンの欠け.md 段階2 その2）
+    const lessons = { "resp-larynx-cavity": "larynx", "reg-inguinal-ring": "passages" };
     for (const [id, organ] of Object.entries(lessons)) {
       const unit = units.find((item) => item.id === id)!;
       expect(unit, id).toBeTruthy();
@@ -39,12 +40,13 @@ describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根�
     expect(on("laryngeal-ventricle")).toBe("larynx-coronal");
     expect(on("vocal-fold")).toBeUndefined();
     expect(on("glottis")).toBeUndefined();
-    expect(on("thoracic-duct")).toBe("thoracic-duct");
-    expect(on("cisterna-chyli")).toBe("thoracic-duct");
+    // 胸管・乳び槽・右リンパ本幹は 2026-12-09 に道すじの管にした（平面図には名前として残る）
+    expect(termById.get("thoracic-duct")?.plate).toBeUndefined();
+    expect(termById.get("cisterna-chyli")?.plate).toBeUndefined();
     // 静脈角は 2026-12-08 に腕頭静脈の上のピンにした（docs/模型とピンの欠け.md。平面図には名前として残る）
     expect(termById.get("venous-angle")?.of).toBe("brachiocephalic-vein");
     expect(on("venous-angle")).toBeUndefined();
-    expect(on("right-lymphatic-duct")).toBe("thoracic-duct");
+    expect(termById.get("right-lymphatic-duct")?.plate).toBeUndefined();
     expect(on("deep-inguinal-ring")).toBe("inguinal-posterior");
     expect(on("inguinal-triangle")).toBe("inguinal-posterior");
     expect(on("femoral-ring")).toBe("inguinal-posterior");

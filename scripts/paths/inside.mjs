@@ -12,6 +12,9 @@ const SOLIDS = [
   "brachiocephalic artery", "right subclavian artery", "left subclavian artery", "right subclavian vein", "left subclavian vein",
   "right brachiocephalic vein", "left brachiocephalic vein", "right common carotid artery", "left common carotid artery", "thyroid cartilage", "cricoid cartilage",
   "right scalenus anterior", "left scalenus anterior", "right internal carotid artery", "left internal carotid artery", "diaphragm",
+  "abdominal aorta", "descending thoracic aorta", "azygos vein", "thoracic part of esophagus", "left internal jugular vein", "right internal jugular vein", "left vertebral artery",
+  "first lumbar vertebra", "second lumbar vertebra", "twelfth thoracic vertebra", "eleventh thoracic vertebra", "tenth thoracic vertebra", "ninth thoracic vertebra", "eighth thoracic vertebra",
+  "seventh thoracic vertebra", "sixth thoracic vertebra", "fifth thoracic vertebra", "fourth thoracic vertebra", "third thoracic vertebra", "second thoracic vertebra", "first thoracic vertebra",
 ];
 /** 光線 p + t·d（t > 0）が三角形を通る数（Möller–Trumbore） */
 function crossings(m, p, d) {

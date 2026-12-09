@@ -421,8 +421,133 @@ function pericardiacophrenic(g, side, nerve) {
   return [start, ...along.slice(0, -1), add(along.at(-1), [0, 0.0005, 0])];
 }
 
+/** 椎体と椎間円板（胸管の後ろ） */
+const SPINE = [
+  "second lumbar vertebra", "first lumbar vertebra", "twelfth thoracic vertebra", "eleventh thoracic vertebra", "tenth thoracic vertebra",
+  "ninth thoracic vertebra", "eighth thoracic vertebra", "seventh thoracic vertebra", "sixth thoracic vertebra", "fifth thoracic vertebra",
+  "fourth thoracic vertebra", "third thoracic vertebra", "second thoracic vertebra", "first thoracic vertebra", "seventh cervical vertebra",
+  "intervertebral disk of first lumbar vertebra", "intervertebral disk of eleventh thoracic vertebra", "intervertebral disk of tenth thoracic vertebra",
+  "intervertebral disk of ninth thoracic vertebra", "intervertebral disk of eighth thoracic vertebra", "intervertebral disk of seventh thoracic vertebra",
+  "intervertebral disk of sixth thoracic vertebra", "intervertebral disk of fifth thoracic vertebra", "intervertebral disk of fourth thoracic vertebra",
+  "intervertebral disk of third thoracic vertebra", "intervertebral disk of second thoracic vertebra", "intervertebral disk of first thoracic vertebra",
+];
+
 /**
- * 道すじの一覧。slug → { name（英語、左右の前）, system（部品を入れる系統の GLB）, build(g, side) → 線の列 [[点の列, 太さ, 先の太さの割合]] }
+ * 高さ y・左右の位置 x での脊柱の前の面（椎体・椎間円板の断面のうち x の近く ±2mm の点のいちばん前の z）。
+ * 椎体の縁と椎間円板の間の切れ目で低く出ないよう、上下 ±4mm の断面のいちばん前をとる
+ */
+function spineFront(g, y, x) {
+  let best = -Infinity;
+  for (const yy of [y - 0.004, y - 0.002, y, y + 0.002, y + 0.004]) {
+    for (const name of SPINE) {
+      const b = g.bounds(name);
+      if (yy < b.lo[1] || yy > b.hi[1]) continue;
+      let c;
+      try { c = g.sec(name, yy); } catch { continue; }
+      for (let i = 0; i < c.xs.length; i++) if (Math.abs(c.xs[i] - x) < 0.002) best = Math.max(best, c.zs[i]);
+    }
+  }
+  if (best === -Infinity) throw new Error(`胸管: 高さ ${y.toFixed(3)} に脊柱の前の面がありません`);
+  return best;
+}
+
+/** 食道の高さ y の断面（BodyParts3D の食道は胸部・頚部などに分かれている） */
+function esophagusAt(g, y) {
+  for (const name of ["thoracic part of esophagus", "esophagus", "abdominal part of esophagus"]) {
+    const b = g.bounds(name);
+    if (y >= b.lo[1] + 0.002 && y <= b.hi[1] - 0.002) return g.sec(name, y);
+  }
+  throw new Error(`胸管: 高さ ${y.toFixed(3)} に食道がありません`);
+}
+
+/**
+ * 静脈角（内頚静脈と鎖骨下静脈の合う角）の後ろの面。リンパ本幹・胸管が注ぐ所。
+ * 高さは鎖骨下静脈の内側の端の上の面のすぐ下、左右の位置は内頚静脈の外側の縁、前後は内頚静脈の後ろの面の少し前
+ */
+function venousAngle(g, side) {
+  const s = sign(side);
+  const scv = g.bounds(`${side} subclavian vein`);
+  const y = scv.hi[1] - 0.002;
+  const ijv = g.sec(`${side} internal jugular vein`, y);
+  return [(s < 0 ? ijv.x0 : ijv.x1) + s * 0.0005, y, ijv.z0 + 0.002];
+}
+
+/**
+ * 乳び槽と胸管。乳び槽は第2腰椎の中ほどから第1腰椎の上までの、腹大動脈の右後ろ（椎体の前）のふくらみ。
+ * 胸管はその上の端から大動脈裂孔を大動脈と通り、胸では奇静脈と胸大動脈の間を食道の後ろで上る。
+ * 第5胸椎の高さで食道の後ろを左へ移り、食道の左を上って、首の付け根（第7頚椎の高さ）で総頚動脈の後ろへ弓を描き、
+ * 鎖骨下動脈の前を下って左の静脈角の後ろに注ぐ
+ */
+function thoracicDuct(g) {
+  const R = 0.0012, RC = 0.0025;
+  const L2 = g.bounds("second lumbar vertebra"), L1 = g.bounds("first lumbar vertebra");
+  const y0 = lerp(L2.lo[1], L2.hi[1], 0.5), y1 = L1.hi[1] - 0.004;
+  // 乳び槽: 腹大動脈の右後ろ。この模型では大動脈と下大静脈が椎体の前にじかに乗っているので、
+  // 大動脈の右の縁と下大静脈の左の縁の間、椎体の前の面のすぐ前（3つの形のすき間）に置く（押し出しはしない）
+  const cisterna = [];
+  for (let k = 0; k <= 4; k++) {
+    const y = lerp(y0, y1, k / 4);
+    const a = g.sec("abdominal aorta", y), v = g.sec("inferior vena cava", y);
+    const x = (a.x0 + v.x1) / 2 - 0.0005;
+    cisterna.push([x, y, spineFront(g, y, x) + RC * 0.8]);
+  }
+  // 胸管の下の部分: 奇静脈と大動脈の間、脊柱の前（大動脈裂孔〜第5胸椎）
+  const az = g.bounds("azygos vein");
+  const cross = g.center("fifth thoracic vertebra")[1];
+  const duct = [cisterna.at(-1)];
+  for (let y = Math.max(y1 + 0.012, az.lo[1] + 0.003); y < cross - 0.012; y += 0.02) {
+    const v = g.sec("azygos vein", y);
+    const a = g.sec(y < 1.13 ? "abdominal aorta" : "descending thoracic aorta", y);
+    const x = (v.x1 + a.x0) / 2;
+    duct.push([x, y, spineFront(g, y, x) + R + 0.0008]);
+  }
+  // 第5胸椎の高さで食道の後ろを左へ渡る
+  const e5 = esophagusAt(g, cross);
+  duct.push([lerp(e5.cx, e5.x1, 0.3), cross, spineFront(g, cross, e5.cx) + R + 0.0008]);
+  // 食道の左を上る（第1胸椎の上まで）
+  const neck = g.bounds("first thoracic vertebra").hi[1];
+  for (let y = cross + 0.016; y < Math.min(neck, g.bounds("seventh cervical vertebra").lo[1] + 0.002); y += 0.016) {
+    const e = esophagusAt(g, y);
+    duct.push([e.x1 + R + 0.0012, y, lerp(e.z0, e.z1, 0.3)]);
+  }
+  // 首の付け根の弓: 総頚動脈の後ろ（第7頚椎の高さ）→ 鎖骨下動脈の前 → 静脈角の後ろ
+  const end = venousAngle(g, "left");
+  const yTop = g.bounds("seventh cervical vertebra").lo[1] + 0.012;
+  const cca = g.sec("left common carotid artery", yTop);
+  const apex = [cca.cx + 0.002, yTop, cca.z0 - R - 0.002];
+  duct.push(apex);
+  duct.push([lerp(apex[0], end[0], 0.7) + 0.0015, lerp(apex[1], end[1], 0.55), lerp(apex[2], end[2], 0.6)]);
+  duct.push(end);
+  return { cisterna, duct, R, RC };
+}
+
+/**
+ * 右リンパ本幹: 右の静脈角の後ろに注ぐ長さ約1cm の短い管。右頚リンパ本幹（内頚静脈の後ろを下る）・右鎖骨下リンパ本幹（鎖骨下静脈の上を内側へ）・
+ * 右気管支縦隔リンパ本幹（下から）が合わさる所から始まる（3本は根もとの短い端だけ）
+ */
+function rightLymphaticDuct(g) {
+  const s = sign("right");
+  const end = venousAngle(g, "right");
+  const start = [end[0] - s * 0.003, end[1] + 0.004, end[2] - 0.008];
+  return {
+    duct: [start, lerp3(start, end, 0.5, [0, 0.0005, 0]), end],
+    trunks: [
+      [[start[0] + s * 0.001, start[1] + 0.011, start[2] + 0.002], [start[0] + s * 0.0005, start[1] + 0.005, start[2] + 0.001], start], // 頚リンパ本幹
+      [[start[0] + s * 0.011, start[1] - 0.001, start[2] + 0.002], [start[0] + s * 0.005, start[1], start[2] + 0.001], start], // 鎖骨下リンパ本幹
+      [[start[0] - s * 0.004, start[1] - 0.011, start[2] - 0.002], [start[0] - s * 0.002, start[1] - 0.005, start[2] - 0.001], start], // 気管支縦隔リンパ本幹
+    ],
+  };
+}
+const lerp3 = (a, b, t, d = [0, 0, 0]) => a.map((v, k) => lerp(v, b[k], t) + d[k]);
+
+const DUCT_AVOID = [
+  ...SPINE, "abdominal aorta", "descending thoracic aorta", "arch of aorta", "azygos vein", "hemiazygos vein",
+  "thoracic part of esophagus", "esophagus", "trachea", "fibrous pericardium", "diaphragm", "left subclavian artery", "left common carotid artery",
+  "left vertebral artery", "left internal jugular vein", "left subclavian vein",
+];
+
+/**
+ * 道すじの一覧。slug →{ name（英語、左右の前）, system（部品を入れる系統の GLB）, build(g, side) → 線の列 [[点の列, 太さ, 先の太さの割合]] }
  * 太さは Z-Anatomy の神経（迷走神経の頚部 約1mm）とそろえる
  */
 export const PATHS = [
@@ -457,6 +582,27 @@ export const PATHS = [
     slug: "ligamentum_arteriosum", name: "ligamentum arteriosum", system: "cardiovascular", single: true,
     build: (g, side, cache) => [[cache.ligament, 0.0016, 1]],
   },
+  {
+    // 乳び槽（紡錘形: 下半分は細い所から太く、上半分は太い所から胸管の太さへ）
+    slug: "cisterna_chyli", name: "cisterna chyli", system: "lymphatic", single: true,
+    build: (g, side, cache) => {
+      const { cisterna: c, RC, R } = cache.duct;
+      return [[c.slice(0, 3), RC, 1, 0.55], [c.slice(2), RC, R / RC, 1]];
+    },
+  },
+  {
+    slug: "thoracic_duct", name: "thoracic duct", system: "lymphatic", single: true,
+    avoid: () => DUCT_AVOID,
+    build: (g, side, cache) => [[cache.duct.duct, cache.duct.R, 1.1]],
+  },
+  {
+    slug: "right_lymphatic_duct", name: "right lymphatic duct", system: "lymphatic", single: true,
+    avoid: () => ["right internal jugular vein", "right subclavian vein", "right brachiocephalic vein", "right subclavian artery", "right common carotid artery", "right scalenus anterior"],
+    build: (g) => {
+      const d = rightLymphaticDuct(g);
+      return [[d.duct, 0.0013, 1], ...d.trunks.map((t) => [t, 0.0007, 1.6])];
+    },
+  },
 ];
 
 /** 部品ID → 名前（形はまだ作らない） */
@@ -489,22 +635,22 @@ export function makePaths(shape) {
     if (!shapes.has(name)) shapes.set(name, shape(name));
     return shapes.get(name);
   });
-  const cache = { phrenic: {}, ligament: ligamentum(g) };
+  const cache = { phrenic: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
   for (const side of SIDES) cache.phrenic[side] = phrenic(g, side);
   const push = avoider((name) => g.shape(name));
   const out = new Map();
   for (const p of PATHS) {
     for (const side of p.single ? ["left"] : SIDES) {
       const avoid = p.avoid?.(side) ?? [];
-      const lines = p.build(g, side, cache).map(([points, radius, taper]) => {
+      const lines = p.build(g, side, cache).map(([points, radius, taper, start = 1]) => {
         const line = smooth(points);
-        return { points: avoid.length ? steer(line, push, avoid, radius + 0.0004) : line, radius, taper };
+        return { points: avoid.length ? steer(line, push, avoid, radius * Math.max(start, taper, 1) + 0.0004) : line, radius, taper, start };
       });
-      const shapeOut = merge(lines.map((l) => tube(l.points, l.radius, { taper: l.taper })));
+      const shapeOut = merge(lines.map((l) => tube(l.points, l.radius, { taper: l.taper, start: l.start })));
       out.set(p.single ? `ZP_${p.slug}` : `ZP_${p.slug}_${side[0]}`, { ...shapeOut, lines });
     }
   }
   return out;
 }
 
-export { sub, mul };
+export { sub, mul, geometry };

@@ -55,7 +55,7 @@
         { "id": "patell", "root": "patell-", "match": "patell", "meaning": "膝蓋骨（小皿）", "from": "ラ patella（小さな皿）", "note": "膝蓋靱帯 patellar ligament・膝蓋上包 suprapatellar bursa" },
         { "id": "scapul", "root": "scapul- / omo-", "match": "scapul|\\bomo", "meaning": "肩甲骨（肩）", "from": "ラ scapula / ギ ōmos（肩）", "note": "肩甲上神経 suprascapular nerve・肩甲舌骨筋 omohyoid" },
         { "id": "clavic", "root": "clavic-", "match": "clavic", "meaning": "鎖骨（小さな鍵）", "from": "ラ clavicula（小さな鍵）", "note": "鎖骨下動脈 subclavian artery・烏口鎖骨靱帯 coracoclavicular ligament" },
-        { "id": "stern", "root": "stern-", "match": "stern", "meaning": "胸骨", "from": "ギ sternon（胸）", "note": "胸鎖乳突筋 sternocleidomastoid・胸骨傍リンパ節 parasternal nodes" },
+        { "id": "stern", "root": "stern-", "match": "(?<!ci)stern", "meaning": "胸骨", "from": "ギ sternon（胸）", "note": "胸鎖乳突筋 sternocleidomastoid・胸骨傍リンパ節 parasternal nodes" },
         { "id": "mandib", "root": "mandibul- / maxill-", "match": "mandib|maxill", "meaning": "下顎・上顎", "from": "ラ mandere（かむ）/ maxilla（あご）", "note": "顎関節 temporomandibular joint・顎動脈 maxillary artery" },
         { "id": "zygom", "root": "zygomat-", "match": "zygom", "meaning": "頬骨（くびき）", "from": "ギ zygon（くびき＝2頭の牛をつなぐ横木）", "note": "頬骨弓 zygomatic arch・大頬骨筋 zygomaticus major" }
       ]

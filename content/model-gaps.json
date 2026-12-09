@@ -30,7 +30,6 @@
     "lymph-tonsils": "shape",
     "lymph-node-structure": "micro",
     "lymph-spleen-pulp": "micro",
-    "lymph-thoracic-duct": "path",
     "resp-pleura": "shape",
     "resp-alveoli": "micro",
     "resp-alveolar-wall": "micro",
