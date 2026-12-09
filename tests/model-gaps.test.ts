@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(154);
+    expect(todo).toBeLessThanOrEqual(144);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -158,6 +158,31 @@ describe("模型とピンの欠けの台帳", () => {
     expect([...ys].sort((a, b) => b - a)).toEqual(ys);
     expect(c("inferior-gluteal-nerve")[2]).toBeLessThan(c("sacral-plexus")[2]);
     expect(c("nerve-to-obturator-internus")[1]).toBeLessThan(c("sacral-plexus")[1]);
+  });
+
+  it("段階2 その5の自律神経10語は道すじの管の形を持ち、並びが解剖どおり", () => {
+    type T = { elements: string[]; homes?: string[]; center: number[]; radius: number };
+    const terms = (indexJson as unknown as { terms: Record<string, T> }).terms;
+    const pair = (slug: string) => [`ZP_${slug}_l`, `ZP_${slug}_r`];
+    const want: Record<string, string[]> = {
+      "greater-splanchnic-nerve": pair("greater_splanchnic_nerve"), "lesser-splanchnic-nerve": pair("lesser_splanchnic_nerve"),
+      "celiac-ganglion": pair("celiac_ganglion"), "superior-mesenteric-ganglion": ["ZP_superior_mesenteric_ganglion"],
+      "inferior-mesenteric-ganglion": ["ZP_inferior_mesenteric_ganglion"], "pelvic-splanchnic-nerves": pair("pelvic_splanchnic_nerves"),
+      "pterygopalatine-ganglion": pair("pterygopalatine_ganglion"), "submandibular-ganglion": pair("submandibular_ganglion"), "otic-ganglion": pair("otic_ganglion"),
+      "prevertebral-ganglia": [...pair("aorticorenal_ganglion"), ...pair("celiac_ganglion"), "ZP_inferior_mesenteric_ganglion", "ZP_superior_mesenteric_ganglion"],
+    };
+    for (const [id, elements] of Object.entries(want)) expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+    // 大内臓神経は局所解剖の語で、部品は神経系の GLB にある
+    expect(terms["greater-splanchnic-nerve"].homes).toEqual(["nervous"]);
+    const c = (id: string) => terms[id].center;
+    // 腹: 上から 腹腔神経節・上腸間膜動脈神経節・下腸間膜動脈神経節。内臓神経は胸から下りるので腹腔神経節より上
+    const ys = ["greater-splanchnic-nerve", "celiac-ganglion", "superior-mesenteric-ganglion", "inferior-mesenteric-ganglion", "pelvic-splanchnic-nerves"].map((id) => c(id)[1]);
+    expect([...ys].sort((a, b) => b - a)).toEqual(ys);
+    expect(c("lesser-splanchnic-nerve")[1]).toBeLessThan(c("greater-splanchnic-nerve")[1]);
+    // 頭: 翼口蓋神経節が上、耳神経節、顎下神経節がいちばん下。翼口蓋神経節は耳神経節より前
+    expect(c("pterygopalatine-ganglion")[1]).toBeGreaterThan(c("otic-ganglion")[1]);
+    expect(c("otic-ganglion")[1]).toBeGreaterThan(c("submandibular-ganglion")[1]);
+    expect(c("pterygopalatine-ganglion")[2]).toBeGreaterThan(c("otic-ganglion")[2]);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

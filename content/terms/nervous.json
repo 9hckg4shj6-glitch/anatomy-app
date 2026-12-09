@@ -1656,10 +1656,10 @@
         },
         {
           "id": "prevertebral-ganglia", "ja": "椎前神経節", "yomi": "ついぜんしんけいせつ", "en": "prevertebral ganglia", "enAlt": ["prevertebral ganglion", "preaortic ganglia"], "la": "ganglia prevertebralia",
-          "plate": "spinal-nerve-rami", "level": 3,
+          "parts": ["za:celiac ganglion", "za:aorticorenal ganglion", "za:superior mesenteric ganglion", "za:inferior mesenteric ganglion"], "level": 3, "schematic": true, "xray": true, "from": [0, 0.15, 1],
           "kanji": "椎骨（脊柱）の前にある神経節",
           "etym": "pre-「前」＋ vertebra「椎骨」（ラテン語）",
-          "note": "脊柱（vertebral column）の前、腹大動脈（abdominal aorta）の枝（branch）の根もとのまわりにある交感神経（sympathetic nerve）の神経節（ganglion）（腹腔神経節（celiac ganglion）・上腸間膜動脈神経節（superior mesenteric ganglion）・下腸間膜動脈神経節（inferior mesenteric ganglion）・大動脈腎動脈神経節）。交感神経幹（sympathetic trunk）を乗りかえずに通り抜けた節前線維（内臓神経）がここで乗りかえ、節後線維が動脈（artery）に沿って腹部（abdomen）と骨盤（pelvis）の内臓（viscera）へ行く。交感神経幹にある神経節（幹神経節・椎傍神経節）と分けていう。"
+          "note": "脊柱（vertebral column）の前、腹大動脈（abdominal aorta）の枝（branch）の根もとのまわりにある交感神経（sympathetic nerve）の神経節（ganglion）（腹腔神経節（celiac ganglion）・上腸間膜動脈神経節（superior mesenteric ganglion）・下腸間膜動脈神経節（inferior mesenteric ganglion）・大動脈腎動脈神経節）。交感神経幹（sympathetic trunk）を乗りかえずに通り抜けた節前線維（内臓神経）がここで乗りかえ、節後線維が動脈（artery）に沿って腹部（abdomen）と骨盤（pelvis）の内臓（viscera）へ行く。交感神経幹にある神経節（幹神経節・椎傍神経節）と分けていう。3Dでは、腹腔神経節・大動脈腎動脈神経節・上腸間膜動脈神経節・下腸間膜動脈神経節を、腹大動脈の枝の根もとのまわりの模式の形でまとめて示す。"
         }
       ]
     },
@@ -2349,59 +2349,59 @@
       "terms": [
         {
           "id": "lesser-splanchnic-nerve", "ja": "小内臓神経", "yomi": "しょうないぞうしんけい", "en": "lesser splanchnic nerve", "la": "nervus splanchnicus minor",
-          "plate": "autonomic-overview", "level": 3,
+          "parts": ["za:lesser splanchnic nerve"], "level": 3, "schematic": true, "xray": true, "from": [-0.6, 0.1, 0.8],
           "kanji": "小さいほうの内臓（へ行く）神経",
           "etym": "splanchnic ← ギリシャ語 splanchna「内臓」",
-          "note": "第10・第11胸神経節から出る2〜3本の根が合わさった神経（nerve）。大内臓神経（greater splanchnic nerve）より外側（lateral）（交感神経幹（sympathetic trunk）の側）を下って横隔膜（diaphragm）を抜け、腹部（abdomen）で腹腔神経叢と腎神経叢に線維（fiber）を送る。中の線維は交感神経幹で乗りかえていない節前線維で、腹（abdomen）の中の神経節（ganglion）（腹腔神経節（celiac ganglion）・大動脈腎動脈神経節）で節後ニューロンに代わる。いちばん下の胸神経節（thoracic ganglia）からは最下内臓神経が出る。"
+          "note": "第10・第11胸神経節から出る2〜3本の根が合わさった神経（nerve）。大内臓神経（greater splanchnic nerve）より外側（lateral）（交感神経幹（sympathetic trunk）の側）を下って横隔膜（diaphragm）を抜け、腹部（abdomen）で腹腔神経叢と腎神経叢に線維（fiber）を送る。中の線維は交感神経幹で乗りかえていない節前線維で、腹（abdomen）の中の神経節（ganglion）（腹腔神経節（celiac ganglion）・大動脈腎動脈神経節）で節後ニューロンに代わる。いちばん下の胸神経節（thoracic ganglia）からは最下内臓神経が出る。3Dでは、第10・第11胸神経節から出る根がまとまり、大内臓神経の外側を下って横隔膜の脚を抜け、腎動脈（renal artery）の根もとの上の大動脈腎動脈神経節に入る模式の管で示す。"
         },
         {
           "id": "celiac-ganglion", "ja": "腹腔神経節", "yomi": "ふくくうしんけいせつ", "en": "celiac ganglion", "enAlt": ["coeliac ganglion", "celiac ganglia", "solar ganglion"], "la": "ganglia coeliaca",
-          "plate": "autonomic-overview", "level": 2,
+          "parts": ["za:celiac ganglion"], "level": 2, "schematic": true, "xray": true, "from": [0, 0.15, 1],
           "kanji": "腹腔動脈（の根もと）にある神経節",
           "etym": "celiac ← ギリシャ語 koilia「腹」",
-          "note": "腹腔動脈（celiac trunk）の根もとの左右にある大きな椎前神経節（prevertebral ganglia）で、まわりの腹腔神経叢（最も発達した自律神経叢。線維（fiber）が太陽の光のように広がるので太陽神経叢ともいう）の中心。大内臓神経（greater splanchnic nerve）と小内臓神経（lesser splanchnic nerve）の節前線維がここで節後ニューロンに代わり、節後線維は動脈（artery）に沿って肝臓（liver）・胃（stomach）・脾臓（spleen）・膵臓（pancreas）・小腸（small intestine）などへ行く。迷走神経（vagus nerve）（後迷走神経幹）の副交感神経（parasympathetic nerve）の線維は乗りかえずにここを通り抜ける。上腹部の内臓（viscera）の痛みはここから大内臓神経を通って胸髄（thoracic spinal cord）へ伝わる。"
+          "note": "腹腔動脈（celiac trunk）の根もとの左右にある大きな椎前神経節（prevertebral ganglia）で、まわりの腹腔神経叢（最も発達した自律神経叢。線維（fiber）が太陽の光のように広がるので太陽神経叢ともいう）の中心。大内臓神経（greater splanchnic nerve）と小内臓神経（lesser splanchnic nerve）の節前線維がここで節後ニューロンに代わり、節後線維は動脈（artery）に沿って肝臓（liver）・胃（stomach）・脾臓（spleen）・膵臓（pancreas）・小腸（small intestine）などへ行く。迷走神経（vagus nerve）（後迷走神経幹）の副交感神経（parasympathetic nerve）の線維は乗りかえずにここを通り抜ける。上腹部の内臓（viscera）の痛みはここから大内臓神経を通って胸髄（thoracic spinal cord）へ伝わる。3Dでは、腹腔動脈の根もとの左右、腹大動脈（abdominal aorta）の前外側（anterolateral）の面にある細長い模式の形で示す（右は下大静脈（inferior vena cava）の後ろ）。"
         },
         {
           "id": "superior-mesenteric-ganglion", "ja": "上腸間膜動脈神経節", "yomi": "じょうちょうかんまくどうみゃくしんけいせつ", "en": "superior mesenteric ganglion", "la": "ganglion mesentericum superius",
-          "plate": "autonomic-overview", "level": 3,
+          "parts": ["za:superior mesenteric ganglion"], "level": 3, "schematic": true, "xray": true, "from": [0, 0.15, 1],
           "kanji": "上腸間膜動脈（の根もと）にある神経節",
           "etym": "mesenteric「腸間膜の」← ギリシャ語 mesos「まん中」＋ enteron「腸」",
-          "note": "上腸間膜動脈（superior mesenteric artery）の根もとにある椎前神経節（prevertebral ganglia）。腹腔神経叢から下へ続く上腸間膜動脈神経叢の中にあり、ここで乗りかえた交感神経（sympathetic nerve）の節後線維が上腸間膜動脈の枝（branch）に沿って小腸（small intestine）と大腸（large intestine）の前半（横行結腸（transverse colon）の右2/3まで）へ行き、腸（intestine）の動きと分泌（secretion）を抑える。"
+          "note": "上腸間膜動脈（superior mesenteric artery）の根もとにある椎前神経節（prevertebral ganglia）。腹腔神経叢から下へ続く上腸間膜動脈神経叢の中にあり、ここで乗りかえた交感神経（sympathetic nerve）の節後線維が上腸間膜動脈の枝（branch）に沿って小腸（small intestine）と大腸（large intestine）の前半（横行結腸（transverse colon）の右2/3まで）へ行き、腸（intestine）の動きと分泌（secretion）を抑える。3Dでは、上腸間膜動脈の根もとを上から包む弓の形の模式で示す。"
         },
         {
           "id": "inferior-mesenteric-ganglion", "ja": "下腸間膜動脈神経節", "yomi": "かちょうかんまくどうみゃくしんけいせつ", "en": "inferior mesenteric ganglion", "la": "ganglion mesentericum inferius",
-          "plate": "autonomic-overview", "level": 3,
+          "parts": ["za:inferior mesenteric ganglion"], "level": 3, "schematic": true, "xray": true, "from": [0, 0.15, 1],
           "kanji": "下腸間膜動脈（の根もと）にある神経節",
           "etym": "inferior「下の」＋ mesenteric「腸間膜の」",
-          "note": "下腸間膜動脈（inferior mesenteric artery）の根もとにある椎前神経節（prevertebral ganglia）。おもに腰内臓神経（上位の腰神経節から）の節前線維がここで乗りかえ、節後線維は下腸間膜動脈に沿って横行結腸（transverse colon）の左1/3・下行結腸（descending colon）・S状結腸（sigmoid colon）・直腸（rectum）の上部へ行く。下へは上下腹神経叢（仙骨前神経）に続き、骨盤（pelvis）の臓器（organ）へ向かう。"
+          "note": "下腸間膜動脈（inferior mesenteric artery）の根もとにある椎前神経節（prevertebral ganglia）。おもに腰内臓神経（上位の腰神経節から）の節前線維がここで乗りかえ、節後線維は下腸間膜動脈に沿って横行結腸（transverse colon）の左1/3・下行結腸（descending colon）・S状結腸（sigmoid colon）・直腸（rectum）の上部へ行く。下へは上下腹神経叢（仙骨前神経）に続き、骨盤（pelvis）の臓器（organ）へ向かう。3Dでは、下腸間膜動脈の根もとを上から包む弓の形の模式で示す。"
         },
         {
           "id": "pelvic-splanchnic-nerves", "ja": "骨盤内臓神経", "yomi": "こつばんないぞうしんけい", "en": "pelvic splanchnic nerves", "enAlt": ["pelvic splanchnic nerve", "nervi erigentes", "pelvic nerves"], "la": "nervi splanchnici pelvici",
-          "plate": "autonomic-overview", "level": 2,
+          "parts": ["za:pelvic splanchnic nerves"], "level": 2, "schematic": true, "xray": true, "from": [-0.8, 0.2, 0.6],
           "kanji": "骨盤の内臓（へ行く）神経",
           "etym": "pelvic「骨盤の」＋ splanchnic「内臓の」",
-          "note": "第2〜第4仙髄から出る副交感神経（parasympathetic nerve）の節前線維で、第2〜第4仙骨神経の前枝（anterior ramus）から分かれて下下腹神経叢（骨盤神経叢）に加わり、膀胱（urinary bladder）・直腸（rectum）・生殖器（genital organs）の壁の近くの神経節（ganglion）で乗りかえる。膀胱の排尿筋（detrusor）を縮めて尿を出し（排尿）、直腸を動かして便を出し（排便（defecation））、陰茎（penis）の血管（blood vessel）を広げて勃起（erection）を起こす（勃起神経ともいう）。一部は上って、迷走神経（vagus nerve）の届かない横行結腸（transverse colon）の左1/3から下の大腸（large intestine）にも行く。"
+          "note": "第2〜第4仙髄から出る副交感神経（parasympathetic nerve）の節前線維で、第2〜第4仙骨神経の前枝（anterior ramus）から分かれて下下腹神経叢（骨盤神経叢）に加わり、膀胱（urinary bladder）・直腸（rectum）・生殖器（genital organs）の壁の近くの神経節（ganglion）で乗りかえる。膀胱の排尿筋（detrusor）を縮めて尿を出し（排尿）、直腸を動かして便を出し（排便（defecation））、陰茎（penis）の血管（blood vessel）を広げて勃起（erection）を起こす（勃起神経ともいう）。一部は上って、迷走神経（vagus nerve）の届かない横行結腸（transverse colon）の左1/3から下の大腸（large intestine）にも行く。3Dでは、第2〜第4仙骨神経の前枝が前仙骨孔（anterior sacral foramina）を出た所から、直腸の外側（lateral）（下下腹神経叢のある所）へ向かう3本の模式の管で示す。"
         },
         {
           "id": "pterygopalatine-ganglion", "ja": "翼口蓋神経節", "yomi": "よくこうがいしんけいせつ", "en": "pterygopalatine ganglion", "enAlt": ["sphenopalatine ganglion"], "la": "ganglion pterygopalatinum",
-          "plate": "autonomic-overview", "level": 2,
+          "parts": ["za:pterygopalatine ganglion"], "level": 2, "schematic": true, "xray": true, "from": [-1, 0.1, 0.3],
           "kanji": "翼口蓋窩（蝶形骨の翼状突起と口蓋骨の間のくぼみ）の神経節",
           "etym": "pterygo- ← ギリシャ語 pteryx「翼」＋ palatine「口蓋の」",
-          "note": "翼口蓋窩（pterygopalatine fossa）で上顎神経（maxillary nerve）のすぐ内側（medial）にある径4〜6mmの副交感神経節。顔面神経（facial nerve）（中間神経）から大錐体神経（greater petrosal nerve）・翼突管神経（nerve of pterygoid canal）を経て来た節前線維がここで乗りかえ、節後線維は上顎神経の枝（branch）に乗って涙腺（lacrimal gland）と、鼻腔（nasal cavity）・口蓋（palate）の粘膜（mucosa）の腺（gland）へ行く（涙（tears）と鼻水を出す）。上顎神経の感覚（sensation）の線維（fiber）と、深錐体神経（deep petrosal nerve）から来る交感神経（sympathetic nerve）の線維は乗りかえずに通り抜ける。"
+          "note": "翼口蓋窩（pterygopalatine fossa）で上顎神経（maxillary nerve）のすぐ内側（medial）にある径4〜6mmの副交感神経節。顔面神経（facial nerve）（中間神経）から大錐体神経（greater petrosal nerve）・翼突管神経（nerve of pterygoid canal）を経て来た節前線維がここで乗りかえ、節後線維は上顎神経の枝（branch）に乗って涙腺（lacrimal gland）と、鼻腔（nasal cavity）・口蓋（palate）の粘膜（mucosa）の腺（gland）へ行く（涙（tears）と鼻水を出す）。上顎神経の感覚（sensation）の線維（fiber）と、深錐体神経（deep petrosal nerve）から来る交感神経（sympathetic nerve）の線維は乗りかえずに通り抜ける。3Dでは、翼口蓋窩で上顎神経の下に2本の短い枝でぶら下がる模式の神経節（ganglion）と、後ろから来る翼突管神経で示す。"
         },
         {
           "id": "submandibular-ganglion", "ja": "顎下神経節", "yomi": "がくかしんけいせつ", "en": "submandibular ganglion", "la": "ganglion submandibulare",
-          "plate": "autonomic-overview", "level": 2,
+          "parts": ["za:submandibular ganglion"], "level": 2, "schematic": true, "xray": true, "from": [-0.8, -0.5, 0.4],
           "kanji": "顎の下（顎下腺の上）の神経節",
           "etym": "sub-「下」＋ mandibula「下顎」（ラテン語）",
-          "note": "舌神経（lingual nerve）が顎下腺（submandibular gland）の上を通る所で、舌神経からぶら下がるようにある小さな副交感神経節。顔面神経（facial nerve）の鼓索神経（chorda tympani）の節前線維が舌神経に乗ってここに来て乗りかえ、節後線維が顎下腺と舌下腺（sublingual gland）へ行って唾液（saliva）を出させる。"
+          "note": "舌神経（lingual nerve）が顎下腺（submandibular gland）の上を通る所で、舌神経からぶら下がるようにある小さな副交感神経節。顔面神経（facial nerve）の鼓索神経（chorda tympani）の節前線維が舌神経に乗ってここに来て乗りかえ、節後線維が顎下腺と舌下腺（sublingual gland）へ行って唾液（saliva）を出させる。3Dでは、舌神経から2本の短い枝（branch）でぶら下がる模式の神経節（ganglion）と、顎下腺・舌下腺への枝で示す。"
         },
         {
           "id": "otic-ganglion", "ja": "耳神経節", "yomi": "じしんけいせつ", "en": "otic ganglion", "la": "ganglion oticum",
-          "plate": "autonomic-overview", "level": 2,
+          "parts": ["za:otic ganglion"], "level": 2, "schematic": true, "xray": true, "from": [-1, -0.2, 0.2],
           "kanji": "耳（の近く）の神経節",
           "etym": "otic ← ギリシャ語 ous, otos「耳」",
-          "note": "下顎神経（mandibular nerve）が卵円孔（foramen ovale）を出たすぐ下で、その内側（medial）に接してある小さな副交感神経節。舌咽神経（glossopharyngeal nerve）から鼓室神経・小錐体神経を経て来た節前線維がここで乗りかえ、節後線維は耳介側頭神経（下顎神経の枝（branch））に乗って耳下腺（parotid gland）へ行き、唾液（saliva）を出させる。"
+          "note": "下顎神経（mandibular nerve）が卵円孔（foramen ovale）を出たすぐ下で、その内側（medial）に接してある小さな副交感神経節。舌咽神経（glossopharyngeal nerve）から鼓室神経・小錐体神経を経て来た節前線維がここで乗りかえ、節後線維は耳介側頭神経（下顎神経の枝（branch））に乗って耳下腺（parotid gland）へ行き、唾液（saliva）を出させる。3Dでは、卵円孔のすぐ下で下顎神経の幹の内側に接する模式の神経節（ganglion）で示す。"
         }
       ]
     }

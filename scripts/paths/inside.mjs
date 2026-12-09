@@ -23,6 +23,10 @@ const SOLIDS = [
   "third lumbar vertebra", "fourth lumbar vertebra", "fifth lumbar vertebra", "intervertebral disk of second lumbar vertebra", "intervertebral disk of third lumbar vertebra",
   "intervertebral disk of fourth lumbar vertebra", "intervertebral disk of fifth lumbar vertebra", "right twelfth rib", "left twelfth rib", "right kidney", "left kidney",
   "sacrum", "coccyx", "right hip bone", "left hip bone",
+  // 自律神経（内臓神経・椎前神経節・骨盤内臓神経・頭の副交感神経節）
+  "tenth thoracic vertebra", "eleventh thoracic vertebra", "hemiazygos vein", "celiac trunk", "superior mesenteric artery", "inferior mesenteric artery",
+  "right renal artery", "left renal artery", "left renal vein", "rectum", "right piriformis", "left piriformis",
+  "right tensor veli palatini", "left tensor veli palatini", "right submandibular gland", "left submandibular gland", "right hyoglossus", "left hyoglossus",
 ];
 /** 光線 p + t·d（t > 0）が三角形を通る数（Möller–Trumbore） */
 function crossings(m, p, d) {
@@ -52,7 +56,12 @@ function inside(m, p) {
   for (const d of RAYS) if (crossings(m, p, d) % 2 === 1) votes++;
   return votes >= 2;
 }
-const solids = SOLIDS.map((name) => [name, (ids.get(name) ?? []).map(mesh)]);
+// 同じ名前の BodyParts3D と Z-Anatomy の形は別に数える（アプリで出すのはふつう BodyParts3D の形。Z-Anatomy の形には "（ZA）" を付ける）
+const solids = SOLIDS.flatMap((name) => {
+  const list = ids.get(name) ?? [];
+  const za = list.filter((id) => /^ZA_/.test(id)), bp = list.filter((id) => !/^ZA_/.test(id));
+  return [[name, bp.map(mesh)], ...(za.length && bp.length ? [[`${name}（ZA）`, za.map(mesh)]] : [[name, za.map(mesh)]])].filter(([, ms]) => ms.length);
+});
 let bad = 0;
 for (const id of pathNames().keys()) {
   const { lines } = mesh(id);

@@ -163,10 +163,10 @@
         },
         {
           "id": "greater-splanchnic-nerve", "ja": "大内臓神経", "yomi": "だいないぞうしんけい", "en": "greater splanchnic nerve", "la": "nervus splanchnicus major",
-          "plate": "mediastinum-left", "level": 2,
+          "parts": ["za:greater splanchnic nerve"], "level": 2, "schematic": true, "xray": true, "from": [-0.6, 0.1, 0.8],
           "kanji": "内臓へ行く大きい神経",
           "etym": "greater「大きい」＋ splanchnic ← ギリシャ語 splanchna「内臓」",
-          "note": "胸部（thorax）の交感神経幹（sympathetic trunk）の第5〜9胸神経節から出る枝（branch）が集まった神経（nerve）。椎体（vertebral body）の横を前下（anteroinferior）へ下り、横隔膜（diaphragm）の脚を貫いて腹腔（abdominal cavity）に入り、腹腔神経節（celiac ganglion）に終わる。胃（stomach）・肝臓（liver）・膵臓（pancreas）など上腹部の内臓（viscera）へ行く交感神経（sympathetic nerve）の線維（fiber）と、内臓の痛みを伝える線維を含む。"
+          "note": "胸部（thorax）の交感神経幹（sympathetic trunk）の第5〜9胸神経節から出る枝（branch）が集まった神経（nerve）。椎体（vertebral body）の横を前下（anteroinferior）へ下り、横隔膜（diaphragm）の脚を貫いて腹腔（abdominal cavity）に入り、腹腔神経節（celiac ganglion）に終わる。胃（stomach）・肝臓（liver）・膵臓（pancreas）など上腹部の内臓（viscera）へ行く交感神経（sympathetic nerve）の線維（fiber）と、内臓の痛みを伝える線維を含む。3Dでは、第5〜第9胸神経節から出る根が椎体の外側（lateral）の面を前内側（anteromedial）へ斜めに下ってまとまり、横隔膜の脚を抜けて腹腔神経節の上の端に入る模式の管で示す。"
         }
       ]
     },

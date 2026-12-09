@@ -23,13 +23,10 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
       expect(unit, id).toBeTruthy();
       expect(organOfLesson(unit)?.id, id).toBe("plexuses");
     }
-    // 脊髄神経と枝・交通枝は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その3）だが、
-    // 脊髄神経の幹と灰白交通枝は短い（小さい語）ので、椎前神経節と合わせて半分が図の棚の語で、図のレッスンのまま
-    for (const id of ["nerv-autonomic-ganglia", "nerv-spinal-nerve-rami"]) {
-      expect(isPlateUnit(units.find((item) => item.id === id)!), id).toBe(true);
-    }
-    // 頚神経叢と腰神経叢・仙骨神経叢は同じ日（段階2 その4）に語がみな道すじの管になり、3Dのレッスンになった
-    for (const id of ["nerv-cervical-plexus", "nerv-lumbosacral-plexus"]) {
+    // 脊髄神経と枝・交通枝は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その3）。脊髄神経の幹と灰白交通枝は短い（小さい語）ので、
+    // 椎前神経節と合わせて半分が図の棚の語で図のレッスンだったが、椎前神経節も同じ日（段階2 その5）に3Dになり、3Dのレッスンになった。
+    // 頚神経叢と腰神経叢・仙骨神経叢（段階2 その4）、自律神経の神経節と内臓神経（段階2 その5）も語がみな3Dになり、3Dのレッスンになった
+    for (const id of ["nerv-cervical-plexus", "nerv-lumbosacral-plexus", "nerv-autonomic-ganglia", "nerv-spinal-nerve-rami"]) {
       expect(isPlateUnit(units.find((item) => item.id === id)!), id).toBe(false);
     }
   });
@@ -48,9 +45,10 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
     expect(labelsOf("sacral-plexus")).toEqual(expect.arrayContaining(["sacral-plexus", "inferior-gluteal-nerve", "nerve-to-obturator-internus", "coccygeal-plexus"]));
     expect(on("white-ramus-communicans")).toBeUndefined();
     expect(on("gray-ramus-communicans")).toBe("spinal-nerve-rami"); // 小さい語は図の棚（content/shelves.json）
-    expect(on("prevertebral-ganglia")).toBe("spinal-nerve-rami");
-    expect(on("celiac-ganglion")).toBe("autonomic-overview");
-    expect(on("pelvic-splanchnic-nerves")).toBe("autonomic-overview");
+    // 椎前神経節・内臓神経・頭の副交感神経節は 2026-12-09 から道すじの管（3D。段階2 その5）。耳神経節は小さい語なので図の棚
+    for (const id of ["prevertebral-ganglia", "celiac-ganglion", "pelvic-splanchnic-nerves", "greater-splanchnic-nerve", "pterygopalatine-ganglion"]) expect(on(id), id).toBeUndefined();
+    expect(on("otic-ganglion")).toBe("autonomic-overview");
+    expect(labelsOf("autonomic-overview")).toEqual(expect.arrayContaining(["celiac-ganglion", "pelvic-splanchnic-nerves", "lesser-splanchnic-nerve"]));
     // 縦隔の平面図の語（横隔神経・大内臓神経）は、新しい図のラベルにもつなぐ
     expect(labelsOf("cervical-plexus")).toContain("phrenic-nerve");
     expect(labelsOf("autonomic-overview")).toContain("greater-splanchnic-nerve");

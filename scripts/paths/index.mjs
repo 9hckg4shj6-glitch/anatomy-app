@@ -10,6 +10,10 @@ import {
   cervicalPlexus, lesserOccipital, greatAuricular, transverseCervical, supraclavicular, ansaCervicalis, brachialCords,
   lumbarPlexus, subcostal, lumbosacralTrunk, sacralPlexus, inferiorGluteal, obturatorInternusNerve, coccygealPlexus,
 } from "./plexus.mjs";
+import {
+  spindle, celiacGanglion, aorticorenalGanglion, superiorMesentericGanglion, inferiorMesentericGanglion, splanchnicNerves, pelvicSplanchnic,
+  pterygopalatineGanglion, oticGanglion, submandibularGanglion,
+} from "./autonomic.mjs";
 
 const SIDES = ["right", "left"];
 const sign = (side) => (side === "right" ? -1 : 1);
@@ -640,6 +644,14 @@ const LUMBAR_BONES = [
   "intervertebral disk of fourth lumbar vertebra", "intervertebral disk of fifth lumbar vertebra",
 ];
 
+/** 内臓神経・椎前神経節がよける形（[0] は腹大動脈） */
+const ABD_AVOID = [
+  "abdominal aorta", "descending thoracic aorta", "azygos vein", "hemiazygos vein", "inferior vena cava", "celiac trunk",
+  "tenth thoracic vertebra", "eleventh thoracic vertebra", "twelfth thoracic vertebra", "first lumbar vertebra", "ninth thoracic vertebra", "eighth thoracic vertebra",
+  "seventh thoracic vertebra", "sixth thoracic vertebra", "fifth thoracic vertebra",
+  ...["fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh"].map((n) => `intervertebral disk of ${n} thoracic vertebra`),
+];
+
 const DUCT_AVOID = [
   ...SPINE, "abdominal aorta", "descending thoracic aorta", "arch of aorta", "azygos vein", "hemiazygos vein",
   "thoracic part of esophagus", "esophagus", "trachea", "fibrous pericardium", "diaphragm", "left subclavian artery", "left common carotid artery",
@@ -843,6 +855,70 @@ export const PATHS = [
       return [[n.loop, 0.0007, 0.8], [n.anococcygeal, 0.0005, 0.5]];
     },
   },
+  // 自律神経（scripts/paths/autonomic.mjs）: 椎前神経節（腹大動脈の枝の根もと）、内臓神経、骨盤内臓神経、頭の副交感神経節
+  {
+    slug: "celiac_ganglion", name: "celiac ganglion", system: "nervous",
+    avoid: () => [ABD_AVOID[0], "inferior vena cava"],
+    build: (g, side, cache) => spindle(cache.celiac[side].line, cache.celiac[side].R, 0.35),
+  },
+  {
+    slug: "aorticorenal_ganglion", name: "aorticorenal ganglion", system: "nervous",
+    avoid: (side) => [ABD_AVOID[0], `${side} renal artery`, "inferior vena cava", "left renal vein"],
+    build: (g, side, cache) => spindle(cache.aorticorenal[side].line, cache.aorticorenal[side].R, 0.4),
+  },
+  {
+    slug: "superior_mesenteric_ganglion", name: "superior mesenteric ganglion", system: "nervous", single: true,
+    avoid: () => [ABD_AVOID[0], "superior mesenteric artery", "left renal vein"],
+    build: (g, side, cache) => spindle(cache.sma.line, cache.sma.R, 0.45),
+  },
+  {
+    slug: "inferior_mesenteric_ganglion", name: "inferior mesenteric ganglion", system: "nervous", single: true,
+    avoid: () => [ABD_AVOID[0], "inferior mesenteric artery"],
+    build: (g, side, cache) => spindle(cache.ima.line, cache.ima.R, 0.45),
+  },
+  {
+    slug: "greater_splanchnic_nerve", name: "greater splanchnic nerve", system: "nervous",
+    avoid: () => ABD_AVOID,
+    build: (g, side, cache) => {
+      const n = cache.splanchnic[side];
+      return [[n.greater.trunk, n.R, 1], ...n.greater.roots.map((l) => [l, n.R * 0.7, 1])];
+    },
+  },
+  {
+    slug: "lesser_splanchnic_nerve", name: "lesser splanchnic nerve", system: "nervous",
+    avoid: () => ABD_AVOID,
+    build: (g, side, cache) => {
+      const n = cache.splanchnic[side];
+      return [[n.lesser.trunk, n.R * 0.85, 1], ...n.lesser.roots.map((l) => [l, n.R * 0.6, 1])];
+    },
+  },
+  {
+    slug: "pelvic_splanchnic_nerves", name: "pelvic splanchnic nerves", system: "nervous",
+    avoid: (side) => ["rectum", "sacrum", `${side} piriformis`, `${side} coccygeus`],
+    build: (g, side) => pelvicSplanchnic(g, side).map((l) => [l, 0.0007, 0.8, 1, { ends: true }]),
+  },
+  {
+    slug: "pterygopalatine_ganglion", name: "pterygopalatine ganglion", system: "nervous",
+    build: (g, side) => {
+      const n = pterygopalatineGanglion(g, side);
+      return [...spindle(n.body, n.R, 0.45), ...n.roots.map((l) => [l, 0.0005, 1]), [n.canal, 0.0006, 0.8]];
+    },
+  },
+  {
+    slug: "otic_ganglion", name: "otic ganglion", system: "nervous",
+    build: (g, side) => {
+      const n = oticGanglion(g, side);
+      return [...spindle(n.body, n.R, 0.45), [n.link, 0.0005, 1]];
+    },
+  },
+  {
+    slug: "submandibular_ganglion", name: "submandibular ganglion", system: "nervous",
+    avoid: (side) => [`${side} submandibular gland`],
+    build: (g, side) => {
+      const n = submandibularGanglion(g, side);
+      return [...spindle(n.body, n.R, 0.45), ...n.hang.map((l) => [l, 0.0004, 1]), [n.toGland, 0.0004, 0.6], [n.toSub, 0.0004, 0.6]];
+    },
+  },
 ];
 
 /** 部品ID → 名前（形はまだ作らない） */
@@ -875,7 +951,8 @@ export function makePaths(shape) {
     if (!shapes.has(name)) shapes.set(name, shape(name));
     return shapes.get(name);
   });
-  const cache = { phrenic: {}, spinal: {}, cervical: {}, cords: {}, lumbar: {}, lumbosacral: {}, sacral: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
+  const cache = { phrenic: {}, spinal: {}, cervical: {}, cords: {}, lumbar: {}, lumbosacral: {}, sacral: {}, celiac: {}, aorticorenal: {}, splanchnic: {},
+    ligament: ligamentum(g), duct: thoracicDuct(g), sma: superiorMesentericGanglion(g), ima: inferiorMesentericGanglion(g) };
   for (const side of SIDES) {
     cache.phrenic[side] = phrenic(g, side);
     cache.spinal[side] = spinalNerve(g, side);
@@ -884,6 +961,9 @@ export function makePaths(shape) {
     cache.lumbar[side] = lumbarPlexus(g, side);
     cache.lumbosacral[side] = lumbosacralTrunk(g, side, cache.lumbar[side]);
     cache.sacral[side] = sacralPlexus(g, side, cache.lumbosacral[side]);
+    cache.celiac[side] = celiacGanglion(g, side);
+    cache.aorticorenal[side] = aorticorenalGanglion(g, side);
+    cache.splanchnic[side] = splanchnicNerves(g, side, cache.celiac[side], cache.aorticorenal[side]);
   }
   const push = avoider((name) => g.shape(name));
   const out = new Map();

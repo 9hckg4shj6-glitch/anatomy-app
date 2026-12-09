@@ -451,7 +451,7 @@ function sciaticLine(g, side) {
  * その高さの前の面の点（左右の位置は孔の並び、外へ行くほど孔の間は狭い）から 2mm 中に置く
  * （第3・第4の孔は content/pins.json の前仙骨孔のピンと 2mm 以内）
  */
-function sacralForamina(g, side) {
+export function sacralForamina(g, side) {
   const s = sign(side);
   const front = sacrumFront(g);
   const { lo, hi } = sacrumRange(g);
