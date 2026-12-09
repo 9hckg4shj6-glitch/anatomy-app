@@ -61,7 +61,8 @@ describe("主要な臓器と大事な所の平面図", () => {
     expect(on("lymph-node")).toBeUndefined();
     expect(termById.get("lymph-node")?.parts?.length).toBeGreaterThan(40);
     expect(on("white-pulp")).toBe("spleen-pulp");
-    expect(on("lateral-cord-of-brachial-plexus")).toBe("brachial-plexus");
+    // 外側・内側神経束は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その4）
+    expect(on("lateral-cord-of-brachial-plexus")).toBeUndefined();
     expect(on("synovial-membrane")).toBe("shoulder-coronal");
     expect(on("subcutaneous-olecranon-bursa")).toBe("elbow-sagittal");
   });

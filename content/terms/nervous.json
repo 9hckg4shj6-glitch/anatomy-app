@@ -1324,7 +1324,7 @@
         },
         {
           "id": "brachial-plexus", "ja": "腕神経叢", "yomi": "わんしんけいそう", "en": "brachial plexus", "la": "plexus brachialis",
-          "parts": ["za:roots of brachial plexus", "za:*trunk of brachial plexus", "za:posterior cord of brachial plexus"], "level": 1,
+          "parts": ["za:roots of brachial plexus", "za:*trunk of brachial plexus", "za:lateral cord of brachial plexus", "za:medial cord of brachial plexus", "za:posterior cord of brachial plexus"], "level": 1,
           "kanji": "腕へ行く神経の叢（くさむら＝網の目）",
           "etym": "brachial「腕の」（ラテン語 brachium）＋ plexus「編んだもの・網」",
           "note": "第5頚神経（fifth cervical nerve）〜第1胸神経（first thoracic nerve）の前枝（anterior ramus）が、根→神経幹（trunk）→部→神経束（cord）と合わさり分かれて作る網。斜角筋（scalene muscles）の間から鎖骨（clavicle）の後ろを通って腋窩（axilla）へ入り、上肢（upper limb）の神経（nerve）を出す。"
@@ -1913,21 +1913,21 @@
       "id": "nerv-brachial-cords",
       "title": "腕神経叢の神経束と枝",
       "group": "脊髄と上肢・体幹の神経",
-      "intro": ["腕神経叢（brachial plexus）は第5頚神経（fifth cervical nerve）から第1胸神経（first thoracic nerve）の前枝（anterior ramus）（根）が、上・中・下の神経幹（trunk）、前部（anterior part）と後部（posterior part）、外側（lateral）・内側（medial）・後神経束（posterior cord of brachial plexus）と組みかわってから、上肢（upper limb）の神経（nerve）に分かれる。根・幹・部・束・枝（branch）の順と、どの束からどの神経が出るかを図で覚える（外側神経束（lateral cord）から筋皮神経（musculocutaneous nerve）、内側神経束（medial cord）から尺骨神経（ulnar nerve）、後神経束から腋窩神経（axillary nerve）と橈骨神経（radial nerve）、外側と内側の束から正中神経（median nerve））。"],
+      "intro": ["腕神経叢（brachial plexus）は第5頚神経（fifth cervical nerve）から第1胸神経（first thoracic nerve）の前枝（anterior ramus）（根）が、上・中・下の神経幹（trunk）、前部（anterior part）と後部（posterior part）、外側（lateral）・内側（medial）・後神経束（posterior cord of brachial plexus）と組みかわってから、上肢（upper limb）の神経（nerve）に分かれる。根・幹・部・束・枝（branch）の順と、どの束からどの神経が出るかを図で覚える（外側神経束（lateral cord）から筋皮神経（musculocutaneous nerve）、内側神経束（medial cord）から尺骨神経（ulnar nerve）、後神経束から腋窩神経（axillary nerve）と橈骨神経（radial nerve）、外側と内側の束から正中神経（median nerve））。3Dの外側神経束と内側神経束は、Z-Anatomy の幹と部・正中神経・尺骨神経・筋皮神経の間をつないだ模式の管。"],
       "terms": [
         {
           "id": "lateral-cord-of-brachial-plexus", "ja": "外側神経束", "yomi": "がいそくしんけいそく", "en": "lateral cord of brachial plexus", "enAlt": ["lateral cord"], "la": "fasciculus lateralis plexus brachialis",
-          "plate": "brachial-plexus", "level": 2,
+          "parts": ["za:lateral cord of brachial plexus"], "level": 2, "schematic": true, "xray": true, "from": [-0.3, 0.15, 1],
           "kanji": "（腋窩動脈の）外側にある神経の束",
           "etym": "lateral「外側の」＋ cord「束」（ラテン語 fasciculus「小さな束」）",
-          "note": "上神経幹（superior trunk of brachial plexus）と中神経幹（middle trunk of brachial plexus）の前部（anterior part）が合わさった束（第5〜7頚神経（fifth to seventh cervical nerves））。腋窩動脈（axillary artery）の外側（lateral）を下り、外側胸筋神経（lateral pectoral nerve）・筋皮神経（musculocutaneous nerve）と正中神経（median nerve）の外側根を出す。"
+          "note": "上神経幹（superior trunk of brachial plexus）と中神経幹（middle trunk of brachial plexus）の前部（anterior part）が合わさった束（第5〜7頚神経（fifth to seventh cervical nerves））。腋窩動脈（axillary artery）の外側（lateral）を下り、外側胸筋神経（lateral pectoral nerve）・筋皮神経（musculocutaneous nerve）と正中神経（median nerve）の外側根を出す。3Dでは、上神経幹と中神経幹の前部の端から腋窩動脈の外側（上肢（upper limb）を下ろした姿勢では上）を小胸筋（pectoralis minor）の外側の縁まで行き、筋皮神経と正中神経の外側根に分かれる模式の管で示す。"
         },
         {
           "id": "medial-cord-of-brachial-plexus", "ja": "内側神経束", "yomi": "ないそくしんけいそく", "en": "medial cord of brachial plexus", "enAlt": ["medial cord"], "la": "fasciculus medialis plexus brachialis",
-          "plate": "brachial-plexus", "level": 2,
+          "parts": ["za:medial cord of brachial plexus"], "level": 2, "schematic": true, "xray": true, "from": [-0.3, 0.15, 1],
           "kanji": "（腋窩動脈の）内側にある神経の束",
           "etym": "medial「内側の」＋ cord「束」",
-          "note": "下神経幹（inferior trunk of brachial plexus）の前部（anterior part）がそのまま続いた束（第8頚神経（eighth cervical nerve）・第1胸神経（first thoracic nerve））。腋窩動脈（axillary artery）の内側（medial）を下り、内側胸筋神経（medial pectoral nerve）・内側上腕皮神経（medial brachial cutaneous nerve）・内側前腕皮神経（medial antebrachial cutaneous nerve）・尺骨神経（ulnar nerve）と正中神経（median nerve）の内側根を出す。"
+          "note": "下神経幹（inferior trunk of brachial plexus）の前部（anterior part）がそのまま続いた束（第8頚神経（eighth cervical nerve）・第1胸神経（first thoracic nerve））。腋窩動脈（axillary artery）の内側（medial）を下り、内側胸筋神経（medial pectoral nerve）・内側上腕皮神経（medial brachial cutaneous nerve）・内側前腕皮神経（medial antebrachial cutaneous nerve）・尺骨神経（ulnar nerve）と正中神経（median nerve）の内側根を出す。3Dでは、下神経幹の前部の端から腋窩動脈の内側を尺骨神経に沿って下り、動脈（artery）の前を横切って外側根と合わさる正中神経の内側根を出す模式の管で示す。"
         }
       ]
     },
@@ -1935,49 +1935,49 @@
       "id": "nerv-cervical-plexus",
       "title": "頚神経叢と反回神経",
       "group": "脊髄と上肢・体幹の神経",
-      "intro": ["頚神経叢（cervical plexus）は第1〜第4頚神経の前枝（anterior ramus）がつくる神経叢で、胸鎖乳突筋（sternocleidomastoid）の後ろに隠れている。皮膚（skin）へ行く枝（branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から扇のように出る。筋（muscle）へ行く枝は頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））と横隔神経（phrenic nerve）（横隔膜（diaphragm））など。", "迷走神経（vagus nerve）の枝の反回神経（recurrent laryngeal nerve）と上喉頭神経（superior laryngeal nerve）は、喉頭（larynx）の筋と粘膜（mucosa）へ行く。どれも3Dに形が無いので平面図で見る。"],
+      "intro": ["頚神経叢（cervical plexus）は第1〜第4頚神経の前枝（anterior ramus）がつくる神経叢で、胸鎖乳突筋（sternocleidomastoid）の後ろに隠れている。皮膚（skin）へ行く枝（branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から扇のように出る。筋（muscle）へ行く枝は頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））と横隔神経（phrenic nerve）（横隔膜（diaphragm））など。", "迷走神経（vagus nerve）の枝の反回神経（recurrent laryngeal nerve）と上喉頭神経（superior laryngeal nerve）は、喉頭（larynx）の筋と粘膜（mucosa）へ行く。3Dは、今ある骨（bone）・筋・血管（blood vessel）・神経（nerve）の位置から道すじを決めた模式の管（頚神経叢・皮枝（cutaneous branch）・頚神経ワナ・反回神経・上喉頭神経）。"],
       "terms": [
         {
           "id": "cervical-plexus", "ja": "頚神経叢", "yomi": "けいしんけいそう", "en": "cervical plexus", "la": "plexus cervicalis",
-          "plate": "cervical-plexus", "level": 1,
+          "parts": ["za:cervical plexus"], "level": 1, "schematic": true, "xray": true, "from": [-0.85, 0.1, 0.5],
           "kanji": "頚の神経の叢（あみ）",
           "etym": "plexus「編んだもの・網」（ラテン語）",
-          "note": "第1〜第4頚神経の前枝（anterior ramus）がつながり合った神経叢。上の方の頚椎（cervical vertebrae）のわき、椎前筋（prevertebral muscles）と横突起（transverse process）の後結節（posterior tubercle）にはさまれた所にあり、外からは胸鎖乳突筋（sternocleidomastoid）に隠れる。皮枝（cutaneous branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から出て、後頭部（occipital region）・耳（ear）・頚（neck）・肩（shoulder）の上の皮膚（skin）へ行く。筋枝は椎前筋・斜角筋（scalene muscles）・肩甲挙筋（levator scapulae）への枝（branch）と、頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））・横隔神経（phrenic nerve）（横隔膜（diaphragm））。頚の手術では神経点のあたりに局所麻酔をする（浅頚神経叢ブロック）。"
+          "note": "第1〜第4頚神経の前枝（anterior ramus）がつながり合った神経叢。上の方の頚椎（cervical vertebrae）のわき、椎前筋（prevertebral muscles）と横突起（transverse process）の後結節（posterior tubercle）にはさまれた所にあり、外からは胸鎖乳突筋（sternocleidomastoid）に隠れる。皮枝（cutaneous branch）（小後頭神経（lesser occipital nerve）・大耳介神経（great auricular nerve）・頚横神経（transverse cervical nerve）・鎖骨上神経（supraclavicular nerves））は胸鎖乳突筋の後縁（posterior border）のまん中（神経点）から出て、後頭部（occipital region）・耳（ear）・頚（neck）・肩（shoulder）の上の皮膚（skin）へ行く。筋枝は椎前筋・斜角筋（scalene muscles）・肩甲挙筋（levator scapulae）への枝（branch）と、頚神経ワナ（ansa cervicalis）（舌骨下筋（infrahyoid muscles））・横隔神経（phrenic nerve）（横隔膜（diaphragm））。頚の手術では神経点のあたりに局所麻酔をする（浅頚神経叢ブロック）。3Dでは、第1〜第4頚神経の前枝が横突起の前で上下につくる輪と、そこから胸鎖乳突筋の後縁の神経点までの幹を模式の管で示す（皮枝と頚神経ワナはそれぞれの語）。"
         },
         {
           "id": "lesser-occipital-nerve", "ja": "小後頭神経", "yomi": "しょうこうとうしんけい", "en": "lesser occipital nerve", "la": "nervus occipitalis minor",
-          "plate": "cervical-plexus", "level": 2,
+          "parts": ["za:lesser occipital nerve"], "level": 2, "schematic": true, "from": [-0.9, 0.1, -0.2],
           "kanji": "後頭部の小さいほうの神経",
           "etym": "occipital ← occiput「後頭」（ラテン語）",
-          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第2頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の後縁（posterior border）に沿って上り、耳（ear）の後ろと後頭部（occipital region）の外側（lateral）の皮膚（skin）へ行く。後頭部の内側（medial）は大後頭神経（greater occipital nerve）（第2頚神経の後枝（posterior ramus））の受けもち。"
+          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第2頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の後縁（posterior border）に沿って上り、耳（ear）の後ろと後頭部（occipital region）の外側（lateral）の皮膚（skin）へ行く。後頭部の内側（medial）は大後頭神経（greater occipital nerve）（第2頚神経の後枝（posterior ramus））の受けもち。3Dでは、神経点から胸鎖乳突筋の後縁に沿って耳介（auricle）の後ろ上へ上る模式の管で示す。"
         },
         {
           "id": "great-auricular-nerve", "ja": "大耳介神経", "yomi": "だいじかいしんけい", "en": "great auricular nerve", "enAlt": ["greater auricular nerve"], "la": "nervus auricularis magnus",
-          "plate": "cervical-plexus", "level": 2,
+          "parts": ["za:great auricular nerve"], "level": 2, "schematic": true, "from": [-0.9, 0.1, 0.35],
           "kanji": "耳介へ行く大きい神経",
           "etym": "auricular ← auricula「耳介（小さな耳）」（ラテン語）",
-          "note": "頚神経叢（cervical plexus）でいちばん太い皮枝（cutaneous branch）（第2・第3頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の表面をまっすぐ上り、耳介（auricle）の後ろと下部、耳下腺（parotid gland）の上と下顎角（angle of mandible）の皮膚（skin）へ行く。耳下腺や頚（neck）の手術で傷みやすい。"
+          "note": "頚神経叢（cervical plexus）でいちばん太い皮枝（cutaneous branch）（第2・第3頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の表面をまっすぐ上り、耳介（auricle）の後ろと下部、耳下腺（parotid gland）の上と下顎角（angle of mandible）の皮膚（skin）へ行く。耳下腺や頚（neck）の手術で傷みやすい。3Dでは、神経点から胸鎖乳突筋の表面をまっすぐ上り、耳垂の下へ行く模式の管で示す。"
         },
         {
           "id": "transverse-cervical-nerve", "ja": "頚横神経", "yomi": "けいおうしんけい", "en": "transverse cervical nerve", "enAlt": ["transverse nerve of neck"], "la": "nervus transversus colli",
-          "plate": "cervical-plexus", "level": 2,
+          "parts": ["za:transverse cervical nerve"], "level": 2, "schematic": true, "from": [-0.75, 0.1, 0.65],
           "kanji": "頚を横に走る神経",
           "etym": "transverse「横の」＋ cervical「頚の」",
-          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第2・第3頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の表面を前へ横切り、広頚筋（platysma）の下を通って、前頚部と側頚部の皮膚（skin）へ行く。"
+          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第2・第3頚神経）。神経点から胸鎖乳突筋（sternocleidomastoid）の表面を前へ横切り、広頚筋（platysma）の下を通って、前頚部と側頚部の皮膚（skin）へ行く。3Dでは、神経点から胸鎖乳突筋の表面を前へ横切り、前頚部を正中（median）の近くまで行く模式の管で示す。"
         },
         {
           "id": "supraclavicular-nerves", "ja": "鎖骨上神経", "yomi": "さこつじょうしんけい", "en": "supraclavicular nerves", "enAlt": ["supraclavicular nerve"], "la": "nervi supraclaviculares",
-          "plate": "cervical-plexus", "level": 2,
+          "parts": ["za:supraclavicular nerves"], "level": 2, "schematic": true, "from": [-0.75, 0.2, 0.65],
           "kanji": "鎖骨の上を通る神経",
           "etym": "supra-「上」＋ clavicula「鎖骨」（ラテン語）",
-          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第3・第4頚神経）。神経点から後頚三角（posterior triangle of neck）の下の方を扇のように下り、鎖骨（clavicle）を越えて頚（neck）の下部・胸（chest）の上部（第2肋骨（second rib）のあたりまで）・肩（shoulder）の皮膚（skin）へ行く（内側（medial）・中間・外側鎖骨上神経）。肩の皮膚が横隔神経（phrenic nerve）と同じ第4頚神経の受けもちなので、横隔膜（diaphragm）や肝臓（liver）の病気の痛みが肩に感じられる（関連痛）。"
+          "note": "頚神経叢（cervical plexus）の皮枝（cutaneous branch）（第3・第4頚神経）。神経点から後頚三角（posterior triangle of neck）の下の方を扇のように下り、鎖骨（clavicle）を越えて頚（neck）の下部・胸（chest）の上部（第2肋骨（second rib）のあたりまで）・肩（shoulder）の皮膚（skin）へ行く（内側（medial）・中間・外側鎖骨上神経）。肩の皮膚が横隔神経（phrenic nerve）と同じ第4頚神経の受けもちなので、横隔膜（diaphragm）や肝臓（liver）の病気の痛みが肩に感じられる（関連痛）。3Dでは、神経点から下って内側・中間・外側（lateral）の3本に分かれ、鎖骨を越えて胸の上部と肩へ行く模式の管で示す。"
         },
         {
           "id": "ansa-cervicalis", "ja": "頚神経ワナ", "yomi": "けいしんけいわな", "en": "ansa cervicalis", "la": "ansa cervicalis",
-          "plate": "cervical-plexus", "level": 2,
+          "parts": ["za:ansa cervicalis"], "level": 2, "schematic": true, "xray": true, "from": [-0.7, 0.05, 0.7],
           "kanji": "頚神経がつくるワナ（輪）",
           "etym": "ansa「取っ手・輪」（ラテン語）",
-          "note": "頚神経叢（cervical plexus）の筋枝がつくる輪。第1・第2頚神経の線維（fiber）がいったん舌下神経（hypoglossal nerve）に加わって走ったのち離れて下る上根と、第2・第3頚神経の線維が内頚静脈（internal jugular vein）に沿って下る下根が、頚動脈鞘（carotid sheath）の前で合わさって輪になる。輪から舌骨下筋（infrahyoid muscles）（胸骨舌骨筋（sternohyoid）・胸骨甲状筋（sternothyroid）・肩甲舌骨筋（omohyoid））へ枝（branch）を出す。甲状舌骨筋（thyrohyoid）とオトガイ舌骨筋（geniohyoid）へは、第1頚神経（first cervical nerve）の線維が舌下神経に乗ったまま行く。"
+          "note": "頚神経叢（cervical plexus）の筋枝がつくる輪。第1・第2頚神経の線維（fiber）がいったん舌下神経（hypoglossal nerve）に加わって走ったのち離れて下る上根と、第2・第3頚神経の線維が内頚静脈（internal jugular vein）に沿って下る下根が、頚動脈鞘（carotid sheath）の前で合わさって輪になる。輪から舌骨下筋（infrahyoid muscles）（胸骨舌骨筋（sternohyoid）・胸骨甲状筋（sternothyroid）・肩甲舌骨筋（omohyoid））へ枝（branch）を出す。甲状舌骨筋（thyrohyoid）とオトガイ舌骨筋（geniohyoid）へは、第1頚神経（first cervical nerve）の線維が舌下神経に乗ったまま行く。3Dでは、舌下神経から離れて頚動脈の前を下る上根と、頚神経叢から内頚静脈の外側（lateral）を下る下根が輪状軟骨（cricoid cartilage）の高さで輪になり、舌骨下筋へ枝を出す模式の管で示す。"
         },
         {
           "id": "recurrent-laryngeal-nerve", "ja": "反回神経", "yomi": "はんかいしんけい", "en": "recurrent laryngeal nerve", "enAlt": ["inferior laryngeal nerve"], "la": "nervus laryngeus recurrens",
@@ -2245,56 +2245,56 @@
       "id": "nerv-lumbosacral-plexus",
       "title": "腰神経叢と仙骨神経叢",
       "group": "下肢の神経",
-      "intro": ["腰神経叢（lumbar plexus）は第12胸神経と第1〜第4腰神経の前枝（anterior ramus）が大腰筋（psoas major）の中でつくる神経叢で、おもに下肢（lower limb）の前と内側（medial）へ行く（大腿神経（femoral nerve）・閉鎖神経（obturator nerve））。仙骨神経叢（sacral plexus）は第4・第5腰神経と第1〜第4仙骨神経の前枝が梨状筋（piriformis）の前でつくる神経叢で、大坐骨孔（greater sciatic foramen）から骨盤（pelvis）を出て殿部（gluteal region）と下肢の後ろへ行く（坐骨神経（sciatic nerve）・上殿神経（superior gluteal nerve）・下殿神経（inferior gluteal nerve））。2つは腰仙骨神経幹（lumbosacral trunk）でつながる。", "平面図は右側の神経叢を前から見た模式図で、緑は後部（posterior part）（大腿神経・坐骨神経の総腓骨神経（common fibular nerve）の部分など、下肢を伸ばす側へ行く線維（fiber））、黄は前部（anterior part）（閉鎖神経・脛骨神経（tibial nerve）の部分など、曲げる側へ行く線維）。"],
+      "intro": ["腰神経叢（lumbar plexus）は第12胸神経と第1〜第4腰神経の前枝（anterior ramus）が大腰筋（psoas major）の中でつくる神経叢で、おもに下肢（lower limb）の前と内側（medial）へ行く（大腿神経（femoral nerve）・閉鎖神経（obturator nerve））。仙骨神経叢（sacral plexus）は第4・第5腰神経と第1〜第4仙骨神経の前枝が梨状筋（piriformis）の前でつくる神経叢で、大坐骨孔（greater sciatic foramen）から骨盤（pelvis）を出て殿部（gluteal region）と下肢の後ろへ行く（坐骨神経（sciatic nerve）・上殿神経（superior gluteal nerve）・下殿神経（inferior gluteal nerve））。2つは腰仙骨神経幹（lumbosacral trunk）でつながる。", "平面図は右側の神経叢を前から見た模式図で、緑は後部（posterior part）（大腿神経・坐骨神経の総腓骨神経（common fibular nerve）の部分など、下肢を伸ばす側へ行く線維（fiber））、黄は前部（anterior part）（閉鎖神経・脛骨神経（tibial nerve）の部分など、曲げる側へ行く線維）。3Dは、枝（branch）の根もとと骨（bone）・筋（muscle）の位置から道すじを決めた模式の管（大腰筋の中の腰神経叢、梨状筋の前の仙骨神経叢など。大腰筋や梨状筋を半透明にして見る）。"],
       "terms": [
         {
           "id": "lumbar-plexus", "ja": "腰神経叢", "yomi": "ようしんけいそう", "en": "lumbar plexus", "la": "plexus lumbalis",
-          "plate": "lumbar-plexus", "level": 1,
+          "parts": ["za:lumbar plexus"], "level": 1, "schematic": true, "xray": true, "from": [-0.4, 0.1, 1],
           "kanji": "腰の神経の叢（あみ）",
           "etym": "lumbar ← lumbus「腰」（ラテン語）",
-          "note": "第1〜第4腰神経の前枝（anterior ramus）（と第12胸神経の一部）が大腰筋（psoas major）の中で合わさってつくる神経叢。枝（branch）は大腰筋のどこから出るかで覚えるとよく、外側縁（lateral border）からは腸骨下腹神経（iliohypogastric nerve）・腸骨鼡径神経（ilio-inguinal nerve）・外側大腿皮神経（lateral femoral cutaneous nerve）・大腿神経（femoral nerve）、前面（anterior surface）からは陰部大腿神経（genitofemoral nerve）、内側縁（medial border）からは閉鎖神経（obturator nerve）が現れる。大腿神経（第2〜第4腰神経の後部（posterior part））がいちばん太く大腿（thigh）の前の筋（muscle）（膝（knee）を伸ばす）へ、閉鎖神経（第2〜第4腰神経の前部（anterior part））は大腿の内側（medial）の筋（内転筋（adductor））へ行く。第4腰神経の一部は腰仙骨神経幹（lumbosacral trunk）として仙骨神経叢（sacral plexus）に加わる。"
+          "note": "第1〜第4腰神経の前枝（anterior ramus）（と第12胸神経の一部）が大腰筋（psoas major）の中で合わさってつくる神経叢。枝（branch）は大腰筋のどこから出るかで覚えるとよく、外側縁（lateral border）からは腸骨下腹神経（iliohypogastric nerve）・腸骨鼡径神経（ilio-inguinal nerve）・外側大腿皮神経（lateral femoral cutaneous nerve）・大腿神経（femoral nerve）、前面（anterior surface）からは陰部大腿神経（genitofemoral nerve）、内側縁（medial border）からは閉鎖神経（obturator nerve）が現れる。大腿神経（第2〜第4腰神経の後部（posterior part））がいちばん太く大腿（thigh）の前の筋（muscle）（膝（knee）を伸ばす）へ、閉鎖神経（第2〜第4腰神経の前部（anterior part））は大腿の内側（medial）の筋（内転筋（adductor））へ行く。第4腰神経の一部は腰仙骨神経幹（lumbosacral trunk）として仙骨神経叢（sacral plexus）に加わる。3Dでは、第1〜第4腰神経の前枝が椎間孔（intervertebral foramen）から大腰筋の中に入って上下につながり、枝（腸骨下腹神経から閉鎖神経まで）の根もとへ続く模式の管で示す。"
         },
         {
           "id": "subcostal-nerve", "ja": "肋下神経", "yomi": "ろっかしんけい", "en": "subcostal nerve", "la": "nervus subcostalis",
-          "plate": "lumbar-plexus", "level": 2,
+          "parts": ["za:subcostal nerve"], "level": 2, "schematic": true, "xray": true, "from": [-1, 0.1, 0.3],
           "kanji": "肋骨の下（第12肋骨の下）を走る神経",
           "etym": "sub-「下」＋ costa「肋骨」（ラテン語）",
-          "note": "第12胸神経の前枝（anterior ramus）。肋間神経（intercostal nerves）と同じ形の神経（nerve）だが、第12肋骨（twelfth rib）の下縁（inferior border）に沿って走り肋骨（ribs）の間ではないので肋下神経という。腎臓（kidney）の後ろを腸骨下腹神経（iliohypogastric nerve）のすぐ上で並んで走り、腹横筋（transversus abdominis）と内腹斜筋（internal oblique）の間を前へ回って、下腹部（lower abdomen）の腹壁（abdominal wall）の筋（muscle）と皮膚（skin）に分布する。一部の線維（fiber）は腰神経叢（lumbar plexus）に加わる。"
+          "note": "第12胸神経の前枝（anterior ramus）。肋間神経（intercostal nerves）と同じ形の神経（nerve）だが、第12肋骨（twelfth rib）の下縁（inferior border）に沿って走り肋骨（ribs）の間ではないので肋下神経という。腎臓（kidney）の後ろを腸骨下腹神経（iliohypogastric nerve）のすぐ上で並んで走り、腹横筋（transversus abdominis）と内腹斜筋（internal oblique）の間を前へ回って、下腹部（lower abdomen）の腹壁（abdominal wall）の筋（muscle）と皮膚（skin）に分布する。一部の線維（fiber）は腰神経叢（lumbar plexus）に加わる。3Dでは、第12胸神経の脊髄神経節（spinal ganglion）から第12肋骨の下の縁に沿って外側（lateral）へ進み、腹横筋の外の面を前下方（anteroinferior）へ回る模式の管で示す。"
         },
         {
           "id": "lumbosacral-trunk", "ja": "腰仙骨神経幹", "yomi": "ようせんこつしんけいかん", "en": "lumbosacral trunk", "la": "truncus lumbosacralis",
-          "plate": "lumbar-plexus", "level": 3,
+          "parts": ["za:lumbosacral trunk"], "level": 3, "schematic": true, "xray": true, "from": [-0.4, 0.1, 1],
           "kanji": "腰と仙骨の神経叢をつなぐ神経の幹",
           "etym": "lumbo-「腰の」＋ sacral「仙骨の」",
-          "note": "第4腰神経の前枝（anterior ramus）の一部と第5腰神経（fifth lumbar nerve）の前枝が合わさった太い索。大腰筋（psoas major）の内側縁（medial border）から出て仙骨（sacrum）の翼（仙腸関節（sacro-iliac joint）の前）を越えて骨盤（pelvis）に下り、仙骨神経叢（sacral plexus）に加わる。腰神経叢（lumbar plexus）と仙骨神経叢をつなぐもので、2つを合わせて腰仙骨神経叢という。"
+          "note": "第4腰神経の前枝（anterior ramus）の一部と第5腰神経（fifth lumbar nerve）の前枝が合わさった太い索。大腰筋（psoas major）の内側縁（medial border）から出て仙骨（sacrum）の翼（仙腸関節（sacro-iliac joint）の前）を越えて骨盤（pelvis）に下り、仙骨神経叢（sacral plexus）に加わる。腰神経叢（lumbar plexus）と仙骨神経叢をつなぐもので、2つを合わせて腰仙骨神経叢という。3Dでは、第4腰神経（腰神経叢から）と第5腰神経の前枝が合わさり、仙骨の翼の前を下って第1仙骨神経と合わさる所までを模式の管で示す。"
         },
         {
           "id": "sacral-plexus", "ja": "仙骨神経叢", "yomi": "せんこつしんけいそう", "en": "sacral plexus", "la": "plexus sacralis",
-          "plate": "sacral-plexus", "level": 1,
+          "parts": ["za:sacral plexus"], "level": 1, "schematic": true, "xray": true, "from": [-0.3, 0.35, 1],
           "kanji": "仙骨（の前）の神経の叢（あみ）",
           "etym": "sacral ← os sacrum「仙骨」（ラテン語）",
-          "note": "第4・第5腰神経（腰仙骨神経幹（lumbosacral trunk））と第1〜第4仙骨神経の前枝（anterior ramus）がつくる、最も大きい神経叢。骨盤（pelvis）の後ろの壁の梨状筋（piriformis）の前（内腸骨動静脈と尿管（ureter）の後ろ）にあり、大坐骨孔（greater sciatic foramen）へ向かって三角形にまとまる。梨状筋の上（梨状筋上孔（suprapiriform foramen））から上殿神経（superior gluteal nerve）、梨状筋の下（梨状筋下孔（infrapiriform foramen））から下殿神経（inferior gluteal nerve）・坐骨神経（sciatic nerve）・後大腿皮神経（posterior femoral cutaneous nerve）・陰部神経（pudendal nerve）が出るほか、梨状筋・内閉鎖筋（obturator internus）・双子筋（gemelli）・大腿方形筋（quadratus femoris）への筋枝を出す。坐骨神経（第4腰神経〜第3仙骨神経）は人体で最大の神経（nerve）。"
+          "note": "第4・第5腰神経（腰仙骨神経幹（lumbosacral trunk））と第1〜第4仙骨神経の前枝（anterior ramus）がつくる、最も大きい神経叢。骨盤（pelvis）の後ろの壁の梨状筋（piriformis）の前（内腸骨動静脈と尿管（ureter）の後ろ）にあり、大坐骨孔（greater sciatic foramen）へ向かって三角形にまとまる。梨状筋の上（梨状筋上孔（suprapiriform foramen））から上殿神経（superior gluteal nerve）、梨状筋の下（梨状筋下孔（infrapiriform foramen））から下殿神経（inferior gluteal nerve）・坐骨神経（sciatic nerve）・後大腿皮神経（posterior femoral cutaneous nerve）・陰部神経（pudendal nerve）が出るほか、梨状筋・内閉鎖筋（obturator internus）・双子筋（gemelli）・大腿方形筋（quadratus femoris）への筋枝を出す。坐骨神経（第4腰神経〜第3仙骨神経）は人体で最大の神経（nerve）。3Dでは、第1〜第4仙骨神経の前枝が前仙骨孔（anterior sacral foramina）を出て梨状筋の前を外下方へ集まり、坐骨神経の始まりにまとまる模式の管で示す（第4仙骨神経は陰部神経へ）。"
         },
         {
           "id": "inferior-gluteal-nerve", "ja": "下殿神経", "yomi": "かでんしんけい", "en": "inferior gluteal nerve", "la": "nervus gluteus inferior",
-          "plate": "sacral-plexus", "level": 2,
+          "parts": ["za:inferior gluteal nerve"], "level": 2, "schematic": true, "xray": true, "from": [-0.5, 0.1, -1],
           "kanji": "殿部の下の方へ行く神経",
           "etym": "gluteal ← ギリシャ語 gloutos「尻」",
-          "note": "仙骨神経叢（sacral plexus）の枝（branch）（第5腰神経（fifth lumbar nerve）〜第2仙骨神経。第1・第2仙骨神経とする説もある）。梨状筋（piriformis）の下（梨状筋下孔（infrapiriform foramen））から下殿動静脈（inferior gluteal vessels）・坐骨神経（sciatic nerve）・後大腿皮神経（posterior femoral cutaneous nerve）と一緒に殿部（gluteal region）に出て、大殿筋（gluteus maximus）だけを動かす。傷むと股関節（hip joint）を伸ばす力が弱まり、階段を上る・いすから立ち上がるときに手（hand）を使うようになる。"
+          "note": "仙骨神経叢（sacral plexus）の枝（branch）（第5腰神経（fifth lumbar nerve）〜第2仙骨神経。第1・第2仙骨神経とする説もある）。梨状筋（piriformis）の下（梨状筋下孔（infrapiriform foramen））から下殿動静脈（inferior gluteal vessels）・坐骨神経（sciatic nerve）・後大腿皮神経（posterior femoral cutaneous nerve）と一緒に殿部（gluteal region）に出て、大殿筋（gluteus maximus）だけを動かす。傷むと股関節（hip joint）を伸ばす力が弱まり、階段を上る・いすから立ち上がるときに手（hand）を使うようになる。3Dでは、梨状筋の下で仙骨神経叢から出て大殿筋の深い面に入り、上・外側（lateral）・下へ枝を広げる模式の管で示す。"
         },
         {
           "id": "nerve-to-obturator-internus", "ja": "内閉鎖筋神経", "yomi": "ないへいさきんしんけい", "en": "nerve to obturator internus", "la": "nervus musculi obturatorii interni",
-          "plate": "sacral-plexus", "level": 3,
+          "parts": ["za:nerve to obturator internus"], "level": 3, "schematic": true, "xray": true, "from": [-0.4, 0.1, -1],
           "kanji": "内閉鎖筋へ行く神経",
           "etym": "obturator ← obturare「ふさぐ」（ラテン語）",
-          "note": "仙骨神経叢（sacral plexus）の枝（branch）（第5腰神経（fifth lumbar nerve）〜第2仙骨神経）。梨状筋下孔（infrapiriform foramen）から殿部（gluteal region）に出て坐骨棘（ischial spine）の後ろを回り、小坐骨孔（lesser sciatic foramen）から入って内閉鎖筋（obturator internus）（骨盤（pelvis）の中の面）と上双子筋（superior gemellus）へ行く。陰部神経（pudendal nerve）と同じ通り道（大坐骨孔（greater sciatic foramen）から出て小坐骨孔へ入る）をとる。"
+          "note": "仙骨神経叢（sacral plexus）の枝（branch）（第5腰神経（fifth lumbar nerve）〜第2仙骨神経）。梨状筋下孔（infrapiriform foramen）から殿部（gluteal region）に出て坐骨棘（ischial spine）の後ろを回り、小坐骨孔（lesser sciatic foramen）から入って内閉鎖筋（obturator internus）（骨盤（pelvis）の中の面）と上双子筋（superior gemellus）へ行く。陰部神経（pudendal nerve）と同じ通り道（大坐骨孔（greater sciatic foramen）から出て小坐骨孔へ入る）をとる。3Dでは、梨状筋（piriformis）の下で仙骨神経叢から出て坐骨棘の後ろを回り、小坐骨孔から内閉鎖筋の骨盤の面へ入る模式の管で示す。"
         },
         {
           "id": "coccygeal-plexus", "ja": "尾骨神経叢", "yomi": "びこつしんけいそう", "en": "coccygeal plexus", "la": "plexus coccygeus",
-          "plate": "sacral-plexus", "level": 3,
+          "parts": ["za:coccygeal plexus"], "level": 3, "schematic": true, "xray": true, "from": [-0.2, 0.2, 1],
           "kanji": "尾骨（の前）の神経の叢（あみ）",
           "etym": "coccyx ← ギリシャ語 kokkyx「カッコウ（くちばしの形）」",
-          "note": "第4・第5仙骨神経と尾骨神経（coccygeal nerve）の前枝（anterior ramus）がつくる小さな神経叢。尾骨（coccyx）の前にあり、尾骨筋（coccygeus）と肛門挙筋（levator ani）の一部へ枝（branch）を出し、肛門尾骨神経として尾骨と肛門（anus）の間の皮膚（skin）へ行く。"
+          "note": "第4・第5仙骨神経と尾骨神経（coccygeal nerve）の前枝（anterior ramus）がつくる小さな神経叢。尾骨（coccyx）の前にあり、尾骨筋（coccygeus）と肛門挙筋（levator ani）の一部へ枝（branch）を出し、肛門尾骨神経として尾骨と肛門（anus）の間の皮膚（skin）へ行く。3Dでは、第4・第5仙骨神経と尾骨神経の前枝が仙骨（sacrum）の下の端と尾骨の前でつくる小さな輪と、尾骨の先へ下る肛門尾骨神経を模式の管で示す。"
         }
       ]
     },

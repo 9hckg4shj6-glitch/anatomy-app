@@ -156,6 +156,12 @@ export async function loadZa(bpNames, bpMesh) {
       const bpIds = new Map();
       for (const [bpId, name] of bpOnly) bpIds.set(name.toLowerCase(), [...(bpIds.get(name.toLowerCase()) ?? []), bpId]);
       const shape = (name) => {
+        // "za:<名前>" は Z-Anatomy の形（BodyParts3D に同じ名前の短い形がある内頚静脈・総頚動脈など）
+        if (name.startsWith("za:")) {
+          const za = all.find((m) => m.name === name.slice(3));
+          if (!za) throw new Error(`道すじ: 目印の形「${name}」がありません`);
+          return whole(za.id);
+        }
         const list = bpIds.get(name);
         if (list) {
           const meshes = list.map(bpMesh);

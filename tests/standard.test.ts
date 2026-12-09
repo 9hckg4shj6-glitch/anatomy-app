@@ -87,9 +87,10 @@ describe("標準のコース", () => {
     await setCourse("standard");
     // 学ぶの道すじに、語が3つ以下のレッスンは残らない（骨盤底の筋は、まとめる先が臓器の場面のレッスンだけなのでそのまま。
     // 横隔膜の腱中心と脚は 2026-12-08 にピンにして図のレッスンでなくなった。臓器の図「横隔膜と骨盤底・会陰」の中で、ほかは図のレッスンなのでまとめない。
-    // 胸管と乳び槽も 2026-12-09 に道すじの管にして3Dのレッスンになった。臓器の図「リンパ系と脾臓」の中で、ほかは図のレッスンなのでまとめない）
+    // 胸管と乳び槽も 2026-12-09 に道すじの管にして3Dのレッスンになった。臓器の図「リンパ系と脾臓」の中で、ほかは図のレッスンなのでまとめない。
+    // 腕神経叢の外側・内側神経束（2語）も同じ日に道すじの管にして3Dのレッスンになった。臓器の図「腕神経叢」のレッスンはこれだけなのでまとめない）
     const tiny = pathUnits().filter((unit) => unit.terms.length <= 3).map((unit) => unit.id);
-    expect(tiny).toEqual(["mus-diaphragm-parts", "lymph-thoracic-duct", "uro-pelvic-floor"]);
+    expect(tiny).toEqual(["mus-diaphragm-parts", "lymph-thoracic-duct", "uro-pelvic-floor", "nerv-brachial-cords"]);
     // 膝の動脈（1語）は「下肢の動脈の枝と静脈」に入る
     const merged = courseLesson("cv-knee-arteries")!;
     expect(merged.id).toBe("cv-branch-leg");

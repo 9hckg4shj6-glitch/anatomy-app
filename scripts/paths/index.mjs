@@ -6,6 +6,10 @@
 // - system: 局所解剖の語（横隔神経・心膜横隔動脈・動脈管索）は局所解剖の GLB が無いので、部品はこの系統の GLB に入れる（scripts/build-models.mjs）。
 // 確かめる絵: node scripts/paths/check.mjs → data-raw/paths/*.png
 import { smooth, tube, merge, add, sub, mul, dot, cross } from "./tube.mjs";
+import {
+  cervicalPlexus, lesserOccipital, greatAuricular, transverseCervical, supraclavicular, ansaCervicalis, brachialCords,
+  lumbarPlexus, subcostal, lumbosacralTrunk, sacralPlexus, inferiorGluteal, obturatorInternusNerve, coccygealPlexus,
+} from "./plexus.mjs";
 
 const SIDES = ["right", "left"];
 const sign = (side) => (side === "right" ? -1 : 1);
@@ -219,14 +223,15 @@ function avoider(shape) {
   };
 }
 
-/** 点の列を、よける形から押し出してから軽くならす（両端は動かさない） */
-function steer(line, push, names, clear) {
+/** 点の列を、よける形から押し出してから軽くならす（両端は動かさない。ends なら始まりの端も押し出す） */
+function steer(line, push, names, clear, ends = false) {
   let out = line;
+  const fixed = (i) => (i === 0 && !ends) || i === out.length - 1;
   for (let round = 0; round < 3; round++) {
-    out = out.map((p, i) => (i === 0 || i === out.length - 1 ? p : push(p, names, clear)));
+    out = out.map((p, i) => (fixed(i) ? p : push(p, names, clear)));
     out = out.map((p, i) => (i < 2 || i > out.length - 3 ? p : mul(add(add(add(out[i - 2], out[i - 1]), add(p, out[i + 1])), out[i + 2]), 1 / 5)));
   }
-  return out.map((p, i) => (i === 0 || i === out.length - 1 ? p : push(p, names, clear)));
+  return out.map((p, i) => (fixed(i) ? p : push(p, names, clear)));
 }
 
 /** 横隔膜の上の面に沿う点（上の面 + lift）。横隔膜の外なら null */
@@ -628,6 +633,13 @@ const spinalBones = (side) => [
   ...[SPINAL_LEVEL, SPINAL_LEVEL + 1].map((n) => `${side} ${ORD[n - 1]} rib`),
 ];
 
+/** 腰神経叢がよける骨（腰椎と椎間円板） */
+const LUMBAR_BONES = [
+  "first lumbar vertebra", "second lumbar vertebra", "third lumbar vertebra", "fourth lumbar vertebra", "fifth lumbar vertebra",
+  "intervertebral disk of first lumbar vertebra", "intervertebral disk of second lumbar vertebra", "intervertebral disk of third lumbar vertebra",
+  "intervertebral disk of fourth lumbar vertebra", "intervertebral disk of fifth lumbar vertebra",
+];
+
 const DUCT_AVOID = [
   ...SPINE, "abdominal aorta", "descending thoracic aorta", "arch of aorta", "azygos vein", "hemiazygos vein",
   "thoracic part of esophagus", "esophagus", "trachea", "fibrous pericardium", "diaphragm", "left subclavian artery", "left common carotid artery",
@@ -635,7 +647,7 @@ const DUCT_AVOID = [
 ];
 
 /**
- * 道すじの一覧。slug →{ name（英語、左右の前）, system（部品を入れる系統の GLB）, build(g, side) → 線の列 [[点の列, 太さ, 先の太さの割合]] }
+ * 道すじの一覧。slug →{ name（英語、左右の前）, system（部品を入れる系統の GLB）, build(g, side) → 線の列 [[点の列, 太さ, 先の太さの割合, 始まりの太さの割合, { free }]] }
  * 太さは Z-Anatomy の神経（迷走神経の頚部 約1mm）とそろえる
  */
 export const PATHS = [
@@ -718,6 +730,119 @@ export const PATHS = [
     avoid: spinalBones,
     build: (g, side, cache) => [[cache.spinal[side].gray, 0.0004, 1]],
   },
+  // 頚神経叢（第1〜第4頚神経の前枝のワナと、神経点までの幹）とその枝（scripts/paths/plexus.mjs）
+  {
+    slug: "cervical_plexus", name: "cervical plexus", system: "nervous",
+    avoid: (side) => [`${side} vertebral artery`, "atlas", "axis", "third cervical vertebra", "fourth cervical vertebra", `za:${side} internal jugular vein`, `${side} internal carotid artery`],
+    build: (g, side, cache) => {
+      const c = cache.cervical[side];
+      // 第1頚神経の始まりは環椎の高さに置くので、骨に入れば押し出す
+      return [...c.rami.map((l, k) => [l, 0.0011, 0.9, 1, { ends: k === 0 }]), ...c.loops.map((l) => [l, 0.0009, 1]), ...c.trunks.map((l) => [l, 0.0009, 0.85])];
+    },
+  },
+  {
+    slug: "lesser_occipital_nerve", name: "lesser occipital nerve", system: "nervous",
+    avoid: (side) => [`${side} sternocleidomastoid`, "occipital bone", `${side} temporal bone`],
+    build: (g, side, cache) => [[lesserOccipital(g, side, cache.cervical[side]), 0.0006, 0.5]],
+  },
+  {
+    slug: "great_auricular_nerve", name: "great auricular nerve", system: "nervous",
+    avoid: (side) => [`${side} sternocleidomastoid`],
+    build: (g, side, cache) => [[greatAuricular(g, side, cache.cervical[side]), 0.0007, 0.5]],
+  },
+  {
+    slug: "transverse_cervical_nerve", name: "transverse cervical nerve", system: "nervous",
+    avoid: (side) => [`${side} sternocleidomastoid`, `${side} sternohyoid`],
+    build: (g, side, cache) => [[transverseCervical(g, side, cache.cervical[side]), 0.0006, 0.5]],
+  },
+  {
+    slug: "supraclavicular_nerves", name: "supraclavicular nerves", system: "nervous",
+    avoid: (side) => [`${side} sternocleidomastoid`, `${side} clavicle`, `${side} levator scapulae`, `${side} scalenus medius`, `${side} scalenus anterior`, `${side} scalenus posterior`, `${side} omohyoid`],
+    build: (g, side, cache) => {
+      const n = supraclavicular(g, side, cache.cervical[side]);
+      return [[n.trunk, 0.0007, 1], ...n.branches.map((b) => [b, 0.0005, 0.5])];
+    },
+  },
+  {
+    slug: "ansa_cervicalis", name: "ansa cervicalis", system: "nervous",
+    avoid: (side) => [`za:${side} internal jugular vein`, `za:${side} common carotid artery`, `${side} internal carotid artery`, `za:${side} external carotid artery`],
+    build: (g, side, cache) => {
+      const n = ansaCervicalis(g, side, cache.cervical[side]);
+      return [[n.superior, 0.0005, 1], [n.inferior, 0.0005, 1], ...n.branches.map((b) => [b, 0.0004, 0.6])];
+    },
+  },
+  // 腕神経叢の外側神経束・内側神経束（Z-Anatomy の部の端から）
+  {
+    slug: "lateral_cord_of_brachial_plexus", name: "lateral cord of brachial plexus", system: "nervous",
+    avoid: (side) => [`${side} axillary artery`, `${side} axillary vein`],
+    build: (g, side, cache) => {
+      const c = cache.cords[side];
+      return [[c.lateral, 0.0019, 1], [c.lateralRoot, 0.0014, 1], [c.toMc, 0.0013, 1]];
+    },
+  },
+  {
+    slug: "medial_cord_of_brachial_plexus", name: "medial cord of brachial plexus", system: "nervous",
+    avoid: (side) => [`${side} axillary artery`, `${side} axillary vein`],
+    build: (g, side, cache) => {
+      const c = cache.cords[side];
+      return [[c.medial, 0.0019, 1], [c.medialRoot, 0.0013, 1]];
+    },
+  },
+  // 腰神経叢・肋下神経・腰仙骨神経幹
+  {
+    slug: "lumbar_plexus", name: "lumbar plexus", system: "nervous",
+    avoid: (side) => [...LUMBAR_BONES, `${side} kidney`],
+    build: (g, side, cache) => {
+      const c = cache.lumbar[side];
+      // 第3・第4腰神経の椎間孔の点は円板の位置から求めたもので、椎骨に入れば押し出す
+      return [...c.rami.map((l, k) => [l, 0.0014, 0.9, 1, { ends: k >= 2 }]), ...c.loops.map((l) => [l, 0.0011, 1]), ...c.stems.map((l) => [l, 0.0011, 0.9])];
+    },
+  },
+  {
+    slug: "subcostal_nerve", name: "subcostal nerve", system: "nervous",
+    avoid: (side) => [`${side} twelfth rib`, `${side} eleventh rib`, `${side} quadratus lumborum muscle`, `${side} kidney`, "diaphragm", "twelfth thoracic vertebra", "first lumbar vertebra"],
+    build: (g, side) => [[subcostal(g, side), 0.0011, 0.5]],
+  },
+  {
+    slug: "lumbosacral_trunk", name: "lumbosacral trunk", system: "nervous",
+    avoid: () => [...LUMBAR_BONES, "sacrum"],
+    build: (g, side, cache) => {
+      const c = cache.lumbosacral[side];
+      // 坐骨神経を包む線は仙骨だけをよける（大腰筋の内側の縁の筋はよけない）
+      return [[c.L4, 0.0014, 1.2], [c.L5, 0.0017, 1.2, 1, { ends: true }], [c.trunk, 0.0026, 1, 1, { avoid: ["sacrum"] }]];
+    },
+  },
+  // 仙骨神経叢とその枝・尾骨神経叢
+  {
+    slug: "sacral_plexus", name: "sacral plexus", system: "nervous",
+    avoid: (side) => ["sacrum", `${side} piriformis`],
+    build: (g, side, cache) => {
+      const c = cache.sacral[side];
+      const r = [0.0018, 0.0016, 0.0013, 0.001];
+      // 前仙骨孔の中の始まりは骨に入れば押し出す。坐骨神経を包む線は仙骨だけをよける
+      return [...c.rami.map((l, k) => [l, r[k], 1.2, 1, { ends: true }]), [c.band, 0.0032, 1.1, 1, { avoid: ["sacrum"] }]];
+    },
+  },
+  {
+    slug: "inferior_gluteal_nerve", name: "inferior gluteal nerve", system: "nervous",
+    build: (g, side, cache) => {
+      const n = inferiorGluteal(g, side, cache.sacral[side]);
+      return [[n.trunk, 0.0011, 1], ...n.fan.map((l) => [l, 0.0007, 0.5])];
+    },
+  },
+  {
+    slug: "nerve_to_obturator_internus", name: "nerve to obturator internus", system: "nervous",
+    avoid: (side) => [`${side} hip bone`, `${side} coccygeus`],
+    build: (g, side, cache) => [[obturatorInternusNerve(g, side, cache.sacral[side]), 0.0008, 0.6]],
+  },
+  {
+    slug: "coccygeal_plexus", name: "coccygeal plexus", system: "nervous",
+    avoid: () => ["sacrum", "coccyx"],
+    build: (g, side) => {
+      const n = coccygealPlexus(g, side);
+      return [[n.loop, 0.0007, 0.8], [n.anococcygeal, 0.0005, 0.5]];
+    },
+  },
 ];
 
 /** 部品ID → 名前（形はまだ作らない） */
@@ -750,19 +875,31 @@ export function makePaths(shape) {
     if (!shapes.has(name)) shapes.set(name, shape(name));
     return shapes.get(name);
   });
-  const cache = { phrenic: {}, spinal: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
+  const cache = { phrenic: {}, spinal: {}, cervical: {}, cords: {}, lumbar: {}, lumbosacral: {}, sacral: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
   for (const side of SIDES) {
     cache.phrenic[side] = phrenic(g, side);
     cache.spinal[side] = spinalNerve(g, side);
+    cache.cervical[side] = cervicalPlexus(g, side);
+    cache.cords[side] = brachialCords(g, side);
+    cache.lumbar[side] = lumbarPlexus(g, side);
+    cache.lumbosacral[side] = lumbosacralTrunk(g, side, cache.lumbar[side]);
+    cache.sacral[side] = sacralPlexus(g, side, cache.lumbosacral[side]);
   }
   const push = avoider((name) => g.shape(name));
   const out = new Map();
   for (const p of PATHS) {
     for (const side of p.single ? ["left"] : SIDES) {
       const avoid = p.avoid?.(side) ?? [];
-      const lines = p.build(g, side, cache).map(([points, radius, taper, start = 1]) => {
+      // 線の5番目の値: { free: true } はよけない線、{ avoid: [...] } はこの線だけのよける形、
+      // { ends: true } は始まりの端も押し出す（骨の孔の中から始まる神経の、骨に入ってしまう始まり）
+      const lines = p.build(g, side, cache).map(([points, radius, taper, start = 1, opts = {}]) => {
+        if (points.length < 2 || points.some((q) => q.length !== 3 || q.some((v) => !Number.isFinite(v)))) {
+          throw new Error(`道すじ: ${p.slug}（${side}）の点が求まりません: ${JSON.stringify(points.map((q) => q.map((v) => Math.round(v * 10000) / 10000)))}`);
+        }
         const line = smooth(points);
-        return { points: avoid.length ? steer(line, push, avoid, radius * Math.max(start, taper, 1) + 0.0004) : line, radius, taper, start };
+        const names = opts.avoid ?? avoid;
+        const clear = radius * Math.max(start, taper, 1) + 0.0004;
+        return { points: names.length && !opts.free ? steer(line, push, names, clear, opts.ends) : line, radius, taper, start };
       });
       const shapeOut = merge(lines.map((l) => tube(l.points, l.radius, { taper: l.taper, start: l.start })));
       out.set(p.single ? `ZP_${p.slug}` : `ZP_${p.slug}_${side[0]}`, { ...shapeOut, lines });

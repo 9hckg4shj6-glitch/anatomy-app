@@ -17,6 +17,12 @@ const SOLIDS = [
   "seventh thoracic vertebra", "sixth thoracic vertebra", "fifth thoracic vertebra", "fourth thoracic vertebra", "third thoracic vertebra", "second thoracic vertebra", "first thoracic vertebra",
   // 脊髄神経（第7胸神経）の後枝・交通枝
   "intervertebral disk of seventh thoracic vertebra", "right seventh rib", "left seventh rib", "right eighth rib", "left eighth rib",
+  // 神経叢（頚・腕の神経束・腰・仙骨）
+  "atlas", "axis", "third cervical vertebra", "fourth cervical vertebra", "right vertebral artery", "left vertebral artery", "right clavicle", "left clavicle",
+  "right axillary artery", "left axillary artery", "right axillary vein", "left axillary vein",
+  "third lumbar vertebra", "fourth lumbar vertebra", "fifth lumbar vertebra", "intervertebral disk of second lumbar vertebra", "intervertebral disk of third lumbar vertebra",
+  "intervertebral disk of fourth lumbar vertebra", "intervertebral disk of fifth lumbar vertebra", "right twelfth rib", "left twelfth rib", "right kidney", "left kidney",
+  "sacrum", "coccyx", "right hip bone", "left hip bone",
 ];
 /** 光線 p + t·d（t > 0）が三角形を通る数（Möller–Trumbore） */
 function crossings(m, p, d) {

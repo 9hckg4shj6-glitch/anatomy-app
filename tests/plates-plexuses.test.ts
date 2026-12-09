@@ -25,23 +25,27 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
     }
     // 脊髄神経と枝・交通枝は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その3）だが、
     // 脊髄神経の幹と灰白交通枝は短い（小さい語）ので、椎前神経節と合わせて半分が図の棚の語で、図のレッスンのまま
-    for (const id of ["nerv-autonomic-ganglia", "nerv-spinal-nerve-rami", "nerv-cervical-plexus", "nerv-lumbosacral-plexus"]) {
+    for (const id of ["nerv-autonomic-ganglia", "nerv-spinal-nerve-rami"]) {
       expect(isPlateUnit(units.find((item) => item.id === id)!), id).toBe(true);
+    }
+    // 頚神経叢と腰神経叢・仙骨神経叢は同じ日（段階2 その4）に語がみな道すじの管になり、3Dのレッスンになった
+    for (const id of ["nerv-cervical-plexus", "nerv-lumbosacral-plexus"]) {
+      expect(isPlateUnit(units.find((item) => item.id === id)!), id).toBe(false);
     }
   });
 
   it("形の無かった神経は平面図の語になり、その図の上にある", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
-    expect(on("cervical-plexus")).toBe("cervical-plexus");
-    expect(on("ansa-cervicalis")).toBe("cervical-plexus");
+    // 頚神経叢・腰神経叢・仙骨神経叢とその枝は 2026-12-09 から道すじの管（3D。段階2 その4）。平面図の名前としては残る
+    expect(on("cervical-plexus")).toBeUndefined();
+    expect(on("ansa-cervicalis")).toBeUndefined();
     // 反回神経・上喉頭神経は 2026-12-08 から道すじの管（3D。docs/模型とピンの欠け.md 段階2）。平面図の名前としては残る
     expect(on("recurrent-laryngeal-nerve")).toBeUndefined();
     expect(on("superior-laryngeal-nerve")).toBeUndefined();
-    expect(on("lumbar-plexus")).toBe("lumbar-plexus");
-    expect(on("subcostal-nerve")).toBe("lumbar-plexus");
-    expect(on("sacral-plexus")).toBe("sacral-plexus");
-    expect(on("inferior-gluteal-nerve")).toBe("sacral-plexus");
-    expect(on("nerve-to-obturator-internus")).toBe("sacral-plexus");
+    for (const id of ["lumbar-plexus", "subcostal-nerve", "sacral-plexus", "inferior-gluteal-nerve", "nerve-to-obturator-internus"]) expect(on(id), id).toBeUndefined();
+    // 平面図のラベルとしては残る
+    expect(labelsOf("lumbar-plexus")).toEqual(expect.arrayContaining(["lumbar-plexus", "subcostal-nerve", "lumbosacral-trunk"]));
+    expect(labelsOf("sacral-plexus")).toEqual(expect.arrayContaining(["sacral-plexus", "inferior-gluteal-nerve", "nerve-to-obturator-internus", "coccygeal-plexus"]));
     expect(on("white-ramus-communicans")).toBeUndefined();
     expect(on("gray-ramus-communicans")).toBe("spinal-nerve-rami"); // 小さい語は図の棚（content/shelves.json）
     expect(on("prevertebral-ganglia")).toBe("spinal-nerve-rami");

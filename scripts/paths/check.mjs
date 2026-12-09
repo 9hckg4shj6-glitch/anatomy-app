@@ -13,8 +13,10 @@ const { elementNames, mesh } = db();
 const ids = new Map();
 for (const [id, name] of elementNames) ids.set(name.toLowerCase(), [...(ids.get(name.toLowerCase()) ?? []), id]);
 const byName = (name, color) => {
-  const list = ids.get(name);
-  if (!list) throw new Error(`no ${name}`);
+  // "za:<名前>" は Z-Anatomy の形だけ（BodyParts3D に同じ名前の短い形がある内頚静脈など）
+  const za = name.startsWith("za:");
+  const list = (ids.get(za ? name.slice(3) : name) ?? []).filter((id) => !za || /^ZA_/.test(id));
+  if (!list.length) throw new Error(`no ${name}`);
   return list.map((id) => ({ ...mesh(id), color }));
 };
 const C = { muscle: "#c9a08f", artery: "#d77a7a", vein: "#7d93c9", nerve: "#e6cf8a", organ: "#d8cbb8", bone: "#ece4d2", air: "#b9d2e6", path: "#1a7f37", path2: "#7b2cbf" };
@@ -149,6 +151,84 @@ const SCENES = [
     ],
     clip: [1.17, 1.25],
     paths: [["spinal_nerve", "#d62828"], ["anterior_ramus", C.path], ["posterior_ramus", "#1d4ed8"], ["white_ramus_communicans", "#f5f5f5"], ["gray_ramus_communicans", "#555555"]],
+  },
+  {
+    // 頚神経叢（緑）と皮枝（小後頭神経・大耳介神経・頚横神経・鎖骨上神経）・頚神経ワナ。右の前外側から見ると神経点から扇のように出る
+    name: "cervical-plexus",
+    views: ["lat", "ant", { f: [0.6, 0, -1], u: [0, 1, 0] }, "post"],
+    frame: [-0.085, 1.3, 0.02, 0.0, 1.56, 0.17],
+    context: () => [
+      ...["atlas", "axis", "third cervical vertebra", "fourth cervical vertebra", "fifth cervical vertebra", "sixth cervical vertebra"].flatMap((n) => byName(n, C.bone)),
+      ...byName("right sternocleidomastoid", C.muscle),
+      ...byName("right levator scapulae", C.muscle),
+      ...byName("right scalenus medius", C.muscle),
+      ...byName("right scalenus anterior", C.muscle),
+      ...byName("right clavicle", C.bone),
+      ...byName("external ear", "#f0c0c0"),
+      ...byName("mandible", C.bone),
+      ...byName("za:right internal jugular vein", C.vein),
+      ...byName("za:right common carotid artery", C.artery),
+      ...byName("right internal carotid artery", C.artery),
+      ...byName("right sternohyoid", C.muscle),
+      ...byName("right omohyoid", C.muscle),
+      ...byName("thyroid cartilage", C.bone),
+      ...byName("right spinal ganglion", "#d9a400"),
+      ...byName("right hypoglossal nerve (xii)", C.nerve),
+    ],
+    paths: [["cervical_plexus", C.path], ["lesser_occipital_nerve", C.path2], ["great_auricular_nerve", "#d62828"], ["transverse_cervical_nerve", "#1d4ed8"], ["supraclavicular_nerves", "#e36414"], ["ansa_cervicalis", "#111111"]],
+  },
+  {
+    // 腕神経叢の外側神経束（緑）・内側神経束（紫）。Z-Anatomy の幹・部・正中神経・尺骨神経・筋皮神経の間をつなぐ
+    name: "brachial-cords",
+    views: ["ant", "inf", "antlat"],
+    frame: [-0.18, 1.22, 0.05, -0.06, 1.38, 0.13],
+    context: () => [
+      ...byName("right axillary artery", C.artery),
+      ...byName("right clavicle", C.bone),
+      ...byName("right coracobrachialis", C.muscle),
+      ...byName("right pectoralis minor", C.muscle),
+      ...["superior", "middle", "inferior"].flatMap((t) => byName(`right anterior division of ${t} trunk of brachial plexus`, C.nerve)),
+      ...byName("right posterior cord of brachial plexus", C.nerve),
+      ...byName("right musculocutaneous nerve", C.nerve),
+      ...byName("right median nerve", C.nerve),
+      ...byName("right ulnar nerve", C.nerve),
+    ],
+    paths: [["lateral_cord_of_brachial_plexus", C.path], ["medial_cord_of_brachial_plexus", C.path2]],
+  },
+  {
+    // 腰神経叢（緑。大腰筋の中）・肋下神経（紫）・腰仙骨神経幹（赤）
+    name: "lumbar-plexus",
+    views: ["ant", "lat", "antlat", "post"],
+    frame: [-0.13, 0.86, 0.0, 0.02, 1.1, 0.16],
+    context: () => [
+      ...["first", "second", "third", "fourth", "fifth"].flatMap((n) => byName(`${n} lumbar vertebra`, C.bone)),
+      ...byName("right twelfth rib", C.bone),
+      ...byName("right hip bone", C.bone),
+      ...byName("right psoas major", C.muscle),
+      ...byName("right quadratus lumborum muscle", C.muscle),
+      ...byName("right kidney", C.organ),
+      ...byName("right spinal ganglion", "#d9a400"),
+      ...["iliohypogastric nerve", "ilio-inguinal nerve", "genitofemoral nerve", "lateral femoral cutaneous nerve", "femoral nerve", "obturator nerve"].flatMap((n) => byName(`right ${n}`, C.nerve)),
+    ],
+    paths: [["lumbar_plexus", C.path], ["subcostal_nerve", C.path2], ["lumbosacral_trunk", "#d62828"]],
+  },
+  {
+    // 仙骨神経叢（緑）・腰仙骨神経幹（赤）・下殿神経（紫）・内閉鎖筋神経（青）・尾骨神経叢（黒）
+    name: "sacral-plexus",
+    views: ["ant", "post", { f: [-1, 0, 0], u: [0, 1, 0] }, { f: [0, -0.5, -1], u: [0, 1, 0] }],
+    frame: [-0.14, 0.76, -0.04, 0.02, 0.97, 0.13],
+    context: () => [
+      ...byName("fifth lumbar vertebra", C.bone),
+      ...byName("sacrum", C.bone),
+      ...byName("coccyx", C.bone),
+      ...byName("right hip bone", C.bone),
+      ...byName("right piriformis", C.muscle),
+      ...byName("right coccygeus", C.muscle),
+      ...byName("right obturator internus", C.muscle),
+      ...byName("right gluteus maximus", C.muscle),
+      ...["sciatic nerve", "superior gluteal nerve", "pudendal nerve", "posterior femoral cutaneous nerve"].flatMap((n) => byName(`right ${n}`, C.nerve)),
+    ],
+    paths: [["sacral_plexus", C.path], ["lumbosacral_trunk", "#d62828"], ["inferior_gluteal_nerve", C.path2], ["nerve_to_obturator_internus", "#1d4ed8"], ["coccygeal_plexus", "#111111"]],
   },
 ];
 

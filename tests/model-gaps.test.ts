@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(169);
+    expect(todo).toBeLessThanOrEqual(154);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -128,6 +128,36 @@ describe("模型とピンの欠けの台帳", () => {
     expect(c("white-ramus-communicans")[2]).toBeGreaterThan(c("spinal-nerve")[2]);
     expect(c("gray-ramus-communicans")[2]).toBeGreaterThan(c("spinal-nerve")[2]);
     expect(terms["anterior-ramus"].radius).toBeGreaterThan(terms["spinal-nerve"].radius * 3);
+  });
+
+  it("段階2 その4の神経叢（頚・腕の神経束・腰・仙骨）と枝15語は道すじの管の形を持ち、並びが解剖どおり", () => {
+    type T = { elements: string[]; homes?: string[]; center: number[]; radius: number };
+    const terms = (indexJson as unknown as { terms: Record<string, T> }).terms;
+    const want: Record<string, string> = {
+      "cervical-plexus": "cervical_plexus", "lesser-occipital-nerve": "lesser_occipital_nerve", "great-auricular-nerve": "great_auricular_nerve",
+      "transverse-cervical-nerve": "transverse_cervical_nerve", "supraclavicular-nerves": "supraclavicular_nerves", "ansa-cervicalis": "ansa_cervicalis",
+      "lateral-cord-of-brachial-plexus": "lateral_cord_of_brachial_plexus", "medial-cord-of-brachial-plexus": "medial_cord_of_brachial_plexus",
+      "lumbar-plexus": "lumbar_plexus", "subcostal-nerve": "subcostal_nerve", "lumbosacral-trunk": "lumbosacral_trunk",
+      "sacral-plexus": "sacral_plexus", "inferior-gluteal-nerve": "inferior_gluteal_nerve", "nerve-to-obturator-internus": "nerve_to_obturator_internus",
+      "coccygeal-plexus": "coccygeal_plexus",
+    };
+    for (const [id, slug] of Object.entries(want)) {
+      expect(terms[id]?.elements.sort(), id).toEqual([`ZP_${slug}_l`, `ZP_${slug}_r`]);
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    const c = (id: string) => terms[id].center;
+    // 頚: 小後頭神経は大耳介神経より後ろ（前が +z）、頚横神経はそれより前。鎖骨上神経は神経点より下へ
+    expect(c("lesser-occipital-nerve")[2]).toBeLessThan(c("great-auricular-nerve")[2]);
+    expect(c("transverse-cervical-nerve")[2]).toBeGreaterThan(c("great-auricular-nerve")[2]);
+    expect(c("supraclavicular-nerves")[1]).toBeLessThan(c("cervical-plexus")[1]);
+    expect(c("ansa-cervicalis")[2]).toBeGreaterThan(c("cervical-plexus")[2]);
+    // 腋窩: 外側神経束は筋皮神経の始まり（上腕）までのびるので、内側神経束より外へ
+    expect(Math.abs(c("lateral-cord-of-brachial-plexus")[0])).toBeGreaterThan(Math.abs(c("medial-cord-of-brachial-plexus")[0]));
+    // 腰と仙骨: 上から 肋下神経・腰神経叢・腰仙骨神経幹・仙骨神経叢・尾骨神経叢。下殿神経は仙骨神経叢より後ろ
+    const ys = ["subcostal-nerve", "lumbar-plexus", "lumbosacral-trunk", "sacral-plexus", "coccygeal-plexus"].map((id) => c(id)[1]);
+    expect([...ys].sort((a, b) => b - a)).toEqual(ys);
+    expect(c("inferior-gluteal-nerve")[2]).toBeLessThan(c("sacral-plexus")[2]);
+    expect(c("nerve-to-obturator-internus")[1]).toBeLessThan(c("sacral-plexus")[1]);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {
