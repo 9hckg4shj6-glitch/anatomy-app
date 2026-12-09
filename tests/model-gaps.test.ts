@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(174);
+    expect(todo).toBeLessThanOrEqual(169);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -105,6 +105,29 @@ describe("模型とピンの欠けの台帳", () => {
     expect(right.center[1]).toBeLessThan(1.38);
     const systems = pathSystems() as Map<string, string>;
     for (const part of Object.values(want)) expect(systems.get(part), part).toBe("lymphatic");
+  });
+
+  it("段階2 その3の脊髄神経（第7胸神経の1対）・前枝・後枝・白交通枝・灰白交通枝は道すじの管の形を持ち、並びが解剖どおり", () => {
+    type T = { elements: string[]; homes?: string[]; center: number[]; radius: number };
+    const terms = (indexJson as unknown as { terms: Record<string, T> }).terms;
+    const want: Record<string, string> = {
+      "spinal-nerve": "spinal_nerve", "anterior-ramus": "anterior_ramus", "posterior-ramus": "posterior_ramus",
+      "white-ramus-communicans": "white_ramus_communicans", "gray-ramus-communicans": "gray_ramus_communicans",
+    };
+    for (const [id, slug] of Object.entries(want)) {
+      expect(terms[id]?.elements.sort(), id).toEqual([`ZP_${slug}_l`, `ZP_${slug}_r`]);
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    // 第7胸椎の高さ（y 約1.21）。前が +z: 後枝は脊髄神経より後ろ、交通枝は前（交感神経幹の側）、前枝は外側へ長く
+    const c = (id: string) => terms[id].center;
+    for (const id of Object.keys(want)) {
+      expect(c(id)[1], id).toBeGreaterThan(1.18);
+      expect(c(id)[1], id).toBeLessThan(1.24);
+    }
+    expect(c("posterior-ramus")[2]).toBeLessThan(c("spinal-nerve")[2] - 0.005);
+    expect(c("white-ramus-communicans")[2]).toBeGreaterThan(c("spinal-nerve")[2]);
+    expect(c("gray-ramus-communicans")[2]).toBeGreaterThan(c("spinal-nerve")[2]);
+    expect(terms["anterior-ramus"].radius).toBeGreaterThan(terms["spinal-nerve"].radius * 3);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

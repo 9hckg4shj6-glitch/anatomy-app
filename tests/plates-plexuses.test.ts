@@ -23,6 +23,8 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
       expect(unit, id).toBeTruthy();
       expect(organOfLesson(unit)?.id, id).toBe("plexuses");
     }
+    // 脊髄神経と枝・交通枝は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その3）だが、
+    // 脊髄神経の幹と灰白交通枝は短い（小さい語）ので、椎前神経節と合わせて半分が図の棚の語で、図のレッスンのまま
     for (const id of ["nerv-autonomic-ganglia", "nerv-spinal-nerve-rami", "nerv-cervical-plexus", "nerv-lumbosacral-plexus"]) {
       expect(isPlateUnit(units.find((item) => item.id === id)!), id).toBe(true);
     }
@@ -40,8 +42,9 @@ describe("神経系の見直しの残り（神経叢と自律神経）", () => {
     expect(on("sacral-plexus")).toBe("sacral-plexus");
     expect(on("inferior-gluteal-nerve")).toBe("sacral-plexus");
     expect(on("nerve-to-obturator-internus")).toBe("sacral-plexus");
-    expect(on("white-ramus-communicans")).toBe("spinal-nerve-rami");
-    expect(on("gray-ramus-communicans")).toBe("spinal-nerve-rami");
+    expect(on("white-ramus-communicans")).toBeUndefined();
+    expect(on("gray-ramus-communicans")).toBe("spinal-nerve-rami"); // 小さい語は図の棚（content/shelves.json）
+    expect(on("prevertebral-ganglia")).toBe("spinal-nerve-rami");
     expect(on("celiac-ganglion")).toBe("autonomic-overview");
     expect(on("pelvic-splanchnic-nerves")).toBe("autonomic-overview");
     // 縦隔の平面図の語（横隔神経・大内臓神経）は、新しい図のラベルにもつなぐ

@@ -1617,42 +1617,42 @@
       "id": "nerv-spinal-nerve-rami",
       "title": "脊髄神経の枝と交通枝",
       "group": "脊髄と上肢・体幹の神経",
-      "intro": ["脊髄神経（spinal nerve）は前根（anterior root）（運動）と後根（posterior root）（感覚（sensation）。脊髄神経節（spinal ganglion）がある）が椎間孔（intervertebral foramen）で合わさってでき、椎間孔を出るとすぐ太い前枝（anterior ramus）と細い後枝（posterior ramus）に分かれる。その前に、交感神経幹（sympathetic trunk）とつなぐ交通枝（ramus communicans）を出す。", "平面図は胸髄（thoracic spinal cord）の高さの1対の脊髄神経を横から見た模式図。青は感覚の線維（fiber）、赤は運動の線維（濃い赤は前角（anterior horn）からの骨格筋（skeletal muscle）への線維、うすい赤は側角（lateral horn）からの交感神経（sympathetic nerve）の線維。実線が節前、点線が節後）。"],
+      "intro": ["脊髄神経（spinal nerve）は前根（anterior root）（運動）と後根（posterior root）（感覚（sensation）。脊髄神経節（spinal ganglion）がある）が椎間孔（intervertebral foramen）で合わさってでき、椎間孔を出るとすぐ太い前枝（anterior ramus）と細い後枝（posterior ramus）に分かれる。その前に、交感神経幹（sympathetic trunk）とつなぐ交通枝（ramus communicans）を出す。", "3Dは第7胸神経の1対を代表とした模式の形（脊髄神経の幹・前枝・後枝・白交通枝（white ramus communicans）・灰白交通枝（gray ramus communicans）。前枝の先は肋間神経（intercostal nerves）につながる）。平面図は胸髄（thoracic spinal cord）の高さの1対の脊髄神経を横から見た模式図。青は感覚の線維（fiber）、赤は運動の線維（濃い赤は前角（anterior horn）からの骨格筋（skeletal muscle）への線維、うすい赤は側角（lateral horn）からの交感神経（sympathetic nerve）の線維。実線が節前、点線が節後）。"],
       "terms": [
         {
           "id": "spinal-nerve", "ja": "脊髄神経", "yomi": "せきずいしんけい", "en": "spinal nerve", "enAlt": ["spinal nerves"], "la": "nervus spinalis",
-          "plate": "spinal-nerve-rami", "level": 1,
+          "parts": ["za:spinal nerve"], "level": 1, "schematic": true, "xray": true, "from": [-0.55, 0.5, -0.65],
           "kanji": "脊髄から出る神経",
           "etym": "spinal「脊柱の・脊髄の」← spina「とげ・背骨」（ラテン語）",
-          "note": "脊髄（spinal cord）から出る31対の末梢神経（頚神経（cervical nerve）8対・胸神経（thoracic nerve）12対・腰神経（lumbar nerve）5対・仙骨神経（sacral nerve）5対・尾骨神経（coccygeal nerve）1対）。前根（anterior root）と後根（posterior root）が椎間孔（intervertebral foramen）の中で合わさってでき、運動と感覚（sensation）の両方の線維（fiber）を含む。椎間孔を出るとすぐ前枝（anterior ramus）と後枝（posterior ramus）に分かれ、その前に硬膜（dura mater）へ戻る硬膜枝と、交感神経幹（sympathetic trunk）へ行く交通枝（ramus communicans）を出す。頚椎（cervical vertebrae）は7個なのに頚神経が8対あるのは、第1頚神経（first cervical nerve）が後頭骨（occipital bone）と環椎（atlas）のすき間から出て、以下1つずつずれ、第8頚神経（eighth cervical nerve）が第7頚椎（seventh cervical vertebra）と第1胸椎（first thoracic vertebra）の間から出るため。"
+          "note": "脊髄（spinal cord）から出る31対の末梢神経（頚神経（cervical nerve）8対・胸神経（thoracic nerve）12対・腰神経（lumbar nerve）5対・仙骨神経（sacral nerve）5対・尾骨神経（coccygeal nerve）1対）。前根（anterior root）と後根（posterior root）が椎間孔（intervertebral foramen）の中で合わさってでき、運動と感覚（sensation）の両方の線維（fiber）を含む。椎間孔を出るとすぐ前枝（anterior ramus）と後枝（posterior ramus）に分かれ、その前に硬膜（dura mater）へ戻る硬膜枝と、交感神経幹（sympathetic trunk）へ行く交通枝（ramus communicans）を出す。頚椎（cervical vertebrae）は7個なのに頚神経が8対あるのは、第1頚神経（first cervical nerve）が後頭骨（occipital bone）と環椎（atlas）のすき間から出て、以下1つずつずれ、第8頚神経（eighth cervical nerve）が第7頚椎（seventh cervical vertebra）と第1胸椎（first thoracic vertebra）の間から出るため。3Dでは、第7胸神経の1対を代表に、脊髄神経節（spinal ganglion）の外側（lateral）から前枝と後枝に分かれるまでの短い幹を模式の管で示す。"
         },
         {
           "id": "anterior-ramus", "ja": "前枝", "yomi": "ぜんし", "en": "anterior ramus", "enAlt": ["ventral ramus", "anterior rami"], "la": "ramus anterior nervi spinalis",
-          "plate": "spinal-nerve-rami", "level": 1,
+          "parts": ["za:anterior ramus of spinal nerve"], "level": 1, "schematic": true, "xray": true, "from": [-0.55, 0.5, -0.65],
           "kanji": "脊髄神経の前（腹側）の枝",
           "etym": "ramus「枝」（ラテン語）",
-          "note": "脊髄神経（spinal nerve）が椎間孔（intervertebral foramen）を出て分かれる2本の枝（branch）のうち太い方。体幹（trunk）の横と前（肋間神経（intercostal nerves）・肋下神経（subcostal nerve））と上肢（upper limb）・下肢（lower limb）に分布する。頚部（neck）・腰部（lumbar region）・仙骨部では、となりどうしの前枝が合わさって神経叢（頚神経叢（cervical plexus）・腕神経叢（brachial plexus）・腰神経叢（lumbar plexus）・仙骨神経叢（sacral plexus））をつくり、胸部（thorax）では神経叢をつくらずに肋間神経として1本ずつ肋骨（ribs）の間を走る。"
+          "note": "脊髄神経（spinal nerve）が椎間孔（intervertebral foramen）を出て分かれる2本の枝（branch）のうち太い方。体幹（trunk）の横と前（肋間神経（intercostal nerves）・肋下神経（subcostal nerve））と上肢（upper limb）・下肢（lower limb）に分布する。頚部（neck）・腰部（lumbar region）・仙骨部では、となりどうしの前枝が合わさって神経叢（頚神経叢（cervical plexus）・腕神経叢（brachial plexus）・腰神経叢（lumbar plexus）・仙骨神経叢（sacral plexus））をつくり、胸部（thorax）では神経叢をつくらずに肋間神経として1本ずつ肋骨（ribs）の間を走る。3Dでは、第7胸神経の前枝（第7肋間神経）の始まりの部分を模式の管で示す。"
         },
         {
           "id": "posterior-ramus", "ja": "後枝", "yomi": "こうし", "en": "posterior ramus", "enAlt": ["dorsal ramus", "posterior rami"], "la": "ramus posterior nervi spinalis",
-          "plate": "spinal-nerve-rami", "level": 1,
+          "parts": ["za:posterior ramus of spinal nerve"], "level": 1, "schematic": true, "xray": true, "from": [-0.55, 0.5, -0.65],
           "kanji": "脊髄神経の後ろ（背側）の枝",
           "etym": "ramus「枝」（ラテン語）",
-          "note": "脊髄神経（spinal nerve）の2本の枝（branch）のうち細い方。後ろへ向かい、内側枝と外側枝に分かれて、背中（back）の深い筋（muscle）（固有背筋（intrinsic back muscles））と背中の皮膚（skin）に分布する。第1頚神経（first cervical nerve）の後枝が後頭下神経（suboccipital nerve）（後頭下筋（suboccipital muscles）を動かす）、第2頚神経の後枝が大後頭神経（greater occipital nerve）（後頭動脈（occipital artery）と一緒に上る。後頭部（occipital region）と頭頂部の皮膚）、第3頚神経の後枝が第三後頭神経、第1〜第3腰神経の後枝が上殿皮神経、第1〜第3仙骨神経の後枝が中殿皮神経（殿部（gluteal region）の皮膚）。"
+          "note": "脊髄神経（spinal nerve）の2本の枝（branch）のうち細い方。後ろへ向かい、内側枝と外側枝に分かれて、背中（back）の深い筋（muscle）（固有背筋（intrinsic back muscles））と背中の皮膚（skin）に分布する。第1頚神経（first cervical nerve）の後枝が後頭下神経（suboccipital nerve）（後頭下筋（suboccipital muscles）を動かす）、第2頚神経の後枝が大後頭神経（greater occipital nerve）（後頭動脈（occipital artery）と一緒に上る。後頭部（occipital region）と頭頂部の皮膚）、第3頚神経の後枝が第三後頭神経、第1〜第3腰神経の後枝が上殿皮神経、第1〜第3仙骨神経の後枝が中殿皮神経（殿部（gluteal region）の皮膚）。3Dでは、第7胸神経の後枝が横突起（transverse process）の間を後ろへ通り、内側枝（多裂筋（multifidus）へ）と外側枝（最長筋（longissimus）を通って腸肋筋（iliocostalis）へ）に分かれるところを模式の管で示す。"
         },
         {
           "id": "white-ramus-communicans", "ja": "白交通枝", "yomi": "はくこうつうし", "en": "white ramus communicans", "enAlt": ["white rami communicantes"], "la": "ramus communicans albus",
-          "plate": "spinal-nerve-rami", "level": 2,
+          "parts": ["za:white ramus communicans"], "level": 2, "schematic": true, "xray": true, "from": [-0.55, 0.5, -0.65], "color": "#eee8d8",
           "kanji": "白い交通枝（髄鞘があって白く見える）",
           "etym": "ramus「枝」＋ communicans「通じ合う」（ラテン語）、albus「白い」",
-          "note": "脊髄（spinal cord）の側角（lateral horn）にある交感神経（sympathetic nerve）の節前ニューロンの線維（fiber）が、前根（anterior root）・脊髄神経（spinal nerve）から交感神経幹（sympathetic trunk）の神経節（ganglion）へ入る枝（branch）。線維に髄鞘（myelin sheath）があるので白い。側角のある第1胸神経（first thoracic nerve）から第2〜第3腰神経にだけある。幹に入った線維は、その高さの神経節で乗りかえるか、幹を上下して別の高さの神経節で乗りかえるか、乗りかえずに通り抜けて内臓神経になる。"
+          "note": "脊髄（spinal cord）の側角（lateral horn）にある交感神経（sympathetic nerve）の節前ニューロンの線維（fiber）が、前根（anterior root）・脊髄神経（spinal nerve）から交感神経幹（sympathetic trunk）の神経節（ganglion）へ入る枝（branch）。線維に髄鞘（myelin sheath）があるので白い。側角のある第1胸神経（first thoracic nerve）から第2〜第3腰神経にだけある。幹に入った線維は、その高さの神経節で乗りかえるか、幹を上下して別の高さの神経節で乗りかえるか、乗りかえずに通り抜けて内臓神経になる。3Dでは、第7胸神経の前枝（anterior ramus）の始まりと交感神経幹の神経節をつなぐ白い模式の管で示す（灰白交通枝（gray ramus communicans）の外側（lateral））。"
         },
         {
           "id": "gray-ramus-communicans", "ja": "灰白交通枝", "yomi": "かいはくこうつうし", "en": "gray ramus communicans", "enAlt": ["grey ramus communicans", "gray rami communicantes"], "la": "ramus communicans griseus",
-          "plate": "spinal-nerve-rami", "level": 2,
+          "parts": ["za:gray ramus communicans"], "level": 2, "schematic": true, "xray": true, "from": [-0.55, 0.5, -0.65], "color": "#9a958b",
           "kanji": "灰白色の交通枝（髄鞘が無く灰色に見える）",
           "etym": "griseus「灰色の」（ラテン語）",
-          "note": "交感神経幹（sympathetic trunk）の神経節（ganglion）で乗りかえた節後線維が、脊髄神経（spinal nerve）に戻る枝（branch）。線維（fiber）に髄鞘（myelin sheath）が無いので灰色。すべての脊髄神経にあり、節後線維は脊髄神経の枝に乗って全身（whole body）の皮膚（skin）の血管（blood vessel）・汗腺（sweat gland）・立毛筋（arrector pili muscle）へ行く（汗（sweat）をかく・鳥肌（goose bumps）が立つ・皮膚が青白くなる）。"
+          "note": "交感神経幹（sympathetic trunk）の神経節（ganglion）で乗りかえた節後線維が、脊髄神経（spinal nerve）に戻る枝（branch）。線維（fiber）に髄鞘（myelin sheath）が無いので灰色。すべての脊髄神経にあり、節後線維は脊髄神経の枝に乗って全身（whole body）の皮膚（skin）の血管（blood vessel）・汗腺（sweat gland）・立毛筋（arrector pili muscle）へ行く（汗（sweat）をかく・鳥肌（goose bumps）が立つ・皮膚が青白くなる）。3Dでは、交感神経幹の神経節と第7胸神経の幹をつなぐ灰色の模式の管で示す（白交通枝（white ramus communicans）の内側（medial））。"
         },
         {
           "id": "prevertebral-ganglia", "ja": "椎前神経節", "yomi": "ついぜんしんけいせつ", "en": "prevertebral ganglia", "enAlt": ["prevertebral ganglion", "preaortic ganglia"], "la": "ganglia prevertebralia",

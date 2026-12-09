@@ -109,8 +109,33 @@ function geometry(shape) {
     for (let i = 0; i < c.xs.length; i++) if (Math.abs(c.zs[i] - z) <= band && (best === null || c.xs[i] * s > best * s)) best = c.xs[i];
     return best;
   };
-  return { shape, pts, sec, across, column, center, bounds, extreme, sideAt };
+  /** 形を、三角形でつながる組（同じ位置の点もつなぐ）ごとの点の列に分ける（Z-Anatomy の脊髄神経節・肋間神経は高さごとの組の集まり） */
+  const components = (name) => {
+    const { positions: p, indices: t } = shape(name);
+    const n = p.length / 3;
+    const parent = Int32Array.from({ length: n }, (_, i) => i);
+    const find = (a) => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };
+    const join = (a, b) => { parent[find(a)] = find(b); };
+    for (let i = 0; i < t.length; i += 3) { join(t[i], t[i + 1]); join(t[i + 1], t[i + 2]); }
+    const same = new Map();
+    for (let i = 0; i < n; i++) {
+      const key = `${p[i * 3].toFixed(5)},${p[i * 3 + 1].toFixed(5)},${p[i * 3 + 2].toFixed(5)}`;
+      if (same.has(key)) join(i, same.get(key));
+      else same.set(key, i);
+    }
+    const groups = new Map();
+    for (let i = 0; i < n; i++) {
+      const r = find(i);
+      if (!groups.has(r)) groups.set(r, []);
+      groups.get(r).push([p[i * 3], p[i * 3 + 1], p[i * 3 + 2]]);
+    }
+    return [...groups.values()];
+  };
+  return { shape, pts, sec, across, column, center, bounds, extreme, sideAt, components };
 }
+
+const mean = (points) => [0, 1, 2].map((k) => points.reduce((s, q) => s + q[k], 0) / points.length);
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
 
 /** 点 p にいちばん近い三角形 (a, b, c) の上の点（Ericson『Real-Time Collision Detection』5.1.5） */
 function closestOnTriangle(p, a, b, c) {
@@ -540,6 +565,69 @@ function rightLymphaticDuct(g) {
 }
 const lerp3 = (a, b, t, d = [0, 0, 0]) => a.map((v, k) => lerp(v, b[k], t) + d[k]);
 
+/** 代表に作る胸神経の高さ（第7胸神経。第7胸椎と第8胸椎の間の椎間孔から出て、第7肋骨の下を肋間神経として走る） */
+export const SPINAL_LEVEL = 7;
+const ORD = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+
+/**
+ * 脊髄神経（第7胸神経）の1対と、その枝・交通枝。Z-Anatomy には前根・後根・脊髄神経節・肋間神経（＝胸神経の前枝）・交感神経幹の神経節はあるが、
+ * 脊髄神経の幹・後枝が無く、肋間神経は脊髄神経節から直に始まる。
+ * - 脊髄神経: 脊髄神経節の中心から肋間神経の中心線（神経節の中心からの距離 r の殻の点の平均）に沿って r = 10mm まで（分かれ目）
+ * - 前枝: 分かれ目から肋間神経に沿って r = 60mm まで（肋間神経の初めの部分。肋間神経の管よりわずかに太く、外から包む）
+ * - 後枝: 分かれ目から後ろへ、関節突起の外側・横突起の間を通って背中の深い筋の前の面まで（6mm 下がる）→
+ *         内側枝（多裂筋）と外側枝（最長筋を通って腸肋筋）。肋骨・椎骨はよける
+ * - 交通枝: 交感神経幹の神経節（Z-Anatomy の点）から、灰白交通枝は脊髄神経（分かれ目の手前 r = 6mm）へ、
+ *           白交通枝はその外側の前枝（r = 14mm）へ。教科書の図と同じく灰白交通枝を内側に
+ */
+function spinalNerve(g, side) {
+  const s = sign(side);
+  const topY = (points) => Math.max(...points.map((q) => q[1]));
+  const intercostals = g.components(`${side} intercostal nerves`).sort((a, b) => topY(b) - topY(a));
+  if (intercostals.length !== 11) throw new Error(`脊髄神経: 肋間神経（${side}）が第1〜第11の11本でなく ${intercostals.length} 本です`);
+  const nerve = intercostals[SPINAL_LEVEL - 1];
+  // 肋間神経の始まりにいちばん近い脊髄神経節（肋間神経は神経節から直に始まる）
+  const ganglia = g.components(`${side} spinal ganglion`).map(mean);
+  let G = null, best = Infinity;
+  for (const q of nerve) for (const c of ganglia) if (dist(q, c) < best) { best = dist(q, c); G = c; }
+  if (best > 0.003) throw new Error(`脊髄神経: 第${SPINAL_LEVEL}肋間神経（${side}）の始まりに脊髄神経節がありません（${(best * 1000).toFixed(1)}mm）`);
+  // 肋間神経の中心線: 神経節の中心からの距離 r（±0.5mm）の殻にかかる輪（12点）の平均。輪の欠けた殻は使わない
+  const along = [];
+  for (let r = 0.002; r <= 0.0605; r += 0.001) {
+    const ring = nerve.filter((q) => Math.abs(dist(q, G) - r) < 0.0005);
+    if (ring.length >= 10) along.push([r, mean(ring)]);
+  }
+  const near = (r) => along.reduce((a, b) => (Math.abs(b[0] - r) < Math.abs(a[0] - r) ? b : a))[1];
+  const SPLIT = 0.010;
+  const trunk = along.filter(([r]) => r <= SPLIT + 1e-6).map(([, q]) => q);
+  const D = trunk.at(-1);
+  const anterior = along.filter(([r]) => r >= SPLIT - 1e-6).map(([, q]) => q);
+  if (trunk.length < 3 || anterior.length < 8) throw new Error(`脊髄神経: 肋間神経（${side}）の中心線が求まりません`);
+  // 後枝: 背中の深い筋（多裂筋・最長筋・腸肋筋）の断面から
+  const yF = D[1] - 0.006;
+  const mf = `${side} multifidus thoracis muscle`;
+  const front = g.sec(mf, yF);
+  const F = [D[0] + s * 0.004, yF, front.z1 + 0.001]; // 横突起の後ろ、深い筋の前の面（後枝の分かれ目）
+  const posterior = [D, [D[0] + s * 0.0035, lerp(D[1], yF, 0.5), lerp(D[2], F[2], 0.5)], F];
+  const m = g.sec(mf, yF - 0.006);
+  const medial = [F, [lerp(F[0], m.cx, 0.5), yF - 0.003, lerp(F[2], m.cz, 0.5) - 0.001], [m.cx, yF - 0.006, m.cz]];
+  const lo = g.sec(`${side} longissimus thoracis`, yF - 0.006), il = g.sec(`${side} iliocostalis thoracis`, yF - 0.012);
+  const lateral = [F, [lo.cx, yF - 0.006, lo.cz], [il.cx, yF - 0.012, il.cz]];
+  // 交通枝: 交感神経幹の神経節（Z-Anatomy の点の組）のうち、脊髄神経節にいちばん近いもの
+  const sym = g.components(`${side} ganglia of sympathetic trunk`).map(mean).sort((a, b) => dist(a, G) - dist(b, G))[0];
+  if (dist(sym, G) > 0.02) throw new Error(`脊髄神経: 第${SPINAL_LEVEL}胸神経（${side}）の近くに交感神経幹の神経節がありません`);
+  const grayTo = near(0.006), whiteTo = near(0.014);
+  const gray = [sym, add(lerp3(sym, grayTo, 0.5), [-s * 0.0015, 0, 0]), grayTo];
+  const white = [add(sym, [s * 0.001, -0.001, 0]), add(lerp3(sym, whiteTo, 0.5), [s * 0.0015, 0, 0]), whiteTo];
+  return { G, D, trunk, anterior, posterior, medial, lateral, gray, white };
+}
+
+/** 後枝・交通枝がよける骨（代表の高さの上下の椎骨・椎間円板・肋骨） */
+const spinalBones = (side) => [
+  ...[SPINAL_LEVEL - 1, SPINAL_LEVEL, SPINAL_LEVEL + 1].map((n) => `${ORD[n - 1]} thoracic vertebra`),
+  `intervertebral disk of ${ORD[SPINAL_LEVEL - 1]} thoracic vertebra`,
+  ...[SPINAL_LEVEL, SPINAL_LEVEL + 1].map((n) => `${side} ${ORD[n - 1]} rib`),
+];
+
 const DUCT_AVOID = [
   ...SPINE, "abdominal aorta", "descending thoracic aorta", "arch of aorta", "azygos vein", "hemiazygos vein",
   "thoracic part of esophagus", "esophagus", "trachea", "fibrous pericardium", "diaphragm", "left subclavian artery", "left common carotid artery",
@@ -603,6 +691,33 @@ export const PATHS = [
       return [[d.duct, 0.0013, 1], ...d.trunks.map((t) => [t, 0.0007, 1.6])];
     },
   },
+  // 脊髄神経（第7胸神経の1対）。脊髄神経・前枝は Z-Anatomy の肋間神経に沿うのでよけない（脊髄神経節の太さ約5mm に合わせ、幹を太く）
+  {
+    slug: "spinal_nerve", name: "spinal nerve", system: "nervous",
+    build: (g, side, cache) => [[cache.spinal[side].trunk, 0.0011, 1]],
+  },
+  {
+    slug: "anterior_ramus", name: "anterior ramus of spinal nerve", system: "nervous",
+    build: (g, side, cache) => [[cache.spinal[side].anterior, 0.0008, 0.85, 1.2]],
+  },
+  {
+    slug: "posterior_ramus", name: "posterior ramus of spinal nerve", system: "nervous",
+    avoid: spinalBones,
+    build: (g, side, cache) => {
+      const n = cache.spinal[side];
+      return [[n.posterior, 0.0006, 1, 1.4], [n.medial, 0.0004, 0.6], [n.lateral, 0.0004, 0.5]];
+    },
+  },
+  {
+    slug: "white_ramus_communicans", name: "white ramus communicans", system: "nervous",
+    avoid: spinalBones,
+    build: (g, side, cache) => [[cache.spinal[side].white, 0.0004, 1]],
+  },
+  {
+    slug: "gray_ramus_communicans", name: "gray ramus communicans", system: "nervous",
+    avoid: spinalBones,
+    build: (g, side, cache) => [[cache.spinal[side].gray, 0.0004, 1]],
+  },
 ];
 
 /** 部品ID → 名前（形はまだ作らない） */
@@ -635,8 +750,11 @@ export function makePaths(shape) {
     if (!shapes.has(name)) shapes.set(name, shape(name));
     return shapes.get(name);
   });
-  const cache = { phrenic: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
-  for (const side of SIDES) cache.phrenic[side] = phrenic(g, side);
+  const cache = { phrenic: {}, spinal: {}, ligament: ligamentum(g), duct: thoracicDuct(g) };
+  for (const side of SIDES) {
+    cache.phrenic[side] = phrenic(g, side);
+    cache.spinal[side] = spinalNerve(g, side);
+  }
   const push = avoider((name) => g.shape(name));
   const out = new Map();
   for (const p of PATHS) {

@@ -15,6 +15,8 @@ const SOLIDS = [
   "abdominal aorta", "descending thoracic aorta", "azygos vein", "thoracic part of esophagus", "left internal jugular vein", "right internal jugular vein", "left vertebral artery",
   "first lumbar vertebra", "second lumbar vertebra", "twelfth thoracic vertebra", "eleventh thoracic vertebra", "tenth thoracic vertebra", "ninth thoracic vertebra", "eighth thoracic vertebra",
   "seventh thoracic vertebra", "sixth thoracic vertebra", "fifth thoracic vertebra", "fourth thoracic vertebra", "third thoracic vertebra", "second thoracic vertebra", "first thoracic vertebra",
+  // 脊髄神経（第7胸神経）の後枝・交通枝
+  "intervertebral disk of seventh thoracic vertebra", "right seventh rib", "left seventh rib", "right eighth rib", "left eighth rib",
 ];
 /** 光線 p + t·d（t > 0）が三角形を通る数（Möller–Trumbore） */
 function crossings(m, p, d) {
