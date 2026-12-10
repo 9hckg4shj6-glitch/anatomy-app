@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(129);
+    expect(todo).toBeLessThanOrEqual(121);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -207,6 +207,35 @@ describe("模型とピンの欠けの台帳", () => {
     // 外直腸静脈叢は内直腸静脈叢より下（櫛状線の下）、精索は右と左
     expect(c("external-rectal-venous-plexus")[1]).toBeLessThan(c("internal-rectal-venous-plexus")[1]);
     expect(c("short-gastric-arteries")[1]).toBeGreaterThan(c("vasa-recta")[1]);
+  });
+
+  it("段階3 その2の胸膜腔・腹膜の8語は模式の形を持ち、並びが解剖どおり", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; center: number[]; homes?: string[] }> }).terms;
+    const want: Record<string, string[]> = {
+      "pleural-cavity": ["ZP_cavity_l", "ZP_cavity_r"],
+      "parietal-peritoneum": ["ZR_parietal_peritoneum"],
+      "visceral-peritoneum": ["ZR_visceral_peritoneum"],
+      "peritoneal-cavity": ["ZR_peritoneal_cavity"],
+      "omental-bursa": ["ZR_omental_bursa"],
+      "omental-foramen": ["ZR_omental_foramen"],
+      "hepatoduodenal-ligament": ["ZR_hepatoduodenal_ligament"],
+      "hepatorenal-recess": ["ZR_hepatorenal_recess"],
+    };
+    for (const [id, elements] of Object.entries(want)) {
+      expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    const c = (id: string) => terms[id].center;
+    // 網嚢は胃の後ろ・膵臓の前。網嚢孔は網嚢の右（本人の右は -x）で、肝十二指腸間膜の後ろ・下大静脈の前
+    expect(c("omental-bursa")[2]).toBeLessThan(c("stomach")[2]);
+    expect(c("omental-bursa")[2]).toBeGreaterThan(c("pancreas")[2]);
+    expect(c("omental-foramen")[0]).toBeLessThan(c("omental-bursa")[0]);
+    expect(c("omental-foramen")[2]).toBeLessThan(c("hepatoduodenal-ligament")[2]);
+    expect(c("omental-foramen")[2]).toBeGreaterThan(c("inferior-vena-cava")[2]);
+    // 肝十二指腸間膜は十二指腸より上。肝腎陥凹は右で、右の腎臓の前
+    expect(c("hepatoduodenal-ligament")[1]).toBeGreaterThan(c("duodenum")[1]);
+    expect(c("hepatorenal-recess")[0]).toBeLessThan(-0.03);
+    expect(c("hepatorenal-recess")[2]).toBeGreaterThan(c("kidney")[2]);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

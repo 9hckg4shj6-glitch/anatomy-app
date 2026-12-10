@@ -523,7 +523,7 @@
       "intro": [
         "肺（lung）の表面と胸壁（thoracic wall）の内面（internal surface）は、薄い漿膜（serosa）の胸膜（pleura）でおおわれる。肺の表面をおおうのが肺胸膜（pulmonary pleura）、胸壁の内面をおおうのが壁側胸膜（parietal pleura）で、2つは肺門（hilum of lung）で折れ返ってつながる。2つの間のすき間が胸膜腔（pleural cavity）で、少しの漿液が入り、呼吸（respiration）のときのこすれを減らす。",
         "壁側胸膜は場所によって肋骨胸膜（costal pleura）・横隔胸膜（diaphragmatic pleura）・縦隔胸膜（mediastinal pleura）とよび、肺尖（apex of lung）をおおう部分が胸膜頂（cervical pleura）。肺の前縁（anterior border）と下縁（inferior border）では肺が届かず胸膜腔が広くなる（胸膜洞。肋骨縦隔洞（costomediastinal recess）と肋骨横隔洞（costodiaphragmatic recess））。",
-        "立体の壁側胸膜と胸膜洞は、肺・胸壁・横隔膜（diaphragm）・縦隔（mediastinum）の器官（organ）の位置から作った模式の形。ふだんは薄く透かして描き、名前を選ぶとはっきり見える。臓器（organ）の図「胸膜」で、胸膜と肺の間のすき間（胸膜洞）を断面（section）で見られる。"
+        "立体の壁側胸膜と胸膜洞は、肺・胸壁・横隔膜（diaphragm）・縦隔（mediastinum）の器官（organ）の位置から作った模式の形。ふだんは薄く透かして描き、名前を選ぶとはっきり見える。胸膜腔は、名前を選んだときだけ描く（実際よりすき間を厚くしている）。臓器（organ）の図「胸膜」で、胸膜と肺の間のすき間（胸膜洞）を断面（section）で見られる。"
       ],
       "terms": [
         {
@@ -576,10 +576,10 @@
           "note": "肺（lung）の前縁（anterior border）に沿って、胸骨（sternum）の後ろで肋骨胸膜（costal pleura）と縦隔胸膜（mediastinal pleura）の間にできる胸膜腔（pleural cavity）のすき間（胸膜洞）。左では心切痕（cardiac notch）の所で広く、肺が届かないので心臓（heart）が胸膜（pleura）を隔てて前胸壁（anterior thoracic wall）に接する（打診で心濁音界になる所）。"
         },
         {
-          "id": "pleural-cavity", "ja": "胸膜腔", "yomi": "きょうまくくう", "en": "pleural cavity", "la": "cavitas pleuralis", "plate": "pleura-chest", "level": 1,
+          "id": "pleural-cavity", "ja": "胸膜腔", "yomi": "きょうまくくう", "en": "pleural cavity", "la": "cavitas pleuralis", "parts": ["za:pleural cavity"], "level": 1, "schematic": true, "color": "#6fb7e6", "xray": true, "veil": true, "tuck": true,
           "kanji": "胸膜に囲まれた腔（すき間）",
           "etym": "pleural「胸膜の」＋ cavity「腔」（ラテン語 cavus「うつろな」）",
-          "note": "肺胸膜（pulmonary pleura）と壁側胸膜（parietal pleura）の間のごく狭いすき間。少しの漿液（胸膜液）が入り、呼吸（respiration）のとき2枚の胸膜（pleura）がなめらかにすべる。閉じたすき間で中は大気より低い圧（陰圧（negative pressure））になっていて、胸郭（thoracic cage）が広がると肺（lung）もついて広がる。空気が入ると肺が縮み（気胸）、液がたまると胸水（pleural effusion）（血液（blood）なら血胸、膿なら膿胸）という。"
+          "note": "肺胸膜（pulmonary pleura）と壁側胸膜（parietal pleura）の間のごく狭いすき間。少しの漿液（胸膜液）が入り、呼吸（respiration）のとき2枚の胸膜（pleura）がなめらかにすべる。閉じたすき間で中は大気より低い圧（陰圧（negative pressure））になっていて、胸郭（thoracic cage）が広がると肺（lung）もついて広がる。空気が入ると肺が縮み（気胸）、液がたまると胸水（pleural effusion）（血液（blood）なら血胸、膿なら膿胸）という。3Dでは、壁側胸膜と肺の面の間のすき間を、実際より厚くした模式の形で示す（肺の下縁（inferior border）と前縁（anterior border）の胸膜洞の所で広い）。"
         },
         {
           "id": "visceral-pleura", "ja": "肺胸膜", "yomi": "はいきょうまく", "en": "visceral pleura", "enAlt": ["pulmonary pleura"], "la": "pleura visceralis",

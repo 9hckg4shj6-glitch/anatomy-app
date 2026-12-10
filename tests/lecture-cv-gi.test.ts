@@ -29,7 +29,9 @@ describe("解剖学総論の循環器・消化器 その2", () => {
     expect(on("circular-folds")?.plate.id).toBe("intestine-folds");
     expect(on("microvilli")?.organ.id).toBe("intestine");
     expect(on("pharyngeal-tonsil")?.plate.id).toBe("tonsils");
-    expect(on("hepatorenal-recess")?.plate.id).toBe("peritoneum-transverse");
+    // 肝腎陥凹は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その2）
+    expect(on("hepatorenal-recess")).toBeUndefined();
+    expect(termById.get("hepatorenal-recess")?.parts).toEqual(["za:hepatorenal recess"]);
     // 線維輪は 2026-11-16 に3Dの語にした（docs/緻密なモデル.md「その1」）
     expect(termById.get("fibrous-rings-of-heart")?.parts).toEqual(["fibrous ring of * valve"]);
     expect(on("internal-anal-sphincter")?.plate.id).toBe("rectum-anal");

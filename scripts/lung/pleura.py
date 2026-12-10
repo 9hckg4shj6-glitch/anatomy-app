@@ -44,10 +44,11 @@ CM_LUNG = 18.0  # 肋骨縦隔洞: 肺の前縁からこの距離まで（mm）
 WALL_CLOSE = 9.0  # 胸壁の肋骨の間のすき間を閉じる広さ（mm）
 DOME = 25.0  # 胸膜頂: 肺尖からこの高さまで（mm）
 RECESS_GAP = 5.0  # 胸膜洞: 肺からこれより離れた袋の中（mm）
+CAVITY_OUT = 0.62  # 胸膜腔の外の面: 壁側胸膜（袋のぼかしの 0.5 の面）より少し内
 CHECK = "--check" in sys.argv
 kidney.H = H
 SLUGS = {"costal pleura": "costal", "diaphragmatic pleura": "diaphragmatic", "mediastinal pleura": "mediastinal", "cervical pleura": "cervical",
-         "costodiaphragmatic recess": "costodiaphragmatic", "costomediastinal recess": "costomediastinal"}  # 部品ID ZP_<これ>_<r|l>
+         "costodiaphragmatic recess": "costodiaphragmatic", "costomediastinal recess": "costomediastinal", "pleural cavity": "cavity"}  # 部品ID ZP_<これ>_<r|l>
 
 
 def surface_points(P, F, step):
@@ -176,7 +177,7 @@ def side_pleura(side, data):
     print(f"{side}: 袋 {sac.sum() * H ** 3 / 1000:.0f} mL（肺 {L.sum() * H ** 3 / 1000:.0f} mL）、肋骨横隔洞 {rec_cd.sum() * H ** 3 / 1000:.0f} mL、肋骨縦隔洞 {rec_cm.sum() * H ** 3 / 1000:.0f} mL、肺の下端 {ylow:.0f}")
     if CHECK:
         check(side, lo, shape, L, W, D, M, sac, rec_cd, rec_cm)
-    return dict(lo=lo, shape=shape, sac=sac, rec_cd=rec_cd, rec_cm=rec_cm, dW=dW, dD=dD, dM=dM, ytop=PL[:, 1].max(), s=s, cx=cx, cz=cz)
+    return dict(lo=lo, shape=shape, sac=sac, L=L, rec_cd=rec_cd, rec_cm=rec_cm, dW=dW, dD=dD, dM=dM, ytop=PL[:, 1].max(), s=s, cx=cx, cz=cz)
 
 
 def mesh_from(mask, lo, sigma=1.0, level=0.5):
@@ -243,6 +244,14 @@ def split_sac(r):
     return out
 
 
+def pleural_cavity(r):
+    """胸膜腔: 壁側胸膜の袋の少し内（CAVITY_OUT）の面と、肺の面の少し外の面（裏返し）の2枚ではさんだ立体
+    （薄い腔をそのままボクセルの立体にすると面が乱れるので、袋を2枚重ねる。脳の膜の腔と同じ。胸膜洞では広い）"""
+    Vo, Fo = keep_big(*mesh_from(r["sac"], r["lo"], sigma=2.5, level=CAVITY_OUT))
+    Vi, Fi = keep_big(*mesh_from(ndi.binary_dilation(r["L"]), r["lo"], sigma=1.0))
+    return np.concatenate([Vo, Vi]), np.concatenate([Fo, Fi[:, ::-1] + len(Vo)])
+
+
 def check(side, lo, shape, L, W, D, M, sac, rec_cd, rec_cm):
     import fitz
 
@@ -269,6 +278,7 @@ def main():
                 continue
             V, F = keep_big(*mesh_from(mask, r["lo"], sigma=2.0), min_faces=300)
             pieces[name] = (V, F)
+        pieces["pleural cavity"] = pleural_cavity(r)
         for name, (V, F) in pieces.items():
             slug = SLUGS[name]
             parts.append({"id": f"ZP_{slug}_{side[0]}", "name": f"{side} {name}", "positions": np.round(V / 1000.0, 6).ravel().tolist(), "indices": F.ravel().tolist()})
