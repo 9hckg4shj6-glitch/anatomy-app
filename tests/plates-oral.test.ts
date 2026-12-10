@@ -25,7 +25,8 @@ describe("口腔・横隔膜と骨盤底の臓器の図と平面図", () => {
   it("新しいレッスンは図のレッスンで、その臓器の図に入る（場面は全身のまま）", () => {
     // 横隔膜の腱中心と脚は 2026-12-08 に横隔膜の上のピンにした（docs/模型とピンの欠け.md）ので、図のレッスンではなくなった
     // 舌乳頭4つも 2026-12-08 に舌の上のピンにしたので、味覚のレッスン（sens-taste）は3Dのレッスンになり、場面に舌（消化器）を添える
-    const lessons = { "dig-tooth-structure": "mouth", "uro-perineal-muscles": "diaphragms" };
+    // 会陰の筋は 2026-12-11 に3Dの模式の形にした（docs/模型とピンの欠け.md 段階3 その4）ので、図のレッスンではなくなった
+    const lessons = { "dig-tooth-structure": "mouth" };
     const taste = units.find((item) => item.id === "sens-taste")!;
     expect(isPlateUnit(taste)).toBe(false);
     expect(sceneFor(taste.system, taste.id).context).toContain("digestive");
@@ -56,8 +57,10 @@ describe("口腔・横隔膜と骨盤底の臓器の図と平面図", () => {
     expect(organOfLesson(diaphragm)?.id).toBe("diaphragms");
     // 会陰腱中心は 2026-12-08 に外肛門括約筋の前の端のピンにした
     expect(termById.get("perineal-body")?.of).toBe("external-anal-sphincter");
-    expect(on("bulbospongiosus")).toBe("perineum-muscles");
-    expect(on("bulbospongiosus")).toBe("perineum-muscles");
+    // 球海綿体筋は 2026-12-11 から3Dの模式の形（平面図 perineum-muscles には名前として残る）
+    expect(on("bulbospongiosus")).toBeUndefined();
+    expect(termById.get("bulbospongiosus")?.parts).toEqual(["za:bulbospongiosus"]);
+    expect(isPlateUnit(units.find((item) => item.id === "uro-perineal-muscles")!)).toBe(false);
   });
 
   it("横隔膜の脚は心臓の刺激伝導系の右脚・左脚と別の語", () => {

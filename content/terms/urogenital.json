@@ -451,10 +451,10 @@
         },
         {
           "id": "external-urethral-sphincter", "ja": "外尿道括約筋", "yomi": "がいにょうどうかつやくきん", "en": "external urethral sphincter", "enAlt": ["sphincter urethrae","urethral sphincter"], "la": "musculus sphincter urethrae externus",
-          "plate": "bladder", "level": 1,
+          "parts": ["za:external urethral sphincter"], "level": 1, "from": [-1, -0.3, 0], "schematic": true, "color": "#c75b4f", "xray": true,
           "kanji": "尿道の外側（下）の締める筋",
           "etym": "external「外の」＋ urethral「尿道の」＋ sphincter「括約筋」",
-          "note": "尿生殖隔膜（urogenital diaphragm）（深会陰隙）で尿道（urethra）を囲む骨格筋（skeletal muscle）。陰部神経（pudendal nerve）に支配（innervation）され、自分の意思で締めて排尿を止める。お産や手術で弱くなると、せきやくしゃみで尿がもれる（腹圧性尿失禁）。尿道括約筋（urethral sphincter）ともいう。"
+          "note": "尿生殖隔膜（urogenital diaphragm）（深会陰隙）で尿道（urethra）を囲む骨格筋（skeletal muscle）。陰部神経（pudendal nerve）に支配（innervation）され、自分の意思で締めて排尿を止める。お産や手術で弱くなると、せきやくしゃみで尿がもれる（腹圧性尿失禁）。尿道括約筋（urethral sphincter）ともいう。3Dでは、前立腺（prostate）の尖から尿道球（bulb of penis）の手前までの尿道（膜性部）を取り巻く、厚さ約3.7mm の輪として示す（模式）。"
         }
       ]
     },
@@ -645,25 +645,25 @@
       "id": "uro-male-plate",
       "title": "陰嚢・陰茎包皮と尿道球腺",
       "group": "男性生殖器",
-      "intro": ["陰嚢（scrotum）・陰茎包皮（prepuce）・尿道球腺（bulbo-urethral gland）は3Dに形が無いので、男性の骨盤（pelvis）の正中断の図で示す。"],
+      "intro": ["陰嚢（scrotum）・陰茎包皮（prepuce）・尿道球腺（bulbo-urethral gland）は、まわりの器官（organ）の位置から作った模式の形で示す。陰嚢と陰茎包皮はふだん薄く透かし、名前を選ぶと不透明にする。男性の骨盤（pelvis）の正中断の図でも見る。"],
       "terms": [
         {
-          "id": "scrotum", "ja": "陰嚢", "yomi": "いんのう", "en": "scrotum", "la": "scrotum", "plate": "male-sagittal", "level": 1,
+          "id": "scrotum", "ja": "陰嚢", "yomi": "いんのう", "en": "scrotum", "la": "scrotum", "parts": ["za:scrotum"], "level": 1, "schematic": true, "color": "#c99a86", "xray": true, "veil": true,
           "kanji": "陰部の嚢（ふくろ）",
           "etym": "scrotum「皮の袋」（ラテン語）",
-          "note": "精巣（testis）と精巣上体（epididymis）・精索（spermatic cord）の下の部分を入れる皮膚（skin）の袋。中隔（septum）で左右に分かれる。皮膚の下の肉様膜（平滑筋（smooth muscle））と精巣挙筋（cremaster）が縮んだりゆるんだりして、精巣を体温（body temperature）より2〜3℃低く保つ（精子（sperm）をつくるのに必要）。女性の大陰唇（labium majus）にあたる。"
+          "note": "精巣（testis）と精巣上体（epididymis）・精索（spermatic cord）の下の部分を入れる皮膚（skin）の袋。中隔（septum）で左右に分かれる。皮膚の下の肉様膜（平滑筋（smooth muscle））と精巣挙筋（cremaster）が縮んだりゆるんだりして、精巣を体温（body temperature）より2〜3℃低く保つ（精子（sperm）をつくるのに必要）。女性の大陰唇（labium majus）にあたる。3Dでは、精巣・精巣上体と精索の下の部分を包む皮膚と肉様膜の袋と、左右を分ける陰嚢中隔として示す（模式。ふだんは薄く透かす。上の端は開いている）。"
         },
         {
-          "id": "bulbourethral-gland", "ja": "尿道球腺", "yomi": "にょうどうきゅうせん", "en": "bulbourethral gland", "enAlt": ["cowper's gland"], "la": "glandula bulbourethralis", "plate": "male-sagittal", "level": 2,
+          "id": "bulbourethral-gland", "ja": "尿道球腺", "yomi": "にょうどうきゅうせん", "en": "bulbourethral gland", "enAlt": ["cowper's gland"], "la": "glandula bulbourethralis", "parts": ["za:bulbourethral gland"], "level": 2, "from": [-1, -0.3, 0], "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true,
           "kanji": "尿道球の（後ろにある）腺",
           "etym": "bulbus「球根」＋ urethra。Cowper はイギリスの解剖学者",
-          "note": "尿道球（bulb of penis）の後ろ上、深会陰隙の中にある豆粒ほどの1対の腺（gland）（カウパー腺）。導管（duct）が尿道（urethra）の海綿体部（spongy part）（尿道球の所）に開き、射精の前に透明な粘液（mucus）を出して尿道をなめらかにする。女性の大前庭腺（greater vestibular gland）にあたる。"
+          "note": "尿道球（bulb of penis）の後ろ上、深会陰隙の中にある豆粒ほどの1対の腺（gland）（カウパー腺）。導管（duct）が尿道（urethra）の海綿体部（spongy part）（尿道球の所）に開き、射精の前に透明な粘液（mucus）を出して尿道をなめらかにする。女性の大前庭腺（greater vestibular gland）にあたる。3Dでは、膜性部の両わきの豆粒ほどの楕円体と、尿道球の中を前へ走って海綿体部に開く細い導管として示す（模式）。"
         },
         {
-          "id": "prepuce-of-penis", "ja": "陰茎包皮", "yomi": "いんけいほうひ", "en": "prepuce", "enAlt": ["foreskin"], "la": "preputium penis", "plate": "male-sagittal", "level": 3,
+          "id": "prepuce-of-penis", "ja": "陰茎包皮", "yomi": "いんけいほうひ", "en": "prepuce", "enAlt": ["foreskin"], "la": "preputium penis", "parts": ["za:prepuce of penis"], "level": 3, "schematic": true, "color": "#c99a86", "xray": true, "veil": true,
           "kanji": "陰茎（亀頭）を包む皮",
           "etym": "praeputium「包皮」（ラテン語）",
-          "note": "陰茎亀頭（glans penis）をおおう、二重に折り返った皮膚（skin）のひだ（fold）。亀頭（glans）の下面（inferior surface）とは包皮小帯でつながる。女性の陰核包皮にあたる。"
+          "note": "陰茎亀頭（glans penis）をおおう、二重に折り返った皮膚（skin）のひだ（fold）。亀頭（glans）の下面（inferior surface）とは包皮小帯でつながる。女性の陰核包皮にあたる。3Dでは、亀頭冠（corona of glans penis）より少し根もと側から亀頭の先の手前までを包む皮膚の筒として示す（模式。ふだんは薄く透かす）。"
         }
       ]
     },
@@ -682,17 +682,17 @@
         },
         {
           "id": "cremaster", "ja": "精巣挙筋", "yomi": "せいそうきょきん", "en": "cremaster", "enAlt": ["cremaster muscle"], "la": "musculus cremaster",
-          "plate": "testis", "level": 2,
+          "parts": ["za:cremaster"], "level": 2, "schematic": true, "color": "#c75b4f", "xray": true,
           "kanji": "精巣を挙げる（引き上げる）筋",
           "etym": "ギリシャ語 kremaster「つり下げるもの」",
-          "note": "内腹斜筋（internal oblique）と腹横筋（transversus abdominis）から分かれて精索（spermatic cord）と精巣（testis）を包む、ゆるい網のような骨格筋（skeletal muscle）。陰部大腿神経の陰部枝（genital branch of genitofemoral nerve）に支配（innervation）され、寒いときや大腿（thigh）の内側（medial）の皮膚（skin）をこすったとき（挙睾筋反射（cremasteric reflex））に精巣を引き上げる。精巣の温度を保つ。"
+          "note": "内腹斜筋（internal oblique）と腹横筋（transversus abdominis）から分かれて精索（spermatic cord）と精巣（testis）を包む、ゆるい網のような骨格筋（skeletal muscle）。陰部大腿神経の陰部枝（genital branch of genitofemoral nerve）に支配（innervation）され、寒いときや大腿（thigh）の内側（medial）の皮膚（skin）をこすったとき（挙睾筋反射（cremasteric reflex））に精巣を引き上げる。精巣の温度を保つ。3Dでは、精索と精巣・精巣上体（epididymis）をゆるく包む、斜めの輪の網として示す（模式）。"
         },
         {
           "id": "tunica-vaginalis", "ja": "精巣鞘膜", "yomi": "せいそうしょうまく", "en": "tunica vaginalis", "enAlt": ["tunica vaginalis testis"], "la": "tunica vaginalis testis",
-          "plate": "testis", "level": 2,
+          "parts": ["za:tunica vaginalis"], "level": 2, "schematic": true, "color": "#9fc3e0", "xray": true, "veil": true, "tuck": true,
           "kanji": "精巣を（さやのように）包む膜",
           "etym": "ラテン語 tunica「衣」＋ vaginalis「さやの」",
-          "note": "精巣（testis）と精巣上体（epididymis）の前と両わきを包む漿膜（serosa）の袋（壁側板と臓側板（visceral layer））。精巣が下りるときに引き連れた腹膜（peritoneum）（腹膜鞘状突起）の残りで、2枚の間に少しの液がある。この液がふえると陰嚢（scrotum）が腫れる（陰嚢水腫）。"
+          "note": "精巣（testis）と精巣上体（epididymis）の前と両わきを包む漿膜（serosa）の袋（壁側板と臓側板（visceral layer））。精巣が下りるときに引き連れた腹膜（peritoneum）（腹膜鞘状突起）の残りで、2枚の間に少しの液がある。この液がふえると陰嚢（scrotum）が腫れる（陰嚢水腫）。3Dでは、精巣と精巣上体の前と両わきを包み、後ろの縁（精巣上体と精索（spermatic cord）の付く所）で開く膜（membrane）（壁側板）として示す（模式。名前を選んだときだけ描く）。"
         },
         {
           "id": "tunica-albuginea-of-testis", "ja": "白膜（精巣）", "yomi": "はくまく", "en": "tunica albuginea of testis", "la": "tunica albuginea testis",
@@ -1073,24 +1073,24 @@
       "terms": [
         {
           "id": "ischiocavernosus", "ja": "坐骨海綿体筋", "yomi": "ざこつかいめんたいきん", "en": "ischiocavernosus", "enAlt": ["ischiocavernosus muscle"], "la": "musculus ischiocavernosus",
-          "plate": "perineum-muscles", "level": 2,
+          "parts": ["za:ischiocavernosus"], "level": 2, "from": [0, -1, -0.5], "schematic": true, "color": "#c75b4f",
           "kanji": "坐骨から（陰茎・陰核の）海綿体へ行く筋",
           "etym": "ischio-「坐骨の」（ギリシャ語 ischion）＋ cavernosus「海綿体の」（ラテン語 caverna「ほら穴」）",
-          "note": "尿生殖三角（urogenital triangle）の外側（lateral）の縁で、坐骨枝（ramus of ischium）から起こり、陰茎脚（crus of penis）（女性では陰核脚（crus of clitoris））を包んでその海綿体（cavernous body）に付く筋（muscle）。縮むと海綿体から出る静脈（vein）を押さえて勃起（erection）を保つ。陰部神経（pudendal nerve）の会陰神経が支配（innervation）する。"
+          "note": "尿生殖三角（urogenital triangle）の外側（lateral）の縁で、坐骨枝（ramus of ischium）から起こり、陰茎脚（crus of penis）（女性では陰核脚（crus of clitoris））を包んでその海綿体（cavernous body）に付く筋（muscle）。縮むと海綿体から出る静脈（vein）を押さえて勃起（erection）を保つ。陰部神経（pudendal nerve）の会陰神経が支配（innervation）する。3Dでは、陰茎脚の下面（inferior surface）と両わきをおおう、厚さ約2mm の筋として示す（模式）。"
         },
         {
           "id": "bulbospongiosus", "ja": "球海綿体筋", "yomi": "きゅうかいめんたいきん", "en": "bulbospongiosus", "enAlt": ["bulbocavernosus"], "la": "musculus bulbospongiosus",
-          "plate": "perineum-muscles", "level": 2,
+          "parts": ["za:bulbospongiosus"], "level": 2, "from": [0, -1, -0.5], "schematic": true, "color": "#c75b4f",
           "kanji": "（尿道）球と（尿道）海綿体を包む筋",
           "etym": "bulbo-「球の」（ラテン語 bulbus「球根」）＋ spongiosus「海綿の」",
-          "note": "尿生殖三角（urogenital triangle）の真ん中で、会陰腱中心（perineal body）から起こる筋（muscle）。男性では左右が正中（median）で合わさって尿道球（bulb of penis）（尿道海綿体（corpus spongiosum of penis）の後ろの端）を包み、縮んで尿道（urethra）に残った尿や精液（semen）を押し出す（射精）。女性では左右に分かれて腟口（vaginal orifice）と前庭球（bulb of vestibule）を囲み、腟口を締める。陰部神経（pudendal nerve）が支配（innervation）する。"
+          "note": "尿生殖三角（urogenital triangle）の真ん中で、会陰腱中心（perineal body）から起こる筋（muscle）。男性では左右が正中（median）で合わさって尿道球（bulb of penis）（尿道海綿体（corpus spongiosum of penis）の後ろの端）を包み、縮んで尿道（urethra）に残った尿や精液（semen）を押し出す（射精）。女性では左右に分かれて腟口（vaginal orifice）と前庭球（bulb of vestibule）を囲み、腟口を締める。陰部神経（pudendal nerve）が支配（innervation）する。3Dでは、尿道球の下面（inferior surface）と両わきを包む厚さ約2mm の筋と、後ろの会陰腱中心からの起こりとして示す（模式。この模型は尿道球と肛門（anus）の間が実際より長いので、起こりの部分も長い）。"
         },
         {
           "id": "superficial-transverse-perineal", "ja": "浅会陰横筋", "yomi": "せんえいんおうきん", "en": "superficial transverse perineal muscle", "enAlt": ["superficial transverse perineus"], "la": "musculus transversus perinei superficialis",
-          "plate": "perineum-muscles", "level": 3,
+          "parts": ["za:superficial transverse perineal muscle"], "level": 3, "from": [0, -1, -0.5], "schematic": true, "color": "#c75b4f",
           "kanji": "会陰を浅く横に走る筋",
           "etym": "superficial「浅い」＋ transverse「横の」＋ perineal「会陰の」（ギリシャ語 perineos）",
-          "note": "坐骨結節（ischial tuberosity）の内側（medial）から起こり、横に走って会陰腱中心（perineal body）に付く細い筋（muscle）。尿生殖三角（urogenital triangle）と肛門三角（anal triangle）の境に沿って走り、会陰腱中心を左右から引いて固定する。その深くには、尿生殖隔膜（urogenital diaphragm）をつくる深会陰横筋がある。"
+          "note": "坐骨結節（ischial tuberosity）の内側（medial）から起こり、横に走って会陰腱中心（perineal body）に付く細い筋（muscle）。尿生殖三角（urogenital triangle）と肛門三角（anal triangle）の境に沿って走り、会陰腱中心を左右から引いて固定する。その深くには、尿生殖隔膜（urogenital diaphragm）をつくる深会陰横筋がある。3Dでは、坐骨結節の内側から会陰腱中心へ横に走る、細い筋として示す（模式）。"
         },
         {
           "id": "perineal-body", "ja": "会陰腱中心", "yomi": "えいんけんちゅうしん", "en": "perineal body", "enAlt": ["central tendon of perineum"], "la": "centrum perinei",
@@ -1101,10 +1101,10 @@
         },
         {
           "id": "anococcygeal-ligament", "ja": "肛門尾骨靱帯", "yomi": "こうもんびこつじんたい", "en": "anococcygeal ligament", "enAlt": ["anococcygeal body"], "la": "ligamentum anococcygeum",
-          "plate": "perineum-muscles", "level": 3,
+          "parts": ["za:anococcygeal ligament"], "level": 3, "from": [0, -1, -0.5], "schematic": true, "color": "#d6cdb8", "tissue": "ligament", "xray": true,
           "kanji": "肛門と尾骨の間の靱帯",
           "etym": "ano-「肛門の」（ラテン語 anus）＋ coccygeal「尾骨の」（ギリシャ語 kokkyx「カッコウ」、くちばしの形から）",
-          "note": "肛門（anus）の後ろから尾骨（coccyx）の先までの、線維（fiber）と筋（muscle）の束。外肛門括約筋（external anal sphincter）と肛門挙筋（levator ani）（腸骨尾骨筋（iliococcygeus）・恥骨尾骨筋（pubococcygeus））が付き、肛門管（anal canal）を後ろへつなぎとめる。"
+          "note": "肛門（anus）の後ろから尾骨（coccyx）の先までの、線維（fiber）と筋（muscle）の束。外肛門括約筋（external anal sphincter）と肛門挙筋（levator ani）（腸骨尾骨筋（iliococcygeus）・恥骨尾骨筋（pubococcygeus））が付き、肛門管（anal canal）を後ろへつなぎとめる。3Dでは、肛門の後ろから尾骨の先へ走る、平たい帯として示す（模式）。"
         }
       ]
     }

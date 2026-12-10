@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115、その4（会陰と骨盤の筋・肛門管・陰嚢など13語）で 102。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(115);
+    expect(todo).toBeLessThanOrEqual(102);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -266,6 +266,45 @@ describe("模型とピンの欠けの台帳", () => {
     expect(c("oral-cavity-proper")[1]).toBeGreaterThan(c("tongue")[1]);
     expect(c("oral-cavity-proper")[1]).toBeLessThan(c("hard-palate")[1]);
     expect(c("oral-vestibule")[2]).toBeGreaterThan(c("oral-cavity-proper")[2]);
+  });
+
+  it("段階3 その4の会陰と骨盤の筋・肛門管・陰嚢などは模式の形を持ち、並びが解剖どおり", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; center: number[]; homes?: string[] }> }).terms;
+    const both = (name: string) => [`ZG_left_${name}`, `ZG_right_${name}`];
+    const want: Record<string, string[]> = {
+      "anal-canal": ["ZG_anal_canal"],
+      "internal-anal-sphincter": ["ZG_internal_anal_sphincter"],
+      "ischioanal-fossa": both("ischioanal_fossa"),
+      "anococcygeal-ligament": ["ZG_anococcygeal_ligament"],
+      ischiocavernosus: both("ischiocavernosus"),
+      bulbospongiosus: ["ZG_bulbospongiosus"],
+      "superficial-transverse-perineal": both("superficial_transverse_perineal_muscle"),
+      "external-urethral-sphincter": ["ZG_external_urethral_sphincter"],
+      "bulbourethral-gland": both("bulbourethral_gland"),
+      scrotum: ["ZG_scrotum"],
+      "prepuce-of-penis": ["ZG_prepuce_of_penis"],
+      cremaster: both("cremaster"),
+      "tunica-vaginalis": both("tunica_vaginalis"),
+    };
+    for (const [id, elements] of Object.entries(want)) {
+      expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    const c = (id: string) => terms[id].center;
+    // 肛門管は直腸の下の端で、肛門尾骨靱帯はその後ろ（尾骨の側）
+    expect(c("anal-canal")[1]).toBeLessThan(c("rectum")[1]);
+    expect(c("anococcygeal-ligament")[2]).toBeLessThan(c("anal-canal")[2]);
+    // 尿生殖三角の筋（球海綿体筋・坐骨海綿体筋）は肛門管より前。坐骨海綿体筋は球海綿体筋の外側
+    expect(c("bulbospongiosus")[2]).toBeGreaterThan(c("anal-canal")[2]);
+    expect(c("ischiocavernosus")[2]).toBeGreaterThan(c("anal-canal")[2]);
+    // 外尿道括約筋と尿道球腺は前立腺の下、尿道球より上
+    for (const id of ["external-urethral-sphincter", "bulbourethral-gland"]) {
+      expect(c(id)[1], id).toBeLessThan(c("prostate")[1]);
+      expect(c(id)[1], id).toBeGreaterThan(c("bulbospongiosus")[1]);
+    }
+    // 陰嚢・精巣鞘膜は精巣を包む。陰茎包皮は亀頭のまわり
+    for (const id of ["scrotum", "tunica-vaginalis"]) expect(Math.abs(c(id)[1] - c("testis")[1]), id).toBeLessThan(0.02);
+    expect(Math.hypot(...c("prepuce-of-penis").map((v, k) => v - c("glans-penis")[k]))).toBeLessThan(0.01);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

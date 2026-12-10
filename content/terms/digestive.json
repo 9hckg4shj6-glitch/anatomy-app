@@ -708,10 +708,10 @@
           "note": "直腸（rectum）の内面（internal surface）に横に張り出す、ふつう3つのひだ（fold）（ヒューストン弁）。真ん中のいちばん大きいもの（コールラウシュひだ（Kohlrausch fold））は右の壁にあり、肛門（anus）から約7cm。内視鏡（endoscope）の目印。"
         },
         {
-          "id": "anal-canal", "ja": "肛門管", "yomi": "こうもんかん", "en": "anal canal", "la": "canalis analis", "plate": "rectum-anal", "level": 1,
+          "id": "anal-canal", "ja": "肛門管", "yomi": "こうもんかん", "en": "anal canal", "la": "canalis analis", "parts": ["za:anal canal"], "level": 1, "from": [0, -1, -0.5], "schematic": true, "color": "#c98472", "xray": true, "veil": true, "tuck": true,
           "kanji": "肛門の管",
           "etym": "anus「輪・肛門」（ラテン語）",
-          "note": "直腸膨大部（rectal ampulla）の下（肛門直腸接合部、恥骨直腸筋（puborectalis）が後ろから引く所）から肛門（anus）までの長さ約3〜4cmの管。まわりを内肛門括約筋（internal anal sphincter）（平滑筋（smooth muscle）、意志で動かせない）と外肛門括約筋（external anal sphincter）（骨格筋（skeletal muscle）、陰部神経（pudendal nerve））が取り巻く。"
+          "note": "直腸膨大部（rectal ampulla）の下（肛門直腸接合部、恥骨直腸筋（puborectalis）が後ろから引く所）から肛門（anus）までの長さ約3〜4cmの管。まわりを内肛門括約筋（internal anal sphincter）（平滑筋（smooth muscle）、意志で動かせない）と外肛門括約筋（external anal sphincter）（骨格筋（skeletal muscle）、陰部神経（pudendal nerve））が取り巻く。3Dでは、直腸（rectum）の形のうち、肛門直腸接合部（会陰曲（perineal flexure））より下の部分として示す（模式。この模型の直腸は中の詰まった形なので、肛門管も実際より太い）。"
         },
         {
           "id": "anal-columns", "ja": "肛門柱", "yomi": "こうもんちゅう", "en": "anal columns", "la": "columnae anales", "plate": "rectum-anal", "level": 2,
@@ -732,10 +732,10 @@
           "note": "消化管（digestive tract）の出口で、肛門管（anal canal）の下の口。ふだんは内・外肛門括約筋（external anal sphincter）と恥骨直腸筋（puborectalis）で閉じている。会陰（perineum）の肛門三角（anal triangle）の真ん中にある。3Dでは外肛門括約筋の輪の内側（medial）で示す。"
         },
         {
-          "id": "ischioanal-fossa", "ja": "坐骨肛門窩", "yomi": "ざこつこうもんか", "en": "ischioanal fossa", "enAlt": ["ischiorectal fossa"], "la": "fossa ischioanalis", "plate": "rectum-anal", "level": 2,
+          "id": "ischioanal-fossa", "ja": "坐骨肛門窩", "yomi": "ざこつこうもんか", "en": "ischioanal fossa", "enAlt": ["ischiorectal fossa"], "la": "fossa ischioanalis", "parts": ["za:ischioanal fossa"], "level": 2, "from": [0, -1, -0.5], "schematic": true, "color": "#efd27a", "xray": true, "veil": true, "tuck": true,
           "kanji": "坐骨と肛門の間の窩（くぼみ）",
           "etym": "ischion「坐骨」（ギリシャ語）＋ anus",
-          "note": "肛門管（anal canal）の両わき、肛門挙筋（levator ani）の下で外側（lateral）を内閉鎖筋（obturator internus）（と坐骨（ischium））がかこむ、脂肪（fat）で満ちたくさび形の空間。外側の壁の陰部神経管（pudendal canal）（アルコック管（Alcock canal））を陰部神経（pudendal nerve）と内陰部動静脈（internal pudendal vessels）が通る。排便（defecation）のとき肛門管が広がれるのはこの脂肪のおかげ。膿がたまりやすい（坐骨直腸窩膿瘍）。"
+          "note": "肛門管（anal canal）の両わき、肛門挙筋（levator ani）の下で外側（lateral）を内閉鎖筋（obturator internus）（と坐骨（ischium））がかこむ、脂肪（fat）で満ちたくさび形の空間。外側の壁の陰部神経管（pudendal canal）（アルコック管（Alcock canal））を陰部神経（pudendal nerve）と内陰部動静脈（internal pudendal vessels）が通る。排便（defecation）のとき肛門管が広がれるのはこの脂肪のおかげ。膿がたまりやすい（坐骨直腸窩膿瘍）。3Dでは、肛門挙筋の下で、肛門管と外肛門括約筋（external anal sphincter）の外側、内閉鎖筋と坐骨の内側（medial）（後ろは大殿筋（gluteus maximus））の、脂肪の詰まる空間として示す（模式。名前を選んだときだけ描く）。"
         }
       ]
     },
@@ -768,10 +768,10 @@
         },
         {
           "id": "internal-anal-sphincter", "ja": "内肛門括約筋", "yomi": "ないこうもんかつやくきん", "en": "internal anal sphincter", "la": "musculus sphincter ani internus",
-          "plate": "rectum-anal", "level": 1,
+          "parts": ["za:internal anal sphincter"], "level": 1, "from": [0, -1, -0.5], "schematic": true, "color": "#b86a5c", "xray": true, "veil": true, "tuck": true,
           "kanji": "肛門の内側の、締める（括約する）筋",
           "etym": "internal「内の」＋ anal「肛門の」＋ sphincter ← ギリシャ語 sphingein「締める」",
-          "note": "肛門管（anal canal）の上部約3/4を取り巻く、直腸（rectum）の輪走筋層（circular layer）が厚くなった平滑筋（smooth muscle）。自律神経（autonomic nerve）の支配（innervation）で、意志とは関係なくいつも締まり、便やガスが漏れるのを防ぐ（ふだんの締める力の大部分）。直腸に便がたまると反射（reflex）でゆるむ。その外を、骨格筋（skeletal muscle）の外肛門括約筋（external anal sphincter）（陰部神経（pudendal nerve）。意志で締める）が取り巻く。"
+          "note": "肛門管（anal canal）の上部約3/4を取り巻く、直腸（rectum）の輪走筋層（circular layer）が厚くなった平滑筋（smooth muscle）。自律神経（autonomic nerve）の支配（innervation）で、意志とは関係なくいつも締まり、便やガスが漏れるのを防ぐ（ふだんの締める力の大部分）。直腸に便がたまると反射（reflex）でゆるむ。その外を、骨格筋（skeletal muscle）の外肛門括約筋（external anal sphincter）（陰部神経（pudendal nerve）。意志で締める）が取り巻く。3Dでは、肛門管の上の端から下の端の少し手前（括約筋間溝）までの、肛門管の壁の外側（lateral）の厚さ約2.4mm の輪として示す（模式）。"
         }
       ]
     },
