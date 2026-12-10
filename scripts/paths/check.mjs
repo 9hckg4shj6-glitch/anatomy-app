@@ -1,4 +1,4 @@
-// 道すじの管（scripts/paths/index.mjs）を確かめる絵: node scripts/paths/check.mjs [名前の一部] → data-raw/paths/<場面>-<向き>.png
+// 道すじの管（scripts/paths/index.mjs）を確かめる絵: node scripts/paths/check.mjs [名前の一部（カンマで複数）] → data-raw/paths/<場面>-<向き>.png
 // 目印の形（筋・血管・器官）と一緒に、作った管を濃い色で描く。座標は scripts/pins/geometry.mjs と同じ。
 import fs from "node:fs";
 import path from "node:path";
@@ -312,6 +312,95 @@ const SCENES = [
     ],
     paths: [["pterygopalatine_ganglion", C.path], ["otic_ganglion", "#d62828"], ["submandibular_ganglion", C.path2]],
   },
+  {
+    // 短胃動脈（緑）: 脾門の近くの脾動脈から胃底へ
+    name: "short-gastric",
+    views: ["ant", "post", { f: [-1, 0, 0], u: [0, 1, 0] }, { f: [0, -1, 0], u: [0, 0, -1] }],
+    frame: [0.0, 1.04, 0.03, 0.125, 1.17, 0.2],
+    context: () => [
+      ...byName("stomach", C.organ),
+      ...byName("spleen", "#a0605a"),
+      ...byName("splenic artery", C.artery),
+      ...byName("left gastro-epiploic artery", C.artery),
+      ...byName("left gastric artery", C.artery),
+      ...byName("splenic vein", C.vein),
+    ],
+    paths: [["short_gastric_arteries", C.path]],
+  },
+  {
+    // 回腸の動脈弓（紫）と直動脈（緑）
+    name: "vasa-recta",
+    views: ["ant", { f: [1, 0, 0], u: [0, 1, 0] }, { f: [0, -1, 0], u: [0, 0, -1] }, { f: [0.6, -0.3, -0.75], u: [0, 1, 0] }],
+    frame: [-0.09, 0.9, 0.09, -0.01, 0.98, 0.17],
+    context: () => [
+      ...["proximal", "middle", "distal"].flatMap((n) => byName(`${n} part of ileum`, C.organ)),
+      ...byName("ileal artery", C.artery),
+      ...byName("ileocolic artery", C.artery),
+      ...byName("superior mesenteric artery", C.artery),
+      ...byName("ileocecal junction", C.organ),
+    ],
+    paths: [["vasa_recta", C.path], ["ileal_arcade", C.path2]],
+  },
+  {
+    // 硬膜静脈洞の後ろ: 静脈洞交会（赤）・直静脈洞（緑）・大大脳静脈（紫）・後頭静脈洞（黒）。灰色は Z-Anatomy のずれた直静脈洞・後頭静脈洞
+    name: "sinuses",
+    views: [{ f: [-1, 0, 0], u: [0, 1, 0] }, "post", { f: [0, -1, 0], u: [0, 0, -1] }, { f: [-0.7, 0.2, -0.7], u: [0, 1, 0] }],
+    frame: [-0.07, 1.47, -0.025, 0.07, 1.6, 0.12],
+    context: () => [
+      ...byName("superior sagittal sinus", C.vein),
+      ...byName("inferior sagittal sinus", C.vein),
+      ...sides((s) => byName(`${s} transverse sinus`, C.vein)),
+      ...byName("tentorium cerebelli", "#b0d8b0"),
+      ...byName("corpus callosum", C.organ),
+      ...byName("pineal body", "#c080c0"),
+      ...byName("za:straight sinus", "#999999"),
+      ...byName("za:occipital sinus", "#bbbbbb"),
+    ],
+    paths: [["confluence_of_sinuses", "#d62828"], ["straight_sinus", C.path], ["great_cerebral_vein", C.path2], ["occipital_sinus", "#111111"]],
+  },
+  {
+    // 後頭骨と一緒に（静脈洞が内面に沿うか）
+    name: "sinuses-bone",
+    views: [{ f: [-1, 0, 0], u: [0, 1, 0] }, { f: [0, 0, -1], u: [0, 1, 0] }],
+    frame: [-0.07, 1.47, -0.025, 0.07, 1.6, 0.12],
+    clip: [1.47, 1.53],
+    context: () => [
+      ...byName("occipital bone", C.bone),
+      ...byName("superior sagittal sinus", C.vein),
+      ...sides((s) => byName(`${s} transverse sinus`, C.vein)),
+      ...byName("cerebellum", C.organ),
+    ],
+    paths: [["confluence_of_sinuses", "#d62828"], ["straight_sinus", C.path], ["occipital_sinus", "#111111"]],
+  },
+  {
+    // 内直腸静脈叢（緑。直腸の面の内）と外直腸静脈叢（紫。肛門のまわりの面の外）
+    name: "rectal-plexus",
+    views: ["ant", { f: [-1, 0, 0], u: [0, 1, 0] }, { f: [0, 1, 0], u: [0, 0, 1] }, "post"],
+    frame: [-0.035, 0.745, -0.0, 0.035, 0.82, 0.08],
+    context: () => [
+      ...byName("rectum", C.organ),
+      ...byName("external anal sphincter", C.muscle),
+      ...sides((s) => byName(`${s} puborectalis`, C.muscle)),
+    ],
+    paths: [["internal_rectal_venous_plexus", C.path], ["external_rectal_venous_plexus", C.path2]],
+  },
+  {
+    // 精索（緑）: 精巣の上から深鼡径輪まで、精管（黄）・精巣動脈・精巣静脈を包む
+    name: "spermatic-cord",
+    views: ["ant", { f: [-1, 0, 0], u: [0, 1, 0] }, { f: [0, -1, 0], u: [0, 0, -1] }],
+    frame: [-0.11, 0.67, 0.05, 0.11, 0.9, 0.18],
+    context: () => [
+      ...sides((s) => byName(`${s} deferent duct`, "#d9a400")),
+      ...sides((s) => byName(`${s} testicular artery`, C.artery)),
+      ...sides((s) => byName(`${s} testicular vein`, C.vein)),
+      ...sides((s) => byName(`${s} testis`, C.organ)),
+      ...sides((s) => byName(`${s} epididymis`, C.organ)),
+      ...byName("pubic symphysis", C.bone),
+      ...sides((s) => byName(`za:${s} inguinal ligament`, "#cccccc")),
+      ...sides((s) => byName(`${s} inferior epigastric artery`, C.artery)),
+    ],
+    paths: [["spermatic_cord", C.path]],
+  },
 ];
 
 /** 高さ [y0, y1] にかかる三角形だけを残す（背骨のように上下に長い形の一部を見るため） */
@@ -326,7 +415,7 @@ function clipY(m, [y0, y1]) {
 const only = process.argv[2];
 const pathIds = [...pathNames().keys()];
 for (const scene of SCENES) {
-  if (only && !scene.name.includes(only)) continue;
+  if (only && !only.split(",").some((part) => scene.name.includes(part))) continue;
   const context = scene.clip ? scene.context().map((m) => clipY(m, scene.clip)) : scene.context();
   const made = scene.paths.flatMap(([slug, color]) => pathIds.filter((id) => id === `ZP_${slug}` || id.startsWith(`ZP_${slug}_`)).map((id) => ({ ...mesh(id), color })));
   // frame は [x0, y0, x1, y1]（前後は 0.03〜0.2）か [x0, y0, z0, x1, y1, z1]

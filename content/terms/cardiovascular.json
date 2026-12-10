@@ -2049,34 +2049,38 @@
       "intro": ["3Dに形の無い細い血管（blood vessel）を、胃（stomach）の動脈（artery）・上腸間膜動脈（superior mesenteric artery）と結腸（colon）・直腸（rectum）と肛門管（anal canal）の図で示す。"],
       "terms": [
         {
-          "id": "short-gastric-arteries", "ja": "短胃動脈", "yomi": "たんいどうみゃく", "en": "short gastric arteries", "la": "arteriae gastricae breves", "plate": "stomach-arteries", "level": 2,
+          "id": "short-gastric-arteries", "ja": "短胃動脈", "yomi": "たんいどうみゃく", "en": "short gastric arteries", "la": "arteriae gastricae breves",
+          "parts": ["za:short gastric arteries"], "level": 2, "schematic": true, "xray": true, "from": [0.6, 0.35, -0.7],
           "kanji": "胃へ行く短い動脈",
           "etym": "brevis「短い」＋ gaster「胃」（ギリシャ語）",
-          "note": "脾動脈（splenic artery）の終わりの方（脾門（splenic hilum）の近く）から出る数本の細い動脈（artery）。胃脾間膜（gastrosplenic ligament）を通って胃底（fundus of stomach）と大弯（greater curvature）の上部へ行く。ほかの胃（stomach）の動脈と違って吻合（anastomosis）が少ない。"
+          "note": "脾動脈（splenic artery）の終わりの方（脾門（splenic hilum）の近く）から出る数本の細い動脈（artery）。胃脾間膜（gastrosplenic ligament）を通って胃底（fundus of stomach）と大弯（greater curvature）の上部へ行く。ほかの胃（stomach）の動脈と違って吻合（anastomosis）が少ない。3Dでは、脾門の近くの脾動脈から胃底の大弯へ扇のように広がる4本の模式の管で示す。"
         },
         {
-          "id": "ileal-arteries", "ja": "回腸動脈", "yomi": "かいちょうどうみゃく", "en": "ileal arteries", "la": "arteriae ileales", "parts": ["ileal artery"], "level": 2,
+          "id": "ileal-arteries", "ja": "回腸動脈", "yomi": "かいちょうどうみゃく", "en": "ileal arteries", "la": "arteriae ileales", "parts": ["ileal artery", "za:ileal arterial arcade"], "level": 2,
           "kanji": "回腸へ行く動脈",
           "etym": "ileum ← ギリシャ語 eilein「巻く」",
-          "note": "上腸間膜動脈（superior mesenteric artery）の左（凸の側）から出て腸間膜（mesentery）の中を回腸（ileum）へ行く十数本の枝（branch）。空腸（jejunum）へは空腸動脈（jejunal arteries）が同じように出る。枝どうしがつながって動脈弓（arterial arch）をつくり、回腸では何段にも重なる（空腸では1〜2段）。3Dでは十数本のうちの1本を示す。"
+          "note": "上腸間膜動脈（superior mesenteric artery）の左（凸の側）から出て腸間膜（mesentery）の中を回腸（ileum）へ行く十数本の枝（branch）。空腸（jejunum）へは空腸動脈（jejunal arteries）が同じように出る。枝どうしがつながって動脈弓（arterial arch）をつくり、回腸では何段にも重なる（空腸では1〜2段）。3Dでは十数本のうちの1本と、その先の動脈弓の1つ（模式）を示す。"
         },
         {
-          "id": "vasa-recta", "ja": "直動脈", "yomi": "ちょくどうみゃく", "en": "vasa recta", "enAlt": ["straight arteries"], "la": "arteriae rectae", "plate": "intestine-arteries", "level": 3,
+          "id": "vasa-recta", "ja": "直動脈", "yomi": "ちょくどうみゃく", "en": "vasa recta", "enAlt": ["straight arteries"], "la": "arteriae rectae",
+          "parts": ["za:vasa recta"], "level": 3, "schematic": true, "xray": true, "from": [0.15, 1, 0.35],
           "kanji": "まっすぐな動脈",
           "etym": "vasa recta「まっすぐな血管」（ラテン語 vas「器・管」、rectus「まっすぐな」）",
-          "note": "腸間膜（mesentery）の動脈弓（arterial arch）から腸（intestine）の壁へまっすぐ入る細い動脈（artery）。たがいにつながらない終動脈（end artery）なので、つまるとその部分の腸が傷む。空腸（jejunum）では長く、回腸（ileum）では短い。"
+          "note": "腸間膜（mesentery）の動脈弓（arterial arch）から腸（intestine）の壁へまっすぐ入る細い動脈（artery）。たがいにつながらない終動脈（end artery）なので、つまるとその部分の腸が傷む。空腸（jejunum）では長く、回腸（ileum）では短い。3Dでは、回腸動脈（ileal arteries）の先の動脈弓から回腸の壁へまっすぐ入り、壁で左右に分かれて壁を包む5本の模式の管で示す。"
         },
         {
-          "id": "internal-rectal-venous-plexus", "ja": "内直腸静脈叢", "yomi": "ないちょくちょうじょうみゃくそう", "en": "internal rectal venous plexus", "la": "plexus venosus rectalis internus", "plate": "rectum-anal", "level": 2,
+          "id": "internal-rectal-venous-plexus", "ja": "内直腸静脈叢", "yomi": "ないちょくちょうじょうみゃくそう", "en": "internal rectal venous plexus", "la": "plexus venosus rectalis internus",
+          "parts": ["za:internal rectal venous plexus"], "level": 2, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-1, -0.25, 0.2],
           "kanji": "直腸の内側（粘膜の下）の静脈の叢（くさむら＝網）",
           "etym": "plexus「編んだもの・網」（ラテン語）",
-          "note": "肛門柱（anal columns）の粘膜（mucosa）の下にある静脈（vein）の網。上は上直腸静脈（superior rectal vein）から下腸間膜静脈（inferior mesenteric vein）・門脈（hepatic portal vein）へ、下は中直腸静脈（middle rectal vein）・下直腸静脈（inferior rectal vein）から内腸骨静脈（internal iliac vein）（大静脈（vena cava））へ流れるので、門脈と大静脈がつながる所の1つ（門脈圧（portal pressure）が高いと太くなる）。ふくらんだものが内痔核（internal hemorrhoid）。"
+          "note": "肛門柱（anal columns）の粘膜（mucosa）の下にある静脈（vein）の網。上は上直腸静脈（superior rectal vein）から下腸間膜静脈（inferior mesenteric vein）・門脈（hepatic portal vein）へ、下は中直腸静脈（middle rectal vein）・下直腸静脈（inferior rectal vein）から内腸骨静脈（internal iliac vein）（大静脈（vena cava））へ流れるので、門脈と大静脈がつながる所の1つ（門脈圧（portal pressure）が高いと太くなる）。ふくらんだものが内痔核（internal hemorrhoid）。3Dでは、肛門管（anal canal）の櫛状線（pectinate line）より上の壁の内（粘膜の下）をめぐる模式の静脈の網で示す。"
         },
         {
-          "id": "external-rectal-venous-plexus", "ja": "外直腸静脈叢", "yomi": "がいちょくちょうじょうみゃくそう", "en": "external rectal venous plexus", "la": "plexus venosus rectalis externus", "plate": "rectum-anal", "level": 3,
+          "id": "external-rectal-venous-plexus", "ja": "外直腸静脈叢", "yomi": "がいちょくちょうじょうみゃくそう", "en": "external rectal venous plexus", "la": "plexus venosus rectalis externus",
+          "parts": ["za:external rectal venous plexus"], "level": 3, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-1, -0.4, 0.1],
           "kanji": "直腸の外側（肛門の皮膚の下）の静脈の叢",
           "etym": "plexus「編んだもの・網」（ラテン語）",
-          "note": "櫛状線（pectinate line）より下、肛門（anus）の皮膚（skin）の下にある静脈（vein）の網。下直腸静脈（inferior rectal vein）から内陰部静脈（internal pudendal vein）へ流れる。ふくらんだものが外痔核（external hemorrhoid）で、皮膚の神経（nerve）があるので痛む。"
+          "note": "櫛状線（pectinate line）より下、肛門（anus）の皮膚（skin）の下にある静脈（vein）の網。下直腸静脈（inferior rectal vein）から内陰部静脈（internal pudendal vein）へ流れる。ふくらんだものが外痔核（external hemorrhoid）で、皮膚の神経（nerve）があるので痛む。3Dでは、肛門管（anal canal）の櫛状線より下の、肛門のまわりの壁の外をめぐる模式の静脈の網で示す。"
         }
       ]
     },
@@ -3148,10 +3152,10 @@
         },
         {
           "id": "straight-sinus", "ja": "直静脈洞", "yomi": "ちょくじょうみゃくどう", "en": "straight sinus", "la": "sinus rectus",
-          "parts": ["za:straight sinus"], "level": 2, "color": "#3b64b8",
+          "parts": ["za:straight sinus", "!ZA_Straight_sinus"], "level": 2, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-1, 0.2, -0.3],
           "kanji": "まっすぐな静脈洞",
           "etym": "straight「まっすぐな」。ラテン語 sinus rectus",
-          "note": "大脳鎌（falx cerebri）と小脳テント（tentorium cerebelli）が合わさる線を後ろへまっすぐ下り、静脈洞交会（confluence of sinuses）へ注ぐ。下矢状静脈洞（inferior sagittal sinus）と、脳（brain）の深い所の血液（blood）を集める大大脳静脈（great cerebral vein）（ガレン静脈（vein of Galen））が合わさってできる。"
+          "note": "大脳鎌（falx cerebri）と小脳テント（tentorium cerebelli）が合わさる線を後ろへまっすぐ下り、静脈洞交会（confluence of sinuses）へ注ぐ。下矢状静脈洞（inferior sagittal sinus）と、脳（brain）の深い所の血液（blood）を集める大大脳静脈（great cerebral vein）（ガレン静脈（vein of Galen））が合わさってできる。3Dでは、小脳テントの正中（median）の稜（大脳鎌が付く線）の上を、テント（tentorium）の頂から静脈洞交会へ下る模式の管で示す。"
         },
         {
           "id": "transverse-sinus", "ja": "横静脈洞", "yomi": "おうじょうみゃくどう", "en": "transverse sinus", "la": "sinus transversus",
@@ -3246,10 +3250,10 @@
         },
         {
           "id": "occipital-sinus", "ja": "後頭静脈洞", "yomi": "こうとうじょうみゃくどう", "en": "occipital sinus", "la": "sinus occipitalis",
-          "parts": ["za:occipital sinus"], "level": 3, "xray": true, "color": "#3b64b8",
+          "parts": ["za:occipital sinus", "!ZA_Occipital_sinus"], "level": 3, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-1, 0, -0.4],
           "kanji": "後頭骨の内面を走る静脈洞",
           "etym": "occipital ← ラテン語 occiput「後頭」",
-          "note": "小脳鎌（falx cerebelli）の付く縁（内後頭稜（internal occipital crest））にそって走る小さな静脈洞（venous sinus）。上の端で静脈洞交会（confluence of sinuses）に注ぎ、下は大後頭孔（foramen magnum）の近くで椎骨静脈叢（vertebral venous plexus）とつながる。静脈洞交会は内後頭隆起（internal occipital protuberance）の所にある合流点で、上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・後頭静脈洞が集まり、左右の横静脈洞（transverse sinus）へ流れ出る。"
+          "note": "小脳鎌（falx cerebelli）の付く縁（内後頭稜（internal occipital crest））にそって走る小さな静脈洞（venous sinus）。上の端で静脈洞交会（confluence of sinuses）に注ぎ、下は大後頭孔（foramen magnum）の近くで椎骨静脈叢（vertebral venous plexus）とつながる。静脈洞交会は内後頭隆起（internal occipital protuberance）の所にある合流点で、上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・後頭静脈洞が集まり、左右の横静脈洞（transverse sinus）へ流れ出る。3Dでは、静脈洞交会から後頭骨（occipital bone）の内面（internal surface）の正中（median）を大後頭孔の後ろの縁へ下る模式の管で示す。"
         },
         {
           "id": "inferior-ophthalmic-vein", "ja": "下眼静脈", "yomi": "かがんじょうみゃく", "en": "inferior ophthalmic vein", "la": "vena ophthalmica inferior",

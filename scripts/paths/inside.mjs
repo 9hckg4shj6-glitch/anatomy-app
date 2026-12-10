@@ -27,6 +27,9 @@ const SOLIDS = [
   "tenth thoracic vertebra", "eleventh thoracic vertebra", "hemiazygos vein", "celiac trunk", "superior mesenteric artery", "inferior mesenteric artery",
   "right renal artery", "left renal artery", "left renal vein", "rectum", "right piriformis", "left piriformis",
   "right tensor veli palatini", "left tensor veli palatini", "right submandibular gland", "left submandibular gland", "right hyoglossus", "left hyoglossus",
+  // 血管（短胃動脈・回腸の動脈弓と直動脈・硬膜静脈洞・直腸静脈叢・精索）
+  "stomach", "spleen", "proximal part of ileum", "middle part of ileum", "distal part of ileum", "corpus callosum", "pineal body", "occipital bone",
+  "tentorium cerebelli", "cerebellum", "pubic symphysis",
 ];
 /** 光線 p + t·d（t > 0）が三角形を通る数（Möller–Trumbore） */
 function crossings(m, p, d) {

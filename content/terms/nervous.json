@@ -1018,17 +1018,17 @@
         },
         {
           "id": "confluence-of-sinuses", "ja": "静脈洞交会", "yomi": "じょうみゃくどうこうかい", "en": "confluence of sinuses", "enAlt": ["torcular herophili"], "la": "confluens sinuum",
-          "plate": "dural-sinuses", "level": 2,
+          "parts": ["za:confluence of sinuses"], "level": 2, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-0.3, 0.35, -1],
           "kanji": "静脈洞が交わって会う所",
           "etym": "confluence ← ラテン語 confluere「一緒に流れる」",
-          "note": "後頭骨（occipital bone）の内後頭隆起（internal occipital protuberance）の前で、上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・後頭静脈洞（occipital sinus）が合わさり、左右の横静脈洞（transverse sinus）へ分かれる所。大脳鎌（falx cerebri）と小脳テント（tentorium cerebelli）が付く所にあたる。"
+          "note": "後頭骨（occipital bone）の内後頭隆起（internal occipital protuberance）の前で、上矢状静脈洞（superior sagittal sinus）・直静脈洞（straight sinus）・後頭静脈洞（occipital sinus）が合わさり、左右の横静脈洞（transverse sinus）へ分かれる所。大脳鎌（falx cerebri）と小脳テント（tentorium cerebelli）が付く所にあたる。3Dでは、上矢状静脈洞と左右の横静脈洞が合う所の、左右に長いふくらみと上下に短いふくらみを組み合わせた模式の形で示す。"
         },
         {
           "id": "great-cerebral-vein", "ja": "大大脳静脈", "yomi": "だいだいのうじょうみゃく", "en": "great cerebral vein", "enAlt": ["vein of galen"], "la": "vena magna cerebri",
-          "plate": "dural-sinuses", "level": 2,
+          "parts": ["za:great cerebral vein"], "level": 2, "schematic": true, "xray": true, "color": "#3b64b8", "from": [-1, 0.15, 0.1],
           "kanji": "大脳の大きな静脈",
           "etym": "great「大きな」＋ cerebral「大脳の」",
-          "note": "脳（brain）の深い所（視床（thalamus）・大脳基底核（basal ganglia）・脳室（ventricle）の脈絡叢（choroid plexus））の血を集めた左右の内大脳静脈が、脳梁膨大の下で1本になった短く太い静脈（vein）。下矢状静脈洞（inferior sagittal sinus）と合わさって直静脈洞（straight sinus）に注ぐ。ガレン静脈（vein of Galen）ともいう。"
+          "note": "脳（brain）の深い所（視床（thalamus）・大脳基底核（basal ganglia）・脳室（ventricle）の脈絡叢（choroid plexus））の血を集めた左右の内大脳静脈が、脳梁膨大の下で1本になった短く太い静脈（vein）。下矢状静脈洞（inferior sagittal sinus）と合わさって直静脈洞（straight sinus）に注ぐ。ガレン静脈（vein of Galen）ともいう。3Dでは、松果体（pineal body）のすぐ上から脳梁膨大の下を後ろへ回り、小脳テント（tentorium cerebelli）の頂で直静脈洞に入る模式の管で示す。"
         }
       ]
     },

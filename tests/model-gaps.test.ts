@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(144);
+    expect(todo).toBeLessThanOrEqual(137);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -183,6 +183,30 @@ describe("模型とピンの欠けの台帳", () => {
     expect(c("pterygopalatine-ganglion")[1]).toBeGreaterThan(c("otic-ganglion")[1]);
     expect(c("otic-ganglion")[1]).toBeGreaterThan(c("submandibular-ganglion")[1]);
     expect(c("pterygopalatine-ganglion")[2]).toBeGreaterThan(c("otic-ganglion")[2]);
+  });
+
+  it("段階2 その6の血管7語は道すじの管の形を持ち、ずれていた直静脈洞・後頭静脈洞も作り直した形になる", () => {
+    type T = { elements: string[]; homes?: string[]; center: number[]; radius: number };
+    const terms = (indexJson as unknown as { terms: Record<string, T> }).terms;
+    const want: Record<string, string[]> = {
+      "short-gastric-arteries": ["ZP_short_gastric_arteries"], "vasa-recta": ["ZP_vasa_recta"],
+      "internal-rectal-venous-plexus": ["ZP_internal_rectal_venous_plexus"], "external-rectal-venous-plexus": ["ZP_external_rectal_venous_plexus"],
+      "spermatic-cord": ["ZP_spermatic_cord_l", "ZP_spermatic_cord_r"], "confluence-of-sinuses": ["ZP_confluence_of_sinuses"],
+      "great-cerebral-vein": ["ZP_great_cerebral_vein"], "straight-sinus": ["ZP_straight_sinus"], "occipital-sinus": ["ZP_occipital_sinus"],
+    };
+    for (const [id, elements] of Object.entries(want)) expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+    expect(terms["ileal-arteries"].elements).toContain("ZP_ileal_arcade");
+    // 静脈洞交会・大大脳静脈は神経系の語で、部品も神経系の GLB にある（脳の場面に出る。tests/scene-elements.test.ts）
+    expect(terms["confluence-of-sinuses"].homes).toBeUndefined();
+    expect(terms["great-cerebral-vein"].homes).toBeUndefined();
+    const c = (id: string) => terms[id].center;
+    // 静脈洞交会は上矢状静脈洞の後ろの下の端（直静脈洞・大大脳静脈より後ろ）、後頭静脈洞はその下
+    expect(c("confluence-of-sinuses")[2]).toBeLessThan(c("straight-sinus")[2]);
+    expect(c("straight-sinus")[2]).toBeLessThan(c("great-cerebral-vein")[2]);
+    expect(c("occipital-sinus")[1]).toBeLessThan(c("confluence-of-sinuses")[1]);
+    // 外直腸静脈叢は内直腸静脈叢より下（櫛状線の下）、精索は右と左
+    expect(c("external-rectal-venous-plexus")[1]).toBeLessThan(c("internal-rectal-venous-plexus")[1]);
+    expect(c("short-gastric-arteries")[1]).toBeGreaterThan(c("vasa-recta")[1]);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

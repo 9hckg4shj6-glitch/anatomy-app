@@ -675,10 +675,10 @@
       "terms": [
         {
           "id": "spermatic-cord", "ja": "精索", "yomi": "せいさく", "en": "spermatic cord", "la": "funiculus spermaticus",
-          "plate": "testis", "level": 1,
+          "parts": ["za:spermatic cord"], "level": 1, "schematic": true, "xray": true, "veil": true, "from": [-0.4, 0, 1],
           "kanji": "精巣へ通じる索（ひも）",
           "etym": "spermatic「精液の・精子の」＋ cord「ひも」",
-          "note": "精巣（testis）から鼡径管（inguinal canal）の深鼡径輪（deep inguinal ring）までの、精管（ductus deferens）・精巣動脈（testicular artery）・蔓状静脈叢（pampiniform plexus）・神経（nerve）・リンパ管（lymphatic vessel）を包んだ太さ指1本ほどのひも。外から外精筋膜・精巣挙筋（cremaster）・内精筋膜に包まれる（腹壁（abdominal wall）の層の続き）。陰嚢（scrotum）の付け根で皮膚（skin）の上から精管を触れる。精索がねじれると精巣への血が止まる（精巣捻転、すぐに手術が要る）。"
+          "note": "精巣（testis）から鼡径管（inguinal canal）の深鼡径輪（deep inguinal ring）までの、精管（ductus deferens）・精巣動脈（testicular artery）・蔓状静脈叢（pampiniform plexus）・神経（nerve）・リンパ管（lymphatic vessel）を包んだ太さ指1本ほどのひも。外から外精筋膜・精巣挙筋（cremaster）・内精筋膜に包まれる（腹壁（abdominal wall）の層の続き）。陰嚢（scrotum）の付け根で皮膚（skin）の上から精管を触れる。精索がねじれると精巣への血が止まる（精巣捻転、すぐに手術が要る）。3Dでは、精巣の上から深鼡径輪まで、精管と精巣動静脈（testicular vessels）を包む模式のひもで示す（ふだんは透かして中の精管と血管（blood vessel）を見せる）。"
         },
         {
           "id": "cremaster", "ja": "精巣挙筋", "yomi": "せいそうきょきん", "en": "cremaster", "enAlt": ["cremaster muscle"], "la": "musculus cremaster",

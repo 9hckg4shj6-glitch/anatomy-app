@@ -51,7 +51,8 @@ describe("主要な臓器と大事な所の平面図", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
     expect(on("dura-mater")).toBe("meninges");
     expect(on("subarachnoid-space")).toBe("meninges");
-    expect(on("confluence-of-sinuses")).toBe("dural-sinuses");
+    // 静脈洞交会は 2026-12-10 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その6）
+    expect(on("confluence-of-sinuses")).toBeUndefined();
     expect(on("hepatic-lobule")).toBe("liver-lobule");
     expect(on("trigone-of-bladder")).toBe("bladder");
     expect(on("seminiferous-tubules")).toBe("testis");

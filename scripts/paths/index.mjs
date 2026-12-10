@@ -14,6 +14,9 @@ import {
   spindle, celiacGanglion, aorticorenalGanglion, superiorMesentericGanglion, inferiorMesentericGanglion, splanchnicNerves, pelvicSplanchnic,
   pterygopalatineGanglion, oticGanglion, submandibularGanglion,
 } from "./autonomic.mjs";
+import {
+  shortGastric, ilealVessels, duralSinuses, internalRectalPlexus, externalRectalPlexus, spermaticCord,
+} from "./vessels.mjs";
 
 const SIDES = ["right", "left"];
 const sign = (side) => (side === "right" ? -1 : 1);
@@ -919,7 +922,65 @@ export const PATHS = [
       return [...spindle(n.body, n.R, 0.45), ...n.hang.map((l) => [l, 0.0004, 1]), [n.toGland, 0.0004, 0.6], [n.toSub, 0.0004, 0.6]];
     },
   },
+  // 血管（scripts/paths/vessels.mjs）: 短胃動脈・回腸の動脈弓と直動脈・硬膜静脈洞の後ろの部分・直腸静脈叢・精索
+  {
+    slug: "short_gastric_arteries", name: "short gastric arteries", system: "cardiovascular", single: true,
+    avoid: () => ["spleen", "stomach"],
+    build: (g) => shortGastric(g).map((l) => [l, 0.0006, 0.75]),
+  },
+  {
+    // 回腸の動脈弓（回腸動脈の語の部品。直動脈の始まり）
+    slug: "ileal_arcade", name: "ileal arterial arcade", system: "cardiovascular", single: true,
+    avoid: () => ILEUM,
+    build: (g, side, cache) => [[cache.ileal.arcade, 0.0007, 0.8, 0.8]],
+  },
+  {
+    slug: "vasa_recta", name: "vasa recta", system: "cardiovascular", single: true,
+    build: (g, side, cache) => cache.ileal.recta.map((l, k) => (k % 3 === 0 ? [l, 0.00045, 0.9] : [l, 0.0003, 0.6])),
+  },
+  {
+    // 静脈洞交会: 左右に長いふくらみ（横静脈洞へ）と上下に短いふくらみ（上矢状静脈洞・後頭静脈洞へ）。
+    // 静脈洞交会・大大脳静脈の語は神経系（脳の髄膜の単元）なので、部品は神経系の GLB に入る（脳の場面・臓器の図に出る）
+    slug: "confluence_of_sinuses", name: "confluence of sinuses", system: "nervous", single: true,
+    build: (g, side, cache) => {
+      const { C } = cache.sinuses;
+      const along = (d, len) => [-0.5, -0.25, 0, 0.25, 0.5].map((t) => add(C, mul(d, t * len)));
+      return [...spindle(along([1, 0, 0], 0.016), 0.0031, 0.55), ...spindle(along([0, 1, -0.25], 0.012), 0.0029, 0.6)];
+    },
+  },
+  {
+    // Z-Anatomy の直静脈洞・後頭静脈洞（ZA_Straight_sinus・ZA_Occipital_sinus）は位置がずれているので、語の部品はこちら
+    slug: "straight_sinus", name: "straight sinus", system: "cardiovascular", single: true,
+    build: (g, side, cache) => [[cache.sinuses.straight, cache.sinuses.RS, 1.15]],
+  },
+  {
+    slug: "great_cerebral_vein", name: "great cerebral vein", system: "nervous", single: true,
+    avoid: () => ["corpus callosum", "pineal body"],
+    build: (g, side, cache) => [[cache.sinuses.gcv, 0.0015, 1.1, 0.9]],
+  },
+  {
+    slug: "occipital_sinus", name: "occipital sinus", system: "cardiovascular", single: true,
+    avoid: () => ["occipital bone"],
+    build: (g, side, cache) => [[cache.sinuses.occipital, 0.0011, 0.7, 1.3]],
+  },
+  {
+    slug: "internal_rectal_venous_plexus", name: "internal rectal venous plexus", system: "cardiovascular", single: true,
+    build: (g) => internalRectalPlexus(g).map((l) => [l, 0.00045, 1]),
+  },
+  {
+    slug: "external_rectal_venous_plexus", name: "external rectal venous plexus", system: "cardiovascular", single: true,
+    build: (g) => externalRectalPlexus(g).map((l) => [l, 0.00045, 1]),
+  },
+  {
+    // 精索（精管・精巣動静脈を包むひも。語は veil で、ふだんは透かして中の精管・血管を見せる）
+    slug: "spermatic_cord", name: "spermatic cord", system: "urogenital",
+    avoid: (side) => [`${side} hip bone`, "pubic symphysis"],
+    build: (g, side) => [[spermaticCord(g, side), 0.005, 0.95, 0.85]],
+  },
 ];
+
+/** 回腸（BodyParts3D の回腸は近位・中間・遠位の部分の形） */
+const ILEUM = ["proximal part of ileum", "middle part of ileum", "distal part of ileum"];
 
 /** 部品ID → 名前（形はまだ作らない） */
 export function pathNames() {
@@ -952,7 +1013,8 @@ export function makePaths(shape) {
     return shapes.get(name);
   });
   const cache = { phrenic: {}, spinal: {}, cervical: {}, cords: {}, lumbar: {}, lumbosacral: {}, sacral: {}, celiac: {}, aorticorenal: {}, splanchnic: {},
-    ligament: ligamentum(g), duct: thoracicDuct(g), sma: superiorMesentericGanglion(g), ima: inferiorMesentericGanglion(g) };
+    ligament: ligamentum(g), duct: thoracicDuct(g), sma: superiorMesentericGanglion(g), ima: inferiorMesentericGanglion(g),
+    ileal: ilealVessels(g), sinuses: duralSinuses(g) };
   for (const side of SIDES) {
     cache.phrenic[side] = phrenic(g, side);
     cache.spinal[side] = spinalNerve(g, side);
