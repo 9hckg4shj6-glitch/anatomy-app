@@ -18,7 +18,6 @@
     "cv-fetal-circulation": "dev",
     "cv-heart-tube": "dev",
     "cv-heart-septation": "dev",
-    "nerv-brain-base": "shape",
     "nerv-meninges": "shape",
     "nerv-cord-white": "inner",
     "lymph-tonsils": "shape",

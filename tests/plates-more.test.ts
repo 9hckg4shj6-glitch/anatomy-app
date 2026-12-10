@@ -49,8 +49,10 @@ describe("主要な臓器と大事な所の平面図", () => {
 
   it("新しい平面図の語はその図の上にある", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
-    expect(on("dura-mater")).toBe("meninges");
-    expect(on("subarachnoid-space")).toBe("meninges");
+    // 硬膜・くも膜下腔は 2026-12-10 から3Dの膜（docs/模型とピンの欠け.md 段階3 その1）。図「髄膜」には大脳皮質が残る
+    expect(on("dura-mater")).toBeUndefined();
+    expect(on("subarachnoid-space")).toBeUndefined();
+    expect(on("cerebral-cortex")).toBe("meninges");
     // 静脈洞交会は 2026-12-10 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その6）
     expect(on("confluence-of-sinuses")).toBeUndefined();
     expect(on("hepatic-lobule")).toBe("liver-lobule");

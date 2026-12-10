@@ -9,6 +9,7 @@ import { anchorPairs, icp, makeWarp } from "./warp.mjs";
 import { loadKidney } from "../kidney/index.mjs";
 import { loadLung } from "../lung/index.mjs";
 import { loadEar } from "../ear/index.mjs";
+import { loadMeninges } from "../meninges/index.mjs";
 import { gangliaNames, makeGanglia } from "../nerves/ganglia.mjs";
 import { pathNames, makePaths } from "../paths/index.mjs";
 
@@ -103,7 +104,7 @@ function clip(positions, indices, keep) {
  */
 export async function loadZa(bpNames, bpMesh) {
   // 呼んだ側があとで Z-Anatomy の名前を同じ Map に足すので、BodyParts3D の名前をここで写しておく（道すじの目印を名前で引くため）
-  // （2回目に呼ばれるときは混ざっていることがあるので、Z-Anatomy から作った部品 ZA_・ZS_・ZP_・ZK_・ZL_・ZE_ を除く）
+  // （2回目に呼ばれるときは混ざっていることがあるので、Z-Anatomy から作った部品 ZA_・ZS_・ZP_・ZK_・ZL_・ZE_・ZM_ を除く）
   const bpOnly = new Map([...bpNames].filter(([id]) => !/^Z[A-Z]_/.test(id)));
   const all = [];
   const ids = new Set();
@@ -143,6 +144,9 @@ export async function loadZa(bpNames, bpMesh) {
   // 耳の中のつくり（Z-Anatomy の蝸牛・前庭を分けたものと、膜迷路・鼓室・外耳道など。scripts/ear/）
   const ear = await loadEar();
   for (const [id, name] of ear.names) names.set(id, name);
+  // 脳と脊髄の膜・くも膜顆粒と、嗅神経を分けた嗅球・嗅索・嗅糸（scripts/meninges/）
+  const meninges = await loadMeninges();
+  for (const [id, name] of meninges.names) names.set(id, name);
   // 交感神経幹の神経節の模式の形（Z-Anatomy の幹の上に作る。scripts/nerves/ganglia.mjs）
   const ganglia = gangliaNames();
   for (const [id, name] of ganglia) names.set(id, name);
@@ -214,6 +218,7 @@ export async function loadZa(bpNames, bpMesh) {
     if (kidney.has(id)) return kidney.mesh(id);
     if (lung.has(id)) return lung.mesh(id);
     if (ear.has(id)) return ear.mesh(id);
+    if (meninges.has(id)) return meninges.mesh(id);
     if (pathIds.has(id)) return pathOf(id);
     if (ganglia.has(id)) {
       const [, slug, side] = id.match(/^ZS_(.+)_([rl])$/);

@@ -605,10 +605,10 @@
         },
         {
           "id": "spinal-dura-mater", "ja": "脊髄硬膜", "yomi": "せきずいこうまく", "en": "spinal dura mater", "enAlt": ["spinal dura"], "la": "dura mater spinalis",
-          "parts": ["za:spinal dura"], "level": 2, "xray": true, "veil": true,
+          "parts": ["za:spinal dural sac"], "level": 2, "schematic": true, "xray": true, "veil": true,
           "kanji": "脊髄の硬い膜",
           "etym": "dura mater「硬い母」（脳を包む膜を母にたとえた）＋ spinal「脊髄の」",
-          "note": "脊髄（spinal cord）を包む3枚の膜（membrane）（硬膜（dura mater）・くも膜（arachnoid mater）・軟膜（pia mater））のいちばん外側（lateral）の袋。脊髄はふつう第1〜2腰椎（first to second lumbar vertebrae）の高さで終わるが、硬膜の袋は第2仙椎（second sacral vertebra）の高さまで続く。このため、その間の腰椎（lumbar vertebrae）の間（第3〜4・第4〜5腰椎の間）から針を入れれば、脊髄を傷つけずに脳脊髄液（cerebrospinal fluid）をとれる（腰椎穿刺（lumbar puncture））。硬膜の外の空間に麻酔薬を入れるのが硬膜外麻酔（epidural anesthesia）。"
+          "note": "脊髄（spinal cord）を包む3枚の膜（membrane）（硬膜（dura mater）・くも膜（arachnoid mater）・軟膜（pia mater））のいちばん外側（lateral）の袋。脊髄はふつう第1〜2腰椎（first to second lumbar vertebrae）の高さで終わるが、硬膜の袋は第2仙椎（second sacral vertebra）の高さまで続く。このため、その間の腰椎（lumbar vertebrae）の間（第3〜4・第4〜5腰椎の間）から針を入れれば、脊髄を傷つけずに脳脊髄液（cerebrospinal fluid）をとれる（腰椎穿刺（lumbar puncture））。硬膜の外の空間に麻酔薬を入れるのが硬膜外麻酔（epidural anesthesia）。3Dでは、椎孔（vertebral foramen）の形から作った袋で、脊髄の下の端より下の馬尾（cauda equina）を包む部分（腰椎槽）も示す。"
         }
       ]
     },
@@ -940,17 +940,17 @@
       "terms": [
         {
           "id": "olfactory-bulb", "ja": "嗅球", "yomi": "きゅうきゅう", "en": "olfactory bulb", "la": "bulbus olfactorius",
-          "plate": "brain-inferior", "level": 1,
+          "parts": ["za:olfactory bulb"], "level": 1, "from": [-0.3, -1, 0.35],
           "kanji": "においの神経が入る球",
           "etym": "olfactory「嗅覚の」＋ bulb「球」",
-          "note": "前頭葉（frontal lobe）の下面（inferior surface）、嗅溝（olfactory sulcus）の前の端にある、ふくらんだ小さな部分。篩骨（ethmoid bone）の篩板（cribriform plate）の上に乗り、鼻腔（nasal cavity）の天井の嗅上皮（olfactory epithelium）から篩板の孔を通ってくる嗅神経（olfactory nerve）（20本ほどの細い糸）がここに入る。においの情報は嗅球で次の神経細胞（neuron）に伝えられ、嗅索（olfactory tract）を通って後ろへ送られる。頭を打って篩板の所で嗅神経が切れると、においが分からなくなる。"
+          "note": "前頭葉（frontal lobe）の下面（inferior surface）、嗅溝（olfactory sulcus）の前の端にある、ふくらんだ小さな部分。篩骨（ethmoid bone）の篩板（cribriform plate）の上に乗り、鼻腔（nasal cavity）の天井の嗅上皮（olfactory epithelium）から篩板の孔を通ってくる嗅神経（olfactory nerve）（20本ほどの細い糸）がここに入る。においの情報は嗅球で次の神経細胞（neuron）に伝えられ、嗅索（olfactory tract）を通って後ろへ送られる。頭を打って篩板の所で嗅神経が切れると、においが分からなくなる。3Dでは、嗅神経（I）の形のうち、前の太い部分を示す。"
         },
         {
           "id": "olfactory-tract", "ja": "嗅索", "yomi": "きゅうさく", "en": "olfactory tract", "la": "tractus olfactorius",
-          "plate": "brain-inferior", "level": 1,
+          "parts": ["za:olfactory tract"], "level": 1, "from": [-0.3, -1, 0.35],
           "kanji": "においを伝える索（ひも）",
           "etym": "olfactory「嗅覚の」＋ tract「索・路」",
-          "note": "嗅球（olfactory bulb）から後ろへのびる、ひものような白質（white matter）の束。前頭葉（frontal lobe）の下面（inferior surface）の嗅溝（olfactory sulcus）の中を走り、視交叉（optic chiasm）の前外側（anterolateral）で内側嗅条と外側嗅条に分かれて、側頭葉（temporal lobe）の内側（medial）（扁桃体（amygdaloid body）のあたり）などへにおいを伝える。嗅覚（olfaction）は視床（thalamus）を通らずに大脳皮質（cerebral cortex）へ届く、ただ一つの感覚（sensation）。"
+          "note": "嗅球（olfactory bulb）から後ろへのびる、ひものような白質（white matter）の束。前頭葉（frontal lobe）の下面（inferior surface）の嗅溝（olfactory sulcus）の中を走り、視交叉（optic chiasm）の前外側（anterolateral）で内側嗅条と外側嗅条に分かれて、側頭葉（temporal lobe）の内側（medial）（扁桃体（amygdaloid body）のあたり）などへにおいを伝える。嗅覚（olfaction）は視床（thalamus）を通らずに大脳皮質（cerebral cortex）へ届く、ただ一つの感覚（sensation）。3Dでは、嗅球の後ろの細いひもから、後ろの端で内側と外側（lateral）に分かれる所（嗅条）までを示す。"
         },
         {
           "id": "cerebral-arterial-circle", "ja": "大脳動脈輪", "yomi": "だいのうどうみゃくりん", "en": "cerebral arterial circle", "enAlt": ["circle of willis", "arterial circle of willis"], "la": "circulus arteriosus cerebri",
@@ -969,45 +969,45 @@
       "terms": [
         {
           "id": "dura-mater", "ja": "硬膜", "yomi": "こうまく", "en": "dura mater", "enAlt": ["pachymeninx"], "la": "dura mater",
-          "plate": "meninges", "level": 1,
+          "parts": ["za:cranial dura mater", "za:falx cerebri", "tentorium cerebelli"], "level": 1, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#7088b8", "from": [-1, 0.35, 0.3],
           "kanji": "硬い膜",
           "etym": "ラテン語 dura「硬い」＋ mater「母」（脳を包む母のような膜という、アラビア語の医書の訳から）",
-          "note": "髄膜（meninges）のいちばん外の、厚く丈夫な線維性（fibrous）の膜（membrane）。頭蓋（skull）では骨膜（periosteum）（外葉）と髄膜の層（内葉）の2枚が合わさって頭蓋骨の内面（internal surface）に付き、2枚が離れた所が硬膜静脈洞（dural venous sinus）（上矢状静脈洞（superior sagittal sinus）など）になる。内葉は大脳縦裂（longitudinal cerebral fissure）に入って大脳鎌（falx cerebri）、大脳（cerebrum）と小脳（cerebellum）の間に入って小脳テント（tentorium cerebelli）をつくる。頭蓋骨との間で中硬膜動脈（middle meningeal artery）が切れると硬膜外血腫（epidural hematoma）になる。脊髄（spinal cord）では骨膜と離れ、椎骨（vertebra）との間に硬膜上腔（脂肪（fat）と静脈叢（venous plexus））がある。"
+          "note": "髄膜（meninges）のいちばん外の、厚く丈夫な線維性（fibrous）の膜（membrane）。頭蓋（skull）では骨膜（periosteum）（外葉）と髄膜の層（内葉）の2枚が合わさって頭蓋骨の内面（internal surface）に付き、2枚が離れた所が硬膜静脈洞（dural venous sinus）（上矢状静脈洞（superior sagittal sinus）など）になる。内葉は大脳縦裂（longitudinal cerebral fissure）に入って大脳鎌（falx cerebri）、大脳（cerebrum）と小脳（cerebellum）の間に入って小脳テント（tentorium cerebelli）をつくる。頭蓋骨との間で中硬膜動脈（middle meningeal artery）が切れると硬膜外血腫（epidural hematoma）になる。脊髄（spinal cord）では骨膜と離れ、椎骨（vertebra）との間に硬膜上腔（脂肪（fat）と静脈叢（venous plexus））がある。3Dでは、頭蓋骨の内面に沿う硬膜（厚さのまん中の面）と大脳鎌・小脳テントを、透かして示す模式の形（脊髄を包む袋は脊髄硬膜（spinal dura mater）で示す）。"
         },
         {
           "id": "arachnoid-mater", "ja": "くも膜", "yomi": "くもまく", "en": "arachnoid mater", "enAlt": ["arachnoid"], "la": "arachnoidea mater",
-          "plate": "meninges", "level": 1,
+          "parts": ["za:cranial arachnoid mater"], "level": 1, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#5fae82", "from": [-1, 0.35, 0.3],
           "kanji": "くもの巣のような膜",
           "etym": "arachnoid ← ギリシャ語 arachne「くも」＋ -oid「〜のような」",
-          "note": "硬膜（dura mater）の内側（medial）に接する、血管（blood vessel）の無い薄い膜（membrane）。軟膜（pia mater）との間をくもの巣のような細い線維（fiber）（くも膜小柱）が渡り、その間のすき間がくも膜下腔（subarachnoid space）になる。脳（brain）の溝には入らず、表面を橋のようにおおう。硬膜静脈洞（dural venous sinus）の中へくも膜顆粒（arachnoid granulations）として突き出し、脳脊髄液（cerebrospinal fluid）を静脈血（venous blood）へ戻す。"
+          "note": "硬膜（dura mater）の内側（medial）に接する、血管（blood vessel）の無い薄い膜（membrane）。軟膜（pia mater）との間をくもの巣のような細い線維（fiber）（くも膜小柱）が渡り、その間のすき間がくも膜下腔（subarachnoid space）になる。脳（brain）の溝には入らず、表面を橋のようにおおう。硬膜静脈洞（dural venous sinus）の中へくも膜顆粒（arachnoid granulations）として突き出し、脳脊髄液（cerebrospinal fluid）を静脈血（venous blood）へ戻す。3Dでは、硬膜のすぐ内側で、脳の溝には入らずに脳を包む袋（大脳鎌（falx cerebri）・小脳テント（tentorium cerebelli）の面にも沿う）を示す。"
         },
         {
           "id": "pia-mater", "ja": "軟膜", "yomi": "なんまく", "en": "pia mater", "enAlt": ["leptomeninx"], "la": "pia mater",
-          "plate": "meninges", "level": 1,
+          "parts": ["za:cranial pia mater"], "level": 1, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#d47fb8", "from": [-1, 0.35, 0.3],
           "kanji": "軟らかい膜",
           "etym": "ラテン語 pia「やさしい」＋ mater「母」",
-          "note": "髄膜（meninges）のいちばん内の薄い膜（membrane）で、脳（brain）と脊髄（spinal cord）の表面にぴったり付き、溝の奥まで入りこむ。脳に入る血管（blood vessel）の表面をおおって一緒に入る。脊髄では左右に歯状靱帯を出して硬膜（dura mater）に付き、脊髄を支える。くも膜（arachnoid mater）と合わせて柔膜（軟髄膜）ともいう。"
+          "note": "髄膜（meninges）のいちばん内の薄い膜（membrane）で、脳（brain）と脊髄（spinal cord）の表面にぴったり付き、溝の奥まで入りこむ。脳に入る血管（blood vessel）の表面をおおって一緒に入る。脊髄では左右に歯状靱帯を出して硬膜（dura mater）に付き、脊髄を支える。くも膜（arachnoid mater）と合わせて柔膜（軟髄膜）ともいう。3Dでは、脳の面にぴったり沿い、溝の入り口まで入りこむ袋を示す（模型の脳の溝より細かい所は写していない）。"
         },
         {
           "id": "subdural-space", "ja": "硬膜下腔", "yomi": "こうまくかくう", "en": "subdural space", "la": "spatium subdurale",
-          "plate": "meninges", "level": 2,
+          "parts": ["za:cranial subdural space"], "level": 2, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#e3bd4f", "from": [-1, 0.35, 0.3],
           "kanji": "硬膜の下（内側）のすき間",
           "etym": "sub-「下の」＋ dural「硬膜の」",
-          "note": "硬膜（dura mater）とくも膜（arachnoid mater）の間。ふだんは2枚がくっついていてすき間は無いが、硬膜とくも膜を貫いて静脈洞（venous sinus）に注ぐ架橋静脈が切れると血がたまって広がる（硬膜下血腫（subdural hematoma）。高齢者は軽く頭を打っただけでも起こり、数週間かけてゆっくり大きくなる慢性のものが多い）。"
+          "note": "硬膜（dura mater）とくも膜（arachnoid mater）の間。ふだんは2枚がくっついていてすき間は無いが、硬膜とくも膜を貫いて静脈洞（venous sinus）に注ぐ架橋静脈が切れると血がたまって広がる（硬膜下血腫（subdural hematoma）。高齢者は軽く頭を打っただけでも起こり、数週間かけてゆっくり大きくなる慢性のものが多い）。3Dでは、実際にはほとんど無いこのすき間を、頭の硬膜とくも膜の間の薄い層として示す。"
         },
         {
           "id": "subarachnoid-space", "ja": "くも膜下腔", "yomi": "くもまくかくう", "en": "subarachnoid space", "la": "spatium subarachnoideum",
-          "plate": "meninges", "level": 1,
+          "parts": ["za:cranial subarachnoid space"], "level": 1, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#6fb7e6", "from": [-1, 0.35, 0.3],
           "kanji": "くも膜の下（内側）のすき間",
           "etym": "sub-「下の」＋ arachnoid「くも膜の」",
-          "note": "くも膜（arachnoid mater）と軟膜（pia mater）の間のすき間。脳脊髄液（cerebrospinal fluid）で満たされ、脳（brain）と脊髄（spinal cord）の太い動脈（artery）・静脈（vein）がここを通る。脳の底などで広くなった所をくも膜下槽（大槽など）という。脳底の動脈の瘤が破れるとここに出血する（くも膜下出血。突然の激しい頭痛）。脊髄では第2腰椎（second lumbar vertebra）より下に脊髄が無いので、第3〜4腰椎の間に針を刺して脳脊髄液をとる（腰椎穿刺（lumbar puncture））。"
+          "note": "くも膜（arachnoid mater）と軟膜（pia mater）の間のすき間。脳脊髄液（cerebrospinal fluid）で満たされ、脳（brain）と脊髄（spinal cord）の太い動脈（artery）・静脈（vein）がここを通る。脳の底などで広くなった所をくも膜下槽（大槽など）という。脳底の動脈の瘤が破れるとここに出血する（くも膜下出血。突然の激しい頭痛）。脊髄では第2腰椎（second lumbar vertebra）より下に脊髄が無いので、第3〜4腰椎の間に針を刺して脳脊髄液をとる（腰椎穿刺（lumbar puncture））。3Dでは、頭のくも膜と軟膜の間を、脳の溝の入り口と脳の底の広い所（くも膜下槽）まで示す。"
         },
         {
           "id": "arachnoid-granulations", "ja": "くも膜顆粒", "yomi": "くもまくかりゅう", "en": "arachnoid granulations", "enAlt": ["arachnoid villi","pacchionian granulations"], "la": "granulationes arachnoideae",
-          "plate": "meninges", "level": 2,
+          "parts": ["za:arachnoid granulations"], "level": 2, "schematic": true, "xray": true, "color": "#5fae82", "from": [-0.35, 1, 0.25],
           "kanji": "くも膜の小さな粒",
           "etym": "arachnoid「くも膜の」＋ granulation「顆粒」（ラテン語 granulum「小さな粒」）",
-          "note": "くも膜（arachnoid mater）が硬膜（dura mater）を押し分けて、上矢状静脈洞（superior sagittal sinus）などの硬膜静脈洞（dural venous sinus）の中へ突き出したきのこ状の小さな粒。くも膜下腔（subarachnoid space）の脳脊髄液（cerebrospinal fluid）は、ここから静脈血（venous blood）へ吸収される。年をとると大きくなり、頭蓋骨の内面（internal surface）にくぼみ（顆粒小窩）をつくる。パキオニ小体ともいう。"
+          "note": "くも膜（arachnoid mater）が硬膜（dura mater）を押し分けて、上矢状静脈洞（superior sagittal sinus）などの硬膜静脈洞（dural venous sinus）の中へ突き出したきのこ状の小さな粒。くも膜下腔（subarachnoid space）の脳脊髄液（cerebrospinal fluid）は、ここから静脈血（venous blood）へ吸収される。年をとると大きくなり、頭蓋骨の内面（internal surface）にくぼみ（顆粒小窩）をつくる。パキオニ小体ともいう。3Dでは、上矢状静脈洞の左右に、くも膜から洞の中へ突き出すきのこ形を間をあけて9対示す（実物はもっと多く、大きさもさまざま）。"
         },
         {
           "id": "cerebral-cortex", "ja": "大脳皮質", "yomi": "だいのうひしつ", "en": "cerebral cortex", "la": "cortex cerebri",
@@ -1039,10 +1039,10 @@
       "terms": [
         {
           "id": "olfactory-nerve", "ja": "嗅神経", "yomi": "きゅうしんけい", "en": "olfactory nerve", "enAlt": ["olfactory nerves"], "la": "nervi olfactorii",
-          "parts": ["za:olfactory nerve (i)"], "level": 1,
+          "parts": ["za:olfactory nerve fibers"], "level": 1, "from": [-1, -0.2, 0.3],
           "kanji": "嗅ぐ（におう）ための神経",
           "etym": "olfactory ← ラテン語 olfacere「においをかぐ」",
-          "note": "第Ⅰ脳神経（cranial nerve）。鼻腔（nasal cavity）の天井の嗅上皮（olfactory epithelium）から、篩骨（ethmoid bone）の篩板（cribriform plate）の小さな孔を通って嗅球（olfactory bulb）に入り、においを伝える。"
+          "note": "第Ⅰ脳神経（cranial nerve）。鼻腔（nasal cavity）の天井の嗅上皮（olfactory epithelium）から、篩骨（ethmoid bone）の篩板（cribriform plate）の小さな孔を通って嗅球（olfactory bulb）に入り、においを伝える。3Dでは、嗅球の下から篩板へ下りる細い糸（嗅糸（olfactory nerve fibers））を示す。"
         },
         {
           "id": "oculomotor-nerve", "ja": "動眼神経", "yomi": "どうがんしんけい", "en": "oculomotor nerve", "la": "nervus oculomotorius",
