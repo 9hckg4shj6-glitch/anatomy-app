@@ -12,10 +12,10 @@
       "terms": [
         {
           "id": "palatine-tonsil", "ja": "口蓋扁桃", "yomi": "こうがいへんとう", "en": "palatine tonsil", "la": "tonsilla palatina",
-          "parts": ["za:palatine tonsil"], "level": 1,
+          "parts": ["za:palatine tonsil in fossa"], "level": 1, "schematic": true,
           "kanji": "口蓋のわきの扁桃（へんとう＝アーモンドの形）",
           "etym": "palatine「口蓋の」＋ tonsil ← ラテン語 tonsilla「アーモンド」",
-          "note": "口を開けると見える、のど（throat）の奥の両わき（口蓋舌弓（palatoglossal arch）と口蓋咽頭弓（palatopharyngeal arch）の間）のリンパ組織（lymphoid tissue）。咽頭扁桃（pharyngeal tonsil）・舌扁桃（lingual tonsil）とともにのどの入口を輪のように守る（ワルダイエル（Waldeyer）の咽頭輪（pharyngeal ring））。いわゆる扁桃腺（tonsil）。"
+          "note": "口を開けると見える、のど（throat）の奥の両わき（口蓋舌弓（palatoglossal arch）と口蓋咽頭弓（palatopharyngeal arch）の間）のリンパ組織（lymphoid tissue）。咽頭扁桃（pharyngeal tonsil）・舌扁桃（lingual tonsil）とともにのどの入口を輪のように守る（ワルダイエル（Waldeyer）の咽頭輪（pharyngeal ring））。いわゆる扁桃腺（tonsil）。3Dでは、口蓋舌弓と口蓋咽頭弓の間のくぼみ（扁桃窩）にはまり、咽頭（pharynx）の空所へ少しふくらむ形で示す（模式。表面の小さなくぼみは扁桃小窩）。"
         },
         {
           "id": "submandibular-nodes", "ja": "顎下リンパ節", "yomi": "がっかりんぱせつ", "en": "submandibular nodes", "la": "nodi lymphoidei submandibulares",
@@ -89,17 +89,17 @@
       "terms": [
         {
           "id": "pharyngeal-tonsil", "ja": "咽頭扁桃", "yomi": "いんとうへんとう", "en": "pharyngeal tonsil", "enAlt": ["adenoid", "adenoids"], "la": "tonsilla pharyngea",
-          "plate": "tonsils", "level": 1,
+          "parts": ["za:pharyngeal tonsil"], "level": 1, "schematic": true,
           "kanji": "咽頭にある扁桃（平たい桃の形）",
           "etym": "pharyngeal「咽頭の」＋ tonsil ← ラテン語 tonsilla「扁桃」",
-          "note": "咽頭鼻部（nasopharynx）の天井から後ろの壁（蝶形骨（sphenoid bone）・後頭骨（occipital bone）の下）にある、ひだ（fold）の多いリンパ組織（lymphoid tissue）のかたまり（1つ）。幼児期に大きく、学童期を過ぎると小さくなる。大きくなりすぎたものがアデノイド（adenoids）で、鼻（nose）がつまって口で息をし、耳管咽頭口（pharyngeal opening of auditory tube）をふさいで中耳炎（otitis media）のもとになる。"
+          "note": "咽頭鼻部（nasopharynx）の天井から後ろの壁（蝶形骨（sphenoid bone）・後頭骨（occipital bone）の下）にある、ひだ（fold）の多いリンパ組織（lymphoid tissue）のかたまり（1つ）。幼児期に大きく、学童期を過ぎると小さくなる。大きくなりすぎたものがアデノイド（adenoids）で、鼻（nose）がつまって口で息をし、耳管咽頭口（pharyngeal opening of auditory tube）をふさいで中耳炎（otitis media）のもとになる。3Dでは、咽頭鼻部の天井から後ろの壁の上の部分をおおう、前後に走るひだのある厚さ約3mm の板として示す（模式）。"
         },
         {
           "id": "lingual-tonsil", "ja": "舌扁桃", "yomi": "ぜつへんとう", "en": "lingual tonsil", "la": "tonsilla lingualis",
-          "plate": "tonsils", "level": 1,
+          "parts": ["za:lingual tonsil"], "level": 1, "schematic": true,
           "kanji": "舌（の根もと）にある扁桃",
           "etym": "lingual「舌の」（ラテン語 lingua）＋ tonsil「扁桃」",
-          "note": "舌根（root of tongue）（分界溝（terminal sulcus of tongue）より後ろの舌（tongue）の後ろ1/3）の背面（dorsal surface）の粘膜（mucosa）の下に並ぶ、たくさんの小さなリンパ小節（lymphoid nodule）の集まり（1つ）。舌の前2/3のような舌乳頭（lingual papillae）が無く、でこぼこして見える。咽頭口部（oropharynx）の前の壁にあたり、口蓋扁桃（palatine tonsil）とともに口から入る病原体を見張る。"
+          "note": "舌根（root of tongue）（分界溝（terminal sulcus of tongue）より後ろの舌（tongue）の後ろ1/3）の背面（dorsal surface）の粘膜（mucosa）の下に並ぶ、たくさんの小さなリンパ小節（lymphoid nodule）の集まり（1つ）。舌の前2/3のような舌乳頭（lingual papillae）が無く、でこぼこして見える。咽頭口部（oropharynx）の前の壁にあたり、口蓋扁桃（palatine tonsil）とともに口から入る病原体を見張る。3Dでは、分界溝より後ろの舌根の背面に並ぶ、小さなふくらみ（リンパ小節）の集まりとして示す（模式）。"
         }
       ]
     },

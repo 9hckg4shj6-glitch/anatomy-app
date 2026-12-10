@@ -28,7 +28,9 @@ describe("解剖学総論の循環器・消化器 その2", () => {
     expect(on("minor-duodenal-papilla")?.plate.id).toBe("pancreatic-ducts");
     expect(on("circular-folds")?.plate.id).toBe("intestine-folds");
     expect(on("microvilli")?.organ.id).toBe("intestine");
-    expect(on("pharyngeal-tonsil")?.plate.id).toBe("tonsils");
+    // 咽頭扁桃は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その3）
+    expect(on("pharyngeal-tonsil")).toBeUndefined();
+    expect(termById.get("pharyngeal-tonsil")?.parts).toEqual(["za:pharyngeal tonsil"]);
     // 肝腎陥凹は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その2）
     expect(on("hepatorenal-recess")).toBeUndefined();
     expect(termById.get("hepatorenal-recess")?.parts).toEqual(["za:hepatorenal recess"]);

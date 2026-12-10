@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(121);
+    expect(todo).toBeLessThanOrEqual(115);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -236,6 +236,36 @@ describe("模型とピンの欠けの台帳", () => {
     expect(c("hepatoduodenal-ligament")[1]).toBeGreaterThan(c("duodenum")[1]);
     expect(c("hepatorenal-recess")[0]).toBeLessThan(-0.03);
     expect(c("hepatorenal-recess")[2]).toBeGreaterThan(c("kidney")[2]);
+  });
+
+  it("段階3 その3の口腔の区分・口蓋弓・扁桃は模式の形を持ち、並びが解剖どおり", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; center: number[]; homes?: string[] }> }).terms;
+    const want: Record<string, string[]> = {
+      "oral-vestibule": ["ZO_oral_vestibule"],
+      "oral-cavity-proper": ["ZO_oral_cavity_proper"],
+      "palatoglossal-arch": ["ZO_left_palatoglossal_arch", "ZO_right_palatoglossal_arch"],
+      "palatopharyngeal-arch": ["ZO_left_palatopharyngeal_arch", "ZO_right_palatopharyngeal_arch"],
+      "palatine-tonsil": ["ZO_left_palatine_tonsil_in_fossa", "ZO_right_palatine_tonsil_in_fossa"],
+      "pharyngeal-tonsil": ["ZO_pharyngeal_tonsil"],
+      "lingual-tonsil": ["ZO_lingual_tonsil"],
+    };
+    for (const [id, elements] of Object.entries(want)) {
+      expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+      expect(terms[id].homes, id).toBeUndefined();
+    }
+    const c = (id: string) => terms[id].center;
+    // 口峡の両わきは前から口蓋舌弓・口蓋扁桃・口蓋咽頭弓。どれも軟口蓋より下
+    expect(c("palatoglossal-arch")[2]).toBeGreaterThan(c("palatine-tonsil")[2]);
+    expect(c("palatine-tonsil")[2]).toBeGreaterThan(c("palatopharyngeal-arch")[2]);
+    for (const id of ["palatoglossal-arch", "palatine-tonsil", "palatopharyngeal-arch"]) expect(c(id)[1], id).toBeLessThan(c("soft-palate")[1]);
+    // 咽頭扁桃は軟口蓋より上（咽頭鼻部）、舌扁桃は舌の後ろの部分（分界溝より後ろ）
+    expect(c("pharyngeal-tonsil")[1]).toBeGreaterThan(c("soft-palate")[1]);
+    expect(c("lingual-tonsil")[2]).toBeLessThan(c("tongue")[2]);
+    expect(c("lingual-tonsil")[2]).toBeLessThan((pins as Record<string, { at: number[][] }>)["foramen-caecum-of-tongue"].at[0][2]);
+    // 固有口腔は舌の上・硬口蓋の下。口腔前庭は歯列の外なので、固有口腔より前に広がる
+    expect(c("oral-cavity-proper")[1]).toBeGreaterThan(c("tongue")[1]);
+    expect(c("oral-cavity-proper")[1]).toBeLessThan(c("hard-palate")[1]);
+    expect(c("oral-vestibule")[2]).toBeGreaterThan(c("oral-cavity-proper")[2]);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

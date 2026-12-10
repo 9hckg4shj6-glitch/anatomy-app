@@ -1809,16 +1809,16 @@
           "note": "上唇（upper lip）と下唇（lower lip）の間の、口腔（oral cavity）の入口のすき間。口腔の前の境。両端が口角（angle of mouth）。"
         },
         {
-          "id": "oral-vestibule", "ja": "口腔前庭", "yomi": "こうくうぜんてい", "en": "oral vestibule", "enAlt": ["vestibule of mouth"], "la": "vestibulum oris", "plate": "mouth-open", "level": 1,
+          "id": "oral-vestibule", "ja": "口腔前庭", "yomi": "こうくうぜんてい", "en": "oral vestibule", "enAlt": ["vestibule of mouth"], "la": "vestibulum oris", "parts": ["za:oral vestibule"], "level": 1, "schematic": true, "color": "#e89a6a", "xray": true, "veil": true, "tuck": true,
           "kanji": "口腔の玄関（前の庭）",
           "etym": "vestibulum「玄関」＋ oris「口の」（ラテン語）",
-          "note": "歯列（dental arch）・歯肉（gingiva）と、唇（lip）・頬（cheek）の間のすき間。上の第2大臼歯（second molar）に向き合う頬の粘膜（mucosa）に耳下腺管（parotid duct）が開く（耳下腺乳頭）。口を閉じても、最後の大臼歯（molars）の後ろで固有口腔（oral cavity proper）とつながっている。"
+          "note": "歯列（dental arch）・歯肉（gingiva）と、唇（lip）・頬（cheek）の間のすき間。上の第2大臼歯（second molar）に向き合う頬の粘膜（mucosa）に耳下腺管（parotid duct）が開く（耳下腺乳頭）。口を閉じても、最後の大臼歯（molars）の後ろで固有口腔（oral cavity proper）とつながっている。3Dでは、歯（tooth）と歯肉の外側（lateral）の面から約3mm の厚さで、口唇（lips）と頬の筋（muscle）（頬筋（buccinator））までのすき間を示す（模式。生きた体では、ふだんはすき間がほとんど無い）。"
         },
         {
-          "id": "oral-cavity-proper", "ja": "固有口腔", "yomi": "こゆうこうくう", "en": "oral cavity proper", "la": "cavitas oris propria", "plate": "mouth-open", "level": 1,
+          "id": "oral-cavity-proper", "ja": "固有口腔", "yomi": "こゆうこうくう", "en": "oral cavity proper", "la": "cavitas oris propria", "parts": ["za:oral cavity proper"], "level": 1, "schematic": true, "color": "#6fbf8a", "xray": true, "veil": true, "tuck": true,
           "kanji": "口腔そのもの（歯列の内側）",
           "etym": "oral cavity「口腔」＋ proper「本来の」",
-          "note": "歯列（dental arch）の内側（medial）の口腔（oral cavity）。上は口蓋（palate）、下は舌（tongue）と口腔底（floor of mouth）で、後ろは口峡（fauces）で咽頭口部（oropharynx）へ続く。口腔底の舌下小丘（sublingual caruncle）に顎下腺管（submandibular duct）と舌下腺管が開く。"
+          "note": "歯列（dental arch）の内側（medial）の口腔（oral cavity）。上は口蓋（palate）、下は舌（tongue）と口腔底（floor of mouth）で、後ろは口峡（fauces）で咽頭口部（oropharynx）へ続く。口腔底の舌下小丘（sublingual caruncle）に顎下腺管（submandibular duct）と舌下腺管が開く。3Dでは、歯列の内側で、口蓋の下・舌と口腔底の上・口峡（口蓋舌弓（palatoglossal arch））より前の空所を示す（模式。この模型は舌と口蓋の間が少し開いている）。"
         },
         {
           "id": "fauces", "ja": "口峡", "yomi": "こうきょう", "en": "fauces", "enAlt": ["oropharyngeal isthmus"], "la": "fauces", "of": "soft-palate", "parts": ["za:soft palate", "za:uvula of palate", "tongue"], "level": 1,
@@ -1827,16 +1827,16 @@
           "note": "口腔（oral cavity）と咽頭口部（oropharynx）の境のせまい通り道。上は軟口蓋（soft palate）と口蓋垂（uvula）、両わきは口蓋舌弓（palatoglossal arch）、下は舌根（root of tongue）で囲まれる。飲み込むとき（嚥下の咽頭期）は軟口蓋が上がって咽頭鼻部（nasopharynx）をふさぎ、食べ物が鼻（nose）へ逆流しない。3Dでは口蓋垂の先・軟口蓋の下の縁・舌（tongue）の外側縁（lateral border）の後ろ（口蓋舌弓の付く所）で囲む輪として示す。"
         },
         {
-          "id": "palatoglossal-arch", "ja": "口蓋舌弓", "yomi": "こうがいぜっきゅう", "en": "palatoglossal arch", "enAlt": ["anterior pillar of fauces"], "la": "arcus palatoglossus", "plate": "mouth-open", "level": 1,
+          "id": "palatoglossal-arch", "ja": "口蓋舌弓", "yomi": "こうがいぜっきゅう", "en": "palatoglossal arch", "enAlt": ["anterior pillar of fauces"], "la": "arcus palatoglossus", "parts": ["za:palatoglossal arch"], "schematic": true, "color": "#c9636f", "tissue": "mucosa", "xray": true, "veil": true, "level": 1,
           "kanji": "口蓋から舌へ下る弓",
           "etym": "palato-「口蓋」＋ glossal「舌の」（ギリシャ語 glossa）＋ arch「弓」",
-          "note": "軟口蓋（soft palate）から舌（tongue）の側面へ下る前のひだ（fold）（前口蓋弓）。中に口蓋舌筋がある。口峡（fauces）の前の境で、後ろの口蓋咽頭弓（palatopharyngeal arch）との間のくぼみ（扁桃窩）に口蓋扁桃（palatine tonsil）がある。"
+          "note": "軟口蓋（soft palate）から舌（tongue）の側面へ下る前のひだ（fold）（前口蓋弓）。中に口蓋舌筋がある。口峡（fauces）の前の境で、後ろの口蓋咽頭弓（palatopharyngeal arch）との間のくぼみ（扁桃窩）に口蓋扁桃（palatine tonsil）がある。3Dでは、軟口蓋の下の縁から、口腔（oral cavity）と咽頭（pharynx）の空所の外側（lateral）の壁にそって舌の外側縁（lateral border）の後ろへ下る、太さ約3.4mm のひだとして示す（模式）。"
         },
         {
-          "id": "palatopharyngeal-arch", "ja": "口蓋咽頭弓", "yomi": "こうがいいんとうきゅう", "en": "palatopharyngeal arch", "enAlt": ["posterior pillar of fauces"], "la": "arcus palatopharyngeus", "plate": "mouth-open", "level": 1,
+          "id": "palatopharyngeal-arch", "ja": "口蓋咽頭弓", "yomi": "こうがいいんとうきゅう", "en": "palatopharyngeal arch", "enAlt": ["posterior pillar of fauces"], "la": "arcus palatopharyngeus", "parts": ["za:palatopharyngeal arch"], "schematic": true, "color": "#b5566a", "tissue": "mucosa", "xray": true, "veil": true, "level": 1,
           "kanji": "口蓋から咽頭へ下る弓",
           "etym": "palato-「口蓋」＋ pharyngeal「咽頭の」＋ arch「弓」",
-          "note": "軟口蓋（soft palate）から咽頭（pharynx）の側壁（lateral wall）へ下る後ろのひだ（fold）（後口蓋弓）。中に口蓋咽頭筋（palatopharyngeus）がある。口を開けると、口蓋舌弓（palatoglossal arch）の奥に見える。"
+          "note": "軟口蓋（soft palate）から咽頭（pharynx）の側壁（lateral wall）へ下る後ろのひだ（fold）（後口蓋弓）。中に口蓋咽頭筋（palatopharyngeus）がある。口を開けると、口蓋舌弓（palatoglossal arch）の奥に見える。3Dでは、口蓋垂（uvula）のわきの軟口蓋の後ろの縁から、口蓋咽頭筋の内側（medial）にそって咽頭の側壁を下るひだとして示す（模式）。"
         }
       ]
     },
