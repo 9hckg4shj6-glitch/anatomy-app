@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115、その4（会陰と骨盤の筋・肛門管・陰嚢など13語）で 102。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115、その4（会陰と骨盤の筋・肛門管・陰嚢など13語）で 102、その5（鼡径部・関節・腎傍脂肪体・第3大臼歯・爪の17語）で 85。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(102);
+    expect(todo).toBeLessThanOrEqual(85);
   });
 
   it("段階1 その1で3Dにした語は、形かピンを持つ", () => {
@@ -305,6 +305,47 @@ describe("模型とピンの欠けの台帳", () => {
     // 陰嚢・精巣鞘膜は精巣を包む。陰茎包皮は亀頭のまわり
     for (const id of ["scrotum", "tunica-vaginalis"]) expect(Math.abs(c(id)[1] - c("testis")[1]), id).toBeLessThan(0.02);
     expect(Math.hypot(...c("prepuce-of-penis").map((v, k) => v - c("glans-penis")[k]))).toBeLessThan(0.01);
+  });
+
+  it("段階3 その5の鼡径部・関節・腎傍脂肪体・第3大臼歯・爪は模式の形を持ち、並びが解剖どおり", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; center: number[]; homes?: string[] }> }).terms;
+    const both = (prefix: string, name: string) => [`${prefix}_left_${name}`, `${prefix}_right_${name}`];
+    const fingers = ["thumb", "index_finger", "middle_finger", "ring_finger", "little_finger"];
+    const want: Record<string, string[]> = {
+      "third-molar": ["Left_lower", "Left_upper", "Right_lower", "Right_upper"].map((q) => `XB_${q}_third_secondary_molar_tooth`),
+      nail: fingers.map((f) => `XB_nail_plate_of_right_${f}`),
+      "nail-plate": ["XB_nail_plate_of_right_index_finger"],
+      "nail-bed": ["XB_nail_bed_of_right_index_finger"],
+      "nail-matrix": ["XB_nail_matrix_of_right_index_finger"],
+      lunula: ["XB_lunula_of_right_index_finger"],
+      eponychium: ["XB_eponychium_of_right_index_finger"],
+      "nail-fold": ["XB_nail_fold_of_right_index_finger"],
+      "coracoacromial-ligament": both("XB", "coracoacromial_ligament"),
+      "subcutaneous-olecranon-bursa": both("XB", "subcutaneous_olecranon_bursa"),
+      "joint-articular-cartilage": ["femur", "tibia", "patella"].flatMap((b) => [`XB_articular_cartilage_of_left_${b}`, `XB_articular_cartilage_of_right_${b}`]),
+      "quadriceps-tendon": both("XB", "quadriceps_tendon"),
+      "pararenal-fat-body": both("ZX", "pararenal_fat_body"),
+      "deep-inguinal-ring": both("ZX", "deep_inguinal_ring"),
+      "inguinal-triangle": both("ZX", "inguinal_triangle"),
+      "femoral-ring": both("ZX", "femoral_ring"),
+      "lacunar-ligament": both("ZX", "lacunar_ligament"),
+    };
+    for (const [id, elements] of Object.entries(want)) expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+    // 局所解剖の鼡径部の4語の部品は筋系の GLB に入る
+    for (const id of ["deep-inguinal-ring", "inguinal-triangle", "femoral-ring", "lacunar-ligament"]) expect(terms[id].homes, id).toEqual(["muscular"]);
+    const c = (id: string) => terms[id].center;
+    // 第3大臼歯は第2大臼歯の奥（後ろ）
+    expect(c("third-molar")[2]).toBeLessThan(c("second-molar")[2] - 0.005);
+    // 大腿四頭筋腱は膝蓋骨の上、肘頭皮下包は尺骨の後ろ、腎傍脂肪体は腎臓の後ろ
+    expect(c("quadriceps-tendon")[1]).toBeGreaterThan(c("patella")[1]);
+    expect(c("subcutaneous-olecranon-bursa")[2]).toBeLessThan(c("ulna")[2]);
+    expect(c("pararenal-fat-body")[2]).toBeLessThan(c("kidney")[2]);
+    // 烏口肩峰靱帯は上腕骨頭の上（肩関節の高さ）
+    expect(c("coracoacromial-ligament")[1]).toBeGreaterThan(1.32);
+    // 鼡径部（右の部品の中心で比べる。x は本人の右が -x）: 深鼡径輪は鼡径三角の外側、大腿輪は鼡径靱帯の下で、裂孔靱帯の外側
+    const right = (id: string) => terms[id].elements.filter((e) => e.includes("_right_"));
+    expect(right("deep-inguinal-ring").length).toBe(1);
+    expect(c("deep-inguinal-ring")[1]).toBeGreaterThan(c("femoral-ring")[1] + 0.02);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

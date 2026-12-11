@@ -4,8 +4,10 @@
 // - 喉頭の中（LX_…、scripts/larynx/）: 声帯ひだ・前庭ひだ・声門裂・喉頭室・声門下腔
 // - 鼻中隔と硬口蓋（PL_…、scripts/palate/）: 鼻中隔・硬口蓋の粘膜と、それを除いた上の歯肉
 // - 手の種子骨（SH_…、scripts/sesamoid/hand.mjs）: 母指の中手指節関節の手のひら側の2個（模式の楕円体）
+// - 第3大臼歯・爪・烏口肩峰靱帯・肘頭皮下包・関節軟骨・大腿四頭筋腱（XB_…、scripts/more-shapes/。模型とピンの欠け 段階3 その5）
 // BodyParts3D の部品と同じ名前の部品（上の歯肉・眼球の中で切りそろえた視神経）は、その名前の BodyParts3D の部品をすべて置きかえる（readElements）。
-// 作り直し方: node scripts/<eye|larynx|palate>/export.mjs && python3 scripts/<eye|larynx|palate>/<eye|larynx|palate>.py、手の種子骨は node scripts/sesamoid/hand.mjs
+// 作り直し方: node scripts/<eye|larynx|palate>/export.mjs && python3 scripts/<eye|larynx|palate>/<eye|larynx|palate>.py、手の種子骨は node scripts/sesamoid/hand.mjs、
+// XB_ は node scripts/more-shapes/export.mjs && python3 scripts/more-shapes/more_shapes.py
 // ボクセルから作った面は点が多いので、読むときに ERROR（m）のずれまで減らす。
 import fs from "node:fs";
 import path from "node:path";
@@ -18,6 +20,8 @@ const SETS = [
   { file: "data-raw/larynx/parts.json", error: 0.00004 },
   { file: "data-raw/palate/parts.json", error: 0.00008 },
   { file: "data-raw/sesamoid/parts.json", error: 0.00002 },
+  // 部品ごとのずれ（error、m）は parts.json に書く
+  { file: "data-raw/more-shapes/made.json", error: 0.00005 },
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {
@@ -26,6 +30,8 @@ export function madeDetail(id) {
   if (id.startsWith("LX_")) return 0.00003;
   // 手の種子骨は直径 4mm ほどの楕円体なので、骨格の決まり（0.1mm）で減らすと角張る
   if (id.startsWith("SH_")) return 0.00002;
+  // 爪の各部は厚さ 0.1〜0.6mm の層なので、系統の決まりで減らすと層が重なる
+  if (/^XB_(nail|lunula|eponychium)/.test(id)) return 0.00001;
   return null;
 }
 
@@ -41,7 +47,7 @@ function read() {
       console.warn(`${set.file} がありません（緻密なモデル その3）。scripts/made/index.mjs の作り直し方で作ります`);
       continue;
     }
-    for (const p of JSON.parse(fs.readFileSync(file, "utf8")).parts) parts.push({ ...p, error: p.id.startsWith("EY_optic_nerve") ? set.nerve : set.error });
+    for (const p of JSON.parse(fs.readFileSync(file, "utf8")).parts) parts.push({ ...p, error: p.id.startsWith("EY_optic_nerve") ? set.nerve : p.error ?? set.error });
   }
   return parts;
 }

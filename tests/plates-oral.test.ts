@@ -43,7 +43,9 @@ describe("口腔・横隔膜と骨盤底の臓器の図と平面図", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
     expect(on("enamel")).toBe("tooth-structure");
     expect(on("periodontal-ligament")).toBe("tooth-structure");
-    expect(on("third-molar")).toBe("teeth");
+    // 第3大臼歯は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その5）
+    expect(on("third-molar")).toBeUndefined();
+    expect(termById.get("third-molar")?.parts).toEqual(["* third secondary molar tooth"]);
     expect(on("deciduous-teeth")).toBe("teeth");
     expect(termById.get("vallate-papillae")?.of).toBe("tongue");
     expect(on("vallate-papillae")).toBeUndefined();

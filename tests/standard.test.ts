@@ -90,9 +90,10 @@ describe("標準のコース", () => {
     // 胸管と乳び槽も 2026-12-09 に道すじの管にして3Dのレッスンになった。臓器の図「リンパ系と脾臓」の中で、ほかは図のレッスンなのでまとめない。
     // 腕神経叢の外側・内側神経束（2語）も同じ日に道すじの管にして3Dのレッスンになった。臓器の図「腕神経叢」のレッスンはこれだけなのでまとめない。
     // 嗅球・嗅索も 2026-12-10 に嗅神経の形を分けて3Dにし、「脳の底面と大脳動脈輪」（3語）は3Dのレッスンになった。臓器の図「脳」の中で、ほかは図のレッスンなのでまとめない。
-    // 会陰の筋（標準コースでは3語）も 2026-12-11 に3Dの模式の形にして3Dのレッスンになった。臓器の図「横隔膜と骨盤底・会陰」の中で、ほかは横隔膜のレッスンなのでまとめない）
+    // 会陰の筋（標準コースでは3語）も 2026-12-11 に3Dの模式の形にして3Dのレッスンになった。臓器の図「横隔膜と骨盤底・会陰」の中で、ほかは横隔膜のレッスンなのでまとめない。
+    // 肘の滑液包・膝関節の関節腔と滑液包・鼡径管の入口と鼡径三角も 2026-12-11 に3Dの模式の形にして3Dのレッスンになった〈段階3 その5〉。臓器の図「肘」「膝関節」「通り道」のレッスンはそれぞれこれだけなのでまとめない）
     const tiny = pathUnits().filter((unit) => unit.terms.length <= 3).map((unit) => unit.id);
-    expect(tiny).toEqual(["mus-diaphragm-parts", "lymph-thoracic-duct", "uro-pelvic-floor", "uro-perineal-muscles", "nerv-brain-base", "nerv-brachial-cords"]);
+    expect(tiny).toEqual(["joint-elbow-bursae", "joint-knee-bursae", "mus-diaphragm-parts", "lymph-thoracic-duct", "uro-pelvic-floor", "uro-perineal-muscles", "nerv-brain-base", "nerv-brachial-cords", "reg-inguinal-ring"]);
     // 膝の動脈（1語）は「下肢の動脈の枝と静脈」に入る
     const merged = courseLesson("cv-knee-arteries")!;
     expect(merged.id).toBe("cv-branch-leg");

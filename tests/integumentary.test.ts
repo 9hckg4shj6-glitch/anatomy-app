@@ -7,7 +7,11 @@ describe("外皮（平面図の語）", () => {
 
   it("外皮の語はみな平面図の語で、皮膚の図（乳房と乳腺の語は乳房の図）の上にある", () => {
     expect(skin.length).toBeGreaterThanOrEqual(30);
-    for (const term of skin) {
+    // 爪の7語は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その5）。爪半月・爪上皮は形が小さいので図の棚の語として爪の図に載る
+    const nail = ["nail", "nail-plate", "nail-bed", "nail-matrix", "lunula", "eponychium", "nail-fold"];
+    for (const id of nail) expect(termById.get(id)?.parts?.length, id).toBeGreaterThan(0);
+    for (const id of ["lunula", "eponychium"]) expect(plateOfTerm(termById.get(id)!)?.plate.id).toBe("nail");
+    for (const term of skin.filter((item) => !nail.includes(item.id))) {
       expect(term.plate).toBeTruthy();
       expect(plateOfTerm(term)?.organ.id).toBe(term.unit === "integ-breast" ? "breast" : "skin");
       expect(isDrawn(term)).toBe(true);

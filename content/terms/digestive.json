@@ -1712,10 +1712,10 @@
         },
         {
           "id": "third-molar", "ja": "第3大臼歯", "yomi": "だいさんだいきゅうし", "en": "third molar", "enAlt": ["wisdom tooth"], "la": "dens molaris tertius",
-          "plate": "teeth", "level": 2,
+          "parts": ["* third secondary molar tooth"], "from": [-1, 0.15, 0.25], "level": 2, "schematic": true, "color": "#f1ead9", "tissue": "tooth",
           "kanji": "3番目の大臼歯",
           "etym": "third「3番目の」＋ molar「臼歯」（ラテン語 mola「臼」）。wisdom tooth「知恵の歯」（分別のつく年ごろに生える）",
-          "note": "歯列（dental arch）のいちばん奥の大臼歯（molars）（8番）で、親知らず（wisdom tooth）・智歯ともいう。永久歯（permanent teeth）でいちばん遅く（17〜21歳ごろ）生え、生えない人や4本そろわない人も多い。あご（jaw）に場所が足りないと斜めに埋まったり（埋伏歯）、まわりの歯肉（gingiva）が炎症（inflammation）を起こしたり（智歯周囲炎）する。"
+          "note": "歯列（dental arch）のいちばん奥の大臼歯（molars）（8番）で、親知らず（wisdom tooth）・智歯ともいう。永久歯（permanent teeth）でいちばん遅く（17〜21歳ごろ）生え、生えない人や4本そろわない人も多い。あご（jaw）に場所が足りないと斜めに埋まったり（埋伏歯）、まわりの歯肉（gingiva）が炎症（inflammation）を起こしたり（智歯周囲炎）する。3Dでは、第2大臼歯（second molar）の形を少し小さくして、歯列にそって第2大臼歯のすぐ奥に置いた模式の形で、上下左右の4本を示す（実際の形・向き・生え方は人によって大きく違う）。"
         },
         {
           "id": "deciduous-teeth", "ja": "乳歯", "yomi": "にゅうし", "en": "deciduous teeth", "enAlt": ["primary teeth","milk teeth","baby teeth"], "la": "dentes decidui",

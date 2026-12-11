@@ -247,10 +247,10 @@
           "note": "脂肪被膜（perirenal fat capsule）の外を包む膜（membrane）（ジェロタ筋膜（Gerota fascia））。腎筋膜は前葉（anterior layer）と後葉（posterior layer）からなり、腎臓（kidney）・副腎（suprarenal gland）・脂肪被膜を一緒に包む。前葉と後葉は上（副腎の上）と外側（lateral）で合わさるが、下は閉じずに尿管（ureter）と精巣（testis）（卵巣（ovary））動静脈（artery and vein）を通す。前葉は腹大動脈（abdominal aorta）と下大静脈（inferior vena cava）の前を通って反対側（contralateral side）に続く。前葉の前は腹膜（peritoneum）、後葉の後ろは腎傍脂肪体（pararenal fat body）。"
         },
         {
-          "id": "pararenal-fat-body", "ja": "腎傍脂肪体", "yomi": "じんぼうしぼうたい", "en": "pararenal fat body", "enAlt": ["paranephric fat", "pararenal fat"], "la": "corpus adiposum pararenale", "plate": "renal-fascia-section", "level": 3,
+          "id": "pararenal-fat-body", "ja": "腎傍脂肪体", "yomi": "じんぼうしぼうたい", "en": "pararenal fat body", "enAlt": ["paranephric fat", "pararenal fat"], "la": "corpus adiposum pararenale", "parts": ["za:pararenal fat body"], "level": 3, "from": [0, 0.1, -1], "schematic": true, "color": "#f2d98a", "xray": true, "veil": true,
           "kanji": "腎臓のそば（傍）の脂肪の塊",
           "etym": "para-「そば」＋ renal「腎臓の」",
-          "note": "腎筋膜（renal fascia）の後葉（posterior layer）の後ろ（腎筋膜と腰方形筋（quadratus lumborum）・大腰筋（psoas major）を包む横筋筋膜（transversalis fascia）の間）にある脂肪（fat）。腎臓（kidney）の後ろと下で厚い。脂肪被膜（perirenal fat capsule）（腎筋膜の中）とは別の層。"
+          "note": "腎筋膜（renal fascia）の後葉（posterior layer）の後ろ（腎筋膜と腰方形筋（quadratus lumborum）・大腰筋（psoas major）を包む横筋筋膜（transversalis fascia）の間）にある脂肪（fat）。腎臓（kidney）の後ろと下で厚い。脂肪被膜（perirenal fat capsule）（腎筋膜の中）とは別の層。3Dでは、腎筋膜の後ろと後腹壁（posterior abdominal wall）の筋（muscle）（腰方形筋・大腰筋・腹横筋（transversus abdominis））の間のすき間として示す（模式。ふだんは薄く透かす）。"
         }
       ]
     },

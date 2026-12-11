@@ -13,6 +13,7 @@ import { loadMeninges } from "../meninges/index.mjs";
 import { loadPeritoneum } from "../peritoneum/index.mjs";
 import { loadOral } from "../oral/index.mjs";
 import { loadPerineum } from "../perineum/index.mjs";
+import { loadMoreShapes } from "../more-shapes/index.mjs";
 import { gangliaNames, makeGanglia } from "../nerves/ganglia.mjs";
 import { pathNames, makePaths } from "../paths/index.mjs";
 
@@ -107,7 +108,7 @@ function clip(positions, indices, keep) {
  */
 export async function loadZa(bpNames, bpMesh) {
   // 呼んだ側があとで Z-Anatomy の名前を同じ Map に足すので、BodyParts3D の名前をここで写しておく（道すじの目印を名前で引くため）
-  // （2回目に呼ばれるときは混ざっていることがあるので、Z-Anatomy から作った部品 ZA_・ZS_・ZP_・ZK_・ZL_・ZE_・ZM_・ZR_・ZO_・ZG_ を除く）
+  // （2回目に呼ばれるときは混ざっていることがあるので、Z-Anatomy から作った部品 ZA_・ZS_・ZP_・ZK_・ZL_・ZE_・ZM_・ZR_・ZO_・ZG_・ZX_ を除く）
   const bpOnly = new Map([...bpNames].filter(([id]) => !/^Z[A-Z]_/.test(id)));
   const all = [];
   const ids = new Set();
@@ -159,6 +160,9 @@ export async function loadZa(bpNames, bpMesh) {
   // 会陰の浅い筋・肛門管・坐骨肛門窩・外尿道括約筋・尿道球腺、陰嚢・陰茎包皮・精巣挙筋・精巣鞘膜（scripts/perineum/）
   const perineum = await loadPerineum();
   for (const [id, name] of perineum.names) names.set(id, name);
+  // 鼡径三角・深鼡径輪・大腿輪・裂孔靱帯と腎傍脂肪体（scripts/more-shapes/。模型とピンの欠け 段階3 その5）
+  const more = await loadMoreShapes();
+  for (const [id, name] of more.names) names.set(id, name);
   // 交感神経幹の神経節の模式の形（Z-Anatomy の幹の上に作る。scripts/nerves/ganglia.mjs）
   const ganglia = gangliaNames();
   for (const [id, name] of ganglia) names.set(id, name);
@@ -234,6 +238,7 @@ export async function loadZa(bpNames, bpMesh) {
     if (peritoneum.has(id)) return peritoneum.mesh(id);
     if (oral.has(id)) return oral.mesh(id);
     if (perineum.has(id)) return perineum.mesh(id);
+    if (more.has(id)) return more.mesh(id);
     if (pathIds.has(id)) return pathOf(id);
     if (ganglia.has(id)) {
       const [, slug, side] = id.match(/^ZS_(.+)_([rl])$/);

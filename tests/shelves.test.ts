@@ -37,7 +37,9 @@ describe("語の棚（docs/学びやすさ.md の案1）", () => {
     await withMode("detail", () => {
       const path = pathUnits();
       expect(path.some((unit) => unit.id === "tis-levels")).toBe(false);
-      expect(path.some((unit) => unit.system === "tissues" || unit.system === "integumentary")).toBe(false);
+      // 爪のレッスン（integ-nail）は 2026-12-11 に3Dの模式の形にして3Dのレッスンになった（docs/模型とピンの欠け.md 段階3 その5）
+      expect(path.some((unit) => unit.system === "tissues" || (unit.system === "integumentary" && unit.id !== "integ-nail"))).toBe(false);
+      expect(path.some((unit) => unit.id === "integ-nail")).toBe(true);
       expect(path.length).toBeGreaterThan(200);
       // 次のレッスンも道すじから（最後に学んだのが図のレッスンでも）
       const tissue = units.find((unit) => unit.id === "tis-levels")!;

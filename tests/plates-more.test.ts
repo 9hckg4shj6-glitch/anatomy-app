@@ -67,7 +67,9 @@ describe("主要な臓器と大事な所の平面図", () => {
     // 外側・内側神経束は 2026-12-09 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その4）
     expect(on("lateral-cord-of-brachial-plexus")).toBeUndefined();
     expect(on("synovial-membrane")).toBe("shoulder-coronal");
-    expect(on("subcutaneous-olecranon-bursa")).toBe("elbow-sagittal");
+    // 肘頭皮下包は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その5。平面図 elbow-sagittal には名前として残る）
+    expect(on("subcutaneous-olecranon-bursa")).toBeUndefined();
+    expect(termById.get("subcutaneous-olecranon-bursa")?.parts).toEqual(["subcutaneous olecranon bursa"]);
   });
 
   it("副腎皮質の3層と甲状腺の細胞にホルモンがある（ホルモンの問い方）", () => {

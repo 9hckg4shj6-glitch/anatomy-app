@@ -166,46 +166,46 @@
       "intro": ["爪（nail）は表皮（epidermis）の角質層（stratum corneum）が変化した固い板。上の図は指先（fingertip）を背側（dorsal）から、下の図は指先の縦の断面（section）（左が指先）。"],
       "terms": [
         {
-          "id": "nail", "ja": "爪", "yomi": "つめ", "en": "nail", "la": "unguis", "plate": "nail", "level": 1,
+          "id": "nail", "ja": "爪", "yomi": "つめ", "en": "nail", "la": "unguis", "parts": ["nail plate of right *"], "level": 1, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#efc9bf",
           "kanji": "爪（指先をおおう固いもの）",
           "etym": "unguis「爪」（ラテン語）。ungual「爪の」",
-          "note": "手足（limbs）の指（digit）の末節の背側（dorsal）をおおう、ケラチン（keratin）でできた固い板（表皮（epidermis）の付属器（appendages））。指先（fingertip）を守り、細かい物をつまむのを助ける。手（hand）の爪は1日に約0.1mmのびる。爪の色（爪床（nail bed）の血の色）は貧血やチアノーゼ（cyanosis）を見る手がかり。"
+          "note": "手足（limbs）の指（digit）の末節の背側（dorsal）をおおう、ケラチン（keratin）でできた固い板（表皮（epidermis）の付属器（appendages））。指先（fingertip）を守り、細かい物をつまむのを助ける。手（hand）の爪は1日に約0.1mmのびる。爪の色（爪床（nail bed）の血の色）は貧血やチアノーゼ（cyanosis）を見る手がかり。3Dでは、右手の5本の指の爪甲（nail plate）で示す（模式。爪の各部は示指（index finger）で示す）。"
         },
         {
-          "id": "nail-plate", "ja": "爪甲", "yomi": "そうこう", "en": "nail plate", "la": "corpus unguis", "plate": "nail", "level": 2,
+          "id": "nail-plate", "ja": "爪甲", "yomi": "そうこう", "en": "nail plate", "la": "corpus unguis", "parts": ["nail plate of right index finger"], "level": 2, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#efc9bf",
           "kanji": "爪の甲（よろい・板）",
           "etym": "plate「板」",
-          "note": "ふつう「爪（nail）」と呼ぶ固い板の部分。死んだ角化細胞（keratinocyte）が固く重なってでき、下の爪床（nail bed）の上をすべるように先へのびる。"
+          "note": "ふつう「爪（nail）」と呼ぶ固い板の部分。死んだ角化細胞（keratinocyte）が固く重なってでき、下の爪床（nail bed）の上をすべるように先へのびる。3Dでは、右手の示指（index finger）の爪で示す（模式）。根もとの爪根（nail root）は後爪郭（proximal nail fold）の下に入る。"
         },
         {
-          "id": "nail-bed", "ja": "爪床", "yomi": "そうしょう", "en": "nail bed", "la": "lectus unguis", "plate": "nail", "level": 2,
+          "id": "nail-bed", "ja": "爪床", "yomi": "そうしょう", "en": "nail bed", "la": "lectus unguis", "parts": ["nail bed of right index finger"], "level": 2, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#d9737d", "xray": true,
           "kanji": "爪の床（爪甲がのる所）",
           "etym": "lectus「寝床」（ラテン語）",
-          "note": "爪甲（nail plate）の下の表皮（epidermis）と真皮（dermis）。血管（blood vessel）が多く、爪（nail）がピンク色に見えるのはこの血の色。爪甲としっかり付いている。"
+          "note": "爪甲（nail plate）の下の表皮（epidermis）と真皮（dermis）。血管（blood vessel）が多く、爪（nail）がピンク色に見えるのはこの血の色。爪甲としっかり付いている。3Dでは、示指（index finger）の爪甲の下で、爪半月（lunula）より先から指先（fingertip）の手前（爪下皮）までの層として示す（模式）。"
         },
         {
-          "id": "nail-matrix", "ja": "爪母", "yomi": "そうぼ", "en": "nail matrix", "la": "matrix unguis", "plate": "nail", "level": 2,
+          "id": "nail-matrix", "ja": "爪母", "yomi": "そうぼ", "en": "nail matrix", "la": "matrix unguis", "parts": ["nail matrix of right index finger"], "level": 2, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#a2577f", "xray": true,
           "kanji": "爪を生む母（もと）",
           "etym": "matrix「母体・子宮」（ラテン語）",
-          "note": "爪（nail）の根もと（爪根（nail root））の下にある、細胞（cell）が盛んに分裂して爪甲（nail plate）をつくる所。ここが傷つくと爪が生えなくなったり変形したりする。前の端が爪半月（lunula）として白く見える。"
+          "note": "爪（nail）の根もと（爪根（nail root））の下にある、細胞（cell）が盛んに分裂して爪甲（nail plate）をつくる所。ここが傷つくと爪が生えなくなったり変形したりする。前の端が爪半月（lunula）として白く見える。3Dでは、示指（index finger）の爪根と爪半月の下の層として示す（模式）。"
         },
         {
-          "id": "lunula", "ja": "爪半月", "yomi": "そうはんげつ", "en": "lunula", "la": "lunula", "plate": "nail", "level": 3,
+          "id": "lunula", "ja": "爪半月", "yomi": "そうはんげつ", "en": "lunula", "la": "lunula", "parts": ["lunula of right index finger"], "level": 3, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#fbf6ee",
           "kanji": "爪の半月の形をした白い所",
           "etym": "lunula「小さな月」（ラテン語 luna「月」）",
-          "note": "爪（nail）の根もとに見える半月形の白い所。下の爪母（nail matrix）が厚く、血の色が透けにくいので白く見える。親指（thumb）でよく見える。"
+          "note": "爪（nail）の根もとに見える半月形の白い所。下の爪母（nail matrix）が厚く、血の色が透けにくいので白く見える。親指（thumb）でよく見える。3Dでは、示指（index finger）の爪甲（nail plate）の根もとの白い半月形として示す（模式）。"
         },
         {
-          "id": "eponychium", "ja": "爪上皮", "yomi": "そうじょうひ", "en": "eponychium", "enAlt": ["cuticle"], "la": "eponychium", "plate": "nail", "level": 3,
+          "id": "eponychium", "ja": "爪上皮", "yomi": "そうじょうひ", "en": "eponychium", "enAlt": ["cuticle"], "la": "eponychium", "parts": ["eponychium of right index finger"], "level": 3, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#ead7c0",
           "kanji": "爪の上の皮",
           "etym": "epi-「上」＋ onyx「爪」（ギリシャ語）",
-          "note": "爪（nail）の根もとをおおう爪郭（nail fold）の縁から、爪甲（nail plate）の上にのびる薄い角質（stratum corneum）（いわゆる甘皮（cuticle））。爪の根もとに水や病原体が入るのを防ぐ。"
+          "note": "爪（nail）の根もとをおおう爪郭（nail fold）の縁から、爪甲（nail plate）の上にのびる薄い角質（stratum corneum）（いわゆる甘皮（cuticle））。爪の根もとに水や病原体が入るのを防ぐ。3Dでは、示指（index finger）の後爪郭（proximal nail fold）の縁から爪甲の上へのびる薄い帯として示す（模式）。"
         },
         {
-          "id": "nail-fold", "ja": "爪郭", "yomi": "そうかく", "en": "nail fold", "enAlt": ["proximal nail fold"], "la": "vallum unguis", "plate": "nail", "level": 3,
+          "id": "nail-fold", "ja": "爪郭", "yomi": "そうかく", "en": "nail fold", "enAlt": ["proximal nail fold"], "la": "vallum unguis", "parts": ["nail fold of right index finger"], "level": 3, "from": [-0.3, -0.6, -0.75], "schematic": true, "color": "#e3a98c",
           "kanji": "爪をかこむ郭（かこい）",
           "etym": "vallum「土手・塁」（ラテン語）",
-          "note": "爪甲（nail plate）の根もとと両わきをかこむ皮膚（skin）のひだ（fold）。根もとのひだ（後爪郭（proximal nail fold））の下に爪根（nail root）と爪母（nail matrix）が入りこむ。爪郭が化膿したものが爪囲炎（paronychia）（ひょう疽）。"
+          "note": "爪甲（nail plate）の根もとと両わきをかこむ皮膚（skin）のひだ（fold）。根もとのひだ（後爪郭（proximal nail fold））の下に爪根（nail root）と爪母（nail matrix）が入りこむ。爪郭が化膿したものが爪囲炎（paronychia）（ひょう疽）。3Dでは、示指（index finger）の爪甲の根もとをおおう後爪郭と両わきの側爪郭を、ひと続きのひだとして示す（模式。指（finger）の皮膚の形は示さない）。"
         }
       ]
     },

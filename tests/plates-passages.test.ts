@@ -47,8 +47,11 @@ describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根�
     expect(termById.get("venous-angle")?.of).toBe("brachiocephalic-vein");
     expect(on("venous-angle")).toBeUndefined();
     expect(termById.get("right-lymphatic-duct")?.plate).toBeUndefined();
-    expect(on("deep-inguinal-ring")).toBe("inguinal-posterior");
-    expect(on("inguinal-triangle")).toBe("inguinal-posterior");
+    // 深鼡径輪・鼡径三角・大腿輪は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その5。平面図には名前として残る）。
+    // 大腿輪は3Dの形が小さいので、図の棚の語としてこの図に載る
+    for (const id of ["deep-inguinal-ring", "inguinal-triangle", "femoral-ring"]) expect(termById.get(id)?.parts?.[0], id).toMatch(/^za:/);
+    expect(on("deep-inguinal-ring")).toBeUndefined();
+    expect(on("inguinal-triangle")).toBeUndefined();
     expect(on("femoral-ring")).toBe("inguinal-posterior");
   });
 

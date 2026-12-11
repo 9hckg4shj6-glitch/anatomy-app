@@ -616,10 +616,10 @@
         },
         {
           "id": "coracoacromial-ligament", "ja": "烏口肩峰靱帯", "yomi": "うこうけんぽうじんたい", "en": "coracoacromial ligament", "la": "ligamentum coracoacromiale",
-          "plate": "shoulder-coronal", "level": 2,
+          "parts": ["coracoacromial ligament"], "level": 2, "schematic": true,
           "kanji": "烏口突起と肩峰を結ぶ靱帯",
           "etym": "coraco-「烏口突起の」＋ acromial「肩峰の」",
-          "note": "肩甲骨（scapula）の烏口突起（coracoid process）と肩峰（acromion）の間に張る三角形の強い靱帯（ligament）。肩峰・烏口突起とともに肩関節（shoulder joint）の上の屋根（烏口肩峰アーチ）をつくり、上腕骨頭（head of humerus）が上へ外れるのを防ぐ。腕（arm）を上げるとアーチ（arch）と上腕骨頭の間で棘上筋（supraspinatus）の腱（tendon）と肩峰下包（subacromial bursa）がはさまれ、痛む（インピンジメント症候群）。"
+          "note": "肩甲骨（scapula）の烏口突起（coracoid process）と肩峰（acromion）の間に張る三角形の強い靱帯（ligament）。肩峰・烏口突起とともに肩関節（shoulder joint）の上の屋根（烏口肩峰アーチ）をつくり、上腕骨頭（head of humerus）が上へ外れるのを防ぐ。腕（arm）を上げるとアーチ（arch）と上腕骨頭の間で棘上筋（supraspinatus）の腱（tendon）と肩峰下包（subacromial bursa）がはさまれ、痛む（インピンジメント症候群）。3Dでは、烏口突起の外側縁（lateral border）から肩峰の先へ張る、厚さ約2mmの三角形の板として示す（模式）。"
         }
       ]
     },
@@ -631,10 +631,10 @@
       "terms": [
         {
           "id": "subcutaneous-olecranon-bursa", "ja": "肘頭皮下包", "yomi": "ちゅうとうひかほう", "en": "subcutaneous olecranon bursa", "enAlt": ["olecranon bursa"], "la": "bursa subcutanea olecrani",
-          "plate": "elbow-sagittal", "level": 2,
+          "parts": ["subcutaneous olecranon bursa"], "level": 2, "from": [0, 0.2, -1], "schematic": true, "color": "#9fc2da",
           "kanji": "肘頭の皮下の滑液包",
           "etym": "subcutaneous「皮下の」＋ olecranon「肘頭」（ギリシャ語 olene「肘」＋ kranion「頭」）",
-          "note": "尺骨（ulna）の肘頭（olecranon）の後ろと皮膚（skin）の間にある滑液包（bursa）。肘（elbow）をついても皮膚が肘頭の上を滑るようにする。肘を強くぶつけたり、机にひじをつく仕事を続けたりすると、腫れてぶよぶよになる（肘頭滑液包炎、学生肘）。"
+          "note": "尺骨（ulna）の肘頭（olecranon）の後ろと皮膚（skin）の間にある滑液包（bursa）。肘（elbow）をついても皮膚が肘頭の上を滑るようにする。肘を強くぶつけたり、机にひじをつく仕事を続けたりすると、腫れてぶよぶよになる（肘頭滑液包炎、学生肘）。3Dでは、肘頭とそこに付く上腕三頭筋（triceps brachii）の腱（tendon）の後ろの面に載る、平たい袋として示す（模式。実物はつぶれていて、腫れるとふくらむ）。"
         },
         {
           "id": "subtendinous-bursa-of-triceps-brachii", "ja": "上腕三頭筋腱下包", "yomi": "じょうわんさんとうきんけんかほう", "en": "subtendinous bursa of triceps brachii", "la": "bursa subtendinea musculi tricipitis brachii",
@@ -877,17 +877,17 @@
         },
         {
           "id": "joint-articular-cartilage", "ja": "関節軟骨", "yomi": "かんせつなんこつ", "en": "articular cartilage", "la": "cartilago articularis",
-          "plate": "knee-tibia-top", "level": 1,
+          "parts": ["articular cartilage of femur", "articular cartilage of tibia", "articular cartilage of patella"], "level": 1, "schematic": true,
           "kanji": "関節面をおおう軟骨",
           "etym": "articular「関節の」＋ cartilage「軟骨」",
-          "note": "骨（bone）の関節面（articular surface）をおおう、厚さ数mmの硝子軟骨（hyaline cartilage）。表面がなめらかで骨どうしの摩擦を減らし、衝撃をやわらげる。血管（blood vessel）も神経（nerve）も無く、関節腔（joint cavity）の滑液（synovial fluid）から栄養を受けるので、すり減ると治りにくい（変形性膝関節症）。脛骨（tibia）の上面（superior surface）では、内側顆（medial condyle）と外側顆（lateral condyle）の関節軟骨のまわりを内側半月（medial meniscus）・外側半月（lateral meniscus）が囲む。"
+          "note": "骨（bone）の関節面（articular surface）をおおう、厚さ数mmの硝子軟骨（hyaline cartilage）。表面がなめらかで骨どうしの摩擦を減らし、衝撃をやわらげる。血管（blood vessel）も神経（nerve）も無く、関節腔（joint cavity）の滑液（synovial fluid）から栄養を受けるので、すり減ると治りにくい（変形性膝関節症）。脛骨（tibia）の上面（superior surface）では、内側顆（medial condyle）と外側顆（lateral condyle）の関節軟骨のまわりを内側半月（medial meniscus）・外側半月（lateral meniscus）が囲む。3Dでは、膝関節（knee joint）の大腿骨（femur）・脛骨・膝蓋骨（patella）の関節面の軟骨（cartilage）として示す（模式。この模型は骨どうしのすき間が狭いので、厚みの一部を骨の面の内側（medial）に入れた）。"
         },
         {
           "id": "quadriceps-tendon", "ja": "大腿四頭筋腱", "yomi": "だいたいしとうきんけん", "en": "quadriceps tendon", "enAlt": ["tendon of quadriceps femoris"], "la": "tendo musculi quadricipitis femoris",
-          "plate": "knee-anterior", "level": 1,
+          "parts": ["quadriceps tendon"], "level": 1, "schematic": true, "color": "#d6cdb8",
           "kanji": "大腿四頭筋の腱",
           "etym": "quadriceps「四つの頭」＋ tendon「腱」",
-          "note": "大腿四頭筋（quadriceps femoris）の4つの頭（大腿直筋（rectus femoris）・外側広筋（vastus lateralis）・内側広筋（vastus medialis）・中間広筋（vastus intermedius））がまとまってできる腱（tendon）。膝蓋骨（patella）の上の縁（膝蓋骨底（base of patella））に付き、膝蓋骨の前を包んで膝蓋靱帯（patellar ligament）に続く。膝蓋骨は、この腱の中にできた種子骨（sesamoid bone）とみなされる。膝蓋腱反射（patellar reflex）は、膝蓋靱帯をたたいて大腿四頭筋を急に伸ばして起こす。"
+          "note": "大腿四頭筋（quadriceps femoris）の4つの頭（大腿直筋（rectus femoris）・外側広筋（vastus lateralis）・内側広筋（vastus medialis）・中間広筋（vastus intermedius））がまとまってできる腱（tendon）。膝蓋骨（patella）の上の縁（膝蓋骨底（base of patella））に付き、膝蓋骨の前を包んで膝蓋靱帯（patellar ligament）に続く。膝蓋骨は、この腱の中にできた種子骨（sesamoid bone）とみなされる。膝蓋腱反射（patellar reflex）は、膝蓋靱帯をたたいて大腿四頭筋を急に伸ばして起こす。3Dでは、大腿直筋の下の端から膝蓋骨底へ向かう平たい帯と、膝蓋骨の前をおおう薄い層として示す（模式。この模型の筋（muscle）の形は腱の部分も含む）。"
         },
         {
           "id": "semimembranosus-bursa", "ja": "半膜様筋包", "yomi": "はんまくようきんほう", "en": "semimembranosus bursa", "la": "bursa musculi semimembranosi",
