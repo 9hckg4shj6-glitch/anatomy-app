@@ -1,6 +1,7 @@
 import { db, nowIso } from "../db";
 import { h } from "../dom";
 import { preferences } from "../settings";
+import { coachTurn } from "./coach";
 
 /** db.settings のキー。見た回数（「わかった」で閉じたら -1） */
 export const STAGE_TIP_KEY = "stageTip";
@@ -16,16 +17,22 @@ export function nextTipCount(saved: unknown): number | null {
 /**
  * 3Dの右上の ⤢・?・向きの目印の説明（docs/普段使い.md「画面の分かりにくさの見直し」）。3Dを動かして見る画面（レッスン・図鑑・臓器の図）を
  * はじめのうちに開いたとき、向きの目印の左に吹き出しで出す。とくに「右」が画面の左にあるわけ（向かい合って見ている）。
- * 「わかった」で閉じればもう出さない。閉じなくても STAGE_TIP_TIMES 回で出さなくなる。画面を移ると消す
+ * 「わかった」で閉じればもう出さない。閉じなくても STAGE_TIP_TIMES 回で出さなくなる。画面を移ると消す。
+ * ほかの案内（系統の吹き出し）とは重ねない（src/ui/coach.ts。この吹き出しが先、閉じたら次）
  */
 export async function stageTip(stage: HTMLElement, signal: AbortSignal): Promise<void> {
+  const turn = coachTurn(signal);
   const count = nextTipCount((await db.settings.get(STAGE_TIP_KEY))?.value);
-  if (count === null || signal.aborted) return;
+  if (count === null || signal.aborted || !(await turn.ready)) {
+    turn.done();
+    return;
+  }
   void db.settings.put({ key: STAGE_TIP_KEY, value: count, updatedAt: nowIso() });
   const close = h("button", {
     class: "stage-tip-close", type: "button",
     onClick: () => {
       tip.remove();
+      turn.done();
       void db.settings.put({ key: STAGE_TIP_KEY, value: -1, updatedAt: nowIso() });
     },
   }, "わかった");

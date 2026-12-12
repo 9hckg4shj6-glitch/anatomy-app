@@ -16,23 +16,24 @@ const ORGAN_IMG = `${import.meta.env.BASE_URL}organs/`;
 /** 動きを減らす設定の端末か */
 export const reducedMotion = (): boolean => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false;
 
-/** 下のタブの絵（index.html の #tabbar と同じ） */
+/** 下のタブの絵（index.html の #tabbar と同じ）。settings はタブではなく上の帯の歯車（2026-12-12 から） */
 const TAB_ICON = {
   today: `<rect x="4" y="5" width="16" height="15" rx="3"/><path d="M8 3v4M16 3v4M4 10h16"/>`,
   study: `<path d="M12 6.5C10 5 7.3 4.5 4 4.8v13.4c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7V4.8c-3.3-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.4"/>`,
   look: `<circle cx="10.5" cy="10.5" r="6.2"/><path d="m15.2 15.2 5 5"/>`,
-  play: `<path d="M7.5 8h9a4 4 0 0 1 3.9 4.9l-.9 3.9a2.3 2.3 0 0 1-4 .9L13.9 16h-3.8l-1.6 1.7a2.3 2.3 0 0 1-4-.9l-.9-3.9A4 4 0 0 1 7.5 8Z"/><path d="M8.5 10.8v3.4M6.8 12.5h3.4M15.5 11.5h.01M17.3 13.5h.01"/>`,
   model: `<path d="M12 3.2 19.6 7.6v8.8L12 20.8l-7.6-4.4V7.6Z"/><path d="M4.4 7.6 12 12l7.6-4.4M12 12v8.8"/>`,
   records: `<path d="M4 20h16"/><path d="M7 17v-5M12 17V7M17 17v-8"/>`,
-  settings: `<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>`,
+  settings: `<path d="M10.3 3.6h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.8l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.8L4.3 9l1.7-2.9 2.3.8 1.6-.9Z"/><circle cx="12" cy="12" r="2.8"/>`,
 };
 export type GuideTab = keyof typeof TAB_ICON;
-const TAB_NAMES: [GuideTab, string][] = [["today", "今日"], ["study", "学ぶ"], ["look", "調べる"], ["play", "遊ぶ"], ["model", "3D模型"], ["records", "記録"], ["settings", "設定"]];
+const TAB_NAMES: [GuideTab, string][] = [["today", "今日"], ["study", "学ぶ"], ["look", "調べる"], ["model", "3D模型"], ["records", "記録"], ["settings", "設定"]];
+/** 下の帯に並ぶタブ（設定は上の帯の歯車） */
+const BAR_TABS = TAB_NAMES.filter(([id]) => id !== "settings");
 const svg = (body: string, cls = "") => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${body}</svg>`;
 
 /** 見本の部品 */
 const topBar = (back = "") => `<div class="gd-top">${back ? `<span class="gd-back">‹ ${back}</span>` : `<span class="gd-logo"></span><b>からだ見聞録</b>`}</div>`;
-const tabBar = (on: GuideTab | "" = "today") => `<div class="gd-tabbar">${TAB_NAMES.map(([id, name]) => `<span class="gd-tab${id === on ? " on" : ""}" data-tab="${id}">${svg(TAB_ICON[id])}<i>${name}</i></span>`).join("")}</div>`;
+const tabBar = (on: GuideTab | "" = "today") => `<div class="gd-tabbar">${BAR_TABS.map(([id, name]) => `<span class="gd-tab${id === on ? " on" : ""}" data-tab="${id}">${svg(TAB_ICON[id])}<i>${name}</i></span>`).join("")}</div>`;
 const spinImg = (cls = "gd-spin") => `<div class="${cls}"><img src="${IMG}spin.webp" alt="" draggable="false"></div>`;
 const finger = (cls = "") => `<span class="gd-finger ${cls}" aria-hidden="true"></span>`;
 const ripple = (cls = "") => `<span class="gd-ripple ${cls}" aria-hidden="true"></span>`;
@@ -390,19 +391,18 @@ export function compassDemo(): HTMLElement {
   return box;
 }
 
-/** 7つのタブの見本。タブを押す（または自動で）と中身が替わる */
+/** 5つのタブと設定の見本。タブを押す（または自動で）と中身が替わる */
 const TAB_SCREENS: Record<GuideTab, string> = {
   today: `<div class="gd-stage">${spinImg("gd-spin gd-spin-sm")}</div>
     <div class="gd-sheet"><p class="gd-kicker">今日の一手</p><div class="gd-btn">今日の復習 <b>12問</b><span>→</span></div><p class="gd-note">続きから<span data-exam>・骨学試験まで○日</span></p></div>`,
   study: `<div class="gd-pad"><p class="gd-title">学ぶ</p>
     <div class="gd-next"><small>次のレッスン</small><b>下肢の骨</b><span class="gd-btn gd-btn-sm">始める<span>→</span></span></div>
-    <ul class="gd-rows"><li><i style="--c:#c4663f"></i>すべてのレッスン</li><li><i style="--c:#b0453b"></i>臓器の図</li><li><i style="--c:#1f6f78"></i>演習</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験</li><li><i style="--c:#3a6ea5"></i>語源で単語</li><li><i style="--c:#5b8a3a"></i>語根カード</li></ul></div>`,
+    <ul class="gd-rows"><li><i style="--c:#c4663f"></i>すべてのレッスン</li><li><i style="--c:#b0453b"></i>臓器の図</li><li><i style="--c:#1f6f78"></i>演習</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験</li><li><i style="--c:#3a6ea5"></i>語源で単語</li><li><i style="--c:#5b8a3a"></i>語根カード</li></ul>
+    <p class="gd-kicker">しくみを体験</p><ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
   look: `<div class="gd-pad"><p class="gd-title">調べる</p>
     <div class="gd-search">${svg(TAB_ICON.look)}<span>だいたい</span></div>
     <ul class="gd-rows gd-hits"><li><b>大腿骨</b><small lang="en">femur</small></li><li><b>大腿動脈</b><small lang="en">femoral artery</small></li><li><b>大腿四頭筋</b><small lang="en">quadriceps femoris</small></li></ul>
     <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語</li><li><i style="--c:#c4663f"></i>系統から探す</li><li><i style="--c:#1f6f78"></i>図鑑（3Dをタップ）</li><li><i style="--c:#c8323c"></i>心電図</li></ul></div>`,
-  play: `<div class="gd-pad"><p class="gd-title">遊ぶ</p>
-    <ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
   model: `<div class="gd-stage">${spinImg("gd-spin gd-spin-sm")}</div>
     <div class="gd-sheet"><p class="gd-kicker">3D模型</p><ul class="gd-rows"><li><i style="--c:#1f6f78"></i>見る：タップで図鑑の説明</li><li><i style="--c:#ff7a1a"></i>自由に操作：隠す・取り外す</li><li><i style="--c:#c75b4f"></i>系統の濃さ・分解・断面</li></ul></div>`,
   records: `<div class="gd-pad"><p class="gd-title">記録</p>
@@ -412,7 +412,7 @@ const TAB_SCREENS: Record<GuideTab, string> = {
     <ul class="gd-rows"><li><i style="--c:#3d7a5a"></i>アカウントと同期</li><li><i style="--c:#c4663f"></i>コースと使う目的</li><li><i style="--c:#77736a"></i>1日の数・表示</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験の日</li><li><i style="--c:#77736a"></i>記録の書き出し</li><li><i style="--c:#1f6f78"></i>使い方・出典</li></ul></div>`,
 };
 
-/** 7つのタブの見本。select でそのタブにして止める（各タブの1行の説明の「くわしく ›」から #/guide/tabs/<タブ> で開いたとき） */
+/** 5つのタブと設定の見本。select でそのタブにして止める（各タブの1行の説明の「くわしく ›」から #/guide/tabs/<タブ> で開いたとき） */
 export type TabsDemo = HTMLElement & { select(tab: GuideTab): void };
 
 export function isGuideTab(value: string): value is GuideTab {
@@ -421,7 +421,9 @@ export function isGuideTab(value: string): value is GuideTab {
 
 export function tabsDemo(signal: AbortSignal, describe: (tab: GuideTab) => HTMLElement, initial?: GuideTab): TabsDemo {
   const phone = h("div", { class: "gd-phone gd-tabs-phone", "aria-hidden": "true" });
+  // 上の帯の右に設定の歯車（設定を選ぶと指はここへ）
   phone.innerHTML = `${topBar()}<div class="gd-scr is-active gd-tabs-scr"></div>${tabBar("today")}${finger("gd-tabs-f")}`;
+  phone.querySelector(".gd-top")?.insertAdjacentHTML("beforeend", `<span class="gd-gear">${svg(TAB_ICON.settings)}</span>`);
   const screen = phone.querySelector<HTMLElement>(".gd-tabs-scr")!;
   const pointer = phone.querySelector<HTMLElement>(".gd-tabs-f")!;
   const side = h("div", { class: "gd-tabs-side", "aria-live": "polite" });
@@ -437,11 +439,14 @@ export function tabsDemo(signal: AbortSignal, describe: (tab: GuideTab) => HTMLE
     index = TAB_NAMES.findIndex(([id]) => id === tab);
     // 指をそのタブへ動かしてから切りかえる
     // 見本の画面の幅 220px をタブの数で分けた、そのタブの真ん中
-    const width = 220 / TAB_NAMES.length;
-    pointer.style.setProperty("--x", `${(index * width + width / 2).toFixed(1)}px`);
+    const width = 220 / BAR_TABS.length;
+    const settings = tab === "settings";
+    pointer.style.setProperty("--x", settings ? "198px" : `${(index * width + width / 2).toFixed(1)}px`);
+    pointer.style.setProperty("--y", settings ? "6px" : "420px");
     pointer.classList.toggle("is-shown", tap);
     const swap = () => {
       for (const element of phone.querySelectorAll<HTMLElement>(".gd-tab")) element.classList.toggle("on", element.dataset.tab === tab);
+      phone.querySelector(".gd-gear")?.classList.toggle("on", settings);
       screen.innerHTML = TAB_SCREENS[tab];
       dropExam(screen);
       screen.classList.remove("is-in");

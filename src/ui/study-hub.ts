@@ -71,6 +71,15 @@ export function lockedRow(icon: keyof typeof ICONS, color: string, title: string
     : h("div", { class: "home-item locked", "aria-disabled": "true" }, mark, text, lock));
 }
 
+/** しくみを体験の3つ（学ぶの「しくみを体験」の欄と、#/play の一覧で同じもの） */
+export function playRows(): HTMLElement[] {
+  return [
+    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号になって、からだの中を進む。クイズで進むこともできる"),
+    itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、止まる筋が灰色に。下垂手・猿手などの形と、症状から神経を当てる問い"),
+    itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・循環・胎児循環・嚥下・筋の収縮・関節と筋の動き（歩行も）を、模型を動かして"),
+  ];
+}
+
 /**
  * 学ぶ（#/study）: いちばん上にコースの次の1つ（続きから／次のレッスン）。はじめての人には「このあと」の3つ。
  * その下に学び方（レッスン・臓器の図・演習・骨学試験・語源で単語・語根カード・神経を切る・印刷する）を、いつも全部と「こんなときに」の一言で（何があるかが分かるように）。
@@ -151,5 +160,8 @@ export async function studyHub(ctx: AppContext): Promise<void> {
       h("span", { class: "ahead-mark", "aria-hidden": "true" }, String(i + 2)), h("span", {}, unit.title)))) : "",
     h("h3", { class: "list-title" }, "学び方"),
     h("ul", { class: "home-card home-list ways" }, ...ways),
+    // 2026-12-12 までは「遊ぶ」のタブ（src/ui/play.ts）
+    h("h3", { class: "list-title" }, "しくみを体験"),
+    h("ul", { class: "home-card home-list ways" }, ...playRows()),
   ));
 }

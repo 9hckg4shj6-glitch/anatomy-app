@@ -50,13 +50,18 @@ describe("使い方ガイドの見本", () => {
     expect(demo.classList.contains("is-mouse")).toBe(true);
   });
 
-  it("7つのタブ: 押すとそのタブの説明に替わる", () => {
+  it("5つのタブと設定: 押すとそのタブの説明に替わる。下の帯は5つで、設定は上の帯の歯車", () => {
     const controller = new AbortController();
     const demo = tabsDemo(controller.signal, (tab) => Object.assign(document.createElement("p"), { textContent: tab }));
     const chips = [...demo.querySelectorAll<HTMLButtonElement>(".gd-tabs-chips .chip")];
-    expect(chips.map((chip) => chip.textContent)).toEqual(["今日", "学ぶ", "調べる", "遊ぶ", "3D模型", "記録", "設定"]);
+    expect(chips.map((chip) => chip.textContent)).toEqual(["今日", "学ぶ", "調べる", "3D模型", "記録", "設定"]);
+    expect([...demo.querySelectorAll(".gd-tabbar .gd-tab")].map((tab) => tab.textContent)).toEqual(["今日", "学ぶ", "調べる", "3D模型", "記録"]);
+    chips[5].click();
+    expect(demo.querySelector(".gd-tabs-side")?.textContent).toBe("settings");
+    expect(demo.querySelector(".gd-gear")?.classList.contains("on")).toBe(true);
     chips[3].click();
-    expect(demo.querySelector(".gd-tabs-side")?.textContent).toBe("play");
+    expect(demo.querySelector(".gd-tabs-side")?.textContent).toBe("model");
+    expect(demo.querySelector(".gd-gear")?.classList.contains("on")).toBe(false);
     chips[2].click();
     expect(demo.querySelector(".gd-tabs-side")?.textContent).toBe("look");
     controller.abort();

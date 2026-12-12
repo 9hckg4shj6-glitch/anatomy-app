@@ -1,3 +1,4 @@
+import { organs, terms } from "../content";
 import { h } from "../dom";
 import { COURSES, courseOf, preferences, setCourse, setPreference, type Preferences } from "../settings";
 import { PURPOSES, recommendCourse, shownPurposes, type Purpose } from "../purposes";
@@ -106,6 +107,7 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     return {
       body: [
         hero(false),
+        contentStats(),
         h("ol", { class: "start-points" },
           h("li", {}, h("b", {}, "3Dで場所を見る"), h("span", {}, "人体を回して拡大し、骨や臓器がどこにあるかを見る")),
           h("li", {}, h("b", {}, "名前を覚える"), h("span", {}, "光った所の名前を1語ずつ。3Dをタップして場所も答える")),
@@ -409,4 +411,20 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
 interface Parts {
   body: (Node | string)[];
   foot?: Node;
+}
+
+/**
+ * はじめの画面の、中身の量（2026-12-12）。はじめての人に「どれだけ入っているか」が伝わらなかったので、
+ * 語・平面図・臓器の図の数を content から数えて出す（中身を足すと自然に増える）
+ */
+export function contentStats(): HTMLElement {
+  const plates = organs.reduce((sum, organ) => sum + organ.plates.length, 0);
+  const stat = (value: number, unit: string, label: string) =>
+    h("li", {}, h("b", {}, value.toLocaleString("ja-JP"), h("small", {}, unit)), h("span", {}, label));
+  return h("div", { class: "start-stats-box" },
+    h("ul", { class: "start-stats", "aria-label": "収録の数" },
+      stat(terms.length, "語", "解剖の用語"),
+      stat(plates, "枚", "平面図"),
+      stat(organs.length, "", "臓器の図")),
+    h("p", { class: "start-stats-note" }, "日本解剖学会の用語・英語とラテン語・発音つき"));
 }

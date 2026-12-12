@@ -27,9 +27,10 @@ const THEME_OPTIONS: { value: ThemeChoice; label: string }[] = [
 ];
 
 /**
- * 設定のタブ（#/settings）: アカウントと同期・名前と所属・コース・使う目的・学ぶ問い方・学び方・表示・骨学試験の日・オフライン・記録の書き出しと読み込み、
+ * 設定（#/settings。上の帯の歯車から）: アカウントと同期・名前と所属・コース・使う目的・学ぶ問い方・学び方・表示・骨学試験の日・オフライン・記録の書き出しと読み込み、
  * 一番下に使い方・出典。2026-11-20 に記録のタブから分けて、下のタブの1つにした（docs/普段使い.md「記録と設定を分ける」）。
  * 同じ日に見た目を見出しとカードの行に組み直した（docs/普段使い.md「設定の見た目の見直し」、部品は settings-kit.ts）。
+ * 2026-12-12 にタブを5つにしたとき、上の帯の歯車へ移した（「‹」は開いたときのタブへ戻る。src/main.ts の settingsTab）。
  * "#/settings/course" はコースの所を開いて出す（学ぶの鍵の付いた学び方から）、"#/settings/account" はアカウントと同期の所（はじめに・Google から戻ったとき）
  */
 export async function settingsScreen(ctx: AppContext, arg = ""): Promise<void> {
@@ -301,7 +302,7 @@ function settingRows(render: () => void): (HTMLElement | string)[] {
 function aboutSection(): HTMLElement {
   return group("使い方とこのアプリについて", {},
     h("ul", { class: "home-card home-list set-links" },
-      itemRow("#/guide", "guide", "#1f6f78", "使い方", "目的に合わせた使い方・6つのタブ・ことばの意味"),
+      itemRow("#/guide", "guide", "#1f6f78", "使い方", "目的に合わせた使い方・5つのタブと設定・ことばの意味"),
       itemRow("#/credits", "credits", "#77736a", "出典・クレジット", "3Dモデル・図・音声のライセンス"),
       new URLSearchParams(location.search).has("admin") ? itemRow("#/admin", "settings", "#77736a", "ピン", "部位のピンを打つ（管理用）") : "",
     ));

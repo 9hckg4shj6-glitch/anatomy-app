@@ -130,8 +130,18 @@ a.crumb::after { content: " ›"; color: var(--muted); font-weight: 400; }
 }
 .topbar-search svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
 .topbar-search:hover { background: var(--bg); }
+/* 設定の歯車（2026-12-12 に下のタブから移した）。設定・出典などを開いている間は色を付ける（src/main.ts の showCrumbs） */
+.topbar-settings {
+  display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 50%;
+  color: var(--ink); text-decoration: none; flex: none;
+}
+.topbar-settings svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
+.topbar-settings:hover { background: var(--bg); }
+.topbar-settings[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
+body.no-tabs .topbar-settings, body.is-trial .topbar-settings { display: none; }
 
-/* 下のタブ（今日・学ぶ・調べる・遊ぶ・3D模型・記録・設定。src/main.ts の showCrumbs）。スマホは画面の下に、iPad・PC は左の細い帯に。
+/* 下のタブ（今日・学ぶ・調べる・3D模型・記録。src/main.ts の showCrumbs）。スマホは画面の下に、iPad・PC は左の細い帯に。
+   2026-12-12 に7つから5つに（遊ぶは学ぶの「しくみを体験」へ、設定は上の帯の歯車へ）。
    レッスン・復習を解いている間とはじめに（body.no-tabs）は隠す */
 :root { --tabbar: 0px; --rail: 0px; }
 body:not(.no-tabs) { --tabbar: calc(64px + var(--safe-bottom)); }
@@ -155,7 +165,7 @@ body { padding-bottom: var(--tabbar); }
     padding: 12px 8px 12px calc(8px + var(--safe-left)); border-top: 0; border-right: 1px solid var(--line);
   }
   body.no-tabs .tabbar { display: none; }
-  /* タブが7つあるので、背の低い画面（スマホの横向き）では詰め、入りきらなければ帯の中を動かせるように */
+  /* 背の低い画面（スマホの横向き）では詰め、入りきらなければ帯の中を動かせるように */
   .tabbar { overflow-y: auto; overscroll-behavior: contain; }
   .tab { flex: none; min-height: 64px; border-radius: 14px; font-size: 13px; }
   .tab[aria-current="page"] { background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
@@ -252,6 +262,8 @@ body { padding-bottom: var(--tabbar); }
 }
 .stage-tip.no-compass { top: 8px; right: calc(60px + var(--safe-right)); }
 .stage-tip.no-compass::after { top: 14px; }
+/* 案内は1つずつ（src/ui/coach.ts）。3D模型では、右上の印の吹き出しが出ている間は左上の「部位をタップすると…」も隠す */
+.layout.is-model .stage:has(> .stage-tip) .stage-hint { visibility: hidden; }
 .stage-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
 .stage-tip-title { margin: 0; font-weight: 800; font-size: 14px; }
 .stage-tip dl { display: grid; gap: 3px; margin: 0; }
@@ -1137,6 +1149,14 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .start-brand span { color: var(--accent); }
 .start-catch { margin: 6px 0 0; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
 .start-catch b { color: var(--ink); }
+/* はじめの画面の中身の量（src/ui/start.ts の contentStats） */
+.start-stats-box { margin: 14px 0 4px; }
+.start-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.start-stats li { display: grid; justify-items: center; gap: 1px; padding: 10px 4px 9px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); }
+.start-stats b { font-size: 22px; font-weight: 800; line-height: 1.15; color: var(--accent); font-variant-numeric: tabular-nums; }
+.start-stats b small { margin-left: 1px; font-size: 13px; font-weight: 700; }
+.start-stats span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.start-stats-note { margin: 7px 0 0; text-align: center; font-size: 13px; color: var(--muted); }
 .start-form { display: grid; gap: 9px; }
 .start-label { display: grid; gap: 2px; font-size: 15px; font-weight: 700; }
 .start-label small { font-size: 13px; font-weight: 400; color: var(--muted); }
@@ -1241,6 +1261,7 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 }
 .look-system-name { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .look-system-count { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.look-system-count small { font-size: 12px; }
 .look-system-head { flex-wrap: wrap; gap: 2px 10px; padding-left: 10px; border-left: 5px solid var(--system); }
 .look-system-head .muted { width: 100%; font-size: 14px; }
 .look-group { margin: 18px 4px -2px; font-size: 17px; font-weight: 800; }
@@ -1482,6 +1503,13 @@ body.no-tabs .topbar-search { margin-left: auto; }
 .topbar-help + .topbar-search { margin-left: 0; }
 .topbar-help svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
 .topbar-help:hover { background: var(--bg); }
+/* スマホでは上の帯に歯車も並ぶので、「使い方」は印だけにする（名前は aria-label と title） */
+@media (max-width: 559px) {
+  .topbar { gap: 8px; }
+  .topbar-help { width: 44px; padding: 0; gap: 0; border-radius: 50%; border-color: transparent; }
+  .topbar-help span { display: none; }
+  .topbar-help svg { width: 22px; height: 22px; }
+}
 
 /* タブの一番上の1行の説明（src/ui/tab-intro.ts。はじめのうちだけ） */
 .tab-intro {

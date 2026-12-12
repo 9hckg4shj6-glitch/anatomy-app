@@ -1,5 +1,6 @@
 import type { SystemInfo } from "../content";
 import { db, nowIso } from "../db";
+import { coachTurn } from "./coach";
 import { h } from "../dom";
 
 /** db.settings のキー。自分で系統を一度でも切り替えたら true（それまで「ほかの系統もある」の吹き出しを出す） */
@@ -44,7 +45,7 @@ export interface SystemPicker {
 export function systemPicker(list: SystemInfo[], current: string, onChoose: (systemId: string) => void, signal: AbortSignal, extra: HTMLElement[] = []): SystemPicker {
   let shown = current;
   const pick = (systemId: string) => {
-    nudge?.remove();
+    closeNudge();
     void db.settings.put({ key: SYSTEM_PICKED_KEY, value: true, updatedAt: nowIso() });
     onChoose(systemId);
   };
@@ -77,15 +78,29 @@ export function systemPicker(list: SystemInfo[], current: string, onChoose: (sys
   };
   mark(current);
 
-  // まだ自分で系統を切り替えたことのない人に、ほかの系統があることを知らせる
-  void db.settings.get(SYSTEM_PICKED_KEY).then((saved) => {
-    if (saved?.value || signal.aborted || list.length < 2) return;
+  // まだ自分で系統を切り替えたことのない人に、ほかの系統があることを知らせる。
+  // 右上の印の吹き出しが出ていれば、それを閉じてから出す（src/ui/coach.ts。案内は1つずつ）
+  const turn = coachTurn(signal);
+  const closeNudge = () => {
+    nudge?.remove();
+    turn.done();
+  };
+  void db.settings.get(SYSTEM_PICKED_KEY).then(async (saved) => {
+    if (saved?.value || signal.aborted || list.length < 2 || !(await turn.ready)) {
+      turn.done();
+      return;
+    }
+    // 待っている間に切り替えた
+    if (shown !== current || signal.aborted) {
+      turn.done();
+      return;
+    }
     const others = list.filter((system) => system.id !== shown);
     const examples = others.slice(0, 4).map((system) => shortSystemName(system.ja)).join("・");
     nudge = h("div", { class: "system-nudge", role: "note" },
       h("span", {}, h("b", {}, `ほかに ${others.length} の系統`), `（${examples}…）があります。下のボタンで切り替え`),
       h("button", { class: "system-nudge-close", type: "button", "aria-label": "閉じる", onClick: () => {
-        nudge?.remove();
+        closeNudge();
         void db.settings.put({ key: SYSTEM_PICKED_KEY, value: true, updatedAt: nowIso() });
       } }, "×"));
     element.append(nudge);

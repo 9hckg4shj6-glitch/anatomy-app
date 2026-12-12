@@ -1,4 +1,4 @@
-import { systemById, systems, termById, type OrganCore, type Term } from "../content";
+import { systemById, systems, termById, terms, type OrganCore, type Term } from "../content";
 import { courseUnitOf, courseUnits, inCourse, pointOf } from "../course";
 import { h } from "../dom";
 import { noteText } from "../en-notes";
@@ -128,10 +128,15 @@ function restSections(): (HTMLElement | "")[] {
   const recent = recentTerms().flatMap((id) => termById.get(id) ?? []);
   const starred = starredIds().flatMap((id) => termById.get(id) ?? []).sort((a, b) => a.yomi.localeCompare(b.yomi, "ja"));
   const units = courseUnits();
+  // コースの語の数と、全部の語の数（はじめての解剖・標準では「82 / 560語」。中身の量が少なく見えないように、2026-12-12）
   const tiles = systems.flatMap((system) => {
     const count = units.filter((unit) => unit.system === system.id).reduce((sum, unit) => sum + unit.terms.length, 0);
+    const total = terms.filter((term) => term.system === system.id).length;
     return count ? [h("a", { class: "look-system", href: `#/look/${system.id}`, style: `--system:${system.color}` },
-      h("span", { class: "look-system-name" }, system.ja), h("span", { class: "look-system-count" }, `${count}語`))] : [];
+      h("span", { class: "look-system-name" }, system.ja),
+      total > count
+        ? h("span", { class: "look-system-count", title: `コースの語 ${count}・全部で ${total}語` }, String(count), h("small", {}, ` / ${total}`), "語")
+        : h("span", { class: "look-system-count" }, `${count}語`))] : [];
   });
   return [
     recent.length ? h("h3", { class: "list-title" }, "最近見た語") : "",

@@ -51,21 +51,23 @@ const layout = document.querySelector<HTMLElement>(".layout")!;
 const APP_NAME = "からだ見聞録";
 
 const PAGES: Record<string, [title: string, href: string]> = {
-  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
+  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["しくみを体験", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
   exam: ["骨学試験", "#/exam"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
-/** 下のタブ（今日・学ぶ・調べる・遊ぶ・3D模型・記録・設定）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
- * 2026-12-04 に遊ぶ（からだの旅・神経を切る・動きの図鑑）を学ぶ・調べるから分けた */
+/** 下のタブ（今日・学ぶ・調べる・3D模型・記録）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
+ * 2026-12-04 に遊ぶ（からだの旅・神経を切る・動きの図鑑）を学ぶ・調べるから分けた。
+ * 2026-12-12 にタブを7つから5つに: 遊ぶは学ぶの「しくみを体験」（#/play はその一覧のページ）、設定は上の帯の歯車。
+ * settings はタブではないが、出典・使い方などの「‹ 設定」の戻り先として残す */
 const TABS: Record<string, [label: string, href: string]> = {
-  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
+  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
 };
 const TAB_OF: Record<string, string> = {
   study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", roots: "study", etym: "study", organs: "study", print: "study",
+  play: "study", journey: "study", cut: "study", motions: "study",
   look: "look", explore: "look", ecg: "look", clinical: "look",
-  play: "play", journey: "play", cut: "play", motions: "play",
   model: "model",
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
@@ -75,14 +77,17 @@ const TAB_OF: Record<string, string> = {
  * アドレスから直に開いたときは設定（設定の下に「使い方」がある）
  */
 let guideTab = "settings";
+/** 設定（上の帯の歯車）は、開いたときのタブへ「‹」で戻る。アドレスから直に開いたときは今日 */
+let settingsTab = "today";
 /** タブの一番上の画面（上の帯は名前だけ） */
-const TAB_ROOTS = new Set(["", "study", "look", "play", "model", "records", "settings", "start"]);
+const TAB_ROOTS = new Set(["", "study", "look", "model", "records", "start"]);
 /** タブを隠す画面（解いている間・はじめに。上の帯の「‹」で戻る） */
 const NO_TABS = new Set(["learn", "review", "start"]);
 
 const brand = document.querySelector<HTMLAnchorElement>(".brand")!;
 const brandBack = brand.querySelector<HTMLElement>(".brand-back")!;
 const tabbar = document.getElementById("tabbar")!;
+const settingsLink = document.querySelector<HTMLAnchorElement>(".topbar-settings")!;
 
 /**
  * 上の帯と下のタブ: タブの一番上の画面では名前だけ、ほかのページでは「‹ タブの名前」とページの名前
@@ -90,7 +95,11 @@ const tabbar = document.getElementById("tabbar")!;
  */
 function showCrumbs(name: string): void {
   const page = PAGES[name];
-  const tab = name === "guide" ? guideTab : TAB_OF[name] ?? "today";
+  // 設定そのものは「‹ 開いたときのタブ」と「設定」。出典・使い方（設定から）は「‹ 設定」
+  const tab = name === "guide" ? guideTab : name === "settings" ? settingsTab : TAB_OF[name] ?? "today";
+  const inSettings = name === "settings" || tab === "settings";
+  if (inSettings) settingsLink.setAttribute("aria-current", "page");
+  else settingsLink.removeAttribute("aria-current");
   // 調べるの「系統から探す」（#/look/<系統ID>）は、上の帯を「‹ 調べる」と系統の名前に
   const lookSystem = name === "look" ? systemById.get(location.hash.split("/")[2] ?? "") : undefined;
   const root = (TAB_ROOTS.has(name) && !lookSystem) || !page;
@@ -109,7 +118,7 @@ function showCrumbs(name: string): void {
     return;
   }
   for (const link of tabbar.querySelectorAll<HTMLAnchorElement>(".tab")) {
-    if (link.dataset.tab === tab) link.setAttribute("aria-current", "page");
+    if (link.dataset.tab === tab && !inSettings) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
   const [tabLabel, tabHref] = TABS[tab];
@@ -314,6 +323,11 @@ async function boot(): Promise<void> {
     if (ctx.signal.aborted) return;
     // 使い方は、開いたときのタブのまま（同じ使い方の中で章を移るときは変えない。アドレスから直に開いたときは設定）
     if (name === "guide" && (currentName !== "guide" || !routed)) guideTab = routed ? TAB_OF[currentName] ?? "today" : "settings";
+    // 設定は、設定の中（出典・設定から開いた使い方）から戻ってきたときは戻り先を変えない
+    if (name === "settings" && currentName !== "settings") {
+      const from = !routed ? "today" : currentName === "guide" ? guideTab : TAB_OF[currentName] ?? "today";
+      if (from !== "settings") settingsTab = from;
+    }
     routed = true;
     currentName = name;
     // 今日（ホーム）は3Dの人体を大きく、境目のつまみは出さない。回る人体が主役なので向きの目印も出さない。
@@ -331,14 +345,16 @@ async function boot(): Promise<void> {
     showCrumbs(name);
     // 3Dを動かして見る画面（レッスン・図鑑・動きの図鑑）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
     // 臓器の図は立体のときだけ organs.ts が出す（平面図では向きの目印を出さず、隠して確かめるの案内を出す）
-    if (name === "learn" || name === "explore" || name === "model" || (name === "motions" && arg) || ecg3d) void stageTip(stage, ctx.signal);
+    // はじめにの3語（#/learn/<ID>/try）では出さない（吹き出しが光った骨に重なるので。最初のレッスンから出す）
+    const trialLesson = name === "learn" && arg.endsWith("/try");
+    if ((name === "learn" && !trialLesson) || name === "explore" || name === "model" || (name === "motions" && arg) || ecg3d) void stageTip(stage, ctx.signal);
     window.scrollTo(0, 0);
     try {
       if (name === "learn") await lesson(ctx, arg);
       else if (name === "lessons") await lessons(ctx, arg);
       else if (name === "study") await studyHub(ctx);
       else if (name === "look") await look(ctx, arg);
-      // 遊ぶ: からだの旅・神経を切る・動きの図鑑の入口（src/ui/play.ts）
+      // しくみを体験: からだの旅・神経を切る・動きの図鑑の一覧（学ぶの中。src/ui/play.ts）
       else if (name === "play") await playHub(ctx);
       // 臨床知識（調べるの中の1欄）: 臨床項目を系統ごとに全部（#/clinical/<系統ID>・#/clinical/find/<言葉>）
       else if (name === "clinical") await clinicalScreen(ctx, arg);
