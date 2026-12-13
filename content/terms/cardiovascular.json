@@ -1983,6 +1983,20 @@
           "kanji": "外陰部の深い所の動脈",
           "etym": "deep「深い」＋ external pudendal「外陰部の」",
           "note": "大腿動脈（femoral artery）の枝（branch）で、浅外陰部動脈（superficial external pudendal artery）より下で出て、恥骨筋（pectineus）・長内転筋（adductor longus）の前を内側（medial）へ進み、陰嚢（scrotum）（陰唇（labia））の皮膚（skin）を養う。"
+        },
+        {
+          "id": "uterine-artery", "ja": "子宮動脈", "yomi": "しきゅうどうみゃく", "en": "uterine artery", "la": "arteria uterina",
+          "parts": ["uterine artery"], "level": 2, "xray": true, "from": [0, 0.5, 1],
+          "kanji": "子宮の動脈",
+          "etym": "uterus「子宮」（ラテン語）",
+          "note": "内腸骨動脈（internal iliac artery）の前の枝から出て、子宮広間膜（broad ligament of uterus）の下の縁の中を内側（medial）へ走り、子宮頚（cervix of uterus）の約2cm外側（lateral）で尿管（ureter）の前の上を越えて（「橋の下を水が流れる」）子宮（uterus）の両わきに達する。子宮の側縁をうねりながら上って子宮・卵管（uterine tube）・卵巣（ovary）へ枝（branch）を出し、卵巣動脈（ovarian artery）とつながる。下へは腟（vagina）への枝を出す。子宮全摘では、この交わる所で尿管を傷つけないよう気をつける。この3Dの形は女性の体のときだけ出る。"
+        },
+        {
+          "id": "uterine-vein", "ja": "子宮静脈", "yomi": "しきゅうじょうみゃく", "en": "uterine vein", "la": "vena uterina",
+          "parts": ["uterine vein"], "level": 3, "color": "#3b64b8", "xray": true, "from": [0, 0.5, 1],
+          "kanji": "子宮の静脈",
+          "etym": "uterus「子宮」（ラテン語）",
+          "note": "子宮（uterus）の両わきの子宮静脈叢から出て、子宮動脈（uterine artery）と並んで内腸骨静脈（internal iliac vein）に注ぐ。子宮静脈叢は腟静脈叢・膀胱静脈叢とつながる。この3Dの形は女性の体のときだけ出る。"
         }
       ]
     },

@@ -5,6 +5,8 @@
 // - 鼻中隔と硬口蓋（PL_…、scripts/palate/）: 鼻中隔・硬口蓋の粘膜と、それを除いた上の歯肉
 // - 手の種子骨（SH_…、scripts/sesamoid/hand.mjs）: 母指の中手指節関節の手のひら側の2個（模式の楕円体）
 // - 第3大臼歯・爪・烏口肩峰靱帯・肘頭皮下包・関節軟骨・大腿四頭筋腱（XB_…、scripts/more-shapes/。模型とピンの欠け 段階3 その5）
+// - 女性の骨盤の器官・靱帯・血管と乳房（FM_…、scripts/female/。模型とピンの欠け 段階5）。HuBMAP の Human Reference Atlas（CC BY 4.0）の形を
+//   BodyParts3D の体に合わせたもの。アプリでは女性の体のときだけ出す（index.json の sex）
 // BodyParts3D の部品と同じ名前の部品（上の歯肉・眼球の中で切りそろえた視神経）は、その名前の BodyParts3D の部品をすべて置きかえる（readElements）。
 // 作り直し方: node scripts/<eye|larynx|palate>/export.mjs && python3 scripts/<eye|larynx|palate>/<eye|larynx|palate>.py、手の種子骨は node scripts/sesamoid/hand.mjs、
 // XB_ は node scripts/more-shapes/export.mjs && python3 scripts/more-shapes/more_shapes.py
@@ -22,6 +24,8 @@ const SETS = [
   { file: "data-raw/sesamoid/parts.json", error: 0.00002 },
   // 部品ごとのずれ（error、m）は parts.json に書く
   { file: "data-raw/more-shapes/made.json", error: 0.00005 },
+  // 部品ごとのずれ（error）は parts.json に書く。作り直し方: node scripts/female/export.mjs && node scripts/female/build.mjs
+  { file: "data-raw/female/parts.json", error: 0.0001 },
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {

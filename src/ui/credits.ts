@@ -5,6 +5,7 @@ const SOURCES: [string, string, string][] = [
   ["3Dモデル", "BodyParts3D, © The Database Center for Life Science licensed under CC Attribution 4.0 International", "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html"],
   ["3Dモデル（広背筋・表情筋・末梢神経・脳神経・肺の葉・動脈の枝・靱帯・リンパ節など）", "Z-Anatomy（Lluís Vinent Juanico ほか, CC BY-SA 4.0）", "https://github.com/LluisV/Z-Anatomy"],
   ["3Dモデル（鼻腔・鼻甲介・鼻道・上顎洞）", "NasalSeg（Yichi Zhang ほか, Scientific Data 2024, CC BY 4.0）の CT の1例から作成", "https://zenodo.org/records/13893419"],
+  ["3Dモデル（女性の体: 卵巣・卵管・子宮・腟・子宮広間膜と靱帯・子宮動静脈・乳房、腎臓の中の腎盤）", "HuBMAP Human Reference Atlas の3D参照臓器（Visible Human Project の女性・男性から作成。Kristen Browne ほか, CC BY 4.0）。BodyParts3D の体に合わせて変形・軽量化", "https://humanatlas.io/3d-reference-library"],
   ["動きの図鑑（呼吸の肺と胸郭の動き）", "4DMRI moving meshes（A. Duetschler, T. Jenny, D. C. Weber, A. J. Lomax, Y. Zhang, Zenodo 2022, CC BY 4.0）の自由呼吸の平均から作成", "https://zenodo.org/records/7052607"],
   ["動きの図鑑（心周期の圧・容積・弁の流れ）", "ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) のモデルの式と値（心房の受動的な硬さを変えて計算）", "https://github.com/alan-turing-institute/ModularCirc"],
   ["からだの旅（実際の形の血液の速さ）", "openBF（INSIGNEO Institute for in silico Medicine, Apache License 2.0）の1次元血流モデルと ADAN56（Blanco ら 2014・Boileau ら 2015 の56本の動脈網）の値を numpy に移して計算", "https://github.com/INSIGNEO/openBF"],
@@ -66,7 +67,7 @@ export function credits(ctx: AppContext): void {
       h("dt", {}, what),
       h("dd", {}, h("a", { href: url, target: "_blank", rel: "noopener" }, text)),
     ])),
-    h("p", { class: "muted" }, "日本語の用語は日本解剖学会『解剖学用語 改訂13版』の表記に合わせています。3Dモデルは BodyParts3D を軽量化・座標変換して使っています（骨・脳などは、4.0 より細かい 3.0 の形を 4.0 の形に重ねて使っています）。BodyParts3D に無い構造は Z-Anatomy の形を BodyParts3D の骨に合わせて変形・軽量化して加えました（筋の付着面も Z-Anatomy から作っています）。この変形した形（models/ の名前が -za で終わるファイル）は CC BY-SA 4.0 です。鼻腔・鼻甲介・鼻道・上顎洞は、NasalSeg の CT の1例のラベル（鼻腔・上顎洞）から形を作り、鼻甲介と鼻道を CT の上で割り出して、CT の骨を BodyParts3D の頭蓋に重ねる形で合わせました。臓器の図の平面図（plates/）は、上の作者のイラストを Wikimedia Commons から取り、背景を切り抜いたもの（四腔断は心尖が下になるよう上下を反転、英語のラベルと引き出し線は消し、図の外の部分は切り出し、胃の区分の図は胃に色を付けた。細胞と組織・発生の図は英語の文字と引き出し線を消し、いくつかは要る絵だけを切り出して並べ直した（発生の図には胎齢を日本語で書き入れた）。図ごとの変えた所は平面図の欄に出しています）で、元の図と同じライセンスです（CC BY-SA の図は CC BY-SA）。心臓の心室の壁は、BodyParts3D で1つの形を右心室・左心室に分けて使っています。学習用であり、診断・治療に使うものではありません。"),
+    h("p", { class: "muted" }, "日本語の用語は日本解剖学会『解剖学用語 改訂13版』の表記に合わせています。3Dモデルは BodyParts3D を軽量化・座標変換して使っています（骨・脳などは、4.0 より細かい 3.0 の形を 4.0 の形に重ねて使っています）。BodyParts3D に無い構造は Z-Anatomy の形を BodyParts3D の骨に合わせて変形・軽量化して加えました（筋の付着面も Z-Anatomy から作っています）。この変形した形（models/ の名前が -za で終わるファイル）は CC BY-SA 4.0 です。鼻腔・鼻甲介・鼻道・上顎洞は、NasalSeg の CT の1例のラベル（鼻腔・上顎洞）から形を作り、鼻甲介と鼻道を CT の上で割り出して、CT の骨を BodyParts3D の頭蓋に重ねる形で合わせました。臓器の図の平面図（plates/）は、上の作者のイラストを Wikimedia Commons から取り、背景を切り抜いたもの（四腔断は心尖が下になるよう上下を反転、英語のラベルと引き出し線は消し、図の外の部分は切り出し、胃の区分の図は胃に色を付けた。細胞と組織・発生の図は英語の文字と引き出し線を消し、いくつかは要る絵だけを切り出して並べ直した（発生の図には胎齢を日本語で書き入れた）。図ごとの変えた所は平面図の欄に出しています）で、元の図と同じライセンスです（CC BY-SA の図は CC BY-SA）。心臓の心室の壁は、BodyParts3D で1つの形を右心室・左心室に分けて使っています。女性の体の卵巣・卵管・子宮・腟・子宮広間膜と靱帯・子宮動静脈・乳房は、HuBMAP の Human Reference Atlas の参照臓器（CC BY 4.0）を、骨盤の骨・腰椎・膀胱・直腸を手がかりに BodyParts3D の骨盤へ変形して合わせ、乳房は肋骨と鎖骨中線を目安に少し小さくして置きました。女性の尿道は模式の管で、女性の体の皮膚は BodyParts3D の皮膚から作りました。学習用であり、診断・治療に使うものではありません。"),
     h("p", {}, h("a", { href: "#/" }, "ホームへ")),
   );
 }

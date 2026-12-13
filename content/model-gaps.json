@@ -9,7 +9,7 @@
     "path": { "ja": "道すじの管", "keep": false, "how": "神経・血管・リンパ管・神経節。骨・筋・血管の位置から道すじを決め、管の形を作る（段階2）" },
     "shape": { "ja": "膜・腔・ひだ・足りない器官", "keep": false, "how": "今の形から膜・腔・ひだを作る、または模式の形を作る（段階3）" },
     "inner": { "ja": "器官の中・壁の層", "keep": false, "how": "器官の切り口の模式の立体で示す（段階4）" },
-    "female": { "ja": "女性の生殖器と乳房", "keep": false, "how": "女性の骨盤の模型を作る（段階5）" }
+    "female": { "ja": "女性の生殖器と乳房", "keep": false, "how": "女性の体の模型（HRA の形と模式の形。段階5）に足す" }
   },
   "units": {
     "cv-vessel-wall": "micro",
@@ -67,6 +67,7 @@
     "tis-burn": "concept"
   },
   "terms": {
+    "lobules-of-mammary-gland": "micro",
     "venule": "micro",
     "venous-valve": "inner",
     "cerebral-cortex": "inner",

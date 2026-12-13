@@ -1,12 +1,14 @@
 # 腎臓の中のつくり（腎皮質・腎柱・腎錐体・腎乳頭・腎洞と、小腎杯・大腎杯・腎盤）の形を作る。
-# 元の形は scripts/kidney/export.mjs が data-raw/kidney/input.json に書く（BodyParts3D の腎臓と、骨に合わせた Z-Anatomy の腎盤。m）。
+# 元の形は scripts/kidney/export.mjs が data-raw/kidney/input.json に書く（BodyParts3D の腎臓と、HRA の腎盤・腎乳頭から作った腎盤と腎杯。m）。
 # 使い方: python3 scripts/kidney/kidney.py [--check]（numpy と scipy だけを使う。--check は確かめる前頭断の画像を data-raw/kidney/ に書く＝PIL を使う）
-# 出力: data-raw/kidney/parts.json（部品ごとの形。m）。scripts/kidney/index.mjs が Z-Anatomy の部品として読む（腎盤の形をもとにするので CC BY-SA）。
+# 出力: data-raw/kidney/parts.json（部品ごとの形。m）。scripts/kidney/index.mjs が Z-Anatomy の部品として読む（今までどおり -za の GLB に入れる。
+# 元は BodyParts3D と HRA で、どちらも CC BY 4.0）。
 #
 # 考え方（どれも 0.5mm のボクセルで決め、互いに重ならない形にする。3Dの断面は形の裏側を組織の色で塗るので、
 # 入れ子の形にすると皮質の切り口から奥の錐体が透けて見える）:
-# - 腎杯と腎盤: Z-Anatomy の腎盤の形（小腎杯・大腎杯まで1つ）の中。尿管へ続く開いた輪をふさぎ、出口からの道のり（形の中を通る距離）で分ける。
-#   道のりの極大（まわり TIP_R でいちばん遠い所）が小腎杯の先（左右とも7つ）。先から MINOR までが小腎杯。
+# - 腎杯と腎盤: HRA の腎盤と、腎乳頭へ向かう模式の管（export.mjs）を合わせた形の中。出口（export.mjs の outlet）からの道のり（形の中を通る距離）で分ける。
+#   （2026-12-14 までは Z-Anatomy の腎盤の形〈小腎杯・大腎杯まで1つ〉の、尿管へ続く開いた輪をふさいで使っていた。input.json の pelvis が1つの形ならその方法）
+#   小腎杯の先は export.mjs の tips（HRA の腎乳頭。3.5mm より近いものはまとめる）。tips が無ければ道のりの極大（まわり TIP_R でいちばん遠い所）。先から MINOR までが小腎杯。
 #   出口から、小腎杯でない所が2つ以上の枝に分かれる手前までが腎盤、その先が大腎杯。
 # - 腎洞: 腎杯・腎盤の形を CLOSE で閉じて（枝の間を埋めて）SINUS だけ広げた範囲。腎門（出口から HILUM まで）でだけ外に出る（脂肪と血管の入る所）。
 # - 腎錐体: 表面から CORTEX より深く、腎洞でない所を、どの小腎杯にいちばん近いかで分ける（小腎杯ごとに1つ）。
@@ -178,22 +180,38 @@ def majority(labels, inside, rounds=2):
 
 def segment(side, data):
     PK, FK = load(data["kidney"])
-    PC, FC = load(data["pelvis"])
-    PC, FC, outlets = cap(PC, FC)
+    # pelvis が形の並びなら、重なる閉じた形をそれぞれボクセルにして合わせる（出口は outlet）。1つの形なら開いた輪をふさいで出口にする
+    many = isinstance(data["pelvis"], list)
+    if many:
+        pieces = [cap(*load(m))[:2] for m in data["pelvis"]]  # HRA の腎盤は腎杯・尿管へ続く所が開いているのでふさぐ
+        PC = np.vstack([P for P, _ in pieces])
+        outlets = [np.array(data["outlet"], dtype=np.float64) * 1000.0]
+    else:
+        PC, FC = load(data["pelvis"])
+        PC, FC, outlets = cap(PC, FC)
     lo = np.minimum(PK.min(0), PC.min(0)) - 4
     hi = np.maximum(PK.max(0), PC.max(0)) + 4
     shape = tuple(np.ceil((hi - lo) / H).astype(int) + 1)
     origin = lo
     pos = lambda ijk: origin + (np.asarray(ijk) + 0.5) * H  # noqa: E731
     # ボクセルにするのに時間がかかるので、元の形が同じなら覚えたものを使う
-    key = hash((PK.tobytes(), PC.tobytes(), H))
+    key = hash((PK.tobytes(), PC.tobytes(), H, many))
     cache = os.path.join(DIR, f"voxels-{side}.npz")
     if os.path.exists(cache) and int(np.load(cache)["key"]) == key:
         K, C = np.load(cache)["K"], np.load(cache)["C"]
     else:
         K = voxelize(PK, FK, origin, shape)
         K = ndi.binary_fill_holes(ndi.binary_opening(K, ball(0.6)))
-        C = ndi.binary_fill_holes(voxelize(PC, FC, origin, shape))
+        if many:
+            C = np.zeros(shape, dtype=bool)
+            for P, F in pieces:
+                C |= ndi.binary_fill_holes(voxelize(P, F, origin, shape))
+            # ふさいだ輪のかけらが小さく離れて残ることがあるので、いちばん大きいつながりだけにする
+            lab, n = ndi.label(C, structure=np.ones((3, 3, 3)))
+            if n > 1:
+                C = lab == (np.argmax(np.bincount(lab.ravel())[1:]) + 1)
+        else:
+            C = ndi.binary_fill_holes(voxelize(PC, FC, origin, shape))
         np.savez_compressed(cache, K=K, C=C, key=key)
     # 出口: ふさいだ輪の重心のうち、腎臓のいちばん外（腎門の外）にあるもの
     d_in = ndi.distance_transform_edt(K) * H  # 腎臓の中で、表面からの深さ
@@ -207,11 +225,17 @@ def segment(side, data):
     gmap = np.full(shape, -np.inf)
     gmap[tuple(coords.T)] = g
     # 小腎杯の先: まわり 5mm でいちばん遠く、出口から 20mm 以上
-    peak = ndi.maximum_filter(gmap, footprint=ball(TIP_R), mode="constant", cval=-np.inf)
-    is_tip = C & (gmap >= peak) & (gmap > 15)
-    lab, n = ndi.label(is_tip, structure=np.ones((3, 3, 3)))
-    tips = [np.argwhere(lab == i + 1).mean(0) for i in range(n)]
-    tip_idx = [int(np.argmin(np.linalg.norm(coords - t, axis=1))) for t in tips]
+    if many and "tips" in data:
+        # 小腎杯の先を export.mjs が決めた（HRA の腎乳頭の所）ときは、それにいちばん近い腎杯のボクセル
+        P_all = pos(coords)
+        tip_idx = [int(np.argmin(np.linalg.norm(P_all - np.array(t) * 1000.0, axis=1))) for t in data["tips"]]
+        tips = [coords[i] for i in tip_idx]
+    else:
+        peak = ndi.maximum_filter(gmap, footprint=ball(TIP_R), mode="constant", cval=-np.inf)
+        is_tip = C & (gmap >= peak) & (gmap > 15)
+        lab, n = ndi.label(is_tip, structure=np.ones((3, 3, 3)))
+        tips = [np.argwhere(lab == i + 1).mean(0) for i in range(n)]
+        tip_idx = [int(np.argmin(np.linalg.norm(coords - t, axis=1))) for t in tips]
     print(f"{side}: 小腎杯の先 {len(tips)} 個 道のり {[round(float(g[i]), 1) for i in tip_idx]}")
     gt = dijkstra(graph, indices=tip_idx)  # 先ごとの道のり
     near_tip = gt.argmin(0)

@@ -1,7 +1,7 @@
 // 腎臓の中のつくり（腎皮質・腎柱・腎錐体・腎乳頭・腎洞・腎盤・大腎杯・小腎杯）の形を、Z-Anatomy の部品として使えるようにする
 // （scripts/za/index.mjs の loadZa から使う。部品ID は ZK_…、名前は "right renal cortex" のように左右を前に書く）。
-// 形は scripts/kidney/kidney.py が data-raw/kidney/parts.json に書く（BodyParts3D の腎臓の中を、Z-Anatomy の腎盤・腎杯の形をもとに分けたもの。
-// 腎盤の形をもとにするので CC BY-SA 4.0 として Z-Anatomy の GLB に入れる）。作り直し方:
+// 形は scripts/kidney/kidney.py が data-raw/kidney/parts.json に書く（BodyParts3D の腎臓の中を、HRA の腎盤と模式の腎杯の管をもとに分けたもの。
+// 元はどちらも CC BY 4.0。2026-12-14 までは Z-Anatomy の腎盤〈元は CC BY-NC の腎臓〉を使っていたので、今までどおり Z-Anatomy の GLB に入れる）。作り直し方:
 //   node scripts/kidney/export.mjs && python3 scripts/kidney/kidney.py
 // 0.5mm のボクセルから作った面は点が多い（1つの腎臓で約33万点）ので、読むときに 0.15mm のずれまで減らす（なめらかな面なので見た目は変わらない）。
 import fs from "node:fs";

@@ -6,7 +6,8 @@ import {
   History, PRESETS, SKIN, cloneState, initialState, isChanged, modelModeOf, partAt, partName, presetOf, toSpec, toggleSystem,
   withOffset, withPart, withPreset, withoutOffset, withoutPart, type ModelMode, type ModelState, type Part,
 } from "../model-state";
-import type { Section } from "../viewer";
+import { preferences, setPreference } from "../settings";
+import type { Section, Sex } from "../viewer";
 import { motionPlayer, sceneFor, termAt, type AppContext } from "./context";
 import { card, foot, group, row, segmented, toggleRow } from "./settings-kit";
 import { systemPicker } from "./system-picker";
@@ -35,6 +36,22 @@ export async function modelScreen(ctx: AppContext, arg = ""): Promise<void> {
   const head: Head = { top: [h("div", { class: "tab-head" }, h("h2", {}, "3D模型")), modeSwitch(mode)], intro };
   if (mode === "free") await freeModel(ctx, head);
   else await lookModel(ctx, head);
+}
+
+/** 3Dの体の選び方（設定の「3Dの体」と同じ） */
+const BODIES: { value: Sex; label: string }[] = [{ value: "male", label: "男性" }, { value: "female", label: "女性" }];
+
+/** 見るの系統の並びの終わりに置く、3Dの体を切り替えるボタン（押すと設定の「3Dの体」も変わる） */
+function bodyChip(ctx: AppContext): HTMLElement {
+  const label = () => (preferences.body === "male" ? "女性の体にする" : "男性の体にする");
+  const chip: HTMLButtonElement = h("button", {
+    class: "chip", type: "button", onClick: async () => {
+      await setPreference("body", preferences.body === "male" ? "female" : "male");
+      chip.textContent = label();
+      ctx.viewer.bodyChanged();
+    },
+  }, label());
+  return chip;
 }
 
 /** 欄の頭: 見出しと使い方の切り替え（top）と、タブの1行の説明（intro。はじめのうちだけ） */
@@ -75,7 +92,7 @@ async function lookModel(ctx: AppContext, head: Head): Promise<void> {
   const paint = () => viewer.highlight(selected ? [selected.id] : []);
 
   const picker = systemPicker(bodySystems, shown, (systemId) => void choose(systemId), signal,
-    [h("button", { class: "chip", type: "button", onClick: () => viewer.overview() }, "全体")]);
+    [h("button", { class: "chip", type: "button", onClick: () => viewer.overview() }, "全体"), bodyChip(ctx)]);
   const choose = async (systemId: string) => {
     shown = systemId;
     picker.mark(systemId);
@@ -530,6 +547,10 @@ async function freeModel(ctx: AppContext, head: Head): Promise<void> {
           h("div", { class: "set-row stack" }, h("div", { class: "model-views" },
             ...VIEWS.map(([label, from]) => h("button", { class: "ghost-button", type: "button", onClick: () => viewer.frameModel(from, selection?.part.elements) }, label)),
             h("button", { class: "ghost-button", type: "button", onClick: () => viewer.frameModel([0, 0, 1]) }, "全体"))),
+          row("体", "子宮・前立腺のように片方の体にしかない部品は、その体のときだけ出ます", segmented("体", BODIES, preferences.body, async (value) => {
+            await setPreference("body", value);
+            viewer.bodyChanged();
+          }), true),
           row("片側だけ", "", segmented("片側だけ", [{ value: "both", label: "両側" }, { value: "right", label: "右だけ" }, { value: "left", label: "左だけ" }], state.side, (value) => {
             change({ ...cloneState(state), side: value as ModelState["side"] }, { redraw: false });
             renderUndo();

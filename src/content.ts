@@ -331,6 +331,8 @@ export interface ModelIndex {
   neighbors: Record<string, string[]>;
   /** 付着面・付着のピンが乗っている、まとめた骨の語（肋骨など）の中の1本ずつの骨（"筋の語ID@origin" → 骨の語ID）。scripts/attach-bones.mjs */
   attachedBones?: Record<string, string[]>;
+  /** 男性の体・女性の体だけに出す部品（content/sex.json。女性は HRA から作った FM_… と女性の皮膚 FM_skin、男性は前立腺・男性の皮膚 FJ2810 など） */
+  sex?: { male: string[]; female: string[] };
   bounds: [[number, number, number], [number, number, number]];
 }
 

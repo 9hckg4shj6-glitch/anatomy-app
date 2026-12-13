@@ -9,9 +9,10 @@ describe("臓器の図を足す（乳房・大脳の回と溝・肝区域・肺�
   const spec = (id: string) => organsJson.organs.flatMap((organ) => organ.plates as { id: string; art?: { page: string; license: string }; view?: unknown }[]).find((plate) => plate.id === id);
   const labelsOf = (organ: string, plate: string) => organById.get(organ)!.plates.find((item) => item.id === plate)!.labels.map((label) => (typeof label === "string" ? label : label.term));
 
-  it("新しい臓器の図「乳房と乳腺」は平面図だけで、泌尿器と生殖器のまとまりの女性生殖器の次", () => {
+  it("新しい臓器の図「乳房と乳腺」は泌尿器と生殖器のまとまりの女性生殖器の次（2026-12-14 から女性の体の3Dも持つ）", () => {
     expect(plateIds("breast")).toEqual(["breast-sagittal", "breast-lactating"]);
-    expect(organById.get("breast")?.box).toBeUndefined();
+    // 乳房は HRA の女性の形を3Dに（docs/模型とピンの欠け.md 段階5 その1）
+    expect(organById.get("breast")?.box).toBeTruthy();
     const group = ORGAN_GROUPS.find((item) => item.organs.includes("breast"))!;
     expect(group.title).toBe("泌尿器と生殖器");
     expect(group.organs.indexOf("breast")).toBe(group.organs.indexOf("female") + 1);
@@ -29,18 +30,23 @@ describe("臓器の図を足す（乳房・大脳の回と溝・肝区域・肺�
   });
 
   it("新しいレッスンは図のレッスンで、その臓器の図に入る", () => {
-    const lessons = { "integ-breast": "breast", "dig-gastric-glands": "stomach", "sens-retina": "eye", "uro-ovarian-follicles": "female" };
+    const lessons = { "dig-gastric-glands": "stomach", "sens-retina": "eye", "uro-ovarian-follicles": "female" };
     for (const [id, organ] of Object.entries(lessons)) {
       const unit = units.find((item) => item.id === id)!;
       expect(unit, id).toBeTruthy();
       expect(isPlateUnit(unit), id).toBe(true);
       expect(organOfLesson(unit)?.id, id).toBe(organ);
     }
+    // 乳房と乳腺のレッスンは 2026-12-14 から3Dのレッスン（語の多くが女性の体の形を持つ）。臓器の図は乳房のまま
+    const breast = units.find((item) => item.id === "integ-breast")!;
+    expect(isPlateUnit(breast)).toBe(false);
+    expect(organOfLesson(breast)?.id).toBe("breast");
   });
 
   it("平面図の語はその図の上にある", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
-    expect(on("nipple")).toBe("breast-sagittal");
+    expect(on("retromammary-space")).toBe("breast-sagittal");
+    expect(labelsOf("breast", "breast-sagittal")).toContain("nipple");
     expect(on("lobules-of-mammary-gland")).toBe("breast-lactating");
     expect(on("parietal-cells")).toBe("gastric-glands");
     expect(on("rod-cells")).toBe("retina-layers");

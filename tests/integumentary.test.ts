@@ -5,14 +5,17 @@ import { facetsFor } from "../src/study";
 describe("外皮（平面図の語）", () => {
   const skin = terms.filter((term) => term.system === "integumentary");
 
-  it("外皮の語はみな平面図の語で、皮膚の図（乳房と乳腺の語は乳房の図）の上にある", () => {
+  it("外皮の語は爪と乳房の形のある語のほかはみな平面図の語で、皮膚の図（乳房と乳腺の語は乳房の図）の上にある", () => {
     expect(skin.length).toBeGreaterThanOrEqual(30);
     // 爪の7語は 2026-12-11 から3Dの模式の形（docs/模型とピンの欠け.md 段階3 その5）。爪半月・爪上皮は形が小さいので図の棚の語として爪の図に載る
     const nail = ["nail", "nail-plate", "nail-bed", "nail-matrix", "lunula", "eponychium", "nail-fold"];
     for (const id of nail) expect(termById.get(id)?.parts?.length, id).toBeGreaterThan(0);
     for (const id of ["lunula", "eponychium"]) expect(plateOfTerm(termById.get(id)!)?.plate.id).toBe("nail");
-    for (const term of skin.filter((item) => !nail.includes(item.id))) {
-      expect(term.plate).toBeTruthy();
+    // 乳房の8語は 2026-12-14 から女性の体の3Dの形（HRA、docs/模型とピンの欠け.md 段階5 その1）。乳腺小葉・乳房後隙は平面図のまま
+    const breast = ["breast", "mammary-gland", "lobes-of-mammary-gland", "lactiferous-ducts", "lactiferous-sinus", "nipple", "areola", "suspensory-ligaments-of-breast"];
+    for (const id of breast) expect(termById.get(id)?.parts?.length, id).toBeGreaterThan(0);
+    for (const term of skin.filter((item) => !nail.includes(item.id) && !breast.includes(item.id))) {
+      expect(term.plate, term.id).toBeTruthy();
       expect(plateOfTerm(term)?.organ.id).toBe(term.unit === "integ-breast" ? "breast" : "skin");
       expect(isDrawn(term)).toBe(true);
     }

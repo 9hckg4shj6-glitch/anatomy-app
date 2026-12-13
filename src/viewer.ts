@@ -6,11 +6,21 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
+import sexJson from "../content/sex.json";
 import { layoutAround, layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
 import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
 import type { Cinematic, CinemaLevel } from "./cinematic";
 import { GLOW_GAIN, GLOW_ON, glowing } from "./glow";
 import { expandRhythm, withFollowers } from "./joint-rhythm";
+
+/** 3Dの体（男性・女性）。設定の「3Dの体」と、片方の性だけの語を開いたとき */
+export type Sex = "male" | "female";
+
+/** 片方の体だけの臓器の図（content/sex.json の organs）。その図では、片方の性だけの語を見せていなければその体にする */
+const organSex = new Map<string, Sex>([
+  ...sexJson.male.organs.map((id) => [id, "male"] as const),
+  ...sexJson.female.organs.map((id) => [id, "female"] as const),
+]);
 
 /** ダブルタップで寄るときの、いちばん近い距離（m。以前の controls.minDistance 0.08 の2倍のまま） */
 const ZOOM_FLOOR = 0.16;
@@ -661,6 +671,10 @@ export class AnatomyViewer {
   private index!: ModelIndex;
   private attachments: Attachments = {};
   private elementTerms = new Map<string, string[]>();
+  /** 男性の体・女性の体だけに出す部品（index.json の sex。content/sex.json） */
+  private readonly sexOfElement = new Map<string, Sex>();
+  /** 今の場面の体（refresh の sceneSex で決める） */
+  private sex: Sex = "male";
   /** ほかの構造をおおったりふさいだりする形（大網・口腔など、veil の語）の部品。強調していないときはごく薄く見せ、タップでは選べない */
   private veiled = new Set<string>();
   /** 強調したときだけ描く部品（tuck の語。心外膜・心内膜・心膜） */
@@ -965,6 +979,7 @@ export class AnatomyViewer {
     this.ready = Promise.all([loadModelIndex(), loadAttachments()]).then(([index, attachments]) => {
       this.index = index;
       this.attachments = attachments;
+      for (const sex of ["male", "female"] as const) for (const element of index.sex?.[sex] ?? []) this.sexOfElement.set(element, sex);
       for (const [termId, term] of Object.entries(index.terms)) {
         if (termById.get(termId)?.veil) for (const element of term.elements) this.veiled.add(element);
         if (termById.get(termId)?.tuck) for (const element of term.elements) this.tucked.add(element);
@@ -2525,8 +2540,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     this.spotUniforms.spotCount.value = used;
 
+    this.sex = this.sceneSex(shownTerms.keys());
     this.ghosted.clear();
     for (const [elementId, mesh] of this.meshes) {
+      // もう片方の体の形（女性の体なら前立腺・男性の皮膚、男性の体なら子宮・女性の皮膚）は出さない
+      const otherSex = (this.sexOfElement.get(elementId) ?? this.sex) !== this.sex;
       const system = mesh.userData.system as string;
       const base = systemById.get(this.borrowed.get(elementId) ?? system)?.color ?? "#cccccc";
       // 色分け（colorTerms）は、部品を含む語のうち色の指定がある語で塗る（肝臓の葉のように、もっと細かい区域の語があっても）
@@ -2539,10 +2557,12 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       mesh.renderOrder = 0;
       if (this.model) {
         this.paintModelPart(elementId, mesh, own);
+        if (otherSex) mesh.visible = false;
         continue;
       }
       if (this.stage) {
         this.paintStagePart(elementId, mesh, own);
+        if (otherSex) mesh.visible = false;
         continue;
       }
       // 関節の動きを示すときは、動く骨を光らせ、動かない皮膚は消す。筋の動きでは骨だけを見せる。
@@ -2556,7 +2576,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const peeled = !highlightedElements.has(elementId) && !spotElements.has(elementId);
       // 臓器の場面では、臓器の語（と強調した語）のほかは出さない
       const outsideOrgan = !!this.organ && !this.organ.elements.has(elementId) && !highlightedElements.has(elementId) && !spotElements.has(elementId);
-      mesh.visible = !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
+      mesh.visible = !otherSex && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
         && (!this.drawing || (this.drawing.elements.has(elementId) && this.onDrawingSide(mesh)));
@@ -2617,6 +2637,43 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       }
     }
     this.dirty = true;
+  }
+
+  /**
+   * 場面の体（content/sex.json）。見せる語（termIds）のうち片方の性の形だけを持つ語が多ければその体（子宮なら女性、前立腺なら男性）。
+   * そういう語が無いか同じ数（男女の両方の形を持つ尿道だけなど）のときは、女性生殖器・乳房・男性生殖器の臓器の図ならその体、
+   * それでも決まらなければ設定の「3Dの体」
+   */
+  private sceneSex(termIds: Iterable<string>): Sex {
+    let male = 0, female = 0;
+    for (const id of termIds) {
+      const sex = this.termSex(id);
+      if (sex === "male") male++;
+      else if (sex === "female") female++;
+    }
+    if (male !== female) return male > female ? "male" : "female";
+    return (this.organ && organSex.get(this.organ.id)) || preferences.body;
+  }
+
+  /** 語の体: 部品がみな男性の形（と性の無い形）なら男性、みな女性の形なら女性、両方あるか性の形が無ければ null */
+  private termSex(termId: string): Sex | null {
+    let male = false, female = false;
+    for (const element of this.index.terms[termId.split("@")[0]]?.elements ?? []) {
+      const sex = this.sexOfElement.get(element);
+      if (sex === "male") male = true;
+      else if (sex === "female") female = true;
+    }
+    return male === female ? null : male ? "male" : "female";
+  }
+
+  /** 今の3Dの体（男性・女性） */
+  get bodySex(): Sex {
+    return this.sex;
+  }
+
+  /** 設定の「3Dの体」を変えたあとに描き直す（片方の性だけの語を強調しているときは、その体のまま） */
+  bodyChanged(): void {
+    this.refresh();
   }
 
   /** 基本の用語の図を出す（null で消す）。矢印・面はすぐに描き、関節の動きは骨格を読み込んでから始める */

@@ -43,6 +43,11 @@ export interface Preferences {
   compass: boolean;
   /** 説明の中の解剖の語に英語を（）で添える（「脊柱（vertebral column）は…」）。ふだんは日本語だけ（src/en-notes.ts） */
   enNotes: boolean;
+  /**
+   * 3Dの体（男性・女性）。強調する語が片方の性の形だけ（前立腺・子宮など）なら、その語の間はその体になる（src/viewer.ts の sceneSex）。
+   * 女性の骨盤の器官・乳房・女性の体の皮膚は HRA の形（content/sex.json）
+   */
+  body: "male" | "female";
 }
 
 export const NEW_PER_DAY_OPTIONS = [10, 20, 30, 40];
@@ -61,7 +66,7 @@ export const FIRST_FACETS: Facet[] = ["locate", "point", "ja2en"];
 
 export const preferences: Preferences = {
   mode: "detail", course: "", purposes: [], autoSpeak: true, newPerDay: 20, autoNext: false, reviewSize: 20, textSize: "medium", examDate: "", lastBackupAt: "",
-  studyFacets: [...FIRST_FACETS], lessonFacets: ["locate", "point"], compass: true, enNotes: false,
+  studyFacets: [...FIRST_FACETS], lessonFacets: ["locate", "point"], compass: true, enNotes: false, body: "male",
 };
 
 /** 学ぶ問い方を保存したときにあった問い方を覚えておく設定のキー。あとから増えた問い方（向き・ホルモン）を学ぶ側に入れるため */
@@ -90,6 +95,7 @@ const valid: { [K in keyof Preferences]: (value: unknown) => value is Preference
   lessonFacets: facetList(BASIC_FACETS),
   compass: (value): value is boolean => typeof value === "boolean",
   enNotes: (value): value is boolean => typeof value === "boolean",
+  body: (value): value is Preferences["body"] => value === "male" || value === "female",
 };
 
 /** 起動したときと、記録を読み込んだときに呼ぶ */

@@ -37,10 +37,10 @@
         },
         {
           "id": "urethra", "ja": "尿道", "yomi": "にょうどう", "en": "urethra", "la": "urethra",
-          "parts": ["urethra"], "level": 1, "xray": true,
+          "parts": ["urethra", "female urethra"], "level": 1, "xray": true,
           "kanji": "尿の通る道",
           "etym": "urethra ← ギリシャ語 ourein「排尿する」",
-          "note": "膀胱（urinary bladder）の内尿道口（internal urethral orifice）から体外の外尿道口（external urethral orifice）へ尿を出す管。男性は約16〜20cmで、前立腺部（prostatic part）・隔膜部（membranous part）・海綿体部（spongy part）に分かれ、精液（semen）の通り道も兼ねる。女性は約4cmと短く、腟（vagina）の前を通って腟前庭（vestibule of vagina）に開くので、膀胱炎（cystitis）を起こしやすい。"
+          "note": "膀胱（urinary bladder）の内尿道口（internal urethral orifice）から体外の外尿道口（external urethral orifice）へ尿を出す管。男性は約16〜20cmで、前立腺部（prostatic part）・隔膜部（membranous part）・海綿体部（spongy part）に分かれ、精液（semen）の通り道も兼ねる。女性は約4cmと短く、腟（vagina）の前を通って腟前庭（vestibule of vagina）に開くので、膀胱炎（cystitis）を起こしやすい。3Dは男性の体では男性の尿道を、女性の体では女性の尿道（模式の管）を出す。"
         }
       ]
     },
@@ -79,21 +79,21 @@
         },
         {
           "id": "prostatic-urethra", "ja": "前立腺部（尿道）", "yomi": "ぜんりつせんぶ", "en": "prostatic urethra", "la": "pars prostatica urethrae",
-          "of": "urethra", "level": 2,
+          "of": "urethra", "parts": ["urethra"], "level": 2,
           "kanji": "尿道の、前立腺を通る部分",
           "etym": "prostatic「前立腺の」",
           "note": "男性の尿道（urethra）で前立腺（prostate）を貫く約3cmの部分。後ろの壁の精丘（seminal colliculus）に射精管（ejaculatory duct）と前立腺の導管（duct）が開く。前立腺肥大（prostatic hyperplasia）で狭くなる。"
         },
         {
           "id": "membranous-urethra", "ja": "隔膜部（尿道）", "yomi": "かくまくぶ", "en": "membranous urethra", "enAlt": ["intermediate part of urethra"], "la": "pars membranacea urethrae",
-          "of": "urethra", "level": 2,
+          "of": "urethra", "parts": ["urethra"], "level": 2,
           "kanji": "尿道の、尿生殖隔膜を通る部分",
           "etym": "membranous「膜の」",
           "note": "前立腺（prostate）の下から尿道球（bulb of penis）までの約1〜2cmの部分で、外尿道口（external urethral orifice）を除けば尿道（urethra）で最も狭く、広がりにくい（カテーテルを入れるときに引っかかりやすい）。周りを尿道括約筋（urethral sphincter）（意識して締められる筋（muscle））が囲む。中間部（intermediate part）ともいう。"
         },
         {
           "id": "spongy-urethra", "ja": "海綿体部（尿道）", "yomi": "かいめんたいぶ", "en": "spongy urethra", "la": "pars spongiosa urethrae",
-          "of": "urethra", "level": 2,
+          "of": "urethra", "parts": ["urethra"], "level": 2,
           "kanji": "尿道の、尿道海綿体を通る部分",
           "etym": "spongy「海綿の」",
           "note": "尿道海綿体（corpus spongiosum of penis）の中を通る約15cmの部分。尿道球（bulb of penis）の中で広がり、亀頭（glans）の中で舟状窩（navicular fossa）となって外尿道口（external urethral orifice）に開く。尿道球腺（bulbo-urethral gland）が開く。"
@@ -749,68 +749,78 @@
       "id": "uro-female-internal",
       "title": "卵巣・卵管・子宮・腟",
       "group": "女性生殖器",
-      "intro": ["女性の内生殖器は、卵巣（ovary）・卵管（uterine tube）・子宮（uterus）・腟（vagina）。3Dのモデル（BodyParts3D・Z-Anatomy）はどちらも男性の体なので、女性生殖器は平面図で示す。前から見た図（子宮と腟は前頭断（frontal section）で切ってある）と、骨盤（pelvis）の正中断の図。", "子宮と卵管・卵巣は腹膜（peritoneum）のひだ（fold）（子宮広間膜）に包まれて骨盤の中を左右に張る。子宮円索（round ligament of uterus）は子宮の角から鼡径管（inguinal canal）を通って大陰唇（labium majus）へ、卵巣提索（卵巣動静脈が通る）は卵巣から骨盤の側壁（lateral wall）へ向かう。"],
+      "intro": ["女性の内生殖器は、卵巣（ovary）・卵管（uterine tube）・子宮（uterus）・腟（vagina）。3Dの女性の器官（organ）は、HuBMAP の Human Reference Atlas の参照臓器（Visible Human の女性の形）を、この模型（男性の骨格（skeleton））の骨盤（pelvis）に合わせて置いたもの。女性の語を開くと、3Dは女性の体（骨盤の中の器官と乳房（breast）が女性の形）に切り替わる。設定の「3Dの体」で、いつも女性の体にもできる。平面図は前から見た図（子宮と腟は前頭断（frontal section）で切ってある）と、骨盤の正中断の図。", "子宮と卵管・卵巣は腹膜（peritoneum）のひだ（fold）（子宮広間膜（broad ligament of uterus））に包まれて骨盤の中を左右に張る。子宮円索（round ligament of uterus）は子宮の角から鼡径管（inguinal canal）を通って大陰唇（labium majus）へ、卵巣提索（suspensory ligament of ovary）（卵巣動静脈が通る）は卵巣から骨盤の側壁（lateral wall）へ向かう。"],
       "terms": [
         {
-          "id": "ovary", "ja": "卵巣", "yomi": "らんそう", "en": "ovary", "la": "ovarium", "plate": "female-front", "level": 1,
+          "id": "ovary", "ja": "卵巣", "yomi": "らんそう", "en": "ovary", "la": "ovarium",
+          "parts": ["ovary"], "level": 1, "color": "#d9b8a3", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵（卵子）の巣",
           "etym": "ovarium ← ovum「卵」（ラテン語）。ギリシャ語 oophoron から oophorectomy「卵巣摘出」",
-          "note": "子宮（uterus）の両わき、骨盤（pelvis）の側壁（lateral wall）のくぼみ（卵巣窩）にある母指（thumb）の頭ほどの楕円形の器官（organ）。卵胞の中で卵子を育てて月に1つ排卵し、女性ホルモンを出す。卵巣提索で骨盤の壁に、卵巣固有索（ligament of ovary）で子宮に付く。卵巣動脈（ovarian artery）は腹大動脈（abdominal aorta）から直接出る（精巣動脈（testicular artery）と同じ）。男性の精巣（testis）にあたる。",
+          "note": "子宮（uterus）の両わき、骨盤（pelvis）の側壁（lateral wall）のくぼみ（卵巣窩）にある母指（thumb）の頭ほどの楕円形の器官（organ）。卵胞の中で卵子を育てて月に1つ排卵し、女性ホルモンを出す。卵巣提索（suspensory ligament of ovary）で骨盤の壁に、卵巣固有索（ligament of ovary）で子宮に付く。卵巣動脈（ovarian artery）は腹大動脈（abdominal aorta）から直接出る（精巣動脈（testicular artery）と同じ）。男性の精巣（testis）にあたる。",
           "hormones": "エストロゲン（卵胞から）・プロゲステロン（黄体から）"
         },
         {
-          "id": "uterine-tube", "ja": "卵管", "yomi": "らんかん", "en": "uterine tube", "enAlt": ["fallopian tube", "oviduct"], "la": "tuba uterina", "plate": "female-front", "level": 1,
+          "id": "uterine-tube", "ja": "卵管", "yomi": "らんかん", "en": "uterine tube", "enAlt": ["fallopian tube", "oviduct"], "la": "tuba uterina",
+          "parts": ["infundibulum of uterine tube", "fimbriae of uterine tube", "ampulla of uterine tube", "isthmus of uterine tube"], "level": 1, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵（卵子）の通る管",
           "etym": "tuba「らっぱ」（ラテン語）。Fallopius はイタリアの解剖学者",
-          "note": "子宮（uterus）の上の角から左右にのびる長さ約10cmの管で、子宮広間膜の上の縁の中を走る。外側（lateral）から卵管漏斗（infundibulum of uterine tube）（卵管采（fimbriae of uterine tube））・卵管膨大部（ampulla of uterine tube）・卵管峡部（isthmus of uterine tube）・子宮部に分かれる。排卵された卵子を卵管采で受けとり、子宮へ運ぶ。"
+          "note": "子宮（uterus）の上の角から左右にのびる長さ約10cmの管で、子宮広間膜（broad ligament of uterus）の上の縁の中を走る。外側（lateral）から卵管漏斗（infundibulum of uterine tube）（卵管采（fimbriae of uterine tube））・卵管膨大部（ampulla of uterine tube）・卵管峡部（isthmus of uterine tube）・子宮部に分かれる。排卵された卵子を卵管采で受けとり、子宮へ運ぶ。"
         },
         {
-          "id": "infundibulum-of-uterine-tube", "ja": "卵管漏斗", "yomi": "らんかんろうと", "en": "infundibulum of uterine tube", "la": "infundibulum tubae uterinae", "plate": "female-front", "level": 2,
+          "id": "infundibulum-of-uterine-tube", "ja": "卵管漏斗", "yomi": "らんかんろうと", "en": "infundibulum of uterine tube", "la": "infundibulum tubae uterinae",
+          "parts": ["infundibulum of uterine tube"], "level": 2, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵管の漏斗（じょうご）の形の所",
           "etym": "infundibulum「漏斗」（ラテン語）",
           "note": "卵管（uterine tube）の外側（lateral）の端の、漏斗（infundibulum）のように広がった所。縁に卵管采（fimbriae of uterine tube）が並び、真ん中の穴（卵管腹腔口）が腹膜腔（peritoneal cavity）に開く。このため女性の腹膜腔は卵管・子宮（uterus）・腟（vagina）を通して外とつながっている。"
         },
         {
-          "id": "fimbriae-of-uterine-tube", "ja": "卵管采", "yomi": "らんかんさい", "en": "fimbriae of uterine tube", "la": "fimbriae tubae uterinae", "plate": "female-front", "level": 2,
+          "id": "fimbriae-of-uterine-tube", "ja": "卵管采", "yomi": "らんかんさい", "en": "fimbriae of uterine tube", "la": "fimbriae tubae uterinae",
+          "parts": ["fimbriae of uterine tube"], "level": 2, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵管の采（ふさ）",
           "etym": "fimbria「ふさ・へり飾り」（ラテン語）",
           "note": "卵管漏斗（infundibulum of uterine tube）の縁の、指（finger）のような細いふさ。1本（卵巣采）は卵巣（ovary）に付き、排卵のときに卵巣の表面をおおって卵子を卵管（uterine tube）へ取りこむ。"
         },
         {
-          "id": "ampulla-of-uterine-tube", "ja": "卵管膨大部", "yomi": "らんかんぼうだいぶ", "en": "ampulla of uterine tube", "la": "ampulla tubae uterinae", "plate": "female-front", "level": 2,
+          "id": "ampulla-of-uterine-tube", "ja": "卵管膨大部", "yomi": "らんかんぼうだいぶ", "en": "ampulla of uterine tube", "la": "ampulla tubae uterinae",
+          "parts": ["ampulla of uterine tube"], "level": 2, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵管のふくらんで大きい部分",
           "etym": "ampulla「とっくり・小さなつぼ」（ラテン語）",
           "note": "卵管（uterine tube）の外側（lateral）の2/3を占める、太く壁の薄い部分。ふつう受精はここで起こる。子宮外妊娠（卵管妊娠）がいちばん多い所。"
         },
         {
-          "id": "isthmus-of-uterine-tube", "ja": "卵管峡部", "yomi": "らんかんきょうぶ", "en": "isthmus of uterine tube", "la": "isthmus tubae uterinae", "plate": "female-front", "level": 3,
+          "id": "isthmus-of-uterine-tube", "ja": "卵管峡部", "yomi": "らんかんきょうぶ", "en": "isthmus of uterine tube", "la": "isthmus tubae uterinae",
+          "parts": ["isthmus of uterine tube"], "level": 3, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵管の峡（せまい所）",
           "etym": "isthmus「地峡（細い陸地）」（ギリシャ語 isthmos）",
           "note": "卵管（uterine tube）の内側（medial）の1/3の、細く壁の厚い部分。子宮（uterus）の壁の中を通る子宮部（間質部）を経て子宮腔（uterine cavity）に開く。不妊手術（卵管結紮）をする所。"
         },
         {
-          "id": "uterus", "ja": "子宮", "yomi": "しきゅう", "en": "uterus", "enAlt": ["womb"], "la": "uterus", "plate": "female-front", "level": 1,
+          "id": "uterus", "ja": "子宮", "yomi": "しきゅう", "en": "uterus", "enAlt": ["womb"], "la": "uterus",
+          "parts": ["fundus of uterus", "body of uterus", "isthmus of uterus", "cervix of uterus", "vaginal part of cervix"], "level": 1, "color": "#c97a86", "xray": true, "from": [1, 0.2, 0.4],
           "kanji": "子（胎児）の宮（すまい）",
           "etym": "uterus「腹・子宮」（ラテン語）。ギリシャ語 hystera から hysterectomy「子宮摘出」、metra から endometrium",
           "note": "膀胱（urinary bladder）の後ろ・直腸（rectum）の前にある、長さ約7cmの西洋梨を逆さにした形の筋（muscle）の厚い器官（organ）。上から子宮底（fundus of uterus）・子宮体（body of uterus）・子宮頚（cervix of uterus）に分かれ、ふつう前傾前屈の位置（子宮が腟（vagina）に対して前に傾き、子宮体が子宮頚に対して前に曲がる）をとる。壁は内から子宮内膜（endometrium）・子宮筋層（平滑筋（smooth muscle））・子宮外膜（腹膜（peritoneum））。子宮動脈（uterine artery）（内腸骨動脈（internal iliac artery）の枝（branch））は子宮頚のわきで尿管（ureter）の前上（anterosuperior）を越えるので、子宮の手術で尿管を傷つけないよう注意する。"
         },
         {
-          "id": "fundus-of-uterus", "ja": "子宮底", "yomi": "しきゅうてい", "en": "fundus of uterus", "la": "fundus uteri", "plate": "female-front", "level": 2,
+          "id": "fundus-of-uterus", "ja": "子宮底", "yomi": "しきゅうてい", "en": "fundus of uterus", "la": "fundus uteri",
+          "parts": ["fundus of uterus"], "level": 2, "color": "#c97a86", "xray": true, "from": [1, 0.2, 0.4],
           "kanji": "子宮の底（いちばん上の丸い所）",
           "etym": "fundus「底」（ラテン語）",
           "note": "左右の卵管（uterine tube）が入る所より上の、丸く盛り上がった子宮（uterus）の上端（superior end）。妊娠中は子宮底の高さ（恥骨結合（pubic symphysis）から測る）で子宮の大きさを見る。"
         },
         {
-          "id": "body-of-uterus", "ja": "子宮体", "yomi": "しきゅうたい", "en": "body of uterus", "la": "corpus uteri", "plate": "female-front", "level": 2,
+          "id": "body-of-uterus", "ja": "子宮体", "yomi": "しきゅうたい", "en": "body of uterus", "la": "corpus uteri",
+          "parts": ["body of uterus"], "level": 2, "color": "#c97a86", "xray": true, "from": [1, 0.2, 0.4],
           "kanji": "子宮の体（本体）",
           "etym": "corpus「体」（ラテン語）",
-          "note": "子宮（uterus）の上2/3の、平たく広い主な部分。中に三角形の子宮腔（uterine cavity）があり、受精卵はここの子宮内膜（endometrium）に着床する。下は細い子宮峡部を経て子宮頚（cervix of uterus）に続く。"
+          "note": "子宮（uterus）の上2/3の、平たく広い主な部分。中に三角形の子宮腔（uterine cavity）があり、受精卵はここの子宮内膜（endometrium）に着床する。下は細い子宮峡部を経て子宮頚（cervix of uterus）に続く。3Dでは子宮体の部分を示す（子宮底（fundus of uterus）と子宮峡部は別の部品）。"
         },
         {
-          "id": "cervix-of-uterus", "ja": "子宮頚", "yomi": "しきゅうけい", "en": "cervix of uterus", "enAlt": ["cervix", "uterine cervix"], "la": "cervix uteri", "plate": "female-front", "level": 1,
+          "id": "cervix-of-uterus", "ja": "子宮頚", "yomi": "しきゅうけい", "en": "cervix of uterus", "enAlt": ["cervix", "uterine cervix"], "la": "cervix uteri",
+          "parts": ["cervix of uterus", "vaginal part of cervix"], "level": 1, "color": "#c97a86", "xray": true, "from": [1, 0.2, 0.4],
           "kanji": "子宮の頚（くび）",
           "etym": "cervix「くび」（ラテン語）",
-          "note": "子宮（uterus）の下1/3の細い筒の部分。下の端（子宮腟部）は腟（vagina）の中に突き出て、外子宮口が開く。中の頚管は粘液（mucus）でふさがれ、分娩のときに大きく開く。子宮頚癌（ヒトパピローマウイルスによる）ができる所で、子宮腟部の細胞（cell）をとって検診する。"
+          "note": "子宮（uterus）の下1/3の細い筒の部分。下の端（子宮腟部）は腟（vagina）の中に突き出て、外子宮口が開く。中の頚管は粘液（mucus）でふさがれ、分娩のときに大きく開く。子宮頚癌（ヒトパピローマウイルスによる）ができる所で、子宮腟部の細胞（cell）をとって検診する。3Dでは腟の中に突き出る子宮腟部も含めて示す。"
         },
         {
           "id": "uterine-cavity", "ja": "子宮腔", "yomi": "しきゅうくう", "en": "uterine cavity", "la": "cavitas uteri", "plate": "female-front", "level": 2,
@@ -825,13 +835,15 @@
           "note": "子宮腔（uterine cavity）をおおう粘膜（mucosa）。卵巣（ovary）のホルモンに合わせて月ごとに厚くなり（エストロゲンで増え、プロゲステロンで着床の準備をする）、受精卵が着床しなければ表面の層（機能層）がはがれて月経になる。"
         },
         {
-          "id": "ovarian-ligament", "ja": "卵巣固有索", "yomi": "らんそうこゆうさく", "en": "ligament of ovary", "enAlt": ["ovarian ligament", "proper ovarian ligament"], "la": "ligamentum ovarii proprium", "plate": "female-front", "level": 3,
+          "id": "ovarian-ligament", "ja": "卵巣固有索", "yomi": "らんそうこゆうさく", "en": "ligament of ovary", "enAlt": ["ovarian ligament", "proper ovarian ligament"], "la": "ligamentum ovarii proprium",
+          "parts": ["ligament of ovary"], "level": 3, "color": "#e6cfa0", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵巣に固有の（卵巣と子宮をつなぐ）索（ひも）",
           "etym": "ligamentum「しばるもの」（ラテン語 ligare「しばる」）",
-          "note": "卵巣（ovary）の子宮側の端と、子宮（uterus）の卵管（uterine tube）が入る所のすぐ下をつなぐ索。子宮円索（round ligament of uterus）とともに胎児（fetus）の導帯（男性では精巣（testis）を陰嚢（scrotum）へ導く索）のなごり。卵巣動静脈は通らない（それは卵巣提索を通る）。"
+          "note": "卵巣（ovary）の子宮側の端と、子宮（uterus）の卵管（uterine tube）が入る所のすぐ下をつなぐ索。子宮円索（round ligament of uterus）とともに胎児（fetus）の導帯（男性では精巣（testis）を陰嚢（scrotum）へ導く索）のなごり。卵巣動静脈は通らない（それは卵巣提索（suspensory ligament of ovary）を通る）。"
         },
         {
-          "id": "vagina", "ja": "腟", "yomi": "ちつ", "en": "vagina", "la": "vagina", "plate": "female-front", "level": 1,
+          "id": "vagina", "ja": "腟", "yomi": "ちつ", "en": "vagina", "la": "vagina",
+          "parts": ["vagina"], "level": 1, "color": "#c97a86", "xray": true, "from": [1, 0.1, 0.3],
           "kanji": "腟（女性の産道となる管）",
           "etym": "vagina「さや（刀のさや）」（ラテン語）。ギリシャ語 kolpos から colposcopy",
           "note": "子宮頚（cervix of uterus）から腟前庭（vestibule of vagina）まで前下（anteroinferior）へのびる長さ約8cmの筋（muscle）の管で、産道（birth canal）になる。前に膀胱（urinary bladder）と尿道（urethra）、後ろに直腸（rectum）がある。上の端は子宮頚のまわりをとり巻いて腟円蓋をつくり、後ろの腟円蓋は腹膜（peritoneum）をへだてて直腸子宮窩（recto-uterine pouch）に接する。"
@@ -839,10 +851,68 @@
       ]
     },
     {
+      "id": "uro-female-ligaments",
+      "title": "子宮と卵巣の間膜・靱帯",
+      "group": "女性生殖器",
+      "intro": ["子宮（uterus）・卵管（uterine tube）・卵巣（ovary）は、前後から包む腹膜（peritoneum）のひだ（fold）（子宮広間膜（broad ligament of uterus））で骨盤（pelvis）の中を左右に張られ、子宮頚（cervix of uterus）は基靱帯（cardinal ligament）・仙骨子宮靱帯（uterosacral ligament）で骨盤の壁に支えられる。卵巣提索（suspensory ligament of ovary）には卵巣動静脈が、子宮広間膜の下の縁には子宮動脈（uterine artery）と尿管（ureter）が通る。3Dの女性の器官（organ）は、HuBMAP の Human Reference Atlas の参照臓器（Visible Human の女性の形）を、この模型（男性の骨格（skeleton））の骨盤に合わせて置いたもの。女性の語を開くと、3Dは女性の体（骨盤の中の器官と乳房（breast）が女性の形）に切り替わる。設定の「3Dの体」で、いつも女性の体にもできる。"],
+      "terms": [
+        {
+          "id": "broad-ligament-of-uterus", "ja": "子宮広間膜", "yomi": "しきゅうこうかんまく", "en": "broad ligament of uterus", "la": "ligamentum latum uteri",
+          "parts": ["broad ligament of uterus", "mesosalpinx", "mesovarium"], "level": 1, "color": "#e9c6c0", "xray": true, "veil": true, "from": [0, 0.3, 1],
+          "kanji": "子宮の（左右に）広い間膜",
+          "etym": "latum「広い」（ラテン語）",
+          "note": "子宮（uterus）の前と後ろをおおう腹膜（peritoneum）が、子宮の両わきで2枚合わさって骨盤（pelvis）の側壁（lateral wall）まで張る、横に広いひだ（fold）。上の縁に卵管（uterine tube）を包み（卵管間膜（mesosalpinx））、後ろの面に卵巣（ovary）を付ける（卵巣間膜（mesovarium））。下の縁の2枚の間の結合組織（connective tissue）（子宮傍組織）を子宮動脈（uterine artery）と尿管（ureter）が通る。間膜（mesentery）なので子宮を支える力は弱く、子宮を支えるのは基靱帯（cardinal ligament）などの骨盤底（pelvic floor）のほう。"
+        },
+        {
+          "id": "mesosalpinx", "ja": "卵管間膜", "yomi": "らんかんかんまく", "en": "mesosalpinx", "la": "mesosalpinx",
+          "parts": ["mesosalpinx"], "level": 3, "color": "#e9c6c0", "xray": true, "veil": true, "from": [0, 0.3, 1],
+          "kanji": "卵管の間膜",
+          "etym": "salpinx「らっぱ・卵管」（ギリシャ語）＋meso-「間の」",
+          "note": "子宮広間膜（broad ligament of uterus）のうち、卵管（uterine tube）と卵巣間膜（mesovarium）の付く所の間の上の部分。卵管を包んで吊るし、中を卵管への血管（blood vessel）が通る。"
+        },
+        {
+          "id": "mesovarium", "ja": "卵巣間膜", "yomi": "らんそうかんまく", "en": "mesovarium", "la": "mesovarium",
+          "parts": ["mesovarium"], "level": 3, "color": "#e9c6c0", "xray": true, "veil": true, "from": [0, 0.3, 1],
+          "kanji": "卵巣の間膜",
+          "etym": "ovarium「卵巣」（ラテン語）＋meso-「間の」",
+          "note": "子宮広間膜（broad ligament of uterus）の後ろの面から出て、卵巣（ovary）の前の縁（卵巣門）に付く短い腹膜（peritoneum）のひだ（fold）。卵巣への血管（blood vessel）と神経（nerve）が卵巣門から出入りする。卵巣の表面は腹膜におおわれず、腹膜腔（peritoneal cavity）に出ている（排卵した卵子はいったん腹膜腔へ出る）。"
+        },
+        {
+          "id": "suspensory-ligament-of-ovary", "ja": "卵巣提索", "yomi": "らんそうていさく", "en": "suspensory ligament of ovary", "enAlt": ["infundibulopelvic ligament"], "la": "ligamentum suspensorium ovarii",
+          "parts": ["suspensory ligament of ovary"], "level": 2, "color": "#e6cfa0", "xray": true, "from": [0, 0.15, 1],
+          "kanji": "卵巣を提げる（吊るす）索",
+          "etym": "suspensorium「吊るすもの」（ラテン語）",
+          "note": "卵巣（ovary）の卵管側の上の端から、骨盤（pelvis）の上口（pelvic inlet）を越えて骨盤の側壁（lateral wall）へのびる腹膜（peritoneum）のひだ（fold）（骨盤漏斗靱帯）。中を卵巣動脈（ovarian artery）・卵巣静脈（ovarian vein）が通る。卵巣を取る手術ではここで卵巣動静脈を縛るが、すぐ近くを尿管（ureter）が通るので、まちがえて縛らないよう気をつける。",
+          "passes": "卵巣動脈・卵巣静脈・リンパ管（lymphatic vessel）・自律神経（autonomic nerve）"
+        },
+        {
+          "id": "round-ligament-of-uterus", "ja": "子宮円索", "yomi": "しきゅうえんさく", "en": "round ligament of uterus", "la": "ligamentum teres uteri",
+          "parts": ["round ligament of uterus"], "level": 1, "color": "#e6cfa0", "xray": true, "from": [0, 0.15, 1],
+          "kanji": "子宮の円い（丸い）索",
+          "etym": "teres「丸い」（ラテン語）",
+          "note": "子宮（uterus）の卵管（uterine tube）が入るすぐ下の前から、子宮広間膜（broad ligament of uterus）の中を前外側（anterolateral）へ走り、深鼡径輪（deep inguinal ring）から鼡径管（inguinal canal）を通って大陰唇（labium majus）の皮下（subcutaneous）で終わる索。卵巣固有索（ligament of ovary）とともに胎児（fetus）の導帯のなごりで、女性の鼡径管の中身（男性の精索（spermatic cord）にあたる）。子宮を前傾の位置に保つのを助ける。"
+        },
+        {
+          "id": "cardinal-ligament", "ja": "基靱帯", "yomi": "きじんたい", "en": "cardinal ligament", "enAlt": ["transverse cervical ligament"], "la": "ligamentum cardinale",
+          "parts": ["cardinal ligament"], "level": 2, "color": "#e6cfa0", "xray": true, "from": [0, 0.6, 1],
+          "kanji": "（子宮を支える）基の靱帯",
+          "etym": "cardinalis「要の・主な」（ラテン語）",
+          "note": "子宮頚（cervix of uterus）と腟（vagina）の上部の両わきから、骨盤（pelvis）の側壁（lateral wall）へ横に張る、結合組織（connective tissue）と平滑筋（smooth muscle）の厚い束（子宮広間膜（broad ligament of uterus）の下の縁の中）。子宮（uterus）を支えるいちばん大事な靱帯（ligament）で、ゆるむと子宮脱になる。子宮動脈（uterine artery）が上を内側（medial）へ走り、その下を尿管（ureter）がくぐる（「橋の下を水が流れる」）ので、子宮全摘のときに尿管を傷つけやすい所。"
+        },
+        {
+          "id": "uterosacral-ligament", "ja": "仙骨子宮靱帯", "yomi": "せんこつしきゅうじんたい", "en": "uterosacral ligament", "la": "ligamentum uterosacrale",
+          "parts": ["uterosacral ligament"], "level": 3, "color": "#e6cfa0", "xray": true, "from": [0, 0.8, 0.6],
+          "kanji": "仙骨と子宮をつなぐ靱帯",
+          "etym": "utero-「子宮の」＋sacrum「仙骨」",
+          "note": "子宮頚（cervix of uterus）の後ろから、直腸（rectum）の両わきを通って仙骨（sacrum）の前の面へ張る索。基靱帯（cardinal ligament）とともに子宮頚を後ろ上へ引いて支え、子宮（uterus）の前傾を保つ。上をおおう腹膜（peritoneum）のひだ（fold）（直腸子宮ひだ）が、直腸子宮窩（recto-uterine pouch）の両わきの縁になる。"
+        }
+      ]
+    },
+    {
       "id": "uro-female-pelvis",
       "title": "女性の骨盤の正中断と外陰部",
       "group": "女性生殖器",
-      "intro": ["正中断の図で子宮（uterus）・膀胱（urinary bladder）・直腸（rectum）の位置と腹膜（peritoneum）のくぼみを、下から見た外陰部（external genitalia）の図で腟前庭（vestibule of vagina）のまわりを見る。", "外陰部は男性の陰嚢（scrotum）・陰茎（penis）にあたるつくりをもつ（大陰唇（labium majus）は陰嚢、陰核（clitoris）は陰茎海綿体（corpus cavernosum of penis）、前庭球（bulb of vestibule）は尿道海綿体（corpus spongiosum of penis）、大前庭腺（greater vestibular gland）は尿道球腺（bulbo-urethral gland）にあたる）。"],
+      "intro": ["正中断の図で子宮（uterus）・膀胱（urinary bladder）・直腸（rectum）の位置と腹膜（peritoneum）のくぼみを、下から見た外陰部（external genitalia）の図で腟前庭（vestibule of vagina）のまわりを見る。3Dでは膀胱子宮窩（vesicouterine pouch）を示す（直腸子宮窩（recto-uterine pouch）と外陰部は平面図で見る）。", "外陰部は男性の陰嚢（scrotum）・陰茎（penis）にあたるつくりをもつ（大陰唇（labium majus）は陰嚢、陰核（clitoris）は陰茎海綿体（corpus cavernosum of penis）、前庭球（bulb of vestibule）は尿道海綿体（corpus spongiosum of penis）、大前庭腺（greater vestibular gland）は尿道球腺（bulbo-urethral gland）にあたる）。"],
       "terms": [
         {
           "id": "rectouterine-pouch", "ja": "直腸子宮窩", "yomi": "ちょくちょうしきゅうか", "en": "rectouterine pouch", "enAlt": ["pouch of douglas"], "la": "excavatio rectouterina", "plate": "female-sagittal", "level": 1,
@@ -851,7 +921,8 @@
           "note": "子宮（uterus）（と腟（vagina）の上部）と直腸（rectum）の間で、腹膜（peritoneum）が深く落ちこんだくぼみ（ダグラス窩（pouch of Douglas））。立っても寝ても腹膜腔（peritoneal cavity）のいちばん低い所なので、血液（blood）・膿・腹水がたまりやすい。後ろの腟円蓋と接するので、腟から針を刺して中を調べられる。男性の直腸膀胱窩（rectovesical pouch）にあたる。"
         },
         {
-          "id": "vesicouterine-pouch", "ja": "膀胱子宮窩", "yomi": "ぼうこうしきゅうか", "en": "vesicouterine pouch", "la": "excavatio vesicouterina", "plate": "female-sagittal", "level": 2,
+          "id": "vesicouterine-pouch", "ja": "膀胱子宮窩", "yomi": "ぼうこうしきゅうか", "en": "vesicouterine pouch", "la": "excavatio vesicouterina",
+          "parts": ["vesicouterine pouch"], "level": 2, "color": "#e9c6c0", "xray": true, "veil": true, "tuck": true, "from": [1, 0.3, 0.3],
           "kanji": "膀胱と子宮の間の窩（くぼみ）",
           "etym": "vesica「膀胱」（ラテン語）＋ uterus",
           "note": "前に傾いた子宮（uterus）と膀胱（urinary bladder）の上面（superior surface）の間の、腹膜（peritoneum）の浅いくぼみ。直腸子宮窩（recto-uterine pouch）より浅い。"

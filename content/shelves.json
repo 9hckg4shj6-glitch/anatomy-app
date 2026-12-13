@@ -14,6 +14,7 @@
     "inferior-parathyroid-gland": 4.8,
     "lunula": 9,
     "eponychium": 10.2,
+    "nipple": 10.8,
     "radial-collateral-ligament-of-wrist-joint": 13.6,
     "occipital-nodes": 12.6,
     "retropharyngeal-nodes": 12.4,
@@ -85,7 +86,10 @@
     "scala-vestibuli": 13.4,
     "cochlear-duct": 13.8,
     "scala-tympani": 14,
-    "sesamoid-bones-of-hand": 12.8
+    "sesamoid-bones-of-hand": 12.8,
+    "infundibulum-of-uterine-tube": 14.4,
+    "fimbriae-of-uterine-tube": 9.8,
+    "isthmus-of-uterine-tube": 10.4
   },
   "seePlate": {
     "sinuatrial-node": "heart-conduction",
@@ -98,6 +102,7 @@
     "inferior-parathyroid-gland": "thyroid-posterior",
     "lunula": "nail",
     "eponychium": "nail",
+    "nipple": "breast-sagittal",
     "mammillary-body": "brain-inferior",
     "superior-colliculus": "brainstem-dorsal",
     "inferior-colliculus": "brainstem-dorsal",
@@ -139,6 +144,9 @@
     "round-window": "ear-labyrinth",
     "scala-vestibuli": "ear-labyrinth",
     "cochlear-duct": "ear-labyrinth",
-    "scala-tympani": "ear-labyrinth"
+    "scala-tympani": "ear-labyrinth",
+    "infundibulum-of-uterine-tube": "female-front",
+    "fimbriae-of-uterine-tube": "female-front",
+    "isthmus-of-uterine-tube": "female-front"
   }
 }

@@ -26,6 +26,7 @@ import { heartNames, loadHeart, REPLACES as HEART_REPLACES } from "./heart/index
 import { loadMade, madeDetail, madeNames } from "./made/index.mjs";
 import { bakeAo, dropStrays, muscleFibers, nerveFibers, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
 import { loadZa } from "./za/index.mjs";
+import { vertexNormals } from "./za/read.mjs";
 import { pathSystems } from "./paths/index.mjs";
 import { moreShapesSystems } from "./more-shapes/index.mjs";
 import { EAR_DETAIL } from "./ear/index.mjs";
@@ -135,7 +136,30 @@ export function resolveParts(terms, elementNames, conceptElements, zaNames = new
 }
 
 // くぼみの暗さ（AO）を求めるとき、光線がさえぎられたと見る距離（m）。系統の形の大きさに合わせる
-const AO_DISTANCE = { skeletal: 0.025, joints: 0.015, muscular: 0.02, cardiovascular: 0.025, lymphatic: 0.015, respiratory: 0.04, digestive: 0.04, urogenital: 0.03, endocrine: 0.02, nervous: 0.02, sensory: 0.012 };
+const AO_DISTANCE = { skeletal: 0.025, joints: 0.015, muscular: 0.02, cardiovascular: 0.025, lymphatic: 0.015, respiratory: 0.04, digestive: 0.04, urogenital: 0.03, endocrine: 0.02, nervous: 0.02, sensory: 0.012, integumentary: 0.02 };
+
+/**
+ * 男性の体・女性の体のどちらかだけに出す部品（content/sex.json）。女性は FM_… の部品すべて、
+ * 男性は sex.json の male の単元・語の部品と male.parts の名前の部品。female の単元・語が FM_… 以外を指していたら誤り
+ */
+export function sexElements(terms, resolved, elementNames) {
+  const sex = JSON.parse(fs.readFileSync(path.join(ROOT, "content/sex.json"), "utf8"));
+  const listed = (group) => terms.filter((term) => group.units.includes(term.unit) || group.terms.includes(term.id));
+  const known = new Set(terms.flatMap((term) => [term.id, term.unit]));
+  for (const group of [sex.male, sex.female]) for (const id of [...group.units, ...group.terms]) if (!known.has(id)) throw new Error(`content/sex.json: ${id} という単元・語がありません`);
+  const organIds = new Set(JSON.parse(fs.readFileSync(path.join(ROOT, "content/organs.json"), "utf8")).organs.map((organ) => organ.id));
+  for (const group of [sex.male, sex.female]) for (const id of group.organs ?? []) if (!organIds.has(id)) throw new Error(`content/sex.json: ${id} という臓器の図がありません`);
+  const female = new Set([...elementNames.keys()].filter((id) => id.startsWith("FM_")));
+  const male = new Set();
+  for (const term of listed(sex.male)) for (const id of resolved.get(term.id) ?? []) male.add(id);
+  for (const [id, name] of elementNames) if ((sex.male.parts ?? []).includes(baseName(name)) && !id.startsWith("FM_")) male.add(id);
+  for (const term of listed(sex.female)) {
+    const other = (resolved.get(term.id) ?? []).filter((id) => !female.has(id));
+    if (other.length) throw new Error(`content/sex.json: 女性の語 ${term.id} が女性の形でない部品 ${other.join(", ")} を指しています`);
+  }
+  for (const id of male) if (female.has(id)) throw new Error(`content/sex.json: ${id} が男性と女性の両方に入っています`);
+  return { male, female };
+}
 
 /**
  * 形を減らし（ratio・error は surface.mjs の simplify）、くぼみの暗さ（_AO）と線維の向き（_FIBER）を付けて GLB に書く。
@@ -143,11 +167,23 @@ const AO_DISTANCE = { skeletal: 0.025, joints: 0.015, muscular: 0.02, cardiovasc
  * clear(部品ID) が true の部品（veil の語＝空所の形や薄い膜。アプリではふだん透かす）は、光線をさえぎる形に入れない
  * （鼻腔の空気の型が、中に包まれた鼻甲介を暗くしないように）。
  * extrasOf(部品ID) は部品に付ける印（アプリでは mesh.userData。軟骨は { cartilage: true }）。返り値の meshes は減らした形（部品ID → 形）。
+ * occluders は [部品ID, 形] の組。sexOf(部品ID) は "male" / "female" / null（content/sex.json）。男性の体と女性の体は同時に出ないので、
+ * 女性の形は男性の形にさえぎらせない（逆も）。どちらの体にも出る形は、今までどおり男性の形にもさえぎらせる
  */
-async function writeGlb(stem, elements, { ratio, error, ao = null, fiberOf = () => null, occluders = [], extrasOf = () => null, clear = () => false }) {
+async function writeGlb(stem, elements, { ratio, error, ao = null, fiberOf = () => null, occluders = [], extrasOf = () => null, clear = () => false, sexOf = () => null }) {
   const meshes = new Map(elements.map(([id, mesh]) => [id, simplify(mesh, { ratio, error: typeof error === "function" ? error(id) : error })]));
-  const blocking = [...meshes].filter(([id]) => !clear(id)).map(([, mesh]) => mesh);
-  const shading = ao ? bakeAo([...meshes.values()], [...blocking, ...occluders], { distance: ao }) : null;
+  let shading = null;
+  if (ao) {
+    const list = [...meshes];
+    const blockers = [...list, ...occluders].filter(([id]) => !clear(id));
+    shading = new Array(list.length);
+    for (const sex of new Set(list.map(([id]) => sexOf(id) ?? "both"))) {
+      const seen = (id) => sexOf(id) !== (sex === "female" ? "male" : "female");
+      const targets = list.map(([id], i) => i).filter((i) => (sexOf(list[i][0]) ?? "both") === sex);
+      const baked = bakeAo(targets.map((i) => list[i][1]), blockers.filter(([id]) => seen(id)).map(([, mesh]) => mesh), { distance: ao });
+      targets.forEach((i, k) => { shading[i] = baked[k]; });
+    }
+  }
   const doc = new Document();
   const buffer = doc.createBuffer();
   const scene = doc.createScene();
@@ -182,6 +218,20 @@ async function writeGlb(stem, elements, { ratio, error, ao = null, fiberOf = () 
   const name = `${stem}.${hash}.glb`;
   fs.writeFileSync(path.join(OUT, name), bytes);
   return { url: `models/${name}`, bytes: bytes.byteLength, meshes };
+}
+
+/** 女性の体の皮膚（data-raw/female/skin.json、scripts/female/build.mjs）。無ければ null（男性の皮膚だけ） */
+function readFemaleSkin() {
+  const file = path.join(ROOT, "data-raw/female/skin.json");
+  if (!fs.existsSync(file)) {
+    console.warn("data-raw/female/skin.json がありません。node scripts/female/build.mjs で作ります（女性の体の皮膚）");
+    return null;
+  }
+  const data = JSON.parse(fs.readFileSync(file, "utf8"));
+  const positions = new Float32Array(data.positions), indices = new Uint32Array(data.indices);
+  const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+  for (let i = 0; i < positions.length; i++) { lo[i % 3] = Math.min(lo[i % 3], positions[i]); hi[i % 3] = Math.max(hi[i % 3], positions[i]); }
+  return { id: data.id, name: data.name, positions, indices, normals: vertexNormals(positions, indices), bounds: [lo, hi] };
 }
 
 // 形を減らすときに許すずれ（m。surface.mjs の simplify）。骨・脳は細かく、筋は形が大きくなめらかなので少し粗く
@@ -448,7 +498,9 @@ async function main() {
 
   const fiberOf = fibers(terms, resolved);
   const veiled = new Set(terms.filter((term) => term.veil).flatMap((term) => resolved.get(term.id)));
-  const index = { version: 1, source: za ? "BodyParts3D 4.0, Z-Anatomy" : "BodyParts3D 4.0", systems: {}, terms: {}, neighbors: {}, bounds: null };
+  const sexes = sexElements(terms, resolved, elementNames);
+  const sexOf = (id) => (sexes.female.has(id) ? "female" : sexes.male.has(id) ? "male" : null);
+  const index = { version: 1, source: za ? "BodyParts3D 4.0, Z-Anatomy, HRA" : "BodyParts3D 4.0, HRA", systems: {}, terms: {}, neighbors: {}, bounds: null };
   for (const system of systems) {
     const ids = [...elementSystem].filter(([, s]) => s === system.id).map(([id]) => id).sort();
     const bp = ids.filter((id) => !za?.names.has(id));
@@ -459,7 +511,8 @@ async function main() {
     // 腎臓の中のつくり（ZK_…、scripts/kidney/）・肺区域（ZL_…、scripts/lung/）・耳の中のつくり（ZE_…、scripts/ear/）は形どうしの面がぴったり接するので、光をさえぎる形に入れない
     // （入れると、中の面がとなりの形にふさがれて真っ暗になる。外から見えるのは腎皮質・肺の表面だけなので、ほかの形の暗さはほとんど変わらない）
     // 耳の中のつくり（ZE_…）と眼球・喉頭の中（EY_…・LX_…、scripts/made/）は小さいので細かく残す
-    const shape = { error: (id) => (id.startsWith("ZE_") ? EAR_DETAIL : madeDetail(id) ?? DETAIL[system.id] ?? 0.0001), ao: AO_DISTANCE[system.id], fiberOf, extrasOf, clear: (id) => veiled.has(id) || id.startsWith("ZK_") || id.startsWith("ZL_") || id.startsWith("ZE_") };
+    // 乳房の脂肪（FM_breast_fat_…）は中の乳腺葉・乳管を包むので、光をさえぎる形に入れない（透かしたとき中が真っ暗にならないように）
+    const shape = { error: (id) => (id.startsWith("ZE_") ? EAR_DETAIL : madeDetail(id) ?? DETAIL[system.id] ?? 0.0001), ao: AO_DISTANCE[system.id], fiberOf, extrasOf, sexOf, clear: (id) => veiled.has(id) || id.startsWith("ZK_") || id.startsWith("ZL_") || id.startsWith("ZE_") || id.startsWith("FM_breast_fat") };
     let meshes = new Map();
     if (bp.length) {
       const glb = await writeGlb(system.id, bp.map((id) => [id, shown(id)]), shape);
@@ -474,14 +527,17 @@ async function main() {
       console.log(`${only.url}: ${fromZa.length} 部品（Z-Anatomy）, ${(only.bytes / 1024 / 1024).toFixed(2)} MB`);
     } else if (fromZa.length) {
       // Z-Anatomy の形の AO は、同じ系統の BodyParts3D の形にもさえぎらせる（BodyParts3D の GLB には Z-Anatomy 由来のものを入れない）
-      const extra = await writeGlb(`${system.id}-za`, fromZa.map((id) => [id, shown(id)]), { ...shape, occluders: [...meshes].filter(([id]) => !shape.clear(id)).map(([, mesh]) => mesh) });
+      const extra = await writeGlb(`${system.id}-za`, fromZa.map((id) => [id, shown(id)]), { ...shape, occluders: [...meshes].filter(([id]) => !shape.clear(id)) });
       index.systems[system.id].za = { url: extra.url, bytes: extra.bytes, elements: fromZa.length };
       console.log(`${extra.url}: ${fromZa.length} 部品（Z-Anatomy）, ${(extra.bytes / 1024 / 1024).toFixed(2)} MB`);
     }
   }
   const body = mesh(BODY_ELEMENT);
-  const bodyGlb = await writeGlb("body", [[BODY_ELEMENT, body]], { ratio: 0.15, error: 0.01 });
-  index.systems.body = { url: bodyGlb.url, bytes: bodyGlb.bytes, elements: 1 };
+  // 女性の体の皮膚（FM_skin、scripts/female/build.mjs）も同じ GLB に入れる。アプリは男性の体では FJ2810、女性の体では FM_skin を出す（index.sex）
+  const femaleSkin = readFemaleSkin();
+  const skins = [[BODY_ELEMENT, body], ...(femaleSkin ? [[femaleSkin.id, femaleSkin]] : [])];
+  const bodyGlb = await writeGlb("body", skins, { ratio: 0.15, error: 0.01 });
+  index.systems.body = { url: bodyGlb.url, bytes: bodyGlb.bytes, elements: skins.length };
   index.bounds = body.bounds;
   console.log(`${bodyGlb.url}: ${(bodyGlb.bytes / 1024 / 1024).toFixed(2)} MB`);
 
@@ -525,6 +581,9 @@ async function main() {
   }
   // 付着面・付着のピンが、まとめた骨の語（肋骨など）のどの1本の上にあるか（図鑑の「この骨から起こる筋」）
   index.attachedBones = attachedBones(index, terms, mesh);
+  // 男性の体・女性の体だけに出す部品（content/sex.json。アプリはもう片方の体のときに隠す）
+  const placed = (ids) => [...ids].filter((id) => elementSystem.has(id)).sort();
+  index.sex = { male: [...placed(sexes.male), ...(femaleSkin ? [BODY_ELEMENT] : [])].sort(), female: [...placed(sexes.female), ...(femaleSkin ? [femaleSkin.id] : [])].sort() };
   fs.writeFileSync(path.join(OUT, "index.json"), `${JSON.stringify(index)}\n`);
   const total = Object.values(index.systems).reduce((sum, s) => sum + s.bytes + (s.za?.bytes ?? 0), 0);
   console.log(`語 ${terms.length} / 合計 ${(total / 1024 / 1024).toFixed(2)} MB`);

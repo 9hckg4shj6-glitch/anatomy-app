@@ -7,7 +7,7 @@
     { "units": ["cv-heart-tube", "cv-heart-septation"], "title": "心臓の発生（原始心筒と心房中隔）" },
     { "units": ["cv-artery-lower", "cv-pulmonary-vessels"] },
     { "units": ["cv-abdomen-arteries-more", "cv-portal-tributaries"], "title": "胃・膵臓・結腸・副腎の動脈と静脈" },
-    { "units": ["cv-branch-brain-abdomen", "cv-wall-vessels-more", "cv-neck-mediastinum", "cv-aorta-branch-types"], "title": "腹大動脈の枝の分け方と体幹の血管の枝" },
+    { "units": ["cv-branch-brain-abdomen", "cv-wall-vessels-more", "cv-neck-mediastinum", "cv-aorta-branch-types", "cv-pelvis-vessels-more"], "title": "腹大動脈の枝の分け方と体幹・骨盤の血管の枝" },
     { "units": ["cv-arm-collaterals", "cv-hand-vessels"], "title": "上腕・手の動脈と上肢の静脈" },
     { "units": ["cv-branch-leg", "cv-leg-artery-more", "cv-knee-arteries", "cv-leg-vein-more"], "title": "下肢の動脈の枝と静脈" },
     { "units": ["cv-branch-head", "cv-maxillary-ophthalmic-branches"] },
