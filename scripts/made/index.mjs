@@ -26,6 +26,8 @@ const SETS = [
   { file: "data-raw/more-shapes/made.json", error: 0.00005 },
   // 部品ごとのずれ（error）は parts.json に書く。作り直し方: node scripts/female/export.mjs && node scripts/female/build.mjs
   { file: "data-raw/female/parts.json", error: 0.0001 },
+  // 外陰部・子宮腔・子宮内膜・直腸子宮窩・乳房後隙（部品ごとのずれは shapes.json に書く）。作り直し方: node scripts/female/shapes-export.mjs && python3 scripts/female/shapes.py
+  { file: "data-raw/female/shapes.json", error: 0.00005 },
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {

@@ -17,7 +17,9 @@ import { smooth, tube } from "../paths/tube.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const DIR = path.join(ROOT, "data-raw/female");
-const hra = JSON.parse(fs.readFileSync(path.join(DIR, "hra.json"), "utf8"));
+/** 腟の下の端を開く高さ: 内腔の面のいちばん下からこれだけ上（m）。切り口が腟口になる */
+const VAGINA_OPEN = 0.0014;
+const hra =JSON.parse(fs.readFileSync(path.join(DIR, "hra.json"), "utf8"));
 await loadDb();
 const { resolved, elementNames, mesh } = db();
 
@@ -263,6 +265,113 @@ function weld(p) {
   return { ...p, positions: Float64Array.from(positions), indices: Uint32Array.from(indices) };
 }
 for (let i = 0; i < parts.length; i++) parts[i] = weld(parts[i]);
+
+/**
+ * 形の y < yCut の所を平面で切り取り（平面にかかる三角形は分ける）、切り口にできる外の輪と内の輪のあいだを帯でつなぐ。
+ * HRA の腟は下の端が閉じた管（外の面と内腔の面の2枚）なので、下の端を開いて腟口にする（段階5 その2）
+ */
+function openBelow(p, yCut) {
+  const P = Array.from(p.positions), I = p.indices;
+  const above = (v) => P[v * 3 + 1] >= yCut;
+  const cut = new Map();
+  const cutVertex = (a, b) => {
+    const k = a < b ? `${a},${b}` : `${b},${a}`;
+    if (!cut.has(k)) {
+      const t = (yCut - P[a * 3 + 1]) / (P[b * 3 + 1] - P[a * 3 + 1]);
+      cut.set(k, P.length / 3);
+      P.push(P[a * 3] + t * (P[b * 3] - P[a * 3]), yCut, P[a * 3 + 2] + t * (P[b * 3 + 2] - P[a * 3 + 2]));
+    }
+    return cut.get(k);
+  };
+  const out = [];
+  for (let t = 0; t < I.length; t += 3) {
+    const tri = [I[t], I[t + 1], I[t + 2]];
+    const up = tri.map(above);
+    const n = up.filter(Boolean).length;
+    if (n === 3) { out.push(...tri); continue; }
+    if (n === 0) continue;
+    const poly = [];
+    for (let k = 0; k < 3; k++) {
+      if (up[k]) poly.push(tri[k]);
+      if (up[k] !== up[(k + 1) % 3]) poly.push(cutVertex(tri[k], tri[(k + 1) % 3]));
+    }
+    for (let k = 1; k + 1 < poly.length; k++) out.push(poly[0], poly[k], poly[k + 1]);
+  }
+  // 切り口の輪: 一度しか使われない辺のうち、両はしが切り口の点のもの（三角形の向きのまま a→b）
+  const onCut = new Set(cut.values());
+  const count = new Map();
+  for (let t = 0; t < out.length; t += 3) for (let k = 0; k < 3; k++) {
+    const a = out[t + k], b = out[t + (k + 1) % 3];
+    const key = a < b ? `${a},${b}` : `${b},${a}`;
+    count.set(key, (count.get(key) ?? 0) + 1);
+  }
+  const next = new Map();
+  for (let t = 0; t < out.length; t += 3) for (let k = 0; k < 3; k++) {
+    const a = out[t + k], b = out[t + (k + 1) % 3];
+    if (onCut.has(a) && onCut.has(b) && count.get(a < b ? `${a},${b}` : `${b},${a}`) === 1) next.set(a, b);
+  }
+  const loops = [];
+  const seen = new Set();
+  for (const s of next.keys()) {
+    if (seen.has(s)) continue;
+    const loop = [];
+    for (let v = s; v !== undefined && !seen.has(v); v = next.get(v)) { seen.add(v); loop.push(v); }
+    loops.push(loop);
+  }
+  const area = (loop) => {
+    let a = 0;
+    for (let k = 0; k < loop.length; k++) {
+      const u = loop[k], w = loop[(k + 1) % loop.length];
+      a += P[u * 3] * P[w * 3 + 2] - P[w * 3] * P[u * 3 + 2];
+    }
+    return a / 2;
+  };
+  loops.sort((a, b) => Math.abs(area(b)) - Math.abs(area(a)));
+  if (loops.length < 2) throw new Error(`腟の切り口の輪が ${loops.length} つしかありません`);
+  const [outer, inner] = loops;
+  // 内の輪の真ん中のまわりの角度の順（反時計回り）に並べ、角度の進み具合の小さい方から帯の三角形を足す
+  const c = [0, 2].map((k) => inner.reduce((s, v) => s + P[v * 3 + k], 0) / inner.length);
+  const ordered = (loop) => {
+    const l = area(loop) < 0 ? [...loop].reverse() : [...loop];
+    const ang = l.map((v) => Math.atan2(P[v * 3 + 2] - c[1], P[v * 3] - c[0]));
+    const start = ang.indexOf(Math.min(...ang));
+    const r = [...l.slice(start), ...l.slice(0, start)];
+    const a0 = Math.atan2(P[r[0] * 3 + 2] - c[1], P[r[0] * 3] - c[0]);
+    const progress = r.map((v) => { let a = Math.atan2(P[v * 3 + 2] - c[1], P[v * 3] - c[0]) - a0; while (a < 0) a += 2 * Math.PI; return a; });
+    return { r, progress: [...progress, 2 * Math.PI] };
+  };
+  const o = ordered(outer), n = ordered(inner);
+  const rim = [];
+  let i = 0, j = 0;
+  while (i < o.r.length || j < n.r.length) {
+    const oi = o.r[i % o.r.length], nj = n.r[j % n.r.length];
+    if (j >= n.r.length || (i < o.r.length && o.progress[i + 1] <= n.progress[j + 1])) { rim.push(oi, o.r[(i + 1) % o.r.length], nj); i++; }
+    else { rim.push(oi, n.r[(j + 1) % n.r.length], nj); j++; }
+  }
+  // 帯は下を向く
+  const [a, b, d] = [rim[0], rim[1], rim[2]].map((v) => [P[v * 3], P[v * 3 + 1], P[v * 3 + 2]]);
+  const ny = (b[2] - a[2]) * (d[0] - a[0]) - (b[0] - a[0]) * (d[2] - a[2]);
+  if (ny > 0) for (let t = 0; t < rim.length; t += 3) [rim[t + 1], rim[t + 2]] = [rim[t + 2], rim[t + 1]];
+  console.log(`腟口: y ${(yCut * 1000).toFixed(1)}mm で切り、外の輪 ${outer.length} 点・内の輪 ${inner.length} 点を帯でつないだ`);
+  return { ...p, positions: Float64Array.from(P), indices: Uint32Array.from([...out, ...rim]) };
+}
+{
+  const k = parts.findIndex((p) => p.id === "FM_vagina");
+  const v = parts[k];
+  // 内腔の面のいちばん下より少し上で切る（外の面と内腔の面は2つのつながり。点の少ない方が内腔）
+  const N = v.positions.length / 3, root = new Int32Array(N).map((_, q) => q);
+  const find = (x) => { while (root[x] !== x) { root[x] = root[root[x]]; x = root[x]; } return x; };
+  for (let t = 0; t < v.indices.length; t += 3) { root[find(v.indices[t])] = find(v.indices[t + 1]); root[find(v.indices[t + 2])] = find(v.indices[t + 1]); }
+  const shells = new Map();
+  for (let q = 0; q < N; q++) {
+    const r = find(q);
+    const s = shells.get(r) ?? { n: 0, low: Infinity };
+    s.n++; s.low = Math.min(s.low, v.positions[q * 3 + 1]);
+    shells.set(r, s);
+  }
+  const lumen = [...shells.values()].sort((a, b) => a.n - b.n)[0];
+  parts[k] = openBelow(v, lumen.low + VAGINA_OPEN);
+}
 /** 読むときに形を減らす許し（m、scripts/made/index.mjs）。乳房の脂肪は大きくなめらか、乳腺葉・乳管・血管・卵管采は細かい */
 const errorOf = (id) => {
   if (/breast_fat/.test(id)) return 0.0003;
@@ -277,32 +386,16 @@ fs.writeFileSync(path.join(DIR, "parts.json"), JSON.stringify({
 }));
 console.log(`${parts.length} 部品 → data-raw/female/parts.json`);
 
-// 女性の体の皮膚（アプリの半透明の輪郭。build-models.mjs が body の GLB に FM_skin として入れる）。BodyParts3D の皮膚（男性）から作る。
+// 女性の体の皮膚の元（data-raw/female/skin-base.json）。BodyParts3D の皮膚（男性）から作る。陰部（陰茎・陰嚢のあった所）は
+// scripts/female/shapes.py がボクセルで女性の形に作り直し、data-raw/female/skin.json（アプリの FM_skin）を書く。
 // BodyParts3D の皮膚は外と内の2枚の面（厚さ約2mm）からなる。
-// 1. 外陰部: 陰茎・精巣・精巣上体から SKIN_GENITAL 以内の皮膚の点のつながりのうち、亀頭の先まで届くもの（2枚の面で2つ）を、
-//    まわりを止めたまま隣りの点の平均へ何度も寄せて、付け根の輪に張った膜にする（陰茎と陰嚢のふくらみが消える）
-// 2. 乳房: 乳房の脂肪・乳頭・乳輪の前の面（2mm の (x, y) の升ごとのいちばん前の z）より後ろにある胸の皮膚の点を、その前へ出す
-//    （外の面は 2.5mm、内の面は 0.5mm 前）。出した点とそのまわりを少しならす
-const SKIN_GENITAL = 0.02;
+// 乳房: 乳房の脂肪・乳頭・乳輪の前の面（2mm の (x, y) の升ごとのいちばん前の z）より後ろにある胸の皮膚の点を、その前へ出す
+// （外の面は 2.5mm、内の面は 0.5mm 前）。出した点とそのまわりを少しならす
 const skinFemale = (() => {
   const skin = mesh("FJ2810");
   const p = Float64Array.from(skin.positions), I = skin.indices, N = p.length / 3;
   const adj = Array.from({ length: N }, () => []);
   for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) { const a = I[t + k], b = I[t + (k + 1) % 3]; adj[a].push(b); adj[b].push(a); }
-  const genital = concat(["penis", "testis", "epididymis"].map((id) => B(id))).positions;
-  const tree = new KdTree(genital);
-  let tip = -Infinity;
-  for (let i = 2; i < genital.length; i += 3) tip = Math.max(tip, genital[i]);
-  const near = new Uint8Array(N);
-  for (let i = 0; i < N; i++) if (tree.nearest(p[i * 3], p[i * 3 + 1], p[i * 3 + 2])[1] < SKIN_GENITAL ** 2) near[i] = 1;
-  const region = new Uint8Array(N), seen = new Uint8Array(N);
-  for (let s = 0; s < N; s++) {
-    if (!near[s] || seen[s]) continue;
-    const comp = [s], queue = [s];
-    seen[s] = 1;
-    while (queue.length) for (const w of adj[queue.pop()]) if (near[w] && !seen[w]) { seen[w] = 1; comp.push(w); queue.push(w); }
-    if (comp.some((v) => p[v * 3 + 2] > tip - 0.01)) for (const v of comp) region[v] = 1;
-  }
   const relaxAll = (free, rounds) => {
     for (let r = 0; r < rounds; r++) for (const v of free) {
       let x = 0, y = 0, z = 0;
@@ -311,9 +404,6 @@ const skinFemale = (() => {
       p[v * 3] = x / n; p[v * 3 + 1] = y / n; p[v * 3 + 2] = z / n;
     }
   };
-  const inside = [];
-  for (let i = 0; i < N; i++) if (region[i] && adj[i].every((w) => region[w])) inside.push(i);
-  relaxAll(inside, 6000);
   // 2枚の面を分ける（点の多い方が外の面）
   const shell = new Int32Array(N).fill(-1);
   const sizes = [];
@@ -366,11 +456,11 @@ const skinFemale = (() => {
     const w = chest[outerTree.nearest(p[v * 3], p[v * 3 + 1], p[v * 3 + 2])[0]];
     for (let k = 0; k < 3; k++) p[v * 3 + k] += p[w * 3 + k] - before[w * 3 + k];
   }
-  console.log(`女性の皮膚: 外陰部の ${inside.length} 点で膜を張り、乳房の前の ${moved} 点を前へ出した`);
+  console.log(`女性の皮膚: 乳房の前の ${moved} 点を前へ出した`);
   return { positions: p, indices: I };
 })();
-fs.writeFileSync(path.join(DIR, "skin.json"), JSON.stringify({
-  about: "女性の体の皮膚（BodyParts3D の皮膚から外陰部を平らにし、胸を乳房の前へ出したもの。scripts/female/build.mjs）",
+fs.writeFileSync(path.join(DIR, "skin-base.json"), JSON.stringify({
+  about: "女性の体の皮膚の元（BodyParts3D の皮膚の胸を乳房の前へ出したもの。陰部は scripts/female/shapes.py が作り直して skin.json を書く。scripts/female/build.mjs）",
   id: "FM_skin", name: "female skin", positions: round(skinFemale.positions), indices: Array.from(skinFemale.indices),
 }));
 

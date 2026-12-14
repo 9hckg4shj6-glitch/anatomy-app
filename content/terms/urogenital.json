@@ -823,16 +823,16 @@
           "note": "子宮（uterus）の下1/3の細い筒の部分。下の端（子宮腟部）は腟（vagina）の中に突き出て、外子宮口が開く。中の頚管は粘液（mucus）でふさがれ、分娩のときに大きく開く。子宮頚癌（ヒトパピローマウイルスによる）ができる所で、子宮腟部の細胞（cell）をとって検診する。3Dでは腟の中に突き出る子宮腟部も含めて示す。"
         },
         {
-          "id": "uterine-cavity", "ja": "子宮腔", "yomi": "しきゅうくう", "en": "uterine cavity", "la": "cavitas uteri", "plate": "female-front", "level": 2,
+          "id": "uterine-cavity", "ja": "子宮腔", "yomi": "しきゅうくう", "en": "uterine cavity", "la": "cavitas uteri", "parts": ["uterine cavity"], "level": 2, "schematic": true, "color": "#f2d4da", "xray": true, "veil": true, "tuck": true, "from": [0, 1, 0.7],
           "kanji": "子宮の腔（中の空所）",
           "etym": "cavitas「空所」（ラテン語 cavus「うつろな」）",
-          "note": "子宮体（body of uterus）の中の、前から見て逆三角形のせまい空所。上の2つの角に卵管（uterine tube）が開き、下の角は内子宮口から頚管へ続く。ふだんは前後の壁が接していて、すき間はほとんど無い。"
+          "note": "子宮体（body of uterus）の中の、前から見て逆三角形のせまい空所。上の2つの角に卵管（uterine tube）が開き、下の角は内子宮口から頚管へ続く。ふだんは前後の壁が接していて、すき間はほとんど無い。3Dでは、子宮体の壁の真ん中の、前後に平たいすき間として示す（模式）。"
         },
         {
-          "id": "endometrium", "ja": "子宮内膜", "yomi": "しきゅうないまく", "en": "endometrium", "la": "tunica mucosa uteri", "plate": "female-front", "level": 2,
+          "id": "endometrium", "ja": "子宮内膜", "yomi": "しきゅうないまく", "en": "endometrium", "la": "tunica mucosa uteri", "parts": ["endometrium"], "level": 2, "schematic": true, "color": "#d9707f", "xray": true, "veil": true, "tuck": true, "from": [0, 1, 0.7],
           "kanji": "子宮の内側の膜（粘膜）",
           "etym": "endo-「内」＋ metra「子宮」（ギリシャ語）",
-          "note": "子宮腔（uterine cavity）をおおう粘膜（mucosa）。卵巣（ovary）のホルモンに合わせて月ごとに厚くなり（エストロゲンで増え、プロゲステロンで着床の準備をする）、受精卵が着床しなければ表面の層（機能層）がはがれて月経になる。"
+          "note": "子宮腔（uterine cavity）をおおう粘膜（mucosa）。卵巣（ovary）のホルモンに合わせて月ごとに厚くなり（エストロゲンで増え、プロゲステロンで着床の準備をする）、受精卵が着床しなければ表面の層（機能層）がはがれて月経になる。3Dでは、子宮腔を包む厚さ約2mmの層として示す（模式）。"
         },
         {
           "id": "ovarian-ligament", "ja": "卵巣固有索", "yomi": "らんそうこゆうさく", "en": "ligament of ovary", "enAlt": ["ovarian ligament", "proper ovarian ligament"], "la": "ligamentum ovarii proprium",
@@ -912,13 +912,13 @@
       "id": "uro-female-pelvis",
       "title": "女性の骨盤の正中断と外陰部",
       "group": "女性生殖器",
-      "intro": ["正中断の図で子宮（uterus）・膀胱（urinary bladder）・直腸（rectum）の位置と腹膜（peritoneum）のくぼみを、下から見た外陰部（external genitalia）の図で腟前庭（vestibule of vagina）のまわりを見る。3Dでは膀胱子宮窩（vesicouterine pouch）を示す（直腸子宮窩（recto-uterine pouch）と外陰部は平面図で見る）。", "外陰部は男性の陰嚢（scrotum）・陰茎（penis）にあたるつくりをもつ（大陰唇（labium majus）は陰嚢、陰核（clitoris）は陰茎海綿体（corpus cavernosum of penis）、前庭球（bulb of vestibule）は尿道海綿体（corpus spongiosum of penis）、大前庭腺（greater vestibular gland）は尿道球腺（bulbo-urethral gland）にあたる）。"],
+      "intro": ["正中断の図で子宮（uterus）・膀胱（urinary bladder）・直腸（rectum）の位置と腹膜（peritoneum）のくぼみを、下から見た外陰部（external genitalia）の図で腟前庭（vestibule of vagina）のまわりを見る。3Dでは膀胱子宮窩（vesicouterine pouch）と直腸子宮窩（recto-uterine pouch）、外陰部の大陰唇（labium majus）・小陰唇（labium minus）・腟前庭・陰核（clitoris）・前庭球（bulb of vestibule）・大前庭腺（greater vestibular gland）などを示す（外陰部の形は模式。下から見る）。", "外陰部は男性の陰嚢（scrotum）・陰茎（penis）にあたるつくりをもつ（大陰唇は陰嚢、陰核は陰茎海綿体（corpus cavernosum of penis）、前庭球は尿道海綿体（corpus spongiosum of penis）、大前庭腺は尿道球腺（bulbo-urethral gland）にあたる）。"],
       "terms": [
         {
-          "id": "rectouterine-pouch", "ja": "直腸子宮窩", "yomi": "ちょくちょうしきゅうか", "en": "rectouterine pouch", "enAlt": ["pouch of douglas"], "la": "excavatio rectouterina", "plate": "female-sagittal", "level": 1,
+          "id": "rectouterine-pouch", "ja": "直腸子宮窩", "yomi": "ちょくちょうしきゅうか", "en": "rectouterine pouch", "enAlt": ["pouch of douglas"], "la": "excavatio rectouterina", "parts": ["rectouterine pouch"], "level": 1, "schematic": true, "color": "#9fd0c0", "xray": true, "veil": true, "tuck": true, "from": [1, 0.2, -0.3],
           "kanji": "直腸と子宮の間の窩（くぼみ）",
           "etym": "excavatio「くぼみ」（ラテン語）。Douglas はスコットランドの解剖学者",
-          "note": "子宮（uterus）（と腟（vagina）の上部）と直腸（rectum）の間で、腹膜（peritoneum）が深く落ちこんだくぼみ（ダグラス窩（pouch of Douglas））。立っても寝ても腹膜腔（peritoneal cavity）のいちばん低い所なので、血液（blood）・膿・腹水がたまりやすい。後ろの腟円蓋と接するので、腟から針を刺して中を調べられる。男性の直腸膀胱窩（rectovesical pouch）にあたる。"
+          "note": "子宮（uterus）（と腟（vagina）の上部）と直腸（rectum）の間で、腹膜（peritoneum）が深く落ちこんだくぼみ（ダグラス窩（pouch of Douglas））。立っても寝ても腹膜腔（peritoneal cavity）のいちばん低い所なので、血液（blood）・膿・腹水がたまりやすい。後ろの腟円蓋と接するので、腟から針を刺して中を調べられる。男性の直腸膀胱窩（rectovesical pouch）にあたる。3Dでは、子宮頚（cervix of uterus）と腟の上部の後ろ・直腸の前・左右の仙骨子宮靱帯（uterosacral ligament）の間の、腹膜の落ちこんだ空所として示す（模式）。"
         },
         {
           "id": "vesicouterine-pouch", "ja": "膀胱子宮窩", "yomi": "ぼうこうしきゅうか", "en": "vesicouterine pouch", "la": "excavatio vesicouterina",
@@ -928,64 +928,64 @@
           "note": "前に傾いた子宮（uterus）と膀胱（urinary bladder）の上面（superior surface）の間の、腹膜（peritoneum）の浅いくぼみ。直腸子宮窩（recto-uterine pouch）より浅い。"
         },
         {
-          "id": "labium-majus", "ja": "大陰唇", "yomi": "だいいんしん", "en": "labium majus", "enAlt": ["labia majora"], "la": "labium majus pudendi", "plate": "female-vulva", "level": 2,
+          "id": "labium-majus", "ja": "大陰唇", "yomi": "だいいんしん", "en": "labium majus", "enAlt": ["labia majora"], "la": "labium majus pudendi", "parts": ["labium majus"], "level": 2, "schematic": true, "color": "#d9a48c", "xray": true, "from": [0, -1, 0.35],
           "kanji": "大きな陰部の唇",
           "etym": "labium「唇」（ラテン語）。複数形 labia",
-          "note": "外陰部（external genitalia）の左右の外側（lateral）の、脂肪（fat）の多い皮膚（skin）のふくらみ。外面（external surface）に陰毛が生え、汗腺（sweat gland）と脂腺（sebaceous gland）が多い。子宮円索（round ligament of uterus）がここで終わる。男性の陰嚢（scrotum）にあたる。"
+          "note": "外陰部（external genitalia）の左右の外側（lateral）の、脂肪（fat）の多い皮膚（skin）のふくらみ。外面（external surface）に陰毛が生え、汗腺（sweat gland）と脂腺（sebaceous gland）が多い。子宮円索（round ligament of uterus）がここで終わる。男性の陰嚢（scrotum）にあたる。3Dでは、陰裂の左右の、前後に長いふくらみとして示す（模式）。"
         },
         {
-          "id": "labium-minus", "ja": "小陰唇", "yomi": "しょういんしん", "en": "labium minus", "enAlt": ["labia minora"], "la": "labium minus pudendi", "plate": "female-vulva", "level": 2,
+          "id": "labium-minus", "ja": "小陰唇", "yomi": "しょういんしん", "en": "labium minus", "enAlt": ["labia minora"], "la": "labium minus pudendi", "parts": ["labium minus", "prepuce of clitoris"], "level": 2, "schematic": true, "color": "#c9787f", "xray": true, "from": [0, -1, 0.35],
           "kanji": "小さな陰部の唇",
           "etym": "labium「唇」（ラテン語）",
-          "note": "大陰唇（labium majus）の内側（medial）の、脂肪（fat）の無い薄い皮膚（skin）のひだ（fold）。左右の小陰唇の間が腟前庭（vestibule of vagina）で、前で合わさって陰核包皮と陰核小帯をつくる。"
+          "note": "大陰唇（labium majus）の内側（medial）の、脂肪（fat）の無い薄い皮膚（skin）のひだ（fold）。左右の小陰唇の間が腟前庭（vestibule of vagina）で、前で合わさって陰核包皮と陰核小帯をつくる。3Dでは、腟前庭の左右の薄いひだと、前で陰核亀頭をおおう陰核包皮として示す（模式）。"
         },
         {
-          "id": "vaginal-vestibule", "ja": "腟前庭", "yomi": "ちつぜんてい", "en": "vestibule of vagina", "la": "vestibulum vaginae", "plate": "female-vulva", "level": 2,
+          "id": "vaginal-vestibule", "ja": "腟前庭", "yomi": "ちつぜんてい", "en": "vestibule of vagina", "la": "vestibulum vaginae", "parts": ["vestibule of vagina"], "level": 2, "schematic": true, "color": "#f0c4ca", "xray": true, "veil": true, "tuck": true, "from": [0, -1, 0.35],
           "kanji": "腟の前庭（入口の前の広間）",
           "etym": "vestibulum「玄関」（ラテン語）",
-          "note": "左右の小陰唇（labium minus）に囲まれた所。前に外尿道口（external urethral orifice）、後ろに腟口（vaginal orifice）が開き、その両わきに大前庭腺（greater vestibular gland）の導管（duct）が開く。"
+          "note": "左右の小陰唇（labium minus）に囲まれた所。前に外尿道口（external urethral orifice）、後ろに腟口（vaginal orifice）が開き、その両わきに大前庭腺（greater vestibular gland）の導管（duct）が開く。3Dでは、左右の小陰唇の間のすき間として示す（模式）。"
         },
         {
-          "id": "vaginal-orifice", "ja": "腟口", "yomi": "ちつこう", "en": "vaginal orifice", "enAlt": ["vaginal opening"], "la": "ostium vaginae", "plate": "female-vulva", "level": 2,
+          "id": "vaginal-orifice", "ja": "腟口", "yomi": "ちつこう", "en": "vaginal orifice", "enAlt": ["vaginal opening"], "la": "ostium vaginae", "parts": ["vaginal orifice"], "level": 2, "schematic": true, "color": "#c97a86", "xray": true, "from": [0, -1, 0.35],
           "kanji": "腟の口",
           "etym": "ostium「入口・戸口」（ラテン語）",
-          "note": "腟前庭（vestibule of vagina）の後ろの方に開く腟（vagina）の入口。外尿道口（external urethral orifice）の後ろにある。縁に処女膜（hymen）（またはそのなごり）がある。"
+          "note": "腟前庭（vestibule of vagina）の後ろの方に開く腟（vagina）の入口。外尿道口（external urethral orifice）の後ろにある。縁に処女膜（hymen）（またはそのなごり）がある。3Dでは、腟の下の端の切り口を包む輪として示す（模式）。"
         },
         {
-          "id": "hymen", "ja": "処女膜", "yomi": "しょじょまく", "en": "hymen", "la": "hymen", "plate": "female-vulva", "level": 3,
+          "id": "hymen", "ja": "処女膜", "yomi": "しょじょまく", "en": "hymen", "la": "hymen", "parts": ["hymen"], "level": 3, "schematic": true, "color": "#e9b3bc", "xray": true, "from": [0, -1, 0.35],
           "kanji": "処女（性交の経験の無い女性）の膜",
           "etym": "hymen「膜」（ギリシャ語）",
-          "note": "腟口（vaginal orifice）の縁の、粘膜（mucosa）の薄いひだ（fold）。形や大きさは人によってさまざまで、ふつう中央が開いている。"
+          "note": "腟口（vaginal orifice）の縁の、粘膜（mucosa）の薄いひだ（fold）。形や大きさは人によってさまざまで、ふつう中央が開いている。3Dでは、腟口のすぐ内の、後ろが広い三日月形の薄いひだとして示す（模式）。"
         },
         {
-          "id": "clitoris", "ja": "陰核", "yomi": "いんかく", "en": "clitoris", "la": "clitoris", "plate": "female-vulva", "level": 2,
+          "id": "clitoris", "ja": "陰核", "yomi": "いんかく", "en": "clitoris", "la": "clitoris", "parts": ["glans of clitoris", "body of clitoris", "crus of clitoris"], "level": 2, "schematic": true, "color": "#b25f7d", "xray": true, "from": [0, -1, 0.35],
           "kanji": "陰部の核（小さな突起）",
           "etym": "kleitoris（ギリシャ語。「小さな丘」の意とされる）",
-          "note": "腟前庭（vestibule of vagina）の前の端にある、勃起（erection）する小さな器官（organ）。外に見える陰核亀頭と、左右の陰核脚（crus of clitoris）（坐骨（ischium）と恥骨（pubis）の枝（branch）に付く）からなる。感覚（sensation）の神経（nerve）（陰核背神経（陰部神経（pudendal nerve）の枝））がとても多い。男性の陰茎（penis）（陰茎海綿体（corpus cavernosum of penis））にあたる。"
+          "note": "腟前庭（vestibule of vagina）の前の端にある、勃起（erection）する小さな器官（organ）。外に見える陰核亀頭と、左右の陰核脚（crus of clitoris）（坐骨（ischium）と恥骨（pubis）の枝（branch）に付く）からなる。感覚（sensation）の神経（nerve）（陰核背神経（陰部神経（pudendal nerve）の枝））がとても多い。男性の陰茎（penis）（陰茎海綿体（corpus cavernosum of penis））にあたる。3Dでは、陰核亀頭・陰核体と左右の陰核脚として示す（模式）。"
         },
         {
-          "id": "crus-of-clitoris", "ja": "陰核脚", "yomi": "いんかくきゃく", "en": "crus of clitoris", "la": "crus clitoridis", "plate": "female-vulva", "level": 3,
+          "id": "crus-of-clitoris", "ja": "陰核脚", "yomi": "いんかくきゃく", "en": "crus of clitoris", "la": "crus clitoridis", "parts": ["crus of clitoris"], "level": 3, "schematic": true, "color": "#b25f7d", "xray": true, "from": [0, -1, 0.35],
           "kanji": "陰核の脚",
           "etym": "crus「脚・すね」（ラテン語）",
-          "note": "陰核体から左右に分かれて後ろへのび、坐骨枝（ramus of ischium）と恥骨下枝（inferior pubic ramus）に付く海綿体（cavernous body）。坐骨海綿体筋（ischiocavernosus）におおわれる。男性の陰茎脚（crus of penis）にあたる。"
+          "note": "陰核体から左右に分かれて後ろへのび、坐骨枝（ramus of ischium）と恥骨下枝（inferior pubic ramus）に付く海綿体（cavernous body）。坐骨海綿体筋（ischiocavernosus）におおわれる。男性の陰茎脚（crus of penis）にあたる。3Dでは、恥骨弓（pubic arch）の下で陰核体から左右に分かれ、坐骨（ischium）と恥骨（pubis）の枝（branch）に沿って後ろへのびる細長い形として示す（模式）。"
         },
         {
-          "id": "bulb-of-vestibule", "ja": "前庭球", "yomi": "ぜんていきゅう", "en": "bulb of vestibule", "la": "bulbus vestibuli", "plate": "female-vulva", "level": 3,
+          "id": "bulb-of-vestibule", "ja": "前庭球", "yomi": "ぜんていきゅう", "en": "bulb of vestibule", "la": "bulbus vestibuli", "parts": ["bulb of vestibule"], "level": 3, "schematic": true, "color": "#9c6a9a", "xray": true, "from": [0, -1, 0.35],
           "kanji": "腟前庭（のわき）の球（ふくらみ）",
           "etym": "bulbus「球根」（ラテン語）",
-          "note": "腟前庭（vestibule of vagina）の両わき、小陰唇（labium minus）の深くにある細長い海綿体（cavernous body）。球海綿体筋（bulbospongiosus）におおわれる。男性の尿道球（bulb of penis）（尿道海綿体（corpus spongiosum of penis））にあたる。"
+          "note": "腟前庭（vestibule of vagina）の両わき、小陰唇（labium minus）の深くにある細長い海綿体（cavernous body）。球海綿体筋（bulbospongiosus）におおわれる。男性の尿道球（bulb of penis）（尿道海綿体（corpus spongiosum of penis））にあたる。3Dでは、腟口（vaginal orifice）と腟前庭の両わきを前後にのびる細長いふくらみとして示す（模式）。"
         },
         {
-          "id": "greater-vestibular-gland", "ja": "大前庭腺", "yomi": "だいぜんていせん", "en": "greater vestibular gland", "enAlt": ["bartholin's gland"], "la": "glandula vestibularis major", "plate": "female-vulva", "level": 2,
+          "id": "greater-vestibular-gland", "ja": "大前庭腺", "yomi": "だいぜんていせん", "en": "greater vestibular gland", "enAlt": ["bartholin's gland"], "la": "glandula vestibularis major", "parts": ["greater vestibular gland"], "level": 2, "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true, "from": [0, -1, 0.35],
           "kanji": "（腟）前庭の大きな腺",
           "etym": "vestibulum「玄関」＋ glandula「腺」。Bartholin はデンマークの解剖学者",
-          "note": "前庭球（bulb of vestibule）の後ろの端にある豆粒ほどの1対の腺（gland）（バルトリン腺）。導管（duct）が腟口（vaginal orifice）の両わき（処女膜（hymen）の外）に開き、粘液（mucus）を出して腟前庭（vestibule of vagina）をうるおす。導管がつまると腫れる（バルトリン腺嚢胞）。男性の尿道球腺（bulbo-urethral gland）にあたる。"
+          "note": "前庭球（bulb of vestibule）の後ろの端にある豆粒ほどの1対の腺（gland）（バルトリン腺）。導管（duct）が腟口（vaginal orifice）の両わき（処女膜（hymen）の外）に開き、粘液（mucus）を出して腟前庭（vestibule of vagina）をうるおす。導管がつまると腫れる（バルトリン腺嚢胞）。男性の尿道球腺（bulbo-urethral gland）にあたる。3Dでは、前庭球の後ろの端の小さな腺と、腟口の後ろ外側（lateral）に開く導管として示す（模式）。"
         },
         {
-          "id": "paraurethral-glands", "ja": "尿道傍腺", "yomi": "にょうどうぼうせん", "en": "paraurethral glands", "enAlt": ["skene's glands"], "la": "glandulae paraurethrales", "plate": "female-vulva", "level": 3,
+          "id": "paraurethral-glands", "ja": "尿道傍腺", "yomi": "にょうどうぼうせん", "en": "paraurethral glands", "enAlt": ["skene's glands"], "la": "glandulae paraurethrales", "parts": ["paraurethral gland"], "level": 3, "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true, "from": [0, -1, 0.35],
           "kanji": "尿道の傍（そば）の腺",
           "etym": "para-「そば」（ギリシャ語）＋ urethra。Skene はアメリカの婦人科医",
-          "note": "女性の尿道（urethra）の下の端のまわりにある小さな腺（gland）（スキーン腺）で、外尿道口（external urethral orifice）の両わきに開く。男性の前立腺（prostate）にあたる。"
+          "note": "女性の尿道（urethra）の下の端のまわりにある小さな腺（gland）（スキーン腺）で、外尿道口（external urethral orifice）の両わきに開く。男性の前立腺（prostate）にあたる。3Dでは、尿道の下の端の両わきの小さな腺と、外尿道口のわきに開く導管（duct）として示す（模式）。"
         }
       ]
     },

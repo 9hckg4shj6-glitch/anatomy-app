@@ -45,7 +45,8 @@ describe("臓器の図を足す（乳房・大脳の回と溝・肝区域・肺�
 
   it("平面図の語はその図の上にある", () => {
     const on = (id: string) => plateOfTerm(termById.get(id)!)?.plate.id;
-    expect(on("retromammary-space")).toBe("breast-sagittal");
+    // 乳房後隙は 2026-12-14 から3Dの語（模式の層）。平面図にもラベルは残る
+    expect(labelsOf("breast", "breast-sagittal")).toContain("retromammary-space");
     expect(labelsOf("breast", "breast-sagittal")).toContain("nipple");
     expect(on("lobules-of-mammary-gland")).toBe("breast-lactating");
     expect(on("parietal-cells")).toBe("gastric-glands");

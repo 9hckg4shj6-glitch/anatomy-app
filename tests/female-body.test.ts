@@ -71,6 +71,43 @@ describe("女性の体", () => {
     expect(c("nipple")[2]).toBeGreaterThan(c("mammary-gland")[2]);
   });
 
+  it("段階5 その2: 外陰部・子宮腔・子宮内膜・直腸子宮窩・乳房後隙の語は女性の体の模式の形を持つ", () => {
+    const female = new Set(sex.female);
+    const ids = [
+      "uterine-cavity", "endometrium", "rectouterine-pouch", "labium-majus", "labium-minus", "vaginal-vestibule", "vaginal-orifice", "hymen",
+      "clitoris", "crus-of-clitoris", "bulb-of-vestibule", "greater-vestibular-gland", "paraurethral-glands", "retromammary-space",
+    ];
+    for (const id of ids) {
+      expect(terms[id]?.elements.length, id).toBeGreaterThan(0);
+      for (const element of terms[id].elements) expect(female.has(element), `${id} ${element}`).toBe(true);
+      expect(termById.get(id)?.plate, id).toBeUndefined();
+    }
+    // 陰核は亀頭・体・左右の脚、小陰唇は左右と陰核包皮
+    expect(terms.clitoris.elements).toEqual(expect.arrayContaining(["FM_glans_clitoris", "FM_body_clitoris", "FM_crus_clitoris_R", "FM_crus_clitoris_L"]));
+    expect(terms["labium-minus"].elements).toContain("FM_prepuce_clitoris");
+  });
+
+  it("段階5 その2の形の並びが解剖どおり", () => {
+    const z = (id: string) => c(id)[2];
+    const y = (id: string) => c(id)[1];
+    // 腟前庭の前から陰核・外尿道口のわきの尿道傍腺・腟口・大前庭腺の順（前が +z）
+    expect(z("clitoris")).toBeGreaterThan(z("paraurethral-glands"));
+    expect(z("paraurethral-glands")).toBeGreaterThan(z("vaginal-orifice"));
+    expect(z("vaginal-orifice")).toBeGreaterThan(z("greater-vestibular-gland"));
+    // 腟口は腟より下、処女膜は腟口のすぐ内（同じ高さ）
+    expect(y("vaginal-orifice")).toBeLessThan(y("vagina"));
+    expect(Math.abs(y("hymen") - y("vaginal-orifice"))).toBeLessThan(0.004);
+    // 大陰唇（右）は小陰唇（右）より外（右が -x）
+    expect(c("labium-majus")[0]).toBeLessThan(c("labium-minus")[0]);
+    // 直腸子宮窩は子宮頚の後ろ・直腸の前、子宮腔は子宮の中
+    expect(z("rectouterine-pouch")).toBeLessThan(z("cervix-of-uterus"));
+    expect(z("rectouterine-pouch")).toBeGreaterThan(z("rectum"));
+    const d = Math.hypot(...c("uterine-cavity").map((v, i) => v - c("body-of-uterus")[i]));
+    expect(d).toBeLessThan(0.02);
+    // 乳房後隙は乳房の後ろ
+    expect(z("retromammary-space")).toBeLessThan(z("breast"));
+  });
+
   it("女性生殖器と乳房の臓器の図は3Dを持つ", () => {
     for (const id of ["female", "breast"]) expect(organById.get(id)?.box, id).toBeTruthy();
   });

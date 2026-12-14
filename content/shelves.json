@@ -89,7 +89,11 @@
     "sesamoid-bones-of-hand": 12.8,
     "infundibulum-of-uterine-tube": 14.4,
     "fimbriae-of-uterine-tube": 9.8,
-    "isthmus-of-uterine-tube": 10.4
+    "isthmus-of-uterine-tube": 10.4,
+    "vaginal-orifice": 14.8,
+    "hymen": 13.8,
+    "greater-vestibular-gland": 13.2,
+    "paraurethral-glands": 8
   },
   "seePlate": {
     "sinuatrial-node": "heart-conduction",
@@ -147,6 +151,10 @@
     "scala-tympani": "ear-labyrinth",
     "infundibulum-of-uterine-tube": "female-front",
     "fimbriae-of-uterine-tube": "female-front",
-    "isthmus-of-uterine-tube": "female-front"
+    "isthmus-of-uterine-tube": "female-front",
+    "vaginal-orifice": "female-front",
+    "hymen": "female-front",
+    "greater-vestibular-gland": "female-front",
+    "paraurethral-glands": "female-sagittal"
   }
 }

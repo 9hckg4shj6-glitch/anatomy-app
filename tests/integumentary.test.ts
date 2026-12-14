@@ -11,8 +11,8 @@ describe("外皮（平面図の語）", () => {
     const nail = ["nail", "nail-plate", "nail-bed", "nail-matrix", "lunula", "eponychium", "nail-fold"];
     for (const id of nail) expect(termById.get(id)?.parts?.length, id).toBeGreaterThan(0);
     for (const id of ["lunula", "eponychium"]) expect(plateOfTerm(termById.get(id)!)?.plate.id).toBe("nail");
-    // 乳房の8語は 2026-12-14 から女性の体の3Dの形（HRA、docs/模型とピンの欠け.md 段階5 その1）。乳腺小葉・乳房後隙は平面図のまま
-    const breast = ["breast", "mammary-gland", "lobes-of-mammary-gland", "lactiferous-ducts", "lactiferous-sinus", "nipple", "areola", "suspensory-ligaments-of-breast"];
+    // 乳房の8語は 2026-12-14 から女性の体の3Dの形（HRA、docs/模型とピンの欠け.md 段階5 その1）、乳房後隙も同じ日から模式の層（その2）。乳腺小葉は平面図のまま
+    const breast = ["breast", "mammary-gland", "lobes-of-mammary-gland", "lactiferous-ducts", "lactiferous-sinus", "nipple", "areola", "suspensory-ligaments-of-breast", "retromammary-space"];
     for (const id of breast) expect(termById.get(id)?.parts?.length, id).toBeGreaterThan(0);
     for (const term of skin.filter((item) => !nail.includes(item.id) && !breast.includes(item.id))) {
       expect(term.plate, term.id).toBeTruthy();

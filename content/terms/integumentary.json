@@ -278,10 +278,10 @@
           "note": "乳腺（mammary gland）から皮膚（skin）の真皮（dermis）へ張る線維（fiber）の束で、乳房（breast）を支える。乳癌がこの靱帯（ligament）を巻きこんで縮めると、皮膚が引かれてえくぼ（dimple）のようにへこむ（えくぼ徴候）。年をとると伸びて乳房が下がる。"
         },
         {
-          "id": "retromammary-space", "ja": "乳房後隙", "yomi": "にゅうぼうこうげき", "en": "retromammary space", "enAlt": ["retromammary bursa"], "la": "spatium retromammarium", "plate": "breast-sagittal", "level": 3,
+          "id": "retromammary-space", "ja": "乳房後隙", "yomi": "にゅうぼうこうげき", "en": "retromammary space", "enAlt": ["retromammary bursa"], "la": "spatium retromammarium", "parts": ["retromammary space"], "level": 3, "schematic": true, "color": "#a9c8e6", "xray": true, "veil": true, "tuck": true, "from": [-1, 0.1, 0.6],
           "kanji": "乳房の後ろのすき間",
           "etym": "retro-「後ろの」＋ mammary「乳房の」＋ space「すき間」",
-          "note": "乳腺（mammary gland）と大胸筋（pectoralis major）の筋膜（fascia）の間の、ゆるい結合組織（connective tissue）と脂肪（fat）の層。このために乳房（breast）は胸（chest）の壁の上を少し動く。乳癌が大胸筋まで広がると乳房が動かなくなる。豊胸の詰め物はこの層か大胸筋の下に入れる。"
+          "note": "乳腺（mammary gland）と大胸筋（pectoralis major）の筋膜（fascia）の間の、ゆるい結合組織（connective tissue）と脂肪（fat）の層。このために乳房（breast）は胸（chest）の壁の上を少し動く。乳癌が大胸筋まで広がると乳房が動かなくなる。豊胸の詰め物はこの層か大胸筋の下に入れる。3Dでは、乳房の後ろの面のすぐ後ろの、厚さ約2mmの層として示す（模式）。"
         }
       ]
     }
