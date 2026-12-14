@@ -30,6 +30,7 @@ import { vertexNormals } from "./za/read.mjs";
 import { pathSystems } from "./paths/index.mjs";
 import { moreShapesSystems } from "./more-shapes/index.mjs";
 import { EAR_DETAIL } from "./ear/index.mjs";
+import { fitted } from "./fit/index.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const RAW = path.join(ROOT, "data-raw/bp3d");
@@ -351,6 +352,7 @@ function cutBetween(mesh, cut, half, lower) {
   return lower ? splitMesh(part, lower.normal, lower.d).above : part;
 }
 
+const LIVER_DUPLICATES = ["FJ2409", "FJ1858"];
 export function readElements() {
   const objDir = path.join(RAW, "obj");
   if (!fs.existsSync(objDir)) throw new Error("data-raw/bp3d/obj がありません。先に npm run fetch:sources を実行してください");
@@ -364,6 +366,11 @@ export function readElements() {
     seenShapes.add(shape);
     elementNames.set(path.basename(file, ".obj"), name);
   }
+  // 肝区域（hepatovenous segment）の形には重複がある: 「VII」FJ2409 は「VI」FJ2822 とほぼ同じ所（右葉の後ろ下）の形、
+  // 「IX」FJ1858 は「VIII」の名の1つ FJ2823（右葉の後ろ上）とほぼ同じ形で、重ねると面がちらつき、S7 が S6 の場所に出ていた。
+  // 重複の2つを外し、後ろ上の FJ2823 を S7 にする（S8 は前上の FJ2824 だけ。docs/模型の点検.md）
+  for (const id of LIVER_DUPLICATES) elementNames.delete(id);
+  if (elementNames.has("FJ2823")) elementNames.set("FJ2823", "Hepatovenous segment VII");
   const conceptElements = new Map();
   for (const table of ["isa_element_parts.txt", "partof_element_parts.txt"]) {
     for (const [concept, , element] of readTable(table)) {
@@ -454,11 +461,14 @@ async function main() {
     const whole = hires(source ?? id);
     return whole && { name: elementNames.get(id), ...cutBetween(whole, cut, half, lower) };
   };
-  const mesh = (id) => (za?.names.has(id) ? za.mesh(id) : bpMesh(id));
+  // めり込みを押し出すずらし（scripts/fit/。docs/模型の点検.md）は、位置・ピン・近さを決める形にも表示の形にも当てる
+  const rawMesh = (id) => (za?.names.has(id) ? za.mesh(id) : bpMesh(id));
+  const mesh = (id) => fitted(id, rawMesh(id));
   // 3.0 の細かい形の無い筋（4.0 の粗い形のまま）は、三角形の角のでこぼこをならす。舌・唇などの粗い形は細分する（SMOOTH）
-  const shown = (id) => {
+  const shown = (id) => fitted(id, rawShown(id));
+  const rawShown = (id) => {
     const levels = SMOOTH[baseName(elementNames.get(id) ?? "")];
-    if (levels) return subdivide(mesh(id), levels);
+    if (levels) return subdivide(rawMesh(id), levels);
     if (za?.names.has(id)) return za.mesh(id);
     return fine(id) ?? (elementSystem.get(id) === "muscular" ? relax(bpMesh(id)) : bpMesh(id));
   };

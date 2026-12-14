@@ -5,6 +5,7 @@ import sharp from "sharp";
 import { loadTerms, parseObj, readElements, resolveParts } from "../build-models.mjs";
 import { loadHires } from "../hires.mjs";
 import { loadZa } from "../za/index.mjs";
+import { fitted } from "../fit/index.mjs";
 
 let cache = null;
 /** 部品と語を読む。za: true なら Z-Anatomy の形も読む（時間がかかるので要るときだけ）。最初に await する */
@@ -19,7 +20,8 @@ export async function loadDb({ za: withZa = false } = {}) {
   // HIRES=1 なら、アプリの表示と同じ BodyParts3D 3.0 の細かい形（scripts/hires.mjs）で描く・当てる。
   // 頭蓋底の孔のように 4.0 の形では埋もれている所を探すとき用（3.0 に無い部品は 4.0 のまま）
   const hires = process.env.HIRES ? loadHires({ parseObj, objDir, readWhole }) : () => null;
-  const mesh = (id) => (za?.names.has(id) ? za.mesh(id) : hires(id) ?? readMesh(id));
+  // めり込みを押し出すずらし（scripts/fit/）も当てる（アプリの形と同じに）。NO_FIT=1 なら元の形
+  const mesh = (id) => fitted(id, za?.names.has(id) ? za.mesh(id) : hires(id) ?? readMesh(id));
   cache = { objDir, elementNames: names, conceptElements, terms, systems, resolved, mesh, za: !!za };
   return cache;
 }

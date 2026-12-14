@@ -1051,7 +1051,7 @@
       "terms": [
         {
           "id": "right-lobe-of-liver", "ja": "右葉（肝臓）", "yomi": "うよう", "en": "right lobe of liver", "la": "lobus hepatis dexter",
-          "parts": ["hepatovenous segment iv", "hepatovenous segment v", "hepatovenous segment vi", "hepatovenous segment vii", "hepatovenous segment viii", "hepatovenous segment ix"], "level": 2,
+          "parts": ["hepatovenous segment iv", "hepatovenous segment v", "hepatovenous segment vi", "hepatovenous segment vii", "hepatovenous segment viii"], "level": 2,
           "kanji": "右の葉",
           "etym": "lobe ← ギリシャ語 lobos「丸くふくらんだ部分」",
           "note": "肝鎌状間膜（falciform ligament of liver）より右の大きな部分（下面（inferior surface）の方形葉（quadrate lobe）・尾状葉（caudate lobe）を除いて示す）。臨床では胆嚢（gallbladder）と下大静脈（inferior vena cava）を結ぶ線（カントリー線（Cantlie line））で左右に分けることが多く、境が違うので注意。"
