@@ -56,7 +56,9 @@ describe("主要な臓器と大事な所の平面図", () => {
     // 静脈洞交会は 2026-12-10 から道すじの管（3D。docs/模型とピンの欠け.md 段階2 その6）
     expect(on("confluence-of-sinuses")).toBeUndefined();
     expect(on("hepatic-lobule")).toBe("liver-lobule");
-    expect(on("trigone-of-bladder")).toBe("bladder");
+    // 膀胱三角は 2026-12-14 から3Dの模式の形（docs/模型とピンの欠け.md 段階4 その1。平面図 bladder には名前として残る）
+    expect(on("trigone-of-bladder")).toBeUndefined();
+    expect(termById.get("trigone-of-bladder")?.parts).toEqual(["trigone of bladder"]);
     expect(on("seminiferous-tubules")).toBe("testis");
     expect(on("parafollicular-cell")).toBe("thyroid-follicles");
     expect(on("zona-fasciculata")).toBe("adrenal-layers");

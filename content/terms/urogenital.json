@@ -30,10 +30,10 @@
         },
         {
           "id": "urinary-bladder", "ja": "膀胱", "yomi": "ぼうこう", "en": "urinary bladder", "enAlt": ["bladder"], "la": "vesica urinaria",
-          "parts": ["urinary bladder"], "level": 1,
+          "parts": ["urinary bladder", "trigone of bladder", "ureteric orifice", "internal urethral orifice", "internal urethral sphincter"], "level": 1,
           "kanji": "膀胱＝尿をためる袋",
           "etym": "bladder「袋」。ラテン語 vesica から vesical「膀胱の」",
-          "note": "恥骨（pubis）のすぐ後ろにある袋（容量300〜500mL）。膀胱尖（apex of bladder）・膀胱体（body of bladder）・膀胱底（fundus of bladder）・膀胱頚（neck of bladder）に分かれ、尿がたまると上へふくらむ。上の面だけが腹膜（peritoneum）におおわれ、前は恥骨との間の恥骨後隙（retropubic space）、後ろは男性では精管膨大部（ampulla of ductus deferens）・精嚢（seminal gland）と直腸（rectum）、女性では子宮（uterus）と腟（vagina）に接する。膀胱底の内面（internal surface）には、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角形の膀胱三角（trigone of bladder）があり、ここだけは粘膜（mucosa）が筋層（muscular layer）に固く付いてひだ（fold）ができない。尿管（ureter）が膀胱の壁を斜めに通り抜けるため、尿がたまって壁が押されると尿管の出口が閉じ、尿は尿管へ逆流しにくい。"
+          "note": "恥骨（pubis）のすぐ後ろにある袋（容量300〜500mL）。膀胱尖（apex of bladder）・膀胱体（body of bladder）・膀胱底（fundus of bladder）・膀胱頚（neck of bladder）に分かれ、尿がたまると上へふくらむ。上の面だけが腹膜（peritoneum）におおわれ、前は恥骨との間の恥骨後隙（retropubic space）、後ろは男性では精管膨大部（ampulla of ductus deferens）・精嚢（seminal gland）と直腸（rectum）、女性では子宮（uterus）と腟（vagina）に接する。膀胱底の内面（internal surface）には、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角形の膀胱三角（trigone of bladder）があり、ここだけは粘膜（mucosa）が筋層（muscular layer）に固く付いてひだ（fold）ができない。尿管（ureter）が膀胱の壁を斜めに通り抜けるため、尿がたまって壁が押されると尿管の出口が閉じ、尿は尿管へ逆流しにくい。3Dの膀胱は中が空洞の壁で、切ると内面の膀胱三角・尿管口・内尿道口が見える（壁の厚さと内面のつくりは模式）。"
         },
         {
           "id": "urethra", "ja": "尿道", "yomi": "にょうどう", "en": "urethra", "la": "urethra",
@@ -416,38 +416,38 @@
       "terms": [
         {
           "id": "detrusor", "ja": "排尿筋", "yomi": "はいにょうきん", "en": "detrusor", "enAlt": ["detrusor muscle"], "la": "musculus detrusor vesicae",
-          "plate": "bladder", "level": 2,
+          "parts": ["urinary bladder"], "level": 2, "schematic": true,
           "kanji": "尿を排出する筋",
           "etym": "ラテン語 detrudere「押し出す」",
-          "note": "膀胱（urinary bladder）の壁の平滑筋（smooth muscle）の層（内縦・中輪・外縦の3層が入りまじる）。尿がたまるときはゆるみ、排尿のときに縮んで尿を押し出す。骨盤内臓神経（pelvic splanchnic nerves）（副交感神経（parasympathetic nerve））で縮み、下腹神経（交感神経（sympathetic nerve））でゆるむ。"
+          "note": "膀胱（urinary bladder）の壁の平滑筋（smooth muscle）の層（内縦・中輪・外縦の3層が入りまじる）。尿がたまるときはゆるみ、排尿のときに縮んで尿を押し出す。骨盤内臓神経（pelvic splanchnic nerves）（副交感神経（parasympathetic nerve））で縮み、下腹神経（交感神経（sympathetic nerve））でゆるむ。3Dでは、膀胱三角（trigone of bladder）と括約筋を除いた膀胱の壁（厚さ約3.5mm）として示す（模式）。"
         },
         {
           "id": "ureteric-orifice", "ja": "尿管口", "yomi": "にょうかんこう", "en": "ureteric orifice", "enAlt": ["ureteral orifice"], "la": "ostium ureteris",
-          "plate": "bladder", "level": 1,
+          "parts": ["ureteric orifice"], "level": 1, "from": [0, 0.7, 1], "schematic": true, "color": "#e8c4cc", "xray": true,
           "kanji": "尿管の（膀胱への）開口",
           "etym": "ureteric「尿管の」＋ orifice「開口」",
-          "note": "左右の尿管（ureter）が膀胱（urinary bladder）に開く、膀胱三角（trigone of bladder）の上の左右のかどの細い口。尿管は膀胱の壁を斜めに貫くので、膀胱に尿がたまって壁が張ると押されて閉じ、尿が尿管へ逆流しない。"
+          "note": "左右の尿管（ureter）が膀胱（urinary bladder）に開く、膀胱三角（trigone of bladder）の上の左右のかどの細い口。尿管は膀胱の壁を斜めに貫くので、膀胱に尿がたまって壁が張ると押されて閉じ、尿が尿管へ逆流しない。3Dでは、尿管が膀胱の外の面から壁の中を斜めに約2cm 進んで開く口のまわりの輪として示す（模式。左右の尿管口の間は約3cm）。"
         },
         {
           "id": "trigone-of-bladder", "ja": "膀胱三角", "yomi": "ぼうこうさんかく", "en": "trigone of bladder", "enAlt": ["vesical trigone"], "la": "trigonum vesicae",
-          "plate": "bladder", "level": 1,
+          "parts": ["trigone of bladder"], "level": 1, "from": [0, 0.7, 1], "schematic": true, "color": "#e9a3b5", "xray": true,
           "kanji": "膀胱の（内面の）三角",
           "etym": "trigone ← ギリシャ語 trigonon「三角形」",
-          "note": "膀胱（urinary bladder）の内面（internal surface）の後ろ下（膀胱底（fundus of bladder））で、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角の部分。ほかの所と違って粘膜（mucosa）にひだ（fold）が無くなめらかで、膀胱がふくらんでも形が変わらない。膀胱炎（cystitis）や膀胱がんの起こりやすい所。"
+          "note": "膀胱（urinary bladder）の内面（internal surface）の後ろ下（膀胱底（fundus of bladder））で、左右の尿管口（ureteric orifice）と内尿道口（internal urethral orifice）を結ぶ三角の部分。ほかの所と違って粘膜（mucosa）にひだ（fold）が無くなめらかで、膀胱がふくらんでも形が変わらない。膀胱炎（cystitis）や膀胱がんの起こりやすい所。3Dでは、内面の厚さ約1mm の層として示す（模式）。"
         },
         {
           "id": "internal-urethral-orifice", "ja": "内尿道口", "yomi": "ないにょうどうこう", "en": "internal urethral orifice", "la": "ostium urethrae internum",
-          "plate": "bladder", "level": 2,
+          "parts": ["internal urethral orifice"], "level": 2, "from": [0, 1, 0.5], "schematic": true, "color": "#e8c4cc", "xray": true,
           "kanji": "尿道の内側（膀胱側）の口",
           "etym": "internal「内の」＋ urethral「尿道の」",
-          "note": "膀胱三角（trigone of bladder）の下のかどで、膀胱頚（neck of bladder）から尿道（urethra）が始まる口。男性ではすぐ下を前立腺（prostate）が囲み、前立腺肥大症（benign prostatic hyperplasia）ではここが押されて尿が出にくくなる。体の外に開く口は外尿道口（external urethral orifice）。"
+          "note": "膀胱三角（trigone of bladder）の下のかどで、膀胱頚（neck of bladder）から尿道（urethra）が始まる口。男性ではすぐ下を前立腺（prostate）が囲み、前立腺肥大症（benign prostatic hyperplasia）ではここが押されて尿が出にくくなる。体の外に開く口は外尿道口（external urethral orifice）。3Dでは、膀胱（urinary bladder）の内腔（lumen）の底から尿道へ通じる穴のまわりの輪として示す（模式）。"
         },
         {
           "id": "internal-urethral-sphincter", "ja": "内尿道括約筋", "yomi": "ないにょうどうかつやくきん", "en": "internal urethral sphincter", "enAlt": ["vesical sphincter"], "la": "musculus sphincter urethrae internus",
-          "plate": "bladder", "level": 2,
+          "parts": ["internal urethral sphincter"], "level": 2, "from": [-1, 0.2, 0.3], "schematic": true, "color": "#9c3a3a", "xray": true,
           "kanji": "尿道の内側（上）の締める筋",
           "etym": "sphincter ← ギリシャ語 sphingein「締める」",
-          "note": "膀胱頚（neck of bladder）で内尿道口（internal urethral orifice）を囲む平滑筋（smooth muscle）の輪。自分の意思では動かせず、交感神経（sympathetic nerve）で締まって尿がもれないようにする。男性では射精のときに締まり、精液（semen）が膀胱（urinary bladder）へ逆流するのを防ぐ。膀胱頚括約筋ともいう。"
+          "note": "膀胱頚（neck of bladder）で内尿道口（internal urethral orifice）を囲む平滑筋（smooth muscle）の輪。自分の意思では動かせず、交感神経（sympathetic nerve）で締まって尿がもれないようにする。男性では射精のときに締まり、精液（semen）が膀胱（urinary bladder）へ逆流するのを防ぐ。膀胱頚括約筋ともいう。3Dでは、膀胱頚の壁の中で内尿道口を囲む輪として示す（模式）。"
         },
         {
           "id": "external-urethral-sphincter", "ja": "外尿道括約筋", "yomi": "がいにょうどうかつやくきん", "en": "external urethral sphincter", "enAlt": ["sphincter urethrae","urethral sphincter"], "la": "musculus sphincter urethrae externus",

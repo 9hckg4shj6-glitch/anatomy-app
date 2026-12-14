@@ -19,9 +19,9 @@ describe("模型とピンの欠けの台帳", () => {
   });
 
   it("3Dを作る語は減っていくだけ（増えたら台帳の種類を見直す）", () => {
-    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115、その4（会陰と骨盤の筋・肛門管・陰嚢など13語）で 102、その5（鼡径部・関節・腎傍脂肪体・第3大臼歯・爪の17語）で 85、段階5 その1（女性の体21語・乳腺小葉は micro）で 63、その2（外陰部・子宮腔・子宮内膜・直腸子宮窩・乳房後隙の14語）で 49。3Dにしたら下の数を減らす
+    // 2026-12-08 の初回（段階1 その1）で 212 → 204、段階1 その2（ピン22語）で 182、その3（リンパ節）で 181、段階2 その1（道すじの管5語）で 176、その2（胸管・乳び槽）で 174、その3（脊髄神経と枝・交通枝）で 169、その4（神経叢15語）で 154、その5（自律神経10語）で 144、その6（血管7語）で 137、段階3 その1（脳と脊髄の膜・嗅球・嗅索8語）で 129、その2（胸膜腔・腹膜8語）で 121、その3（口腔の区分と口蓋弓・咽頭扁桃・舌扁桃6語）で 115、その4（会陰と骨盤の筋・肛門管・陰嚢など13語）で 102、その5（鼡径部・関節・腎傍脂肪体・第3大臼歯・爪の17語）で 85、段階5 その1（女性の体21語・乳腺小葉は micro）で 63、その2（外陰部・子宮腔・子宮内膜・直腸子宮窩・乳房後隙の14語）で 49、段階4 その1（膀胱の中5語）で 44。3Dにしたら下の数を減らす
     const todo = plate.filter((term) => !kinds[term.kind].keep).length;
-    expect(todo).toBeLessThanOrEqual(49);
+    expect(todo).toBeLessThanOrEqual(44);
     expect(plate.filter((term) => term.kind === "female")).toEqual([]);
   });
 
@@ -347,6 +347,28 @@ describe("模型とピンの欠けの台帳", () => {
     const right = (id: string) => terms[id].elements.filter((e) => e.includes("_right_"));
     expect(right("deep-inguinal-ring").length).toBe(1);
     expect(c("deep-inguinal-ring")[1]).toBeGreaterThan(c("femoral-ring")[1] + 0.02);
+  });
+
+  it("段階4 その1の膀胱の中の5語は模式の形を持ち、並びが解剖どおり", () => {
+    const terms = (indexJson as unknown as { terms: Record<string, { elements: string[]; center: number[] }> }).terms;
+    const want: Record<string, string[]> = {
+      detrusor: ["XB_urinary_bladder"],
+      "trigone-of-bladder": ["XB_trigone_of_bladder"],
+      "ureteric-orifice": ["XB_ureteric_orifice"],
+      "internal-urethral-orifice": ["XB_internal_urethral_orifice"],
+      "internal-urethral-sphincter": ["XB_internal_urethral_sphincter"],
+      "urinary-bladder": ["XB_urinary_bladder", "XB_trigone_of_bladder", "XB_ureteric_orifice",
+        "XB_internal_urethral_orifice", "XB_internal_urethral_sphincter"],
+      // BodyParts3D の尿管は膀胱の壁の中で終わる形に置きかえた
+      ureter: ["XB_left_ureter", "XB_right_ureter"],
+    };
+    for (const [id, elements] of Object.entries(want)) expect(terms[id]?.elements.sort(), id).toEqual(elements.sort());
+    const c = (id: string) => terms[id].center;
+    // 内尿道口と括約筋は膀胱の下の端（前立腺の上）、膀胱三角は内尿道口と尿管口の間で膀胱の後ろの壁
+    expect(c("internal-urethral-orifice")[1]).toBeLessThan(c("trigone-of-bladder")[1]);
+    expect(c("trigone-of-bladder")[1]).toBeLessThan(c("ureteric-orifice")[1]);
+    expect(c("internal-urethral-sphincter")[1]).toBeGreaterThan(c("prostate")[1]);
+    expect(c("trigone-of-bladder")[2]).toBeLessThan(c("detrusor")[2] - 0.01);
   });
 
   it("道すじの管の一覧: 部品ID・名前・系統がそろう", () => {

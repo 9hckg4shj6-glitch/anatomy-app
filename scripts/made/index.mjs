@@ -5,6 +5,7 @@
 // - 鼻中隔と硬口蓋（PL_…、scripts/palate/）: 鼻中隔・硬口蓋の粘膜と、それを除いた上の歯肉
 // - 手の種子骨（SH_…、scripts/sesamoid/hand.mjs）: 母指の中手指節関節の手のひら側の2個（模式の楕円体）
 // - 第3大臼歯・爪・烏口肩峰靱帯・肘頭皮下包・関節軟骨・大腿四頭筋腱（XB_…、scripts/more-shapes/。模型とピンの欠け 段階3 その5）
+// - 膀胱の中と壁を貫く尿管（XB_urinary_bladder など、scripts/bladder/。模型とピンの欠け 段階4 その1）
 // - 女性の骨盤の器官・靱帯・血管と乳房（FM_…、scripts/female/。模型とピンの欠け 段階5）。HuBMAP の Human Reference Atlas（CC BY 4.0）の形を
 //   BodyParts3D の体に合わせたもの。アプリでは女性の体のときだけ出す（index.json の sex）
 // BodyParts3D の部品と同じ名前の部品（上の歯肉・眼球の中で切りそろえた視神経）は、その名前の BodyParts3D の部品をすべて置きかえる（readElements）。
@@ -28,6 +29,9 @@ const SETS = [
   { file: "data-raw/female/parts.json", error: 0.0001 },
   // 外陰部・子宮腔・子宮内膜・直腸子宮窩・乳房後隙（部品ごとのずれは shapes.json に書く）。作り直し方: node scripts/female/shapes-export.mjs && python3 scripts/female/shapes.py
   { file: "data-raw/female/shapes.json", error: 0.00005 },
+  // 膀胱の中（排尿筋＝膀胱の壁・膀胱三角・尿管口・内尿道口・内尿道括約筋）と、壁を貫く尿管の終わり（模型とピンの欠け 段階4 その1）。
+  // "Urinary bladder"・"Right ureter"・"Left ureter" は同じ名前の BodyParts3D の部品を置きかえる。作り直し方: node scripts/bladder/export.mjs && python3 scripts/bladder/bladder.py
+  { file: "data-raw/bladder/parts.json", error: 0.00003 },
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {
