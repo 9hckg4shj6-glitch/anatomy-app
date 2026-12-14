@@ -1,12 +1,12 @@
 // 形どうしの重なりの点検（ボクセル 1.5mm）。
 //   bone   骨の中に入りこんだほかの部品（骨・関節の軟骨は除く）。部品の体積のうち骨の中の割合
-//   skin   皮膚の外へ出た部品の割合（男性の体の皮膚 FJ2810、女性だけの部品は FM_skin）
+//   skin   皮膚の外へ出た部品の割合（男性の体の皮膚 FJ2810、女性だけの部品は FM_skin。皮膚の中身は3つの向きの多数決）
 //   bones  骨どうしの重なり（関節でめり込んだ骨）
 //   organ  器官どうしの重なり（同じ語・入れ子の語を除く）
 // 使い方: node scripts/model-audit/overlap.mjs [bone|skin|bones|organ] [最小 mm³]
 import { loadModels } from "./load.mjs";
 import { partNames, partTerms } from "./names.mjs";
-import { voxelize, intersectCount, union, bitset, countIn, H } from "./voxel.mjs";
+import { voxelize, intersectCount, union, bitset, countIn, hullSolid, H } from "./voxel.mjs";
 
 const mode = process.argv[2] ?? "bone";
 const MIN = Number(process.argv[3] ?? 50);
@@ -48,7 +48,8 @@ if (mode === "bone") {
 }
 
 if (mode === "skin") {
-  const skinM = bitset(vox.get("FJ2810")), skinF = bitset(vox.get("FM_skin"));
+  // 皮膚の中身は3つの軸の向きの多数決（voxel.mjs の hullSolid。z の向きだけだと目・耳の穴を通る列で奥まで外になる）
+  const skinM = hullSolid(parts.get("FJ2810")), skinF = hullSolid(parts.get("FM_skin"));
   console.log(`皮膚 開いた列: 男 ${(odd.get("FJ2810") * 100).toFixed(1)}% 女 ${(odd.get("FM_skin") * 100).toFixed(1)}%`);
   const rows = [];
   for (const [id, p] of parts) {

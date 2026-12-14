@@ -1,5 +1,6 @@
 // HRA の女性の体（united-female）から、女性の骨盤の器官・靱帯・血管と乳房、それを BodyParts3D の体に合わせる手がかり
-// （骨盤の骨・腰椎・大腿骨・膀胱・直腸・尿管・胸骨・胸椎）を取り出して data-raw/female/hra.json に書く（scripts/female/build.mjs が読む）。
+// （骨盤の骨・腰椎・大腿骨・膀胱・直腸・尿管・胸骨・胸椎）と、女性の体の S状結腸の元（S状結腸・下行結腸）を取り出して
+// data-raw/female/hra.json に書く（scripts/female/build.mjs が読む）。
 // united-female の GLB は約370MB あるので、1回だけ読んで要る部品を小さく保存する。
 // 使い方: node scripts/female/export.mjs [--fetch]（--fetch は HRA の CDN から data-raw/hra-f/ に GLB を落とす）
 import fs from "node:fs";
@@ -24,7 +25,7 @@ const FEMALE = /^VH_F_(left_ovary|right_ovary|uterine_tube_infundibulum_[LR]|fib
 // 乳房（左右）
 const BREAST = /^VH_F_(fat|mammary_lobes|suspensory_ligaments|main_lactiferous_ducts|areola|main_lactiferous_sinuses|nipple|areolar_tubercles)_[LR]$/;
 // 合わせる手がかり
-const ANCHOR = /^VH_F_(sacrum|coccyx|(ilium|ischium|pubis)_compact_bone_[LR]|lumbar_vertebra_[3-6]|femur_[LR]|fundus_of_urinary_bladder_(base|dome)|rectum|sigmoid_colon|(left|right)_ureter|sternum|manubrium|thoracic_vertebra_([1-9]|1[0-2]))$/;
+const ANCHOR = /^VH_F_(sacrum|coccyx|(ilium|ischium|pubis)_compact_bone_[LR]|lumbar_vertebra_[3-6]|femur_[LR]|fundus_of_urinary_bladder_(base|dome)|rectum|sigmoid_colon|descending_colon|(left|right)_ureter|sternum|manubrium|thoracic_vertebra_([1-9]|1[0-2]))$/;
 
 const nodes = await readHra("3d-vh-f-united.glb", (name) => FEMALE.test(name) || BREAST.test(name) || ANCHOR.test(name));
 // 坐骨と恥骨は united-female に無いので、同じ座標の骨盤（pelvis-female）から足す

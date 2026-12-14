@@ -80,7 +80,7 @@
         },
         {
           "id": "sigmoid-colon", "ja": "S状結腸", "yomi": "えすじょうけっちょう", "en": "sigmoid colon", "la": "colon sigmoideum",
-          "parts": ["sigmoid colon"], "level": 1,
+          "parts": ["sigmoid colon", "female sigmoid colon"], "level": 1,
           "kanji": "S字の形に曲がる結腸",
           "etym": "sigmoid ← ギリシャ文字シグマ（ς）＋ -oid「〜の形」",
           "note": "左腸骨窩（left iliac fossa）で下行結腸（descending colon）に続き、S字に曲がって骨盤（pelvis）に入り、第2〜3仙椎（second to third sacral vertebrae）の高さで直腸（rectum）に続く。S状結腸間膜（sigmoid mesocolon）をもち、よく動く（ねじれると腸捻転（volvulus））。"
@@ -102,7 +102,7 @@
       "terms": [
         {
           "id": "digestive-tract", "ja": "消化管", "yomi": "しょうかかん", "en": "digestive tract", "enAlt": ["gastrointestinal tract", "alimentary canal", "gi tract"], "la": "canalis alimentarius",
-          "parts": ["za:oropharynx", "za:laryngopharynx", "esophagus", "thoracic part of esophagus", "abdominal part of esophagus", "stomach", "duodenum", "* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "rectum"], "level": 1,
+          "parts": ["za:oropharynx", "za:laryngopharynx", "esophagus", "thoracic part of esophagus", "abdominal part of esophagus", "stomach", "duodenum", "* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "female sigmoid colon", "rectum"], "level": 1,
           "kanji": "消化する管",
           "etym": "digestive「消化の」（ラテン語 digerere「分ける」）＋ tract「道」。gastrointestinal は gastro-「胃」＋ intestinal「腸の」",
           "note": "口腔（oral cavity）から咽頭（pharynx）・食道（esophagus）・胃（stomach）・小腸（small intestine）（十二指腸（duodenum）・空腸（jejunum）・回腸（ileum））・大腸（large intestine）（盲腸（cecum）・結腸（colon）・直腸（rectum））を通って肛門（anus）まで続く1本の管（亡くなった人で約9m、生きた人では筋（muscle）の張りで5〜6m）。食道から下の壁は、内から粘膜（mucosa）・粘膜下組織（submucosa）・筋層（muscular layer）・漿膜（serosa）（または外膜）の4層が共通で、内容物は筋層の蠕動運動で送られる。中が空いた管腔臓器。3Dは咽頭口部（oropharynx）から直腸まで。"
@@ -116,7 +116,7 @@
         },
         {
           "id": "lower-gastrointestinal-tract", "ja": "下部消化管", "yomi": "かぶしょうかかん", "en": "lower gastrointestinal tract", "enAlt": ["lower gi tract"],
-          "parts": ["* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "rectum"], "level": 2,
+          "parts": ["* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "female sigmoid colon", "rectum"], "level": 2,
           "kanji": "消化管の下の部分",
           "etym": "lower「下の」＋ gastrointestinal tract「消化管」",
           "note": "臨床で使う分け方で、十二指腸提筋（suspensory muscle of duodenum）（トライツ靱帯（ligament of Treitz））より先の小腸（small intestine）（空腸（jejunum）・回腸（ileum））と大腸（large intestine）。肛門（anus）から入れる内視鏡（endoscope）（大腸カメラ）で見る大腸を指すことが多い。ここからの出血は赤い血便になりやすい。"
@@ -194,14 +194,14 @@
         },
         {
           "id": "large-intestine", "ja": "大腸", "yomi": "だいちょう", "en": "large intestine", "la": "intestinum crassum",
-          "parts": ["ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "rectum"], "level": 1,
+          "parts": ["ileocecal junction", "appendix", "ascending colon", "transverse colon", "descending colon", "sigmoid colon", "female sigmoid colon", "rectum"], "level": 1,
           "kanji": "太い腸",
           "etym": "intestine ← ラテン語 intestinus「内側の」。crassum「太い」",
           "note": "回腸（ileum）に続く長さ約1.5mの消化管（digestive tract）で、盲腸（cecum）・虫垂（appendix）・結腸（colon）・直腸（rectum）からなる。水分を吸収して便をつくる。結腸の表面には結腸ひも（taeniae coli）・結腸膨起（haustra of colon）・腹膜垂（omental appendices）がある。"
         },
         {
           "id": "colon", "ja": "結腸", "yomi": "けっちょう", "en": "colon", "la": "colon",
-          "parts": ["ascending colon", "transverse colon", "descending colon", "sigmoid colon"], "level": 1,
+          "parts": ["ascending colon", "transverse colon", "descending colon", "sigmoid colon", "female sigmoid colon"], "level": 1,
           "etym": "colon ← ギリシャ語 kolon「大腸」。colic「結腸の」",
           "note": "盲腸（cecum）と直腸（rectum）の間の大腸（large intestine）で、上行結腸（ascending colon）・横行結腸（transverse colon）・下行結腸（descending colon）・S状結腸（sigmoid colon）からなり、腹腔（abdominal cavity）の周りを額縁のように囲む。横行結腸と S状結腸は間膜（mesentery）をもってよく動き、上行結腸と下行結腸は後腹壁（posterior abdominal wall）に固定されている。"
         },
@@ -833,7 +833,7 @@
       "terms": [
         {
           "id": "intraperitoneal-organs", "ja": "腹膜内器官", "yomi": "ふくまくないきかん", "en": "intraperitoneal organs", "enAlt": ["intraperitoneal viscera"],
-          "parts": ["hepatovenous segment *", "quadrate lobe of liver", "caudate lobe of liver", "gallbladder", "stomach", "spleen", "* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "transverse colon", "sigmoid colon"], "level": 1,
+          "parts": ["hepatovenous segment *", "quadrate lobe of liver", "caudate lobe of liver", "gallbladder", "stomach", "spleen", "* part of jejunum", "* part of ileum", "ileocecal junction", "appendix", "transverse colon", "sigmoid colon", "female sigmoid colon"], "level": 1,
           "kanji": "腹膜の内（腹膜腔の側）にある器官",
           "etym": "intra-「中の」＋ peritoneal「腹膜の」＋ organ「器官」",
           "note": "腹膜腔（peritoneal cavity）に突き出し、表面のほぼすべてを臓側腹膜（visceral peritoneum）におおわれ、腸間膜（mesentery）・小網（lesser omentum）・大網（greater omentum）などの間膜（mesentery）で後腹壁（posterior abdominal wall）や前腹壁（anterior abdominal wall）とつながる器官（organ）（腹膜内臓器・腹腔内臓器ともいう）。胃（stomach）・空腸（jejunum）・回腸（ileum）・盲腸（cecum）と虫垂（appendix）・横行結腸（transverse colon）・S状結腸（sigmoid colon）・肝臓（liver）・胆嚢（gallbladder）・脾臓（spleen）。血管（blood vessel）・神経（nerve）・リンパ管（lymphatic vessel）は間膜の中を通って届く。よく動くので、腸（intestine）がねじれる腸捻転（volvulus）も起こる。肝臓は無漿膜野（bare area of liver）で横隔膜（diaphragm）に付くが、ほとんどが腹膜（peritoneum）におおわれる。"

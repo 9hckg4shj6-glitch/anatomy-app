@@ -1,9 +1,9 @@
 {
-  "about": "男性の体・女性の体のどちらかだけに出す形（scripts/build-models.mjs が public/models/index.json の sex に部品の一覧を書く）。女性の形は HRA から作った FM_… の部品（scripts/female/）すべて。男性の形は、ここに書いた単元・語の部品と、parts に書いた名前の部品。3Dの体は、見せる語のうち片方の性の形だけを持つ語が多い方の体に、そういう語が無ければ organs に書いた臓器の図の体に、それでもなければ設定の「3Dの体」になる（尿道のように男女の両方の形を持つ語は設定の体で見せる。src/viewer.ts の sceneSex）。female の単元・語は FM_… の部品だけを指すことを build-models.mjs が確かめる",
+  "about": "男性の体・女性の体のどちらかだけに出す形（scripts/build-models.mjs が public/models/index.json の sex に部品の一覧を書く）。女性の形は HRA から作った FM_… の部品（scripts/female/）すべて。男性の形は、ここに書いた単元・語の部品と、parts に書いた名前の部品。3Dの体は、見せる語のうち片方の性の形だけを持つ語が多い方の体に、そういう語が無ければ organs に書いた臓器の図の体に、それでもなければ設定の「3Dの体」になる（尿道・S状結腸のように男女の両方の形を持つ語は設定の体で見せる。src/viewer.ts の sceneSex）。female の単元・語は FM_… の部品だけを指すことを build-models.mjs が確かめる",
   "male": {
     "units": ["uro-male", "uro-pt-male", "uro-detail", "uro-pt-penis", "uro-male-plate", "uro-testis-inner"],
     "terms": ["testicular-artery", "testicular-vein", "dorsal-artery-of-penis", "deep-artery-of-penis", "deep-dorsal-vein-of-penis", "ischiocavernosus", "bulbospongiosus", "prostatic-urethra", "membranous-urethra", "spongy-urethra"],
-    "parts": ["urethra"],
+    "parts": ["urethra", "sigmoid colon"],
     "organs": ["male"]
   },
   "female": {

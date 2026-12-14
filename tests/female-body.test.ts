@@ -53,6 +53,20 @@ describe("女性の体", () => {
     }
   });
 
+  it("S状結腸・大腸・結腸は男性の体の形（BodyParts3D）と女性の体の形（HRA の女性の大腸）の両方を持つ", () => {
+    // 男性の体の S状結腸は女性の体では子宮体と左の卵巣をのみこむので、女性の体では HRA の S状結腸を出す（docs/模型の点検.md）
+    expect(sexJson.male.parts).toContain("sigmoid colon");
+    for (const id of ["sigmoid-colon", "colon", "large-intestine"]) {
+      const elements = terms[id].elements;
+      expect(elements, id).toContain("FM_sigmoid_colon");
+      expect(elements.some((element) => sex.male.includes(element)), id).toBe(true);
+    }
+    // 下行結腸・直腸は男女で同じ形
+    for (const id of ["descending-colon", "rectum"]) for (const element of terms[id].elements) {
+      expect(sex.male.includes(element) || sex.female.includes(element), `${id} ${element}`).toBe(false);
+    }
+  });
+
   it("並びが解剖どおり（前が +z・本人の右が -x）", () => {
     // 子宮は膀胱の後ろ・直腸の前。卵巣は子宮の両わき
     expect(c("uterus")[2]).toBeLessThan(c("urinary-bladder")[2]);

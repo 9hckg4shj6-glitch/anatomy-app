@@ -93,3 +93,50 @@ export function countIn(keys, bits) {
   for (const k of keys) if (bits[k >>> 5] & (1 << (k & 31))) n++;
   return n;
 }
+
+/**
+ * 殻（皮膚）の中身を、3つの軸の向きの列ごとに「いちばん手前と奥の交点の間」として求め、2つ以上の向きで中にある所を中身とする
+ * （共通の格子のビット列）。z の向きだけだと、目・耳・口の穴やくぼみを通る列で、奥の殻までが外になってしまう。
+ */
+export function hullSolid(part) {
+  const q = part.positions, f = part.indices;
+  const votes = new Uint8Array(NX * NY * NZ);
+  const dims = [NX, NY, NZ];
+  const key = (c) => c[0] + NX * (c[1] + NY * c[2]);
+  // 列の向き ax、面の2つの軸 u・v
+  for (const [ax, u, v] of [[2, 0, 1], [0, 1, 2], [1, 2, 0]]) {
+    const cols = new Map();
+    for (let t = 0; t < f.length; t += 3) {
+      const P = [f[t] * 3, f[t + 1] * 3, f[t + 2] * 3].map((o) => [q[o], q[o + 1], q[o + 2]]);
+      const [A, B, C] = P;
+      const area = (B[u] - A[u]) * (C[v] - A[v]) - (B[v] - A[v]) * (C[u] - A[u]);
+      if (Math.abs(area) < 1e-14) continue;
+      const i0 = Math.max(0, Math.ceil((Math.min(A[u], B[u], C[u]) - ORIGIN[u]) / H - 0.5)), i1 = Math.min(dims[u] - 1, Math.floor((Math.max(A[u], B[u], C[u]) - ORIGIN[u]) / H - 0.5));
+      const j0 = Math.max(0, Math.ceil((Math.min(A[v], B[v], C[v]) - ORIGIN[v]) / H - 0.5)), j1 = Math.min(dims[v] - 1, Math.floor((Math.max(A[v], B[v], C[v]) - ORIGIN[v]) / H - 0.5));
+      for (let j = j0; j <= j1; j++) {
+        const pv = ORIGIN[v] + (j + 0.5) * H + 1.3e-7;
+        for (let i = i0; i <= i1; i++) {
+          const pu = ORIGIN[u] + (i + 0.5) * H + 0.7e-7;
+          const w0 = ((B[u] - pu) * (C[v] - pv) - (B[v] - pv) * (C[u] - pu)) / area;
+          const w1 = ((C[u] - pu) * (A[v] - pv) - (C[v] - pv) * (A[u] - pu)) / area;
+          const w2 = 1 - w0 - w1;
+          if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+          const z = w0 * A[ax] + w1 * B[ax] + w2 * C[ax];
+          const k = j * dims[u] + i;
+          const r = cols.get(k);
+          if (!r) cols.set(k, [z, z]);
+          else { if (z < r[0]) r[0] = z; if (z > r[1]) r[1] = z; }
+        }
+      }
+    }
+    const c = [0, 0, 0];
+    for (const [k, [za, zb]] of cols) {
+      c[u] = k % dims[u]; c[v] = Math.floor(k / dims[u]);
+      const a0 = Math.max(0, Math.ceil((za - ORIGIN[ax]) / H - 0.5)), a1 = Math.min(dims[ax] - 1, Math.floor((zb - ORIGIN[ax]) / H - 0.5));
+      for (let a = a0; a <= a1; a++) { c[ax] = a; votes[key(c)]++; }
+    }
+  }
+  const bits = new Uint32Array(Math.ceil((NX * NY * NZ) / 32));
+  for (let k = 0; k < votes.length; k++) if (votes[k] >= 2) bits[k >>> 5] |= 1 << (k & 31);
+  return bits;
+}

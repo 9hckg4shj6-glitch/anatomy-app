@@ -18,6 +18,7 @@ import { baseName } from "../build-models.mjs";
 import { GROUPS, BONE_GROUPS, MUSCLE_GROUPS, MARGIN } from "./rules.mjs";
 import { displaceWith } from "./index.mjs";
 import { vertexNormals } from "../za/read.mjs";
+import { hullSolid, ORIGIN as VORIGIN, H as VH, NX as VNX, NY as VNY } from "../model-audit/voxel.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const OUT = path.join(ROOT, "data-raw/fit");
@@ -212,6 +213,13 @@ function signedField(occ, n) {
   return phi;
 }
 
+// 殻（皮膚）の中身（3つの軸の向きの多数決、scripts/model-audit/voxel.mjs の hullSolid。1.5mm の共通の格子）
+const skinCache = new Map();
+function skinBits(id) {
+  if (!skinCache.has(id)) skinCache.set(id, hullSolid(mesh(id)));
+  return skinCache.get(id);
+}
+
 // さまたげの形には、先に求めた組（と前の結果に残した組）のずらしを当てる
 const movedCache = new Map();
 function moved(id) {
@@ -239,6 +247,15 @@ function fitGroup(group) {
   const obstacles = select(group.obstacles).filter((id) => !softSet.has(id) && glb.get(id).bounds[0].every((v, k) => v < bhi[k]) && glb.get(id).bounds[1].every((v, k) => v > blo[k]));
   const n = blo.map((v, k) => Math.ceil((bhi[k] - v) / VOX));
   const occ = solid(obstacles.map((id) => moved(id)), blo, n);
+  // inside: 殻（皮膚）の部品ID。殻の外もさまたげにする（皮膚の外へ出た筋・靱帯・静脈を中へ入れる）
+  if (group.inside) {
+    const bits = skinBits(group.inside);
+    for (let k = 0; k < n[2]; k++) for (let j = 0; j < n[1]; j++) for (let i = 0; i < n[0]; i++) {
+      const g = [blo[0] + (i + 0.5) * VOX, blo[1] + (j + 0.5) * VOX, blo[2] + (k + 0.5) * VOX].map((v, a) => Math.floor((v - VORIGIN[a]) / VH));
+      const key = g[0] + VNX * (g[1] + VNY * g[2]);
+      if (!((bits[key >>> 5] >>> (key & 31)) & 1)) occ[i + n[0] * (j + n[1] * k)] = 1;
+    }
+  }
   // 符号付き距離（mm）: 外で正
   const sPhi = sampler(signedField(occ, n), blo, VOX, n);
   // 変位の格子
@@ -285,6 +302,16 @@ function fitGroup(group) {
       for (let k = 0; k < 3; k++) C[node * 3 + k] += wt * amt * g[k];
     }
   };
+  // hold: [{ at: [x, y, z], inner, r }] の球の中（中心から inner まで）は動かさない（ほかの部品とつながる端。r から外はふつうに動く）
+  const holds = group.hold ?? [];
+  const holdAt = (x, y, z) => {
+    let f = 1;
+    for (const { at, inner = 0, r } of holds) {
+      const t = Math.min(1, Math.max(0, (Math.hypot(x - at[0], y - at[1], z - at[2]) - inner) / (r - inner)));
+      f *= t * t * (3 - 2 * t);
+    }
+    return f;
+  };
   const before = count();
   const sigmaCells = group.sigma / h;
   for (let it = 0; it < 60; it++) {
@@ -296,8 +323,9 @@ function fitGroup(group) {
       const px = x + d[0], py = y + d[1], pz = z + d[2];
       const c = depth(px, py, pz);
       if (c >= margin) continue;
-      // 動かせる量を超えたら、それ以上は押さない
+      // 動かせる量を超えたら、それ以上は押さない。動かさない所（hold）も押さない
       if (Math.hypot(...d) > group.cap) continue;
+      if (holds.length && holdAt(px, py, pz) < 0.05) continue;
       const g = grad(px, py, pz);
       if (!g) continue;
       viol++;
@@ -318,7 +346,8 @@ function fitGroup(group) {
     for (let kk = box[0][2]; kk < box[1][2]; kk++) for (let j = box[0][1]; j < box[1][1]; j++) for (let i = box[0][0]; i < box[1][0]; i++) {
       const node = i + gn[0] * (j + gn[1] * kk);
       const div = Math.max(Wb[node], peak);
-      for (let k = 0; k < 3; k++) D[node * 3 + k] += Cb[node * 3 + k] / div;
+      const keep = holds.length ? holdAt(blo[0] + (i + 0.5) * h, blo[1] + (j + 0.5) * h, blo[2] + (kk + 0.5) * h) : 1;
+      for (let k = 0; k < 3; k++) D[node * 3 + k] += (keep * Cb[node * 3 + k]) / div;
       // 動かす量は cap まで
       const l = Math.hypot(D[node * 3], D[node * 3 + 1], D[node * 3 + 2]);
       if (l > group.cap) for (let k = 0; k < 3; k++) D[node * 3 + k] *= group.cap / l;

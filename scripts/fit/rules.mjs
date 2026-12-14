@@ -4,6 +4,8 @@
 // 部品・さまたげの選び方: "sys:<系統>"（今の GLB のその系統の部品すべて）、"re:<正規表現>"（部品の名前か ID）、それ以外は部品の ID。
 // sigma（m）: ずらしをならす広さ。太さのある管は管の太さより大きく（管の断面ごと動く）。spacing（m）: 場の格子の間。
 // cap（m）: いちばん大きく動かす量（これより深いめり込みは残す）。margin（m）: さまたげの面から離す距離。
+// inside: 殻（皮膚）の部品ID。殻の外もさまたげにして、殻の中へ入れる。
+// hold: [{ at: [x, y, z], inner, r }]（m）: 中心から inner までは動かさない（ほかの部品とつながる端。r から外はふつうに動く）。
 const BONES = ["sys:skeletal"];
 const PLEURA = "^ZP_(costal|cavity|costodiaphragmatic|cervical|mediastinal|diaphragmatic|costomediastinal)_";
 // 肺と胸膜を押し出す、胸壁の骨・縦隔の器官・横隔膜。肺門から肺に入る肺動脈・肺静脈・気管支は入れない
@@ -30,7 +32,7 @@ export const GROUPS = [
   { id: "jejunum", parts: ["re:^(distal|middle|proximal) part of jejunum$|^(distal|middle|proximal) part of ileum$"], obstacles: ["re:^(transverse|ascending|descending) colon$|^stomach$|^hepatovenous segment", ...BONES], sigma: 0.01, spacing: 0.004, cap: 0.015 },
   // 女性の体の器官（HRA を骨盤の骨に合わせた形）は、男性の体（BodyParts3D）の膀胱と重なる。子宮頚と膀胱子宮窩が
   // 膀胱の後ろの壁に入りこんでいたので、子宮・腟・間膜・卵巣・卵管をまとめて膀胱・直腸の外へ（膀胱と直腸の間がせまく、
-  // 1〜3mm は残る）。S状結腸が子宮体・左の卵巣と卵管をのみこむ重なりは、押し出すと形がつぶれるので残す（docs/模型の点検.md）
+  // 1〜3mm は残る）。男性の体の S状結腸が子宮体・左の卵巣と卵管をのみこむ重なりは、女性の体では HRA の S状結腸を出して解いた（下の female-sigmoid）
   {
     id: "female-pelvis",
     parts: [`re:^FM_(${FEMALE_PELVIS})`],
@@ -38,6 +40,20 @@ export const GROUPS = [
     sigma: 0.01, spacing: 0.003, cap: 0.015,
   },
 ];
+
+// 女性の体の S状結腸（HRA の女性の大腸、scripts/female/build.mjs）は、男女に共通の回腸（BodyParts3D）が骨盤へ垂れた所と重なる
+// （回腸の9部品と約25cm³）。S状結腸の方を回腸・腸骨筋・外腸骨動静脈・女性の骨盤の器官・膀胱の外へ。下行結腸の切り口と
+// 直腸の上の端につながる両端は動かさない（hold。座標は build.mjs が出す切り口の輪の中心）
+GROUPS.push({
+  id: "female-sigmoid",
+  parts: ["FM_sigmoid_colon"],
+  obstacles: [
+    "re:part of ileum$|part of jejunum$", "re:^(right|left) iliacus$|^(right|left) psoas major$|^ZA_Rectus_abdominis_muscle|^ZA_Iliopsoas_fascia", "re:^(right|left) external iliac (artery|vein)$",
+    `re:^FM_(${FEMALE_PELVIS})`, "re:^XB_urinary_bladder$", ...BONES,
+  ],
+  sigma: 0.012, spacing: 0.003, cap: 0.015,
+  hold: [{ at: [0.088, 0.886, 0.115], inner: 0.03, r: 0.07 }, { at: [0, 0.867, 0.053], inner: 0.025, r: 0.06 }],
+});
 
 // 骨に入りこんでいた血管・神経・器官（scripts/model-audit/overlap.mjs bone の点検から。骨の孔や洞・歯のように骨の中にあるのが本当のものは除いた）。
 // 1つずつ、骨の外へ押し出す（管は管の太さより広くならして、断面ごと動かす）
@@ -83,6 +99,20 @@ const MUSCLES = [
   "FJ1528", "FJ1528M", // 胸腸肋筋
   "za:temporalis muscle", "za:deep part of masseter",
 ];
-export const MUSCLE_GROUPS = MUSCLES.map((name) => ({ id: `muscle:${name}`, parts: [name], obstacles: BONES, sigma: 0.008, spacing: 0.003, cap: 0.01 }));
+// 皮膚の外へ出ていた筋・靱帯・静脈（scripts/model-audit/overlap.mjs skin の点検から）。皮膚（男性の体の皮膚 FJ2810。頭と脚は女性の体の皮膚と同じ形）の
+// 内の面より中へ入れる。側頭筋は骨にも入りこんでいたので、骨の外・皮膚の中の両方（上の MUSCLES と同じ組）
+const OUT_OF_SKIN = [
+  "za:temporoparietalis muscle", "za:frontalis muscle", // 頭の皮膚のすぐ下の筋（側頭頭頂筋は4割が皮膚の外だった）
+  "FJ1423", "FJ1423M", // 腸脛靱帯（太ももの外側）
+  "FJ1397", "FJ1397M", // 腓腹筋内側頭
+  "FJ1434", "FJ1434M", // 縫工筋
+  "FJ2145", "FJ2103", // 大伏在静脈
+  "FJ1558", "FJ1587", // 広頚筋
+];
+const SKIN = "FJ2810";
+export const MUSCLE_GROUPS = [
+  ...MUSCLES.map((name) => ({ id: `muscle:${name}`, parts: [name], obstacles: BONES, sigma: 0.008, spacing: 0.003, cap: 0.01, ...(/temporalis/.test(name) ? { inside: SKIN, margin: 0.002 } : {}) })),
+  ...OUT_OF_SKIN.map((name) => ({ id: `skin:${name}`, parts: [name], obstacles: BONES, inside: SKIN, margin: 0.002, sigma: /^FJ(2145|2103)$/.test(name) ? 0.005 : 0.008, spacing: 0.002, cap: 0.01 })),
+];
 
 export const MARGIN = 0.0008;

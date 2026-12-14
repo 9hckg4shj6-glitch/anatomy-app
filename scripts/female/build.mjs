@@ -1,4 +1,4 @@
-// HRA の女性の骨盤の器官・靱帯・血管と乳房（data-raw/female/hra.json、scripts/female/export.mjs）を、
+// HRA の女性の骨盤の器官・靱帯・血管・S状結腸と乳房（data-raw/female/hra.json、scripts/female/export.mjs）を、
 // BodyParts3D の体（男性）に合わせて動かし、アプリの部品（FM_…）として data-raw/female/parts.json に書く。
 // scripts/made/index.mjs がこれを BodyParts3D の部品として読み、BodyParts3D の GLB に入れる（どちらも CC BY 4.0）。
 //
@@ -6,7 +6,8 @@
 // 1. 骨盤: HRA の仙骨・尾骨・寛骨（腸骨・坐骨・恥骨）・下の腰椎・大腿骨・膀胱・直腸・尿管を、BodyParts3D の同じ形に1組ずつ ICP で合わせる。
 //    Visible Human の女性は腰椎が6個あるので、HRA の第6・第5・第4腰椎を BodyParts3D の第5・第4・第3腰椎に合わせる。
 // 2. 動かす点は、近くの組の変換を距離で混ぜて動かす（骨と器官の間はなめらかにつながる）。
-// 3. 乳房: 胸骨・胸骨柄・胸椎で同じように合わせたあと、乳房の後ろの面が大胸筋の前の面から GAP だけ離れるよう前後にずらす。
+// 3. 女性の体の S状結腸: 下行結腸の組も足して合わせる（下の「女性の体の S状結腸」）
+// 4. 乳房: 胸骨・胸骨柄・胸椎で同じように合わせたあと、乳房の後ろの面が大胸筋の前の面から GAP だけ離れるよう前後にずらす。
 // 使い方: node scripts/female/build.mjs [--check]（--check は data-raw/female/check-*.png に確認の絵を描く）
 import fs from "node:fs";
 import path from "node:path";
@@ -14,6 +15,8 @@ import { db, loadDb, makeFrame, render } from "../pins/geometry.mjs";
 import { icp, makeWarp } from "../za/warp.mjs";
 import { KdTree } from "../za/kdtree.mjs";
 import { smooth, tube } from "../paths/tube.mjs";
+import { relax, subdivide } from "../surface.mjs";
+import { vertexNormals } from "../za/read.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
 const DIR = path.join(ROOT, "data-raw/female");
@@ -67,7 +70,9 @@ function fit(list) {
     console.log(`  ${name.padEnd(16)} rms ${(rms * 1000).toFixed(1)}mm  scale ${scale.toFixed(3)}  move ${T.map((r) => (r[3] * 1000).toFixed(0)).join(",")}`);
     pairs.push({ za: { positions: from.positions }, T, name });
   }
-  return makeWarp(pairs, { grid: 0.004 });
+  const warp = makeWarp(pairs, { grid: 0.004 });
+  warp.pairs = pairs;
+  return warp;
 }
 console.log("骨盤:");
 const pelvisWarp = fit(PELVIS);
@@ -171,6 +176,53 @@ for (const [id, name, from, kind] of PARTS) {
   console.log(`女性の尿道: 内尿道口 y ${(neck[1] * 1000).toFixed(0)} z ${(neck[2] * 1000).toFixed(0)} → 外尿道口 y ${(end[1] * 1000).toFixed(0)} z ${(end[2] * 1000).toFixed(0)}、長さ ${(length * 1000).toFixed(0)}mm`);
 }
 
+// 女性の体の S状結腸（docs/模型の点検.md）。BodyParts3D の S状結腸（男性）は膀胱の上へ垂れ下がり、女性の体では子宮体と
+// 左の卵巣・卵管をのみこむ。HRA の女性の大腸の、下行結腸の下の部分と S状結腸をこの体に合わせて使う（男性の体では BodyParts3D の形）。
+// 1. 骨盤の組に、HRA の下行結腸の上の部分 → BodyParts3D の下行結腸の組を足したずらしで動かす（上は下行結腸に沿い、下は直腸に続く）
+// 2. BodyParts3D で下行結腸と S状結腸を分ける面（build-models.mjs の CUTS、y = SIGMOID_CUT）の下だけを残す
+// 3. 切り口の輪の中心と太さを、BodyParts3D の下行結腸の切り口の輪にそろえる（切り口から SEAM_FALL の所まで、なめらかに弱める）
+const SIGMOID_CUT = 0.886, SEAM_FALL = 0.06, SIGMOID_RELAX = 12;
+{
+  const desc = H("VH_F_descending_colon");
+  const pelvisDesc = warpAll(desc.positions, pelvisWarp);
+  const upper = [];
+  for (let i = 0; i < desc.positions.length; i += 3) if (pelvisDesc[i + 1] > SIGMOID_CUT + 0.044) upper.push(desc.positions[i], desc.positions[i + 1], desc.positions[i + 2]);
+  const bpDesc = B("descending-colon").positions;
+  const target = [];
+  for (let i = 0; i < bpDesc.length; i += 3) if (bpDesc[i + 1] > SIGMOID_CUT + 0.024) target.push(bpDesc[i], bpDesc[i + 1], bpDesc[i + 2]);
+  const { T, rms } = icp(Float64Array.from(upper), Float64Array.from(target));
+  console.log(`  ${"descending colon".padEnd(16)} rms ${(rms * 1000).toFixed(1)}mm`);
+  const colonWarp = makeWarp([...pelvisWarp.pairs, { za: { positions: Float64Array.from(upper) }, T, name: "descending colon" }], { grid: 0.004 });
+  const lower = cutAbove({ positions: warpAll(desc.positions, colonWarp), indices: desc.indices }, SIGMOID_CUT);
+  const sig = H("VH_F_sigmoid_colon");
+  // HRA の形は粗い（三角形の角が立ち、上の縁が平ら）ので、1回細分してならす（SIGMOID_RELAX 回）
+  const rough = concat([lower, { positions: warpAll(sig.positions, colonWarp), indices: sig.indices }]);
+  const fine = relax(subdivide({ ...rough, normals: vertexNormals(rough.positions, rough.indices) }, 1), SIGMOID_RELAX);
+  // HRA の大腸の壁は外の面と内腔の面の2枚。BodyParts3D の腸と同じく外の面（つながった形のうち、いちばん大きいもの）だけにする
+  const shape = largestPiece({ positions: Float64Array.from(fine.positions), indices: Uint32Array.from(fine.indices) });
+  // 切り口の輪（y = SIGMOID_CUT の点）と BodyParts3D の下行結腸の切り口の輪
+  const P = shape.positions;
+  const loops = boundaryLoops(shape.indices).map((l) => ({ l, ...ringOf(P, l) }));
+  const cutLoops = loops.filter((r) => Math.abs(r.c[1] - SIGMOID_CUT) < 0.003 && r.c[0] > 0.03);
+  const top = { ...ringOf(P, cutLoops.flatMap((r) => r.l)), r: Math.max(...cutLoops.map((r) => r.r)) };
+  const bpTop = ringOf(bpDesc, [...bpDesc.keys()].filter((i) => i % 3 === 0 && Math.abs(bpDesc[i + 1] - SIGMOID_CUT) < 0.0004 && bpDesc[i] > 0.03).map((i) => i / 3));
+  const m1 = bend(P, top, bpTop.c, bpTop.r, SEAM_FALL);
+  console.log(`女性の S状結腸 上の端: 輪 ${top.n}点（下行結腸の切り口 ${bpTop.c.map((v) => (v * 1000).toFixed(0)).join(",")}）中心のずれ ${(Math.hypot(...bpTop.c.map((v, j) => v - top.c[j])) * 1000).toFixed(1)}mm・太さ ${(top.r * 1000).toFixed(0)}→${(bpTop.r * 1000).toFixed(0)}mm（最大 ${(m1 * 1000).toFixed(1)}mm 動かす）`);
+  // 下の端: HRA の S状結腸の開いた端の輪を、BodyParts3D の直腸の上の端（いちばん上から RECTUM_TOP までの点の中心）へ入れ、
+  // 太さをそこの直腸の太さの 0.8 倍にする（開いた端が直腸の中に隠れる）
+  const rectum = B("rectum").positions;
+  let rTop = -Infinity;
+  for (let i = 1; i < rectum.length; i += 3) rTop = Math.max(rTop, rectum[i]);
+  const RECTUM_TOP = 0.014;
+  const inTop = [...rectum.keys()].filter((i) => i % 3 === 0 && rectum[i + 1] > rTop - RECTUM_TOP).map((i) => i / 3);
+  const rect = ringOf(rectum, inTop);
+  const low = loops.filter((l) => l.n >= 8).reduce((a, b) => (Math.hypot(...b.c.map((v, j) => v - rect.c[j])) < Math.hypot(...a.c.map((v, j) => v - rect.c[j])) ? b : a));
+  low.r = Math.max(...loops.filter((l) => Math.hypot(...l.c.map((v, j) => v - low.c[j])) < 0.005).map((l) => l.r));
+  const m2 = bend(P, low, rect.c, rect.r * 0.8, 0.04);
+  console.log(`女性の S状結腸 下の端: 輪 ${low.n}点 直腸の上の端（${rect.c.map((v) => (v * 1000).toFixed(0)).join(",")}）まで ${(Math.hypot(...rect.c.map((v, j) => v - low.c[j])) * 1000).toFixed(1)}mm・太さ ${(low.r * 1000).toFixed(0)}→${(rect.r * 800).toFixed(0)}mm（最大 ${(m2 * 1000).toFixed(1)}mm 動かす）`);
+  parts.push({ id: "FM_sigmoid_colon", name: "female sigmoid colon", kind: "pelvis", positions: shape.positions, indices: shape.indices });
+}
+
 // 乳房の置き方。HRA の Visible Human の女性は 59歳で肥満なので、そのままでは BodyParts3D の体には大きく、垂れている。
 // 1. 付け根（脂肪のいちばん後ろの 15% の点）の上下の長さが、鎖骨中線での第2肋骨の下の縁〜第6肋骨の上の縁になるよう、乳頭を中心に縮める（左右で同じ倍率）
 // 2. 付け根の中心を、鎖骨中線（鎖骨の中ほどの x）・第4肋骨の高さに動かす（回さない。HRA とアプリは同じ向き）
@@ -265,6 +317,144 @@ function weld(p) {
   return { ...p, positions: Float64Array.from(positions), indices: Uint32Array.from(indices) };
 }
 for (let i = 0; i < parts.length; i++) parts[i] = weld(parts[i]);
+
+/** 辺でつながった形のうち、いちばん広い（点の座標の広がりが大きい）もの */
+function largestPiece(m) {
+  const n = m.positions.length / 3, parent = Int32Array.from({ length: n }, (_, i) => i);
+  const find = (a) => { while (parent[a] !== a) a = parent[a] = parent[parent[a]]; return a; };
+  for (let t = 0; t < m.indices.length; t += 3) for (let k = 0; k < 2; k++) parent[find(m.indices[t + k])] = find(m.indices[t + k + 1]);
+  const size = new Map();
+  for (let t = 0; t < m.indices.length; t += 3) {
+    const a = m.indices[t] * 3, b = m.indices[t + 1] * 3, c = m.indices[t + 2] * 3, P = m.positions;
+    const u = [P[b] - P[a], P[b + 1] - P[a + 1], P[b + 2] - P[a + 2]], v = [P[c] - P[a], P[c + 1] - P[a + 1], P[c + 2] - P[a + 2]];
+    const area = Math.hypot(u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]) / 2;
+    const r = find(m.indices[t]);
+    size.set(r, (size.get(r) ?? 0) + area);
+  }
+  const best = [...size].sort((a, b) => b[1] - a[1])[0][0];
+  const keep = new Map(), pos = [], idx = [];
+  for (let t = 0; t < m.indices.length; t += 3) {
+    if (find(m.indices[t]) !== best) continue;
+    for (let k = 0; k < 3; k++) {
+      const v = m.indices[t + k];
+      if (!keep.has(v)) { keep.set(v, pos.length / 3); pos.push(m.positions[v * 3], m.positions[v * 3 + 1], m.positions[v * 3 + 2]); }
+      idx.push(keep.get(v));
+    }
+  }
+  console.log(`  つながった形 ${size.size} のうち面積 ${(size.get(best) * 1e4).toFixed(0)}cm² を残す（ほか ${[...size].filter(([r]) => r !== best).map(([, a]) => (a * 1e4).toFixed(0)).join("・")}cm²）`);
+  return { positions: Float64Array.from(pos), indices: Uint32Array.from(idx) };
+}
+
+/** 点の集まり（輪）の中心・面の向き（ばらつきのいちばん小さい向き）・面の中での平均の半径 */
+function ringOf(P, list) {
+  const c = [0, 0, 0];
+  for (const v of list) for (let j = 0; j < 3; j++) c[j] += P[v * 3 + j] / list.length;
+  const C = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+  for (const v of list) for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += (P[v * 3 + a] - c[a]) * (P[v * 3 + b] - c[b]);
+  // いちばん小さい固有値の向き: (C - λmax)… の代わりに、逆べき乗をずらして求める
+  let n = [0, 1, 0];
+  const tr = C[0][0] + C[1][1] + C[2][2];
+  const M = C.map((row, a) => row.map((x, b) => (a === b ? tr : 0) - x)); // tr·I − C は小さい固有値の向きがいちばん大きい
+  for (let it = 0; it < 60; it++) {
+    const m = [0, 1, 2].map((a) => M[a][0] * n[0] + M[a][1] * n[1] + M[a][2] * n[2]);
+    const l = Math.hypot(...m);
+    n = m.map((x) => x / l);
+  }
+  let r = 0;
+  for (const v of list) {
+    const d = [0, 1, 2].map((j) => P[v * 3 + j] - c[j]);
+    const t = d[0] * n[0] + d[1] * n[1] + d[2] * n[2];
+    r += Math.hypot(d[0] - t * n[0], d[1] - t * n[1], d[2] - t * n[2]) / list.length;
+  }
+  return { c, r, n: list.length, normal: n };
+}
+/**
+ * 輪 ring を中心 to・半径 r へ動かす（輪の面の中で広げる）。輪の軸にそって fall の所まで、なめらかに弱める。
+ * 返り値: いちばん大きく動かした量（m）
+ */
+function bend(P, ring, to, r, fall) {
+  const k = r / ring.r, n = ring.normal;
+  let moved = 0;
+  for (let i = 0; i < P.length; i += 3) {
+    const d = [P[i] - ring.c[0], P[i + 1] - ring.c[1], P[i + 2] - ring.c[2]];
+    const along = d[0] * n[0] + d[1] * n[1] + d[2] * n[2];
+    // 輪の軸にそって fall まで、軸から輪の半径の2倍まで（管の断面ごとに動き、そばを通るほかの所は動かさない）
+    const radial = Math.hypot(d[0] - along * n[0], d[1] - along * n[1], d[2] - along * n[2]);
+    const ta = Math.max(0, 1 - Math.abs(along) / fall), tr = Math.max(0, Math.min(1, 2 - radial / ring.r));
+    const w = ta * ta * (3 - 2 * ta) * tr * tr * (3 - 2 * tr);
+    if (!w) continue;
+    const m = [0, 1, 2].map((j) => w * (to[j] - ring.c[j] + (k - 1) * (d[j] - along * n[j])));
+    for (let j = 0; j < 3; j++) P[i + j] += m[j];
+    moved = Math.max(moved, Math.hypot(...m));
+  }
+  return moved;
+}
+/** 一度しか使われない辺をつないだ輪（点の番号の並び） */
+function boundaryLoops(I) {
+  const count = new Map();
+  for (let t = 0; t < I.length; t += 3) for (let k = 0; k < 3; k++) {
+    const a = I[t + k], b = I[t + (k + 1) % 3], key = a < b ? `${a},${b}` : `${b},${a}`;
+    count.set(key, (count.get(key) ?? 0) + 1);
+  }
+  const adj = new Map();
+  for (const [key, c] of count) {
+    if (c !== 1) continue;
+    const [a, b] = key.split(",").map(Number);
+    if (!adj.has(a)) adj.set(a, []);
+    if (!adj.has(b)) adj.set(b, []);
+    adj.get(a).push(b); adj.get(b).push(a);
+  }
+  const seen = new Set(), out = [];
+  for (const s of adj.keys()) {
+    if (seen.has(s)) continue;
+    const stack = [s], loop = [];
+    seen.add(s);
+    while (stack.length) {
+      const v = stack.pop();
+      loop.push(v);
+      for (const w of adj.get(v)) if (!seen.has(w)) { seen.add(w); stack.push(w); }
+    }
+    out.push(loop);
+  }
+  return out;
+}
+
+/** 形の y > yCut の所を平面で切り取る（平面にかかる三角形は分ける。切り口は開いたまま） */
+function cutAbove(p, yCut) {
+  const P = Array.from(p.positions), I = p.indices;
+  const below = (v) => P[v * 3 + 1] <= yCut;
+  const cut = new Map();
+  const cutVertex = (a, b) => {
+    const key = a < b ? `${a},${b}` : `${b},${a}`;
+    if (!cut.has(key)) {
+      const t = (yCut - P[a * 3 + 1]) / (P[b * 3 + 1] - P[a * 3 + 1]);
+      cut.set(key, P.length / 3);
+      P.push(P[a * 3] + t * (P[b * 3] - P[a * 3]), yCut, P[a * 3 + 2] + t * (P[b * 3 + 2] - P[a * 3 + 2]));
+    }
+    return cut.get(key);
+  };
+  const out = [];
+  for (let t = 0; t < I.length; t += 3) {
+    const tri = [I[t], I[t + 1], I[t + 2]];
+    const keep = tri.map(below);
+    const n = keep.filter(Boolean).length;
+    if (n === 3) { out.push(...tri); continue; }
+    if (n === 0) continue;
+    const poly = [];
+    for (let k = 0; k < 3; k++) {
+      if (keep[k]) poly.push(tri[k]);
+      if (keep[k] !== keep[(k + 1) % 3]) poly.push(cutVertex(tri[k], tri[(k + 1) % 3]));
+    }
+    for (let k = 1; k + 1 < poly.length; k++) out.push(poly[0], poly[k], poly[k + 1]);
+  }
+  // 使わない点を除く
+  const used = new Map(), pos = [];
+  const idx = out.map((v) => {
+    if (!used.has(v)) { used.set(v, pos.length / 3); pos.push(P[v * 3], P[v * 3 + 1], P[v * 3 + 2]); }
+    return used.get(v);
+  });
+  return { positions: Float64Array.from(pos), indices: Uint32Array.from(idx) };
+}
 
 /**
  * 形の y < yCut の所を平面で切り取り（平面にかかる三角形は分ける）、切り口にできる外の輪と内の輪のあいだを帯でつなぐ。
@@ -482,13 +672,13 @@ if (process.argv.includes("--check")) {
   const female = (re, color) => parts.filter((p) => re.test(p.id)).map((p) => ({ positions: p.positions, indices: p.indices, color }));
   const scene = [
     ...female(/uterus|vagina/, "#d65a9c"), ...female(/urethra/, "#20b8c8"), ...female(/ovary_[RL]$/, "#8e5fb0"), ...female(/tube/, "#e08a3a"),
-    ...female(/round|ovarian_lig|suspensory_ovary/, "#e0d070"), ...female(/artery/, "#d83a3a"), ...female(/vein/, "#3a6ad9"),
+    ...female(/round|ovarian_lig|suspensory_ovary/, "#e0d070"), ...female(/artery/, "#d83a3a"), ...female(/vein/, "#3a6ad9"), ...female(/sigmoid/, "#5aa070"),
     { ...B("urinary-bladder"), color: "#e0d070" }, { ...B("rectum"), color: "#a0704a" }, { ...B("ureter"), color: "#e8c040" },
   ];
   const bones = [ghost("hip-bone", "#e9dfc9"), ghost("sacrum", "#e9dfc9"), ghost("coccyx", "#e9dfc9")];
-  for (const view of ["med", "ant", "sup"]) {
+  for (const view of ["med", "ant", "sup", "lat"]) {
     const frame = makeFrame([...bones], view, 720);
-    await render({ meshes: [...scene, ...(view === "med" ? [] : [])], ghost: [...bones, { ...B("sigmoid-colon"), color: "#a0704a" }, { ...B("ileum"), color: "#d9965b" }], frame, out: path.join(DIR, `check-pelvis-${view}.png`), title: `女性の骨盤（${view}）` });
+    await render({ meshes: [...scene, ...(view === "med" ? [] : [])], ghost: [...bones, { ...B("descending-colon"), color: "#a0704a" }, { ...B("ileum"), color: "#d9965b" }], frame, out: path.join(DIR, `check-pelvis-${view}.png`), title: `女性の骨盤（${view}）` });
   }
   const chest = [...female(/breast_fat/, "#f0d0b0"), ...female(/nipple|areola/, "#a05040")];
   const gland = [...female(/mammary_lobes|lactiferous/, "#d65a9c"), ...female(/nipple|areola/, "#a05040")];
