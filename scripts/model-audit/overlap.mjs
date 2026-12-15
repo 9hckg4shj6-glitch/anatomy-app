@@ -3,7 +3,9 @@
 //   skin   皮膚の外へ出た部品の割合（男性の体の皮膚 FJ2810、女性だけの部品は FM_skin。皮膚の中身は3つの向きの多数決）
 //   bones  骨どうしの重なり（関節でめり込んだ骨）
 //   organ  器官どうしの重なり（同じ語・入れ子の語を除く）
-// 使い方: node scripts/model-audit/overlap.mjs [bone|skin|bones|organ] [最小 mm³]
+//   muscle 器官と筋の重なり（横隔膜に入りこんだ肝臓・腸腰筋に入りこんだ腎臓など）
+//   muscles 筋どうしの重なり（付着する所の浅い重なりは小さい。大きいものは形の置き違い）
+// 使い方: node scripts/model-audit/overlap.mjs [bone|skin|bones|organ|muscle|muscles] [最小 mm³]
 import { loadModels } from "./load.mjs";
 import { partNames, partTerms } from "./names.mjs";
 import { voxelize, intersectCount, union, bitset, countIn, hullSolid, H } from "./voxel.mjs";
@@ -95,4 +97,26 @@ if (mode === "organ") {
   }
   rows.sort((a, b) => b[0] - a[0]);
   for (const [n, , a, b, fa, fb] of rows) console.log(`${mm3(n).toFixed(0).padStart(7)}mm³  ${label(a)}  ×  ${label(b)}  (${(100 * fa).toFixed(0)}% / ${(100 * fb).toFixed(0)}%)`);
+}
+
+if (mode === "muscle" || mode === "muscles") {
+  // 筋は閉じた形だけ（腱膜・筋膜の開いた形は数が当てにならない）
+  const SYS = new Set(["digestive", "respiratory", "urogenital", "endocrine", "cardiovascular", "lymphatic", "nervous", "sensory"]);
+  const closed = (id) => odd.get(id) < 0.05 && mm3(vox.get(id).length) > 500;
+  const muscles = [...parts.keys()].filter((id) => parts.get(id).system === "muscular" && closed(id) && !/fascia|aponeuro|sheath|retinacul|tendon|ligament|septum/i.test(names.get(id)));
+  const others = mode === "muscle" ? [...parts.keys()].filter((id) => SYS.has(parts.get(id).system) && closed(id)) : muscles;
+  const termOf = (id) => owner.get(id)?.id;
+  const rows = [];
+  for (let i = 0; i < muscles.length; i++) for (let j = mode === "muscles" ? i + 1 : 0; j < others.length; j++) {
+    const [ia, ib] = [muscles[i], others[j]];
+    const [a, b] = [parts.get(ia), parts.get(ib)];
+    if (a.bounds[0].some((v, k) => v > b.bounds[1][k]) || b.bounds[0].some((v, k) => v > a.bounds[1][k])) continue;
+    if ((female.has(ia) && male.has(ib)) || (male.has(ia) && female.has(ib))) continue;
+    if (termOf(ia) && termOf(ia) === termOf(ib)) continue;
+    const n = intersectCount(vox.get(ia), vox.get(ib));
+    if (mm3(n) < MIN) continue;
+    rows.push([n, ia, ib, n / vox.get(ia).length, n / vox.get(ib).length]);
+  }
+  rows.sort((a, b) => b[0] - a[0]);
+  for (const [n, a, b, fa, fb] of rows) console.log(`${mm3(n).toFixed(0).padStart(7)}mm³  ${label(a)}  ×  ${label(b)}  (${(100 * fa).toFixed(0)}% / ${(100 * fb).toFixed(0)}%)`);
 }

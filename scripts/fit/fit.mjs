@@ -15,7 +15,7 @@ import path from "node:path";
 import { loadDb, db } from "../pins/geometry.mjs";
 import { loadModels } from "../model-audit/load.mjs";
 import { baseName } from "../build-models.mjs";
-import { GROUPS, BONE_GROUPS, MUSCLE_GROUPS, MARGIN } from "./rules.mjs";
+import { GROUPS, BONE_GROUPS, MUSCLE_GROUPS, LATE_GROUPS, MARGIN } from "./rules.mjs";
 import { displaceWith } from "./index.mjs";
 import { vertexNormals } from "../za/read.mjs";
 import { hullSolid, ORIGIN as VORIGIN, H as VH, NX as VNX, NY as VNY } from "../model-audit/voxel.mjs";
@@ -313,8 +313,15 @@ function fitGroup(group) {
     return f;
   };
   const before = count();
+  // shift: 押し出さず、決めた変位を置く（頚部の気管・喉頭を前へ）
+  if (group.shift) {
+    for (let k = 0; k < gn[2]; k++) for (let j = 0; j < gn[1]; j++) for (let i = 0; i < gn[0]; i++) {
+      const v = group.shift(blo[0] + (i + 0.5) * h, blo[1] + (j + 0.5) * h, blo[2] + (k + 0.5) * h);
+      D.set(v, (i + gn[0] * (j + gn[1] * k)) * 3);
+    }
+  }
   const sigmaCells = group.sigma / h;
-  for (let it = 0; it < 60; it++) {
+  for (let it = 0; it < (group.shift ? 0 : 60); it++) {
     const C = new Float32Array(G * 3), W = new Float32Array(G);
     let viol = 0;
     for (let i = 0; i < N; i++) {
@@ -383,7 +390,7 @@ if (only && fs.existsSync(headerFile)) {
   kept = old.groups.filter((g) => !only.includes(g.id)).map((g) => ({ ...g, D: new Float32Array(bin.buffer.slice(bin.byteOffset + g.offset, bin.byteOffset + g.offset + g.length * 4)) }));
 }
 const results = [...kept];
-for (const group of [...GROUPS, ...BONE_GROUPS, ...MUSCLE_GROUPS]) {
+for (const group of [...GROUPS, ...BONE_GROUPS, ...MUSCLE_GROUPS, ...LATE_GROUPS]) {
   if (only && !only.includes(group.id)) continue;
   const t = Date.now();
   const r = fitGroup(group);

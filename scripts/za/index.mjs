@@ -17,7 +17,7 @@ import { loadMoreShapes } from "../more-shapes/index.mjs";
 import { gangliaNames, makeGanglia } from "../nerves/ganglia.mjs";
 import { pathNames, makePaths } from "../paths/index.mjs";
 
-const VERSION = 1;
+const VERSION = 1; // 骨の組の合わせ込み（anchors.json）の版。MOVE・つなぎ目の直しは合わせ込みのあとなので変えない
 const CACHE = path.join(ZA_DIR, "anchors.json");
 
 function concat(meshes) {
@@ -54,6 +54,19 @@ const CLIP = [
   { mesh: /^(internal abdominal oblique|transversus abdominis) muscle$/, by: "rectus abdominis muscle" },
   { mesh: /^(common carotid artery|internal jugular vein)$/, above: true },
   { mesh: /^intermediolateral nucleus$/, between: { top: ["Seventh cervical vertebra", "First thoracic vertebra"], bottom: ["Twelfth thoracic vertebra"] } },
+];
+// Z-Anatomy の甲状腺（と副甲状腺）は甲状軟骨を包む高さにあり、下端が輪状軟骨の下端（第1気管軟骨の上）で終わっていた。
+// 本来は峡部が第2〜4気管軟骨の前、左右の葉が甲状軟骨板の中ほどから第5〜6気管軟骨まで（Netter 図59・70。Z-Anatomy 自身の下甲状腺動脈も
+// 甲状腺の下端より 30mm 下から上がってくる）。上の端 y=1420mm を 1412mm に、下へ 1.15 倍にのばして（下端 1384→1371mm）、
+// 気管の傾き（下へ 1mm で後ろへ 0.17mm）にそって後ろへずらす（docs/模型の点検.md の3回目）
+const MOVE = [
+  {
+    mesh: /^(thyroid gland|(right|left) (superior|inferior) parathyroid gland)$/,
+    map: (x, y, z) => {
+      const y2 = 1.412 - (1.42 - y) * 1.15;
+      return [x, y2, z - 0.17 * (y - y2)];
+    },
+  },
 ];
 // Z-Anatomy で1つの形になっているものを平面で分ける（書き方は build-models.mjs の CUTS と同じ。mesh は Z-Anatomy の名前）。
 // 平面の下側（normal・p < d）が "<ID>-<slug>"（名前は name）になり、上側は元のIDのまま。骨に合わせて動かしたあとの形を切る。
@@ -257,6 +270,8 @@ export async function loadZa(bpNames, bpMesh) {
     let positions = new Float32Array(source.positions.length);
     for (let i = 0; i < positions.length; i += 3) positions.set(warp(source.positions[i], source.positions[i + 1], source.positions[i + 2]), i);
     let indices = source.indices;
+    const move = MOVE.find((m) => m.mesh.test(source.name));
+    if (move) for (let i = 0; i < positions.length; i += 3) positions.set(move.map(positions[i], positions[i + 1], positions[i + 2]), i);
     if (ARCH.mesh.test(source.name.replace(/^(right|left) /, ""))) positions = snapToArch(source.side, positions);
     const rule = CLIP.find((c) => c.mesh.test(source.name.replace(/^(right|left) /, "")));
     if (rule?.by) {
@@ -273,8 +288,29 @@ export async function loadZa(bpNames, bpMesh) {
       const target = source.name.toLowerCase();
       const [bpId] = [...bpNames].find(([, name]) => name.toLowerCase() === target) ?? [];
       if (!bpId) throw new Error(`BodyParts3D に ${source.name} がありません`);
-      const top = bpMesh(bpId).bounds[1][1] - OVERLAP;
+      const bp = bpMesh(bpId);
+      const top = bp.bounds[1][1] - OVERLAP;
       ({ positions, indices } = clip(positions, indices, (x, y) => y > top));
+      // つなぎ目: Z-Anatomy の管の下端は BodyParts3D の管の上端と前後・左右に 5〜10mm ずれていた（総頚動脈・内頚静脈が段になって途切れる）。
+      // 重なる高さ（BodyParts3D の上端から OVERLAP まで）の両方の点の中心の差を、Z-Anatomy の管の下端から BLEND の高さまで
+      // なめらかに減らしながら足す（上の方の形と枝分かれの所は動かさない）
+      const center = (p, y0, y1) => {
+        const c = [0, 0];
+        let n = 0;
+        for (let i = 0; i < p.length; i += 3) if (p[i + 1] >= y0 && p[i + 1] <= y1) { c[0] += p[i]; c[1] += p[i + 2]; n++; }
+        return n ? c.map((v) => v / n) : null;
+      };
+      const band = [top, bp.bounds[1][1]];
+      const from = center(positions, ...band), to = center(bp.positions, ...band);
+      if (from && to) {
+        const BLEND = 0.04;
+        for (let i = 0; i < positions.length; i += 3) {
+          const t = Math.min(1, Math.max(0, (positions[i + 1] - band[1]) / BLEND));
+          const w = 1 - t * t * (3 - 2 * t);
+          positions[i] += (to[0] - from[0]) * w;
+          positions[i + 2] += (to[1] - from[1]) * w;
+        }
+      }
     }
     if (rule?.between) {
       const level = (list) => list.reduce((sum, name) => {

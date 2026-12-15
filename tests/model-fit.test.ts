@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import indexJson from "../public/models/index.json";
 // @ts-expect-error 型定義の無いビルド用スクリプト
-import { GROUPS, BONE_GROUPS, MUSCLE_GROUPS } from "../scripts/fit/rules.mjs";
+import { GROUPS, BONE_GROUPS, MUSCLE_GROUPS, LATE_GROUPS } from "../scripts/fit/rules.mjs";
 
 /** 模型の点検（docs/模型の点検.md）で直した所が戻っていないか */
 type Term = { elements: string[]; center: number[] };
@@ -31,11 +31,19 @@ describe("肝区域の重複した形", () => {
 
 describe("めり込みを押し出す組（scripts/fit/rules.mjs）", () => {
   it("組の ID は重ならず、動かす量・ならす広さは決まった範囲", () => {
-    const all = [...GROUPS, ...BONE_GROUPS, ...MUSCLE_GROUPS] as { id: string; sigma: number; spacing: number; cap: number }[];
+    const all = [...GROUPS, ...BONE_GROUPS, ...MUSCLE_GROUPS, ...LATE_GROUPS] as { id: string; sigma: number; spacing: number; cap: number }[];
     expect(new Set(all.map((g) => g.id)).size).toBe(all.length);
     for (const g of all) {
       expect(g.cap, g.id).toBeLessThanOrEqual(0.04);
       expect(g.sigma, g.id).toBeGreaterThanOrEqual(g.spacing);
     }
+  });
+});
+
+describe("頚部の器官の高さ（3回目）", () => {
+  it("甲状腺は輪状軟骨より下に中心があり、甲状軟骨の中ほどより上へ出ない（峡部は気管の前）", () => {
+    const gland = terms["thyroid-gland"], cricoid = terms["cricoid-cartilage"], thyroidCartilage = terms["thyroid-cartilage"];
+    expect(gland.center[1]).toBeLessThan(cricoid.center[1]);
+    expect(gland.center[1]).toBeLessThan(thyroidCartilage.center[1] - 0.015);
   });
 });
