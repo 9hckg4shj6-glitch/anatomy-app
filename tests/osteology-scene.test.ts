@@ -1,0 +1,108 @@
+import scapulaJson from "../content/osteology/upper/scapula.json";
+import { osteologyStage } from "../src/osteology/scene";
+import type { Lesson } from "../src/osteology/types";
+import { VIEW_DIRECTIONS } from "../src/point-views";
+import type { AppContext } from "../src/ui/context";
+
+const lesson = scapulaJson as unknown as Lesson;
+
+/** 共有の viewer の代わり（頼まれたことを記録するだけ） */
+function fakeContext(options: { rightScapula?: boolean } = {}) {
+  const calls: { name: string; args: unknown[] }[] = [];
+  let release: (() => void) | null = null;
+  let hold = false;
+  const record = (name: string) => (...args: unknown[]) => { calls.push({ name, args }); };
+  const viewer = {
+    onPick: (() => {}) as unknown,
+    onViewMoved: (() => {}) as unknown,
+    show: async (...args: unknown[]) => {
+      calls.push({ name: "show", args });
+      if (hold) await new Promise<void>((resolve) => (release = resolve));
+    },
+    sideOf: (element: string) => (element === "FJ3384" || element === "FJ3368" ? -1 : 1),
+    partCenter: () => [-0.11, 1.27, 0.05],
+    closeIn: record("closeIn"),
+    setVisibleParts: record("setVisibleParts"),
+    highlight: record("highlight"),
+    reveal: record("reveal"),
+    setLabel: record("setLabel"),
+    hideCompass: record("hideCompass"),
+    select: record("select"),
+  };
+  const ctx = {
+    viewer,
+    signal: new AbortController().signal,
+    index: {
+      bounds: [[-0.9, -0.08, -0.2], [0.9, 1.64, 0.2]],
+      terms: {
+        scapula: { elements: options.rightScapula === false ? ["FJ3279"] : ["FJ3279", "FJ3384"], center: [-0.11, 1.27, 0.05], radius: 0.11 },
+        humerus: { elements: ["FJ3262", "FJ3368"], center: [-0.17, 1.1, 0.03], radius: 0.17 },
+      },
+    },
+  } as unknown as AppContext;
+  return { ctx, viewer, calls, holdShow: () => { hold = true; }, release: () => { hold = false; release?.(); } };
+}
+
+const last = (calls: { name: string; args: unknown[] }[], name: string) => calls.filter((c) => c.name === name).at(-1)?.args;
+
+describe("骨学の学習の3D", () => {
+  it("この骨だけ: 右の肩甲骨（と重ねる骨）だけを見せ、重ねる骨は半透明", async () => {
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", ["clavicle", "humerus"]);
+    expect(await stage.apply({ scope: "single", view: "right", glow: ["glenoid-cavity"], overlay: "humerus" })).toBe("ok");
+    expect(last(calls, "setVisibleParts")).toEqual([["FJ3384", "FJ3368"]]);
+    const [glow, options] = last(calls, "highlight") as [string[], { keep: string[]; seeThrough: boolean; marks: unknown[] }];
+    expect(glow).toEqual(["glenoid-cavity"]);
+    expect(options.keep).toEqual(["scapula"]);
+    expect(options.seeThrough).toBe(true);
+    // 向きは右（本人の右＝ −X の側にカメラ）
+    expect((last(calls, "closeIn") as unknown[])[3]).toEqual([...VIEW_DIRECTIONS.right]);
+  });
+
+  it("周囲の骨・全身: 部品は隠さず、周囲の骨はふだんの色、全身は皮膚も", async () => {
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", ["clavicle", "humerus"]);
+    await stage.apply({ scope: "around", view: "back", glow: ["scapula"] });
+    expect(last(calls, "setVisibleParts")).toEqual([null]);
+    expect((last(calls, "highlight") as [string[], { isolate: boolean; keep: string[] }])[1]).toMatchObject({ isolate: true, keep: ["scapula", "clavicle", "humerus"] });
+    await stage.apply({ scope: "whole", frame: "body", view: "back", glow: ["scapula"] });
+    expect(last(calls, "show")).toEqual([{ systems: ["skeletal"], body: true }]);
+    expect(last(calls, "highlight")).toEqual([["scapula"]]);
+  });
+
+  it("すばやく節を移ったら、前の頼みは後から上書きしない", async () => {
+    const fake = fakeContext();
+    const stage = osteologyStage(fake.ctx, "scapula", []);
+    fake.holdShow();
+    const first = stage.apply({ scope: "single", view: "back", glow: ["spine-of-scapula"] });
+    fake.release();
+    const second = stage.apply({ scope: "single", view: "right", glow: ["glenoid-cavity"] });
+    expect(await first).toBe("stale");
+    expect(await second).toBe("ok");
+    expect(fake.calls.filter((c) => c.name === "highlight").map((c) => c.args[0])).toEqual([["glenoid-cavity"]]);
+    expect(stage.current()?.view).toBe("right");
+  });
+
+  it("右の骨の部品が無ければ missing（左を右として見せない）", async () => {
+    const { ctx } = fakeContext({ rightScapula: false });
+    expect(await osteologyStage(ctx, "scapula", []).apply({ scope: "single", view: "back", glow: [] })).toBe("missing");
+  });
+
+  it("片付けで共有の viewer を元に戻す（ほかの画面に残さない）", async () => {
+    const { ctx, viewer, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", []);
+    await stage.apply({ scope: "single", view: "back", glow: ["scapula"], hideCompass: true, label: { termId: "scapula", text: "肩甲骨" } });
+    stage.clear();
+    expect(viewer.onPick).toBeNull();
+    expect(viewer.onViewMoved).toBeNull();
+    expect(last(calls, "setVisibleParts")).toEqual([null]);
+    expect(last(calls, "highlight")).toEqual([[]]);
+    expect(last(calls, "hideCompass")).toEqual([false]);
+    expect(stage.current()).toBeNull();
+  });
+
+  it("レッスンで使う向きはすべて3Dの向きにある", () => {
+    const views = lesson.steps.flatMap((step) => [step.view, ...("alt" in step ? (step.alt ?? []).flatMap((alt) => alt.view ?? []) : [])]);
+    for (const view of views) expect(VIEW_DIRECTIONS[view]).toBeTruthy();
+  });
+});

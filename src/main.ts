@@ -55,7 +55,7 @@ const APP_NAME = "からだ見聞録";
 const PAGES: Record<string, [title: string, href: string]> = {
   study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["しくみを体験", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
-  exam: ["骨学試験", "#/exam"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
+  exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
@@ -67,7 +67,7 @@ const TABS: Record<string, [label: string, href: string]> = {
   today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
 };
 const TAB_OF: Record<string, string> = {
-  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", roots: "study", etym: "study", organs: "study", print: "study",
+  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study",
   play: "study", journey: "study", cut: "study", motions: "study",
   look: "look", explore: "look", ecg: "look", clinical: "look",
   model: "model",
@@ -106,7 +106,8 @@ function showCrumbs(name: string): void {
   const lookSystem = name === "look" ? systemById.get(location.hash.split("/")[2] ?? "") : undefined;
   const root = (TAB_ROOTS.has(name) && !lookSystem) || !page;
   document.body.classList.toggle("at-home", root);
-  document.body.classList.toggle("no-tabs", NO_TABS.has(name));
+  // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）
+  document.body.classList.toggle("no-tabs", NO_TABS.has(name) || (name === "osteology" && /^#\/osteology\/(lesson|practice)\//.test(location.hash)));
   // はじめにの3語（#/learn/<ID>/try）は、上の帯を「‹ はじめに」と「3語を試す」にする（学ぶから来ていないので）。検索も出さない
   const trial = name === "learn" && location.hash.endsWith("/try");
   document.body.classList.toggle("is-trial", trial);
@@ -211,7 +212,8 @@ document.addEventListener("keydown", (event) => {
 clearFreshMark();
 let updated = false;
 const RELOADABLE = new Set(["", "study", "look", "play", "records", "organs", "explore", "motions", "ecg", "clinical", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
-const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "");
+// 骨学の学習は入口だけ（授業・練習の途中では、選んだ所や答えている問題を失わないよう読み直さない）
+const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "") || /^#\/osteology\/?$/.test(location.hash);
 const serviceWorker = navigator.serviceWorker as ServiceWorkerContainer | undefined; // http の LAN では無い
 // 初めて開いたとき（前の版が無いとき）の入れかわりは数えない
 if (serviceWorker?.controller) {
@@ -303,6 +305,8 @@ async function boot(): Promise<void> {
     void viewer.setModel(null);
     viewer.onPick = null;
     viewer.onHover = null;
+    viewer.onViewMoved = null;
+    viewer.setVisibleParts(null);
     viewer.spin(false);
     viewer.setPeel([], []);
     viewer.setDrawing(null);
@@ -381,6 +385,8 @@ async function boot(): Promise<void> {
       else if (name === "cut") await (await import("./ui/nerve-cut")).nerveCutScreen(ctx, arg);
       else if (name === "journey") await (await import("./ui/journey")).journeyScreen(ctx, arg);
       else if (name === "exam") await (await loadExam()).ui.exam(ctx, arg);
+      // 骨学の学習（学ぶの中。骨を回して形と名前を覚える。開いたときに読む別のファイル。骨学試験には頼らない。docs/骨学の学習.md）
+      else if (name === "osteology") await (await import("./ui/osteology")).osteologyScreen(ctx, arg);
       else if (name === "progress") await progress(ctx);
       else if (name === "specimen") await specimenScreen(ctx);
       else if (name === "print") await (await import("./ui/print")).printScreen(ctx, arg);
@@ -407,7 +413,7 @@ async function boot(): Promise<void> {
   // ほかの端末の記録を受けたら、見るだけの画面（今日・学ぶ・記録・進捗）は描き直す（今日の復習の数など）。
   // はじめに・設定はそれぞれの画面で受ける。レッスンや復習の途中は描き直さない
   window.addEventListener("anatomy:synced", () => {
-    if (["", "study", "records", "progress", "specimen"].includes(currentName) && !leaveWarning) void route();
+    if ((["", "study", "records", "progress", "specimen"].includes(currentName) || /^#\/osteology\/?$/.test(location.hash)) && !leaveWarning) void route();
   });
 
   window.addEventListener("hashchange", () => {

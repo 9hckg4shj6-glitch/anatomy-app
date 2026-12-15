@@ -9,6 +9,7 @@
 // - 向きの問い方（content/directions.json）の語と、答えの向きが3D（ピンと部品の中心、臓器・血管などは at）で見た向きと合うか
 // - public/models/index.json が今の内容から作られているか（語を足したら npm run build:models が要る）
 // - 説明の解剖の語に英語が添えてあるか（説明を書いたら npm run build:en-notes が要る）
+// - 骨学の学習の授業の参照と正解のデータ（scripts/audit-osteology.mjs --check）
 // - check: true の語と、Wikidata（data-raw/wikidata.json があれば）と表記が違う語を一覧にする
 import { spawnSync } from "node:child_process";
 import fs from "node:fs";
@@ -663,6 +664,9 @@ for (const group of standardLessons.success ? standardLessons.data.merge : []) {
 
 const enNotes = spawnSync(process.execPath, [path.join(ROOT, "scripts/en-notes.mjs"), "--check"], { encoding: "utf8" });
 if (enNotes.status !== 0) errors.push(`説明の英語が今の表（scripts/en-gloss.txt）と合いません。npm run build:en-notes を実行してください（${(enNotes.stdout + enNotes.stderr).trim()}）`);
+
+const osteology = spawnSync(process.execPath, [path.join(ROOT, "scripts/audit-osteology.mjs"), "--check"], { encoding: "utf8" });
+if (osteology.status !== 0) errors.push(`骨学の学習の授業（content/osteology/）: ${(osteology.stdout + osteology.stderr).trim()}`);
 
 if (errors.length) {
   console.error(errors.join("\n"));

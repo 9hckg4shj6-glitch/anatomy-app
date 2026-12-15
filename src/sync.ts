@@ -1,5 +1,5 @@
 import {
-  bucketOf, db, DEFAULT_STAMP, isDeviceSetting, nowIso, quietTransaction, setChangeLog, SYNCED_TABLES, type OutboxEntry, type SyncedTable,
+  bucketOf, db, DEFAULT_STAMP, isDeviceSetting, nowIso, OSTEOLOGY_PREFIX, quietTransaction, setChangeLog, SYNCED_TABLES, type OutboxEntry, type SyncedTable,
 } from "./db";
 
 /**
@@ -146,7 +146,8 @@ export async function eraseLocal(): Promise<void> {
   setChangeLog(false, listener);
   await db.transaction("rw", [db.schedules, db.reviewEvents, db.learned, db.settings, db.outbox], async (tx) => {
     quietTransaction(tx);
-    const keep = (await db.settings.toArray()).filter((row) => isDeviceSetting(row.key) && !row.key.startsWith("sync."));
+    // 骨学の学習の続き（osteology.…）はその人の学習なので、端末IDなどと違って残さない
+    const keep = (await db.settings.toArray()).filter((row) => isDeviceSetting(row.key) && !row.key.startsWith("sync.") && !row.key.startsWith(OSTEOLOGY_PREFIX));
     await Promise.all([db.schedules.clear(), db.reviewEvents.clear(), db.learned.clear(), db.settings.clear(), db.outbox.clear()]);
     await db.settings.bulkPut(keep);
   });

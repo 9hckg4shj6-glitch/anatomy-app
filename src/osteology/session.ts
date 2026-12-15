@@ -1,0 +1,246 @@
+import type { ViewName } from "../point-views";
+import { checksOf } from "./catalog";
+import type { Check, Lesson, Step } from "./types";
+
+/**
+ * 骨学の学習の進み具合（1つの授業ごと。端末の db.settings に osteology.progress.v1.<授業ID> で保存。src/osteology/progress.ts）。
+ * ここは画面と保存から切り離した、純粋な移り変わり（tests/osteology-session.test.ts）。
+ * 「見た」「自分で答えた」「通常の復習に入れた」を分けて持つ（docs/骨学の学習.md「記録の境界」）
+ */
+
+/** 1回の答え。outcome の sample は「見本を見る」で答えを見たもの。assisted はヒントを見てから答えたもの */
+export interface Attempt {
+  outcome: "correct" | "wrong" | "sample";
+  assisted: boolean;
+  /** まちがえて選んだ（タップした）所の語ID（決められなかったら null） */
+  picked?: string | null;
+  view?: ViewName;
+  at: string;
+}
+
+/** 初めの答え。registered は通常の復習（FSRS）に入れたか */
+export interface FirstResult extends Attempt {
+  registered: boolean;
+}
+
+/** 目印ごとの講座の中の記録（翌日以降の見直しに使う） */
+export interface TermRecord {
+  firstCheckedAt: string;
+  lastPracticedAt: string;
+  /** 最後に自力で正解したか */
+  lastSelf: boolean;
+  /** 初めて確かめた日より後の日に、自力で正解したか（講座の中の見直しを終えた印） */
+  confirmedLater: boolean;
+}
+
+export interface Progress {
+  schemaVersion: 1;
+  lessonId: string;
+  revision: number;
+  currentStepId: string;
+  /** 思い出す節の中で解いている問題（無ければ null） */
+  currentCheckId: string | null;
+  visitedStepIds: string[];
+  firstResults: Record<string, FirstResult>;
+  /** 問題ごとの最後の練習の答え（初めの答えは書きかえない） */
+  practiceResults: Record<string, Attempt>;
+  terms: Record<string, TermRecord>;
+  /** 向きを確かめる節の答え（講座の中だけ） */
+  orient: { correct: boolean; at: string } | null;
+  /** 答える前に使ったヒント（読み直しても自力の答えに戻さない） */
+  pending: { checkId: string; hints: number } | null;
+  completedAt: string | null;
+  updatedAt: string;
+}
+
+export function newProgress(lesson: Lesson, now: Date): Progress {
+  return {
+    schemaVersion: 1, lessonId: lesson.id, revision: lesson.revision, currentStepId: lesson.steps[0].id, currentCheckId: null,
+    visitedStepIds: [], firstResults: {}, practiceResults: {}, terms: {}, orient: null, pending: null, completedAt: null, updatedAt: now.toISOString(),
+  };
+}
+
+const isRecord = (value: unknown): value is Record<string, unknown> => !!value && typeof value === "object" && !Array.isArray(value);
+
+/**
+ * 保存した値を読む。形がちがえば null（壊れた講座の記録は捨てるだけで、通常の記録には触れない）。
+ * 版（revision）が上がっていたら、確認の答えは正解が変わった恐れがあるので消し、見た節と目印の記録は残す。
+ * 消えた節にいたら、まだ見ていない最初の節（無ければ最初の節）へ
+ */
+export function parseProgress(value: unknown, lesson: Lesson, now: Date): Progress | null {
+  if (!isRecord(value) || value.schemaVersion !== 1 || value.lessonId !== lesson.id || typeof value.currentStepId !== "string"
+    || !Array.isArray(value.visitedStepIds) || !isRecord(value.firstResults) || !isRecord(value.practiceResults) || !isRecord(value.terms)) return null;
+  const stepIds = new Set(lesson.steps.map((step) => step.id));
+  const checkIds = new Set(lesson.checks.map((check) => check.id));
+  const progress: Progress = {
+    ...newProgress(lesson, now),
+    ...(value as unknown as Progress),
+    visitedStepIds: (value.visitedStepIds as unknown[]).filter((id): id is string => typeof id === "string" && stepIds.has(id)),
+  };
+  if (progress.revision !== lesson.revision) {
+    Object.assign(progress, { revision: lesson.revision, firstResults: {}, practiceResults: {}, pending: null, currentCheckId: null, completedAt: null, orient: null });
+  }
+  progress.firstResults = Object.fromEntries(Object.entries(progress.firstResults).filter(([id]) => checkIds.has(id)));
+  progress.practiceResults = Object.fromEntries(Object.entries(progress.practiceResults).filter(([id]) => checkIds.has(id)));
+  if (progress.currentCheckId && !checkIds.has(progress.currentCheckId)) progress.currentCheckId = null;
+  if (progress.pending && !checkIds.has(progress.pending.checkId)) progress.pending = null;
+  if (!stepIds.has(progress.currentStepId)) {
+    progress.currentStepId = (lesson.steps.find((step) => !progress.visitedStepIds.includes(step.id)) ?? lesson.steps[0]).id;
+    progress.currentCheckId = null;
+  }
+  return progress;
+}
+
+export const stepById = (lesson: Lesson, id: string): Step | undefined => lesson.steps.find((step) => step.id === id);
+export const stepNumber = (lesson: Lesson, id: string): number => lesson.steps.findIndex((step) => step.id === id) + 1;
+
+export function nextStepId(lesson: Lesson, id: string): string | null {
+  const i = lesson.steps.findIndex((step) => step.id === id);
+  return lesson.steps[i + 1]?.id ?? null;
+}
+
+export function prevStepId(lesson: Lesson, id: string): string | null {
+  const i = lesson.steps.findIndex((step) => step.id === id);
+  return i > 0 ? lesson.steps[i - 1].id : null;
+}
+
+/** 節を開いた（開けたときに保存する）。まとめの節に着いたら終えた日時を残す（ヒントや見本を使っても終えたことにする） */
+export function visit(lesson: Lesson, progress: Progress, stepId: string, now: Date): Progress {
+  const step = stepById(lesson, stepId);
+  if (!step) return progress;
+  const at = now.toISOString();
+  return {
+    ...progress,
+    currentStepId: stepId,
+    currentCheckId: step.kind === "recall" ? progress.currentCheckId : null,
+    visitedStepIds: progress.visitedStepIds.includes(stepId) ? progress.visitedStepIds : [...progress.visitedStepIds, stepId],
+    completedAt: step.kind === "wrap" ? (progress.completedAt ?? at) : progress.completedAt,
+    updatedAt: at,
+  };
+}
+
+/** 思い出す節で、次に出す問題（まだ初めの答えの無いもの。全部答えたら null） */
+export function nextCheck(lesson: Lesson, progress: Progress): Check | null {
+  return checksOf(lesson).find((check) => !progress.firstResults[check.id]) ?? null;
+}
+
+/** 解いている問題を覚える（読み直したら同じ問題から） */
+export function startCheck(progress: Progress, checkId: string, now: Date): Progress {
+  return { ...progress, currentCheckId: checkId, updatedAt: now.toISOString() };
+}
+
+/** ヒントを1つ見た（答える前）。その問題の答えは補助ありになる */
+export function useHint(progress: Progress, checkId: string, now: Date): Progress {
+  const hints = progress.pending?.checkId === checkId ? progress.pending.hints + 1 : 1;
+  return { ...progress, pending: { checkId, hints }, updatedAt: now.toISOString() };
+}
+
+/** 答える前にヒントを使ったか（読み直したあとも） */
+export const hintsUsed = (progress: Progress, checkId: string): number => (progress.pending?.checkId === checkId ? progress.pending.hints : 0);
+
+/** 自力の答えか（ヒント・見本なしの答え） */
+export const selfAnswer = (attempt: Pick<Attempt, "outcome" | "assisted">): boolean => attempt.outcome !== "sample" && !attempt.assisted;
+
+/**
+ * 答えを残す。思い出す節（mode が recall）でその問題の初めての答えなら firstResults（registered は呼ぶ側が通常の復習に入れたか）、
+ * 2回目から・練習（practice）では practiceResults（初めの答えは書きかえない）。目印の記録も更新する。first が初めての答えだったか
+ */
+export function answer(progress: Progress, check: Check, attempt: Attempt, registered: boolean, mode: "recall" | "practice" = "recall"): { progress: Progress; first: boolean } {
+  const first = mode === "recall" && !progress.firstResults[check.id];
+  const at = attempt.at;
+  const self = selfAnswer(attempt) && attempt.outcome === "correct";
+  const before = progress.terms[check.targetId];
+  const laterDay = !!before && localDay(at) > localDay(before.firstCheckedAt);
+  const term: TermRecord = {
+    firstCheckedAt: before?.firstCheckedAt ?? at,
+    lastPracticedAt: at,
+    lastSelf: self,
+    confirmedLater: self ? (before?.confirmedLater || laterDay) : false,
+  };
+  const next: Progress = {
+    ...progress,
+    pending: progress.pending?.checkId === check.id ? null : progress.pending,
+    terms: { ...progress.terms, [check.targetId]: term },
+    updatedAt: at,
+  };
+  if (first) next.firstResults = { ...progress.firstResults, [check.id]: { ...attempt, registered } };
+  else next.practiceResults = { ...progress.practiceResults, [check.id]: attempt };
+  return { progress: next, first };
+}
+
+/** 端末のその日（ローカルの日付。今日の復習の区切り src/ui/review.ts と同じく 0時で区切る）を "YYYY-MM-DD" で */
+export function localDay(iso: string | Date): string {
+  const date = typeof iso === "string" ? new Date(iso) : iso;
+  const pad = (n: number) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+}
+
+/** 結果の分け方（自力で正解／迷った／見本で確認／未回答）。未回答はまちがいにしない */
+export type ResultKind = "self" | "unsure" | "sample" | "none";
+
+export function resultKind(attempt: Attempt | undefined): ResultKind {
+  if (!attempt) return "none";
+  if (attempt.outcome === "sample") return "sample";
+  return attempt.outcome === "correct" && !attempt.assisted ? "self" : "unsure";
+}
+
+export const RESULT_LABELS: Record<ResultKind, string> = { self: "自力で正解", unsure: "迷った", sample: "見本で確認", none: "未回答" };
+
+/** 問題の今の結果（練習があればその最後、無ければ初めの答え） */
+export const latestAttempt = (progress: Progress, checkId: string): Attempt | undefined => progress.practiceResults[checkId] ?? progress.firstResults[checkId];
+
+/** まとめに出す数（事実だけを分けて） */
+export function wrapSummary(lesson: Lesson, progress: Progress): { seen: string[]; self: string[]; again: string[]; registered: string[]; lessonOnly: string[] } {
+  const checks = checksOf(lesson);
+  const seen = lesson.targetIds.filter((id) => lesson.steps.some((step) => "targetId" in step && step.targetId === id && progress.visitedStepIds.includes(step.id)));
+  const self = checks.filter((check) => resultKind(progress.firstResults[check.id]) === "self").map((check) => check.targetId);
+  const again = checks.filter((check) => { const kind = resultKind(latestAttempt(progress, check.id)); return kind === "unsure" || kind === "sample"; }).map((check) => check.targetId);
+  const registered = checks.filter((check) => progress.firstResults[check.id]?.registered).map((check) => check.targetId);
+  const lessonOnly = checks.filter((check) => progress.firstResults[check.id] && !progress.firstResults[check.id].registered).map((check) => check.targetId);
+  return { seen, self, again, registered, lessonOnly };
+}
+
+/** 「迷ったところだけ」で出す問題（最後の答えが自力の正解でないもの） */
+export function missedChecks(lesson: Lesson, progress: Progress): Check[] {
+  return checksOf(lesson).filter((check) => { const kind = resultKind(latestAttempt(progress, check.id)); return kind === "unsure" || kind === "sample"; });
+}
+
+/**
+ * 日をまたいだ見直し（講座の中だけ）。前の日までに確かめた目印のうち、最後が自力の正解でないものと、
+ * まだ後の日に確かめていないものを、自力でなかったものから古い順に最大 limit 個。
+ * 通常の復習の今日の問題に出る語（skip）は出さない（同じ日に2か所で出さない）。独自の長い間隔の復習はしない
+ */
+export function recheckChecks(lesson: Lesson, progress: Progress, now: Date, skip: Set<string> = new Set(), limit = 3): Check[] {
+  const today = localDay(now);
+  return checksOf(lesson)
+    .filter((check) => {
+      const term = progress.terms[check.targetId];
+      return !!term && localDay(term.lastPracticedAt) < today && !skip.has(check.targetId) && (!term.lastSelf || !term.confirmedLater);
+    })
+    .sort((a, b) => Number(progress.terms[a.targetId].lastSelf) - Number(progress.terms[b.targetId].lastSelf)
+      || progress.terms[a.targetId].lastPracticedAt.localeCompare(progress.terms[b.targetId].lastPracticedAt))
+    .slice(0, limit);
+}
+
+/**
+ * 前回迷ったところ（1件）。最後の答えが自力の正解でない問題のうち新しいもの。
+ * まちがえて選んだ所が分かれば、その2つを見比べる
+ */
+export function lastConfusion(lesson: Lesson, progress: Progress): { check: Check; picked: string | null } | null {
+  let best: { check: Check; picked: string | null; at: string } | null = null;
+  for (const check of checksOf(lesson)) {
+    const attempt = latestAttempt(progress, check.id);
+    const kind = resultKind(attempt);
+    if (!attempt || (kind !== "unsure" && kind !== "sample")) continue;
+    if (!best || attempt.at > best.at) best = { check, picked: attempt.picked ?? null, at: attempt.at };
+  }
+  return best && { check: best.check, picked: best.picked };
+}
+
+/** 授業の状態（目次・今やることの出し分け） */
+export type LessonState = "new" | "doing" | "done";
+
+export function lessonState(progress: Progress | null): LessonState {
+  if (!progress || !progress.visitedStepIds.length) return "new";
+  return progress.completedAt ? "done" : "doing";
+}

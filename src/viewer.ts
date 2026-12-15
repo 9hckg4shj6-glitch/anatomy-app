@@ -710,6 +710,8 @@ export class AnatomyViewer {
   /** 図鑑で隠した部品・薄くした部品（解剖のように表の構造をはがして奥を見る）。強調した語の部品は隠さない */
   private peelHidden = new Set<string>();
   private peelFaded = new Set<string>();
+  /** 見せる部品をこれだけにする（骨学の学習で、右の肩甲骨だけを見せるなど。null でやめる。src/osteology/scene.ts） */
+  private visibleParts: Set<string> | null = null;
   /** 骨の部位を示すスポット。すべてのスポット用の材質でこの値を共有する */
   private readonly spotUniforms = {
     spotCount: { value: 0 },
@@ -816,6 +818,11 @@ export class AnatomyViewer {
   onSchematicPick: ((id: string | null, point: Vec3 | null) => void) | null = null;
   /** 毎フレーム、描く前に呼ぶ（動きの図鑑の再生。null で止める）。now は performance.now() */
   onTick: ((now: number) => void) | null = null;
+  /**
+   * 指やマウスで視点を動かしたとき（manual が true）と、「視点を戻す」で戻ったとき（false）に呼ぶ。
+   * 骨学の学習で「後ろから見ています」のような向きの言葉を、自分で回したら出し分ける。画面を移ると main.ts が null に戻す
+   */
+  onViewMoved: ((manual: boolean) => void) | null = null;
   /** 3D模型で名前の札を付ける部品（動かしても札がついてくる） */
   private labelElements: string[] | null = null;
   /** 3D模型で部品をドラッグして動かす（setModel の間だけ） */
@@ -899,7 +906,11 @@ export class AnatomyViewer {
     this.controls.addEventListener("end", () => (handling = false));
     this.controls.addEventListener("change", () => {
       this.dirty = true;
-      if (handling && this.homeView) this.resetButton.hidden = false;
+      if (!handling) return;
+      // 自分で動かし始めたら、アプリが動かしている途中のカメラは止める（指の動きと取り合わない）
+      this.tween = null;
+      if (this.homeView) this.resetButton.hidden = false;
+      this.onViewMoved?.(true);
     });
 
     let down: { x: number; y: number; t: number } | null = null;
@@ -1068,9 +1079,11 @@ export class AnatomyViewer {
    * marks で、ほかの語（筋の起始・停止の部位など）を別の色で同時に示せる。
    * marks の "語ID@origin" "語ID@insertion" は、その筋の付着面（attachments-za.json）を示す。
    */
-  highlight(termIds: string[], options: { isolate?: boolean; color?: string; marks?: [string, string][]; seeThrough?: boolean } = {}): void {
+  highlight(termIds: string[], options: { isolate?: boolean; color?: string; marks?: [string, string][]; seeThrough?: boolean; keep?: string[] } = {}): void {
     this.stopAction();
     this.highlighted = new Map([...termIds.map((id) => [id, options.color ?? HIGHLIGHT] as const), ...(options.marks ?? [])]);
+    // keep の語は、強調の色ではなくふだんの色で見せる（isolate でも半透明にしない。only と同じ扱い）
+    for (const id of options.keep ?? []) if (!this.highlighted.has(id)) this.highlighted.set(id, null);
     this.isolate = options.isolate ?? false;
     this.seeThrough = options.seeThrough ?? false;
     this.tapMark = null;
@@ -1248,6 +1261,12 @@ export class AnatomyViewer {
   }
 
   /** 語の部品を隠す・薄くする（図鑑で表の構造をはがす）。薄くした部品はタップで選べない */
+  /** 見せる部品を elements だけにする（null でやめる）。隠した部品はタップでも選べない。画面を移ると main.ts が null に戻す */
+  setVisibleParts(elements: string[] | null): void {
+    this.visibleParts = elements ? new Set(elements) : null;
+    this.refresh();
+  }
+
   setPeel(hidden: string[], faded: string[]): void {
     const elements = (ids: string[]) => new Set(ids.flatMap((id) => this.index?.terms[id]?.elements ?? []));
     this.peelHidden = elements(hidden);
@@ -1563,6 +1582,7 @@ export class AnatomyViewer {
   /** アプリが最後に決めた視点へ戻る（自分で回して迷ったとき） */
   resetView(): void {
     if (this.homeView) this.moveTo(...this.homeView, true);
+    this.onViewMoved?.(false);
   }
 
   /** 動きの図鑑の場面にする（null でやめる）。表示する系統は show で読み込んでおく */
@@ -2578,6 +2598,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const outsideOrgan = !!this.organ && !this.organ.elements.has(elementId) && !highlightedElements.has(elementId) && !spotElements.has(elementId);
       mesh.visible = !otherSex && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
+        && (!this.visibleParts || this.visibleParts.has(elementId))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
         && (!this.drawing || (this.drawing.elements.has(elementId) && this.onDrawingSide(mesh)));
       if (this.motion?.meshes.has(mesh) && !this.kinetic) {

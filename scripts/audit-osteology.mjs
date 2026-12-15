@@ -1,0 +1,254 @@
+// 骨学の学習（#/osteology）の整合の点検。docs/骨学の学習.md・docs/骨学の学習-整合.md
+//
+//   node scripts/audit-osteology.mjs           骨格系の語の点検の要約を出す（何も書かない）
+//   node scripts/audit-osteology.mjs --write   開発用の一覧 docs/骨学の学習-一覧.tsv を書き直す（毎回同じ結果になる）
+//   node scripts/audit-osteology.mjs --check   公開している授業（content/osteology/index.json）の参照と正解のデータを確かめる。
+//                                              まちがいがあれば終了コード 1（scripts/validate-content.mjs が build のときに呼ぶ）
+//
+// 読むのは content/ と public/plates/index.json だけで、語・ピン・模型は書きかえない。
+// 骨格系の語は 560 本の骨ではない（of のある語は骨の部位、無い語は骨1本・骨の集まり・区分）。入門の語は骨格系の語の一部で、別に数えない。
+import fs from "node:fs";
+import path from "node:path";
+
+const ROOT = path.resolve(import.meta.dirname, "..");
+const read = (file) => JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8"));
+const args = new Set(process.argv.slice(2));
+
+// 出題・授業で使う向きの名前（src/point-views.ts の VIEW_DIRECTIONS と同じ。テストで一致を確かめる）
+export const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below"];
+
+/**
+ * 原典や模型と照らして、データだけでは決められなかった所（docs/骨学の学習-整合.md に根拠を書く）。
+ * status を上書きし、note を一覧の「問題」に足す
+ */
+const REVIEWED = {
+  "supraspinous-fossa": { status: "要原典確認", note: "ピン（2点・半径16mm）の中心が肩甲棘の上の縁にあり、肩甲棘の後ろの面と重なる。授業では「押した所を棘上窩と言い切らない」（面の向きも比べる）で扱い、ピンは変えていない" },
+  "spine-of-scapula": { note: "ピンは肩甲棘の内側から肩峰の手前まで（5点・半径8mm）。肩峰は別の語。授業 scapula-basics で背側・右後ろから押せることを画面で確かめた" },
+  "glenoid-cavity": { status: "利用可", note: "授業 scapula-basics で右・右前から見えることを画面で確かめた（右後ろからは関節唇の縁しか見えない）" },
+  "inferior-angle-of-scapula": { note: "領域（y ≤ 1.204）。授業 scapula-basics で背側・前から押せることを画面で確かめた" },
+};
+
+export function loadData() {
+  const systems = read("content/systems.json");
+  const systemList = Array.isArray(systems) ? systems : systems.systems;
+  const terms = [];
+  for (const system of systemList) {
+    const file = `content/terms/${system.id}.json`;
+    if (!fs.existsSync(path.join(ROOT, file))) continue;
+    for (const unit of read(file).units) for (const term of unit.terms) terms.push({ ...term, system: system.id, unit: unit.id });
+  }
+  const beginner = read("content/beginner.json");
+  const beginnerUnit = new Map();
+  for (const unit of beginner.units) for (const term of unit.terms) if (!beginnerUnit.has(term.id)) beginnerUnit.set(term.id, unit.id);
+  const pins = read("content/pins.json");
+  const views = read("content/point-views.json").views;
+  const shelves = read("content/shelves.json");
+  const platesFile = path.join(ROOT, "public/plates/index.json");
+  const plates = fs.existsSync(platesFile) ? JSON.parse(fs.readFileSync(platesFile, "utf8")).plates : {};
+  const onPlates = new Map();
+  for (const [plateId, plate] of Object.entries(plates)) for (const label of plate.labels ?? []) if (label.term && !onPlates.has(label.term)) onPlates.set(label.term, plateId);
+  const index = read("content/osteology/index.json");
+  const lessons = index.lessons.map((entry) => {
+    const file = `content/osteology/${entry.file}.json`;
+    return { entry, lesson: fs.existsSync(path.join(ROOT, file)) ? read(file) : null, file };
+  });
+  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons };
+}
+
+/** 名前の終わりの字から見た形（ピンの形より名前を優先する: 孔・管は通路、窩・面は面、線・縁・稜は線） */
+function shapeOf(term, pin) {
+  if (term.figure || term.region || term.plate) return "図";
+  if (!term.of) return term.parts ? "骨全体" : "文章のみ";
+  if (!pin) return "文章のみ";
+  const name = term.ja.replace(/（[^）]*）$/, "");
+  if (term.passes || /(孔|管|裂|口|門|切痕)$/.test(name)) return "通路";
+  if (/(窩|面|溝|陥凹|圧痕|小窩|窩洞)$/.test(name)) return "面";
+  if (/(線|縁|稜|棘|堤)$/.test(name)) return "線";
+  if (/(角|端|頭|突起|結節|隆起|顆|粗面|棘突起)$/.test(name)) return "点";
+  if (pin.at.length >= 3) return "線";
+  if (pin.region || pin.r >= 0.02) return "面";
+  return "点";
+}
+
+/** 1語の点検。status は 利用可／要視点調整／要原典確認／代替図が必要／対象外 */
+function auditTerm(term, data, lessonOf) {
+  const pin = data.pins[term.id];
+  const problems = [];
+  const small = data.shelves.small?.[term.id];
+  const plate = data.onPlates.get(term.id) ?? data.shelves.seePlate?.[term.id] ?? "";
+  const shape = shapeOf(term, pin);
+  let status = "利用可";
+  if (!term.of && !term.parts) status = "対象外";
+  else if (term.of && !pin) {
+    status = plate ? "代替図が必要" : "要原典確認";
+    problems.push("部位の語だがピンが無い");
+  } else if (small) {
+    status = "代替図が必要";
+    problems.push(`3Dの形が小さい（${small}mm）`);
+  } else if (term.of && !Object.hasOwn(data.views, term.id)) {
+    status = "要視点調整";
+    problems.push("見える向きを測っていない（ふつうの向きで映す）");
+  }
+  if (pin) {
+    const left = pin.at.filter((p) => p[0] > 0.01); // 正中の部位（岬角など）は 1cm まで許す
+    if (left.length) problems.push(`ピンが左側にある（${left.length}点）`);
+  }
+  const review = REVIEWED[term.id];
+  if (review?.status) status = review.status;
+  if (review?.note) problems.push(review.note);
+  const lessons = lessonOf.get(term.id) ?? [];
+  const teach = lessons.length ? lessons.map((l) => l.how).join("・") : "";
+  return {
+    termId: term.id,
+    正式名: term.ja,
+    読み: term.yomi,
+    英語: term.en,
+    元unit: term.unit,
+    入門unit: data.beginnerUnit.get(term.id) ?? "",
+    難易度: term.level,
+    of: term.of ?? "",
+    parts: term.parts ? term.parts.length : "",
+    ピン: pin ? `${pin.at.length}点 r${Math.round(pin.r * 1000)}mm` : "",
+    領域: pin?.region ? "あり" : "",
+    推奨視点: data.views[term.id] ?? "",
+    代替図: plate,
+    対応レッスン: lessons.map((l) => l.id).join(" "),
+    教え方: teach || shape,
+    問題: problems.join(" / "),
+    確認状態: status,
+  };
+}
+
+/** 授業の参照と正解のデータ（src/osteology/catalog.ts の lessonProblems と同じ決まり） */
+export function lessonProblems(lesson, byId, pins) {
+  const out = [];
+  const known = (id) => byId.has(id);
+  const views = new Set(VIEW_NAMES);
+  if (!known(lesson.boneId)) out.push(`骨の語が無い: ${lesson.boneId}`);
+  for (const id of [...lesson.targetIds, ...lesson.contextIds]) if (!known(id)) out.push(`語が無い: ${id}`);
+  for (const id of lesson.targetIds) {
+    if (known(id) && byId.get(id).of !== lesson.boneId) out.push(`${id} は ${lesson.boneId} の部位ではない`);
+    if (!pins[id]) out.push(`${id} にピンが無い`);
+  }
+  const steps = new Set();
+  for (const step of lesson.steps) {
+    if (steps.has(step.id)) out.push(`節の ID が重複: ${step.id}`);
+    steps.add(step.id);
+    const stepViews = [step.view, ...(step.kind === "orient" ? [step.askView, ...step.options.map((o) => o.view)] : []), ...(step.alt ?? []).map((a) => a.view).filter(Boolean)];
+    for (const view of stepViews) if (!views.has(view)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
+    for (const id of step.glow ?? []) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    if (step.targetId && !known(step.targetId)) out.push(`${step.id}: 語が無い: ${step.targetId}`);
+    if (step.overlay && !known(step.overlay.termId)) out.push(`${step.id}: 重ねる語が無い: ${step.overlay.termId}`);
+    if (step.kind === "orient" && !step.options.some((o) => o.id === step.answer)) out.push(`${step.id}: 答えが選択肢に無い`);
+    if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((c) => c.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
+  }
+  if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
+  const checks = new Set();
+  for (const check of lesson.checks) {
+    if (checks.has(check.id)) out.push(`問題の ID が重複: ${check.id}`);
+    checks.add(check.id);
+    if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
+    for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+    if (!check.practiceViews?.length) out.push(`${check.id}: 別の角度（practiceViews）が無い`);
+    if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
+    if (check.kind === "locate") {
+      const choices = check.choices ?? [];
+      if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);
+      if (new Set(choices).size !== choices.length) out.push(`${check.id}: 選択肢が重複`);
+      for (const id of choices) if (!known(id)) out.push(`${check.id}: 選択肢の語が無い: ${id}`);
+    }
+    for (const id of Object.keys(check.confusions ?? {})) {
+      if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
+      else if (byId.get(id)?.of !== lesson.boneId) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
+    }
+  }
+  return out;
+}
+
+export function audit(data = loadData()) {
+  const errors = [];
+  const findings = [];
+  const byId = new Map();
+  for (const term of data.terms) {
+    if (byId.has(term.id)) errors.push(`語の ID が重複: ${term.id}`);
+    byId.set(term.id, term);
+  }
+  // 親（of）の参照切れと循環
+  for (const term of data.terms) {
+    if (!term.of) continue;
+    if (!byId.has(term.of)) { errors.push(`${term.id}: of「${term.of}」が無い`); continue; }
+    const seen = new Set([term.id]);
+    for (let at = byId.get(term.of); at; at = at.of ? byId.get(at.of) : undefined) {
+      if (seen.has(at.id)) { errors.push(`${term.id}: of が循環している`); break; }
+      seen.add(at.id);
+    }
+  }
+  // 公開している授業
+  const lessonOf = new Map();
+  const ids = new Set();
+  for (const { entry, lesson, file } of data.lessons) {
+    if (ids.has(entry.id)) errors.push(`目次の授業 ID が重複: ${entry.id}`);
+    ids.add(entry.id);
+    if (!lesson) { errors.push(`${entry.id}: 授業のファイルが無い（${file}）`); continue; }
+    if (lesson.id !== entry.id) errors.push(`${file}: id「${lesson.id}」が目次の「${entry.id}」と違う`);
+    if (lesson.boneId !== entry.boneId) errors.push(`${file}: boneId が目次と違う`);
+    for (const problem of lessonProblems(lesson, byId, data.pins)) errors.push(`${entry.id}: ${problem}`);
+    const how = (id) => {
+      const kinds = lesson.checks.filter((c) => c.targetId === id).map((c) => (c.kind === "point" ? "名前→位置" : "位置→名前"));
+      return kinds.length ? `観察＋${kinds.join("・")}` : "観察";
+    };
+    for (const id of lesson.targetIds) lessonOf.set(id, [...(lessonOf.get(id) ?? []), { id: entry.id, how: how(id) }]);
+    for (const id of [lesson.boneId, ...lesson.contextIds]) if (!lessonOf.has(id)) lessonOf.set(id, [{ id: entry.id, how: "手がかり" }]);
+  }
+  // 骨格系の語
+  const skeletal = data.terms.filter((term) => term.system === "skeletal");
+  const rows = skeletal.map((term) => auditTerm(term, data, lessonOf)).sort((a, b) => a.termId.localeCompare(b.termId));
+  // 表記: 同じ日本語名（別名を含む）が別の骨にある。統合はせず一覧に残す
+  const names = new Map();
+  for (const term of skeletal) for (const name of [term.ja, ...(term.jaAlt ?? [])]) names.set(name, [...(names.get(name) ?? []), term]);
+  for (const [name, list] of names) {
+    if (list.length > 1) findings.push(`同じ名前「${name}」: ${list.map((t) => `${t.id}（${t.of ?? "骨"}）`).join("・")}`);
+  }
+  // ピンのある語の向きの名前
+  for (const [id, view] of Object.entries(data.views)) if (!VIEW_NAMES.includes(view)) errors.push(`content/point-views.json: ${id} の向き「${view}」が無い`);
+  return { errors, findings, rows };
+}
+
+const COLUMNS = ["termId", "正式名", "読み", "英語", "元unit", "入門unit", "難易度", "of", "parts", "ピン", "領域", "推奨視点", "代替図", "対応レッスン", "教え方", "問題", "確認状態"];
+
+export function toTsv(rows) {
+  const clean = (value) => String(value).replace(/[\t\n]/g, " ");
+  return [COLUMNS.join("\t"), ...rows.map((row) => COLUMNS.map((c) => clean(row[c])).join("\t"))].join("\n") + "\n";
+}
+
+export function summary(rows) {
+  const count = (key) => rows.reduce((map, row) => map.set(row[key], (map.get(row[key]) ?? 0) + 1), new Map());
+  const line = (map) => [...map].sort((a, b) => b[1] - a[1]).map(([k, n]) => `${k || "なし"} ${n}`).join("・");
+  const parts = rows.filter((row) => row.of);
+  return [
+    `骨格系の語 ${rows.length}（骨の部位 ${parts.length}・骨1本や骨の集まり・区分 ${rows.length - parts.length}）。入門の語 ${rows.filter((r) => r.入門unit).length}（骨格系の語の一部）`,
+    `確認状態: ${line(count("確認状態"))}`,
+    `形の見せ方（部位）: ${line(new Map([...count("教え方")].filter(([k]) => !k.startsWith("観察") && k !== "手がかり")))}`,
+    `授業で使っている語: ${rows.filter((r) => r.対応レッスン).length}`,
+  ];
+}
+
+const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
+if (isMain) {
+  const { errors, findings, rows } = audit();
+  if (args.has("--write")) {
+    fs.writeFileSync(path.join(ROOT, "docs/骨学の学習-一覧.tsv"), toTsv(rows));
+    console.log(`docs/骨学の学習-一覧.tsv を書きました（${rows.length}語）`);
+  }
+  if (args.has("--check")) {
+    if (errors.length) {
+      console.error(errors.join("\n"));
+      process.exit(1);
+    }
+    console.log(`骨学の学習OK: 授業 ${loadData().lessons.length}`);
+  } else if (!args.has("--write")) {
+    for (const line of summary(rows)) console.log(line);
+    if (findings.length) console.log(`\n表記（統合はしない）:\n${findings.map((f) => `- ${f}`).join("\n")}`);
+    if (errors.length) console.log(`\nまちがい:\n${errors.map((e) => `- ${e}`).join("\n")}`);
+  }
+}

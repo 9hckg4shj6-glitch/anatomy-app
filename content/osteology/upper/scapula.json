@@ -1,0 +1,168 @@
+{
+  "id": "scapula-basics",
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩甲骨の基本",
+  "minutes": 5,
+  "summary": "肩甲骨の形を見てみよう",
+  "goal": "肩甲骨の背中側の出っ張り（肩甲棘）・外側のくぼみ（関節窩）・いちばん下の角（下角）を見つけて、骨の向きが分かる",
+  "targetIds": ["spine-of-scapula", "glenoid-cavity", "inferior-angle-of-scapula"],
+  "contextIds": ["scapula", "clavicle", "humerus", "acromion", "head-of-humerus"],
+  "steps": [
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "肩甲骨はどこ？",
+      "cue": "肩甲骨は背中の上の方にある、平たい骨です。左右に1つずつあります（光っている所）。",
+      "more": ["いまは、からだを後ろから見ています。次に、本人の右の肩甲骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "back",
+      "glow": ["scapula"],
+      "next": "肩甲骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "逆さの三角形に似ています。下にとがった角を探してみましょう。",
+      "more": ["右の肩甲骨を後ろから見ています。指で回すと、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "alt": [
+        { "id": "edge", "label": "横から見る", "view": "frontRight", "cue": "横から見ると、うすい板のような骨だと分かります。" }
+      ],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "spine",
+      "kind": "landmark",
+      "targetId": "spine-of-scapula",
+      "title": "目印1　肩甲棘",
+      "cue": "肩甲棘は背中側を横に走る出っ張りです。斜めから見ると高さが分かります。",
+      "more": ["「棘（きょく）」は、とげのように突き出た所という意味です。外側（肩の方）の端は、広く平たい肩峰につながります。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula"],
+      "alt": [
+        { "id": "oblique", "label": "斜めから見る", "view": "backLeft", "cue": "盛り上がりが見えますか？　うすい板の背中側から、壁のように立ち上がっています。" }
+      ]
+    },
+    {
+      "id": "socket",
+      "kind": "landmark",
+      "targetId": "glenoid-cavity",
+      "title": "目印2　関節窩",
+      "cue": "関節窩は、腕の骨の丸い頭を受ける浅いくぼみです。「窩（か）」はくぼみを表します。",
+      "more": ["肩甲骨の外側（腕の方）の端にあります。くぼみが浅いので肩はよく動きますが、そのぶん外れやすい関節です。"],
+      "scope": "single",
+      "view": "right",
+      "glow": ["glenoid-cavity"],
+      "overlay": { "termId": "humerus", "label": "上腕骨を重ねて見る", "cue": "上腕骨（腕の骨）の丸い頭が、関節窩に向き合っています。もう一度押すと上腕骨を消します。" }
+    },
+    {
+      "id": "angle",
+      "kind": "landmark",
+      "targetId": "inferior-angle-of-scapula",
+      "title": "目印3　下角",
+      "cue": "下角は肩甲骨のいちばん下の角です。いったん全体に戻して、位置を確かめましょう。",
+      "more": ["内側の縁と外側の縁が、下で出会う所です。腕を下ろした姿勢では、背中の真ん中より少し上（第7胸椎の棘突起）の高さにあります。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["inferior-angle-of-scapula"],
+      "alt": [
+        { "id": "whole", "label": "全体を見る", "scope": "whole", "frame": "upper", "view": "back", "cue": "背中で見ると、左右の下角は同じくらいの高さにあります。" }
+      ]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "3つの目印は、骨の向きを知る手がかりになります。",
+      "question": "肩甲棘がよく見えるのは、胸側と背中側のどちら？",
+      "askView": "right",
+      "options": [
+        { "id": "chest", "label": "胸側（前）", "view": "front" },
+        { "id": "back", "label": "背中側（後ろ）", "view": "back" }
+      ],
+      "answer": "back",
+      "why": "肩甲棘は肩甲骨の後ろの面（背中側）にあります。胸側の面（肋骨に向く面）は、浅くくぼんでいるだけで出っ張りはありません。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": ["find-spine", "name-socket", "find-angle"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩甲棘は後ろ、関節窩は外側、下角は下。この3つが向きの手がかりです。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["spine-of-scapula", "glenoid-cavity", "inferior-angle-of-scapula"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-spine",
+      "kind": "point",
+      "targetId": "spine-of-scapula",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "hint": "背中側の面を、横に長く走る出っ張りを探しましょう。",
+      "feedback": "横に走る出っ張り全体が肩甲棘です。",
+      "confusions": {
+        "acromion": "そこは肩峰です。肩峰から背骨の方へ、長く続く出っ張りをたどってみましょう。",
+        "supraspinous-fossa": "そこは肩甲棘の上のくぼみ（棘上窩）です。くぼみのすぐ下を横に走る出っ張りが肩甲棘です。",
+        "infraspinous-fossa": "そこは肩甲棘の下の広いくぼみ（棘下窩）です。くぼみの上の縁を横に走る出っ張りが肩甲棘です。",
+        "superior-angle-of-scapula": "そこは上角です。上角から少し下がった所を、横に走る出っ張りを探しましょう。",
+        "inferior-angle-of-scapula": "そこは下角（いちばん下の角）です。肩甲棘は骨の上の方を横に走ります。"
+      },
+      "generic": "目印の形をもう一度見てみよう。背中側を横に走る、高い出っ張りです。"
+    },
+    {
+      "id": "name-socket",
+      "kind": "locate",
+      "targetId": "glenoid-cavity",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "prompt": "光ったところの名前は？",
+      "hint": "出っ張り・くぼみ・角のどれに見えますか？　肩甲骨の外側（腕の方）の端です。",
+      "feedback": "関節窩です。腕の骨（上腕骨）の頭を受ける面です。",
+      "choices": ["spine-of-scapula", "glenoid-cavity", "inferior-angle-of-scapula"],
+      "confusions": {
+        "spine-of-scapula": "肩甲棘は背中側の出っ張りです。光っているのは、上腕骨の頭を受けるくぼみです。",
+        "inferior-angle-of-scapula": "下角は骨のいちばん下の角です。光っているのは、外側の端にある浅いくぼみです。"
+      },
+      "generic": "光っている所が、出っ張り・くぼみ・角のどれに見えるかを確かめましょう。"
+    },
+    {
+      "id": "find-angle",
+      "kind": "point",
+      "targetId": "inferior-angle-of-scapula",
+      "view": "back",
+      "practiceViews": ["front"],
+      "hint": "骨全体を見て、下に向かって細くなっていく所を探しましょう。",
+      "feedback": "2つの縁が下で出会う角が下角です。",
+      "confusions": {
+        "superior-angle-of-scapula": "そこは上角です。骨全体を表示して、いちばん下で縁が合う所を探しましょう。",
+        "acromion": "そこは肩峰（肩の先）です。下角は骨のいちばん下にあります。",
+        "glenoid-cavity": "そこは関節窩（外側のくぼみ）です。下角は骨のいちばん下にあります。",
+        "spine-of-scapula": "そこは肩甲棘です。下角は肩甲棘よりずっと下、骨のいちばん下の角です。"
+      },
+      "generic": "骨全体に戻して、下に向かって細くなる部分を見てみましょう。"
+    }
+  ]
+}

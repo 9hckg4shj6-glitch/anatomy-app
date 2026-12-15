@@ -1,0 +1,116 @@
+import { systemById } from "../content";
+import type { Vec3 } from "../landmarks";
+import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
+import type { AppContext } from "../ui/context";
+import type { Frame, Scope } from "./types";
+
+/**
+ * 骨学の学習の3D（今ある1つの viewer に表示を頼むだけ。描画の仕組み・模型の複製は作らない）。
+ * 右の骨（本人の右＝モデルの −X。ピンも右側に打ってある）を、全身・周囲の骨・この骨だけの3つの範囲で見せる。
+ * 節をすばやく移ったとき、前の節の読み込みが後から終わって上書きしないよう、頼んだ順の番号で古い頼みを捨てる
+ */
+
+export interface StageState {
+  scope: Scope;
+  frame?: Frame;
+  view: ViewName;
+  /** 光らせる語（骨なら骨ごと、部位ならその所） */
+  glow: string[];
+  /** 重ねて薄く見せる骨（関節窩に上腕骨） */
+  overlay?: string | null;
+  /** 答え合わせ: 正解（橙）と、まちがえて選んだ所（青）・タップした点 */
+  reveal?: { correct: string; wrong: string | null; tap: { element: string; point: Vec3 } | null } | null;
+  /** 3Dに出す名前の札（答えを問う間は出さない） */
+  label?: { termId: string; text: string } | null;
+  /** 向きの目印を隠す（向きを問う間） */
+  hideCompass?: boolean;
+}
+
+/** 骨の色（強調しない骨を重ねるときの色） */
+const BONE = systemById.get("skeletal")?.color ?? "#e9dfc9";
+
+/** 動きを減らす設定なら、カメラは動かさずに切りかえる */
+export const animateCamera = (): boolean => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+
+/** モデルの右側（x < 0）の部品だけ。読み込んでいない部品は数えない（片側のピンを反対側へ写したりはしない） */
+export function rightParts(ctx: AppContext, termId: string): string[] {
+  return (ctx.index.terms[termId]?.elements ?? []).filter((element) => ctx.viewer.sideOf(element) === -1);
+}
+
+export type ApplyResult = "ok" | "stale" | "missing";
+
+export interface OsteologyStage {
+  /** 表示する。ok＝見せた、stale＝あとの頼みに替わった、missing＝右の骨の部品が無い（読み込めないときは例外） */
+  apply: (state: StageState, moveCamera?: boolean) => Promise<ApplyResult>;
+  /** 今の state の向きへ戻す（「視点を戻す」と同じ） */
+  current: () => StageState | null;
+  /** 画面を離れるとき・節を移るときの片付け（共有の viewer は壊さない） */
+  clear: () => void;
+}
+
+/** boneId の骨を見せる3D。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨） */
+export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[]): OsteologyStage {
+  const { viewer } = ctx;
+  let generation = 0;
+  let shown: StageState | null = null;
+
+  const camera = (state: StageState, parts: string[]) => {
+    const from = [...VIEW_DIRECTIONS[state.view]] as Vec3;
+    const animate = animateCamera();
+    const term = ctx.index.terms[boneId];
+    const center = viewer.partCenter(parts) ?? term.center;
+    // 3Dの上の端には向きの言葉・?・⤢・向きの目印が重なるので、少し引いて、映す物を少し下へ寄せる（注視点を上へずらす）
+    const frame = (at: Vec3, radius: number) => viewer.closeIn([at[0], at[1] + radius * 0.1, at[2]], radius, animate, from);
+    if (state.scope === "whole") {
+      const [lo, hi] = ctx.index.bounds;
+      if (state.frame === "upper") frame([0, center[1] - 0.06, center[2] * 0.5], 0.36);
+      else frame([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], (hi[1] - lo[1]) * 0.57);
+      return;
+    }
+    frame(center, term.radius * (state.scope === "around" ? 1.9 : 1.12));
+  };
+
+  const apply = async (state: StageState, moveCamera = true): Promise<ApplyResult> => {
+    const mine = ++generation;
+    await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
+    if (mine !== generation || ctx.signal.aborted) return "stale";
+    const bone = rightParts(ctx, boneId);
+    if (!bone.length) return "missing";
+    const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
+    viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay] : null);
+    if (state.reveal) {
+      viewer.reveal(state.reveal.correct, state.reveal.wrong, false, state.reveal.tap);
+    } else if (state.scope === "whole") {
+      viewer.highlight(state.glow);
+    } else {
+      viewer.highlight(state.glow, {
+        isolate: state.scope === "around",
+        keep: state.scope === "around" ? [boneId, ...neighbors] : [boneId],
+        // 重ねる骨は骨の色で半透明に（関節窩が透けて見える）
+        marks: state.overlay ? [[state.overlay, BONE]] : undefined,
+        seeThrough: !!state.overlay,
+      });
+    }
+    viewer.setLabel(state.label?.termId ?? null, state.label?.text ?? "");
+    viewer.hideCompass(!!state.hideCompass);
+    if (moveCamera) camera(state, bone);
+    shown = state;
+    return "ok";
+  };
+
+  return {
+    apply,
+    current: () => shown,
+    clear: () => {
+      generation++;
+      shown = null;
+      viewer.onPick = null;
+      viewer.onViewMoved = null;
+      viewer.select(null);
+      viewer.setLabel(null);
+      viewer.setVisibleParts(null);
+      viewer.highlight([]);
+      viewer.hideCompass(false);
+    },
+  };
+}

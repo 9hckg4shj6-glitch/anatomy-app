@@ -32,6 +32,18 @@ export async function speak(term: Pick<Term, "id" | "en">): Promise<void> {
   speechSynthesis.speak(utterance);
 }
 
+/** 鳴っている発音を止める（骨学の学習で節を移るとき・画面を離れるとき） */
+export function stopSpeaking(): void {
+  current?.pause();
+  current = null;
+  window.speechSynthesis?.cancel();
+}
+
+/** 発音を鳴らせるか（録音があるか、ブラウザの読み上げがある）。無ければ🔊を置かない */
+export async function canSpeak(term: Pick<Term, "id">): Promise<boolean> {
+  return !!(await loadAudioManifest())[term.id] || "speechSynthesis" in window;
+}
+
 /**
  * 自動で鳴らすのを止めている間か。はじめにの3語は、鳴らすかどうかを聞く前なので鳴らさない
  * （目的と覚える量の画面で選ぶ。docs/普段使い.md「はじめての人の使いにくさの見直し」）

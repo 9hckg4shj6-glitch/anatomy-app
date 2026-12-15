@@ -1,0 +1,6 @@
+{
+  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順。id は進み具合の保存に使うので変えない。docs/骨学の学習.md",
+  "lessons": [
+    { "id": "scapula-basics", "file": "upper/scapula", "region": "upper", "boneId": "scapula", "title": "肩甲骨の基本", "minutes": 5, "summary": "肩甲骨の形を見てみよう" }
+  ]
+}

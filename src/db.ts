@@ -107,10 +107,13 @@ export const db = new AnatomyDatabase();
 export const DEFAULT_STAMP = "2000-01-01T00:00:00.000Z";
 
 /**
- * 端末ごとの設定（同期しない・記録の書き出しにも入れない）: 端末ID・その日に開いたこと・「ホーム画面に追加」の案内・同期の状態（sync.…）
+ * 端末ごとの設定（同期しない・記録の書き出しにも入れない）: 端末ID・その日に開いたこと・「ホーム画面に追加」の案内・同期の状態（sync.…）・
+ * 骨学の学習の続きと講座の中の練習の結果（osteology.…。src/osteology/progress.ts。通常の学習の記録はほかの表に入るので今までどおり同期する）
  */
 const DEVICE_SETTINGS = new Set(["deviceId", "profileSeenDay", "installHintClosed", "installGuideSkipped"]);
-export const isDeviceSetting = (key: string): boolean => DEVICE_SETTINGS.has(key) || key.startsWith("sync.");
+/** 骨学の学習の端末ごとの記録のキーの頭 */
+export const OSTEOLOGY_PREFIX = "osteology.";
+export const isDeviceSetting = (key: string): boolean => DEVICE_SETTINGS.has(key) || key.startsWith("sync.") || key.startsWith(OSTEOLOGY_PREFIX);
 
 /** FNV-1a（端末によらず同じ値。束を決める） */
 function hash(text: string): number {

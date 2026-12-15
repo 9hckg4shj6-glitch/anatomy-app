@@ -11,6 +11,7 @@ import { tabIntro } from "./tab-intro";
 
 /** 学び方の一覧の絵（線で描く。色は CSS の currentColor） */
 export const ICONS = {
+  bone: `<circle cx="5.9" cy="15.6" r="2.2"/><circle cx="8.4" cy="18.1" r="2.2"/><circle cx="15.6" cy="5.9" r="2.2"/><circle cx="18.1" cy="8.4" r="2.2"/><path d="m8.1 14.1 6-6M9.9 15.9l6-6"/>`,
   lessons: `<path d="M12 6.5C10 5 7.3 4.5 4 4.8v13.4c3.3-.3 6 .2 8 1.7 2-1.5 4.7-2 8-1.7V4.8c-3.3-.3-6 .2-8 1.7Z"/><path d="M12 6.5v13.4"/>`,
   drill: `<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="1" fill="currentColor"/>`,
   exam: `<rect x="5" y="4" width="14" height="17" rx="2.2"/><path d="M9 3h6v2.5H9z"/><path d="m8.8 13.2 2.2 2.2 4.2-4.4"/>`,
@@ -133,6 +134,8 @@ export async function studyHub(ctx: AppContext): Promise<void> {
   const plates = organs.reduce((sum, organ) => sum + organ.plates.length, 0);
   const ways = [
     itemRow("#/lessons", "lessons", "#a8572f", fresh ? "すべてのレッスン" : "レッスン", "新しい語を3Dで1語ずつ覚える。系統ごとに選ぶ"),
+    // 骨学の学習（docs/骨学の学習.md）: どのコースでも出す。骨学試験（名前で使える人を絞る）とは別
+    itemRow("#/osteology", "bone", "#8a6d3b", "骨学の学習", "骨を回して、形と名前を覚えよう"),
     itemRow("#/organs", "organ", "#c2493a", "臓器の図", `心臓・肺・脳などを立体と平面図（${plates}枚）で。細胞と組織・発生も`),
     fresh
       ? lockedRow("drill", "#6b5fb5", "演習", "レッスンを1つ学ぶと使えます。終えた範囲を試験の前に解き直す")

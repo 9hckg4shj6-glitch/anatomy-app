@@ -3315,3 +3315,41 @@ body.motion-names-none .stage-tag { display: none; }
 .motion-marks li { display: flex; align-items: baseline; gap: 8px; font-size: 14px; line-height: 1.5; }
 .motion-marks li i { flex: none; width: 10px; height: 10px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); transform: translateY(1px); }
 .motion-marks li.plain { padding-left: 18px; color: var(--muted); font-size: 13px; }
+
+/* 骨学の学習（#/osteology。src/ui/osteology.ts・osteology-lesson.ts。docs/骨学の学習.md） */
+.ost-title { margin: 4px 0 8px; font-size: 20px; }
+.ost-term { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
+.ost-term-ja { font-size: 24px; font-weight: 700; ruby-position: over; }
+.ost-term-ja rt { font-size: 13px; font-weight: 400; color: var(--muted); }
+.ost-term-en { color: var(--muted); font-size: 15px; }
+.ost-term .speak { width: 44px; height: 44px; }
+.ost-cue { font-size: 17px; line-height: 1.7; margin: 0 0 10px; }
+.ost-alt-cue { min-height: 0; margin: 0 0 10px; padding: 0; color: var(--ink-2); line-height: 1.6; }
+.ost-alt-cue:not(:empty) { padding: 8px 12px; border-left: 3px solid var(--highlight); background: var(--hl-tint); border-radius: 0 8px 8px 0; }
+.ost-hint:not(:empty) { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--warm-tint); border: 1px solid var(--warm-line); line-height: 1.6; }
+.ost-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.ost-actions:empty { display: none; }
+.ost-actions > .ghost-button { min-height: 44px; flex: 1 1 auto; }
+.ost-actions > .ghost-button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.ost-more { margin: 0 0 12px; }
+.ost-more summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--accent); font-weight: 600; }
+.ost-more p { line-height: 1.7; margin: 0 0 8px; }
+.ost-two { grid-template-columns: 1fr 1fr; }
+.ost-legend { list-style: none; margin: 0 0 10px; padding: 0; display: grid; gap: 4px; font-size: 15px; }
+.ost-legend li { display: flex; align-items: center; gap: 8px; }
+/* 3Dの色と同じ（src/viewer.ts の HIGHLIGHT・WRONG） */
+.ost-dot { flex: none; width: 12px; height: 12px; border-radius: 50%; box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+.ost-dot.is-target { background: #ff7a1a; }
+.ost-dot.is-picked { background: #3d7bd9; }
+.ost-summary { margin: 0 0 12px; padding-left: 1.2em; line-height: 1.8; }
+.ost-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.ost-chips .chip { min-height: 44px; }
+.ost-scopes { display: flex; gap: 6px; }
+.ost-scopes .chip { min-height: 40px; }
+.ost-trouble { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--ng); background: color-mix(in srgb, var(--ng) 8%, var(--surface)); }
+.ost-trouble p { margin: 0 0 4px; }
+.ost-trouble .nav-row { margin-top: 8px; }
+.ost-unsaved { margin: 0 0 10px; color: var(--ng-ink); font-size: 14px; }
+.ost-again-title { margin: 6px 0 10px; font-size: 17px; font-weight: 700; }
+.ost-again .ghost-button { display: flex; justify-content: center; min-height: 48px; }
+.ost-device-note { font-size: 13px; }

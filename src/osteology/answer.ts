@@ -1,0 +1,61 @@
+import { pins } from "../content";
+import { hitsPin, type Vec3 } from "../landmarks";
+import { shuffle } from "../study";
+import type { Check } from "./types";
+
+/**
+ * 骨学の学習の答え合わせ（画面から切り離した純粋な判定。tests/osteology-answer.test.ts）。
+ * タップの当たり外れは通常の問題（src/ui/quiz.ts の名前→位置）と同じ hitsPin（ピンの範囲＋許す幅 TAP_TOLERANCE）で決める
+ */
+
+export type TapResult =
+  /** 背景・骨の外（まちがいにしない） */
+  | { kind: "none" }
+  | { kind: "correct" }
+  /** picked は押した所の部位（1つに決まるときだけ。境目・入れ子で決まらなければ null） */
+  | { kind: "wrong"; picked: string | null };
+
+/**
+ * タップを判定する。bone はその骨の部品（右と左。ピンは右側にあり、左は折り返して比べる）。
+ * 骨の外のタップは none。正解の範囲（通常の問題と同じ許す幅）の中を最優先する。
+ * 外なら names（名前を言ってよい同じ骨の部位）のうち、押した所がその部位だと言い切れるものがちょうど1つのときだけ、その部位を押したとみなす。
+ * 言い切れる＝許す幅なしでピンの範囲の中にあり、押した面の向き（normal）がピンの面の向きと大きく違わない（内積 0.7 より大。棘上窩と肩甲棘の後ろの面のように、
+ * 点と半径だけでは境目で重なる部位を、別の部位だと断定しないため）
+ */
+export function judgeTap(tap: { element: string; point: Vec3; normal?: Vec3 | null } | null, targetId: string, bone: string[], names: string[]): TapResult {
+  if (!tap || !bone.includes(tap.element)) return { kind: "none" };
+  const pin = pins[targetId];
+  if (pin && hitsPin(tap.point, pin)) return { kind: "correct" };
+  const facing = (id: string) => {
+    const n = pins[id]?.n;
+    if (!n || !tap.normal) return true;
+    // ピンは右側にあるので、左側（x > 0）のタップは向きも折り返して比べる
+    const m: Vec3 = tap.point[0] > 0 ? [-tap.normal[0], tap.normal[1], tap.normal[2]] : tap.normal;
+    return n[0] * m[0] + n[1] * m[1] + n[2] * m[2] > 0.7;
+  };
+  const hits = names.filter((id) => id !== targetId && pins[id] && hitsPin(tap.point, pins[id], 0) && facing(id));
+  return { kind: "wrong", picked: hits.length === 1 ? hits[0] : null };
+}
+
+/** まちがえたときの説明（押した所が分かればその説明、分からなければ形を見直す一言） */
+export function wrongText(check: Check, picked: string | null): string {
+  return (picked && check.confusions?.[picked]) || check.generic;
+}
+
+/** 名前を言ってよい部位（この問題のまちがいの説明がある部位と、授業の目印） */
+export function nameable(check: Check, targetIds: string[]): string[] {
+  return [...new Set([...Object.keys(check.confusions ?? {}), ...targetIds])].filter((id) => id !== check.targetId);
+}
+
+/** 選択肢の並び（毎回まぜる。位置で覚えないように） */
+export function choiceOrder(check: Check, random: () => number = Math.random): string[] {
+  return shuffle(check.choices ?? [], random);
+}
+
+/**
+ * ヒントの段（形のヒント → 見やすい向き）。答えの場所は「見本を見る」。
+ * 練習で別の向き（shownView）から出しているときだけ、授業で見た向き（check.view）へ戻すヒントがある
+ */
+export function hintSteps(check: Check, shownView: string): ("shape" | "view")[] {
+  return shownView !== check.view ? ["shape", "view"] : ["shape"];
+}

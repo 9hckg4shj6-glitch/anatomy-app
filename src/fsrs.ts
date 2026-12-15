@@ -94,13 +94,18 @@ export async function recordReview(
   return recorded;
 }
 
-async function writeReview(
+/**
+ * 1回の答えの記録（解いた記録と次の出題）を書く。トランザクションの中から呼ぶ（schedules と reviewEvents を含むもの）。
+ * 通知（anatomy:reviewed）は出さないので、書き終えた側で出す。骨学の学習（src/osteology/progress.ts）は、
+ * 講座の初めの答え・学んだ語と同じトランザクションで書くためにこれを使う
+ */
+export async function putReview(
   termId: string,
   facet: Facet,
   rating: Grade,
   options: { durationMs: number | null; source: ReviewEvent["source"] },
   at: Date,
-): Promise<{ schedule: StoredSchedule; undo: () => Promise<void> }> {
+): Promise<{ schedule: StoredSchedule; event: ReviewEvent; previous: StoredSchedule | undefined }> {
   const cardId = `${termId}:${facet}`;
   const previous = await db.schedules.get(cardId);
   const schedule = nextSchedule(previous, termId, facet, rating, at);
@@ -115,10 +120,20 @@ async function writeReview(
     isNew: !previous || previous.state === State.New,
     source: options.source,
   };
-  await db.transaction("rw", db.schedules, db.reviewEvents, async () => {
-    await db.reviewEvents.add(event);
-    await db.schedules.put(schedule);
-  });
+  await db.reviewEvents.add(event);
+  await db.schedules.put(schedule);
+  return { schedule, event, previous };
+}
+
+async function writeReview(
+  termId: string,
+  facet: Facet,
+  rating: Grade,
+  options: { durationMs: number | null; source: ReviewEvent["source"] },
+  at: Date,
+): Promise<{ schedule: StoredSchedule; undo: () => Promise<void> }> {
+  const { schedule, event, previous } = await db.transaction("rw", db.schedules, db.reviewEvents, () => putReview(termId, facet, rating, options, at));
+  const cardId = event.cardId;
   window.dispatchEvent(new CustomEvent("anatomy:reviewed"));
   const undo = async () => {
     await db.transaction("rw", db.schedules, db.reviewEvents, async () => {
