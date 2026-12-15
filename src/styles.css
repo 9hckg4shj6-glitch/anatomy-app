@@ -129,14 +129,14 @@ a.crumb::after { content: " ›"; color: var(--muted); font-weight: 400; }
   color: var(--ink); text-decoration: none; flex: none;
 }
 .topbar-search svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; }
-.topbar-search:hover { background: var(--bg); }
+@media (hover: hover) { .topbar-search:hover { background: var(--bg); } }
 /* 設定の歯車（2026-12-12 に下のタブから移した）。設定・出典などを開いている間は色を付ける（src/main.ts の showCrumbs） */
 .topbar-settings {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; margin-left: -8px; border-radius: 50%;
   color: var(--ink); text-decoration: none; flex: none;
 }
 .topbar-settings svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; }
-.topbar-settings:hover { background: var(--bg); }
+@media (hover: hover) { .topbar-settings:hover { background: var(--bg); } }
 .topbar-settings[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
 body.no-tabs .topbar-settings, body.is-trial .topbar-settings { display: none; }
 
@@ -684,7 +684,7 @@ a.term-row { color: var(--ink); text-decoration: none; }
   border: 1px solid var(--line-strong); border-radius: 999px; background: #fff; color: #1f1f1f; font-size: 15px; font-weight: 600; cursor: pointer;
 }
 .google-button svg { width: 18px; height: 18px; flex: none; }
-.google-button:hover { background: #f7f5ef; }
+@media (hover: hover) { .google-button:hover { background: #f7f5ef; } }
 .google-button:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 /* はじめに: ほかの端末で使っている人のログイン */
 .start-signin { display: flex; flex-direction: column; align-items: center; margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -783,7 +783,7 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .organ-switch a.ghost-button { text-decoration: none; display: inline-flex; align-items: center; }
 .organ-legend { display: grid; grid-template-columns: 1fr 1fr; gap: 4px 10px; margin: 8px 0; }
 .legend-item { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 4px 6px; border: 0; border-radius: 8px; background: none; color: var(--ink); font-size: 14px; text-align: left; cursor: pointer; }
-.legend-item:hover { background: var(--surface); }
+@media (hover: hover) { .legend-item:hover { background: var(--surface); } }
 .legend-item .en { color: var(--muted); font-size: 13px; }
 .switch-row { display: flex; align-items: center; gap: 8px; min-height: 40px; margin-top: 10px; font-size: 15px; }
 .switch-row input { width: 20px; height: 20px; }
@@ -827,7 +827,7 @@ a.term-row { color: var(--ink); text-decoration: none; }
   border: 0; border-radius: 6px; background: none; color: var(--ink); text-align: left; cursor: pointer; line-height: 1.15;
 }
 .plate-label.left { align-items: flex-end; text-align: right; }
-.plate-label:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); }
+@media (hover: hover) { .plate-label:hover { background: color-mix(in srgb, var(--surface) 70%, transparent); } }
 .plate-label.on { background: var(--hl-tint); box-shadow: inset 0 0 0 1.5px var(--highlight); }
 .plate-label.hidden-name .plate-ja { color: var(--muted); }
 .plate-ja { font-size: 14.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
@@ -970,10 +970,9 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .home-primary {
   display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 12px 20px; border-radius: 12px;
   background: var(--accent); color: var(--accent-ink); font-size: 16px; font-weight: 700; text-decoration: none;
-  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent) 85%, black); transition: background 0.15s, transform 0.15s;
+  box-shadow: 0 10px 20px -12px color-mix(in srgb, var(--accent) 85%, black);
 }
 .home-primary::after { content: "→"; flex: none; font-size: 18px; }
-.home-primary:active { transform: scale(0.985); }
 .home-note { margin: 12px 0 0; font-size: 14px; line-height: 1.6; color: var(--muted); }
 .home-list { margin: 0; padding: 4px 0; list-style: none; }
 .home-list li + li .home-item::before { content: ""; position: absolute; top: 0; left: 66px; right: 0; border-top: 1px solid var(--line); }
@@ -1502,7 +1501,7 @@ body.no-tabs .topbar-help { display: none; }
 body.no-tabs .topbar-search { margin-left: auto; }
 .topbar-help + .topbar-search { margin-left: 0; }
 .topbar-help svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
-.topbar-help:hover { background: var(--bg); }
+@media (hover: hover) { .topbar-help:hover { background: var(--bg); } }
 /* スマホでは上の帯に歯車も並ぶので、「使い方」は印だけにする（名前は aria-label と title） */
 @media (max-width: 559px) {
   .topbar { gap: 8px; }
@@ -1531,10 +1530,10 @@ body.no-tabs .topbar-search { margin-left: auto; }
 .home-item.locked::after { content: none; }
 .home-item.locked .home-item-icon { filter: grayscale(1); opacity: 0.55; }
 .home-item.locked .home-item-title { color: var(--muted); }
-.home-item.locked:hover { background: none; color: var(--ink); }
+@media (hover: hover) { .home-item.locked:hover { background: none; color: var(--ink); } }
 /* 設定を変えれば使える学び方（押すとその設定へ） */
 .home-item.locked.can-unlock { cursor: pointer; }
-.home-item.locked.can-unlock:hover { background: var(--bg); }
+@media (hover: hover) { .home-item.locked.can-unlock:hover { background: var(--bg); } }
 .home-item-go { display: block; margin-top: 2px; font-size: 14px; font-weight: 700; color: var(--accent); }
 /* 学ぶの鍵の付いた学び方から開いた設定のコースの所（#/settings/course） */
 .set-group.is-pointed { scroll-margin-top: calc(var(--header) + var(--safe-top) + 12px); }
@@ -1652,7 +1651,7 @@ body.no-tabs .topbar-search { margin-left: auto; }
   display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink); text-decoration: none;
 }
-.organ-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+@media (hover: hover) { .organ-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
 .organ-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .organ-thumb { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; background: #fbf8f0; border-bottom: 1px solid var(--line); }
 /* 平面図の無い臓器（肺区域）は、3Dだけであることを絵の所に */
@@ -1684,7 +1683,7 @@ body.no-tabs .topbar-search { margin-left: auto; }
   position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 10px; border: 1px solid var(--line);
   background: var(--surface); color: var(--ink); text-decoration: none;
 }
-.fig-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+@media (hover: hover) { .fig-card:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
 .fig-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .fig-card.on { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); }
 .fig-card.on .fig-title { font-weight: 800; }
@@ -1920,7 +1919,7 @@ a.set-profile .set-value::after { content: " ›"; color: var(--chev); font-weig
   display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin-left: -2px; border: 0; border-radius: 50%;
   background: none; color: var(--muted); font-size: 17px; line-height: 1; cursor: pointer;
 }
-.drill-picked-x:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); }
+@media (hover: hover) { .drill-picked-x:hover { background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); } }
 .drill-picked-more { margin: 8px 0 0; font-size: 13.5px; color: var(--muted); }
 /* どこから選ぶか（学んだ語から／すべての語から）の大きなカード2枚。選んでいる方を色と✓で強調 */
 .drill-modes { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 16px; }
@@ -1930,7 +1929,7 @@ a.set-profile .set-value::after { content: " ›"; color: var(--chev); font-weig
   background: var(--surface); color: var(--ink); text-align: left; font: inherit; cursor: pointer;
   box-shadow: 0 1px 2px rgb(43 42 39 / 0.04), 0 10px 24px -18px rgb(43 42 39 / 0.3); -webkit-tap-highlight-color: transparent;
 }
-.drill-mode:not(:disabled):not(.is-on):hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+@media (hover: hover) { .drill-mode:not(:disabled):not(.is-on):hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
 .drill-mode:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 45%, transparent); outline-offset: 2px; }
 .drill-mode.is-on {
   border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface));
@@ -2281,7 +2280,7 @@ body.motion-quiz .motion-steps li.on { background: none; }
 .motion-flow li { padding: 0; }
 .motion-flow li::marker { color: var(--muted); font-weight: 700; }
 .motion-flow-item { width: 100%; padding: 5px 8px; border: none; border-radius: 8px; background: none; color: var(--ink); font: inherit; font-size: 14px; text-align: left; cursor: pointer; }
-.motion-flow-item:hover { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); }
+@media (hover: hover) { .motion-flow-item:hover { background: color-mix(in srgb, var(--ink) 6%, var(--surface)); } }
 .motion-flow li.done .motion-flow-item { color: var(--muted); }
 .motion-flow li.on .motion-flow-item { font-weight: 700; }
 .motion-points { margin: 0 0 12px; padding-left: 20px; }
@@ -2603,7 +2602,6 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; margin-top: 14px; padding: 10px 18px; border: 0; border-radius: 16px;
   background: #c83a2f; color: #fff; text-align: left; cursor: pointer; box-shadow: 0 10px 20px -12px #7a1f18; transition: transform 0.15s, background 0.15s;
 }
-.cut-button:active { transform: scale(0.985); }
 .cut-button.is-done { background: var(--surface); color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
 .cut-button-mark { flex: none; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: rgb(255 255 255 / 0.18); font-size: 22px; }
 .cut-button.is-done .cut-button-mark { background: var(--bg); }
@@ -2674,7 +2672,6 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border-radius: 10px; text-align: left;
   border: 1px solid rgb(255 255 255 / 0.28); background: #f7f4ee; color: #1f1d1a; font-size: 15px; font-weight: 700; cursor: pointer;
 }
-.journey-option:active { transform: scale(0.98); }
 .journey-option.wrong { background: rgb(194 73 58 / 0.25); color: rgb(241 238 232 / 0.7); border-color: rgb(194 73 58 / 0.6); text-decoration: line-through; cursor: default; }
 .journey-key {
   flex: none; display: inline-grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: rgb(31 29 26 / 0.12);
@@ -2952,7 +2949,7 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
 .ecg-example-list { padding: 0; overflow: hidden; list-style: none; margin: 4px 0 8px; }
 .ecg-example-list li + li { border-top: 1px solid var(--line); }
 .ecg-example-row { display: flex; align-items: center; gap: 12px; padding: 10px 14px; color: var(--ink); text-decoration: none; }
-.ecg-example-row:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); }
+@media (hover: hover) { .ecg-example-row:hover { background: color-mix(in srgb, var(--accent) 6%, var(--surface)); } }
 .ecg-example-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; line-height: 1.45; }
 .ecg-example-text .muted { font-size: 13px; }
 .ecg-thumb { flex: none; width: 104px; height: 32px; border-radius: 6px; border: 1px solid var(--line); background: var(--ecg-bg); }
@@ -3190,7 +3187,7 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
   background: color-mix(in srgb, var(--word) 12%, transparent); color: inherit; font: inherit; line-height: inherit; cursor: pointer;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.ecg-watch-word:hover { background: color-mix(in srgb, var(--word) 24%, transparent); }
+@media (hover: hover) { .ecg-watch-word:hover { background: color-mix(in srgb, var(--word) 24%, transparent); } }
 .ecg-watch-word:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 .ecg-live-watch-hint { margin: 4px 0 0; font-size: 12.5px; color: var(--muted); }
 .ecg-step-button.zoom { padding: 0 10px; font-size: 13px; }

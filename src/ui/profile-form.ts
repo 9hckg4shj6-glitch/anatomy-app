@@ -1,6 +1,7 @@
 import { h } from "../dom";
 import { cleanText, type Profile } from "../profile";
 import { FACULTIES, GRADES, MED_UNIVERSITIES, OTHER_GRADE, REGIONS } from "../universities";
+import { sheetDrag } from "./sheet-drag";
 
 type Field = "university" | "faculty" | "grade";
 
@@ -126,4 +127,5 @@ function openSheet(field: Field, current: string, pick: (value: string) => void,
   dialog.append(head, body);
   document.body.append(dialog);
   dialog.showModal();
+  sheetDrag(dialog, close);
 }

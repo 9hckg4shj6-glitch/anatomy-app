@@ -1,0 +1,119 @@
+/*
+ * 操作の手ざわりと組版の土台（2026-12-15。docs/デザインの土台.md）
+ *
+ * GitHub の次の作例を基準に、全部の画面に共通する細部をそろえる。画面ごとの配置や色は styles.css のまま。
+ * - vercel-labs/web-interface-guidelines: フォーカスは :focus-visible で必ず見せる・ホバーは (hover: hover) の中だけ・
+ *   touch-action: manipulation・tap highlight は意図して決める・動きは transform と opacity だけ・prefers-reduced-motion を守る
+ * - emilkowalski/vaul と emil-design-eng: 押したら scale(0.97)・160ms・強い ease-out。シートは iOS と同じ曲線で下から、
+ *   指で下げて閉じる（src/ui/sheet-drag.ts）。ease-in は使わない。閉じる動きは開く動きより速く
+ * - google/budoux: 日本語の見出し・ボタン・短い文は文節で改行する（src/phrase.ts が <wbr> を入れ、.phrase を付ける）
+ * - radix-ui/colors の考え方: 選んだ所・押した所の色は、地の色に --accent を混ぜた段（color-mix）で作る
+ *
+ * 部品の規則より弱く当てる（:where で詳しさ 0）。部品で決めているものは部品の方が勝つ。
+ */
+:root {
+  /* 動きの曲線（Emil Kowalski）。出入り・押す: ease-out、画面の上での移動: ease-in-out、シート: iOS のシート（Ionic） */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --ease-sheet: cubic-bezier(0.32, 0.72, 0, 1);
+  --press-scale: 0.97;
+  --focus-ring: color-mix(in srgb, var(--accent) 75%, transparent);
+  /* iOS の灰色のタップの光は、押した手ごたえを自前で付けていない所だけ、色を地に合わせて薄く残す */
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--accent) 14%, transparent);
+  /* 日本語の禁則: 小さい「っ」「ゃ」や「ー」を行の頭に置かない */
+  line-break: strict;
+}
+
+/* ---------------------------------------------------------------- 押せる所 */
+/* ダブルタップで拡大しない（押した瞬間に反応する）。3Dの中は .stage の touch-action: none が優先される */
+:where(a[href], button, summary, label, select, input, textarea, [role="button"], [role="tab"], [role="option"]) { touch-action: manipulation; }
+
+/* ボタン・札・カード: 押すと少し縮む（指の下で沈む手ごたえ）。色の切り替えも同じ曲線で */
+:where(
+  .primary, .ghost-button, .chip, .choice, .home-primary, .course-chip, .look-system, .system-option, .organ-card, .fig-card,
+  .drill-mode, .drill-preset, .journey-option, .cut-button, .etym-tile, .speak, .sheet-grade, .stage-reset, .stage-help, .stage-expand,
+  .tab-intro-close, .system-nudge-close, .stage-tip-close, .google-button, .start-install, .home-notice
+) {
+  -webkit-tap-highlight-color: transparent;
+  transition-property: scale, background-color, border-color, color, box-shadow, opacity;
+  transition-duration: 160ms;
+  transition-timing-function: var(--ease-out);
+}
+:where(
+  .primary, .ghost-button, .chip, .choice, .home-primary, .course-chip, .look-system, .system-option, .organ-card, .fig-card,
+  .drill-mode, .drill-preset, .journey-option, .cut-button, .etym-tile, .speak, .sheet-grade, .stage-reset, .stage-help, .stage-expand,
+  .tab-intro-close, .system-nudge-close, .stage-tip-close, .google-button, .start-install, .home-notice
+):active:not(:disabled, [aria-disabled="true"], .is-disabled) { scale: var(--press-scale); }
+
+/* 横いっぱいの行（一覧・設定・シートの選択肢）: 縮めずに地を少し濃く */
+:where(.home-item, .set-row, .sheet-option, .pick-row, .profile-row, .drawing-row, .legend-item, .route-step, .look-row, .ecg-example-row, .drill-sys-row, .pick-open, .stage-unfold) {
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+}
+:where(.sheet-option, .pick-row, .profile-row, .drawing-row, .legend-item, .route-step, .look-row, .ecg-example-row, .stage-unfold):active {
+  background-color: color-mix(in srgb, var(--ink) 5%, transparent);
+}
+
+/* ---------------------------------------------------------------- フォーカス（キーボード・iPad のキーボード） */
+:focus-visible { outline: 2.5px solid var(--focus-ring); outline-offset: 2px; }
+:where(input, textarea, select):focus-visible { outline-offset: 0; }
+/* 暗い3Dの上のボタンは白い輪で */
+.stage :focus-visible { outline-color: rgb(255 255 255 / 0.85); }
+
+/* ---------------------------------------------------------------- 日本語の組版 */
+/* 見出し: 字詰め（palt）で締め、行の長さをそろえる。文: 最後の行に1〜2字だけ残さない */
+:where(h1, h2, h3, h4, .home-title, .home-primary-title, .study-next-title, .sheet-title, .home-caption-title) {
+  font-feature-settings: "palt";
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+:where(p, li, dd, .home-note, .muted) { text-wrap: pretty; }
+/* 文節で区切った所（src/phrase.ts）だけで改行する。入りきらない長い語は字の間で折る */
+.phrase { word-break: keep-all; overflow-wrap: anywhere; }
+
+::selection { background: color-mix(in srgb, var(--accent) 24%, transparent); }
+
+/* ---------------------------------------------------------------- 下のタブ（スマホ） */
+/* 選んだタブはアイコンの後ろに丸い札（iOS 26・Material 3 のタブと同じ合図）。色だけより見分けやすい */
+@media (max-width: 767px) and (orientation: portrait), (max-width: 767px) and (min-height: 541px) {
+  .tabbar {
+    background: color-mix(in srgb, var(--surface) 86%, transparent);
+    -webkit-backdrop-filter: saturate(1.6) blur(18px); backdrop-filter: saturate(1.6) blur(18px);
+  }
+  .tab { -webkit-tap-highlight-color: transparent; gap: 2px; }
+  .tab svg {
+    box-sizing: content-box; padding: 4px 18px; border-radius: 999px;
+    transition: background-color 200ms var(--ease-out), scale 160ms var(--ease-out);
+  }
+  .tab[aria-current="page"] svg { background: color-mix(in srgb, var(--accent) 14%, transparent); stroke-width: 2.1; }
+  .tab:active svg { scale: 0.92; }
+}
+
+/* ---------------------------------------------------------------- 下から出るシート */
+@media (prefers-reduced-motion: no-preference) {
+  dialog.sheet[open] { animation: sheet-in 480ms var(--ease-sheet); }
+  dialog.sheet[open]::backdrop { animation: sheet-fade 320ms var(--ease-out); }
+  @media (min-width: 760px) {
+    dialog.sheet[open] { animation: sheet-pop 260ms var(--ease-out); }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  dialog.sheet[open], dialog.sheet[open]::backdrop { animation: sheet-fade 180ms ease; }
+}
+@keyframes sheet-in { from { translate: 0 100%; } }
+@keyframes sheet-pop { from { opacity: 0; scale: 0.96; } }
+@keyframes sheet-fade { from { opacity: 0; } }
+/* 指でつまむ所（つまみと題の行）。縦の動きはアプリが受け持つ */
+@media (max-width: 759px) {
+  dialog.sheet .sheet-head { touch-action: none; cursor: grab; }
+  dialog.sheet.is-dragging { transition: none; user-select: none; -webkit-user-select: none; }
+}
+
+/* ---------------------------------------------------------------- 答え合わせ */
+/* 正解は軽く出て、まちがいは横に小さくゆれる（どちらも 0.4 秒以内。動きを減らす設定では色だけ） */
+@media (prefers-reduced-motion: no-preference) {
+  .result { animation: result-in 260ms var(--ease-out) both; }
+  .result.ng { animation: result-in 260ms var(--ease-out) both, result-shake 360ms 60ms var(--ease-out); }
+}
+@keyframes result-in { from { opacity: 0; scale: 0.96; } }
+@keyframes result-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }

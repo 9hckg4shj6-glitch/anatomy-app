@@ -1,4 +1,5 @@
 import "./styles.css";
+import "./polish.css";
 import { isPlateUnit, loadModelIndex, organOfLesson, systemById } from "./content";
 import { courseLesson, isBeginner } from "./course";
 import { loadPreferences } from "./settings";
@@ -33,6 +34,7 @@ import { stageTip } from "./ui/stage-tip";
 import { AnatomyViewer } from "./viewer";
 import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-version";
 import { hideSplash, watchTheme } from "./theme";
+import { startPhraseBreaks } from "./phrase";
 
 // 画面の明るさ（設定の「画面の明るさ」。端末に合わせるときは端末の切りかえも追う）
 watchTheme();
@@ -222,6 +224,10 @@ if (serviceWorker?.controller) {
 // ホーム画面のアプリは開き直しても読み込み直さないことが多いので、画面に戻ってきたときにも確かめる
 startServiceWorker();
 void checkForUpdate();
+// 日本語の見出し・ボタンを文節で改行する（src/phrase.ts。BudouX は初めの表示のあとに読む）
+startPhraseBreaks();
+// iOS の Safari は、どこかに touchstart が無いと押している間の :active が付かない（押した手ごたえ。src/polish.css）
+document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("visibilitychange", () => {
   if (document.visibilityState === "visible") void checkForUpdate();
 });

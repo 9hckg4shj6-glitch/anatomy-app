@@ -2,6 +2,7 @@ import type { SystemInfo } from "../content";
 import { db, nowIso } from "../db";
 import { coachTurn } from "./coach";
 import { h } from "../dom";
+import { sheetDrag } from "./sheet-drag";
 
 /** db.settings のキー。自分で系統を一度でも切り替えたら true（それまで「ほかの系統もある」の吹き出しを出す） */
 export const SYSTEM_PICKED_KEY = "systemPicked";
@@ -150,4 +151,5 @@ function openSheet(list: SystemInfo[], current: string, pick: (systemId: string)
   );
   document.body.append(dialog);
   dialog.showModal();
+  sheetDrag(dialog, close);
 }

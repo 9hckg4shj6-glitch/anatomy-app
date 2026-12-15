@@ -24,3 +24,11 @@ declare module "n8ao" {
     setQualityMode(mode: "Performance" | "Low" | "Medium" | "High" | "Ultra"): void;
   }
 }
+
+// BudouX の中のファイル（vite.config.ts の別名。src/phrase-parser.ts）
+declare module "budoux-parser" {
+  export { Parser } from "budoux";
+}
+declare module "budoux-ja" {
+  export const model: { [key: string]: { [key: string]: number } };
+}
