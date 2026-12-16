@@ -25,7 +25,13 @@
     "fibula",
     "metacarpals",
     "phalanges-hand",
-    "phalanges-foot"
+    "phalanges-foot",
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "proximal-phalanges-of-foot",
+    "middle-phalanges-of-foot",
+    "distal-phalanges-of-foot"
   ],
   "steps": [
     {
@@ -152,6 +158,60 @@
       ]
     },
     {
+      "id": "count",
+      "kind": "intro",
+      "title": "8個と7個を見くらべる",
+      "cue": "右の手首の手根骨を光らせました。取り出して、足根骨と数をくらべましょう。手根骨は8個、足根骨は7個です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals"
+      ],
+      "side": "right",
+      "glow": [
+        "carpal-bones"
+      ],
+      "more": [
+        "手根骨は小さな骨が4個ずつ2列に並びます。足根骨は後ろの距骨・踵骨が大きく、体重を受けます。"
+      ],
+      "alt": [
+        {
+          "id": "carpal",
+          "label": "手根骨だけを取り出す",
+          "scope": "single",
+          "bone": "carpal-bones",
+          "view": "front",
+          "glow": [],
+          "cue": "手根骨だけにすると、小さな骨が4個ずつ2列、あわせて8個。豆状骨は三角骨の手のひら側に重なっています。"
+        },
+        {
+          "id": "tarsal",
+          "label": "足根骨だけを取り出す",
+          "scope": "single",
+          "bone": "tarsal-bones",
+          "view": "above",
+          "glow": [],
+          "cue": "足根骨は7個。後ろに距骨と踵骨、その前に舟状骨と立方骨、さらに前に3つの楔状骨。手根骨より大きく、数は1個少ない。"
+        },
+        {
+          "id": "back",
+          "label": "全身に戻す",
+          "scope": "whole",
+          "bone": "humerus",
+          "view": "front",
+          "glow": [
+            "carpal-bones"
+          ],
+          "focus": [
+            "carpal-bones",
+            "metacarpals"
+          ],
+          "cue": "手首の8個と足首の7個。数と大きさが、手と足の役目のちがいを表しています。"
+        }
+      ]
+    },
+    {
       "id": "meta",
       "kind": "compare",
       "title": "5本の骨",
@@ -198,6 +258,49 @@
       ]
     },
     {
+      "id": "segments",
+      "kind": "intro",
+      "title": "指の3つの骨（手）",
+      "cue": "指の骨は、付け根から基節骨・中節骨・末節骨。親指には中節骨がありません。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "more": [
+        "基節（proximal）は「体に近い」、末節（distal）は「遠い」、中節（middle）は「まん中」。",
+        "親指（母指）は2個、ほかの4本は3個ずつで、2＋3×4＝14個。"
+      ]
+    },
+    {
+      "id": "toe-segments",
+      "kind": "intro",
+      "title": "指の3つの骨（足）",
+      "cue": "足の趾（足の指）も、付け根から基節骨・中節骨・末節骨。手と同じ色で塗っています。母趾（足の親指）には中節骨がありません。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "proximal-phalanges-of-foot",
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot"
+      ],
+      "more": [
+        "手の指と同じく、基節骨5・中節骨4・末節骨5で14個です。"
+      ]
+    },
+    {
       "id": "recall",
       "kind": "recall",
       "title": "思い出す",
@@ -221,7 +324,7 @@
       "id": "wrap",
       "kind": "wrap",
       "title": "まとめ",
-      "cue": "帯（上肢帯・寛骨）→ 1本（上腕骨・大腿骨）→ 2本（橈骨と尺骨・脛骨と腓骨）→ 手根骨8・足根骨7 → 中手骨・中足骨 → 指骨。",
+      "cue": "帯（上肢帯・寛骨）→ 1本（上腕骨・大腿骨）→ 2本（橈骨と尺骨・脛骨と腓骨）→ 手根骨8・足根骨7 → 中手骨・中足骨 → 指骨（基節骨・中節骨・末節骨。親指だけ中節骨なし）。",
       "more": [
         "下の名前を押すと、その骨をもう一度見られます。"
       ],
@@ -248,7 +351,12 @@
       ],
       "hint": "tarsal は「足の裏・平たい面」。",
       "feedback": "tarsal bones は足根骨。足首からかかとの7個の骨です。",
-      "generic": "carpal＝手根骨（手首）、tarsal＝足根骨（足首）。meta- が付くと、その次の中手骨・中足骨。"
+      "generic": "carpal＝手根骨（手首）、tarsal＝足根骨（足首）。meta- が付くと、その次の中手骨・中足骨。",
+      "confusions": {
+        "carpal-bones": "carpal bones は手根骨（手首）。tarsal は足首の足根骨です。",
+        "metatarsals": "metatarsals は足根骨の次の中足骨（meta-＝その次）。tarsal bones は足首の足根骨です。",
+        "metacarpals": "metacarpals は手の中手骨。tarsal bones は足首の足根骨です。"
+      }
     },
     {
       "id": "c-carpal",
@@ -267,7 +375,12 @@
       ],
       "hint": "ギリシャ語の karpos（手首）から。",
       "feedback": "手根骨は carpal bones。",
-      "generic": "手根骨＝carpal bones、足根骨＝tarsal bones、中手骨＝metacarpals、中足骨＝metatarsals。"
+      "generic": "手根骨＝carpal bones、足根骨＝tarsal bones、中手骨＝metacarpals、中足骨＝metatarsals。",
+      "confusions": {
+        "tarsal-bones": "tarsal bones は足根骨（足首）。手首の手根骨は carpal bones です。",
+        "metacarpals": "metacarpals は手根骨の次の中手骨（meta-＝その次）。手根骨は carpal bones です。",
+        "metatarsals": "metatarsals は足の中足骨。手根骨は carpal bones です。"
+      }
     },
     {
       "id": "c-radius",
@@ -292,7 +405,12 @@
       ],
       "hint": "前腕の親指側（外側）の骨です。",
       "feedback": "前腕の親指側の骨が橈骨（radius）。下腿でこれに当たるのは母趾側の脛骨です。",
-      "generic": "前腕は橈骨（親指側）と尺骨（小指側）、下腿は脛骨（母趾側）と腓骨（小趾側）。"
+      "generic": "前腕は橈骨（親指側）と尺骨（小指側）、下腿は脛骨（母趾側）と腓骨（小趾側）。",
+      "confusions": {
+        "ulna": "尺骨は前腕の小指側。光っているのは親指側の骨です。",
+        "tibia": "脛骨は下腿（すね）の骨。光っているのは前腕の骨です（脛骨は下腿で橈骨に当たる骨）。",
+        "fibula": "腓骨は下腿（すね）の外側の細い骨。光っているのは前腕の親指側の骨です。"
+      }
     },
     {
       "id": "c-tibia",
@@ -339,5 +457,511 @@
       },
       "generic": "足根骨 → 中足骨 → 趾の骨。手の手根骨 → 中手骨 → 指の骨と同じ並びです。"
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "digits",
+    "title": "手首・足首と指の骨を分ける",
+    "goal": "手根骨8個と足根骨7個、指の基節骨・中節骨・末節骨を自力で確認",
+    "terms": [
+      "carpal-bones",
+      "tarsal-bones",
+      "proximal-phalanges-of-hand",
+      "middle-phalanges-of-hand",
+      "distal-phalanges-of-hand",
+      "proximal-phalanges-of-foot",
+      "middle-phalanges-of-foot",
+      "distal-phalanges-of-foot"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-carpal-point",
+        "kind": "point",
+        "targetId": "carpal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "carpal-bones",
+          "metacarpals"
+        ],
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "hint": "手首の小さな骨の集まりです。",
+        "feedback": "手首の8個が手根骨（carpal bones）。小さな骨が4個ずつ2列に並びます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "confusions": {
+          "metacarpals": "そこは中手骨（手のひらの5本）。手根骨はその手首側の小さな骨です。",
+          "radius": "そこは橈骨（前腕）。手根骨はその先の手首の骨です。",
+          "ulna": "そこは尺骨（前腕）。手根骨はその先の手首の骨です。"
+        }
+      },
+      {
+        "id": "p-carpal-locate",
+        "kind": "locate",
+        "targetId": "carpal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "carpal-bones",
+          "metacarpals"
+        ],
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "hint": "手首の小さな骨の集まりです。",
+        "feedback": "手首の8個が手根骨（carpal bones）。小さな骨が4個ずつ2列に並びます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "choices": [
+          "carpal-bones",
+          "tarsal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "confusions": {
+          "tarsal-bones": "足根骨は足首の7個。光っているのは手首の骨です。",
+          "metacarpals": "中手骨は手のひらの5本の長い骨。光っているのはその手首側の小さな骨です。",
+          "phalanges-hand": "指骨は指の骨。光っているのは手首の小さな骨です。"
+        }
+      },
+      {
+        "id": "p-carpal-specimen",
+        "kind": "locate",
+        "targetId": "carpal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "carpal-bones",
+          "metacarpals"
+        ],
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "hint": "小さな骨がいくつありますか。4個ずつ2列なら手首です。",
+        "feedback": "手首の8個が手根骨（carpal bones）。小さな骨が4個ずつ2列に並びます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "specimen": "carpal-bones",
+        "prompt": "取り出した骨の集まりはどれ？（数えてみましょう）",
+        "choices": [
+          "carpal-bones",
+          "tarsal-bones"
+        ],
+        "confusions": {
+          "tarsal-bones": "足根骨は7個で、後ろの2つ（距骨・踵骨）が大きい骨です。これは同じくらいの小さな骨が4個ずつ2列、8個あります。"
+        }
+      },
+      {
+        "id": "p-tarsal-point",
+        "kind": "point",
+        "targetId": "tarsal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "tarsal-bones",
+          "metatarsals"
+        ],
+        "view": "above",
+        "practiceViews": [
+          "backRight",
+          "frontLeft"
+        ],
+        "hint": "足首からかかとの骨の集まりです。",
+        "feedback": "足首からかかとの7個が足根骨（tarsal bones）。後ろの距骨・踵骨が大きく、体重を受けます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "confusions": {
+          "metatarsals": "そこは中足骨（足の甲の5本）。足根骨はその後ろの、足首とかかとの骨です。",
+          "tibia": "そこは脛骨（すね）。足根骨はその下の足首の骨です。",
+          "fibula": "そこは腓骨（すね）。足根骨はその下の足首の骨です。"
+        }
+      },
+      {
+        "id": "p-tarsal-locate",
+        "kind": "locate",
+        "targetId": "tarsal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "tarsal-bones",
+          "metatarsals"
+        ],
+        "view": "above",
+        "practiceViews": [
+          "backRight",
+          "frontLeft"
+        ],
+        "hint": "足首からかかとの骨の集まりです。",
+        "feedback": "足首からかかとの7個が足根骨（tarsal bones）。後ろの距骨・踵骨が大きく、体重を受けます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "choices": [
+          "tarsal-bones",
+          "carpal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "confusions": {
+          "carpal-bones": "手根骨は手首の8個。光っているのは足首の骨です。",
+          "metatarsals": "中足骨は足の甲の5本の長い骨。光っているのはその後ろの骨です。",
+          "phalanges-foot": "趾骨は足の指の骨。光っているのは足首とかかとの骨です。"
+        }
+      },
+      {
+        "id": "p-tarsal-specimen",
+        "kind": "locate",
+        "targetId": "tarsal-bones",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "tarsal-bones",
+          "metatarsals"
+        ],
+        "view": "right",
+        "practiceViews": [
+          "above",
+          "backRight"
+        ],
+        "hint": "骨はいくつありますか。後ろに大きな骨が2つあれば足首です。",
+        "feedback": "足首からかかとの7個が足根骨（tarsal bones）。後ろの距骨・踵骨が大きく、体重を受けます。",
+        "generic": "手根骨は8個（4個ずつ2列）、足根骨は7個（後ろの距骨・踵骨が大きい）。carpal＝手首、tarsal＝足首。",
+        "specimen": "tarsal-bones",
+        "prompt": "取り出した骨の集まりはどれ？（数えてみましょう）",
+        "choices": [
+          "tarsal-bones",
+          "carpal-bones"
+        ],
+        "confusions": {
+          "carpal-bones": "手根骨は同じくらいの小さな骨が4個ずつ2列、8個です。これは7個で、後ろの距骨・踵骨が大きい骨です。"
+        }
+      },
+      {
+        "id": "p-proximal-phalanges-of-hand-point",
+        "kind": "point",
+        "targetId": "proximal-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "hint": "指の付け根の骨です。",
+        "feedback": "指の付け根の骨が基節骨（proximal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-hand": "そこは中節骨（まん中）。基節骨は指の付け根の骨です。",
+          "distal-phalanges-of-hand": "そこは末節骨（先）。基節骨は指の付け根の骨です。",
+          "metacarpals": "そこは中手骨（手のひら）。基節骨は指の付け根の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-proximal-phalanges-of-hand-locate",
+        "kind": "locate",
+        "targetId": "proximal-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "choices": [
+          "proximal-phalanges-of-hand",
+          "middle-phalanges-of-hand",
+          "distal-phalanges-of-hand",
+          "metacarpals"
+        ],
+        "hint": "指の付け根の骨です。",
+        "feedback": "指の付け根の骨が基節骨（proximal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-hand": "中節骨は指のまん中の骨。光っているのは指の付け根の骨です。",
+          "distal-phalanges-of-hand": "末節骨は指の先の骨。光っているのは指の付け根の骨です。",
+          "metacarpals": "中手骨は手のひらの骨。光っているのは指の付け根の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-middle-phalanges-of-hand-point",
+        "kind": "point",
+        "targetId": "middle-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "hint": "指のまん中の骨です。親指には中節骨がありません。",
+        "feedback": "指のまん中の骨が中節骨（middle phalanges）。親指には中節骨がありません。",
+        "confusions": {
+          "proximal-phalanges-of-hand": "そこは基節骨（付け根）。中節骨は指のまん中の骨です。親指は基節骨と末節骨の2個だけです。",
+          "distal-phalanges-of-hand": "そこは末節骨（先）。中節骨は指のまん中の骨です。親指は基節骨と末節骨の2個だけです。",
+          "metacarpals": "そこは中手骨（手のひら）。中節骨は指のまん中の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-middle-phalanges-of-hand-locate",
+        "kind": "locate",
+        "targetId": "middle-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "choices": [
+          "middle-phalanges-of-hand",
+          "proximal-phalanges-of-hand",
+          "distal-phalanges-of-hand",
+          "metacarpals"
+        ],
+        "hint": "指のまん中の骨です。親指には中節骨がありません。",
+        "feedback": "指のまん中の骨が中節骨（middle phalanges）。親指には中節骨がありません。",
+        "confusions": {
+          "proximal-phalanges-of-hand": "基節骨は指の付け根の骨。光っているのは指のまん中の骨です。",
+          "distal-phalanges-of-hand": "末節骨は指の先の骨。光っているのは指のまん中の骨です。",
+          "metacarpals": "中手骨は手のひらの骨。光っているのは指のまん中の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-distal-phalanges-of-hand-point",
+        "kind": "point",
+        "targetId": "distal-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "hint": "指の先の骨です。",
+        "feedback": "指の先の骨が末節骨（distal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-hand": "そこは中節骨（まん中）。末節骨は指の先の骨です。",
+          "proximal-phalanges-of-hand": "そこは基節骨（付け根）。末節骨は指の先の骨です。",
+          "metacarpals": "そこは中手骨（手のひら）。末節骨は指の先の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-distal-phalanges-of-hand-locate",
+        "kind": "locate",
+        "targetId": "distal-phalanges-of-hand",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-hand"
+        ],
+        "zoom": 0.7,
+        "view": "front",
+        "practiceViews": [
+          "frontLeft",
+          "frontRight"
+        ],
+        "choices": [
+          "distal-phalanges-of-hand",
+          "middle-phalanges-of-hand",
+          "proximal-phalanges-of-hand",
+          "metacarpals"
+        ],
+        "hint": "指の先の骨です。",
+        "feedback": "指の先の骨が末節骨（distal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-hand": "中節骨は指のまん中の骨。光っているのは指の先の骨です。",
+          "proximal-phalanges-of-hand": "基節骨は指の付け根の骨。光っているのは指の先の骨です。",
+          "metacarpals": "中手骨は手のひらの骨。光っているのは指の先の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-proximal-phalanges-of-foot-point",
+        "kind": "point",
+        "targetId": "proximal-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "hint": "趾（足の指）の付け根の骨です。",
+        "feedback": "趾（足の指）の付け根の骨が基節骨（proximal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-foot": "そこは中節骨（まん中）。基節骨は趾の付け根の骨です。",
+          "distal-phalanges-of-foot": "そこは末節骨（先）。基節骨は趾の付け根の骨です。",
+          "metatarsals": "そこは中足骨（足の甲）。基節骨は趾の付け根の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-proximal-phalanges-of-foot-locate",
+        "kind": "locate",
+        "targetId": "proximal-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "choices": [
+          "proximal-phalanges-of-foot",
+          "middle-phalanges-of-foot",
+          "distal-phalanges-of-foot",
+          "metatarsals"
+        ],
+        "hint": "趾（足の指）の付け根の骨です。",
+        "feedback": "趾（足の指）の付け根の骨が基節骨（proximal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-foot": "中節骨は趾のまん中の骨。光っているのは趾の付け根の骨です。",
+          "distal-phalanges-of-foot": "末節骨は趾の先の骨。光っているのは趾の付け根の骨です。",
+          "metatarsals": "中足骨は足の甲の骨。光っているのは趾の付け根の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-middle-phalanges-of-foot-point",
+        "kind": "point",
+        "targetId": "middle-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "hint": "趾（足の指）のまん中の骨です。母趾（足の親指）には中節骨がありません。",
+        "feedback": "趾（足の指）のまん中の骨が中節骨（middle phalanges）。母趾（足の親指）には中節骨がありません。",
+        "confusions": {
+          "proximal-phalanges-of-foot": "そこは基節骨（付け根）。中節骨は趾のまん中の骨です。母趾（足の親指）は基節骨と末節骨の2個だけです。",
+          "distal-phalanges-of-foot": "そこは末節骨（先）。中節骨は趾のまん中の骨です。母趾（足の親指）は基節骨と末節骨の2個だけです。",
+          "metatarsals": "そこは中足骨（足の甲）。中節骨は趾のまん中の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-middle-phalanges-of-foot-locate",
+        "kind": "locate",
+        "targetId": "middle-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "choices": [
+          "middle-phalanges-of-foot",
+          "proximal-phalanges-of-foot",
+          "distal-phalanges-of-foot",
+          "metatarsals"
+        ],
+        "hint": "趾（足の指）のまん中の骨です。母趾（足の親指）には中節骨がありません。",
+        "feedback": "趾（足の指）のまん中の骨が中節骨（middle phalanges）。母趾（足の親指）には中節骨がありません。",
+        "confusions": {
+          "proximal-phalanges-of-foot": "基節骨は趾の付け根の骨。光っているのは趾のまん中の骨です。",
+          "distal-phalanges-of-foot": "末節骨は趾の先の骨。光っているのは趾のまん中の骨です。",
+          "metatarsals": "中足骨は足の甲の骨。光っているのは趾のまん中の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-distal-phalanges-of-foot-point",
+        "kind": "point",
+        "targetId": "distal-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "hint": "趾（足の指）の先の骨です。",
+        "feedback": "趾（足の指）の先の骨が末節骨（distal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-foot": "そこは中節骨（まん中）。末節骨は趾の先の骨です。",
+          "proximal-phalanges-of-foot": "そこは基節骨（付け根）。末節骨は趾の先の骨です。",
+          "metatarsals": "そこは中足骨（足の甲）。末節骨は趾の先の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      },
+      {
+        "id": "p-distal-phalanges-of-foot-locate",
+        "kind": "locate",
+        "targetId": "distal-phalanges-of-foot",
+        "scope": "whole",
+        "side": "right",
+        "focus": [
+          "phalanges-foot"
+        ],
+        "zoom": 0.7,
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "choices": [
+          "distal-phalanges-of-foot",
+          "middle-phalanges-of-foot",
+          "proximal-phalanges-of-foot",
+          "metatarsals"
+        ],
+        "hint": "趾（足の指）の先の骨です。",
+        "feedback": "趾（足の指）の先の骨が末節骨（distal phalanges）。",
+        "confusions": {
+          "middle-phalanges-of-foot": "中節骨は趾のまん中の骨。光っているのは趾の先の骨です。",
+          "proximal-phalanges-of-foot": "基節骨は趾の付け根の骨。光っているのは趾の先の骨です。",
+          "metatarsals": "中足骨は足の甲の骨。光っているのは趾の先の骨です。"
+        },
+        "generic": "指の骨は付け根から基節骨・中節骨・末節骨。親指（母指・母趾）は基節骨と末節骨の2個だけで、中節骨がありません。"
+      }
+    ]
+  }
 }

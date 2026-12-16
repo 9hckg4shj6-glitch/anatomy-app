@@ -282,3 +282,37 @@ describe("E 下肢", async () => {
     expect(bank.checks.find((c) => c.id === "p-fibula-point")!.confusions!.tibia).toContain("くるぶし");
   });
 });
+
+describe("E 上肢と下肢をくらべる", async () => {
+  const limbs = (await import("../content/osteology/tour/limbs-compare.json")).default as unknown as Lesson;
+  const bank = limbs.practiceBank!;
+  const SEG = ["proximal-phalanges-of-hand", "middle-phalanges-of-hand", "distal-phalanges-of-hand", "proximal-phalanges-of-foot", "middle-phalanges-of-foot", "distal-phalanges-of-foot"];
+
+  it("初回の5問・revision はそのまま。足した節は「8個と7個」と指の3つの骨（手・足を別の節にして同じ並びの色）", () => {
+    expect(limbs.checks.map((c) => c.id)).toEqual(["c-tarsal", "c-carpal", "c-radius", "c-tibia", "c-metatarsals"]);
+    expect(limbs.revision).toBe(1);
+    expect(limbs.steps.map((s) => s.id)).toEqual(["pattern", "girdle", "one", "two", "wrist", "count", "meta", "digits", "segments", "toe-segments", "recall", "wrap"]);
+    const names = (id: string) => (limbs.steps.find((s) => s.id === id) as { names?: string[] }).names;
+    expect(names("segments")).toEqual(SEG.slice(0, 3));
+    expect(names("toe-segments")).toEqual(SEG.slice(3));
+    const count = limbs.steps.find((s) => s.id === "count") as { alt?: { bone?: string; scope?: string }[] };
+    expect(count.alt!.map((a) => a.bone)).toEqual(["carpal-bones", "tarsal-bones", "humerus"]);
+    expect(lessonProblems(limbs)).toEqual([]);
+  });
+
+  it("練習は手根骨・足根骨（取り出した1まとまりで2択）と基節骨・中節骨・末節骨。中節骨を問うとき親指を押したら「2個だけ」", () => {
+    expect(bank.terms).toEqual(["carpal-bones", "tarsal-bones", ...SEG]);
+    const specimens = bank.checks.filter((c) => c.specimen);
+    expect(specimens.map((c) => [c.targetId, c.choices])).toEqual([["carpal-bones", ["carpal-bones", "tarsal-bones"]], ["tarsal-bones", ["tarsal-bones", "carpal-bones"]]]);
+    for (const id of ["middle-phalanges-of-hand", "middle-phalanges-of-foot"]) {
+      const point = bank.checks.find((c) => c.targetId === id && c.kind === "point")!;
+      for (const text of Object.values(point.confusions!).slice(0, 2)) expect(text).toContain("2個だけ");
+    }
+    for (const check of bank.checks.filter((c) => c.kind === "locate")) for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
+  });
+
+  it("付録の31語は、まだ問わない語が無い", () => {
+    const report = audit(loadData());
+    expect(report.gaps.ways.none).toEqual([]);
+  });
+});
