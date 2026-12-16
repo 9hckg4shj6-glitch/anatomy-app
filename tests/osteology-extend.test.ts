@@ -116,3 +116,35 @@ describe("E 足の骨", async () => {
     expect(foot.checks.find((c) => c.id === "c-navicular")!.confusions!.scaphoid).toContain("navicular");
   });
 });
+
+describe("E 頭蓋の骨", async () => {
+  const skull = (await import("../content/osteology/tour/skull-bones.json")).default as unknown as Lesson;
+  const bank = skull.practiceBank!;
+  const HIDDEN = ["ethmoid-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"];
+
+  it("初回の5問・revision・節の ID はそのまま。初出に「舌骨を含めて23個／含めない教材では22個」", () => {
+    expect(skull.checks.map((c) => c.id)).toEqual(["c-temporal", "c-occipital", "c-mandible", "c-zygomatic", "c-parietal"]);
+    expect(skull.revision).toBe(1);
+    expect(skull.steps.map((s) => s.id)).toEqual(["skull", "neuro", "face", "hyoid", "recall", "wrap"]);
+    expect(skull.steps[0].cue).toContain("舌骨を含めて23個");
+    expect(skull.steps[0].cue).toContain("22個");
+    expect(lessonProblems(skull)).toEqual([]);
+  });
+
+  it("外から押せない5語は、理由を書いて周りを薄くした模型→名前だけ。ほかは名前→模型と模型→名前", () => {
+    expect(Object.keys(bank.tapless ?? {}).sort()).toEqual([...HIDDEN].sort());
+    for (const term of bank.terms) {
+      const kinds = bank.checks.filter((c) => c.targetId === term).map((c) => c.kind).sort();
+      expect(kinds).toEqual(HIDDEN.includes(term) ? ["locate"] : ["locate", "point"]);
+    }
+    for (const term of HIDDEN) expect(bank.checks.find((c) => c.targetId === term)!.seeThrough).toBe(true);
+    // 名前→模型には周りを薄くする見せ方を使わない（押す所が分かってしまう）
+    expect(bank.checks.filter((c) => c.kind === "point" && c.seeThrough)).toEqual([]);
+  });
+
+  it("蝶形骨・篩骨を取り出して戻せる（切りかえの bone）", () => {
+    const neuro = skull.steps.find((s) => s.id === "neuro")! as { alt?: { bone?: string; scope?: string }[] };
+    expect(neuro.alt!.map((a) => a.bone).filter(Boolean)).toEqual(["sphenoid-bone", "ethmoid-bone", "skull"]);
+    expect(neuro.alt!.at(-1)!.scope).toBe("whole");
+  });
+});

@@ -2793,7 +2793,7 @@
       "title": "頭蓋の骨",
       "group": "頭蓋",
       "intro": [
-        "頭蓋（skull）は15種23個の骨（bone）でできる。1対ある骨（頭頂骨（parietal bone）・側頭骨（temporal bone）・上顎骨（maxilla）・頬骨（zygomatic bone）・鼻骨（nasal bone）・涙骨（lacrimal bone）・口蓋骨（palatine bone）・下鼻甲介（inferior nasal concha））が8種16個、1つだけの骨（前頭骨（frontal bone）・後頭骨（occipital bone）・蝶形骨（sphenoid bone）・篩骨（ethmoid bone）・鋤骨（vomer）・下顎骨（mandible）・舌骨（hyoid bone））が7種。",
+        "頭蓋（skull）は15種23個の骨（bone）でできる（舌骨（hyoid bone）を含めた数。舌骨を別に数える教材では22個）。1対ある骨（頭頂骨（parietal bone）・側頭骨（temporal bone）・上顎骨（maxilla）・頬骨（zygomatic bone）・鼻骨（nasal bone）・涙骨（lacrimal bone）・口蓋骨（palatine bone）・下鼻甲介（inferior nasal concha））が8種16個、1つだけの骨（前頭骨（frontal bone）・後頭骨（occipital bone）・蝶形骨（sphenoid bone）・篩骨（ethmoid bone）・鋤骨（vomer）・下顎骨（mandible）・舌骨）が7種。",
         "下顎骨（顎関節（temporomandibular joint）で動く）と舌骨（筋（muscle）で吊られる）を除き、骨どうしは縫合（suture）でつながって1つの塊になる。脳（brain）を入れる脳頭蓋（neurocranium）と、顔（face）をつくる顔面頭蓋（viscerocranium）に分ける。「頭蓋」は解剖学（anatomy）では「とうがい」と読む。"
       ],
       "terms": [
@@ -2802,7 +2802,7 @@
           "parts": ["frontal bone", "parietal bone", "temporal bone", "occipital bone", "sphenoid bone", "ethmoid", "nasal bone", "lacrimal bone", "inferior nasal concha", "maxilla", "zygomatic bone", "palatine bone", "vomer", "mandible", "hyoid bone"], "level": 1,
           "kanji": "頭の蓋（ふた）。脳をおおう骨",
           "etym": "skull ← 古ノルド語 skalli「はげ頭」。cranium ← ギリシャ語 kranion「頭」",
-          "note": "頭の骨格（skeleton）。15種23個の骨（bone）でできる（舌骨（hyoid bone）を含めた数。耳小骨（auditory ossicles）は側頭骨（temporal bone）の中にあり、頭蓋の骨には数えない）。脳（brain）を入れる脳頭蓋（neurocranium）と、顔（face）をつくる顔面頭蓋（viscerocranium）に分ける。下顎骨（mandible）と舌骨のほかは縫合（suture）などで動かないようにつながり、1つの塊になる。底の頭蓋底（cranial base）には多くの孔と管があり、脳神経（cranial nerve）と血管（blood vessel）が通る。"
+          "note": "頭の骨格（skeleton）。15種23個の骨（bone）でできる（舌骨（hyoid bone）を含めた数。舌骨を別に数える教材では22個。耳小骨（auditory ossicles）は側頭骨（temporal bone）の中にあり、頭蓋の骨には数えない）。脳（brain）を入れる脳頭蓋（neurocranium）と、顔（face）をつくる顔面頭蓋（viscerocranium）に分ける。下顎骨（mandible）と舌骨のほかは縫合（suture）などで動かないようにつながり、1つの塊になる。底の頭蓋底（cranial base）には多くの孔と管があり、脳神経（cranial nerve）と血管（blood vessel）が通る。"
         },
         {
           "id": "neurocranium", "ja": "脳頭蓋", "yomi": "のうとうがい", "en": "neurocranium", "enAlt": ["braincase", "cranial bones"], "la": "neurocranium",

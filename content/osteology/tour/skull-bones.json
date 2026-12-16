@@ -34,7 +34,7 @@
       "id": "skull",
       "kind": "intro",
       "title": "頭蓋",
-      "cue": "頭蓋（skull）は15種23個の骨の集まり。脳を入れる脳頭蓋と、顔をつくる顔面頭蓋に分けます。",
+      "cue": "頭蓋（skull）は、脳を入れる脳頭蓋と、顔をつくる顔面頭蓋に分けます。この講座では舌骨を含めて23個と数えます。舌骨を別に数える教材では22個です。",
       "scope": "whole",
       "view": "frontRight",
       "focus": [
@@ -47,7 +47,7 @@
       ],
       "more": [
         "neuro- は「脳・神経」、viscero- は「内臓」の意味（口と鼻＝食べ物と空気の入口を囲むことから）。",
-        "23個は舌骨を含めた数です。耳の中の小さな耳小骨は数えません。"
+        "15種23個は舌骨を含めた数です。耳の中の小さな耳小骨は数えません。"
       ],
       "alt": [
         {
@@ -102,6 +102,32 @@
           "label": "横から見る",
           "view": "right",
           "cue": "横の下の方、耳のまわりが側頭骨。上は頭頂骨、前はひたいの前頭骨です。"
+        },
+        {
+          "id": "sphenoid",
+          "label": "蝶形骨を取り出す",
+          "scope": "single",
+          "bone": "sphenoid-bone",
+          "termId": "sphenoid-bone",
+          "view": "front",
+          "cue": "取り出すと、蝶が羽を広げた形です。左右の羽（大翼）の先が、こめかみの奥で頭蓋の外に少し見えていました。"
+        },
+        {
+          "id": "ethmoid",
+          "label": "篩骨を取り出す",
+          "scope": "single",
+          "bone": "ethmoid-bone",
+          "termId": "ethmoid-bone",
+          "view": "frontRight",
+          "cue": "篩骨は小さく軽い骨です。頭蓋の中では、左右の眼窩のあいだの奥、鼻腔の上の部分にはさまれていて、外からはほとんど見えません。"
+        },
+        {
+          "id": "back-in",
+          "label": "頭蓋に戻す",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "cue": "頭蓋に戻しました。名前の「蝶形骨」「篩骨」を押して［周りを薄く］にすると、頭蓋の中の位置が見えます。"
         }
       ]
     },
@@ -128,7 +154,7 @@
       ],
       "more": [
         "下顎骨と鋤骨は1個、ほかは左右1対。舌骨（次の節）を入れて9種15個です。",
-        "口蓋骨・鋤骨・下鼻甲介は鼻と口の奥にあり、前からはほとんど見えません。名前を押すと光ります。",
+        "口蓋骨・鋤骨・下鼻甲介は鼻と口の奥にあり、前からはほとんど見えません。名前を押して［周りを薄く］にすると、奥の位置が見えます。",
         "maxilla＝あご、mandible＝かむ、nasal＝鼻、lacrimal＝涙、palatine＝口蓋、vomer＝すきの刃、concha＝貝がら。"
       ],
       "alt": [
@@ -189,7 +215,8 @@
       "title": "まとめ",
       "cue": "脳頭蓋は前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨。顔は上顎骨・下顎骨・頬骨など。英語の名前はラテン語の意味から。",
       "more": [
-        "下の名前を押すと、その骨をもう一度見られます。"
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「頭蓋の骨を3つ探す」で、ほかの骨も確かめられます（講座の中だけに残ります）。外から見えない骨は、周りを薄くして光らせ、名前を選びます。"
       ],
       "scope": "whole",
       "frame": "body",
@@ -243,7 +270,12 @@
       ],
       "hint": "頭の後ろと底をつくる骨です。",
       "feedback": "頭の後ろの骨は occipital bone（後頭骨）。occiput はラテン語で「後頭部」。",
-      "generic": "後ろは occipital（後頭骨）、てっぺんは parietal（頭頂骨）、横は temporal（側頭骨）、ひたいは frontal（前頭骨）。"
+      "generic": "後ろは occipital（後頭骨）、てっぺんは parietal（頭頂骨）、横は temporal（側頭骨）、ひたいは frontal（前頭骨）。",
+      "confusions": {
+        "parietal-bone": "parietal bone（頭頂骨）は頭のてっぺんと横の壁です。光っているのはその下、頭の後ろと底の骨 occipital bone（後頭骨）です。",
+        "temporal-bone": "temporal bone（側頭骨）は耳のまわりの骨です。光っているのは頭の後ろのまん中の骨 occipital bone（後頭骨）です。",
+        "frontal-bone": "frontal bone（前頭骨）はひたいの骨で、頭の前にあります。光っているのは反対の後ろの骨 occipital bone（後頭骨）です。"
+      }
     },
     {
       "id": "c-mandible",
@@ -286,7 +318,12 @@
       ],
       "hint": "ギリシャ語の zygon（くびき）から。",
       "feedback": "頬骨は英語で zygomatic bone。ほおの出っぱりをつくります。",
-      "generic": "頬骨＝zygomatic bone、上顎骨＝maxilla、鼻骨＝nasal bone、蝶形骨＝sphenoid bone。"
+      "generic": "頬骨＝zygomatic bone、上顎骨＝maxilla、鼻骨＝nasal bone、蝶形骨＝sphenoid bone。",
+      "confusions": {
+        "maxilla": "maxilla は上顎骨（上の歯が並ぶ骨）。頬骨はそのすぐ外側の、ほおの出っぱりで zygomatic bone です。",
+        "nasal-bone": "nasal bone は鼻骨（鼻の付け根）。頬骨は zygomatic bone です。",
+        "sphenoid-bone": "sphenoid bone は蝶形骨（頭蓋の底のまん中）。頬骨は zygomatic bone（くびきのように弓をつくる骨）です。"
+      }
     },
     {
       "id": "c-parietal",
@@ -308,7 +345,504 @@
       ],
       "hint": "parietal はラテン語の「壁」から。頭のてっぺんと横の壁です。",
       "feedback": "parietal bone は頭頂骨。頭のてっぺんの左右1対の骨です。",
-      "generic": "parietal＝頭頂骨、frontal＝前頭骨、occipital＝後頭骨、temporal＝側頭骨。"
+      "generic": "parietal＝頭頂骨、frontal＝前頭骨、occipital＝後頭骨、temporal＝側頭骨。",
+      "confusions": {
+        "frontal-bone": "前頭骨は frontal bone（ひたい）。parietal（壁）は頭のてっぺんと横の壁の頭頂骨です。",
+        "occipital-bone": "後頭骨は occipital bone（頭の後ろ）。parietal bone は頭頂骨です。",
+        "temporal-bone": "側頭骨は temporal bone（こめかみ・耳のまわり）。parietal bone はその上の頭頂骨です。"
+      }
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "skull",
+    "title": "頭蓋の骨を3つ探す",
+    "goal": "頭蓋の骨を自力で確認",
+    "terms": [
+      "neurocranium",
+      "viscerocranium",
+      "sphenoid-bone",
+      "ethmoid-bone",
+      "maxilla",
+      "nasal-bone",
+      "lacrimal-bone",
+      "palatine-bone",
+      "vomer",
+      "inferior-nasal-concha",
+      "hyoid-bone"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-neurocranium-point",
+        "kind": "point",
+        "targetId": "neurocranium",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "hint": "脳を入れる、頭の上と後ろの骨の集まりです。",
+        "feedback": "脳を入れる骨の集まりが脳頭蓋（neurocranium）。前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨です。",
+        "confusions": {
+          "maxilla": "上顎骨は顔面頭蓋（顔の骨）です。脳頭蓋は頭の上と後ろ、脳を入れる所です。",
+          "mandible": "下顎骨は顔面頭蓋（顔の骨）です。脳頭蓋は頭の上と後ろ、脳を入れる所です。",
+          "zygomatic-bone": "頬骨は顔面頭蓋（顔の骨）です。脳頭蓋は頭の上と後ろ、脳を入れる所です。",
+          "nasal-bone": "鼻骨は顔面頭蓋（顔の骨）です。脳頭蓋は頭の上と後ろ、脳を入れる所です。"
+        },
+        "generic": "脳頭蓋は頭の上と後ろ（前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨）、顔面頭蓋は顔の前と下（上顎骨・下顎骨・頬骨・鼻骨など）。"
+      },
+      {
+        "id": "p-neurocranium-locate",
+        "kind": "locate",
+        "targetId": "neurocranium",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "neurocranium",
+          "viscerocranium",
+          "parietal-bone",
+          "temporal-bone"
+        ],
+        "hint": "脳を入れる、頭の上と後ろの骨の集まりです。",
+        "feedback": "脳を入れる骨の集まりが脳頭蓋（neurocranium）。前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨です。",
+        "confusions": {
+          "viscerocranium": "顔面頭蓋は顔の前と下の骨です。光っているのは頭の上と後ろ、脳を入れる骨の集まりです。",
+          "parietal-bone": "頭頂骨は脳頭蓋の骨の1つです。光っているのは、前頭骨から後頭骨まで、脳を入れる骨の集まり全体です。",
+          "temporal-bone": "側頭骨は脳頭蓋の骨の1つです。光っているのは、脳を入れる骨の集まり全体です。"
+        },
+        "generic": "脳頭蓋は頭の上と後ろ（前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨）、顔面頭蓋は顔の前と下（上顎骨・下顎骨・頬骨・鼻骨など）。"
+      },
+      {
+        "id": "p-viscerocranium-point",
+        "kind": "point",
+        "targetId": "viscerocranium",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "hint": "顔の前と下、口と鼻のまわりの骨の集まりです。",
+        "feedback": "顔をつくる骨の集まりが顔面頭蓋（viscerocranium）。上顎骨・下顎骨・頬骨・鼻骨などで、この講座では舌骨も入れます。",
+        "confusions": {
+          "frontal-bone": "前頭骨（ひたい）は脳頭蓋です。顔面頭蓋は、その下の顔の骨です。",
+          "temporal-bone": "側頭骨は脳頭蓋です。顔面頭蓋は顔の前と下の骨です。",
+          "parietal-bone": "頭頂骨は脳頭蓋です。顔面頭蓋は顔の前と下の骨です。",
+          "sphenoid-bone": "蝶形骨は脳頭蓋です。顔面頭蓋は顔の前と下の骨です。"
+        },
+        "generic": "脳頭蓋は頭の上と後ろ（前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨）、顔面頭蓋は顔の前と下（上顎骨・下顎骨・頬骨・鼻骨など）。"
+      },
+      {
+        "id": "p-viscerocranium-locate",
+        "kind": "locate",
+        "targetId": "viscerocranium",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "viscerocranium",
+          "neurocranium",
+          "maxilla",
+          "mandible"
+        ],
+        "hint": "顔の前と下、口と鼻のまわりの骨の集まりです。",
+        "feedback": "顔をつくる骨の集まりが顔面頭蓋（viscerocranium）。上顎骨・下顎骨・頬骨・鼻骨などで、この講座では舌骨も入れます。",
+        "confusions": {
+          "neurocranium": "脳頭蓋は頭の上と後ろの骨です。光っているのは顔の前と下、口と鼻のまわりの骨の集まりです。",
+          "maxilla": "上顎骨は顔面頭蓋の骨の1つです。光っているのは、上顎骨・下顎骨・頬骨などを合わせた全体です。",
+          "mandible": "下顎骨は顔面頭蓋の骨の1つです。光っているのは、顔の骨を合わせた全体です。"
+        },
+        "generic": "脳頭蓋は頭の上と後ろ（前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨）、顔面頭蓋は顔の前と下（上顎骨・下顎骨・頬骨・鼻骨など）。"
+      },
+      {
+        "id": "p-sphenoid-bone-point",
+        "kind": "point",
+        "targetId": "sphenoid-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "frontRight"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "hint": "頭蓋の底のまん中にあり、前からは眼窩の奥、横からはこめかみの奥に少し見えます。",
+        "feedback": "頭蓋の底のまん中、こめかみの奥に見えるのが蝶形骨（sphenoid bone）。脳頭蓋の骨です。",
+        "confusions": {
+          "temporal-bone": "側頭骨は耳のまわりの骨です。蝶形骨はその前、こめかみの奥です。",
+          "frontal-bone": "前頭骨はひたいの骨です。蝶形骨はその後ろ下、眼窩の奥・こめかみの奥です。",
+          "zygomatic-bone": "頬骨はほおの出っぱりです。蝶形骨はその後ろ、こめかみの奥です。",
+          "parietal-bone": "頭頂骨は頭の上と横の骨です。蝶形骨はその下、こめかみの奥です。"
+        },
+        "generic": "蝶形骨は頭蓋の底のまん中。前からは眼窩の奥、横からはこめかみ（側頭骨と前頭骨のあいだ）の奥に少し見えます。"
+      },
+      {
+        "id": "p-sphenoid-bone-locate",
+        "kind": "locate",
+        "targetId": "sphenoid-bone",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "front",
+          "frontRight"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "sphenoid-bone",
+          "temporal-bone",
+          "ethmoid-bone",
+          "zygomatic-bone"
+        ],
+        "hint": "頭蓋の底のまん中にあり、前からは眼窩の奥、横からはこめかみの奥に少し見えます。",
+        "feedback": "頭蓋の底のまん中、こめかみの奥に見えるのが蝶形骨（sphenoid bone）。脳頭蓋の骨です。",
+        "confusions": {
+          "temporal-bone": "側頭骨は耳のまわりの骨です。蝶形骨はその前、こめかみの奥です。",
+          "ethmoid-bone": "篩骨は眼窩と眼窩のあいだの奥の小さな骨です。光っているのは、それより後ろで頭蓋の底のまん中に広がる蝶形骨です。",
+          "zygomatic-bone": "頬骨はほおの出っぱりです。蝶形骨はその後ろ、こめかみの奥です。"
+        },
+        "generic": "蝶形骨は頭蓋の底のまん中。前からは眼窩の奥、横からはこめかみ（側頭骨と前頭骨のあいだ）の奥に少し見えます。"
+      },
+      {
+        "id": "p-ethmoid-bone-locate",
+        "kind": "locate",
+        "targetId": "ethmoid-bone",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "below",
+          "right"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "ethmoid-bone",
+          "sphenoid-bone",
+          "vomer",
+          "lacrimal-bone"
+        ],
+        "seeThrough": true,
+        "hint": "左右の眼窩のあいだの奥、鼻腔の上の部分の骨です。",
+        "feedback": "眼窩と眼窩のあいだの奥、鼻腔の天井と上の壁をつくる骨が篩骨（ethmoid bone）。外からはほとんど見えません。",
+        "confusions": {
+          "sphenoid-bone": "蝶形骨は篩骨の後ろで、頭蓋の底のまん中に左右へ広がります。光っているのは、眼窩のあいだの奥の小さな骨です。",
+          "vomer": "鋤骨は鼻中隔の下の後ろの薄い板です。光っているのは、それより上、眼窩のあいだの奥の骨です。",
+          "lacrimal-bone": "涙骨は眼窩の内側の壁の前にある小さな骨で、左右に1つずつです。光っているのは、左右の眼窩のあいだの奥にある1つの骨です。"
+        },
+        "generic": "篩骨は眼窩のあいだの奥（鼻腔の上の部分）、蝶形骨はその後ろで頭蓋の底のまん中、鋤骨は鼻の中のしきり（鼻中隔）の下の後ろ。"
+      },
+      {
+        "id": "p-maxilla-point",
+        "kind": "point",
+        "targetId": "maxilla",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "hint": "上の歯が並ぶ、上あごの骨です。",
+        "feedback": "上の歯が並ぶ上あごの骨が上顎骨（maxilla）。左右1対で、顔のまん中をつくります。",
+        "confusions": {
+          "mandible": "下顎骨は下あごの骨です。上顎骨はその上、上の歯が並ぶ骨です。",
+          "zygomatic-bone": "頬骨はほおの出っぱりです。上顎骨はその内側、上の歯が並ぶ骨です。",
+          "nasal-bone": "鼻骨は鼻の付け根の小さな骨です。上顎骨はその下と横、上の歯が並ぶ骨です。"
+        },
+        "generic": "上あごは上顎骨、下あごは下顎骨、ほおは頬骨、鼻の付け根は鼻骨。"
+      },
+      {
+        "id": "p-maxilla-locate",
+        "kind": "locate",
+        "targetId": "maxilla",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "maxilla",
+          "mandible",
+          "zygomatic-bone",
+          "palatine-bone"
+        ],
+        "hint": "上の歯が並ぶ、上あごの骨です。",
+        "feedback": "上の歯が並ぶ上あごの骨が上顎骨（maxilla）。左右1対で、顔のまん中をつくります。",
+        "confusions": {
+          "mandible": "下顎骨は下あごの骨です。光っているのはその上、上の歯が並ぶ骨です。",
+          "zygomatic-bone": "頬骨はほおの出っぱりです。光っているのはその内側、上の歯が並ぶ骨です。",
+          "palatine-bone": "口蓋骨は上あご（口の天井）の後ろの部分の骨で、前からはほとんど見えません。光っているのは上の歯が並ぶ骨です。"
+        },
+        "generic": "上あごは上顎骨、下あごは下顎骨、ほおは頬骨、鼻の付け根は鼻骨。"
+      },
+      {
+        "id": "p-nasal-bone-point",
+        "kind": "point",
+        "targetId": "nasal-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "frontLeft"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "hint": "鼻の付け根（鼻すじの上）の小さな骨です。",
+        "feedback": "鼻の付け根の左右1対の小さな骨が鼻骨（nasal bone）。その下は軟骨なので、骨は鼻すじの上だけです。",
+        "confusions": {
+          "maxilla": "上顎骨は上の歯が並ぶ骨です。鼻骨は、そのあいだの鼻の付け根の小さな骨です。",
+          "frontal-bone": "前頭骨はひたいの骨です。鼻骨はその下、鼻の付け根の小さな骨です。"
+        },
+        "generic": "鼻骨は鼻の付け根、涙骨は眼窩の内側の壁、上顎骨は上の歯の並ぶ上あご。"
+      },
+      {
+        "id": "p-nasal-bone-locate",
+        "kind": "locate",
+        "targetId": "nasal-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "frontLeft"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "nasal-bone",
+          "lacrimal-bone",
+          "maxilla",
+          "vomer"
+        ],
+        "hint": "鼻の付け根（鼻すじの上）の小さな骨です。",
+        "feedback": "鼻の付け根の左右1対の小さな骨が鼻骨（nasal bone）。その下は軟骨なので、骨は鼻すじの上だけです。",
+        "confusions": {
+          "lacrimal-bone": "涙骨は眼窩の内側の壁の中の骨です。光っているのは、鼻すじの上で外に出ている骨です。",
+          "maxilla": "上顎骨は上の歯が並ぶ大きな骨です。光っているのは鼻の付け根の小さな骨です。",
+          "vomer": "鋤骨は鼻の中のしきり（鼻中隔）の骨で、外からは見えません。光っているのは鼻すじの上の骨です。"
+        },
+        "generic": "鼻骨は鼻の付け根、涙骨は眼窩の内側の壁、上顎骨は上の歯の並ぶ上あご。"
+      },
+      {
+        "id": "p-lacrimal-bone-locate",
+        "kind": "locate",
+        "targetId": "lacrimal-bone",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "frontLeft",
+          "front"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "lacrimal-bone",
+          "nasal-bone",
+          "ethmoid-bone",
+          "zygomatic-bone"
+        ],
+        "seeThrough": true,
+        "hint": "眼窩の内側の壁の前にある、指先ほどの小さな骨です。",
+        "feedback": "眼窩の内側の壁の前の小さな骨が涙骨（lacrimal bone）。涙を鼻へ流す通り道の近くにあります。",
+        "confusions": {
+          "nasal-bone": "鼻骨は鼻すじの上で外に出ている骨です。光っているのは、眼窩の中の内側の壁の骨です。",
+          "ethmoid-bone": "篩骨は左右の眼窩のあいだの奥に1つある骨です。光っているのは、眼窩の内側の壁の前の小さな骨です。",
+          "zygomatic-bone": "頬骨は眼窩の外側と下のほおの骨です。光っているのは眼窩の内側の壁の骨です。"
+        },
+        "generic": "涙骨は眼窩の内側の壁、鼻骨は鼻の付け根、篩骨は眼窩のあいだの奥。"
+      },
+      {
+        "id": "p-palatine-bone-locate",
+        "kind": "locate",
+        "targetId": "palatine-bone",
+        "scope": "whole",
+        "view": "below",
+        "practiceViews": [
+          "frontRight",
+          "front"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "palatine-bone",
+          "maxilla",
+          "vomer",
+          "sphenoid-bone"
+        ],
+        "seeThrough": true,
+        "hint": "上あご（口の天井）の後ろの部分の骨です。",
+        "feedback": "口の天井（硬口蓋）の後ろの部分をつくるのが口蓋骨（palatine bone）。前の部分は上顎骨です。",
+        "confusions": {
+          "maxilla": "上顎骨は口の天井の前の部分と、上の歯が並ぶ所です。光っているのは、その後ろの部分の骨です。",
+          "vomer": "鋤骨は鼻の中のしきり（鼻中隔）の骨です。光っているのは、その下の口の天井の後ろです。",
+          "sphenoid-bone": "蝶形骨は頭蓋の底のまん中に左右へ広がる大きな骨です。光っているのは、その前下の口の天井の後ろの骨です。"
+        },
+        "generic": "口の天井は前が上顎骨、後ろが口蓋骨。鼻の中のしきりの下の後ろが鋤骨。"
+      },
+      {
+        "id": "p-vomer-locate",
+        "kind": "locate",
+        "targetId": "vomer",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "frontRight",
+          "frontLeft"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "vomer",
+          "ethmoid-bone",
+          "palatine-bone",
+          "inferior-nasal-concha"
+        ],
+        "seeThrough": true,
+        "hint": "鼻の中を左右に分けるしきり（鼻中隔）の、下の後ろの薄い板です。",
+        "feedback": "鼻中隔の下の後ろの薄い板が鋤骨（vomer）。1つだけの骨で、すきの刃の形です。",
+        "confusions": {
+          "ethmoid-bone": "篩骨は鼻腔の上の部分の骨です。光っているのは、鼻中隔の下の後ろの薄い板です。",
+          "palatine-bone": "口蓋骨は口の天井の後ろの骨で、左右1対です。光っているのは、その上で鼻の中を左右に分ける1枚の板です。",
+          "inferior-nasal-concha": "下鼻甲介は鼻腔の外側の壁から張り出す、左右1対の骨です。光っているのは、まん中のしきりの骨です。"
+        },
+        "generic": "鋤骨は鼻中隔の下の後ろ、篩骨は鼻腔の上の部分と鼻中隔の上、口蓋骨は口の天井の後ろ。"
+      },
+      {
+        "id": "p-inferior-nasal-concha-locate",
+        "kind": "locate",
+        "targetId": "inferior-nasal-concha",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "below",
+          "right"
+        ],
+        "focus": [
+          "skull"
+        ],
+        "zoom": 0.6,
+        "choices": [
+          "inferior-nasal-concha",
+          "vomer",
+          "ethmoid-bone",
+          "maxilla"
+        ],
+        "seeThrough": true,
+        "hint": "鼻腔の外側の壁から張り出す、巻いた貝がらのような骨です。",
+        "feedback": "鼻腔の外側の壁から張り出す、左右1対の骨が下鼻甲介（inferior nasal concha）。独立した骨です。",
+        "confusions": {
+          "vomer": "鋤骨は鼻の中のまん中のしきりの骨です。光っているのは、外側の壁から張り出す左右の骨です。",
+          "ethmoid-bone": "篩骨は鼻腔の上の部分の骨です。光っているのは、その下で外側の壁から張り出す骨です。",
+          "maxilla": "上顎骨は上の歯が並ぶ大きな骨です。光っているのは、その内側（鼻腔の外側の壁）から張り出す骨です。"
+        },
+        "generic": "下鼻甲介は鼻腔の外側の壁、鋤骨はまん中のしきり、篩骨は鼻腔の上の部分。"
+      },
+      {
+        "id": "p-hyoid-bone-point",
+        "kind": "point",
+        "targetId": "hyoid-bone",
+        "scope": "whole",
+        "view": "below",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "focus": [
+          "mandible",
+          "hyoid-bone"
+        ],
+        "zoom": 0.7,
+        "hint": "あごの下、首の前にあるU字の骨です。",
+        "feedback": "あごの下のU字の骨が舌骨（hyoid bone）。ほかの骨と関節をつくらず、筋で支えられています。",
+        "confusions": {
+          "mandible": "下顎骨は下あごの骨です。舌骨はその下、首の前のU字の骨です。"
+        },
+        "generic": "舌骨は下顎骨の下、首の前のU字の骨です。"
+      },
+      {
+        "id": "p-hyoid-bone-locate",
+        "kind": "locate",
+        "targetId": "hyoid-bone",
+        "scope": "whole",
+        "view": "below",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "focus": [
+          "mandible",
+          "hyoid-bone"
+        ],
+        "zoom": 0.7,
+        "choices": [
+          "hyoid-bone",
+          "mandible",
+          "cervical-vertebrae",
+          "maxilla"
+        ],
+        "hint": "あごの下、首の前にあるU字の骨です。",
+        "feedback": "あごの下のU字の骨が舌骨（hyoid bone）。ほかの骨と関節をつくらず、筋で支えられています。",
+        "confusions": {
+          "mandible": "下顎骨は下あごの骨です。光っているのはその下、首の前の小さなU字の骨です。",
+          "cervical-vertebrae": "頚椎は首の後ろの骨です。光っているのは首の前の小さなU字の骨です。",
+          "maxilla": "上顎骨は上あごの骨です。光っているのは、あごの下の骨です。"
+        },
+        "generic": "舌骨は下顎骨の下、首の前のU字の骨です。"
+      }
+    ],
+    "tapless": {
+      "ethmoid-bone": "左右の眼窩のあいだの奥で、外からはほとんど見えない（外から押せる面が狭い（390×664・頭蓋に寄せて 400画素²に届かない））",
+      "lacrimal-bone": "眼窩の内側の壁の小さな骨（外から押せる面が狭い（390×664・頭蓋に寄せて 400画素²に届かない））",
+      "palatine-bone": "口の天井の後ろと鼻の奥で、外からは見えない（外から押せる面が狭い（390×664・頭蓋に寄せて 400画素²に届かない））",
+      "vomer": "鼻中隔の中で、外からは見えない（外から押せる面が狭い（390×664・頭蓋に寄せて 400画素²に届かない））",
+      "inferior-nasal-concha": "鼻腔の中で、前の穴から少し見えるだけ（外から押せる面が狭い（390×664・頭蓋に寄せて 400画素²に届かない））"
+    }
+  }
 }

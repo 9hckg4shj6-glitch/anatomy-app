@@ -290,7 +290,9 @@ function zoomTo(runner: Runner, base: StageState, id: string, extra: Partial<Sta
     const common = { ...base, ...extra, glow: [id], label: labelOf(term) };
     if (mode === "single") return { ...common, scope: "single", bone: id, paint: null, focus: null, side: null, near: null, closeUp: null, overlay: null };
     if (mode === "base") return { ...common, near: null };
-    return { ...common, near: { id, fade: mode === "fade" } };
+    // 周りを薄くするときは色分けもやめる（色を塗った骨は強調の扱いで薄くならず、篩骨の前の前頭骨が隠したままになる）
+    if (mode === "fade") return { ...common, paint: null, near: { id, fade: true } };
+    return { ...common, near: { id, fade: false } };
   };
   const labels: [ZoomMode, string][] = [["around", "周囲と見る"], ["fade", "周りを薄く"], ["single", group ? "このグループだけ" : "この骨だけ"], ["base", "元の範囲に戻す"]];
   const chips = labels.map(([mode, text]) => h("button", { class: "chip", type: "button", "aria-pressed": "false", onClick: () => set(mode) }, text));
