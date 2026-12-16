@@ -1,6 +1,6 @@
 import type { ViewName } from "../point-views";
 import { checksOf, stepTargets } from "./catalog";
-import type { Check, Lesson, QuestionStep, Step } from "./types";
+import type { Check, Lesson, PracticeBank, QuestionStep, Step } from "./types";
 
 /**
  * 骨学の学習の進み具合（1つの授業ごと。端末の db.settings に osteology.progress.v1.<授業ID> で保存。src/osteology/progress.ts）。
@@ -53,8 +53,22 @@ export interface Progress {
   answers: Record<string, QuestionAnswer>;
   /** 答える前に使ったヒント（読み直しても自力の答えに戻さない） */
   pending: { checkId: string; hints: number } | null;
+  /** 追加練習の記録（問題集の ID ごと。前からある記録には無い＝空として読む） */
+  bank?: Record<string, BankRecord>;
   completedAt: string | null;
   updatedAt: string;
+}
+
+/** 追加練習の問題ごとの最後の答え。tries は答えた回数、everSelf は一度でも自力で正解したか（その向きを確かめた印） */
+export interface BankResult extends Attempt {
+  tries: number;
+  everSelf: boolean;
+}
+
+/** 追加練習の記録。current は今の練習の問題（読み直しても同じ並び。done は答えた問題） */
+export interface BankRecord {
+  results: Record<string, BankResult>;
+  current: { ids: string[]; done: string[]; startedAt: string } | null;
 }
 
 /** 問いの節の答え。sample は「答えを見る」で見たもの */
@@ -96,13 +110,29 @@ export function parseProgress(value: unknown, lesson: Lesson, now: Date): Progre
     .filter(([id, value]) => questions.has(id) && isRecord(value) && ["correct", "wrong", "sample"].includes(value.outcome as string) && typeof value.at === "string"));
   progress.firstResults = Object.fromEntries(Object.entries(progress.firstResults).filter(([id]) => checkIds.has(id)));
   progress.practiceResults = Object.fromEntries(Object.entries(progress.practiceResults).filter(([id]) => checkIds.has(id)));
+  progress.bank = parseBank(progress.bank, lesson.practiceBank);
+  const bankIds = new Set((lesson.practiceBank?.checks ?? []).map((check) => check.id));
   if (progress.currentCheckId && !checkIds.has(progress.currentCheckId)) progress.currentCheckId = null;
-  if (progress.pending && !checkIds.has(progress.pending.checkId)) progress.pending = null;
+  if (progress.pending && !checkIds.has(progress.pending.checkId) && !bankIds.has(progress.pending.checkId)) progress.pending = null;
   if (!stepIds.has(progress.currentStepId)) {
     progress.currentStepId = (lesson.steps.find((step) => !progress.visitedStepIds.includes(step.id)) ?? lesson.steps[0]).id;
     progress.currentCheckId = null;
   }
   return progress;
+}
+
+/**
+ * 追加練習の記録を読む（形の合わないものは捨てる。今の問題集にない問題は除く。版が上がっても消さない＝初回の確認とは別の記録）
+ */
+function parseBank(value: unknown, bank: PracticeBank | undefined): Record<string, BankRecord> {
+  if (!bank || !isRecord(value) || !isRecord(value[bank.id])) return {};
+  const raw = value[bank.id] as Record<string, unknown>;
+  const ids = new Set(bank.checks.map((check) => check.id));
+  const results = Object.fromEntries(Object.entries(isRecord(raw.results) ? raw.results : {}).filter(([id, r]) => ids.has(id) && isRecord(r)
+    && ["correct", "wrong", "sample"].includes(r.outcome as string) && typeof r.at === "string" && typeof r.tries === "number")) as Record<string, BankResult>;
+  const cur = isRecord(raw.current) && Array.isArray(raw.current.ids) && Array.isArray(raw.current.done) && typeof raw.current.startedAt === "string" ? raw.current : null;
+  const current = cur ? { ids: (cur.ids as unknown[]).filter((id): id is string => typeof id === "string" && ids.has(id)), done: (cur.done as unknown[]).filter((id): id is string => typeof id === "string" && ids.has(id)), startedAt: cur.startedAt as string } : null;
+  return { [bank.id]: { results, current: current?.ids.length ? current : null } };
 }
 
 export const stepById = (lesson: Lesson, id: string): Step | undefined => lesson.steps.find((step) => step.id === id);
@@ -292,7 +322,8 @@ export function answerNote(
  * 練習の名前（入口のボタン・練習の画面名・まとめのボタンをそろえる）。all は、問題がみな3Dをタップする問題なら「違う角度から探す」、
  * 名前を選ぶ・日英の問題が混じるなら「5問をもう一度」。missed は最新の結果で迷った問題を順に出すだけなので「迷った問題を練習」（2つを見くらべる練習ではない）
  */
-export function practiceTitle(lesson: Lesson, kind: "all" | "missed" | "recheck" | "try"): string {
+export function practiceTitle(lesson: Lesson, kind: "all" | "missed" | "recheck" | "try" | "bank"): string {
+  if (kind === "bank") return lesson.practiceBank?.title ?? "練習";
   if (kind === "recheck") return "前回の見直し";
   if (kind === "missed") return "迷った問題を練習";
   if (kind === "try") return "1問だけ自分で試す";
@@ -378,4 +409,132 @@ function pickFrom<T extends { progress: Progress | null }>(list: T[]): { item: T
   const fresh = [...list.slice(from), ...list.slice(0, from)].find((item) => lessonState(item.progress) === "new");
   if (fresh) return { item: fresh, state: "new" };
   return latest ? { item: latest, state: "done" } : null;
+}
+
+/* ── 追加練習（D。docs/骨学の学習.md「追加練習」） ── */
+
+const emptyBank = (): BankRecord => ({ results: {}, current: null });
+
+/** 追加練習の記録（無ければ空） */
+export const bankRecord = (lesson: Lesson, progress: Progress): BankRecord => (lesson.practiceBank && progress.bank?.[lesson.practiceBank.id]) || emptyBank();
+
+/**
+ * 追加練習の答えを残す（講座の中だけ。初回の答え・練習の答え・目印の記録・通常の復習には触れない）。
+ * 今の練習の問題なら done に入れる（同じ問題を2回答えても1つ）
+ */
+export function answerBank(lesson: Lesson, progress: Progress, check: Check, attempt: Attempt): Progress {
+  const bank = lesson.practiceBank;
+  if (!bank) return progress;
+  const record = bankRecord(lesson, progress);
+  const before = record.results[check.id];
+  const self = selfAnswer(attempt) && attempt.outcome === "correct";
+  const result: BankResult = { ...attempt, tries: (before?.tries ?? 0) + 1, everSelf: !!before?.everSelf || self };
+  const current = record.current && record.current.ids.includes(check.id) && !record.current.done.includes(check.id)
+    ? { ...record.current, done: [...record.current.done, check.id] } : record.current;
+  return {
+    ...progress,
+    pending: progress.pending?.checkId === check.id ? null : progress.pending,
+    bank: { ...progress.bank, [bank.id]: { results: { ...record.results, [check.id]: result }, current } },
+    updatedAt: attempt.at,
+  };
+}
+
+/**
+ * 名前→模型を自力で正解した語（「手根骨の位置を自力で確認 3 / 8」）。追加練習の point と、初回・練習の point の自力の正解。
+ * 英語・名前を選ぶ問題の正解は数えない（位置を指したことにならない）
+ */
+export function bankConfirmed(lesson: Lesson, progress: Progress): string[] {
+  const bank = lesson.practiceBank;
+  if (!bank) return [];
+  const record = bankRecord(lesson, progress);
+  const fromBank = bank.checks.filter((check) => check.kind === "point" && record.results[check.id]?.everSelf).map((check) => check.targetId);
+  const fromLesson = checksOf(lesson).filter((check) => check.kind === "point" && check.lang !== "en"
+    && [progress.firstResults[check.id], progress.practiceResults[check.id]].some((a) => a && resultKind(a) === "self")).map((check) => check.targetId);
+  return bank.terms.filter((id) => fromBank.includes(id) || fromLesson.includes(id));
+}
+
+/** 練習で映す向き（初めの向きと、確かめた別の向き。答えた回数で順に回し、直前と同じ向きは避ける） */
+export function bankView(check: Check, result: BankResult | undefined): Check["view"] {
+  const views = [...new Set([check.view, ...check.practiceViews])];
+  const tries = result?.tries ?? 0;
+  let view = views[tries % views.length];
+  if (views.length > 1 && view === result?.view) view = views[(tries + 1) % views.length];
+  return view;
+}
+
+/**
+ * 追加練習の問題を選ぶ（毎回 size 問。同じ語は1回に1つ）。枠は ①最後が自力の正解でない語（迷ったまま）1つ ②まだ出していない語1つ
+ * ③別の向き（名前→模型・模型→名前）をまだ自力で確かめていない語1つ。空いた枠は、まだ出していない語 → 前に答えてから時間の空いた語の順に。
+ * まだ出していない語があれば必ず1つは入れる（迷ったままの語が続いても、新しい語がいつまでも出ない、にしない）。
+ * 語の中の向きは、迷ったままの向き → まだ確かめていない向き（初回に模型→名前で問うた語は名前→模型を先に）→ 名前→模型。
+ * 8語みな両方の向きを自力で確かめたら done（自由に練習。時間の空いた語から）
+ */
+export function pickBankChecks(lesson: Lesson, progress: Progress): { checks: Check[]; done: boolean } {
+  const bank = lesson.practiceBank;
+  if (!bank) return { checks: [], done: true };
+  const { results } = bankRecord(lesson, progress);
+  const of = (term: string) => bank.checks.filter((check) => check.targetId === term);
+  const seen = (term: string) => of(term).some((check) => results[check.id]);
+  const unresolved = (term: string) => of(term).some((check) => results[check.id] && resultKind(results[check.id]) !== "self");
+  const missingDir = (term: string) => of(term).some((check) => !results[check.id]?.everSelf);
+  const lastAt = (term: string) => of(term).reduce((at, check) => (results[check.id]?.at ?? "") > at ? results[check.id].at : at, "");
+  const oldest = (list: string[]) => [...list].sort((a, b) => lastAt(a).localeCompare(lastAt(b)));
+  const done = bank.terms.every((term) => seen(term) && !unresolved(term) && !missingDir(term));
+  const chosen: string[] = [];
+  const take = (term: string | undefined) => { if (term && !chosen.includes(term) && chosen.length < bank.size) chosen.push(term); };
+  const free = () => bank.terms.filter((term) => !chosen.includes(term));
+  if (!done) {
+    take(oldest(free().filter(unresolved))[0]);
+    take(free().find((term) => !seen(term)));
+    take(oldest(free().filter((term) => seen(term) && !unresolved(term) && missingDir(term)))[0]);
+    for (const term of free().filter((term) => !seen(term))) take(term);
+  }
+  for (const term of oldest(free())) take(term);
+  // 初回に模型→名前（locate）で問うた語は、名前→模型（point）を先に
+  const firstKind = (term: string) => checksOf(lesson).find((check) => check.targetId === term && check.lang !== "en")?.kind;
+  const checks = chosen.map((term) => {
+    const list = of(term);
+    const rank = (check: Check) => {
+      const result = results[check.id];
+      if (result && resultKind(result) !== "self") return 0;
+      if (!result?.everSelf) return check.kind === "point" || firstKind(term) !== "locate" ? 1 : 2;
+      return 3 + (check.kind === "point" ? 0 : 1) + (result?.tries ?? 0) * 2;
+    };
+    return [...list].sort((a, b) => rank(a) - rank(b) || (a.kind === "point" ? -1 : 1))[0];
+  });
+  return { checks, done };
+}
+
+/**
+ * 今の練習の問題（読み直しても同じ並び）。続きがあればそれを、無ければ新しく選んで current に入れる（保存は呼ぶ側）。
+ * 答え終えた練習は新しく選ぶ
+ */
+export function startBank(lesson: Lesson, progress: Progress, now: Date): { progress: Progress; checks: Check[]; done: boolean } {
+  const bank = lesson.practiceBank;
+  if (!bank) return { progress, checks: [], done: true };
+  const record = bankRecord(lesson, progress);
+  const byId = (id: string) => bank.checks.find((check) => check.id === id);
+  if (record.current && record.current.ids.some((id) => !record.current!.done.includes(id))) {
+    return { progress, checks: record.current.ids.flatMap((id) => byId(id) ?? []), done: false };
+  }
+  const picked = pickBankChecks(lesson, progress);
+  const current = { ids: picked.checks.map((check) => check.id), done: [], startedAt: now.toISOString() };
+  return { progress: { ...progress, bank: { ...progress.bank, [bank.id]: { ...record, current } }, updatedAt: now.toISOString() }, checks: picked.checks, done: picked.done };
+}
+
+/** 練習を終えた（current を外す。次は新しく選ぶ） */
+export function finishBank(lesson: Lesson, progress: Progress, now: Date): Progress {
+  const bank = lesson.practiceBank;
+  if (!bank) return progress;
+  return { ...progress, bank: { ...progress.bank, [bank.id]: { ...bankRecord(lesson, progress), current: null } }, updatedAt: now.toISOString() };
+}
+
+/**
+ * 入口の「前回の見直し」に出す授業（D3-5）。授業ごとの見直しの問題（recheckChecks。今日の通常の復習に出る語は除いたもの）を全部集めてから、
+ * 最後が自力の正解でないもの → 前に答えた日の古いものの順で、いちばん先の問題を持つ授業を選ぶ（目次の近さでは決めない）
+ */
+export function pickRecheck<T extends { lesson: Lesson; progress: Progress; checks: Check[] }>(items: T[]): T | null {
+  const key = (item: T) => item.checks.map((check) => item.progress.terms[check.targetId]).filter(Boolean)
+    .map((term) => `${term.lastSelf ? 1 : 0}${term.lastPracticedAt}`).sort()[0] ?? "~";
+  return items.filter((item) => item.checks.length).sort((a, b) => key(a).localeCompare(key(b)))[0] ?? null;
 }

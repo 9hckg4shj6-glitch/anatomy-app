@@ -34,6 +34,15 @@ export interface StageState {
   label?: { termId: string; text: string } | null;
   /** 向きの目印を隠す（向きを問う間） */
   hideCompass?: boolean;
+  /**
+   * 選んだ骨へ寄る（全身・周囲の骨で。名前を押したとき）。その骨を中心に、まわりの骨が入る広さ（nearSphere）で映す。
+   * fade なら、ほかの骨を薄くする（外から見えにくい篩骨や、重なる豆状骨と三角骨）。確かめる問題では使わない（正解の場所が分かるので）
+   */
+  near?: { id: string; fade?: boolean } | null;
+  /** 寄せる広さの倍率（focus の球の半径にかける。1より小さいと近くへ。手根骨のような小さい骨を押せる大きさに） */
+  zoom?: number | null;
+  /** 薄くして透かす語（豆状骨を薄くして三角骨を見る） */
+  faded?: string[] | null;
 }
 
 /** 骨の色（強調しない骨を重ねるときの色） */
@@ -71,6 +80,22 @@ export function focusSphere(terms: Record<string, { center: Vec3; radius: number
   const center = [0, 1, 2].map((k) => (lo[k] + hi[k]) / 2) as Vec3;
   const radius = Math.max(...spheres.map((s) => Math.hypot(s.at[0] - center[0], s.at[1] - center[1], s.at[2] - center[2]) + s.r));
   return { center, radius: Math.max(0.06, radius * 1.18) };
+}
+
+/**
+ * 選んだ骨のまわりを映す球（その骨を中心に、骨の大きさの 2.4 倍・4cm 以上。有頭骨なら手根骨8個と中手骨の底、軸椎なら環椎と第3頚椎、篩骨なら眼窩と鼻腔のまわり）
+ */
+export function nearSphere(term: { center: Vec3; radius: number }): { center: Vec3; radius: number } {
+  return { center: term.center, radius: Math.max(0.04, term.radius * 2.4) };
+}
+
+/**
+ * 選んだ骨へ寄る必要があるか。今の映す範囲（注視点と半径）にその骨がみな入り、骨が範囲の 25% 以上の大きさなら寄らない
+ * （すでに手根骨に寄っているときに、名前を押すたびにカメラが動かないように）
+ */
+export function zoomNeeded(view: { target: Vec3; radius: number }, term: { center: Vec3; radius: number }): boolean {
+  const d = Math.hypot(term.center[0] - view.target[0], term.center[1] - view.target[1], term.center[2] - view.target[2]);
+  return !(term.radius / view.radius >= 0.25 && d + term.radius <= view.radius);
 }
 
 /**
@@ -115,9 +140,15 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const center = viewer.partCenter(parts) ?? term.center;
     // 3Dの上の端には向きの言葉・?・⤢・向きの目印が重なるので、少し引いて、映す物を少し下へ寄せる（注視点を上へずらす）
     const frame = (at: Vec3, radius: number) => viewer.closeIn([at[0], at[1] + radius * 0.1, at[2]], radius, animate, from);
+    const picked = state.scope !== "single" && state.near ? ctx.index.terms[state.near.id] : undefined;
+    if (picked) {
+      const near = nearSphere(picked);
+      frame(near.center, near.radius);
+      return;
+    }
     const focus = state.scope !== "single" && state.focus?.length ? focusSphere(ctx.index.terms, state.focus, state.side !== "right") : null;
     if (focus) {
-      frame(focus.center, focus.radius);
+      frame(focus.center, focus.radius * (state.zoom ?? 1));
       return;
     }
     if (state.scope === "whole") {
@@ -150,8 +181,9 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     if (state.reveal) {
       viewer.reveal(state.reveal.correct, state.reveal.wrong, !!state.reveal.isolate, state.reveal.tap);
     } else if (state.scope === "whole") {
-      const marks = (state.paint ?? []).filter(([id]) => !state.glow.includes(id));
-      viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined });
+      // 薄くする語は塗り分けから外す（塗った骨は強調の扱いになり、薄くならない）
+      const marks = (state.paint ?? []).filter(([id]) => !state.glow.includes(id) && !state.faded?.includes(id));
+      viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined, ...(state.near?.fade ? { isolate: true } : {}) });
     } else {
       viewer.highlight(state.glow, {
         side: state.side === "right" ? -1 : undefined,
@@ -163,6 +195,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       });
     }
     viewer.setLabel(state.label?.termId ?? null, state.label?.text ?? "");
+    viewer.setPeel([], state.faded ?? []);
     viewer.hideCompass(!!state.hideCompass);
     if (moveCamera) camera(state, bone);
     shown = state;
@@ -180,6 +213,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       viewer.select(null);
       viewer.setLabel(null);
       viewer.setVisibleParts(null);
+      viewer.setPeel([], []);
       viewer.highlight([]);
       viewer.hideCompass(false);
       viewer.setFrameInset(0);

@@ -31,6 +31,8 @@ export interface AltView {
   termId?: string;
   /** 全身で寄せて映す語（書かなければ節のまま。[] で寄せをやめる） */
   focus?: string[];
+  /** 薄くして透かす語（「豆状骨を薄くする」。書かなければ薄くしない） */
+  fade?: string[];
 }
 
 interface StepBase {
@@ -222,12 +224,31 @@ export interface Check {
   frame?: Frame;
   /** 全身で寄せて映す語（節の focus と同じ） */
   focus?: string[];
+  /** 寄せる広さの倍率（focus の球の半径にかける。手根骨のような小さい骨を押せる大きさにするとき 0.7 など） */
+  zoom?: number;
   /** 光らせる骨・寄せる範囲を本人の右だけに */
   side?: "right";
   /** まちがえた所（語ID）ごとの説明。「そこは肩峰です。…」。全身をめぐるレッスンでは別の骨の語も書ける */
   confusions?: Record<string, string>;
   /** どこか決められないときの説明 */
   generic: string;
+}
+
+/**
+ * 追加練習の問題集（D。初回の確認とは別。tests/osteology-bank.test.ts）。授業で教えた語（節の names・目印）のうち、
+ * 3Dで押せることを確かめた語だけを terms に入れ、語ごとに「名前→模型」（point）と「模型→名前」（locate）を1つ以上。
+ * 1回の練習は size 問（3、多くて5）。答えは講座の中だけ（通常の復習・初回の答え・目印の記録に触れない）
+ */
+export interface PracticeBank {
+  /** 記録に使う ID（変えない） */
+  id: string;
+  /** 練習の名前（「手根骨を3つ探す」） */
+  title: string;
+  /** まとめに出す達成の名前（「手根骨の位置を自力で確認」。名前→模型を自力で正解した語の数） */
+  goal: string;
+  terms: string[];
+  size: number;
+  checks: Check[];
 }
 
 export interface Lesson {
@@ -258,6 +279,8 @@ export interface Lesson {
   contextIds: string[];
   steps: Step[];
   checks: Check[];
+  /** 追加練習（初回の checks・targetIds・recall の問題はそのまま。書かなければ無い） */
+  practiceBank?: PracticeBank;
 }
 
 /** 目次の1行（content/osteology/index.json） */

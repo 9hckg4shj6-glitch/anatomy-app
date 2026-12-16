@@ -3,7 +3,7 @@ import { courseUnitOf, inCourse, studyFacets } from "../course";
 import { db, nowIso, OSTEOLOGY_PREFIX, type Facet } from "../db";
 import { putReview, Rating, State } from "../fsrs";
 import { facetsFor } from "../study";
-import { answer, newProgress, parseProgress, selfAnswer, type Attempt, type Progress } from "./session";
+import { answer, answerBank, newProgress, parseProgress, selfAnswer, type Attempt, type Progress } from "./session";
 import type { Check, Lesson } from "./types";
 
 /**
@@ -87,6 +87,21 @@ export async function commitAnswer(
   // 書き終えてから知らせる（今日の復習の数など）
   if (result.registered) window.dispatchEvent(new CustomEvent("anatomy:reviewed"));
   return result;
+}
+
+/**
+ * 追加練習の答えを保存する（D。講座の記録だけを書き、学んだ語・復習の予定・解いた記録には触れない）。
+ * 保存した記録を読み直してから書くので、2つのタブ・読み直しのあとでも前の答えを消さない
+ */
+export async function commitBankAnswer(lesson: Lesson, check: Check, attempt: Attempt): Promise<Progress> {
+  const at = new Date(attempt.at);
+  return db.transaction("rw", [db.settings], async () => {
+    const row = await db.settings.get(progressKey(lesson.id));
+    const base = (row && parseProgress(row.value, lesson, at)) || newProgress(lesson, at);
+    const next = answerBank(lesson, base, check, attempt);
+    await db.settings.put({ key: progressKey(lesson.id), value: next, updatedAt: attempt.at });
+    return next;
+  });
 }
 
 /** 今日の通常の復習に出る目印（期限が今日の終わりまでに来る問い方がある語）。講座の中の見直しでは出さない */

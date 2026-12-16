@@ -5,11 +5,11 @@ import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
 import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } from "../osteology/answer";
 import { boneOfTerm, checkBone, checksOf, nextEntry, stepBone, wordName } from "../osteology/catalog";
-import { commitAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
+import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
-import { osteologyStage, PAINT, type OsteologyStage, type StageState } from "../osteology/scene";
+import { osteologyStage, PAINT, rightParts, zoomNeeded, type OsteologyStage, type StageState } from "../osteology/scene";
 import {
-  allSamples, answerNote, answerQuestion, hintsUsed, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
+  allSamples, answerNote, answerQuestion, bankConfirmed, bankRecord, bankView, finishBank, hintsUsed, pickBankChecks, startBank, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
   resultKind, startCheck, stepById, stepNumber, useHint, visit, wrapCounts, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
 import type { AltView, Check, CompareSide, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
@@ -57,7 +57,7 @@ function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState 
 function checkState(check: Check, view: ViewName, glow: string[]): StageState {
   return {
     bone: checkBone(check), scope: check.scope ?? "single", frame: check.frame, view, glow, side: check.side ?? null,
-    focus: check.focus ?? null, closeUp: check.closeUp ?? null, label: null,
+    focus: check.focus ?? null, closeUp: check.closeUp ?? null, zoom: check.zoom ?? null, label: null,
   };
 }
 
@@ -82,11 +82,11 @@ class Runner {
   }
 
   /** 3Dを見せる。読み込めない・骨が無いときは欄の上に知らせ、読み直しを出す（文は読めるように残す） */
-  async show(state: StageState, viewLabel = true): Promise<boolean> {
+  async show(state: StageState, viewLabel = true, moveCamera = true): Promise<boolean> {
     this.base = state;
     this.watchView(viewLabel ? state.view : null);
     try {
-      const result = await this.stage.apply(state);
+      const result = await this.stage.apply(state, moveCamera);
       if (result === "missing") this.trouble("この骨の3Dの形が見つかりませんでした。");
       return result === "ok";
     } catch (error) {
@@ -279,6 +279,42 @@ export async function runLesson(ctx: AppContext, lesson: Lesson): Promise<void> 
   }
 }
 
+type ZoomMode = "around" | "fade" | "single" | "base";
+
+/**
+ * 選んだ骨の見え方（C1。全身をめぐるレッスンの名前・3Dの骨を押したとき、まとめの名前を押したとき）。
+ * base は節の見せ方（カメラの基準。何語続けて選んでも上書きしない）。初めは、今の映す範囲で小さすぎれば「周囲と見る」で骨へ寄り、
+ * 十分大きければカメラを動かさずに光らせるだけ。ボタンで「周囲と見る」「周りを薄く」「この骨だけ（骨の集まりは「このグループだけ」）」「元の範囲に戻す」。
+ * 元の範囲に戻しても、選んだ骨は光らせたまま（どこにあるかを追える）。返すのはボタンの行（呼ぶ側が置く）
+ */
+function zoomTo(runner: Runner, base: StageState, id: string, extra: Partial<StageState>): HTMLElement {
+  const { ctx } = runner;
+  const info = ctx.index.terms[id];
+  const term = termById.get(id)!;
+  const group = rightParts(ctx, id).length > 1;
+  const [target] = ctx.viewer.view;
+  const needed = !!info && zoomNeeded({ target, radius: ctx.viewer.viewRadius() }, info);
+  const state = (mode: ZoomMode): StageState => {
+    const common = { ...base, ...extra, glow: [id], label: labelOf(term) };
+    if (mode === "single") return { ...common, scope: "single", bone: id, paint: null, focus: null, side: null, near: null, closeUp: null, overlay: null };
+    if (mode === "base") return { ...common, near: null };
+    return { ...common, near: { id, fade: mode === "fade" } };
+  };
+  const labels: [ZoomMode, string][] = [["around", "周囲と見る"], ["fade", "周りを薄く"], ["single", group ? "このグループだけ" : "この骨だけ"], ["base", "元の範囲に戻す"]];
+  const chips = labels.map(([mode, text]) => h("button", { class: "chip", type: "button", "aria-pressed": "false", onClick: () => set(mode) }, text));
+  const set = (mode: ZoomMode, move = true) => {
+    for (const [i, chip] of chips.entries()) chip.setAttribute("aria-pressed", String(labels[i][0] === mode));
+    void runner.show(state(mode), true, move);
+  };
+  // 初めの見え方: 寄る必要があれば周囲と見る。無ければ今の範囲のまま光らせる（カメラを動かさない）
+  if (needed && info) set("around");
+  else {
+    for (const chip of chips) chip.setAttribute("aria-pressed", "false");
+    void runner.show(state("base"), true, false);
+  }
+  return h("div", { class: "ost-zoom", role: "group", "aria-label": `${term.ja}の見え方` }, ...chips);
+}
+
 /**
  * 見る節（導入・形・目印）。別の向き・範囲・重ねる骨は切りかえるだけで、次へ進む条件にはしない。
  * ことばのレッスンでは、別の向き（alt）で別の骨の実例へ切りかえ、名前の行もその語に替える
@@ -308,13 +344,27 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   h("span", { class: "ost-name-dot", style: `--dot:${PAINT[i % PAINT.length]}`, "aria-hidden": "true" }),
   rubyName(name, "ost-name-ja"),
   h("span", { class: "ost-name-en", lang: "en" }, name.en)));
+  // 選んだ骨の見え方のボタン（選んでいるときだけ）
+  const zoomBox = h("div", { class: "ost-zoom-box" });
+  const namesMore = h("p", { class: "ost-names-more", hidden: true });
   const pick = (id: string | null, redraw = true) => {
     picked = id;
     const name = id ? termById.get(id) : undefined;
     for (const [i, row] of rows.entries()) row.setAttribute("aria-pressed", String(names[i].id === id));
     head.replaceChildren(name ? termHead(name) : term ? termHead(term) : "");
     etym.replaceChildren(name ? etymLine(name) : "");
-    if (redraw) show({ ...state, paint, glow: id ? [id] : step.glow ?? [], label: name ? labelOf(name) : term ? labelOf(term) : null }, name ? "" : altCue.textContent ?? "");
+    if (!redraw) {
+      zoomBox.replaceChildren();
+      return;
+    }
+    // 節の見せ方（state）は上書きしない。選んだ骨へ寄るのは zoomTo（何語続けて選んでも、戻す先は節の見せ方）
+    if (name) {
+      altCue.textContent = "";
+      zoomBox.replaceChildren(zoomTo(runner, state, name.id, { paint }));
+    } else {
+      zoomBox.replaceChildren();
+      show({ ...state, paint, glow: step.glow ?? [], label: term ? labelOf(term) : null }, altCue.textContent ?? "");
+    }
   };
   if (names.length) {
     ctx.viewer.onPick = (element) => {
@@ -334,8 +384,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     class: "ghost-button", type: "button",
     onClick: () => {
       const example = alt.termId ? termById.get(alt.termId) : undefined;
-      // 色分けの節で光らせる語を替える切りかえ（浮遊肋だけ・色分けに戻す）は、凡例で選んだ骨を外してから
-      const reset = !!alt.glow && names.length > 0;
+      // 切りかえるときは、凡例で選んだ骨を外してから（選んだ骨へ寄ったカメラ・薄くした骨を残さない）
+      const reset = names.length > 0;
       if (reset) pick(null, false);
       if (example) head.replaceChildren(termHead(example));
       else if (alt.bone) head.replaceChildren();
@@ -365,18 +415,47 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
     altCue,
+    namesMore,
     names.length ? h("div", { class: "ost-names", role: "group", "aria-label": "骨の名前（日本語と英語）。押すとその骨が光ります" }, ...rows) : "",
     names.length ? h("p", { class: "muted ost-names-note" }, "名前を押すか3Dの骨をタップすると、その骨が光り、英語の発音と語源が出ます。") : "",
     etym,
+    zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
     moreBox(step.more ?? [], term),
     h("div", { class: "nav-row" }, back, next),
   );
   next.focus({ preventScroll: true });
+  const stopCount = names.length ? countHidden(rows, namesMore, ctx.panel) : () => {};
   const nav = await waitNav(ctx.signal, back, next);
+  stopCount();
   ctx.viewer.onPick = null;
   runner.clearTools();
   return nav;
+}
+
+/**
+ * 凡例の名前のうち、画面の下に隠れている数（C2）。「全6語・下にあと2語」を凡例の上に出す。下に留めた「前へ・次へ」の帯に隠れる行も数える。
+ * 実際に見えている範囲で数える（IntersectionObserver。スクロール・文字の大きさの設定・画面の向きが変わっても数え直す）。返すのは止める関数
+ */
+function countHidden(rows: HTMLElement[], note: HTMLElement, panel: HTMLElement): () => void {
+  if (typeof IntersectionObserver === "undefined") return () => {};
+  const below = new Set<Element>();
+  const render = () => {
+    note.hidden = below.size === 0;
+    note.textContent = `全${rows.length}語・下にあと${below.size}語（下へスクロール）`;
+  };
+  const foot = panel.querySelector(".nav-row:last-child, .panel-foot:last-child")?.getBoundingClientRect().height ?? 0;
+  const observer = new IntersectionObserver((entries) => {
+    for (const entry of entries) {
+      // 半分以上見えている行は見えているとする（下の帯に少しかかった行まで「下にある」と数えない）
+      const hidden = entry.intersectionRatio < 0.5 && !!entry.rootBounds && entry.boundingClientRect.bottom > entry.rootBounds.bottom;
+      if (hidden) below.add(entry.target);
+      else below.delete(entry.target);
+    }
+    render();
+  }, { rootMargin: `0px 0px -${Math.round(foot)}px 0px`, threshold: [0, 0.5, 1] });
+  for (const row of rows) observer.observe(row);
+  return () => observer.disconnect();
 }
 
 /**
@@ -578,6 +657,8 @@ function switchTo(state: StageState, alt: AltView): StageState {
     ...state, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
     closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
     focus: alt.focus !== undefined ? alt.focus : state.focus,
+    // 薄くする骨は切りかえごと（書かなければ薄くしない。「元の表示に戻す」で戻る）
+    faded: alt.fade ?? null,
     // 光らせる語を替えたら色分けをやめる（浮遊肋を光らせるときなど）
     paint: alt.glow ? null : state.paint,
   };
@@ -758,8 +839,11 @@ interface Answered {
   tap: { element: string; point: Vec3 } | null;
 }
 
-/** 問題の出し方。recall＝思い出す節、practice＝練習・指し直し（講座の中だけ）、assist＝日本語で確かめる補助の問題（どこにも残さない） */
-type AskMode = "recall" | "practice" | "assist";
+/**
+ * 問題の出し方。recall＝思い出す節、practice＝練習・指し直し（講座の中だけ）、assist＝日本語で確かめる補助の問題（どこにも残さない）、
+ * bank＝追加練習（問題集の記録だけ。初回の答え・目印の記録・通常の復習に触れない）
+ */
+type AskMode = "recall" | "practice" | "assist" | "bank";
 
 /**
  * 1問出して答えを決め、保存する（first の答えなら通常の復習へも。src/osteology/progress.ts の commitAnswer）。
@@ -897,9 +981,13 @@ async function askCheck(
 }
 
 /** 答えを保存する（失敗したら「再試行」「保存せずに続ける」。保存できなかったら saved が false） */
-async function saveAttempt(runner: Runner, check: Check, attempt: Attempt, durationMs: number | null, mode: "recall" | "practice"): Promise<Omit<Answered, "tap">> {
+async function saveAttempt(runner: Runner, check: Check, attempt: Attempt, durationMs: number | null, mode: "recall" | "practice" | "bank"): Promise<Omit<Answered, "tap">> {
   for (;;) {
     try {
+      if (mode === "bank") {
+        runner.progress = await commitBankAnswer(runner.lesson, check, attempt);
+        return { attempt, first: false, registered: false, inReview: false, saved: true };
+      }
       const saved = await commitAnswer(runner.lesson, check, attempt, durationMs, mode);
       runner.progress = saved.progress;
       return { attempt, first: saved.first, registered: saved.registered, inReview: saved.inReview, saved: true };
@@ -917,7 +1005,7 @@ type FeedbackAction = "next" | "retry" | "assist" | "resave";
  * 指し直しは練習として講座の中だけに残し（同じ問題で自力で正解すれば「迷った問題」から外れる）、日本語で確かめる問題はどこにも残さない。
  * 「やめて説明に戻る」なら前の説明に戻る（自動で次の問題へは進まない）
  */
-async function answerFlow(runner: Runner, check: Check, answered: Omit<Answered, "tap"> & { tap?: Answered["tap"] }, head: (sub?: string) => HTMLElement, mode: "recall" | "practice"): Promise<void> {
+async function answerFlow(runner: Runner, check: Check, answered: Omit<Answered, "tap"> & { tap?: Answered["tap"] }, head: (sub?: string) => HTMLElement, mode: "recall" | "practice" | "bank"): Promise<void> {
   let shown: { check: Check; result: Omit<Answered, "tap"> & { tap?: Answered["tap"] }; mode: AskMode } = { check, result: answered, mode };
   for (;;) {
     const action = await feedback(runner, shown.check, shown.result, { header: head(shown.mode === "assist" ? "日本語で確かめる" : shown.result.attempt.retry ? "指し直す" : undefined), mode: shown.mode, original: check });
@@ -928,7 +1016,7 @@ async function answerFlow(runner: Runner, check: Check, answered: Omit<Answered,
     }
     const ask = action === "assist" ? japaneseCheck(check) : check;
     if (!ask) continue;
-    const askMode: AskMode = action === "assist" ? "assist" : "practice";
+    const askMode: AskMode = action === "assist" ? "assist" : mode === "bank" ? "bank" : "practice";
     // 指し直すときは、正解の所が見える、授業で見た向きから（色・名前・語源は出さない）
     const result = await askCheck(runner, ask, check.view, head(action === "assist" ? "日本語で確かめる" : "指し直す"), askMode, { retry: action === "retry", skippable: true });
     if (result) shown = { check: ask, result, mode: askMode };
@@ -952,7 +1040,7 @@ async function feedback(
   const reveal = { correct: check.targetId, wrong: picked?.id ?? null, tap: picked ? null : tap };
   const label = labelOf(term);
   void runner.show({ ...checkState(check, attempt.view ?? check.view, []), reveal, label });
-  const note = answerNote(attempt, { mode, first, registered, saved, inReview });
+  const note = answerNote(attempt, { mode: mode === "bank" ? "practice" : mode, first, registered, saved, inReview });
   const wrong = attempt.outcome === "wrong";
   const banner = attempt.outcome === "sample" ? h("div", { class: "result close", role: "status" }, "見本")
     : attempt.outcome === "correct" ? h("div", { class: "result ok", role: "status" }, attempt.assisted ? "正解（ヒントあり）" : "正解")
@@ -1076,11 +1164,14 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   // 全身をめぐるレッスンは、目印の骨を全身の中でまとめて光らせる
   void runner.show(restState(lesson, step, step.glow ?? (tour ? lesson.targetIds : lesson.targetIds.filter((id) => boneOfTerm(id) === wrapBone))));
   // 目印の名前（3Dの部位をタップしても）で、その目印を教えた節の向きでもう一度見る
+  const zoomBox = h("div", { class: "ost-zoom-box" });
   const focusTerm = (id: string) => {
     const term = termById.get(id)!;
     const taught = teachState(lesson, id);
     detail.textContent = `${term.ja}（${term.en}）：${taught.cue}`;
-    void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });
+    // 全身めぐりは、その骨へ寄って周囲と見る（C1。教えた節の見せ方を基準に）
+    if (tour) zoomBox.replaceChildren(zoomTo(runner, taught.state, id, { paint: null }));
+    else void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });
   };
   const bone = ctx.index.terms[wrapBone]?.elements ?? [];
   const tappable = lesson.targetIds.filter((id) => termById.get(id)?.of === wrapBone);
@@ -1114,6 +1205,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
       counts.checks ? h("li", {}, `今回の確認 ${counts.checks}問`, counts.answered < counts.checks ? `（回答 ${counts.answered} / ${counts.checks}）` : "") : "",
       counts.checks ? h("li", {}, `初回に自力で正解 ${counts.firstSelf.length}問`, counts.firstSelf.length ? `（${checkNames(counts.firstSelf)}）` : "") : "",
       missed.length ? h("li", {}, `今見直したい問題 ${missed.length}問（${checkNames(missed)}）`) : "",
+      lesson.practiceBank ? h("li", {}, `${lesson.practiceBank.goal} ${bankConfirmed(lesson, runner.progress).length} / ${lesson.practiceBank.terms.length}`) : "",
     ),
     counts.checks ? h("p", { class: "muted" }, "初回の成績は初めの答えから、見直したい問題は最新の結果（練習・指し直しを含む）から数えます。") : "",
     summary.registered.length ? h("p", { class: "muted" }, `通常の復習に入れた語：${names(summary.registered)}（通常の復習の予定に沿って出ます）`) : "",
@@ -1122,10 +1214,13 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     h("div", { class: "ost-chips", role: "group", "aria-label": `${noun}をもう一度見る` },
       ...lesson.targetIds.map((id) => h("button", { class: "chip", type: "button", onClick: () => focusTerm(id) }, termById.get(id)!.ja, h("span", { class: "ost-chip-en", lang: "en" }, termById.get(id)!.en)))),
     detail,
+    zoomBox,
     ...(step.more ?? []).map((text) => h("p", { class: "muted" }, text)),
     h("div", { class: "ost-actions" },
       // 全部「見本を見る」で進んだ人には、まず1問だけ自分で（次の授業へも進める）
       allSamples(lesson, runner.progress) ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/try` }, practiceTitle(lesson, "try")) : "",
+      // 追加練習（初回の確認とは別。手根骨8個を自分で指す）
+      lesson.practiceBank ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/bank` }, practiceTitle(lesson, "bank")) : "",
       missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : "",
       checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
       following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
@@ -1176,7 +1271,7 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   return jump;
 }
 
-export type PracticeKind = "all" | "missed" | "recheck" | "try";
+export type PracticeKind = "all" | "missed" | "recheck" | "try" | "bank";
 
 /**
  * もう一度探す（練習）。all＝初回の問題をみな、missed＝最後が自力の正解でない問題、recheck＝日をまたいだ見直し（最大3つ。今日の通常の復習に出る語は除く）、
@@ -1184,6 +1279,7 @@ export type PracticeKind = "all" | "missed" | "recheck" | "try";
  * 授業とちがう、見えることを確かめた向き（practiceViews）から出す。初めの答えは書きかえず、通常の復習の予定も変えない
  */
 export async function runPractice(ctx: AppContext, lesson: Lesson, kind: PracticeKind): Promise<void> {
+  if (kind === "bank") return runBank(ctx, lesson);
   const runner = new Runner(ctx, lesson, await loadOrCreate(lesson));
   const now = new Date();
   const checks = kind === "all" ? checksOf(lesson)
@@ -1226,6 +1322,55 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
       missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : ""),
     h("div", { class: "nav-row" },
       h("button", { class: "ghost-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを見直す"),
+      h("a", { class: "primary", href: "#/osteology" }, "終了")),
+  );
+}
+
+/**
+ * 追加練習（D。#/osteology/practice/<授業ID>/bank。「手根骨を3つ探す」）。問題は session.ts の startBank（未解決・未出題・別の向きの枠）で選び、
+ * 選んだ並びは記録に残す（読み直しても同じ問題から続ける）。向きは答えた回数で回す（bankView）。答えは問題集の記録だけ
+ */
+async function runBank(ctx: AppContext, lesson: Lesson): Promise<void> {
+  const runner = new Runner(ctx, lesson, await loadOrCreate(lesson));
+  const bank = lesson.practiceBank;
+  const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
+  if (!bank) {
+    void runner.show(restState(lesson, wrap));
+    showPanel(ctx, h("h2", { class: "ost-title" }, "練習"), h("p", {}, "このレッスンには追加の練習がありません。"), h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
+    return;
+  }
+  const started = startBank(lesson, runner.progress, new Date());
+  await runner.save(started.progress);
+  const title = started.done ? `${bank.title}（自由に練習）` : bank.title;
+  const checks = started.checks;
+  for (const [i, check] of checks.entries()) {
+    // 読み直したときは、答えた問題をとばして続きから
+    if (bankRecord(lesson, runner.progress).current?.done.includes(check.id)) continue;
+    const head = (sub?: string) => h("div", { class: "quiz-head" }, h("span", { class: "facet" }, `${lesson.title}・${sub ?? title}`), h("span", { class: "count" }, `${i + 1} / ${checks.length}`));
+    const view = bankView(check, bankRecord(lesson, runner.progress).results[check.id]);
+    const result = await askCheck(runner, check, view, head(), "bank");
+    if (!result) continue;
+    await answerFlow(runner, check, result, head, "bank");
+  }
+  const record = bankRecord(lesson, runner.progress);
+  await runner.save(finishBank(lesson, runner.progress, new Date()));
+  const confirmed = bankConfirmed(lesson, runner.progress);
+  const after = pickBankChecks(lesson, runner.progress);
+  void runner.show({ ...restState(lesson, wrap, bank.terms), paint: null });
+  ctx.hint("");
+  const again = h("button", { class: "ghost-button", type: "button", onClick: () => void runBank(ctx, lesson) }, after.done ? "自由に練習（3問）" : `もう一度（${after.checks.length}問）`);
+  const shown = checks.filter((check) => record.results[check.id]);
+  showPanel(ctx,
+    h("h2", { class: "ost-title" }, `${title}　おわり`),
+    h("p", { class: "today-count" }, `今回 自力で正解 ${shown.filter((check) => resultKind(record.results[check.id]) === "self").length} / ${shown.length}`),
+    h("ul", { class: "ost-summary" }, ...shown.map((check) => h("li", {},
+      `${termById.get(check.targetId)!.ja}（${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(record.results[check.id])]}`))),
+    h("p", { class: "ost-score" }, `${bank.goal} ${confirmed.length} / ${bank.terms.length}`),
+    after.done ? h("p", {}, `${bank.terms.length}個を確認しました。ここからは自由に練習できます。`) : "",
+    h("p", { class: "muted" }, "練習の結果は、この講座の中だけに残します。初めの答えと通常の復習の予定は変えません。"),
+    h("div", { class: "ost-actions" }, again),
+    h("div", { class: "nav-row" },
+      h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
       h("a", { class: "primary", href: "#/osteology" }, "終了")),
   );
 }

@@ -6,7 +6,7 @@
   "title": "手の骨",
   "minutes": 6,
   "summary": "手根骨8個と指の骨",
-  "goal": "手根骨8個の並びと、中手骨・指の骨の名前を日本語と英語で言える",
+  "goal": "手根骨の2列の見方を知り（練習で8個を自分で指す）、中手骨・指の骨の名前を日本語と英語で結ぶ",
   "targetIds": [
     "scaphoid",
     "hamate",
@@ -48,14 +48,14 @@
         "phalanges-hand"
       ],
       "more": [
-        "解剖学的正位なので、手のひらが前を向いています。親指は画面の左（本人の右手の外側）です。"
+        "解剖学的正位なので、手のひらが前を向いています。親指は本人の右手の外側（からだから遠い側）。模型を回すと画面の左右は入れかわりますが、親指側・小指側は変わりません。"
       ]
     },
     {
       "id": "proximal",
       "kind": "intro",
       "title": "手根骨の近位列",
-      "cue": "手根骨は4個ずつ2列。前腕に近い列（近位列）は、親指側から舟状骨・月状骨・三角骨・豆状骨。",
+      "cue": "手根骨は4個ずつ2列。前腕に近い列（近位列）は、親指側から舟状骨・月状骨・三角骨・豆状骨。豆状骨は三角骨の手のひら側にのっています。",
       "scope": "whole",
       "view": "front",
       "focus": [
@@ -71,7 +71,31 @@
       ],
       "more": [
         "scaphoid＝小舟の形、lunate＝月の形、triquetrum＝三つの角、pisiform＝豆の形。",
-        "豆状骨は三角骨の手のひら側にのっています。転んで手をついたときに折れやすいのは舟状骨です。"
+        "転んで手をついたときに折れやすいのは舟状骨です。",
+        "4個ずつの2列は位置の覚え方です。豆状骨は三角骨に重なってのるので、列の並びどおりには見えません。"
+      ],
+      "alt": [
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲から見ると、豆状骨は三角骨の向こう側に隠れます。親指側の舟状骨から小指側へたどり直しましょう。"
+        },
+        {
+          "id": "fade-pisiform",
+          "label": "豆状骨を薄くする",
+          "view": "front",
+          "fade": [
+            "pisiform"
+          ],
+          "cue": "豆状骨を薄くすると、その奥（手の甲側）に三角骨が見えます。豆状骨は三角骨の上にのっています。"
+        },
+        {
+          "id": "palm",
+          "label": "元の表示に戻す",
+          "view": "front",
+          "cue": "手のひら側から。豆状骨は三角骨の手のひら側にのっています。"
+        }
       ]
     },
     {
@@ -94,7 +118,22 @@
       ],
       "more": [
         "trapezium＝小さな台、trapezoid＝台の形、capitate＝頭（丸い頭がある）、hamate＝鈎（手のひら側に鈎がある）。",
-        "有頭骨は手根骨でいちばん大きい骨です。"
+        "有頭骨は手根骨でいちばん大きい骨です。",
+        "最後に、小指側の有鈎骨から親指側の大菱形骨へ戻ってたどってみましょう。"
+      ],
+      "alt": [
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲側から。小菱形骨は大菱形骨と有頭骨のあいだに見えます。"
+        },
+        {
+          "id": "palm",
+          "label": "元の表示に戻す",
+          "view": "front",
+          "cue": "手のひら側から。有鈎骨の鈎は手のひら側に出ています。"
+        }
       ]
     },
     {
@@ -117,7 +156,8 @@
         "distal-phalanges-of-hand"
       ],
       "more": [
-        "proximal＝近位（付け根の側）、middle＝中、distal＝遠位（指先の側）。初めての骨学の向きの言葉が、そのまま名前になっています。"
+        "proximal＝近位（付け根の側）、middle＝中、distal＝遠位（指先の側）。初めての骨学の向きの言葉が、そのまま名前になっています。",
+        "示指（人さし指）で、中手骨から基節骨・中節骨・末節骨と指先へたどりましょう。親指では中節骨がありません。"
       ]
     },
     {
@@ -151,7 +191,8 @@
       "title": "まとめ",
       "cue": "近位列は舟状骨・月状骨・三角骨・豆状骨、遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。中手骨5本、指骨は基節・中節・末節。",
       "more": [
-        "下の名前を押すと、その骨をもう一度見られます。"
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「手根骨を3つ探す」で、8個を自分で指す練習ができます（講座の中だけに残ります）。"
       ],
       "scope": "whole",
       "frame": "body",
@@ -303,5 +344,453 @@
       },
       "generic": "付け根から proximal（基節骨）・middle（中節骨）・distal（末節骨）。"
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "carpals",
+    "title": "手根骨を3つ探す",
+    "goal": "手根骨の位置を自力で確認",
+    "terms": [
+      "scaphoid",
+      "lunate",
+      "triquetrum",
+      "pisiform",
+      "trapezium",
+      "trapezoid",
+      "capitate",
+      "hamate"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-scaphoid-point",
+        "kind": "point",
+        "targetId": "scaphoid",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "前腕に近い列（近位列）の、いちばん親指側です。",
+        "feedback": "近位列のいちばん親指側が舟状骨。転んで手をついたときに折れやすい骨です。",
+        "confusions": {
+          "lunate": "月状骨のすぐ親指側にあるのが舟状骨です。",
+          "trapezium": "大菱形骨は指に近い列。大菱形骨から前腕の方へ1つたどると舟状骨です。",
+          "capitate": "有頭骨は指に近い列の中央です。舟状骨は前腕に近い列の親指側にあります。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-scaphoid-locate",
+        "kind": "locate",
+        "targetId": "scaphoid",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "scaphoid",
+          "lunate",
+          "trapezium",
+          "capitate"
+        ],
+        "hint": "前腕に近い列（近位列）の、いちばん親指側です。",
+        "feedback": "近位列のいちばん親指側が舟状骨。転んで手をついたときに折れやすい骨です。",
+        "confusions": {
+          "lunate": "月状骨のすぐ親指側にあるのが舟状骨です。",
+          "trapezium": "大菱形骨は指に近い列。大菱形骨から前腕の方へ1つたどると舟状骨です。",
+          "capitate": "有頭骨は指に近い列の中央です。舟状骨は前腕に近い列の親指側にあります。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-lunate-point",
+        "kind": "point",
+        "targetId": "lunate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "above"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "近位列で、舟状骨のすぐ小指側。半月の形です。",
+        "feedback": "月状骨は近位列の親指側から2番め。その指側に有頭骨があります。",
+        "confusions": {
+          "scaphoid": "舟状骨は近位列のいちばん親指側。そのすぐ小指側が月状骨です。",
+          "capitate": "有頭骨は指に近い列の中央。その前腕側にあるのが月状骨です。",
+          "triquetrum": "三角骨は月状骨の小指側の隣です。月状骨は近位列の親指側から2番め。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-lunate-locate",
+        "kind": "locate",
+        "targetId": "lunate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "above"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "lunate",
+          "scaphoid",
+          "capitate",
+          "triquetrum"
+        ],
+        "hint": "近位列で、舟状骨のすぐ小指側。半月の形です。",
+        "feedback": "月状骨は近位列の親指側から2番め。その指側に有頭骨があります。",
+        "confusions": {
+          "scaphoid": "舟状骨は近位列のいちばん親指側。そのすぐ小指側が月状骨です。",
+          "capitate": "有頭骨は指に近い列の中央。その前腕側にあるのが月状骨です。",
+          "triquetrum": "三角骨は月状骨の小指側の隣です。月状骨は近位列の親指側から2番め。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-triquetrum-point",
+        "kind": "point",
+        "targetId": "triquetrum",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "frontLeft",
+          "backLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "近位列の小指側。手のひら側には豆状骨がのっています。",
+        "feedback": "三角骨は近位列の小指側。手のひら側に豆状骨がのっています。",
+        "confusions": {
+          "pisiform": "豆状骨は三角骨の手のひら側にのる小さな骨。その奥（手の甲側）の骨が三角骨です。",
+          "lunate": "月状骨の小指側の隣が三角骨です。",
+          "hamate": "有鈎骨は指に近い列。三角骨はその前腕側、近位列の小指側です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-triquetrum-locate",
+        "kind": "locate",
+        "targetId": "triquetrum",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "frontLeft",
+          "backLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "triquetrum",
+          "pisiform",
+          "lunate",
+          "hamate"
+        ],
+        "hint": "近位列の小指側。手のひら側には豆状骨がのっています。",
+        "feedback": "三角骨は近位列の小指側。手のひら側に豆状骨がのっています。",
+        "confusions": {
+          "pisiform": "豆状骨は三角骨の手のひら側にのる小さな骨。その奥（手の甲側）の骨が三角骨です。",
+          "lunate": "月状骨の小指側の隣が三角骨です。",
+          "hamate": "有鈎骨は指に近い列。三角骨はその前腕側、近位列の小指側です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-pisiform-point",
+        "kind": "point",
+        "targetId": "pisiform",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "近位列の小指側で、三角骨の手のひら側にのる小さな骨です。",
+        "feedback": "豆状骨は三角骨の手のひら側にのる、豆の形の小さな骨です。",
+        "confusions": {
+          "triquetrum": "三角骨は近位列の小指側。その手のひら側にのる小さな骨が豆状骨です。",
+          "hamate": "有鈎骨は指に近い列（遠位列）の小指側。豆状骨は前腕に近い列で、三角骨の上にのっています。",
+          "lunate": "月状骨は近位列の親指側から2番め。豆状骨は小指側で、三角骨の手のひら側にのります。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-pisiform-locate",
+        "kind": "locate",
+        "targetId": "pisiform",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "pisiform",
+          "triquetrum",
+          "hamate",
+          "lunate"
+        ],
+        "hint": "近位列の小指側で、三角骨の手のひら側にのる小さな骨です。",
+        "feedback": "豆状骨は三角骨の手のひら側にのる、豆の形の小さな骨です。",
+        "confusions": {
+          "triquetrum": "三角骨は近位列の小指側。その手のひら側にのる小さな骨が豆状骨です。",
+          "hamate": "有鈎骨は指に近い列（遠位列）の小指側。豆状骨は前腕に近い列で、三角骨の上にのっています。",
+          "lunate": "月状骨は近位列の親指側から2番め。豆状骨は小指側で、三角骨の手のひら側にのります。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-trapezium-point",
+        "kind": "point",
+        "targetId": "trapezium",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "指に近い列（遠位列）の、いちばん親指側。親指の中手骨と接します。",
+        "feedback": "大菱形骨は遠位列のいちばん親指側。親指の中手骨とつながります。",
+        "confusions": {
+          "trapezoid": "小菱形骨は親指側から2番め。いちばん親指側の端が大菱形骨です。",
+          "scaphoid": "舟状骨は前腕に近い列。その指側で、親指の中手骨と接するのが大菱形骨です。",
+          "capitate": "有頭骨は遠位列の中央。大菱形骨は同じ列の親指側の端です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-trapezium-locate",
+        "kind": "locate",
+        "targetId": "trapezium",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "trapezium",
+          "trapezoid",
+          "scaphoid",
+          "capitate"
+        ],
+        "hint": "指に近い列（遠位列）の、いちばん親指側。親指の中手骨と接します。",
+        "feedback": "大菱形骨は遠位列のいちばん親指側。親指の中手骨とつながります。",
+        "confusions": {
+          "trapezoid": "小菱形骨は親指側から2番め。いちばん親指側の端が大菱形骨です。",
+          "scaphoid": "舟状骨は前腕に近い列。その指側で、親指の中手骨と接するのが大菱形骨です。",
+          "capitate": "有頭骨は遠位列の中央。大菱形骨は同じ列の親指側の端です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-trapezoid-point",
+        "kind": "point",
+        "targetId": "trapezoid",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "front"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "遠位列の親指側から2番め。大菱形骨と有頭骨のあいだの小さな骨です。",
+        "feedback": "小菱形骨は遠位列の親指側から2番め、大菱形骨と有頭骨のあいだです。",
+        "confusions": {
+          "trapezium": "大菱形骨は遠位列のいちばん親指側。そのすぐ小指側の小さな骨が小菱形骨です。",
+          "capitate": "有頭骨は遠位列の中央の大きな骨。その親指側の隣が小菱形骨です。",
+          "scaphoid": "舟状骨は前腕に近い列。小菱形骨は指に近い列で、大菱形骨と有頭骨のあいだです。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-trapezoid-locate",
+        "kind": "locate",
+        "targetId": "trapezoid",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "front"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "trapezoid",
+          "trapezium",
+          "capitate",
+          "scaphoid"
+        ],
+        "hint": "遠位列の親指側から2番め。大菱形骨と有頭骨のあいだの小さな骨です。",
+        "feedback": "小菱形骨は遠位列の親指側から2番め、大菱形骨と有頭骨のあいだです。",
+        "confusions": {
+          "trapezium": "大菱形骨は遠位列のいちばん親指側。そのすぐ小指側の小さな骨が小菱形骨です。",
+          "capitate": "有頭骨は遠位列の中央の大きな骨。その親指側の隣が小菱形骨です。",
+          "scaphoid": "舟状骨は前腕に近い列。小菱形骨は指に近い列で、大菱形骨と有頭骨のあいだです。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-capitate-point",
+        "kind": "point",
+        "targetId": "capitate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "backRight"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "遠位列のまん中。手根骨でいちばん大きい骨です。",
+        "feedback": "有頭骨は遠位列の中央にある、手根骨でいちばん大きい骨です。",
+        "confusions": {
+          "trapezoid": "小菱形骨は親指側から2番め。その小指側の隣、遠位列の中央が有頭骨です。",
+          "hamate": "有鈎骨は遠位列の小指側の端。その親指側の隣が有頭骨です。",
+          "lunate": "月状骨は近位列。その指側、遠位列の中央が有頭骨です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-capitate-locate",
+        "kind": "locate",
+        "targetId": "capitate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "backRight"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "capitate",
+          "trapezoid",
+          "hamate",
+          "lunate"
+        ],
+        "hint": "遠位列のまん中。手根骨でいちばん大きい骨です。",
+        "feedback": "有頭骨は遠位列の中央にある、手根骨でいちばん大きい骨です。",
+        "confusions": {
+          "trapezoid": "小菱形骨は親指側から2番め。その小指側の隣、遠位列の中央が有頭骨です。",
+          "hamate": "有鈎骨は遠位列の小指側の端。その親指側の隣が有頭骨です。",
+          "lunate": "月状骨は近位列。その指側、遠位列の中央が有頭骨です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-hamate-point",
+        "kind": "point",
+        "targetId": "hamate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "backLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "遠位列のいちばん小指側。手のひら側に鈎があります。",
+        "feedback": "有鈎骨は遠位列のいちばん小指側。手のひら側に鈎があります。",
+        "confusions": {
+          "capitate": "有頭骨は遠位列の中央。そのすぐ小指側の端が有鈎骨です。",
+          "pisiform": "豆状骨は前腕に近い列。有鈎骨は指に近い列の小指側の端です。",
+          "triquetrum": "三角骨は前腕に近い列の小指側。その指側にあるのが有鈎骨です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      },
+      {
+        "id": "p-hamate-locate",
+        "kind": "locate",
+        "targetId": "hamate",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "backLeft"
+        ],
+        "focus": [
+          "carpal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "hamate",
+          "capitate",
+          "pisiform",
+          "triquetrum"
+        ],
+        "hint": "遠位列のいちばん小指側。手のひら側に鈎があります。",
+        "feedback": "有鈎骨は遠位列のいちばん小指側。手のひら側に鈎があります。",
+        "confusions": {
+          "capitate": "有頭骨は遠位列の中央。そのすぐ小指側の端が有鈎骨です。",
+          "pisiform": "豆状骨は前腕に近い列。有鈎骨は指に近い列の小指側の端です。",
+          "triquetrum": "三角骨は前腕に近い列の小指側。その指側にあるのが有鈎骨です。"
+        },
+        "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨（豆状骨は三角骨の手のひら側）。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+      }
+    ]
+  }
 }

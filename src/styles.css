@@ -3363,6 +3363,13 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-compare-labels[hidden] { display: none; }
 .ost-compare-labels .chip { min-height: 44px; }
 .ost-compare-labels .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* 選んだ骨の見え方（周囲と見る・周りを薄く・この骨だけ・元の範囲に戻す） */
+.ost-zoom { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.ost-zoom .chip { min-height: 44px; }
+.ost-zoom .chip[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* 凡例の下に続く名前の数（小さい画面で、下にまだ名前があることを知らせる） */
+.ost-names-more { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
+.ost-names-more[hidden] { display: none; }
 .ost-summary { margin: 0 0 12px; padding-left: 1.2em; line-height: 1.8; }
 .ost-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .ost-chips .chip { min-height: 44px; }

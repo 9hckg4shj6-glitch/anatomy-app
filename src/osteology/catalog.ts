@@ -149,6 +149,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     }
     for (const id of stepTargets(step)) if (!known(id)) out.push(`${step.id}: 語が無い: ${id}`);
     for (const id of [...(step.focus ?? []), ...altsOf(step).flatMap((alt) => alt.focus ?? [])]) if (!known(id)) out.push(`${step.id}: 寄せる語が無い: ${id}`);
+    for (const id of altsOf(step).flatMap((alt) => alt.fade ?? [])) if (!known(id)) out.push(`${step.id}: 薄くする語が無い: ${id}`);
     if ("names" in step && step.names) {
       if (!tour) out.push(`${step.id}: 色分け（names）は全身をめぐるレッスンだけ`);
       if (step.names.length > NAMES_MAX) out.push(`${step.id}: 色分けは${NAMES_MAX}つまで`);
@@ -168,6 +169,54 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (checks.has(check.id)) out.push(`問題の ID が重複: ${check.id}`);
     checks.add(check.id);
     out.push(...checkProblems(lesson, check));
+  }
+  if (lesson.practiceBank) out.push(...bankProblems(lesson, checks));
+  return out;
+}
+
+/** 練習で使ってよい向きの倍率（寄りすぎて手根骨の列が画面から出ないように） */
+const ZOOM_RANGE = [0.5, 1.5];
+
+/**
+ * 追加練習の問題集: 語は授業で教えた語（節の names・目印。手がかりの語にあるだけの語は除く）。語ごとに名前→模型と模型→名前。
+ * 問題の ID は初回の問題と重ならない。英語の問題は入れない（位置を確かめる練習。翻訳は別の力として初回の問題で）。1回は1〜5問
+ */
+function bankProblems(lesson: Lesson, lessonChecks: Set<string>): string[] {
+  const bank = lesson.practiceBank!;
+  const out: string[] = [];
+  const taught = new Set([...lesson.steps.flatMap(stepTargets), ...lesson.targetIds]);
+  if (!bank.id || !bank.title || !bank.goal) out.push("練習の問題集に id・title・goal が無い");
+  if (!(bank.size >= 1 && bank.size <= 5)) out.push("練習の問題集の size は1〜5");
+  if (new Set(bank.terms).size !== bank.terms.length) out.push("練習の問題集の語が重複");
+  for (const id of bank.terms) {
+    if (!termById.has(id)) out.push(`練習の語が無い: ${id}`);
+    else if (!taught.has(id)) out.push(`練習の語は授業で教えた語だけ: ${id}`);
+    const kinds = new Set(bank.checks.filter((check) => check.targetId === id).map((check) => check.kind));
+    if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+  }
+  const ids = new Set<string>();
+  for (const check of bank.checks) {
+    if (ids.has(check.id) || lessonChecks.has(check.id)) out.push(`練習の問題の ID が重複: ${check.id}`);
+    ids.add(check.id);
+    if (!bank.terms.includes(check.targetId)) out.push(`${check.id}: 対象が練習の語に無い: ${check.targetId}`);
+    if (check.kind !== "point" && check.kind !== "locate") out.push(`${check.id}: 練習は名前→模型か模型→名前だけ`);
+    if (check.lang) out.push(`${check.id}: 練習に英語の問題は入れない`);
+    if (!check.practiceViews.length) out.push(`${check.id}: 別の向き（practiceViews）が無い`);
+    if (check.zoom !== undefined && !(check.zoom >= ZOOM_RANGE[0] && check.zoom <= ZOOM_RANGE[1])) out.push(`${check.id}: zoom は ${ZOOM_RANGE.join("〜")}`);
+    for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+    for (const id of check.focus ?? []) if (!termById.has(id)) out.push(`${check.id}: 寄せる語が無い: ${id}`);
+    if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
+    if (check.kind === "locate") {
+      const choices = check.choices ?? [];
+      if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);
+      if (new Set(choices).size !== choices.length) out.push(`${check.id}: 選択肢が重複`);
+      for (const id of choices) if (!termById.has(id)) out.push(`${check.id}: 選択肢の語が無い: ${id}`);
+    }
+    for (const id of Object.keys(check.confusions ?? {})) {
+      if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
+      else if (!termById.has(id)) out.push(`${check.id}: まちがいの説明の語が無い: ${id}`);
+      else if (check.kind === "locate" && !check.choices?.includes(id)) out.push(`${check.id}: まちがいの説明の語が選択肢に無い: ${id}`);
+    }
   }
   return out;
 }

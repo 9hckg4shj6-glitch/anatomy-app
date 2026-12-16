@@ -28,6 +28,7 @@ function fakeContext(options: { rightScapula?: boolean } = {}) {
     reveal: record("reveal"),
     setLabel: record("setLabel"),
     hideCompass: record("hideCompass"),
+    setPeel: record("setPeel"),
     select: record("select"),
     setFrameInset: record("setFrameInset"),
   };
@@ -146,5 +147,23 @@ describe("骨学の学習の3D", () => {
   it("レッスンで使う向きはすべて3Dの向きにある", () => {
     const views = lesson.steps.flatMap((step) => [step.view, ...("alt" in step ? (step.alt ?? []).flatMap((alt) => alt.view ?? []) : [])]);
     for (const view of views) expect(VIEW_DIRECTIONS[view]).toBeTruthy();
+  });
+  it("選んだ骨へ寄る（near）・薄くする骨（faded）は塗り分けから外して透かす・寄せる倍率（zoom）。片付けで薄くした骨を戻す", async () => {
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", []);
+    await stage.apply({ scope: "whole", view: "front", glow: [], focus: ["scapula"], side: "right", paint: [["scapula", "#111"], ["humerus", "#222"]], faded: ["humerus"] });
+    expect((last(calls, "highlight") as [string[], { marks: unknown[] }])[1].marks).toEqual([["scapula", "#111"]]);
+    expect(last(calls, "setPeel")).toEqual([[], ["humerus"]]);
+    const wide = (last(calls, "closeIn") as [unknown, number])[1];
+    await stage.apply({ scope: "whole", view: "front", glow: [], focus: ["scapula"], side: "right", zoom: 0.5 });
+    expect((last(calls, "closeIn") as [unknown, number])[1]).toBeCloseTo(wide * 0.5);
+    // 選んだ骨へ寄る: その骨を中心に（全身の寄せより先）、fade ならほかを薄く
+    await stage.apply({ scope: "whole", view: "front", glow: ["humerus"], focus: ["scapula"], near: { id: "humerus", fade: true } });
+    const [center, radius] = last(calls, "closeIn") as [number[], number];
+    expect(radius).toBeCloseTo(0.17 * 2.4);
+    expect(center[0]).toBeCloseTo(-0.17);
+    expect((last(calls, "highlight") as [string[], { isolate: boolean }])[1].isolate).toBe(true);
+    stage.clear();
+    expect(last(calls, "setPeel")).toEqual([[], []]);
   });
 });

@@ -296,6 +296,55 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
       else if (tour ? !known(id) : byId.get(id)?.of !== boneOf(check.targetId)) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
     }
   }
+  // 切りかえで薄くする語
+  for (const step of lesson.steps) for (const alt of step.alt ?? []) for (const id of alt.fade ?? []) if (!known(id) || !drawn(id)) out.push(`${step.id}: 薄くする語が無い（3Dの部品が無い）: ${id}`);
+  if (lesson.practiceBank) out.push(...bankProblems(lesson, known, drawn, views));
+  return out;
+}
+
+/**
+ * 追加練習の問題集（src/osteology/catalog.ts の bankProblems と同じ）。語は授業で教えた語（節の names・目印・名前を分ける節・見くらべる2つ・切りかえの実例）で、
+ * 3Dの部品があり、名前→模型と模型→名前の両方がある。英語の問題は入れない。1回は1〜5問
+ */
+function bankProblems(lesson, known, drawn, views) {
+  const bank = lesson.practiceBank;
+  const out = [];
+  const taught = new Set(lesson.targetIds);
+  for (const step of lesson.steps) {
+    if (step.targetId) taught.add(step.targetId);
+    for (const id of step.names ?? []) taught.add(id);
+    for (const form of Object.values(step.forms ?? {})) taught.add(form.termId);
+    for (const side of step.pair ?? []) taught.add(side.termId);
+    for (const alt of step.alt ?? []) if (alt.termId) taught.add(alt.termId);
+  }
+  const ids = new Set(lesson.checks.map((c) => c.id));
+  if (!bank.id || !bank.title || !bank.goal) out.push("練習の問題集に id・title・goal が無い");
+  if (!(bank.size >= 1 && bank.size <= 5)) out.push("練習の問題集の size は1〜5");
+  for (const id of bank.terms) {
+    if (!known(id) || !drawn(id)) out.push(`練習の語が無い（3Dの部品が無い）: ${id}`);
+    if (!taught.has(id)) out.push(`練習の語は授業で教えた語だけ: ${id}`);
+    const kinds = new Set(bank.checks.filter((c) => c.targetId === id).map((c) => c.kind));
+    if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+  }
+  for (const check of bank.checks) {
+    if (ids.has(check.id)) out.push(`練習の問題の ID が重複: ${check.id}`);
+    ids.add(check.id);
+    if (!bank.terms.includes(check.targetId)) out.push(`${check.id}: 対象が練習の語に無い: ${check.targetId}`);
+    if (check.kind !== "point" && check.kind !== "locate") out.push(`${check.id}: 練習は名前→模型か模型→名前だけ`);
+    if (check.lang) out.push(`${check.id}: 練習に英語の問題は入れない`);
+    if (!check.practiceViews?.length) out.push(`${check.id}: 別の向き（practiceViews）が無い`);
+    for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+    if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
+    if (check.kind === "locate") {
+      const choices = check.choices ?? [];
+      if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);
+      for (const id of choices) if (!known(id)) out.push(`${check.id}: 選択肢の語が無い: ${id}`);
+    }
+    for (const id of Object.keys(check.confusions ?? {})) {
+      if (id === check.targetId || !known(id)) out.push(`${check.id}: まちがいの説明の語がおかしい: ${id}`);
+      else if (check.kind === "locate" && !check.choices?.includes(id)) out.push(`${check.id}: まちがいの説明の語が選択肢に無い: ${id}`);
+    }
+  }
   return out;
 }
 

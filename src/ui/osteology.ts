@@ -3,7 +3,9 @@ import { db } from "../db";
 import { h } from "../dom";
 import { catalog, checksOf, isLessonId, isMainEntry, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
 import { dueInReview, progressKey } from "../osteology/progress";
-import { lastConfusion, lessonState, missedChecks, parseProgress, pickNow, practiceTitle, recheckChecks, type LessonState, type Progress } from "../osteology/session";
+import {
+  bankConfirmed, lastConfusion, lessonState, missedChecks, parseProgress, pickNow, pickRecheck, practiceTitle, recheckChecks, type LessonState, type Progress,
+} from "../osteology/session";
 import type { CatalogEntry, Lesson } from "../osteology/types";
 import type { AppContext } from "./context";
 import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } from "./osteology-lesson";
@@ -25,7 +27,7 @@ export async function osteologyScreen(ctx: AppContext, arg: string): Promise<voi
   else await runPractice(ctx, lesson, mode as PracticeKind);
 }
 
-const isPractice = (mode: string): mode is PracticeKind => mode === "all" || mode === "missed" || mode === "recheck" || mode === "try";
+const isPractice = (mode: string): mode is PracticeKind => mode === "all" || mode === "missed" || mode === "recheck" || mode === "try" || mode === "bank";
 
 /** 知らない授業・消えた授業へのアドレス（入ってきた文字は画面に出さない） */
 function unavailable(ctx: AppContext): void {
@@ -126,6 +128,12 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
   const count = lesson ? checksOf(lesson).length : entry.targetIds.length;
   const label = lesson ? practiceTitle(lesson, "all") : `${count}問をもう一度`;
   const meta = entry.kind === "tour" ? `日本語と英語の名前を${count}問確かめる` : `${count}問の確認をもう一度`;
+  // 追加練習のある授業は、まだ自分で指していない語があれば練習を先に（「手根骨を3つ探す」）
+  const bank = lesson?.practiceBank;
+  if (lesson && progress && bank && bankConfirmed(lesson, progress).length < bank.terms.length) {
+    return card("もう一度", `${entry.title}を終えました`, `${bank.goal} ${bankConfirmed(lesson, progress).length} / ${bank.terms.length}`, `#/osteology/practice/${entry.id}/bank`, bank.title,
+      h("a", { class: "text-button", href: `#/osteology/practice/${entry.id}/all` }, label));
+  }
   return card("もう一度", `${entry.title}を終えました`, meta, `#/osteology/practice/${entry.id}/all`, label,
     lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
 }
@@ -136,10 +144,15 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
  */
 async function againCard(list: Status[], now: Date): Promise<HTMLElement | string> {
   const name = (id: string) => termById.get(id)?.ja ?? id;
+  // 全授業の見直しの候補を集めてから、迷ったままのもの・前に答えた日の古いものを先に（目次の近さでは決めない）
+  const candidates = [];
   for (const { lesson, progress } of list) {
     if (!lesson || !progress) continue;
-    const recheck = recheckChecks(lesson, progress, now, await dueInReview(lesson.targetIds, now));
-    if (!recheck.length) continue;
+    candidates.push({ lesson, progress, checks: recheckChecks(lesson, progress, now, await dueInReview(lesson.targetIds, now)) });
+  }
+  const chosen = pickRecheck(candidates);
+  if (chosen) {
+    const { lesson, checks: recheck } = chosen;
     return h("section", { class: "home-card ost-again" },
       h("p", { class: "home-kicker" }, h("span", {}, `前回の見直し・${lesson.title}`)),
       h("p", { class: "ost-again-title" }, `${recheck.map((check) => name(check.targetId)).join("・")}を思い出す`),
