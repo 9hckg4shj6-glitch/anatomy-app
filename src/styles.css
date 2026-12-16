@@ -3391,6 +3391,8 @@ body.motion-names-none .stage-tag { display: none; }
 }
 .ost-name[aria-pressed="true"] { border-color: var(--highlight); box-shadow: inset 0 0 0 2px var(--highlight); }
 .ost-name-dot { grid-row: span 2; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+/* 色を消して思い出す切りかえ（alt の plain）の間は、凡例の色の点を骨の色の輪にする */
+.ost-names.is-plain .ost-name-dot { background: transparent; box-shadow: inset 0 0 0 2px var(--muted, #888); }
 .ost-name-ja { font-size: 16px; font-weight: 700; line-height: 1.5; }
 .ost-name-ja ruby { ruby-position: over; }
 .ost-name-ja rt { font-size: 11px; font-weight: 400; color: var(--muted); }

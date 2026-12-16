@@ -82,8 +82,11 @@ export function loadData() {
   });
   // 3Dの部品のある語（全身をめぐるレッスンは、骨の語の部品で光らせて判定する）
   const modelFile = path.join(ROOT, "public/models/index.json");
-  const modelTerms = fs.existsSync(modelFile) ? new Set(Object.entries(JSON.parse(fs.readFileSync(modelFile, "utf8")).terms).filter(([, t]) => t.elements?.length).map(([id]) => id)) : null;
-  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons, regions: index.regions, words: loadWords(), modelTerms };
+  const modelEntries = fs.existsSync(modelFile) ? Object.entries(JSON.parse(fs.readFileSync(modelFile, "utf8")).terms).filter(([, t]) => t.elements?.length) : null;
+  const modelTerms = modelEntries ? new Set(modelEntries.map(([id]) => id)) : null;
+  // 語ごとの3Dの部品（骨1本を見せる問題の骨が正解の集まりに入るか・構成する骨を問うかを数える）
+  const modelElements = modelEntries ? new Map(modelEntries.map(([id, t]) => [id, t.elements])) : null;
+  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons, regions: index.regions, words: loadWords(), modelTerms, modelElements };
 }
 
 /** 名前の終わりの字から見た形（ピンの形より名前を優先する: 孔・管は通路、窩・面は面、線・縁・稜は線） */
@@ -151,10 +154,11 @@ function auditTerm(term, data, lessonOf) {
 }
 
 /** 授業の参照と正解のデータ（src/osteology/catalog.ts の lessonProblems と同じ決まり） */
-export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().chars.map((w) => w.char)), modelTerms = null) {
+export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().chars.map((w) => w.char)), modelTerms = null, modelElements = null) {
   const out = [];
   const known = (id) => byId.has(id);
   const views = new Set(VIEW_NAMES);
+  const shows = (check) => showProblems(check, byId, modelElements);
   // 見せる骨（boneId と、ことば・見分けるのレッスンの bones）
   const bones = [lesson.boneId, ...(lesson.bones ?? [])];
   const boneOf = (id) => byId.get(id)?.of ?? id;
@@ -212,7 +216,11 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (step.targetId && !known(step.targetId)) out.push(`${step.id}: 語が無い: ${step.targetId}`);
     for (const id of step.words ?? []) if (!known(id)) out.push(`${step.id}: 言葉の語が無い: ${id}`);
     for (const id of [...(step.closeUp ?? []), ...[...alts, ...sides].flatMap((a) => a.closeUp ?? [])]) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
-    for (const bone of [step.bone, ...[...alts, ...sides].map((a) => a.bone)]) if (bone && !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
+    // 全身をめぐるレッスンは、骨の語なら何でも取り出して見せられる（3Dの部品がある骨）
+    for (const bone of [step.bone, ...[...alts, ...sides].map((a) => a.bone)]) {
+      if (!bone) continue;
+      if (tour ? !known(bone) || byId.get(bone).of || !drawn(bone) : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
+    }
     for (const id of taught(step)) if (!known(id)) out.push(`${step.id}: 語が無い: ${id}`);
     if (step.char && !words.has(step.char)) out.push(`${step.id}: ことばの字が無い: ${step.char}`);
     if (step.kind === "word") {
@@ -282,6 +290,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (check.kind === "point" && check.closeUp?.length === 1 && check.closeUp[0] === check.targetId) out.push(`${check.id}: 寄せる語が正解だけ（答えが分かる）`);
     if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
     if (!["point", "locate", "ja2en", "en2ja"].includes(check.kind)) out.push(`${check.id}: 問題の種類の名前が無い: ${check.kind}`);
+    out.push(...shows(check));
     if (check.lang && (check.lang !== "en" || (check.kind !== "point" && check.kind !== "locate"))) out.push(`${check.id}: lang は en で、名前→位置・位置→名前だけ`);
     if ((check.scope || check.focus || check.side) && !tour) out.push(`${check.id}: 問題の範囲（scope・focus・side）は全身をめぐるレッスンだけ`);
     for (const id of check.focus ?? []) if (!known(id) || !drawn(id)) out.push(`${check.id}: 寄せる語が無い（3Dの部品が無い）: ${id}`);
@@ -298,7 +307,21 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
   }
   // 切りかえで薄くする語
   for (const step of lesson.steps) for (const alt of step.alt ?? []) for (const id of alt.fade ?? []) if (!known(id) || !drawn(id)) out.push(`${step.id}: 薄くする語が無い（3Dの部品が無い）: ${id}`);
-  if (lesson.practiceBank) out.push(...bankProblems(lesson, known, drawn, views));
+  if (lesson.practiceBank) out.push(...bankProblems(lesson, known, drawn, views, shows));
+  return out;
+}
+
+/** 骨1本を見せて種類を選ぶ（specimen）・周りを薄くする（seeThrough）の決まり（src/osteology/catalog.ts の showProblems と同じ。部品の包含はここだけ） */
+function showProblems(check, byId, modelElements) {
+  const out = [];
+  if ((check.specimen || check.seeThrough) && check.kind !== "locate") out.push(`${check.id}: specimen・seeThrough は模型→名前（locate）だけ`);
+  if (check.specimen) {
+    if (!byId.has(check.specimen) || byId.get(check.specimen).of) out.push(`${check.id}: 見せる骨の語が無い: ${check.specimen}`);
+    if (!check.prompt) out.push(`${check.id}: 骨1本を見せる問題に問い（prompt）が無い`);
+    const own = modelElements?.get(check.specimen);
+    const target = new Set(modelElements?.get(check.targetId) ?? []);
+    if (modelElements && (!own?.length || !own.every((e) => target.has(e)))) out.push(`${check.id}: 見せる骨 ${check.specimen} が正解 ${check.targetId} の部品に入っていない`);
+  }
   return out;
 }
 
@@ -306,7 +329,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
  * 追加練習の問題集（src/osteology/catalog.ts の bankProblems と同じ）。語は授業で教えた語（節の names・目印・名前を分ける節・見くらべる2つ・切りかえの実例）で、
  * 3Dの部品があり、名前→模型と模型→名前の両方がある。英語の問題は入れない。1回は1〜5問
  */
-function bankProblems(lesson, known, drawn, views) {
+function bankProblems(lesson, known, drawn, views, shows) {
   const bank = lesson.practiceBank;
   const out = [];
   const taught = new Set(lesson.targetIds);
@@ -324,7 +347,15 @@ function bankProblems(lesson, known, drawn, views) {
     if (!known(id) || !drawn(id)) out.push(`練習の語が無い（3Dの部品が無い）: ${id}`);
     if (!taught.has(id)) out.push(`練習の語は授業で教えた語だけ: ${id}`);
     const kinds = new Set(bank.checks.filter((c) => c.targetId === id).map((c) => c.kind));
-    if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+    // 押せない語（tapless に理由を書いた語）は模型→名前だけ
+    if (bank.tapless?.[id]) {
+      if (kinds.has("point")) out.push(`押さない語に名前→模型がある: ${id}`);
+      if (!kinds.has("locate")) out.push(`練習の語に模型→名前が無い: ${id}`);
+    } else if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+  }
+  for (const [id, why] of Object.entries(bank.tapless ?? {})) {
+    if (!bank.terms.includes(id)) out.push(`押さない理由の語が練習の語に無い: ${id}`);
+    if (!why) out.push(`押さない理由が無い: ${id}`);
   }
   for (const check of bank.checks) {
     if (ids.has(check.id)) out.push(`練習の問題の ID が重複: ${check.id}`);
@@ -335,9 +366,11 @@ function bankProblems(lesson, known, drawn, views) {
     if (!check.practiceViews?.length) out.push(`${check.id}: 別の向き（practiceViews）が無い`);
     for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
     if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
+    out.push(...shows(check));
     if (check.kind === "locate") {
       const choices = check.choices ?? [];
       if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);
+      if (new Set(choices).size !== choices.length) out.push(`${check.id}: 選択肢が重複`);
       for (const id of choices) if (!known(id)) out.push(`${check.id}: 選択肢の語が無い: ${id}`);
     }
     for (const id of Object.keys(check.confusions ?? {})) {
@@ -352,8 +385,10 @@ export function audit(data = loadData()) {
   const errors = [];
   const findings = [];
   // 教え方の穴（まちがいではない。docs/骨学の学習.md「答え合わせのあと」）: 選択式の誤答で個別の説明が無い組と、全身めぐりで正解として問わない語
-  const gaps = { confusions: [], unasked: [] };
+  // unasked は変更前と同じ数え方（初回の確認 checks だけ）。ways はその語を、追加の練習で問うか・構成する骨を問うか・まだ問わないか
+  const gaps = { confusions: [], bankConfusions: [], unasked: [], ways: { bank: [], parts: [], none: [] }, tapless: [] };
   const asked = new Set();
+  const bankAsked = new Set();
   const byId = new Map();
   for (const term of data.terms) {
     if (byId.has(term.id)) errors.push(`語の ID が重複: ${term.id}`);
@@ -382,7 +417,7 @@ export function audit(data = loadData()) {
     if (!!entry.primer !== !!lesson.primer) errors.push(`${entry.id}: 目次の primer が本体と違う`);
     if ((entry.kind ?? "bone") !== (lesson.kind ?? "bone")) errors.push(`${entry.id}: 目次の kind が本体と違う`);
     if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
-    for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms)) errors.push(`${entry.id}: ${problem}`);
+    for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
     // 全身をめぐるレッスンの目次の names は、本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）
     const names = [...new Set(lesson.steps.flatMap((s) => [...(s.names ?? []), ...(s.pair ?? []).map((side) => side.termId)]))];
     if (lesson.kind === "tour" && JSON.stringify(entry.names ?? []) !== JSON.stringify(names)) errors.push(`${entry.id}: 目次の names が本体の節の names と違う`);
@@ -393,6 +428,12 @@ export function audit(data = loadData()) {
         for (const id of check.choices ?? []) if (id !== check.targetId && !check.confusions?.[id]) gaps.confusions.push(`${entry.id} ${check.id}: ${id}`);
       }
       for (const id of names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
+      const bank = lesson.practiceBank;
+      for (const check of bank?.checks ?? []) {
+        bankAsked.add(check.targetId);
+        if (check.kind === "locate") for (const id of check.choices ?? []) if (id !== check.targetId && !check.confusions?.[id]) gaps.bankConfusions.push(`${entry.id} ${check.id}: ${id}`);
+      }
+      for (const [id, why] of Object.entries(bank?.tapless ?? {})) gaps.tapless.push(`${entry.id}: ${id}（${byId.get(id)?.ja ?? "?"}）${why}`);
     }
     // 初めての骨学の骨は向きの例（形を教えない）ので、語の一覧の「対応レッスン」には数えない
     if (lesson.primer) continue;
@@ -415,7 +456,18 @@ export function audit(data = loadData()) {
   }
   // ピンのある語の向きの名前
   for (const [id, view] of Object.entries(data.views)) if (!VIEW_NAMES.includes(view)) errors.push(`content/point-views.json: ${id} の向き「${view}」が無い`);
-  gaps.unasked = gaps.unasked.filter((g) => !asked.has(g.id)).map((g) => `${g.lesson}: ${g.id}（${byId.get(g.id)?.ja ?? "?"}）`);
+  const missing = gaps.unasked.filter((g) => !asked.has(g.id));
+  // 構成する骨を問う: その語の3Dの部品が、その語より小さい（部品がみなその語に入る）問う語の部品でみな覆われる
+  // （指骨（足）＝基節骨・中節骨・末節骨、楔状骨＝内側・中間・外側楔状骨）。大きな集まりに入っているだけ（尾骨と脊柱）は数えない
+  const line = (g) => `${g.lesson}: ${g.id}（${byId.get(g.id)?.ja ?? "?"}）`;
+  for (const g of missing) {
+    const parts = data.modelElements?.get(g.id) ?? [];
+    const inside = [...asked, ...bankAsked].filter((id) => id !== g.id).map((id) => data.modelElements?.get(id) ?? []).filter((own) => own.length && own.length < parts.length && own.every((e) => parts.includes(e)));
+    const covered = new Set(inside.flat());
+    const way = bankAsked.has(g.id) ? "bank" : parts.length && parts.every((e) => covered.has(e)) ? "parts" : "none";
+    gaps.ways[way].push(line(g));
+  }
+  gaps.unasked = missing.map(line);
   return { errors, findings, rows, gaps };
 }
 
@@ -455,7 +507,13 @@ if (isMain) {
     for (const line of summary(rows)) console.log(line);
     if (findings.length) console.log(`\n表記（統合はしない）:\n${findings.map((f) => `- ${f}`).join("\n")}`);
     console.log(`\n全身めぐりの選択式で、個別の説明が無い誤答の組 ${gaps.confusions.length}:\n${gaps.confusions.map((g) => `- ${g}`).join("\n")}`);
-    console.log(`\n全身めぐりで正解として問わない語 ${gaps.unasked.length}（最初の掲載先）:\n${gaps.unasked.map((g) => `- ${g}`).join("\n")}`);
+    console.log(`\n全身めぐりの追加の練習で、個別の説明が無い誤答の組 ${gaps.bankConfusions.length}`);
+    console.log(`\n全身めぐりの初回の確認で正解として問わない語 ${gaps.unasked.length}（変更前と同じ数え方。最初の掲載先）`);
+    console.log(`  そのうち 追加の練習で問う ${gaps.ways.bank.length}・構成する骨を問う ${gaps.ways.parts.length}・まだ問わない ${gaps.ways.none.length}`);
+    for (const [key, title] of [["bank", "追加の練習で問う"], ["parts", "構成する骨を問う（部品がみな初回か追加の練習で問われる）"], ["none", "まだ問わない"]]) {
+      console.log(`\n${title} ${gaps.ways[key].length}:\n${gaps.ways[key].map((g) => `- ${g}`).join("\n")}`);
+    }
+    if (gaps.tapless.length) console.log(`\n追加の練習で名前→模型を出さない語（押せない理由） ${gaps.tapless.length}:\n${gaps.tapless.map((g) => `- ${g}`).join("\n")}`);
     if (errors.length) console.log(`\nまちがい:\n${errors.map((e) => `- ${e}`).join("\n")}`);
   }
 }

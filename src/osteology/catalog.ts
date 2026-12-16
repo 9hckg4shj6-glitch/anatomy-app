@@ -144,8 +144,10 @@ export function lessonProblems(lesson: Lesson): string[] {
     for (const frame of [step.frame, ...altsOf(step).map((alt) => alt.frame)]) if (frame && !FRAMES.includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
     for (const id of [...(step.glow ?? []), ...altsOf(step).flatMap((alt) => alt.glow ?? [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
     for (const id of "words" in step ? step.words ?? [] : []) if (!known(id)) out.push(`${step.id}: 言葉の語が無い: ${id}`);
+    // 全身をめぐるレッスンは、骨の語なら何でも取り出して見せられる（頭蓋の中の篩骨、典型的な椎骨としての第3腰椎）
     for (const bone of [step.bone, ...altsOf(step).map((alt) => alt.bone), ...(step.kind === "compare" ? step.pair.map((side) => side.bone) : [])]) {
-      if (bone && !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
+      if (!bone) continue;
+      if (tour ? !known(bone) || !!termById.get(bone)?.of : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
     }
     for (const id of stepTargets(step)) if (!known(id)) out.push(`${step.id}: 語が無い: ${id}`);
     for (const id of [...(step.focus ?? []), ...altsOf(step).flatMap((alt) => alt.focus ?? [])]) if (!known(id)) out.push(`${step.id}: 寄せる語が無い: ${id}`);
@@ -192,7 +194,15 @@ function bankProblems(lesson: Lesson, lessonChecks: Set<string>): string[] {
     if (!termById.has(id)) out.push(`練習の語が無い: ${id}`);
     else if (!taught.has(id)) out.push(`練習の語は授業で教えた語だけ: ${id}`);
     const kinds = new Set(bank.checks.filter((check) => check.targetId === id).map((check) => check.kind));
-    if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+    // 押せない語（tapless に理由を書いた語）は模型→名前だけ。ほかは名前→模型と模型→名前の両方
+    if (bank.tapless?.[id]) {
+      if (kinds.has("point")) out.push(`押さない語に名前→模型がある: ${id}`);
+      if (!kinds.has("locate")) out.push(`練習の語に模型→名前が無い: ${id}`);
+    } else if (!kinds.has("point") || !kinds.has("locate")) out.push(`練習の語に名前→模型と模型→名前の両方が無い: ${id}`);
+  }
+  for (const [id, why] of Object.entries(bank.tapless ?? {})) {
+    if (!bank.terms.includes(id)) out.push(`押さない理由の語が練習の語に無い: ${id}`);
+    if (!why) out.push(`押さない理由が無い: ${id}`);
   }
   const ids = new Set<string>();
   for (const check of bank.checks) {
@@ -206,6 +216,7 @@ function bankProblems(lesson: Lesson, lessonChecks: Set<string>): string[] {
     for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
     for (const id of check.focus ?? []) if (!termById.has(id)) out.push(`${check.id}: 寄せる語が無い: ${id}`);
     if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
+    out.push(...showProblems(check));
     if (check.kind === "locate") {
       const choices = check.choices ?? [];
       if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);
@@ -294,8 +305,21 @@ function questionProblems(step: QuestionStep): string[] {
   return out;
 }
 
+/**
+ * 骨1本を見せて種類を選ぶ（specimen）・周りを薄くする（seeThrough）は、模型→名前（locate）だけ。specimen は骨の語
+ * （部品が正解の語に含まれることは scripts/audit-osteology.mjs が模型の索引で確かめる）
+ */
+function showProblems(check: Check): string[] {
+  const out: string[] = [];
+  if ((check.specimen || check.seeThrough) && check.kind !== "locate") out.push(`${check.id}: specimen・seeThrough は模型→名前（locate）だけ`);
+  if (check.specimen && (!termById.has(check.specimen) || termById.get(check.specimen)?.of)) out.push(`${check.id}: 見せる骨の語が無い: ${check.specimen}`);
+  if (check.specimen && !check.prompt) out.push(`${check.id}: 骨1本を見せる問題に問い（prompt）が無い`);
+  return out;
+}
+
 function checkProblems(lesson: Lesson, check: Check): string[] {
   const out: string[] = [];
+  out.push(...showProblems(check));
   if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
   const bone = checkBone(check);
   for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);

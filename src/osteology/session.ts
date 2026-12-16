@@ -441,13 +441,15 @@ export function answerBank(lesson: Lesson, progress: Progress, check: Check, att
 
 /**
  * 名前→模型を自力で正解した語（「手根骨の位置を自力で確認 3 / 8」）。追加練習の point と、初回・練習の point の自力の正解。
- * 英語・名前を選ぶ問題の正解は数えない（位置を指したことにならない）
+ * 英語・名前を選ぶ問題の正解は数えない（位置を指したことにならない）。押せない語（問題集の tapless）だけは、追加練習の模型→名前の自力の正解で数える
  */
 export function bankConfirmed(lesson: Lesson, progress: Progress): string[] {
   const bank = lesson.practiceBank;
   if (!bank) return [];
   const record = bankRecord(lesson, progress);
-  const fromBank = bank.checks.filter((check) => check.kind === "point" && record.results[check.id]?.everSelf).map((check) => check.targetId);
+  // 押せない語（tapless）は模型→名前を自力で正解したら確かめたとする（周りを薄くして光らせた所の名前）
+  const counts = (check: Check) => (bank.tapless?.[check.targetId] ? check.kind === "locate" : check.kind === "point");
+  const fromBank = bank.checks.filter((check) => counts(check) && record.results[check.id]?.everSelf).map((check) => check.targetId);
   const fromLesson = checksOf(lesson).filter((check) => check.kind === "point" && check.lang !== "en"
     && [progress.firstResults[check.id], progress.practiceResults[check.id]].some((a) => a && resultKind(a) === "self")).map((check) => check.targetId);
   return bank.terms.filter((id) => fromBank.includes(id) || fromLesson.includes(id));

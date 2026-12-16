@@ -2,7 +2,8 @@ import { pins, systemById } from "../content";
 import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
 import type { AppContext } from "../ui/context";
-import type { Frame, Scope } from "./types";
+import { checkBone } from "./catalog";
+import type { AltView, Check, Frame, Scope } from "./types";
 
 /**
  * 骨学の学習の3D（今ある1つの viewer に表示を頼むだけ。描画の仕組み・模型の複製は作らない）。
@@ -43,6 +44,35 @@ export interface StageState {
   zoom?: number | null;
   /** 薄くして透かす語（豆状骨を薄くして三角骨を見る） */
   faded?: string[] | null;
+  /** 全身で、光らせた骨のほかを薄くする（外から見えない篩骨を、周りの骨との関係のまま見せる問題。Check の seeThrough） */
+  isolate?: boolean;
+}
+
+/**
+ * 問題で見せる範囲（全身をめぐるレッスンは全身で寄せる。書かなければ「この骨だけ」）。glow は光らせる語（位置→名前なら正解の語）。
+ * specimen なら、その骨1本だけを光らせずに見せる（種類を選ぶ問題）。seeThrough なら光らせた骨のほかを薄くする。
+ * 授業の画面と scripts/osteology-views.mjs（押せる広さを測る）で同じものを使う
+ */
+export function checkState(check: Check, view: ViewName, glow: string[]): StageState {
+  if (check.specimen) return { bone: check.specimen, scope: "single", view, glow: [], label: null };
+  return {
+    bone: checkBone(check), scope: check.scope ?? "single", frame: check.frame, view, glow, side: check.side ?? null,
+    focus: check.focus ?? null, closeUp: check.closeUp ?? null, zoom: check.zoom ?? null, label: null,
+    ...(check.seeThrough && glow.length ? { isolate: true } : {}),
+  };
+}
+
+/** 別の向き・範囲・光らせる語へ切りかえる（見る節の alt・問いの節の compare） */
+export function switchTo(state: StageState, alt: AltView): StageState {
+  return {
+    ...state, bone: alt.bone ?? state.bone, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
+    closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
+    focus: alt.focus !== undefined ? alt.focus : state.focus,
+    // 薄くする骨は切りかえごと（書かなければ薄くしない。「元の表示に戻す」で戻る）
+    faded: alt.fade ?? null,
+    // 光らせる語を替えたら・色を消す切りかえ（plain）なら色分けをやめる（浮遊肋を光らせるとき・色なしで思い出すとき）
+    paint: alt.glow || alt.plain ? null : state.paint,
+  };
 }
 
 /** 骨の色（強調しない骨を重ねるときの色） */
@@ -183,7 +213,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     } else if (state.scope === "whole") {
       // 薄くする語は塗り分けから外す（塗った骨は強調の扱いになり、薄くならない）
       const marks = (state.paint ?? []).filter(([id]) => !state.glow.includes(id) && !state.faded?.includes(id));
-      viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined, ...(state.near?.fade ? { isolate: true } : {}) });
+      viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined, ...(state.near?.fade || state.isolate ? { isolate: true } : {}) });
     } else {
       viewer.highlight(state.glow, {
         side: state.side === "right" ? -1 : undefined,

@@ -33,6 +33,8 @@ export interface AltView {
   focus?: string[];
   /** 薄くして透かす語（「豆状骨を薄くする」。書かなければ薄くしない） */
   fade?: string[];
+  /** 色分けを消す（全身をめぐるレッスン。色なしで、どこが何かを思い出す。色分けの無い切りかえを押すと戻る） */
+  plain?: boolean;
 }
 
 interface StepBase {
@@ -228,6 +230,16 @@ export interface Check {
   zoom?: number;
   /** 光らせる骨・寄せる範囲を本人の右だけに */
   side?: "right";
+  /**
+   * 骨1本を単独で見せる（位置→名前だけ。その骨だけを光らせずに見せ、どの種類かを選ぶ。「この椎骨は頚椎・胸椎・腰椎のどれ？」）。
+   * 正解の語（骨の集まり）の部品の1つ。答えのあとの見くらべは全身の中で2つの集まりを見せる
+   */
+  specimen?: string;
+  /**
+   * 光らせた骨のほかを薄くする（位置→名前だけ。篩骨・鋤骨のように外から見えない骨を、周りの骨との関係のまま見せる）。
+   * 名前→位置の問題には使わない（押す所が分かってしまうので）
+   */
+  seeThrough?: boolean;
   /** まちがえた所（語ID）ごとの説明。「そこは肩峰です。…」。全身をめぐるレッスンでは別の骨の語も書ける */
   confusions?: Record<string, string>;
   /** どこか決められないときの説明 */
@@ -235,8 +247,9 @@ export interface Check {
 }
 
 /**
- * 追加練習の問題集（D。初回の確認とは別。tests/osteology-bank.test.ts）。授業で教えた語（節の names・目印）のうち、
- * 3Dで押せることを確かめた語だけを terms に入れ、語ごとに「名前→模型」（point）と「模型→名前」（locate）を1つ以上。
+ * 追加練習の問題集（D。初回の確認とは別。tests/osteology-bank.test.ts）。授業で教えた語（節の names・目印）を terms に入れ、
+ * 語ごとに「名前→模型」（point）と「模型→名前」（locate）を1つ以上。名前→模型は 3Dで押せることを確かめた語だけで、
+ * 押せない語は tapless に理由を書いて模型→名前だけにする（E。tests/osteology-extend.test.ts）。
  * 1回の練習は size 問（3、多くて5）。答えは講座の中だけ（通常の復習・初回の答え・目印の記録に触れない）
  */
 export interface PracticeBank {
@@ -249,6 +262,11 @@ export interface PracticeBank {
   terms: string[];
   size: number;
   checks: Check[];
+  /**
+   * 名前→模型（point）を出さない語と、その理由（「眼窩と鼻腔の奥で、外からは押せない」）。390×664 で押せる面が 400 画素² に届かない語・
+   * 外から見えない語は、周りを薄くして光らせ名前を選ぶ（locate の seeThrough）だけで確かめる。ここに書いた語は point を持たない
+   */
+  tapless?: Record<string, string>;
 }
 
 export interface Lesson {

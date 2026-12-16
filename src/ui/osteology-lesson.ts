@@ -7,12 +7,12 @@ import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } 
 import { boneOfTerm, checkBone, checksOf, nextEntry, stepBone, wordName } from "../osteology/catalog";
 import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
-import { osteologyStage, PAINT, rightParts, zoomNeeded, type OsteologyStage, type StageState } from "../osteology/scene";
+import { checkState, osteologyStage, switchTo, PAINT, rightParts, zoomNeeded, type OsteologyStage, type StageState } from "../osteology/scene";
 import {
   allSamples, answerNote, answerQuestion, bankConfirmed, bankRecord, bankView, finishBank, hintsUsed, pickBankChecks, startBank, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
   resultKind, startCheck, stepById, stepNumber, useHint, visit, wrapCounts, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
-import type { AltView, Check, CompareSide, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
+import type { Check, CompareSide, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
 import { charOf, wordByChar, type BoneWord } from "../osteology/words";
 import { SCOPES } from "../osteology/types";
 import type { ViewName } from "../point-views";
@@ -51,14 +51,6 @@ function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState 
   return lesson.kind === "tour"
     ? { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow, side: step.side ?? null, focus: step.focus ?? null, label: null }
     : { bone: stepBone(lesson, step), scope: "single", view: step.view, glow, closeUp: step.closeUp ?? null, label: null };
-}
-
-/** 問題で見せる範囲（全身をめぐるレッスンは全身で寄せる。書かなければ「この骨だけ」） */
-function checkState(check: Check, view: ViewName, glow: string[]): StageState {
-  return {
-    bone: checkBone(check), scope: check.scope ?? "single", frame: check.frame, view, glow, side: check.side ?? null,
-    focus: check.focus ?? null, closeUp: check.closeUp ?? null, zoom: check.zoom ?? null, label: null,
-  };
 }
 
 /** 語源の一行（全身をめぐるレッスン。英語の名前の成り立ち） */
@@ -344,6 +336,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   h("span", { class: "ost-name-dot", style: `--dot:${PAINT[i % PAINT.length]}`, "aria-hidden": "true" }),
   rubyName(name, "ost-name-ja"),
   h("span", { class: "ost-name-en", lang: "en" }, name.en)));
+  const namesBox = names.length ? h("div", { class: "ost-names", role: "group", "aria-label": "骨の名前（日本語と英語）。押すとその骨が光ります" }, ...rows) : null;
   // 選んだ骨の見え方のボタン（選んでいるときだけ）
   const zoomBox = h("div", { class: "ost-zoom-box" });
   const namesMore = h("p", { class: "ost-names-more", hidden: true });
@@ -390,8 +383,10 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
       if (example) head.replaceChildren(termHead(example));
       else if (alt.bone) head.replaceChildren();
       const next = switchTo(state, alt);
-      // 光らせる語のある切りかえは色分けをやめ、光らせる語の無い切りかえ（向き）は色分けのまま
-      const painted = alt.glow?.length ? null : paint.length ? paint : next.paint;
+      // 光らせる語のある切りかえ・色を消す切りかえ（plain）は色分けをやめ、光らせる語の無い切りかえ（向き）は色分けのまま。
+      // 色を消している間は凡例の色の点も隠す（色ではなく場所で思い出す）
+      const painted = alt.plain || alt.glow?.length ? null : paint.length ? paint : next.paint;
+      namesBox?.classList.toggle("is-plain", !!alt.plain);
       show({ ...next, paint: painted, label: example ? labelOf(example) : alt.bone || reset ? null : next.label }, alt.cue);
     },
   }, alt.label));
@@ -416,7 +411,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     h("p", { class: "ost-cue" }, step.cue),
     altCue,
     namesMore,
-    names.length ? h("div", { class: "ost-names", role: "group", "aria-label": "骨の名前（日本語と英語）。押すとその骨が光ります" }, ...rows) : "",
+    namesBox ?? "",
     names.length ? h("p", { class: "muted ost-names-note" }, "名前を押すか3Dの骨をタップすると、その骨が光り、英語の発音と語源が出ます。") : "",
     etym,
     zoomBox,
@@ -651,19 +646,6 @@ function wordHeads(ids: string[] | undefined): HTMLElement | string {
   return terms.length ? h("div", { class: "ost-words" }, ...terms.map(termHead)) : "";
 }
 
-/** 別の向き・範囲・光らせる語へ切りかえる（見る節の alt・問いの節の compare） */
-function switchTo(state: StageState, alt: AltView): StageState {
-  return {
-    ...state, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
-    closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
-    focus: alt.focus !== undefined ? alt.focus : state.focus,
-    // 薄くする骨は切りかえごと（書かなければ薄くしない。「元の表示に戻す」で戻る）
-    faded: alt.fade ?? null,
-    // 光らせる語を替えたら色分けをやめる（浮遊肋を光らせるときなど）
-    paint: alt.glow ? null : state.paint,
-  };
-}
-
 /**
  * 問いの節（初めての骨学）。問う間は向きの目印を隠し、名前の札も出さない。答えは初めの1回だけ講座の中に残す（通常の復習には入れない）。
  * タップの問いは、1回目のタップで選び（青い点）、もう一度か「これで答える」で決める。反対側の同じ骨はまちがい、ほかの骨・背景は答えにしない。
@@ -874,7 +856,7 @@ async function askCheck(
   const baseState = (): StageState => checkState(check, shownView, check.kind === "locate" ? [check.targetId] : []);
   if (hints >= 2 && steps[1] === "view") shownView = check.view;
   void runner.show(baseState(), false);
-  ctx.hint(check.kind === "point" ? `${boneName}の上をタップして答える` : check.kind === "locate" ? "オレンジ色の所の名前は？" : "");
+  ctx.hint(check.kind === "point" ? `${boneName}の上をタップして答える` : check.specimen ? "この骨はどれ？（回して見られます）" : check.kind === "locate" ? "オレンジ色の所の名前は？" : "");
   const hintButton = h("button", { class: "ghost-button", type: "button", disabled: hints >= steps.length }, "ヒント");
   hintButton.addEventListener("click", async () => {
     if (hints >= steps.length) return;
@@ -916,7 +898,7 @@ async function askCheck(
       // 日→英・英→日は、名前を大きく出して、もう一方の言葉を選ぶ（3Dは光らせない）
       const shown = check.kind === "ja2en" ? [rubyName(term, "prompt-ja")]
         : check.kind === "en2ja" ? [h("p", { class: "prompt-en", lang: "en" }, term.en), speakButton(term)] : [];
-      const prompt = check.prompt ?? (check.kind === "ja2en" ? "英語では？" : check.kind === "en2ja" ? "日本語では？" : english ? "光ったところの名前は？（英語で）" : "光ったところの名前は？");
+      const prompt = check.prompt ?? (check.kind === "ja2en" ? "英語では？" : check.kind === "en2ja" ? "日本語では？" : check.specimen ? "この骨はどれ？" : english ? "光ったところの名前は？（英語で）" : "光ったところの名前は？");
       showPanel(ctx, header, ...shown, h("p", { class: "prompt" }, prompt), h("div", { class: "choices" }, ...choices), hintBox, h("div", { class: "ost-actions" }, hintButton), sample, skip);
       return;
     }
@@ -1058,8 +1040,10 @@ async function feedback(
   const clue = wrong ? wrongText(check, attempt.picked ?? null) : "";
   // 見くらべる（2つを光らせて、まわりを薄く。名前の札はどちらかを選んで出す）
   const compareBox = h("div", { class: "ost-compare-labels", hidden: true, role: "group", "aria-label": "名前の札を出す骨" });
+  // 骨1本を見せて種類を選ぶ問題（specimen）は、全身の中で2つの集まりを見せる（頚椎と胸椎がどこからどこまでか）
   const compareState = (labelTerm: Term): StageState => ({
     ...checkState(check, check.view, []),
+    ...(check.specimen ? { bone: checkBone(check), scope: "whole" as const, view: "right" as const } : {}),
     ...(tour && picked ? { focus: [check.targetId, picked.id] } : {}),
     reveal: { ...reveal, tap: null, isolate: tour },
     label: labelOf(labelTerm),
