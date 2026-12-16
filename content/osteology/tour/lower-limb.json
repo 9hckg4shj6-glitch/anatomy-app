@@ -110,6 +110,101 @@
       ]
     },
     {
+      "id": "shin",
+      "kind": "intro",
+      "title": "脛骨と腓骨を足首まで",
+      "cue": "右脚に寄りました（つま先は前）。内側の太い脛骨を、膝から足首までたどりましょう。下の端は足首の内側のくるぶし（内果）です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "tibia"
+      ],
+      "more": [
+        "どちらが内側かは、足首のくるぶしで確かめます。内側のくるぶし（内果）は脛骨、外側のくるぶし（外果）は腓骨の下の端です。",
+        "「上肢と下肢をくらべる」で、前腕の橈骨・尺骨と対にします。"
+      ],
+      "alt": [
+        {
+          "id": "fibula",
+          "label": "外側の腓骨",
+          "glow": [
+            "fibula"
+          ],
+          "view": "front",
+          "cue": "外側の細い腓骨。下の端が足首の外側のくるぶし（外果）です。体重はおもに脛骨が支えます。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "glow": [
+            "fibula"
+          ],
+          "view": "back",
+          "cue": "後ろから見ると画面の左右が入れかわりますが、外側のくるぶし（外果）につながる細い骨が腓骨なのは変わりません。"
+        },
+        {
+          "id": "tibia",
+          "label": "内側の脛骨",
+          "glow": [
+            "tibia"
+          ],
+          "view": "front",
+          "cue": "内側の太い脛骨。下の端が内側のくるぶし（内果）です。"
+        }
+      ]
+    },
+    {
+      "id": "thigh",
+      "kind": "intro",
+      "title": "大腿骨の前と後ろ",
+      "cue": "右の大腿骨を横から見ます。前は膝蓋骨（光っている骨）がのる側、後ろには縦に走る高まり（粗線）があります。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "femur",
+        "patella"
+      ],
+      "side": "right",
+      "glow": [
+        "patella"
+      ],
+      "more": [
+        "粗線（linea aspera）は筋がつく所。大腿骨の前後を見分ける目印になります。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "大腿骨を取り出して後ろから",
+          "scope": "single",
+          "bone": "femur",
+          "view": "back",
+          "glow": [],
+          "cue": "大腿骨だけを後ろから見ると、まん中を縦に走る細い高まりが粗線。下の端では2つのふくらみ（内側顆・外側顆）の間が深くくぼみます。前（膝蓋骨がのる側）はなめらかです。"
+        },
+        {
+          "id": "front",
+          "label": "全身に戻して前から",
+          "scope": "whole",
+          "bone": "femur",
+          "view": "front",
+          "glow": [
+            "patella"
+          ],
+          "focus": [
+            "femur",
+            "patella"
+          ],
+          "cue": "前から見ると、膝蓋骨が大腿骨の下の端の前にのります。"
+        }
+      ]
+    },
+    {
       "id": "foot",
       "kind": "intro",
       "title": "足",
@@ -222,7 +317,12 @@
       ],
       "hint": "下腿の内側の、太い骨です。",
       "feedback": "下腿の内側の太い骨は tibia（脛骨）。体重を支えます。",
-      "generic": "下腿は tibia（脛骨・内側で太い）と fibula（腓骨・外側で細い）。太ももは femur（大腿骨）。"
+      "generic": "下腿は tibia（脛骨・内側で太い）と fibula（腓骨・外側で細い）。太ももは femur（大腿骨）。",
+      "confusions": {
+        "fibula": "fibula（腓骨）は外側の細い骨で、下の端が外側のくるぶし（外果）。光っているのは内側の太い骨です。",
+        "femur": "femur（大腿骨）は膝より上の1本。光っているのは膝から下の骨です。",
+        "humerus": "humerus（上腕骨）は腕の骨。光っているのは脚（すね）の骨です。"
+      }
     },
     {
       "id": "c-hip",
@@ -269,7 +369,12 @@
       ],
       "hint": "ラテン語の「もも」。",
       "feedback": "大腿骨は英語で femur。人体でいちばん長い骨です。",
-      "generic": "大腿骨＝femur、上腕骨＝humerus、脛骨＝tibia、腓骨＝fibula。"
+      "generic": "大腿骨＝femur、上腕骨＝humerus、脛骨＝tibia、腓骨＝fibula。",
+      "confusions": {
+        "humerus": "humerus は上腕骨（腕）。大腿骨は femur です。",
+        "tibia": "tibia は下腿の内側の脛骨。大腿骨は膝より上の femur です。",
+        "fibula": "fibula は下腿の外側の腓骨。大腿骨は膝より上の femur です。"
+      }
     },
     {
       "id": "c-patella",
@@ -294,7 +399,138 @@
       ],
       "hint": "ラテン語で「小さな平たい皿」。",
       "feedback": "patella は膝蓋骨。膝の前のお皿の骨です。",
-      "generic": "patella＝膝蓋骨、femur＝大腿骨、tibia＝脛骨、calcaneus＝踵骨。"
+      "generic": "patella＝膝蓋骨、femur＝大腿骨、tibia＝脛骨、calcaneus＝踵骨。",
+      "confusions": {
+        "femur": "大腿骨は femur。patella は、その下の端の前にのる膝蓋骨です。",
+        "tibia": "脛骨は tibia。patella は膝の前の膝蓋骨です。",
+        "calcaneus": "踵骨は calcaneus（かかと）。patella は膝の前の膝蓋骨です。"
+      }
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "leg",
+    "title": "下腿の骨を見分ける",
+    "goal": "脛骨と腓骨を、くるぶしと太さから自力で見分ける",
+    "terms": [
+      "tibia",
+      "fibula"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-tibia-point",
+        "kind": "point",
+        "targetId": "tibia",
+        "scope": "whole",
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "hint": "つま先は前向き。内側の太い骨で、下の端が内側のくるぶしです。",
+        "feedback": "内側の太い骨が脛骨（tibia）。下の端が内側のくるぶし（内果）で、体重をおもに支えます。",
+        "confusions": {
+          "fibula": "そこは腓骨（外側の細い骨）。脛骨は内側の太い骨で、下の端が内側のくるぶしです。",
+          "femur": "そこは大腿骨（膝より上）。脛骨は膝から下の内側の太い骨です。",
+          "tarsal-bones": "そこは足根骨（足首から先）。脛骨はその上の、すねの内側の骨です。"
+        },
+        "generic": "つま先が前の姿勢で、内側の太い骨が脛骨（下の端が内側のくるぶし＝内果）、外側の細い骨が腓骨（下の端が外側のくるぶし＝外果）。"
+      },
+      {
+        "id": "p-tibia-locate",
+        "kind": "locate",
+        "targetId": "tibia",
+        "scope": "whole",
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "prompt": "光った骨の名前は？（右脚・つま先は前向き）",
+        "choices": [
+          "tibia",
+          "fibula",
+          "femur",
+          "ulna"
+        ],
+        "hint": "つま先は前向き。内側の太い骨で、下の端が内側のくるぶしです。",
+        "feedback": "内側の太い骨が脛骨（tibia）。下の端が内側のくるぶし（内果）で、体重をおもに支えます。",
+        "confusions": {
+          "fibula": "腓骨は外側の細い骨。光っているのは内側の太い骨です。",
+          "femur": "大腿骨は膝より上の1本。光っているのは膝から下の骨です。",
+          "ulna": "尺骨は前腕（腕）の小指側の骨。光っているのは下腿（すね）の骨です。"
+        },
+        "generic": "つま先が前の姿勢で、内側の太い骨が脛骨（下の端が内側のくるぶし＝内果）、外側の細い骨が腓骨（下の端が外側のくるぶし＝外果）。"
+      },
+      {
+        "id": "p-fibula-point",
+        "kind": "point",
+        "targetId": "fibula",
+        "scope": "whole",
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "hint": "つま先は前向き。外側の細い骨で、下の端が外側のくるぶしです。",
+        "feedback": "外側の細い骨が腓骨（fibula）。下の端が外側のくるぶし（外果）です。",
+        "confusions": {
+          "tibia": "そこは脛骨（内側の太い骨）。腓骨は外側の細い骨で、下の端が外側のくるぶしです。後ろから見ると画面の左右が入れかわります。",
+          "femur": "そこは大腿骨（膝より上）。腓骨は膝から下の外側の細い骨です。",
+          "tarsal-bones": "そこは足根骨。腓骨はその上の、すねの外側の細い骨です。"
+        },
+        "generic": "つま先が前の姿勢で、内側の太い骨が脛骨（下の端が内側のくるぶし＝内果）、外側の細い骨が腓骨（下の端が外側のくるぶし＝外果）。"
+      },
+      {
+        "id": "p-fibula-locate",
+        "kind": "locate",
+        "targetId": "fibula",
+        "scope": "whole",
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "prompt": "光った骨の名前は？（右脚・つま先は前向き）",
+        "choices": [
+          "fibula",
+          "tibia",
+          "radius",
+          "femur"
+        ],
+        "hint": "つま先は前向き。外側の細い骨で、下の端が外側のくるぶしです。",
+        "feedback": "外側の細い骨が腓骨（fibula）。下の端が外側のくるぶし（外果）です。",
+        "confusions": {
+          "tibia": "脛骨は内側の太い骨。光っているのは外側の細い骨です。",
+          "radius": "橈骨は前腕（腕）の親指側の骨。光っているのは下腿（すね）の骨です。",
+          "femur": "大腿骨は膝より上の1本。光っているのは膝から下の骨です。"
+        },
+        "generic": "つま先が前の姿勢で、内側の太い骨が脛骨（下の端が内側のくるぶし＝内果）、外側の細い骨が腓骨（下の端が外側のくるぶし＝外果）。"
+      }
+    ]
+  }
 }

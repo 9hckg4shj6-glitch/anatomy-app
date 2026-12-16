@@ -258,3 +258,27 @@ describe("E 上肢", async () => {
     expect(bank.checks.find((c) => c.id === "p-ulna-point")!.confusions!.radius).toContain("肘頭");
   });
 });
+
+describe("E 下肢", async () => {
+  const lower = (await import("../content/osteology/tour/lower-limb.json")).default as unknown as Lesson;
+  const bank = lower.practiceBank!;
+
+  it("初回の5問・revision はそのまま。足した節は「脛骨と腓骨を足首まで」「大腿骨の前と後ろ」（大腿骨を取り出して後ろから、全身に戻す）", () => {
+    expect(lower.checks.map((c) => c.id)).toEqual(["c-fibula", "c-tibia", "c-hip", "c-femur", "c-patella"]);
+    expect(lower.revision).toBe(1);
+    expect(lower.steps.map((s) => s.id)).toEqual(["limb", "pelvis", "leg", "shin", "thigh", "foot", "recall", "wrap"]);
+    const thigh = lower.steps.find((s) => s.id === "thigh") as { glow?: string[]; alt?: { scope?: string; bone?: string }[] };
+    expect(thigh.glow).toEqual(["patella"]);
+    expect(thigh.alt!.map((a) => [a.scope, a.bone])).toEqual([["single", "femur"], ["whole", "femur"]]);
+    expect(lessonProblems(lower)).toEqual([]);
+  });
+
+  it("練習は脛骨・腓骨。模型→名前はつま先の向きを書き、腕と脚の骨を区別させる。誤答の説明はくるぶしで", () => {
+    expect(bank.terms).toEqual(["tibia", "fibula"]);
+    for (const check of bank.checks.filter((c) => c.kind === "locate")) {
+      expect(check.prompt).toContain("つま先は前向き");
+      for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
+    }
+    expect(bank.checks.find((c) => c.id === "p-fibula-point")!.confusions!.tibia).toContain("くるぶし");
+  });
+});
