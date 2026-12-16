@@ -235,7 +235,7 @@ infratemporal-fossa	側頭下窩	そくとうかか	infratemporal fossa	skel-pt-
 intercondylar-eminence	顆間隆起	かかんりゅうき	intercondylar eminence	skel-pt-leg		2	tibia		1点 r7mm		above			点		利用可
 intercondylar-fossa	顆間窩	かかんか	intercondylar fossa	skel-pt-femur		2	femur		1点 r10mm				femur-lower	観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す） / 後ろ・下から押せる面が狭い（授業の寄せた映し方で 900〜1,100 画素²）。授業 femur-lower では位置→名前で問う	要視点調整
 intercondylar-line	顆間線	かかんせん	intercondylar line	skel-pt-lower-more		3	femur		3点 r4mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-intermediate-cuneiform	中間楔状骨	ちゅうかんけつじょうこつ	intermediate cuneiform	skel-foot-each		2		1						骨全体		利用可
+intermediate-cuneiform	中間楔状骨	ちゅうかんけつじょうこつ	intermediate cuneiform	skel-foot-each		2		1					foot	手がかり		利用可
 intermediate-sacral-crest	中間仙骨稜	ちゅうかんせんこつりょう	intermediate sacral crest	skel-pt-sacrum		2	sacrum		4点 r4mm		backRight			線		利用可
 internal-acoustic-opening	内耳孔	ないじこう	internal acoustic opening	skel-pt-cranial-foramina		1	temporal-bone		1点 r4mm		backLeft			通路		利用可
 internal-occipital-protuberance	内後頭隆起	ないこうとうりゅうき	internal occipital protuberance	skel-pt-cranial-posterior		2	occipital-bone		1点 r8mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -262,7 +262,7 @@ lateral-angle-of-scapula	外側角（肩甲骨）	がいそくかく	lateral ang
 lateral-border-of-scapula	外側縁（肩甲骨）	がいそくえん	lateral border of scapula	skel-pt-shoulder		2	scapula		4点 r7mm		left		scapula-borders	観察＋名前→位置		利用可
 lateral-condyle-of-femur	外側顆（大腿骨）	がいそくか	lateral condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below		femur-lower	観察＋名前→位置		利用可
 lateral-condyle-of-tibia	外側顆（脛骨）	がいそくか	lateral condyle of tibia	skel-pt-leg		2	tibia		1点 r12mm	あり	above			点		利用可
-lateral-cuneiform	外側楔状骨	がいそくけつじょうこつ	lateral cuneiform	skel-foot-each		2		1			left			骨全体		利用可
+lateral-cuneiform	外側楔状骨	がいそくけつじょうこつ	lateral cuneiform	skel-foot-each		2		1			left		foot	手がかり		利用可
 lateral-epicondyle-of-femur	外側上顆（大腿骨）	がいそくじょうか	lateral epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	right		femur-lower	手がかり		利用可
 lateral-epicondyle-of-humerus	外側上顆（上腕骨）	がいそくじょうか	lateral epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r9mm	あり		elbow-lateral	humerus-lower	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lateral-intercondylar-tubercle	外側顆間結節	がいそくかかんけっせつ	lateral intercondylar tubercle	skel-pt-leg-detail		3	tibia		1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -308,7 +308,7 @@ medial-border-of-scapula	内側縁（肩甲骨）	ないそくえん	medial bord
 medial-condyle-of-femur	内側顆（大腿骨）	ないそくか	medial condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below		femur-lower	観察＋名前→位置		利用可
 medial-condyle-of-tibia	内側顆（脛骨）	ないそくか	medial condyle of tibia	skel-pt-leg		2	tibia		1点 r12mm	あり	above			点		利用可
 medial-crest-of-fibula	内側稜（腓骨）	ないそくりょう	medial crest of fibula	skel-pt-lower-more		3	fibula		3点 r3mm		backLeft			線		利用可
-medial-cuneiform	内側楔状骨	ないそくけつじょうこつ	medial cuneiform	skel-foot-each		2		1						骨全体		利用可
+medial-cuneiform	内側楔状骨	ないそくけつじょうこつ	medial cuneiform	skel-foot-each		2		1					foot	手がかり		利用可
 medial-epicondyle-of-femur	内側上顆（大腿骨）	ないそくじょうか	medial epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	frontLeft		femur-lower	手がかり		利用可
 medial-epicondyle-of-humerus	内側上顆（上腕骨）	ないそくじょうか	medial epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r10mm	あり	frontLeft		humerus-lower	手がかり		利用可
 medial-intercondylar-tubercle	内側顆間結節	ないそくかかんけっせつ	medial intercondylar tubercle	skel-pt-leg-detail		3	tibia		1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整

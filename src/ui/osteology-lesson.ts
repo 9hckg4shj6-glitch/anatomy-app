@@ -4,12 +4,12 @@ import { h, onKeys, until } from "../dom";
 import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
 import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } from "../osteology/answer";
-import { boneOfTerm, checkBone, checksOf, nextEntry, stepBone, wordName } from "../osteology/catalog";
-import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
+import { boneOfTerm, catalog, checkBone, checksOf, loadLesson, nextEntry, stepBone, wordName } from "../osteology/catalog";
+import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, loadProgress, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
 import { checkState, osteologyStage, switchTo, PAINT, rightParts, zoomNeeded, type OsteologyStage, type StageState } from "../osteology/scene";
 import {
-  allSamples, answerNote, answerQuestion, bankConfirmed, bankRecord, bankView, finishBank, hintsUsed, pickBankChecks, startBank, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
+  allSamples, answerNote, answerQuestion, bankConfirmed, bankRecord, bankView, finishBank, hintsUsed, pickBankChecks, pickRangeChecks, rangeAnswered, rangeKey, startBank, startRange, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
   resultKind, startCheck, stepById, stepNumber, useHint, visit, wrapCounts, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
 import type { Check, CompareSide, StepView, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
@@ -230,7 +230,7 @@ function stepHead(lesson: Lesson, step: Step, sub = ""): HTMLElement {
 }
 
 /** 「前へ」「次へ」を待つ（← → キーでも）。節の中のほかのボタンは切りかえるだけで進まない。next が無ければ「前へ」だけ */
-function waitNav(signal: AbortSignal, back: HTMLButtonElement | null, next: HTMLButtonElement | null): Promise<Nav> {
+function waitNav(signal: AbortSignal, back: HTMLButtonElement | null, next: HTMLButtonElement | null, skip: { button: HTMLButtonElement; to: string } | null = null): Promise<Nav> {
   return until<Nav>(signal, (resolve) => {
     const stop = onKeys(signal, (key) => {
       if (key === "ArrowRight" && next) next.click();
@@ -240,6 +240,7 @@ function waitNav(signal: AbortSignal, back: HTMLButtonElement | null, next: HTML
     });
     back?.addEventListener("click", () => { stop(); resolve({ to: "prev" }); }, { once: true });
     next?.addEventListener("click", () => { stop(); resolve({ to: "next" }); }, { once: true });
+    skip?.button.addEventListener("click", () => { stop(); resolve({ to: "step", id: skip.to }); }, { once: true });
   });
 }
 
@@ -404,6 +405,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const word = step.char ? wordByChar(step.char) : undefined;
   const back = h("button", { class: "ghost-button", type: "button", disabled: !prevStepId(lesson, step.id) }, "前へ");
   const next = h("button", { class: "primary", type: "button" }, step.next ?? "次へ");
+  // 先の節へとぶ（総まとめの「まず思い出す」）。「次へ」と並べて、どちらも選べる
+  const skip = step.skipTo ? h("button", { class: "primary", type: "button" }, step.skipTo.label) : null;
   showPanel(ctx,
     stepHead(lesson, step),
     h("h2", { class: "ost-title" }, step.title),
@@ -419,11 +422,12 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
     moreBox(step.more ?? [], term),
+    skip ? h("div", { class: "ost-actions ost-skip" }, skip) : "",
     h("div", { class: "nav-row" }, back, next),
   );
   next.focus({ preventScroll: true });
   const stopCount = names.length ? countHidden(rows, namesMore, ctx.panel) : () => {};
-  const nav = await waitNav(ctx.signal, back, next);
+  const nav = await waitNav(ctx.signal, back, next, skip && step.skipTo ? { button: skip, to: step.skipTo.to } : null);
   stopCount();
   ctx.viewer.onPick = null;
   runner.clearTools();
@@ -1207,6 +1211,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
       allSamples(lesson, runner.progress) ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/try` }, practiceTitle(lesson, "try")) : "",
       // 追加練習（初回の確認とは別。手根骨8個を自分で指す）
       lesson.practiceBank ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/bank` }, practiceTitle(lesson, "bank")) : "",
+      lesson.range ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/range` }, `${practiceTitle(lesson, "range")}（学び終えたレッスンから）`) : "",
       missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : "",
       checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
       following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
@@ -1257,7 +1262,7 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   return jump;
 }
 
-export type PracticeKind = "all" | "missed" | "recheck" | "try" | "bank";
+export type PracticeKind = "all" | "missed" | "recheck" | "try" | "bank" | "range";
 
 /**
  * もう一度探す（練習）。all＝初回の問題をみな、missed＝最後が自力の正解でない問題、recheck＝日をまたいだ見直し（最大3つ。今日の通常の復習に出る語は除く）、
@@ -1266,6 +1271,7 @@ export type PracticeKind = "all" | "missed" | "recheck" | "try" | "bank";
  */
 export async function runPractice(ctx: AppContext, lesson: Lesson, kind: PracticeKind): Promise<void> {
   if (kind === "bank") return runBank(ctx, lesson);
+  if (kind === "range") return runRange(ctx, lesson);
   const runner = new Runner(ctx, lesson, await loadOrCreate(lesson));
   const now = new Date();
   const checks = kind === "all" ? checksOf(lesson)
@@ -1355,6 +1361,73 @@ async function runBank(ctx: AppContext, lesson: Lesson): Promise<void> {
     after.done ? h("p", {}, `${bank.terms.length}個を確認しました。ここからは自由に練習できます。`) : "",
     h("p", { class: "muted" }, "練習の結果は、この講座の中だけに残します。初めの答えと通常の復習の予定は変えません。"),
     h("div", { class: "ost-actions" }, again),
+    h("div", { class: "nav-row" },
+      h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
+      h("a", { class: "primary", href: "#/osteology" }, "終了")),
+  );
+}
+
+/**
+ * 全範囲から復習（総まとめ。#/osteology/practice/<授業ID>/range）。学び終えた全身めぐりの授業から session.ts の pickRangeChecks で選び、
+ * 選んだ並びは総まとめの記録に残す（読み直しても同じ問題から続ける）。答えは元の授業の練習の記録だけ（初回の問題は練習の答え、
+ * 追加の練習の問題は問題集の記録）。初めの答えと通常の復習の予定は変えない
+ */
+async function runRange(ctx: AppContext, lesson: Lesson): Promise<void> {
+  const own = new Runner(ctx, lesson, await loadOrCreate(lesson));
+  const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
+  const now = new Date();
+  // 学び終えた全身めぐりの授業（この授業を除く。未学習の授業の語は混ぜない）
+  const items: { lesson: Lesson; progress: Progress | null }[] = [];
+  for (const entry of catalog.filter((other) => other.kind === "tour" && other.id !== lesson.id)) {
+    const loaded = (await loadLesson(entry.id)).lesson;
+    if (loaded) items.push({ lesson: loaded, progress: await loadProgress(loaded, now) });
+  }
+  if (ctx.signal.aborted) return;
+  const terms = [...new Set(items.flatMap((item) => [...checksOf(item.lesson), ...(item.lesson.practiceBank?.checks ?? [])].map((check) => check.targetId)))];
+  const exclude = new Set([...lesson.targetIds, ...(await dueInReview(terms, now))]);
+  const size = lesson.range?.size ?? 3;
+  const started = startRange(own.progress, () => pickRangeChecks(items, exclude, size), now);
+  await own.save(started.progress);
+  // 授業・問題が入れかわって見つからない問題はとばす
+  const asked = started.picks.flatMap((pick) => {
+    const item = items.find((other) => other.lesson.id === pick.lessonId);
+    const check = item && (pick.bank ? item.lesson.practiceBank?.checks : checksOf(item.lesson))?.find((other) => other.id === pick.checkId);
+    return item && check ? [{ pick, item, check }] : [];
+  });
+  const title = practiceTitle(lesson, "range");
+  if (!asked.length) {
+    void own.show(restState(lesson, wrap));
+    showPanel(ctx,
+      h("h2", { class: "ost-title" }, title),
+      h("p", {}, "出せる問題がまだありません。全身の骨をめぐるレッスンを1つ学び終えると、ここから復習できます。"),
+      h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
+    return;
+  }
+  const results: { check: Check; source: Lesson; attempt: Attempt }[] = [];
+  for (const [i, { pick, item, check }] of asked.entries()) {
+    if (own.progress.range?.done.includes(rangeKey(pick))) continue;
+    const runner = new Runner(ctx, item.lesson, await loadOrCreate(item.lesson));
+    const head = (sub?: string) => h("div", { class: "quiz-head" }, h("span", { class: "facet" }, `${title}・${sub ?? item.lesson.title}`), h("span", { class: "count" }, `${i + 1} / ${asked.length}`));
+    // 向き: 追加の練習の問題は答えた回数で回す（bankView）。初回の問題は「もう一度探す」と同じく、確かめた練習の向きから
+    const practiceViews = check.practiceViews.length ? check.practiceViews : [check.view];
+    const view = pick.bank ? bankView(check, bankRecord(item.lesson, runner.progress).results[check.id])
+      : practiceViews[(runner.progress.practiceResults[check.id] ? 1 : 0) % practiceViews.length];
+    const mode = pick.bank ? "bank" : "practice";
+    const result = await askCheck(runner, check, view, head(), mode);
+    if (!result) continue;
+    results.push({ check, source: item.lesson, attempt: result.attempt });
+    await answerFlow(runner, check, result, head, mode);
+    await own.save(rangeAnswered(own.progress, pick, new Date()));
+  }
+  void own.show(restState(lesson, wrap));
+  ctx.hint("");
+  showPanel(ctx,
+    h("h2", { class: "ost-title" }, `${title}　おわり`),
+    h("p", { class: "today-count" }, `今回 自力で正解 ${results.filter(({ attempt }) => resultKind(attempt) === "self").length} / ${results.length}`),
+    h("ul", { class: "ost-summary" }, ...results.map(({ check, source, attempt }) => h("li", {},
+      `${termById.get(check.targetId)!.ja}（${source.title}・${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(attempt)]}`))),
+    h("p", { class: "muted" }, "答えは元のレッスンの練習の記録に残します。初めの答えと通常の復習の予定は変えません。"),
+    h("div", { class: "ost-actions" }, h("button", { class: "ghost-button", type: "button", onClick: () => void runRange(ctx, lesson) }, `もう一度（${size}問）`)),
     h("div", { class: "nav-row" },
       h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
       h("a", { class: "primary", href: "#/osteology" }, "終了")),

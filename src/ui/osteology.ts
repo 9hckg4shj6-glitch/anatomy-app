@@ -13,7 +13,7 @@ import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } f
 /**
  * 骨学の学習（#/osteology。学ぶの中。docs/骨学の学習.md）。
  * "#/osteology" は入口（今やること・前回迷ったところ）、"#/osteology/lesson/<授業ID>" は授業、
- * "#/osteology/practice/<授業ID>/<all|missed|recheck>" はもう一度探す練習。
+ * "#/osteology/practice/<授業ID>/<all|missed|recheck|try|bank|range>" はもう一度探す練習（range は総まとめの全範囲から復習）。
  * 骨学試験（src/exam*.ts・content/exam.json）には頼らない（読み込みも、名前による公開の条件も使わない）
  */
 export async function osteologyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -27,7 +27,7 @@ export async function osteologyScreen(ctx: AppContext, arg: string): Promise<voi
   else await runPractice(ctx, lesson, mode as PracticeKind);
 }
 
-const isPractice = (mode: string): mode is PracticeKind => mode === "all" || mode === "missed" || mode === "recheck" || mode === "try" || mode === "bank";
+const isPractice = (mode: string): mode is PracticeKind => mode === "all" || mode === "missed" || mode === "recheck" || mode === "try" || mode === "bank" || mode === "range";
 
 /** 知らない授業・消えた授業へのアドレス（入ってきた文字は画面に出さない） */
 function unavailable(ctx: AppContext): void {
@@ -132,6 +132,11 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
   const bank = lesson?.practiceBank;
   if (lesson && progress && bank && bankConfirmed(lesson, progress).length < bank.terms.length) {
     return card("もう一度", `${entry.title}を終えました`, `${bank.goal} ${bankConfirmed(lesson, progress).length} / ${bank.terms.length}`, `#/osteology/practice/${entry.id}/bank`, bank.title,
+      h("a", { class: "text-button", href: `#/osteology/practice/${entry.id}/all` }, label));
+  }
+  // 全範囲から復習のある授業（総まとめ）は、学び終えたレッスンから3問を先に
+  if (lesson?.range) {
+    return card("もう一度", `${entry.title}を終えました`, "学び終えたレッスンから、迷った問題・まだ出していない問題・別の向きを1問ずつ", `#/osteology/practice/${entry.id}/range`, practiceTitle(lesson, "range"),
       h("a", { class: "text-button", href: `#/osteology/practice/${entry.id}/all` }, label));
   }
   return card("もう一度", `${entry.title}を終えました`, meta, `#/osteology/practice/${entry.id}/all`, label,

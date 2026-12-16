@@ -174,6 +174,24 @@ export function lessonProblems(lesson: Lesson): string[] {
     out.push(...checkProblems(lesson, check));
   }
   if (lesson.practiceBank) out.push(...bankProblems(lesson, checks));
+  out.push(...skipProblems(lesson));
+  return out;
+}
+
+/** 先の節へとぶボタン（skipTo）は、この節より後の節へ。全範囲から復習（range）は全身をめぐるレッスンだけで、1〜5問 */
+function skipProblems(lesson: Lesson): string[] {
+  const out: string[] = [];
+  const ids = lesson.steps.map((step) => step.id);
+  for (const [i, step] of lesson.steps.entries()) {
+    const skip = "skipTo" in step ? step.skipTo : undefined;
+    if (!skip) continue;
+    if (!skip.label) out.push(`${step.id}: とぶボタンの名前が無い`);
+    if (ids.indexOf(skip.to) <= i) out.push(`${step.id}: とぶ先がこの節より後の節に無い: ${skip.to}`);
+  }
+  if (lesson.range) {
+    if (lesson.kind !== "tour") out.push("全範囲から復習は全身をめぐるレッスンだけ");
+    if (!lesson.range.title || !(lesson.range.size >= 1 && lesson.range.size <= 5)) out.push("全範囲から復習の title が無いか、size が1〜5でない");
+  }
   return out;
 }
 

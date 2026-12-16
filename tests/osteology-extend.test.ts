@@ -3,7 +3,7 @@ import handJson from "../content/osteology/tour/hand.json";
 import { audit, loadData } from "../scripts/audit-osteology.mjs";
 import { lessonProblems } from "../src/osteology/catalog";
 import { checkState, switchTo, type StageState } from "../src/osteology/scene";
-import { answerBank, bankConfirmed, newProgress, type Attempt } from "../src/osteology/session";
+import { answerBank, bankConfirmed, newProgress, parseProgress, pickRangeChecks, rangeAnswered, rangeKey, startRange, type Attempt, type Progress } from "../src/osteology/session";
 import type { Check, Lesson } from "../src/osteology/types";
 
 /** 骨学の学習の追加改訂 E（残りの授業への展開）。docs/骨学の学習.md「未出題31語の扱い」 */
@@ -314,5 +314,75 @@ describe("E 上肢と下肢をくらべる", async () => {
   it("付録の31語は、まだ問わない語が無い", () => {
     const report = audit(loadData());
     expect(report.gaps.ways.none).toEqual([]);
+  });
+});
+
+describe("E 総まとめ", async () => {
+  const review = (await import("../content/osteology/tour/review-all.json")).default as unknown as Lesson;
+  const thorax = (await import("../content/osteology/tour/thorax.json")).default as unknown as Lesson;
+  const wrong = (when: string): Attempt => ({ outcome: "wrong", assisted: false, picked: null, at: when });
+  /** 胸郭を学び終えた記録（初回の5問は c-sternum だけまちがえ、ほかは自力で正解） */
+  const finished = (): Progress => {
+    const p = newProgress(thorax, new Date(at(0)));
+    const firstResults = Object.fromEntries(thorax.checks.map((c, i) => [c.id, { ...(c.id === "c-sternum" ? wrong(at(1 + i)) : self(at(1 + i))), registered: false }]));
+    return { ...p, visitedStepIds: thorax.steps.map((s) => s.id), firstResults, completedAt: at(9) };
+  };
+
+  it("初回の8問・revision はそのまま。はじめの節で「まず思い出す」（思い出す節へとぶ）と「見直してから」を選べ、名前は出さない", () => {
+    expect(review.checks.map((c) => c.id)).toEqual(["c-frontal", "c-axis", "c-sternum", "c-scapula", "c-radius", "c-capitate", "c-femur", "c-calcaneus"]);
+    expect(review.revision).toBe(1);
+    expect(review.steps.map((s) => s.id)).toEqual(["start", "review", "recall", "wrap"]);
+    const start = review.steps[0] as { names?: string[]; skipTo?: { to: string }; next?: string; glow?: string[] };
+    expect(start.names).toBeUndefined();
+    expect(start.glow).toEqual([]);
+    expect(start.skipTo!.to).toBe("recall");
+    expect(start.next).toContain("見直して");
+    expect(lessonProblems(review)).toEqual([]);
+    const back = { ...review, steps: review.steps.map((s, i) => (i === 0 ? { ...s, skipTo: { label: "x", to: "start" } } : s)) } as Lesson;
+    expect(lessonProblems(back).join("\n")).toContain("とぶ先がこの節より後の節に無い: start");
+  });
+
+  it("全範囲から3問: 迷ったまま・まだ出していない（名前→模型を先に）・別の向きを1つずつ。同じ語は1回に1つ", () => {
+    let p = finished();
+    const bankCheck = (id: string) => thorax.practiceBank!.checks.find((c) => c.id === id)!;
+    p = answerBank(thorax, p, bankCheck("p-floating-ribs-point"), self(at(10)));
+    const picks = pickRangeChecks([{ lesson: thorax, progress: p }], new Set(), 3);
+    expect(picks).toEqual([
+      { lessonId: "thorax", checkId: "c-sternum", bank: false },
+      { lessonId: "thorax", checkId: "p-body-sternum-point", bank: true },
+      { lessonId: "thorax", checkId: "p-floating-ribs-locate", bank: true },
+    ]);
+  });
+
+  it("総まとめの8語・今日の通常の復習に出る語は出さない。学び終えていない授業からは出さない", () => {
+    const p = finished();
+    const picks = pickRangeChecks([{ lesson: thorax, progress: p }], new Set(["sternum", "body-of-sternum"]), 3);
+    expect(picks.map((pick) => pick.checkId)).not.toContain("c-sternum");
+    expect(picks.map((pick) => pick.checkId)).not.toContain("p-body-sternum-point");
+    expect(pickRangeChecks([{ lesson: thorax, progress: { ...p, completedAt: null } }], new Set(), 3)).toEqual([]);
+    expect(pickRangeChecks([{ lesson: thorax, progress: null }], new Set(), 3)).toEqual([]);
+  });
+
+  it("選んだ3問は総まとめの記録に残し、読み直しても同じ並びで続ける。答え終えたら新しく選ぶ。前からある記録も読める", () => {
+    const now = new Date(at(20));
+    const picks = pickRangeChecks([{ lesson: thorax, progress: finished() }], new Set(), 3);
+    let p = newProgress(review, now);
+    p = startRange(p, () => picks, now).progress;
+    const again = startRange(p, () => [], now);
+    expect(again.picks).toEqual(picks);
+    p = rangeAnswered(p, picks[0], now);
+    p = rangeAnswered(p, picks[0], now);
+    expect(p.range!.done).toEqual([rangeKey(picks[0])]);
+    const read = parseProgress(JSON.parse(JSON.stringify(p)), review, now)!;
+    expect(read.range).toEqual(p.range);
+    for (const pick of picks.slice(1)) p = rangeAnswered(p, pick, now);
+    expect(startRange(p, () => [], now).progress.range).toBeNull();
+    // 前からある記録（range が無い）・形の合わない range は空として読む。全範囲から復習の無い授業では持たない
+    const { range: _drop, ...old } = p;
+    expect(parseProgress(old, review, now)!.range).toBeNull();
+    expect(parseProgress({ ...p, range: { picks: "x" } }, review, now)!.range).toBeNull();
+    expect(parseProgress({ ...finished(), range: p.range }, thorax, now)!.range).toBeNull();
+    // 初回の答えと通常の記録の形は変えない
+    expect(read.firstResults).toEqual(p.firstResults);
   });
 });

@@ -98,6 +98,10 @@ export interface ObserveStep extends StepBase {
    * 凡例の名前か3Dの骨を押すと、その骨だけを光らせて名前の行に出す。授業の目印か手がかりの語だけ
    */
   names?: string[];
+  /**
+   * 「次へ」とは別に、先の節へとぶボタン（総まとめの「まず思い出す」＝名前を見ずに思い出す節へ）。to はこの節より後の節の ID
+   */
+  skipTo?: { label: string; to: string };
 }
 
 /**
@@ -306,6 +310,11 @@ export interface Lesson {
   checks: Check[];
   /** 追加練習（初回の checks・targetIds・recall の問題はそのまま。書かなければ無い） */
   practiceBank?: PracticeBank;
+  /**
+   * 全範囲から復習（総まとめ。#/osteology/practice/<授業ID>/range）。学び終えた全身めぐりの授業から、迷ったまま・まだ出していない・
+   * 別の向きをまだ確かめていない問題を1つずつ（session.ts の pickRangeChecks）。この授業の目印は除く。答えは元の授業の練習の記録だけ
+   */
+  range?: { title: string; size: number };
 }
 
 /** 目次の1行（content/osteology/index.json） */

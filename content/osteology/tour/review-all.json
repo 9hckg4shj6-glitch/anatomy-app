@@ -28,6 +28,25 @@
   ],
   "steps": [
     {
+      "id": "start",
+      "kind": "intro",
+      "title": "思い出し方を選ぶ",
+      "cue": "8つの骨を、名前を見ずにまず思い出しますか？ それとも、名前と場所を見直してから確かめますか？",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "more": [
+        "まず思い出すと、どこを覚えているかが分かります。まちがえた骨は、最後のまとめで名前を押して見直せます。",
+        "どちらを選んでも、8問の中身と記録の仕方は同じです。"
+      ],
+      "next": "見直してから確かめる",
+      "skipTo": {
+        "label": "まず思い出す（名前を見ずに8問）",
+        "to": "recall"
+      }
+    },
+    {
       "id": "review",
       "kind": "intro",
       "title": "全身をふり返る",
@@ -132,7 +151,12 @@
       ],
       "hint": "axis はラテン語で「軸」。",
       "feedback": "axis は軸椎（第2頚椎）。上へのびる歯突起が、環椎の回る軸になります。",
-      "generic": "axis＝軸椎（C2）、atlas＝環椎（C1）。"
+      "generic": "axis＝軸椎（C2）、atlas＝環椎（C1）。",
+      "confusions": {
+        "atlas": "atlas は環椎（第1頚椎）。axis は第2頚椎の軸椎で、その歯突起を軸に環椎が回ります。",
+        "coccyx": "coccyx は尾骨（脊柱のいちばん下）。axis は首の第2頚椎（軸椎）です。",
+        "sacrum": "sacrum は仙骨（骨盤の後ろ）。axis は首の第2頚椎（軸椎）です。"
+      }
     },
     {
       "id": "c-sternum",
@@ -154,7 +178,12 @@
       ],
       "hint": "s で始まる骨はいくつかあります。胸のまん中の骨です。",
       "feedback": "胸骨は sternum。",
-      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。"
+      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。",
+      "confusions": {
+        "scapula": "scapula は肩甲骨。胸骨は sternum です。",
+        "sacrum": "sacrum は仙骨（骨盤の後ろ）。胸骨は sternum です。",
+        "clavicle": "clavicle は鎖骨。胸骨柄と関節しますが、胸骨は sternum です。"
+      }
     },
     {
       "id": "c-scapula",
@@ -199,7 +228,12 @@
       ],
       "hint": "前腕の親指側の骨です。",
       "feedback": "前腕の親指側の骨は radius（橈骨）。",
-      "generic": "前腕は radius（橈骨・親指側）と ulna（尺骨・小指側）。"
+      "generic": "前腕は radius（橈骨・親指側）と ulna（尺骨・小指側）。",
+      "confusions": {
+        "ulna": "ulna（尺骨）は小指側で、肘の後ろに肘頭がある骨。光っているのは親指側の骨です。",
+        "humerus": "humerus（上腕骨）は肘より上の1本。光っているのは前腕の骨です。",
+        "fibula": "fibula（腓骨）は下腿（すね）の外側の骨。光っているのは前腕の骨です。"
+      }
     },
     {
       "id": "c-capitate",
@@ -222,7 +256,12 @@
       ],
       "hint": "ラテン語の caput（頭）から。",
       "feedback": "有頭骨は capitate。手根骨でいちばん大きい骨です。",
-      "generic": "有頭骨＝capitate、有鈎骨＝hamate、舟状骨（手）＝scaphoid、立方骨＝cuboid。"
+      "generic": "有頭骨＝capitate、有鈎骨＝hamate、舟状骨（手）＝scaphoid、立方骨＝cuboid。",
+      "confusions": {
+        "hamate": "hamate は有鈎骨（鈎のある骨。小指側）。有頭骨は capitate（頭のある骨。まん中）です。",
+        "scaphoid": "scaphoid は手の舟状骨（親指側）。有頭骨は capitate です。",
+        "cuboid": "cuboid は足の立方骨。有頭骨は手根骨の capitate です。"
+      }
     },
     {
       "id": "c-femur",
@@ -264,7 +303,16 @@
       ],
       "hint": "かかとの骨です。",
       "feedback": "かかとの骨が踵骨（calcaneus）。",
-      "generic": "踵骨はかかと、距骨はその上、立方骨は前の外側。"
+      "generic": "踵骨はかかと、距骨はその上、立方骨は前の外側。",
+      "confusions": {
+        "talus": "距骨は踵骨の上で、脛骨・腓骨と足首の関節をつくる骨。光っているのはその下のかかとの骨です。",
+        "cuboid": "立方骨は踵骨の前、足の外側の骨。光っているのはかかとの骨です。",
+        "scaphoid": "舟状骨（scaphoid）は手首の骨。光っているのは足のかかとの骨です。"
+      }
     }
-  ]
+  ],
+  "range": {
+    "title": "全範囲から3問",
+    "size": 3
+  }
 }

@@ -55,6 +55,8 @@ export interface Progress {
   pending: { checkId: string; hints: number } | null;
   /** 追加練習の記録（問題集の ID ごと。前からある記録には無い＝空として読む） */
   bank?: Record<string, BankRecord>;
+  /** 全範囲から復習の今の問題（総まとめの記録だけ。答えは元の授業の記録に残す。前からある記録には無い） */
+  range?: RangeRecord | null;
   completedAt: string | null;
   updatedAt: string;
 }
@@ -70,6 +72,22 @@ export interface BankRecord {
   results: Record<string, BankResult>;
   current: { ids: string[]; done: string[]; startedAt: string } | null;
 }
+
+/** 全範囲から復習で出す1問（どの授業の、初回の問題か追加の練習の問題か） */
+export interface RangePick {
+  lessonId: string;
+  checkId: string;
+  bank: boolean;
+}
+
+/** 全範囲から復習の今の問題（読み直しても同じ並び。done は答えた問題の rangeKey） */
+export interface RangeRecord {
+  picks: RangePick[];
+  done: string[];
+  startedAt: string;
+}
+
+export const rangeKey = (pick: RangePick): string => `${pick.lessonId}:${pick.checkId}`;
 
 /** 問いの節の答え。sample は「答えを見る」で見たもの */
 export interface QuestionAnswer {
@@ -111,6 +129,7 @@ export function parseProgress(value: unknown, lesson: Lesson, now: Date): Progre
   progress.firstResults = Object.fromEntries(Object.entries(progress.firstResults).filter(([id]) => checkIds.has(id)));
   progress.practiceResults = Object.fromEntries(Object.entries(progress.practiceResults).filter(([id]) => checkIds.has(id)));
   progress.bank = parseBank(progress.bank, lesson.practiceBank);
+  progress.range = lesson.range ? parseRange(progress.range) : null;
   const bankIds = new Set((lesson.practiceBank?.checks ?? []).map((check) => check.id));
   if (progress.currentCheckId && !checkIds.has(progress.currentCheckId)) progress.currentCheckId = null;
   if (progress.pending && !checkIds.has(progress.pending.checkId) && !bankIds.has(progress.pending.checkId)) progress.pending = null;
@@ -322,8 +341,9 @@ export function answerNote(
  * 練習の名前（入口のボタン・練習の画面名・まとめのボタンをそろえる）。all は、問題がみな3Dをタップする問題なら「違う角度から探す」、
  * 名前を選ぶ・日英の問題が混じるなら「5問をもう一度」。missed は最新の結果で迷った問題を順に出すだけなので「迷った問題を練習」（2つを見くらべる練習ではない）
  */
-export function practiceTitle(lesson: Lesson, kind: "all" | "missed" | "recheck" | "try" | "bank"): string {
+export function practiceTitle(lesson: Lesson, kind: "all" | "missed" | "recheck" | "try" | "bank" | "range"): string {
   if (kind === "bank") return lesson.practiceBank?.title ?? "練習";
+  if (kind === "range") return lesson.range?.title ?? "全範囲から復習";
   if (kind === "recheck") return "前回の見直し";
   if (kind === "missed") return "迷った問題を練習";
   if (kind === "try") return "1問だけ自分で試す";
@@ -375,6 +395,16 @@ export function lastConfusion(lesson: Lesson, progress: Progress): { check: Chec
 }
 
 /** 授業の状態（目次・今やることの出し分け） */
+/** 全範囲から復習の今の問題を読む（形の合わないものは捨てる。授業・問題があるかは開くときに確かめる） */
+function parseRange(value: unknown): RangeRecord | null {
+  if (!isRecord(value) || !Array.isArray(value.picks) || !Array.isArray(value.done) || typeof value.startedAt !== "string") return null;
+  const picks = (value.picks as unknown[]).filter((pick): pick is RangePick => isRecord(pick) && typeof pick.lessonId === "string"
+    && typeof pick.checkId === "string" && typeof pick.bank === "boolean").map(({ lessonId, checkId, bank }) => ({ lessonId, checkId, bank }));
+  const keys = new Set(picks.map(rangeKey));
+  const done = (value.done as unknown[]).filter((key): key is string => typeof key === "string" && keys.has(key));
+  return picks.length ? { picks, done, startedAt: value.startedAt } : null;
+}
+
 export type LessonState = "new" | "doing" | "done";
 
 export function lessonState(progress: Progress | null): LessonState {
@@ -539,4 +569,67 @@ export function pickRecheck<T extends { lesson: Lesson; progress: Progress; chec
   const key = (item: T) => item.checks.map((check) => item.progress.terms[check.targetId]).filter(Boolean)
     .map((term) => `${term.lastSelf ? 1 : 0}${term.lastPracticedAt}`).sort()[0] ?? "~";
   return items.filter((item) => item.checks.length).sort((a, b) => key(a).localeCompare(key(b)))[0] ?? null;
+}
+
+/* ── 全範囲から復習（総まとめ。指示書 D3・6.1） ── */
+
+/** 位置を確かめる問題（名前→模型・模型→名前。英語で問う問題・骨1本を見せて種類を選ぶ問題は除く） */
+const positional = (check: Check): boolean => (check.kind === "point" || check.kind === "locate") && !check.lang && !check.specimen;
+
+/**
+ * 全範囲から復習の問題を選ぶ（size 問。同じ語は1回に1つ）。学び終えた授業（completedAt）の初回の問題と追加の練習の問題から、
+ * 枠は ①迷ったまま（最後が自力の正解でない。古いものから）②まだ出していない（追加の練習で答えたことのない問題。名前→模型を先に）
+ * ③別の向き（同じ授業・同じ語で、名前→模型か模型→名前の片方だけ自力で正解）。空いた枠は、まだ出していない → 前に答えてから時間の空いた順。
+ * exclude の語（総まとめの8語・今日の通常の復習に出る語）は出さない。初回の問題は答えたことのあるものだけ（未学習の問題を混ぜない）
+ */
+export function pickRangeChecks(items: { lesson: Lesson; progress: Progress | null }[], exclude: Set<string>, size: number): RangePick[] {
+  interface Candidate { pick: RangePick; check: Check; attempt: Attempt | undefined; everSelf: boolean }
+  const candidates: Candidate[] = [];
+  for (const { lesson, progress } of items) {
+    if (!progress || lessonState(progress) !== "done") continue;
+    for (const check of checksOf(lesson)) {
+      const attempt = latestAttempt(progress, check.id);
+      if (!attempt || exclude.has(check.targetId)) continue;
+      const everSelf = [progress.firstResults[check.id], progress.practiceResults[check.id]].some((a) => a && resultKind(a) === "self");
+      candidates.push({ pick: { lessonId: lesson.id, checkId: check.id, bank: false }, check, attempt, everSelf });
+    }
+    const { results } = bankRecord(lesson, progress);
+    for (const check of lesson.practiceBank?.checks ?? []) {
+      if (exclude.has(check.targetId)) continue;
+      candidates.push({ pick: { lessonId: lesson.id, checkId: check.id, bank: true }, check, attempt: results[check.id], everSelf: !!results[check.id]?.everSelf });
+    }
+  }
+  const chosen: Candidate[] = [];
+  const used = (candidate: Candidate) => chosen.some((other) => other.check.targetId === candidate.check.targetId);
+  const take = (candidate: Candidate | undefined) => { if (candidate && chosen.length < size && !used(candidate)) chosen.push(candidate); };
+  const at = (candidate: Candidate) => candidate.attempt?.at ?? "";
+  const oldest = (list: Candidate[]) => [...list].sort((a, b) => at(a).localeCompare(at(b)));
+  const fresh = candidates.filter((candidate) => candidate.pick.bank && !candidate.attempt);
+  const pointFirst = (list: Candidate[]) => [...list].sort((a, b) => (a.check.kind === "point" ? 0 : 1) - (b.check.kind === "point" ? 0 : 1));
+  take(oldest(candidates.filter((candidate) => candidate.attempt && resultKind(candidate.attempt) !== "self"))[0]);
+  take(pointFirst(fresh.filter((candidate) => !used(candidate)))[0]);
+  const otherDirection = candidates.filter((candidate) => positional(candidate.check) && !candidate.everSelf && !used(candidate)
+    && candidates.some((done) => done.pick.lessonId === candidate.pick.lessonId && done.check.targetId === candidate.check.targetId
+      && positional(done.check) && done.check.kind !== candidate.check.kind && done.everSelf));
+  take(oldest(otherDirection)[0]);
+  for (const candidate of pointFirst(fresh)) take(candidate);
+  for (const candidate of oldest(candidates.filter((candidate) => candidate.attempt))) take(candidate);
+  return chosen.map((candidate) => candidate.pick);
+}
+
+/**
+ * 今の全範囲から復習（読み直しても同じ並び）。続きがあればそれを、無ければ新しく選んで range に入れる（保存は呼ぶ側）
+ */
+export function startRange(progress: Progress, picked: () => RangePick[], now: Date): { progress: Progress; picks: RangePick[] } {
+  const current = progress.range;
+  if (current && current.picks.some((pick) => !current.done.includes(rangeKey(pick)))) return { progress, picks: current.picks };
+  const picks = picked();
+  return { progress: { ...progress, range: picks.length ? { picks, done: [], startedAt: now.toISOString() } : null, updatedAt: now.toISOString() }, picks };
+}
+
+/** 全範囲から復習の1問を答えた（同じ問題を2回答えても1つ） */
+export function rangeAnswered(progress: Progress, pick: RangePick, now: Date): Progress {
+  const current = progress.range;
+  if (!current || current.done.includes(rangeKey(pick)) || !current.picks.some((other) => rangeKey(other) === rangeKey(pick))) return progress;
+  return { ...progress, range: { ...current, done: [...current.done, rangeKey(pick)] }, updatedAt: now.toISOString() };
 }

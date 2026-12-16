@@ -309,6 +309,14 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
   // 切りかえで薄くする語
   for (const step of lesson.steps) for (const alt of step.alt ?? []) for (const id of alt.fade ?? []) if (!known(id) || !drawn(id)) out.push(`${step.id}: 薄くする語が無い（3Dの部品が無い）: ${id}`);
   if (lesson.practiceBank) out.push(...bankProblems(lesson, known, drawn, views, shows));
+  // 先の節へとぶボタン（skipTo）・全範囲から復習（range）。src/osteology/catalog.ts の skipProblems と同じ
+  const stepIds = lesson.steps.map((step) => step.id);
+  for (const [i, step] of lesson.steps.entries()) {
+    if (!step.skipTo) continue;
+    if (!step.skipTo.label) out.push(`${step.id}: とぶボタンの名前が無い`);
+    if (stepIds.indexOf(step.skipTo.to) <= i) out.push(`${step.id}: とぶ先がこの節より後の節に無い: ${step.skipTo.to}`);
+  }
+  if (lesson.range && (lesson.kind !== "tour" || !lesson.range.title || !(lesson.range.size >= 1 && lesson.range.size <= 5))) out.push("全範囲から復習は全身をめぐるレッスンだけで、title と1〜5の size");
   return out;
 }
 
