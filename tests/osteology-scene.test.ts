@@ -1,7 +1,7 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins } from "../src/content";
 import { closeUpSphere, osteologyStage } from "../src/osteology/scene";
-import type { Lesson } from "../src/osteology/types";
+import { STEP_VIEWS, type Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
 import type { AppContext } from "../src/ui/context";
 
@@ -146,7 +146,7 @@ describe("骨学の学習の3D", () => {
 
   it("レッスンで使う向きはすべて3Dの向きにある", () => {
     const views = lesson.steps.flatMap((step) => [step.view, ...("alt" in step ? (step.alt ?? []).flatMap((alt) => alt.view ?? []) : [])]);
-    for (const view of views) expect(VIEW_DIRECTIONS[view]).toBeTruthy();
+    for (const view of views) expect(view === "top" ? STEP_VIEWS.top : VIEW_DIRECTIONS[view]).toBeTruthy();
   });
   it("選んだ骨へ寄る（near）・薄くする骨（faded）は塗り分けから外して透かす・寄せる倍率（zoom）。片付けで薄くした骨を戻す", async () => {
     const { ctx, calls } = fakeContext();

@@ -293,7 +293,9 @@ describe("骨学の学習の教材", () => {
     const cases: [string, (lesson: Lesson) => void, RegExp][] = [
       ["語が無い", (l) => l.contextIds.push("no-such-term"), /語が無い: no-such-term/],
       ["別の骨の部位", (l) => l.targetIds.push("greater-trochanter"), /greater-trochanter は scapula の部位ではない/],
-      ["向きの名前", (l) => (l.steps[0].view = "top" as never), /向きの名前が無い: top/],
+      ["向きの名前", (l) => (l.steps[0].view = "upside" as never), /向きの名前が無い: upside/],
+      // 真上から（top）は見る節・切りかえだけ。問題の向きには使えない（押せる広さを測る向きに無い）
+      ["問題の向きに真上から", (l) => (l.checks[0].view = "top" as never), /向きの名前が無い: top/],
       ["節の重複", (l) => (l.steps[1].id = "where"), /節の ID が重複: where/],
       ["問題が無い", (l) => { const recall = l.steps.find((s) => s.kind === "recall"); if (recall?.kind === "recall") recall.checks.push("missing"); }, /問題が無い: missing/],
       ["正解が無い選択肢", (l) => { const c = l.checks.find((x) => x.kind === "locate")!; c.choices = c.choices!.filter((id) => id !== c.targetId); }, /正解がちょうど1つ無い/],

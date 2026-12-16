@@ -1,6 +1,13 @@
 import type { ViewName } from "../point-views";
 
 /**
+ * 見る節・切りかえで使える向き（問題の向きは ViewName だけ）。top＝真上から（少し前から。体の前が画面の下）。
+ * 椎骨の椎孔のように、前上（above）からでは椎体に隠れる所を見せる。共有の VIEW_DIRECTIONS には足さない（通常の問題の向き選びを変えないため）
+ */
+export type StepView = ViewName | "top";
+export const STEP_VIEWS: Record<"top", readonly [number, number, number]> = { top: [0, 0.97, 0.25] };
+
+/**
  * 骨学の学習（#/osteology。docs/骨学の学習.md）の教材の形。教材は content/osteology/ の JSON。
  * 語の名前・読み・英語・発音・親の骨・ピンは共通の語ID（content/terms）から引き、教材には観察のこつと説明だけを書く
  */
@@ -16,7 +23,7 @@ export type Frame = "body" | "upper" | "arms";
 export interface AltView {
   id: string;
   label: string;
-  view?: ViewName;
+  view?: StepView;
   scope?: Scope;
   frame?: Frame;
   /** 寄せて映す語（null で寄せをやめ、骨全体へ戻す。書かなければ節のまま） */
@@ -47,7 +54,7 @@ interface StepBase {
   more?: string[];
   scope: Scope;
   frame?: Frame;
-  view: ViewName;
+  view: StepView;
   /** 光らせる語 */
   glow?: string[];
   /**

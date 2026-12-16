@@ -3,7 +3,7 @@ import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
 import type { AppContext } from "../ui/context";
 import { checkBone } from "./catalog";
-import type { AltView, Check, Frame, Scope } from "./types";
+import { STEP_VIEWS, type AltView, type Check, type Frame, type Scope, type StepView } from "./types";
 
 /**
  * 骨学の学習の3D（今ある1つの viewer に表示を頼むだけ。描画の仕組み・模型の複製は作らない）。
@@ -16,7 +16,7 @@ export interface StageState {
   bone?: string | null;
   scope: Scope;
   frame?: Frame;
-  view: ViewName;
+  view: StepView;
   /** 光らせる語（骨なら骨ごと、部位ならその所） */
   glow: string[];
   /** 光らせる骨を本人の右の1本だけに（全身・周囲の骨で。この骨だけの範囲はもともと右の1本） */
@@ -164,7 +164,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
   let shown: StageState | null = null;
 
   const camera = (state: StageState, parts: string[]) => {
-    const from = [...VIEW_DIRECTIONS[state.view]] as Vec3;
+    const from = [...(state.view === "top" ? STEP_VIEWS.top : VIEW_DIRECTIONS[state.view])] as Vec3;
     const animate = animateCamera();
     const term = ctx.index.terms[state.bone ?? boneId];
     const center = viewer.partCenter(parts) ?? term.center;

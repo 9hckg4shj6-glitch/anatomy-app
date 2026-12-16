@@ -200,7 +200,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     const sides = step.kind === "compare" ? step.pair : [];
     const forms = step.kind === "word" ? Object.values(step.forms) : [];
     const stepViews = [step.view, ...(step.kind === "orient" ? [step.askView, ...step.options.map((o) => o.view)] : []), ...[...alts, ...sides, ...forms].map((a) => a.view).filter(Boolean)];
-    for (const view of stepViews) if (!views.has(view)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
+    // 見る節・切りかえは真上から（top。src/osteology/types.ts の STEP_VIEWS）も使える。問題の向きは VIEW_NAMES だけ
+    for (const view of stepViews) if (!views.has(view) && view !== "top") out.push(`${step.id}: 向きの名前が無い: ${view}`);
     for (const frame of [step.frame, ...alts.map((a) => a.frame)]) if (frame && !["body", "upper", "arms"].includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
     for (const id of [...(step.focus ?? []), ...alts.flatMap((a) => a.focus ?? [])]) if (!known(id) || !drawn(id)) out.push(`${step.id}: 寄せる語が無い（3Dの部品が無い）: ${id}`);
     if (step.names) {

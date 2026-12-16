@@ -83,6 +83,117 @@
       ]
     },
     {
+      "id": "typical",
+      "kind": "intro",
+      "title": "1個の椎骨のつくり",
+      "cue": "椎骨1個を取り出しました（第3腰椎）。前の円柱が椎体、後ろの輪が椎弓。椎体と椎弓に囲まれた穴が椎孔です。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "top",
+      "glow": [],
+      "more": [
+        "椎孔が上下に積み重なってできる管（脊柱管）を、脊髄が通ります。",
+        "椎体が体重を支え、椎弓からは棘突起・横突起が出て、筋や靱帯がつきます。",
+        "真上から見ています。体の前が画面の下です。"
+      ],
+      "alt": [
+        {
+          "id": "body",
+          "label": "椎体",
+          "termId": "vertebral-body",
+          "glow": [
+            "vertebral-body"
+          ],
+          "cue": "椎体（vertebral body）。前の、円柱の形の厚い所です。",
+          "view": "top"
+        },
+        {
+          "id": "arch",
+          "label": "椎弓",
+          "termId": "vertebral-arch",
+          "glow": [
+            "vertebral-arch"
+          ],
+          "cue": "椎弓（vertebral arch）。椎体の後ろから出て、輪をつくる所です。",
+          "view": "top"
+        },
+        {
+          "id": "foramen",
+          "label": "椎孔",
+          "termId": "vertebral-foramen",
+          "glow": [
+            "vertebral-foramen"
+          ],
+          "cue": "椎孔（vertebral foramen）。椎体と椎弓に囲まれた穴です。",
+          "view": "top"
+        },
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "glow": [],
+          "cue": "横から見ると、前の椎体と後ろへのびる棘突起が分かります。"
+        }
+      ]
+    },
+    {
+      "id": "types",
+      "kind": "intro",
+      "title": "頚椎・胸椎・腰椎をくらべる",
+      "cue": "同じ向き（真上から）で3つをくらべます。頚椎は横突起に穴（横突孔）があります。胸椎は椎体の横に肋骨と関節する面（肋骨窩）。腰椎は椎体が大きく厚く、どちらも無い。",
+      "scope": "single",
+      "bone": "fifth-cervical-vertebra",
+      "view": "top",
+      "glow": [],
+      "more": [
+        "大きさは画面に合わせて映しています。実際は下の椎骨ほど大きく、腰椎がいちばん大きい（体重を支えるため）。",
+        "見分ける順: 横突起に穴があれば頚椎 → 椎体の横に肋骨の面があれば胸椎 → どちらも無く椎体が大きければ腰椎。",
+        "第1頚椎（環椎）と第2頚椎（軸椎）は形が特別なので、次の節で別に見ます。"
+      ],
+      "alt": [
+        {
+          "id": "cervical",
+          "label": "頚椎（第5頚椎）",
+          "bone": "fifth-cervical-vertebra",
+          "termId": "fifth-cervical-vertebra",
+          "view": "top",
+          "glow": [],
+          "cue": "頚椎。左右の横突起に小さな穴（横突孔）があります。椎体は小さめです。"
+        },
+        {
+          "id": "thoracic",
+          "label": "胸椎（第6胸椎）",
+          "bone": "sixth-thoracic-vertebra",
+          "termId": "sixth-thoracic-vertebra",
+          "view": "top",
+          "glow": [
+            "costal-facet"
+          ],
+          "cue": "胸椎。椎体の横の光った所が肋骨と関節する面（肋骨窩）です（真上からは縁だけ。［肋骨窩を斜めから見る］で）。横突孔はありません。"
+        },
+        {
+          "id": "facet",
+          "label": "肋骨窩を斜めから見る",
+          "bone": "sixth-thoracic-vertebra",
+          "termId": "costal-facet",
+          "view": "frontRight",
+          "glow": [
+            "costal-facet"
+          ],
+          "cue": "右前から見ると、椎体の横の肋骨窩（光った所）が見えます。ここに肋骨の頭が関節します。"
+        },
+        {
+          "id": "lumbar",
+          "label": "腰椎（第3腰椎）",
+          "bone": "third-lumbar-vertebra",
+          "termId": "third-lumbar-vertebra",
+          "view": "top",
+          "glow": [],
+          "cue": "腰椎。椎体が大きく厚く、横突孔も肋骨窩もありません。"
+        }
+      ]
+    },
+    {
       "id": "atlas",
       "kind": "intro",
       "title": "環椎と軸椎",
@@ -107,6 +218,37 @@
           "label": "横から見る",
           "view": "right",
           "cue": "環椎のすぐ上に頭蓋（後頭骨）がのっています。"
+        },
+        {
+          "id": "atlas-only",
+          "label": "環椎を取り出す",
+          "scope": "single",
+          "bone": "atlas",
+          "termId": "atlas",
+          "view": "above",
+          "glow": [],
+          "cue": "環椎は輪の形で、ふつうの椎骨のような椎体がありません。"
+        },
+        {
+          "id": "axis-only",
+          "label": "軸椎を取り出す",
+          "scope": "single",
+          "bone": "axis",
+          "termId": "axis",
+          "view": "frontRight",
+          "glow": [
+            "dens-of-axis"
+          ],
+          "cue": "軸椎の椎体から上へのびる光った突起が歯突起（dens）。環椎の輪の前の部分に入り、頭を左右に回す軸になります。"
+        },
+        {
+          "id": "back-in",
+          "label": "脊柱に戻す",
+          "scope": "whole",
+          "bone": "vertebral-column",
+          "view": "back",
+          "glow": [],
+          "cue": "脊柱に戻しました。環椎・軸椎は頚椎の上の2つです。"
         }
       ]
     },
@@ -160,7 +302,8 @@
       "title": "まとめ",
       "cue": "頚椎7（C）・胸椎12（T）・腰椎5（L）・仙骨（S）・尾骨。第1頚椎は環椎 atlas、第2頚椎は軸椎 axis。",
       "more": [
-        "下の名前を押すと、その骨をもう一度見られます。"
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「椎骨を見分ける」で、取り出した椎骨の種類を選ぶ練習と、尾骨・環椎・軸椎の場所の練習ができます（講座の中だけに残ります）。"
       ],
       "scope": "whole",
       "frame": "body",
@@ -191,7 +334,12 @@
       ],
       "hint": "肋骨がつかない、いちばん太い椎骨の並び。骨盤のすぐ上です。",
       "feedback": "骨盤のすぐ上の5個が腰椎（lumbar vertebrae）。体重を支えるので椎骨でいちばん大きい。",
-      "generic": "上から頚椎（首）・胸椎（肋骨がつく）・腰椎（腰）、その下に仙骨です。"
+      "generic": "上から頚椎（首）・胸椎（肋骨がつく）・腰椎（腰）、その下に仙骨です。",
+      "confusions": {
+        "cervical-vertebrae": "頚椎は首の7個です。光っているのは骨盤のすぐ上、肋骨がつかない太い5個です。",
+        "thoracic-vertebrae": "胸椎は肋骨がつく背中の12個です。光っているのはその下、肋骨がつかない5個です。",
+        "sacrum": "仙骨は骨盤の中の、5個の仙椎が1つになった骨です。光っているのはそのすぐ上の5個です。"
+      }
     },
     {
       "id": "c-sacrum",
@@ -235,7 +383,12 @@
       ],
       "hint": "ラテン語の cervix（くび）から。略号の C の元です。",
       "feedback": "頚椎は cervical vertebrae。C1〜C7 の C です。",
-      "generic": "頚椎＝cervical（C）、胸椎＝thoracic（T）、腰椎＝lumbar（L）、仙骨＝sacrum（S）。"
+      "generic": "頚椎＝cervical（C）、胸椎＝thoracic（T）、腰椎＝lumbar（L）、仙骨＝sacrum（S）。",
+      "confusions": {
+        "thoracic-vertebrae": "thoracic vertebrae は胸椎（T）。首の頚椎は cervical vertebrae（C）です。",
+        "lumbar-vertebrae": "lumbar vertebrae は腰椎（L）。首の頚椎は cervical vertebrae（C）です。",
+        "sacrum": "sacrum は仙骨（S）。首の頚椎は cervical vertebrae です。"
+      }
     },
     {
       "id": "c-atlas",
@@ -257,7 +410,12 @@
       ],
       "hint": "天を支える巨人の名前。頭をのせる第1頚椎です。",
       "feedback": "atlas は環椎（第1頚椎）。頭蓋をのせて支えます。",
-      "generic": "atlas＝環椎（第1頚椎）、axis＝軸椎（第2頚椎）。"
+      "generic": "atlas＝環椎（第1頚椎）、axis＝軸椎（第2頚椎）。",
+      "confusions": {
+        "axis": "軸椎は axis（第2頚椎・軸）。atlas は頭をのせる第1頚椎の環椎です。",
+        "coccyx": "尾骨は coccyx（脊柱のいちばん下）。atlas はいちばん上の環椎です。",
+        "sacrum": "仙骨は sacrum（骨盤の後ろ）。atlas は首のいちばん上の環椎です。"
+      }
     },
     {
       "id": "c-thoracic",
@@ -282,5 +440,374 @@
       },
       "generic": "thoracic vertebrae（胸椎）は、肋骨の付け根にはさまれた背中のまん中の骨です。"
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "vertebrae",
+    "title": "椎骨を見分ける",
+    "goal": "脊柱の骨の場所を自力で確認",
+    "terms": [
+      "cervical-vertebrae",
+      "thoracic-vertebrae",
+      "lumbar-vertebrae",
+      "atlas",
+      "axis",
+      "coccyx"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-cervical-vertebrae-point",
+        "kind": "point",
+        "targetId": "cervical-vertebrae",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "backLeft"
+        ],
+        "focus": [
+          "vertebral-column"
+        ],
+        "hint": "首の骨。頭蓋のすぐ下から、肋骨が始まる所の上までです。",
+        "feedback": "首の7個が頚椎です。",
+        "confusions": {
+          "thoracic-vertebrae": "そこは胸椎（肋骨がつく12個）です。",
+          "lumbar-vertebrae": "そこは腰椎（骨盤のすぐ上の5個）です。"
+        },
+        "generic": "上から頚椎7（首）・胸椎12（肋骨がつく）・腰椎5（骨盤の上）、その下に仙骨と尾骨。"
+      },
+      {
+        "id": "p-cervical-vertebrae-c4",
+        "kind": "locate",
+        "targetId": "cervical-vertebrae",
+        "specimen": "fourth-cervical-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "横突起に穴（横突孔）があるので頚椎（cervical vertebra）です。",
+        "confusions": {
+          "thoracic-vertebrae": "胸椎なら椎体の横に肋骨と関節する面（肋骨窩）があります。この椎骨は横突起に穴があるので頚椎です。",
+          "lumbar-vertebrae": "腰椎なら横突孔も肋骨窩も無く、椎体が大きく厚い形です。この椎骨は横突起に穴があるので頚椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-cervical-vertebrae-c6",
+        "kind": "locate",
+        "targetId": "cervical-vertebrae",
+        "specimen": "sixth-cervical-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "横突起に穴（横突孔）があるので頚椎（cervical vertebra）です。",
+        "confusions": {
+          "thoracic-vertebrae": "胸椎なら椎体の横に肋骨と関節する面（肋骨窩）があります。この椎骨は横突起に穴があるので頚椎です。",
+          "lumbar-vertebrae": "腰椎なら横突孔も肋骨窩も無く、椎体が大きく厚い形です。この椎骨は横突起に穴があるので頚椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-thoracic-vertebrae-point",
+        "kind": "point",
+        "targetId": "thoracic-vertebrae",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "front"
+        ],
+        "focus": [
+          "vertebral-column"
+        ],
+        "hint": "背中のまん中で、左右に肋骨がつく所です。",
+        "feedback": "背中で肋骨がつく12個が胸椎です。",
+        "confusions": {
+          "cervical-vertebrae": "そこは頚椎（首の7個）です。",
+          "lumbar-vertebrae": "そこは腰椎（骨盤のすぐ上の5個）です。"
+        },
+        "generic": "上から頚椎7（首）・胸椎12（肋骨がつく）・腰椎5（骨盤の上）、その下に仙骨と尾骨。"
+      },
+      {
+        "id": "p-thoracic-vertebrae-t4",
+        "kind": "locate",
+        "targetId": "thoracic-vertebrae",
+        "specimen": "fourth-thoracic-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "椎体の横に肋骨と関節する面（肋骨窩）があるので胸椎（thoracic vertebra）です。",
+        "confusions": {
+          "cervical-vertebrae": "頚椎なら横突起に穴（横突孔）があります。この椎骨は椎体の横に肋骨の面があるので胸椎です。",
+          "lumbar-vertebrae": "腰椎なら横突孔も肋骨窩も無く、椎体が大きく厚い形です。この椎骨は椎体の横に肋骨の面があるので胸椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-thoracic-vertebrae-t8",
+        "kind": "locate",
+        "targetId": "thoracic-vertebrae",
+        "specimen": "eighth-thoracic-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "椎体の横に肋骨と関節する面（肋骨窩）があるので胸椎（thoracic vertebra）です。",
+        "confusions": {
+          "cervical-vertebrae": "頚椎なら横突起に穴（横突孔）があります。この椎骨は椎体の横に肋骨の面があるので胸椎です。",
+          "lumbar-vertebrae": "腰椎なら横突孔も肋骨窩も無く、椎体が大きく厚い形です。この椎骨は椎体の横に肋骨の面があるので胸椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-lumbar-vertebrae-point",
+        "kind": "point",
+        "targetId": "lumbar-vertebrae",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "front",
+          "backRight"
+        ],
+        "focus": [
+          "vertebral-column"
+        ],
+        "hint": "肋骨がつかない、骨盤のすぐ上の太い所です。",
+        "feedback": "骨盤のすぐ上の5個が腰椎です。",
+        "confusions": {
+          "cervical-vertebrae": "そこは頚椎（首の7個）です。",
+          "thoracic-vertebrae": "そこは胸椎（肋骨がつく12個）です。",
+          "sacrum": "そこは仙骨（骨盤の中）です。腰椎はそのすぐ上の5個です。"
+        },
+        "generic": "上から頚椎7（首）・胸椎12（肋骨がつく）・腰椎5（骨盤の上）、その下に仙骨と尾骨。"
+      },
+      {
+        "id": "p-lumbar-vertebrae-l2",
+        "kind": "locate",
+        "targetId": "lumbar-vertebrae",
+        "specimen": "second-lumbar-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "横突孔も肋骨窩も無く、椎体が大きく厚いので腰椎（lumbar vertebra）です。",
+        "confusions": {
+          "cervical-vertebrae": "頚椎なら横突起に穴（横突孔）があります。この椎骨はどちらも無く椎体が大きいので腰椎です。",
+          "thoracic-vertebrae": "胸椎なら椎体の横に肋骨と関節する面（肋骨窩）があります。この椎骨はどちらも無く椎体が大きいので腰椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-lumbar-vertebrae-l4",
+        "kind": "locate",
+        "targetId": "lumbar-vertebrae",
+        "specimen": "fourth-lumbar-vertebra",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "prompt": "この椎骨は頚椎・胸椎・腰椎のどれ？",
+        "choices": [
+          "cervical-vertebrae",
+          "thoracic-vertebrae",
+          "lumbar-vertebrae"
+        ],
+        "hint": "横突起の穴・椎体の横の肋骨の面・椎体の大きさを、順に見てみましょう。",
+        "feedback": "横突孔も肋骨窩も無く、椎体が大きく厚いので腰椎（lumbar vertebra）です。",
+        "confusions": {
+          "cervical-vertebrae": "頚椎なら横突起に穴（横突孔）があります。この椎骨はどちらも無く椎体が大きいので腰椎です。",
+          "thoracic-vertebrae": "胸椎なら椎体の横に肋骨と関節する面（肋骨窩）があります。この椎骨はどちらも無く椎体が大きいので腰椎です。"
+        },
+        "generic": "横突起に穴（横突孔）があれば頚椎、椎体の横に肋骨と関節する面（肋骨窩）があれば胸椎、どちらも無く椎体が大きく厚ければ腰椎。"
+      },
+      {
+        "id": "p-atlas-point",
+        "kind": "point",
+        "targetId": "atlas",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "backRight"
+        ],
+        "focus": [
+          "cervical-vertebrae"
+        ],
+        "hint": "頭蓋のすぐ下の1番目の頚椎です。",
+        "feedback": "頭蓋のすぐ下の1番目の頚椎が環椎（atlas）。頭蓋をのせています。",
+        "confusions": {
+          "axis": "そこは軸椎（2番目）です。環椎はそのすぐ上、頭蓋の下の1番目です。",
+          "occipital-bone": "そこは後頭骨（頭蓋）です。環椎はそのすぐ下の1番目の頚椎です。"
+        },
+        "generic": "頭蓋のすぐ下が環椎（第1頚椎）、その下が軸椎（第2頚椎）。"
+      },
+      {
+        "id": "p-atlas-specimen",
+        "kind": "locate",
+        "targetId": "atlas",
+        "specimen": "atlas",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "back"
+        ],
+        "prompt": "この椎骨は環椎・軸椎のどちら？",
+        "choices": [
+          "atlas",
+          "axis"
+        ],
+        "hint": "椎体があるか、上へのびる突起（歯突起）があるかを見ましょう。",
+        "feedback": "輪の形で椎体がありません。環椎（第1頚椎）です。",
+        "confusions": {
+          "axis": "軸椎なら、椎体から上へ歯突起がのびています。この骨は輪の形で椎体が無いので環椎です。"
+        },
+        "generic": "環椎（atlas）は輪の形で椎体が無い。軸椎（axis）は椎体から上へ歯突起がのびる。"
+      },
+      {
+        "id": "p-axis-point",
+        "kind": "point",
+        "targetId": "axis",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "right"
+        ],
+        "focus": [
+          "cervical-vertebrae"
+        ],
+        "hint": "上から2番目の頚椎で、上へ歯突起がのびています。",
+        "feedback": "上から2番目の頚椎が軸椎（axis）。歯突起が環椎の輪に入ります。",
+        "confusions": {
+          "atlas": "そこは環椎（1番目）です。軸椎はそのすぐ下の2番目です。",
+          "occipital-bone": "そこは後頭骨（頭蓋）です。軸椎は頭蓋の下の2番目の頚椎です。"
+        },
+        "generic": "頭蓋のすぐ下が環椎（第1頚椎）、その下が軸椎（第2頚椎）。"
+      },
+      {
+        "id": "p-axis-specimen",
+        "kind": "locate",
+        "targetId": "axis",
+        "specimen": "axis",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "right",
+          "above"
+        ],
+        "prompt": "この椎骨は環椎・軸椎のどちら？",
+        "choices": [
+          "atlas",
+          "axis"
+        ],
+        "hint": "椎体があるか、上へのびる突起（歯突起）があるかを見ましょう。",
+        "feedback": "椎体から上へ歯突起がのびています。軸椎（第2頚椎）です。",
+        "confusions": {
+          "atlas": "環椎なら輪の形で椎体がありません。この骨は椎体から上へ歯突起がのびるので軸椎です。"
+        },
+        "generic": "環椎（atlas）は輪の形で椎体が無い。軸椎（axis）は椎体から上へ歯突起がのびる。"
+      },
+      {
+        "id": "p-coccyx-point",
+        "kind": "point",
+        "targetId": "coccyx",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "below",
+          "front"
+        ],
+        "focus": [
+          "sacrum",
+          "coccyx"
+        ],
+        "hint": "仙骨の下の先にある、小さな骨です。",
+        "feedback": "仙骨の下の先の小さな骨が尾骨（coccyx）。いくつかの小さな尾椎が1つになった骨です。",
+        "confusions": {
+          "sacrum": "そこは仙骨です。尾骨はその下の先の小さな骨です。",
+          "hip-bone": "そこは寛骨です。尾骨は骨盤の後ろのまん中、仙骨の下の先です。"
+        },
+        "generic": "骨盤の後ろのまん中に仙骨、その下の先に尾骨。"
+      },
+      {
+        "id": "p-coccyx-locate",
+        "kind": "locate",
+        "targetId": "coccyx",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "below",
+          "front"
+        ],
+        "focus": [
+          "sacrum",
+          "coccyx"
+        ],
+        "choices": [
+          "coccyx",
+          "sacrum",
+          "lumbar-vertebrae",
+          "hip-bone"
+        ],
+        "hint": "仙骨の下の先にある、小さな骨です。",
+        "feedback": "仙骨の下の先の小さな骨が尾骨（coccyx）。いくつかの小さな尾椎が1つになった骨です。",
+        "confusions": {
+          "sacrum": "仙骨は逆三角形の大きな骨です。光っているのはその下の先の小さな骨です。",
+          "lumbar-vertebrae": "腰椎は仙骨の上の5個です。光っているのは仙骨の下の先です。",
+          "hip-bone": "寛骨は骨盤の左右の大きな骨です。光っているのはまん中の仙骨の下の先です。"
+        },
+        "generic": "骨盤の後ろのまん中に仙骨、その下の先に尾骨。"
+      }
+    ]
+  }
 }

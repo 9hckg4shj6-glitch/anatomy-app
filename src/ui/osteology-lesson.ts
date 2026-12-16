@@ -12,7 +12,7 @@ import {
   allSamples, answerNote, answerQuestion, bankConfirmed, bankRecord, bankView, finishBank, hintsUsed, pickBankChecks, startBank, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
   resultKind, startCheck, stepById, stepNumber, useHint, visit, wrapCounts, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
-import type { Check, CompareSide, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
+import type { Check, CompareSide, StepView, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
 import { charOf, wordByChar, type BoneWord } from "../osteology/words";
 import { SCOPES } from "../osteology/types";
 import type { ViewName } from "../point-views";
@@ -93,7 +93,7 @@ class Runner {
    * 自分で回したときの一言（3Dの上）。今の向きは右上の向きの目印（「後ろから見ている」）が出すので、ふだんは何も重ねない
    * （小さい画面で、向きの言葉の札が光らせた骨にかぶるため）。「視点を戻す」で戻ったら消す
    */
-  watchView(view: ViewName | null): void {
+  watchView(view: StepView | null): void {
     this.ctx.hint("");
     this.ctx.viewer.onViewMoved = view
       ? (manual) => this.ctx.hint(manual ? "自分で回しています（「視点を戻す」で元の向きへ）" : "")

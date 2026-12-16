@@ -2,7 +2,7 @@ import indexJson from "../../content/osteology/index.json";
 import { pins, termById } from "../content";
 import { fold, normalize, romajiToKana } from "../search";
 import { VIEW_DIRECTIONS } from "../point-views";
-import type { AltView, CatalogEntry, Check, CompareStep, Frame, Lesson, QuestionStep, Step, WordStep } from "./types";
+import { STEP_VIEWS, type AltView, type CatalogEntry, type Check, type CompareStep, type Frame, type Lesson, type QuestionStep, type Step, type WordStep } from "./types";
 import { wordByChar } from "./words";
 
 const FRAMES: Frame[] = ["body", "upper", "arms"];
@@ -140,7 +140,8 @@ export function lessonProblems(lesson: Lesson): string[] {
   for (const step of lesson.steps) {
     if (steps.has(step.id)) out.push(`節の ID が重複: ${step.id}`);
     steps.add(step.id);
-    for (const view of viewsOf(step)) if (!(view in VIEW_DIRECTIONS)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
+    // 見る節・切りかえは真上から（top）も使える。問題の向きは VIEW_DIRECTIONS だけ
+    for (const view of viewsOf(step)) if (!(view in VIEW_DIRECTIONS) && !(view in STEP_VIEWS)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
     for (const frame of [step.frame, ...altsOf(step).map((alt) => alt.frame)]) if (frame && !FRAMES.includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
     for (const id of [...(step.glow ?? []), ...altsOf(step).flatMap((alt) => alt.glow ?? [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
     for (const id of "words" in step ? step.words ?? [] : []) if (!known(id)) out.push(`${step.id}: 言葉の語が無い: ${id}`);

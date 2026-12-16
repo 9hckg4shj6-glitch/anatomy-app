@@ -148,3 +148,36 @@ describe("E 頭蓋の骨", async () => {
     expect(neuro.alt!.at(-1)!.scope).toBe("whole");
   });
 });
+
+describe("E 脊柱", async () => {
+  const spine = (await import("../content/osteology/tour/spine.json")).default as unknown as Lesson;
+  const bank = spine.practiceBank!;
+  const TYPES = ["cervical-vertebrae", "thoracic-vertebrae", "lumbar-vertebrae"];
+
+  it("初回の5問・revision はそのまま。足した節は「1個の椎骨のつくり」「頚椎・胸椎・腰椎をくらべる」だけ", () => {
+    expect(spine.checks.map((c) => c.id)).toEqual(["c-lumbar", "c-sacrum", "c-cervical", "c-atlas", "c-thoracic"]);
+    expect(spine.revision).toBe(1);
+    expect(spine.steps.map((s) => s.id)).toEqual(["column", "letters", "typical", "types", "atlas", "sacrum", "recall", "wrap"]);
+    expect(lessonProblems(spine)).toEqual([]);
+  });
+
+  it("頚椎・胸椎・腰椎は、取り出した1個（色なし）から種類を選ぶ。選択肢は3つの種類で、環椎・軸椎は別の問い（2択）", () => {
+    for (const type of TYPES) {
+      const specimens = bank.checks.filter((c) => c.targetId === type && c.specimen);
+      expect(specimens.length).toBe(2);
+      for (const check of specimens) {
+        expect(check.choices).toEqual(TYPES);
+        expect(checkState(check, check.view, [type])).toMatchObject({ scope: "single", bone: check.specimen, glow: [] });
+        // まちがえた相手ごとに、その種類なら何があるか（判断の根拠）を言う
+        for (const other of TYPES.filter((t) => t !== type)) expect(check.confusions![other]).toMatch(/横突孔|肋骨窩|椎体が大きく/);
+      }
+    }
+    for (const id of ["atlas", "axis"]) expect(bank.checks.find((c) => c.targetId === id && c.specimen)!.choices).toEqual(["atlas", "axis"]);
+  });
+
+  it("椎体・椎弓・椎孔は真上から見る（top。見る節だけの向き）", () => {
+    const typical = spine.steps.find((s) => s.id === "typical")!;
+    expect(typical.view).toBe("top");
+    expect(("alt" in typical ? typical.alt ?? [] : []).map((a) => a.termId).filter(Boolean)).toEqual(["vertebral-body", "vertebral-arch", "vertebral-foramen"]);
+  });
+});
