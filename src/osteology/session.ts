@@ -1,5 +1,5 @@
 import type { ViewName } from "../point-views";
-import { checksOf } from "./catalog";
+import { checksOf, stepTargets } from "./catalog";
 import type { Check, Lesson, QuestionStep, Step } from "./types";
 
 /**
@@ -219,7 +219,7 @@ export const latestAttempt = (progress: Progress, checkId: string): Attempt | un
 /** まとめに出す数（事実だけを分けて） */
 export function wrapSummary(lesson: Lesson, progress: Progress): { seen: string[]; self: string[]; again: string[]; registered: string[]; lessonOnly: string[] } {
   const checks = checksOf(lesson);
-  const seen = lesson.targetIds.filter((id) => lesson.steps.some((step) => "targetId" in step && step.targetId === id && progress.visitedStepIds.includes(step.id)));
+  const seen = lesson.targetIds.filter((id) => lesson.steps.some((step) => stepTargets(step).includes(id) && progress.visitedStepIds.includes(step.id)));
   const self = checks.filter((check) => resultKind(progress.firstResults[check.id]) === "self").map((check) => check.targetId);
   const again = checks.filter((check) => { const kind = resultKind(latestAttempt(progress, check.id)); return kind === "unsure" || kind === "sample"; }).map((check) => check.targetId);
   const registered = checks.filter((check) => progress.firstResults[check.id]?.registered).map((check) => check.targetId);

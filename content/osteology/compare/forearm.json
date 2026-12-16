@@ -1,0 +1,100 @@
+{
+  "id": "compare-forearm",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "radius",
+  "bones": ["ulna"],
+  "title": "橈骨と尺骨",
+  "minutes": 4,
+  "summary": "前腕の2本を見分ける",
+  "goal": "橈骨と尺骨を、太い端と位置（親指の側・小指の側）で見分けられる",
+  "targetIds": ["radius", "ulna"],
+  "contextIds": ["ulna", "humerus", "head-of-radius", "olecranon", "trochlear-notch"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "前腕の2本",
+      "cue": "前腕には、橈骨と尺骨の2本の骨が並んでいます。解剖学的正位（手のひらを前）で見て、どちらがどちらかを見分けましょう。",
+      "scope": "around",
+      "view": "front",
+      "glow": ["radius", "ulna"]
+    },
+    {
+      "id": "pair",
+      "kind": "compare",
+      "title": "橈骨と尺骨",
+      "cue": "A・B を押して切りかえましょう。同じ向きのまま、光る骨だけが替わります。",
+      "scope": "around",
+      "view": "front",
+      "pair": [
+        { "termId": "radius", "cue": "親指の側（外側）の骨。下（手首の側）が太く、上の端は小さな円板の橈骨頭です。" },
+        { "termId": "ulna", "cue": "小指の側（内側）の骨。上（肘の側）が太く、肘頭と滑車切痕で上腕骨をはさみます。下は細くなります。" }
+      ],
+      "common": "どちらも肘から手首までのびる、前腕の長い骨です。",
+      "clues": ["太いのが下（手首）なら橈骨、上（肘）なら尺骨", "解剖学的正位で、外側（親指の側）が橈骨、内側（小指の側）が尺骨"]
+    },
+    {
+      "id": "ends",
+      "kind": "compare",
+      "title": "上の端どうし",
+      "cue": "肘の側の端を、外側から見くらべましょう。",
+      "scope": "around",
+      "view": "right",
+      "closeUp": ["head-of-radius", "olecranon", "trochlear-notch"],
+      "pair": [
+        { "termId": "head-of-radius", "cue": "小さな円板の形の頭。上腕骨小頭と向き合い、前腕を返すときにここで回ります。" },
+        { "termId": "olecranon", "cue": "肘の後ろの大きな出っ張り。肘を伸ばすと、上腕骨の肘頭窩にはまります。" }
+      ],
+      "common": "どちらも肘の関節をつくる、上の端です。",
+      "clues": ["橈骨の上の端は、小さな円板（橈骨頭）", "尺骨の上の端は大きく、肘頭と滑車切痕で上腕骨の滑車をはさむ"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "名前を隠して確かめる",
+      "cue": "1本だけを見て、橈骨か尺骨かを当てましょう。",
+      "more": ["回して、上の端と下の端を見くらべられます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["name-radius", "name-ulna"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "橈骨は親指の側で下が太い。尺骨は小指の側で上が太く、肘頭がある。",
+      "more": ["下の名前を押すと、その骨をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["radius"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-radius",
+      "kind": "locate",
+      "targetId": "radius",
+      "view": "front",
+      "practiceViews": ["back"],
+      "choices": ["radius", "ulna"],
+      "prompt": "光った骨の名前は？",
+      "hint": "太いのが上の端か下の端かを見ましょう。",
+      "feedback": "下（手首の側）が太く、上は小さな円板の頭なので橈骨です。",
+      "generic": "橈骨は下が太く、尺骨は上が太くて肘頭があります。"
+    },
+    {
+      "id": "name-ulna",
+      "kind": "locate",
+      "targetId": "ulna",
+      "view": "right",
+      "practiceViews": ["front"],
+      "choices": ["radius", "ulna"],
+      "prompt": "光った骨の名前は？",
+      "hint": "上の端に、大きな出っ張りと切れ込みがあるかを見ましょう。",
+      "feedback": "上（肘の側）が太く、肘頭と大きな切れ込み（滑車切痕）があるので尺骨です。",
+      "generic": "尺骨は上が太くて肘頭があり、橈骨は下が太くなります。"
+    }
+  ]
+}

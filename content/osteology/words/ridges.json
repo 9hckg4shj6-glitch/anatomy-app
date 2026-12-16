@@ -1,0 +1,142 @@
+{
+  "id": "words-ridges",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "hip-bone",
+  "bones": ["scapula", "femur", "ulna"],
+  "title": "高まりと縁の字（棘・稜・縁）",
+  "minutes": 5,
+  "summary": "とがった所・長い高まり・骨のへり",
+  "goal": "棘・稜・縁の字の意味が分かり、別々の骨の実例（坐骨棘・肩甲棘、転子間稜・腸骨稜、骨間縁・内側縁）で形を見分けられる",
+  "targetIds": ["ischial-spine", "intertrochanteric-crest", "interosseous-border-of-ulna"],
+  "contextIds": ["radius", "spine-of-scapula", "iliac-crest", "medial-border-of-scapula", "interosseous-border-of-radius", "greater-trochanter", "lesser-trochanter", "ischial-tuberosity", "greater-sciatic-notch", "neck-of-femur", "posterior-border-of-ulna"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "高まりと縁の字",
+      "cue": "骨の表面の高まりや縁には、形に合わせた字が付きます。このレッスンでは「棘」「稜」「縁」を、別々の骨の実例で見くらべます。",
+      "more": ["名前の行の「「棘」とは」などを押すと、どのレッスンでも字の意味を開けます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["ischial-spine", "iliac-crest"]
+    },
+    {
+      "id": "spine",
+      "kind": "landmark",
+      "targetId": "ischial-spine",
+      "char": "棘",
+      "title": "棘　とがって突き出た所",
+      "cue": "坐骨棘は、寛骨の後ろの縁から、とげのようにとがって突き出ています。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["ischial-spine"],
+      "alt": [
+        { "id": "scapula", "label": "肩甲棘を見る", "bone": "scapula", "termId": "spine-of-scapula", "view": "back", "glow": ["spine-of-scapula"], "closeUp": null, "cue": "肩甲棘も「棘」です。とげというより、板のように高まった所にも「棘」を使います。" },
+        { "id": "hip", "label": "坐骨棘に戻る", "bone": "hip-bone", "termId": "ischial-spine", "view": "back", "glow": ["ischial-spine"], "closeUp": null, "cue": "坐骨棘は、後ろの縁の大きな切れ込み（大坐骨切痕）の下の端にあります。" }
+      ]
+    },
+    {
+      "id": "crest",
+      "kind": "landmark",
+      "targetId": "intertrochanteric-crest",
+      "char": "稜",
+      "bone": "femur",
+      "title": "稜　長く続く高まり",
+      "cue": "転子間稜は、大腿骨の後ろで、大転子と小転子を結ぶ高まりです。「転子間」は転子と転子の間という意味です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"],
+      "glow": ["intertrochanteric-crest"],
+      "alt": [
+        { "id": "iliac", "label": "腸骨稜を見る", "bone": "hip-bone", "termId": "iliac-crest", "view": "right", "glow": ["iliac-crest"], "closeUp": null, "cue": "腸骨稜は、寛骨のいちばん上の縁に沿って長く続く稜です。「棘」より長く続く高まりに「稜」を使います。" },
+        { "id": "femur", "label": "転子間稜に戻る", "bone": "femur", "termId": "intertrochanteric-crest", "view": "back", "glow": ["intertrochanteric-crest"], "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"], "cue": "大転子から小転子へ、斜めに下りる高まりです。" }
+      ]
+    },
+    {
+      "id": "border",
+      "kind": "landmark",
+      "targetId": "interosseous-border-of-ulna",
+      "char": "縁",
+      "bone": "ulna",
+      "title": "縁　骨のへり",
+      "cue": "骨間縁は、前腕の2本の骨（尺骨と橈骨）が向き合う縁です。「骨間」は骨と骨の間という意味です。",
+      "more": ["光っているのは、尺骨と橈骨の骨間縁です。2本の骨は、この縁の間に張った膜でつながっています。"],
+      "scope": "around",
+      "view": "front",
+      "closeUp": ["interosseous-border-of-ulna", "interosseous-border-of-radius"],
+      "glow": ["interosseous-border-of-ulna", "interosseous-border-of-radius"],
+      "alt": [
+        { "id": "scapula", "label": "肩甲骨の内側縁を見る", "bone": "scapula", "termId": "medial-border-of-scapula", "scope": "single", "view": "back", "glow": ["medial-border-of-scapula"], "closeUp": null, "cue": "肩甲骨の内側縁は、背骨に向く長い縁です。「縁」は、骨の板や柱のへりの線です。" },
+        { "id": "ulna", "label": "骨間縁に戻る", "bone": "ulna", "termId": "interosseous-border-of-ulna", "scope": "around", "view": "front", "glow": ["interosseous-border-of-ulna", "interosseous-border-of-radius"], "closeUp": ["interosseous-border-of-ulna", "interosseous-border-of-radius"], "cue": "尺骨の骨間縁は、橈骨のある外側（親指の側）を向いています。" }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの所を、自分で探しましょう。色や名前は消してあります。",
+      "more": ["骨は問題ごとに替わります。回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": ["find-ischial-spine", "find-intertrochanteric-crest", "find-interosseous-border"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "棘＝とがって突き出た所、稜＝長く続く高まり（かど）、縁＝骨のへり。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["ischial-spine", "iliac-crest"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-ischial-spine",
+      "kind": "point",
+      "targetId": "ischial-spine",
+      "view": "back",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["ischial-spine", "greater-sciatic-notch", "ischial-tuberosity"],
+      "hint": "寛骨を後ろから見て、後ろの縁がとがって突き出た所です。",
+      "feedback": "坐骨棘は、坐骨の後ろの縁からとがって突き出た棘です。",
+      "confusions": {
+        "ischial-tuberosity": "そこは坐骨結節（坐骨の下の大きなこぶ）です。その上の、とがった所を探しましょう。",
+        "greater-sciatic-notch": "そこは大坐骨切痕（大きな切れ込み）です。切れ込みの下の端の、とがった所を探しましょう。"
+      },
+      "generic": "寛骨を後ろから見て、後ろの縁のとがった所を探しましょう。"
+    },
+    {
+      "id": "find-intertrochanteric-crest",
+      "kind": "point",
+      "targetId": "intertrochanteric-crest",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"],
+      "hint": "大腿骨を後ろから見て、大転子と小転子の間を探しましょう。",
+      "feedback": "転子間稜は、後ろで大転子と小転子を結ぶ高まりです。",
+      "confusions": {
+        "greater-trochanter": "そこは大転子です。大転子から小転子へ斜めに下りる高まりを探しましょう。",
+        "lesser-trochanter": "そこは小転子です。小転子から大転子へのびる高まりを探しましょう。",
+        "neck-of-femur": "そこは大腿骨頚です。頚の付け根を、後ろで斜めに走る高まりを探しましょう。"
+      },
+      "generic": "大腿骨を後ろから見て、2つの転子を結ぶ高まりを探しましょう。"
+    },
+    {
+      "id": "find-interosseous-border",
+      "kind": "point",
+      "targetId": "interosseous-border-of-ulna",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "hint": "尺骨の、橈骨に向く側（外側・親指の側）の縁です。",
+      "feedback": "尺骨の骨間縁は、橈骨と向き合う外側の縁です。",
+      "confusions": {
+        "posterior-border-of-ulna": "そこは後縁（後ろの縁）です。橈骨に向く外側の縁を探しましょう。"
+      },
+      "generic": "尺骨の、橈骨に向く縁を探しましょう。"
+    }
+  ]
+}

@@ -1,0 +1,147 @@
+{
+  "id": "words-read",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "scapula",
+  "bones": ["hip-bone"],
+  "title": "名前を分けて読む",
+  "minutes": 4,
+  "summary": "字の意味から場所の見当をつける",
+  "goal": "部位の名前を場所の字と形の字に分けて読み、棘上窩から棘下窩、上前腸骨棘からほかの3つの腸骨棘の場所の見当がつく",
+  "targetIds": ["infraspinous-fossa", "posterior-superior-iliac-spine", "anterior-inferior-iliac-spine"],
+  "contextIds": ["spine-of-scapula", "supraspinous-fossa", "superior-border-of-scapula", "inferior-angle-of-scapula", "subscapular-fossa", "anterior-superior-iliac-spine", "posterior-inferior-iliac-spine", "ilium", "iliac-crest"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "名前は字の組み合わせ",
+      "cue": "骨の部位の名前は、場所を表す字と、形を表す字の組み合わせです。字の意味が分かると、初めて見る名前でも場所の見当がつきます。",
+      "more": ["たとえば「窩（か）」はくぼみ、「棘（きょく）」はとげのように突き出た所です。光っているのは肩甲棘です。このレッスンでは、名前を字に分けて読んでみます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula"],
+      "next": "分けて読む"
+    },
+    {
+      "id": "supra",
+      "kind": "word",
+      "title": "棘上窩を分けて読む",
+      "cue": "「棘上窩」は、棘（肩甲棘）の上の窩（くぼみ）。字を順に押すと、その字が指す所が光ります。",
+      "more": ["「上」を「下」に入れかえてみましょう。「棘下窩」は肩甲棘の下のくぼみです。名前を知らなくても、字から場所が分かります。"],
+      "scope": "single",
+      "view": "back",
+      "parts": [
+        { "choices": [{ "text": "棘", "meaning": "とげ（ここでは肩甲棘）", "en": "spinous", "glow": ["spine-of-scapula"] }] },
+        { "choices": [
+          { "text": "上", "meaning": "〜の上（肩甲棘より上。上の縁まで）", "en": "supra", "glow": ["spine-of-scapula", "superior-border-of-scapula"] },
+          { "text": "下", "meaning": "〜の下（肩甲棘より下。下角まで）", "en": "infra", "glow": ["spine-of-scapula", "inferior-angle-of-scapula"] }
+        ] },
+        { "choices": [{ "text": "窩", "meaning": "くぼみ（ここではそのくぼみ全体）", "en": "fossa" }] }
+      ],
+      "forms": {
+        "棘上窩": { "termId": "supraspinous-fossa" },
+        "棘下窩": { "termId": "infraspinous-fossa" }
+      }
+    },
+    {
+      "id": "spines",
+      "kind": "word",
+      "title": "上前腸骨棘を入れかえる",
+      "cue": "「上前腸骨棘」は、腸骨の、上で前の棘。「上・下」と「前・後」を入れかえると、寛骨の4つの棘になります。",
+      "more": ["前の2つは寛骨の前の縁に、後ろの2つは後ろの縁に、上下に並んでいます。入れかえると、見る向きも前・後ろに変わります。"],
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "frontRight",
+      "closeUp": ["anterior-superior-iliac-spine", "anterior-inferior-iliac-spine", "posterior-superior-iliac-spine", "posterior-inferior-iliac-spine"],
+      "parts": [
+        { "choices": [
+          { "text": "上", "meaning": "上の", "en": "superior" },
+          { "text": "下", "meaning": "下の", "en": "inferior" }
+        ] },
+        { "choices": [
+          { "text": "前", "meaning": "前の", "en": "anterior" },
+          { "text": "後", "meaning": "後ろの", "en": "posterior" }
+        ] },
+        { "choices": [{ "text": "腸骨", "meaning": "腸骨（寛骨の上の、広い部分）", "en": "iliac", "glow": ["ilium"] }] },
+        { "choices": [{ "text": "棘", "meaning": "とげのように突き出た所", "en": "spine" }] }
+      ],
+      "forms": {
+        "上前腸骨棘": { "termId": "anterior-superior-iliac-spine", "view": "frontRight" },
+        "下前腸骨棘": { "termId": "anterior-inferior-iliac-spine", "view": "right" },
+        "上後腸骨棘": { "termId": "posterior-superior-iliac-spine", "view": "back" },
+        "下後腸骨棘": { "termId": "posterior-inferior-iliac-spine", "view": "back" }
+      }
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "字から探そう",
+      "cue": "字の意味を手がかりに、3つの所を探しましょう。色や名前は消してあります。",
+      "more": ["回して裏の面や後ろからも見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": ["find-infra", "find-psis", "name-aiis"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "名前は「場所の字＋形の字」。字を入れかえると場所が替わります（棘上窩↔棘下窩、上前↔下前・上後・下後腸骨棘）。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["supraspinous-fossa", "infraspinous-fossa"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-infra",
+      "kind": "point",
+      "targetId": "infraspinous-fossa",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "facing": true,
+      "hint": "「下」は肩甲棘より下。肩甲棘を見つけて、その下を探しましょう。",
+      "feedback": "棘下窩は、棘（肩甲棘）の下（下）の窩（くぼみ）です。",
+      "confusions": {
+        "supraspinous-fossa": "そこは棘上窩（肩甲棘の上のくぼみ）です。「下」なので、肩甲棘より下を探しましょう。",
+        "spine-of-scapula": "そこは肩甲棘です。その下に広がるくぼみを探しましょう。",
+        "subscapular-fossa": "そこは前の面（胸側）の肩甲下窩です。背中側の面で探しましょう。"
+      },
+      "generic": "背中側の面で、肩甲棘より下を探しましょう。"
+    },
+    {
+      "id": "find-psis",
+      "kind": "point",
+      "targetId": "posterior-superior-iliac-spine",
+      "view": "back",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["posterior-superior-iliac-spine", "posterior-inferior-iliac-spine", "greater-sciatic-notch"],
+      "hint": "「後」は後ろ、「上」は上。寛骨の後ろの縁の、上の方で突き出た所です。",
+      "feedback": "上後腸骨棘は、腸骨の後ろの縁の上の棘です。腸骨稜を後ろへたどった端にあります。",
+      "confusions": {
+        "posterior-inferior-iliac-spine": "そこは下後腸骨棘（後ろの縁の下の棘）です。少し上を探しましょう。",
+        "iliac-crest": "そこは腸骨稜（上の縁）です。腸骨稜を後ろへたどった端の、突き出た所を探しましょう。"
+      },
+      "generic": "寛骨を後ろから見て、腸骨の後ろの縁の上の方を探しましょう。"
+    },
+    {
+      "id": "name-aiis",
+      "kind": "locate",
+      "targetId": "anterior-inferior-iliac-spine",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["anterior-superior-iliac-spine", "anterior-inferior-iliac-spine", "acetabulum"],
+      "choices": ["anterior-superior-iliac-spine", "anterior-inferior-iliac-spine", "posterior-superior-iliac-spine", "posterior-inferior-iliac-spine"],
+      "hint": "光った所は、前の縁と後ろの縁のどちらか、上と下のどちらかを見ましょう。",
+      "feedback": "下前腸骨棘は、腸骨の前の縁の、上前腸骨棘より下の棘です。",
+      "confusions": {
+        "anterior-superior-iliac-spine": "上前腸骨棘は、そのすぐ上の棘です。光ったのは前の縁の下の方です。",
+        "posterior-superior-iliac-spine": "上後腸骨棘は後ろの縁にあります。光ったのは前の縁です。",
+        "posterior-inferior-iliac-spine": "下後腸骨棘は後ろの縁にあります。光ったのは前の縁の下の方です。"
+      },
+      "generic": "前・後ろと、上・下の2つで名前が決まります。"
+    }
+  ]
+}

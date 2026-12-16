@@ -56,7 +56,7 @@ async function statuses(): Promise<Status[]> {
 
 /**
  * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す）②前回迷ったところ（記録があるときだけ1件）
- * ③骨から選ぶ（部位ごとの一覧と検索）。理解を深める（ことば・比べる）は、公開した教材が無いので出さない
+ * ③骨から選ぶ（部位ごとの一覧と検索）④理解を深める（骨のことば・骨を見分ける。公開したレッスンがあるときだけ。検索は③④の両方を絞る）
  */
 async function top(ctx: AppContext): Promise<void> {
   ctx.hint("");
@@ -178,20 +178,23 @@ function lessonRow(entry: CatalogEntry, state: LessonState): HTMLElement {
   ));
 }
 
-/** 骨から選ぶ（部位の見出しごとの一覧と、名前で探す欄）。授業が1つなら出さない */
+/**
+ * 骨から選ぶ（部位の見出しごとの一覧と、名前で探す欄）と、理解を深める（骨のことば・骨を見分ける）。授業が1つなら出さない。
+ * 名前で探すと両方を絞る（見出しの下に当たる授業が無ければ見出しごと隠す）
+ */
 function boneList(list: Status[]): HTMLElement[] {
   if (list.length < 2) return [];
-  const rows = list.map(({ entry, progress }) => {
-    const state = lessonState(progress);
-    const row = lessonRow(entry, state);
-    return { entry, row };
-  });
+  const rows = list.map(({ entry, progress }) => ({ entry, row: lessonRow(entry, lessonState(progress)) }));
   const groups = regions.map((region) => {
     const mine = rows.filter((item) => item.entry.region === region.id);
     const title = h("h3", { class: "list-title" }, region.title);
     const ul = h("ul", { class: "home-card home-list ways" }, ...mine.map((item) => item.row));
-    return { title, ul, mine };
+    return { region, title, ul, mine };
   }).filter((group) => group.mine.length);
+  const deepen = groups.filter((group) => group.region.section === "deepen");
+  const bones = groups.filter((group) => group.region.section !== "deepen");
+  const deepenTitle = h("h3", { class: "list-title ost-section" }, "理解を深める");
+  const deepenNote = h("p", { class: "muted" }, "名前の字の意味や、まちがえやすい2つの見分け方。骨のレッスンのあとにどうぞ。");
   const empty = h("p", { class: "muted", hidden: true, role: "status" }, "見つかりませんでした。骨や目印の名前（ひらがな・英語でも）で探せます。");
   const input = h("input", {
     class: "search", type: "search", placeholder: "骨・目印の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
@@ -209,12 +212,16 @@ function boneList(list: Status[]): HTMLElement[] {
       group.title.hidden = !any;
       group.ul.hidden = !any;
     }
+    const deepenShown = deepen.some((group) => !group.ul.hidden);
+    deepenTitle.hidden = !deepenShown;
+    deepenNote.hidden = !deepenShown || !!input.value.trim();
     empty.hidden = shown > 0;
   });
   return [
     h("h3", { class: "list-title" }, "骨から選ぶ"),
     input,
     empty,
-    ...groups.flatMap((group) => [group.title, group.ul]),
+    ...bones.flatMap((group) => [group.title, group.ul]),
+    ...(deepen.length ? [deepenTitle, deepenNote, ...deepen.flatMap((group) => [group.title, group.ul])] : []),
   ];
 }

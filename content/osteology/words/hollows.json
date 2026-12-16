@@ -1,0 +1,186 @@
+{
+  "id": "words-hollows",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "humerus",
+  "bones": ["hip-bone", "scapula", "ulna", "tibia"],
+  "title": "くぼみの字（窩・溝・切痕）",
+  "minutes": 6,
+  "summary": "皿のようなくぼみ・細長いみぞ・縁の切れ込み",
+  "goal": "窩・溝・切痕の字の意味が分かり、初めて見るくぼみでも形からどの字か見当がつく",
+  "targetIds": ["intertubercular-sulcus", "greater-sciatic-notch", "trochlear-notch"],
+  "contextIds": ["olecranon-fossa", "acetabular-fossa", "supraspinous-fossa", "malleolar-groove-of-tibia", "suprascapular-notch", "radial-groove", "acetabular-notch", "head-of-humerus", "greater-tubercle", "lesser-tubercle", "lesser-sciatic-notch", "ischial-spine", "olecranon", "coronoid-process-of-ulna", "radial-notch", "medial-malleolus"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "くぼみの字",
+      "cue": "骨のくぼみにも、形に合わせた字が付きます。皿のような「窩」、細長い「溝」、縁の切れ込みの「切痕」を見くらべます。",
+      "more": ["最後に、名前をかくした新しいくぼみが、どの字か当ててみます。"],
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa"]
+    },
+    {
+      "id": "fossa",
+      "kind": "landmark",
+      "targetId": "olecranon-fossa",
+      "char": "窩",
+      "title": "窩　くぼみ",
+      "cue": "肘頭窩は、上腕骨の後ろの深いくぼみです。肘を伸ばすと、尺骨の肘頭がここにはまります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa"],
+      "alt": [
+        { "id": "acetabular", "label": "寛骨臼窩を見る", "bone": "hip-bone", "termId": "acetabular-fossa", "view": "right", "glow": ["acetabular-fossa"], "closeUp": null, "cue": "寛骨臼窩は、寛骨臼のまん中の、いっそう深いくぼみです。" },
+        { "id": "supra", "label": "棘上窩を見る", "bone": "scapula", "termId": "supraspinous-fossa", "view": "back", "glow": ["supraspinous-fossa"], "closeUp": null, "cue": "棘上窩は、肩甲棘の上の広いくぼみです。小さくても広くても、くぼみには「窩」を使います。" },
+        { "id": "humerus", "label": "肘頭窩に戻る", "bone": "humerus", "termId": "olecranon-fossa", "view": "back", "glow": ["olecranon-fossa"], "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"], "cue": "上腕骨の後ろの、肘頭がはまるくぼみです。" }
+      ]
+    },
+    {
+      "id": "groove",
+      "kind": "landmark",
+      "targetId": "intertubercular-sulcus",
+      "char": "溝",
+      "title": "溝　細長いみぞ",
+      "cue": "結節間溝は、上腕骨の前で、大結節と小結節の間を縦に走る溝です。「結節間」は結節と結節の間という意味です。",
+      "more": ["上腕二頭筋の長頭の腱が、この溝を通ります。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "glow": ["intertubercular-sulcus"],
+      "alt": [
+        { "id": "tibia", "label": "脛骨の果溝を見る", "bone": "tibia", "termId": "malleolar-groove-of-tibia", "view": "backLeft", "glow": ["malleolar-groove-of-tibia"], "closeUp": ["medial-malleolus", "malleolar-groove-of-tibia"], "cue": "脛骨の果溝は、内果（うちくるぶし）の後ろの溝で、腱が通ります。" },
+        { "id": "humerus", "label": "結節間溝に戻る", "bone": "humerus", "termId": "intertubercular-sulcus", "view": "front", "glow": ["intertubercular-sulcus"], "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"], "cue": "大結節と小結節の間を縦に走る溝です。" }
+      ]
+    },
+    {
+      "id": "notch",
+      "kind": "landmark",
+      "targetId": "greater-sciatic-notch",
+      "char": "切痕",
+      "bone": "hip-bone",
+      "title": "切痕　縁の切れ込み",
+      "cue": "大坐骨切痕は、寛骨の後ろの縁の、大きな切れ込みです。くぼみが面ではなく、縁にあることに注目しましょう。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["greater-sciatic-notch"],
+      "alt": [
+        { "id": "scapula", "label": "肩甲切痕を見る", "bone": "scapula", "termId": "suprascapular-notch", "view": "above", "glow": ["suprascapular-notch"], "closeUp": null, "cue": "肩甲切痕は、肩甲骨の上の縁の小さな切れ込みです。" },
+        { "id": "ulna", "label": "尺骨の滑車切痕を見る", "bone": "ulna", "termId": "trochlear-notch", "view": "right", "glow": ["trochlear-notch"], "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"], "cue": "滑車切痕は、尺骨の上の端の、前を向く大きな切れ込みです。上腕骨の滑車がここにはまります。" },
+        { "id": "hip", "label": "大坐骨切痕に戻る", "bone": "hip-bone", "termId": "greater-sciatic-notch", "view": "back", "glow": ["greater-sciatic-notch"], "closeUp": null, "cue": "寛骨の後ろの縁の、大きな切れ込みです。" }
+      ]
+    },
+    {
+      "id": "q-groove",
+      "kind": "question",
+      "label": "新しいくぼみ1（字を当てる）",
+      "title": "どの字？　その1",
+      "cue": "名前をかくした、新しいくぼみです。形を見て、字を当てましょう。",
+      "question": "光った所の形は、窩・溝・切痕のどれ？",
+      "options": [
+        { "id": "fossa", "label": "窩（くぼみ）" },
+        { "id": "groove", "label": "溝（細長いみぞ）" },
+        { "id": "notch", "label": "切痕（縁の切れ込み）" }
+      ],
+      "answer": "groove",
+      "why": "骨の面を斜めに走る細長いみぞなので「溝」です。名前は橈骨神経溝（橈骨神経が沿って通る溝）です。",
+      "wrong": "光った所は、上腕骨の後ろの面を斜めに走る、細長いみぞです。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["radial-groove"]
+    },
+    {
+      "id": "q-notch",
+      "kind": "question",
+      "label": "新しいくぼみ2（字を当てる）",
+      "title": "どの字？　その2",
+      "bone": "hip-bone",
+      "cue": "もう1つ、名前をかくしたくぼみです。寛骨臼の下の方を見てください。",
+      "question": "光った所の形は、窩・溝・切痕のどれ？",
+      "options": [
+        { "id": "fossa", "label": "窩（くぼみ）" },
+        { "id": "groove", "label": "溝（細長いみぞ）" },
+        { "id": "notch", "label": "切痕（縁の切れ込み）" }
+      ],
+      "answer": "notch",
+      "why": "寛骨臼の縁（ふち）が途切れて、切れ込んでいるので「切痕」です。名前は寛骨臼切痕です。",
+      "wrong": "光った所は、寛骨臼のふち（縁）が途切れた所です。",
+      "scope": "single",
+      "view": "below",
+      "glow": ["acetabular-notch"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの所を、自分で探しましょう。色や名前は消してあります。",
+      "more": ["骨は問題ごとに替わります。回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["find-sulcus", "find-sciatic-notch", "find-trochlear-notch"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "窩＝くぼみ、溝＝細長いみぞ、切痕＝縁の切れ込み。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa", "radial-groove"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-sulcus",
+      "kind": "point",
+      "targetId": "intertubercular-sulcus",
+      "view": "front",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "intertubercular-sulcus"],
+      "hint": "上腕骨の前で、2つの結節の間を縦に走るみぞです。",
+      "feedback": "結節間溝は、大結節と小結節の間を縦に走る溝です。",
+      "confusions": {
+        "greater-tubercle": "そこは大結節です。大結節と小結節の間のみぞを探しましょう。",
+        "lesser-tubercle": "そこは小結節です。小結節と大結節の間のみぞを探しましょう。",
+        "head-of-humerus": "そこは上腕骨頭です。頭の下の前の、縦のみぞを探しましょう。"
+      },
+      "generic": "上腕骨の上の端を前から見て、縦に走るみぞを探しましょう。"
+    },
+    {
+      "id": "find-sciatic-notch",
+      "kind": "point",
+      "targetId": "greater-sciatic-notch",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "hint": "寛骨の後ろの縁の、大きな切れ込みです。",
+      "feedback": "大坐骨切痕は、寛骨の後ろの縁の大きな切れ込みです。",
+      "confusions": {
+        "lesser-sciatic-notch": "そこは小坐骨切痕（坐骨棘の下の小さな切れ込み）です。坐骨棘より上の、大きな切れ込みを探しましょう。",
+        "ischial-spine": "そこは坐骨棘です。そのすぐ上の、大きな切れ込みを探しましょう。"
+      },
+      "generic": "寛骨を後ろから見て、後ろの縁の大きな切れ込みを探しましょう。"
+    },
+    {
+      "id": "find-trochlear-notch",
+      "kind": "point",
+      "targetId": "trochlear-notch",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "hint": "尺骨の上の端の、前を向く大きな切れ込みです。",
+      "feedback": "滑車切痕は、尺骨の上の端の、前を向く大きな切れ込みです。上腕骨の滑車がはまります。",
+      "confusions": {
+        "olecranon": "そこは肘頭です。肘頭の前の、半月のような切れ込みを探しましょう。",
+        "coronoid-process-of-ulna": "そこは鈎状突起です。そのすぐ上の、大きな切れ込みを探しましょう。",
+        "radial-notch": "そこは橈骨切痕（橈骨頭が向き合う小さな切れ込み）です。前を向く大きな切れ込みを探しましょう。"
+      },
+      "generic": "尺骨の上の端で、前を向く大きな切れ込みを探しましょう。"
+    }
+  ]
+}

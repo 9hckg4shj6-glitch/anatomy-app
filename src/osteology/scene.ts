@@ -11,6 +11,8 @@ import type { Frame, Scope } from "./types";
  */
 
 export interface StageState {
+  /** 見せる骨（書かなければ osteologyStage に渡した骨。ことば・見分けるのレッスンで別の骨を見せるとき） */
+  bone?: string | null;
   scope: Scope;
   frame?: Frame;
   view: ViewName;
@@ -70,7 +72,7 @@ export interface OsteologyStage {
   clear: () => void;
 }
 
-/** boneId の骨を見せる3D。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨） */
+/** boneId の骨を見せる3D（state.bone で節ごとに替えられる）。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨） */
 export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[]): OsteologyStage {
   const { viewer } = ctx;
   let generation = 0;
@@ -79,7 +81,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
   const camera = (state: StageState, parts: string[]) => {
     const from = [...VIEW_DIRECTIONS[state.view]] as Vec3;
     const animate = animateCamera();
-    const term = ctx.index.terms[boneId];
+    const term = ctx.index.terms[state.bone ?? boneId];
     const center = viewer.partCenter(parts) ?? term.center;
     // 3Dの上の端には向きの言葉・?・⤢・向きの目印が重なるので、少し引いて、映す物を少し下へ寄せる（注視点を上へずらす）
     const frame = (at: Vec3, radius: number) => viewer.closeIn([at[0], at[1] + radius * 0.1, at[2]], radius, animate, from);
@@ -105,7 +107,8 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const mine = ++generation;
     await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
     if (mine !== generation || ctx.signal.aborted) return "stale";
-    const bone = rightParts(ctx, boneId);
+    const main = state.bone ?? boneId;
+    const bone = rightParts(ctx, main);
     if (!bone.length) return "missing";
     const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
     viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay] : null);
@@ -117,7 +120,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       viewer.highlight(state.glow, {
         side: state.side === "right" ? -1 : undefined,
         isolate: state.scope === "around",
-        keep: state.scope === "around" ? [boneId, ...neighbors] : [boneId],
+        keep: state.scope === "around" ? [main, ...neighbors] : [main],
         // 重ねる骨は骨の色で半透明に（関節窩が透けて見える）
         marks: state.overlay ? [[state.overlay, BONE]] : undefined,
         seeThrough: !!state.overlay,

@@ -3,7 +3,8 @@ import path from "node:path";
 import indexJson from "../content/osteology/index.json";
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins, termById } from "../src/content";
-import { catalog, checksOf, entryOf, isLessonId, lessonMatches, lessonProblems, loadLesson, nextEntry, regions } from "../src/osteology/catalog";
+import { catalog, checkBone, checksOf, entryOf, isLessonId, lessonBones, lessonMatches, lessonProblems, loadLesson, nextEntry, regions, stepTargets, wordName } from "../src/osteology/catalog";
+import { boneWords, charOf } from "../src/osteology/words";
 import type { Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
 // @ts-expect-error 型の無い node のスクリプト
@@ -44,9 +45,9 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("どの授業も: 目印はその骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
+  it("どの骨の授業も: 目印はその骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
     for (const entry of catalog) {
-      if (entry.primer) continue;
+      if (entry.primer || entry.kind) continue;
       const { lesson } = await loadLesson(entry.id);
       expect(lesson!.targetIds, entry.id).toEqual(entry.targetIds);
       expect(lesson!.targetIds.length, entry.id).toBeGreaterThanOrEqual(2);
@@ -79,15 +80,20 @@ describe("骨学の学習の教材", () => {
   it("骨から選ぶ: 骨・目印の名前、読み（ローマ字も）、英語で探せる", () => {
     const ids = (query: string) => catalog.filter((entry) => lessonMatches(entry, query)).map((entry) => entry.id);
     expect(ids("")).toEqual(catalog.map((entry) => entry.id));
-    expect(ids("肩峰")).toEqual(["scapula-processes"]);
-    expect(ids("けんぽう")).toEqual(["scapula-processes"]);
-    expect(ids("ケンポウ")).toEqual(["scapula-processes"]);
-    expect(ids("kenpou")).toEqual(["scapula-processes"]);
-    expect(ids("Acromion")).toEqual(["scapula-processes"]);
-    // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる
-    expect(ids("大腿骨")).toEqual(["femur-upper", "femur-lower", "hip-outer"]);
-    expect(ids("femur")).toEqual(["femur-upper", "femur-lower"]);
-    expect(ids("寛骨臼")).toEqual(["hip-outer"]);
+    // 骨を見分けるのレッスン（肩甲棘と肩峰）も、目印の名前で出る
+    expect(ids("肩峰")).toEqual(["scapula-processes", "compare-scapula"]);
+    expect(ids("けんぽう")).toEqual(["scapula-processes", "compare-scapula"]);
+    expect(ids("ケンポウ")).toEqual(["scapula-processes", "compare-scapula"]);
+    expect(ids("kenpou")).toEqual(["scapula-processes", "compare-scapula"]);
+    expect(ids("Acromion")).toEqual(["scapula-processes", "compare-scapula"]);
+    // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
+    expect(ids("大腿骨")).toEqual(["femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
+    expect(ids("femur")).toEqual(["femur-upper", "femur-lower", "compare-joints"]);
+    // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
+    expect(ids("切痕")).toEqual(["words-hollows"]);
+    expect(ids("上後腸骨棘")).toEqual(["words-read"]);
+    expect(ids("上腕骨").filter((id) => id.startsWith("words"))).toEqual([]);
+    expect(ids("寛骨臼")).toEqual(["hip-outer", "compare-joints"]);
     expect(ids("存在しない骨")).toEqual([]);
   });
 
@@ -134,6 +140,80 @@ describe("骨学の学習の教材", () => {
     const byId = new Map(loadData().terms.map((term: { id: string }) => [term.id, term]));
     for (const [name, broke, message] of cases) {
       const lesson = structuredClone(primer);
+      broke(lesson);
+      expect(lessonProblems(lesson).join("\n"), name).toMatch(message);
+      expect(scriptProblems(lesson, byId, pins).join("\n"), name).toMatch(message);
+    }
+  });
+
+  it("ことば・見分けるの授業: 目印は授業の骨の部位か骨1本で、目印ごとに教える節と問題が1つずつ。最後は思い出す節とまとめ", async () => {
+    const deepen = catalog.filter((entry) => entry.kind === "words" || entry.kind === "compare");
+    expect(deepen.map((entry) => entry.id)).toEqual(["words-read", "words-ridges", "words-hollows", "compare-scapula", "compare-joints", "compare-forearm"]);
+    for (const entry of deepen) {
+      const { lesson } = await loadLesson(entry.id);
+      expect(lesson!.kind, entry.id).toBe(entry.kind);
+      expect(regions.find((region) => region.id === entry.region)?.section, entry.id).toBe("deepen");
+      expect(lesson!.targetIds.length, entry.id).toBeGreaterThanOrEqual(2);
+      expect(lesson!.targetIds.length, entry.id).toBeLessThanOrEqual(4);
+      for (const id of lesson!.targetIds) {
+        const term = termById.get(id)!;
+        // 部位ならピンがあり、骨1本（橈骨・尺骨）は光らせて名前を選ぶ問題だけ
+        if (term.of) expect(pins[id], id).toBeTruthy();
+        expect(lessonBones(lesson!), id).toContain(term.of ?? id);
+        expect(lesson!.steps.some((step) => stepTargets(step).includes(id)), `${entry.id} ${id}`).toBe(true);
+        const checks = checksOf(lesson!).filter((check) => check.targetId === id);
+        expect(checks.length, id).toBe(1);
+        if (!term.of) expect(checks[0].kind).toBe("locate");
+      }
+      for (const check of lesson!.checks) {
+        expect(lessonBones(lesson!), check.id).toContain(checkBone(check));
+        expect(check.practiceViews, `${entry.id} ${check.id}`).not.toContain(check.view);
+      }
+      expect(lesson!.steps.at(-1)?.kind).toBe("wrap");
+      expect(lesson!.steps.at(-2)?.kind).toBe("recall");
+    }
+  });
+
+  it("名前を分けて読む: 字を入れかえた名前はみな語の名前で、上前腸骨棘から4つの腸骨棘になる", async () => {
+    const lesson = (await loadLesson("words-read")).lesson!;
+    const spines = lesson.steps.find((step) => step.id === "spines");
+    if (spines?.kind !== "word") throw new Error("spines が名前を分ける節でない");
+    expect(wordName(spines)).toBe("上前腸骨棘");
+    expect(wordName(spines, [1, 1])).toBe("下後腸骨棘");
+    expect(Object.values(spines.forms).map((form) => form.termId).sort()).toEqual([
+      "anterior-inferior-iliac-spine", "anterior-superior-iliac-spine", "posterior-inferior-iliac-spine", "posterior-superior-iliac-spine",
+    ]);
+    for (const [name, form] of Object.entries(spines.forms)) expect(termById.get(form.termId)?.ja).toBe(name);
+    // 英語の語順と結ぶ語は、その名前の英語の中にある
+    for (const part of spines.parts) for (const choice of part.choices) expect(choice.en && /anterior|posterior|superior|inferior|iliac|spine/.test(choice.en)).toBe(true);
+  });
+
+  it("骨のことば: 字の実例はその字で終わる語で、名前の終わりの字を長い字から当てる", () => {
+    for (const word of boneWords) {
+      expect(word.instances.length, word.char).toBeGreaterThanOrEqual(2);
+      for (const id of word.instances) expect(termById.get(id)?.ja.replace(/（[^）]*）$/, "").endsWith(word.char), `${word.char} ${id}`).toBe(true);
+      if (word.lesson) expect(entryOf(word.lesson), word.char).toBeTruthy();
+    }
+    expect(charOf({ ja: "大坐骨切痕" })?.char).toBe("切痕");
+    expect(charOf({ ja: "外側顆（大腿骨）" })?.char).toBe("顆");
+    expect(charOf({ ja: "棘突起" })?.char).toBe("突起");
+    expect(charOf({ ja: "肩甲骨" })).toBeUndefined();
+    expect(charOf({ ja: "窩" })).toBeUndefined();
+  });
+
+  it("ことば・見分けるの壊れ方も見つける（入れかえの名前の欠け・見せる骨・骨1本をタップで問う）", async () => {
+    const byId = new Map(loadData().terms.map((term: { id: string }) => [term.id, term]));
+    const read = (await loadLesson("words-read")).lesson!;
+    const forearm = (await loadLesson("compare-forearm")).lesson!;
+    const cases: [string, Lesson, (lesson: Lesson) => void, RegExp][] = [
+      ["名前の欠け", read, (l) => { const step = l.steps.find((s) => s.kind === "word" && s.id === "spines"); if (step?.kind === "word") delete step.forms["下後腸骨棘"]; }, /「下後腸骨棘」の語が forms に無い/],
+      ["名前が違う", read, (l) => { const step = l.steps.find((s) => s.kind === "word" && s.id === "spines"); if (step?.kind === "word") step.forms["下後腸骨棘"].termId = "ischial-spine"; }, /「下後腸骨棘」の語の名前が違う/],
+      ["授業に無い骨", read, (l) => { l.steps[0].bone = "femur"; }, /見せる骨が授業の骨に無い: femur/],
+      ["骨1本をタップで", forearm, (l) => { l.checks[0].kind = "point"; }, /骨1本の目印は名前を選ぶ問題/],
+      ["共通点が無い", forearm, (l) => { const step = l.steps.find((s) => s.kind === "compare"); if (step?.kind === "compare") step.common = ""; }, /共通点1つと見分ける手がかり/],
+    ];
+    for (const [name, base, broke, message] of cases) {
+      const lesson = structuredClone(base);
       broke(lesson);
       expect(lessonProblems(lesson).join("\n"), name).toMatch(message);
       expect(scriptProblems(lesson, byId, pins).join("\n"), name).toMatch(message);

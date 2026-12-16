@@ -1,0 +1,20 @@
+{
+  "about": "骨学の学習（#/osteology）の骨のことば。部位の名前の終わりの字（形を表す字）の意味・英語・実例。レッスンの名前の行で字を押すと意味が開き（src/osteology/words.ts の charOf）、ことばのレッスン（kind: words）の節の char で字の札を出す。実例は共通の語ID（その字で終わる名前・別の骨から原則2つ以上）。英語は一対一とは限らないので、外れる例は note に書く。並びは指示書 第10.1節の順（棘・稜・縁、窩・溝・切痕、孔・管・裂、頭・頚・顆、突起・結節・粗面）。docs/骨学の学習.md",
+  "chars": [
+    { "char": "棘", "yomi": "きょく", "meaning": "とげ（とがって突き出た所）", "en": "spine", "note": "肩甲棘のように、板のように高まった所にも使います。", "instances": ["spine-of-scapula", "ischial-spine", "anterior-superior-iliac-spine"], "lesson": "words-ridges" },
+    { "char": "稜", "yomi": "りょう", "meaning": "細長く盛り上がった、かどの線", "en": "crest", "note": "「棘」より長く続く高まりです。", "instances": ["iliac-crest", "intertrochanteric-crest", "crest-of-greater-tubercle"], "lesson": "words-ridges" },
+    { "char": "縁", "yomi": "えん", "meaning": "へり（骨のふち）", "en": "border / margin", "note": "骨間縁は、となりの骨と向き合う縁です。", "instances": ["medial-border-of-scapula", "interosseous-border-of-radius", "infra-orbital-margin"], "lesson": "words-ridges" },
+    { "char": "窩", "yomi": "か", "meaning": "くぼみ", "en": "fossa など", "note": "関節窩は glenoid cavity、大腿骨頭窩は fovea、肋骨窩は costal facet のように、英語は一対一ではありません。", "instances": ["supraspinous-fossa", "olecranon-fossa", "acetabular-fossa"], "lesson": "words-hollows" },
+    { "char": "溝", "yomi": "こう", "meaning": "細長いみぞ", "en": "groove / sulcus", "note": "神経や腱が沿って通る所が多く、通るものの名前が付きます（橈骨神経溝）。", "instances": ["intertubercular-sulcus", "radial-groove", "costal-groove"], "lesson": "words-hollows" },
+    { "char": "切痕", "yomi": "せっこん", "meaning": "ふちを切り込んだようなくぼみ", "en": "notch", "note": "骨の縁にできた切れ込みです。くぼみ全体が面の「窩」とは、縁にあることで見分けます。", "instances": ["suprascapular-notch", "greater-sciatic-notch", "trochlear-notch"], "lesson": "words-hollows" },
+    { "char": "孔", "yomi": "こう", "meaning": "骨をつらぬく穴", "en": "foramen", "note": "神経や血管が通ります。", "instances": ["obturator-foramen", "foramen-magnum", "intervertebral-foramen"] },
+    { "char": "管", "yomi": "かん", "meaning": "骨の中をトンネルのように通る道", "en": "canal", "note": "「孔」より長く、入口と出口があります。", "instances": ["hypoglossal-canal", "optic-canal", "carotid-canal"] },
+    { "char": "裂", "yomi": "れつ", "meaning": "細長いすき間", "en": "fissure", "note": "骨と骨の間に残った、細長い割れ目です。", "instances": ["superior-orbital-fissure", "inferior-orbital-fissure"] },
+    { "char": "頭", "yomi": "とう", "meaning": "端の丸くふくらんだ所", "en": "head", "note": "多くは関節面になっています。上腕骨小頭（capitulum）は「小さな頭」です。肘頭（olecranon）のように、関節面でない端の出っ張りに使う名前もあります。", "instances": ["head-of-humerus", "head-of-femur", "head-of-radius"] },
+    { "char": "頚", "yomi": "けい", "meaning": "頭のすぐ下の、くびれた所", "en": "neck", "instances": ["neck-of-femur", "anatomical-neck", "neck-of-radius"] },
+    { "char": "顆", "yomi": "か", "meaning": "端の大きく丸いふくらみ（関節をつくる）", "en": "condyle", "note": "上顆（epicondyle）は、顆のそばの出っ張りです。", "instances": ["medial-condyle-of-femur", "lateral-condyle-of-tibia", "occipital-condyle"] },
+    { "char": "突起", "yomi": "とっき", "meaning": "突き出た所", "en": "process", "instances": ["coracoid-process", "mastoid-process", "radial-styloid-process"] },
+    { "char": "結節", "yomi": "けっせつ", "meaning": "小さなこぶ", "en": "tubercle", "note": "坐骨結節（ischial tuberosity）のように、大きいものは tuberosity とも言います。", "instances": ["greater-tubercle", "lesser-tubercle", "pubic-tubercle"] },
+    { "char": "粗面", "yomi": "そめん", "meaning": "ざらざらした面（筋や腱が付く所）", "en": "tuberosity", "instances": ["deltoid-tuberosity", "tibial-tuberosity", "radial-tuberosity"] }
+  ]
+}

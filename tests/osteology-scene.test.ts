@@ -61,6 +61,17 @@ describe("骨学の学習の3D", () => {
     expect((last(calls, "closeIn") as unknown[])[3]).toEqual([...VIEW_DIRECTIONS.right]);
   });
 
+  it("節ごとに見せる骨を替えられる（ことば・見分けるのレッスン）。カメラもその骨へ", async () => {
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", []);
+    expect(await stage.apply({ bone: "humerus", scope: "single", view: "front", glow: ["head-of-humerus"] })).toBe("ok");
+    expect(last(calls, "setVisibleParts")).toEqual([["FJ3368"]]);
+    expect((last(calls, "highlight") as [string[], { keep: string[] }])[1].keep).toEqual(["humerus"]);
+    // 書かなければ初めに渡した骨
+    await stage.apply({ scope: "single", view: "back", glow: [] });
+    expect(last(calls, "setVisibleParts")).toEqual([["FJ3384"]]);
+  });
+
   it("周囲の骨・全身: 部品は隠さず、周囲の骨はふだんの色、全身は皮膚も", async () => {
     const { ctx, calls } = fakeContext();
     const stage = osteologyStage(ctx, "scapula", ["clavicle", "humerus"]);

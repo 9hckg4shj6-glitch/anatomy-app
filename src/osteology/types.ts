@@ -25,6 +25,10 @@ export interface AltView {
   glow?: string[];
   /** 切りかえたあとに出す一言（「盛り上がりが見えますか？」） */
   cue: string;
+  /** 見せる骨を替える（ことばのレッスンで、同じ字の別の骨の実例を見るとき。書かなければ節のまま） */
+  bone?: string;
+  /** 切りかえた先で名前を見せる語（3Dの札と、名前の行） */
+  termId?: string;
 }
 
 interface StepBase {
@@ -49,6 +53,11 @@ interface StepBase {
   next?: string;
   /** 光らせる骨を本人の右の1本だけにする（全身・周囲の骨のとき。「本人の右の上腕骨」） */
   side?: "right";
+  /**
+   * 見せる骨（書かなければ授業の boneId）。ことば・見分けるのレッスンのように、1つの授業で別の骨を見せるとき。
+   * 授業の bones に書いた骨だけ
+   */
+  bone?: string;
 }
 
 /** 見る節（導入・形・目印） */
@@ -64,6 +73,59 @@ export interface ObserveStep extends StepBase {
    * 3Dの部位ではない言葉を見せる。覚える語・通常の復習には数えない
    */
   words?: string[];
+  /** この節で教える字（content/osteology/words.json の字。「窩」「切痕」）。字の意味・英語・実例の札を出す */
+  char?: string;
+}
+
+/**
+ * 名前を字に分けて読む節（骨のことば）。字を押すと、その字が指す所が光る（「棘上窩」の棘→肩甲棘、上→肩甲棘の上、窩→くぼみ全体）。
+ * 字に choices が2つ以上あれば、押して入れかえられる（上↔下・前↔後）。入れかえてできた名前の語（forms）が光り、名前の行が替わる
+ */
+export interface WordStep extends StepBase {
+  kind: "word";
+  parts: WordPart[];
+  /** 字をつないだ名前 → その語と映す向き（書かなければ節の向き） */
+  forms: Record<string, { termId: string; view?: ViewName }>;
+}
+
+export interface WordPart {
+  /** 入れかえられる字（1つなら固定の字）。初めは choices[0] */
+  choices: WordChoice[];
+}
+
+export interface WordChoice {
+  text: string;
+  /** 字の意味（「〜の上」「くぼみ」） */
+  meaning: string;
+  /** 英語の名前の中の対応する語（anterior など。英語を見せる人にだけ、英語の語順と結んで見せる） */
+  en?: string;
+  /** この字を押したときに光らせる語（書かなければ、今の名前の語） */
+  glow?: string[];
+}
+
+/**
+ * 2つを見くらべる節（骨を見分ける）。A・B を切りかえて、同じ向き・同じ範囲のまま光らせる所を替える。
+ * 範囲が「この骨だけ」で A・B の骨が違うときは、骨を替えて画面に合わせて映す（表示倍率をそろえたことを言う）
+ */
+export interface CompareStep extends StepBase {
+  kind: "compare";
+  pair: [CompareSide, CompareSide];
+  /** 共通点（1つ） */
+  common: string;
+  /** 見分ける手がかり（1〜2つ） */
+  clues: string[];
+}
+
+export interface CompareSide {
+  termId: string;
+  /** 1行の説明（切りかえたときに出す） */
+  cue: string;
+  /** 光らせる語（書かなければ termId） */
+  glow?: string[];
+  /** 見せる骨（この骨だけの範囲で。書かなければ termId の骨） */
+  bone?: string;
+  view?: ViewName;
+  closeUp?: string[];
 }
 
 /** 向きを確かめる節（講座の中だけ。通常の復習には入れない） */
@@ -111,7 +173,7 @@ export interface WrapStep extends StepBase {
   kind: "wrap";
 }
 
-export type Step = ObserveStep | OrientStep | QuestionStep | RecallStep | WrapStep;
+export type Step = ObserveStep | WordStep | CompareStep | OrientStep | QuestionStep | RecallStep | WrapStep;
 
 /**
  * 確認の問題。point＝名前を見て3Dをタップ、locate＝光った所の名前を選ぶ（通常の問い方と同じ「名前→位置」「位置→名前」）。
@@ -146,6 +208,13 @@ export interface Check {
 export interface Lesson {
   id: string;
   /**
+   * レッスンの種類。bone（書かなければ。1つの骨の形と目印）・words（骨のことば。字の意味と、別の骨での実例）・
+   * compare（骨を見分ける。2つを見くらべ、名前を隠して確かめる）。words・compare は bones に書いた骨も見せる
+   */
+  kind?: "bone" | "words" | "compare";
+  /** boneId のほかに見せる骨（ことば・見分けるのレッスン）。目印はこれらの骨か、その部位 */
+  bones?: string[];
+  /**
    * 初めての骨学（骨を見るときの約束。目印・確認の問題を持たず、問いの節で向きの言葉を確かめる）。
    * boneId は例に使う骨（右の1本を見せる）で、targetIds・checks は空
    */
@@ -168,6 +237,8 @@ export interface Lesson {
 /** 目次の1行（content/osteology/index.json） */
 export interface CatalogEntry {
   id: string;
+  /** レッスンの種類（本体の kind と同じ） */
+  kind?: "bone" | "words" | "compare";
   /** 初めての骨学（本体の primer と同じ） */
   primer?: boolean;
   /** 一覧の左の印（無ければ骨の名前の頭文字） */

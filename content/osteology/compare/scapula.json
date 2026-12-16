@@ -1,0 +1,119 @@
+{
+  "id": "compare-scapula",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩甲棘と肩峰・2つの窩",
+  "minutes": 4,
+  "summary": "つながっている所と、となり合うくぼみ",
+  "goal": "肩甲棘と肩峰、棘上窩と棘下窩を、同じ向きで見くらべて見分けられる",
+  "targetIds": ["acromion", "spine-of-scapula", "infraspinous-fossa"],
+  "contextIds": ["supraspinous-fossa", "coracoid-process", "subscapular-fossa", "head-of-humerus"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "まちがえやすい所",
+      "cue": "肩甲骨には、つながっていたり、となり合っていたりして、まちがえやすい所があります。同じ向きのまま光る所を切りかえて、見分ける手がかりを探しましょう。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula", "acromion"]
+    },
+    {
+      "id": "spine-acromion",
+      "kind": "compare",
+      "title": "肩甲棘と肩峰",
+      "cue": "A・B を押して切りかえましょう。向きは同じまま、光る所だけが替わります。",
+      "scope": "single",
+      "view": "back",
+      "pair": [
+        { "termId": "spine-of-scapula", "cue": "背中側の面を、内側から外側へ横に走る高まり。面から壁のように立ち上がっています。" },
+        { "termId": "acromion", "cue": "肩甲棘が外側へのびた先の、平たく広い所。肩のいちばん高い所をつくります。" }
+      ],
+      "common": "どちらも背中側の同じ高まりで、肩甲棘を外側へたどると肩峰に続きます。",
+      "clues": ["肩甲棘は、背中側の面の上を横に走る（面から立ち上がる壁）", "肩峰は外側の端で、面から離れて上腕骨頭の上にかぶさる"]
+    },
+    {
+      "id": "fossae",
+      "kind": "compare",
+      "title": "棘上窩と棘下窩",
+      "cue": "肩甲棘をはさんだ2つのくぼみを、同じ向きで切りかえましょう。",
+      "scope": "single",
+      "view": "back",
+      "pair": [
+        { "termId": "supraspinous-fossa", "cue": "肩甲棘より上の、小さめのくぼみ。" },
+        { "termId": "infraspinous-fossa", "cue": "肩甲棘より下の、広いくぼみ。" }
+      ],
+      "common": "どちらも背中側の面のくぼみで、肩甲棘が境目です。",
+      "clues": ["肩甲棘より上か、下か", "下の棘下窩の方が、ずっと広い"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "名前を隠して確かめる",
+      "cue": "名前を隠して、もう一度見分けましょう。",
+      "more": ["回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": ["name-acromion", "find-spine", "name-infra"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩甲棘は面の上を横に走る壁、肩峰はその外側の端。肩甲棘の上が棘上窩、下の広いくぼみが棘下窩。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula", "acromion"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-acromion",
+      "kind": "locate",
+      "targetId": "acromion",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "choices": ["spine-of-scapula", "acromion", "coracoid-process"],
+      "hint": "光った所が、面の上を横に走る壁か、外側の端かを見ましょう。",
+      "feedback": "肩甲棘を外側へたどった先の、平たい所が肩峰です。",
+      "confusions": {
+        "spine-of-scapula": "肩甲棘は背中側の面を横に走る高まりです。光ったのは、その外側の端の平たい所です。",
+        "coracoid-process": "烏口突起は、前へ曲がって突き出た所です。光ったのは、肩甲棘から続く外側の端です。"
+      },
+      "generic": "肩甲棘を外側へたどってみましょう。"
+    },
+    {
+      "id": "find-spine",
+      "kind": "point",
+      "targetId": "spine-of-scapula",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "hint": "背中側の面を、内側から外側へ横に走る高まりです。",
+      "feedback": "背中側の面を横に走る高まりが肩甲棘です。",
+      "confusions": {
+        "acromion": "そこは肩峰（外側の端）です。背中側の面の上を横に走る高まりを探しましょう。",
+        "supraspinous-fossa": "そこは棘上窩（くぼみ）です。くぼみの下の境目の高まりを探しましょう。",
+        "infraspinous-fossa": "そこは棘下窩（くぼみ）です。くぼみの上の境目の高まりを探しましょう。"
+      },
+      "generic": "背中側の面で、横に走る高まりを探しましょう。"
+    },
+    {
+      "id": "name-infra",
+      "kind": "locate",
+      "targetId": "infraspinous-fossa",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "choices": ["supraspinous-fossa", "infraspinous-fossa", "subscapular-fossa"],
+      "hint": "光ったくぼみが、肩甲棘より上か下かを見ましょう。",
+      "feedback": "肩甲棘より下の広いくぼみが棘下窩です。",
+      "confusions": {
+        "supraspinous-fossa": "棘上窩は肩甲棘より上の小さめのくぼみです。光ったのは下の広いくぼみです。",
+        "subscapular-fossa": "肩甲下窩は前の面（胸側）のくぼみです。光ったのは背中側の面です。"
+      },
+      "generic": "肩甲棘を境目にして、上か下かを見ましょう。"
+    }
+  ]
+}

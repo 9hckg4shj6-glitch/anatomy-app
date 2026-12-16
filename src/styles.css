@@ -3362,3 +3362,31 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-mark { font-size: 17px; font-weight: 700; }
 .ost-state.is-done { color: var(--ok-ink); font-weight: 600; }
 .ost-top .search { margin: 0 0 8px; }
+/* 骨学の学習: 骨のことば（字の札・名前を分ける節・名前の行の「「窩」とは」）と、骨を見分ける（A・B の切りかえ） */
+.ost-term-wrap { margin: 0 0 8px; }
+.ost-term-wrap .ost-term { margin: 0; }
+.ost-char-toggle { min-height: 44px; padding: 0; }
+.ost-char-note { margin: 0 0 4px; padding: 8px 12px; border-radius: 8px; background: var(--warm-tint); border: 1px solid var(--warm-line); line-height: 1.7; }
+.ost-char-note b { margin-right: 2px; }
+.ost-char { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--warm-line); background: var(--warm-tint); }
+.ost-char-big { flex: none; font-size: 40px; font-weight: 700; line-height: 1.1; }
+.ost-char-big rt { font-size: 13px; font-weight: 400; color: var(--muted); }
+.ost-char-body p { margin: 0; line-height: 1.6; }
+.ost-char-meaning { font-size: 17px; font-weight: 700; }
+.ost-char-en { color: var(--muted); }
+.ost-word { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.ost-word-col { display: flex; flex-direction: column; align-items: stretch; gap: 6px; }
+.ost-word-char { min-width: 56px; min-height: 56px; padding: 4px 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); font: inherit; font-size: 28px; font-weight: 700; cursor: pointer; }
+.ost-word-char[aria-pressed="true"] { border-color: var(--highlight); box-shadow: inset 0 0 0 2px var(--highlight); background: var(--hl-tint); }
+.ost-word-swap { display: flex; gap: 4px; justify-content: center; }
+.ost-word-swap .chip { min-height: 40px; min-width: 40px; padding: 0 10px; }
+.ost-word-meaning { min-height: 1.7em; margin: 0 0 6px; font-size: 17px; line-height: 1.7; }
+.ost-word-en { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.ost-word-en-on { color: var(--ink); font-weight: 700; text-decoration: underline; text-decoration-color: var(--highlight); text-decoration-thickness: 3px; text-underline-offset: 3px; }
+.ost-ab { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }
+.ost-ab .chip { min-height: 44px; flex: 1 1 0; justify-content: center; }
+.ost-compare { margin: 0 0 12px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); }
+.ost-compare p { margin: 0 0 4px; line-height: 1.7; }
+.ost-compare .ost-summary { margin: 0; }
+.ost-scale { font-size: 14px; margin: 0 0 10px; }
+.ost-section { margin-top: 20px; }

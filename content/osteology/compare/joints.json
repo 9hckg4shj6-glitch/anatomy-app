@@ -1,0 +1,106 @@
+{
+  "id": "compare-joints",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "humerus",
+  "bones": ["femur", "scapula", "hip-bone"],
+  "title": "肩と股の頭とくぼみ",
+  "minutes": 5,
+  "summary": "上腕骨頭と大腿骨頭、関節窩と寛骨臼",
+  "goal": "上腕骨頭と大腿骨頭、関節窩と寛骨臼を見くらべ、形のちがいで見分けられる",
+  "targetIds": ["head-of-femur", "glenoid-cavity"],
+  "contextIds": ["head-of-humerus", "acetabulum", "neck-of-femur", "anatomical-neck", "fovea-of-head-of-femur"],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "肩と股関節",
+      "cue": "肩の関節と股関節は、どちらも丸い頭がくぼみにはまる形です。腕と脚で、頭とくぼみの形を見くらべましょう。",
+      "more": ["光っているのは、本人の右の肩甲骨・上腕骨と、寛骨・大腿骨です。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": ["scapula", "humerus", "hip-bone", "femur"],
+      "side": "right"
+    },
+    {
+      "id": "heads",
+      "kind": "compare",
+      "title": "上腕骨頭と大腿骨頭",
+      "cue": "A・B を押して切りかえましょう。どちらも前から見ています。頭は、骨の内側（からだの中心の側）を向いています。",
+      "scope": "single",
+      "view": "front",
+      "pair": [
+        { "termId": "head-of-humerus", "cue": "半球ほどの頭。内側の、少し後ろ上を向き、肩甲骨の関節窩に向かいます。", "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"] },
+        { "termId": "head-of-femur", "cue": "半球より大きく、球に近い頭。長い大腿骨頚の先で内側の上を向き、寛骨臼にはまります。", "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"] }
+      ],
+      "common": "どちらも球の一部の形をした、なめらかな関節面（頭）で、骨の内側を向きます。",
+      "clues": ["上腕骨頭は半球ほどで、首（解剖頚）がごく短い", "大腿骨頭は球に近く、長い頚（大腿骨頚）の先にある"]
+    },
+    {
+      "id": "sockets",
+      "kind": "compare",
+      "title": "関節窩と寛骨臼",
+      "cue": "頭を受けるくぼみも見くらべましょう。どちらも外側から見ています。",
+      "scope": "single",
+      "view": "right",
+      "pair": [
+        { "termId": "glenoid-cavity", "cue": "浅く小さな、縦長のくぼみ。上腕骨頭のごく一部としか向き合いません。", "view": "frontRight" },
+        { "termId": "acetabulum", "cue": "深い、おわんのようなくぼみ。大腿骨頭の大部分を包みます。" }
+      ],
+      "common": "どちらも骨の頭を受ける関節のくぼみで、外側を向きます。",
+      "clues": ["関節窩は浅く、頭が大きく動ける（肩は動く範囲が広い）", "寛骨臼は深く、頭がはずれにくい（股関節は体重を支える）"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "名前を隠して確かめる",
+      "cue": "名前を隠して、もう一度見分けましょう。骨は問題ごとに替わります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "femur",
+      "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": [],
+      "checks": ["name-head", "name-socket"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭：上腕骨頭は半球ほどで頚が短い、大腿骨頭は球に近く長い頚の先。くぼみ：関節窩は浅い、寛骨臼は深い。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "bone": "femur",
+      "view": "front",
+      "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": ["head-of-femur", "neck-of-femur"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-head",
+      "kind": "locate",
+      "targetId": "head-of-femur",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "choices": ["head-of-humerus", "head-of-femur"],
+      "prompt": "光った頭の名前は？",
+      "hint": "頭の下に、長い頚があるかを見ましょう。",
+      "feedback": "長い頚の先の、球に近い頭なので大腿骨頭です。",
+      "generic": "上腕骨頭は首がごく短く、大腿骨頭は長い頚の先にあります。"
+    },
+    {
+      "id": "name-socket",
+      "kind": "locate",
+      "targetId": "glenoid-cavity",
+      "view": "frontRight",
+      "practiceViews": ["right"],
+      "choices": ["glenoid-cavity", "acetabulum"],
+      "prompt": "光ったくぼみの名前は？",
+      "hint": "くぼみの深さと大きさを見ましょう。",
+      "feedback": "浅く小さなくぼみなので、肩甲骨の関節窩です。",
+      "generic": "関節窩は浅く小さく、寛骨臼は深いおわんの形です。"
+    }
+  ]
+}
