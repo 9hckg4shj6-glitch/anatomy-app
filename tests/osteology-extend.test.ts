@@ -386,3 +386,54 @@ describe("E 総まとめ", async () => {
     expect(read.firstResults).toEqual(p.firstResults);
   });
 });
+
+describe("6.2 骨のつくりとつながり", async () => {
+  const fs = await import("node:fs");
+  const { catalog, isMainEntry } = await import("../src/osteology/catalog");
+  const shapes = (await import("../content/osteology/basics/bone-shapes.json")).default as unknown as Lesson;
+  const joints = (await import("../content/osteology/basics/bone-joints.json")).default as unknown as Lesson;
+  type Linked = { links?: { label: string; href: string }[] };
+
+  it("2本は理解を深めるの「骨のつくりとつながり」で、主の道すじには入らない", () => {
+    for (const id of ["bone-shapes", "bone-joints"]) {
+      const entry = catalog.find((e) => e.id === id)!;
+      expect(entry.region).toBe("basics");
+      expect(isMainEntry(entry)).toBe(false);
+    }
+    expect(lessonProblems(shapes)).toEqual([]);
+    expect(lessonProblems(joints)).toEqual([]);
+  });
+
+  it("骨の形と内部構造は確認の問題を持たず（通常の復習に入れない）、問いの節で確かめる。短骨のタップは案内に名前を出さない", () => {
+    expect(shapes.primer).toBe(true);
+    expect(shapes.checks).toEqual([]);
+    expect(shapes.targetIds).toEqual([]);
+    const questions = shapes.steps.filter((s) => s.kind === "question") as { id: string; options?: { id: string }[]; answer?: string; tap?: { termId: string; hideName?: boolean } }[];
+    expect(questions.map((q) => q.id)).toEqual(["q-long", "q-short", "q-flat", "q-irregular", "q-inside"]);
+    for (const q of questions) if (q.options) expect(q.options.map((o) => o.id)).toContain(q.answer);
+    expect(questions.find((q) => q.id === "q-short")!.tap).toEqual({ termId: "carpal-bones", side: "right", hideName: true });
+  });
+
+  it("開く先（平面図・動きの図鑑）がある", () => {
+    const organs = fs.readFileSync("content/organs.json", "utf8");
+    const motions = fs.readFileSync("src/joint-motions.ts", "utf8");
+    const links = [...shapes.steps, ...joints.steps].flatMap((s) => (s as Linked).links ?? []);
+    expect(links.map((l) => l.href)).toEqual(["#/organs/tissues/compact-bone", "#/motions/shoulder-abd", "#/motions/hip-flex"]);
+    for (const { href } of links) {
+      const [, kind, a, b] = href.split("/");
+      if (kind === "organs") {
+        expect(organs).toContain(`"id": "${a}"`);
+        expect(organs).toContain(`"id": "${b}"`);
+      } else expect(motions).toContain(`id: "${a}"`);
+    }
+    const bad = { ...joints, steps: joints.steps.map((s) => (s.id === "intro" ? { ...s, links: [{ label: "x", href: "https://example.com" }] } : s)) } as Lesson;
+    expect(lessonProblems(bad).join("\n")).toContain("アドレスの形がちがう");
+  });
+
+  it("骨のつながりは、4つの面を相手の骨を重ねて見せ、名前→位置で確かめる", () => {
+    expect(joints.targetIds).toEqual(["glenoid-cavity", "head-of-humerus", "acetabulum", "head-of-femur"]);
+    const overlays = joints.steps.flatMap((s) => ("overlay" in s && s.overlay ? [[("targetId" in s ? s.targetId : ""), s.overlay.termId]] : []));
+    expect(overlays).toEqual([["glenoid-cavity", "humerus"], ["head-of-humerus", "scapula"], ["acetabulum", "femur"], ["head-of-femur", "hip-bone"]]);
+    expect(joints.checks.map((c) => [c.targetId, c.kind])).toEqual(joints.targetIds.map((id) => [id, "point"]));
+  });
+});

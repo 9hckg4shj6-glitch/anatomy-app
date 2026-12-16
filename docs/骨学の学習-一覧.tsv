@@ -2,7 +2,7 @@ termId	正式名	読み	英語	元unit	入門unit	難易度	of	parts	ピン	領�
 accessory-process	副突起	ふくとっき	accessory process	skel-pt-vertebra-types		2	lumbar-vertebrae	1	1点 r4mm		backRight			点		利用可
 acetabular-fossa	寛骨臼窩	かんこつきゅうか	acetabular fossa	skel-pt-hip-detail		2	hip-bone		1点 r9mm		backLeft		words-hollows	手がかり		利用可
 acetabular-notch	寛骨臼切痕	かんこつきゅうせっこん	acetabular notch	skel-pt-hip-detail		2	hip-bone		1点 r6mm		below		words-hollows	手がかり		利用可
-acetabulum	寛骨臼	かんこつきゅう	acetabulum	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r27mm				femur-upper hip-outer	手がかり・観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / ピンの球（半径27mm）が寛骨臼の底をこえて内側の面にもかかる。授業 hip-outer は面の向きでも判定する	要視点調整
+acetabulum	寛骨臼	かんこつきゅう	acetabulum	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r27mm				femur-upper hip-outer bone-joints	手がかり・観察＋名前→位置・観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / ピンの球（半径27mm）が寛骨臼の底をこえて内側の面にもかかる。授業 hip-outer は面の向きでも判定する	要視点調整
 acromial-angle	肩峰角	けんぽうかく	acromial angle	skel-pt-shoulder-detail		2	scapula		1点 r5mm		backRight			点		利用可
 acromial-end-of-clavicle	肩峰端	けんぽうたん	acromial end	skel-pt-shoulder		2	clavicle		1点 r12mm	あり	below			点		利用可
 acromion	肩峰	けんぽう	acromion	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r15mm	あり	above	shoulder-coronal	scapula-basics scapula-processes compare-scapula	手がかり・観察＋名前→位置・観察＋位置→名前		利用可
@@ -164,7 +164,7 @@ frontal-process-of-maxilla	前頭突起（上顎骨）	ぜんとうとっき	fro
 frontal-process-of-zygomatic-bone	前頭突起（頬骨）	ぜんとうとっき	frontal process of zygomatic bone	skel-pt-maxilla		3	zygomatic-bone		2点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 frontal-tuber	前頭結節	ぜんとうけっせつ	frontal tuber	skel-pt-calvaria		3	frontal-bone		1点 r12mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 glabella	眉間	みけん	glabella	skel-pt-calvaria		2	frontal-bone		1点 r7mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-glenoid-cavity	関節窩	かんせつか	glenoid cavity	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r19mm	あり		shoulder-coronal	scapula-basics compare-joints	観察＋位置→名前・観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す） / 授業 scapula-basics で右・右前から見えることを画面で確かめた（右後ろからは関節唇の縁しか見えない）	利用可
+glenoid-cavity	関節窩	かんせつか	glenoid cavity	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r19mm	あり		shoulder-coronal	scapula-basics compare-joints bone-joints	観察＋位置→名前・観察＋位置→名前・観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / 授業 scapula-basics で右・右前から見えることを画面で確かめた（右後ろからは関節唇の縁しか見えない）	利用可
 gluteal-surface-of-ilium	殿筋面	でんきんめん	gluteal surface of ilium	skel-pt-lower-more		3	hip-bone		3点 r13mm		backRight			面		利用可
 gluteal-tuberosity	殿筋粗面	でんきんそめん	gluteal tuberosity	skel-pt-femur		2	femur		1点 r10mm		backRight			面		利用可
 granular-foveolae	くも膜顆粒小窩	くもまくかりゅうしょうか	granular foveolae	skel-pt-cranial-posterior		2	parietal-bone		3点 r6mm		above			通路		利用可
@@ -188,9 +188,9 @@ groove-for-ulnar-nerve	尺骨神経溝	しゃっこつしんけいこう	groove 
 groove-for-vertebral-artery	椎骨動脈溝	ついこつどうみゃくこう	groove for vertebral artery	skel-pt-vertebra-detail		2	atlas		2点 r4mm		backRight			通路		利用可
 grooves-for-arteries	動脈溝	どうみゃくこう	grooves for arteries	skel-pt-cranial-inner-more		3	parietal-bone		5点 r5mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 hamate	有鈎骨	ゆうこうこつ	hamate	skel-hand		2		1			left	carpal-tunnel-section	hand	観察＋位置→名前（英語）		利用可
-head-of-femur	大腿骨頭	だいたいこっとう	head of femur	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r20mm	あり	above		femur-upper compare-joints	観察＋名前→位置・観察＋位置→名前		利用可
+head-of-femur	大腿骨頭	だいたいこっとう	head of femur	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r20mm	あり	above		femur-upper compare-joints bone-joints	観察＋名前→位置・観察＋位置→名前・観察＋名前→位置		利用可
 head-of-fibula	腓骨頭	ひこつとう	head of fibula	skel-pt-leg	b-skel-leg-parts	1	fibula		1点 r10mm	あり	above			点		利用可
-head-of-humerus	上腕骨頭	じょうわんこっとう	head of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r20mm	あり	above	shoulder-coronal	scapula-basics humerus-upper	手がかり・観察＋名前→位置		利用可
+head-of-humerus	上腕骨頭	じょうわんこっとう	head of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r20mm	あり	above	shoulder-coronal	scapula-basics humerus-upper bone-joints	手がかり・観察＋名前→位置・観察＋名前→位置		利用可
 head-of-mandible	下顎頭	かがくとう	head of mandible	skel-pt-mandible	b-skel-skull-parts	1	mandible		1点 r8mm	あり	backRight			点		利用可
 head-of-metacarpal	中手骨頭	ちゅうしゅこつとう	head of metacarpal bone	skel-pt-hand		2	metacarpals		5点 r7mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 head-of-metatarsal	中足骨頭	ちゅうそくこつとう	head of metatarsal bone	skel-pt-foot		2	metatarsals		5点 r9mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整

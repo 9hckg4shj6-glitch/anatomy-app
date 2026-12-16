@@ -316,6 +316,9 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (!step.skipTo.label) out.push(`${step.id}: とぶボタンの名前が無い`);
     if (stepIds.indexOf(step.skipTo.to) <= i) out.push(`${step.id}: とぶ先がこの節より後の節に無い: ${step.skipTo.to}`);
   }
+  for (const step of lesson.steps) for (const link of step.links ?? []) {
+    if (!link.label || !/^#\/(organs\/[a-z0-9-]+\/[a-z0-9-]+|motions\/[a-z0-9-]+)$/.test(link.href)) out.push(`${step.id}: 開く先の名前が無いか、アドレスの形がちがう: ${link.href}`);
+  }
   if (lesson.range && (lesson.kind !== "tour" || !lesson.range.title || !(lesson.range.size >= 1 && lesson.range.size <= 5))) out.push("全範囲から復習は全身をめぐるレッスンだけで、title と1〜5の size");
   return out;
 }

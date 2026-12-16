@@ -1,0 +1,407 @@
+{
+  "id": "bone-shapes",
+  "primer": true,
+  "revision": 1,
+  "boneId": "femur",
+  "title": "骨の形と内部構造",
+  "minutes": 5,
+  "summary": "長骨・短骨・扁平骨と、長骨の中",
+  "goal": "骨を形で長骨・短骨・扁平骨・不規則骨（と種子骨）に分け、長骨の骨端・骨幹と、緻密骨・海綿骨・骨髄腔の場所が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "femur",
+    "humerus",
+    "carpal-bones",
+    "tarsal-bones",
+    "scapula",
+    "sternum",
+    "ribs",
+    "neurocranium",
+    "vertebral-column",
+    "maxilla",
+    "patella",
+    "metacarpals",
+    "phalanges-hand"
+  ],
+  "checks": [],
+  "steps": [
+    {
+      "id": "kinds",
+      "kind": "intro",
+      "title": "骨を形で分ける",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "cue": "骨は形から、長骨・短骨・扁平骨・不規則骨の4つに分けます。膝蓋骨のような種子骨を加えることもあります。",
+      "more": [
+        "次の節から、それぞれの例の骨を光らせます。最後に、模型では見えない骨の中を図で見ます。"
+      ]
+    },
+    {
+      "id": "long",
+      "kind": "shape",
+      "title": "長骨（long bone）",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "humerus",
+        "radius",
+        "ulna",
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "cue": "幅より長さのある、管の形の骨。上腕骨・橈骨・尺骨・大腿骨・脛骨・腓骨のほか、中手骨・中足骨・指骨も長骨です。",
+      "alt": [
+        {
+          "id": "hand",
+          "label": "手の長骨を見る",
+          "focus": [
+            "metacarpals",
+            "phalanges-hand"
+          ],
+          "glow": [
+            "metacarpals",
+            "phalanges-hand"
+          ],
+          "cue": "小さくても、幅より長さのある中手骨と指骨は長骨です。大きさではなく形で分けます。"
+        },
+        {
+          "id": "back",
+          "label": "全身に戻す",
+          "focus": [],
+          "glow": [
+            "humerus",
+            "radius",
+            "ulna",
+            "femur",
+            "tibia",
+            "fibula"
+          ],
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "short",
+      "kind": "shape",
+      "title": "短骨（short bone）",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "carpal-bones",
+        "tarsal-bones"
+      ],
+      "cue": "縦・横・厚みがほぼ同じ、さいころに近い形の骨。手首の手根骨と足首の足根骨だけが短骨です。",
+      "alt": [
+        {
+          "id": "wrist",
+          "label": "手首に寄る",
+          "focus": [
+            "carpal-bones"
+          ],
+          "glow": [
+            "carpal-bones"
+          ],
+          "cue": "手根骨8個。どれも長さと幅がほぼ同じです。"
+        },
+        {
+          "id": "ankle",
+          "label": "足首に寄る",
+          "focus": [
+            "tarsal-bones"
+          ],
+          "glow": [
+            "tarsal-bones"
+          ],
+          "view": "above",
+          "cue": "足根骨7個。手根骨より大きくても、長さと幅がほぼ同じなので短骨です。"
+        },
+        {
+          "id": "all",
+          "label": "全身に戻す",
+          "focus": [],
+          "glow": [
+            "carpal-bones",
+            "tarsal-bones"
+          ],
+          "view": "front",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "flat",
+      "kind": "shape",
+      "title": "扁平骨（flat bone）",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "neurocranium",
+        "scapula",
+        "sternum",
+        "ribs"
+      ],
+      "cue": "うすく、たいてい曲がった板の形の骨。脳を包む頭蓋の骨・肩甲骨・胸骨・肋骨。",
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、肩甲骨のうすい板の形がよく分かります。"
+        }
+      ]
+    },
+    {
+      "id": "irregular",
+      "kind": "shape",
+      "title": "不規則骨（irregular bone）",
+      "scope": "whole",
+      "frame": "body",
+      "view": "right",
+      "glow": [
+        "vertebral-column",
+        "maxilla"
+      ],
+      "cue": "長い・短い・平たいのどれにも当てはまらない骨。椎骨と、上顎骨のように副鼻腔をもつ顔の骨の多くが不規則骨です。"
+    },
+    {
+      "id": "sesamoid",
+      "kind": "shape",
+      "title": "種子骨（sesamoid bone）",
+      "scope": "whole",
+      "frame": "body",
+      "view": "frontRight",
+      "glow": [
+        "patella"
+      ],
+      "cue": "腱の中にできる、ごまの種のような小さな丸い骨。膝蓋骨は、だれにでもある種子骨です。",
+      "more": [
+        "手や足の腱の中にも小さな種子骨があることがありますが、数は人によってちがいます。"
+      ]
+    },
+    {
+      "id": "parts",
+      "kind": "shape",
+      "title": "長骨のつくり",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cue": "右の大腿骨を取り出しました。両端のふくらんだ所が骨端（epiphysis）、そのあいだの管が骨幹（diaphysis）です。",
+      "more": [
+        "骨端の、ほかの骨と向き合う面は関節軟骨でおおわれます（模型には軟骨がありません）。それ以外の表面は骨膜（periosteum）がおおいます。"
+      ],
+      "alt": [
+        {
+          "id": "end",
+          "label": "上の骨端に寄る",
+          "closeUp": [
+            "head-of-femur",
+            "greater-trochanter",
+            "lesser-trochanter"
+          ],
+          "cue": "骨頭をふくむ、ふくらんだ上の端が骨端です。"
+        },
+        {
+          "id": "all",
+          "label": "骨全体に戻す",
+          "closeUp": null,
+          "cue": "骨端と骨端のあいだの、長い管が骨幹です。"
+        }
+      ]
+    },
+    {
+      "id": "inside",
+      "kind": "shape",
+      "title": "骨の中",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cue": "模型は外の形だけなので、中は図で見ます。外側は硬い緻密骨（compact bone）、骨端の中はすき間の多い海綿骨（spongy bone）、骨幹の中は空所の骨髄腔（medullary cavity）です。",
+      "more": [
+        "骨髄腔には黄色骨髄が入ります。血液をつくる赤色骨髄は、海綿骨のすき間に入ります。",
+        "扁平骨（頭蓋の骨など）は、2枚の緻密骨のあいだに海綿骨（板間層）がはさまった形です。"
+      ],
+      "links": [
+        {
+          "label": "図「緻密骨と骨単位」を開く",
+          "href": "#/organs/tissues/compact-bone"
+        }
+      ]
+    },
+    {
+      "id": "q-long",
+      "kind": "question",
+      "label": "大腿骨の形",
+      "title": "大腿骨は？",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "femur"
+      ],
+      "cue": "光っているのは大腿骨です。",
+      "question": "大腿骨は、どの形の骨？",
+      "options": [
+        {
+          "id": "long",
+          "label": "長骨"
+        },
+        {
+          "id": "short",
+          "label": "短骨"
+        },
+        {
+          "id": "flat",
+          "label": "扁平骨"
+        },
+        {
+          "id": "irregular",
+          "label": "不規則骨"
+        }
+      ],
+      "answer": "long",
+      "why": "幅より長さのある管の形なので長骨です。",
+      "wrong": "長さと幅をくらべましょう。大腿骨は幅よりずっと長い、管の形の骨です。"
+    },
+    {
+      "id": "q-short",
+      "kind": "question",
+      "label": "短骨を探す",
+      "title": "短骨はどこ？",
+      "scope": "whole",
+      "view": "front",
+      "glow": [],
+      "cue": "本人の右手を前から見ています（手のひらが前）。",
+      "question": "手首にある短骨を、1つタップしてください。",
+      "tap": {
+        "termId": "carpal-bones",
+        "side": "right",
+        "hideName": true
+      },
+      "why": "手首の手根骨8個が短骨です（足では足根骨）。手のひらの中手骨と指の骨は、小さくても長骨です。",
+      "wrong": "短骨は、手首の小さな、さいころに近い形の骨（手根骨）です。手のひらの中手骨と指の骨は長骨です。",
+      "focus": [
+        "carpal-bones",
+        "metacarpals"
+      ],
+      "side": "right"
+    },
+    {
+      "id": "q-flat",
+      "kind": "question",
+      "label": "肩甲骨の形",
+      "title": "肩甲骨は？",
+      "scope": "whole",
+      "frame": "body",
+      "view": "back",
+      "glow": [
+        "scapula"
+      ],
+      "cue": "光っているのは肩甲骨です。",
+      "question": "肩甲骨は、どの形の骨？",
+      "options": [
+        {
+          "id": "long",
+          "label": "長骨"
+        },
+        {
+          "id": "short",
+          "label": "短骨"
+        },
+        {
+          "id": "flat",
+          "label": "扁平骨"
+        },
+        {
+          "id": "irregular",
+          "label": "不規則骨"
+        }
+      ],
+      "answer": "flat",
+      "why": "うすい板の形なので扁平骨です。",
+      "wrong": "厚みを見ましょう。肩甲骨はうすい三角形の板です。"
+    },
+    {
+      "id": "q-irregular",
+      "kind": "question",
+      "label": "椎骨の形",
+      "title": "椎骨は？",
+      "scope": "whole",
+      "frame": "body",
+      "view": "right",
+      "glow": [
+        "vertebral-column"
+      ],
+      "cue": "光っているのは脊柱（椎骨が積み重なった柱）です。",
+      "question": "1個の椎骨は、どの形の骨？",
+      "options": [
+        {
+          "id": "long",
+          "label": "長骨"
+        },
+        {
+          "id": "short",
+          "label": "短骨"
+        },
+        {
+          "id": "flat",
+          "label": "扁平骨"
+        },
+        {
+          "id": "irregular",
+          "label": "不規則骨"
+        }
+      ],
+      "answer": "irregular",
+      "why": "椎体・椎弓・突起が組み合わさった、決まった形に当てはまらない骨なので不規則骨です。",
+      "wrong": "椎骨は長い・短い・平たいのどれにも当てはまらない、突起の多い骨です。"
+    },
+    {
+      "id": "q-inside",
+      "kind": "question",
+      "label": "骨幹の中",
+      "title": "骨幹の中は？",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cue": "右の大腿骨を見ています。",
+      "question": "長骨の骨幹の中の空所（黄色骨髄が入る所）は？",
+      "options": [
+        {
+          "id": "cavity",
+          "label": "骨髄腔"
+        },
+        {
+          "id": "spongy",
+          "label": "海綿骨"
+        },
+        {
+          "id": "epiphysis",
+          "label": "骨端"
+        },
+        {
+          "id": "periosteum",
+          "label": "骨膜"
+        }
+      ],
+      "answer": "cavity",
+      "why": "骨幹の中の空所が骨髄腔です。海綿骨はおもに骨端の中、骨膜は骨の表面をおおう膜です。",
+      "wrong": "海綿骨は骨端の中、骨膜は表面の膜、骨端は両端のふくらみです。骨幹の中の空所の名前を選びましょう。"
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "cue": "長骨は管の形（大腿骨・上腕骨・指骨）、短骨はさいころの形（手根骨・足根骨）、扁平骨は板の形（頭蓋・肩甲骨・胸骨・肋骨）、不規則骨はそれ以外（椎骨）。長骨は骨端と骨幹で、中は緻密骨・海綿骨・骨髄腔。"
+    }
+  ]
+}

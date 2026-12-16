@@ -422,6 +422,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
     moreBox(step.more ?? [], term),
+    step.links?.length ? h("div", { class: "ost-actions ost-links" }, ...step.links.map((link) => h("a", { class: "ghost-button", href: link.href }, link.label))) : "",
+    step.links?.length ? h("p", { class: "muted" }, "開いた画面から戻ると、この節から続きます。") : "",
     skip ? h("div", { class: "ost-actions ost-skip" }, skip) : "",
     h("div", { class: "nav-row" }, back, next),
   );
@@ -686,7 +688,8 @@ async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
         return;
       }
       const elements = ctx.index.terms[step.tap!.termId]?.elements ?? [];
-      const name = tapTerm?.ja ?? "骨";
+      // 名前が答えになる問い（「短骨を1つ」）は、案内に骨の名前を出さない
+      const name = step.tap!.hideName ? "骨" : tapTerm?.ja ?? "骨";
       const status = h("p", { class: "tap-status", "aria-live": "polite" }, `${name}の上をタップしてください（回す・拡大もできます）`);
       const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
       let selected: { element: string; point: Vec3 } | null = null;

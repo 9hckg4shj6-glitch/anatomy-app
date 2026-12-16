@@ -1,0 +1,257 @@
+{
+  "id": "bone-joints",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "scapula",
+  "bones": [
+    "humerus",
+    "hip-bone",
+    "femur"
+  ],
+  "title": "骨のつながり",
+  "minutes": 5,
+  "summary": "関節窩と上腕骨頭、寛骨臼と大腿骨頭",
+  "goal": "肩と股関節で向き合う面（関節窩と上腕骨頭、寛骨臼と大腿骨頭）を、相手の骨を重ねて探し、場所が分かる",
+  "targetIds": [
+    "glenoid-cavity",
+    "head-of-humerus",
+    "acetabulum",
+    "head-of-femur"
+  ],
+  "contextIds": [
+    "scapula",
+    "humerus",
+    "hip-bone",
+    "femur"
+  ],
+  "steps": [
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "向き合う面",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "scapula",
+        "humerus",
+        "hip-bone",
+        "femur"
+      ],
+      "side": "right",
+      "cue": "骨と骨は、向き合う面でつながります（関節）。肩と股関節は、丸い頭がくぼみにはまる球関節。相手の骨を重ねたり消したりして、接する面を探しましょう。",
+      "more": [
+        "向き合う面は関節軟骨でおおわれ、こすれを減らします（模型には軟骨がありません）。",
+        "光っているのは、本人の右の肩甲骨・上腕骨と、寛骨・大腿骨です。"
+      ]
+    },
+    {
+      "id": "glenoid",
+      "kind": "landmark",
+      "targetId": "glenoid-cavity",
+      "title": "肩1　関節窩",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "glenoid-cavity"
+      ],
+      "cue": "肩甲骨の外側の、浅く小さなくぼみが関節窩です。上腕骨を重ねて、向き合う頭を確かめましょう。",
+      "overlay": {
+        "termId": "humerus",
+        "label": "上腕骨を重ねる",
+        "cue": "上腕骨頭が関節窩に向き合います。くぼみが浅いので、肩は大きく動けます。もう一度押すと上腕骨を消します。"
+      }
+    },
+    {
+      "id": "humeral-head",
+      "kind": "landmark",
+      "targetId": "head-of-humerus",
+      "bone": "humerus",
+      "title": "肩2　上腕骨頭",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "head-of-humerus"
+      ],
+      "cue": "上腕骨の上の端の、内側を向く半球が上腕骨頭です。肩甲骨を重ねて、関節窩と向き合う面を探しましょう。",
+      "overlay": {
+        "termId": "scapula",
+        "label": "肩甲骨を重ねる",
+        "cue": "上腕骨頭の大きな面のうち、関節窩と向き合うのはごく一部です。もう一度押すと肩甲骨を消します。"
+      },
+      "links": [
+        {
+          "label": "動きの図鑑で「腕を横に上げる」",
+          "href": "#/motions/shoulder-abd"
+        }
+      ]
+    },
+    {
+      "id": "acetabulum",
+      "kind": "landmark",
+      "targetId": "acetabulum",
+      "bone": "hip-bone",
+      "title": "股1　寛骨臼",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "acetabulum"
+      ],
+      "cue": "寛骨の外側の、深いおわんの形のくぼみが寛骨臼です。大腿骨を重ねて、はまる頭を確かめましょう。",
+      "overlay": {
+        "termId": "femur",
+        "label": "大腿骨を重ねる",
+        "cue": "大腿骨頭が寛骨臼に深くはまります。体重を支える股関節は、はずれにくい形です。もう一度押すと大腿骨を消します。"
+      }
+    },
+    {
+      "id": "femoral-head",
+      "kind": "landmark",
+      "targetId": "head-of-femur",
+      "bone": "femur",
+      "title": "股2　大腿骨頭",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter"
+      ],
+      "glow": [
+        "head-of-femur"
+      ],
+      "cue": "大腿骨の上の端の、内側上を向く球に近い頭が大腿骨頭です。寛骨を重ねて、包まれる面を探しましょう。",
+      "overlay": {
+        "termId": "hip-bone",
+        "label": "寛骨を重ねる",
+        "cue": "大腿骨頭の大部分が、寛骨臼に包まれます。もう一度押すと寛骨を消します。"
+      },
+      "links": [
+        {
+          "label": "動きの図鑑で「腿を前へ上げる」",
+          "href": "#/motions/hip-flex"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "cue": "向き合う4つの面を、自分で探してみましょう。骨は問題ごとに替わります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "checks": [
+        "find-glenoid",
+        "find-humeral-head",
+        "find-acetabulum",
+        "find-femoral-head"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [
+        "glenoid-cavity",
+        "head-of-humerus",
+        "acetabulum",
+        "head-of-femur"
+      ],
+      "cue": "肩は関節窩（浅い）と上腕骨頭、股関節は寛骨臼（深い）と大腿骨頭。浅いくぼみは大きく動き、深いくぼみははずれにくい。",
+      "more": [
+        "下の名前を押すと、その面をもう一度見られます。"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-glenoid",
+      "kind": "point",
+      "targetId": "glenoid-cavity",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "hint": "肩甲骨の外側（腕の方）の端の、浅いくぼみです。",
+      "feedback": "外側の端の浅いくぼみが関節窩。上腕骨頭と向き合います。",
+      "generic": "肩甲骨の外側の端で、上腕骨頭と向き合う浅いくぼみを探しましょう。"
+    },
+    {
+      "id": "find-humeral-head",
+      "kind": "point",
+      "targetId": "head-of-humerus",
+      "view": "frontLeft",
+      "practiceViews": [
+        "back"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "surgical-neck"
+      ],
+      "hint": "上の端の、内側を向く丸くなめらかな半球です。",
+      "feedback": "内側を向く半球が上腕骨頭。関節窩と向き合います。",
+      "confusions": {
+        "greater-tubercle": "そこは大結節（外側の高まり）です。関節窩と向き合うのは、内側を向く丸い所です。",
+        "lesser-tubercle": "そこは小結節（前の小さな高まり）です。関節窩と向き合うのは、内側を向く丸い所です。",
+        "surgical-neck": "そこは外科頚（細くなった所）です。もっと上の、丸い所が上腕骨頭です。"
+      },
+      "generic": "上の端の、内側を向く丸くなめらかな所を探しましょう。"
+    },
+    {
+      "id": "find-acetabulum",
+      "kind": "point",
+      "targetId": "acetabulum",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "寛骨の外側の、深い半球の形のくぼみです。",
+      "feedback": "外側の深いくぼみが寛骨臼。大腿骨頭がはまります。",
+      "confusions": {
+        "obturator-foramen": "そこは閉鎖孔（下の大きな孔）です。そのすぐ上の、深いくぼみを探しましょう。",
+        "iliac-crest": "そこは腸骨稜（上の縁）です。もっと下の、外側の深いくぼみを探しましょう。"
+      },
+      "generic": "寛骨の外側の面で、大腿骨頭がはまる深いくぼみを探しましょう。"
+    },
+    {
+      "id": "find-femoral-head",
+      "kind": "point",
+      "targetId": "head-of-femur",
+      "view": "front",
+      "practiceViews": [
+        "left"
+      ],
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter"
+      ],
+      "hint": "上の端の、内側を向く球の形の所です。",
+      "feedback": "内側を向く球の形の所が大腿骨頭。寛骨臼にはまります。",
+      "confusions": {
+        "greater-trochanter": "そこは大転子（外側の出っ張り）です。反対の内側の、球の形の所を探しましょう。",
+        "neck-of-femur": "そこは大腿骨頚（細い所）です。頚の先の、球の形の所が大腿骨頭です。",
+        "lesser-trochanter": "そこは小転子（後ろ内側の小さな出っ張り）です。もっと上の、球の形の所を探しましょう。"
+      },
+      "generic": "上の端の、なめらかな球の形の所を探しましょう。"
+    }
+  ]
+}

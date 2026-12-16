@@ -102,6 +102,11 @@ export interface ObserveStep extends StepBase {
    * 「次へ」とは別に、先の節へとぶボタン（総まとめの「まず思い出す」＝名前を見ずに思い出す節へ）。to はこの節より後の節の ID
    */
   skipTo?: { label: string; to: string };
+  /**
+   * ほかの画面で開く（臓器の図の平面図 #/organs/<臓器>/<図>・動きの図鑑 #/motions/<ID>）。戻るとこの節から続く
+   * （模型に無い骨の中のつくり・関節の動き）。教材の検査で、開く先があるかを確かめる
+   */
+  links?: { label: string; href: string }[];
 }
 
 /**
@@ -178,7 +183,8 @@ export interface QuestionStep extends StepBase {
   /** まとめの一覧に出す短い名前（「本人の右」） */
   label: string;
   question: string;
-  tap?: { termId: string; side: "right" };
+  /** 3Dでその骨をタップ。hideName は案内に骨の名前を出さない（「短骨を1つ」のように、名前が答えになる問い） */
+  tap?: { termId: string; side: "right"; hideName?: boolean };
   options?: { id: string; label: string }[];
   answer?: string;
   /** 正解の根拠（答えのあとにいつも出す） */

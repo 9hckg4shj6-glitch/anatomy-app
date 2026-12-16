@@ -91,15 +91,15 @@ describe("骨学の学習の教材", () => {
     expect(ids("Acromion")).toEqual(["scapula-processes", "compare-scapula"]);
     // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
     // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
-    expect(ids("大腿骨")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
-    expect(ids("femur")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "compare-joints"]);
+    expect(ids("大腿骨")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "hip-outer", "compare-joints", "bone-joints"]);
+    expect(ids("femur")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "compare-joints", "bone-joints"]);
     expect(ids("舟状骨")).toEqual(["hand", "foot"]);
     expect(ids("navicular")).toEqual(["foot"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows"]);
     expect(ids("上後腸骨棘")).toEqual(["words-read"]);
     expect(ids("上腕骨").filter((id) => id.startsWith("words"))).toEqual([]);
-    expect(ids("寛骨臼")).toEqual(["hip-outer", "compare-joints"]);
+    expect(ids("寛骨臼")).toEqual(["hip-outer", "compare-joints", "bone-joints"]);
     expect(ids("存在しない骨")).toEqual([]);
   });
 
@@ -154,7 +154,7 @@ describe("骨学の学習の教材", () => {
 
   it("ことば・見分けるの授業: 目印は授業の骨の部位か骨1本で、目印ごとに教える節と問題が1つずつ。最後は思い出す節とまとめ", async () => {
     const deepen = catalog.filter((entry) => entry.kind === "words" || entry.kind === "compare");
-    expect(deepen.map((entry) => entry.id)).toEqual(["words-read", "words-ridges", "words-hollows", "compare-scapula", "compare-joints", "compare-forearm"]);
+    expect(deepen.map((entry) => entry.id)).toEqual(["words-read", "words-ridges", "words-hollows", "compare-scapula", "compare-joints", "compare-forearm", "bone-joints"]);
     for (const entry of deepen) {
       const { lesson } = await loadLesson(entry.id);
       expect(lesson!.kind, entry.id).toBe(entry.kind);

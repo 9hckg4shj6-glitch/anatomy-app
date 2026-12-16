@@ -178,6 +178,9 @@ export function lessonProblems(lesson: Lesson): string[] {
   return out;
 }
 
+/** 節から開くほかの画面（臓器の図の平面図・動きの図鑑）のアドレスの形。開く先があるかはテストで確かめる */
+export const LINK_PATTERN = /^#\/(organs\/[a-z0-9-]+\/[a-z0-9-]+|motions\/[a-z0-9-]+)$/;
+
 /** 先の節へとぶボタン（skipTo）は、この節より後の節へ。全範囲から復習（range）は全身をめぐるレッスンだけで、1〜5問 */
 function skipProblems(lesson: Lesson): string[] {
   const out: string[] = [];
@@ -187,6 +190,9 @@ function skipProblems(lesson: Lesson): string[] {
     if (!skip) continue;
     if (!skip.label) out.push(`${step.id}: とぶボタンの名前が無い`);
     if (ids.indexOf(skip.to) <= i) out.push(`${step.id}: とぶ先がこの節より後の節に無い: ${skip.to}`);
+  }
+  for (const step of lesson.steps) for (const link of "links" in step ? step.links ?? [] : []) {
+    if (!link.label || !LINK_PATTERN.test(link.href)) out.push(`${step.id}: 開く先の名前が無いか、アドレスの形がちがう: ${link.href}`);
   }
   if (lesson.range) {
     if (lesson.kind !== "tour") out.push("全範囲から復習は全身をめぐるレッスンだけ");
