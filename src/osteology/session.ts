@@ -1,6 +1,6 @@
 import type { ViewName } from "../point-views";
 import { checksOf } from "./catalog";
-import type { Check, Lesson, Step } from "./types";
+import type { Check, Lesson, QuestionStep, Step } from "./types";
 
 /**
  * 骨学の学習の進み具合（1つの授業ごと。端末の db.settings に osteology.progress.v1.<授業ID> で保存。src/osteology/progress.ts）。
@@ -47,16 +47,24 @@ export interface Progress {
   terms: Record<string, TermRecord>;
   /** 向きを確かめる節の答え（講座の中だけ） */
   orient: { correct: boolean; at: string } | null;
+  /** 問いの節（初めての骨学）の初めの答え。節の ID ごと（講座の中だけ。2回目からは書きかえない） */
+  answers: Record<string, QuestionAnswer>;
   /** 答える前に使ったヒント（読み直しても自力の答えに戻さない） */
   pending: { checkId: string; hints: number } | null;
   completedAt: string | null;
   updatedAt: string;
 }
 
+/** 問いの節の答え。sample は「答えを見る」で見たもの */
+export interface QuestionAnswer {
+  outcome: "correct" | "wrong" | "sample";
+  at: string;
+}
+
 export function newProgress(lesson: Lesson, now: Date): Progress {
   return {
     schemaVersion: 1, lessonId: lesson.id, revision: lesson.revision, currentStepId: lesson.steps[0].id, currentCheckId: null,
-    visitedStepIds: [], firstResults: {}, practiceResults: {}, terms: {}, orient: null, pending: null, completedAt: null, updatedAt: now.toISOString(),
+    visitedStepIds: [], firstResults: {}, practiceResults: {}, terms: {}, orient: null, answers: {}, pending: null, completedAt: null, updatedAt: now.toISOString(),
   };
 }
 
@@ -78,8 +86,12 @@ export function parseProgress(value: unknown, lesson: Lesson, now: Date): Progre
     visitedStepIds: (value.visitedStepIds as unknown[]).filter((id): id is string => typeof id === "string" && stepIds.has(id)),
   };
   if (progress.revision !== lesson.revision) {
-    Object.assign(progress, { revision: lesson.revision, firstResults: {}, practiceResults: {}, pending: null, currentCheckId: null, completedAt: null, orient: null });
+    Object.assign(progress, { revision: lesson.revision, firstResults: {}, practiceResults: {}, pending: null, currentCheckId: null, completedAt: null, orient: null, answers: {} });
   }
+  // 問いの節の答え（前からある記録には無い）。今ある問いの節の、形の合うものだけ
+  const questions = new Set(lesson.steps.filter((step) => step.kind === "question").map((step) => step.id));
+  progress.answers = Object.fromEntries(Object.entries(isRecord(progress.answers) ? progress.answers : {})
+    .filter(([id, value]) => questions.has(id) && isRecord(value) && ["correct", "wrong", "sample"].includes(value.outcome as string) && typeof value.at === "string"));
   progress.firstResults = Object.fromEntries(Object.entries(progress.firstResults).filter(([id]) => checkIds.has(id)));
   progress.practiceResults = Object.fromEntries(Object.entries(progress.practiceResults).filter(([id]) => checkIds.has(id)));
   if (progress.currentCheckId && !checkIds.has(progress.currentCheckId)) progress.currentCheckId = null;
@@ -117,6 +129,21 @@ export function visit(lesson: Lesson, progress: Progress, stepId: string, now: D
     completedAt: step.kind === "wrap" ? (progress.completedAt ?? at) : progress.completedAt,
     updatedAt: at,
   };
+}
+
+/** 問いの節に答えた（初めの答えだけを残す。もう答えていれば変えない） */
+export function answerQuestion(progress: Progress, stepId: string, outcome: QuestionAnswer["outcome"], now: Date): Progress {
+  if (progress.answers[stepId]) return progress;
+  const at = now.toISOString();
+  return { ...progress, answers: { ...progress.answers, [stepId]: { outcome, at } }, updatedAt: at };
+}
+
+/** 問いの節の結果（まとめの一覧。答えていない問いは none） */
+export function questionResults(lesson: Lesson, progress: Progress): { step: QuestionStep; result: ResultKind }[] {
+  return lesson.steps.filter((step): step is QuestionStep => step.kind === "question").map((step) => {
+    const answer = progress.answers[step.id];
+    return { step, result: !answer ? "none" : answer.outcome === "correct" ? "self" : answer.outcome === "sample" ? "sample" : "unsure" };
+  });
 }
 
 /** 思い出す節で、次に出す問題（まだ初めの答えの無いもの。全部答えたら null） */

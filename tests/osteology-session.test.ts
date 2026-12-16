@@ -1,5 +1,7 @@
+import primerJson from "../content/osteology/intro/first-steps.json";
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import {
+  answerQuestion, questionResults,
   answer, lessonState, missedChecks, newProgress, nextCheck, nextStepId, parseProgress, pickNow, prevStepId, recheckChecks, selfAnswer, startCheck, useHint, visit, wrapSummary,
   type Attempt,
 } from "../src/osteology/session";
@@ -9,6 +11,41 @@ const lesson = scapulaJson as unknown as Lesson;
 const at = new Date("2026-12-15T01:00:00Z");
 const check = (id: string) => lesson.checks.find((c) => c.id === id)!;
 const attempt = (outcome: Attempt["outcome"], assisted = false, when = at): Attempt => ({ outcome, assisted, at: when.toISOString() });
+
+describe("初めての骨学の問いの節（講座の中だけ）", () => {
+  const primer = primerJson as unknown as Lesson;
+  it("初めの答えだけを残し、読み直しても同じ。まとめは自分で正解・まちがい・見た・未回答を分ける", () => {
+    let p = newProgress(primer, at);
+    expect(p.answers).toEqual({});
+    p = answerQuestion(p, "q-right", "wrong", at);
+    p = answerQuestion(p, "q-right", "correct", at);
+    expect(p.answers["q-right"].outcome).toBe("wrong");
+    p = answerQuestion(p, "q-back", "correct", at);
+    p = answerQuestion(p, "q-lateral", "sample", at);
+    const back = parseProgress(JSON.parse(JSON.stringify(p)), primer, at)!;
+    expect(back.answers).toEqual(p.answers);
+    expect(questionResults(primer, back).map(({ step, result }) => [step.id, result])).toEqual([
+      ["q-right", "unsure"], ["q-back", "self"], ["q-lateral", "sample"], ["q-proximal", "none"],
+    ]);
+  });
+
+  it("前からある記録（answers が無い）も読め、知らない節・形の合わない答えは捨てる。版が上がったら消す", () => {
+    const old = { ...newProgress(primer, at) } as Record<string, unknown>;
+    delete old.answers;
+    expect(parseProgress(old, primer, at)!.answers).toEqual({});
+    const odd = { ...newProgress(primer, at), answers: { "q-back": { outcome: "correct", at: at.toISOString() }, gone: { outcome: "correct", at: at.toISOString() }, "q-right": { outcome: "maybe", at: 1 } } };
+    expect(Object.keys(parseProgress(odd, primer, at)!.answers)).toEqual(["q-back"]);
+    expect(parseProgress(odd, { ...primer, revision: primer.revision + 1 }, at)!.answers).toEqual({});
+  });
+
+  it("はじめての人の今やることは初めての骨学。肩甲骨を始めた人には、その続きを", () => {
+    const items = [{ id: "first-steps", progress: null }, { id: "scapula-basics", progress: null }, { id: "scapula-processes", progress: null }];
+    expect(pickNow(items)?.item.id).toBe("first-steps");
+    const done = { ...visit(lesson, newProgress(lesson, at), "wrap", at) };
+    const started = [items[0], { id: "scapula-basics", progress: done }, items[2]];
+    expect(pickNow(started)?.item.id).toBe("scapula-processes");
+  });
+});
 
 describe("骨学の学習の進み方", () => {
   it("初めは最初の節、前後へ移れて、まとめを見たら終わり", () => {

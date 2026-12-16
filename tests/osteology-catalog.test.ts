@@ -46,6 +46,7 @@ describe("骨学の学習の教材", () => {
 
   it("どの授業も: 目印はその骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
     for (const entry of catalog) {
+      if (entry.primer) continue;
       const { lesson } = await loadLesson(entry.id);
       expect(lesson!.targetIds, entry.id).toEqual(entry.targetIds);
       expect(lesson!.targetIds.length, entry.id).toBeGreaterThanOrEqual(2);
@@ -68,7 +69,9 @@ describe("骨学の学習の教材", () => {
 
   it("目次: 部位の見出しにみな入り、「次へ」は目次の順（最後は無し）", () => {
     for (const entry of catalog) expect(regions.some((region) => region.id === entry.region), entry.id).toBe(true);
-    expect(nextEntry("scapula-basics")?.id).toBe(catalog[1].id);
+    expect(catalog[0].id).toBe("first-steps");
+    expect(nextEntry("first-steps")?.id).toBe("scapula-basics");
+    expect(nextEntry("scapula-basics")?.id).toBe(catalog[catalog.findIndex((entry) => entry.id === "scapula-basics") + 1].id);
     expect(nextEntry(catalog.at(-1)!.id)).toBeNull();
     expect(nextEntry("nothing")).toBeNull();
   });
@@ -86,6 +89,55 @@ describe("骨学の学習の教材", () => {
     expect(ids("femur")).toEqual(["femur-upper", "femur-lower"]);
     expect(ids("寛骨臼")).toEqual(["hip-outer"]);
     expect(ids("存在しない骨")).toEqual([]);
+  });
+
+  it("初めての骨学: いちばん初めにあり、目印・確認の問題を持たず、問いの節で向きの言葉を確かめる", async () => {
+    const entry = entryOf("first-steps")!;
+    expect(entry.primer).toBe(true);
+    expect(entry.region).toBe("intro");
+    const { lesson, problems } = await loadLesson("first-steps");
+    expect(problems).toEqual([]);
+    expect(lesson!.primer).toBe(true);
+    expect(lesson!.targetIds).toEqual([]);
+    expect(lesson!.checks).toEqual([]);
+    const questions = lesson!.steps.filter((step) => step.kind === "question");
+    expect(questions.map((step) => step.id)).toEqual(["q-right", "q-back", "q-lateral", "q-proximal"]);
+    // 本人の右は3Dのタップ、ほかは言葉を選ぶ（正解は解剖学的正位で決まる向き）
+    expect(questions.map((step) => (step.kind === "question" ? step.tap?.termId ?? step.answer : ""))).toEqual(["humerus", "posterior", "lateral", "proximal"]);
+    // 教える言葉は共通の語（右・左・上・下・前・後・内側・外側・近位・遠位）
+    const words = lesson!.steps.flatMap((step) => ("words" in step ? step.words ?? [] : []));
+    expect(words).toEqual(["right", "left", "superior", "inferior", "anterior", "posterior", "medial", "lateral", "proximal", "distal"]);
+    for (const id of words) expect(termById.get(id)?.system, id).toBe("basics");
+    // 問いの前に、その言葉を教える節がある（教えていない言葉を問わない）
+    const at = (id: string) => lesson!.steps.findIndex((step) => step.id === id);
+    expect(at("right")).toBeLessThan(at("q-right"));
+    expect(at("updown")).toBeLessThan(at("q-back"));
+    expect(at("medial")).toBeLessThan(at("q-lateral"));
+    expect(at("proximal")).toBeLessThan(at("q-proximal"));
+    expect(lesson!.steps.at(-1)?.kind).toBe("wrap");
+    // 骨の名前で探しても出ない（例に使う上腕骨は骨のレッスンへ）。向きの言葉では出る
+    expect(lessonMatches(entry, "上腕骨")).toBe(false);
+    expect(lessonMatches(entry, "向き")).toBe(true);
+  });
+
+  it("問いの節の壊れ方も見つける（正解の欠け・タップと選択肢の両方・部位をタップ）", async () => {
+    const primer = (await loadLesson("first-steps")).lesson!;
+    const question = (l: Lesson) => l.steps.find((step) => step.kind === "question" && !!step.options)! as Extract<Lesson["steps"][number], { kind: "question" }>;
+    const tapped = (l: Lesson) => l.steps.find((step) => step.kind === "question" && !!step.tap)! as Extract<Lesson["steps"][number], { kind: "question" }>;
+    const cases: [string, (lesson: Lesson) => void, RegExp][] = [
+      ["正解が無い", (l) => { question(l).answer = "nothing"; }, /正解がちょうど1つ無い/],
+      ["両方", (l) => { tapped(l).options = [{ id: "a", label: "a" }]; }, /どちらか1つ/],
+      ["部位をタップ", (l) => { tapped(l).tap = { termId: "greater-tubercle", side: "right" }; }, /タップで答える骨の語が無い/],
+      ["言葉の語が無い", (l) => { const step = l.steps.find((s) => "words" in s && s.words); if (step && "words" in step) step.words = ["no-such-term"]; }, /言葉の語が無い: no-such-term/],
+      ["目印を足す", (l) => l.targetIds.push("greater-tubercle"), /初めての骨学に目印/],
+    ];
+    const byId = new Map(loadData().terms.map((term: { id: string }) => [term.id, term]));
+    for (const [name, broke, message] of cases) {
+      const lesson = structuredClone(primer);
+      broke(lesson);
+      expect(lessonProblems(lesson).join("\n"), name).toMatch(message);
+      expect(scriptProblems(lesson, byId, pins).join("\n"), name).toMatch(message);
+    }
   });
 
   it("目次に無い授業・おかしなアドレスは開かない", async () => {

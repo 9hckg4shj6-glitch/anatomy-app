@@ -2,7 +2,9 @@ import indexJson from "../../content/osteology/index.json";
 import { pins, termById } from "../content";
 import { fold, normalize, romajiToKana } from "../search";
 import { VIEW_DIRECTIONS } from "../point-views";
-import type { CatalogEntry, Check, Lesson, Step } from "./types";
+import type { AltView, CatalogEntry, Check, Frame, Lesson, QuestionStep, Step } from "./types";
+
+const FRAMES: Frame[] = ["body", "upper", "arms"];
 
 /**
  * 骨学の学習の目次と授業の読み込み。目次（content/osteology/index.json）は小さいので一緒に読み、授業の本体は開いたときに読む。
@@ -20,7 +22,8 @@ function searchText(entry: CatalogEntry): string {
   let text = searchTexts.get(entry.id);
   if (text === undefined) {
     const words = [entry.title, entry.summary];
-    for (const id of [entry.boneId, ...entry.targetIds]) {
+    // 初めての骨学は、例に使う骨（上腕骨）の名前では出さない（骨の名前で探す人には骨のレッスンを）
+    for (const id of entry.primer ? [] : [entry.boneId, ...entry.targetIds]) {
       const term = termById.get(id);
       if (term) words.push(term.ja, term.yomi, term.en, ...(term.jaAlt ?? []), ...(term.enAlt ?? []));
     }
@@ -79,10 +82,15 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (steps.has(step.id)) out.push(`節の ID が重複: ${step.id}`);
     steps.add(step.id);
     for (const view of viewsOf(step)) if (!(view in VIEW_DIRECTIONS)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
-    for (const id of [...(step.glow ?? []), ...("alt" in step ? (step.alt ?? []).flatMap((alt) => alt.glow ?? []) : [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    for (const frame of [step.frame, ...altsOf(step).map((alt) => alt.frame)]) if (frame && !FRAMES.includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
+    for (const id of [...(step.glow ?? []), ...altsOf(step).flatMap((alt) => alt.glow ?? [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    for (const id of "words" in step ? step.words ?? [] : []) if (!known(id)) out.push(`${step.id}: 言葉の語が無い: ${id}`);
+    if (step.kind === "question") out.push(...questionProblems(step));
     for (const id of closeUpsOf(step)) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
+  if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
+  if (lesson.primer && !lesson.steps.some((step) => step.kind === "question")) out.push("初めての骨学に問いの節が無い");
   const checks = new Set<string>();
   for (const check of lesson.checks) {
     if (checks.has(check.id)) out.push(`問題の ID が重複: ${check.id}`);
@@ -92,17 +100,36 @@ export function lessonProblems(lesson: Lesson): string[] {
   return out;
 }
 
+/** 節の中で切りかえる別の向き（見る節の alt・問いの節の compare） */
+function altsOf(step: Step): AltView[] {
+  if (step.kind === "question") return step.compare ?? [];
+  return "alt" in step ? step.alt ?? [] : [];
+}
+
 function closeUpsOf(step: Step): string[] {
   const ids = [...(step.closeUp ?? [])];
-  if ("alt" in step) for (const alt of step.alt ?? []) ids.push(...(alt.closeUp ?? []));
+  for (const alt of altsOf(step)) ids.push(...(alt.closeUp ?? []));
   return ids;
 }
 
 function viewsOf(step: Step): string[] {
   const views = [step.view];
   if (step.kind === "orient") views.push(step.askView, ...step.options.map((option) => option.view));
-  if ("alt" in step) for (const alt of step.alt ?? []) if (alt.view) views.push(alt.view);
+  for (const alt of altsOf(step)) if (alt.view) views.push(alt.view);
   return views;
+}
+
+/** 問いの節: タップか選ぶかのどちらか1つ。選ぶなら正解がちょうど1つ。タップは骨の語（ピンの部位ではない） */
+function questionProblems(step: QuestionStep): string[] {
+  const out: string[] = [];
+  if (!!step.tap === !!step.options) out.push(`${step.id}: タップ（tap）か選択肢（options）のどちらか1つにする`);
+  if (step.tap && (!termById.has(step.tap.termId) || termById.get(step.tap.termId)?.of)) out.push(`${step.id}: タップで答える骨の語が無い: ${step.tap.termId}`);
+  if (step.options) {
+    if (step.options.filter((option) => option.id === step.answer).length !== 1) out.push(`${step.id}: 選択肢に正解がちょうど1つ無い`);
+    if (new Set(step.options.map((option) => option.id)).size !== step.options.length) out.push(`${step.id}: 選択肢が重複`);
+  }
+  if (!step.question || !step.why || !step.wrong || !step.label) out.push(`${step.id}: 問い・根拠・まちがいの説明・名前のどれかが無い`);
+  return out;
 }
 
 function checkProblems(lesson: Lesson, check: Check): string[] {

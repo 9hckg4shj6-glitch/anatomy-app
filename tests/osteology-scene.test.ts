@@ -69,7 +69,12 @@ describe("骨学の学習の3D", () => {
     expect((last(calls, "highlight") as [string[], { isolate: boolean; keep: string[] }])[1]).toMatchObject({ isolate: true, keep: ["scapula", "clavicle", "humerus"] });
     await stage.apply({ scope: "whole", frame: "body", view: "back", glow: ["scapula"] });
     expect(last(calls, "show")).toEqual([{ systems: ["skeletal"], body: true }]);
-    expect(last(calls, "highlight")).toEqual([["scapula"]]);
+    expect(last(calls, "highlight")).toEqual([["scapula"], {}]);
+    // 本人の右の1本だけを光らせる（初めての骨学の「本人の右の上腕骨」）
+    await stage.apply({ scope: "whole", frame: "upper", view: "front", glow: ["scapula"], side: "right" });
+    expect(last(calls, "highlight")).toEqual([["scapula"], { side: -1 }]);
+    await stage.apply({ scope: "around", view: "front", glow: ["scapula"], side: "right" });
+    expect((last(calls, "highlight") as [string[], { side?: number }])[1].side).toBe(-1);
   });
 
   it("すばやく節を移ったら、前の頼みは後から上書きしない", async () => {

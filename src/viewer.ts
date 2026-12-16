@@ -698,6 +698,8 @@ export class AnatomyViewer {
   private isolate = false;
   /** 強調した語を半透明にして、下の骨（筋の起始・停止のスポット）が透けて見えるようにする */
   private seeThrough = false;
+  /** 強調の色を片側の部品だけに付ける（本人の右なら -1。骨学の学習で「本人の右の上腕骨」を示す）。null なら両側 */
+  private highlightSide: -1 | 1 | null = null;
   /** 問題で答えをタップした所（青い小さな印） */
   private tapMark: { element: string; point: Vec3 } | null = null;
   /** タップした所の印。骨の裏に回っても見えるよう、奥行きを無視して描く */
@@ -1079,8 +1081,9 @@ export class AnatomyViewer {
    * marks で、ほかの語（筋の起始・停止の部位など）を別の色で同時に示せる。
    * marks の "語ID@origin" "語ID@insertion" は、その筋の付着面（attachments-za.json）を示す。
    */
-  highlight(termIds: string[], options: { isolate?: boolean; color?: string; marks?: [string, string][]; seeThrough?: boolean; keep?: string[] } = {}): void {
+  highlight(termIds: string[], options: { isolate?: boolean; color?: string; marks?: [string, string][]; seeThrough?: boolean; keep?: string[]; side?: -1 | 1 } = {}): void {
     this.stopAction();
+    this.highlightSide = options.side ?? null;
     this.highlighted = new Map([...termIds.map((id) => [id, options.color ?? HIGHLIGHT] as const), ...(options.marks ?? [])]);
     // keep の語は、強調の色ではなくふだんの色で見せる（isolate でも半透明にしない。only と同じ扱い）
     for (const id of options.keep ?? []) if (!this.highlighted.has(id)) this.highlighted.set(id, null);
@@ -1094,6 +1097,7 @@ export class AnatomyViewer {
   only(termIds: string[]): void {
     this.stopAction();
     this.highlighted = new Map(termIds.map((id) => [id, null]));
+    this.highlightSide = null;
     this.isolate = true;
     this.seeThrough = false;
     this.tapMark = null;
@@ -1108,6 +1112,7 @@ export class AnatomyViewer {
     if (termId) {
       this.stopAction();
       this.highlighted = new Map([[termId, WRONG]]);
+      this.highlightSide = null;
       this.isolate = false;
       this.seeThrough = false;
     }
@@ -1119,6 +1124,7 @@ export class AnatomyViewer {
   reveal(correct: string, wrong: string | null, isolate = false, tap: { element: string; point: Vec3 } | null = null): void {
     this.stopAction();
     this.highlighted = new Map([[correct, HIGHLIGHT]]);
+    this.highlightSide = null;
     if (wrong && wrong !== correct) this.highlighted.set(wrong, WRONG);
     this.isolate = isolate;
     this.seeThrough = false;
@@ -2523,6 +2529,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       }
       const pin = color ? pins[termId] : undefined;
       for (const element of this.index.terms[termId]?.elements ?? []) {
+        // 片側だけ強調するときは、反対側の部品をふだんの色のままにする（ピンのある部位には使わない）
+        if (color && !pin && this.highlightSide && this.sideOf(element) !== this.highlightSide) continue;
         if (pin) spotElements.add(element);
         else if (!highlightedElements.has(element) || color) highlightedElements.set(element, color);
         if (!pin && thinBounds.has(termId)) thinElements.add(element);

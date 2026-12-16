@@ -1,0 +1,218 @@
+{
+  "id": "first-steps",
+  "primer": true,
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "初めての骨学",
+  "minutes": 5,
+  "summary": "骨を見るときの約束（向きの言葉）",
+  "goal": "解剖学的正位で考えて、本人の右・左と、上・下、前・後、内側・外側、近位・遠位が分かる",
+  "targetIds": [],
+  "contextIds": ["radius", "ulna", "clavicle", "sternum", "vertebral-column", "scapula", "femur", "tibia"],
+  "steps": [
+    {
+      "id": "skeleton",
+      "kind": "intro",
+      "title": "全身の骨",
+      "cue": "からだは200あまりの骨が組み合わさってできています。骨の形を学ぶ前に、骨を見るときの約束（向きの言葉）を覚えましょう。",
+      "more": ["指で回したり広げたりすると、ほかの向きからも見られます。このレッスンでは、上腕骨（腕の骨）などを例に使います。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "alt": [
+        { "id": "back", "label": "後ろから見る", "view": "back", "cue": "後ろから見ると、背骨（脊柱）と、背中の上の方の肩甲骨が見えます。" }
+      ]
+    },
+    {
+      "id": "position",
+      "kind": "intro",
+      "title": "解剖学的正位",
+      "cue": "まっすぐ立って、顔と手のひらを前に向けた姿勢を「解剖学的正位」と言います。向きの言葉は、いつもこの姿勢で考えます。",
+      "more": ["光っているのは前腕の2本の骨（橈骨と尺骨）です。手のひらを前に向けると、2本は交差せずに並びます。手のひらを後ろへ返すと交差するので、決まった姿勢で考えます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": ["radius", "ulna"],
+      "alt": [
+        { "id": "near", "label": "前腕を大きく見る", "frame": "arms", "cue": "左右とも、前腕の2本の骨が交差せずに並んでいます。" }
+      ]
+    },
+    {
+      "id": "right",
+      "kind": "intro",
+      "title": "本人の右・左",
+      "cue": "右・左は、見ている人ではなく、からだの持ち主（本人）の右・左です。前から見ると、本人の右は画面の左側になります。",
+      "more": ["光っているのが本人の右の上腕骨です。骨のレッスンでは、本人の右の骨を取り出して学びます。"],
+      "words": ["right", "left"],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": ["humerus"],
+      "side": "right",
+      "alt": [
+        { "id": "back", "label": "後ろから見る", "view": "back", "cue": "後ろから見ると、本人の右は画面の右側です。からだを回しても、本人の右の骨は変わりません。" },
+        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、本人の右は画面の左側です。" }
+      ]
+    },
+    {
+      "id": "q-right",
+      "kind": "question",
+      "label": "本人の右",
+      "title": "本人の右はどっち？",
+      "cue": "からだを前から見ています。",
+      "question": "本人の右の上腕骨（腕の骨）をタップしてください。",
+      "tap": { "termId": "humerus", "side": "right" },
+      "why": "前から見ると、本人の右は画面の左側です。向かい合った人の右手が、こちらから見て左にあるのと同じです。",
+      "wrong": "そこは本人の左の上腕骨です。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [],
+      "compare": [
+        { "id": "back", "label": "後ろから見る", "view": "back", "cue": "後ろから見ると、本人の右は画面の右側です。" },
+        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、本人の右は画面の左側です。" }
+      ]
+    },
+    {
+      "id": "updown",
+      "kind": "intro",
+      "title": "上・下、前・後",
+      "cue": "頭の方が上、足の方が下。おなかの側が前、背中の側が後ろです。",
+      "more": ["からだを横から見ています。光っている胸骨は胸の前に、背骨（脊柱）は後ろにあります。寝ていても、立った姿勢に戻したときの頭の方が上です。"],
+      "words": ["superior", "inferior", "anterior", "posterior"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "right",
+      "glow": ["sternum"],
+      "alt": [
+        { "id": "spine", "label": "脊柱を光らせる", "glow": ["vertebral-column"], "cue": "背骨（脊柱）は、からだの後ろの方を縦に通っています。" },
+        { "id": "sternum", "label": "胸骨を光らせる", "glow": ["sternum"], "cue": "胸骨は胸の前のまん中にあります。" }
+      ]
+    },
+    {
+      "id": "q-back",
+      "kind": "question",
+      "label": "前・後",
+      "title": "前？後ろ？",
+      "cue": "からだを横から見ています。光っているのは肩甲骨です。",
+      "question": "肩甲骨は、胸骨より前？後ろ？",
+      "options": [
+        { "id": "anterior", "label": "前" },
+        { "id": "posterior", "label": "後ろ" }
+      ],
+      "answer": "posterior",
+      "why": "肩甲骨は背中の側（後ろ）にあり、胸骨は胸の前にあります。肩甲骨のレッスンでは、後ろから見ることが多くなります。",
+      "wrong": "横から見て、光っている肩甲骨と、胸の前のまん中にある胸骨の位置をくらべましょう。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "right",
+      "glow": ["scapula"],
+      "compare": [
+        { "id": "back", "label": "後ろから見る", "view": "back", "cue": "後ろから見ると、肩甲骨が背中の上の方に見えます。" },
+        { "id": "sternum", "label": "胸骨と見くらべる", "view": "right", "frame": "upper", "glow": ["scapula", "sternum"], "cue": "横から見ると、胸骨は前、肩甲骨は後ろにあります。" }
+      ]
+    },
+    {
+      "id": "medial",
+      "kind": "intro",
+      "title": "内側・外側",
+      "cue": "からだのまん中の線（正中）に近い方が内側、遠い方が外側です。",
+      "more": ["光っている鎖骨は、内側の端が胸骨に、外側の端が肩甲骨（肩）につながります。右の骨でも左の骨でも、まん中に近い方が内側です。"],
+      "words": ["medial", "lateral"],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": ["clavicle"]
+    },
+    {
+      "id": "q-lateral",
+      "kind": "question",
+      "label": "内側・外側",
+      "title": "内側？外側？",
+      "cue": "解剖学的正位のからだを前から見ています。光っているのは本人の右の橈骨です。",
+      "question": "橈骨は、尺骨より内側？外側？",
+      "options": [
+        { "id": "medial", "label": "内側" },
+        { "id": "lateral", "label": "外側" }
+      ],
+      "answer": "lateral",
+      "why": "手のひらを前に向けた姿勢では、橈骨は親指の側にあり、尺骨より外側です。尺骨は小指の側（内側）にあります。",
+      "wrong": "解剖学的正位を思い出しましょう。手のひらを前に向けると、親指は外側にきます。",
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": ["radius"],
+      "side": "right",
+      "compare": [
+        { "id": "ulna", "label": "尺骨を光らせる", "glow": ["ulna"], "cue": "尺骨は小指の側（内側）にあります。" },
+        { "id": "radius", "label": "橈骨を光らせる", "glow": ["radius"], "cue": "橈骨は親指の側（外側）にあります。" }
+      ]
+    },
+    {
+      "id": "proximal",
+      "kind": "intro",
+      "title": "近位・遠位",
+      "cue": "腕や脚では、付け根（からだ）に近い方を近位、指先に近い方を遠位と言います。",
+      "more": ["光っている大腿骨は、脛骨（すねの骨）より近位にあります。近位・遠位は腕や脚の中で使い、からだの軸（胴）では内側・外側を使います。"],
+      "words": ["proximal", "distal"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": ["femur"],
+      "side": "right",
+      "alt": [
+        { "id": "tibia", "label": "脛骨を光らせる", "glow": ["tibia"], "cue": "脛骨は大腿骨より遠位（足先の側）にあります。" },
+        { "id": "femur", "label": "大腿骨を光らせる", "glow": ["femur"], "cue": "大腿骨は脛骨より近位（付け根の側）にあります。" }
+      ]
+    },
+    {
+      "id": "q-proximal",
+      "kind": "question",
+      "label": "近位・遠位",
+      "title": "近位？遠位？",
+      "cue": "光っているのは本人の右の上腕骨です。",
+      "question": "上腕骨は、前腕の骨（橈骨・尺骨）より近位？遠位？",
+      "options": [
+        { "id": "proximal", "label": "近位" },
+        { "id": "distal", "label": "遠位" }
+      ],
+      "answer": "proximal",
+      "why": "上腕骨は肩（腕の付け根）の側にあり、前腕の骨より近位です。前腕の骨は上腕骨より遠位です。",
+      "wrong": "腕の付け根（肩）に近いのはどちらかを考えましょう。",
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": ["humerus"],
+      "side": "right",
+      "compare": [
+        { "id": "forearm", "label": "前腕の骨を光らせる", "glow": ["radius", "ulna"], "cue": "前腕の骨は、上腕骨より遠位（指先の側）にあります。" },
+        { "id": "humerus", "label": "上腕骨を光らせる", "glow": ["humerus"], "cue": "上腕骨は、前腕の骨より近位（付け根の側）にあります。" }
+      ]
+    },
+    {
+      "id": "long-bone",
+      "kind": "shape",
+      "title": "長い骨の形",
+      "cue": "上腕骨のような長い骨は、細長いまん中の部分と、ふくらんだ両端でできています。",
+      "more": ["両端は、となりの骨と関節をつくります。上腕骨の上の端は肩甲骨と、下の端は前腕の骨（橈骨・尺骨）と向き合います。くわしくは上腕骨のレッスンで見ます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "alt": [
+        { "id": "around", "label": "となりの骨と見る", "scope": "around", "cue": "上の端は肩甲骨と、下の端は前腕の骨と向き合っています。" }
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "本人の右・左、上・下、前・後、内側・外側、近位・遠位。骨のレッスンは、どれも解剖学的正位で考えます。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

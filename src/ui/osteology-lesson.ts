@@ -9,10 +9,10 @@ import { checksOf, nextEntry } from "../osteology/catalog";
 import { commitAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
 import { osteologyStage, type OsteologyStage, type StageState } from "../osteology/scene";
 import {
-  hintsUsed, missedChecks, nextCheck, nextStepId, prevStepId, RESULT_LABELS, recheckChecks, resultKind, startCheck, stepById,
-  stepNumber, useHint, visit, wrapSummary, type Attempt, type Progress,
+  answerQuestion, hintsUsed, missedChecks, nextCheck, nextStepId, prevStepId, questionResults, RESULT_LABELS, recheckChecks, resultKind, startCheck,
+  stepById, stepNumber, useHint, visit, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
-import type { Check, Lesson, ObserveStep, OrientStep, RecallStep, Scope, Step, WrapStep } from "../osteology/types";
+import type { AltView, Check, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WrapStep } from "../osteology/types";
 import { SCOPES } from "../osteology/types";
 import type { ViewName } from "../point-views";
 import type { AppContext } from "./context";
@@ -207,6 +207,7 @@ export async function runLesson(ctx: AppContext, lesson: Lesson): Promise<void> 
     ctx.viewer.select(null);
     await runner.save(visit(lesson, runner.progress, step.id, new Date()));
     const nav = step.kind === "orient" ? await orientStep(runner, step)
+      : step.kind === "question" ? await questionStep(runner, step)
       : step.kind === "recall" ? await recallStep(runner, step)
         : step.kind === "wrap" ? await wrapStep(runner, step)
           : await observeStep(runner, step);
@@ -220,21 +221,23 @@ export async function runLesson(ctx: AppContext, lesson: Lesson): Promise<void> 
 async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   const term = step.targetId ? termById.get(step.targetId) : undefined;
-  let state: StageState = { scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: step.closeUp ?? null, label: term ? { termId: term.id, text: term.ja } : null };
+  let state: StageState = {
+    scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null,
+    label: term ? { termId: term.id, text: term.ja } : null,
+  };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
+  // 初めての骨学の全身の節では、見る範囲（この骨だけ＝例の上腕骨）を出さない
+  const scopes = !(lesson.primer && step.scope === "whole");
   const show = (next: StageState, cue = "") => {
     state = next;
     altCue.textContent = cue;
-    runner.scopeTools(state, (scope) => show({ ...state, scope, overlay: scope === "single" ? state.overlay : null }));
+    if (scopes) runner.scopeTools(state, (scope) => show({ ...state, scope, overlay: scope === "single" ? state.overlay : null }));
     void runner.show(state);
   };
   show(state);
   const altButtons = (step.alt ?? []).map((alt) => h("button", {
     class: "ghost-button", type: "button",
-    onClick: () => show({
-      ...state, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
-      closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
-    }, alt.cue),
+    onClick: () => show(switchTo(state, alt), alt.cue),
   }, alt.label));
   let overlayOn = false;
   const overlayButton = step.overlay ? h("button", {
@@ -251,6 +254,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     stepHead(lesson, step),
     h("h2", { class: "ost-title" }, step.title),
     term ? termHead(term) : "",
+    wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
     altCue,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
@@ -296,6 +300,126 @@ async function orientStep(runner: Runner, step: OrientStep): Promise<Nav> {
     h("p", { class: "ost-cue" }, step.why),
     h("p", { class: "muted" }, (correct ? step.after?.correct : step.after?.wrong) ?? "両方の向きを見くらべてみましょう。"),
     h("div", { class: "ost-actions" }, ...compare),
+    h("div", { class: "nav-row" }, back, next),
+  );
+  next.focus({ preventScroll: true });
+  return waitNav(ctx.signal, back, next);
+}
+
+/** 節で教える言葉の行（初めての骨学の「右」「左」など。語が無ければ出さない） */
+function wordHeads(ids: string[] | undefined): HTMLElement | string {
+  const terms = (ids ?? []).flatMap((id) => termById.get(id) ?? []);
+  return terms.length ? h("div", { class: "ost-words" }, ...terms.map(termHead)) : "";
+}
+
+/** 別の向き・範囲・光らせる語へ切りかえる（見る節の alt・問いの節の compare） */
+function switchTo(state: StageState, alt: AltView): StageState {
+  return {
+    ...state, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
+    closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
+  };
+}
+
+/**
+ * 問いの節（初めての骨学）。問う間は向きの目印を隠し、名前の札も出さない。答えは初めの1回だけ講座の中に残す（通常の復習には入れない）。
+ * タップの問いは、1回目のタップで選び（青い点）、もう一度か「これで答える」で決める。反対側の同じ骨はまちがい、ほかの骨・背景は答えにしない。
+ * 答えたあと・戻ってきたときは、結果と根拠と見くらべる向きを出す
+ */
+async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
+  const { ctx, lesson } = runner;
+  const tapTerm = step.tap ? termById.get(step.tap.termId) : undefined;
+  const ask: StageState = { scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, label: null, hideCompass: true };
+  let tapped: { element: string; point: Vec3 } | null = null;
+  if (!runner.progress.answers[step.id]) {
+    void runner.show(ask, false);
+    const local = new AbortController();
+    ctx.signal.addEventListener("abort", () => local.abort(), { once: true, signal: local.signal });
+    const decided = await until<{ outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev">(ctx.signal, (settle) => {
+      const resolve = (value: { outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev") => {
+        local.abort();
+        ctx.viewer.onPick = null;
+        ctx.viewer.select(null);
+        settle(value);
+      };
+      const back = h("button", { class: "ghost-button", type: "button", onClick: () => resolve("prev") }, "前へ");
+      const sample = h("button", { class: "text-button", type: "button", onClick: () => resolve({ outcome: "sample", tap: null }) }, "答えを見る");
+      const head = [stepHead(lesson, step), h("h2", { class: "ost-title" }, step.title), h("p", { class: "ost-cue" }, step.cue), h("p", { class: "prompt" }, step.question)];
+      if (step.options) {
+        showPanel(ctx, ...head,
+          h("div", { class: "choices ost-two" }, ...step.options.map((option) => h("button", {
+            class: "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
+          }, option.label))),
+          sample,
+          h("div", { class: "nav-row" }, back));
+        return;
+      }
+      const elements = ctx.index.terms[step.tap!.termId]?.elements ?? [];
+      const name = tapTerm?.ja ?? "骨";
+      const status = h("p", { class: "tap-status", "aria-live": "polite" }, `${name}の上をタップしてください（回す・拡大もできます）`);
+      const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
+      let selected: { element: string; point: Vec3 } | null = null;
+      let armed = false;
+      document.addEventListener("pointerdown", (event) => {
+        if ((event.target as Element | null)?.closest?.("#stage canvas")) armed = true;
+      }, { capture: true, signal: local.signal });
+      const finish = (tap: { element: string; point: Vec3 }) => resolve({ outcome: ctx.viewer.sideOf(tap.element) === -1 ? "correct" : "wrong", tap });
+      confirm.addEventListener("click", () => selected && finish(selected));
+      onKeys(local.signal, (key) => {
+        if (key !== "Enter" || !selected) return false;
+        finish(selected);
+        return true;
+      });
+      ctx.viewer.onPick = (element, point) => {
+        if (!armed) return;
+        if (!element || !point || !elements.includes(element)) {
+          status.textContent = `${name}の上をタップしてください`;
+          return;
+        }
+        if (selected && selected.element === element && Math.hypot(...point.map((v, k) => v - selected!.point[k])) <= 0.012) {
+          finish(selected);
+          return;
+        }
+        selected = { element, point };
+        ctx.viewer.select(selected);
+        confirm.disabled = false;
+        status.textContent = "青い点でよければ、もう一度タップするか「これで答える」。ちがえば別の所をタップ";
+      };
+      ctx.hint(`${name}の上をタップして答える`);
+      showPanel(ctx, ...head, status, sample, h("div", { class: "nav-row" }, back, confirm));
+    });
+    ctx.hint("");
+    if (decided === "prev") return { to: "prev" };
+    await runner.save(answerQuestion(runner.progress, step.id, decided.outcome, new Date()));
+    tapped = decided.outcome === "wrong" ? decided.tap : null;
+  }
+  const outcome = runner.progress.answers[step.id]?.outcome ?? "sample";
+  // 答えのあと: タップの問いは本人の右の骨を光らせて札を付け、まちがえてタップした所に青い点。選ぶ問いは問うときの光のまま
+  let state: StageState = step.tap
+    ? { ...ask, glow: [step.tap.termId], side: "right", hideCompass: false, label: tapTerm ? { termId: tapTerm.id, text: `本人の右の${tapTerm.ja}` } : null }
+    : { ...ask, hideCompass: false };
+  const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
+  const show = (next: StageState, cue = "") => {
+    state = next;
+    altCue.textContent = cue;
+    void runner.show(state).then((ok) => { if (ok && tapped && next === first) ctx.viewer.select(tapped); });
+  };
+  const first = state;
+  show(state);
+  const answerLabel = step.options?.find((option) => option.id === step.answer)?.label;
+  const banner = outcome === "correct" ? h("div", { class: "result ok", role: "status" }, "正解")
+    : outcome === "wrong" ? h("div", { class: "result ng", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "ちがいます")
+      : h("div", { class: "result close", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "答え");
+  const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
+  const next = h("button", { class: "primary", type: "button" }, "次へ");
+  showPanel(ctx,
+    stepHead(lesson, step),
+    h("h2", { class: "ost-title" }, step.title),
+    banner,
+    h("p", { class: "prompt" }, step.question),
+    outcome === "wrong" ? h("p", { class: "ost-cue" }, step.wrong) : "",
+    h("p", { class: "ost-cue" }, step.why),
+    altCue,
+    step.compare?.length ? h("div", { class: "ost-actions" }, ...step.compare.map((alt) => h("button", { class: "ghost-button", type: "button", onClick: () => show(switchTo(state, alt), alt.cue) }, alt.label))) : "",
     h("div", { class: "nav-row" }, back, next),
   );
   next.focus({ preventScroll: true });
@@ -520,6 +644,7 @@ async function feedback(
 /** まとめの節。見た・自力で見つけた・もう一度見たいを分けて、通常の復習に入れた語と講座で見直せる語を実際の結果から */
 async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const { ctx, lesson } = runner;
+  if (lesson.primer) return primerWrap(runner, step);
   const summary = wrapSummary(lesson, runner.progress);
   const names = (ids: string[]) => ids.map((id) => termById.get(id)?.ja ?? id).join("・");
   const detail = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
@@ -568,6 +693,46 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const nav = await waitNav(ctx.signal, back, null);
   ctx.viewer.onPick = null;
   return nav;
+}
+
+/**
+ * 初めての骨学のまとめ。問いの結果（講座の中だけ）と、言葉ごとにその節へ戻るボタン。主ボタンは次のレッスン（肩甲骨の基本）へ
+ */
+async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
+  const { ctx, lesson } = runner;
+  void runner.show({ scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: null, label: null });
+  const results = questionResults(lesson, runner.progress);
+  const self = results.filter(({ result }) => result === "self").length;
+  // 言葉を教えた節（初めの「全身の骨」は除く）
+  const words = lesson.steps.filter((other, i): other is ObserveStep => i > 0 && (other.kind === "intro" || other.kind === "shape"));
+  const following = nextEntry(lesson.id);
+  const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
+  const done = following
+    ? h("a", { class: "primary", href: `#/osteology/lesson/${following.id}` }, `次へ：${following.title}`)
+    : h("a", { class: "primary", href: "#/osteology" }, "終了");
+  const jump = until<Nav>(ctx.signal, (settle) => {
+    const resolve = (nav: Nav) => { stop(); settle(nav); };
+    const stop = onKeys(ctx.signal, (key) => {
+      if (key !== "ArrowLeft") return false;
+      back.click();
+      return true;
+    });
+    showPanel(ctx,
+      stepHead(lesson, step),
+      h("h2", { class: "ost-title" }, step.title),
+      h("p", { class: "ost-cue" }, step.cue),
+      h("p", { class: "ost-score" }, `自分で答えて正解 ${self} / ${results.length}`),
+      h("ul", { class: "ost-summary" }, ...results.map(({ step: question, result }) => h("li", {}, `${question.label}：${RESULT_LABELS[result]}`))),
+      h("p", { class: "muted" }, "問いの答えは、この講座の中だけに残します（通常の復習には入りません）。"),
+      h("p", { class: "muted" }, "言葉を押すと、その説明に戻れます。"),
+      h("div", { class: "ost-chips", role: "group", "aria-label": "言葉をもう一度見る" },
+        ...words.map((other) => h("button", { class: "chip", type: "button", onClick: () => resolve({ to: "step", id: other.id }) }, other.title))),
+      h("div", { class: "ost-actions" }, following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
+      h("div", { class: "nav-row" }, back, done),
+    );
+    back.addEventListener("click", () => resolve({ to: "prev" }), { once: true });
+  });
+  return jump;
 }
 
 export type PracticeKind = "all" | "missed" | "recheck";

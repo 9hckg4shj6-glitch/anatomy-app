@@ -1,7 +1,7 @@
 import { termById } from "../content";
 import { db } from "../db";
 import { h } from "../dom";
-import { catalog, isLessonId, lessonMatches, loadLesson, regions } from "../osteology/catalog";
+import { catalog, isLessonId, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
 import { dueInReview, progressKey } from "../osteology/progress";
 import { lastConfusion, lessonState, missedChecks, parseProgress, pickNow, recheckChecks, type LessonState, type Progress } from "../osteology/session";
 import type { CatalogEntry, Lesson } from "../osteology/types";
@@ -70,10 +70,17 @@ async function top(ctx: AppContext): Promise<void> {
   }
   // 3Dには今やることの骨を（肩甲骨は背中側から。スマホは3Dをたたみ、押すと出す）
   const bone = termById.get(now.status.entry.boneId);
-  ctx.fold(`3Dで見る：${bone?.ja ?? "骨"}`);
+  const primer = !!now.status.entry.primer;
+  ctx.fold(`3Dで見る：${primer ? "全身の骨" : bone?.ja ?? "骨"}`);
   void ctx.viewer.show({ systems: ["skeletal"], body: true }).then(() => {
     const info = ctx.index.terms[now.status.entry.boneId];
     if (ctx.signal.aborted || !info) return;
+    // 初めての骨学は全身を前から（例の骨は光らせない）
+    if (primer) {
+      ctx.viewer.highlight([]);
+      ctx.viewer.overview(false);
+      return;
+    }
     ctx.viewer.highlight([now.status.entry.boneId]);
     ctx.viewer.closeIn(info.center, Math.max(0.3, info.radius * 1.2), false, now.status.entry.boneId === "scapula" ? [0, 0.1, -1] : [0, 0.1, 1]);
   });
@@ -101,12 +108,19 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
       h("a", { class: "home-primary", href: link }, h("span", { class: "home-primary-text" }, h("span", { class: "home-primary-title" }, label))),
       extra,
     );
-  const size = `約${entry.minutes}分・目印${entry.targetIds.length}つ`;
+  const size = sizeText(entry);
+  if (state === "new" && entry.primer) {
+    // 初めての骨学: 骨を見る前の短い導入。とばして骨のレッスンから始めてもよい
+    const skip = nextEntry(entry.id);
+    return card(started ? "次のレッスン" : "今やること", `${entry.title}　${entry.summary}`, size, href, "はじめる",
+      skip ? h("a", { class: "text-button", href: `#/osteology/lesson/${skip.id}` }, `とばして「${skip.title}」から始める`) : "");
+  }
   if (state === "new") return started ? card("次のレッスン", entry.title, size, href, "はじめる") : card("今やること", entry.summary, size, href, "はじめる");
   if (state === "doing" && lesson && progress) {
     return card("つづきから", `${entry.title}　${stepWhere(lesson, progress)}から`, `約${entry.minutes}分`, href, "つづきから",
       h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "最初から見る（答えた結果は残ります）"));
   }
+  if (entry.primer) return card("もう一度", `${entry.title}を終えました`, size, href, "もう一度見る");
   return card("もう一度", `${entry.title}を終えました`, `違う角度から${entry.targetIds.length}つを探す`, `#/osteology/practice/${entry.id}/all`, "もう一度探す",
     lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
 }
@@ -146,6 +160,9 @@ async function againCard(list: Status[], now: Date): Promise<HTMLElement | strin
 
 const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", done: "終えた" };
 
+/** 授業の大きさ（初めての骨学は目印を持たないので時間だけ） */
+const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分` : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
+
 /**
  * 一覧の1行（学ぶの一覧 src/ui/study-hub.ts の itemRow と同じ見た目）。study-hub は骨学試験の読み込みにつながるので読まない
  * （tests/osteology-independence.test.ts）。左の印は骨の頭文字、右に途中・終えた
@@ -153,10 +170,10 @@ const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", do
 function lessonRow(entry: CatalogEntry, state: LessonState): HTMLElement {
   const bone = termById.get(entry.boneId)?.ja ?? "";
   return h("li", {}, h("a", { class: "home-item", href: `#/osteology/lesson/${entry.id}` },
-    h("span", { class: "home-item-icon ost-mark", style: "--item:#8a6d3b", "aria-hidden": "true" }, bone.slice(0, 1)),
+    h("span", { class: "home-item-icon ost-mark", style: "--item:#8a6d3b", "aria-hidden": "true" }, entry.mark ?? bone.slice(0, 1)),
     h("span", { class: "home-item-text" },
       h("span", { class: "home-item-title" }, entry.title),
-      h("span", { class: "home-item-sub" }, `${entry.summary}・約${entry.minutes}分・目印${entry.targetIds.length}つ`)),
+      h("span", { class: "home-item-sub" }, `${entry.summary}・${sizeText(entry)}`)),
     STATE_LABELS[state] ? h("span", { class: `home-item-meta ost-state is-${state}` }, STATE_LABELS[state]) : "",
   ));
 }

@@ -16,6 +16,8 @@ export interface StageState {
   view: ViewName;
   /** 光らせる語（骨なら骨ごと、部位ならその所） */
   glow: string[];
+  /** 光らせる骨を本人の右の1本だけに（全身・周囲の骨で。この骨だけの範囲はもともと右の1本） */
+  side?: "right" | null;
   /** 重ねて薄く見せる骨（関節窩に上腕骨） */
   overlay?: string | null;
   /** 寄せて映す語（そのピンがみな入るように寄る。無ければ骨全体） */
@@ -83,7 +85,14 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const frame = (at: Vec3, radius: number) => viewer.closeIn([at[0], at[1] + radius * 0.1, at[2]], radius, animate, from);
     if (state.scope === "whole") {
       const [lo, hi] = ctx.index.bounds;
-      if (state.frame === "upper") frame([0, center[1] - 0.06, center[2] * 0.5], 0.36);
+      const arm = ctx.index.terms.humerus;
+      const forearm = ctx.index.terms.radius;
+      if (state.frame === "arms" && arm && forearm) {
+        // 上腕骨の上の端から橈骨の下の端まで（左右の腕が入る広さ）
+        const top = arm.center[1] + arm.radius;
+        const bottom = forearm.center[1] - forearm.radius;
+        frame([0, (top + bottom) / 2 - 0.03, (arm.center[2] + forearm.center[2]) / 2], Math.max(0.3, (top - bottom) * 0.62));
+      } else if (state.frame === "upper") frame([0, center[1] - 0.06, center[2] * 0.5], 0.36);
       else frame([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], (hi[1] - lo[1]) * 0.57);
       return;
     }
@@ -103,9 +112,10 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     if (state.reveal) {
       viewer.reveal(state.reveal.correct, state.reveal.wrong, false, state.reveal.tap);
     } else if (state.scope === "whole") {
-      viewer.highlight(state.glow);
+      viewer.highlight(state.glow, state.side === "right" ? { side: -1 } : {});
     } else {
       viewer.highlight(state.glow, {
+        side: state.side === "right" ? -1 : undefined,
         isolate: state.scope === "around",
         keep: state.scope === "around" ? [boneId, ...neighbors] : [boneId],
         // 重ねる骨は骨の色で半透明に（関節窩が透けて見える）
