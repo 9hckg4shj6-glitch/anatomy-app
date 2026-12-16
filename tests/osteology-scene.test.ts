@@ -1,5 +1,6 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
-import { osteologyStage } from "../src/osteology/scene";
+import { pins } from "../src/content";
+import { closeUpSphere, osteologyStage } from "../src/osteology/scene";
 import type { Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
 import type { AppContext } from "../src/ui/context";
@@ -28,6 +29,7 @@ function fakeContext(options: { rightScapula?: boolean } = {}) {
     setLabel: record("setLabel"),
     hideCompass: record("hideCompass"),
     select: record("select"),
+    setFrameInset: record("setFrameInset"),
   };
   const ctx = {
     viewer,
@@ -98,7 +100,31 @@ describe("骨学の学習の3D", () => {
     expect(last(calls, "setVisibleParts")).toEqual([null]);
     expect(last(calls, "highlight")).toEqual([[]]);
     expect(last(calls, "hideCompass")).toEqual([false]);
+    expect(last(calls, "setFrameInset")).toEqual([0]);
     expect(stage.current()).toBeNull();
+  });
+
+  it("寄せて映す（closeUp）: ピンがみな入る球の中心へ寄る。無ければ骨全体", async () => {
+    const ids = ["acromion", "coracoid-process", "glenoid-cavity"];
+    const sphere = closeUpSphere(ids)!;
+    for (const id of ids) {
+      const pin = pins[id];
+      for (const at of pin.region ? [pin.region.c] : pin.at) {
+        expect(Math.hypot(at[0] - sphere.center[0], at[1] - sphere.center[1], at[2] - sphere.center[2])).toBeLessThan(sphere.radius);
+      }
+    }
+    expect(sphere.radius).toBeGreaterThanOrEqual(0.035);
+    expect(closeUpSphere(["no-such-term"])).toBeNull();
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", []);
+    await stage.apply({ scope: "single", view: "front", glow: [], closeUp: ids });
+    const [point, radius] = last(calls, "closeIn") as [number[], number];
+    expect(point[0]).toBeCloseTo(sphere.center[0], 5);
+    expect(point[2]).toBeCloseTo(sphere.center[2], 5);
+    expect(radius).toBeCloseTo(sphere.radius, 5);
+    // 寄せなければ骨全体の半径（0.11 の 1.12倍）
+    await stage.apply({ scope: "single", view: "front", glow: [] });
+    expect((last(calls, "closeIn") as [number[], number])[1]).toBeCloseTo(0.11 * 1.12, 5);
   });
 
   it("レッスンで使う向きはすべて3Dの向きにある", () => {

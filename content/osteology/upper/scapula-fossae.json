@@ -1,0 +1,152 @@
+{
+  "id": "scapula-fossae",
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩甲骨のくぼみ",
+  "minutes": 5,
+  "summary": "肩甲棘の上と下、前の面のくぼみ",
+  "goal": "肩甲棘を境に棘上窩と棘下窩を見分け、前の面（胸側）の肩甲下窩が分かる",
+  "targetIds": ["supraspinous-fossa", "infraspinous-fossa", "subscapular-fossa"],
+  "contextIds": ["scapula", "spine-of-scapula", "clavicle", "humerus"],
+  "steps": [
+    {
+      "id": "divide",
+      "kind": "intro",
+      "title": "肩甲棘が分ける",
+      "cue": "肩甲骨の後ろの面は、肩甲棘で上と下に分かれています。分けられた2つの所は、どちらもくぼんでいます。",
+      "more": ["光っているのが肩甲棘です。このあと、上・下・前の3つのくぼみを順に見ます。名前の「窩（か）」はくぼみのことです。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula"],
+      "next": "上のくぼみを見る"
+    },
+    {
+      "id": "supra",
+      "kind": "landmark",
+      "targetId": "supraspinous-fossa",
+      "title": "目印1　棘上窩",
+      "cue": "棘上窩は、肩甲棘より上のくぼみです。「棘上」は肩甲棘の上という意味です。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["supraspinous-fossa"],
+      "alt": [
+        { "id": "oblique", "label": "斜めから見る", "view": "backRight", "glow": ["supraspinous-fossa", "spine-of-scapula"], "cue": "肩甲棘が壁のように立ち、そのすぐ上がくぼんでいるのが分かります。" }
+      ]
+    },
+    {
+      "id": "infra",
+      "kind": "landmark",
+      "targetId": "infraspinous-fossa",
+      "title": "目印2　棘下窩",
+      "cue": "棘下窩は、肩甲棘より下の広いくぼみです。棘上窩よりずっと広いことを確かめましょう。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["infraspinous-fossa"],
+      "alt": [
+        { "id": "both", "label": "上のくぼみと見くらべる", "view": "back", "glow": ["supraspinous-fossa", "infraspinous-fossa"], "cue": "肩甲棘をはさんで、上が棘上窩、下が棘下窩です。" }
+      ]
+    },
+    {
+      "id": "sub",
+      "kind": "landmark",
+      "targetId": "subscapular-fossa",
+      "title": "目印3　肩甲下窩",
+      "cue": "肩甲下窩は、肩甲骨の前の面（肋骨に向く胸側の面）の、広く浅いくぼみです。",
+      "more": ["肩甲骨は胸の後ろで肋骨の上にのっていて、前の面は肋骨の方を向いています。前の面には肩甲棘のような出っ張りはありません。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["subscapular-fossa"],
+      "alt": [
+        { "id": "edge", "label": "横から見る", "view": "right", "cue": "横から見ると、うすい板の前の面（胸側）がくぼみ、後ろの面から肩甲棘が立っているのが分かります。" }
+      ]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "3つのくぼみは、面の向きの手がかりになります。",
+      "question": "肩甲下窩があるのは、胸側と背中側のどちら？",
+      "askView": "right",
+      "options": [
+        { "id": "chest", "label": "胸側（前）", "view": "front" },
+        { "id": "back", "label": "背中側（後ろ）", "view": "back" }
+      ],
+      "answer": "chest",
+      "why": "肩甲下窩は、前の面（肋骨に向く胸側の面）にあります。背中側の面は、肩甲棘で棘上窩と棘下窩に分かれます。",
+      "after": { "correct": "背中側からも見て、肩甲棘で分かれた2つのくぼみを確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "front",
+      "glow": ["subscapular-fossa"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つのくぼみを、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["前の面と後ろの面のどちらにあるかに気をつけてください。回して裏の面も見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": ["find-supra", "find-infra", "find-sub"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "後ろの面は肩甲棘で棘上窩（上）と棘下窩（下）に分かれ、前の面が肩甲下窩。",
+      "more": ["下の名前を押すと、そのくぼみをもう一度見られます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["supraspinous-fossa", "infraspinous-fossa"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-supra",
+      "kind": "point",
+      "targetId": "supraspinous-fossa",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "facing": true,
+      "hint": "まず肩甲棘を見つけて、そのすぐ上を探しましょう。",
+      "feedback": "肩甲棘より上のくぼみが棘上窩です。",
+      "confusions": {
+        "spine-of-scapula": "そこは肩甲棘です。そのすぐ上のくぼみが棘上窩です。",
+        "infraspinous-fossa": "そこは棘下窩（肩甲棘より下）です。肩甲棘をはさんで上のくぼみを探しましょう。",
+        "subscapular-fossa": "そこは前の面（胸側）の肩甲下窩です。背中側の面に回して探しましょう。"
+      },
+      "generic": "背中側の面で肩甲棘を見つけて、その上を探しましょう。"
+    },
+    {
+      "id": "find-infra",
+      "kind": "point",
+      "targetId": "infraspinous-fossa",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "facing": true,
+      "hint": "背中側の面で、肩甲棘より下に広がるくぼみです。",
+      "feedback": "肩甲棘より下の広いくぼみが棘下窩です。",
+      "confusions": {
+        "supraspinous-fossa": "そこは棘上窩（肩甲棘より上）です。下の広いくぼみを探しましょう。",
+        "spine-of-scapula": "そこは肩甲棘です。その下に広がるくぼみが棘下窩です。",
+        "subscapular-fossa": "そこは前の面（胸側）の肩甲下窩です。背中側の面に回して探しましょう。"
+      },
+      "generic": "背中側の面で、肩甲棘より下を探しましょう。"
+    },
+    {
+      "id": "find-sub",
+      "kind": "point",
+      "targetId": "subscapular-fossa",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "facing": true,
+      "hint": "肋骨に向く前の面（胸側）の、広く浅いくぼみです。",
+      "feedback": "前の面（胸側）の広く浅いくぼみが肩甲下窩です。",
+      "confusions": {
+        "infraspinous-fossa": "そこは背中側の棘下窩です。胸側（前）の面に回して探しましょう。",
+        "supraspinous-fossa": "そこは背中側の棘上窩です。胸側（前）の面に回して探しましょう。"
+      },
+      "generic": "肩甲棘が無い方の面（胸側）を探しましょう。"
+    }
+  ]
+}

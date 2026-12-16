@@ -1,9 +1,10 @@
 import { termById } from "../content";
+import { db } from "../db";
 import { h } from "../dom";
-import { catalog, isLessonId, loadLesson } from "../osteology/catalog";
-import { dueInReview, loadProgress } from "../osteology/progress";
-import { lastConfusion, lessonState, missedChecks, recheckChecks, type Progress } from "../osteology/session";
-import type { Lesson } from "../osteology/types";
+import { catalog, isLessonId, lessonMatches, loadLesson, regions } from "../osteology/catalog";
+import { dueInReview, progressKey } from "../osteology/progress";
+import { lastConfusion, lessonState, missedChecks, parseProgress, pickNow, recheckChecks, type LessonState, type Progress } from "../osteology/session";
+import type { CatalogEntry, Lesson } from "../osteology/types";
 import type { AppContext } from "./context";
 import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } from "./osteology-lesson";
 
@@ -37,44 +38,62 @@ function unavailable(ctx: AppContext): void {
   );
 }
 
+/** 授業ごとの進み具合（記録のある授業だけ本体を読む） */
+interface Status {
+  entry: CatalogEntry;
+  lesson: Lesson | null;
+  progress: Progress | null;
+}
+
+async function statuses(): Promise<Status[]> {
+  const rows = await db.settings.bulkGet(catalog.map((entry) => progressKey(entry.id)));
+  return Promise.all(catalog.map(async (entry, i) => {
+    if (!rows[i]) return { entry, lesson: null, progress: null };
+    const { lesson } = await loadLesson(entry.id);
+    return { entry, lesson, progress: lesson ? parseProgress(rows[i]!.value, lesson, new Date()) : null };
+  }));
+}
+
 /**
- * 入口。①今やること（はじめる／つづきから／もう一度探す）②前回迷ったところ（記録があるときだけ1件）。
- * 公開している授業が1つだけの今は、骨から選ぶ一覧と検索・理解を深めるは出さない（中身の無い項目を並べない）
+ * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す）②前回迷ったところ（記録があるときだけ1件）
+ * ③骨から選ぶ（部位ごとの一覧と検索）。理解を深める（ことば・比べる）は、公開した教材が無いので出さない
  */
 async function top(ctx: AppContext): Promise<void> {
   ctx.hint("");
-  const entry = catalog[0];
-  const { lesson } = entry ? await loadLesson(entry.id) : { lesson: null };
+  const list = await statuses();
   if (ctx.signal.aborted) return;
-  if (!lesson) {
+  const picked = pickNow(list);
+  const now = picked && { status: picked.item, state: picked.state };
+  if (!now) {
     ctx.panel.replaceChildren(h("h2", {}, "骨学の学習"), h("p", {}, "いま開けるレッスンがありません。"));
     return;
   }
-  const progress = await loadProgress(lesson);
-  if (ctx.signal.aborted) return;
-  // 3Dには肩甲骨を背中側から（スマホは3Dをたたみ、押すと出す）
-  ctx.fold("3Dで見る：肩甲骨");
+  // 3Dには今やることの骨を（肩甲骨は背中側から。スマホは3Dをたたみ、押すと出す）
+  const bone = termById.get(now.status.entry.boneId);
+  ctx.fold(`3Dで見る：${bone?.ja ?? "骨"}`);
   void ctx.viewer.show({ systems: ["skeletal"], body: true }).then(() => {
-    if (ctx.signal.aborted) return;
-    ctx.viewer.highlight([lesson.boneId]);
-    ctx.viewer.closeIn([0, 1.22, 0], 0.4, false, [0, 0.1, -1]);
+    const info = ctx.index.terms[now.status.entry.boneId];
+    if (ctx.signal.aborted || !info) return;
+    ctx.viewer.highlight([now.status.entry.boneId]);
+    ctx.viewer.closeIn(info.center, Math.max(0.3, info.radius * 1.2), false, now.status.entry.boneId === "scapula" ? [0, 0.1, -1] : [0, 0.1, 1]);
   });
-  const now = new Date();
-  const recheck = progress ? recheckChecks(lesson, progress, now, await dueInReview(lesson.targetIds, now)) : [];
+  const today = new Date();
+  const again = await againCard(list, today);
   if (ctx.signal.aborted) return;
+  const started = list.some((item) => item.progress?.visitedStepIds.length);
   ctx.panel.replaceChildren(h("div", { class: "home ost-top" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨学の学習")),
-    h("p", { class: "muted" }, "骨を回して、形と名前を覚えよう。1つの骨を約5分で、目印を自分で見つけるところまで。"),
-    nowCard(lesson, progress),
-    againCard(lesson, progress, recheck),
+    h("p", { class: "muted" }, "骨を回して、形と名前を覚えよう。1つのレッスンを約5分で、目印を自分で見つけるところまで。"),
+    nowCard(now.status, now.state, started),
+    again,
+    ...boneList(list),
     h("p", { class: "muted ost-device-note" }, "レッスンの続きと練習の結果は、この端末に保存します。自分で答えた語は、設定のコースと問い方に合わせて通常の復習にも入ります。"),
   ));
 }
 
 /** 今やること（1つ） */
-function nowCard(lesson: Lesson, progress: Progress | null): HTMLElement {
-  const state = lessonState(progress);
-  const href = `#/osteology/lesson/${lesson.id}`;
+function nowCard({ entry, lesson, progress }: Status, state: LessonState, started: boolean): HTMLElement {
+  const href = `#/osteology/lesson/${entry.id}`;
   const card = (kicker: string, title: string, meta: string, link: string, label: string, extra: HTMLElement | string = "") =>
     h("section", { class: "home-card study-next" },
       h("p", { class: "home-kicker" }, h("span", {}, kicker)),
@@ -82,36 +101,103 @@ function nowCard(lesson: Lesson, progress: Progress | null): HTMLElement {
       h("a", { class: "home-primary", href: link }, h("span", { class: "home-primary-text" }, h("span", { class: "home-primary-title" }, label))),
       extra,
     );
-  if (state === "new") return card("今やること", "肩甲骨の形を見てみよう", `約${lesson.minutes}分・目印${lesson.targetIds.length}つ`, href, "はじめる");
-  if (state === "doing") {
-    return card("つづきから", `${lesson.title}　${stepWhere(lesson, progress!)}から`, `約${lesson.minutes}分`, href, "つづきから",
+  const size = `約${entry.minutes}分・目印${entry.targetIds.length}つ`;
+  if (state === "new") return started ? card("次のレッスン", entry.title, size, href, "はじめる") : card("今やること", entry.summary, size, href, "はじめる");
+  if (state === "doing" && lesson && progress) {
+    return card("つづきから", `${entry.title}　${stepWhere(lesson, progress)}から`, `約${entry.minutes}分`, href, "つづきから",
       h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "最初から見る（答えた結果は残ります）"));
   }
-  return card("もう一度", `${lesson.title}を終えました`, "違う角度から3つを探す", `#/osteology/practice/${lesson.id}/all`, "もう一度探す",
-    h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す"));
+  return card("もう一度", `${entry.title}を終えました`, `違う角度から${entry.targetIds.length}つを探す`, `#/osteology/practice/${entry.id}/all`, "もう一度探す",
+    lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
 }
 
 /**
- * 前回迷ったところ（1件だけ）。日をまたいだ見直しがあればそれを（最大3つ）、
- * 無くて最後の答えが自力の正解でない目印があれば「迷ったところだけ」を
+ * 前回迷ったところ（1件だけ）。日をまたいだ見直しがある授業があれば、目次の順で最初の授業の見直し（最大3つ）を。
+ * 無ければ、終えた授業のうち、最後の答えが自力の正解でない目印のいちばん新しいものの「迷ったところだけ」を
  */
-function againCard(lesson: Lesson, progress: Progress | null, recheck: ReturnType<typeof recheckChecks>): HTMLElement | string {
-  if (!progress) return "";
-  const missed = missedChecks(lesson, progress);
-  const confusion = lastConfusion(lesson, progress);
+async function againCard(list: Status[], now: Date): Promise<HTMLElement | string> {
   const name = (id: string) => termById.get(id)?.ja ?? id;
-  const title = confusion
-    ? confusion.picked ? `${name(confusion.check.targetId)}と${name(confusion.picked)}を見比べる` : `${name(confusion.check.targetId)}をもう一度探す`
-    : recheck.length ? `${recheck.map((check) => name(check.targetId)).join("・")}を思い出す` : "";
-  if (recheck.length) {
+  for (const { lesson, progress } of list) {
+    if (!lesson || !progress) continue;
+    const recheck = recheckChecks(lesson, progress, now, await dueInReview(lesson.targetIds, now));
+    if (!recheck.length) continue;
     return h("section", { class: "home-card ost-again" },
-      h("p", { class: "home-kicker" }, h("span", {}, "前回迷ったところ・見直し")),
-      h("p", { class: "ost-again-title" }, title),
+      h("p", { class: "home-kicker" }, h("span", {}, `前回の見直し・${lesson.title}`)),
+      h("p", { class: "ost-again-title" }, `${recheck.map((check) => name(check.targetId)).join("・")}を思い出す`),
       h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/recheck` }, `見直す（${recheck.length}つ・約1分）`));
   }
-  if (!missed.length || !confusion || !progress.completedAt) return "";
+  let best: { lesson: Lesson; title: string; count: number; at: string } | null = null;
+  for (const { lesson, progress } of list) {
+    if (!lesson || !progress?.completedAt) continue;
+    const missed = missedChecks(lesson, progress);
+    const confusion = lastConfusion(lesson, progress);
+    if (!missed.length || !confusion) continue;
+    const at = progress.practiceResults[confusion.check.id]?.at ?? progress.firstResults[confusion.check.id]?.at ?? "";
+    if (best && best.at >= at) continue;
+    const title = confusion.picked ? `${name(confusion.check.targetId)}と${name(confusion.picked)}を見比べる` : `${name(confusion.check.targetId)}をもう一度探す`;
+    best = { lesson, title, count: missed.length, at };
+  }
+  if (!best) return "";
   return h("section", { class: "home-card ost-again" },
-    h("p", { class: "home-kicker" }, h("span", {}, "前回迷ったところ")),
-    h("p", { class: "ost-again-title" }, title),
-    h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `迷ったところだけ（${missed.length}つ）`));
+    h("p", { class: "home-kicker" }, h("span", {}, `前回迷ったところ・${best.lesson.title}`)),
+    h("p", { class: "ost-again-title" }, best.title),
+    h("a", { class: "ghost-button", href: `#/osteology/practice/${best.lesson.id}/missed` }, `迷ったところだけ（${best.count}つ）`));
+}
+
+const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", done: "終えた" };
+
+/**
+ * 一覧の1行（学ぶの一覧 src/ui/study-hub.ts の itemRow と同じ見た目）。study-hub は骨学試験の読み込みにつながるので読まない
+ * （tests/osteology-independence.test.ts）。左の印は骨の頭文字、右に途中・終えた
+ */
+function lessonRow(entry: CatalogEntry, state: LessonState): HTMLElement {
+  const bone = termById.get(entry.boneId)?.ja ?? "";
+  return h("li", {}, h("a", { class: "home-item", href: `#/osteology/lesson/${entry.id}` },
+    h("span", { class: "home-item-icon ost-mark", style: "--item:#8a6d3b", "aria-hidden": "true" }, bone.slice(0, 1)),
+    h("span", { class: "home-item-text" },
+      h("span", { class: "home-item-title" }, entry.title),
+      h("span", { class: "home-item-sub" }, `${entry.summary}・約${entry.minutes}分・目印${entry.targetIds.length}つ`)),
+    STATE_LABELS[state] ? h("span", { class: `home-item-meta ost-state is-${state}` }, STATE_LABELS[state]) : "",
+  ));
+}
+
+/** 骨から選ぶ（部位の見出しごとの一覧と、名前で探す欄）。授業が1つなら出さない */
+function boneList(list: Status[]): HTMLElement[] {
+  if (list.length < 2) return [];
+  const rows = list.map(({ entry, progress }) => {
+    const state = lessonState(progress);
+    const row = lessonRow(entry, state);
+    return { entry, row };
+  });
+  const groups = regions.map((region) => {
+    const mine = rows.filter((item) => item.entry.region === region.id);
+    const title = h("h3", { class: "list-title" }, region.title);
+    const ul = h("ul", { class: "home-card home-list ways" }, ...mine.map((item) => item.row));
+    return { title, ul, mine };
+  }).filter((group) => group.mine.length);
+  const empty = h("p", { class: "muted", hidden: true, role: "status" }, "見つかりませんでした。骨や目印の名前（ひらがな・英語でも）で探せます。");
+  const input = h("input", {
+    class: "search", type: "search", placeholder: "骨・目印の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
+  }) as HTMLInputElement;
+  input.addEventListener("input", () => {
+    let shown = 0;
+    for (const group of groups) {
+      let any = false;
+      for (const item of group.mine) {
+        const hit = lessonMatches(item.entry, input.value);
+        item.row.hidden = !hit;
+        any ||= hit;
+        if (hit) shown++;
+      }
+      group.title.hidden = !any;
+      group.ul.hidden = !any;
+    }
+    empty.hidden = shown > 0;
+  });
+  return [
+    h("h3", { class: "list-title" }, "骨から選ぶ"),
+    input,
+    empty,
+    ...groups.flatMap((group) => [group.title, group.ul]),
+  ];
 }

@@ -22,10 +22,16 @@ export const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "fron
  * status を上書きし、note を一覧の「問題」に足す
  */
 const REVIEWED = {
-  "supraspinous-fossa": { status: "要原典確認", note: "ピン（2点・半径16mm）の中心が肩甲棘の上の縁にあり、肩甲棘の後ろの面と重なる。授業では「押した所を棘上窩と言い切らない」（面の向きも比べる）で扱い、ピンは変えていない" },
+  "supraspinous-fossa": { status: "利用可", note: "2026-12-16 ピンを肩甲棘の上のくぼみの底へ置き直した（scripts/pins/rules/shoulder.mjs。後ろからの光線2点・半径16mm・向き post+sup）。肩甲棘のピンと球が重ならない。うすい板なのでピンの球は前の面にもかかり、授業 scapula-fossae は面の向きでも判定する。通常の問題は面の向きを見ないので、point-views は back のまま（測り直すと前の面を数えて frontLeft になる）" },
   "spine-of-scapula": { note: "ピンは肩甲棘の内側から肩峰の手前まで（5点・半径8mm）。肩峰は別の語。授業 scapula-basics で背側・右後ろから押せることを画面で確かめた" },
   "glenoid-cavity": { status: "利用可", note: "授業 scapula-basics で右・右前から見えることを画面で確かめた（右後ろからは関節唇の縁しか見えない）" },
   "inferior-angle-of-scapula": { note: "領域（y ≤ 1.204）。授業 scapula-basics で背側・前から押せることを画面で確かめた" },
+  "infraspinous-fossa": { note: "肩甲下窩とピンがほぼ同じ所で、面の向きだけが逆（うすい板の表と裏）。授業 scapula-fossae は面の向きでも判定する" },
+  "subscapular-fossa": { note: "棘下窩とピンがほぼ同じ所で、面の向きだけが逆。授業 scapula-fossae は面の向きでも判定する" },
+  "olecranon-fossa": { note: "前の鈎突窩とうすい骨をはさむので、ピンの球は前の面にもかかる。授業 humerus-lower は面の向きでも判定する" },
+  "acetabulum": { note: "ピンの球（半径27mm）が寛骨臼の底をこえて内側の面にもかかる。授業 hip-outer は面の向きでも判定する" },
+  "obturator-foramen": { note: "孔なので、ピンの球で光るのは縁の一部だけ。授業 hip-outer では見るだけにして問わない（孔を囲む恥骨と坐骨を光らせる）" },
+  "intercondylar-fossa": { note: "後ろ・下から押せる面が狭い（授業の寄せた映し方で 900〜1,100 画素²）。授業 femur-lower では位置→名前で問う" },
 };
 
 export function loadData() {
@@ -52,7 +58,7 @@ export function loadData() {
     const file = `content/osteology/${entry.file}.json`;
     return { entry, lesson: fs.existsSync(path.join(ROOT, file)) ? read(file) : null, file };
   });
-  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons };
+  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons, regions: index.regions };
 }
 
 /** 名前の終わりの字から見た形（ピンの形より名前を優先する: 孔・管は通路、窩・面は面、線・縁・稜は線） */
@@ -136,13 +142,21 @@ export function lessonProblems(lesson, byId, pins) {
     steps.add(step.id);
     const stepViews = [step.view, ...(step.kind === "orient" ? [step.askView, ...step.options.map((o) => o.view)] : []), ...(step.alt ?? []).map((a) => a.view).filter(Boolean)];
     for (const view of stepViews) if (!views.has(view)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
-    for (const id of step.glow ?? []) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    for (const id of [...(step.glow ?? []), ...(step.alt ?? []).flatMap((a) => a.glow ?? [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
     if (step.targetId && !known(step.targetId)) out.push(`${step.id}: 語が無い: ${step.targetId}`);
+    for (const id of [...(step.closeUp ?? []), ...(step.alt ?? []).flatMap((a) => a.closeUp ?? [])]) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
+    // 目印の節は授業の目印か、見るだけの手がかりの語（閉鎖孔のように光らせて問うのに向かない所）
+    if (step.kind === "landmark" && ![...lesson.targetIds, ...lesson.contextIds].includes(step.targetId)) out.push(`${step.id}: 目印の節の語が授業の目印・手がかりの語に無い: ${step.targetId}`);
     if (step.overlay && !known(step.overlay.termId)) out.push(`${step.id}: 重ねる語が無い: ${step.overlay.termId}`);
     if (step.kind === "orient" && !step.options.some((o) => o.id === step.answer)) out.push(`${step.id}: 答えが選択肢に無い`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((c) => c.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
   if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
+  // 目印ごとに見る節と確認の問題が1つずつある（教えていない語を問わない・問わない目印を作らない）
+  for (const id of lesson.targetIds) {
+    if (!lesson.steps.some((s) => s.kind === "landmark" && s.targetId === id)) out.push(`${id}: 目印を見る節が無い`);
+    if (!lesson.checks.some((c) => c.targetId === id)) out.push(`${id}: 確認の問題が無い`);
+  }
   const checks = new Set();
   for (const check of lesson.checks) {
     if (checks.has(check.id)) out.push(`問題の ID が重複: ${check.id}`);
@@ -150,6 +164,10 @@ export function lessonProblems(lesson, byId, pins) {
     if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
     for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
     if (!check.practiceViews?.length) out.push(`${check.id}: 別の角度（practiceViews）が無い`);
+    for (const id of check.closeUp ?? []) if (!pins[id]) out.push(`${check.id}: 寄せる語にピンが無い: ${id}`);
+    if (check.facing && !pins[check.targetId]?.n) out.push(`${check.id}: 面の向きで判定するが、ピンに向きが無い`);
+    // 寄せる語に正解だけを入れると、映った所で答えが分かる
+    if (check.kind === "point" && check.closeUp?.length === 1 && check.closeUp[0] === check.targetId) out.push(`${check.id}: 寄せる語が正解だけ（答えが分かる）`);
     if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
     if (check.kind === "locate") {
       const choices = check.choices ?? [];
@@ -192,6 +210,8 @@ export function audit(data = loadData()) {
     if (!lesson) { errors.push(`${entry.id}: 授業のファイルが無い（${file}）`); continue; }
     if (lesson.id !== entry.id) errors.push(`${file}: id「${lesson.id}」が目次の「${entry.id}」と違う`);
     if (lesson.boneId !== entry.boneId) errors.push(`${file}: boneId が目次と違う`);
+    if (JSON.stringify(entry.targetIds) !== JSON.stringify(lesson.targetIds)) errors.push(`${entry.id}: 目次の targetIds が本体と違う`);
+    if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
     for (const problem of lessonProblems(lesson, byId, data.pins)) errors.push(`${entry.id}: ${problem}`);
     const how = (id) => {
       const kinds = lesson.checks.filter((c) => c.targetId === id).map((c) => (c.kind === "point" ? "名前→位置" : "位置→名前"));
@@ -228,7 +248,7 @@ export function summary(rows) {
   return [
     `骨格系の語 ${rows.length}（骨の部位 ${parts.length}・骨1本や骨の集まり・区分 ${rows.length - parts.length}）。入門の語 ${rows.filter((r) => r.入門unit).length}（骨格系の語の一部）`,
     `確認状態: ${line(count("確認状態"))}`,
-    `形の見せ方（部位）: ${line(new Map([...count("教え方")].filter(([k]) => !k.startsWith("観察") && k !== "手がかり")))}`,
+    `形の見せ方（部位）: ${line(new Map([...count("教え方")].filter(([k]) => !/観察|手がかり/.test(k))))}`,
     `授業で使っている語: ${rows.filter((r) => r.対応レッスン).length}`,
   ];
 }

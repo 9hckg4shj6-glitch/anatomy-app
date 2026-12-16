@@ -1,0 +1,169 @@
+{
+  "id": "humerus-upper",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上腕骨の上端",
+  "minutes": 5,
+  "summary": "丸い頭と2つの高まり",
+  "goal": "上腕骨の上の端で、内側を向く骨頭と、外側の大結節・前の小結節を見分けて、左右と前後が分かる",
+  "targetIds": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+  "contextIds": ["humerus", "scapula", "glenoid-cavity", "intertubercular-sulcus", "surgical-neck"],
+  "steps": [
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "上腕骨はどこ？",
+      "cue": "上腕骨は、肩から肘までの1本の長い骨です。左右に1本ずつあります（光っている所）。",
+      "more": ["いまは、からだを前から見ています。次に、本人の右の上腕骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": ["humerus"],
+      "next": "上腕骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "長い骨は、両方の端が太く、間は細い棒のようです。上の端に丸い頭があります。",
+      "more": ["右の上腕骨を前から見ています。次から、上の端に寄って目印を見ます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "next": "上の端に寄る"
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-humerus",
+      "title": "目印1　上腕骨頭",
+      "cue": "上腕骨頭は、上の端の半球の形の所です。内側（体の中心の方）を向いています。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["head-of-humerus"],
+      "overlay": { "termId": "scapula", "label": "肩甲骨を重ねて見る", "cue": "上腕骨頭は、肩甲骨の関節窩と向き合って肩関節をつくります。もう一度押すと肩甲骨を消します。" }
+    },
+    {
+      "id": "greater",
+      "kind": "landmark",
+      "targetId": "greater-tubercle",
+      "title": "目印2　大結節",
+      "cue": "大結節は、骨頭の外側にある大きな高まりです。「結節」は、こぶのような高まりのことです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["greater-tubercle"],
+      "alt": [
+        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、大結節は骨頭の外側に張り出し、小結節より大きいのが分かります。" }
+      ]
+    },
+    {
+      "id": "lesser",
+      "kind": "landmark",
+      "targetId": "lesser-tubercle",
+      "title": "目印3　小結節",
+      "cue": "小結節は、骨頭の前にある小さな高まりです。大結節との間を、縦の溝（結節間溝）が走ります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["lesser-tubercle"],
+      "alt": [
+        { "id": "groove", "label": "溝も見る", "view": "front", "glow": ["greater-tubercle", "lesser-tubercle", "intertubercular-sulcus"], "cue": "大結節と小結節の間の溝が結節間溝です。上腕二頭筋の腱が通ります。" }
+      ]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "骨頭の向きで、内側と外側が分かります。",
+      "question": "上腕骨頭が向いているのは、内側と外側のどちら？",
+      "askView": "front",
+      "options": [
+        { "id": "medial", "label": "内側（体の中心の方）", "view": "left" },
+        { "id": "lateral", "label": "外側", "view": "right" }
+      ],
+      "answer": "medial",
+      "why": "上腕骨頭は内側を向き、肩甲骨の関節窩と向き合います。外側には大結節が張り出しています。",
+      "after": { "correct": "外側からも見て、大結節が張り出しているのを確かめられます。", "wrong": "内側と外側から見くらべてみましょう。" },
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["head-of-humerus"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": [],
+      "checks": ["find-head", "name-greater", "find-lesser"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "骨頭は内側、大結節は外側、小結節は前。上の端だけで、左右と前後が分かります。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-head",
+      "kind": "point",
+      "targetId": "head-of-humerus",
+      "view": "frontLeft",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "hint": "上の端の、丸くなめらかな半球の所です。",
+      "feedback": "内側を向く半球の所が上腕骨頭です。",
+      "confusions": {
+        "greater-tubercle": "そこは大結節（外側の高まり）です。骨頭は、内側を向く丸くなめらかな所です。",
+        "lesser-tubercle": "そこは小結節（前の小さな高まり）です。骨頭は、内側を向く丸くなめらかな所です。",
+        "surgical-neck": "そこは外科頚（細くなった所）です。もっと上の、丸い所が骨頭です。"
+      },
+      "generic": "上の端の、丸くなめらかな所を探しましょう。"
+    },
+    {
+      "id": "name-greater",
+      "kind": "locate",
+      "targetId": "greater-tubercle",
+      "view": "right",
+      "practiceViews": ["backRight"],
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "prompt": "光ったところの名前は？",
+      "hint": "なめらかな丸い面ですか？　こぶのような高まりですか？　外側ですか、前ですか？",
+      "feedback": "大結節です。骨頭の外側の大きな高まりです。",
+      "choices": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "confusions": {
+        "head-of-humerus": "骨頭は内側を向く丸い面です。光っているのは、外側のこぶのような高まりです。",
+        "lesser-tubercle": "小結節は前の小さな高まりです。光っているのは、外側の大きな高まりです。"
+      },
+      "generic": "光っている所が、内側・外側・前のどれにあるかを確かめましょう。"
+    },
+    {
+      "id": "find-lesser",
+      "kind": "point",
+      "targetId": "lesser-tubercle",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "hint": "骨頭の前の、小さな高まりです。縦の溝の内側にあります。",
+      "feedback": "骨頭の前の小さな高まりが小結節です。",
+      "confusions": {
+        "greater-tubercle": "そこは大結節（外側の大きな高まり）です。縦の溝をはさんで内側の、小さな高まりを探しましょう。",
+        "head-of-humerus": "そこは骨頭です。骨頭の前の、小さな高まりを探しましょう。",
+        "intertubercular-sulcus": "そこは結節間溝（2つの高まりの間の溝）です。溝の内側の高まりが小結節です。"
+      },
+      "generic": "縦の溝を見つけて、その内側の小さな高まりを探しましょう。"
+    }
+  ]
+}

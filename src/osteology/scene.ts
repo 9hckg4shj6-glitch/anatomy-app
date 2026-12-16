@@ -1,4 +1,4 @@
-import { systemById } from "../content";
+import { pins, systemById } from "../content";
 import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
 import type { AppContext } from "../ui/context";
@@ -18,6 +18,8 @@ export interface StageState {
   glow: string[];
   /** 重ねて薄く見せる骨（関節窩に上腕骨） */
   overlay?: string | null;
+  /** 寄せて映す語（そのピンがみな入るように寄る。無ければ骨全体） */
+  closeUp?: string[] | null;
   /** 答え合わせ: 正解（橙）と、まちがえて選んだ所（青）・タップした点 */
   reveal?: { correct: string; wrong: string | null; tap: { element: string; point: Vec3 } | null } | null;
   /** 3Dに出す名前の札（答えを問う間は出さない） */
@@ -35,6 +37,24 @@ export const animateCamera = (): boolean => !window.matchMedia?.("(prefers-reduc
 /** モデルの右側（x < 0）の部品だけ。読み込んでいない部品は数えない（片側のピンを反対側へ写したりはしない） */
 export function rightParts(ctx: AppContext, termId: string): string[] {
   return (ctx.index.terms[termId]?.elements ?? []).filter((element) => ctx.viewer.sideOf(element) === -1);
+}
+
+/**
+ * 寄せて映す球（ピンの点と半径がみな入る球）。ピンは右側に打ってあるので、右の骨にそのまま使える。
+ * 半径は少し余白を足し、小さすぎない（指で回せる広さ 3.5cm 以上）
+ */
+export function closeUpSphere(ids: string[]): { center: Vec3; radius: number } | null {
+  const spheres = ids.flatMap((id) => {
+    const pin = pins[id];
+    if (!pin) return [];
+    return pin.region ? [{ at: pin.region.c, r: pin.region.r }] : pin.at.map((at) => ({ at, r: pin.r }));
+  });
+  if (!spheres.length) return null;
+  const lo = [0, 1, 2].map((k) => Math.min(...spheres.map((s) => s.at[k] - s.r)));
+  const hi = [0, 1, 2].map((k) => Math.max(...spheres.map((s) => s.at[k] + s.r)));
+  const center = [0, 1, 2].map((k) => (lo[k] + hi[k]) / 2) as Vec3;
+  const radius = Math.max(...spheres.map((s) => Math.hypot(s.at[0] - center[0], s.at[1] - center[1], s.at[2] - center[2]) + s.r));
+  return { center, radius: Math.max(0.035, radius * 1.25) };
 }
 
 export type ApplyResult = "ok" | "stale" | "missing";
@@ -67,7 +87,9 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       else frame([(lo[0] + hi[0]) / 2, (lo[1] + hi[1]) / 2, (lo[2] + hi[2]) / 2], (hi[1] - lo[1]) * 0.57);
       return;
     }
-    frame(center, term.radius * (state.scope === "around" ? 1.9 : 1.12));
+    const near = state.closeUp?.length ? closeUpSphere(state.closeUp) : null;
+    if (near) frame(near.center, state.scope === "around" ? near.radius * 1.6 : near.radius);
+    else frame(center, term.radius * (state.scope === "around" ? 1.9 : 1.12));
   };
 
   const apply = async (state: StageState, moveCamera = true): Promise<ApplyResult> => {
@@ -111,6 +133,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       viewer.setVisibleParts(null);
       viewer.highlight([]);
       viewer.hideCompass(false);
+      viewer.setFrameInset(0);
     },
   };
 }

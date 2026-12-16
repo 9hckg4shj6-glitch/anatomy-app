@@ -2,10 +2,10 @@ termId	正式名	読み	英語	元unit	入門unit	難易度	of	parts	ピン	領�
 accessory-process	副突起	ふくとっき	accessory process	skel-pt-vertebra-types		2	lumbar-vertebrae	1	1点 r4mm		backRight			点		利用可
 acetabular-fossa	寛骨臼窩	かんこつきゅうか	acetabular fossa	skel-pt-hip-detail		2	hip-bone		1点 r9mm		backLeft			面		利用可
 acetabular-notch	寛骨臼切痕	かんこつきゅうせっこん	acetabular notch	skel-pt-hip-detail		2	hip-bone		1点 r6mm		below			通路		利用可
-acetabulum	寛骨臼	かんこつきゅう	acetabulum	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r27mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+acetabulum	寛骨臼	かんこつきゅう	acetabulum	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r27mm				femur-upper hip-outer	手がかり・観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / ピンの球（半径27mm）が寛骨臼の底をこえて内側の面にもかかる。授業 hip-outer は面の向きでも判定する	要視点調整
 acromial-angle	肩峰角	けんぽうかく	acromial angle	skel-pt-shoulder-detail		2	scapula		1点 r5mm		backRight			点		利用可
 acromial-end-of-clavicle	肩峰端	けんぽうたん	acromial end	skel-pt-shoulder		2	clavicle		1点 r12mm	あり	below			点		利用可
-acromion	肩峰	けんぽう	acromion	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r15mm	あり	above	shoulder-coronal	scapula-basics	手がかり		利用可
+acromion	肩峰	けんぽう	acromion	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r15mm	あり	above	shoulder-coronal	scapula-basics scapula-processes	手がかり・観察＋名前→位置		利用可
 adductor-tubercle	内転筋結節	ないてんきんけっせつ	adductor tubercle	skel-pt-femur		2	femur		1点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 ala-of-ilium	腸骨翼	ちょうこつよく	ala of ilium	skel-pt-hip-detail		2	hip-bone		13点 r24mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 alveolar-part-of-mandible	歯槽部（下顎骨）	しそうぶ	alveolar part of mandible	skel-pt-mandible-inner		3	mandible		3点 r6mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -23,7 +23,7 @@ anterior-inferior-iliac-spine	下前腸骨棘	かぜんちょうこつきょく	
 anterior-intercondylar-area	前顆間区	ぜんかかんく	anterior intercondylar area	skel-pt-leg-detail		3	tibia		1点 r6mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 anterior-nasal-spine	前鼻棘	ぜんびきょく	anterior nasal spine	skel-pt-maxilla		3	maxilla		1点 r4mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 anterior-sacral-foramina	前仙骨孔	ぜんせんこつこう	anterior sacral foramina	skel-pt-sacrum		2	sacrum		2点 r8mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-anterior-superior-iliac-spine	上前腸骨棘	じょうぜんちょうこつきょく	anterior superior iliac spine	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r8mm	あり				線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+anterior-superior-iliac-spine	上前腸骨棘	じょうぜんちょうこつきょく	anterior superior iliac spine	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r8mm	あり			hip-outer	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 anterior-talar-articular-surface	前距骨関節面	ぜんきょこつかんせつめん	anterior talar articular surface	skel-pt-lower-more		3	calcaneus		1点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 anterior-tubercle-of-atlas	前結節（環椎）	ぜんけっせつ	anterior tubercle of atlas	skel-pt-atlas-axis-coccyx		3	atlas		1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 anterior-tubercle-of-cervical-vertebra	前結節（頚椎）	ぜんけっせつ	anterior tubercle of cervical vertebra	skel-pt-vertebra-detail		3	cervical-vertebrae	1	1点 r3mm		right			点		利用可
@@ -67,7 +67,7 @@ calcaneus	踵骨	しょうこつ	calcaneus	skel-foot	b-skel-leg	2		1			backLeft	
 calvaria	頭蓋冠	とうがいかん	calvaria	skel-skull		2		3			above			骨全体		利用可
 canine-fossa	犬歯窩	けんしか	canine fossa	skel-pt-maxilla		3	maxilla		1点 r6mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 capitate	有頭骨	ゆうとうこつ	capitate	skel-hand		2		1			left	carpal-tunnel-section		骨全体		利用可
-capitulum-of-humerus	上腕骨小頭	じょうわんこつしょうとう	capitulum of humerus	skel-pt-humerus		2	humerus		1点 r9mm	あり	below			点		利用可
+capitulum-of-humerus	上腕骨小頭	じょうわんこつしょうとう	capitulum of humerus	skel-pt-humerus		2	humerus		1点 r9mm	あり	below		humerus-lower	観察＋位置→名前		利用可
 carotid-canal	頚動脈管	けいどうみゃくかん	carotid canal	skel-pt-cranial-foramina		2	temporal-bone		1点 r4mm		below			通路		利用可
 carotid-sulcus	頚動脈溝	けいどうみゃくこう	carotid sulcus	skel-pt-cranial-anterior		2	sphenoid-bone		1点 r4mm		backRight			通路		利用可
 carotid-tubercle	頚動脈結節	けいどうみゃくけっせつ	carotid tubercle	skel-pt-vertebra-types		3	cervical-vertebrae	1	1点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -85,9 +85,9 @@ condylar-canal	顆管	かかん	condylar canal	skel-pt-skull-base		3	occipital-b
 condylar-process	関節突起（下顎骨）	かんせつとっき	condylar process	skel-pt-mandible		2	mandible		2点 r9mm	あり	right			点		利用可
 condyle-of-humerus	上腕骨顆	じょうわんこつか	condyle of humerus	skel-pt-arm-detail		1	humerus		3点 r11mm	あり				点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 conoid-tubercle	円錐靱帯結節	えんすいじんたいけっせつ	conoid tubercle	skel-pt-shoulder-detail		2	clavicle		1点 r6mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-coracoid-process	烏口突起	うこうとっき	coracoid process	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r12mm	あり	above			点		利用可
+coracoid-process	烏口突起	うこうとっき	coracoid process	skel-pt-shoulder	b-skel-arm-parts	1	scapula		1点 r12mm	あり	above		scapula-processes	観察＋位置→名前		利用可
 coronal-suture	冠状縫合	かんじょうほうごう	coronal suture	skel-pt-sutures	b-skel-skull-parts	1	frontal-bone	2	6点 r6mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-coronoid-fossa	鈎突窩	こうとつか	coronoid fossa	skel-pt-humerus		2	humerus		1点 r7mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+coronoid-fossa	鈎突窩	こうとつか	coronoid fossa	skel-pt-humerus		2	humerus		1点 r7mm				humerus-lower	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 coronoid-process-of-mandible	筋突起	きんとっき	coronoid process of mandible	skel-pt-mandible		2	mandible		1点 r7mm	あり	right			点		利用可
 coronoid-process-of-ulna	鈎状突起	こうじょうとっき	coronoid process of ulna	skel-pt-forearm		2	ulna		1点 r7mm	あり		elbow-sagittal		点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 costal-arch	肋骨弓	ろっこつきゅう	costal arch	skel-trunk		2		4						骨全体		利用可
@@ -123,7 +123,7 @@ external-occipital-crest	外後頭稜	がいこうとうりょう	external occip
 external-occipital-protuberance	外後頭隆起	がいこうとうりゅうき	external occipital protuberance	skel-pt-calvaria		2	occipital-bone		1点 r8mm		back			点		利用可
 facet-for-dens	歯突起窩	しとっきか	facet for dens	skel-pt-vertebra-types		2	atlas		1点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 false-ribs	仮肋	かろく	false ribs	skel-ribs-lower		2		5			back			骨全体		利用可
-femur	大腿骨	だいたいこつ	femur	skel-lower	b-skel-leg	1		1				knee-sagittal		骨全体		利用可
+femur	大腿骨	だいたいこつ	femur	skel-lower	b-skel-leg	1		1				knee-sagittal	femur-upper	手がかり		利用可
 fibula	腓骨	ひこつ	fibula	skel-lower	b-skel-leg	1		1				knee-anterior		骨全体		利用可
 fibular-articular-facet	腓骨関節面（脛骨）	ひこつかんせつめん	fibular articular facet	skel-pt-leg-detail		2	tibia		1点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 fibular-notch	腓骨切痕	ひこつせっこん	fibular notch	skel-pt-leg-detail		2	tibia		1点 r8mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -171,8 +171,8 @@ granular-foveolae	くも膜顆粒小窩	くもまくかりゅうしょうか	gra
 greater-horn-of-hyoid-bone	大角（舌骨）	だいかく	greater horn of hyoid bone	skel-pt-mandible		3	hyoid-bone		2点 r7mm		backRight			点		利用可
 greater-palatine-foramen	大口蓋孔	だいこうがいこう	greater palatine foramen	skel-pt-palate-nasal		2	palatine-bone	2	1点 r4mm		below			通路		利用可
 greater-sciatic-notch	大坐骨切痕	だいざこつせっこん	greater sciatic notch	skel-pt-hip		2	hip-bone		1点 r12mm		backRight			通路		利用可
-greater-trochanter	大転子	だいてんし	greater trochanter	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r13mm	あり	right	hip-anterior		面		利用可
-greater-tubercle	大結節	だいけっせつ	greater tubercle	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r12mm	あり				点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+greater-trochanter	大転子	だいてんし	greater trochanter	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r13mm	あり	right	hip-anterior	femur-upper	観察＋名前→位置		利用可
+greater-tubercle	大結節	だいけっせつ	greater tubercle	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r12mm	あり			humerus-upper	観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 greater-wing-of-sphenoid	大翼	だいよく	greater wing	skel-pt-skull-base		2	sphenoid-bone		1点 r12mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 groove-for-fibularis-longus	長腓骨筋腱溝	ちょうひこつきんけんこう	groove for tendon of fibularis longus	skel-pt-foot		3	cuboid		1点 r6mm		below			通路		利用可
 groove-for-inferior-petrosal-sinus	下錐体洞溝	かすいたいどうこう	groove for inferior petrosal sinus	skel-pt-cranial-inner-more		3	occipital-bone	2	2点 r3mm		below			通路		利用可
@@ -188,9 +188,9 @@ groove-for-ulnar-nerve	尺骨神経溝	しゃっこつしんけいこう	groove 
 groove-for-vertebral-artery	椎骨動脈溝	ついこつどうみゃくこう	groove for vertebral artery	skel-pt-vertebra-detail		2	atlas		2点 r4mm		backRight			通路		利用可
 grooves-for-arteries	動脈溝	どうみゃくこう	grooves for arteries	skel-pt-cranial-inner-more		3	parietal-bone		5点 r5mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 hamate	有鈎骨	ゆうこうこつ	hamate	skel-hand		2		1			left	carpal-tunnel-section		骨全体		利用可
-head-of-femur	大腿骨頭	だいたいこっとう	head of femur	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r20mm	あり	above			点		利用可
+head-of-femur	大腿骨頭	だいたいこっとう	head of femur	skel-pt-femur	b-skel-leg-parts	1	femur		1点 r20mm	あり	above		femur-upper	観察＋名前→位置		利用可
 head-of-fibula	腓骨頭	ひこつとう	head of fibula	skel-pt-leg	b-skel-leg-parts	1	fibula		1点 r10mm	あり	above			点		利用可
-head-of-humerus	上腕骨頭	じょうわんこっとう	head of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r20mm	あり	above	shoulder-coronal	scapula-basics	手がかり		利用可
+head-of-humerus	上腕骨頭	じょうわんこっとう	head of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r20mm	あり	above	shoulder-coronal	scapula-basics humerus-upper	手がかり・観察＋名前→位置		利用可
 head-of-mandible	下顎頭	かがくとう	head of mandible	skel-pt-mandible	b-skel-skull-parts	1	mandible		1点 r8mm	あり	backRight			点		利用可
 head-of-metacarpal	中手骨頭	ちゅうしゅこつとう	head of metacarpal bone	skel-pt-hand		2	metacarpals		5点 r7mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 head-of-metatarsal	中足骨頭	ちゅうそくこつとう	head of metatarsal bone	skel-pt-foot		2	metatarsals		5点 r9mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -199,18 +199,18 @@ head-of-rib	肋骨頭	ろっこつとう	head of rib	skel-pt-thorax		2	ribs	1	1�
 head-of-talus	距骨頭	きょこつとう	head of talus	skel-pt-foot		2	talus		1点 r9mm	あり				点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 head-of-ulna	尺骨頭	しゃっこつとう	head of ulna	skel-pt-forearm		2	ulna		1点 r9mm	あり	below			点		利用可
 highest-nuchal-line	最上項線	さいじょうこうせん	highest nuchal line	skel-pt-skull-sutures-more		3	occipital-bone		4点 r4mm		backRight			線		利用可
-hip-bone	寛骨	かんこつ	hip bone	skel-lower	b-skel-pelvis	1		1				hip-anterior		骨全体		利用可
+hip-bone	寛骨	かんこつ	hip bone	skel-lower	b-skel-pelvis	1		1				hip-anterior	femur-upper	手がかり		利用可
 hook-of-hamate	有鈎骨鈎	ゆうこうこつこう	hook of hamate	skel-pt-hand		2	hamate		1点 r4mm	あり				面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 horizontal-plate-of-palatine-bone	水平板（口蓋骨）	すいへいばん	horizontal plate of palatine bone	skel-pt-palate-nasal		2	palatine-bone		1点 r6mm		below			点		利用可
 humerus	上腕骨	じょうわんこつ	humerus	skel-upper	b-skel-arm	1		1				shoulder-coronal	scapula-basics	手がかり		利用可
 hyoid-bone	舌骨	ぜっこつ	hyoid bone	skel-skull	b-skel-skull	1		1			backLeft	pharynx-sagittal		骨全体		利用可
 hypoglossal-canal	舌下神経管	ぜっかしんけいかん	hypoglossal canal	skel-pt-cranial-foramina		1	occipital-bone		1点 r5mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 hypophysial-fossa	下垂体窩	かすいたいか	hypophysial fossa	skel-pt-cranial-anterior		1	sphenoid-bone		1点 r5mm		above			通路		利用可
-iliac-crest	腸骨稜	ちょうこつりょう	iliac crest	skel-pt-hip	b-skel-pelvis	1	hip-bone		6点 r7mm		above			線		利用可
+iliac-crest	腸骨稜	ちょうこつりょう	iliac crest	skel-pt-hip	b-skel-pelvis	1	hip-bone		6点 r7mm		above		hip-parts hip-outer	手がかり・観察＋名前→位置		利用可
 iliac-fossa	腸骨窩	ちょうこつか	iliac fossa	skel-pt-hip		2	hip-bone		1点 r30mm		backRight			面		利用可
 iliac-tuberosity	腸骨粗面	ちょうこつそめん	iliac tuberosity	skel-pt-hip-detail		3	hip-bone		1点 r9mm		frontLeft			面		利用可
 iliopubic-eminence	腸恥隆起	ちょうちりゅうき	iliopubic eminence	skel-pt-hip-detail		2	hip-bone		1点 r6mm		backLeft			点		利用可
-ilium	腸骨	ちょうこつ	ilium	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		19点 r26mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+ilium	腸骨	ちょうこつ	ilium	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		19点 r26mm				hip-parts	観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 inca-bone	インカ骨	いんかこつ	inca bone	skel-pt-skull-variants		3	occipital-bone		3点 r11mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 incisive-bone	切歯骨	せっしこつ	incisive bone	skel-pt-skull-variants		3	maxilla		4点 r5mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 incisive-fossa	切歯窩	せっしか	incisive fossa	skel-pt-palate-nasal		2	maxilla		1点 r4mm		below			通路		利用可
@@ -230,10 +230,10 @@ infra-orbital-foramen	眼窩下孔	がんかかこう	infra-orbital foramen	skel
 infra-orbital-groove	眼窩下溝	がんかかこう	infra-orbital groove	skel-pt-orbit-nasal-more		3	maxilla		2点 r4mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 infra-orbital-margin	眼窩下縁	がんかかえん	infra-orbital margin	skel-pt-orbit		2	maxilla	2	4点 r5mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 infraglenoid-tubercle	関節下結節	かんせつかけっせつ	infraglenoid tubercle	skel-pt-shoulder		2	scapula		1点 r7mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-infraspinous-fossa	棘下窩	きょくかか	infraspinous fossa	skel-pt-shoulder		2	scapula		1点 r30mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+infraspinous-fossa	棘下窩	きょくかか	infraspinous fossa	skel-pt-shoulder		2	scapula		1点 r30mm				scapula-fossae	観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / 肩甲下窩とピンがほぼ同じ所で、面の向きだけが逆（うすい板の表と裏）。授業 scapula-fossae は面の向きでも判定する	要視点調整
 infratemporal-fossa	側頭下窩	そくとうかか	infratemporal fossa	skel-pt-temporal		2	sphenoid-bone	4	2点 r10mm		below			通路		利用可
 intercondylar-eminence	顆間隆起	かかんりゅうき	intercondylar eminence	skel-pt-leg		2	tibia		1点 r7mm		above			点		利用可
-intercondylar-fossa	顆間窩	かかんか	intercondylar fossa	skel-pt-femur		2	femur		1点 r10mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+intercondylar-fossa	顆間窩	かかんか	intercondylar fossa	skel-pt-femur		2	femur		1点 r10mm				femur-lower	観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す） / 後ろ・下から押せる面が狭い（授業の寄せた映し方で 900〜1,100 画素²）。授業 femur-lower では位置→名前で問う	要視点調整
 intercondylar-line	顆間線	かかんせん	intercondylar line	skel-pt-lower-more		3	femur		3点 r4mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 intermediate-cuneiform	中間楔状骨	ちゅうかんけつじょうこつ	intermediate cuneiform	skel-foot-each		2		1						骨全体		利用可
 intermediate-sacral-crest	中間仙骨稜	ちゅうかんせんこつりょう	intermediate sacral crest	skel-pt-sacrum		2	sacrum		4点 r4mm		backRight			線		利用可
@@ -246,11 +246,11 @@ interosseous-border-of-ulna	骨間縁（尺骨）	こつかんえん	interosseou
 interparietal-bone	頭頂間骨	とうちょうかんこつ	interparietal bone	skel-pt-skull-variants		3	occipital-bone		2点 r8mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 intertrochanteric-crest	転子間稜	てんしかんりょう	intertrochanteric crest	skel-pt-femur		2	femur		3点 r6mm		back			線		利用可
 intertrochanteric-line	転子間線	てんしかんせん	intertrochanteric line	skel-pt-femur		2	femur		3点 r5mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-intertubercular-sulcus	結節間溝	けっせつかんこう	intertubercular sulcus	skel-pt-humerus		2	humerus		4点 r5mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+intertubercular-sulcus	結節間溝	けっせつかんこう	intertubercular sulcus	skel-pt-humerus		2	humerus		4点 r5mm				humerus-upper	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 intervertebral-foramen	椎間孔	ついかんこう	intervertebral foramen	skel-pt-vertebra	b-skel-vertebra	2	lumbar-vertebrae	2	1点 r9mm		backRight			通路		利用可
 ischial-spine	坐骨棘	ざこつきょく	ischial spine	skel-pt-hip		2	hip-bone		1点 r6mm	あり	back			線		利用可
-ischial-tuberosity	坐骨結節	ざこつけっせつ	ischial tuberosity	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r13mm	あり	below	hip-posterior		点		利用可
-ischium	坐骨	ざこつ	ischium	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		6点 r20mm		left			線		利用可
+ischial-tuberosity	坐骨結節	ざこつけっせつ	ischial tuberosity	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r13mm	あり	below	hip-posterior	hip-parts	手がかり		利用可
+ischium	坐骨	ざこつ	ischium	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		6点 r20mm		left		hip-parts	観察＋名前→位置		利用可
 jugular-foramen	頚静脈孔	けいじょうみゃくこう	jugular foramen	skel-pt-cranial-foramina		1	occipital-bone	2	2点 r6mm		below			通路		利用可
 jugular-notch	頚切痕	けいせっこん	jugular notch	skel-pt-thorax		1	sternum		1点 r7mm		above			通路		利用可
 jugular-process	頚静脈突起	けいじょうみゃくとっき	jugular process	skel-pt-skull-divisions		3	occipital-bone		1点 r5mm		below			点		利用可
@@ -259,12 +259,12 @@ lambda	ラムダ	らむだ	lambda	skel-pt-sutures		2	parietal-bone		1点 r6mm		b
 lambdoid-suture	ラムダ縫合	らむだほうごう	lambdoid suture	skel-pt-sutures	b-skel-skull-parts	1	occipital-bone	2	6点 r6mm		backRight			線		利用可
 lamina-of-vertebral-arch	椎弓板	ついきゅうばん	lamina of vertebral arch	skel-pt-vertebra		2	lumbar-vertebrae	1	2点 r7mm		backRight			点		利用可
 lateral-angle-of-scapula	外側角（肩甲骨）	がいそくかく	lateral angle of scapula	skel-pt-shoulder-detail		2	scapula		2点 r20mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-lateral-border-of-scapula	外側縁（肩甲骨）	がいそくえん	lateral border of scapula	skel-pt-shoulder		2	scapula		4点 r7mm		left			線		利用可
-lateral-condyle-of-femur	外側顆（大腿骨）	がいそくか	lateral condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below			点		利用可
+lateral-border-of-scapula	外側縁（肩甲骨）	がいそくえん	lateral border of scapula	skel-pt-shoulder		2	scapula		4点 r7mm		left		scapula-borders	観察＋名前→位置		利用可
+lateral-condyle-of-femur	外側顆（大腿骨）	がいそくか	lateral condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below		femur-lower	観察＋名前→位置		利用可
 lateral-condyle-of-tibia	外側顆（脛骨）	がいそくか	lateral condyle of tibia	skel-pt-leg		2	tibia		1点 r12mm	あり	above			点		利用可
 lateral-cuneiform	外側楔状骨	がいそくけつじょうこつ	lateral cuneiform	skel-foot-each		2		1			left			骨全体		利用可
-lateral-epicondyle-of-femur	外側上顆（大腿骨）	がいそくじょうか	lateral epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	right			点		利用可
-lateral-epicondyle-of-humerus	外側上顆（上腕骨）	がいそくじょうか	lateral epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r9mm	あり		elbow-lateral		点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+lateral-epicondyle-of-femur	外側上顆（大腿骨）	がいそくじょうか	lateral epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	right		femur-lower	手がかり		利用可
+lateral-epicondyle-of-humerus	外側上顆（上腕骨）	がいそくじょうか	lateral epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r9mm	あり		elbow-lateral	humerus-lower	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lateral-intercondylar-tubercle	外側顆間結節	がいそくかかんけっせつ	lateral intercondylar tubercle	skel-pt-leg-detail		3	tibia		1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lateral-lip-of-linea-aspera	外側唇（粗線）	がいそくしん	lateral lip of linea aspera	skel-pt-femur-detail		2	femur		4点 r4mm		backRight			線		利用可
 lateral-malleolar-surface-of-talus	外果面（距骨）	がいかめん	lateral malleolar surface of talus	skel-pt-lower-more		3	talus		2点 r6mm		right			面		利用可
@@ -280,8 +280,8 @@ lateral-supracondylar-ridge	外側顆上稜	がいそくかじょうりょう	la
 lesser-horn-of-hyoid-bone	小角（舌骨）	しょうかく	lesser horn of hyoid bone	skel-pt-mandible		3	hyoid-bone		1点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lesser-palatine-foramina	小口蓋孔	しょうこうがいこう	lesser palatine foramina	skel-pt-palate-nasal		2	palatine-bone		1点 r3mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lesser-sciatic-notch	小坐骨切痕	しょうざこつせっこん	lesser sciatic notch	skel-pt-hip		2	hip-bone		1点 r7mm		backRight			通路		利用可
-lesser-trochanter	小転子	しょうてんし	lesser trochanter	skel-pt-femur		2	femur		1点 r9mm	あり	backLeft	hip-posterior		面		利用可
-lesser-tubercle	小結節	しょうけっせつ	lesser tubercle	skel-pt-humerus		2	humerus		1点 r9mm	あり				点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+lesser-trochanter	小転子	しょうてんし	lesser trochanter	skel-pt-femur		2	femur		1点 r9mm	あり	backLeft	hip-posterior	femur-upper	観察＋名前→位置		利用可
+lesser-tubercle	小結節	しょうけっせつ	lesser tubercle	skel-pt-humerus		2	humerus		1点 r9mm	あり			humerus-upper	観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 lesser-wing-of-sphenoid	小翼	しょうよく	lesser wing of sphenoid	skel-pt-cranial-anterior		2	sphenoid-bone		3点 r5mm		backRight			線		利用可
 linea-aspera	粗線	そせん	linea aspera	skel-pt-femur		2	femur		5点 r6mm		back			線		利用可
 lingula-of-mandible	下顎小舌	かがくしょうぜつ	lingula of mandible	skel-pt-mandible-inner		2	mandible		1点 r4mm		backLeft			点		利用可
@@ -304,13 +304,13 @@ mastoid-notch	乳突切痕	にゅうとつせっこん	mastoid notch	skel-pt-tem
 mastoid-process	乳様突起	にゅうようとっき	mastoid process	skel-pt-temporal	b-skel-skull-parts	1	temporal-bone		1点 r9mm	あり	backRight			点		利用可
 maxilla	上顎骨	じょうがくこつ	maxilla	skel-skull	b-skel-skull	1		1						骨全体		利用可
 maxillary-tuberosity	上顎結節	じょうがくけっせつ	maxillary tuberosity	skel-pt-maxilla		2	maxilla		1点 r5mm		back			点		利用可
-medial-border-of-scapula	内側縁（肩甲骨）	ないそくえん	medial border of scapula	skel-pt-shoulder		2	scapula		5点 r7mm		back			線		利用可
-medial-condyle-of-femur	内側顆（大腿骨）	ないそくか	medial condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below			点		利用可
+medial-border-of-scapula	内側縁（肩甲骨）	ないそくえん	medial border of scapula	skel-pt-shoulder		2	scapula		5点 r7mm		back		scapula-borders	観察＋名前→位置		利用可
+medial-condyle-of-femur	内側顆（大腿骨）	ないそくか	medial condyle of femur	skel-pt-femur		2	femur		1点 r13mm	あり	below		femur-lower	観察＋名前→位置		利用可
 medial-condyle-of-tibia	内側顆（脛骨）	ないそくか	medial condyle of tibia	skel-pt-leg		2	tibia		1点 r12mm	あり	above			点		利用可
 medial-crest-of-fibula	内側稜（腓骨）	ないそくりょう	medial crest of fibula	skel-pt-lower-more		3	fibula		3点 r3mm		backLeft			線		利用可
 medial-cuneiform	内側楔状骨	ないそくけつじょうこつ	medial cuneiform	skel-foot-each		2		1						骨全体		利用可
-medial-epicondyle-of-femur	内側上顆（大腿骨）	ないそくじょうか	medial epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	frontLeft			点		利用可
-medial-epicondyle-of-humerus	内側上顆（上腕骨）	ないそくじょうか	medial epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r10mm	あり	frontLeft			点		利用可
+medial-epicondyle-of-femur	内側上顆（大腿骨）	ないそくじょうか	medial epicondyle of femur	skel-pt-femur		2	femur		1点 r9mm	あり	frontLeft		femur-lower	手がかり		利用可
+medial-epicondyle-of-humerus	内側上顆（上腕骨）	ないそくじょうか	medial epicondyle of humerus	skel-pt-humerus	b-skel-arm-parts	1	humerus		1点 r10mm	あり	frontLeft		humerus-lower	手がかり		利用可
 medial-intercondylar-tubercle	内側顆間結節	ないそくかかんけっせつ	medial intercondylar tubercle	skel-pt-leg-detail		3	tibia		1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 medial-lip-of-linea-aspera	内側唇（粗線）	ないそくしん	medial lip of linea aspera	skel-pt-femur-detail		2	femur		4点 r4mm		backLeft			線		利用可
 medial-malleolar-surface-of-talus	内果面（距骨）	ないかめん	medial malleolar surface of talus	skel-pt-lower-more		3	talus		2点 r5mm		frontLeft			面		利用可
@@ -337,7 +337,7 @@ mylohyoid-line	顎舌骨筋線	がくぜっこつきんせん	mylohyoid line	ske
 nasal-bone	鼻骨	びこつ	nasal bone	skel-skull	b-skel-skull	2		1				nose-lateral		骨全体		利用可
 nasion	ナジオン	なじおん	nasion	skel-pt-sutures		3	frontal-bone	2	1点 r4mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 navicular	舟状骨（足）	しゅうじょうこつ	navicular	skel-foot		2		1			above			骨全体		利用可
-neck-of-femur	大腿骨頚	だいたいこつけい	neck of femur	skel-pt-femur	b-skel-leg-parts	1	femur		3点 r9mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+neck-of-femur	大腿骨頚	だいたいこつけい	neck of femur	skel-pt-femur	b-skel-leg-parts	1	femur		3点 r9mm				femur-upper	観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 neck-of-fibula	腓骨頚	ひこつけい	neck of fibula	skel-pt-leg		2	fibula		8点 r5mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 neck-of-mandible	下顎頚	かがくけい	neck of mandible	skel-pt-mandible		2	mandible		1点 r6mm		back			点		利用可
 neck-of-radius	橈骨頚	とうこつけい	neck of radius	skel-pt-forearm		2	radius		8点 r6mm		above			線		利用可
@@ -347,14 +347,14 @@ neck-of-talus	距骨頚	きょこつけい	neck of talus	skel-pt-foot		2	talus		
 neurocranium	脳頭蓋	のうとうがい	neurocranium	skel-skull		1		6						骨全体		利用可
 ninth-rib	第9肋骨	だいきゅうろっこつ	ninth rib	skel-ribs-lower		3		1			backLeft			骨全体		利用可
 ninth-thoracic-vertebra	第9胸椎	だいきゅうきょうつい	ninth thoracic vertebra	skel-vertebrae-lower		3		1						骨全体		利用可
-obturator-foramen	閉鎖孔	へいさこう	obturator foramen	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r24mm		below	hip-anterior		通路		利用可
+obturator-foramen	閉鎖孔	へいさこう	obturator foramen	skel-pt-hip	b-skel-pelvis	1	hip-bone		1点 r24mm		below	hip-anterior	hip-outer	手がかり	孔なので、ピンの球で光るのは縁の一部だけ。授業 hip-outer では見るだけにして問わない（孔を囲む恥骨と坐骨を光らせる）	利用可
 obturator-groove	閉鎖溝	へいさこう	obturator groove	skel-pt-hip-detail		3	hip-bone		1点 r5mm		backLeft			通路		利用可
 occipital-bone	後頭骨	こうとうこつ	occipital bone	skel-skull	b-skel-skull	1		1			back			骨全体		利用可
 occipital-condyle	後頭顆	こうとうか	occipital condyle	skel-pt-skull-base		2	occipital-bone		1点 r8mm	あり	below			点		利用可
 occipital-groove	後頭動脈溝	こうとうどうみゃくこう	occipital groove	skel-pt-skull-sutures-more		3	temporal-bone		1点 r4mm		backLeft			通路		利用可
 occipitomastoid-suture	後頭乳突縫合	こうとうにゅうとつほうごう	occipitomastoid suture	skel-pt-skull-sutures-more		3	occipital-bone	2	4点 r4mm		backRight			線		利用可
-olecranon	肘頭	ちゅうとう	olecranon	skel-pt-forearm	b-skel-arm-parts	1	ulna		1点 r10mm	あり	backLeft	elbow-lateral		点		利用可
-olecranon-fossa	肘頭窩	ちゅうとうか	olecranon fossa	skel-pt-humerus		2	humerus		1点 r10mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+olecranon	肘頭	ちゅうとう	olecranon	skel-pt-forearm	b-skel-arm-parts	1	ulna		1点 r10mm	あり	backLeft	elbow-lateral	humerus-lower	手がかり		利用可
+olecranon-fossa	肘頭窩	ちゅうとうか	olecranon fossa	skel-pt-humerus		2	humerus		1点 r10mm				humerus-lower	観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / 前の鈎突窩とうすい骨をはさむので、ピンの球は前の面にもかかる。授業 humerus-lower は面の向きでも判定する	要視点調整
 optic-canal	視神経管	ししんけいかん	optic canal	skel-pt-cranial-foramina		1	sphenoid-bone		2点 r4mm		above			通路		利用可
 orbit	眼窩	がんか	orbit	skel-pt-orbit	b-skel-skull-parts	1	frontal-bone	7	1点 r22mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 orbital-part-of-frontal-bone	眼窩部（前頭骨）	がんかぶ	orbital part of frontal bone	skel-pt-skull-divisions		3	frontal-bone		2点 r7mm		below			点		利用可
@@ -366,8 +366,8 @@ parietal-foramen	頭頂孔	とうちょうこう	parietal foramen	skel-pt-skull-
 parietal-notch-bone	頭頂切痕骨	とうちょうせっこんこつ	parietal notch bone	skel-pt-skull-variants		3	temporal-bone	2	1点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 parietal-tuber	頭頂結節	とうちょうけっせつ	parietal tuber	skel-pt-calvaria		3	parietal-bone		1点 r12mm		right			点		利用可
 parietomastoid-suture	頭頂乳突縫合	とうちょうにゅうとつほうごう	parietomastoid suture	skel-pt-skull-sutures-more		3	parietal-bone	2	3点 r4mm		backRight			線		利用可
-patella	膝蓋骨	しつがいこつ	patella	skel-lower	b-skel-leg	1		1				knee-sagittal		骨全体		利用可
-patellar-surface	膝蓋面	しつがいめん	patellar surface	skel-pt-femur		2	femur		1点 r15mm		below			面		利用可
+patella	膝蓋骨	しつがいこつ	patella	skel-lower	b-skel-leg	1		1				knee-sagittal	femur-lower	手がかり		利用可
+patellar-surface	膝蓋面	しつがいめん	patellar surface	skel-pt-femur		2	femur		1点 r15mm		below		femur-lower	観察＋名前→位置		利用可
 pecten-pubis	恥骨櫛	ちこつしつ	pecten pubis	skel-pt-hip		2	hip-bone		4点 r5mm		above			線		利用可
 pectineal-line-of-femur	恥骨筋線	ちこつきんせん	pectineal line of femur	skel-pt-femur-detail		2	femur		3点 r5mm		backLeft			線		利用可
 pectoral-girdle	上肢帯	じょうしたい	pectoral girdle	skel-upper		1		2			back			骨全体		利用可
@@ -414,13 +414,13 @@ pterygoid-process	翼状突起	よくじょうとっき	pterygoid process	skel-p
 pterygoid-tuberosity	翼突筋粗面	よくとつきんそめん	pterygoid tuberosity	skel-pt-mandible-inner		2	mandible		1点 r8mm		backRight			面		利用可
 pterygopalatine-fossa	翼口蓋窩	よくこうがいか	pterygopalatine fossa	skel-pt-temporal		2	sphenoid-bone	3	1点 r6mm		left			通路		利用可
 pubic-tubercle	恥骨結節	ちこつけっせつ	pubic tubercle	skel-pt-hip		2	hip-bone		1点 r6mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-pubis	恥骨	ちこつ	pubis	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		6点 r18mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+pubis	恥骨	ちこつ	pubis	skel-pt-hip-bones	b-skel-pelvis	1	hip-bone		6点 r18mm				hip-parts	観察＋位置→名前	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 radial-fossa	橈骨窩	とうこつか	radial fossa	skel-pt-arm-detail		2	humerus		1点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 radial-groove	橈骨神経溝	とうこつしんけいこう	radial groove	skel-pt-humerus		2	humerus		4点 r6mm		back			通路		利用可
 radial-notch	橈骨切痕	とうこつせっこん	radial notch	skel-pt-forearm		2	ulna		1点 r6mm		backRight			通路		利用可
 radial-styloid-process	茎状突起（橈骨）	けいじょうとっき	radial styloid process	skel-pt-forearm		2	radius		1点 r7mm	あり	below			点		利用可
 radial-tuberosity	橈骨粗面	とうこつそめん	radial tuberosity	skel-pt-forearm		2	radius		1点 r8mm		backLeft			面		利用可
-radius	橈骨	とうこつ	radius	skel-upper	b-skel-arm	1		1				elbow-lateral		骨全体		利用可
+radius	橈骨	とうこつ	radius	skel-upper	b-skel-arm	1		1				elbow-lateral	humerus-lower	手がかり		利用可
 ramus-of-ischium	坐骨枝	ざこつし	ramus of ischium	skel-pt-hip-bones		2	hip-bone		2点 r11mm		below			点		利用可
 ramus-of-mandible	下顎枝	かがくし	ramus of mandible	skel-pt-mandible		2	mandible		1点 r12mm		right			点		利用可
 ribs	肋骨	ろっこつ	ribs	skel-trunk	b-skel-spine	1		1				breast-sagittal		骨全体		利用可
@@ -428,7 +428,7 @@ sacral-canal	仙骨管	せんこつかん	sacral canal	skel-pt-sacrum		1	sacrum	
 sacral-cornu	仙骨角	せんこつかく	sacral cornu	skel-pt-sacrum		3	sacrum		1点 r5mm		backRight			点		利用可
 sacral-hiatus	仙骨裂孔	せんこつれっこう	sacral hiatus	skel-pt-sacrum		2	sacrum		1点 r7mm		back			通路		利用可
 sacropelvic-surface	仙骨盤面	せんこつばんめん	sacropelvic surface	skel-pt-sacrum		2	hip-bone		2点 r16mm		frontLeft			面		利用可
-sacrum	仙骨	せんこつ	sacrum	skel-trunk	b-skel-spine	1		1				pelvic-floor		骨全体		利用可
+sacrum	仙骨	せんこつ	sacrum	skel-trunk	b-skel-spine	1		1				pelvic-floor	hip-parts	手がかり		利用可
 sagittal-suture	矢状縫合	しじょうほうごう	sagittal suture	skel-pt-sutures	b-skel-skull-parts	1	parietal-bone		6点 r6mm		below			線		利用可
 scalene-tubercle	前斜角筋結節	ぜんしゃかくきんけっせつ	scalene tubercle	skel-pt-thorax		2	first-rib		1点 r5mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 scaphoid	舟状骨（手）	しゅうじょうこつ	scaphoid	skel-hand		2		1			left			骨全体		利用可
@@ -469,14 +469,14 @@ stylomastoid-foramen	茎乳突孔	けいにゅうとつこう	stylomastoid foram
 subarcuate-fossa	弓下窩	きゅうかか	subarcuate fossa	skel-pt-cranial-posterior		2	temporal-bone		1点 r4mm		backLeft			面		利用可
 sublingual-fossa	舌下腺窩	ぜっかせんか	sublingual fossa	skel-pt-mandible-inner		3	mandible		1点 r6mm		frontRight			面		利用可
 submandibular-fossa	顎下腺窩	がくかせんか	submandibular fossa	skel-pt-mandible-inner		3	mandible		1点 r7mm		backLeft			面		利用可
-subscapular-fossa	肩甲下窩	けんこうかか	subscapular fossa	skel-pt-shoulder		2	scapula		1点 r32mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+subscapular-fossa	肩甲下窩	けんこうかか	subscapular fossa	skel-pt-shoulder		2	scapula		1点 r32mm				scapula-fossae	観察＋名前→位置	見える向きを測っていない（ふつうの向きで映す） / 棘下窩とピンがほぼ同じ所で、面の向きだけが逆。授業 scapula-fossae は面の向きでも判定する	要視点調整
 superciliary-arch	眉弓	びきゅう	superciliary arch	skel-pt-calvaria		2	frontal-bone		3点 r7mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-superior-angle-of-scapula	上角	じょうかく	superior angle	skel-pt-shoulder		2	scapula		1点 r9mm	あり	frontLeft			点		利用可
+superior-angle-of-scapula	上角	じょうかく	superior angle	skel-pt-shoulder		2	scapula		1点 r9mm	あり	frontLeft		scapula-borders	観察＋位置→名前		利用可
 superior-articular-facet-of-atlas	上関節窩（環椎）	じょうかんせつか	superior articular facet of atlas	skel-pt-vertebra-types		2	atlas		2点 r6mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 superior-articular-facet-of-axis	上関節面（軸椎）	じょうかんせつめん	superior articular facet of axis	skel-pt-atlas-axis-coccyx		3	axis		2点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 superior-articular-process	上関節突起	じょうかんせつとっき	superior articular process	skel-pt-vertebra		2	lumbar-vertebrae	1	1点 r7mm		above			点		利用可
 superior-border-of-petrous-part	錐体上縁	すいたいじょうえん	superior border of petrous part	skel-pt-cranial-inner-more		3	temporal-bone		3点 r4mm		above			線		利用可
-superior-border-of-scapula	上縁（肩甲骨）	じょうえん	superior border of scapula	skel-pt-shoulder-detail		2	scapula		3点 r4mm		frontLeft			線		利用可
+superior-border-of-scapula	上縁（肩甲骨）	じょうえん	superior border of scapula	skel-pt-shoulder-detail		2	scapula		3点 r4mm		frontLeft		scapula-borders	手がかり		利用可
 superior-costal-facet	上肋骨窩	じょうろっこつか	superior costal facet	skel-pt-vertebra-detail		2	thoracic-vertebrae	1	1点 r5mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 superior-nasal-concha	上鼻甲介	じょうびこうかい	superior nasal concha	skel-pt-palate-nasal		3	ethmoid-bone		1点 r5mm		backRight	pharynx-sagittal		点		利用可
 superior-nuchal-line	上項線	じょうこうせん	superior nuchal line	skel-pt-calvaria		2	occipital-bone		4点 r5mm		backRight			線		利用可
@@ -489,8 +489,8 @@ supra-orbital-foramen	眼窩上孔	がんかじょうこう	supra-orbital forame
 supra-orbital-margin	眼窩上縁	がんかじょうえん	supra-orbital margin	skel-pt-orbit		2	frontal-bone		4点 r5mm		below			線		利用可
 supraglenoid-tubercle	関節上結節	かんせつじょうけっせつ	supraglenoid tubercle	skel-pt-shoulder		2	scapula		1点 r6mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 suprascapular-notch	肩甲切痕	けんこうせっこん	suprascapular notch	skel-pt-shoulder		2	scapula		1点 r8mm		above			通路		利用可
-supraspinous-fossa	棘上窩	きょくじょうか	supraspinous fossa	skel-pt-shoulder		2	scapula		2点 r16mm		back			面	ピン（2点・半径16mm）の中心が肩甲棘の上の縁にあり、肩甲棘の後ろの面と重なる。授業では「押した所を棘上窩と言い切らない」（面の向きも比べる）で扱い、ピンは変えていない	要原典確認
-surgical-neck	外科頚	げかけい	surgical neck	skel-pt-humerus	b-skel-arm-parts	2	humerus		8点 r8mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+supraspinous-fossa	棘上窩	きょくじょうか	supraspinous fossa	skel-pt-shoulder		2	scapula		2点 r16mm		back		scapula-fossae	観察＋名前→位置	2026-12-16 ピンを肩甲棘の上のくぼみの底へ置き直した（scripts/pins/rules/shoulder.mjs。後ろからの光線2点・半径16mm・向き post+sup）。肩甲棘のピンと球が重ならない。うすい板なのでピンの球は前の面にもかかり、授業 scapula-fossae は面の向きでも判定する。通常の問題は面の向きを見ないので、point-views は back のまま（測り直すと前の面を数えて frontLeft になる）	利用可
+surgical-neck	外科頚	げかけい	surgical neck	skel-pt-humerus	b-skel-arm-parts	2	humerus		8点 r8mm				humerus-upper	手がかり	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 sustentaculum-tali	載距突起	さいきょとっき	sustentaculum tali	skel-pt-foot		2	calcaneus		1点 r8mm	あり	frontLeft			点		利用可
 sutural-bones	縫合骨	ほうごうこつ	sutural bones	skel-pt-skull-variants		3	occipital-bone	2	5点 r6mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 symphysial-surface	恥骨結合面	ちこつけつごうめん	symphysial surface	skel-pt-hip		2	hip-bone		1点 r12mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -511,7 +511,7 @@ third-rib	第3肋骨	だいさんろっこつ	third rib	skel-ribs-upper		2		1			
 third-thoracic-vertebra	第3胸椎	だいさんきょうつい	third thoracic vertebra	skel-vertebrae-upper		3		1						骨全体		利用可
 thoracic-cage	胸郭	きょうかく	thoracic cage	skel-trunk	b-skel-spine	1		9						骨全体		利用可
 thoracic-vertebrae	胸椎	きょうつい	thoracic vertebrae	skel-trunk	b-skel-spine	1		1			back			骨全体		利用可
-tibia	脛骨	けいこつ	tibia	skel-lower	b-skel-leg	1		1				knee-sagittal		骨全体		利用可
+tibia	脛骨	けいこつ	tibia	skel-lower	b-skel-leg	1		1				knee-sagittal	femur-lower	手がかり		利用可
 tibial-tuberosity	脛骨粗面	けいこつそめん	tibial tuberosity	skel-pt-leg	b-skel-leg-parts	1	tibia		1点 r9mm	あり				面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 transverse-costal-facet	横突肋骨窩	おうとつろっこつか	transverse costal facet	skel-pt-vertebra-types		2	thoracic-vertebrae	1	1点 r5mm		frontRight			面		利用可
 transverse-palatine-suture	横口蓋縫合	おうこうがいほうごう	transverse palatine suture	skel-pt-skull-sutures-more		3	maxilla	2	4点 r3mm		below			線		利用可
@@ -523,7 +523,7 @@ trapezoid-line	菱形靱帯線	りょうけいじんたいせん	trapezoid line	
 trigeminal-impression	三叉神経圧痕	さんさしんけいあっこん	trigeminal impression	skel-pt-cranial-posterior		2	temporal-bone		1点 r4mm		above			通路		利用可
 triquetrum	三角骨	さんかくこつ	triquetrum	skel-hand		2		1						骨全体		利用可
 trochanteric-fossa	転子窩	てんしか	trochanteric fossa	skel-pt-femur-detail		2	femur		1点 r7mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整
-trochlea-of-humerus	上腕骨滑車	じょうわんこつかっしゃ	trochlea of humerus	skel-pt-humerus		2	humerus		1点 r10mm	あり	below	elbow-sagittal		面		利用可
+trochlea-of-humerus	上腕骨滑車	じょうわんこつかっしゃ	trochlea of humerus	skel-pt-humerus		2	humerus		1点 r10mm	あり	below	elbow-sagittal	humerus-lower	観察＋名前→位置		利用可
 trochlea-of-talus	距骨滑車	きょこつかっしゃ	trochlea of talus	skel-pt-foot		2	talus		1点 r12mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 trochlear-notch	滑車切痕	かっしゃせっこん	trochlear notch	skel-pt-forearm		2	ulna		1点 r9mm		above	elbow-sagittal		通路		利用可
 true-ribs	真肋	しんろく	true ribs	skel-ribs-upper		2		7						骨全体		利用可
@@ -540,7 +540,7 @@ tuberosity-of-navicular	舟状骨粗面	しゅうじょうこつそめん	tubero
 twelfth-rib	第12肋骨	だいじゅうにろっこつ	twelfth rib	skel-ribs-lower		2		1				diaphragm-inferior		骨全体		利用可
 twelfth-thoracic-vertebra	第12胸椎	だいじゅうにきょうつい	twelfth thoracic vertebra	skel-vertebrae-lower		2		1						骨全体		利用可
 tympanic-part-of-temporal-bone	鼓室部	こしつぶ	tympanic part of temporal bone	skel-pt-skull-divisions		3	temporal-bone		1点 r5mm		below			点		利用可
-ulna	尺骨	しゃっこつ	ulna	skel-upper	b-skel-arm	1		1				elbow-sagittal		骨全体		利用可
+ulna	尺骨	しゃっこつ	ulna	skel-upper	b-skel-arm	1		1				elbow-sagittal	humerus-lower	手がかり		利用可
 ulnar-notch-of-radius	尺骨切痕	しゃっこつせっこん	ulnar notch of radius	skel-pt-arm-detail		2	radius		1点 r6mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 ulnar-styloid-process	茎状突起（尺骨）	けいじょうとっき	ulnar styloid process	skel-pt-forearm		2	ulna		1点 r5mm	あり	below			点		利用可
 ulnar-tuberosity	尺骨粗面	しゃっこつそめん	ulnar tuberosity	skel-pt-forearm		2	ulna		1点 r7mm					面	見える向きを測っていない（ふつうの向きで映す）	要視点調整

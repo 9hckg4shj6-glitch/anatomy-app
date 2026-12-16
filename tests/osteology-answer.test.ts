@@ -1,6 +1,6 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins } from "../src/content";
-import { hitsPin, type Vec3 } from "../src/landmarks";
+import type { Vec3 } from "../src/landmarks";
 import { choiceOrder, hintSteps, judgeTap, nameable, wrongText } from "../src/osteology/answer";
 import type { Lesson } from "../src/osteology/types";
 
@@ -40,22 +40,33 @@ describe("骨学の学習の答え合わせ", () => {
     expect(angle).toEqual({ kind: "wrong", picked: "inferior-angle-of-scapula" });
   });
 
-  it("棘上窩と肩甲棘のように範囲が重なる所は、面の向きが合わなければ言い切らない", () => {
-    // 棘上窩のピンの中で、肩甲棘の正解の範囲の外の点
+  it("棘上窩のピンは肩甲棘と重ならない（2026-12-16 に肩甲棘の上のくぼみの底へ置き直した）", () => {
     const supra = pins["supraspinous-fossa"];
-    let point: Vec3 | null = null;
-    const steps = [-0.015, -0.01, -0.005, 0, 0.005, 0.01, 0.015];
-    for (const base of supra.at) for (const dx of steps) for (const dy of steps) for (const dz of steps) {
-      const p: Vec3 = [base[0] + dx, base[1] + dy, base[2] + dz];
-      if (!point && hitsPin(p, supra, 0) && !hitsPin(p, pins["spine-of-scapula"])) point = p;
+    const spinePin = pins["spine-of-scapula"];
+    for (const a of supra.at) for (const b of spinePin.at) {
+      expect(Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2])).toBeGreaterThan(supra.r + spinePin.r); // 球どうしは重ならない（前は中心が 8〜10mm で重なっていた）
     }
-    expect(point).not.toBeNull();
-    const backOfSpine = pins["spine-of-scapula"].n as Vec3; // 肩甲棘の後ろの面の向き
-    expect(judgeTap({ element: RIGHT, point: point!, normal: backOfSpine }, spine.targetId, bone, names)).toEqual({ kind: "wrong", picked: null });
-    const fossaFloor = supra.n as Vec3; // 棘上窩の底の向き
-    expect(judgeTap({ element: RIGHT, point: point!, normal: fossaFloor }, spine.targetId, bone, names)).toEqual({ kind: "wrong", picked: "supraspinous-fossa" });
+  });
+
+  it("範囲の中でも、面の向きが合わなければ名前を言い切らない（うすい板の裏の面）", () => {
+    const supra = pins["supraspinous-fossa"];
+    const point = supra.at[0] as Vec3;
+    expect(judgeTap({ element: RIGHT, point, normal: supra.n as Vec3 }, spine.targetId, bone, names)).toEqual({ kind: "wrong", picked: "supraspinous-fossa" });
+    // 前の面（胸側）から押した所は、ピンの球の中でも棘上窩とは言わない
+    expect(judgeTap({ element: RIGHT, point, normal: [0, 0, 1] }, spine.targetId, bone, names)).toEqual({ kind: "wrong", picked: null });
     // 言い切れなければ、形を見直す一言
     expect(wrongText(spine, null)).toBe(spine.generic);
+  });
+
+  it("facing の問題は、ピンの球の中でも裏の面を正解にしない（肩甲下窩と棘下窩）", () => {
+    const at = center("subscapular-fossa");
+    const others = ["infraspinous-fossa", "supraspinous-fossa"];
+    expect(judgeTap({ element: RIGHT, point: at, normal: [0, 0, 1] }, "subscapular-fossa", bone, others, true).kind).toBe("correct");
+    expect(judgeTap({ element: RIGHT, point: at, normal: [0, 0, -1] }, "subscapular-fossa", bone, others, true)).toEqual({ kind: "wrong", picked: "infraspinous-fossa" });
+    // facing でない問題は今までどおり（向きを見ない）
+    expect(judgeTap({ element: RIGHT, point: at, normal: [0, 0, -1] }, "subscapular-fossa", bone, others).kind).toBe("correct");
+    // 面の向きが分からないタップ（キーボードなど）は、範囲だけで決める
+    expect(judgeTap({ element: RIGHT, point: at }, "subscapular-fossa", bone, others, true).kind).toBe("correct");
   });
 
   it("どこか言い切れないタップ（肩甲骨の真ん中の広い面）は一般の説明", () => {

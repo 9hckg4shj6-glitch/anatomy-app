@@ -3,7 +3,7 @@ import path from "node:path";
 import indexJson from "../content/osteology/index.json";
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins, termById } from "../src/content";
-import { catalog, checksOf, entryOf, isLessonId, lessonProblems, loadLesson } from "../src/osteology/catalog";
+import { catalog, checksOf, entryOf, isLessonId, lessonMatches, lessonProblems, loadLesson, nextEntry, regions } from "../src/osteology/catalog";
 import type { Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
 // @ts-expect-error 型の無い node のスクリプト
@@ -42,6 +42,50 @@ describe("骨学の学習の教材", () => {
       expect(check.practiceViews.length).toBeGreaterThan(0);
       expect(check.practiceViews).not.toContain(check.view);
     }
+  });
+
+  it("どの授業も: 目印はその骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
+    for (const entry of catalog) {
+      const { lesson } = await loadLesson(entry.id);
+      expect(lesson!.targetIds, entry.id).toEqual(entry.targetIds);
+      expect(lesson!.targetIds.length, entry.id).toBeGreaterThanOrEqual(2);
+      expect(lesson!.targetIds.length, entry.id).toBeLessThanOrEqual(4);
+      for (const id of lesson!.targetIds) {
+        expect(termById.get(id)?.of, id).toBe(entry.boneId);
+        expect(pins[id], id).toBeTruthy();
+        expect(lesson!.steps.filter((step) => step.kind === "landmark" && step.targetId === id).length, id).toBe(1);
+        expect(checksOf(lesson!).filter((check) => check.targetId === id).length, id).toBe(1);
+      }
+      for (const check of lesson!.checks) {
+        expect(check.practiceViews.length, check.id).toBeGreaterThan(0);
+        expect(check.practiceViews, `${entry.id} ${check.id}`).not.toContain(check.view);
+      }
+      // 最後はまとめ、その前に思い出す節
+      expect(lesson!.steps.at(-1)?.kind).toBe("wrap");
+      expect(lesson!.steps.at(-2)?.kind).toBe("recall");
+    }
+  });
+
+  it("目次: 部位の見出しにみな入り、「次へ」は目次の順（最後は無し）", () => {
+    for (const entry of catalog) expect(regions.some((region) => region.id === entry.region), entry.id).toBe(true);
+    expect(nextEntry("scapula-basics")?.id).toBe(catalog[1].id);
+    expect(nextEntry(catalog.at(-1)!.id)).toBeNull();
+    expect(nextEntry("nothing")).toBeNull();
+  });
+
+  it("骨から選ぶ: 骨・目印の名前、読み（ローマ字も）、英語で探せる", () => {
+    const ids = (query: string) => catalog.filter((entry) => lessonMatches(entry, query)).map((entry) => entry.id);
+    expect(ids("")).toEqual(catalog.map((entry) => entry.id));
+    expect(ids("肩峰")).toEqual(["scapula-processes"]);
+    expect(ids("けんぽう")).toEqual(["scapula-processes"]);
+    expect(ids("ケンポウ")).toEqual(["scapula-processes"]);
+    expect(ids("kenpou")).toEqual(["scapula-processes"]);
+    expect(ids("Acromion")).toEqual(["scapula-processes"]);
+    // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる
+    expect(ids("大腿骨")).toEqual(["femur-upper", "femur-lower", "hip-outer"]);
+    expect(ids("femur")).toEqual(["femur-upper", "femur-lower"]);
+    expect(ids("寛骨臼")).toEqual(["hip-outer"]);
+    expect(ids("存在しない骨")).toEqual([]);
   });
 
   it("目次に無い授業・おかしなアドレスは開かない", async () => {

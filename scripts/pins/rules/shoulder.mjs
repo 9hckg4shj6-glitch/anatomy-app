@@ -6,7 +6,7 @@ export const RULES = {
   "coracoid-process": { ray: ["sup", 0.37, 0.82], r: 0.012, n: "ant+sup" },
   "glenoid-cavity": { ray: ["lat", 0.61, 0.39, [0.3, 0.05, 0.85, 0.6]], r: 0.019 },
   "spine-of-scapula": { ridge: { dir: "post+0.3sup", along: "m", from: 0.12, to: 0.62, k: 5 }, r: 0.008, n: "post+0.5sup" },
-  "supraspinous-fossa": { rays: [["sup", 0.62, 0.25], ["sup", 0.47, 0.33]], r: 0.016, n: "sup+0.3post" },
+  "supraspinous-fossa": { rays: [["post", 0.28, 0.22], ["post", 0.35, 0.2]], r: 0.016, n: "post+sup" },
   "infraspinous-fossa": { ray: ["post", 0.42, 0.5], r: 0.03 },
   "subscapular-fossa": { ray: ["ant", 0.6, 0.5], r: 0.032 },
   "superior-angle-of-scapula": { ext: "sup+0.6med", r: 0.009, n: "post+sup" },

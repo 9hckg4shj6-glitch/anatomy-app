@@ -1,5 +1,6 @@
 import indexJson from "../../content/osteology/index.json";
 import { pins, termById } from "../content";
+import { fold, normalize, romajiToKana } from "../search";
 import { VIEW_DIRECTIONS } from "../point-views";
 import type { CatalogEntry, Check, Lesson, Step } from "./types";
 
@@ -9,6 +10,39 @@ import type { CatalogEntry, Check, Lesson, Step } from "./types";
  * ここでは開く前に、今の内容（語・ピン）で開けるかだけを確かめる（古いアドレス・消えた語で画面が壊れないように）
  */
 export const catalog: CatalogEntry[] = (indexJson as { lessons: CatalogEntry[] }).lessons;
+
+/** 骨から選ぶ一覧の見出し（並びもこの順） */
+export const regions: { id: string; title: string }[] = (indexJson as { regions: { id: string; title: string }[] }).regions;
+
+/** 授業を探す言葉（授業の名前と、骨・目印の名前・読み・別名・英語。表記ゆれをそろえた形） */
+const searchTexts = new Map<string, string>();
+function searchText(entry: CatalogEntry): string {
+  let text = searchTexts.get(entry.id);
+  if (text === undefined) {
+    const words = [entry.title, entry.summary];
+    for (const id of [entry.boneId, ...entry.targetIds]) {
+      const term = termById.get(id);
+      if (term) words.push(term.ja, term.yomi, term.en, ...(term.jaAlt ?? []), ...(term.enAlt ?? []));
+    }
+    text = words.map(fold).join("\n");
+    searchTexts.set(entry.id, text);
+  }
+  return text;
+}
+
+/** 骨から選ぶ一覧の検索（空なら全部。ひらがな・カタカナ・英語・ローマ字の読み） */
+export function lessonMatches(entry: CatalogEntry, query: string): boolean {
+  const raw = query.trim();
+  if (!raw) return true;
+  const kana = romajiToKana(normalize(raw));
+  return [fold(raw), kana ? fold(kana) : ""].some((key) => !!key && searchText(entry).includes(key));
+}
+
+/** 目次で次の授業（無ければ null） */
+export function nextEntry(lessonId: string): CatalogEntry | null {
+  const i = catalog.findIndex((entry) => entry.id === lessonId);
+  return i >= 0 ? catalog[i + 1] ?? null : null;
+}
 
 /** 授業の本体（vite が content/osteology/<領域>/<骨>.json を別のファイルに分ける） */
 const files = import.meta.glob<{ default: Lesson }>("../../content/osteology/*/*.json");
@@ -45,7 +79,8 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (steps.has(step.id)) out.push(`節の ID が重複: ${step.id}`);
     steps.add(step.id);
     for (const view of viewsOf(step)) if (!(view in VIEW_DIRECTIONS)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
-    for (const id of step.glow ?? []) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    for (const id of [...(step.glow ?? []), ...("alt" in step ? (step.alt ?? []).flatMap((alt) => alt.glow ?? []) : [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    for (const id of closeUpsOf(step)) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
   const checks = new Set<string>();
@@ -55,6 +90,12 @@ export function lessonProblems(lesson: Lesson): string[] {
     out.push(...checkProblems(lesson, check));
   }
   return out;
+}
+
+function closeUpsOf(step: Step): string[] {
+  const ids = [...(step.closeUp ?? [])];
+  if ("alt" in step) for (const alt of step.alt ?? []) ids.push(...(alt.closeUp ?? []));
+  return ids;
 }
 
 function viewsOf(step: Step): string[] {
@@ -68,6 +109,8 @@ function checkProblems(lesson: Lesson, check: Check): string[] {
   const out: string[] = [];
   if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
   for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+  for (const id of check.closeUp ?? []) if (!pins[id]) out.push(`${check.id}: 寄せる語にピンが無い: ${id}`);
+  if (check.facing && !pins[check.targetId]?.n) out.push(`${check.id}: 面の向きで判定するが、ピンに向きが無い`);
   if (check.kind === "locate") {
     const choices = check.choices ?? [];
     if (choices.filter((id) => id === check.targetId).length !== 1) out.push(`${check.id}: 選択肢に正解がちょうど1つ無い`);

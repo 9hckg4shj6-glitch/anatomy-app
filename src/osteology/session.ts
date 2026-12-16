@@ -244,3 +244,19 @@ export function lessonState(progress: Progress | null): LessonState {
   if (!progress || !progress.visitedStepIds.length) return "new";
   return progress.completedAt ? "done" : "doing";
 }
+
+/**
+ * 入口の「今やること」（1つ。list は目次の順）。途中の授業があれば最後にさわったもの。
+ * 無ければ、最後にさわった授業の次から目次の順に（最後まで行ったら初めから）まだ始めていない授業（上腕骨の上端を終えたら下端）。
+ * みな終えていれば最後にさわった授業（「もう一度探す」）
+ */
+export function pickNow<T extends { progress: Progress | null }>(list: T[]): { item: T; state: LessonState } | null {
+  const touched = (item: T) => item.progress?.updatedAt ?? "";
+  const doing = list.filter((item) => lessonState(item.progress) === "doing").sort((a, b) => touched(b).localeCompare(touched(a)));
+  if (doing.length) return { item: doing[0], state: "doing" };
+  const latest = list.reduce<T | null>((best, item) => (touched(item) > (best ? touched(best) : "") ? item : best), null);
+  const from = latest ? list.indexOf(latest) + 1 : 0;
+  const fresh = [...list.slice(from), ...list.slice(0, from)].find((item) => lessonState(item.progress) === "new");
+  if (fresh) return { item: fresh, state: "new" };
+  return latest ? { item: latest, state: "done" } : null;
+}

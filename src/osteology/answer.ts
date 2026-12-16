@@ -20,20 +20,26 @@ export type TapResult =
  * 骨の外のタップは none。正解の範囲（通常の問題と同じ許す幅）の中を最優先する。
  * 外なら names（名前を言ってよい同じ骨の部位）のうち、押した所がその部位だと言い切れるものがちょうど1つのときだけ、その部位を押したとみなす。
  * 言い切れる＝許す幅なしでピンの範囲の中にあり、押した面の向き（normal）がピンの面の向きと大きく違わない（内積 0.7 より大。棘上窩と肩甲棘の後ろの面のように、
- * 点と半径だけでは境目で重なる部位を、別の部位だと断定しないため）
+ * 点と半径だけでは境目で重なる部位を、別の部位だと断定しないため）。
+ * facing（問題の facing）なら、正解にも面の向きを求める（ピンの向きと逆向きの面＝内積 0.2 以下は正解にしない。うすい板の裏の面）
  */
-export function judgeTap(tap: { element: string; point: Vec3; normal?: Vec3 | null } | null, targetId: string, bone: string[], names: string[]): TapResult {
+export function judgeTap(
+  tap: { element: string; point: Vec3; normal?: Vec3 | null } | null,
+  targetId: string,
+  bone: string[],
+  names: string[],
+  facing = false,
+): TapResult {
   if (!tap || !bone.includes(tap.element)) return { kind: "none" };
-  const pin = pins[targetId];
-  if (pin && hitsPin(tap.point, pin)) return { kind: "correct" };
-  const facing = (id: string) => {
+  // ピンは右側にあるので、左側（x > 0）のタップは向きも折り返して比べる
+  const normal: Vec3 | null = tap.normal ? (tap.point[0] > 0 ? [-tap.normal[0], tap.normal[1], tap.normal[2]] : tap.normal) : null;
+  const along = (id: string): number | null => {
     const n = pins[id]?.n;
-    if (!n || !tap.normal) return true;
-    // ピンは右側にあるので、左側（x > 0）のタップは向きも折り返して比べる
-    const m: Vec3 = tap.point[0] > 0 ? [-tap.normal[0], tap.normal[1], tap.normal[2]] : tap.normal;
-    return n[0] * m[0] + n[1] * m[1] + n[2] * m[2] > 0.7;
+    return n && normal ? n[0] * normal[0] + n[1] * normal[1] + n[2] * normal[2] : null;
   };
-  const hits = names.filter((id) => id !== targetId && pins[id] && hitsPin(tap.point, pins[id], 0) && facing(id));
+  const pin = pins[targetId];
+  if (pin && hitsPin(tap.point, pin) && (!facing || (along(targetId) ?? 1) > 0.2)) return { kind: "correct" };
+  const hits = names.filter((id) => id !== targetId && pins[id] && hitsPin(tap.point, pins[id], 0) && (along(id) ?? 1) > 0.7);
   return { kind: "wrong", picked: hits.length === 1 ? hits[0] : null };
 }
 

@@ -1,0 +1,187 @@
+{
+  "id": "femur-lower",
+  "revision": 1,
+  "boneId": "femur",
+  "title": "大腿骨の下端",
+  "minutes": 6,
+  "summary": "膝をつくる2つの顆と前の関節面",
+  "goal": "大腿骨の下の端で、内側顆・外側顆・前の膝蓋面・後ろの顆間窩を見分けて、前後と内外が分かる",
+  "targetIds": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+  "contextIds": ["femur", "tibia", "patella", "medial-epicondyle-of-femur", "lateral-epicondyle-of-femur"],
+  "steps": [
+    {
+      "id": "knee",
+      "kind": "intro",
+      "title": "膝の骨",
+      "cue": "大腿骨の下の端は、膝で脛骨と関節をつくります。前には膝蓋骨（ひざのお皿）があります。",
+      "more": ["右の膝を前から見ています。次に、大腿骨の下の端だけを見ます。"],
+      "scope": "around",
+      "view": "front",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": [],
+      "next": "大腿骨の下の端を見る"
+    },
+    {
+      "id": "patellar",
+      "kind": "landmark",
+      "targetId": "patellar-surface",
+      "title": "目印1　膝蓋面",
+      "cue": "膝蓋面は、下の端の前にある関節面です。膝蓋骨がこの上をすべります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["patellar-surface"],
+      "overlay": { "termId": "patella", "label": "膝蓋骨を重ねて見る", "cue": "膝蓋骨は、膝蓋面の前にのっています。もう一度押すと膝蓋骨を消します。" }
+    },
+    {
+      "id": "medial",
+      "kind": "landmark",
+      "targetId": "medial-condyle-of-femur",
+      "title": "目印2　内側顆",
+      "cue": "内側顆は、下の端の内側の大きなふくらみです。「顆（か）」は、関節をつくる丸いふくらみのことです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["medial-condyle-of-femur"],
+      "more": ["右の大腿骨を後ろから見ているときは、内側（体の中心の方）が画面の左になります。"]
+    },
+    {
+      "id": "lateral",
+      "kind": "landmark",
+      "targetId": "lateral-condyle-of-femur",
+      "title": "目印3　外側顆",
+      "cue": "外側顆は、下の端の外側のふくらみです。2つの顆が、脛骨と膝関節をつくります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["lateral-condyle-of-femur"],
+      "alt": [
+        { "id": "tibia", "label": "脛骨と見る", "scope": "around", "glow": ["medial-condyle-of-femur", "lateral-condyle-of-femur"], "cue": "2つの顆が、下の脛骨の上の面にのっています。" }
+      ]
+    },
+    {
+      "id": "fossa",
+      "kind": "landmark",
+      "targetId": "intercondylar-fossa",
+      "title": "目印4　顆間窩",
+      "cue": "顆間窩は、2つの顆の間の後ろにある深いくぼみです。膝の中の十字靱帯が付きます。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["intercondylar-fossa"],
+      "alt": [
+        { "id": "below", "label": "下から見る", "view": "below", "glow": ["intercondylar-fossa", "medial-condyle-of-femur", "lateral-condyle-of-femur"], "cue": "下から見ると、2つの顆の間を、くぼみが後ろへ開いているのが分かります。" }
+      ]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "関節面とくぼみの位置で、前と後ろが分かります。",
+      "question": "2つの顆の間の深いくぼみ（顆間窩）が開いているのは、前と後ろのどちら？",
+      "askView": "right",
+      "options": [
+        { "id": "front", "label": "前", "view": "front" },
+        { "id": "back", "label": "後ろ", "view": "back" }
+      ],
+      "answer": "back",
+      "why": "顆間窩は2つの顆の間の後ろにあります。前は膝蓋面で、2つの顆がひと続きの関節面でつながっています。",
+      "after": { "correct": "前からも見て、膝蓋面を確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["intercondylar-fossa"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": [],
+      "checks": ["find-patellar", "find-medial", "find-lateral", "name-fossa"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前に膝蓋面、後ろに2つの顆と、その間の顆間窩。内側顆と外側顆は、どちらが内側かを確かめてから見分けます。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-patellar",
+      "kind": "point",
+      "targetId": "patellar-surface",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "facing": true,
+      "hint": "下の端の前の面の、膝蓋骨がすべる関節面です。",
+      "feedback": "下の端の前の関節面が膝蓋面です。",
+      "confusions": {
+        "intercondylar-fossa": "そこは顆間窩（後ろのくぼみ）です。前の面に回して探しましょう。",
+        "medial-condyle-of-femur": "そこは内側顆です。前の面の、2つの顆をつなぐ関節面を探しましょう。",
+        "lateral-condyle-of-femur": "そこは外側顆です。前の面の、2つの顆をつなぐ関節面を探しましょう。"
+      },
+      "generic": "前の面に回して、下の端の関節面を探しましょう。"
+    },
+    {
+      "id": "find-medial",
+      "kind": "point",
+      "targetId": "medial-condyle-of-femur",
+      "view": "back",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "hint": "まず内側（体の中心の方）がどちらかを、3Dの向きの目印で確かめましょう。",
+      "feedback": "下の端の内側の大きなふくらみが内側顆です。",
+      "confusions": {
+        "lateral-condyle-of-femur": "そこは外側顆です。3Dの向きの目印で内側を確かめて、反対の顆を探しましょう。",
+        "intercondylar-fossa": "そこは顆間窩（2つの顆の間のくぼみ）です。くぼみの内側のふくらみを探しましょう。",
+        "medial-epicondyle-of-femur": "そこは内側上顆（顆の上の出っ張り）です。もっと下の、関節をつくるふくらみを探しましょう。"
+      },
+      "generic": "向きの目印で内側を確かめて、下の端のふくらみを探しましょう。"
+    },
+    {
+      "id": "find-lateral",
+      "kind": "point",
+      "targetId": "lateral-condyle-of-femur",
+      "view": "back",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "hint": "まず外側がどちらかを、3Dの向きの目印で確かめましょう。",
+      "feedback": "下の端の外側のふくらみが外側顆です。",
+      "confusions": {
+        "medial-condyle-of-femur": "そこは内側顆です。3Dの向きの目印で外側を確かめて、反対の顆を探しましょう。",
+        "intercondylar-fossa": "そこは顆間窩（2つの顆の間のくぼみ）です。くぼみの外側のふくらみを探しましょう。",
+        "lateral-epicondyle-of-femur": "そこは外側上顆（顆の上の出っ張り）です。もっと下の、関節をつくるふくらみを探しましょう。"
+      },
+      "generic": "向きの目印で外側を確かめて、下の端のふくらみを探しましょう。"
+    },
+    {
+      "id": "name-fossa",
+      "kind": "locate",
+      "targetId": "intercondylar-fossa",
+      "view": "back",
+      "practiceViews": ["below"],
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "prompt": "光ったところの名前は？",
+      "hint": "ふくらみですか？　2つのふくらみの間のくぼみですか？",
+      "feedback": "顆間窩です。2つの顆の間の後ろの深いくぼみです。",
+      "choices": ["intercondylar-fossa", "patellar-surface", "medial-condyle-of-femur"],
+      "confusions": {
+        "patellar-surface": "膝蓋面は前の関節面です。光っているのは、後ろの2つの顆の間のくぼみです。",
+        "medial-condyle-of-femur": "内側顆はふくらみです。光っているのは、2つの顆の間のくぼみです。"
+      },
+      "generic": "光っている所が、ふくらみかくぼみか、前か後ろかを確かめましょう。"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "humerus-lower",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上腕骨の下端",
+  "minutes": 5,
+  "summary": "肘をつくる2つの関節面と後ろのくぼみ",
+  "goal": "上腕骨の下の端で、外側の小頭・内側の滑車・後ろの肘頭窩を見分けて、前後と内外が分かる",
+  "targetIds": ["capitulum-of-humerus", "trochlea-of-humerus", "olecranon-fossa"],
+  "contextIds": ["humerus", "radius", "ulna", "olecranon", "coronoid-fossa", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+  "steps": [
+    {
+      "id": "elbow",
+      "kind": "intro",
+      "title": "肘の骨",
+      "cue": "上腕骨の下の端は、肘で前腕の2本の骨（橈骨と尺骨）と関節をつくります。",
+      "more": ["右の肘を前から見ています。親指の側が橈骨、小指の側が尺骨です。次に、上腕骨の下の端だけを見ます。"],
+      "scope": "around",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": [],
+      "next": "上腕骨の下の端を見る"
+    },
+    {
+      "id": "capitulum",
+      "kind": "landmark",
+      "targetId": "capitulum-of-humerus",
+      "title": "目印1　上腕骨小頭",
+      "cue": "上腕骨小頭は、下の端の外側（親指の側）にある、丸い関節面です。橈骨の頭と関節をつくります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["capitulum-of-humerus"],
+      "alt": [
+        { "id": "partner", "label": "相手の骨と見る", "scope": "around", "cue": "小頭の下に、橈骨の上の端が向き合っています。" }
+      ]
+    },
+    {
+      "id": "trochlea",
+      "kind": "landmark",
+      "targetId": "trochlea-of-humerus",
+      "title": "目印2　上腕骨滑車",
+      "cue": "上腕骨滑車は、下の端の内側（小指の側）にある、糸巻きのような形の関節面です。尺骨と関節をつくります。",
+      "more": ["「滑車」は、まん中がくびれて綱をかける車のことです。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["trochlea-of-humerus"],
+      "alt": [
+        { "id": "below", "label": "下から見る", "view": "below", "cue": "下から見ると、まん中がくびれた糸巻きの形が分かります。外側の丸い小頭と見くらべましょう。" }
+      ]
+    },
+    {
+      "id": "olecranon-fossa",
+      "kind": "landmark",
+      "targetId": "olecranon-fossa",
+      "title": "目印3　肘頭窩",
+      "cue": "肘頭窩は、下の端の後ろにある深いくぼみです。肘を伸ばしきると、尺骨の肘頭がここに入ります。",
+      "more": ["肘頭は、肘の後ろで触れる出っ張りです。前の面にも、肘を曲げたときに尺骨を受ける浅いくぼみ（鈎突窩）があります。"],
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa"],
+      "overlay": { "termId": "ulna", "label": "尺骨を重ねて見る", "cue": "肘を伸ばした姿勢では、尺骨の肘頭が肘頭窩に向き合っています。もう一度押すと尺骨を消します。" }
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "深いくぼみの向きで、前と後ろが分かります。",
+      "question": "深いくぼみ（肘頭窩）があるのは、前と後ろのどちら？",
+      "askView": "right",
+      "options": [
+        { "id": "front", "label": "前", "view": "front" },
+        { "id": "back", "label": "後ろ", "view": "back" }
+      ],
+      "answer": "back",
+      "why": "肘頭窩は下の端の後ろの面にあります。前の面のくぼみ（鈎突窩）は、肘頭窩より小さく浅いくぼみです。",
+      "after": { "correct": "前からも見て、くぼみの大きさを見くらべられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": [],
+      "checks": ["name-capitulum", "find-trochlea", "find-olecranon-fossa"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "小頭は外側で橈骨と、滑車は内側で尺骨と向き合い、後ろには深い肘頭窩。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["capitulum-of-humerus", "trochlea-of-humerus"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-capitulum",
+      "kind": "locate",
+      "targetId": "capitulum-of-humerus",
+      "view": "front",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "prompt": "光ったところの名前は？",
+      "hint": "丸い形ですか？　まん中がくびれた糸巻きの形ですか？",
+      "feedback": "上腕骨小頭です。外側の丸い関節面で、橈骨と向き合います。",
+      "choices": ["capitulum-of-humerus", "trochlea-of-humerus", "olecranon-fossa"],
+      "confusions": {
+        "trochlea-of-humerus": "滑車は内側の、糸巻きの形の関節面です。光っているのは、外側の丸い関節面です。",
+        "olecranon-fossa": "肘頭窩は後ろのくぼみです。光っているのは、前から見える丸い関節面です。"
+      },
+      "generic": "光っている所が、内側と外側のどちらか、丸いかくびれているかを確かめましょう。"
+    },
+    {
+      "id": "find-trochlea",
+      "kind": "point",
+      "targetId": "trochlea-of-humerus",
+      "view": "front",
+      "practiceViews": ["below"],
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "hint": "下の端の内側（小指の側）の、まん中がくびれた関節面です。",
+      "feedback": "内側の糸巻きの形の関節面が上腕骨滑車です。",
+      "confusions": {
+        "capitulum-of-humerus": "そこは小頭（外側の丸い関節面）です。内側の、くびれた関節面を探しましょう。",
+        "medial-epicondyle-of-humerus": "そこは内側上顆（内側に突き出す所）です。そのすぐ外側の下の、関節面を探しましょう。"
+      },
+      "generic": "下の端の関節面のうち、内側（小指の側）を探しましょう。"
+    },
+    {
+      "id": "find-olecranon-fossa",
+      "kind": "point",
+      "targetId": "olecranon-fossa",
+      "view": "back",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "facing": true,
+      "hint": "下の端の後ろの面の、深いくぼみです。",
+      "feedback": "後ろの深いくぼみが肘頭窩です。肘を伸ばすと肘頭が入ります。",
+      "confusions": {
+        "coronoid-fossa": "そこは前の面の鈎突窩です。後ろの面に回して、深いくぼみを探しましょう。",
+        "trochlea-of-humerus": "そこは滑車（関節面）です。そのすぐ上の、後ろのくぼみを探しましょう。"
+      },
+      "generic": "後ろの面に回して、下の端の深いくぼみを探しましょう。"
+    }
+  ]
+}

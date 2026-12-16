@@ -3319,8 +3319,10 @@ body.motion-names-none .stage-tag { display: none; }
 /* 骨学の学習（#/osteology。src/ui/osteology.ts・osteology-lesson.ts。docs/骨学の学習.md） */
 .ost-title { margin: 4px 0 8px; font-size: 20px; }
 .ost-term { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
-.ost-term-ja { font-size: 24px; font-weight: 700; ruby-position: over; }
+.ost-term-ja { font-size: 24px; font-weight: 700; }
+.ost-term-ja ruby { ruby-position: over; }
 .ost-term-ja rt { font-size: 13px; font-weight: 400; color: var(--muted); }
+.ost-qualifier { font-size: 0.7em; font-weight: 600; color: var(--muted); }
 .ost-term-en { color: var(--muted); font-size: 15px; }
 .ost-term .speak { width: 44px; height: 44px; }
 .ost-cue { font-size: 17px; line-height: 1.7; margin: 0 0 10px; }
@@ -3353,3 +3355,6 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-again-title { margin: 6px 0 10px; font-size: 17px; font-weight: 700; }
 .ost-again .ghost-button { display: flex; justify-content: center; min-height: 48px; }
 .ost-device-note { font-size: 13px; }
+.ost-mark { font-size: 17px; font-weight: 700; }
+.ost-state.is-done { color: var(--ok-ink); font-weight: 600; }
+.ost-top .search { margin: 0 0 8px; }

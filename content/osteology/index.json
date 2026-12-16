@@ -1,6 +1,19 @@
 {
-  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順。id は進み具合の保存に使うので変えない。docs/骨学の学習.md",
+  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順で、「次へ」もこの順。id は進み具合の保存に使うので変えない。targetIds は本体と同じにする（一覧の数と検索に使う。build の検査で確かめる）。docs/骨学の学習.md",
+  "regions": [
+    {"id": "upper", "title": "上肢（肩と腕）"},
+    {"id": "lower", "title": "下肢（骨盤と脚）"}
+  ],
   "lessons": [
-    { "id": "scapula-basics", "file": "upper/scapula", "region": "upper", "boneId": "scapula", "title": "肩甲骨の基本", "minutes": 5, "summary": "肩甲骨の形を見てみよう" }
+    {"id": "scapula-basics", "file": "upper/scapula", "region": "upper", "boneId": "scapula", "title": "肩甲骨の基本", "minutes": 5, "summary": "肩甲骨の形を見てみよう", "targetIds": ["spine-of-scapula", "glenoid-cavity", "inferior-angle-of-scapula"]},
+    {"id": "scapula-processes", "file": "upper/scapula-processes", "region": "upper", "boneId": "scapula", "title": "肩の2つの突起", "minutes": 4, "summary": "肩峰と烏口突起を見分けよう", "targetIds": ["acromion", "coracoid-process"]},
+    {"id": "scapula-fossae", "file": "upper/scapula-fossae", "region": "upper", "boneId": "scapula", "title": "肩甲骨のくぼみ", "minutes": 5, "summary": "肩甲棘の上と下、前の面のくぼみ", "targetIds": ["supraspinous-fossa", "infraspinous-fossa", "subscapular-fossa"]},
+    {"id": "scapula-borders", "file": "upper/scapula-borders", "region": "upper", "boneId": "scapula", "title": "肩甲骨の縁と角", "minutes": 4, "summary": "長い2つの縁と上の角", "targetIds": ["medial-border-of-scapula", "lateral-border-of-scapula", "superior-angle-of-scapula"]},
+    {"id": "humerus-upper", "file": "upper/humerus-upper", "region": "upper", "boneId": "humerus", "title": "上腕骨の上端", "minutes": 5, "summary": "丸い頭と2つの高まり", "targetIds": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"]},
+    {"id": "humerus-lower", "file": "upper/humerus-lower", "region": "upper", "boneId": "humerus", "title": "上腕骨の下端", "minutes": 5, "summary": "肘をつくる2つの関節面と後ろのくぼみ", "targetIds": ["capitulum-of-humerus", "trochlea-of-humerus", "olecranon-fossa"]},
+    {"id": "femur-upper", "file": "lower/femur-upper", "region": "lower", "boneId": "femur", "title": "大腿骨の上端", "minutes": 6, "summary": "球の頭から頚をたどる", "targetIds": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"]},
+    {"id": "femur-lower", "file": "lower/femur-lower", "region": "lower", "boneId": "femur", "title": "大腿骨の下端", "minutes": 6, "summary": "膝をつくる2つの顆と前の関節面", "targetIds": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"]},
+    {"id": "hip-parts", "file": "lower/hip-parts", "region": "lower", "boneId": "hip-bone", "title": "寛骨の成り立ち", "minutes": 5, "summary": "3つの骨が1つになった骨", "targetIds": ["ilium", "ischium", "pubis"]},
+    {"id": "hip-outer", "file": "lower/hip-outer", "region": "lower", "boneId": "hip-bone", "title": "寛骨の外形", "minutes": 5, "summary": "大腿骨を受けるくぼみと上の縁", "targetIds": ["acetabulum", "iliac-crest"]}
   ]
 }

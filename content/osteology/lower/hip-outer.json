@@ -1,0 +1,205 @@
+{
+  "id": "hip-outer",
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "寛骨の外形",
+  "minutes": 5,
+  "summary": "大腿骨を受けるくぼみと上の縁",
+  "goal": "寛骨の外側で寛骨臼と腸骨稜を見つけ、閉鎖孔の位置も確かめて、寛骨の向き（外側・上）が分かる",
+  "targetIds": [
+    "acetabulum",
+    "iliac-crest"
+  ],
+  "contextIds": [
+    "hip-bone",
+    "femur",
+    "head-of-femur",
+    "ilium",
+    "ischium",
+    "pubis",
+    "obturator-foramen",
+    "anterior-superior-iliac-spine"
+  ],
+  "steps": [
+    {
+      "id": "outside",
+      "kind": "intro",
+      "title": "外側から見る",
+      "cue": "右の寛骨を外側から見ます。ここで見る目印で、寛骨の向きが分かるようになります。",
+      "more": [
+        "寛骨は、上の腸骨・後ろ下の坐骨・前下の恥骨が1つになった骨です。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "acetabulum",
+      "kind": "landmark",
+      "targetId": "acetabulum",
+      "title": "目印1　寛骨臼",
+      "cue": "寛骨臼は、外側にある深い半球の形のくぼみです。大腿骨の頭を受けて股関節をつくります。",
+      "more": [
+        "「臼（きゅう）」はうすのこと。もちをつく臼のように深いくぼみです。肩の関節窩よりずっと深いことを見くらべましょう。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "acetabulum"
+      ],
+      "overlay": {
+        "termId": "femur",
+        "label": "大腿骨を重ねて見る",
+        "cue": "大腿骨の球の頭が、寛骨臼にはまっています。もう一度押すと大腿骨を消します。"
+      }
+    },
+    {
+      "id": "obturator",
+      "kind": "landmark",
+      "targetId": "obturator-foramen",
+      "title": "見てみよう　閉鎖孔",
+      "cue": "閉鎖孔は、寛骨臼の下にある大きな孔です。前の恥骨と後ろの坐骨に囲まれています（光っているのは孔を囲む骨）。",
+      "more": [
+        "からだでは、孔のほとんどが膜でふさがれていて、上のすきまを神経と血管が通ります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "pubis",
+        "ischium"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "frontRight",
+          "cue": "斜め前から見ると、孔の向こうが透けて見えます。"
+        }
+      ]
+    },
+    {
+      "id": "crest",
+      "kind": "landmark",
+      "targetId": "iliac-crest",
+      "title": "目印2　腸骨稜",
+      "cue": "腸骨稜は、腸骨の上の縁の厚い稜です。腰に手を当てると触れます。「稜（りょう）」は山の尾根のような縁のことです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "iliac-crest"
+      ],
+      "alt": [
+        {
+          "id": "whole",
+          "label": "全身で見る",
+          "scope": "whole",
+          "frame": "body",
+          "view": "back",
+          "glow": [
+            "iliac-crest"
+          ],
+          "cue": "後ろから見ると、左右の腸骨稜が腰の高さに並んでいます。"
+        }
+      ]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "寛骨臼の向きで、内側と外側が分かります。",
+      "question": "寛骨臼が開いているのは、内側と外側のどちら？",
+      "askView": "front",
+      "options": [
+        {
+          "id": "medial",
+          "label": "内側（体の中心の方）",
+          "view": "left"
+        },
+        {
+          "id": "lateral",
+          "label": "外側",
+          "view": "right"
+        }
+      ],
+      "answer": "lateral",
+      "why": "寛骨臼は外側に開き、大腿骨の頭を受けます。大腿骨の頭は内側を向いて、寛骨臼と向き合います。",
+      "after": {
+        "correct": "内側からも見て、内側にはくぼみが開いていないことを確かめられます。",
+        "wrong": "内側と外側から見くらべてみましょう。"
+      },
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "acetabulum"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た2つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "find-acetabulum",
+        "find-crest"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外側に寛骨臼、その下に閉鎖孔、いちばん上に腸骨稜。寛骨臼が外を向くように置けば、向きが決まります。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "acetabulum",
+        "iliac-crest"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-acetabulum",
+      "kind": "point",
+      "targetId": "acetabulum",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "外側の、深い半球の形のくぼみです。",
+      "feedback": "外側の深いくぼみが寛骨臼です。",
+      "confusions": {
+        "obturator-foramen": "そこは閉鎖孔（下の大きな孔）です。そのすぐ上の、深いくぼみを探しましょう。",
+        "iliac-crest": "そこは腸骨稜（上の縁）です。もっと下の、外側の深いくぼみを探しましょう。",
+        "ilium": "そこは腸骨の広い部分です。その下の、深い半球の形のくぼみを探しましょう。"
+      },
+      "generic": "外側の面で、深いくぼみを探しましょう。"
+    },
+    {
+      "id": "find-crest",
+      "kind": "point",
+      "targetId": "iliac-crest",
+      "view": "above",
+      "practiceViews": [
+        "right"
+      ],
+      "hint": "腸骨のいちばん上の縁です。",
+      "feedback": "腸骨の上の縁が腸骨稜です。",
+      "confusions": {
+        "acetabulum": "そこは寛骨臼（外側のくぼみ）です。いちばん上の縁を探しましょう。",
+        "anterior-superior-iliac-spine": "そこは上前腸骨棘（腸骨稜の前の端の出っ張り）です。そこから後ろへ続く上の縁をたどりましょう。"
+      },
+      "generic": "寛骨のいちばん上の縁をたどりましょう。"
+    }
+  ]
+}

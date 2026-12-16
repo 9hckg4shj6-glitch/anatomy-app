@@ -1,6 +1,6 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import {
-  answer, lessonState, missedChecks, newProgress, nextCheck, nextStepId, parseProgress, prevStepId, recheckChecks, selfAnswer, startCheck, useHint, visit, wrapSummary,
+  answer, lessonState, missedChecks, newProgress, nextCheck, nextStepId, parseProgress, pickNow, prevStepId, recheckChecks, selfAnswer, startCheck, useHint, visit, wrapSummary,
   type Attempt,
 } from "../src/osteology/session";
 import type { Lesson } from "../src/osteology/types";
@@ -94,5 +94,26 @@ describe("骨学の学習の進み方", () => {
     const tomorrow = new Date(at.getTime() + 36 * 3600 * 1000);
     expect(recheckChecks(lesson, p, tomorrow).length).toBe(3);
     expect(recheckChecks(lesson, p, tomorrow, new Set(["spine-of-scapula"])).map((c) => c.targetId)).not.toContain("spine-of-scapula");
+  });
+
+  it("入口の今やること: 途中の授業（最後にさわったもの）→ まだの最初の授業 → みな終えたら最後にさわった授業", () => {
+    const later = new Date("2026-12-15T05:00:00Z");
+    const doing = (when: Date) => visit(lesson, newProgress(lesson, when), "shape", when);
+    const done = (when: Date) => visit(lesson, newProgress(lesson, when), "wrap", when);
+    expect(pickNow([])).toBeNull();
+    // 何もしていなければ目次の最初
+    expect(pickNow([{ id: "a", progress: null }, { id: "b", progress: null }])).toEqual({ item: { id: "a", progress: null }, state: "new" });
+    // 終えた授業の次の、まだの授業
+    expect(pickNow([{ id: "a", progress: done(at) }, { id: "b", progress: null }])?.item.id).toBe("b");
+    // 目次の途中の授業を終えたら、その次（初めの授業に戻らない）。最後まで行ったら初めから
+    expect(pickNow([{ id: "a", progress: null }, { id: "b", progress: done(at) }, { id: "c", progress: null }])?.item.id).toBe("c");
+    expect(pickNow([{ id: "a", progress: null }, { id: "b", progress: null }, { id: "c", progress: done(at) }])?.item.id).toBe("a");
+    // 途中が2つなら、最後にさわった方
+    const two = pickNow([{ id: "a", progress: doing(at) }, { id: "b", progress: doing(later) }, { id: "c", progress: null }]);
+    expect(two?.item.id).toBe("b");
+    expect(two?.state).toBe("doing");
+    // みな終えていれば、最後にさわった授業の「もう一度」
+    const all = pickNow([{ id: "a", progress: done(later) }, { id: "b", progress: done(at) }]);
+    expect(all).toMatchObject({ item: { id: "a" }, state: "done" });
   });
 });
