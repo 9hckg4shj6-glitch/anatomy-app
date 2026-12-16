@@ -73,14 +73,46 @@ describe("E 押せない語（tapless）", () => {
 describe("E 監査の数え方", () => {
   const { gaps, errors } = audit(loadData());
 
-  it("変更前と同じ数え方（初回の確認だけ）の数は 31 のまま。初回の問題を変えていない", () => {
+  // 指示書 付録の31語（基準 a2cbdf5 の目次 names と初回の正解の差）。初回の問題は変えないので、どれも初回では問わないまま
+  const APPENDIX = [
+    "skull", "bones-of-free-upper-limb", "bones-of-free-lower-limb", "neurocranium", "viscerocranium", "sphenoid-bone", "ethmoid-bone", "maxilla", "nasal-bone",
+    "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "hyoid-bone", "coccyx", "body-of-sternum", "true-ribs", "false-ribs", "phalanges-hand",
+    "lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "proximal-phalanges-of-hand", "middle-phalanges-of-hand", "phalanges-foot", "cuneiforms",
+    "proximal-phalanges-of-foot", "middle-phalanges-of-foot", "distal-phalanges-of-foot",
+  ];
+
+  it("変更前と同じ数え方（初回の確認だけ）で、付録の31語はみな残る。足した名前（内側楔状骨など）も同じ数え方で数え、3つの扱いのどれかに入る", () => {
     expect(errors).toEqual([]);
-    expect(gaps.unasked).toHaveLength(31);
-    expect(gaps.ways.bank.length + gaps.ways.parts.length + gaps.ways.none.length).toBe(31);
+    for (const id of APPENDIX) expect(gaps.unasked.some((g: string) => g.includes(`: ${id}（`))).toBe(true);
+    expect(gaps.ways.bank.length + gaps.ways.parts.length + gaps.ways.none.length).toBe(gaps.unasked.length);
   });
 
-  it("手根骨5語は追加の練習で問う。大きな集まりに入っているだけの語（尾骨と脊柱）は構成する骨を問うに数えない", () => {
-    for (const id of ["lunate", "triquetrum", "pisiform", "trapezium", "trapezoid"]) expect(gaps.ways.bank.some((g: string) => g.includes(`: ${id}（`))).toBe(true);
+  it("手根骨5語と足根骨の楔状骨3つは追加の練習で問い、楔状骨（3つの集まり）は構成する骨を問う。大きな集まりに入っているだけの語（尾骨と脊柱）は数えない", () => {
+    for (const id of ["lunate", "triquetrum", "pisiform", "trapezium", "trapezoid", "medial-cuneiform", "intermediate-cuneiform", "lateral-cuneiform"]) expect(gaps.ways.bank.some((g: string) => g.includes(`: ${id}（`))).toBe(true);
+    expect(gaps.ways.parts.some((g: string) => g.includes(": cuneiforms（"))).toBe(true);
     expect(gaps.ways.parts.some((g: string) => g.includes(": coccyx（"))).toBe(false);
+  });
+});
+
+describe("E 足の骨", async () => {
+  const foot = (await import("../content/osteology/tour/foot.json")).default as unknown as Lesson;
+  const bank = foot.practiceBank!;
+
+  it("初回の5問・revision はそのまま。足根骨7個（楔状骨は内側・中間・外側）を名前→模型と模型→名前で練習する", () => {
+    expect(foot.checks.map((c) => c.id)).toEqual(["c-calcaneus", "c-cuboid", "c-talus", "c-metatarsals", "c-navicular"]);
+    expect(foot.revision).toBe(1);
+    expect(bank.terms).toEqual(["talus", "calcaneus", "navicular", "cuboid", "medial-cuneiform", "intermediate-cuneiform", "lateral-cuneiform"]);
+    for (const term of bank.terms) expect(bank.checks.filter((c) => c.targetId === term).map((c) => c.kind).sort()).toEqual(["locate", "point"]);
+    expect(lessonProblems(foot)).toEqual([]);
+  });
+
+  it("節の ID は前のまま（足した節は楔状骨だけ）。足の指骨は初出で「趾骨」と言い換える", () => {
+    expect(foot.steps.map((s) => s.id)).toEqual(["foot", "tarsal", "cuneiforms", "toes", "recall", "wrap"]);
+    expect(foot.steps[0].cue).toContain("趾骨（足の指骨）");
+  });
+
+  it("選択肢で同じ語を別の答えにしない（趾骨と指骨（足）は同じ語 phalanges-foot）。手の舟状骨 scaphoid と足の navicular の取りちがえに説明がある", () => {
+    for (const check of [...foot.checks, ...bank.checks]) expect(new Set(check.choices ?? []).size).toBe((check.choices ?? []).length);
+    expect(foot.checks.find((c) => c.id === "c-navicular")!.confusions!.scaphoid).toContain("navicular");
   });
 });

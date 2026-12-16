@@ -22,14 +22,17 @@
     "middle-phalanges-of-foot",
     "distal-phalanges-of-foot",
     "tibia",
-    "fibula"
+    "fibula",
+    "medial-cuneiform",
+    "intermediate-cuneiform",
+    "lateral-cuneiform"
   ],
   "steps": [
     {
       "id": "foot",
       "kind": "intro",
       "title": "足の骨",
-      "cue": "足の骨は片側26個。足根骨7・中足骨5・指骨14。",
+      "cue": "足の骨は片側26個。足根骨7・中足骨5・趾骨（足の指骨）14。",
       "scope": "whole",
       "view": "above",
       "focus": [
@@ -45,7 +48,8 @@
         "phalanges-foot"
       ],
       "more": [
-        "手の骨（手根骨8・中手骨5・指骨14）とくらべると、足根骨が1つ少ないだけです。"
+        "手の骨（手根骨8・中手骨5・指骨14）とくらべると、足根骨が1つ少ないだけです。",
+        "足の指は「趾」と書き、足の指骨を趾骨とも言います（同じ骨で、英語はどちらも phalanges）。"
       ]
     },
     {
@@ -83,6 +87,56 @@
           "label": "上から見る",
           "view": "above",
           "cue": "上から見ると、距骨の前に舟状骨、その前に3つの楔状骨が並びます。"
+        },
+        {
+          "id": "sole",
+          "label": "足の裏から見る",
+          "view": "below",
+          "cue": "足の裏から見ると、後ろに大きな踵骨。踵骨の前の外側が立方骨、内側に舟状骨と楔状骨が並びます。"
+        }
+      ]
+    },
+    {
+      "id": "cuneiforms",
+      "kind": "intro",
+      "title": "楔状骨を3つに分ける",
+      "cue": "舟状骨の前に、くさびの形の楔状骨が3つ並びます。母趾の側（内側）から内側楔状骨・中間楔状骨・外側楔状骨。外側楔状骨のさらに外側が立方骨です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "navicular",
+        "medial-cuneiform",
+        "intermediate-cuneiform",
+        "lateral-cuneiform",
+        "cuboid"
+      ],
+      "more": [
+        "cuneiform＝くさびの形。3つまとめて楔状骨（cuneiforms）と呼び、足根骨7個のうち3個を占めます。",
+        "距骨の前に舟状骨、舟状骨の前に3つの楔状骨。この並びを足の甲から、母趾の側から小趾の側へたどりましょう。"
+      ],
+      "alt": [
+        {
+          "id": "sole",
+          "label": "足の裏から見る",
+          "view": "below",
+          "cue": "足の裏からも、内側・中間・外側の順に並んでいます。外側楔状骨のとなりが立方骨です。"
+        },
+        {
+          "id": "medial",
+          "label": "内側（母趾の側）から見る",
+          "view": "frontLeft",
+          "cue": "内側から見ると、舟状骨の前に内側楔状骨が大きく見えます。中間・外側楔状骨はその奥です。"
+        },
+        {
+          "id": "top",
+          "label": "足の甲から見る",
+          "view": "above",
+          "cue": "足の甲から。母趾の側から内側・中間・外側楔状骨、そのとなりが立方骨です。"
         }
       ]
     },
@@ -138,9 +192,10 @@
       "id": "wrap",
       "kind": "wrap",
       "title": "まとめ",
-      "cue": "足根骨は距骨・踵骨・舟状骨・立方骨・楔状骨3つの7個。中足骨5本、趾骨は基節・中節・末節。",
+      "cue": "足根骨は距骨・踵骨・舟状骨・立方骨と、内側・中間・外側の楔状骨の7個。中足骨5本、趾骨（足の指骨）は基節・中節・末節。",
       "more": [
-        "下の名前を押すと、その骨をもう一度見られます。"
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「足根骨を3つ探す」で、7個を自分で指す練習ができます（講座の中だけに残ります）。"
       ],
       "scope": "whole",
       "frame": "body",
@@ -175,7 +230,12 @@
       ],
       "hint": "かかとをつくる、足根骨でいちばん大きい骨です。",
       "feedback": "かかとの骨が踵骨（calcaneus）。後ろにアキレス腱がつきます。",
-      "generic": "かかとは踵骨、その上で脛骨と関節をつくるのが距骨。前の外側が立方骨、内側が舟状骨です。"
+      "generic": "かかとは踵骨、その上で脛骨と関節をつくるのが距骨。前の外側が立方骨、内側が舟状骨です。",
+      "confusions": {
+        "talus": "距骨は踵骨の上で、脛骨・腓骨と足首の関節をつくる骨です。いちばん後ろの下、かかとをつくるのが踵骨です。",
+        "cuboid": "立方骨は踵骨のすぐ前、足の外側の骨です。踵骨はその後ろのかかとの骨です。",
+        "navicular": "舟状骨は距骨の前、足の内側の骨です。踵骨は足の後ろの下、かかとの骨です。"
+      }
     },
     {
       "id": "c-cuboid",
@@ -222,7 +282,12 @@
       ],
       "hint": "脛骨・腓骨のすぐ下で、足首の関節をつくる骨です。",
       "feedback": "脛骨と腓骨のすぐ下の骨は talus（距骨）。立つと全身の体重を受けます。",
-      "generic": "talus（距骨）は足首、calcaneus（踵骨）はかかと、navicular（舟状骨）と cuboid（立方骨）はその前。"
+      "generic": "talus（距骨）は足首、calcaneus（踵骨）はかかと、navicular（舟状骨）と cuboid（立方骨）はその前。",
+      "confusions": {
+        "calcaneus": "calcaneus（踵骨）は talus（距骨）の下のかかとの骨です。脛骨・腓骨のすぐ下で足首をつくるのが talus です。",
+        "navicular": "navicular（舟状骨）は talus（距骨）の前の骨です。talus はその後ろ、脛骨のすぐ下です。",
+        "cuboid": "cuboid（立方骨）は踵骨の前、足の外側の骨です。talus（距骨）は足首の骨です。"
+      }
     },
     {
       "id": "c-metatarsals",
@@ -247,7 +312,12 @@
       ],
       "hint": "meta-（その次）＋ tarsal（足根）。",
       "feedback": "中足骨は英語で metatarsals。",
-      "generic": "中足骨＝metatarsals、中手骨＝metacarpals、足根骨＝tarsal bones、足の指骨＝phalanges。"
+      "generic": "中足骨＝metatarsals、中手骨＝metacarpals、足根骨＝tarsal bones、足の指骨＝phalanges。",
+      "confusions": {
+        "metacarpals": "metacarpals は手の中手骨。足の中足骨は metatarsals（tarsal＝足根）です。",
+        "tarsal-bones": "tarsal bones は足根骨。その先（meta- ＝次の）の5本が metatarsals（中足骨）です。",
+        "phalanges-foot": "phalanges は趾骨（足の指骨）。その付け根の5本が metatarsals（中足骨）です。"
+      }
     },
     {
       "id": "c-navicular",
@@ -272,7 +342,407 @@
       ],
       "hint": "navicular はラテン語の navis（船）から。足の内側の骨です。",
       "feedback": "navicular は舟状骨（足）。手の舟状骨は英語では scaphoid です。",
-      "generic": "navicular＝舟状骨（足）、scaphoid＝舟状骨（手）。どちらも「舟」の意味ですが、英語の名前がちがいます。"
+      "generic": "navicular＝舟状骨（足）、scaphoid＝舟状骨（手）。どちらも「舟」の意味ですが、英語の名前がちがいます。",
+      "confusions": {
+        "scaphoid": "scaphoid は手の舟状骨。どちらも「舟」の意味ですが、足の舟状骨は navicular と言います。",
+        "cuboid": "立方骨は cuboid（立方体の形）。navicular は足の内側の舟状骨です。",
+        "cuneiforms": "楔状骨は cuneiform（くさびの形）。navicular（舟状骨）はその後ろ、距骨のすぐ前の骨です。"
+      }
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "tarsals",
+    "title": "足根骨を3つ探す",
+    "goal": "足根骨の位置を自力で確認",
+    "terms": [
+      "talus",
+      "calcaneus",
+      "navicular",
+      "cuboid",
+      "medial-cuneiform",
+      "intermediate-cuneiform",
+      "lateral-cuneiform"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-talus-point",
+        "kind": "point",
+        "targetId": "talus",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "back"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "脛骨・腓骨のすぐ下で、足首の関節をつくる骨です。",
+        "feedback": "脛骨・腓骨のすぐ下で足首の関節をつくるのが距骨。その下にかかとの踵骨があります。",
+        "confusions": {
+          "calcaneus": "踵骨は距骨の下のかかとの骨です。距骨はその上で、脛骨・腓骨と足首の関節をつくります。",
+          "navicular": "舟状骨は距骨の前の骨です。距骨はその後ろ、脛骨のすぐ下です。",
+          "cuboid": "立方骨は踵骨の前、足の外側の骨です。距骨は足首の骨です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-talus-locate",
+        "kind": "locate",
+        "targetId": "talus",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight",
+          "back"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "talus",
+          "calcaneus",
+          "navicular",
+          "cuboid"
+        ],
+        "hint": "脛骨・腓骨のすぐ下で、足首の関節をつくる骨です。",
+        "feedback": "脛骨・腓骨のすぐ下で足首の関節をつくるのが距骨。その下にかかとの踵骨があります。",
+        "confusions": {
+          "calcaneus": "踵骨は距骨の下のかかとの骨です。距骨はその上で、脛骨・腓骨と足首の関節をつくります。",
+          "navicular": "舟状骨は距骨の前の骨です。距骨はその後ろ、脛骨のすぐ下です。",
+          "cuboid": "立方骨は踵骨の前、足の外側の骨です。距骨は足首の骨です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-calcaneus-point",
+        "kind": "point",
+        "targetId": "calcaneus",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "back",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "かかとをつくる、足根骨でいちばん大きい骨です。",
+        "feedback": "かかとの骨が踵骨。距骨の下にあり、足根骨でいちばん大きい骨です。",
+        "confusions": {
+          "talus": "距骨は踵骨の上で、足首の関節をつくる骨です。踵骨はその下のかかとの骨です。",
+          "cuboid": "立方骨は踵骨のすぐ前の骨です。踵骨はかかとの骨です。",
+          "navicular": "舟状骨は距骨の前、足の内側の骨です。踵骨はかかとの骨です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-calcaneus-locate",
+        "kind": "locate",
+        "targetId": "calcaneus",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "back",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "calcaneus",
+          "talus",
+          "cuboid",
+          "navicular"
+        ],
+        "hint": "かかとをつくる、足根骨でいちばん大きい骨です。",
+        "feedback": "かかとの骨が踵骨。距骨の下にあり、足根骨でいちばん大きい骨です。",
+        "confusions": {
+          "talus": "距骨は踵骨の上で、足首の関節をつくる骨です。踵骨はその下のかかとの骨です。",
+          "cuboid": "立方骨は踵骨のすぐ前の骨です。踵骨はかかとの骨です。",
+          "navicular": "舟状骨は距骨の前、足の内側の骨です。踵骨はかかとの骨です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-navicular-point",
+        "kind": "point",
+        "targetId": "navicular",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontLeft",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "距骨のすぐ前、足の内側（母趾の側）の骨です。",
+        "feedback": "距骨の前、足の内側の骨が舟状骨（足）。その前に3つの楔状骨が並びます。",
+        "confusions": {
+          "talus": "距骨は舟状骨の後ろ、足首の骨です。舟状骨はその前、足の内側にあります。",
+          "cuboid": "立方骨は足の外側の骨です。舟状骨は足の内側（母趾の側）にあります。",
+          "medial-cuneiform": "内側楔状骨は舟状骨の前の骨です。舟状骨はその後ろ、距骨のすぐ前です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-navicular-locate",
+        "kind": "locate",
+        "targetId": "navicular",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontLeft",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "navicular",
+          "talus",
+          "cuboid",
+          "medial-cuneiform"
+        ],
+        "hint": "距骨のすぐ前、足の内側（母趾の側）の骨です。",
+        "feedback": "距骨の前、足の内側の骨が舟状骨（足）。その前に3つの楔状骨が並びます。",
+        "confusions": {
+          "talus": "距骨は舟状骨の後ろ、足首の骨です。舟状骨はその前、足の内側にあります。",
+          "cuboid": "立方骨は足の外側の骨です。舟状骨は足の内側（母趾の側）にあります。",
+          "medial-cuneiform": "内側楔状骨は舟状骨の前の骨です。舟状骨はその後ろ、距骨のすぐ前です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-cuboid-point",
+        "kind": "point",
+        "targetId": "cuboid",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "below",
+          "backRight"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "踵骨のすぐ前、足の外側（小趾の側）の骨です。",
+        "feedback": "踵骨の前、足の外側の骨が立方骨。内側のとなりは外側楔状骨です。",
+        "confusions": {
+          "lateral-cuneiform": "外側楔状骨は立方骨の内側のとなりです。立方骨は足のいちばん外側、踵骨のすぐ前です。",
+          "calcaneus": "踵骨はかかとの骨です。立方骨はその前、足の外側にあります。",
+          "navicular": "舟状骨は足の内側の骨です。立方骨は足の外側にあります。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-cuboid-locate",
+        "kind": "locate",
+        "targetId": "cuboid",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "below",
+          "backRight"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "cuboid",
+          "lateral-cuneiform",
+          "calcaneus",
+          "navicular"
+        ],
+        "hint": "踵骨のすぐ前、足の外側（小趾の側）の骨です。",
+        "feedback": "踵骨の前、足の外側の骨が立方骨。内側のとなりは外側楔状骨です。",
+        "confusions": {
+          "lateral-cuneiform": "外側楔状骨は立方骨の内側のとなりです。立方骨は足のいちばん外側、踵骨のすぐ前です。",
+          "calcaneus": "踵骨はかかとの骨です。立方骨はその前、足の外側にあります。",
+          "navicular": "舟状骨は足の内側の骨です。立方骨は足の外側にあります。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-medial-cuneiform-point",
+        "kind": "point",
+        "targetId": "medial-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontLeft",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "舟状骨の前に並ぶ3つの楔状骨の、いちばん母趾の側です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。いちばん内側が内側楔状骨です。",
+        "confusions": {
+          "intermediate-cuneiform": "中間楔状骨はまん中です。内側楔状骨はそのとなり、いちばん母趾の側です。",
+          "lateral-cuneiform": "外側楔状骨は小趾の側です。内側楔状骨は反対の、母趾の側です。",
+          "navicular": "舟状骨は楔状骨の後ろの骨です。内側楔状骨はその前、母趾の側です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-medial-cuneiform-locate",
+        "kind": "locate",
+        "targetId": "medial-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontLeft",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "medial-cuneiform",
+          "intermediate-cuneiform",
+          "lateral-cuneiform",
+          "navicular"
+        ],
+        "hint": "舟状骨の前に並ぶ3つの楔状骨の、いちばん母趾の側です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。いちばん内側が内側楔状骨です。",
+        "confusions": {
+          "intermediate-cuneiform": "中間楔状骨はまん中です。内側楔状骨はそのとなり、いちばん母趾の側です。",
+          "lateral-cuneiform": "外側楔状骨は小趾の側です。内側楔状骨は反対の、母趾の側です。",
+          "navicular": "舟状骨は楔状骨の後ろの骨です。内側楔状骨はその前、母趾の側です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-intermediate-cuneiform-point",
+        "kind": "point",
+        "targetId": "intermediate-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "3つの楔状骨のまん中です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。まん中が中間楔状骨です。",
+        "confusions": {
+          "medial-cuneiform": "内側楔状骨は母趾の側の端です。中間楔状骨はそのとなりのまん中です。",
+          "lateral-cuneiform": "外側楔状骨は小趾の側の端です。中間楔状骨はそのとなりのまん中です。",
+          "cuboid": "立方骨は楔状骨より外側の骨です。中間楔状骨は3つの楔状骨のまん中です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-intermediate-cuneiform-locate",
+        "kind": "locate",
+        "targetId": "intermediate-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "intermediate-cuneiform",
+          "medial-cuneiform",
+          "lateral-cuneiform",
+          "cuboid"
+        ],
+        "hint": "3つの楔状骨のまん中です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。まん中が中間楔状骨です。",
+        "confusions": {
+          "medial-cuneiform": "内側楔状骨は母趾の側の端です。中間楔状骨はそのとなりのまん中です。",
+          "lateral-cuneiform": "外側楔状骨は小趾の側の端です。中間楔状骨はそのとなりのまん中です。",
+          "cuboid": "立方骨は楔状骨より外側の骨です。中間楔状骨は3つの楔状骨のまん中です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-lateral-cuneiform-point",
+        "kind": "point",
+        "targetId": "lateral-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "right",
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "hint": "3つの楔状骨のいちばん小趾の側。そのとなりが立方骨です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。いちばん外側が外側楔状骨で、そのとなりが立方骨です。",
+        "confusions": {
+          "intermediate-cuneiform": "中間楔状骨はまん中です。外側楔状骨はそのとなりの小趾の側です。",
+          "cuboid": "立方骨は外側楔状骨のさらに外側の骨です。外側楔状骨は3つの楔状骨のいちばん外側です。",
+          "medial-cuneiform": "内側楔状骨は母趾の側です。外側楔状骨は反対の小趾の側です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      },
+      {
+        "id": "p-lateral-cuneiform-locate",
+        "kind": "locate",
+        "targetId": "lateral-cuneiform",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "right",
+          "frontRight",
+          "below"
+        ],
+        "focus": [
+          "tarsal-bones"
+        ],
+        "zoom": 0.7,
+        "side": "right",
+        "choices": [
+          "lateral-cuneiform",
+          "intermediate-cuneiform",
+          "cuboid",
+          "medial-cuneiform"
+        ],
+        "hint": "3つの楔状骨のいちばん小趾の側。そのとなりが立方骨です。",
+        "feedback": "楔状骨は母趾の側から内側・中間・外側。いちばん外側が外側楔状骨で、そのとなりが立方骨です。",
+        "confusions": {
+          "intermediate-cuneiform": "中間楔状骨はまん中です。外側楔状骨はそのとなりの小趾の側です。",
+          "cuboid": "立方骨は外側楔状骨のさらに外側の骨です。外側楔状骨は3つの楔状骨のいちばん外側です。",
+          "medial-cuneiform": "内側楔状骨は母趾の側です。外側楔状骨は反対の小趾の側です。"
+        },
+        "generic": "後ろから距骨（足首）と踵骨（かかと）、その前の内側に舟状骨、外側に立方骨。舟状骨の前に内側・中間・外側の楔状骨。"
+      }
+    ]
+  }
 }

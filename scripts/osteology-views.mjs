@@ -9,6 +9,11 @@
  * 正解になる面（画素²）を数える。骨の語ID を渡すとその骨の部位すべて、授業ID を渡すとその授業の確認の問題の向き（view と practiceViews）を確かめ、
  * （カメラを動かさずに切りかえるため、動きを減らす設定で開く）押せる面が MIN（20×20 画素）より狭い向きを「× 狭い」と出す（終了コード 1）。
  * --shots を付けると、授業の節ごとの3D（光らせた所）と確認の問題の向きの画像を書く（目で確かめる用。リポジトリには入れない）。
+ *
+ * 全身をめぐるレッスン（kind tour）の授業ID を渡すと、初回の確認と追加の練習（practiceBank）の問題を、授業と同じ映し方（src/osteology/scene.ts の
+ * checkState。全身で寄せる・zoom・本人の右・骨1本・周りを薄く）で映し、正解の骨（骨の集まりなら部品のどれか）に当たる面を数える。
+ * 名前→位置は押せる面、位置→名前は光った所の見える面（周りを薄くする問題は、薄くした骨を通して見える面）。
+ *   --terms 語ID,… --focus 語ID,… [--zoom 0.7] [--side right] [--see]   候補の語を10の向きから数える（教材を書く前に向きを選ぶ。--see は周りを薄くして光らせる）
  * playwright はこのアプリの依存に入れていないので、npx などで入れた所を PLAYWRIGHT で渡す（scripts/point-views.mjs と同じ）。
  */
 import { createRequire } from "node:module";
@@ -23,9 +28,14 @@ const args = process.argv.slice(2);
 const shotsAt = args.indexOf("--shots");
 const shots = shotsAt >= 0 ? path.resolve(args[shotsAt + 1]) : null;
 const nearAt = args.indexOf("--near");
+/** 候補の語を全身で測る（--terms・--focus・--zoom・--side・--see） */
+const optionOf = (name) => (args.indexOf(name) >= 0 ? args[args.indexOf(name) + 1] : null);
+const candidates = optionOf("--terms")?.split(",") ?? [];
+const candidateState = { focus: optionOf("--focus")?.split(",") ?? null, zoom: optionOf("--zoom") ? Number(optionOf("--zoom")) : null, side: optionOf("--side"), see: args.includes("--see") };
+const VALUED = new Set(["--shots", "--near", "--terms", "--focus", "--zoom", "--side"]);
 /** 骨の語ID で測るときに寄せる語（--near id,id。授業の closeUp と同じ） */
 const near = nearAt >= 0 ? args[nearAt + 1].split(",") : null;
-const names = args.filter((arg, i) => !arg.startsWith("--") && (shotsAt < 0 || i !== shotsAt + 1) && (nearAt < 0 || i !== nearAt + 1));
+const names = args.filter((arg, i) => !arg.startsWith("--") && !VALUED.has(args[i - 1]));
 /** 押せる面がこれより狭い向きは出題に使わない（20×20 画素） */
 const MIN = 400;
 
@@ -111,6 +121,32 @@ await page.evaluate(async () => {
     const { termById } = await import("/src/content.ts");
     return { bone: termById.get(termId)?.of ?? termId, pinned: !!pins[termId] };
   };
+  /**
+   * 全身をめぐるレッスンの問題を授業と同じに映して、正解の骨に当たる面（画素²）。kind が locate なら光らせて（周りを薄くする問題は薄くして）数える。
+   * 骨1本を見せる問題（specimen）はその骨の面。判定は授業と同じく部品で（judgeBoneTap。左右どちらの部品でも正解）だが、
+   * 本人の右に寄せる問題は右の部品だけを数える
+   */
+  window.__ostTour = async (check, view) => {
+    const { checkState } = await import("/src/osteology/scene.ts");
+    const stage = osteologyStage(ctx, check.targetId, []);
+    viewer.setFrameInset(0);
+    await stage.apply(checkState(check, view, check.kind === "locate" ? [check.targetId] : []), true);
+    accelerate();
+    viewer.controls.update();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    await frames();
+    viewer.camera.updateMatrixWorld();
+    const rect = viewer.renderer.domElement.getBoundingClientRect();
+    const target = new Set(viewer.index.terms[check.specimen ?? check.targetId]?.elements ?? []);
+    const step = 3;
+    let hits = 0;
+    for (let y = rect.top + 1; y < rect.bottom; y += step) for (let x = rect.left + 1; x < rect.right; x += step) {
+      const hit = viewer.pick(x, y, false);
+      // 本人の右に寄せる問題は右の骨だけを数える（反対の足が手前に重なる向きを、押せると数えない）
+      if (hit && target.has(hit.element) && (check.side !== "right" || viewer.sideOf(hit.element) !== 1)) hits++;
+    }
+    return hits * step * step;
+  };
   window.__ostParts = async (boneId) => {
     const { terms } = await import("/src/content.ts");
     return terms.filter((t) => t.of === boneId && pins[t.id]).map((t) => ({ id: t.id, ja: t.ja }));
@@ -132,7 +168,30 @@ for (const boneId of bones) {
   }
 }
 
-for (const lesson of lessons) {
+if (candidates.length) {
+  console.log(`\n候補（全身・寄せる ${candidateState.focus?.join(",") ?? "なし"}・zoom ${candidateState.zoom ?? 1}${candidateState.side ? "・本人の右" : ""}${candidateState.see ? "・周りを薄く光らせる" : ""}）  向き: ${VIEWS.join(" ")}`);
+  for (const id of candidates) {
+    const check = { id, kind: candidateState.see ? "locate" : "point", targetId: id, scope: "whole", focus: candidateState.focus ?? undefined, zoom: candidateState.zoom ?? undefined, side: candidateState.side ?? undefined, seeThrough: candidateState.see || undefined, view: "front", practiceViews: [] };
+    const row = [];
+    for (const view of VIEWS) row.push(await page.evaluate(([c, v]) => window.__ostTour(c, v), [check, view]));
+    console.log(`${id.padEnd(34)} ${row.map((n) => String(n).padStart(6)).join("")}  最も広い ${VIEWS[row.indexOf(Math.max(...row))]}`);
+  }
+}
+
+for (const lesson of lessons.filter((l) => l.kind === "tour")) {
+  console.log(`\n授業 ${lesson.id}（全身をめぐる。初回の確認と追加の練習）`);
+  for (const [where, check] of [...lesson.checks.map((c) => ["初回", c]), ...(lesson.practiceBank?.checks ?? []).map((c) => ["追加", c])]) {
+    if (check.kind !== "point" && check.kind !== "locate") continue;
+    for (const [kind, view] of [["授業", check.view], ...check.practiceViews.map((v) => ["練習", v])]) {
+      const px = await page.evaluate(([c, v]) => window.__ostTour(c, v), [check, view]);
+      const ok = px >= MIN;
+      if (!ok && check.kind === "point") bad++;
+      console.log(`${where} ${check.id.padEnd(26)} ${kind} ${view.padEnd(11)} ${String(px).padStart(6)} 画素²  ${ok ? "○" : check.kind === "point" ? "× 狭い" : "△ 狭い（光る所が見えにくい）"}`);
+    }
+  }
+}
+
+for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
   console.log(`\n授業 ${lesson.id}`);
   for (const check of lesson.checks) {
     // 問題の骨（ことば・見分けるの授業は問題ごとに替わる）
