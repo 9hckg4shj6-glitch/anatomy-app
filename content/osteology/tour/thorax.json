@@ -120,6 +120,59 @@
       ]
     },
     {
+      "id": "trace",
+      "kind": "intro",
+      "title": "1本の肋骨をたどる",
+      "cue": "第7肋骨を光らせました。後ろの胸椎から前へたどると、先の色の淡い肋軟骨が胸骨体に直接つきます。だから真肋です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "seventh-rib"
+      ],
+      "more": [
+        "肋骨の前の端は骨ではなく肋軟骨（costal cartilage）。光が切れて色が淡くなる所から先が軟骨です。",
+        "［第8肋骨をたどる］［第11肋骨をたどる］で、胸骨への届き方をくらべましょう。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "後ろからたどる",
+          "view": "back",
+          "cue": "後ろから見ると、第7肋骨は胸椎の横から始まり、外へ回って前へ向かいます。"
+        },
+        {
+          "id": "eighth",
+          "label": "第8肋骨をたどる",
+          "glow": [
+            "eighth-rib"
+          ],
+          "view": "frontRight",
+          "cue": "第8肋骨の肋軟骨は胸骨に届かず、すぐ上の第7肋骨の肋軟骨につきます。胸骨に直接つかないので仮肋です。第8〜第10の肋軟骨が、下の縁の肋骨弓をつくります。"
+        },
+        {
+          "id": "eleventh",
+          "label": "第11肋骨をたどる",
+          "glow": [
+            "eleventh-rib"
+          ],
+          "view": "frontRight",
+          "cue": "第11肋骨は、前の端がどこにもつきません。これが浮遊肋。胸骨に直接つかないので、仮肋の仲間にも入ります。"
+        },
+        {
+          "id": "seventh",
+          "label": "第7肋骨に戻す",
+          "glow": [
+            "seventh-rib"
+          ],
+          "view": "frontRight",
+          "cue": "真肋（第1〜第7）は胸骨に直接、仮肋（第8〜第12）は直接つかない。仮肋のうち第11・第12が浮遊肋です。"
+        }
+      ]
+    },
+    {
       "id": "recall",
       "kind": "recall",
       "title": "思い出す",
@@ -146,7 +199,7 @@
       "id": "wrap",
       "kind": "wrap",
       "title": "まとめ",
-      "cue": "胸郭＝胸椎12・肋骨12対・胸骨。胸骨は柄・体・剣状突起。真肋は第1〜第7、仮肋は第8〜第12、浮遊肋は第11・第12。",
+      "cue": "胸郭＝胸椎12・肋骨12対・胸骨。胸骨は柄・体・剣状突起。真肋は第1〜第7（胸骨に直接）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12。",
       "more": [
         "下の名前を押すと、その骨をもう一度見られます。"
       ],
@@ -201,7 +254,12 @@
       ],
       "hint": "いちばん下の2対。前の端がどこにもつきません。",
       "feedback": "第11・第12肋骨は floating ribs（浮遊肋）。前の端が胸骨にも上の肋軟骨にもつきません。",
-      "generic": "true ribs（真肋）は第1〜第7、false ribs（仮肋）は第8〜第12、floating ribs（浮遊肋）は仮肋のうち第11・第12です。"
+      "generic": "true ribs（真肋）は第1〜第7、false ribs（仮肋）は第8〜第12、floating ribs（浮遊肋）は仮肋のうち第11・第12です。",
+      "confusions": {
+        "true-ribs": "true ribs（真肋）は第1〜第7で、肋軟骨が胸骨に直接つく上の7対です。光っているのはいちばん下の2対です。",
+        "false-ribs": "第11・第12肋骨は false ribs（仮肋：第8〜第12）にも入りますが、光っているのはそのうち前の端がどこにもつかない2対だけ。この2対のための名前が floating ribs（浮遊肋）です。",
+        "costal-cartilages": "costal cartilages（肋軟骨）は肋骨の前の端の軟骨です。光っているのは骨の部分で、前の端に軟骨がついていない短い肋骨です。"
+      }
     },
     {
       "id": "c-sternum",
@@ -223,7 +281,12 @@
       ],
       "hint": "ギリシャ語の sternon（胸）から。",
       "feedback": "胸骨は英語で sternum。",
-      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。s で始まる骨はまちがえやすいので注意。"
+      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。s で始まる骨はまちがえやすいので注意。",
+      "confusions": {
+        "scapula": "scapula は肩甲骨。胸骨は sternum です。",
+        "sacrum": "sacrum は仙骨（骨盤の後ろ）。胸骨は sternum です。",
+        "clavicle": "clavicle は鎖骨。胸骨柄と関節しますが、胸骨は sternum です。"
+      }
     },
     {
       "id": "c-manubrium",
@@ -245,7 +308,12 @@
       ],
       "hint": "manubrium はラテン語で「取っ手・柄」。",
       "feedback": "manubrium は胸骨柄。胸骨のいちばん上で、鎖骨と第1肋骨がつきます。",
-      "generic": "manubrium＝胸骨柄（上）、body＝胸骨体（中）、xiphoid process＝剣状突起（下）。"
+      "generic": "manubrium＝胸骨柄（上）、body＝胸骨体（中）、xiphoid process＝剣状突起（下）。",
+      "confusions": {
+        "body-of-sternum": "胸骨体は body of sternum。manubrium（柄）は、その上の胸骨柄です。",
+        "xiphoid-process": "剣状突起は xiphoid process（いちばん下の先）。manubrium は、いちばん上の胸骨柄です。",
+        "costal-cartilages": "肋軟骨は costal cartilages。manubrium は胸骨の一部（いちばん上の胸骨柄）です。"
+      }
     },
     {
       "id": "c-cartilage",
@@ -268,5 +336,219 @@
       },
       "generic": "costal cartilages（肋軟骨）は、肋骨の前の端と胸骨の間の部分です。"
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "ribs",
+    "title": "真肋と仮肋を見分ける",
+    "goal": "胸骨体と、真肋・仮肋・浮遊肋の場所を自力で確認",
+    "terms": [
+      "body-of-sternum",
+      "true-ribs",
+      "false-ribs",
+      "floating-ribs"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-body-sternum-point",
+        "kind": "point",
+        "targetId": "body-of-sternum",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "frontLeft"
+        ],
+        "focus": [
+          "sternum"
+        ],
+        "hint": "胸骨のまん中の、いちばん長い部分です。",
+        "feedback": "胸骨のまん中の長い部分が胸骨体（body of sternum）。第3〜第7肋骨の肋軟骨がつきます。",
+        "confusions": {
+          "manubrium": "そこは胸骨柄（manubrium）。胸骨体はその下の長い部分です。",
+          "xiphoid-process": "そこは剣状突起（xiphoid process）。胸骨体はその上の長い部分です。",
+          "costal-cartilages": "そこは肋軟骨。胸骨体は、左右の肋軟骨がつくまん中の骨です。"
+        },
+        "generic": "胸骨は上から胸骨柄・胸骨体・剣状突起。胸骨体はまん中のいちばん長い部分です。"
+      },
+      {
+        "id": "p-body-sternum-locate",
+        "kind": "locate",
+        "targetId": "body-of-sternum",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "frontLeft"
+        ],
+        "focus": [
+          "sternum"
+        ],
+        "choices": [
+          "body-of-sternum",
+          "manubrium",
+          "xiphoid-process",
+          "costal-cartilages"
+        ],
+        "hint": "胸骨のまん中の、いちばん長い部分です。",
+        "feedback": "胸骨のまん中の長い部分が胸骨体（body of sternum）。第3〜第7肋骨の肋軟骨がつきます。",
+        "confusions": {
+          "manubrium": "胸骨柄は胸骨のいちばん上（鎖骨と第1肋骨がつく所）。光っているのはその下の長い部分です。",
+          "xiphoid-process": "剣状突起は胸骨のいちばん下の小さな先。光っているのはその上の長い部分です。",
+          "costal-cartilages": "肋軟骨は肋骨の前の端の軟骨。光っているのは、それがつくまん中の骨です。"
+        },
+        "generic": "胸骨は上から胸骨柄・胸骨体・剣状突起。胸骨体はまん中のいちばん長い部分です。"
+      },
+      {
+        "id": "p-true-ribs-point",
+        "kind": "point",
+        "targetId": "true-ribs",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "hint": "上の7対。肋軟骨が胸骨に直接つきます。",
+        "feedback": "第1〜第7肋骨が真肋（true ribs）。自分の肋軟骨で胸骨に直接つきます。",
+        "confusions": {
+          "false-ribs": "そこは仮肋（第8〜第12）。真肋はその上の7対で、肋軟骨が胸骨に直接つきます。",
+          "costal-cartilages": "そこは肋軟骨（肋骨の前の端の軟骨）。真肋は肋骨の骨の部分のうち上の7対です。",
+          "sternum": "そこは胸骨。真肋は胸骨に直接つく上の7対の肋骨です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      },
+      {
+        "id": "p-true-ribs-locate",
+        "kind": "locate",
+        "targetId": "true-ribs",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "right"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "choices": [
+          "true-ribs",
+          "false-ribs",
+          "floating-ribs",
+          "costal-cartilages"
+        ],
+        "hint": "上の7対。肋軟骨が胸骨に直接つきます。",
+        "feedback": "第1〜第7肋骨が真肋（true ribs）。自分の肋軟骨で胸骨に直接つきます。",
+        "confusions": {
+          "false-ribs": "仮肋は第8〜第12で、胸骨に直接つきません。光っているのは上の7対です。",
+          "floating-ribs": "浮遊肋はいちばん下の第11・第12だけ。光っているのは上の7対です。",
+          "costal-cartilages": "肋軟骨は前の端の軟骨。光っているのは上の7対の肋骨の骨の部分です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      },
+      {
+        "id": "p-false-ribs-point",
+        "kind": "point",
+        "targetId": "false-ribs",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "right"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "hint": "下の5対。肋軟骨が胸骨に直接つきません。",
+        "feedback": "第8〜第12肋骨が仮肋（false ribs）。胸骨に直接つかず、そのうち第11・第12は浮遊肋です。",
+        "confusions": {
+          "true-ribs": "そこは真肋（第1〜第7）。仮肋はその下の5対です。",
+          "costal-cartilages": "そこは肋軟骨。仮肋は下の5対の肋骨の骨の部分です。",
+          "thoracic-vertebrae": "そこは胸椎。仮肋は胸椎から前へ回る下の5対の肋骨です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      },
+      {
+        "id": "p-false-ribs-locate",
+        "kind": "locate",
+        "targetId": "false-ribs",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight",
+          "right"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "choices": [
+          "false-ribs",
+          "floating-ribs",
+          "true-ribs",
+          "costal-cartilages"
+        ],
+        "hint": "下の5対。肋軟骨が胸骨に直接つきません。",
+        "feedback": "第8〜第12肋骨が仮肋（false ribs）。胸骨に直接つかず、そのうち第11・第12は浮遊肋です。",
+        "confusions": {
+          "floating-ribs": "浮遊肋は第11・第12の2対だけ。光っているのは、それを含む第8〜第12の5対です。",
+          "true-ribs": "真肋は第1〜第7で、胸骨に直接つきます。光っているのはその下の5対です。",
+          "costal-cartilages": "肋軟骨は前の端の軟骨。光っているのは下の5対の肋骨の骨の部分です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      },
+      {
+        "id": "p-floating-ribs-point",
+        "kind": "point",
+        "targetId": "floating-ribs",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backLeft",
+          "backRight"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "hint": "いちばん下の2対。前の端がどこにもつきません。",
+        "feedback": "第11・第12肋骨が浮遊肋（floating ribs）。仮肋のうち、前の端がどこにもつかない2対です。",
+        "confusions": {
+          "false-ribs": "そこは第8〜第10肋骨。仮肋ですが、肋軟骨が上の肋軟骨につくので浮遊肋ではありません。浮遊肋はその下の2対です。",
+          "true-ribs": "そこは真肋（第1〜第7）。浮遊肋はいちばん下の2対です。",
+          "thoracic-vertebrae": "そこは胸椎。浮遊肋は、胸椎の下のほうから出る短い2対の肋骨です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      },
+      {
+        "id": "p-floating-ribs-locate",
+        "kind": "locate",
+        "targetId": "floating-ribs",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backLeft",
+          "backRight"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "choices": [
+          "floating-ribs",
+          "true-ribs",
+          "costal-cartilages",
+          "sternum"
+        ],
+        "hint": "いちばん下の2対。前の端がどこにもつきません。",
+        "feedback": "第11・第12肋骨が浮遊肋（floating ribs）。仮肋のうち、前の端がどこにもつかない2対です。",
+        "confusions": {
+          "true-ribs": "真肋は上の7対。光っているのはいちばん下の2対です。",
+          "costal-cartilages": "肋軟骨は前の端の軟骨。光っているのは前の端に軟骨のない短い肋骨です。",
+          "sternum": "胸骨は胸の前のまん中。光っているのは背中側の下の短い肋骨です。"
+        },
+        "generic": "真肋は第1〜第7（肋軟骨が胸骨に直接つく）、仮肋は第8〜第12（直接つかない）、浮遊肋は仮肋のうち第11・第12（前の端がどこにもつかない）。"
+      }
+    ]
+  }
 }

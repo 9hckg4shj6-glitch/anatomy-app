@@ -208,3 +208,28 @@ describe("E 全身の骨の地図", async () => {
     for (const check of bank.checks.filter((c) => c.kind === "locate")) for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
   });
 });
+
+describe("E 胸郭", async () => {
+  const thorax = (await import("../content/osteology/tour/thorax.json")).default as unknown as Lesson;
+  const bank = thorax.practiceBank!;
+
+  it("初回の5問・revision はそのまま。足した節は「1本の肋骨をたどる」だけ（第7・第8・第11肋骨を光らせる）", () => {
+    expect(thorax.checks.map((c) => c.id)).toEqual(["c-xiphoid", "c-floating", "c-sternum", "c-manubrium", "c-cartilage"]);
+    expect(thorax.revision).toBe(1);
+    expect(thorax.steps.map((s) => s.id)).toEqual(["cage", "sternum", "ribs", "trace", "recall", "wrap"]);
+    const trace = thorax.steps.find((s) => s.id === "trace") as { glow?: string[]; alt?: { glow?: string[] }[] };
+    expect(trace.glow).toEqual(["seventh-rib"]);
+    expect(trace.alt!.map((a) => a.glow?.[0]).filter(Boolean)).toEqual(["eighth-rib", "eleventh-rib", "seventh-rib"]);
+    expect(lessonProblems(thorax)).toEqual([]);
+  });
+
+  it("練習は胸骨体・真肋・仮肋・浮遊肋。仮肋の選択肢に浮遊肋（含まれる関係を説明）、浮遊肋の選択肢には仮肋を入れない", () => {
+    expect(bank.terms).toEqual(["body-of-sternum", "true-ribs", "false-ribs", "floating-ribs"]);
+    const locate = (id: string) => bank.checks.find((c) => c.targetId === id && c.kind === "locate")!;
+    expect(locate("false-ribs").choices).toContain("floating-ribs");
+    expect(locate("false-ribs").confusions!["floating-ribs"]).toContain("含む");
+    expect(locate("floating-ribs").choices).not.toContain("false-ribs");
+    expect(thorax.checks.find((c) => c.id === "c-floating")!.confusions!["false-ribs"]).toContain("仮肋");
+    for (const check of bank.checks.filter((c) => c.kind === "locate")) for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
+  });
+});
