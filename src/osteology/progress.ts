@@ -15,8 +15,11 @@ import type { Check, Lesson } from "./types";
 
 export const progressKey = (lessonId: string): string => `${OSTEOLOGY_PREFIX}progress.v1.${lessonId}`;
 
-/** 講座の問題の種類と、通常の問い方（名前→位置・位置→名前） */
-export const FACET_OF: Record<Check["kind"], Facet> = { point: "point", locate: "locate" };
+/** 講座の問題の種類と、通常の問い方（名前→位置・位置→名前・日→英・英→日） */
+export const FACET_OF: Record<Check["kind"], Facet> = { point: "point", locate: "locate", ja2en: "ja2en", en2ja: "en2ja" };
+
+/** 問題を通常の復習に入れるときの問い方。英語の名前で問う名前→位置・位置→名前は、通常の問い方（日本語の名前）と違うので入れない（null） */
+export const facetOf = (check: Check): Facet | null => (check.lang === "en" ? null : FACET_OF[check.kind]);
 
 export async function loadProgress(lesson: Lesson, now = new Date()): Promise<Progress | null> {
   const row = await db.settings.get(progressKey(lesson.id));
@@ -57,16 +60,16 @@ export async function commitAnswer(
   mode: "recall" | "practice" = "recall",
 ): Promise<{ progress: Progress; first: boolean; registered: boolean }> {
   const at = new Date(attempt.at);
-  const facet = FACET_OF[check.kind];
+  const facet = facetOf(check);
   const result = await db.transaction("rw", [db.settings, db.schedules, db.reviewEvents, db.learned], async () => {
     const row = await db.settings.get(progressKey(lesson.id));
     const base = (row && parseProgress(row.value, lesson, at)) || newProgress(lesson, at);
     let registered = false;
     if (mode === "recall" && !base.firstResults[check.id] && selfAnswer(attempt)) {
-      const unitId = normalUnitFor(check.targetId, facet);
-      const [learned, card] = await Promise.all([db.learned.get(check.targetId), db.schedules.get(`${check.targetId}:${facet}`)]);
+      const unitId = facet ? normalUnitFor(check.targetId, facet) : null;
+      const [learned, card] = await Promise.all([db.learned.get(check.targetId), facet ? db.schedules.get(`${check.targetId}:${facet}`) : undefined]);
       if (unitId && !learned && (!card || card.state === State.New)) {
-        await putReview(check.targetId, facet, attempt.outcome === "correct" ? Rating.Good : Rating.Again, { durationMs, source: "lesson" }, at);
+        await putReview(check.targetId, facet!, attempt.outcome === "correct" ? Rating.Good : Rating.Again, { durationMs, source: "lesson" }, at);
         await db.learned.put({ termId: check.targetId, unitId, learnedAt: attempt.at });
         registered = true;
       }

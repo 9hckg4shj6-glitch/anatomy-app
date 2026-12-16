@@ -45,6 +45,19 @@ describe("初めての骨学の問いの節（講座の中だけ）", () => {
     const started = [items[0], { id: "scapula-basics", progress: done }, items[2]];
     expect(pickNow(started)?.item.id).toBe("scapula-processes");
   });
+
+  it("主の道すじ（全身の骨をめぐる）を先に。目印のレッスンを途中にしていても、全身めぐりのまだの授業を出す", () => {
+    const doing = visit(lesson, newProgress(lesson, at), "shape", at);
+    const done = visit(lesson, newProgress(lesson, at), "wrap", at);
+    const main = (item: { id: string }) => !item.id.startsWith("scapula");
+    const items = [{ id: "first-steps", progress: done }, { id: "skeleton-map", progress: null }, { id: "scapula-basics", progress: doing }];
+    expect(pickNow(items, main)).toMatchObject({ item: { id: "skeleton-map" }, state: "new" });
+    // 主の道すじをみな終えたら、目印のレッスンの続き
+    const finished = [{ id: "first-steps", progress: done }, { id: "skeleton-map", progress: done }, { id: "scapula-basics", progress: doing }];
+    expect(pickNow(finished, main)).toMatchObject({ item: { id: "scapula-basics" }, state: "doing" });
+    // main を渡さなければ今まで通り（途中の授業が先）
+    expect(pickNow(items)).toMatchObject({ item: { id: "scapula-basics" }, state: "doing" });
+  });
 });
 
 describe("骨学の学習の進み方", () => {

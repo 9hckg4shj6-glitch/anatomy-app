@@ -1,0 +1,287 @@
+{
+  "id": "upper-limb",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上肢の骨",
+  "minutes": 6,
+  "summary": "肩から指先まで、片側32個",
+  "goal": "上肢の骨を、上肢帯・上腕・前腕・手に分けて、場所と日本語・英語の名前が分かる",
+  "targetIds": [
+    "clavicle",
+    "ulna",
+    "scapula",
+    "humerus",
+    "metacarpals"
+  ],
+  "contextIds": [
+    "pectoral-girdle",
+    "bones-of-free-upper-limb",
+    "radius",
+    "carpal-bones",
+    "phalanges-hand",
+    "sternum",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "limb",
+      "kind": "intro",
+      "title": "上肢の骨",
+      "cue": "上肢（upper limb）の骨は片側32個。体幹とつなぐ上肢帯と、その先の自由上肢骨に分けます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "more": [
+        "片側32個＝鎖骨1・肩甲骨1・上腕骨1・橈骨1・尺骨1・手根骨8・中手骨5・指骨14。",
+        "このレッスンでは、本人の右の上肢を光らせます。"
+      ]
+    },
+    {
+      "id": "girdle",
+      "kind": "intro",
+      "title": "上肢帯",
+      "cue": "上肢帯は、前の鎖骨（clavicle）と後ろの肩甲骨（scapula）。腕が体幹と骨でつながるのは、鎖骨と胸骨の間の関節だけです。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "glow": [],
+      "names": [
+        "clavicle",
+        "scapula"
+      ],
+      "more": [
+        "clavicle は「小さなかんぬき」、scapula は「掘る道具（シャベル）」の形から。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、肩甲骨が背中の上に左右1つずつ見えます。"
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "kind": "intro",
+      "title": "上腕と前腕",
+      "cue": "上腕には上腕骨（humerus）が1本。前腕には親指側の橈骨（radius）と小指側の尺骨（ulna）の2本。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "more": [
+        "解剖学的正位（手のひらが前）では、橈骨が外側、尺骨が内側です。",
+        "radius は「車輪のスポーク」。手のひらを返すとき、橈骨が尺骨のまわりを回ります。ulna は「ひじ・前腕」。"
+      ]
+    },
+    {
+      "id": "hand",
+      "kind": "intro",
+      "title": "手",
+      "cue": "手は、手首の手根骨8個・手のひらの中手骨5本・指の指骨14個。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "more": [
+        "carpal は「手首」。meta- は「その次」で、metacarpal は手根の次の骨。phalanx（複数 phalanges）は「兵の隊列」。",
+        "1つずつの名前は、次の「手の骨」で。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-clavicle",
+        "c-ulna",
+        "c-scapula",
+        "c-humerus",
+        "c-metacarpals"
+      ],
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上肢帯＝鎖骨・肩甲骨、上腕骨、前腕は橈骨（親指側）と尺骨（小指側）、手は手根骨・中手骨・指骨。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-clavicle",
+      "kind": "point",
+      "targetId": "clavicle",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "hint": "首の付け根から肩へ、横にのびるS字の骨です。",
+      "feedback": "胸骨の上の端から肩へ横にのびるS字の骨が鎖骨（clavicle）。",
+      "confusions": {
+        "scapula": "そこは肩甲骨（scapula）。鎖骨は胸骨から肩へ、前を横にのびる骨です。",
+        "ribs": "そこは肋骨（ribs）。鎖骨はそのすぐ上、首の付け根を横にのびる骨です。",
+        "humerus": "そこは上腕骨（humerus）。鎖骨は肩から胸骨へ、横にのびる骨です。"
+      },
+      "generic": "鎖骨は前、肩甲骨は後ろ。どちらも上肢帯の骨です。"
+    },
+    {
+      "id": "c-ulna",
+      "kind": "locate",
+      "targetId": "ulna",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "lang": "en",
+      "choices": [
+        "ulna",
+        "radius",
+        "humerus",
+        "clavicle"
+      ],
+      "hint": "解剖学的正位（手のひらが前）で、小指側（内側）にあるのはどちら？",
+      "feedback": "小指側（内側）の骨は ulna（尺骨）。親指側は radius（橈骨）です。",
+      "generic": "前腕は親指側が radius（橈骨）、小指側が ulna（尺骨）。上腕は humerus（上腕骨）1本です。"
+    },
+    {
+      "id": "c-scapula",
+      "kind": "point",
+      "targetId": "scapula",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "lang": "en",
+      "hint": "scapula は背中の上にある、逆三角形の平たい骨です。",
+      "feedback": "scapula は肩甲骨。背中の上の、逆三角形の平たい骨です。",
+      "confusions": {
+        "ribs": "そこは肋骨（ribs）。scapula（肩甲骨）は肋骨の後ろに重なる、平たい逆三角形の骨です。",
+        "clavicle": "そこは鎖骨（clavicle）。scapula（肩甲骨）は背中側の平たい骨です。",
+        "humerus": "そこは上腕骨（humerus）。scapula（肩甲骨）はその内側、背中の上の平たい骨です。"
+      },
+      "generic": "scapula（肩甲骨）は背中側、clavicle（鎖骨）は前側。どちらも上肢帯です。"
+    },
+    {
+      "id": "c-humerus",
+      "kind": "ja2en",
+      "targetId": "humerus",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "choices": [
+        "humerus",
+        "femur",
+        "radius",
+        "ulna"
+      ],
+      "hint": "ラテン語の umerus（肩）から。",
+      "feedback": "上腕骨は英語で humerus。",
+      "generic": "上腕骨＝humerus、大腿骨＝femur、橈骨＝radius、尺骨＝ulna。"
+    },
+    {
+      "id": "c-metacarpals",
+      "kind": "en2ja",
+      "targetId": "metacarpals",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "choices": [
+        "metacarpals",
+        "carpal-bones",
+        "phalanges-hand",
+        "metatarsals"
+      ],
+      "hint": "meta-（その次）＋ carpal（手根）。",
+      "feedback": "metacarpals は中手骨。手根骨の次、手のひらの5本の骨です。",
+      "generic": "carpal bones＝手根骨、metacarpals＝中手骨、phalanges＝指骨。足は tarsal・metatarsal です。"
+    }
+  ]
+}

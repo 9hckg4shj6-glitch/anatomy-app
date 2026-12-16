@@ -1,0 +1,278 @@
+{
+  "id": "foot",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足の骨",
+  "minutes": 6,
+  "summary": "足根骨7個と趾の骨",
+  "goal": "足根骨7個と、中足骨・趾の骨の名前を日本語と英語で言える",
+  "targetIds": [
+    "calcaneus",
+    "cuboid",
+    "talus",
+    "metatarsals",
+    "navicular"
+  ],
+  "contextIds": [
+    "tarsal-bones",
+    "phalanges-foot",
+    "cuneiforms",
+    "proximal-phalanges-of-foot",
+    "middle-phalanges-of-foot",
+    "distal-phalanges-of-foot",
+    "tibia",
+    "fibula"
+  ],
+  "steps": [
+    {
+      "id": "foot",
+      "kind": "intro",
+      "title": "足の骨",
+      "cue": "足の骨は片側26個。足根骨7・中足骨5・指骨14。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "more": [
+        "手の骨（手根骨8・中手骨5・指骨14）とくらべると、足根骨が1つ少ないだけです。"
+      ]
+    },
+    {
+      "id": "tarsal",
+      "kind": "intro",
+      "title": "足根骨",
+      "cue": "足根骨は7個。かかとの踵骨（calcaneus）、その上で脛骨と関節をつくる距骨（talus）、前の舟状骨・立方骨と3つの楔状骨。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "talus",
+        "calcaneus",
+        "navicular",
+        "cuboid",
+        "cuneiforms"
+      ],
+      "more": [
+        "talus＝くるぶし（さいころ）、calcaneus＝かかと、navicular＝船、cuboid＝立方体、cuneiform＝くさびの形。",
+        "手の舟状骨は scaphoid、足の舟状骨は navicular。どちらも「舟」の意味ですが、英語の名前がちがいます。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "外側から見ると、かかとの踵骨と、その前の立方骨がよく見えます。"
+        },
+        {
+          "id": "above",
+          "label": "上から見る",
+          "view": "above",
+          "cue": "上から見ると、距骨の前に舟状骨、その前に3つの楔状骨が並びます。"
+        }
+      ]
+    },
+    {
+      "id": "toes",
+      "kind": "intro",
+      "title": "中足骨と趾の骨",
+      "cue": "中足骨は母趾（足の親指）から第1〜第5。趾の骨は基節骨・中節骨・末節骨で、母趾は2個。手と同じつくりです。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "metatarsals",
+        "proximal-phalanges-of-foot",
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot"
+      ],
+      "more": [
+        "足の指は「趾」とも書きます。英語では toe。骨の名前はどちらも phalanges です。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "frontRight",
+      "glow": [],
+      "checks": [
+        "c-calcaneus",
+        "c-cuboid",
+        "c-talus",
+        "c-metatarsals",
+        "c-navicular"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "足根骨は距骨・踵骨・舟状骨・立方骨・楔状骨3つの7個。中足骨5本、趾骨は基節・中節・末節。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-calcaneus",
+      "kind": "locate",
+      "targetId": "calcaneus",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "calcaneus",
+        "talus",
+        "cuboid",
+        "navicular"
+      ],
+      "hint": "かかとをつくる、足根骨でいちばん大きい骨です。",
+      "feedback": "かかとの骨が踵骨（calcaneus）。後ろにアキレス腱がつきます。",
+      "generic": "かかとは踵骨、その上で脛骨と関節をつくるのが距骨。前の外側が立方骨、内側が舟状骨です。"
+    },
+    {
+      "id": "c-cuboid",
+      "kind": "point",
+      "targetId": "cuboid",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "lang": "en",
+      "hint": "cuboid は「立方体の形」。踵骨の前、足の外側にあります。",
+      "feedback": "踵骨の前、足の外側の骨が cuboid（立方骨）。第4・第5中足骨がつきます。",
+      "confusions": {
+        "calcaneus": "そこは踵骨（calcaneus）。cuboid（立方骨）はその前の骨です。",
+        "metatarsals": "そこは中足骨（metatarsals）。cuboid（立方骨）はその付け根の、足根骨です。",
+        "talus": "そこは距骨（talus）。cuboid（立方骨）は踵骨の前、足の外側の骨です。"
+      },
+      "generic": "cuboid（立方骨）は足の外側、navicular（舟状骨）は足の内側にあります。"
+    },
+    {
+      "id": "c-talus",
+      "kind": "locate",
+      "targetId": "talus",
+      "scope": "whole",
+      "view": "frontRight",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "lang": "en",
+      "choices": [
+        "talus",
+        "calcaneus",
+        "navicular",
+        "cuboid"
+      ],
+      "hint": "脛骨・腓骨のすぐ下で、足首の関節をつくる骨です。",
+      "feedback": "脛骨と腓骨のすぐ下の骨は talus（距骨）。立つと全身の体重を受けます。",
+      "generic": "talus（距骨）は足首、calcaneus（踵骨）はかかと、navicular（舟状骨）と cuboid（立方骨）はその前。"
+    },
+    {
+      "id": "c-metatarsals",
+      "kind": "ja2en",
+      "targetId": "metatarsals",
+      "scope": "whole",
+      "view": "above",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "choices": [
+        "metatarsals",
+        "metacarpals",
+        "tarsal-bones",
+        "phalanges-foot"
+      ],
+      "hint": "meta-（その次）＋ tarsal（足根）。",
+      "feedback": "中足骨は英語で metatarsals。",
+      "generic": "中足骨＝metatarsals、中手骨＝metacarpals、足根骨＝tarsal bones、足の指骨＝phalanges。"
+    },
+    {
+      "id": "c-navicular",
+      "kind": "en2ja",
+      "targetId": "navicular",
+      "scope": "whole",
+      "view": "above",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "choices": [
+        "navicular",
+        "scaphoid",
+        "cuboid",
+        "cuneiforms"
+      ],
+      "hint": "navicular はラテン語の navis（船）から。足の内側の骨です。",
+      "feedback": "navicular は舟状骨（足）。手の舟状骨は英語では scaphoid です。",
+      "generic": "navicular＝舟状骨（足）、scaphoid＝舟状骨（手）。どちらも「舟」の意味ですが、英語の名前がちがいます。"
+    }
+  ]
+}

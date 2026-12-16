@@ -1,0 +1,270 @@
+{
+  "id": "review-all",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "全身の骨 総まとめ",
+  "minutes": 6,
+  "summary": "頭から足まで8つを日英で",
+  "goal": "頭から足までの骨を、場所と日本語・英語の名前でまとめて思い出せる",
+  "targetIds": [
+    "frontal-bone",
+    "axis",
+    "sternum",
+    "scapula",
+    "radius",
+    "capitate",
+    "femur",
+    "calcaneus"
+  ],
+  "contextIds": [
+    "skull",
+    "cervical-vertebrae",
+    "thoracic-cage",
+    "carpal-bones",
+    "tarsal-bones",
+    "humerus",
+    "ulna"
+  ],
+  "steps": [
+    {
+      "id": "review",
+      "kind": "intro",
+      "title": "全身をふり返る",
+      "cue": "これまでのレッスンから8つの骨。名前を押して、場所と英語をふり返ってから確かめましょう。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "frontal-bone",
+        "axis",
+        "sternum",
+        "scapula",
+        "radius",
+        "capitate",
+        "femur",
+        "calcaneus"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろからは肩甲骨と軸椎がよく見えます。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-frontal",
+        "c-axis",
+        "c-sternum",
+        "c-scapula",
+        "c-radius",
+        "c-capitate",
+        "c-femur",
+        "c-calcaneus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭は前頭骨、首は軸椎、胸は胸骨、背中は肩甲骨、腕は橈骨、手は有頭骨、脚は大腿骨、足は踵骨。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-frontal",
+      "kind": "point",
+      "targetId": "frontal-bone",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "hint": "ひたいの骨です。",
+      "feedback": "ひたいの骨が前頭骨（frontal bone）。frontal はラテン語の frons（ひたい）から。",
+      "confusions": {
+        "parietal-bone": "そこは頭頂骨（parietal bone）。前頭骨はその前、ひたいの骨です。",
+        "nasal-bone": "そこは鼻骨（nasal bone）。前頭骨はその上、ひたいの骨です。"
+      },
+      "generic": "前頭骨はひたい、頭頂骨は頭のてっぺん、側頭骨は耳のまわり、後頭骨は後ろ。"
+    },
+    {
+      "id": "c-axis",
+      "kind": "en2ja",
+      "targetId": "axis",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "choices": [
+        "axis",
+        "atlas",
+        "coccyx",
+        "sacrum"
+      ],
+      "hint": "axis はラテン語で「軸」。",
+      "feedback": "axis は軸椎（第2頚椎）。上へのびる歯突起が、環椎の回る軸になります。",
+      "generic": "axis＝軸椎（C2）、atlas＝環椎（C1）。"
+    },
+    {
+      "id": "c-sternum",
+      "kind": "ja2en",
+      "targetId": "sternum",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ],
+      "choices": [
+        "sternum",
+        "scapula",
+        "sacrum",
+        "clavicle"
+      ],
+      "hint": "s で始まる骨はいくつかあります。胸のまん中の骨です。",
+      "feedback": "胸骨は sternum。",
+      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。"
+    },
+    {
+      "id": "c-scapula",
+      "kind": "point",
+      "targetId": "scapula",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "frame": "body",
+      "lang": "en",
+      "hint": "背中の上の、逆三角形の平たい骨です。",
+      "feedback": "scapula は肩甲骨。背中の上の平たい骨です。",
+      "confusions": {
+        "ribs": "そこは肋骨（ribs）。scapula（肩甲骨）は、肋骨の後ろに重なる平たい骨です。",
+        "humerus": "そこは上腕骨（humerus）。scapula（肩甲骨）は、その内側の背中の上の骨です。"
+      },
+      "generic": "scapula（肩甲骨）は背中の上、clavicle（鎖骨）は前、sternum（胸骨）は胸のまん中。"
+    },
+    {
+      "id": "c-radius",
+      "kind": "locate",
+      "targetId": "radius",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "lang": "en",
+      "choices": [
+        "radius",
+        "ulna",
+        "humerus",
+        "fibula"
+      ],
+      "hint": "前腕の親指側の骨です。",
+      "feedback": "前腕の親指側の骨は radius（橈骨）。",
+      "generic": "前腕は radius（橈骨・親指側）と ulna（尺骨・小指側）。"
+    },
+    {
+      "id": "c-capitate",
+      "kind": "ja2en",
+      "targetId": "capitate",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "capitate",
+        "hamate",
+        "scaphoid",
+        "cuboid"
+      ],
+      "hint": "ラテン語の caput（頭）から。",
+      "feedback": "有頭骨は capitate。手根骨でいちばん大きい骨です。",
+      "generic": "有頭骨＝capitate、有鈎骨＝hamate、舟状骨（手）＝scaphoid、立方骨＝cuboid。"
+    },
+    {
+      "id": "c-femur",
+      "kind": "point",
+      "targetId": "femur",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "frame": "body",
+      "hint": "太ももの、いちばん長い骨です。",
+      "feedback": "太ももの骨が大腿骨（femur）。人体でいちばん長い骨です。",
+      "confusions": {
+        "tibia": "そこは脛骨（tibia）。大腿骨は膝より上、太ももの骨です。",
+        "hip-bone": "そこは寛骨（hip bone）。大腿骨はその下、太ももの骨です。",
+        "humerus": "そこは上腕骨（humerus）。大腿骨は脚の、太ももの骨です。"
+      },
+      "generic": "大腿骨は太もも、脛骨と腓骨は膝より下、寛骨は骨盤の左右。"
+    },
+    {
+      "id": "c-calcaneus",
+      "kind": "locate",
+      "targetId": "calcaneus",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "calcaneus",
+        "talus",
+        "cuboid",
+        "scaphoid"
+      ],
+      "hint": "かかとの骨です。",
+      "feedback": "かかとの骨が踵骨（calcaneus）。",
+      "generic": "踵骨はかかと、距骨はその上、立方骨は前の外側。"
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "id": "thorax",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "sternum",
+  "title": "胸郭",
+  "minutes": 5,
+  "summary": "胸骨・肋骨・胸椎でできたかご",
+  "goal": "胸郭をつくる骨と、胸骨の3部・真肋と仮肋の場所と日本語・英語の名前が分かる",
+  "targetIds": [
+    "xiphoid-process",
+    "floating-ribs",
+    "sternum",
+    "manubrium",
+    "costal-cartilages"
+  ],
+  "contextIds": [
+    "thoracic-cage",
+    "thoracic-vertebrae",
+    "ribs",
+    "body-of-sternum",
+    "true-ribs",
+    "false-ribs",
+    "clavicle"
+  ],
+  "steps": [
+    {
+      "id": "cage",
+      "kind": "intro",
+      "title": "胸郭",
+      "cue": "胸郭（thoracic cage）は、後ろの胸椎12個・左右12対の肋骨・前の胸骨でできた、心臓と肺を守るかご。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [],
+      "names": [
+        "thoracic-vertebrae",
+        "ribs",
+        "costal-cartilages",
+        "sternum"
+      ],
+      "more": [
+        "肋骨の前の端は肋軟骨で胸骨につながります。軟骨なので、息を吸うと胸が広がれます。",
+        "thoracic は「胸の」（ギリシャ語 thorax）、costal は「肋骨の」（ラテン語 costa）。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "肋骨は後ろの胸椎から、前の胸骨へ斜め下に回ります。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろでは、肋骨が胸椎の左右につきます。"
+        }
+      ]
+    },
+    {
+      "id": "sternum",
+      "kind": "intro",
+      "title": "胸骨",
+      "cue": "胸骨（sternum）は上から胸骨柄・胸骨体・剣状突起の3つ。ネクタイのような形です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [],
+      "names": [
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process"
+      ],
+      "more": [
+        "manubrium は「柄・取っ手」、xiphoid は「剣の形」。",
+        "胸骨柄には鎖骨と第1肋骨がつきます。剣状突起はみぞおちで触れます。"
+      ]
+    },
+    {
+      "id": "ribs",
+      "kind": "intro",
+      "title": "真肋と仮肋",
+      "cue": "第1〜第7肋骨は自分の肋軟骨で胸骨に直接つく真肋（true ribs）。第8〜第12肋骨は直接つかない仮肋（false ribs）。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [],
+      "names": [
+        "true-ribs",
+        "false-ribs"
+      ],
+      "more": [
+        "true は「本物の」、false は「偽の」。第8〜第10肋骨の肋軟骨は、すぐ上の肋軟骨について肋骨弓をつくります。"
+      ],
+      "alt": [
+        {
+          "id": "floating",
+          "label": "浮遊肋を光らせる",
+          "glow": [
+            "floating-ribs"
+          ],
+          "termId": "floating-ribs",
+          "view": "back",
+          "cue": "第11・第12肋骨は、前の端がどこにもつかない浮遊肋（floating ribs）。仮肋の一部です。"
+        },
+        {
+          "id": "back",
+          "label": "真肋と仮肋に戻す",
+          "glow": [],
+          "view": "frontRight",
+          "cue": ""
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-xiphoid",
+        "c-floating",
+        "c-sternum",
+        "c-manubrium",
+        "c-cartilage"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "胸郭＝胸椎12・肋骨12対・胸骨。胸骨は柄・体・剣状突起。真肋は第1〜第7、仮肋は第8〜第12、浮遊肋は第11・第12。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "focus": [
+        "thoracic-cage"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-xiphoid",
+      "kind": "point",
+      "targetId": "xiphoid-process",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "sternum"
+      ],
+      "hint": "胸骨のいちばん下の、小さな先です。",
+      "feedback": "胸骨のいちばん下の小さな先が剣状突起（xiphoid process）。みぞおちで触れます。",
+      "confusions": {
+        "body-of-sternum": "そこは胸骨体（body of sternum）。剣状突起はそのいちばん下の小さな先です。",
+        "manubrium": "そこは胸骨柄（manubrium）。剣状突起は胸骨のいちばん下の先です。",
+        "costal-cartilages": "そこは肋軟骨（costal cartilages）。剣状突起は胸骨のいちばん下の先です。"
+      },
+      "generic": "胸骨は上から胸骨柄・胸骨体・剣状突起。剣状突起はいちばん下の小さな先です。"
+    },
+    {
+      "id": "c-floating",
+      "kind": "locate",
+      "targetId": "floating-ribs",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ],
+      "lang": "en",
+      "choices": [
+        "floating-ribs",
+        "true-ribs",
+        "false-ribs",
+        "costal-cartilages"
+      ],
+      "hint": "いちばん下の2対。前の端がどこにもつきません。",
+      "feedback": "第11・第12肋骨は floating ribs（浮遊肋）。前の端が胸骨にも上の肋軟骨にもつきません。",
+      "generic": "true ribs（真肋）は第1〜第7、false ribs（仮肋）は第8〜第12、floating ribs（浮遊肋）は仮肋のうち第11・第12です。"
+    },
+    {
+      "id": "c-sternum",
+      "kind": "ja2en",
+      "targetId": "sternum",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ],
+      "choices": [
+        "sternum",
+        "scapula",
+        "sacrum",
+        "clavicle"
+      ],
+      "hint": "ギリシャ語の sternon（胸）から。",
+      "feedback": "胸骨は英語で sternum。",
+      "generic": "sternum＝胸骨、scapula＝肩甲骨、sacrum＝仙骨、clavicle＝鎖骨。s で始まる骨はまちがえやすいので注意。"
+    },
+    {
+      "id": "c-manubrium",
+      "kind": "en2ja",
+      "targetId": "manubrium",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "sternum"
+      ],
+      "choices": [
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process",
+        "costal-cartilages"
+      ],
+      "hint": "manubrium はラテン語で「取っ手・柄」。",
+      "feedback": "manubrium は胸骨柄。胸骨のいちばん上で、鎖骨と第1肋骨がつきます。",
+      "generic": "manubrium＝胸骨柄（上）、body＝胸骨体（中）、xiphoid process＝剣状突起（下）。"
+    },
+    {
+      "id": "c-cartilage",
+      "kind": "point",
+      "targetId": "costal-cartilages",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ],
+      "lang": "en",
+      "hint": "肋骨の前の端と胸骨をつなぐ部分です。",
+      "feedback": "肋骨の前の端と胸骨をつなぐ軟骨が costal cartilages（肋軟骨）。costal は「肋骨の」。",
+      "confusions": {
+        "ribs": "そこは肋骨（ribs）の骨の部分。costal cartilages（肋軟骨）は、その前の端と胸骨の間です。",
+        "sternum": "そこは胸骨（sternum）。costal cartilages（肋軟骨）は、胸骨の左右に並ぶ部分です。"
+      },
+      "generic": "costal cartilages（肋軟骨）は、肋骨の前の端と胸骨の間の部分です。"
+    }
+  ]
+}

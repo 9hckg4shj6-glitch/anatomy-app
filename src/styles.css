@@ -3360,6 +3360,24 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-again .ghost-button { display: flex; justify-content: center; min-height: 48px; }
 .ost-device-note { font-size: 13px; }
 .ost-mark { font-size: 17px; font-weight: 700; }
+/* 全身をめぐるレッスン: 色分けの凡例（日本語・英語）と語源 */
+.ost-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 0 0 6px; }
+.ost-name {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 0 8px; min-height: 48px; padding: 6px 10px;
+  border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+}
+.ost-name[aria-pressed="true"] { border-color: var(--highlight); box-shadow: inset 0 0 0 2px var(--highlight); }
+.ost-name-dot { grid-row: span 2; width: 14px; height: 14px; border-radius: 50%; background: var(--dot); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.25); }
+.ost-name-ja { font-size: 16px; font-weight: 700; line-height: 1.5; }
+.ost-name-ja ruby { ruby-position: over; }
+.ost-name-ja rt { font-size: 11px; font-weight: 400; color: var(--muted); }
+.ost-name-en { color: var(--muted); font-size: 13px; line-height: 1.3; overflow-wrap: anywhere; }
+.ost-names-note { margin: 0 0 8px; font-size: 13px; }
+.ost-name-etym:empty { display: none; }
+.ost-etym { margin: 0 0 10px; padding: 8px 12px; border-radius: 8px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; line-height: 1.6; }
+.ost-etym-key { display: inline-block; margin-right: 8px; padding: 0 6px; border-radius: 4px; background: var(--ink); color: var(--on-ink); font-size: 12px; font-weight: 700; }
+.ost-chip-en { margin-left: 6px; color: var(--muted); font-size: 12px; }
+.prompt-en { margin: 12px 0 4px; font-size: 28px; font-weight: 700; }
 .ost-state.is-done { color: var(--ok-ink); font-weight: 600; }
 .ost-top .search { margin: 0 0 8px; }
 /* 骨学の学習: 骨のことば（字の札・名前を分ける節・名前の行の「「窩」とは」）と、骨を見分ける（A・B の切りかえ） */

@@ -3,7 +3,7 @@ import scapulaJson from "../content/osteology/upper/scapula.json";
 import { exportBackup } from "../src/backup";
 import { db, isDeviceSetting } from "../src/db";
 import { recordReview, Rating } from "../src/fsrs";
-import { commitAnswer, loadProgress, progressKey, saveProgress } from "../src/osteology/progress";
+import { commitAnswer, facetOf, loadProgress, progressKey, saveProgress } from "../src/osteology/progress";
 import { newProgress, type Attempt } from "../src/osteology/session";
 import type { Lesson } from "../src/osteology/types";
 import { preferences } from "../src/settings";
@@ -48,6 +48,20 @@ describe("骨学の学習の記録と通常の記録", () => {
     const progress = await loadProgress(lesson);
     expect(progress?.firstResults["find-angle"].registered).toBe(false);
     expect(progress?.firstResults["find-spine"].registered).toBe(true);
+  });
+
+  it("全身をめぐるレッスン: 日→英は日→英の問い方で入れ、英語の名前で問う名前→位置は講座の中だけ", async () => {
+    useCourse("detail");
+    const tour = (await import("../content/osteology/tour/upper-limb.json")).default as unknown as Lesson;
+    const by = (id: string) => tour.checks.find((c) => c.id === id)!;
+    expect(facetOf(by("c-humerus"))).toBe("ja2en");
+    expect(facetOf(by("c-scapula"))).toBeNull();
+    expect(facetOf(by("c-clavicle"))).toBe("point");
+    await commitAnswer(tour, by("c-humerus"), attempt("correct"));
+    await commitAnswer(tour, by("c-scapula"), attempt("correct"));
+    const events = await db.reviewEvents.toArray();
+    expect(events.map((e) => [e.termId, e.facet])).toEqual([["humerus", "ja2en"]]);
+    expect((await loadProgress(tour))?.firstResults["c-scapula"].registered).toBe(false);
   });
 
   it("すべての語のコース: 3語とも入り、下角はそのコースのレッスン", async () => {

@@ -29,6 +29,8 @@ export interface AltView {
   bone?: string;
   /** 切りかえた先で名前を見せる語（3Dの札と、名前の行） */
   termId?: string;
+  /** 全身で寄せて映す語（書かなければ節のまま。[] で寄せをやめる） */
+  focus?: string[];
 }
 
 interface StepBase {
@@ -58,6 +60,11 @@ interface StepBase {
    * 授業の bones に書いた骨だけ
    */
   bone?: string;
+  /**
+   * 全身（・周囲の骨）の範囲で寄せて映す語（全身をめぐるレッスン）。その語の部品がみな入るように寄る。
+   * side が right でなければ左右の両方が入るように映す（頭蓋・胸郭・骨盤）。ピンではなく3Dの部品で決める
+   */
+  focus?: string[];
 }
 
 /** 見る節（導入・形・目印） */
@@ -75,6 +82,11 @@ export interface ObserveStep extends StepBase {
   words?: string[];
   /** この節で教える字（content/osteology/words.json の字。「窩」「切痕」）。字の意味・英語・実例の札を出す */
   char?: string;
+  /**
+   * 色分けして見せる骨（全身をめぐるレッスン。8つまで）。3Dで1つずつ別の色に塗り、日本語・英語・語源の凡例を出す。
+   * 凡例の名前か3Dの骨を押すと、その骨だけを光らせて名前の行に出す。授業の目印か手がかりの語だけ
+   */
+  names?: string[];
 }
 
 /**
@@ -176,12 +188,13 @@ export interface WrapStep extends StepBase {
 export type Step = ObserveStep | WordStep | CompareStep | OrientStep | QuestionStep | RecallStep | WrapStep;
 
 /**
- * 確認の問題。point＝名前を見て3Dをタップ、locate＝光った所の名前を選ぶ（通常の問い方と同じ「名前→位置」「位置→名前」）。
+ * 確認の問題。point＝名前を見て3Dをタップ、locate＝光った所の名前を選ぶ（通常の問い方と同じ「名前→位置」「位置→名前」）、
+ * ja2en＝日本語の名前を見て英語を選ぶ、en2ja＝英語の名前を見て日本語を選ぶ（通常の問い方の「日→英」「英→日」）。
  * view は初めに映す向き、practiceViews は「もう一度探す」で使う、見えることを確かめた別の向き
  */
 export interface Check {
   id: string;
-  kind: "point" | "locate";
+  kind: "point" | "locate" | "ja2en" | "en2ja";
   targetId: string;
   view: ViewName;
   practiceViews: ViewName[];
@@ -197,9 +210,21 @@ export interface Check {
   hint: string;
   /** 正解の根拠の1文 */
   feedback: string;
-  /** locate の選択肢（語ID。正解がちょうど1つ） */
+  /** locate・ja2en・en2ja の選択肢（語ID。正解がちょうど1つ） */
   choices?: string[];
-  /** まちがえた所（語ID）ごとの説明。「そこは肩峰です。…」 */
+  /**
+   * point・locate を英語の名前で問う（point は英語の名前を見てタップ、locate は英語の名前から選ぶ）。
+   * 通常の問い方（日本語の名前）とは違うので、通常の復習には入れない
+   */
+  lang?: "en";
+  /** 見せる範囲（書かなければ「この骨だけ」。全身をめぐるレッスンは全身で、骨1本・骨の集まりをタップする） */
+  scope?: Scope;
+  frame?: Frame;
+  /** 全身で寄せて映す語（節の focus と同じ） */
+  focus?: string[];
+  /** 光らせる骨・寄せる範囲を本人の右だけに */
+  side?: "right";
+  /** まちがえた所（語ID）ごとの説明。「そこは肩峰です。…」。全身をめぐるレッスンでは別の骨の語も書ける */
   confusions?: Record<string, string>;
   /** どこか決められないときの説明 */
   generic: string;
@@ -209,9 +234,10 @@ export interface Lesson {
   id: string;
   /**
    * レッスンの種類。bone（書かなければ。1つの骨の形と目印）・words（骨のことば。字の意味と、別の骨での実例）・
-   * compare（骨を見分ける。2つを見くらべ、名前を隠して確かめる）。words・compare は bones に書いた骨も見せる
+   * compare（骨を見分ける。2つを見くらべ、名前を隠して確かめる）。words・compare は bones に書いた骨も見せる。
+   * tour（全身の骨をめぐる。骨1本・骨の集まりを全身の中で見て、日本語と英語の名前を結ぶ。目印は骨の語で、ピンを使わない）
    */
-  kind?: "bone" | "words" | "compare";
+  kind?: "bone" | "words" | "compare" | "tour";
   /** boneId のほかに見せる骨（ことば・見分けるのレッスン）。目印はこれらの骨か、その部位 */
   bones?: string[];
   /**
@@ -238,7 +264,7 @@ export interface Lesson {
 export interface CatalogEntry {
   id: string;
   /** レッスンの種類（本体の kind と同じ） */
-  kind?: "bone" | "words" | "compare";
+  kind?: "bone" | "words" | "compare" | "tour";
   /** 初めての骨学（本体の primer と同じ） */
   primer?: boolean;
   /** 一覧の左の印（無ければ骨の名前の頭文字） */
@@ -252,4 +278,6 @@ export interface CatalogEntry {
   summary: string;
   /** 目印（本体の targetIds と同じ。一覧の数と検索に使い、本体を読まずにすむように） */
   targetIds: string[];
+  /** 全身をめぐるレッスンで見せる骨（本体の節の names と見くらべる2つを合わせたもの。検索と語の数に使う。build の検査で確かめる） */
+  names?: string[];
 }

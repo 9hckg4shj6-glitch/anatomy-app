@@ -1,0 +1,343 @@
+{
+  "id": "limbs-compare",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上肢と下肢をくらべる",
+  "minutes": 6,
+  "summary": "腕と脚は同じ並び方",
+  "goal": "上肢と下肢の骨を対にして、同じ並び方と日本語・英語の名前の対応が分かる",
+  "targetIds": [
+    "tarsal-bones",
+    "carpal-bones",
+    "radius",
+    "tibia",
+    "metatarsals"
+  ],
+  "contextIds": [
+    "pectoral-girdle",
+    "bones-of-free-upper-limb",
+    "hip-bone",
+    "bones-of-free-lower-limb",
+    "humerus",
+    "femur",
+    "ulna",
+    "fibula",
+    "metacarpals",
+    "phalanges-hand",
+    "phalanges-foot"
+  ],
+  "steps": [
+    {
+      "id": "pattern",
+      "kind": "intro",
+      "title": "同じ並び方",
+      "cue": "腕と脚の骨は同じ並び方。体幹につなぐ帯 → 1本 → 2本 → 手首・足首の小さな骨 → 5本 → 指。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "more": [
+        "A・B を押して、上肢と下肢の対応する骨を見くらべていきます。英語の名前も対になっています。"
+      ]
+    },
+    {
+      "id": "girdle",
+      "kind": "compare",
+      "title": "帯（girdle）",
+      "cue": "体幹につなぐ骨をくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "pectoral-girdle",
+          "cue": "上肢帯（pectoral girdle）＝鎖骨と肩甲骨。胸骨とだけ関節でつながり、よく動きます。"
+        },
+        {
+          "termId": "hip-bone",
+          "cue": "下肢帯＝寛骨（hip bone）。仙骨と固く組み、体重を脚へ伝えます。"
+        }
+      ],
+      "common": "体幹と、自由に動く腕・脚をつなぐ「帯（girdle）」の骨。",
+      "clues": [
+        "上肢帯は鎖骨と肩甲骨の2つで、よく動く",
+        "下肢帯の寛骨は仙骨と固くつながり、体重を支える"
+      ]
+    },
+    {
+      "id": "one",
+      "kind": "compare",
+      "title": "1本の骨",
+      "cue": "肩・股関節から先の1本をくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "humerus",
+          "cue": "上腕骨（humerus）。ラテン語の「肩」から。"
+        },
+        {
+          "termId": "femur",
+          "cue": "大腿骨（femur）。ラテン語の「もも」。人体でいちばん長い骨です。"
+        }
+      ],
+      "common": "肩・股関節から肘・膝まで、1本の長い骨。",
+      "clues": [
+        "上腕は humerus、大腿は femur",
+        "膝の前には、上肢には無い膝蓋骨（patella）がある"
+      ]
+    },
+    {
+      "id": "two",
+      "kind": "compare",
+      "title": "2本の骨",
+      "cue": "肘・膝から先の2本をくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "radius",
+          "glow": [
+            "radius",
+            "ulna"
+          ],
+          "cue": "前腕は橈骨（radius）と尺骨（ulna）。親指側が橈骨です。"
+        },
+        {
+          "termId": "tibia",
+          "glow": [
+            "tibia",
+            "fibula"
+          ],
+          "cue": "下腿は脛骨（tibia）と腓骨（fibula）。母趾（足の親指）側が脛骨です。"
+        }
+      ],
+      "common": "肘・膝から先に、2本の骨が並ぶ。",
+      "clues": [
+        "親指側の橈骨と、母趾側の脛骨が対になる（解剖学的正位では、橈骨は外側・脛骨は内側）",
+        "脛骨は太く体重を支え、腓骨は細い"
+      ]
+    },
+    {
+      "id": "wrist",
+      "kind": "compare",
+      "title": "手首と足首の骨",
+      "cue": "小さな骨の集まりをくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "carpal-bones",
+          "cue": "手根骨（carpal bones）8個。carpal は「手首」。"
+        },
+        {
+          "termId": "tarsal-bones",
+          "cue": "足根骨（tarsal bones）7個。踵骨と距骨が大きく、体重を受けます。"
+        }
+      ],
+      "common": "手首・足首の、小さな骨の集まり。",
+      "clues": [
+        "手根骨（carpal）は8個、足根骨（tarsal）は7個",
+        "足根骨の踵骨と距骨は大きく、体重を受ける"
+      ]
+    },
+    {
+      "id": "meta",
+      "kind": "compare",
+      "title": "5本の骨",
+      "cue": "手のひらと足の甲の骨をくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "metacarpals",
+          "cue": "中手骨（metacarpals）。手根骨の次の5本。"
+        },
+        {
+          "termId": "metatarsals",
+          "cue": "中足骨（metatarsals）。足根骨の次の5本。"
+        }
+      ],
+      "common": "手のひら・足の甲の5本の骨。親指（母趾）から第1〜第5と数える。",
+      "clues": [
+        "meta- は「その次」：手根の次が metacarpal、足根の次が metatarsal"
+      ]
+    },
+    {
+      "id": "digits",
+      "kind": "compare",
+      "title": "指の骨",
+      "cue": "指の骨をくらべましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "phalanges-hand",
+          "cue": "手の指骨。片側14個。"
+        },
+        {
+          "termId": "phalanges-foot",
+          "cue": "足の趾骨。片側14個。"
+        }
+      ],
+      "common": "親指（母趾）だけ2個、ほかは3個（基節骨・中節骨・末節骨）で、片側14個。",
+      "clues": [
+        "英語ではどちらも phalanges（1つなら phalanx）"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-tarsal",
+        "c-carpal",
+        "c-radius",
+        "c-tibia",
+        "c-metatarsals"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "帯（上肢帯・寛骨）→ 1本（上腕骨・大腿骨）→ 2本（橈骨と尺骨・脛骨と腓骨）→ 手根骨8・足根骨7 → 中手骨・中足骨 → 指骨。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-tarsal",
+      "kind": "en2ja",
+      "targetId": "tarsal-bones",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "tarsal-bones",
+        "carpal-bones",
+        "metatarsals",
+        "metacarpals"
+      ],
+      "hint": "tarsal は「足の裏・平たい面」。",
+      "feedback": "tarsal bones は足根骨。足首からかかとの7個の骨です。",
+      "generic": "carpal＝手根骨（手首）、tarsal＝足根骨（足首）。meta- が付くと、その次の中手骨・中足骨。"
+    },
+    {
+      "id": "c-carpal",
+      "kind": "ja2en",
+      "targetId": "carpal-bones",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "carpal-bones",
+        "tarsal-bones",
+        "metacarpals",
+        "metatarsals"
+      ],
+      "hint": "ギリシャ語の karpos（手首）から。",
+      "feedback": "手根骨は carpal bones。",
+      "generic": "手根骨＝carpal bones、足根骨＝tarsal bones、中手骨＝metacarpals、中足骨＝metatarsals。"
+    },
+    {
+      "id": "c-radius",
+      "kind": "locate",
+      "targetId": "radius",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "choices": [
+        "radius",
+        "ulna",
+        "tibia",
+        "fibula"
+      ],
+      "hint": "前腕の親指側（外側）の骨です。",
+      "feedback": "前腕の親指側の骨が橈骨（radius）。下腿でこれに当たるのは母趾側の脛骨です。",
+      "generic": "前腕は橈骨（親指側）と尺骨（小指側）、下腿は脛骨（母趾側）と腓骨（小趾側）。"
+    },
+    {
+      "id": "c-tibia",
+      "kind": "point",
+      "targetId": "tibia",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "lang": "en",
+      "hint": "下腿の内側（母趾側）の太い骨です。",
+      "feedback": "下腿の内側の太い骨が tibia（脛骨）。前腕の radius（橈骨）に当たります。",
+      "confusions": {
+        "fibula": "そこは腓骨（fibula）。tibia（脛骨）はその内側の太い骨です。",
+        "femur": "そこは大腿骨（femur）。tibia（脛骨）は膝より下の、内側の太い骨です。"
+      },
+      "generic": "tibia（脛骨）は下腿の内側で太く、fibula（腓骨）は外側で細い骨です。"
+    },
+    {
+      "id": "c-metatarsals",
+      "kind": "point",
+      "targetId": "metatarsals",
+      "scope": "whole",
+      "view": "above",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "hint": "足の甲の、5本の長い骨です。",
+      "feedback": "足の甲の5本の骨が中足骨（metatarsals）。手の中手骨に当たります。",
+      "confusions": {
+        "tarsal-bones": "そこは足根骨（tarsal bones）。中足骨はその前の5本の長い骨です。",
+        "phalanges-foot": "そこは趾の骨（phalanges）。中足骨はその付け根の、足の甲の骨です。"
+      },
+      "generic": "足根骨 → 中足骨 → 趾の骨。手の手根骨 → 中手骨 → 指の骨と同じ並びです。"
+    }
+  ]
+}

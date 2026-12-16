@@ -273,11 +273,24 @@ export function lessonState(progress: Progress | null): LessonState {
 }
 
 /**
- * 入口の「今やること」（1つ。list は目次の順）。途中の授業があれば最後にさわったもの。
+ * 入口の「今やること」（1つ。list は目次の順）。main があれば、主の道すじ（全身の骨をめぐる）の中で先に選び、
+ * 主の道すじをみな終えてから、ほかのレッスン（理解を深める）も含めて選ぶ（肩甲骨の目印のレッスンを途中にしていても、全身めぐりを先に）
+ */
+export function pickNow<T extends { progress: Progress | null }>(list: T[], main?: (item: T) => boolean): { item: T; state: LessonState } | null {
+  if (main) {
+    const mine = list.filter(main);
+    const picked = pickFrom(mine);
+    if (picked && picked.state !== "done") return picked;
+  }
+  return pickFrom(list);
+}
+
+/**
+ * 途中の授業があれば最後にさわったもの。
  * 無ければ、最後にさわった授業の次から目次の順に（最後まで行ったら初めから）まだ始めていない授業（上腕骨の上端を終えたら下端）。
  * みな終えていれば最後にさわった授業（「もう一度探す」）
  */
-export function pickNow<T extends { progress: Progress | null }>(list: T[]): { item: T; state: LessonState } | null {
+function pickFrom<T extends { progress: Progress | null }>(list: T[]): { item: T; state: LessonState } | null {
   const touched = (item: T) => item.progress?.updatedAt ?? "";
   const doing = list.filter((item) => lessonState(item.progress) === "doing").sort((a, b) => touched(b).localeCompare(touched(a)));
   if (doing.length) return { item: doing[0], state: "doing" };

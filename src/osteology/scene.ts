@@ -24,6 +24,10 @@ export interface StageState {
   overlay?: string | null;
   /** 寄せて映す語（そのピンがみな入るように寄る。無ければ骨全体） */
   closeUp?: string[] | null;
+  /** 全身・周囲の骨で寄せて映す語（その語の部品がみな入るように。side が right でなければ左右とも入れる） */
+  focus?: string[] | null;
+  /** 骨ごとの色（全身をめぐるレッスンの色分け。glow の語は強調の色のまま） */
+  paint?: [string, string][] | null;
   /** 答え合わせ: 正解（橙）と、まちがえて選んだ所（青）・タップした点 */
   reveal?: { correct: string; wrong: string | null; tap: { element: string; point: Vec3 } | null } | null;
   /** 3Dに出す名前の札（答えを問う間は出さない） */
@@ -38,9 +42,35 @@ const BONE = systemById.get("skeletal")?.color ?? "#e9dfc9";
 /** 動きを減らす設定なら、カメラは動かさずに切りかえる */
 export const animateCamera = (): boolean => !window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
 
-/** モデルの右側（x < 0）の部品だけ。読み込んでいない部品は数えない（片側のピンを反対側へ写したりはしない） */
+/**
+ * モデルの右側（x < 0）の部品だけ。読み込んでいない部品は数えない（片側のピンを反対側へ写したりはしない）。
+ * 右側の部品が無い正中の骨（胸骨・仙骨・脊柱など）は、正中の部品
+ */
 export function rightParts(ctx: AppContext, termId: string): string[] {
-  return (ctx.index.terms[termId]?.elements ?? []).filter((element) => ctx.viewer.sideOf(element) === -1);
+  const elements = ctx.index.terms[termId]?.elements ?? [];
+  const right = elements.filter((element) => ctx.viewer.sideOf(element) === -1);
+  return right.length ? right : elements.filter((element) => ctx.viewer.sideOf(element) === 0);
+}
+
+/** 全身をめぐるレッスンの色分けの色（強調の橙・まちがいの青・骨の色と見分けられる8色。凡例の点にも使う） */
+export const PAINT = ["#d1495b", "#2a9d8f", "#8e6bd1", "#d4a017", "#4c9a2a", "#d65db1", "#3f51b5", "#5c7c99"];
+
+/**
+ * 全身で寄せて映す球（語の部品の中心と半径がみな入る球。索引の中心は本人の右の部品なので、both なら左右に写して両側を入れる）
+ */
+export function focusSphere(terms: Record<string, { center: Vec3; radius: number }>, ids: string[], both: boolean): { center: Vec3; radius: number } | null {
+  const spheres = ids.flatMap((id) => {
+    const term = terms[id];
+    if (!term) return [];
+    const mirrored: Vec3 = [-term.center[0], term.center[1], term.center[2]];
+    return both && Math.abs(term.center[0]) > 0.01 ? [{ at: term.center, r: term.radius }, { at: mirrored, r: term.radius }] : [{ at: term.center, r: term.radius }];
+  });
+  if (!spheres.length) return null;
+  const lo = [0, 1, 2].map((k) => Math.min(...spheres.map((s) => s.at[k] - s.r)));
+  const hi = [0, 1, 2].map((k) => Math.max(...spheres.map((s) => s.at[k] + s.r)));
+  const center = [0, 1, 2].map((k) => (lo[k] + hi[k]) / 2) as Vec3;
+  const radius = Math.max(...spheres.map((s) => Math.hypot(s.at[0] - center[0], s.at[1] - center[1], s.at[2] - center[2]) + s.r));
+  return { center, radius: Math.max(0.06, radius * 1.18) };
 }
 
 /**
@@ -85,6 +115,11 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const center = viewer.partCenter(parts) ?? term.center;
     // 3Dの上の端には向きの言葉・?・⤢・向きの目印が重なるので、少し引いて、映す物を少し下へ寄せる（注視点を上へずらす）
     const frame = (at: Vec3, radius: number) => viewer.closeIn([at[0], at[1] + radius * 0.1, at[2]], radius, animate, from);
+    const focus = state.scope !== "single" && state.focus?.length ? focusSphere(ctx.index.terms, state.focus, state.side !== "right") : null;
+    if (focus) {
+      frame(focus.center, focus.radius);
+      return;
+    }
     if (state.scope === "whole") {
       const [lo, hi] = ctx.index.bounds;
       const arm = ctx.index.terms.humerus;
@@ -115,7 +150,8 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     if (state.reveal) {
       viewer.reveal(state.reveal.correct, state.reveal.wrong, false, state.reveal.tap);
     } else if (state.scope === "whole") {
-      viewer.highlight(state.glow, state.side === "right" ? { side: -1 } : {});
+      const marks = (state.paint ?? []).filter(([id]) => !state.glow.includes(id));
+      viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined });
     } else {
       viewer.highlight(state.glow, {
         side: state.side === "right" ? -1 : undefined,

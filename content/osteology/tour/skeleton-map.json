@@ -1,0 +1,267 @@
+{
+  "id": "skeleton-map",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "全身の骨の地図",
+  "minutes": 5,
+  "summary": "8つのまとまりで全身を見わたす",
+  "goal": "全身の骨を8つのまとまりに分け、それぞれの場所と日本語・英語の名前が分かる",
+  "targetIds": [
+    "vertebral-column",
+    "sternum",
+    "pectoral-girdle",
+    "hip-bone",
+    "ribs"
+  ],
+  "contextIds": [
+    "skull",
+    "bones-of-free-upper-limb",
+    "bones-of-free-lower-limb",
+    "femur",
+    "sacrum",
+    "clavicle"
+  ],
+  "steps": [
+    {
+      "id": "map",
+      "kind": "intro",
+      "title": "全身の骨",
+      "cue": "大人の骨はおよそ206個。まず8つのまとまりに分けて、全身の地図をつくりましょう。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs",
+        "sternum",
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "more": [
+        "色ごとに1つのまとまりです。名前を押すと、日本語と英語の名前・発音・語源が出ます。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、脊柱が背中のまん中を縦に通っています。"
+        },
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "前から見ると、胸骨が胸のまん中に見えます。"
+        }
+      ]
+    },
+    {
+      "id": "axial",
+      "kind": "intro",
+      "title": "からだの芯の骨",
+      "cue": "頭蓋・脊柱・肋骨・胸骨は、からだの芯になる骨。頭と胴を支え、脳・心臓・肺を守ります。",
+      "scope": "whole",
+      "view": "right",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs",
+        "sternum"
+      ],
+      "more": [
+        "英語ではまとめて axial skeleton（からだの軸の骨格）と言います。"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "肋骨は前で胸骨に集まり、胸のかごをつくります。"
+        }
+      ]
+    },
+    {
+      "id": "limbs",
+      "kind": "intro",
+      "title": "腕と脚の骨",
+      "cue": "腕と脚の骨は、体幹につなぐ「帯」と、その先の自由に動く骨に分けます。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "more": [
+        "上肢帯（pectoral girdle）は鎖骨と肩甲骨。girdle は「帯」、pectoral は「胸の」。下肢帯は寛骨（hip bone）です。",
+        "「自由」は英語の free の訳で、肩・股関節から先の自由に動く部分のこと。英語ではまとめて appendicular skeleton（体幹に付いた骨格）と言います。"
+      ]
+    },
+    {
+      "id": "count",
+      "kind": "shape",
+      "title": "骨の数の目安",
+      "cue": "頭蓋23・耳の中の耳小骨6・脊柱26・胸の肋骨24と胸骨1・上肢64・下肢62で、合わせて206個。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs",
+        "sternum",
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "more": [
+        "頭蓋の23個は舌骨を含めた数。脊柱は頚椎7・胸椎12・腰椎5・仙骨1・尾骨1の26個。",
+        "上肢は片側32個、下肢は片側31個。腕と脚は同じ並び方をしています（「上肢と下肢をくらべる」で）。",
+        "数は大人の目安で、生まれたときは300個ほどあり、育つうちに1つにまとまる骨があります。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-spine",
+        "c-sternum",
+        "c-girdle",
+        "c-hip",
+        "c-ribs"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭蓋・脊柱・肋骨・胸骨がからだの芯、上肢帯と自由上肢骨が腕、寛骨と自由下肢骨が脚。英語の名前もいっしょに。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-spine",
+      "kind": "locate",
+      "targetId": "vertebral-column",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "vertebral-column",
+        "ribs",
+        "sternum",
+        "skull"
+      ],
+      "hint": "からだの後ろを、頭から骨盤まで縦に通る柱です。",
+      "feedback": "頭蓋の下から骨盤まで、椎骨が積み重なった柱が脊柱（vertebral column）です。",
+      "generic": "脊柱は背中のまん中を縦に通り、肋骨は胸を左右から囲み、胸骨は胸の前のまん中にあります。"
+    },
+    {
+      "id": "c-sternum",
+      "kind": "point",
+      "targetId": "sternum",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "ribs",
+        "sternum"
+      ],
+      "hint": "胸の前のまん中にある、縦に長い平たい骨です。",
+      "feedback": "胸の前のまん中で、左右の肋骨が肋軟骨でつながる平たい骨が胸骨（sternum）です。",
+      "confusions": {
+        "ribs": "そこは肋骨（ribs）。胸骨は、左右の肋骨が前で集まる、まん中の縦の骨です。",
+        "clavicle": "そこは鎖骨（clavicle）。胸骨はその内側の端が付く、胸のまん中の縦の骨です。"
+      },
+      "generic": "胸骨は胸の前のまん中。左右の肋骨の前の端がここに集まります。"
+    },
+    {
+      "id": "c-girdle",
+      "kind": "en2ja",
+      "targetId": "pectoral-girdle",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "hip-bone",
+        "ribs"
+      ],
+      "hint": "pectoral は「胸の」、girdle は「帯」。腕を体幹につなぐ骨です。",
+      "feedback": "pectoral girdle は上肢帯。鎖骨と肩甲骨のことです。",
+      "generic": "pectoral girdle（上肢帯）＝鎖骨と肩甲骨。bones of free upper limb が自由上肢骨です。"
+    },
+    {
+      "id": "c-hip",
+      "kind": "point",
+      "targetId": "hip-bone",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "frame": "body",
+      "lang": "en",
+      "hint": "脚を体幹につなぐ大きな骨。骨盤の左右の壁です。",
+      "feedback": "hip bone は寛骨。骨盤の左右をつくり、脚（大腿骨）を体幹につなぎます。",
+      "confusions": {
+        "femur": "そこは大腿骨（femur）。hip bone（寛骨）はその上、骨盤の左右の骨です。",
+        "sacrum": "そこは仙骨（sacrum）。hip bone（寛骨）は仙骨の左右にある大きな骨です。"
+      },
+      "generic": "hip bone（寛骨）は骨盤の左右の大きな骨です。大腿骨はその下の太ももの骨です。"
+    },
+    {
+      "id": "c-ribs",
+      "kind": "ja2en",
+      "targetId": "ribs",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right"
+      ],
+      "choices": [
+        "ribs",
+        "sternum",
+        "vertebral-column",
+        "skull"
+      ],
+      "hint": "costal（肋骨の）の元になったラテン語は costa ですが、ふだんの英語は別の語です。",
+      "feedback": "肋骨は英語で ribs（1本なら rib）。",
+      "generic": "肋骨＝ribs、胸骨＝sternum、脊柱＝vertebral column、頭蓋＝skull。"
+    }
+  ]
+}

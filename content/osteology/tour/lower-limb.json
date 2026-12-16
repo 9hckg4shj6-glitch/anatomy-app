@@ -1,0 +1,300 @@
+{
+  "id": "lower-limb",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "femur",
+  "title": "下肢の骨",
+  "minutes": 6,
+  "summary": "骨盤からつま先まで、片側31個",
+  "goal": "下肢の骨を、寛骨・大腿・膝・下腿・足に分けて、場所と日本語・英語の名前が分かる",
+  "targetIds": [
+    "fibula",
+    "tibia",
+    "hip-bone",
+    "femur",
+    "patella"
+  ],
+  "contextIds": [
+    "bones-of-free-lower-limb",
+    "pelvis",
+    "sacrum",
+    "coccyx",
+    "tarsal-bones",
+    "metatarsals",
+    "phalanges-foot"
+  ],
+  "steps": [
+    {
+      "id": "limb",
+      "kind": "intro",
+      "title": "下肢の骨",
+      "cue": "下肢（lower limb）の骨は片側31個。体幹とつなぐ下肢帯（寛骨）と、その先の自由下肢骨に分けます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "more": [
+        "片側31個＝寛骨1・大腿骨1・膝蓋骨1・脛骨1・腓骨1・足根骨7・中足骨5・指骨14。",
+        "このレッスンでは、本人の右の下肢を光らせます。"
+      ]
+    },
+    {
+      "id": "pelvis",
+      "kind": "intro",
+      "title": "骨盤",
+      "cue": "左右の寛骨（hip bone）と、後ろの仙骨・尾骨で骨盤（pelvis）。寛骨は仙骨と固く組んで、体重を脚へ伝えます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [],
+      "names": [
+        "hip-bone",
+        "sacrum",
+        "coccyx"
+      ],
+      "more": [
+        "pelvis はラテン語で「たらい」。",
+        "寛骨は、腸骨・坐骨・恥骨の3つが1つになった骨です（理解を深めるの「寛骨の成り立ち」で）。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、左右の寛骨の間に仙骨がはさまっています。"
+        }
+      ]
+    },
+    {
+      "id": "leg",
+      "kind": "intro",
+      "title": "大腿と下腿",
+      "cue": "大腿に大腿骨（femur）、膝の前に膝蓋骨（patella）、下腿に内側の太い脛骨（tibia）と外側の細い腓骨（fibula）。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula"
+      ],
+      "more": [
+        "大腿骨は人体でいちばん長い骨、膝蓋骨は腱の中にできたいちばん大きな種子骨です。",
+        "腓骨は膝の関節に加わらず、体重もほとんど支えません。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、膝蓋骨が膝の前にのっています。"
+        }
+      ]
+    },
+    {
+      "id": "foot",
+      "kind": "intro",
+      "title": "足",
+      "cue": "足は、足根骨7個・中足骨5本・指骨14個。手と同じ並び方です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "more": [
+        "tarsal は「足の裏・平たい面」、metatarsal は足根の次の骨。",
+        "1つずつの名前は、次の「足の骨」で。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-fibula",
+        "c-tibia",
+        "c-hip",
+        "c-femur",
+        "c-patella"
+      ],
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "寛骨が骨盤の左右、大腿骨、膝蓋骨、下腿は脛骨（内側・太い）と腓骨（外側・細い）、足は足根骨・中足骨・指骨。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-fibula",
+      "kind": "point",
+      "targetId": "fibula",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "hint": "下腿の外側（小指側）の、細い骨です。",
+      "feedback": "下腿の外側の細い骨が腓骨（fibula）。下の端が外くるぶしになります。",
+      "confusions": {
+        "tibia": "そこは脛骨（tibia）。腓骨はその外側の細い骨です。",
+        "femur": "そこは大腿骨（femur）。腓骨は膝より下、下腿の外側の細い骨です。"
+      },
+      "generic": "下腿は内側の太い脛骨と、外側の細い腓骨の2本です。"
+    },
+    {
+      "id": "c-tibia",
+      "kind": "locate",
+      "targetId": "tibia",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "lang": "en",
+      "choices": [
+        "tibia",
+        "fibula",
+        "femur",
+        "humerus"
+      ],
+      "hint": "下腿の内側の、太い骨です。",
+      "feedback": "下腿の内側の太い骨は tibia（脛骨）。体重を支えます。",
+      "generic": "下腿は tibia（脛骨・内側で太い）と fibula（腓骨・外側で細い）。太ももは femur（大腿骨）。"
+    },
+    {
+      "id": "c-hip",
+      "kind": "point",
+      "targetId": "hip-bone",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "hip-bone",
+        "femur"
+      ],
+      "lang": "en",
+      "hint": "骨盤の左右の、大きな骨です。",
+      "feedback": "hip bone は寛骨。骨盤の左右をつくり、大腿骨を受けます。",
+      "confusions": {
+        "femur": "そこは大腿骨（femur）。hip bone（寛骨）はその上、骨盤の左右の骨です。",
+        "sacrum": "そこは仙骨（sacrum）。hip bone（寛骨）はその左右の大きな骨です。"
+      },
+      "generic": "hip bone（寛骨）は骨盤の左右。まん中の後ろは sacrum（仙骨）、下は femur（大腿骨）です。"
+    },
+    {
+      "id": "c-femur",
+      "kind": "ja2en",
+      "targetId": "femur",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "choices": [
+        "femur",
+        "humerus",
+        "tibia",
+        "fibula"
+      ],
+      "hint": "ラテン語の「もも」。",
+      "feedback": "大腿骨は英語で femur。人体でいちばん長い骨です。",
+      "generic": "大腿骨＝femur、上腕骨＝humerus、脛骨＝tibia、腓骨＝fibula。"
+    },
+    {
+      "id": "c-patella",
+      "kind": "en2ja",
+      "targetId": "patella",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "choices": [
+        "patella",
+        "femur",
+        "tibia",
+        "calcaneus"
+      ],
+      "hint": "ラテン語で「小さな平たい皿」。",
+      "feedback": "patella は膝蓋骨。膝の前のお皿の骨です。",
+      "generic": "patella＝膝蓋骨、femur＝大腿骨、tibia＝脛骨、calcaneus＝踵骨。"
+    }
+  ]
+}

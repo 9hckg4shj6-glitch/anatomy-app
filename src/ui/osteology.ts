@@ -1,7 +1,7 @@
 import { termById } from "../content";
 import { db } from "../db";
 import { h } from "../dom";
-import { catalog, isLessonId, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
+import { catalog, isLessonId, isMainEntry, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
 import { dueInReview, progressKey } from "../osteology/progress";
 import { lastConfusion, lessonState, missedChecks, parseProgress, pickNow, recheckChecks, type LessonState, type Progress } from "../osteology/session";
 import type { CatalogEntry, Lesson } from "../osteology/types";
@@ -55,14 +55,15 @@ async function statuses(): Promise<Status[]> {
 }
 
 /**
- * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す）②前回迷ったところ（記録があるときだけ1件）
- * ③骨から選ぶ（部位ごとの一覧と検索）④理解を深める（骨のことば・骨を見分ける。公開したレッスンがあるときだけ。検索は③④の両方を絞る）
+ * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す。全身の骨をめぐるレッスンを先に）②前回迷ったところ（記録があるときだけ1件）
+ * ③レッスンを選ぶ（はじめに・全身の骨をめぐるの一覧と検索）④理解を深める（骨ごとの目印・骨のことば・骨を見分ける。検索は③④の両方を絞る）
  */
 async function top(ctx: AppContext): Promise<void> {
   ctx.hint("");
   const list = await statuses();
   if (ctx.signal.aborted) return;
-  const picked = pickNow(list);
+  // 全身の骨をめぐるレッスンを先に（理解を深めるのレッスンを途中にしていても）
+  const picked = pickNow(list, (item) => isMainEntry(item.entry));
   const now = picked && { status: picked.item, state: picked.state };
   if (!now) {
     ctx.panel.replaceChildren(h("h2", {}, "骨学の学習"), h("p", {}, "いま開けるレッスンがありません。"));
@@ -75,8 +76,8 @@ async function top(ctx: AppContext): Promise<void> {
   void ctx.viewer.show({ systems: ["skeletal"], body: true }).then(() => {
     const info = ctx.index.terms[now.status.entry.boneId];
     if (ctx.signal.aborted || !info) return;
-    // 初めての骨学は全身を前から（例の骨は光らせない）
-    if (primer) {
+    // 初めての骨学・全身の地図は全身を前から（例の骨は光らせない）
+    if (primer || info.radius > 0.3) {
       ctx.viewer.highlight([]);
       ctx.viewer.overview(false);
       return;
@@ -90,7 +91,7 @@ async function top(ctx: AppContext): Promise<void> {
   const started = list.some((item) => item.progress?.visitedStepIds.length);
   ctx.panel.replaceChildren(h("div", { class: "home ost-top" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨学の学習")),
-    h("p", { class: "muted" }, "骨を回して、形と名前を覚えよう。1つのレッスンを約5分で、目印を自分で見つけるところまで。"),
+    h("p", { class: "muted" }, "全身の骨を、頭から足まで地域ごとにめぐり、骨の名前を日本語と英語で結びつけよう。1つのレッスンは約5分。"),
     nowCard(now.status, now.state, started),
     again,
     ...boneList(list),
@@ -121,6 +122,10 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
       h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "最初から見る（答えた結果は残ります）"));
   }
   if (entry.primer) return card("もう一度", `${entry.title}を終えました`, size, href, "もう一度見る");
+  if (entry.kind === "tour") {
+    return card("もう一度", `${entry.title}を終えました`, `日本語と英語の名前を${entry.targetIds.length}問確かめる`, `#/osteology/practice/${entry.id}/all`, "もう一度確かめる",
+      lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
+  }
   return card("もう一度", `${entry.title}を終えました`, `違う角度から${entry.targetIds.length}つを探す`, `#/osteology/practice/${entry.id}/all`, "もう一度探す",
     lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
 }
@@ -160,8 +165,10 @@ async function againCard(list: Status[], now: Date): Promise<HTMLElement | strin
 
 const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", done: "終えた" };
 
-/** 授業の大きさ（初めての骨学は目印を持たないので時間だけ） */
-const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分` : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
+/** 授業の大きさ（初めての骨学は目印を持たないので時間だけ。全身をめぐるレッスンは見せる骨の名前の数） */
+const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分`
+  : entry.kind === "tour" ? `約${entry.minutes}分・${entry.names?.length ?? entry.targetIds.length}語`
+    : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
 
 /**
  * 一覧の1行（学ぶの一覧 src/ui/study-hub.ts の itemRow と同じ見た目）。study-hub は骨学試験の読み込みにつながるので読まない
@@ -194,10 +201,10 @@ function boneList(list: Status[]): HTMLElement[] {
   const deepen = groups.filter((group) => group.region.section === "deepen");
   const bones = groups.filter((group) => group.region.section !== "deepen");
   const deepenTitle = h("h3", { class: "list-title ost-section" }, "理解を深める");
-  const deepenNote = h("p", { class: "muted" }, "名前の字の意味や、まちがえやすい2つの見分け方。骨のレッスンのあとにどうぞ。");
+  const deepenNote = h("p", { class: "muted" }, "1つの骨の目印、名前の字の意味、まちがえやすい2つの見分け方。全身の骨をひととおりめぐったあとにどうぞ。");
   const empty = h("p", { class: "muted", hidden: true, role: "status" }, "見つかりませんでした。骨や目印の名前（ひらがな・英語でも）で探せます。");
   const input = h("input", {
-    class: "search", type: "search", placeholder: "骨・目印の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
+    class: "search", type: "search", placeholder: "骨の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
   }) as HTMLInputElement;
   input.addEventListener("input", () => {
     let shown = 0;
@@ -218,7 +225,7 @@ function boneList(list: Status[]): HTMLElement[] {
     empty.hidden = shown > 0;
   });
   return [
-    h("h3", { class: "list-title" }, "骨から選ぶ"),
+    h("h3", { class: "list-title" }, "レッスンを選ぶ"),
     input,
     empty,
     ...bones.flatMap((group) => [group.title, group.ul]),

@@ -1,0 +1,287 @@
+{
+  "id": "hand",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手の骨",
+  "minutes": 6,
+  "summary": "手根骨8個と指の骨",
+  "goal": "手根骨8個の並びと、中手骨・指の骨の名前を日本語と英語で言える",
+  "targetIds": [
+    "scaphoid",
+    "hamate",
+    "metacarpals",
+    "capitate",
+    "distal-phalanges-of-hand"
+  ],
+  "contextIds": [
+    "carpal-bones",
+    "phalanges-hand",
+    "lunate",
+    "triquetrum",
+    "pisiform",
+    "trapezium",
+    "trapezoid",
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "radius",
+    "ulna"
+  ],
+  "steps": [
+    {
+      "id": "hand",
+      "kind": "intro",
+      "title": "手の骨",
+      "cue": "手の骨は片側27個。手首の手根骨8・手のひらの中手骨5・指の指骨14。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "more": [
+        "解剖学的正位なので、手のひらが前を向いています。親指は画面の左（本人の右手の外側）です。"
+      ]
+    },
+    {
+      "id": "proximal",
+      "kind": "intro",
+      "title": "手根骨の近位列",
+      "cue": "手根骨は4個ずつ2列。前腕に近い列（近位列）は、親指側から舟状骨・月状骨・三角骨・豆状骨。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform"
+      ],
+      "more": [
+        "scaphoid＝小舟の形、lunate＝月の形、triquetrum＝三つの角、pisiform＝豆の形。",
+        "豆状骨は三角骨の手のひら側にのっています。転んで手をついたときに折れやすいのは舟状骨です。"
+      ]
+    },
+    {
+      "id": "distal",
+      "kind": "intro",
+      "title": "手根骨の遠位列",
+      "cue": "中手骨に近い列（遠位列）は、親指側から大菱形骨・小菱形骨・有頭骨・有鈎骨。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate"
+      ],
+      "more": [
+        "trapezium＝小さな台、trapezoid＝台の形、capitate＝頭（丸い頭がある）、hamate＝鈎（手のひら側に鈎がある）。",
+        "有頭骨は手根骨でいちばん大きい骨です。"
+      ]
+    },
+    {
+      "id": "fingers",
+      "kind": "intro",
+      "title": "中手骨と指の骨",
+      "cue": "中手骨は親指から第1〜第5。指の骨は付け根から基節骨・中節骨・末節骨で、親指には中節骨が無く2個です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "names": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "more": [
+        "proximal＝近位（付け根の側）、middle＝中、distal＝遠位（指先の側）。初めての骨学の向きの言葉が、そのまま名前になっています。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "c-scaphoid",
+        "c-hamate",
+        "c-metacarpals",
+        "c-capitate",
+        "c-distal"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "近位列は舟状骨・月状骨・三角骨・豆状骨、遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。中手骨5本、指骨は基節・中節・末節。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-scaphoid",
+      "kind": "locate",
+      "targetId": "scaphoid",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "scaphoid",
+        "lunate",
+        "capitate",
+        "trapezium"
+      ],
+      "hint": "近位列（前腕に近い列）の、いちばん親指側です。",
+      "feedback": "近位列のいちばん親指側が舟状骨（scaphoid）。転んで手をついたときに折れやすい骨です。",
+      "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
+    },
+    {
+      "id": "c-hamate",
+      "kind": "locate",
+      "targetId": "hamate",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "lang": "en",
+      "choices": [
+        "hamate",
+        "capitate",
+        "trapezium",
+        "pisiform"
+      ],
+      "hint": "遠位列（指に近い列）の、いちばん小指側です。",
+      "feedback": "遠位列のいちばん小指側は hamate（有鈎骨）。手のひら側に鈎があります。",
+      "generic": "遠位列は親指側から trapezium・trapezoid・capitate・hamate。pisiform は近位列の小指側です。"
+    },
+    {
+      "id": "c-metacarpals",
+      "kind": "point",
+      "targetId": "metacarpals",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "hint": "手のひらの中の、5本の長い骨です。",
+      "feedback": "手のひらの5本の骨が中手骨（metacarpals）。親指から第1〜第5と数えます。",
+      "confusions": {
+        "carpal-bones": "そこは手根骨（carpal bones）。中手骨はその先、手のひらの5本の長い骨です。",
+        "phalanges-hand": "そこは指骨（phalanges）。中手骨はその付け根、手のひらの中の骨です。"
+      },
+      "generic": "手首から指先へ、手根骨 → 中手骨 → 指骨（基節骨・中節骨・末節骨）。"
+    },
+    {
+      "id": "c-capitate",
+      "kind": "en2ja",
+      "targetId": "capitate",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "capitate",
+        "hamate",
+        "lunate",
+        "triquetrum"
+      ],
+      "hint": "capitate はラテン語の caput（頭）から。丸い頭がある骨です。",
+      "feedback": "capitate は有頭骨。手根骨でいちばん大きい骨です。",
+      "generic": "capitate＝有頭骨、hamate＝有鈎骨、lunate＝月状骨、triquetrum＝三角骨。"
+    },
+    {
+      "id": "c-distal",
+      "kind": "ja2en",
+      "targetId": "distal-phalanges-of-hand",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "choices": [
+        "distal-phalanges-of-hand",
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "metacarpals"
+      ],
+      "hint": "指先は、付け根から遠い（遠位）側です。",
+      "feedback": "末節骨は distal phalanges。distal は「遠位の」。",
+      "generic": "付け根から proximal（基節骨）・middle（中節骨）・distal（末節骨）。"
+    }
+  ]
+}

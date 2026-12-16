@@ -3,7 +3,8 @@ import path from "node:path";
 import indexJson from "../content/osteology/index.json";
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins, termById } from "../src/content";
-import { catalog, checkBone, checksOf, entryOf, isLessonId, lessonBones, lessonMatches, lessonProblems, loadLesson, nextEntry, regions, stepTargets, wordName } from "../src/osteology/catalog";
+import { catalog, checkBone, checksOf, entryOf, isLessonId, isMainEntry, lessonBones, lessonMatches, lessonProblems, loadLesson, NAMES_MAX, nextEntry, regions, stepTargets, wordName } from "../src/osteology/catalog";
+import { PAINT } from "../src/osteology/scene";
 import { boneWords, charOf } from "../src/osteology/words";
 import type { Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
@@ -68,10 +69,12 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("目次: 部位の見出しにみな入り、「次へ」は目次の順（最後は無し）", () => {
+  it("目次: 部位の見出しにみな入り、「次へ」は目次の順（主の道すじと理解を深めるはまたがない。最後は無し）", () => {
     for (const entry of catalog) expect(regions.some((region) => region.id === entry.region), entry.id).toBe(true);
     expect(catalog[0].id).toBe("first-steps");
-    expect(nextEntry("first-steps")?.id).toBe("scapula-basics");
+    expect(nextEntry("first-steps")?.id).toBe("skeleton-map");
+    // 全身めぐりの最後から、肩甲骨の目印のレッスンへは続けない
+    expect(nextEntry("review-all")).toBeNull();
     expect(nextEntry("scapula-basics")?.id).toBe(catalog[catalog.findIndex((entry) => entry.id === "scapula-basics") + 1].id);
     expect(nextEntry(catalog.at(-1)!.id)).toBeNull();
     expect(nextEntry("nothing")).toBeNull();
@@ -87,8 +90,11 @@ describe("骨学の学習の教材", () => {
     expect(ids("kenpou")).toEqual(["scapula-processes", "compare-scapula"]);
     expect(ids("Acromion")).toEqual(["scapula-processes", "compare-scapula"]);
     // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
-    expect(ids("大腿骨")).toEqual(["femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
-    expect(ids("femur")).toEqual(["femur-upper", "femur-lower", "compare-joints"]);
+    // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
+    expect(ids("大腿骨")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
+    expect(ids("femur")).toEqual(["lower-limb", "limbs-compare", "review-all", "femur-upper", "femur-lower", "compare-joints"]);
+    expect(ids("舟状骨")).toEqual(["hand", "foot"]);
+    expect(ids("navicular")).toEqual(["foot"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows"]);
     expect(ids("上後腸骨棘")).toEqual(["words-read"]);
@@ -211,6 +217,60 @@ describe("骨学の学習の教材", () => {
       ["授業に無い骨", read, (l) => { l.steps[0].bone = "femur"; }, /見せる骨が授業の骨に無い: femur/],
       ["骨1本をタップで", forearm, (l) => { l.checks[0].kind = "point"; }, /骨1本の目印は名前を選ぶ問題/],
       ["共通点が無い", forearm, (l) => { const step = l.steps.find((s) => s.kind === "compare"); if (step?.kind === "compare") step.common = ""; }, /共通点1つと見分ける手がかり/],
+    ];
+    for (const [name, base, broke, message] of cases) {
+      const lesson = structuredClone(base);
+      broke(lesson);
+      expect(lessonProblems(lesson).join("\n"), name).toMatch(message);
+      expect(scriptProblems(lesson, byId, pins).join("\n"), name).toMatch(message);
+    }
+  });
+
+  it("全身の骨をめぐる: 初めての骨学のすぐあとに10本。目印は骨の語で、どのレッスンにも日本語と英語を結ぶ問題がある", async () => {
+    const tour = catalog.filter((entry) => entry.kind === "tour");
+    expect(tour.map((entry) => entry.id)).toEqual(["skeleton-map", "skull-bones", "spine", "thorax", "upper-limb", "hand", "lower-limb", "foot", "limbs-compare", "review-all"]);
+    expect(catalog.slice(1, 11).map((entry) => entry.id)).toEqual(tour.map((entry) => entry.id));
+    // 主の道すじは、はじめにと全身めぐり。肩甲骨などの目印のレッスンは理解を深めるへ
+    expect(catalog.filter(isMainEntry).map((entry) => entry.id)).toEqual(["first-steps", ...tour.map((entry) => entry.id)]);
+    expect(isMainEntry(entryOf("scapula-basics")!)).toBe(false);
+    expect(PAINT.length).toBe(NAMES_MAX);
+    for (const entry of tour) {
+      const { lesson } = await loadLesson(entry.id);
+      expect(lesson!.kind, entry.id).toBe("tour");
+      expect(entry.region, entry.id).toBe("tour");
+      // 目次の names は本体の節の names と見くらべる2つを合わせたもの
+      expect(entry.names, entry.id).toEqual([...new Set(lesson!.steps.flatMap((step) => [...("names" in step ? step.names ?? [] : []), ...(step.kind === "compare" ? step.pair.map((side) => side.termId) : [])]))]);
+      for (const id of lesson!.targetIds) {
+        // 目印は骨1本・骨の集まり（部位ではない）で、教える節（色分け・見くらべる）と問題がある
+        expect(termById.get(id)?.of, `${entry.id} ${id}`).toBeUndefined();
+        expect(termById.get(id)?.system, `${entry.id} ${id}`).toBe("skeletal");
+        expect(lesson!.steps.some((step) => stepTargets(step).includes(id)), `${entry.id} ${id}`).toBe(true);
+        expect(checksOf(lesson!).some((check) => check.targetId === id), `${entry.id} ${id}`).toBe(true);
+      }
+      for (const step of lesson!.steps) if ("names" in step && step.names) expect(step.names.length, `${entry.id} ${step.id}`).toBeLessThanOrEqual(NAMES_MAX);
+      const checks = checksOf(lesson!);
+      // 日→英・英→日の問題と、英語の名前で問う問題がどのレッスンにもある
+      expect(checks.some((check) => check.kind === "ja2en" || check.kind === "en2ja"), entry.id).toBe(true);
+      expect(checks.some((check) => check.lang === "en"), entry.id).toBe(true);
+      for (const check of checks) {
+        expect(check.scope, `${entry.id} ${check.id}`).toBe("whole");
+        expect(check.practiceViews, `${entry.id} ${check.id}`).not.toContain(check.view);
+      }
+      expect(lesson!.steps.at(-1)?.kind).toBe("wrap");
+      expect(lesson!.steps.at(-2)?.kind).toBe("recall");
+    }
+  });
+
+  it("全身をめぐるレッスンの壊れ方も見つける（部位を目印に・色分けの語・英語の問い方）", async () => {
+    const byId = new Map(loadData().terms.map((term: { id: string }) => [term.id, term]));
+    const map = (await loadLesson("skeleton-map")).lesson!;
+    const cases: [string, Lesson, (lesson: Lesson) => void, RegExp][] = [
+      ["部位を目印に", map, (l) => l.targetIds.push("acromion"), /全身をめぐるレッスンの目印は骨の語/],
+      ["色分けの語が目印に無い", map, (l) => { const step = l.steps.find((s) => "names" in s && s.names); if (step && "names" in step) step.names!.push("talus"); }, /色分けの語が目印・手がかりの語に無い: talus/],
+      ["色分けが多すぎる", map, (l) => { const step = l.steps.find((s) => "names" in s && s.names); if (step && "names" in step) { step.names!.push("femur"); } }, /色分けは8つまで/],
+      ["日→英に lang", map, (l) => { const c = l.checks.find((x) => x.kind === "ja2en")!; c.lang = "en"; }, /lang は/],
+      ["日→英の正解が無い", map, (l) => { const c = l.checks.find((x) => x.kind === "ja2en")!; c.choices = c.choices!.filter((id) => id !== c.targetId); }, /正解がちょうど1つ無い/],
+      ["骨のレッスンに色分け", copy(), (l) => { (l.steps[0] as { names?: string[] }).names = ["scapula"]; }, /色分け（names）は全身をめぐるレッスンだけ/],
     ];
     for (const [name, base, broke, message] of cases) {
       const lesson = structuredClone(base);

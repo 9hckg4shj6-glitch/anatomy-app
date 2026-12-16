@@ -1,0 +1,314 @@
+{
+  "id": "skull-bones",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭蓋の骨",
+  "minutes": 6,
+  "summary": "脳を入れる骨と顔の骨",
+  "goal": "頭蓋を脳頭蓋と顔面頭蓋に分け、おもな骨の場所と日本語・英語の名前が分かる",
+  "targetIds": [
+    "temporal-bone",
+    "occipital-bone",
+    "mandible",
+    "zygomatic-bone",
+    "parietal-bone"
+  ],
+  "contextIds": [
+    "skull",
+    "neurocranium",
+    "viscerocranium",
+    "frontal-bone",
+    "sphenoid-bone",
+    "ethmoid-bone",
+    "maxilla",
+    "nasal-bone",
+    "lacrimal-bone",
+    "palatine-bone",
+    "vomer",
+    "inferior-nasal-concha",
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "skull",
+      "kind": "intro",
+      "title": "頭蓋",
+      "cue": "頭蓋（skull）は15種23個の骨の集まり。脳を入れる脳頭蓋と、顔をつくる顔面頭蓋に分けます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "names": [
+        "neurocranium",
+        "viscerocranium"
+      ],
+      "more": [
+        "neuro- は「脳・神経」、viscero- は「内臓」の意味（口と鼻＝食べ物と空気の入口を囲むことから）。",
+        "23個は舌骨を含めた数です。耳の中の小さな耳小骨は数えません。"
+      ],
+      "alt": [
+        {
+          "id": "whole",
+          "label": "全身の中で見る",
+          "focus": [],
+          "frame": "body",
+          "cue": "頭蓋は脊柱のいちばん上にのっています。"
+        },
+        {
+          "id": "near",
+          "label": "頭蓋に戻る",
+          "focus": [
+            "skull"
+          ],
+          "cue": "脳頭蓋は頭の上と後ろ、顔面頭蓋は顔の前と下です。"
+        }
+      ]
+    },
+    {
+      "id": "neuro",
+      "kind": "intro",
+      "title": "脳頭蓋の骨",
+      "cue": "脳頭蓋は6種8個。前頭骨・後頭骨・蝶形骨・篩骨は1個、頭頂骨と側頭骨は左右に1つずつ。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "names": [
+        "frontal-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "occipital-bone",
+        "sphenoid-bone",
+        "ethmoid-bone"
+      ],
+      "more": [
+        "frontal＝ひたい、parietal＝壁、temporal＝こめかみ、occipital＝後頭部（どれもラテン語から）。",
+        "sphenoid は「くさびの形」。頭蓋の底のまん中にあり、横からはこめかみの奥に少し見えます。篩骨（ethmoid＝ふるい）は眼と眼の間の奥で、外からはほとんど見えません。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろは後頭骨。その上に左右の頭頂骨が並びます。"
+        },
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横の下の方、耳のまわりが側頭骨。上は頭頂骨、前はひたいの前頭骨です。"
+        }
+      ]
+    },
+    {
+      "id": "face",
+      "kind": "intro",
+      "title": "顔面頭蓋の骨",
+      "cue": "顔をつくる骨。上あごの上顎骨、下あごの下顎骨、ほおの頬骨が大きな骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "names": [
+        "maxilla",
+        "mandible",
+        "zygomatic-bone",
+        "nasal-bone",
+        "lacrimal-bone",
+        "palatine-bone",
+        "vomer",
+        "inferior-nasal-concha"
+      ],
+      "more": [
+        "下顎骨と鋤骨は1個、ほかは左右1対。舌骨（次の節）を入れて9種15個です。",
+        "口蓋骨・鋤骨・下鼻甲介は鼻と口の奥にあり、前からはほとんど見えません。名前を押すと光ります。",
+        "maxilla＝あご、mandible＝かむ、nasal＝鼻、lacrimal＝涙、palatine＝口蓋、vomer＝すきの刃、concha＝貝がら。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "斜めから見る",
+          "view": "frontRight",
+          "cue": "頬骨は、ほおの出っぱりから耳の方へ弓をつくります。"
+        }
+      ]
+    },
+    {
+      "id": "hyoid",
+      "kind": "intro",
+      "title": "舌骨",
+      "cue": "あごの下のU字の舌骨（hyoid bone）も、顔面頭蓋に数えます。ほかの骨と関節をつくらず、筋で支えられています。",
+      "scope": "whole",
+      "view": "below",
+      "focus": [
+        "mandible",
+        "hyoid-bone"
+      ],
+      "glow": [],
+      "names": [
+        "hyoid-bone",
+        "mandible"
+      ],
+      "more": [
+        "hyoid は、ギリシャ文字の υ（ユプシロン）の形という意味です。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "frontRight",
+      "glow": [],
+      "checks": [
+        "c-temporal",
+        "c-occipital",
+        "c-mandible",
+        "c-zygomatic",
+        "c-parietal"
+      ],
+      "focus": [
+        "skull"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "脳頭蓋は前頭骨・頭頂骨・側頭骨・後頭骨・蝶形骨・篩骨。顔は上顎骨・下顎骨・頬骨など。英語の名前はラテン語の意味から。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-temporal",
+      "kind": "point",
+      "targetId": "temporal-bone",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "hint": "こめかみから耳のまわりの骨。耳の穴（外耳孔）もこの骨にあります。",
+      "feedback": "頭の横の下の方、耳のまわりの骨が側頭骨（temporal bone）。左右に1つずつあります。",
+      "confusions": {
+        "parietal-bone": "そこは頭頂骨（parietal bone）。側頭骨はその下、耳のまわりの骨です。",
+        "sphenoid-bone": "そこは蝶形骨（sphenoid bone）。側頭骨はその後ろ、耳のまわりの骨です。",
+        "zygomatic-bone": "そこは頬骨（zygomatic bone）。側頭骨はその後ろ、耳のまわりの骨です。",
+        "occipital-bone": "そこは後頭骨（occipital bone）。側頭骨はその前、耳のまわりの骨です。"
+      },
+      "generic": "側頭骨は頭の横の下の方、耳のまわり。その上は頭頂骨、前は蝶形骨と頬骨です。"
+    },
+    {
+      "id": "c-occipital",
+      "kind": "locate",
+      "targetId": "occipital-bone",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "lang": "en",
+      "choices": [
+        "occipital-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "frontal-bone"
+      ],
+      "hint": "頭の後ろと底をつくる骨です。",
+      "feedback": "頭の後ろの骨は occipital bone（後頭骨）。occiput はラテン語で「後頭部」。",
+      "generic": "後ろは occipital（後頭骨）、てっぺんは parietal（頭頂骨）、横は temporal（側頭骨）、ひたいは frontal（前頭骨）。"
+    },
+    {
+      "id": "c-mandible",
+      "kind": "point",
+      "targetId": "mandible",
+      "scope": "whole",
+      "view": "frontRight",
+      "practiceViews": [
+        "right"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "lang": "en",
+      "hint": "mandible はラテン語の「かむ」から。下あごの骨です。",
+      "feedback": "mandible は下顎骨。頭蓋で大きく動くただ1つの骨です。",
+      "confusions": {
+        "maxilla": "そこは上顎骨（maxilla）。mandible（下顎骨）はその下、下あごの骨です。",
+        "hyoid-bone": "そこは舌骨（hyoid bone）。mandible（下顎骨）はその上の下あごの骨です。"
+      },
+      "generic": "mandible（下顎骨）は下あご、maxilla（上顎骨）は上あごの骨です。"
+    },
+    {
+      "id": "c-zygomatic",
+      "kind": "ja2en",
+      "targetId": "zygomatic-bone",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "choices": [
+        "zygomatic-bone",
+        "maxilla",
+        "nasal-bone",
+        "sphenoid-bone"
+      ],
+      "hint": "ギリシャ語の zygon（くびき）から。",
+      "feedback": "頬骨は英語で zygomatic bone。ほおの出っぱりをつくります。",
+      "generic": "頬骨＝zygomatic bone、上顎骨＝maxilla、鼻骨＝nasal bone、蝶形骨＝sphenoid bone。"
+    },
+    {
+      "id": "c-parietal",
+      "kind": "en2ja",
+      "targetId": "parietal-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "skull"
+      ],
+      "choices": [
+        "parietal-bone",
+        "frontal-bone",
+        "occipital-bone",
+        "temporal-bone"
+      ],
+      "hint": "parietal はラテン語の「壁」から。頭のてっぺんと横の壁です。",
+      "feedback": "parietal bone は頭頂骨。頭のてっぺんの左右1対の骨です。",
+      "generic": "parietal＝頭頂骨、frontal＝前頭骨、occipital＝後頭骨、temporal＝側頭骨。"
+    }
+  ]
+}

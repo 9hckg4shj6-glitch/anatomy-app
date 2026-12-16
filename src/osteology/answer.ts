@@ -43,6 +43,17 @@ export function judgeTap(
   return { kind: "wrong", picked: hits.length === 1 ? hits[0] : null };
 }
 
+/**
+ * 骨1本・骨の集まりのタップを判定する（全身をめぐるレッスン。ピンではなく3Dの部品で決める）。
+ * target はその語の部品（左右とも。どちらの側でも正解）。背景（element が null）は none。
+ * まちがいなら、押した部品を含む骨の語（termsOf。細かい順）の初めのものを押した骨とする（「そこは尺骨です」）
+ */
+export function judgeBoneTap(element: string | null, target: string[], termsOf: string[]): TapResult {
+  if (!element) return { kind: "none" };
+  if (target.includes(element)) return { kind: "correct" };
+  return { kind: "wrong", picked: termsOf[0] ?? null };
+}
+
 /** まちがえたときの説明（押した所が分かればその説明、分からなければ形を見直す一言） */
 export function wrongText(check: Check, picked: string | null): string {
   return (picked && check.confusions?.[picked]) || check.generic;

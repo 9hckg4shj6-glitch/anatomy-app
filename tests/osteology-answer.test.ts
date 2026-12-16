@@ -1,7 +1,7 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins } from "../src/content";
 import type { Vec3 } from "../src/landmarks";
-import { choiceOrder, hintSteps, judgeTap, nameable, wrongText } from "../src/osteology/answer";
+import { choiceOrder, hintSteps, judgeBoneTap, judgeTap, nameable, wrongText } from "../src/osteology/answer";
 import type { Lesson } from "../src/osteology/types";
 
 const lesson = scapulaJson as unknown as Lesson;
@@ -87,5 +87,16 @@ describe("骨学の学習の答え合わせ", () => {
   it("ヒントは形から。別の角度で出しているときだけ、授業の向きへ戻すヒントがある", () => {
     expect(hintSteps(spine, spine.view)).toEqual(["shape"]);
     expect(hintSteps(spine, spine.practiceViews[0])).toEqual(["shape", "view"]);
+  });
+});
+
+describe("骨1本のタップ（全身をめぐるレッスン）", () => {
+  it("その骨の部品なら左右どちらでも正解。ほかの骨は押した骨の名前、背景は答えにしない", () => {
+    const humerus = ["humerus-r", "humerus-l"];
+    expect(judgeBoneTap("humerus-l", humerus, ["humerus"])).toEqual({ kind: "correct" });
+    expect(judgeBoneTap("humerus-r", humerus, [])).toEqual({ kind: "correct" });
+    expect(judgeBoneTap("ulna-r", humerus, ["ulna", "bones-of-free-upper-limb"])).toEqual({ kind: "wrong", picked: "ulna" });
+    expect(judgeBoneTap("x", humerus, [])).toEqual({ kind: "wrong", picked: null });
+    expect(judgeBoneTap(null, humerus, [])).toEqual({ kind: "none" });
   });
 });

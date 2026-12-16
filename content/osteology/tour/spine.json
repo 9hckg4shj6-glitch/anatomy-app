@@ -1,0 +1,286 @@
+{
+  "id": "spine",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "脊柱",
+  "minutes": 5,
+  "summary": "首から腰まで、7・12・5",
+  "goal": "脊柱を頚椎・胸椎・腰椎・仙骨・尾骨に分け、数と略号（C・T・L）と日本語・英語の名前が分かる",
+  "targetIds": [
+    "lumbar-vertebrae",
+    "sacrum",
+    "cervical-vertebrae",
+    "atlas",
+    "thoracic-vertebrae"
+  ],
+  "contextIds": [
+    "vertebral-column",
+    "coccyx",
+    "axis",
+    "skull",
+    "hip-bone",
+    "ribs",
+    "scapula"
+  ],
+  "steps": [
+    {
+      "id": "column",
+      "kind": "intro",
+      "title": "脊柱",
+      "cue": "脊柱（vertebral column）は椎骨が積み重なった柱。上から頚椎7・胸椎12・腰椎5、その下に仙骨と尾骨。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [],
+      "names": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum",
+        "coccyx"
+      ],
+      "more": [
+        "横から見ると、首と腰で前へ、胸と仙骨で後ろへふくらむS字に曲がっています。",
+        "椎骨は英語で vertebra（複数は vertebrae）。ラテン語の vertere（回す）から。"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、まっすぐな1本の柱です。"
+        },
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見るとS字。首と腰は前へ、胸と仙骨は後ろへふくらみます。"
+        }
+      ]
+    },
+    {
+      "id": "letters",
+      "kind": "intro",
+      "title": "C・T・L の略号",
+      "cue": "頚椎は C1〜C7、胸椎は T1〜T12、腰椎は L1〜L5。cervical（首）・thoracic（胸）・lumbar（腰）の頭文字です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [],
+      "names": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae"
+      ],
+      "more": [
+        "胸椎は Th と書くこともあります。仙骨は sacrum の S。",
+        "胸椎と肋骨はどちらも12。胸椎の1つ1つに左右の肋骨がつきます。"
+      ]
+    },
+    {
+      "id": "atlas",
+      "kind": "intro",
+      "title": "環椎と軸椎",
+      "cue": "第1頚椎は環椎（atlas）、第2頚椎は軸椎（axis）。頭をのせて回すための特別な形です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [],
+      "names": [
+        "atlas",
+        "axis"
+      ],
+      "more": [
+        "atlas は天を支える巨人アトラスから（頭を支えるので）。axis は「軸」。",
+        "環椎は、軸椎から上へのびる突起（歯突起）のまわりを回り、頭を左右に向けます。"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "環椎のすぐ上に頭蓋（後頭骨）がのっています。"
+        }
+      ]
+    },
+    {
+      "id": "sacrum",
+      "kind": "intro",
+      "title": "仙骨と尾骨",
+      "cue": "仙骨は5個の仙椎、尾骨は3〜5個の尾椎が1つにまとまった骨。左右の寛骨と組んで骨盤をつくります。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "sacrum",
+        "hip-bone"
+      ],
+      "glow": [],
+      "names": [
+        "sacrum",
+        "coccyx"
+      ],
+      "more": [
+        "sacrum はラテン語で「神聖な骨」、coccyx はギリシャ語で「カッコウ」（くちばしの形から）。",
+        "仙骨は子どものうちは5個に分かれていて、17〜18歳ごろに1つになります。椎骨を数えると 7＋12＋5＋1＋1＝26個。"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出す",
+      "cue": "名前を隠して、場所と日本語・英語の名前を確かめましょう。",
+      "more": [
+        "英語の名前で問う問題もあります。🔊で発音を聞いてから答えてもかまいません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "c-lumbar",
+        "c-sacrum",
+        "c-cervical",
+        "c-atlas",
+        "c-thoracic"
+      ],
+      "focus": [
+        "vertebral-column"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頚椎7（C）・胸椎12（T）・腰椎5（L）・仙骨（S）・尾骨。第1頚椎は環椎 atlas、第2頚椎は軸椎 axis。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "right",
+      "focus": [
+        "vertebral-column"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-lumbar",
+      "kind": "locate",
+      "targetId": "lumbar-vertebrae",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "vertebral-column"
+      ],
+      "choices": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum"
+      ],
+      "hint": "肋骨がつかない、いちばん太い椎骨の並び。骨盤のすぐ上です。",
+      "feedback": "骨盤のすぐ上の5個が腰椎（lumbar vertebrae）。体重を支えるので椎骨でいちばん大きい。",
+      "generic": "上から頚椎（首）・胸椎（肋骨がつく）・腰椎（腰）、その下に仙骨です。"
+    },
+    {
+      "id": "c-sacrum",
+      "kind": "point",
+      "targetId": "sacrum",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "sacrum",
+        "hip-bone"
+      ],
+      "hint": "骨盤の後ろのまん中にある、逆三角形の骨です。",
+      "feedback": "骨盤の後ろのまん中、左右の寛骨にはさまれた逆三角形の骨が仙骨（sacrum）です。",
+      "confusions": {
+        "hip-bone": "そこは寛骨（hip bone）。仙骨は左右の寛骨にはさまれた、まん中の骨です。",
+        "coccyx": "そこは尾骨（coccyx）。仙骨はそのすぐ上の、逆三角形の大きな骨です。",
+        "lumbar-vertebrae": "そこは腰椎（lumbar vertebrae）。仙骨はその下、骨盤の中の骨です。"
+      },
+      "generic": "仙骨は骨盤の後ろのまん中。その下の小さな骨が尾骨、左右の大きな骨が寛骨です。"
+    },
+    {
+      "id": "c-cervical",
+      "kind": "ja2en",
+      "targetId": "cervical-vertebrae",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "vertebral-column"
+      ],
+      "choices": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum"
+      ],
+      "hint": "ラテン語の cervix（くび）から。略号の C の元です。",
+      "feedback": "頚椎は cervical vertebrae。C1〜C7 の C です。",
+      "generic": "頚椎＝cervical（C）、胸椎＝thoracic（T）、腰椎＝lumbar（L）、仙骨＝sacrum（S）。"
+    },
+    {
+      "id": "c-atlas",
+      "kind": "en2ja",
+      "targetId": "atlas",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "choices": [
+        "atlas",
+        "axis",
+        "coccyx",
+        "sacrum"
+      ],
+      "hint": "天を支える巨人の名前。頭をのせる第1頚椎です。",
+      "feedback": "atlas は環椎（第1頚椎）。頭蓋をのせて支えます。",
+      "generic": "atlas＝環椎（第1頚椎）、axis＝軸椎（第2頚椎）。"
+    },
+    {
+      "id": "c-thoracic",
+      "kind": "point",
+      "targetId": "thoracic-vertebrae",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "vertebral-column"
+      ],
+      "lang": "en",
+      "hint": "背中のまん中で、左右に肋骨がつく椎骨の並びです。",
+      "feedback": "肋骨がつく12個の椎骨が thoracic vertebrae（胸椎）。thoracic は「胸の」。",
+      "confusions": {
+        "ribs": "そこは肋骨（ribs）。thoracic vertebrae（胸椎）は、肋骨が付く背中のまん中の縦の並びです。",
+        "scapula": "そこは肩甲骨（scapula）。thoracic vertebrae（胸椎）は背中のまん中の縦の並びです。",
+        "cervical-vertebrae": "そこは頚椎（cervical vertebrae）。thoracic vertebrae（胸椎）はその下、肋骨が付く所です。",
+        "lumbar-vertebrae": "そこは腰椎（lumbar vertebrae）。thoracic vertebrae（胸椎）はその上、肋骨が付く所です。"
+      },
+      "generic": "thoracic vertebrae（胸椎）は、肋骨の付け根にはさまれた背中のまん中の骨です。"
+    }
+  ]
+}
