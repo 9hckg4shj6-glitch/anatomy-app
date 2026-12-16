@@ -59,6 +59,21 @@ export function wrongText(check: Check, picked: string | null): string {
   return (picked && check.confusions?.[picked]) || check.generic;
 }
 
+/** 英語で答える・英語を見て答える問題か（日→英・英→日・英語の名前で問う名前→位置・位置→名前） */
+export const usesEnglish = (check: Check): boolean => check.kind === "ja2en" || check.kind === "en2ja" || check.lang === "en";
+
+/**
+ * 英語の問題をまちがえたときの「日本語で確かめる」問題（位置と日本語の名前が結びついているか。講座の中にも残さない）。
+ * 日→英・英→日は、光った所の名前を日本語で選ぶ問題に、英語の名前で問う名前→位置・位置→名前は日本語の名前で問う問題にする。
+ * 英語を使わない問題は null
+ */
+export function japaneseCheck(check: Check): Check | null {
+  if (!usesEnglish(check)) return null;
+  const kind = check.kind === "point" ? "point" : "locate";
+  const { lang: _lang, prompt: _prompt, ...rest } = check;
+  return { ...rest, kind, ...(kind === "locate" ? { prompt: "光ったところの名前は？（日本語で）" } : {}) };
+}
+
 /** 名前を言ってよい部位（この問題のまちがいの説明がある部位と、授業の目印） */
 export function nameable(check: Check, targetIds: string[]): string[] {
   return [...new Set([...Object.keys(check.confusions ?? {}), ...targetIds])].filter((id) => id !== check.targetId);

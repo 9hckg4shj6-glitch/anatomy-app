@@ -302,6 +302,9 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
 export function audit(data = loadData()) {
   const errors = [];
   const findings = [];
+  // 教え方の穴（まちがいではない。docs/骨学の学習.md「答え合わせのあと」）: 選択式の誤答で個別の説明が無い組と、全身めぐりで正解として問わない語
+  const gaps = { confusions: [], unasked: [] };
+  const asked = new Set();
   const byId = new Map();
   for (const term of data.terms) {
     if (byId.has(term.id)) errors.push(`語の ID が重複: ${term.id}`);
@@ -334,6 +337,14 @@ export function audit(data = loadData()) {
     // 全身をめぐるレッスンの目次の names は、本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）
     const names = [...new Set(lesson.steps.flatMap((s) => [...(s.names ?? []), ...(s.pair ?? []).map((side) => side.termId)]))];
     if (lesson.kind === "tour" && JSON.stringify(entry.names ?? []) !== JSON.stringify(names)) errors.push(`${entry.id}: 目次の names が本体の節の names と違う`);
+    if (lesson.kind === "tour") {
+      for (const check of lesson.checks) {
+        asked.add(check.targetId);
+        if (check.kind === "point") continue;
+        for (const id of check.choices ?? []) if (id !== check.targetId && !check.confusions?.[id]) gaps.confusions.push(`${entry.id} ${check.id}: ${id}`);
+      }
+      for (const id of names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
+    }
     // 初めての骨学の骨は向きの例（形を教えない）ので、語の一覧の「対応レッスン」には数えない
     if (lesson.primer) continue;
     const how = (id) => {
@@ -355,7 +366,8 @@ export function audit(data = loadData()) {
   }
   // ピンのある語の向きの名前
   for (const [id, view] of Object.entries(data.views)) if (!VIEW_NAMES.includes(view)) errors.push(`content/point-views.json: ${id} の向き「${view}」が無い`);
-  return { errors, findings, rows };
+  gaps.unasked = gaps.unasked.filter((g) => !asked.has(g.id)).map((g) => `${g.lesson}: ${g.id}（${byId.get(g.id)?.ja ?? "?"}）`);
+  return { errors, findings, rows, gaps };
 }
 
 const COLUMNS = ["termId", "正式名", "読み", "英語", "元unit", "入門unit", "難易度", "of", "parts", "ピン", "領域", "推奨視点", "代替図", "対応レッスン", "教え方", "問題", "確認状態"];
@@ -379,7 +391,7 @@ export function summary(rows) {
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(import.meta.filename);
 if (isMain) {
-  const { errors, findings, rows } = audit();
+  const { errors, findings, rows, gaps } = audit();
   if (args.has("--write")) {
     fs.writeFileSync(path.join(ROOT, "docs/骨学の学習-一覧.tsv"), toTsv(rows));
     console.log(`docs/骨学の学習-一覧.tsv を書きました（${rows.length}語）`);
@@ -393,6 +405,8 @@ if (isMain) {
   } else if (!args.has("--write")) {
     for (const line of summary(rows)) console.log(line);
     if (findings.length) console.log(`\n表記（統合はしない）:\n${findings.map((f) => `- ${f}`).join("\n")}`);
+    console.log(`\n全身めぐりの選択式で、個別の説明が無い誤答の組 ${gaps.confusions.length}:\n${gaps.confusions.map((g) => `- ${g}`).join("\n")}`);
+    console.log(`\n全身めぐりで正解として問わない語 ${gaps.unasked.length}（最初の掲載先）:\n${gaps.unasked.map((g) => `- ${g}`).join("\n")}`);
     if (errors.length) console.log(`\nまちがい:\n${errors.map((e) => `- ${e}`).join("\n")}`);
   }
 }

@@ -186,6 +186,11 @@
       ],
       "hint": "近位列（前腕に近い列）の、いちばん親指側です。",
       "feedback": "近位列のいちばん親指側が舟状骨（scaphoid）。転んで手をついたときに折れやすい骨です。",
+      "confusions": {
+        "lunate": "月状骨のすぐ親指側にあるのが舟状骨です。",
+        "capitate": "有頭骨は指に近い列（遠位列）の中央です。舟状骨は前腕に近い列（近位列）の親指側にあります。",
+        "trapezium": "どちらも親指側です。大菱形骨は指に近い列。大菱形骨から前腕の方へたどると舟状骨があります。"
+      },
       "generic": "近位列は親指側から舟状骨・月状骨・三角骨・豆状骨。遠位列は大菱形骨・小菱形骨・有頭骨・有鈎骨。"
     },
     {
@@ -210,6 +215,11 @@
       ],
       "hint": "遠位列（指に近い列）の、いちばん小指側です。",
       "feedback": "遠位列のいちばん小指側は hamate（有鈎骨）。手のひら側に鈎があります。",
+      "confusions": {
+        "capitate": "capitate（有頭骨）は遠位列の中央です。そのすぐ小指側の端が hamate（有鈎骨）で、手のひら側に鈎があります。",
+        "trapezium": "同じ遠位列で、trapezium（大菱形骨）は親指側の端、hamate（有鈎骨）は小指側の端です。",
+        "pisiform": "どちらも小指側です。pisiform（豆状骨）は前腕に近い近位列、hamate（有鈎骨）は指に近い遠位列です。"
+      },
       "generic": "遠位列は親指側から trapezium・trapezoid・capitate・hamate。pisiform は近位列の小指側です。"
     },
     {
@@ -256,6 +266,11 @@
       ],
       "hint": "capitate はラテン語の caput（頭）から。丸い頭がある骨です。",
       "feedback": "capitate は有頭骨。手根骨でいちばん大きい骨です。",
+      "confusions": {
+        "hamate": "有鈎骨は hamate（鈎のある骨）。capitate（有頭骨）は、そのすぐ親指側の遠位列の中央です。",
+        "lunate": "月状骨（lunate）は前腕に近い近位列です。その指側、遠位列の中央にあるのが有頭骨（capitate）です。",
+        "triquetrum": "三角骨（triquetrum）は近位列の小指側です。有頭骨（capitate）は指に近い遠位列の中央です。"
+      },
       "generic": "capitate＝有頭骨、hamate＝有鈎骨、lunate＝月状骨、triquetrum＝三角骨。"
     },
     {
@@ -281,6 +296,11 @@
       ],
       "hint": "指先は、付け根から遠い（遠位）側です。",
       "feedback": "末節骨は distal phalanges。distal は「遠位の」。",
+      "confusions": {
+        "proximal-phalanges-of-hand": "proximal は付け根側で、proximal phalanges は基節骨。distal は指先側で、末節骨は distal phalanges です。",
+        "middle-phalanges-of-hand": "middle phalanges は中節骨。中節骨より指先側にあるのが末節骨（distal phalanges）です。",
+        "metacarpals": "metacarpals は手のひらの中手骨。末節骨（distal phalanges）は指先の骨です。"
+      },
       "generic": "付け根から proximal（基節骨）・middle（中節骨）・distal（末節骨）。"
     }
   ]

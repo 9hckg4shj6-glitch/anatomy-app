@@ -28,8 +28,8 @@ export interface StageState {
   focus?: string[] | null;
   /** 骨ごとの色（全身をめぐるレッスンの色分け。glow の語は強調の色のまま） */
   paint?: [string, string][] | null;
-  /** 答え合わせ: 正解（橙）と、まちがえて選んだ所（青）・タップした点 */
-  reveal?: { correct: string; wrong: string | null; tap: { element: string; point: Vec3 } | null } | null;
+  /** 答え合わせ: 正解（橙）と、まちがえて選んだ所（青）・タップした点。isolate なら、ほかの骨を薄くして2つを見くらべる */
+  reveal?: { correct: string; wrong: string | null; tap: { element: string; point: Vec3 } | null; isolate?: boolean } | null;
   /** 3Dに出す名前の札（答えを問う間は出さない） */
   label?: { termId: string; text: string } | null;
   /** 向きの目印を隠す（向きを問う間） */
@@ -148,7 +148,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
     viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay] : null);
     if (state.reveal) {
-      viewer.reveal(state.reveal.correct, state.reveal.wrong, false, state.reveal.tap);
+      viewer.reveal(state.reveal.correct, state.reveal.wrong, !!state.reveal.isolate, state.reveal.tap);
     } else if (state.scope === "whole") {
       const marks = (state.paint ?? []).filter(([id]) => !state.glow.includes(id));
       viewer.highlight(state.glow, { side: state.side === "right" ? -1 : undefined, marks: marks.length ? marks : undefined });

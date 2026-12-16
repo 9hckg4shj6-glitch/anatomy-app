@@ -16,6 +16,8 @@ export interface Attempt {
   picked?: string | null;
   view?: ViewName;
   at: string;
+  /** 答え合わせの直後に「自分で指し直す」で答えたもの（元の誤答・ヒントありの答えの指し直し。講座の中だけ） */
+  retry?: boolean;
 }
 
 /** 初めの答え。registered は通常の復習（FSRS）に入れたか */
@@ -225,6 +227,83 @@ export function wrapSummary(lesson: Lesson, progress: Progress): { seen: string[
   const registered = checks.filter((check) => progress.firstResults[check.id]?.registered).map((check) => check.targetId);
   const lessonOnly = checks.filter((check) => progress.firstResults[check.id] && !progress.firstResults[check.id].registered).map((check) => check.targetId);
   return { seen, self, again, registered, lessonOnly };
+}
+
+/**
+ * 授業で紹介する名前（節で教える語＝色分けの凡例・目印の節・名前を分ける節・見くらべる2つ・切りかえの実例と、確かめる目印。ID で重複を除く）。
+ * 全身をめぐるレッスンでは目次の names と同じ（build の検査で確かめている）
+ */
+export function introducedNames(lesson: Lesson): string[] {
+  const ids = lesson.steps.filter((step) => step.kind !== "recall" && step.kind !== "wrap").flatMap(stepTargets);
+  return [...new Set([...ids, ...lesson.targetIds])];
+}
+
+/**
+ * まとめの数（docs/骨学の学習.md「まとめの数」）。introduced＝この授業で紹介する名前、checks＝初回の確認の問題の数（練習を何回しても変わらない）、
+ * answered＝初回に答えた問題、firstSelf＝初回に自力で正解した問題、missed＝今見直したい問題（最新の結果。missedChecks と同じ）
+ */
+export function wrapCounts(lesson: Lesson, progress: Progress): { introduced: string[]; checks: number; answered: number; firstSelf: Check[]; missed: Check[] } {
+  const checks = checksOf(lesson);
+  return {
+    introduced: introducedNames(lesson),
+    checks: checks.length,
+    answered: checks.filter((check) => progress.firstResults[check.id]).length,
+    firstSelf: checks.filter((check) => resultKind(progress.firstResults[check.id]) === "self"),
+    missed: missedChecks(lesson, progress),
+  };
+}
+
+/** 答え合わせの画面で選べる操作。retry＝指し直す・ヒントなしで試す・自分で試す、review＝この骨を見直す、resave＝保存を再試行 */
+export type NoteAction = "retry" | "review" | "resave";
+
+/**
+ * 答えを決めたあとの一言と、選べる操作（tests/osteology-session.test.ts）。
+ * 「その答えをどこに残したか」（通常の復習・講座の中・練習・保存できず）と「答えがどうだったか」（自力の正解・ヒントあり・見本・まちがい）を別々に決める。
+ * mode: recall＝思い出す節、practice＝練習・指し直し（講座の中だけ）、assist＝日本語で確かめる補助の問題（どこにも残さない）。
+ * inReview は、通常の復習にすでに入っている語で今回は入れなかったとき（理由が分からないときは false のままにして推測しない）
+ */
+export function answerNote(
+  attempt: Pick<Attempt, "outcome" | "assisted">,
+  { mode, first, registered, saved, inReview = false }: { mode: "recall" | "practice" | "assist"; first: boolean; registered: boolean; saved: boolean; inReview?: boolean },
+): { lead: string; record: string; actions: NoteAction[]; retryLabel: string } {
+  // 日本語で確かめる問題: 日本語で正解なら英語の問題へ、まちがいなら形・位置の見くらべへ
+  if (mode === "assist") {
+    const ok = attempt.outcome === "correct";
+    return {
+      lead: ok ? "日本語では答えられました。英語の名前をもう一度確かめましょう。" : attempt.outcome === "wrong" ? "位置と形から、2つの違いを見くらべましょう。" : "見本で確認しました。",
+      record: "確かめの問題は記録しません（通常の復習にも入りません）。", actions: ["retry"], retryLabel: "英語でもう一度",
+    };
+  }
+  const lead = attempt.outcome === "sample" ? "見本で確認しました。"
+    : attempt.outcome === "wrong" ? "もう一度、違いを確かめましょう。"
+      : attempt.assisted ? "ヒントを使って正解しました。" : "";
+  const retryLabel = attempt.outcome === "sample" ? "自分で試す" : attempt.outcome === "wrong" ? "自分で指し直す" : "ヒントなしで試す";
+  const record = !saved ? "保存できませんでした。この答えは記録されていません。"
+      : mode === "practice" || !first ? "練習として記録しました（初めの答えはそのまま。通常の復習の予定は変わりません）。"
+        : registered ? "通常の復習に追加しました。"
+          : inReview ? "この講座に記録しました。通常の復習予定は変わりません。"
+            : "この講座に記録しました。";
+  const actions: NoteAction[] = [selfAnswer(attempt) && attempt.outcome === "correct" ? "review" : "retry"];
+  if (!saved) actions.unshift("resave");
+  return { lead, record, actions, retryLabel };
+}
+
+/**
+ * 練習の名前（入口のボタン・練習の画面名・まとめのボタンをそろえる）。all は、問題がみな3Dをタップする問題なら「違う角度から探す」、
+ * 名前を選ぶ・日英の問題が混じるなら「5問をもう一度」。missed は最新の結果で迷った問題を順に出すだけなので「迷った問題を練習」（2つを見くらべる練習ではない）
+ */
+export function practiceTitle(lesson: Lesson, kind: "all" | "missed" | "recheck" | "try"): string {
+  if (kind === "recheck") return "前回の見直し";
+  if (kind === "missed") return "迷った問題を練習";
+  if (kind === "try") return "1問だけ自分で試す";
+  const checks = checksOf(lesson);
+  return checks.every((check) => check.kind === "point") ? "違う角度から探す" : `${checks.length}問をもう一度`;
+}
+
+/** 初めの答えがみな見本だったか（全部「見本を見る」で進んだ人。まとめで「1問だけ自分で試す」を先に勧める） */
+export function allSamples(lesson: Lesson, progress: Progress): boolean {
+  const checks = checksOf(lesson);
+  return checks.length > 0 && checks.every((check) => progress.firstResults[check.id]?.outcome === "sample");
 }
 
 /** 「迷ったところだけ」で出す問題（最後の答えが自力の正解でないもの） */

@@ -3,14 +3,14 @@ import { termById, type Term } from "../content";
 import { h, onKeys, until } from "../dom";
 import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
-import { choiceOrder, hintSteps, judgeTap, nameable, wrongText } from "../osteology/answer";
+import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } from "../osteology/answer";
 import { boneOfTerm, checkBone, checksOf, nextEntry, stepBone, wordName } from "../osteology/catalog";
 import { commitAnswer, dueInReview, loadOrCreate, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
 import { osteologyStage, PAINT, type OsteologyStage, type StageState } from "../osteology/scene";
 import {
-  answerQuestion, hintsUsed, missedChecks, nextCheck, nextStepId, prevStepId, questionResults, RESULT_LABELS, recheckChecks, resultKind, startCheck,
-  stepById, stepNumber, useHint, visit, wrapSummary, type Attempt, type Progress,
+  allSamples, answerNote, answerQuestion, hintsUsed, missedChecks, nextCheck, nextStepId, practiceTitle, prevStepId, questionResults, RESULT_LABELS, recheckChecks,
+  resultKind, startCheck, stepById, stepNumber, useHint, visit, wrapCounts, wrapSummary, type Attempt, type Progress,
 } from "../osteology/session";
 import type { AltView, Check, CompareSide, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
 import { charOf, wordByChar, type BoneWord } from "../osteology/words";
@@ -696,8 +696,10 @@ async function recallStep(runner: Runner, step: RecallStep): Promise<Nav> {
   const count = (check: Check) => `${lesson.kind === "tour" ? "確かめよう" : "探してみよう"} ${checks.indexOf(check) + 1} / ${checks.length}`;
   // 答えを決めたあと、説明を見る前に離れた問題は、説明から（記録はし直さない）
   const open = runner.progress.currentCheckId ? checks.find((check) => check.id === runner.progress.currentCheckId) : undefined;
+  const head = (check: Check) => (sub?: string) => stepHead(lesson, step, sub ? `${count(check)}・${sub}` : count(check));
   if (open && runner.progress.firstResults[open.id]) {
-    await feedback(runner, open, runner.progress.firstResults[open.id], { header: stepHead(lesson, step, count(open)), first: true, registered: runner.progress.firstResults[open.id].registered, tap: null });
+    const first = runner.progress.firstResults[open.id];
+    await answerFlow(runner, open, { attempt: first, first: true, registered: first.registered, inReview: false, saved: true }, head(open), "recall");
     await runner.save({ ...runner.progress, currentCheckId: null });
   } else if (checks.every((check) => runner.progress.firstResults[check.id])) {
     // みな答えたあとに戻ってきたとき（まとめの「前へ」など）: 結果を見せるだけ
@@ -720,10 +722,10 @@ async function recallStep(runner: Runner, step: RecallStep): Promise<Nav> {
   }
   for (let check = nextCheck(lesson, runner.progress); check; check = nextCheck(lesson, runner.progress)) {
     await runner.save(startCheck(runner.progress, check.id, new Date()));
-    const result = await askCheck(runner, check, check.view, stepHead(lesson, step, count(check)), "recall");
-    const nav = await feedback(runner, check, result.attempt, { header: stepHead(lesson, step, count(check)), first: result.first, registered: result.registered, tap: result.tap });
+    const result = await askCheck(runner, check, check.view, head(check)(), "recall");
+    if (!result) continue;
+    await answerFlow(runner, check, result, head(check), "recall");
     await runner.save({ ...runner.progress, currentCheckId: null });
-    if (nav === "prev") return { to: "prev" };
   }
   return { to: "next" };
 }
@@ -739,18 +741,35 @@ async function recallDone(runner: Runner, step: RecallStep, checks: Check[]): Pr
     h("h2", { class: "ost-title" }, step.title),
     h("p", {}, `${checks.length}つとも答えました。初めの答えはこのまま残ります。`),
     h("ul", { class: "ost-summary" }, ...checks.map((check) => h("li", {}, `${termById.get(check.targetId)!.ja}：${RESULT_LABELS[resultKind(runner.progress.firstResults[check.id])]}`))),
-    h("div", { class: "ost-actions" }, h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, "違う角度から探す（練習）")),
+    h("div", { class: "ost-actions" }, h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, `${practiceTitle(lesson, "all")}（練習）`)),
     h("div", { class: "nav-row" }, back, next),
   );
   next.focus({ preventScroll: true });
   return waitNav(ctx.signal, back, next);
 }
 
+/** 答えを決めて保存した結果（saved が false なら保存できずに続けた。assist の問題は保存しない） */
+interface Answered {
+  attempt: Attempt;
+  first: boolean;
+  registered: boolean;
+  inReview: boolean;
+  saved: boolean;
+  tap: { element: string; point: Vec3 } | null;
+}
+
+/** 問題の出し方。recall＝思い出す節、practice＝練習・指し直し（講座の中だけ）、assist＝日本語で確かめる補助の問題（どこにも残さない） */
+type AskMode = "recall" | "practice" | "assist";
+
 /**
  * 1問出して答えを決め、保存する（first の答えなら通常の復習へも。src/osteology/progress.ts の commitAnswer）。
- * ヒントを見たら補助あり（読み直しても戻さない）、「見本を見る」は答えを見たもの
+ * ヒントを見たら補助あり（読み直しても戻さない）、「見本を見る」は答えを見たもの。
+ * retry は答え合わせの直後の指し直し（答えに retry の印を付ける）、skippable なら「やめて説明に戻る」で null を返す
  */
-async function askCheck(runner: Runner, check: Check, view: ViewName, header: HTMLElement, mode: "recall" | "practice"): Promise<{ attempt: Attempt; first: boolean; registered: boolean; tap: { element: string; point: Vec3 } | null }> {
+async function askCheck(
+  runner: Runner, check: Check, view: ViewName, header: HTMLElement, mode: AskMode,
+  { retry = false, skippable = false }: { retry?: boolean; skippable?: boolean } = {},
+): Promise<Answered | null> {
   const { ctx, lesson } = runner;
   const started = performance.now();
   const term = termById.get(check.targetId)!;
@@ -782,21 +801,24 @@ async function askCheck(runner: Runner, check: Check, view: ViewName, header: HT
       shownView = check.view;
       void runner.show(baseState(), false);
     }
-    await runner.save(useHint(runner.progress, check.id, new Date()));
+    // 補助の問題のヒントは残さない（元の問題の答えを補助ありにしない）
+    if (mode !== "assist") await runner.save(useHint(runner.progress, check.id, new Date()));
   });
   const sample = h("button", { class: "text-button", type: "button" }, "見本を見る（答えを見る）");
+  const skip = skippable ? h("button", { class: "text-button", type: "button" }, "やめて説明に戻る") : "";
 
   // この問題の間だけの受け口（タップ・キー）。答えが決まったら外す
   const local = new AbortController();
   ctx.signal.addEventListener("abort", () => local.abort(), { once: true, signal: local.signal });
-  const decided = await until<{ outcome: Attempt["outcome"]; picked: string | null; tap: { element: string; point: Vec3 } | null }>(ctx.signal, (settle) => {
-    const resolve = (value: { outcome: Attempt["outcome"]; picked: string | null; tap: { element: string; point: Vec3 } | null }) => {
+  const decided = await until<{ outcome: Attempt["outcome"] | "skip"; picked: string | null; tap: { element: string; point: Vec3 } | null }>(ctx.signal, (settle) => {
+    const resolve = (value: { outcome: Attempt["outcome"] | "skip"; picked: string | null; tap: { element: string; point: Vec3 } | null }) => {
       local.abort();
       ctx.viewer.onPick = null;
       ctx.viewer.select(null);
       settle(value);
     };
     sample.addEventListener("click", () => resolve({ outcome: "sample", picked: null, tap: null }), { once: true });
+    if (skip) skip.addEventListener("click", () => resolve({ outcome: "skip", picked: null, tap: null }), { once: true });
     if (check.kind !== "point") {
       // 選ぶ名前の言葉（英語の名前で選ぶ・日→英は英語、英→日・ふだんは日本語）
       const inEnglish = check.kind === "ja2en" || (check.kind === "locate" && english);
@@ -811,7 +833,7 @@ async function askCheck(runner: Runner, check: Check, view: ViewName, header: HT
       const shown = check.kind === "ja2en" ? [rubyName(term, "prompt-ja")]
         : check.kind === "en2ja" ? [h("p", { class: "prompt-en", lang: "en" }, term.en), speakButton(term)] : [];
       const prompt = check.prompt ?? (check.kind === "ja2en" ? "英語では？" : check.kind === "en2ja" ? "日本語では？" : english ? "光ったところの名前は？（英語で）" : "光ったところの名前は？");
-      showPanel(ctx, header, ...shown, h("p", { class: "prompt" }, prompt), h("div", { class: "choices" }, ...choices), hintBox, h("div", { class: "ost-actions" }, hintButton), sample);
+      showPanel(ctx, header, ...shown, h("p", { class: "prompt" }, prompt), h("div", { class: "choices" }, ...choices), hintBox, h("div", { class: "ost-actions" }, hintButton), sample, skip);
       return;
     }
     // 名前→位置: 1回目のタップは選ぶだけ（青い点）。同じ所をもう一度タップするか「これで答える」で決める。
@@ -864,74 +886,151 @@ async function askCheck(runner: Runner, check: Check, view: ViewName, header: HT
       h("p", { class: "prompt" }, "どこ？"),
       ...(english ? [h("p", { class: "prompt-en", lang: "en" }, term.en), speakButton(term)] : [rubyName(term, "prompt-ja")]),
       status, hintBox,
-      h("div", { class: "ost-actions" }, hintButton), sample,
+      h("div", { class: "ost-actions" }, hintButton), sample, skip,
       confirm,
     );
   });
-  const attempt: Attempt = { outcome: decided.outcome, assisted: hints > 0, picked: decided.picked, view: shownView, at: new Date().toISOString() };
+  if (decided.outcome === "skip") return null;
+  const attempt: Attempt = { outcome: decided.outcome, assisted: hints > 0, picked: decided.picked, view: shownView, at: new Date().toISOString(), ...(retry ? { retry: true } : {}) };
+  if (mode === "assist") return { attempt, first: false, registered: false, inReview: false, saved: true, tap: decided.tap };
+  return { ...(await saveAttempt(runner, check, attempt, Math.round(performance.now() - started), mode)), tap: decided.tap };
+}
+
+/** 答えを保存する（失敗したら「再試行」「保存せずに続ける」。保存できなかったら saved が false） */
+async function saveAttempt(runner: Runner, check: Check, attempt: Attempt, durationMs: number | null, mode: "recall" | "practice"): Promise<Omit<Answered, "tap">> {
   for (;;) {
     try {
-      const saved = await commitAnswer(lesson, check, attempt, Math.round(performance.now() - started), mode);
+      const saved = await commitAnswer(runner.lesson, check, attempt, durationMs, mode);
       runner.progress = saved.progress;
-      return { attempt, first: saved.first, registered: saved.registered, tap: decided.tap };
+      return { attempt, first: saved.first, registered: saved.registered, inReview: saved.inReview, saved: true };
     } catch (error) {
       console.warn("骨学の学習: 答えを保存できませんでした", error);
-      if (!(await runner.askRetry())) return { attempt, first: false, registered: false, tap: decided.tap };
+      if (!(await runner.askRetry())) return { attempt, first: false, registered: false, inReview: false, saved: false };
     }
   }
 }
 
-/** 答え合わせ（どこを選んだか → 正解とのちがい → 次に何を見るか）。「次へ」と「もう一度見る」はいつも選べる */
+type FeedbackAction = "next" | "retry" | "assist" | "resave";
+
+/**
+ * 答え合わせのあと（指し直し・日本語で確かめる・保存の再試行を、「次へ」を押すまで何度でも）。
+ * 指し直しは練習として講座の中だけに残し（同じ問題で自力で正解すれば「迷った問題」から外れる）、日本語で確かめる問題はどこにも残さない。
+ * 「やめて説明に戻る」なら前の説明に戻る（自動で次の問題へは進まない）
+ */
+async function answerFlow(runner: Runner, check: Check, answered: Omit<Answered, "tap"> & { tap?: Answered["tap"] }, head: (sub?: string) => HTMLElement, mode: "recall" | "practice"): Promise<void> {
+  let shown: { check: Check; result: Omit<Answered, "tap"> & { tap?: Answered["tap"] }; mode: AskMode } = { check, result: answered, mode };
+  for (;;) {
+    const action = await feedback(runner, shown.check, shown.result, { header: head(shown.mode === "assist" ? "日本語で確かめる" : shown.result.attempt.retry ? "指し直す" : undefined), mode: shown.mode, original: check });
+    if (action === "next") return;
+    if (action === "resave" && shown.mode !== "assist") {
+      shown = { ...shown, result: { ...(await saveAttempt(runner, check, shown.result.attempt, null, shown.mode)), tap: shown.result.tap } };
+      continue;
+    }
+    const ask = action === "assist" ? japaneseCheck(check) : check;
+    if (!ask) continue;
+    const askMode: AskMode = action === "assist" ? "assist" : "practice";
+    // 指し直すときは、正解の所が見える、授業で見た向きから（色・名前・語源は出さない）
+    const result = await askCheck(runner, ask, check.view, head(action === "assist" ? "日本語で確かめる" : "指し直す"), askMode, { retry: action === "retry", skippable: true });
+    if (result) shown = { check: ask, result, mode: askMode };
+  }
+}
+
+/**
+ * 答え合わせ。まちがいなら先頭に「選んだ骨 → 正解 → 見分ける手がかり（選んだ相手ごとの一文）」、語源・全体の並び・正解の根拠は「くわしく」へ、
+ * 記録した所はその下に。正解なら名前と根拠。何をどこに残したか・選べる操作は answerNote（src/osteology/session.ts）で決める
+ */
 async function feedback(
   runner: Runner,
   check: Check,
-  attempt: Attempt,
-  { header, first, registered, tap }: { header: HTMLElement; first: boolean; registered: boolean; tap: { element: string; point: Vec3 } | null },
-): Promise<"next" | "prev"> {
-  const { ctx } = runner;
+  { attempt, first, registered, inReview, saved, tap = null }: Omit<Answered, "tap"> & { tap?: Answered["tap"] },
+  { header, mode, original }: { header: HTMLElement; mode: AskMode; original: Check },
+): Promise<FeedbackAction> {
+  const { ctx, lesson } = runner;
   const term = termById.get(check.targetId)!;
-  const kind = resultKind(attempt);
   const picked = attempt.picked ? termById.get(attempt.picked) : undefined;
+  const tour = lesson.kind === "tour";
   const reveal = { correct: check.targetId, wrong: picked?.id ?? null, tap: picked ? null : tap };
   const label = labelOf(term);
   void runner.show({ ...checkState(check, attempt.view ?? check.view, []), reveal, label });
-  // 選んだ名前は、選んだときの言葉で言う
-  const inEnglish = check.kind === "ja2en" || (check.kind === "locate" && check.lang === "en");
-  const pickedName = picked ? (inEnglish ? picked.en : picked.ja) : "";
+  const note = answerNote(attempt, { mode, first, registered, saved, inReview });
+  const wrong = attempt.outcome === "wrong";
   const banner = attempt.outcome === "sample" ? h("div", { class: "result close", role: "status" }, "見本")
     : attempt.outcome === "correct" ? h("div", { class: "result ok", role: "status" }, attempt.assisted ? "正解（ヒントあり）" : "正解")
       : h("div", { class: "result ng", role: "status" }, "ちがいます");
-  const legend = attempt.outcome === "wrong" ? h("ul", { class: "ost-legend" },
-    h("li", {}, h("span", { class: "ost-dot is-target", "aria-hidden": "true" }), "探す所（橙）：", term.ja),
-    check.kind === "point"
-      ? h("li", {}, h("span", { class: "ost-dot is-picked", "aria-hidden": "true" }), picked ? `タップした${term.of ? "場所" : "骨"}（青）：${picked.ja}　${picked.en}` : "タップした場所（青い点）")
-      : h("li", {}, h("span", { class: "ost-dot is-picked", "aria-hidden": "true" }), `選んだ名前：${pickedName}`, picked ? "（青）" : "")) : "";
-  const record = !first ? h("p", { class: "muted" }, "練習として残しました（初めの答えはそのまま）。")
-    : registered ? h("p", { class: "muted" }, "通常の復習に入れました。明日から「今日」の復習にも出ます。")
-      : kind === "self" || kind === "unsure" ? h("p", { class: "muted" }, "この講座の中に残しました。あとで「迷ったところだけ」で見直せます。") : "";
-  const again = h("button", { class: "ghost-button", type: "button" }, "もう一度見る");
-  again.addEventListener("click", () => void runner.show({ ...checkState(check, check.view, [check.targetId]), label }));
+  // 選んだ所と正解（色だけで分けず、「選んだ骨」「正解」の言葉と、日本語・英語の名前で）
+  const pickedWord = check.kind === "point" ? (term.of ? "タップした場所" : "タップした骨") : tour ? "選んだ骨" : "選んだ名前";
+  const nameOf = (other: Term) => [rubyName(other, "ost-pair-ja"), h("span", { class: "ost-pair-en", lang: "en" }, other.en)];
+  const pair = wrong ? h("dl", { class: "ost-pair" },
+    h("div", { class: "ost-pair-row is-picked" },
+      h("dt", {}, h("span", { class: "ost-dot is-picked", "aria-hidden": "true" }), pickedWord),
+      h("dd", {}, ...(picked ? nameOf(picked) : [check.kind === "point" ? "青い点の所（名前を決められない場所）" : "—"]))),
+    h("div", { class: "ost-pair-row is-target" },
+      h("dt", {}, h("span", { class: "ost-dot is-target", "aria-hidden": "true" }), "正解"),
+      h("dd", {}, ...nameOf(term)), speakButton(term))) : "";
+  const clue = wrong ? wrongText(check, attempt.picked ?? null) : "";
+  // 見くらべる（2つを光らせて、まわりを薄く。名前の札はどちらかを選んで出す）
+  const compareBox = h("div", { class: "ost-compare-labels", hidden: true, role: "group", "aria-label": "名前の札を出す骨" });
+  const compareState = (labelTerm: Term): StageState => ({
+    ...checkState(check, check.view, []),
+    ...(tour && picked ? { focus: [check.targetId, picked.id] } : {}),
+    reveal: { ...reveal, tap: null, isolate: tour },
+    label: labelOf(labelTerm),
+  });
+  const compare = wrong && picked ? h("button", { class: "ghost-button", type: "button", "aria-expanded": "false" }, "2つを見比べる") : null;
+  if (compare && picked) {
+    const chips = ([["正解", term], [pickedWord, picked]] as [string, Term][]).map(([word, other]) => h("button", {
+      class: "chip", type: "button", "aria-pressed": "false",
+      onClick: () => {
+        for (const chip of chips) chip.setAttribute("aria-pressed", String(chip === (other === term ? chips[0] : chips[1])));
+        void runner.show(compareState(other));
+      },
+    }, `${word}：${other.ja}`));
+    compareBox.append(...chips);
+    compare.addEventListener("click", () => {
+      compareBox.hidden = false;
+      compare.setAttribute("aria-expanded", "true");
+      chips[0].setAttribute("aria-pressed", "true");
+      void runner.show(compareState(term));
+    });
+  }
+  const review = h("button", { class: "ghost-button", type: "button" }, tour ? "この骨を見直す" : "この目印を見直す");
+  review.addEventListener("click", () => void runner.show({ ...checkState(check, check.view, [check.targetId]), label }));
   const next = h("button", { class: "primary", type: "button" }, "次へ");
-  showPanel(ctx, header,
-    banner,
-    termHead(term),
-    runner.lesson.kind === "tour" ? etymLine(term) : "",
-    attempt.outcome === "wrong" ? h("p", { class: "ost-cue" }, wrongText(check, attempt.picked ?? null)) : "",
-    legend,
-    h("p", { class: "ost-cue" }, check.feedback),
-    record,
-    h("div", { class: "ost-actions" }, again),
-    next,
-  );
-  next.focus({ preventScroll: true });
-  ctx.hint("");
-  return until<"next" | "prev">(ctx.signal, (resolve) => {
+  return until<FeedbackAction>(ctx.signal, (resolve) => {
     const stop = onKeys(ctx.signal, (key) => {
       if (key !== "Enter" && key !== "ArrowRight") return false;
       next.click();
       return true;
     });
-    next.addEventListener("click", () => { stop(); resolve("next"); }, { once: true });
+    const done = (action: FeedbackAction) => { stop(); resolve(action); };
+    const button = (text: string, action: FeedbackAction) => h("button", { class: "ghost-button", type: "button", onClick: () => done(action) }, text);
+    const buttons = note.actions.map((action) => (action === "review" ? review
+      : action === "resave" ? button("保存を再試行", "resave")
+        : button(note.retryLabel, "retry")));
+    // 英語の問題をまちがえたら「日本語で確かめる」（補助の問題。どこにも記録しない）
+    const assist = wrong && mode !== "assist" && japaneseCheck(original) ? button("日本語で確かめる", "assist") : "";
+    const extra = [
+      // まちがえたときは、語源・全体の並び・正解の根拠を後ろに（説明の重なりは除く）
+      ...(wrong ? [termHead(term), tour ? etymLine(term) : "", clue !== check.generic ? h("p", {}, check.generic) : "", h("p", {}, check.feedback)] : []),
+    ];
+    showPanel(ctx, header,
+      banner,
+      pair,
+      wrong ? h("p", { class: "ost-cue ost-clue" }, clue) : "",
+      wrong ? "" : termHead(term),
+      !wrong && tour ? etymLine(term) : "",
+      !wrong ? h("p", { class: "ost-cue" }, check.feedback) : "",
+      // まちがいの一言（「もう一度、違いを確かめましょう。」）は、選んだ相手の説明と操作で足りるので出さない（小さい画面で操作を上に）
+      note.lead && !(wrong && mode !== "assist") ? h("p", { class: "ost-note-lead" }, note.lead) : "",
+      h("div", { class: "ost-actions" }, ...(compare ? [compare] : []), ...buttons, assist),
+      compareBox,
+      wrong ? h("details", { class: "ost-more" }, h("summary", {}, "くわしく"), ...extra) : "",
+      h("p", { class: "muted ost-record", role: "status" }, note.record),
+      next,
+    );
+    next.focus({ preventScroll: true });
+    ctx.hint("");
+    next.addEventListener("click", () => done("next"), { once: true });
   });
 }
 
@@ -961,11 +1060,15 @@ function teachState(lesson: Lesson, id: string): { state: StageState; cue: strin
   return { state: { bone: boneOfTerm(id), scope: "single", view: "front", glow: [id], label: null }, cue: "" };
 }
 
-/** まとめの節。見た・自力で見つけた・もう一度見たいを分けて、通常の復習に入れた語と講座で見直せる語を実際の結果から */
+/**
+ * まとめの節。紹介する名前・今回の確認・初回に自力で正解・今見直したい問題を分けて（wrapCounts）、
+ * 通常の復習に入れた語と講座で見直せる語を実際の結果から
+ */
 async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   if (lesson.primer) return primerWrap(runner, step);
   const summary = wrapSummary(lesson, runner.progress);
+  const counts = wrapCounts(lesson, runner.progress);
   const names = (ids: string[]) => ids.map((id) => termById.get(id)?.ja ?? id).join("・");
   const detail = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   const wrapBone = stepBone(lesson, step);
@@ -994,7 +1097,8 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const noun = tour ? "骨" : "目印";
   // 字・見くらべの問い（講座の中だけ）の結果
   const questions = questionResults(lesson, runner.progress);
-  const missed = missedChecks(lesson, runner.progress);
+  const missed = counts.missed;
+  const checkNames = (checks: Check[]) => names(checks.map((check) => check.targetId));
   const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
   // 次の授業が公開されていれば「次の骨へ」（主ボタン）。無ければ「終了」
   const following = nextEntry(lesson.id);
@@ -1006,11 +1110,13 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     h("h2", { class: "ost-title" }, step.title),
     h("p", { class: "ost-cue" }, step.cue),
     h("ul", { class: "ost-summary" },
-      h("li", {}, `見た${noun} ${summary.seen.length}つ`, summary.seen.length ? `（${names(summary.seen)}）` : ""),
-      h("li", {}, `${tour ? "自力で答えた" : "自力で見つけた"} ${summary.self.length}つ`, summary.self.length ? `（${names(summary.self)}）` : ""),
-      summary.again.length ? h("li", {}, `もう一度見たい ${summary.again.length}つ（${names(summary.again)}）`) : "",
+      h("li", {}, `この授業で紹介する名前 ${counts.introduced.length}語`),
+      counts.checks ? h("li", {}, `今回の確認 ${counts.checks}問`, counts.answered < counts.checks ? `（回答 ${counts.answered} / ${counts.checks}）` : "") : "",
+      counts.checks ? h("li", {}, `初回に自力で正解 ${counts.firstSelf.length}問`, counts.firstSelf.length ? `（${checkNames(counts.firstSelf)}）` : "") : "",
+      missed.length ? h("li", {}, `今見直したい問題 ${missed.length}問（${checkNames(missed)}）`) : "",
     ),
-    summary.registered.length ? h("p", { class: "muted" }, `通常の復習に入れた語：${names(summary.registered)}（明日から「今日」の復習にも出ます）`) : "",
+    counts.checks ? h("p", { class: "muted" }, "初回の成績は初めの答えから、見直したい問題は最新の結果（練習・指し直しを含む）から数えます。") : "",
+    summary.registered.length ? h("p", { class: "muted" }, `通常の復習に入れた語：${names(summary.registered)}（通常の復習の予定に沿って出ます）`) : "",
     summary.lessonOnly.length ? h("p", { class: "muted" }, `この講座で見直せる語：${names(summary.lessonOnly)}（あした以降、この講座の入口で見直せます）`) : "",
     questions.length ? h("ul", { class: "ost-summary" }, ...questions.map(({ step: question, result }) => h("li", {}, `${question.label}：${RESULT_LABELS[result]}`))) : "",
     h("div", { class: "ost-chips", role: "group", "aria-label": `${noun}をもう一度見る` },
@@ -1018,8 +1124,10 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     detail,
     ...(step.more ?? []).map((text) => h("p", { class: "muted" }, text)),
     h("div", { class: "ost-actions" },
-      missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `迷ったところだけ（${missed.length}つ）`) : "",
-      h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, missed.length ? `${checksOf(lesson).length}つとも違う角度から探す` : "違う角度から探す"),
+      // 全部「見本を見る」で進んだ人には、まず1問だけ自分で（次の授業へも進める）
+      allSamples(lesson, runner.progress) ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/try` }, practiceTitle(lesson, "try")) : "",
+      missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : "",
+      checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
       following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
     h("div", { class: "nav-row" }, back, done),
   );
@@ -1068,10 +1176,11 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   return jump;
 }
 
-export type PracticeKind = "all" | "missed" | "recheck";
+export type PracticeKind = "all" | "missed" | "recheck" | "try";
 
 /**
- * もう一度探す（練習）。all＝3つとも、missed＝最後が自力の正解でない問題、recheck＝日をまたいだ見直し（最大3つ。今日の通常の復習に出る語は除く）。
+ * もう一度探す（練習）。all＝初回の問題をみな、missed＝最後が自力の正解でない問題、recheck＝日をまたいだ見直し（最大3つ。今日の通常の復習に出る語は除く）、
+ * try＝迷った問題の初めの1問（全部見本で進んだ人の「1問だけ自分で試す」）。
  * 授業とちがう、見えることを確かめた向き（practiceViews）から出す。初めの答えは書きかえず、通常の復習の予定も変えない
  */
 export async function runPractice(ctx: AppContext, lesson: Lesson, kind: PracticeKind): Promise<void> {
@@ -1079,27 +1188,29 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
   const now = new Date();
   const checks = kind === "all" ? checksOf(lesson)
     : kind === "missed" ? missedChecks(lesson, runner.progress)
-      : recheckChecks(lesson, runner.progress, now, await dueInReview(lesson.targetIds, now));
-  const title = kind === "recheck" ? "前回の見直し" : kind === "missed" ? "迷ったところだけ" : "違う角度から探す";
+      : kind === "try" ? missedChecks(lesson, runner.progress).slice(0, 1)
+        : recheckChecks(lesson, runner.progress, now, await dueInReview(lesson.targetIds, now));
+  const title = practiceTitle(lesson, kind);
   if (!checks.length) {
     const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
     void runner.show(restState(lesson, wrap));
     showPanel(ctx,
       h("h2", { class: "ost-title" }, title),
-      h("p", {}, kind === "recheck" ? "今日見直す目印はありません。" : "見直す目印はありません。"),
+      h("p", {}, kind === "recheck" ? "今日見直す問題はありません。" : "見直す問題はありません。"),
       h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
     return;
   }
   const results: { check: Check; attempt: Attempt }[] = [];
   for (const [i, check] of checks.entries()) {
-    const header = h("div", { class: "quiz-head" }, h("span", { class: "facet" }, `${lesson.title}・${title}`), h("span", { class: "count" }, `${i + 1} / ${checks.length}`));
+    const head = (sub?: string) => h("div", { class: "quiz-head" }, h("span", { class: "facet" }, `${lesson.title}・${sub ?? title}`), h("span", { class: "count" }, `${i + 1} / ${checks.length}`));
     // 練習の向き: 授業とちがう、見えることを確かめた向き（2回目からは順に回す）
     const views = check.practiceViews.length ? check.practiceViews : [check.view];
     const tries = Object.keys(runner.progress.practiceResults).includes(check.id) ? 1 : 0;
     const view = views[tries % views.length];
-    const result = await askCheck(runner, check, view, header, "practice");
+    const result = await askCheck(runner, check, view, head(), "practice");
+    if (!result) continue;
     results.push({ check, attempt: result.attempt });
-    await feedback(runner, check, result.attempt, { header, first: result.first, registered: result.registered, tap: result.tap });
+    await answerFlow(runner, check, result, head, "practice");
   }
   const self = results.filter(({ attempt }) => resultKind(attempt) === "self").length;
   const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
@@ -1112,7 +1223,7 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
     h("ul", { class: "ost-summary" }, ...results.map(({ check, attempt }) => h("li", {}, `${termById.get(check.targetId)!.ja}（${termById.get(check.targetId)!.en}）：${RESULT_LABELS[resultKind(attempt)]}`))),
     h("p", { class: "muted" }, "練習の結果は、初めの答えとは別に残します。通常の復習の予定は変えません。"),
     h("div", { class: "ost-actions" },
-      missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `迷ったところだけ（${missed.length}つ）`) : ""),
+      missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : ""),
     h("div", { class: "nav-row" },
       h("button", { class: "ghost-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを見直す"),
       h("a", { class: "primary", href: "#/osteology" }, "終了")),

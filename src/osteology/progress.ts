@@ -58,25 +58,31 @@ export async function commitAnswer(
   attempt: Attempt,
   durationMs: number | null = null,
   mode: "recall" | "practice" = "recall",
-): Promise<{ progress: Progress; first: boolean; registered: boolean }> {
+): Promise<{ progress: Progress; first: boolean; registered: boolean; inReview: boolean }> {
   const at = new Date(attempt.at);
   const facet = facetOf(check);
   const result = await db.transaction("rw", [db.settings, db.schedules, db.reviewEvents, db.learned], async () => {
     const row = await db.settings.get(progressKey(lesson.id));
     const base = (row && parseProgress(row.value, lesson, at)) || newProgress(lesson, at);
     let registered = false;
-    if (mode === "recall" && !base.firstResults[check.id] && selfAnswer(attempt)) {
-      const unitId = facet ? normalUnitFor(check.targetId, facet) : null;
-      const [learned, card] = await Promise.all([db.learned.get(check.targetId), facet ? db.schedules.get(`${check.targetId}:${facet}`) : undefined]);
-      if (unitId && !learned && (!card || card.state === State.New)) {
-        await putReview(check.targetId, facet!, attempt.outcome === "correct" ? Rating.Good : Rating.Again, { durationMs, source: "lesson" }, at);
-        await db.learned.put({ termId: check.targetId, unitId, learnedAt: attempt.at });
-        registered = true;
+    // すでに学んだ語（通常の復習に入っている語）で、今回は入れなかったか（画面の「通常の復習予定は変わりません」。理由は推測しない）
+    let inReview = false;
+    if (mode === "recall" && !base.firstResults[check.id]) {
+      const learned = await db.learned.get(check.targetId);
+      if (selfAnswer(attempt)) {
+        const unitId = facet ? normalUnitFor(check.targetId, facet) : null;
+        const card = facet ? await db.schedules.get(`${check.targetId}:${facet}`) : undefined;
+        if (unitId && !learned && (!card || card.state === State.New)) {
+          await putReview(check.targetId, facet!, attempt.outcome === "correct" ? Rating.Good : Rating.Again, { durationMs, source: "lesson" }, at);
+          await db.learned.put({ termId: check.targetId, unitId, learnedAt: attempt.at });
+          registered = true;
+        }
       }
+      inReview = !registered && !!learned;
     }
     const next = answer(base, check, attempt, registered, mode);
     await db.settings.put({ key: progressKey(lesson.id), value: next.progress, updatedAt: attempt.at });
-    return { progress: next.progress, first: next.first, registered };
+    return { progress: next.progress, first: next.first, registered, inReview };
   });
   // 書き終えてから知らせる（今日の復習の数など）
   if (result.registered) window.dispatchEvent(new CustomEvent("anatomy:reviewed"));
