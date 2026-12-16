@@ -181,3 +181,30 @@ describe("E 脊柱", async () => {
     expect(("alt" in typical ? typical.alt ?? [] : []).map((a) => a.termId).filter(Boolean)).toEqual(["vertebral-body", "vertebral-arch", "vertebral-foramen"]);
   });
 });
+
+describe("E 全身の骨の地図", async () => {
+  const map = (await import("../content/osteology/tour/skeleton-map.json")).default as unknown as Lesson;
+  const bank = map.practiceBank!;
+
+  it("初回の5問・revision・節の ID はそのまま。帯と自由肢・からだの芯を光らせ、色を消して思い出し、色を戻せる", () => {
+    expect(map.checks.map((c) => c.id)).toEqual(["c-spine", "c-sternum", "c-girdle", "c-hip", "c-ribs"]);
+    expect(map.revision).toBe(1);
+    expect(map.steps.map((s) => s.id)).toEqual(["map", "axial", "limbs", "count", "recall", "wrap"]);
+    const alts = (id: string) => (map.steps.find((s) => s.id === id) as { alt?: { id: string; plain?: boolean; glow?: string[] }[] }).alt ?? [];
+    expect(alts("limbs").map((a) => a.id)).toEqual(["girdles", "plain", "color"]);
+    expect(alts("limbs")[0].glow).toEqual(["pectoral-girdle", "hip-bone"]);
+    expect(alts("limbs")[1].plain).toBe(true);
+    expect(alts("map").some((a) => a.plain)).toBe(true);
+    expect(lessonProblems(map)).toEqual([]);
+  });
+
+  it("練習は頭蓋・自由上肢骨・自由下肢骨と2つの帯（範囲をタップ・位置→名前）。帯と自由肢の取りちがえに個別の説明", () => {
+    expect(bank.terms).toEqual(["skull", "pectoral-girdle", "bones-of-free-upper-limb", "hip-bone", "bones-of-free-lower-limb"]);
+    const point = (id: string) => bank.checks.find((c) => c.targetId === id && c.kind === "point")!;
+    expect(point("bones-of-free-upper-limb").confusions).toHaveProperty("clavicle");
+    expect(point("bones-of-free-upper-limb").confusions).toHaveProperty("scapula");
+    expect(point("pectoral-girdle").confusions).toHaveProperty("humerus");
+    expect(point("bones-of-free-lower-limb").confusions).toHaveProperty("hip-bone");
+    for (const check of bank.checks.filter((c) => c.kind === "locate")) for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
+  });
+});

@@ -57,6 +57,33 @@
           "label": "前から見る",
           "view": "front",
           "cue": "前から見ると、胸骨が胸のまん中に見えます。"
+        },
+        {
+          "id": "axial",
+          "label": "からだの芯と腕・脚に分ける",
+          "view": "front",
+          "glow": [
+            "skull",
+            "vertebral-column",
+            "ribs",
+            "sternum"
+          ],
+          "cue": "光ったのがからだの芯（頭蓋・脊柱・肋骨・胸骨）。光っていないのが腕と脚の骨です。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "glow": [],
+          "plain": true,
+          "cue": "色を消しました。8つのまとまりがどこにあったか思い出してから、名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "glow": [],
+          "cue": "色を戻しました。"
         }
       ]
     },
@@ -105,6 +132,33 @@
       "more": [
         "上肢帯（pectoral girdle）は鎖骨と肩甲骨。girdle は「帯」、pectoral は「胸の」。下肢帯は寛骨（hip bone）です。",
         "「自由」は英語の free の訳で、肩・股関節から先の自由に動く部分のこと。英語ではまとめて appendicular skeleton（体幹に付いた骨格）と言います。"
+      ],
+      "alt": [
+        {
+          "id": "girdles",
+          "label": "帯だけを光らせる",
+          "view": "front",
+          "glow": [
+            "pectoral-girdle",
+            "hip-bone"
+          ],
+          "cue": "光ったのが帯（上肢帯＝鎖骨と肩甲骨、下肢帯＝寛骨）。その先の、光っていない腕と脚の骨が自由上肢骨・自由下肢骨です。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "glow": [],
+          "plain": true,
+          "cue": "色を消しました。帯と自由に動く骨の境目（肩・股関節）を思い出してから、名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "glow": [],
+          "cue": "色を戻しました。上肢帯は鎖骨と肩甲骨、自由上肢骨は上腕骨から指まで。"
+        }
       ]
     },
     {
@@ -158,7 +212,8 @@
       "title": "まとめ",
       "cue": "頭蓋・脊柱・肋骨・胸骨がからだの芯、上肢帯と自由上肢骨が腕、寛骨と自由下肢骨が脚。英語の名前もいっしょに。",
       "more": [
-        "下の名前を押すと、その骨をもう一度見られます。"
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「全身の地図を確かめる」で、色を消した全身から5つのまとまりを探す練習ができます（講座の中だけに残ります）。"
       ],
       "scope": "whole",
       "frame": "body",
@@ -183,7 +238,12 @@
       ],
       "hint": "からだの後ろを、頭から骨盤まで縦に通る柱です。",
       "feedback": "頭蓋の下から骨盤まで、椎骨が積み重なった柱が脊柱（vertebral column）です。",
-      "generic": "脊柱は背中のまん中を縦に通り、肋骨は胸を左右から囲み、胸骨は胸の前のまん中にあります。"
+      "generic": "脊柱は背中のまん中を縦に通り、肋骨は胸を左右から囲み、胸骨は胸の前のまん中にあります。",
+      "confusions": {
+        "ribs": "肋骨は胸を左右から囲む弓の形の骨です。光っているのは、背中のまん中を縦に通る1本の柱です。",
+        "sternum": "胸骨は胸の前のまん中の平たい骨です。光っているのは反対の背中側を、頭から骨盤まで縦に通る柱です。",
+        "skull": "頭蓋は頭の骨です。光っているのは、その下から骨盤まで続く柱です。"
+      }
     },
     {
       "id": "c-sternum",
@@ -223,7 +283,12 @@
       ],
       "hint": "pectoral は「胸の」、girdle は「帯」。腕を体幹につなぐ骨です。",
       "feedback": "pectoral girdle は上肢帯。鎖骨と肩甲骨のことです。",
-      "generic": "pectoral girdle（上肢帯）＝鎖骨と肩甲骨。bones of free upper limb が自由上肢骨です。"
+      "generic": "pectoral girdle（上肢帯）＝鎖骨と肩甲骨。bones of free upper limb が自由上肢骨です。",
+      "confusions": {
+        "bones-of-free-upper-limb": "自由上肢骨は bones of free upper limb（肩から先の上腕骨から指まで）。pectoral girdle は鎖骨と肩甲骨の上肢帯です。",
+        "hip-bone": "寛骨は hip bone（下肢帯）。pectoral（胸の）girdle は腕の帯の上肢帯です。",
+        "ribs": "肋骨は ribs。pectoral girdle は上肢帯（鎖骨と肩甲骨）です。"
+      }
     },
     {
       "id": "c-hip",
@@ -261,7 +326,291 @@
       ],
       "hint": "costal（肋骨の）の元になったラテン語は costa ですが、ふだんの英語は別の語です。",
       "feedback": "肋骨は英語で ribs（1本なら rib）。",
-      "generic": "肋骨＝ribs、胸骨＝sternum、脊柱＝vertebral column、頭蓋＝skull。"
+      "generic": "肋骨＝ribs、胸骨＝sternum、脊柱＝vertebral column、頭蓋＝skull。",
+      "confusions": {
+        "sternum": "sternum は胸骨（胸の前のまん中の骨）。肋骨は ribs です。",
+        "vertebral-column": "vertebral column は脊柱（背中の柱）。肋骨は ribs です。",
+        "skull": "skull は頭蓋。肋骨は ribs です。"
+      }
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "map",
+    "title": "全身の地図を確かめる",
+    "goal": "まとまりの場所を自力で確認",
+    "terms": [
+      "skull",
+      "pectoral-girdle",
+      "bones-of-free-upper-limb",
+      "hip-bone",
+      "bones-of-free-lower-limb"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-skull-point",
+        "kind": "point",
+        "targetId": "skull",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "back",
+          "above"
+        ],
+        "focus": [
+          "skull",
+          "ribs"
+        ],
+        "hint": "頭の骨全体です。",
+        "feedback": "頭の骨全体が頭蓋（skull）。脳を入れる脳頭蓋と、顔の顔面頭蓋をまとめた呼び名です。",
+        "confusions": {
+          "cervical-vertebrae": "そこは頚椎（脊柱の首の部分）です。頭蓋はその上の頭の骨です。",
+          "vertebral-column": "そこは脊柱です。頭蓋はそのいちばん上にのる頭の骨です。",
+          "ribs": "そこは肋骨です。頭蓋は頭の骨です。"
+        },
+        "generic": "頭蓋は頭、脊柱は背中の柱、肋骨は胸のかご、胸骨は胸の前のまん中。"
+      },
+      {
+        "id": "p-skull-locate",
+        "kind": "locate",
+        "targetId": "skull",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "back",
+          "above"
+        ],
+        "focus": [
+          "skull",
+          "ribs"
+        ],
+        "choices": [
+          "skull",
+          "vertebral-column",
+          "ribs",
+          "pectoral-girdle"
+        ],
+        "hint": "頭の骨全体です。",
+        "feedback": "頭の骨全体が頭蓋（skull）。脳を入れる脳頭蓋と、顔の顔面頭蓋をまとめた呼び名です。",
+        "confusions": {
+          "vertebral-column": "脊柱は頭から骨盤までの背中の柱です。光っているのは、そのいちばん上にのる頭の骨です。",
+          "ribs": "肋骨は胸を囲む骨です。光っているのは頭の骨です。",
+          "pectoral-girdle": "上肢帯は鎖骨と肩甲骨です。光っているのは頭の骨です。"
+        },
+        "generic": "頭蓋は頭、脊柱は背中の柱、肋骨は胸のかご、胸骨は胸の前のまん中。"
+      },
+      {
+        "id": "p-pectoral-girdle-point",
+        "kind": "point",
+        "targetId": "pectoral-girdle",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "front",
+          "backRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "hint": "腕を体幹につなぐ骨。鎖骨と肩甲骨です。",
+        "feedback": "鎖骨と肩甲骨が上肢帯（pectoral girdle）。腕（自由上肢骨）を体幹につなぐ「帯」です。",
+        "confusions": {
+          "humerus": "そこは上腕骨で、自由上肢骨の1つです。上肢帯はその付け根の鎖骨と肩甲骨です。",
+          "bones-of-free-upper-limb": "そこは自由上肢骨（肩から先）です。上肢帯はその付け根の鎖骨と肩甲骨です。",
+          "ribs": "そこは肋骨です。上肢帯は肋骨の外の、鎖骨と肩甲骨です。"
+        },
+        "generic": "上肢帯は鎖骨と肩甲骨（腕を体幹につなぐ帯）、自由上肢骨は上腕骨から手の指まで（肩から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-pectoral-girdle-locate",
+        "kind": "locate",
+        "targetId": "pectoral-girdle",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "front",
+          "backRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "choices": [
+          "pectoral-girdle",
+          "bones-of-free-upper-limb",
+          "hip-bone",
+          "ribs"
+        ],
+        "hint": "腕を体幹につなぐ骨。鎖骨と肩甲骨です。",
+        "feedback": "鎖骨と肩甲骨が上肢帯（pectoral girdle）。腕（自由上肢骨）を体幹につなぐ「帯」です。",
+        "confusions": {
+          "bones-of-free-upper-limb": "自由上肢骨は上腕骨から手の指までです。光っているのはその付け根、鎖骨と肩甲骨です。",
+          "hip-bone": "寛骨は下肢帯（脚の帯）です。光っているのは腕の帯、鎖骨と肩甲骨です。",
+          "ribs": "肋骨は胸のかごです。光っているのはその外の鎖骨と肩甲骨です。"
+        },
+        "generic": "上肢帯は鎖骨と肩甲骨（腕を体幹につなぐ帯）、自由上肢骨は上腕骨から手の指まで（肩から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-bones-of-free-upper-limb-point",
+        "kind": "point",
+        "targetId": "bones-of-free-upper-limb",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "hint": "肩から先、上腕骨から手の指までの骨です。",
+        "feedback": "上腕骨から手の指までが自由上肢骨（bones of free upper limb）。肩から先の自由に動く部分です。",
+        "confusions": {
+          "clavicle": "そこは鎖骨で、上肢帯です。自由上肢骨はその先、上腕骨から手の指までです。",
+          "scapula": "そこは肩甲骨で、上肢帯です。自由上肢骨はその先、上腕骨から手の指までです。",
+          "pectoral-girdle": "そこは上肢帯（鎖骨と肩甲骨）です。自由上肢骨はその先、上腕骨から手の指までです。",
+          "ribs": "そこは肋骨です。自由上肢骨は腕の骨です。"
+        },
+        "generic": "上肢帯は鎖骨と肩甲骨（腕を体幹につなぐ帯）、自由上肢骨は上腕骨から手の指まで（肩から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-bones-of-free-upper-limb-locate",
+        "kind": "locate",
+        "targetId": "bones-of-free-upper-limb",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "choices": [
+          "bones-of-free-upper-limb",
+          "pectoral-girdle",
+          "humerus",
+          "bones-of-free-lower-limb"
+        ],
+        "hint": "肩から先、上腕骨から手の指までの骨です。",
+        "feedback": "上腕骨から手の指までが自由上肢骨（bones of free upper limb）。肩から先の自由に動く部分です。",
+        "confusions": {
+          "pectoral-girdle": "上肢帯は鎖骨と肩甲骨です。光っているのはその先、上腕骨から手の指まで全体です。",
+          "humerus": "上腕骨は自由上肢骨の1つです。光っているのは上腕骨から手の指までの全体です。",
+          "bones-of-free-lower-limb": "自由下肢骨は脚の骨です。光っているのは腕の骨です。"
+        },
+        "generic": "上肢帯は鎖骨と肩甲骨（腕を体幹につなぐ帯）、自由上肢骨は上腕骨から手の指まで（肩から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-hip-bone-point",
+        "kind": "point",
+        "targetId": "hip-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "femur"
+        ],
+        "hint": "脚を体幹につなぐ、骨盤の左右の大きな骨です。",
+        "feedback": "骨盤の左右の大きな骨が寛骨（hip bone）。下肢帯として、脚（自由下肢骨）を体幹につなぎます。",
+        "confusions": {
+          "femur": "そこは大腿骨で、自由下肢骨の1つです。寛骨はその上、骨盤の左右の骨です。",
+          "bones-of-free-lower-limb": "そこは自由下肢骨です。寛骨はその付け根、骨盤の左右の骨です。",
+          "sacrum": "そこは仙骨（脊柱）です。寛骨は仙骨の左右の大きな骨です。"
+        },
+        "generic": "下肢帯は寛骨（脚を体幹につなぐ帯）、自由下肢骨は大腿骨から足の指まで（股関節から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-hip-bone-locate",
+        "kind": "locate",
+        "targetId": "hip-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "femur"
+        ],
+        "choices": [
+          "hip-bone",
+          "bones-of-free-lower-limb",
+          "pectoral-girdle",
+          "sacrum"
+        ],
+        "hint": "脚を体幹につなぐ、骨盤の左右の大きな骨です。",
+        "feedback": "骨盤の左右の大きな骨が寛骨（hip bone）。下肢帯として、脚（自由下肢骨）を体幹につなぎます。",
+        "confusions": {
+          "bones-of-free-lower-limb": "自由下肢骨は大腿骨から足の指までです。光っているのはその付け根、骨盤の左右の骨です。",
+          "pectoral-girdle": "上肢帯は腕の帯（鎖骨と肩甲骨）です。光っているのは脚の帯、骨盤の左右の骨です。",
+          "sacrum": "仙骨は骨盤の後ろのまん中の骨で、脊柱に入ります。光っているのはその左右の骨です。"
+        },
+        "generic": "下肢帯は寛骨（脚を体幹につなぐ帯）、自由下肢骨は大腿骨から足の指まで（股関節から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-bones-of-free-lower-limb-point",
+        "kind": "point",
+        "targetId": "bones-of-free-lower-limb",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "femur"
+        ],
+        "hint": "股関節から先、大腿骨から足の指までの骨です。",
+        "feedback": "大腿骨から足の指までが自由下肢骨（bones of free lower limb）。股関節から先の自由に動く部分です。",
+        "confusions": {
+          "hip-bone": "そこは寛骨で、下肢帯です。自由下肢骨はその先、大腿骨から足の指までです。",
+          "sacrum": "そこは仙骨（脊柱）です。自由下肢骨は脚の骨です。"
+        },
+        "generic": "下肢帯は寛骨（脚を体幹につなぐ帯）、自由下肢骨は大腿骨から足の指まで（股関節から先の自由に動く骨）。"
+      },
+      {
+        "id": "p-bones-of-free-lower-limb-locate",
+        "kind": "locate",
+        "targetId": "bones-of-free-lower-limb",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "femur"
+        ],
+        "choices": [
+          "bones-of-free-lower-limb",
+          "hip-bone",
+          "femur",
+          "bones-of-free-upper-limb"
+        ],
+        "hint": "股関節から先、大腿骨から足の指までの骨です。",
+        "feedback": "大腿骨から足の指までが自由下肢骨（bones of free lower limb）。股関節から先の自由に動く部分です。",
+        "confusions": {
+          "hip-bone": "寛骨は下肢帯（骨盤の左右の骨）です。光っているのはその先、大腿骨から足の指までです。",
+          "femur": "大腿骨は自由下肢骨の1つです。光っているのは大腿骨から足の指までの全体です。",
+          "bones-of-free-upper-limb": "自由上肢骨は腕の骨です。光っているのは脚の骨です。"
+        },
+        "generic": "下肢帯は寛骨（脚を体幹につなぐ帯）、自由下肢骨は大腿骨から足の指まで（股関節から先の自由に動く骨）。"
+      }
+    ]
+  }
 }
