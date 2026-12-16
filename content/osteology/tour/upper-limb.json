@@ -98,6 +98,56 @@
       ]
     },
     {
+      "id": "forearm",
+      "kind": "intro",
+      "title": "親指側と小指側",
+      "cue": "手のひらを前に向けた姿勢で、親指側（外側）が橈骨、小指側（内側）が尺骨。親指の付け根から肘へ、橈骨をたどりましょう。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "radius"
+      ],
+      "more": [
+        "前腕の骨は、まず手のひらの向きを確かめてから見分けます。手のひらが前なら、親指は外側を向きます。",
+        "「上肢と下肢をくらべる」で、下腿の脛骨・腓骨と対にします。"
+      ],
+      "alt": [
+        {
+          "id": "ulna",
+          "label": "小指側の尺骨",
+          "glow": [
+            "ulna"
+          ],
+          "view": "front",
+          "cue": "小指の付け根から肘へたどると尺骨。肘の後ろの出っ張り（肘頭。ひじの先）は尺骨の上の端です。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "glow": [
+            "ulna"
+          ],
+          "view": "back",
+          "cue": "後ろから見ると、肘の先の出っ張りが尺骨の肘頭。画面の左右は入れかわって見えますが、小指側（内側）が尺骨なのは変わりません。"
+        },
+        {
+          "id": "radius",
+          "label": "親指側の橈骨",
+          "glow": [
+            "radius"
+          ],
+          "view": "front",
+          "cue": "親指側が橈骨。肘頭を持たないほうの骨です。"
+        }
+      ]
+    },
+    {
       "id": "hand",
       "kind": "intro",
       "title": "手",
@@ -209,7 +259,12 @@
       ],
       "hint": "解剖学的正位（手のひらが前）で、小指側（内側）にあるのはどちら？",
       "feedback": "小指側（内側）の骨は ulna（尺骨）。親指側は radius（橈骨）です。",
-      "generic": "前腕は親指側が radius（橈骨）、小指側が ulna（尺骨）。上腕は humerus（上腕骨）1本です。"
+      "generic": "前腕は親指側が radius（橈骨）、小指側が ulna（尺骨）。上腕は humerus（上腕骨）1本です。",
+      "confusions": {
+        "radius": "radius（橈骨）は親指側（外側）の骨です。光っているのは小指側（内側）で、肘の後ろに出っ張り（肘頭）がある骨です。",
+        "humerus": "humerus（上腕骨）は肘より上の1本です。光っているのは肘から下の前腕の骨です。",
+        "clavicle": "clavicle（鎖骨）は首の付け根の横に渡る骨です。光っているのは前腕の骨です。"
+      }
     },
     {
       "id": "c-scapula",
@@ -256,7 +311,12 @@
       ],
       "hint": "ラテン語の umerus（肩）から。",
       "feedback": "上腕骨は英語で humerus。",
-      "generic": "上腕骨＝humerus、大腿骨＝femur、橈骨＝radius、尺骨＝ulna。"
+      "generic": "上腕骨＝humerus、大腿骨＝femur、橈骨＝radius、尺骨＝ulna。",
+      "confusions": {
+        "femur": "femur は大腿骨（太ももの骨）。上腕骨は humerus です。",
+        "radius": "radius は前腕の親指側の橈骨。上腕骨は肘より上の humerus です。",
+        "ulna": "ulna は前腕の小指側の尺骨。上腕骨は肘より上の humerus です。"
+      }
     },
     {
       "id": "c-metacarpals",
@@ -281,7 +341,132 @@
       ],
       "hint": "meta-（その次）＋ carpal（手根）。",
       "feedback": "metacarpals は中手骨。手根骨の次、手のひらの5本の骨です。",
-      "generic": "carpal bones＝手根骨、metacarpals＝中手骨、phalanges＝指骨。足は tarsal・metatarsal です。"
+      "generic": "carpal bones＝手根骨、metacarpals＝中手骨、phalanges＝指骨。足は tarsal・metatarsal です。",
+      "confusions": {
+        "carpal-bones": "手根骨は carpal bones（手首の8個）。metacarpals は meta-（先の）＋carpal で、手根骨の先の中手骨です。",
+        "phalanges-hand": "指骨は phalanges（指の骨14個）。metacarpals は手のひらの中手骨5本です。",
+        "metatarsals": "metatarsals は足の中足骨。carpal（手首）がつくのが手、tarsal（足首）がつくのが足です。"
+      }
     }
-  ]
+  ],
+  "practiceBank": {
+    "id": "forearm",
+    "title": "前腕の骨を指し分ける",
+    "goal": "橈骨と尺骨を、手のひらの向きと肘頭から自力で指し分ける",
+    "terms": [
+      "radius",
+      "ulna"
+    ],
+    "size": 3,
+    "checks": [
+      {
+        "id": "p-radius-point",
+        "kind": "point",
+        "targetId": "radius",
+        "scope": "whole",
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "hint": "手のひらは前向き。親指側（外側）の骨です。",
+        "feedback": "親指側（外側）が橈骨（radius）。肘頭を持たないほうの骨です。",
+        "confusions": {
+          "ulna": "そこは尺骨（小指側）。手のひらが前のとき、親指は外側を向きます。橈骨はその親指側の骨です。",
+          "humerus": "そこは上腕骨（肘より上）。橈骨は前腕の親指側の骨です。"
+        },
+        "generic": "手のひらを前に向けた姿勢で、親指側（外側）が橈骨、小指側（内側）が尺骨。肘の後ろの出っ張り（肘頭）は尺骨です。"
+      },
+      {
+        "id": "p-radius-locate",
+        "kind": "locate",
+        "targetId": "radius",
+        "scope": "whole",
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontLeft"
+        ],
+        "prompt": "光った骨の名前は？（右腕・手のひらは前向き）",
+        "choices": [
+          "radius",
+          "ulna",
+          "humerus",
+          "fibula"
+        ],
+        "hint": "手のひらは前向き。親指側（外側）の骨です。",
+        "feedback": "親指側（外側）が橈骨（radius）。肘頭を持たないほうの骨です。",
+        "confusions": {
+          "ulna": "尺骨は小指側（内側）で、肘の後ろに肘頭があります。光っているのは親指側の骨です。",
+          "humerus": "上腕骨は肘より上の1本。光っているのは肘から下の前腕の骨です。",
+          "fibula": "腓骨は下腿（すね）の外側の細い骨。光っているのは前腕（腕）の骨です。"
+        },
+        "generic": "手のひらを前に向けた姿勢で、親指側（外側）が橈骨、小指側（内側）が尺骨。肘の後ろの出っ張り（肘頭）は尺骨です。"
+      },
+      {
+        "id": "p-ulna-point",
+        "kind": "point",
+        "targetId": "ulna",
+        "scope": "whole",
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "view": "back",
+        "practiceViews": [
+          "frontLeft",
+          "backRight"
+        ],
+        "hint": "手のひらは前向き。小指側（内側）で、肘の後ろに出っ張りがある骨です。",
+        "feedback": "小指側（内側）が尺骨（ulna）。肘の後ろの出っ張り（肘頭）は尺骨の上の端です。",
+        "confusions": {
+          "radius": "そこは橈骨（親指側）。後ろから見ると画面の左右が入れかわります。肘の先の出っ張り（肘頭）から下へ続く骨が尺骨です。",
+          "humerus": "そこは上腕骨（肘より上）。尺骨は肘頭から小指側へ続く前腕の骨です。"
+        },
+        "generic": "手のひらを前に向けた姿勢で、親指側（外側）が橈骨、小指側（内側）が尺骨。肘の後ろの出っ張り（肘頭）は尺骨です。"
+      },
+      {
+        "id": "p-ulna-locate",
+        "kind": "locate",
+        "targetId": "ulna",
+        "scope": "whole",
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "view": "back",
+        "practiceViews": [
+          "frontLeft",
+          "backRight"
+        ],
+        "prompt": "光った骨の名前は？（右腕・手のひらは前向き）",
+        "choices": [
+          "ulna",
+          "radius",
+          "humerus",
+          "tibia"
+        ],
+        "hint": "手のひらは前向き。小指側（内側）で、肘の後ろに出っ張りがある骨です。",
+        "feedback": "小指側（内側）が尺骨（ulna）。肘の後ろの出っ張り（肘頭）は尺骨の上の端です。",
+        "confusions": {
+          "radius": "橈骨は親指側（外側）。光っているのは、肘の後ろの肘頭から小指側へ続く骨です。",
+          "humerus": "上腕骨は肘より上の1本。光っているのは肘から下の前腕の骨です。",
+          "tibia": "脛骨は下腿（すね）の内側の太い骨。光っているのは前腕（腕）の骨です。"
+        },
+        "generic": "手のひらを前に向けた姿勢で、親指側（外側）が橈骨、小指側（内側）が尺骨。肘の後ろの出っ張り（肘頭）は尺骨です。"
+      }
+    ]
+  }
 }

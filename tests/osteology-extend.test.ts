@@ -233,3 +233,28 @@ describe("E 胸郭", async () => {
     for (const check of bank.checks.filter((c) => c.kind === "locate")) for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
   });
 });
+
+describe("E 上肢", async () => {
+  const upper = (await import("../content/osteology/tour/upper-limb.json")).default as unknown as Lesson;
+  const bank = upper.practiceBank!;
+
+  it("初回の5問・revision はそのまま。足した節は「親指側と小指側」だけ（本人の右の前腕と手に寄せる）", () => {
+    expect(upper.checks.map((c) => c.id)).toEqual(["c-clavicle", "c-ulna", "c-scapula", "c-humerus", "c-metacarpals"]);
+    expect(upper.revision).toBe(1);
+    expect(upper.steps.map((s) => s.id)).toEqual(["limb", "girdle", "arm", "forearm", "hand", "recall", "wrap"]);
+    const forearm = upper.steps.find((s) => s.id === "forearm")!;
+    expect(forearm).toMatchObject({ side: "right", glow: ["radius"] });
+    expect(forearm.focus).toContain("phalanges-hand");
+    expect(lessonProblems(upper)).toEqual([]);
+  });
+
+  it("練習は橈骨・尺骨。模型→名前は手のひらの向きを書き、腕と脚の骨を区別させる", () => {
+    expect(bank.terms).toEqual(["radius", "ulna"]);
+    for (const check of bank.checks) expect(check.side).toBe("right");
+    for (const check of bank.checks.filter((c) => c.kind === "locate")) {
+      expect(check.prompt).toContain("手のひらは前向き");
+      for (const id of check.choices!) if (id !== check.targetId) expect(check.confusions![id]).toBeTruthy();
+    }
+    expect(bank.checks.find((c) => c.id === "p-ulna-point")!.confusions!.radius).toContain("肘頭");
+  });
+});
