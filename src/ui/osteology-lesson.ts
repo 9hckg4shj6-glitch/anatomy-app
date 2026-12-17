@@ -349,7 +349,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const nextName = (id: string): HTMLElement | string => {
     const at = names.findIndex((name) => name.id === id);
     const following = names[at + 1];
-    return following ? h("button", { class: "ghost-button ost-guide-next", type: "button", onClick: () => pick(following.id) }, `次の骨：${following.ja}`) : "";
+    return following ? h("button", { class: "ghost-button ost-guide-next", type: "button", onClick: () => pick(following.id) }, `次の骨：${following.ja} ›`) : "";
   };
   const rows = names.map((name, i) => h("button", {
     class: "ost-name", type: "button", "aria-pressed": "false",
@@ -470,14 +470,20 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
  * その間に説明の頭（約260px）が入るだけページを送る（3Dはなるべく残す。src/ui/model.ts の reveal と同じ考え）。
  * 欄だけが流れる画面（PC など）では欄を送る
  */
-function revealBelow(box: HTMLElement): void {
+function revealBelow(box: HTMLElement, again = true): void {
   requestAnimationFrame(() => {
     const rect = box.getBoundingClientRect();
-    if (!rect.height) return;
+    if (!box.isConnected || !rect.height) return;
     const panel = box.closest<HTMLElement>(".panel");
-    const foot = panel?.querySelector(".nav-row:last-child")?.getBoundingClientRect().top ?? innerHeight;
+    const footRect = panel?.querySelector(".nav-row:last-child")?.getBoundingClientRect();
+    const foot = footRect?.top ?? innerHeight;
+    // ［次の骨］は、説明が下の帯にかかる間、帯のすぐ上に留める（.ost-guide-next の sticky。375×548 では説明と一緒に収まらない）
+    box.style.setProperty("--ost-foot", `${Math.round(footRect?.height ?? 0)}px`);
     const stage = document.getElementById("stage")?.getBoundingClientRect();
-    const top = stage && stage.bottom < innerHeight / 2 + 100 ? stage.bottom : 0;
+    // 3Dの下の境目の帯（つまみ）も3Dの側に数える（説明の頭が帯に隠れないように）
+    const splitter = document.querySelector(".splitter")?.getBoundingClientRect();
+    const stageBottom = stage && splitter && splitter.height > 0 && Math.abs(splitter.top - stage.bottom) < 4 ? splitter.bottom : stage?.bottom ?? 0;
+    const top = stage && stage.bottom < innerHeight / 2 + 100 ? stageBottom : 0;
     const below = rect.top + Math.min(rect.height, 260) - Math.min(foot, innerHeight);
     const above = top + 8 - rect.top;
     const need = below > 0 ? Math.min(below, -above) : above > 0 ? -above : 0;
@@ -485,6 +491,8 @@ function revealBelow(box: HTMLElement): void {
     const scroller = panel && panel.scrollHeight > panel.clientHeight && getComputedStyle(panel).overflowY !== "visible" ? panel : window;
     const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
     scroller.scrollBy({ top: need, behavior: still ? "auto" : "smooth" });
+    // 送ると凡例の上の「下にあと○語」が消えて中身が上へずれる（countHidden）。送り終えたころにもう一度だけ確かめる
+    if (again) setTimeout(() => revealBelow(box, false), still ? 150 : 500);
   });
 }
 
