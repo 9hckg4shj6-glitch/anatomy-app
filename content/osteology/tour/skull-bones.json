@@ -64,6 +64,16 @@
             "skull"
           ],
           "cue": "脳頭蓋は頭の上と後ろ、顔面頭蓋は顔の前と下です。"
+        },
+        {
+          "id": "calvaria",
+          "label": "頭蓋冠を光らせる",
+          "glow": [
+            "calvaria"
+          ],
+          "termId": "calvaria",
+          "view": "frontRight",
+          "cue": "脳頭蓋の上の丸天井が頭蓋冠（calvaria）。前頭骨・頭頂骨・後頭骨などがつながった屋根で、1個の骨の名前ではありません。"
         }
       ]
     },

@@ -405,7 +405,14 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
       if (reset) pick(null, false);
       if (example) head.replaceChildren(termHead(example));
       else if (alt.bone) head.replaceChildren();
+      // 全身をめぐるレッスンで凡例に無い骨（胸郭・骨盤・肋骨弓など）を光らせたら、その骨の説明と語源も出す
+      if (example && lesson.kind === "tour" && guideOf(example.id)) {
+        etym.replaceChildren(guideBox(example), etymLine(example));
+        revealBelow(etym);
+      }
       const next = switchTo(state, alt);
+      // 色分けの節で、光らせる語の無い切りかえ（向き）は節の光らせ方に戻す（胸郭をまとめて光らせたあとに向きを変えたら色分けだけに）
+      if (lesson.kind === "tour" && names.length && !alt.glow && !alt.plain) next.glow = step.glow ?? [];
       // 光らせる語のある切りかえ・色を消す切りかえ（plain）は色分けをやめ、光らせる語の無い切りかえ（向き）は色分けのまま。
       // 色を消している間は凡例の色の点も隠す（色ではなく場所で思い出す）
       const painted = alt.plain || alt.glow?.length ? null : paint.length ? paint : next.paint;

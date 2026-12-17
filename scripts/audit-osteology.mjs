@@ -437,6 +437,10 @@ export function audit(data = loadData()) {
     if (lesson.kind === "tour") {
       // 凡例に出る骨には骨の説明（content/osteology/bone-guide.json）がある
       for (const id of lesson.steps.flatMap((s) => s.names ?? [])) if (!data.guide?.[id]) errors.push(`${entry.id}: 骨の説明が無い: ${id}`);
+      // 切りかえでその語を光らせて見せる骨（胸郭・骨盤・肋骨弓など。部位は除く）にも説明がある
+      for (const alt of lesson.steps.flatMap((s) => s.alt ?? [])) {
+        if (alt.termId && alt.glow?.includes(alt.termId) && !byId.get(alt.termId)?.of && !data.guide?.[alt.termId]) errors.push(`${entry.id}: 骨の説明が無い（切りかえ ${alt.id}）: ${alt.termId}`);
+      }
       for (const check of lesson.checks) {
         asked.add(check.targetId);
         if (check.kind === "point") continue;

@@ -15,6 +15,27 @@ describe("骨の説明", () => {
     expect(missing).toEqual([]);
   });
 
+  it("凡例に無い骨のまとまり（胸郭・骨盤・頭蓋冠・肋骨弓・隆椎・種子骨・浮遊肋）は、切りかえで光らせて説明を出す", async () => {
+    const shown = new Map<string, string>();
+    const missing: string[] = [];
+    for (const entry of catalog) {
+      const { lesson } = await loadLesson(entry.id);
+      if (lesson?.kind !== "tour") continue;
+      for (const step of lesson.steps) {
+        for (const alt of ("alt" in step ? step.alt : undefined) ?? []) {
+          if (!alt.termId || !alt.glow?.includes(alt.termId) || termById.get(alt.termId)?.of) continue;
+          shown.set(alt.termId, `${lesson.id}/${step.id}`);
+          if (!guideOf(alt.termId)) missing.push(`${lesson.id}/${step.id}/${alt.id}: ${alt.termId}`);
+        }
+      }
+    }
+    expect(missing).toEqual([]);
+    expect(Object.fromEntries(shown)).toMatchObject({
+      "thoracic-cage": "thorax/cage", "costal-arch": "thorax/ribs", "floating-ribs": "thorax/ribs", pelvis: "lower-limb/pelvis",
+      "sesamoid-bones": "lower-limb/leg", calvaria: "skull-bones/skull", "vertebra-prominens": "spine/letters",
+    });
+  });
+
   it("説明の語は骨格系の骨（部位ではない）で、3つの文がそろい、短い", () => {
     for (const [id, guide] of Object.entries(boneGuides)) {
       const term = termById.get(id);

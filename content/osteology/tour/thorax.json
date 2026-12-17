@@ -57,6 +57,16 @@
           "label": "後ろから見る",
           "view": "back",
           "cue": "後ろでは、肋骨が胸椎の左右につきます。"
+        },
+        {
+          "id": "cage",
+          "label": "胸郭をまとめて光らせる",
+          "glow": [
+            "thoracic-cage"
+          ],
+          "termId": "thoracic-cage",
+          "view": "frontRight",
+          "cue": "胸椎・肋骨・肋軟骨・胸骨をまとめて胸郭（thoracic cage）と呼びます。名前を押すと色分けに戻ります。"
         }
       ]
     },
@@ -109,6 +119,16 @@
           "termId": "floating-ribs",
           "view": "back",
           "cue": "第11・第12肋骨は、前の端がどこにもつかない浮遊肋（floating ribs）。仮肋の一部です。"
+        },
+        {
+          "id": "arch",
+          "label": "肋骨弓を光らせる",
+          "glow": [
+            "costal-arch"
+          ],
+          "termId": "costal-arch",
+          "view": "front",
+          "cue": "第7〜第10肋軟骨が連なった、胸の前の下のふちが肋骨弓（costal arch）。体の表から触れます。"
         },
         {
           "id": "back",

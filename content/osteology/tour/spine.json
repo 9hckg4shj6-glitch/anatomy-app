@@ -80,6 +80,31 @@
       "more": [
         "胸椎は Th と書くこともあります。仙骨は sacrum の S。",
         "胸椎と肋骨はどちらも12。胸椎の1つ1つに左右の肋骨がつきます。"
+      ],
+      "alt": [
+        {
+          "id": "prominens",
+          "label": "隆椎（C7）を光らせる",
+          "glow": [
+            "vertebra-prominens"
+          ],
+          "termId": "vertebra-prominens",
+          "view": "back",
+          "focus": [
+            "cervical-vertebrae"
+          ],
+          "cue": "頚椎の7番目 C7 は隆椎（vertebra prominens）。首を前に曲げると、首のつけ根でいちばん出っぱる骨です。"
+        },
+        {
+          "id": "column",
+          "label": "脊柱の全体に戻す",
+          "glow": [],
+          "view": "back",
+          "focus": [
+            "vertebral-column"
+          ],
+          "cue": ""
+        }
       ]
     },
     {

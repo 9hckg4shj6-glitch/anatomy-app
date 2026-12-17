@@ -73,6 +73,16 @@
           "label": "後ろから見る",
           "view": "back",
           "cue": "後ろから見ると、左右の寛骨の間に仙骨がはさまっています。"
+        },
+        {
+          "id": "pelvis",
+          "label": "骨盤をまとめて光らせる",
+          "glow": [
+            "pelvis"
+          ],
+          "termId": "pelvis",
+          "view": "front",
+          "cue": "寛骨・仙骨・尾骨をまとめて骨盤（pelvis）と呼びます。名前を押すと色分けに戻ります。"
         }
       ]
     },
@@ -106,6 +116,19 @@
           "label": "横から見る",
           "view": "right",
           "cue": "横から見ると、膝蓋骨が膝の前にのっています。"
+        },
+        {
+          "id": "sesamoid",
+          "label": "種子骨を光らせる",
+          "glow": [
+            "sesamoid-bones"
+          ],
+          "termId": "sesamoid-bones",
+          "view": "frontRight",
+          "focus": [
+            "bones-of-free-lower-limb"
+          ],
+          "cue": "膝蓋骨のように腱の中にできる骨が種子骨（sesamoid bones）。母趾のつけ根の足の裏などにも小さいものがあります。"
         }
       ]
     },
