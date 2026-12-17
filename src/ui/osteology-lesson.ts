@@ -14,6 +14,7 @@ import {
 } from "../osteology/session";
 import type { Check, CompareSide, StepView, CompareStep, Lesson, ObserveStep, OrientStep, QuestionStep, RecallStep, Scope, Step, WordStep, WrapStep } from "../osteology/types";
 import { charOf, wordByChar, type BoneWord } from "../osteology/words";
+import { GUIDE_LABELS, guideOf } from "../osteology/guide";
 import { SCOPES } from "../osteology/types";
 import type { ViewName } from "../point-views";
 import type { AppContext } from "./context";
@@ -55,6 +56,18 @@ function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState 
 
 /** 語源の一行（全身をめぐるレッスン。英語の名前の成り立ち） */
 const etymLine = (term: Term): HTMLElement | string => (term.etym ? h("p", { class: "ost-etym" }, h("span", { class: "ost-etym-key" }, "語源"), term.etym) : "");
+
+/**
+ * 骨の説明（content/osteology/bone-guide.json）。どこ・形と目印・はたらきの3行。only で1行だけ（まちがえたときの「形と目印」）。
+ * 説明の無い語（部位など）では何も出さない
+ */
+function guideBox(term: Term, only?: "look"): HTMLElement | string {
+  const guide = guideOf(term.id);
+  if (!guide) return "";
+  const rows = GUIDE_LABELS.filter(([key]) => !only || key === only);
+  return h("dl", { class: "ost-guide", "aria-label": `${term.ja}の説明` },
+    ...rows.flatMap(([key, label]) => [h("dt", {}, label), h("dd", {}, guide[key])]));
+}
 
 /** 骨学の学習の画面に共通の道具（3D・保存・向きの言葉） */
 class Runner {
@@ -332,6 +345,12 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   if (paint.length) state.paint = paint;
   let picked: string | null = null;
   const etym = h("div", { class: "ost-name-etym", "aria-live": "polite" });
+  // 凡例の順に1つずつ説明を読む（選んだ骨の次の名前へ。最後の骨では出さない）
+  const nextName = (id: string): HTMLElement | string => {
+    const at = names.findIndex((name) => name.id === id);
+    const following = names[at + 1];
+    return following ? h("button", { class: "ghost-button ost-guide-next", type: "button", onClick: () => pick(following.id) }, `次の骨：${following.ja}`) : "";
+  };
   const rows = names.map((name, i) => h("button", {
     class: "ost-name", type: "button", "aria-pressed": "false",
     onClick: () => pick(picked === name.id ? null : name.id),
@@ -348,7 +367,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     const name = id ? termById.get(id) : undefined;
     for (const [i, row] of rows.entries()) row.setAttribute("aria-pressed", String(names[i].id === id));
     head.replaceChildren(name ? termHead(name) : term ? termHead(term) : "");
-    etym.replaceChildren(name ? etymLine(name) : "");
+    etym.replaceChildren(...(name ? [guideBox(name), nextName(name.id), etymLine(name)] : []));
+    if (name) revealBelow(etym);
     if (!redraw) {
       zoomBox.replaceChildren();
       return;
@@ -417,7 +437,9 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     altCue,
     namesMore,
     namesBox ?? "",
-    names.length ? h("p", { class: "muted ost-names-note" }, "名前を押すか3Dの骨をタップすると、その骨が光り、英語の発音と語源が出ます。") : "",
+    names.length ? h("p", { class: "muted ost-names-note" }, names.some((name) => guideOf(name.id))
+      ? "名前を押すか3Dの骨をタップすると、その骨が光り、どこにあるか・形と目印・はたらきと、英語の発音・語源が出ます。"
+      : "名前を押すか3Dの骨をタップすると、その骨が光り、英語の発音と語源が出ます。") : "",
     etym,
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
@@ -434,6 +456,29 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   ctx.viewer.onPick = null;
   runner.clearTools();
   return nav;
+}
+
+/**
+ * 凡例の下に出した骨の説明を見える所まで送る。スマホでは3Dが上に留まり、下に「前へ・次へ」の帯があるので、
+ * その間に説明の頭（約260px）が入るだけページを送る（3Dはなるべく残す。src/ui/model.ts の reveal と同じ考え）。
+ * 欄だけが流れる画面（PC など）では欄を送る
+ */
+function revealBelow(box: HTMLElement): void {
+  requestAnimationFrame(() => {
+    const rect = box.getBoundingClientRect();
+    if (!rect.height) return;
+    const panel = box.closest<HTMLElement>(".panel");
+    const foot = panel?.querySelector(".nav-row:last-child")?.getBoundingClientRect().top ?? innerHeight;
+    const stage = document.getElementById("stage")?.getBoundingClientRect();
+    const top = stage && stage.bottom < innerHeight / 2 + 100 ? stage.bottom : 0;
+    const below = rect.top + Math.min(rect.height, 260) - Math.min(foot, innerHeight);
+    const above = top + 8 - rect.top;
+    const need = below > 0 ? Math.min(below, -above) : above > 0 ? -above : 0;
+    if (!need) return;
+    const scroller = panel && panel.scrollHeight > panel.clientHeight && getComputedStyle(panel).overflowY !== "visible" ? panel : window;
+    const still = typeof matchMedia === "function" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+    scroller.scrollBy({ top: need, behavior: still ? "auto" : "smooth" });
+  });
 }
 
 /**
@@ -1092,7 +1137,7 @@ async function feedback(
     const assist = wrong && mode !== "assist" && japaneseCheck(original) ? button("日本語で確かめる", "assist") : "";
     const extra = [
       // まちがえたときは、語源・全体の並び・正解の根拠を後ろに（説明の重なりは除く）
-      ...(wrong ? [termHead(term), tour ? etymLine(term) : "", clue !== check.generic ? h("p", {}, check.generic) : "", h("p", {}, check.feedback)] : []),
+      ...(wrong ? [termHead(term), tour ? guideBox(term, "look") : "", tour ? etymLine(term) : "", clue !== check.generic ? h("p", {}, check.generic) : "", h("p", {}, check.feedback)] : []),
     ];
     showPanel(ctx, header,
       banner,
@@ -1158,10 +1203,13 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   void runner.show(restState(lesson, step, step.glow ?? (tour ? lesson.targetIds : lesson.targetIds.filter((id) => boneOfTerm(id) === wrapBone))));
   // 目印の名前（3Dの部位をタップしても）で、その目印を教えた節の向きでもう一度見る
   const zoomBox = h("div", { class: "ost-zoom-box" });
+  // 全身めぐりは、骨の説明（どこ・形と目印・はたらき）も
+  const guide = h("div", { class: "ost-name-etym" });
   const focusTerm = (id: string) => {
     const term = termById.get(id)!;
     const taught = teachState(lesson, id);
     detail.textContent = `${term.ja}（${term.en}）：${taught.cue}`;
+    if (tour) guide.replaceChildren(guideBox(term));
     // 全身めぐりは、その骨へ寄って周囲と見る（C1。教えた節の見せ方を基準に）
     if (tour) zoomBox.replaceChildren(zoomTo(runner, taught.state, id, { paint: null }));
     else void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });
@@ -1207,6 +1255,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     h("div", { class: "ost-chips", role: "group", "aria-label": `${noun}をもう一度見る` },
       ...lesson.targetIds.map((id) => h("button", { class: "chip", type: "button", onClick: () => focusTerm(id) }, termById.get(id)!.ja, h("span", { class: "ost-chip-en", lang: "en" }, termById.get(id)!.en)))),
     detail,
+    guide,
     zoomBox,
     ...(step.more ?? []).map((text) => h("p", { class: "muted" }, text)),
     h("div", { class: "ost-actions" },

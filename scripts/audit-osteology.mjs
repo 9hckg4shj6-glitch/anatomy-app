@@ -86,7 +86,8 @@ export function loadData() {
   const modelTerms = modelEntries ? new Set(modelEntries.map(([id]) => id)) : null;
   // 語ごとの3Dの部品（骨1本を見せる問題の骨が正解の集まりに入るか・構成する骨を問うかを数える）
   const modelElements = modelEntries ? new Map(modelEntries.map(([id, t]) => [id, t.elements])) : null;
-  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons, regions: index.regions, words: loadWords(), modelTerms, modelElements };
+  const guide = read("content/osteology/bone-guide.json").bones;
+  return { terms, beginnerUnit, pins, views, shelves, onPlates, lessons, regions: index.regions, words: loadWords(), guide, modelTerms, modelElements };
 }
 
 /** 名前の終わりの字から見た形（ピンの形より名前を優先する: 孔・管は通路、窩・面は面、線・縁・稜は線） */
@@ -434,6 +435,8 @@ export function audit(data = loadData()) {
     const names = [...new Set(lesson.steps.flatMap((s) => [...(s.names ?? []), ...(s.pair ?? []).map((side) => side.termId)]))];
     if (lesson.kind === "tour" && JSON.stringify(entry.names ?? []) !== JSON.stringify(names)) errors.push(`${entry.id}: 目次の names が本体の節の names と違う`);
     if (lesson.kind === "tour") {
+      // 凡例に出る骨には骨の説明（content/osteology/bone-guide.json）がある
+      for (const id of lesson.steps.flatMap((s) => s.names ?? [])) if (!data.guide?.[id]) errors.push(`${entry.id}: 骨の説明が無い: ${id}`);
       for (const check of lesson.checks) {
         asked.add(check.targetId);
         if (check.kind === "point") continue;
