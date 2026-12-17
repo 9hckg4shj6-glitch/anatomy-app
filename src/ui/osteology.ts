@@ -2,6 +2,7 @@ import { termById } from "../content";
 import { db } from "../db";
 import { h } from "../dom";
 import { catalog, checksOf, isLessonId, isMainEntry, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
+import { boneGuides } from "../osteology/guide";
 import { dueInReview, progressKey } from "../osteology/progress";
 import {
   bankConfirmed, lastConfusion, lessonState, missedChecks, parseProgress, pickNow, pickRecheck, practiceTitle, recheckChecks, type LessonState, type Progress,
@@ -19,6 +20,8 @@ import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } f
 export async function osteologyScreen(ctx: AppContext, arg: string): Promise<void> {
   const [kind = "", lessonId = "", mode = ""] = arg.split("/");
   if (!kind) return top(ctx);
+  // 骨の説明の一覧（読むだけ。開いたときに読む）。"bones/<語ID>" はその骨を開いて出す（説明の無い語・形の違う ID は開かない）
+  if (kind === "bones") return (await import("./osteology-bones")).bonesScreen(ctx, isLessonId(lessonId) ? lessonId : "");
   if ((kind !== "lesson" && kind !== "practice") || !isLessonId(lessonId) || (kind === "practice" && !isPractice(mode))) return unavailable(ctx);
   const { lesson } = await loadLesson(lessonId);
   if (ctx.signal.aborted) return;
@@ -96,6 +99,8 @@ async function top(ctx: AppContext): Promise<void> {
     h("p", { class: "muted" }, "全身の骨を、頭から足まで地域ごとにめぐり、骨の名前を日本語と英語で結びつけよう。1つのレッスンは約5分。"),
     nowCard(now.status, now.state, started),
     again,
+    // 骨の説明の一覧（地域ごと・名前で探す。読むだけ）
+    h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/bones" }, `骨の説明を一覧で読む（${Object.keys(boneGuides).length}語）`),
     ...boneList(list),
     h("p", { class: "muted ost-device-note" }, "レッスンの続きと練習の結果は、この端末に保存します。自分で答えた語は、設定のコースと問い方に合わせて通常の復習にも入ります。"),
   ));

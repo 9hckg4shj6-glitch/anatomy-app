@@ -45,7 +45,7 @@ type Nav = { to: "next" } | { to: "prev" } | { to: "step"; id: string };
 /**
  * 3Dの名前の札（日本語と英語。骨学の学習は、骨の名前を日本語と英語で結んで覚える講座なので、英語をいつも添える）
  */
-const labelOf = (term: Term): { termId: string; text: string } => ({ termId: term.id, text: `${term.ja}  ${term.en}` });
+export const labelOf = (term: Term): { termId: string; text: string } => ({ termId: term.id, text: `${term.ja}  ${term.en}` });
 
 /** 全身をめぐるレッスンの、節・問題を出していないときの見せ方（全身で寄せる）。ほかのレッスンは「この骨だけ」 */
 function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState {
@@ -55,13 +55,13 @@ function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState 
 }
 
 /** 語源の一行（全身をめぐるレッスン。英語の名前の成り立ち） */
-const etymLine = (term: Term): HTMLElement | string => (term.etym ? h("p", { class: "ost-etym" }, h("span", { class: "ost-etym-key" }, "語源"), term.etym) : "");
+export const etymLine = (term: Term): HTMLElement | string => (term.etym ? h("p", { class: "ost-etym" }, h("span", { class: "ost-etym-key" }, "語源"), term.etym) : "");
 
 /**
  * 骨の説明（content/osteology/bone-guide.json）。どこ・形と目印・はたらきの3行。only で1行だけ（まちがえたときの「形と目印」）。
  * 説明の無い語（部位など）では何も出さない
  */
-function guideBox(term: Term, only?: "look"): HTMLElement | string {
+export function guideBox(term: Term, only?: "look"): HTMLElement | string {
   const guide = guideOf(term.id);
   if (!guide) return "";
   const rows = GUIDE_LABELS.filter(([key]) => !only || key === only);
@@ -180,7 +180,7 @@ class Runner {
 /**
  * 名前にふりがなを付ける。「外側顆（大腿骨）」のような区別の括弧は読みに入っていないので、ふりがなは括弧の前だけに付け、括弧は後ろに添える
  */
-function rubyName(term: Term, className: string): HTMLElement {
+export function rubyName(term: Term, className: string): HTMLElement {
   const [, base, qualifier] = /^(.*?)(（[^）]*）)?$/.exec(term.ja) ?? [term.ja, term.ja, ""];
   return h("span", { class: className }, h("ruby", {}, base, h("rt", {}, term.yomi)), qualifier ? h("span", { class: "ost-qualifier" }, qualifier) : "");
 }
@@ -189,7 +189,7 @@ function rubyName(term: Term, className: string): HTMLElement {
  * 語の名前の行（ふりがな・英語・発音）。名前の終わりが形を表す字（窩・切痕など。content/osteology/words.json）なら、
  * 「「窩」とは」を押すとその場で字の意味を開く（授業の節を離れない）
  */
-function termHead(term: Term): HTMLElement {
+export function termHead(term: Term): HTMLElement {
   const word = charOf(term);
   const row = h("div", { class: "ost-term" },
     rubyName(term, "ost-term-ja"),

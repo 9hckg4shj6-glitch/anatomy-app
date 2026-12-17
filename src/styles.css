@@ -3406,6 +3406,21 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-guide dt { margin: 0; padding-top: 2px; color: var(--muted); font-size: 12px; font-weight: 700; white-space: nowrap; }
 .ost-guide dd { margin: 0; }
 .ost-guide-next { margin: 0 0 10px; }
+/* 骨の説明の一覧（#/osteology/bones。src/ui/osteology-bones.ts） */
+.ost-bones-link { display: block; margin: 0 0 12px; text-align: center; }
+.ost-bone-jumps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+.ost-bone-list { margin: 0 0 8px; padding: 2px 0; list-style: none; }
+.ost-bone-list li + li { border-top: 1px solid var(--line); }
+.ost-bone-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; width: 100%; min-height: 48px; padding: 10px 40px 10px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; position: relative; }
+.ost-bone-row::after { content: "＋"; position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--muted); font-size: 14px; }
+.ost-bone-row[aria-expanded="true"]::after { content: "−"; }
+.ost-bone-row[aria-expanded="true"] { background: var(--bg); }
+.ost-bone-ja { font-size: 16px; font-weight: 700; }
+.ost-bone-en { color: var(--muted); font-size: 14px; }
+.ost-bone-detail { padding: 4px 12px 12px; }
+.ost-bone-say { margin: 4px 0 10px; min-height: 40px; }
+.ost-bone-lessons-title { margin: 4px 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
+.ost-bone-lessons .home-list { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 .ost-chip-en { margin-left: 6px; color: var(--muted); font-size: 12px; }
 .prompt-en { margin: 12px 0 4px; font-size: 28px; font-weight: 700; }
 .ost-state.is-done { color: var(--ok-ink); font-weight: 600; }

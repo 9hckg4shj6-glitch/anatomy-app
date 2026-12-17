@@ -1,9 +1,141 @@
 {
-  "about": "骨の説明（全身の骨をめぐるレッスンの凡例で骨を押すと出す）。どこ・形と目印・はたらきの3文。初学者向けに自分の言葉で書いた。docs/骨学の学習-整合.md の「骨の説明」",
+  "about": "骨の説明（全身の骨をめぐるレッスンの凡例で骨を押すと出す）。どこ・形と目印・はたらきの3文。groups は一覧（#/osteology/bones）の地域と並び（どの骨も1回ずつ）。初学者向けに自分の言葉で書いた。docs/骨学の学習-整合.md の「骨の説明」",
   "checked": "2026-12-17",
   "sources": [
     "OpenStax Anatomy and Physiology 2e 第7章・第8章（CC BY 4.0）https://openstax.org/books/anatomy-and-physiology-2e/pages/7-introduction",
     "アプリ内の語の説明（content/terms/skeletal.json の note・placing）"
+  ],
+  "groups": [
+    {
+      "id": "whole",
+      "title": "全身",
+      "bones": [
+        "skull",
+        "vertebral-column",
+        "thoracic-cage",
+        "pectoral-girdle",
+        "bones-of-free-upper-limb",
+        "pelvis",
+        "bones-of-free-lower-limb"
+      ]
+    },
+    {
+      "id": "head",
+      "title": "頭",
+      "bones": [
+        "neurocranium",
+        "viscerocranium",
+        "calvaria",
+        "frontal-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "occipital-bone",
+        "sphenoid-bone",
+        "ethmoid-bone",
+        "maxilla",
+        "mandible",
+        "zygomatic-bone",
+        "nasal-bone",
+        "lacrimal-bone",
+        "palatine-bone",
+        "vomer",
+        "inferior-nasal-concha",
+        "hyoid-bone"
+      ]
+    },
+    {
+      "id": "spine",
+      "title": "脊柱",
+      "bones": [
+        "cervical-vertebrae",
+        "atlas",
+        "axis",
+        "vertebra-prominens",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum",
+        "coccyx"
+      ]
+    },
+    {
+      "id": "thorax",
+      "title": "胸郭",
+      "bones": [
+        "ribs",
+        "true-ribs",
+        "false-ribs",
+        "floating-ribs",
+        "costal-cartilages",
+        "costal-arch",
+        "sternum",
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process"
+      ]
+    },
+    {
+      "id": "upper",
+      "title": "上肢",
+      "bones": [
+        "clavicle",
+        "scapula",
+        "humerus",
+        "radius",
+        "ulna"
+      ]
+    },
+    {
+      "id": "hand",
+      "title": "手",
+      "bones": [
+        "carpal-bones",
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform",
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate",
+        "metacarpals",
+        "phalanges-hand",
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "lower",
+      "title": "下肢",
+      "bones": [
+        "hip-bone",
+        "femur",
+        "patella",
+        "sesamoid-bones",
+        "tibia",
+        "fibula"
+      ]
+    },
+    {
+      "id": "foot",
+      "title": "足",
+      "bones": [
+        "tarsal-bones",
+        "talus",
+        "calcaneus",
+        "navicular",
+        "cuboid",
+        "cuneiforms",
+        "medial-cuneiform",
+        "intermediate-cuneiform",
+        "lateral-cuneiform",
+        "metatarsals",
+        "phalanges-foot",
+        "proximal-phalanges-of-foot",
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot"
+      ]
+    }
   ],
   "bones": {
     "skull": {

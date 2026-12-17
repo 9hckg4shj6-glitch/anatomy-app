@@ -1,7 +1,7 @@
 import guideJson from "../content/osteology/bone-guide.json";
 import { termById } from "../src/content";
 import { catalog, loadLesson } from "../src/osteology/catalog";
-import { boneGuides, GUIDE_LABELS, guideOf } from "../src/osteology/guide";
+import { boneGuides, GUIDE_LABELS, guideGroups, guideLessons, guideMatches, guideOf, guidePlaces } from "../src/osteology/guide";
 
 // 骨の説明（content/osteology/bone-guide.json。docs/骨学の学習.md の「骨の説明」）
 describe("骨の説明", () => {
@@ -66,5 +66,40 @@ describe("骨の説明", () => {
     expect(guideOf("viscerocranium")?.look).toContain("9種15個");
     expect(guideOf("bones-of-free-upper-limb")?.look).toContain("片側30個");
     expect(guideOf("bones-of-free-lower-limb")?.look).toContain("片側30個");
+  });
+});
+
+// 骨の説明の一覧（#/osteology/bones。src/ui/osteology-bones.ts）
+describe("骨の説明の一覧", () => {
+  it("地域は全身・頭・脊柱・胸郭・上肢・手・下肢・足の順で、説明のある骨がみな1回ずつ入る", () => {
+    expect(guideGroups.map((group) => group.title)).toEqual(["全身", "頭", "脊柱", "胸郭", "上肢", "手", "下肢", "足"]);
+    const listed = guideGroups.flatMap((group) => group.bones);
+    expect(new Set(listed).size).toBe(listed.length);
+    expect([...listed].sort()).toEqual(Object.keys(boneGuides).sort());
+  });
+
+  it("骨が出る全身めぐりの節と、その骨を扱うレッスン", async () => {
+    const tours = (await Promise.all(catalog.filter((entry) => entry.kind === "tour").map((entry) => loadLesson(entry.id)))).flatMap(({ lesson }) => (lesson ? [lesson] : []));
+    // 切りかえで光らせる骨は、その節と切りかえの向き
+    expect(guidePlaces(tours, "thoracic-cage")).toEqual([{ lessonId: "thorax", stepId: "cage", stepTitle: "胸郭", view: "frontRight" }]);
+    expect(guidePlaces(tours, "vertebra-prominens")[0]).toMatchObject({ lessonId: "spine", stepId: "letters", view: "back" });
+    // 凡例に出る骨は、出るレッスンを目次の順に。理解を深めるのレッスンは目印を学ぶ骨
+    const scapula = guideLessons(catalog, guidePlaces(tours, "scapula"), "scapula").map((entry) => entry.id);
+    expect(scapula.slice(0, 1)).toEqual(["upper-limb"]);
+    expect(scapula).toContain("scapula-basics");
+    expect(scapula).not.toContain("first-steps");
+    // どの骨にも、少なくとも1つのレッスンがある
+    for (const id of Object.keys(boneGuides)) expect(guideLessons(catalog, guidePlaces(tours, id), id).length, id).toBeGreaterThan(0);
+  });
+
+  it("名前・読み・ローマ字・英語・別名で探せる", () => {
+    expect(guideMatches("pelvis", "骨盤")).toBe(true);
+    expect(guideMatches("pelvis", "こつばん")).toBe(true);
+    expect(guideMatches("pelvis", "kotsuban")).toBe(true);
+    expect(guideMatches("thoracic-cage", "rib cage")).toBe(true);
+    expect(guideMatches("vertebra-prominens", "第7頚椎")).toBe(true);
+    expect(guideMatches("vertebra-prominens", "第7頸椎")).toBe(true);
+    expect(guideMatches("femur", "骨盤")).toBe(false);
+    expect(guideMatches("femur", "  ")).toBe(true);
   });
 });
