@@ -106,7 +106,8 @@ function showCrumbs(name: string): void {
   const lookSystem = name === "look" ? systemById.get(location.hash.split("/")[2] ?? "") : undefined;
   const root = (TAB_ROOTS.has(name) && !lookSystem) || !page;
   document.body.classList.toggle("at-home", root);
-  // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）
+  // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）。
+  // 日英クイズ（#/osteology/english）は解いている間だけ画面の側で隠す（src/ui/osteology-english.ts）
   document.body.classList.toggle("no-tabs", NO_TABS.has(name) || (name === "osteology" && /^#\/osteology\/(lesson|practice)\//.test(location.hash)));
   // はじめにの3語（#/learn/<ID>/try）は、上の帯を「‹ はじめに」と「3語を試す」にする（学ぶから来ていないので）。検索も出さない
   const trial = name === "learn" && location.hash.endsWith("/try");

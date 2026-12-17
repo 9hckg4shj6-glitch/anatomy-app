@@ -16,9 +16,7 @@ import { etymLine, guideBox, labelOf, rubyName } from "./osteology-lesson";
  */
 export async function bonesScreen(ctx: AppContext, openId: string): Promise<void> {
   ctx.hint("");
-  // 全身めぐりのレッスン（骨が出る節と向き・外から見えない骨を知るため。小さい JSON を開いたときに読む）
-  const tours = (await Promise.all(catalog.filter((entry) => entry.kind === "tour").map((entry) => loadLesson(entry.id))))
-    .flatMap(({ lesson }) => (lesson ? [lesson] : []));
+  const tours = await loadTours();
   if (ctx.signal.aborted) return;
   const hidden = seeThroughBones(tours);
   const stage = osteologyStage(ctx, "vertebral-column", []);
@@ -139,15 +137,21 @@ export async function bonesScreen(ctx: AppContext, openId: string): Promise<void
 }
 
 /** 英語の発音（名前は押した行に出ているので、ここは発音だけ。聞けない端末では出さない） */
-function sayButton(term: Term): HTMLElement {
+export function sayButton(term: Term): HTMLElement {
   const button = h("button", { class: "ghost-button ost-bone-say", type: "button", hidden: true, onClick: () => { stopSpeaking(); void speak(term); } },
     h("span", { "aria-hidden": "true" }, "🔊 "), "英語の発音を聞く");
   void canSpeak(term).then((ok) => { button.hidden = !ok; });
   return button;
 }
 
+/** 全身めぐりのレッスン（骨が出る節と向き・外から見えない骨を知るため。小さい JSON を開いたときに読む） */
+export async function loadTours(): Promise<Lesson[]> {
+  return (await Promise.all(catalog.filter((entry) => entry.kind === "tour").map((entry) => loadLesson(entry.id))))
+    .flatMap(({ lesson }) => (lesson ? [lesson] : []));
+}
+
 /** 外から見えない骨（全身めぐりで、周りを薄くして名前を選ぶ問題の骨＝篩骨・涙骨・口蓋骨・鋤骨・下鼻甲介）。一覧でも周りを薄くして光らせる */
-function seeThroughBones(lessons: Lesson[]): Set<string> {
+export function seeThroughBones(lessons: Lesson[]): Set<string> {
   return new Set(lessons.flatMap((lesson) => lesson.checks.filter((check) => check.seeThrough).map((check) => check.targetId)));
 }
 
@@ -155,7 +159,7 @@ function seeThroughBones(lessons: Lesson[]): Set<string> {
 const RIGHT_ONLY = new Set(guideGroups.filter((group) => ["upper", "hand", "lower", "foot"].includes(group.id)).flatMap((group) => group.bones));
 
 /** 一覧で骨を開いたときの3D（全身のまま、その骨に寄せて光らせる。向きは全身めぐりでその骨を見せた向き） */
-function boneState(id: string, places: GuidePlace[], seeThrough: boolean): StageState {
+export function boneState(id: string, places: GuidePlace[], seeThrough: boolean): StageState {
   const view = places.find((place) => place.view !== "top")?.view ?? "frontRight";
   const right = RIGHT_ONLY.has(id);
   const term = termById.get(id)!;

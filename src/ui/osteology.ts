@@ -15,6 +15,7 @@ import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } f
  * 骨学の学習（#/osteology。学ぶの中。docs/骨学の学習.md）。
  * "#/osteology" は入口（今やること・前回迷ったところ）、"#/osteology/lesson/<授業ID>" は授業、
  * "#/osteology/practice/<授業ID>/<all|missed|recheck|try|bank|range>" はもう一度探す練習（range は総まとめの全範囲から復習）。
+ * "#/osteology/bones" は骨の説明の一覧、"#/osteology/english" は骨の名前の日英クイズ。
  * 骨学試験（src/exam*.ts・content/exam.json）には頼らない（読み込みも、名前による公開の条件も使わない）
  */
 export async function osteologyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -22,6 +23,8 @@ export async function osteologyScreen(ctx: AppContext, arg: string): Promise<voi
   if (!kind) return top(ctx);
   // 骨の説明の一覧（読むだけ。開いたときに読む）。"bones/<語ID>" はその骨を開いて出す（説明の無い語・形の違う ID は開かない）
   if (kind === "bones") return (await import("./osteology-bones")).bonesScreen(ctx, isLessonId(lessonId) ? lessonId : "");
+  // 骨の名前の日英クイズ（結果はクイズの中だけ。開いたときに読む）
+  if (kind === "english" && !lessonId) return (await import("./osteology-english")).englishScreen(ctx);
   if ((kind !== "lesson" && kind !== "practice") || !isLessonId(lessonId) || (kind === "practice" && !isPractice(mode))) return unavailable(ctx);
   const { lesson } = await loadLesson(lessonId);
   if (ctx.signal.aborted) return;
@@ -100,7 +103,10 @@ async function top(ctx: AppContext): Promise<void> {
     nowCard(now.status, now.state, started),
     again,
     // 骨の説明の一覧（地域ごと・名前で探す。読むだけ）
-    h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/bones" }, `骨の説明を一覧で読む（${Object.keys(boneGuides).length}語）`),
+    h("div", { class: "ost-top-links" },
+      h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/bones" }, `骨の説明を一覧で読む（${Object.keys(boneGuides).length}語）`),
+      // 骨の名前の日本語と英語を結ぶ4択（骨の説明の一覧と同じ骨）
+      h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/english" }, "骨の名前 日英クイズ（4択）")),
     ...boneList(list),
     h("p", { class: "muted ost-device-note" }, "レッスンの続きと練習の結果は、この端末に保存します。自分で答えた語は、設定のコースと問い方に合わせて通常の復習にも入ります。"),
   ));
