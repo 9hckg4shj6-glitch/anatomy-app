@@ -73,6 +73,9 @@ GLENOHUMERAL = ["plane_elv", "shoulder_elv", "axial_rot"]
 THORAX = ["ground_thorax_tx", "ground_thorax_ty", "ground_thorax_tz", "ground_thorax_rot_x", "ground_thorax_rot_y", "ground_thorax_rot_z"]
 # 鎖骨の目当て（Holzbaur の胸鎖関節の連動。rad / rad）: 後退（clav_prot の負の向き）と挙上
 CLAV_PROT, CLAV_ELEV = -0.242, 0.1025
+# 肩甲骨そのものの動き（肩をすくめる・下げる・前へ出す・寄せる）: 肩甲上腕リズムの鎖骨の角度に足す角度（°）。
+# 正は挙上・前方突出（アプリの girdle・girdle-protract と同じ向き）。肩甲骨は向きを保ったまま鎖骨の外側端について行き、上腕は胸郭に対する向きを保つ
+GIRDLE_EXTRA = ("girdle_elev_r", "girdle_prot_r")
 
 
 def build_xml(out_dir: str) -> str:
@@ -147,7 +150,7 @@ class Arm(Model):
         self.ac = (m.site("AC_clavicle").id, m.site("AC_scapula").id)
         self._kin(self.base)
         self.scap_rest = self._rel(self.b_scapula)
-        self.cache_girdle: dict[float, np.ndarray] = {}
+        self.cache_girdle: dict[tuple, np.ndarray] = {}
         self.cache_gh: dict[tuple, np.ndarray] = {}
         self.last_gh = np.zeros(3)
         self.rest_girdle = np.array([self.base[self._adr(n)] for n in GIRDLE])
@@ -195,36 +198,48 @@ class Arm(Model):
         R = orthonormal((1 - t) * np.array(self.table[lo]["scapula"]["R"]) + t * np.array(self.table[hi]["scapula"]["R"]))
         return R @ self.h0.T @ self.scap_rest
 
-    def _girdle(self, elevation: float) -> np.ndarray:
-        key = round(elevation, 4)
+    def _girdle(self, elevation: float, lift: float = 0.0, forward: float = 0.0) -> np.ndarray:
+        """鎖骨・肩甲骨の角度。lift・forward は肩甲上腕リズムに足す鎖骨の挙上・前方突出（°。GIRDLE_EXTRA）"""
+        key = (round(elevation, 4), round(lift, 4), round(forward, 4))
         if key in self.cache_girdle:
             return self.cache_girdle[key]
-        e = math.radians(elevation)
-        cp = self.rest_girdle[0] + CLAV_PROT * e
-        ce = self.rest_girdle[1] + CLAV_ELEV * e
-        T = self._target_scapula(elevation)
         q = self.base.copy()
         adr = [self._adr(n) for n in GIRDLE]
         sc, ss = self.ac
+        if lift or forward:
+            # 足す動き: リズムで解いた鎖骨の角度から、言われた分だけ確かに動かす（重み 20）。肩甲骨はリズムの解の向きからなるべく変えずについて行く
+            base = self._girdle(elevation)
+            q[adr] = base
+            self._kin(q)
+            T = self._rel(self.b_scapula).copy()
+            cp, ce, w = base[0] + math.radians(forward), base[1] + math.radians(lift), 20.0
+            start = base
+        else:
+            e = math.radians(elevation)
+            cp = self.rest_girdle[0] + CLAV_PROT * e
+            ce = self.rest_girdle[1] + CLAV_ELEV * e
+            T = self._target_scapula(elevation)
+            w = 1.0
+            start = self.last_girdle
 
         def resid(x: np.ndarray) -> np.ndarray:
             q[adr] = x
             self._kin(q)
             gap = self.d.site_xpos[sc] - self.d.site_xpos[ss]
-            return np.concatenate([1000 * gap, (self._rel(self.b_scapula) - T).ravel(), [x[0] - cp, x[1] - ce]])
+            return np.concatenate([1000 * gap, (self._rel(self.b_scapula) - T).ravel(), [w * (x[0] - cp), w * (x[1] - ce)]])
 
-        x = least_squares(resid, self.last_girdle).x
+        x = least_squares(resid, start).x
         self.last_girdle = x
         self.cache_girdle[key] = x
         return x
 
-    def _shoulder(self, q: np.ndarray, plane: float, elevation: float, rotation: float) -> np.ndarray:
+    def _shoulder(self, q: np.ndarray, plane: float, elevation: float, rotation: float, lift: float = 0.0, forward: float = 0.0) -> np.ndarray:
         """胸郭に対する上腕骨の角度（°）から、鎖骨・肩甲骨・肩甲上腕関節の角度を q に入れる"""
         q = q.copy()
-        x = self._girdle(elevation)
+        x = self._girdle(elevation, lift, forward)
         for n, v in zip(GIRDLE, x):
             q[self._adr(n)] = v
-        key = (round(plane, 4), round(elevation, 4), round(rotation, 4))
+        key = (round(plane, 4), round(elevation, 4), round(rotation, 4), round(lift, 4), round(forward, 4))
         gh = self.cache_gh.get(key)
         adr = [self._adr(n) for n in GLENOHUMERAL]
         if gh is None:
@@ -253,9 +268,10 @@ class Arm(Model):
     def pose(self, angles: dict[str, float], q: np.ndarray | None = None) -> np.ndarray:
         """角度（°。今までの名前）を置き、肩・連動する関節を解いた qpos を返す（d.qpos にも入れる）"""
         qpos = self.base.copy() if q is None else q.copy()
-        qpos = self._shoulder(qpos, angles.get("elv_angle_r", 0.0), angles.get("shoulder_elv_r", 0.0), angles.get("shoulder_rot_r", 0.0))
+        qpos = self._shoulder(qpos, angles.get("elv_angle_r", 0.0), angles.get("shoulder_elv_r", 0.0), angles.get("shoulder_rot_r", 0.0),
+                              angles.get("girdle_elev_r", 0.0), angles.get("girdle_prot_r", 0.0))
         for name, deg in angles.items():
-            if name in SHOULDER:
+            if name in SHOULDER or name in GIRDLE_EXTRA:
                 continue
             qpos[self.qadr(name)] = math.radians(deg) * self.SCALE.get(name, 1.0)
         self._couple(qpos)

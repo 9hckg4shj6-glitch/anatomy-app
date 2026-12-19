@@ -245,6 +245,38 @@ MOTIONS = [
         "segments": [seg(1.6, {"shoulder_elv_r": 12, "elbow_flexion_r": 110}, "pull"), seg(0.8, {}, "hold"),
                      seg(2.0, {"shoulder_elv_r": 80, "elbow_flexion_r": 5}, "return"), seg(0.8, {}, "rest")],
     },
+    # ---- 肩甲骨そのものの動き（2026-12-19。上肢の模型〈Seth 2019〉に肩甲骨を動かす筋がそろったので足せた）。
+    # girdle_elev_r・girdle_prot_r は肩甲上腕リズムに足す鎖骨の挙上・前方突出（°。scripts/upper-limb/arm.py の GIRDLE_EXTRA）。上腕は胸郭に対する向きを保つ。
+    # 肘は伸ばしきって骨（肘頭）で支える（supported。曲げると、肘を保つ筋が肩甲骨の筋より目立つ）
+    {
+        # 両手に 10 kg のダンベルを下げ、肘を伸ばしたまま肩をすくめる（シュラッグ）・下ろす
+        "id": "shrug", "model": "arm", "supported": ARM_COORDS[3:7], "balance": ARM_COORDS[:3],
+        "start": {"elv_angle_r": 0, "shoulder_elv_r": 5, "elbow_flexion_r": 0, "pro_sup_r": 0, "girdle_elev_r": 0, **HAND_RELAXED},
+        "load": {"weight": ("lunate", (0.0, 0.0, 0.0), 10.0)},
+        "segments": [seg(1.4, {"girdle_elev_r": 12}, "lift"), seg(1.0, {}, "hold"), seg(1.8, {"girdle_elev_r": 0}, "lower"), seg(0.8, {}, "rest")],
+    },
+    {
+        # いすに腰かけ、体の横の座面に手をついて、肘を伸ばしたまま肩を下げて体を持ち上げる（肩甲骨の下制。プッシュアップ）。
+        # 片腕に体重の約 4 割（280 N）が座面から上向きにかかる
+        "id": "depress", "model": "arm", "supported": ARM_COORDS[3:7], "balance": ARM_COORDS[:3],
+        "start": {"elv_angle_r": 0, "shoulder_elv_r": 5, "elbow_flexion_r": 0, "pro_sup_r": 0, "girdle_elev_r": 0, **HAND_RELAXED},
+        "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (0.0, 0.0, 280.0))},
+        "segments": [seg(1.4, {"girdle_elev_r": -8}, "push"), seg(1.0, {}, "hold"), seg(1.6, {"girdle_elev_r": 0}, "lower"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 腕を前に水平に伸ばし、手のひらで押し返してくる 60 N に逆らって、肘を伸ばしたまま腕を前へ突き出す（肩甲骨の外転。パンチ）・戻す
+        "id": "protract", "model": "arm", "supported": ARM_COORDS[3:7], "balance": ARM_COORDS[:3],
+        "start": {"elv_angle_r": 90, "shoulder_elv_r": 90, "elbow_flexion_r": 0, "pro_sup_r": 0, "girdle_prot_r": 0, **HAND_RELAXED},
+        "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (-60.0, 0.0, 0.0))},
+        "segments": [seg(1.2, {"girdle_prot_r": 12}, "punch"), seg(0.6, {}, "hold"), seg(1.6, {"girdle_prot_r": 0}, "return"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 腕を前に水平に伸ばし、前から引くゴムバンド（60 N）に逆らって、肘を伸ばしたまま肩甲骨を背骨へ寄せる（内転）・戻す
+        "id": "retract", "model": "arm", "supported": ARM_COORDS[3:7], "balance": ARM_COORDS[:3],
+        "start": {"elv_angle_r": 90, "shoulder_elv_r": 90, "elbow_flexion_r": 0, "pro_sup_r": 0, "girdle_prot_r": 0, **HAND_RELAXED},
+        "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (60.0, 0.0, 0.0))},
+        "segments": [seg(1.4, {"girdle_prot_r": -12}, "squeeze"), seg(0.8, {}, "hold"), seg(1.6, {"girdle_prot_r": 0}, "return"), seg(0.8, {}, "rest")],
+    },
     {
         # 前腕を台にのせ、手のひらを上にして、おもりを持った手首を曲げる（掌屈。リストカール）・下ろす
         "id": "wrist-flex", "model": "arm", "supported": HOLDING, "balance": ["deviation_r", "flexion_r"],
@@ -863,6 +895,13 @@ def app_pose(model: str, a: dict[str, float], rest: dict, lean: float = 0.0) -> 
         # 肩: 上腕骨の胸郭に対する向き（挙上の面・挙上・回旋）を、アプリの肩関節の屈曲・外転・回旋に分ける。
         # 鎖骨と肩甲骨の動き（肩甲上腕リズム）はアプリが挙上の角度から足す（src/joint-rhythm.ts。Holzbaur ら 2005 の模型と同じ de Groot & Brand 2001 の係数）
         out.update(shoulder_app(a.get("elv_angle_r", 0), a.get("shoulder_elv_r", 0), a.get("shoulder_rot_r", 0)))
+        # 肩甲骨そのものの動き（鎖骨の挙上・前方突出を足す）。肩甲骨と上腕は向きを保つ（girdle-un は girdle に連動して戻す。
+        # 前方突出は scap-unretract で戻す）
+        if "girdle_elev_r" in a:
+            out["girdle"] = a["girdle_elev_r"]
+        if "girdle_prot_r" in a:
+            out["girdle-protract"] = a["girdle_prot_r"]
+            out["scap-unretract"] = -a["girdle_prot_r"]
         out["elbow"] = a.get("elbow_flexion_r", 0)
         out["forearm"] = a.get("pro_sup_r", 0) + 80
         out["wrist-flex"] = a.get("flexion_r", 0)

@@ -267,6 +267,33 @@ describe("足した動きも教科書どおり（2026-12-04）", () => {
   });
 });
 
+describe("肩甲骨の動きも教科書どおり（2026-12-19。上肢の模型〈Seth 2019〉の肩甲骨の筋）", () => {
+  it("肩をすくめる: 肩甲挙筋・僧帽筋の下行部が縮み、下ろすと伸ばされながら。下げる筋は休む", () => {
+    for (const term of ["levator-scapulae", "descending-part-of-trapezius"]) {
+      expect(kindIn("shrug", "lift", term), term).toBe("concentric");
+      expect(kindIn("shrug", "lower", term), term).toBe("eccentric");
+    }
+    for (const term of ["pectoralis-minor", "ascending-part-of-trapezius"]) expect(actIn("shrug", "hold", term), term).toBeLessThan(ACTIVE);
+  });
+
+  it("体を持ち上げる: 小胸筋・広背筋・僧帽筋の上行部が縮み、すくめる筋は休む", () => {
+    for (const term of ["pectoralis-minor", "latissimus-dorsi", "ascending-part-of-trapezius"]) {
+      expect(kindIn("depress", "push", term), term).toBe("concentric");
+      expect(kindIn("depress", "lower", term), term).toBe("eccentric");
+    }
+    expect(actIn("depress", "hold", "descending-part-of-trapezius")).toBeLessThan(ACTIVE);
+  });
+
+  it("前へ突き出すは前鋸筋、寄せるは僧帽筋の横部。互いに反対の筋は休む", () => {
+    expect(kindIn("protract", "punch", "serratus-anterior")).toBe("concentric");
+    expect(kindIn("protract", "return", "serratus-anterior")).toBe("eccentric");
+    for (const term of ["rhomboid-major", "transverse-part-of-trapezius"]) expect(actIn("protract", "hold", term), term).toBeLessThan(ACTIVE);
+    expect(kindIn("retract", "squeeze", "transverse-part-of-trapezius")).toBe("concentric");
+    expect(kindIn("retract", "return", "transverse-part-of-trapezius")).toBe("eccentric");
+    expect(actIn("retract", "hold", "pectoralis-minor")).toBeLessThan(ACTIVE);
+  });
+});
+
 describe("計算の道具", () => {
   it("働き方の分け方", () => {
     expect(contractionOf(0.01, -0.05)).toBe("rest");
