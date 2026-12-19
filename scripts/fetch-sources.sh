@@ -68,9 +68,32 @@ if [ ! -s "$JR/hcp1065/projection/ML_L.trk.gz" ]; then
   (cd "$JR/hcp1065" && unzip -q -o tracts_trk.zip "projection/ML_*" "projection/TR_S_*" "cerebellum/ICP_*" && rm tracts_trk.zip)
 fi
 
-# 神経を切るの筋骨格モデル（docs/普段使い.md「神経を切るの筋骨格モデル」）
-# MyoSuite の myo_sim（Apache-2.0。https://github.com/MyoHub/myo_sim）の MyoArm（右腕 63筋）と MyoLeg（脚 80筋）。決まった版を取る
-# そのあと node scripts/nerve-model/sites.mjs → python3 scripts/nerve-model/analyze.py（mujoco と numpy が要る）
+# 神経を切るの筋骨格モデルと関節と筋の動き（docs/普段使い.md「神経を切るの筋骨格モデル」・docs/動きの図鑑.md）
+# 下肢: MyoSuite の myo_sim（Apache-2.0。https://github.com/MyoHub/myo_sim）の MyoLeg（脚 80筋。Rajagopal ら 2016〈MIT〉から）。決まった版を取る。
+# MyoArm は MoBL-ARMS（非商用に限る）から作られているので使わない。
+# 上肢: Babon Innovations の motor（MIT。https://github.com/Babon-Innovations-b-v/motor）の vendor（Seth ら 2019 の肩〈CC BY 4.0〉・
+# Holzbaur ら 2005〈BSD-3-Clause〉・Lee ら 2015〈MIT〉を MuJoCo に変換したもの）。決まった版の vendor と NOTICE だけを取る（約28MB）。
+# 計算は MuJoCo 4 と OpenSim 4.6（Python 3.11 以上）の data-raw/upper-limb/venv で動かす。
+# そのあと data-raw/upper-limb/venv/bin/python scripts/upper-limb/holzbaur_rhythm.py → node scripts/nerve-model/sites.mjs →
+# data-raw/upper-limb/venv/bin/python scripts/nerve-model/analyze.py → data-raw/upper-limb/venv/bin/python scripts/joint-motions/solve.py
+UL="data-raw/upper-limb"
+MOTOR="018e37d03c99c5e067b48d16c7cbbd29a9c0e5cf"
+mkdir -p "$UL"
+if [ ! -f "$UL/motor/vendor/seth2019/mujoco/seth2019_shoulder.xml" ]; then
+  curl -fSL "https://github.com/Babon-Innovations-b-v/motor/archive/$MOTOR.tar.gz" -o "$UL/motor.tar.gz"
+  mkdir -p "$UL/motor"
+  tar xzf "$UL/motor.tar.gz" -C "$UL/motor" --strip-components=1 "motor-$MOTOR/vendor" "motor-$MOTOR/NOTICE"
+  rm "$UL/motor.tar.gz"
+fi
+if [ ! -x "$UL/venv/bin/python" ]; then
+  PY=""
+  for c in python3.13 python3.12 python3.11 /opt/miniconda3/bin/python3; do
+    if command -v "$c" >/dev/null 2>&1 && "$c" -c 'import sys; sys.exit(sys.version_info < (3, 11))'; then PY="$c"; break; fi
+  done
+  [ -n "$PY" ] || { echo "Python 3.11 以上が要る（OpenSim 4.6）"; exit 1; }
+  "$PY" -m venv "$UL/venv"
+  "$UL/venv/bin/pip" install -q "mujoco==4.2.0" "opensim==4.6" numpy scipy
+fi
 NM="data-raw/nerve-model"
 MYO_SIM="5cd36ee4d823bced6cbd7c02424458ed0fefb2b2"
 mkdir -p "$NM"

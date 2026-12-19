@@ -91,8 +91,22 @@ class Model:
                 self.couple.append((int(m.eq_obj1id[e]), int(m.eq_obj2id[e]), m.eq_data[e, :5].copy()))
         self.dependent = {j1 for j1, _, _ in self.couple}
 
+    # 角度の名前 → 模型の関節の角度の倍率（scripts/upper-limb/arm.py の手首。ふだんは無い）
+    SCALE: dict[str, float] = {}
+    # settle で止めておく関節の慣性の足し（armature）。止めた関節に大きな力がかかると、質量行列を通して動ける関節（指）まで
+    # 押し戻されるので、上肢の模型（scripts/upper-limb/arm.py）では大きくしてつながりを切る。None は模型のまま（下肢）
+    LOCK_ARMATURE: float | None = None
+    # 筋の受動の張力（伸ばされて出る力）を入れるか（settle と scripts/joint-motions/solve.py の静的最適化）。上肢の模型は、肘を伸ばした腕で
+    # 長橈側手根伸筋の受動の張力が強く（Holzbaur 2005 の値で安静の手首でも約 40 N）、MuJoCo への変換で尺側手根伸筋なども OpenSim より
+    # 大きく出る。そのままだと橈骨神経を切っても手首が垂れず、肘を曲げるだけで手首の屈筋が全力になるので、入れずに関節の受動の固さで代える
+    PASSIVE = True
+
     def jid(self, name: str) -> int:
         return self.m.joint(name).id
+
+    def angle(self, name: str, qpos: np.ndarray) -> float:
+        """qpos から角度の名前の角度（°）"""
+        return math.degrees(qpos[self.qadr(name)]) / self.SCALE.get(name, 1.0)
 
     def qadr(self, name: str) -> int:
         return int(self.m.jnt_qposadr[self.jid(name)])
@@ -146,7 +160,7 @@ def settle(M: Model, angles: dict[str, float], free: list[str], ctrl: dict[str, 
            tone: float = 0.02, seconds: float = 12.0, start: dict[str, float] | None = None,
            spring: dict[str, tuple[float, float]] | None = None, damping: float = 4.0) -> dict[str, float]:
     """重力の下で、free の関節だけを動けるようにして、筋の活動 ctrl（筋名 → 0〜1。無い筋は tone）で落ち着く姿勢（°）。
-    keep は筋の残り（筋名 → 0〜1。切った神経の筋は 0）。止まった筋も受動の張力（伸ばされた筋の弾性）は残る。
+    keep は筋の残り（筋名 → 0〜1。切った神経の筋は 0）。止まった筋も受動の張力（伸ばされた筋の弾性）は残る（M.PASSIVE のとき）。
     ほかの関節は angles のまま止めておく（連動する関節は止めた関節についていく）"""
     m, d = M.m, M.d
     q0 = M.pose({**angles, **(start or {})})
@@ -159,11 +173,17 @@ def settle(M: Model, angles: dict[str, float], free: list[str], ctrl: dict[str, 
     lockQ = [int(m.jnt_qposadr[j]) for j in range(m.njnt) if j not in moving]
     lockV = [int(m.jnt_dofadr[j]) for j in range(m.njnt) if j not in moving]
     # 関節の受動の固さ（関節包・靱帯・皮膚。関節名 → (N·m/rad, 中立の角度°)）と、落ち着くまでの粘り
-    saved = (m.jnt_stiffness.copy(), m.qpos_spring.copy(), m.dof_damping.copy())
+    saved = (m.jnt_stiffness.copy(), m.qpos_spring.copy(), m.dof_damping.copy(), m.dof_armature.copy())
+    if M.LOCK_ARMATURE is not None:
+        m.dof_armature[lockV] = M.LOCK_ARMATURE
+    bias = m.actuator_biasprm.copy()
+    if not M.PASSIVE:
+        m.actuator_biasprm[:, 7] = 0  # MuJoCo の筋の fpmax（受動の張力の大きさ）
     for name, (k, ref) in (spring or {}).items():
         j = M.jid(name)
-        m.jnt_stiffness[j] = k
-        m.qpos_spring[m.jnt_qposadr[j]] = math.radians(ref)
+        s = M.SCALE.get(name, 1.0)  # 模型の関節が角度の s 倍なら、同じ固さになるように k / s²
+        m.jnt_stiffness[j] = k / s**2
+        m.qpos_spring[m.jnt_qposadr[j]] = math.radians(ref) * s
     for j in freeIds:
         m.dof_damping[m.jnt_dofadr[j]] *= damping
     keep = keep or {}
@@ -177,9 +197,10 @@ def settle(M: Model, angles: dict[str, float], free: list[str], ctrl: dict[str, 
         mujoco.mj_step(m, d)
         d.qpos[lockQ] = q0[lockQ]
         d.qvel[lockV] = 0
-    m.jnt_stiffness[:], m.qpos_spring[:], m.dof_damping[:] = saved
+    m.jnt_stiffness[:], m.qpos_spring[:], m.dof_damping[:], m.dof_armature[:] = saved
+    m.actuator_biasprm[:] = bias
     speed = float(np.max(np.abs(d.qvel[[int(m.jnt_dofadr[j]) for j in freeIds]]))) if freeIds else 0.0
-    out = {n: round(math.degrees(d.qpos[M.qadr(n)]), 1) for n in free}
+    out = {n: round(M.angle(n, d.qpos), 1) for n in free}
     out["_speed"] = round(speed, 4)
     return out
 

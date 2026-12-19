@@ -233,7 +233,6 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     info.antagonists.length ? h("p", {}, h("b", {}, "反対に動かす筋（拮抗筋）"), " ", ...info.antagonists.map((term) => h("a", { class: "chip", href: `#/explore/${term}` }, nameOf(term)))) : "",
     h("p", { class: "home-note" }, spanTable(data, info)),
   );
-  const added = data.muscles.filter((m) => m.added).map((m) => nameOf(m.term));
   const views: [string, () => void][] = [
     ["はじめの向き", () => frame()],
     ["右から", () => frame([-1, 0.12, 0.05])],
@@ -286,8 +285,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     data.toeOff ? h("p", { class: "plate-credit muted" },
       `歩き方（関節の角度と関節のトルク）は、C. A. Fukuchi・R. K. Fukuchi・M. Duarte「A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals」（PeerJ 2018、データ figshare doi:10.6084/m9.figshare.5722711、CC BY 4.0）の若い成人 ${data.subjects ?? 24} 人が地面をふつうの速さで歩いたときの平均。トルクは床反力と体の部分の重さ・加速度から求めた値（逆動力学）。`) : "",
     h("p", { class: "plate-credit muted" },
-      `筋の働きは MyoSuite の筋骨格モデル（myo_sim の ${data.limb === "upper" ? "MyoArm：MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から" : "MyoLeg：Rajagopal ら 2016 から"}、Apache License 2.0）を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`,
-      added.length ? ` ${added.join("・")}はこのモデルに無いので、肩甲骨を回す分を受け持つ筋として足した。` : ""),
+      `筋の働きは ${data.limb === "upper" ? "上肢の筋骨格モデル（Seth ら 2019 の肩〈CC BY 4.0〉・Holzbaur ら 2005 の肘〈BSD 3-Clause〉・Lee ら 2015 の手〈MIT〉。肩甲骨と鎖骨も筋で動く）" : "MyoSuite の筋骨格モデル（myo_sim の MyoLeg：Rajagopal ら 2016 から、Apache License 2.0）"}を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る${data.limb === "upper" ? "。上肢は伸ばされて出る受動の張力を入れていない" : ""}）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`),
   );
   player.startHint();
 }

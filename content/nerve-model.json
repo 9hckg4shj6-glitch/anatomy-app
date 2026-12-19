@@ -1,8 +1,15 @@
 {
  "source": {
-  "name": "MyoSuite myo_sim",
-  "version": "5cd36ee4d823bced6cbd7c02424458ed0fefb2b2",
-  "license": "Apache-2.0"
+  "upper": {
+   "name": "Seth ら 2019 の肩・Holzbaur ら 2005 の肘・Lee ら 2015 の手の上肢の模型（motor による MuJoCo 版）",
+   "version": "018e37d",
+   "license": "CC BY 4.0・BSD-3-Clause・MIT"
+  },
+  "lower": {
+   "name": "MyoSuite myo_sim MyoLeg",
+   "version": "5cd36ee4d823bced6cbd7c02424458ed0fefb2b2",
+   "license": "Apache-2.0"
+  }
  },
  "handRest": {
   "2": [
@@ -181,32 +188,32 @@
    "strength": [
     {
      "move": "shoulder-abd",
-     "left": 0.56,
-     "normal": 28.9,
+     "left": 0.47,
+     "normal": 114.6,
      "lost": [
       "deltoid"
      ]
     },
     {
      "move": "shoulder-flex",
-     "left": 0.29,
-     "normal": 73.0,
+     "left": 0.66,
+     "normal": 112.1,
      "lost": [
       "deltoid"
      ]
     },
     {
      "move": "shoulder-ext",
-     "left": 0.96,
-     "normal": 83.9,
+     "left": 0.84,
+     "normal": 139.1,
      "lost": [
       "deltoid"
      ]
     },
     {
      "move": "shoulder-er",
-     "left": 0.8,
-     "normal": 66.7,
+     "left": 0.86,
+     "normal": 55.6,
      "lost": [
       "teres-minor",
       "deltoid"
@@ -214,116 +221,118 @@
     },
     {
      "move": "shoulder-ir",
-     "left": 0.97,
-     "normal": 58.1,
-     "lost": []
+     "left": 0.94,
+     "normal": 61.9,
+     "lost": [
+      "deltoid"
+     ]
     },
     {
      "move": "elbow-flex",
      "left": 1.0,
-     "normal": 70.0,
+     "normal": 80.0,
      "lost": []
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
      "left": 1.0,
-     "normal": 13.6,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
      "left": 1.0,
-     "normal": 8.8,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 1.0,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": []
     },
     {
      "move": "wrist-rad",
      "left": 1.0,
-     "normal": 23.3,
+     "normal": 11.1,
      "lost": []
     },
     {
      "move": "wrist-uln",
      "left": 1.0,
-     "normal": 11.8,
+     "normal": 4.0,
      "lost": []
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
      "left": 1.0,
-     "normal": 21.6,
+     "normal": 5.6,
      "lost": []
     },
     {
      "move": "pip-flex",
      "left": 1.0,
-     "normal": 9.5,
+     "normal": 3.4,
      "lost": []
     },
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
      "left": 1.0,
-     "normal": 4.2,
+     "normal": 1.1,
      "lost": []
     },
     {
      "move": "spread",
      "left": 1.0,
-     "normal": 6.3,
+     "normal": 3.0,
      "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -334,44 +343,44 @@
    "strength": [
     {
      "move": "shoulder-abd",
-     "left": 0.99,
-     "normal": 28.9,
+     "left": 0.98,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
-     "left": 0.95,
-     "normal": 73.0,
+     "left": 0.91,
+     "normal": 112.1,
      "lost": [
       "biceps-brachii"
      ]
     },
     {
      "move": "shoulder-ext",
-     "left": 0.93,
-     "normal": 83.9,
+     "left": 0.98,
+     "normal": 139.1,
+     "lost": []
+    },
+    {
+     "move": "shoulder-er",
+     "left": 0.96,
+     "normal": 55.6,
      "lost": [
       "biceps-brachii"
      ]
     },
     {
-     "move": "shoulder-er",
-     "left": 1.0,
-     "normal": 66.7,
-     "lost": []
-    },
-    {
      "move": "shoulder-ir",
-     "left": 0.95,
-     "normal": 58.1,
+     "left": 0.94,
+     "normal": 61.9,
      "lost": [
       "biceps-brachii"
      ]
     },
     {
      "move": "elbow-flex",
-     "left": 0.49,
-     "normal": 70.0,
+     "left": 0.34,
+     "normal": 80.0,
      "lost": [
       "biceps-brachii",
       "brachialis"
@@ -380,13 +389,13 @@
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
-     "left": 0.3,
-     "normal": 13.6,
+     "left": 0.29,
+     "normal": 14.9,
      "lost": [
       "biceps-brachii"
      ]
@@ -394,91 +403,91 @@
     {
      "move": "pronation",
      "left": 1.0,
-     "normal": 8.8,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 1.0,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": []
     },
     {
      "move": "wrist-rad",
      "left": 1.0,
-     "normal": 23.3,
+     "normal": 11.1,
      "lost": []
     },
     {
      "move": "wrist-uln",
      "left": 1.0,
-     "normal": 11.8,
+     "normal": 4.0,
      "lost": []
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
      "left": 1.0,
-     "normal": 21.6,
+     "normal": 5.6,
      "lost": []
     },
     {
      "move": "pip-flex",
      "left": 1.0,
-     "normal": 9.5,
+     "normal": 3.4,
      "lost": []
     },
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
      "left": 1.0,
-     "normal": 4.2,
+     "normal": 1.1,
      "lost": []
     },
     {
      "move": "spread",
      "left": 1.0,
-     "normal": 6.3,
+     "normal": 3.0,
      "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -490,43 +499,39 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
-     "left": 0.8,
-     "normal": 83.9,
+     "left": 0.97,
+     "normal": 139.1,
      "lost": [
       "triceps-brachii"
      ]
     },
     {
      "move": "shoulder-er",
-     "left": 0.85,
-     "normal": 66.7,
-     "lost": [
-      "triceps-brachii"
-     ]
+     "left": 0.98,
+     "normal": 55.6,
+     "lost": []
     },
     {
      "move": "shoulder-ir",
-     "left": 0.86,
-     "normal": 58.1,
-     "lost": [
-      "triceps-brachii"
-     ]
+     "left": 1.0,
+     "normal": 61.9,
+     "lost": []
     },
     {
      "move": "elbow-flex",
-     "left": 0.77,
-     "normal": 70.0,
+     "left": 0.8,
+     "normal": 80.0,
      "lost": [
       "brachioradialis",
       "extensor-carpi-radialis-longus"
@@ -535,105 +540,73 @@
     {
      "move": "elbow-ext",
      "left": 0.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": [
       "triceps-brachii",
-      "anconeus",
-      "extensor-digitorum"
+      "anconeus"
      ]
     },
     {
      "move": "supination",
-     "left": 0.73,
-     "normal": 13.6,
+     "left": 0.71,
+     "normal": 14.9,
      "lost": [
       "supinator"
      ]
     },
     {
      "move": "pronation",
-     "left": 0.79,
-     "normal": 8.8,
+     "left": 0.77,
+     "normal": 7.8,
      "lost": [
-      "brachioradialis"
+      "brachioradialis",
+      "extensor-carpi-radialis-longus"
      ]
     },
     {
      "move": "wrist-ext",
      "left": 0.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": [
-      "extensor-digitorum",
-      "extensor-carpi-radialis-brevis",
-      "extensor-carpi-ulnaris",
-      "extensor-carpi-radialis-longus"
-     ]
-    },
-    {
-     "move": "wrist-flex",
-     "left": 0.99,
-     "normal": 28.2,
-     "lost": []
-    },
-    {
-     "move": "wrist-rad",
-     "left": 0.59,
-     "normal": 23.3,
-     "lost": [
-      "extensor-carpi-radialis-brevis",
       "extensor-carpi-radialis-longus",
-      "extensor-pollicis-longus",
-      "extensor-pollicis-brevis"
-     ]
-    },
-    {
-     "move": "wrist-uln",
-     "left": 0.29,
-     "normal": 11.8,
-     "lost": [
-      "extensor-carpi-ulnaris",
+      "extensor-carpi-radialis-brevis",
       "extensor-digitorum",
       "extensor-digiti-minimi"
      ]
     },
     {
-     "move": "mcp-ext",
-     "left": 0.0,
-     "normal": 3.2,
+     "move": "wrist-flex",
+     "left": 0.94,
+     "normal": 8.9,
      "lost": [
-      "extensor-digitorum",
-      "extensor-digiti-minimi",
-      "extensor-indicis"
+      "abductor-pollicis-longus"
      ]
     },
     {
-     "move": "mcp-flex",
-     "left": 1.0,
-     "normal": 21.6,
-     "lost": []
+     "move": "wrist-rad",
+     "left": 0.09,
+     "normal": 11.1,
+     "lost": [
+      "extensor-carpi-radialis-longus",
+      "extensor-carpi-radialis-brevis",
+      "abductor-pollicis-longus"
+     ]
     },
     {
-     "move": "pip-flex",
-     "left": 1.0,
-     "normal": 9.5,
-     "lost": []
+     "move": "wrist-uln",
+     "left": 0.63,
+     "normal": 4.0,
+     "lost": [
+      "extensor-carpi-ulnaris",
+      "extensor-digiti-minimi",
+      "abductor-pollicis-longus",
+      "extensor-digitorum"
+     ]
     },
     {
-     "move": "dip-flex-23",
-     "left": 1.0,
-     "normal": 1.8,
-     "lost": []
-    },
-    {
-     "move": "dip-flex-45",
-     "left": 1.0,
-     "normal": 0.9,
-     "lost": []
-    },
-    {
-     "move": "ip-ext",
-     "left": 0.19,
-     "normal": 4.2,
+     "move": "mcp-ext",
+     "left": 0.0,
+     "normal": 0.6,
      "lost": [
       "extensor-digitorum",
       "extensor-indicis",
@@ -641,23 +614,54 @@
      ]
     },
     {
-     "move": "spread",
-     "left": 0.84,
-     "normal": 6.3,
+     "move": "mcp-flex",
+     "left": 1.0,
+     "normal": 5.6,
+     "lost": []
+    },
+    {
+     "move": "pip-flex",
+     "left": 1.0,
+     "normal": 3.4,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-23",
+     "left": 1.0,
+     "normal": 0.7,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-45",
+     "left": 1.0,
+     "normal": 0.6,
+     "lost": []
+    },
+    {
+     "move": "ip-ext",
+     "left": 0.5,
+     "normal": 1.1,
      "lost": [
-      "extensor-digitorum"
+      "extensor-digitorum",
+      "extensor-indicis"
      ]
+    },
+    {
+     "move": "spread",
+     "left": 0.96,
+     "normal": 3.0,
+     "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 0.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": [
       "extensor-pollicis-longus",
       "extensor-pollicis-brevis"
@@ -666,7 +670,7 @@
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -678,40 +682,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -45,
-      "wrist-dev": 7,
+      "wrist-flex": -63,
+      "wrist-dev": 8,
       "mcp2": -15,
-      "pip2": -24,
+      "pip2": -23,
       "dip2": -6,
       "mcp3": -16,
-      "pip3": -8,
+      "pip3": -6,
       "dip3": -17,
-      "mcp4": -14,
-      "pip4": -17,
-      "dip4": -24,
-      "mcp5": -10,
-      "pip5": -13,
-      "dip5": -10
+      "mcp4": -13,
+      "pip4": -16,
+      "dip4": -23,
+      "mcp5": -9,
+      "pip5": -11,
+      "dip5": -9
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 23,
-      "wrist-dev": 3,
-      "mcp2": 67,
-      "pip2": 36,
-      "dip2": 22,
-      "mcp3": 74,
-      "pip3": 74,
-      "dip3": -2,
-      "mcp4": 33,
-      "pip4": 24,
-      "dip4": -11,
-      "mcp5": 16,
-      "pip5": -1,
-      "dip5": -7
+      "wrist-flex": 22,
+      "wrist-dev": -1,
+      "mcp2": 33,
+      "pip2": 13,
+      "dip2": 13,
+      "mcp3": 25,
+      "pip3": 30,
+      "dip3": 2,
+      "mcp4": 28,
+      "pip4": 17,
+      "dip4": -8,
+      "mcp5": 13,
+      "pip5": 17,
+      "dip5": 6
      },
-     "speed": 0.2509
+     "speed": 0.0142
     },
     {
      "id": "fist",
@@ -719,40 +723,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 6,
-      "wrist-dev": 29,
-      "mcp2": 78,
-      "pip2": 68,
-      "dip2": 85,
-      "mcp3": 78,
-      "pip3": 86,
-      "dip3": 74,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
+      "wrist-flex": 16,
+      "wrist-dev": 25,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 84,
+      "mcp3": 56,
+      "pip3": 61,
+      "dip3": 60,
+      "mcp4": 77,
+      "pip4": 74,
+      "dip4": 67,
+      "mcp5": 81,
       "pip5": 79,
-      "dip5": 12
+      "dip5": 81
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 46,
-      "wrist-dev": 14,
-      "mcp2": 77,
-      "pip2": 68,
-      "dip2": 84,
-      "mcp3": 77,
-      "pip3": 85,
-      "dip3": 73,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
-      "pip5": 77,
-      "dip5": -8
+      "wrist-flex": 55,
+      "wrist-dev": 3,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 74,
+      "mcp3": 53,
+      "pip3": 67,
+      "dip3": 41,
+      "mcp4": 77,
+      "pip4": 54,
+      "dip4": 67,
+      "mcp5": 81,
+      "pip5": 73,
+      "dip5": 81
      },
-     "speed": 0.0758
+     "speed": 0.0082
     }
    ],
    "missing": []
@@ -762,37 +766,37 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
-     "left": 0.77,
-     "normal": 70.0,
+     "left": 0.8,
+     "normal": 80.0,
      "lost": [
       "brachioradialis",
       "extensor-carpi-radialis-longus"
@@ -800,104 +804,71 @@
     },
     {
      "move": "elbow-ext",
-     "left": 0.94,
-     "normal": 43.2,
-     "lost": [
-      "extensor-digitorum"
-     ]
+     "left": 0.97,
+     "normal": 24.1,
+     "lost": []
     },
     {
      "move": "supination",
-     "left": 0.73,
-     "normal": 13.6,
+     "left": 0.71,
+     "normal": 14.9,
      "lost": [
       "supinator"
      ]
     },
     {
      "move": "pronation",
-     "left": 0.79,
-     "normal": 8.8,
+     "left": 0.77,
+     "normal": 7.8,
      "lost": [
-      "brachioradialis"
+      "brachioradialis",
+      "extensor-carpi-radialis-longus"
      ]
     },
     {
      "move": "wrist-ext",
      "left": 0.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": [
-      "extensor-digitorum",
-      "extensor-carpi-radialis-brevis",
-      "extensor-carpi-ulnaris",
-      "extensor-carpi-radialis-longus"
-     ]
-    },
-    {
-     "move": "wrist-flex",
-     "left": 0.99,
-     "normal": 28.2,
-     "lost": []
-    },
-    {
-     "move": "wrist-rad",
-     "left": 0.59,
-     "normal": 23.3,
-     "lost": [
-      "extensor-carpi-radialis-brevis",
       "extensor-carpi-radialis-longus",
-      "extensor-pollicis-longus",
-      "extensor-pollicis-brevis"
-     ]
-    },
-    {
-     "move": "wrist-uln",
-     "left": 0.29,
-     "normal": 11.8,
-     "lost": [
-      "extensor-carpi-ulnaris",
+      "extensor-carpi-radialis-brevis",
       "extensor-digitorum",
       "extensor-digiti-minimi"
      ]
     },
     {
-     "move": "mcp-ext",
-     "left": 0.0,
-     "normal": 3.2,
+     "move": "wrist-flex",
+     "left": 0.94,
+     "normal": 8.9,
      "lost": [
-      "extensor-digitorum",
-      "extensor-digiti-minimi",
-      "extensor-indicis"
+      "abductor-pollicis-longus"
      ]
     },
     {
-     "move": "mcp-flex",
-     "left": 1.0,
-     "normal": 21.6,
-     "lost": []
+     "move": "wrist-rad",
+     "left": 0.09,
+     "normal": 11.1,
+     "lost": [
+      "extensor-carpi-radialis-longus",
+      "extensor-carpi-radialis-brevis",
+      "abductor-pollicis-longus"
+     ]
     },
     {
-     "move": "pip-flex",
-     "left": 1.0,
-     "normal": 9.5,
-     "lost": []
+     "move": "wrist-uln",
+     "left": 0.63,
+     "normal": 4.0,
+     "lost": [
+      "extensor-carpi-ulnaris",
+      "extensor-digiti-minimi",
+      "abductor-pollicis-longus",
+      "extensor-digitorum"
+     ]
     },
     {
-     "move": "dip-flex-23",
-     "left": 1.0,
-     "normal": 1.8,
-     "lost": []
-    },
-    {
-     "move": "dip-flex-45",
-     "left": 1.0,
-     "normal": 0.9,
-     "lost": []
-    },
-    {
-     "move": "ip-ext",
-     "left": 0.19,
-     "normal": 4.2,
+     "move": "mcp-ext",
+     "left": 0.0,
+     "normal": 0.6,
      "lost": [
       "extensor-digitorum",
       "extensor-indicis",
@@ -905,23 +876,54 @@
      ]
     },
     {
-     "move": "spread",
-     "left": 0.84,
-     "normal": 6.3,
+     "move": "mcp-flex",
+     "left": 1.0,
+     "normal": 5.6,
+     "lost": []
+    },
+    {
+     "move": "pip-flex",
+     "left": 1.0,
+     "normal": 3.4,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-23",
+     "left": 1.0,
+     "normal": 0.7,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-45",
+     "left": 1.0,
+     "normal": 0.6,
+     "lost": []
+    },
+    {
+     "move": "ip-ext",
+     "left": 0.5,
+     "normal": 1.1,
      "lost": [
-      "extensor-digitorum"
+      "extensor-digitorum",
+      "extensor-indicis"
      ]
+    },
+    {
+     "move": "spread",
+     "left": 0.96,
+     "normal": 3.0,
+     "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 0.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": [
       "extensor-pollicis-longus",
       "extensor-pollicis-brevis"
@@ -930,7 +932,7 @@
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -942,40 +944,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -45,
-      "wrist-dev": 7,
+      "wrist-flex": -63,
+      "wrist-dev": 8,
       "mcp2": -15,
-      "pip2": -24,
+      "pip2": -23,
       "dip2": -6,
       "mcp3": -16,
-      "pip3": -8,
+      "pip3": -6,
       "dip3": -17,
-      "mcp4": -14,
-      "pip4": -17,
-      "dip4": -24,
-      "mcp5": -10,
-      "pip5": -13,
-      "dip5": -10
+      "mcp4": -13,
+      "pip4": -16,
+      "dip4": -23,
+      "mcp5": -9,
+      "pip5": -11,
+      "dip5": -9
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 21,
-      "wrist-dev": 2,
-      "mcp2": 66,
-      "pip2": 35,
-      "dip2": 20,
-      "mcp3": 74,
-      "pip3": 74,
-      "dip3": -3,
-      "mcp4": 30,
-      "pip4": 23,
-      "dip4": -13,
-      "mcp5": 14,
-      "pip5": -3,
-      "dip5": -8
+      "wrist-flex": 22,
+      "wrist-dev": -1,
+      "mcp2": 33,
+      "pip2": 13,
+      "dip2": 13,
+      "mcp3": 25,
+      "pip3": 30,
+      "dip3": 2,
+      "mcp4": 28,
+      "pip4": 17,
+      "dip4": -8,
+      "mcp5": 13,
+      "pip5": 17,
+      "dip5": 6
      },
-     "speed": 0.2509
+     "speed": 0.0142
     },
     {
      "id": "fist",
@@ -983,40 +985,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 6,
-      "wrist-dev": 29,
-      "mcp2": 78,
-      "pip2": 68,
-      "dip2": 85,
-      "mcp3": 78,
-      "pip3": 86,
-      "dip3": 74,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
+      "wrist-flex": 16,
+      "wrist-dev": 25,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 84,
+      "mcp3": 56,
+      "pip3": 61,
+      "dip3": 60,
+      "mcp4": 77,
+      "pip4": 74,
+      "dip4": 67,
+      "mcp5": 81,
       "pip5": 79,
-      "dip5": 12
+      "dip5": 81
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 46,
-      "wrist-dev": 14,
-      "mcp2": 77,
-      "pip2": 68,
-      "dip2": 84,
-      "mcp3": 77,
-      "pip3": 85,
-      "dip3": 73,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
-      "pip5": 76,
-      "dip5": -9
+      "wrist-flex": 55,
+      "wrist-dev": 3,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 74,
+      "mcp3": 53,
+      "pip3": 67,
+      "dip3": 41,
+      "mcp4": 77,
+      "pip4": 54,
+      "dip4": 67,
+      "mcp5": 81,
+      "pip5": 73,
+      "dip5": 81
      },
-     "speed": 0.0758
+     "speed": 0.0082
     }
    ],
    "missing": []
@@ -1026,134 +1028,99 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
      "left": 1.0,
-     "normal": 70.0,
+     "normal": 80.0,
      "lost": []
     },
     {
      "move": "elbow-ext",
-     "left": 0.94,
-     "normal": 43.2,
-     "lost": [
-      "extensor-digitorum"
-     ]
+     "left": 0.98,
+     "normal": 24.1,
+     "lost": []
     },
     {
      "move": "supination",
-     "left": 0.96,
-     "normal": 13.6,
+     "left": 0.99,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
-     "left": 0.98,
-     "normal": 8.8,
+     "left": 1.0,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
-     "left": 0.32,
-     "normal": 13.7,
+     "left": 0.74,
+     "normal": 7.0,
      "lost": [
       "extensor-digitorum",
+      "extensor-digiti-minimi",
       "extensor-carpi-ulnaris",
-      "extensor-pollicis-longus",
-      "extensor-digiti-minimi"
+      "extensor-pollicis-longus"
      ]
     },
     {
      "move": "wrist-flex",
-     "left": 0.99,
-     "normal": 28.2,
-     "lost": []
+     "left": 0.94,
+     "normal": 8.9,
+     "lost": [
+      "abductor-pollicis-longus"
+     ]
     },
     {
      "move": "wrist-rad",
-     "left": 0.82,
-     "normal": 23.3,
+     "left": 0.87,
+     "normal": 11.1,
      "lost": [
-      "extensor-pollicis-longus",
-      "extensor-pollicis-brevis",
       "abductor-pollicis-longus"
      ]
     },
     {
      "move": "wrist-uln",
-     "left": 0.29,
-     "normal": 11.8,
+     "left": 0.63,
+     "normal": 4.0,
      "lost": [
       "extensor-carpi-ulnaris",
-      "extensor-digitorum",
-      "extensor-digiti-minimi"
+      "extensor-digiti-minimi",
+      "abductor-pollicis-longus",
+      "extensor-digitorum"
      ]
     },
     {
      "move": "mcp-ext",
      "left": 0.0,
-     "normal": 3.2,
-     "lost": [
-      "extensor-digitorum",
-      "extensor-digiti-minimi",
-      "extensor-indicis"
-     ]
-    },
-    {
-     "move": "mcp-flex",
-     "left": 1.0,
-     "normal": 21.6,
-     "lost": []
-    },
-    {
-     "move": "pip-flex",
-     "left": 1.0,
-     "normal": 9.5,
-     "lost": []
-    },
-    {
-     "move": "dip-flex-23",
-     "left": 1.0,
-     "normal": 1.8,
-     "lost": []
-    },
-    {
-     "move": "dip-flex-45",
-     "left": 1.0,
-     "normal": 0.9,
-     "lost": []
-    },
-    {
-     "move": "ip-ext",
-     "left": 0.19,
-     "normal": 4.2,
+     "normal": 0.6,
      "lost": [
       "extensor-digitorum",
       "extensor-indicis",
@@ -1161,23 +1128,54 @@
      ]
     },
     {
-     "move": "spread",
-     "left": 0.84,
-     "normal": 6.3,
+     "move": "mcp-flex",
+     "left": 1.0,
+     "normal": 5.6,
+     "lost": []
+    },
+    {
+     "move": "pip-flex",
+     "left": 1.0,
+     "normal": 3.4,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-23",
+     "left": 1.0,
+     "normal": 0.7,
+     "lost": []
+    },
+    {
+     "move": "dip-flex-45",
+     "left": 1.0,
+     "normal": 0.6,
+     "lost": []
+    },
+    {
+     "move": "ip-ext",
+     "left": 0.5,
+     "normal": 1.1,
      "lost": [
-      "extensor-digitorum"
+      "extensor-digitorum",
+      "extensor-indicis"
      ]
+    },
+    {
+     "move": "spread",
+     "left": 0.96,
+     "normal": 3.0,
+     "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 0.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": [
       "extensor-pollicis-longus",
       "extensor-pollicis-brevis"
@@ -1186,7 +1184,7 @@
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -1198,39 +1196,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -45,
-      "wrist-dev": 7,
+      "wrist-flex": -63,
+      "wrist-dev": 8,
       "mcp2": -15,
-      "pip2": -24,
+      "pip2": -23,
       "dip2": -6,
       "mcp3": -16,
-      "pip3": -8,
+      "pip3": -6,
       "dip3": -17,
-      "mcp4": -14,
-      "pip4": -17,
-      "dip4": -24,
-      "mcp5": -10,
-      "pip5": -13,
-      "dip5": -10
+      "mcp4": -13,
+      "pip4": -16,
+      "dip4": -23,
+      "mcp5": -9,
+      "pip5": -11,
+      "dip5": -9
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -12,
-      "wrist-dev": 22,
-      "mcp2": 74,
-      "pip2": 50,
-      "dip2": 28,
-      "mcp3": 74,
-      "pip3": 83,
-      "dip3": 9,
-      "mcp4": 51,
-      "pip4": 38,
-      "dip4": -5,
-      "mcp5": 34,
-      "pip5": 12
+      "wrist-flex": -13,
+      "wrist-dev": 16,
+      "mcp2": 45,
+      "pip2": 14,
+      "dip2": 13,
+      "mcp3": 37,
+      "pip3": 37,
+      "dip3": 2,
+      "mcp4": 40,
+      "pip4": 19,
+      "dip4": -8,
+      "mcp5": 19,
+      "pip5": 18,
+      "dip5": 5
      },
-     "speed": 0.2509
+     "speed": 0.0154
     }
    ],
    "missing": []
@@ -1240,61 +1239,60 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
-     "left": 0.85,
-     "normal": 70.0,
+     "left": 0.91,
+     "normal": 80.0,
      "lost": [
-      "pronator-teres",
-      "flexor-carpi-radialis"
+      "pronator-teres"
      ]
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
-     "left": 0.99,
-     "normal": 13.6,
+     "left": 1.0,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
-     "left": 0.3,
-     "normal": 8.8,
+     "left": 0.26,
+     "normal": 7.8,
      "lost": [
-      "pronator-quadratus",
       "pronator-teres",
+      "pronator-quadratus",
       "flexor-digitorum-superficialis",
       "flexor-digitorum-profundus"
      ]
@@ -1302,13 +1300,13 @@
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 0.31,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": [
       "flexor-digitorum-superficialis",
       "flexor-digitorum-profundus",
@@ -1318,31 +1316,31 @@
     },
     {
      "move": "wrist-rad",
-     "left": 0.44,
-     "normal": 23.3,
+     "left": 0.91,
+     "normal": 11.1,
      "lost": [
-      "flexor-pollicis-longus",
-      "flexor-digitorum-superficialis",
-      "flexor-digitorum-profundus",
       "flexor-carpi-radialis"
      ]
     },
     {
      "move": "wrist-uln",
-     "left": 1.0,
-     "normal": 11.8,
-     "lost": []
+     "left": 0.86,
+     "normal": 4.0,
+     "lost": [
+      "flexor-digitorum-superficialis",
+      "flexor-pollicis-longus"
+     ]
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
-     "left": 0.5,
-     "normal": 21.6,
+     "left": 0.44,
+     "normal": 5.6,
      "lost": [
       "flexor-digitorum-superficialis",
       "flexor-digitorum-profundus"
@@ -1350,17 +1348,17 @@
     },
     {
      "move": "pip-flex",
-     "left": 0.2,
-     "normal": 9.5,
+     "left": 0.3,
+     "normal": 3.4,
      "lost": [
-      "flexor-digitorum-profundus",
-      "flexor-digitorum-superficialis"
+      "flexor-digitorum-superficialis",
+      "flexor-digitorum-profundus"
      ]
     },
     {
      "move": "dip-flex-23",
      "left": 0.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": [
       "flexor-digitorum-profundus"
      ]
@@ -1368,23 +1366,20 @@
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
-     "left": 0.92,
-     "normal": 4.2,
-     "lost": [
-      "lumbricals-of-hand"
-     ]
+     "left": 0.99,
+     "normal": 1.1,
+     "lost": []
     },
     {
      "move": "spread",
-     "left": 0.68,
-     "normal": 6.3,
+     "left": 0.88,
+     "normal": 3.0,
      "lost": [
-      "lumbricals-of-hand",
       "flexor-digitorum-superficialis",
       "flexor-digitorum-profundus"
      ]
@@ -1392,7 +1387,7 @@
     {
      "move": "thumb-ip-flex",
      "left": 0.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": [
       "flexor-pollicis-longus"
      ]
@@ -1400,15 +1395,14 @@
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 0.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": [
-      "opponens-pollicis",
       "flexor-pollicis-longus"
      ]
     }
@@ -1421,44 +1415,44 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 6,
-      "wrist-dev": 29,
-      "mcp2": 78,
-      "pip2": 68,
-      "dip2": 85,
-      "mcp3": 78,
-      "pip3": 86,
-      "dip3": 74,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
+      "wrist-flex": 16,
+      "wrist-dev": 25,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 84,
+      "mcp3": 56,
+      "pip3": 61,
+      "dip3": 60,
+      "mcp4": 77,
+      "pip4": 74,
+      "dip4": 67,
+      "mcp5": 81,
       "pip5": 79,
-      "dip5": 12
+      "dip5": 81
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -45,
-      "wrist-dev": 5,
-      "mcp2": 74,
-      "pip2": -23,
-      "dip2": -6,
-      "mcp3": 74,
+      "wrist-flex": -64,
+      "wrist-dev": 21,
+      "mcp2": 75,
+      "pip2": 1,
+      "mcp3": 56,
       "pip3": -7,
-      "dip3": -16,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
+      "dip3": -11,
+      "mcp4": 77,
+      "pip4": 70,
+      "dip4": 67,
       "mcp5": 81,
-      "pip5": 21,
-      "dip5": 74
+      "pip5": 79,
+      "dip5": 81
      },
-     "speed": 0.1289
+     "speed": 0.0088
     }
    ],
    "missing": [
     "abductor-pollicis-brevis",
+    "opponens-pollicis",
     "flexor-pollicis-brevis"
    ]
   },
@@ -1467,151 +1461,146 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
      "left": 1.0,
-     "normal": 70.0,
+     "normal": 80.0,
      "lost": []
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
      "left": 1.0,
-     "normal": 13.6,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
      "left": 1.0,
-     "normal": 8.8,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 1.0,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": []
     },
     {
      "move": "wrist-rad",
      "left": 1.0,
-     "normal": 23.3,
+     "normal": 11.1,
      "lost": []
     },
     {
      "move": "wrist-uln",
      "left": 1.0,
-     "normal": 11.8,
+     "normal": 4.0,
      "lost": []
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
-     "left": 0.97,
-     "normal": 21.6,
+     "left": 0.98,
+     "normal": 5.6,
      "lost": []
     },
     {
      "move": "pip-flex",
      "left": 1.0,
-     "normal": 9.5,
+     "normal": 3.4,
      "lost": []
     },
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
-     "left": 0.92,
-     "normal": 4.2,
-     "lost": [
-      "lumbricals-of-hand"
-     ]
+     "left": 0.99,
+     "normal": 1.1,
+     "lost": []
     },
     {
      "move": "spread",
-     "left": 0.82,
-     "normal": 6.3,
-     "lost": [
-      "lumbricals-of-hand"
-     ]
+     "left": 0.99,
+     "normal": 3.0,
+     "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
-     "left": 0.25,
-     "normal": 3.0,
-     "lost": [
-      "opponens-pollicis"
-     ]
+     "left": 1.0,
+     "normal": 0.2,
+     "lost": []
     }
    ],
    "tasks": [],
    "missing": [
     "abductor-pollicis-brevis",
+    "opponens-pollicis",
     "flexor-pollicis-brevis"
    ]
   },
@@ -1620,113 +1609,107 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
-     "left": 0.94,
-     "normal": 70.0,
-     "lost": [
-      "flexor-carpi-ulnaris"
-     ]
+     "left": 0.99,
+     "normal": 80.0,
+     "lost": []
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
-     "left": 0.98,
-     "normal": 13.6,
+     "left": 1.0,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
-     "left": 0.91,
-     "normal": 8.8,
+     "left": 0.97,
+     "normal": 7.8,
+     "lost": []
+    },
+    {
+     "move": "wrist-ext",
+     "left": 1.0,
+     "normal": 7.0,
+     "lost": []
+    },
+    {
+     "move": "wrist-flex",
+     "left": 0.75,
+     "normal": 8.9,
      "lost": [
       "flexor-digitorum-profundus",
       "flexor-carpi-ulnaris"
      ]
     },
     {
-     "move": "wrist-ext",
+     "move": "wrist-rad",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 11.1,
      "lost": []
     },
     {
-     "move": "wrist-flex",
-     "left": 0.7,
-     "normal": 28.2,
+     "move": "wrist-uln",
+     "left": 0.51,
+     "normal": 4.0,
      "lost": [
       "flexor-carpi-ulnaris",
       "flexor-digitorum-profundus"
      ]
     },
     {
-     "move": "wrist-rad",
-     "left": 0.96,
-     "normal": 23.3,
-     "lost": [
-      "flexor-digitorum-profundus"
-     ]
-    },
-    {
-     "move": "wrist-uln",
-     "left": 0.71,
-     "normal": 11.8,
-     "lost": [
-      "flexor-carpi-ulnaris"
-     ]
-    },
-    {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
-     "left": 0.5,
-     "normal": 21.6,
+     "left": 0.56,
+     "normal": 5.6,
      "lost": [
-      "dorsal-interossei-of-hand",
       "flexor-digitorum-profundus",
+      "dorsal-interossei-of-hand",
       "palmar-interossei"
      ]
     },
     {
      "move": "pip-flex",
-     "left": 0.8,
-     "normal": 9.5,
+     "left": 0.7,
+     "normal": 3.4,
      "lost": [
       "flexor-digitorum-profundus"
      ]
@@ -1734,52 +1717,53 @@
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 0.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": [
       "flexor-digitorum-profundus"
      ]
     },
     {
      "move": "ip-ext",
-     "left": 0.89,
-     "normal": 4.2,
+     "left": 0.51,
+     "normal": 1.1,
      "lost": [
-      "lumbricals-of-hand"
+      "dorsal-interossei-of-hand",
+      "hypothenar-muscles"
      ]
     },
     {
      "move": "spread",
-     "left": 0.48,
-     "normal": 6.3,
+     "left": 0.17,
+     "normal": 3.0,
      "lost": [
       "dorsal-interossei-of-hand",
       "palmar-interossei",
-      "flexor-digitorum-profundus",
-      "hypothenar-muscles"
+      "hypothenar-muscles",
+      "flexor-digitorum-profundus"
      ]
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -1790,40 +1774,40 @@
      "from": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": 6,
-      "wrist-dev": 29,
-      "mcp2": 78,
-      "pip2": 68,
-      "dip2": 85,
-      "mcp3": 78,
-      "pip3": 86,
-      "dip3": 74,
-      "mcp4": 79,
-      "pip4": 75,
-      "dip4": 68,
-      "mcp5": 82,
+      "wrist-flex": 16,
+      "wrist-dev": 25,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 84,
+      "mcp3": 56,
+      "pip3": 61,
+      "dip3": 60,
+      "mcp4": 77,
+      "pip4": 74,
+      "dip4": 67,
+      "mcp5": 81,
       "pip5": 79,
-      "dip5": 12
+      "dip5": 81
      },
      "to": {
       "shoulder-flex": 80,
       "forearm": 170,
-      "wrist-flex": -2,
-      "wrist-dev": 28,
-      "mcp2": 78,
-      "pip2": 69,
-      "dip2": 85,
-      "mcp3": 78,
-      "pip3": 86,
-      "dip3": 74,
-      "mcp4": 53,
-      "pip4": 42,
-      "dip4": -23,
-      "mcp5": 81,
-      "pip5": 80,
-      "dip5": -6
+      "wrist-flex": -30,
+      "wrist-dev": 26,
+      "mcp2": 75,
+      "pip2": 67,
+      "dip2": 84,
+      "mcp3": 56,
+      "pip3": 58,
+      "dip3": 63,
+      "mcp4": 77,
+      "pip4": 74,
+      "dip4": -18,
+      "mcp5": 61,
+      "pip5": 59,
+      "dip5": -2
      },
-     "speed": 0.1774
+     "speed": 0.0282
     }
    ],
    "missing": [
@@ -1836,91 +1820,91 @@
     {
      "move": "shoulder-abd",
      "left": 1.0,
-     "normal": 28.9,
+     "normal": 114.6,
      "lost": []
     },
     {
      "move": "shoulder-flex",
      "left": 1.0,
-     "normal": 73.0,
+     "normal": 112.1,
      "lost": []
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
      "left": 1.0,
-     "normal": 70.0,
+     "normal": 80.0,
      "lost": []
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
      "left": 1.0,
-     "normal": 13.6,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
      "left": 1.0,
-     "normal": 8.8,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 1.0,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": []
     },
     {
      "move": "wrist-rad",
      "left": 1.0,
-     "normal": 23.3,
+     "normal": 11.1,
      "lost": []
     },
     {
      "move": "wrist-uln",
      "left": 1.0,
-     "normal": 11.8,
+     "normal": 4.0,
      "lost": []
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
-     "left": 0.59,
-     "normal": 21.6,
+     "left": 0.76,
+     "normal": 5.6,
      "lost": [
       "dorsal-interossei-of-hand",
       "palmar-interossei"
@@ -1928,57 +1912,57 @@
     },
     {
      "move": "pip-flex",
-     "left": 1.0,
-     "normal": 9.5,
+     "left": 0.98,
+     "normal": 3.4,
      "lost": []
     },
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
-     "left": 0.89,
-     "normal": 4.2,
+     "left": 0.51,
+     "normal": 1.1,
      "lost": [
-      "lumbricals-of-hand"
+      "dorsal-interossei-of-hand",
+      "hypothenar-muscles"
      ]
     },
     {
      "move": "spread",
-     "left": 0.57,
-     "normal": 6.3,
+     "left": 0.22,
+     "normal": 3.0,
      "lost": [
       "dorsal-interossei-of-hand",
       "palmar-interossei",
-      "hypothenar-muscles",
-      "lumbricals-of-hand"
+      "hypothenar-muscles"
      ]
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
@@ -1992,147 +1976,149 @@
    "strength": [
     {
      "move": "shoulder-abd",
-     "left": 1.0,
-     "normal": 28.9,
-     "lost": []
+     "left": 0.69,
+     "normal": 114.6,
+     "lost": [
+      "serratus-anterior"
+     ]
     },
     {
      "move": "shoulder-flex",
-     "left": 1.0,
-     "normal": 73.0,
-     "lost": []
+     "left": 0.68,
+     "normal": 112.1,
+     "lost": [
+      "serratus-anterior"
+     ]
     },
     {
      "move": "shoulder-ext",
      "left": 1.0,
-     "normal": 83.9,
+     "normal": 139.1,
      "lost": []
     },
     {
      "move": "shoulder-er",
      "left": 1.0,
-     "normal": 66.7,
+     "normal": 55.6,
      "lost": []
     },
     {
      "move": "shoulder-ir",
      "left": 1.0,
-     "normal": 58.1,
+     "normal": 61.9,
      "lost": []
     },
     {
      "move": "elbow-flex",
      "left": 1.0,
-     "normal": 70.0,
+     "normal": 80.0,
      "lost": []
     },
     {
      "move": "elbow-ext",
      "left": 1.0,
-     "normal": 43.2,
+     "normal": 24.1,
      "lost": []
     },
     {
      "move": "supination",
      "left": 1.0,
-     "normal": 13.6,
+     "normal": 14.9,
      "lost": []
     },
     {
      "move": "pronation",
      "left": 1.0,
-     "normal": 8.8,
+     "normal": 7.8,
      "lost": []
     },
     {
      "move": "wrist-ext",
      "left": 1.0,
-     "normal": 13.7,
+     "normal": 7.0,
      "lost": []
     },
     {
      "move": "wrist-flex",
      "left": 1.0,
-     "normal": 28.2,
+     "normal": 8.9,
      "lost": []
     },
     {
      "move": "wrist-rad",
      "left": 1.0,
-     "normal": 23.3,
+     "normal": 11.1,
      "lost": []
     },
     {
      "move": "wrist-uln",
      "left": 1.0,
-     "normal": 11.8,
+     "normal": 4.0,
      "lost": []
     },
     {
      "move": "mcp-ext",
      "left": 1.0,
-     "normal": 3.2,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "mcp-flex",
      "left": 1.0,
-     "normal": 21.6,
+     "normal": 5.6,
      "lost": []
     },
     {
      "move": "pip-flex",
      "left": 1.0,
-     "normal": 9.5,
+     "normal": 3.4,
      "lost": []
     },
     {
      "move": "dip-flex-23",
      "left": 1.0,
-     "normal": 1.8,
+     "normal": 0.7,
      "lost": []
     },
     {
      "move": "dip-flex-45",
      "left": 1.0,
-     "normal": 0.9,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "ip-ext",
      "left": 1.0,
-     "normal": 4.2,
+     "normal": 1.1,
      "lost": []
     },
     {
      "move": "spread",
      "left": 1.0,
-     "normal": 6.3,
+     "normal": 3.0,
      "lost": []
     },
     {
      "move": "thumb-ip-flex",
      "left": 1.0,
-     "normal": 1.7,
+     "normal": 0.3,
      "lost": []
     },
     {
      "move": "thumb-ext",
      "left": 1.0,
-     "normal": 1.6,
+     "normal": 0.6,
      "lost": []
     },
     {
      "move": "thumb-opp",
      "left": 1.0,
-     "normal": 3.0,
+     "normal": 0.2,
      "lost": []
     }
    ],
    "tasks": [],
-   "missing": [
-    "serratus-anterior"
-   ]
+   "missing": []
   },
   "femoral-nerve/pelvis": {
    "strength": [

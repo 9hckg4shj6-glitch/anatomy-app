@@ -260,8 +260,9 @@ const subtalarPivot = hinge("距骨下関節", {
   center: pin("head-of-talus"), radius: 0.05, axis: subtalarAxis, pivot: pin("head-of-talus"), angles: [-20, -10, 10, 20, 30],
 });
 
-// ---------------------------------------------------------------- 肩甲帯（MoBL-ARMS の肩甲上腕リズム）
-// MyoArm（MoBL-ARMS）の胸鎖関節・肩鎖関節の軸（胸郭の座標）と、上肢の挙上の角度に対する係数（de Groot & Brand 2001）。
+// ---------------------------------------------------------------- 肩甲帯（Holzbaur 2005 の模型の肩甲上腕リズム）
+// Holzbaur ら 2005 の模型（Stanford-VA upper limb model、BSD 3-Clause）の胸鎖関節・肩鎖関節の軸（胸郭の座標）と、上肢の挙上の角度に対する
+// 係数（de Groot & Brand 2001）。MoBL-ARMS も同じ値
 // 鎖骨は胸鎖関節で後退・挙上し、肩甲骨は鎖骨の外側端について行く（向きは戻す）うえで肩鎖関節で回る。上腕骨は肩甲骨の関節窩について行き、
 // 向きは胸郭に対して肩関節の屈曲・外転・回旋で決まる（肩甲骨の回りを戻す）
 const SC = add(pin("sternal-end-of-clavicle"), [-0.008, 0.004, 0]);
@@ -290,8 +291,8 @@ const AC = cached(JSON.stringify(["肩鎖関節", pin("acromial-end-of-clavicle"
   console.log(`肩鎖関節: 中心を ${(Math.hypot(...best.x) * 1000).toFixed(1)}mm 動かした（${f([0, 0, 0]).toFixed(1)} → ${best.f.toFixed(1)}）`);
   return add(start, best.x);
 });
-// 肩甲骨が胸郭の上を滑る: 上方回旋は MoBL の割合のまま、内旋・外旋（r2）と後傾（r1）を挙上の角度ごとに当てはめ直す
-// （BodyParts3D の胸郭と肩甲骨の形は MoBL の骨と違うので）。肩甲骨と肋骨の間には前鋸筋・肩甲下筋の層（約 1cm）があるので、
+// 肩甲骨が胸郭の上を滑る: 上方回旋は Holzbaur の割合のまま、内旋・外旋（r2）と後傾（r1）を挙上の角度ごとに当てはめ直す
+// （BodyParts3D の胸郭と肩甲骨の形は Holzbaur の骨と違うので）。肩甲骨と肋骨の間には前鋸筋・肩甲下筋の層（約 1cm）があるので、
 // 下角・上角・内側縁のすき間が安静位より広がるのは 8mm まで許し、狭まる（めり込む）のを強く避ける。肩甲骨全体のめり込みも見る
 const scapulaGlide = cached(JSON.stringify(["肩甲胸郭2", AC, RHYTHM]), () => {
   const scapula = termMeshes("scapula", "right"), ribs = termMeshes("ribs", "right");
@@ -308,7 +309,7 @@ const scapulaGlide = cached(JSON.stringify(["肩甲胸郭2", AC, RHYTHM]), () =>
   let prev = [RHYTHM.r2 * 20, RHYTHM.r1 * 20];
   for (const E of [20, 40, 60, 80, 100, 120, 140, 160]) {
     const mobl = [RHYTHM.r2 * E, RHYTHM.r1 * E];
-    // MoBL の値から離れるほど少し不利に（めり込まないなら MoBL のまま）
+    // Holzbaur の値から離れるほど少し不利に（めり込まないなら Holzbaur のまま）
     const f = ([r2, r1]) => {
       const m = girdlePose(AC, E, 0, r2, r1).scapula;
       return preps.reduce((sum, p, k) => sum + glide(p, m, rests[k]), 0) + 0.02 * ((r2 - mobl[0]) ** 2 + (r1 - mobl[1]) ** 2);

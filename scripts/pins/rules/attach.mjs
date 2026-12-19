@@ -68,6 +68,8 @@ export const ATTACH = {
   "transverse-part-of-trapezius@origin": [{ bone: "cervical-vertebrae", part: "seventh cervical vertebra", ...SPINOUS }, { bone: "thoracic-vertebrae", each: thoracic(1, 3), ...SPINOUS }],
   "ascending-part-of-trapezius@origin": { bone: "thoracic-vertebrae", each: thoracic(4, 12), ...SPINOUS },
   // 母指の基節骨の底: 短母指外転筋は橈側（外側）、短母指屈筋は掌側
+  // 小指の指背腱膜（指伸筋の小指への腱と合わさる）。中節骨の底の背側で示す
+  "extensor-digiti-minimi@insertion": { bone: "phalanges-hand", part: "middle phalanx of little finger", ext: "post+0.5sup", box: { s: [0.7, 1] }, r: 0.004 },
   "abductor-pollicis-brevis@insertion": { bone: "phalanges-hand", part: "proximal phalanx of thumb", ext: "lat+0.5sup", box: { s: [0.65, 1] }, r: 0.004 },
   "flexor-pollicis-brevis@insertion": { bone: "phalanges-hand", part: "proximal phalanx of thumb", ext: "ant+0.5sup", box: { s: [0.65, 1] }, r: 0.004 },
   // 第1中手骨の橈側縁（母指対立筋）、第5中手骨の尺側縁（小指対立筋）

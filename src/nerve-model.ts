@@ -2,7 +2,7 @@ import modelJson from "../content/nerve-model.json";
 import type { Motion } from "./content";
 
 /**
- * 神経を切るの筋骨格モデルの結果（content/nerve-model.json。scripts/nerve-model/analyze.py が MyoSuite の MyoArm・MyoLeg から作る）。
+ * 神経を切るの筋骨格モデルの結果（content/nerve-model.json。scripts/nerve-model/analyze.py が上肢の模型〈scripts/upper-limb/arm.py〉と MyoSuite の MyoLeg から作る）。
  * 画面は src/ui/nerve-cut.ts（神経を切る画面だけが読むので、ほかの画面の読み込みは重くならない）。
  * strength は運動ごとの残る力（切る前を 1。その向きに回す筋が全力で出すトルクの合計の比）、tasks は「動かしてみる」の形（ふつう → 切ったあと）
  */
@@ -33,7 +33,8 @@ export interface SiteModel {
 }
 
 interface NerveModelFile {
-  source: { name: string; version: string; license: string };
+  /** 計算に使った模型（上肢と下肢で別） */
+  source: Record<"upper" | "lower", { name: string; version: string; license: string }>;
   handRest: Record<string, [number, number, number]>;
   moves: Record<string, { ja: string; limb: "upper" | "lower" }>;
   sites: Record<string, SiteModel>;

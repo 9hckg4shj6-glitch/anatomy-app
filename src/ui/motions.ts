@@ -141,7 +141,7 @@ function motionList(ctx: AppContext): void {
           h("span", { class: "organ-name" }, motion.ja),
           h("span", { class: "organ-meta motion-lead" }, motion.lead)));
       }))),
-    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは MyoSuite の筋骨格モデル（Apache-2.0）、歩行周期は Fukuchi ら 2018 の実測（CC BY 4.0）から。骨格筋の収縮・胎児循環・嚥下は教科書の模式図にならった模型。くわしくは「出典・クレジット」に。"),
+    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは上肢が Seth ら 2019・Holzbaur ら 2005・Lee ら 2015 の筋骨格モデル（CC BY 4.0・BSD・MIT）、下肢が MyoSuite の筋骨格モデル（Apache-2.0）、歩行周期は Fukuchi ら 2018 の実測（CC BY 4.0）から。骨格筋の収縮・胎児循環・嚥下は教科書の模式図にならった模型。くわしくは「出典・クレジット」に。"),
   );
 }
 

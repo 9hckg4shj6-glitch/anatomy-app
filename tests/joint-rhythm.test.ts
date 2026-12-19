@@ -64,7 +64,7 @@ describe("肩甲上腕リズム（鎖骨・肩甲骨・上腕骨）", () => {
     expect(flexed.z).toBeGreaterThan(0.9);
   });
 
-  it("腕を上げると肩甲骨が上方回旋（下角が外へ）・後傾し、鎖骨が挙上する（MoBL-ARMS の係数）", () => {
+  it("腕を上げると肩甲骨が上方回旋（下角が外へ）・後傾し、鎖骨が挙上する（Holzbaur 2005 の模型の係数）", () => {
     const angle = pin("inferior-angle-of-scapula");
     const up = place("scapula", angle, { "shoulder-abd": 150 });
     expect(up.x).toBeLessThan(angle.x - 0.05); // 下角が外側へ 5cm 以上

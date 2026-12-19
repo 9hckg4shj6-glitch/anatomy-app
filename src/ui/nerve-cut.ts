@@ -256,6 +256,7 @@ function strengthCard(model: SiteModel): HTMLElement {
         : "筋骨格モデルの筋では、力の変わる動きはありません。"));
   }
   const level = (left: number) => (left < 0.3 ? "is-low" : left < 0.7 ? "is-mid" : "is-high");
+  const source = nerveModel.source[nerveModel.moves[weak[0].move]?.limb ?? "upper"];
   return h("section", { class: "home-card cut-force-card" },
     h("p", { class: "home-kicker" }, "残る力（筋骨格モデル）"),
     h("p", { class: "home-note" }, "切る前を 100% として、その動きに働く筋が全力で出せる力（トルク）がどれだけ残るか。"),
@@ -271,7 +272,7 @@ function strengthCard(model: SiteModel): HTMLElement {
       h("summary", {}, `90% 以上残る動き ${same.length}`),
       h("p", {}, same.map((row) => moveJa(row.move).replace(/（.*）$/, "")).join("・"))) : "",
     h("p", { class: "cut-force-foot" },
-      `${nerveModel.source.name}（MyoArm・MyoLeg。${nerveModel.source.license}）の筋の力・長さ・モーメントアームから、3つの姿勢で平均した見積もり。`,
+      `${source.name}（${source.license}）の筋の力・長さ・モーメントアームから、3つの姿勢で平均した見積もり。`,
       missing.length ? `モデルに無い筋（${missing.join("・")}）の力は入っていません。` : ""));
 }
 

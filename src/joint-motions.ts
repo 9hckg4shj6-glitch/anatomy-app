@@ -1,7 +1,7 @@
 /**
  * 動きの図鑑の「関節と筋の動き」（#/motions/<ID>。docs/動きの図鑑.md「関節と筋の動き」）。
  * ダンベルを持ち上げる・腕を横に上げる・しゃがんで立ち上がる など、ふだんの動きで「どの筋が・どれだけ・どう働くか」を、
- * MyoSuite の筋骨格モデル（MyoArm・MyoLeg、Apache-2.0）で計算した値（scripts/joint-motions/solve.py → public/motions/joints/<ID>.json）で見せる。
+ * 筋骨格モデル（上肢は Seth 2019・Holzbaur 2005・Lee 2015 の模型、下肢は MyoSuite の MyoLeg）で計算した値（scripts/joint-motions/solve.py → public/motions/joints/<ID>.json）で見せる。
  * ここは3Dに依らない内容と計算だけ（画面は src/ui/joint-motions.ts、確かめは tests/joint-motions.test.ts）
  */
 import type { Vec3 } from "./landmarks";
@@ -21,8 +21,8 @@ export interface JointMotionData {
   /** 動く関節 */
   moving: string[];
   lean: number[] | null;
-  /** 筋の語ごとの活動（0〜1）と、筋の長さの変わる速さ（m/s。負＝縮む）。added はモデルに無いので足した筋（肩甲骨を回す筋） */
-  muscles: { term: string; act: number[]; speed: number[]; added?: boolean }[];
+  /** 筋の語ごとの活動（0〜1）と、筋の長さの変わる速さ（m/s。負＝縮む） */
+  muscles: { term: string; act: number[]; speed: number[] }[];
   /** 体全体の動き（歩行の骨盤の左右の傾き・回旋・前傾 °。1周を frames 点） */
   body?: { roll: number[]; yaw: number[]; pitch: number[] };
   /** どちらかの足がいつも床に着くよう、体を上下させる（歩行） */
@@ -144,12 +144,12 @@ export function kindsOf(data: JointMotionData, muscle: JointMotionData["muscles"
 }
 
 /** u の時点の筋ごとの活動・速さ・働き方（働き方は近い点の kindsOf） */
-export function musclesAt(data: JointMotionData, u: number): { term: string; act: number; speed: number; kind: Contraction; added?: boolean }[] {
+export function musclesAt(data: JointMotionData, u: number): { term: string; act: number; speed: number; kind: Contraction }[] {
   const { k, next, t } = frameAt(data, u);
   return data.muscles.map((m) => {
     const act = lerp(m.act[k], m.act[next], t);
     const speed = lerp(m.speed[k], m.speed[next], t);
-    return { term: m.term, act, speed, kind: kindsOf(data, m)[t < 0.5 ? k : next], added: m.added };
+    return { term: m.term, act, speed, kind: kindsOf(data, m)[t < 0.5 ? k : next] };
   });
 }
 
@@ -270,12 +270,12 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
     id: "shoulder-abd", ja: "腕を横に上げる（肩の外転）", en: "shoulder abduction", joint: "肩関節の外転と肩甲骨の上方回旋",
     lead: "腕を横に 150° まで上げる。三角筋に、肩甲骨を回す前鋸筋・僧帽筋が加わる（肩甲上腕リズム）。",
     setup: "手首に 1 kg のおもりを付け、肘を伸ばしたまま腕を横に 150° まで上げ（2.0 秒）、ゆっくり下ろす（2.4 秒）。",
-    main: ["acromial-part-of-deltoid", "serratus-anterior", "ascending-part-of-trapezius", "descending-part-of-trapezius"],
+    main: ["acromial-part-of-deltoid", "serratus-anterior", "descending-part-of-trapezius"],
     antagonists: ["latissimus-dorsi", "teres-major", "sternocostal-part-of-pectoralis-major"],
     spans: {
-      raise: { ja: "上げる", note: "三角筋（肩峰部）が上腕骨を持ち上げ、前鋸筋と僧帽筋が肩甲骨を上へ回す（肩甲上腕リズム）。", look: "肩の外の三角筋と、肩甲骨に付く前鋸筋・僧帽筋が赤くなる。肩甲骨も回っていく。", why: "腕を上げる角度の約 2/3 は肩関節、約 1/3 は肩甲骨の上方回旋。肩甲骨が回らないと、腕は約 120° までしか上がらない。棘上筋は外転の初めを助けるとされるが、このモデルの計算では小さい。" },
+      raise: { ja: "上げる", note: "三角筋（肩峰部）が上腕骨を持ち上げ、前鋸筋と僧帽筋が肩甲骨を上へ回す（肩甲上腕リズム）。", look: "肩の外の三角筋と、肩甲骨に付く前鋸筋・僧帽筋が赤くなる。肩甲骨も回っていく。", why: "腕を上げる角度の約 2/3 は肩関節、約 1/3 は肩甲骨の上方回旋。肩甲骨が回らないと、腕は約 120° までしか上がらない。棘上筋は外転の初めを助け、僧帽筋の下部（上行部）も肩甲骨を上へ回すとされるが、このモデルの計算ではどちらも小さい。" },
       hold: { ja: "上げたまま支える", note: "腕を上げたまま重さを支える（等尺性収縮）。三角筋の活動がいちばん大きい。", look: "筋が黄色になる。", why: "三角筋が短くなりきった所なので、同じ力を出すのに大きな活動が要る。" },
-      lower: { ja: "ゆっくり下ろす", note: "同じ三角筋・前鋸筋・僧帽筋が、伸ばされながらブレーキをかける（遠心性収縮）。", look: "筋が青に変わる。広背筋・大胸筋は下ろすのに使われない。", why: "下ろす向きには重力が働くので、内転筋は要らない。" },
+      lower: { ja: "ゆっくり下ろす", note: "同じ三角筋・前鋸筋・僧帽筋が、伸ばされながらブレーキをかける（遠心性収縮）。", look: "筋が青に変わる。広背筋・大円筋は下ろすのに使われない。", why: "下ろす向きには重力が働くので、内転筋は要らない。" },
       rest: { ja: "下ろしきる", note: "腕が体の横に下りると、重さは関節包と靱帯にもかかり、肩の筋は少しだけ働く。" },
     },
     goals: [
@@ -301,7 +301,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
       raise: { ja: "上げる", note: "三角筋（鎖骨部・肩峰部）が上腕骨を前へ上げ、前鋸筋・僧帽筋が肩甲骨を上へ回す。", look: "肩の前の三角筋と、肩甲骨の内側から胸へ回る前鋸筋が赤くなる。", why: "腕を前に上げる主な筋は三角筋の鎖骨部（前部）。大胸筋の鎖骨部・烏口腕筋・上腕二頭筋も助ける（このモデルではわずか）。" },
       hold: { ja: "上げたまま支える", note: "腕を上げたまま重さを支える（等尺性収縮）。肩甲骨を回す前鋸筋・僧帽筋の活動が大きい。", look: "筋が黄色になる。", why: "腕を頭の方へ上げるほど、肩甲骨を回して関節窩を上へ向ける必要が増える。" },
       lower: { ja: "ゆっくり下ろす", note: "同じ筋が伸ばされながらブレーキをかける（遠心性収縮）。", look: "筋が青に変わる。" },
-      rest: { ja: "下ろしきる", note: "腕が体の横に下りて、肩の筋は休む。" },
+      rest: { ja: "下ろしきる", note: "腕が体の横に下りて、肩の筋はほとんど休む。" },
     },
     goals: [
       "腕を前に上げる筋（三角筋の鎖骨部など）を言える",
@@ -342,15 +342,15 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "shoulder-rot", ja: "腕を外へ・内へひねる（肩の外旋・内旋）", en: "shoulder rotation", joint: "肩関節の外旋・内旋",
     lead: "肘を脇につけてゴムバンドを外へ・内へ引く。棘下筋・小円筋と肩甲下筋。",
-    setup: "肘を 90° に曲げて脇につけ、ゴムバンド（約 2 N·m）を外へ引き（外旋）、戻す。次に反対からかけたバンドを内へ引き（内旋）、戻す。",
-    main: ["infraspinatus", "teres-minor", "subscapularis", "sternocostal-part-of-pectoralis-major", "latissimus-dorsi"],
+    setup: "肘を 90° に曲げて脇につけ、ゴムバンド（約 4 N·m）を外へ引き（外旋）、戻す。次に反対からかけたバンドを内へ引き（内旋）、戻す。",
+    main: ["infraspinatus", "subscapularis", "sternocostal-part-of-pectoralis-major"],
     antagonists: [],
     spans: {
-      er: { ja: "外へ引く（外旋）", note: "棘下筋・小円筋が縮みながら上腕骨を外へ回す。", look: "肩甲骨の後ろから上腕骨の大結節へ向かう棘下筋が赤くなる。手は外へ開く。", why: "棘下筋・小円筋は上腕骨頭の後ろを回って大結節に付くので、縮むと上腕骨を外へ回す。" },
+      er: { ja: "外へ引く（外旋）", note: "棘下筋・小円筋が縮みながら上腕骨を外へ回す。", look: "肩甲骨の後ろから上腕骨の大結節へ向かう棘下筋が赤くなる。手は外へ開く。", why: "棘下筋・小円筋は上腕骨頭の後ろを回って大結節に付くので、縮むと上腕骨を外へ回す。小円筋は、このモデルでは肘を脇につけた姿勢のてこが小さく、計算では棘下筋が受け持つ。" },
       "er-back": { ja: "外から戻す", note: "棘下筋が伸ばされながら、バンドに引かれる腕にブレーキをかける（遠心性収縮）。", look: "棘下筋が青になる。" },
       switch: { ja: "バンドをかけかえる", note: "前に向けて止めたまま、バンドを反対へかけかえる。" },
-      ir: { ja: "内へ引く（内旋）", note: "肩甲下筋・大胸筋・広背筋が縮みながら上腕骨を内へ回す。", look: "肩甲骨の前（肋骨の側）から小結節へ向かう肩甲下筋と、胸の大胸筋が赤くなる。手はおなかへ近づく。", why: "肩甲下筋は上腕骨頭の前を回って小結節に付く。大胸筋・広背筋・大円筋は小結節稜・大結節稜に付くので、どれも内へ回す。" },
-      "ir-back": { ja: "内から戻す", note: "肩甲下筋・大胸筋が伸ばされながらブレーキをかける（遠心性収縮）。", look: "前の筋が青になる。" },
+      ir: { ja: "内へ引く（内旋）", note: "肩甲下筋が縮みながら上腕骨を内へ回し、大胸筋も少し助ける。", look: "肩甲骨の前（肋骨の側）から小結節へ向かう肩甲下筋が赤くなる。手はおなかへ近づく。", why: "肩甲下筋は上腕骨頭の前を回って小結節に付く。大胸筋・広背筋・大円筋は小結節稜・大結節稜に付くので、どれも内へ回す。このくらいの軽いバンドでは、計算では肩甲下筋が主で、広背筋・大円筋はほとんど要らない。" },
+      "ir-back": { ja: "内から戻す", note: "肩甲下筋が伸ばされながらブレーキをかける（遠心性収縮）。", look: "肩甲下筋が青になる。" },
       rest: { ja: "休む", note: "前に向けて止めた所。" },
     },
     goals: [
@@ -368,12 +368,12 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
     id: "forearm-rot", ja: "前腕を回す（回外・回内）", en: "supination and pronation", joint: "上・下橈尺関節の回外・回内",
     lead: "固いドアノブを、手のひらを上へ返して回し、下へ返して回す。上腕二頭筋と回内筋。",
     setup: "肘を 90° に曲げ、固いドアノブ（回外 1.0 N·m・回内 0.5 N·m の抵抗）を手のひらを上へ返して回し（回外。1.6 秒）、次に下へ返して回す（回内。1.6 秒）。",
-    main: ["long-head-of-biceps-brachii", "short-head-of-biceps-brachii", "supinator", "pronator-teres", "pronator-quadratus"],
+    main: ["long-head-of-biceps-brachii", "short-head-of-biceps-brachii", "supinator", "pronator-teres"],
     antagonists: [],
     spans: {
       supinate: { ja: "上へ返す（回外）", note: "上腕二頭筋が縮みながら橈骨を外へ回す。回外筋も助ける。", look: "上腕の前から橈骨粗面へ向かう上腕二頭筋が赤くなる。橈骨が尺骨のまわりを回る。", why: "上腕二頭筋は橈骨粗面に付き、回内した前腕では橈骨に巻きついているので、縮むと巻きを戻すように回外する。肘を曲げて力を入れるときは上腕二頭筋が主で、軽い回外は回外筋。" },
       switch: { ja: "持ちかえる", note: "手のひらを上に向けたまま止める。" },
-      pronate: { ja: "下へ返す（回内）", note: "方形回内筋と円回内筋が縮みながら橈骨を内へ回す。", look: "前腕の前の下（手首の近く）を横に走る方形回内筋と、肘から斜めに走る円回内筋が赤くなる。", why: "方形回内筋は尺骨と橈骨の下の端を結び、円回内筋は上腕骨の内側上顆から橈骨の中ほどへ斜めに走るので、縮むと橈骨を尺骨の前へ回す。" },
+      pronate: { ja: "下へ返す（回内）", note: "円回内筋が縮みながら橈骨を内へ回す。方形回内筋も回内の筋。", look: "肘から前腕の中ほどへ斜めに走る円回内筋が赤くなる。", why: "円回内筋は上腕骨の内側上顆から橈骨の中ほどへ斜めに走り、方形回内筋は尺骨と橈骨の下の端を結ぶので、縮むと橈骨を尺骨の前へ回す。方形回内筋はどの回内でもまず働くとされるが、このモデルでは方形回内筋の力が小さく見積もられていて、計算では円回内筋が受け持つ。" },
       rest: { ja: "休む", note: "手のひらを下に向けて止めた所。肘を 90° に保つ上腕筋は、ずっと働いている。" },
     },
     goals: [
@@ -628,13 +628,13 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   },
   {
     id: "row", ja: "腕を引く（ロウイング）", en: "seated row", joint: "肩関節の伸展と肘関節の屈曲",
-    lead: "前から引くケーブルを体へ引き寄せる。広背筋・大円筋・三角筋の後部と、肘を曲げる上腕筋・腕橈骨筋。",
+    lead: "前から引くケーブルを体へ引き寄せる。大円筋・三角筋の後部と、肘を曲げる上腕筋・腕橈骨筋。",
     setup: "腰かけて、前から引く 80 N（約 8 kg の重さ）のケーブルを、前に伸ばした腕から、肘を曲げながら体の横まで引き寄せ（1.6 秒）、止め、ゆっくり戻す（2.0 秒）。",
-    main: ["latissimus-dorsi", "teres-major", "spinal-part-of-deltoid", "brachialis", "brachioradialis"],
+    main: ["teres-major", "spinal-part-of-deltoid", "brachialis", "brachioradialis"],
     antagonists: ["clavicular-part-of-deltoid", "clavicular-part-of-pectoralis-major", "lateral-head-of-triceps-brachii"],
     spans: {
-      pull: { ja: "引き寄せる", note: "広背筋・大円筋・三角筋の後部が上腕を後ろへ引き（肩の伸展）、上腕筋・腕橈骨筋・上腕二頭筋が肘を曲げる（求心性収縮）。", look: "背中から上腕へ向かう広背筋と、肘の前の上腕筋が赤くなる。", why: "ケーブルは手を前へ引くので、肩を伸ばす筋と肘を曲げる筋の両方が要る。懸垂・ボート漕ぎと同じ「引く」動き。" },
-      hold: { ja: "引いて止める", note: "肘を曲げ、腕を体の横に引きつけたまま止める（等尺性収縮）。広背筋の働きがいちばん大きい。", look: "筋が黄色になる。", why: "手が肩より下にあるので、前へ引く力は腕を前へ振る（肩を曲げる）向きに働く。それを広背筋・大円筋が止める。" },
+      pull: { ja: "引き寄せる", note: "大円筋・三角筋の後部が上腕を後ろへ引き（肩の伸展）、上腕筋・腕橈骨筋・上腕二頭筋が肘を曲げる（求心性収縮）。", look: "肩甲骨の下の角から上腕へ向かう大円筋と、肘の前の上腕筋が赤くなる。", why: "ケーブルは手を前へ引くので、肩を伸ばす筋と肘を曲げる筋の両方が要る。懸垂・ボート漕ぎと同じ「引く」動き。広背筋も肩を伸ばす筋だが、このモデルでは腕を体の前で引くときの広背筋のてこが小さく、計算では大円筋が受け持つ。" },
+      hold: { ja: "引いて止める", note: "肘を曲げ、腕を体の横に引きつけたまま止める（等尺性収縮）。肘を曲げる上腕筋の働きがいちばん大きく、大円筋・三角筋の後部が肩を支える。", look: "筋が黄色になる。", why: "手が肩より下にあるので、前へ引く力は腕を前へ振る（肩を曲げる）向きに働く。それを大円筋・三角筋の後部が止める。" },
       return: { ja: "ゆっくり戻す", note: "同じ筋が伸ばされながら、ケーブルに引かれる腕にブレーキをかける（遠心性収縮）。", look: "筋が青になる。", why: "腕を前へ戻す力はケーブルが出すので、肩を曲げる筋・肘を伸ばす筋は要らない。" },
       rest: { ja: "腕を伸ばす", note: "腕が前に伸びると、ケーブルは腕の向きに引くので、肘を曲げる筋が少し働くだけ。" },
     },
@@ -645,7 +645,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
     points: [
       "肩関節の伸展: 広背筋（胸背神経）・大円筋（肩甲下神経）・三角筋の肩甲棘部（腋窩神経）・上腕三頭筋の長頭（橈骨神経）",
       "肘関節の屈曲: 上腕筋・上腕二頭筋（筋皮神経）・腕橈骨筋（橈骨神経）",
-      "肩甲骨を背骨へ寄せる（内転）: 僧帽筋の横部（中部）・菱形筋（このモデルには無いので3Dには出ない）",
+      "肩甲骨を背骨へ寄せる（内転）: 僧帽筋の横部（中部）・菱形筋（肩甲背神経）",
       "押す筋（大胸筋・三角筋の前部・上腕三頭筋）と引く筋は、互いに拮抗筋になる",
     ],
     view: SIDE, color: "#7d5a3a", limb: "upper", icon: ARM_ICON,
@@ -678,10 +678,10 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
     id: "wrist-dev", ja: "手首を横へ倒す（橈屈・尺屈）", en: "radial and ulnar deviation", joint: "手関節の橈屈・尺屈",
     lead: "手首を親指の側（橈屈）と小指の側（尺屈）へ倒す。曲げる筋と伸ばす筋が、同じ側どうしで組んで働く。",
     setup: "肘を 90° に曲げ、親指を上にして前腕を台にのせ、ゴムバンド（約 1.5 N·m）に逆らって手首を親指の側へ倒し（1.4 秒）戻し、次に小指の側へ倒して（1.4 秒）戻す。",
-    main: ["extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "flexor-carpi-radialis", "extensor-carpi-ulnaris", "flexor-carpi-ulnaris"],
+    main: ["extensor-carpi-radialis-longus", "flexor-carpi-radialis", "extensor-carpi-ulnaris", "flexor-carpi-ulnaris"],
     antagonists: [],
     spans: {
-      radial: { ja: "親指の側へ倒す（橈屈）", note: "長・短橈側手根伸筋と橈側手根屈筋が一緒に縮み、手を親指の側へ倒す。", look: "前腕の親指の側の伸筋と屈筋が、同時に色づく。小指の側の筋は灰色。", why: "伸筋は手首を手の甲の側へ、屈筋は手のひらの側へ引くので、2つが一緒に働くと前後の力が打ち消し合い、横（親指の側）へ倒す力だけが残る。" },
+      radial: { ja: "親指の側へ倒す（橈屈）", note: "長橈側手根伸筋と橈側手根屈筋が一緒に働き、手を親指の側へ倒す。", look: "前腕の親指の側の伸筋と屈筋が、同時に色づく。小指の側の筋は灰色。", why: "伸筋は手首を手の甲の側へ、屈筋は手のひらの側へ引くので、2つが一緒に働くと前後の力が打ち消し合い、横（親指の側）へ倒す力だけが残る。短橈側手根伸筋も橈屈を助けるとされるが、このモデルでは横へ倒すてこが小さく、計算では長橈側手根伸筋と長母指外転筋が受け持つ。" },
       "radial-back": { ja: "戻す", note: "同じ橈側の筋が伸ばされながら、バンドに引かれる手をまっすぐに戻す（遠心性収縮）。" },
       switch: { ja: "持ちかえる", note: "バンドの向きを変える間。筋は休む。" },
       ulnar: { ja: "小指の側へ倒す（尺屈）", note: "尺側手根伸筋と尺側手根屈筋が一緒に縮み、手を小指の側へ倒す。", look: "前腕の小指の側の筋が色づき、親指の側の筋は灰色になる。", why: "尺側の伸筋と屈筋の組み合わせ。橈屈とは反対の側の筋が働く。" },

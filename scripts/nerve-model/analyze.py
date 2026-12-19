@@ -1,7 +1,9 @@
 """神経を切るの筋骨格モデル（docs/普段使い.md「神経を切るの筋骨格モデル」）。
 
-MyoSuite の myo_sim（Apache-2.0）の MyoArm（右腕 63筋・38関節。MoBL-ARMS〈Holzbaur ら 2005〉と MyoHand から）と
-MyoLeg（脚 80筋。Rajagopal ら 2016 から）で、神経を切る所ごとに次の2つを求め、content/nerve-model.json に書く。
+上肢は scripts/upper-limb/arm.py の右腕（Seth ら 2019 の肩〈CC BY 4.0〉＋Holzbaur ら 2005 の肘〈BSD-3-Clause〉＋Lee ら 2015 の手首と手
+〈MIT〉。77筋。肩甲骨と鎖骨も筋で動く）、下肢は MyoSuite の myo_sim（Apache-2.0）の MyoLeg（脚 80筋。Rajagopal ら 2016〈MIT〉から）で、
+神経を切る所ごとに次の2つを求め、content/nerve-model.json に書く。前は上肢も MyoSuite の MyoArm だったが、MyoArm は MoBL-ARMS
+（非商用に限る）から作られているので入れ替えた（docs/動きの図鑑.md「上肢の模型の入れ替え」）。
 
 1. 残る力: 運動ごとに、その向きに回す筋が全力で出すトルク（N·m。筋の張力 × モーメントアーム。張力は筋の長さで変わる）の合計を、
    切る前と切ったあとで比べる。姿勢は運動ごとに3つの角度の平均。連動して動く関節（肩甲骨・膝蓋骨）を通して効くぶんも入る。
@@ -13,7 +15,8 @@ MyoLeg（脚 80筋。Rajagopal ら 2016 から）で、神経を切る所ごと�
 モデルの筋 → アプリの筋の語。lost の語の筋は止まり、weak の語の筋は SHARE の割合（無ければ半分）だけ止まる
 （深指屈筋は示指・中指へが正中神経、環指・小指へが尺骨神経、など、モデルでは指ごとに分かれている筋）。
 
-使い方: python3 scripts/nerve-model/analyze.py（data-raw/nerve-model に myo_sim・sites.json・hand-rest.json が要る。mujoco と numpy）
+使い方: data-raw/upper-limb/venv/bin/python scripts/nerve-model/analyze.py（MuJoCo 4。scripts/fetch-sources.sh が作る。
+data-raw/nerve-model に myo_sim・sites.json・hand-rest.json、data-raw/upper-limb に motor・holzbaur-rhythm.json が要る）
 """
 from __future__ import annotations
 
@@ -25,7 +28,9 @@ import sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "../upper-limb"))
 from myo import Model, build_xml, settle  # noqa: E402
+import arm as upper  # noqa: E402
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "../.."))
 RAW = os.path.join(ROOT, "data-raw/nerve-model")
@@ -34,20 +39,25 @@ OUT = os.path.join(ROOT, "content/nerve-model.json")
 # ---------------------------------------------------------------- モデルの筋 → アプリの筋の語
 
 ARM = {
-    "DELT1": "deltoid", "DELT2": "deltoid", "DELT3": "deltoid", "SUPSP": "supraspinatus", "INFSP": "infraspinatus", "SUBSC": "subscapularis",
-    "TMIN": "teres-minor", "TMAJ": "teres-major", "PECM1": "pectoralis-major", "PECM2": "pectoralis-major", "PECM3": "pectoralis-major",
-    "LAT1": "latissimus-dorsi", "LAT2": "latissimus-dorsi", "LAT3": "latissimus-dorsi", "CORB": "coracobrachialis",
+    **{n: "trapezius" for n in ("TrapeziusClavicle_S", "TrapeziusScapula_S", "TrapeziusScapula_M", "TrapeziusScapula_I")},
+    **{f"SerratusAnterior_{p}": "serratus-anterior" for p in "SMI"}, "Rhomboideus_S": "rhomboid-minor", "Rhomboideus_I": "rhomboid-major",
+    "LevatorScapulae": "levator-scapulae", "PectoralisMinor": "pectoralis-minor",
+    "DeltoideusClavicle_A": "deltoid", "DeltoideusScapula_M": "deltoid", "DeltoideusScapula_P": "deltoid",
+    **{f"Supraspinatus_{p}": "supraspinatus" for p in "AP"}, **{f"Infraspinatus_{p}": "infraspinatus" for p in "SI"},
+    **{f"Subscapularis_{p}": "subscapularis" for p in "SMI"}, "TeresMinor": "teres-minor", "TeresMajor": "teres-major",
+    **{n: "pectoralis-major" for n in ("PectoralisMajorClavicle_S", "PectoralisMajorThorax_M", "PectoralisMajorThorax_I")},
+    **{f"LatissimusDorsi_{p}": "latissimus-dorsi" for p in "SMI"}, "Coracobrachialis": "coracobrachialis",
     "TRIlong": "triceps-brachii", "TRIlat": "triceps-brachii", "TRImed": "triceps-brachii", "ANC": "anconeus", "SUP": "supinator",
-    "BIClong": "biceps-brachii", "BICshort": "biceps-brachii", "BRA": "brachialis", "BRD": "brachioradialis",
+    "BIC_long": "biceps-brachii", "BIC_brevis": "biceps-brachii", "BRA": "brachialis", "BRD": "brachioradialis",
     "ECRL": "extensor-carpi-radialis-longus", "ECRB": "extensor-carpi-radialis-brevis", "ECU": "extensor-carpi-ulnaris",
     "FCR": "flexor-carpi-radialis", "FCU": "flexor-carpi-ulnaris", "PL": "palmaris-longus", "PT": "pronator-teres", "PQ": "pronator-quadratus",
     **{f"FDS{k}": "flexor-digitorum-superficialis" for k in range(2, 6)},
     **{f"FDP{k}": "flexor-digitorum-profundus" for k in range(2, 6)},
     **{f"EDC{k}": "extensor-digitorum" for k in range(2, 6)},
     "EDM": "extensor-digiti-minimi", "EIP": "extensor-indicis", "EPL": "extensor-pollicis-longus", "EPB": "extensor-pollicis-brevis",
-    "FPL": "flexor-pollicis-longus", "APL": "abductor-pollicis-longus", "OP": "opponens-pollicis",
-    # 骨間筋: RI は指の橈側、UI は尺側に付く。示指 RI2＝第1背側・UI2＝第1掌側、中指 RI3・UI3＝第2・第3背側、
-    # 環指 RI4＝第2掌側・UI4＝第4背側、小指 RI5＝第3掌側・UI5＝小指外転筋（小指球筋）
+    "FPL": "flexor-pollicis-longus", "APL": "abductor-pollicis-longus",
+    # 骨間筋（Lee ら 2015 の手。MyoHand と同じ名前）: RI は指の橈側、UI は尺側に付く。示指 RI2＝第1背側・UI2＝第1掌側、
+    # 中指 RI3・UI3＝第2・第3背側、環指 RI4＝第2掌側・UI4＝第4背側、小指 RI5＝第3掌側・UI5＝小指外転筋（小指球筋）。母指球筋は模型に無い
     "RI2": "dorsal-interossei-of-hand", "UI_UB2": "palmar-interossei", "RI3": "dorsal-interossei-of-hand", "UI_UB3": "dorsal-interossei-of-hand",
     "RI4": "palmar-interossei", "UI_UB4": "dorsal-interossei-of-hand", "RI5": "palmar-interossei", "UI_UB5": "hypothenar-muscles",
     **{f"LU_RB{k}": "lumbricals-of-hand" for k in range(2, 6)},
@@ -137,12 +147,23 @@ MOVES = [
     ("toe-ext", "足の指をそらす", "legs", [("mtp_angle_r", -1)], sweep("mtp_angle_r", (-10, 0, 10), {"knee_angle_r": 20})),
 ]
 
+# 残る力で、教科書の働きと逆の向きの力は数えない筋（関節 → [(筋, 数える向き)]。+1 は曲げる向きだけ、-1 は伸ばす向きだけ）。
+# Lee ら 2015 の手では、手の内在筋（骨間筋・虫様筋・小指外転筋）は指背腱膜の帯へ付くので、姿勢によっては中手指節関節を伸ばす向きになり
+# （UI_UB5 は約 −9 mm）、数えると橈骨神経を切っても「指の付け根を伸ばす」が 4 割残る。小指伸筋も指背腱膜を通る道で、遠位指節間関節を
+# わずかに曲げる向きになり、尺骨神経を切っても「環指・小指の先を曲げる」が 2% 残る
+INTRINSIC = [f"{p}{k}" for p in ("RI", "UI_UB", "LU_RB") for k in range(2, 6)]
+EXTRINSIC_EXT = [*(f"EDC{k}" for k in range(2, 6)), "EDM", "EIP"]
+SIGN_ONLY = {
+    **{MCP[k]: [*((n, 1) for n in INTRINSIC), *((n, -1) for n in EXTRINSIC_EXT)] for k in FINGERS},
+    **{j: [(n, -1) for n in EXTRINSIC_EXT] for j in [*PIP.values(), *DIP.values()]},
+}
+
 # ---------------------------------------------------------------- 動かしてみる
 
 HAND = ["flexion_r", "deviation_r", "cmc_flexion", "cmc_abduction", "mp_flexion_r", "ip_flexion_r",
         *MCP.values(), *ABD.values(), *PIP.values(), *DIP.values()]
 FOOT = ["ankle_angle_r", "subtalar_angle_r", "mtp_angle_r"]
-# 関節の受動の固さ（N·m/rad, 中立の角度°）。関節包・靱帯・皮膚のぶん（MyoSuite のモデルは 0 なので足す。手首 1〜4、指 0.03〜0.1 は文献の目安の大きさ）
+# 関節の受動の固さ（N·m/rad, 中立の角度°）。関節包・靱帯・皮膚のぶん（模型は 0 なので足す。手首 1〜4、指 0.03〜0.1 は文献の目安の大きさ）
 ARM_SPRING = {"flexion_r": (1.0, 0), "deviation_r": (4.0, 0),
               **{MCP[k]: (0.06, 20) for k in FINGERS}, **{ABD[k]: (0.1, 0) for k in FINGERS},
               **{PIP[k]: (0.04, 20) for k in FINGERS}, **{DIP[k]: (0.03, 10) for k in FINGERS},
@@ -151,14 +172,16 @@ LEG_SPRING = {"ankle_angle_r": (3.0, -10), "subtalar_angle_r": (3.0, 0), "mtp_an
 # 腕を前に出して手のひらを下に（肩の屈曲 80°・肘を伸ばす・前腕を回内）。アプリでは src/nerve-cut.ts の ARM_FORWARD と同じ形
 ARM_FORWARD = {"elv_angle_r": 90, "shoulder_elv_r": 80, "elbow_flexion_r": 0, "pro_sup_r": 90}
 EXTENSORS = ["EDC2", "EDC3", "EDC4", "EDC5", "EDM", "EIP", "EPL", "EPB", "APL"]
-FLEXORS = [*(f"FDS{k}" for k in FINGERS), *(f"FDP{k}" for k in FINGERS), "FPL", "OP", *(f"{p}{k}" for p in ("RI", "LU_RB", "UI_UB") for k in FINGERS)]
+FLEXORS = [*(f"FDS{k}" for k in FINGERS), *(f"FDP{k}" for k in FINGERS), "FPL", *(f"{p}{k}" for p in ("RI", "LU_RB", "UI_UB") for k in FINGERS)]
 
 # (ID, 名前, モデル, 止めておく姿勢, 動ける関節, 活動, アプリの止めておく姿勢)。見る関節は MAIN
+# 上肢の活動の大きさは、ふだんの形が「手首を少しそらして指を伸ばす」「手首をまっすぐにして握る」になるように選んだ
+# （上肢の模型では筋の受動の張力を入れないので、指の伸筋は MyoArm のときより強く、手首の伸筋は弱く）
 TASKS = [
     ("extend", "腕を前に出して、手首と指を伸ばそうとすると", "arm", ARM_FORWARD, HAND,
-     {**{n: 0.3 for n in EXTENSORS}, "ECRL": 0.15, "ECRB": 0.15, "ECU": 0.15}, {"shoulder-flex": 80, "forearm": 170}),
+     {**{n: 0.5 for n in EXTENSORS}, "ECRL": 0.15, "ECRB": 0.1, "ECU": 0.2}, {"shoulder-flex": 80, "forearm": 170}),
     ("fist", "腕を前に出して、こぶしを握ろうとすると", "arm", ARM_FORWARD, HAND,
-     {**{n: 0.3 for n in FLEXORS}, "ECRL": 0.5, "ECRB": 0.5, "ECU": 0.3}, {"shoulder-flex": 80, "forearm": 170}),
+     {**{n: 0.3 for n in FLEXORS}, "ECRL": 0.3, "ECRB": 0.4, "ECU": 0.4}, {"shoulder-flex": 80, "forearm": 170}),
     ("dorsiflex", "脚を上げて、つま先を上げようとすると", "legs", {"hip_flexion_r": 30, "knee_angle_r": 45}, FOOT,
      {"tibant_r": 0.3, "edl_r": 0.3, "ehl_r": 0.3, "perlong_r": 0.1, "perbrev_r": 0.1}, {"hip-flex": 30, "knee": 45}),
     ("plantarflex", "脚を上げて、つま先を下へ伸ばそうとすると", "legs", {"hip_flexion_r": 30, "knee_angle_r": 45}, FOOT,
@@ -215,7 +238,7 @@ def main() -> None:
     for name, term in {**ARM, **LEG}.items():
         assert term in terms, f"{name}: 筋の語 {term} が無い"
     paths = build_xml(models[0], os.path.join(RAW, "gen"))
-    M = {"arm": Model(paths["arm"]), "legs": Model(paths["legs"])}
+    M = {"arm": upper.Arm(upper.build_xml(os.path.join(ROOT, "data-raw/upper-limb/gen"))), "legs": Model(paths["legs"])}
     maps = {"arm": ARM, "legs": LEG}
 
     # 運動ごと・筋ごとのトルク（姿勢の平均。その向きに回すぶんだけ）
@@ -226,6 +249,10 @@ def main() -> None:
         for pose in poses:
             for joint, sign in joints:
                 t = mm.torques(pose, joint)
+                for name, keep_sign in SIGN_ONLY.get(joint, []) if model == "arm" else []:
+                    if name in mm.muscles:
+                        i = mm.muscles.index(name)
+                        t[i] = max(t[i], 0.0) if keep_sign > 0 else min(t[i], 0.0)
                 total += np.abs(t) if sign == 0 else np.maximum(0, sign * t)
         capacity[move_id] = total / len(poses)
 
@@ -244,7 +271,8 @@ def main() -> None:
         spring = ARM_SPRING if model == "arm" else LEG_SPRING
         normal[task_id] = settle(M[model], fixed, free, ctrl, {}, spring=spring)
 
-    out = {"source": {"name": "MyoSuite myo_sim", "version": version, "license": "Apache-2.0"},
+    out = {"source": {"upper": {"name": upper.SOURCE_NAME, "version": upper.version(), "license": upper.SOURCE_LICENSE},
+                      "lower": {"name": "MyoSuite myo_sim MyoLeg", "version": version, "license": "Apache-2.0"}},
            "handRest": {k: [v["mcp"], v["pip"], v["dip"]] for k, v in rest.items()}, "moves": {}, "sites": {}}
     for move_id, ja, model, _, _ in MOVES:
         out["moves"][move_id] = {"ja": ja, "limb": "upper" if model == "arm" else "lower"}
