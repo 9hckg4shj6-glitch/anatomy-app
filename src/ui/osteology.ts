@@ -10,6 +10,7 @@ import {
 import type { CatalogEntry, Lesson } from "../osteology/types";
 import type { AppContext } from "./context";
 import { restartLesson, runLesson, runPractice, stepWhere, type PracticeKind } from "./osteology-lesson";
+import { segmented } from "./settings-kit";
 
 /**
  * 骨学の学習（#/osteology。学ぶの中。docs/骨学の学習.md）。
@@ -64,7 +65,8 @@ async function statuses(): Promise<Status[]> {
 
 /**
  * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す。全身の骨をめぐるレッスンを先に）②前回迷ったところ（記録があるときだけ1件）
- * ③レッスンを選ぶ（はじめに・全身の骨をめぐるの一覧と検索）④理解を深める（骨ごとの目印・骨のことば・骨を見分ける。検索は③④の両方を絞る）
+ * ③ほかの学び方（骨の説明を読む・日英クイズの2枚の札）④レッスンを選ぶ（切り替えの帯で「全身をめぐる」「理解を深める」の一方だけを出す。
+ * 探すと両方から絞る）。2026-12-21 の見直し（docs/骨学の学習.md「入口の見せ方」）: 28本を1列に並べていたのを、帯で半分に分けた
  */
 async function top(ctx: AppContext): Promise<void> {
   ctx.hint("");
@@ -99,26 +101,34 @@ async function top(ctx: AppContext): Promise<void> {
   const started = list.some((item) => item.progress?.visitedStepIds.length);
   ctx.panel.replaceChildren(h("div", { class: "home ost-top" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨学の学習")),
-    h("p", { class: "muted" }, "全身の骨を、頭から足まで地域ごとにめぐり、骨の名前を日本語と英語で結びつけよう。1つのレッスンは約5分。"),
+    h("p", { class: "muted ost-lead" }, "全身の骨を頭から足まで、日本語と英語の名前で覚えます。1レッスン約5分。"),
     nowCard(now.status, now.state, started),
     again,
-    // 骨の説明の一覧（地域ごと・名前で探す。読むだけ）
-    h("div", { class: "ost-top-links" },
-      h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/bones" }, `骨の説明を一覧で読む（${Object.keys(boneGuides).length}語）`),
-      // 骨の名前の日本語と英語を結ぶ4択（骨の説明の一覧と同じ骨）
-      h("a", { class: "ghost-button ost-bones-link", href: "#/osteology/english" }, "骨の名前 日英クイズ（4択）")),
-    ...boneList(list),
+    otherWays(),
+    ...lessonPicker(list, isMainEntry(now.status.entry) ? "main" : "deepen"),
     h("p", { class: "muted ost-device-note" }, "レッスンの続きと練習の結果は、この端末に保存します。自分で答えた語は、設定のコースと問い方に合わせて通常の復習にも入ります。"),
   ));
 }
 
-/** 今やること（1つ） */
+/** ほかの学び方（レッスンとは別に、読むだけ・4択だけ）。2枚の札を横に並べる */
+function otherWays(): HTMLElement {
+  const tile = (href: string, mark: string, title: string, sub: string) => h("a", { class: "ost-way", href },
+    h("span", { class: "ost-way-mark", "aria-hidden": "true" }, mark),
+    h("span", { class: "ost-way-text" }, h("span", { class: "ost-way-title" }, title), h("span", { class: "ost-way-sub" }, sub)));
+  return h("section", { class: "ost-ways", "aria-label": "ほかの学び方" },
+    tile("#/osteology/bones", "説", "骨の説明", `${Object.keys(boneGuides).length}語を読む`),
+    // 骨の名前の日本語と英語を結ぶ4択（骨の説明の一覧と同じ骨）
+    tile("#/osteology/english", "英", "日英クイズ", "骨の名前を4択で"));
+}
+
+/** 今やること（1つ）。題（太字）と、その下に何をするかと大きさ */
 function nowCard({ entry, lesson, progress }: Status, state: LessonState, started: boolean): HTMLElement {
   const href = `#/osteology/lesson/${entry.id}`;
   const card = (kicker: string, title: string, meta: string, link: string, label: string, extra: HTMLElement | string = "") =>
-    h("section", { class: "home-card study-next" },
+    h("section", { class: "home-card study-next ost-now" },
       h("p", { class: "home-kicker" }, h("span", {}, kicker)),
-      h("div", { class: "study-next-title" }, h("b", {}, title), h("span", {}, meta)),
+      h("p", { class: "ost-now-title" }, title),
+      meta ? h("p", { class: "ost-now-meta" }, meta) : "",
       h("a", { class: "home-primary", href: link }, h("span", { class: "home-primary-text" }, h("span", { class: "home-primary-title" }, label))),
       extra,
     );
@@ -126,31 +136,31 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
   if (state === "new" && entry.primer) {
     // 初めての骨学: 骨を見る前の短い導入。とばして骨のレッスンから始めてもよい
     const skip = nextEntry(entry.id);
-    return card(started ? "次のレッスン" : "今やること", `${entry.title}　${entry.summary}`, size, href, "はじめる",
+    return card(started ? "次のレッスン" : "今やること", entry.title, `${entry.summary}・${size}`, href, "はじめる",
       skip ? h("a", { class: "text-button", href: `#/osteology/lesson/${skip.id}` }, `とばして「${skip.title}」から始める`) : "");
   }
-  if (state === "new") return started ? card("次のレッスン", entry.title, size, href, "はじめる") : card("今やること", entry.summary, size, href, "はじめる");
+  if (state === "new") return card(started ? "次のレッスン" : "今やること", entry.title, `${entry.summary}・${size}`, href, "はじめる");
   if (state === "doing" && lesson && progress) {
-    return card("つづきから", `${entry.title}　${stepWhere(lesson, progress)}から`, `約${entry.minutes}分`, href, "つづきから",
+    return card("つづきから", entry.title, `${stepWhere(lesson, progress)}から・約${entry.minutes}分`, href, "つづきから",
       h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "最初から見る（答えた結果は残ります）"));
   }
-  if (entry.primer) return card("もう一度", `${entry.title}を終えました`, size, href, "もう一度見る");
+  if (entry.primer) return card("もう一度", entry.title, "終えました", href, "もう一度見る");
   // 練習の名前は練習の画面・まとめと同じ（問題がみなタップなら「違う角度から探す」、名前を選ぶ・日英が混じれば「5問をもう一度」）
   const count = lesson ? checksOf(lesson).length : entry.targetIds.length;
   const label = lesson ? practiceTitle(lesson, "all") : `${count}問をもう一度`;
-  const meta = entry.kind === "tour" ? `日本語と英語の名前を${count}問確かめる` : `${count}問の確認をもう一度`;
+  const meta = entry.kind === "tour" ? `終えました・日本語と英語の名前を${count}問確かめる` : `終えました・${count}問の確認をもう一度`;
   // 追加練習のある授業は、まだ自分で指していない語があれば練習を先に（「手根骨を3つ探す」）
   const bank = lesson?.practiceBank;
   if (lesson && progress && bank && bankConfirmed(lesson, progress).length < bank.terms.length) {
-    return card("もう一度", `${entry.title}を終えました`, `${bank.goal} ${bankConfirmed(lesson, progress).length} / ${bank.terms.length}`, `#/osteology/practice/${entry.id}/bank`, bank.title,
+    return card("もう一度", entry.title, `終えました・${bank.goal} ${bankConfirmed(lesson, progress).length} / ${bank.terms.length}`, `#/osteology/practice/${entry.id}/bank`, bank.title,
       h("a", { class: "text-button", href: `#/osteology/practice/${entry.id}/all` }, label));
   }
   // 全範囲から復習のある授業（総まとめ）は、学び終えたレッスンから3問を先に
   if (lesson?.range) {
-    return card("もう一度", `${entry.title}を終えました`, "学び終えたレッスンから、迷った問題・まだ出していない問題・別の向きを1問ずつ", `#/osteology/practice/${entry.id}/range`, practiceTitle(lesson, "range"),
+    return card("もう一度", entry.title, "終えました・学び終えたレッスンから、迷った問題・まだ出していない問題・別の向きを1問ずつ", `#/osteology/practice/${entry.id}/range`, practiceTitle(lesson, "range"),
       h("a", { class: "text-button", href: `#/osteology/practice/${entry.id}/all` }, label));
   }
-  return card("もう一度", `${entry.title}を終えました`, meta, `#/osteology/practice/${entry.id}/all`, label,
+  return card("もう一度", entry.title, meta, `#/osteology/practice/${entry.id}/all`, label,
     lesson ? h("button", { class: "text-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを最初から見直す") : "");
 }
 
@@ -195,70 +205,109 @@ async function againCard(list: Status[], now: Date): Promise<HTMLElement | strin
 
 const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", done: "終えた" };
 
-/** 授業の大きさ（初めての骨学は目印を持たないので時間だけ。全身をめぐるレッスンは見せる骨の名前の数） */
+/** 授業の大きさ（今やることの札。初めての骨学は目印を持たないので時間だけ。全身をめぐるレッスンは見せる骨の名前の数） */
 const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分`
   : entry.kind === "tour" ? `約${entry.minutes}分・${entry.names?.length ?? entry.targetIds.length}語`
     : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
 
 /**
  * 一覧の1行（学ぶの一覧 src/ui/study-hub.ts の itemRow と同じ見た目）。study-hub は骨学試験の読み込みにつながるので読まない
- * （tests/osteology-independence.test.ts）。左の印は骨の頭文字、右に途中・終えた
+ * （tests/osteology-independence.test.ts）。左の印は、全身をめぐるレッスンは道すじの番号（1〜10）、ほかは目次の mark か骨の頭文字。
+ * 下の行は何を学ぶかだけ（1行に収める）。右は 途中・終えた、まだなら時間
  */
-function lessonRow(entry: CatalogEntry, state: LessonState): HTMLElement {
+function lessonRow(entry: CatalogEntry, state: LessonState, order: number | null): HTMLElement {
   const bone = termById.get(entry.boneId)?.ja ?? "";
-  return h("li", {}, h("a", { class: "home-item", href: `#/osteology/lesson/${entry.id}` },
-    h("span", { class: "home-item-icon ost-mark", style: "--item:#8a6d3b", "aria-hidden": "true" }, entry.mark ?? bone.slice(0, 1)),
+  const mark = order !== null ? String(order) : entry.mark ?? bone.slice(0, 1);
+  return h("li", {}, h("a", { class: `home-item ost-row is-${state}`, href: `#/osteology/lesson/${entry.id}` },
+    h("span", { class: `home-item-icon ost-mark${order !== null ? " is-step" : ""}`, style: "--item:#8a6d3b", "aria-hidden": "true" }, mark),
     h("span", { class: "home-item-text" },
       h("span", { class: "home-item-title" }, entry.title),
-      h("span", { class: "home-item-sub" }, `${entry.summary}・${sizeText(entry)}`)),
-    STATE_LABELS[state] ? h("span", { class: `home-item-meta ost-state is-${state}` }, STATE_LABELS[state]) : "",
+      h("span", { class: "home-item-sub" }, entry.summary)),
+    h("span", { class: `home-item-meta ost-state is-${state}` }, STATE_LABELS[state] || `${entry.minutes}分`),
   ));
 }
 
+type Shelf = "main" | "deepen";
+const SHELF_KEY = "osteology.shelf";
+const SHELVES: { value: Shelf; label: string }[] = [{ value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
+const SHELF_NOTES: Record<Shelf, string> = {
+  main: "はじめに「初めての骨学」、そのあと全身の地図から足の骨まで順に。最後に総まとめ。",
+  deepen: "骨のつくり、名前の字の意味、1つの骨の目印、まちがえやすい2つの見分け方。全身をひととおりめぐったあとに。",
+};
+
+/** 前に選んだ帯（このタブを開いている間だけ覚える。無ければ今やることのある側） */
+function rememberedShelf(fallback: Shelf): Shelf {
+  try {
+    const value = sessionStorage.getItem(SHELF_KEY);
+    return value === "main" || value === "deepen" ? value : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
 /**
- * 骨から選ぶ（部位の見出しごとの一覧と、名前で探す欄）と、理解を深める（骨のことば・骨を見分ける）。授業が1つなら出さない。
- * 名前で探すと両方を絞る（見出しの下に当たる授業が無ければ見出しごと隠す）
+ * レッスンを選ぶ。切り替えの帯で「全身をめぐる」（はじめに・全身の骨をめぐる）と「理解を深める」（regions の section が deepen）の一方を出す。
+ * 見出しの右にその見出しの終えた数。名前で探すと帯をはずして両方から絞る（見出しの下に当たる授業が無ければ見出しごと隠す）。授業が1つなら出さない
  */
-function boneList(list: Status[]): HTMLElement[] {
+function lessonPicker(list: Status[], fallback: Shelf): HTMLElement[] {
   if (list.length < 2) return [];
-  const rows = list.map(({ entry, progress }) => ({ entry, row: lessonRow(entry, lessonState(progress)) }));
+  // 全身をめぐるレッスンの道すじの番号（目次の順）
+  const tourOrder = new Map(list.filter(({ entry }) => entry.kind === "tour").map(({ entry }, i) => [entry.id, i + 1]));
+  const rows = list.map(({ entry, progress }) => {
+    const state = lessonState(progress);
+    return { entry, state, row: lessonRow(entry, state, tourOrder.get(entry.id) ?? null) };
+  });
   const groups = regions.map((region) => {
     const mine = rows.filter((item) => item.entry.region === region.id);
-    const title = h("h3", { class: "list-title" }, region.title);
+    const done = mine.filter((item) => item.state === "done").length;
+    const title = h("h3", { class: "list-title ost-group-title" },
+      h("span", {}, region.title),
+      mine.length > 1 ? h("span", { class: "ost-group-count" }, `終えた ${done} / ${mine.length}`) : "");
     const ul = h("ul", { class: "home-card home-list ways" }, ...mine.map((item) => item.row));
-    return { region, title, ul, mine };
+    const box = h("div", { class: "ost-group" }, title, ul);
+    return { region, box, mine, shelf: (region.section === "deepen" ? "deepen" : "main") as Shelf };
   }).filter((group) => group.mine.length);
-  const deepen = groups.filter((group) => group.region.section === "deepen");
-  const bones = groups.filter((group) => group.region.section !== "deepen");
-  const deepenTitle = h("h3", { class: "list-title ost-section" }, "理解を深める");
-  const deepenNote = h("p", { class: "muted" }, "1つの骨の目印、名前の字の意味、まちがえやすい2つの見分け方。全身の骨をひととおりめぐったあとにどうぞ。");
+  let shelf = rememberedShelf(fallback);
+  const note = h("p", { class: "muted ost-shelf-note" });
   const empty = h("p", { class: "muted", hidden: true, role: "status" }, "見つかりませんでした。骨や目印の名前（ひらがな・英語でも）で探せます。");
   const input = h("input", {
     class: "search", type: "search", placeholder: "骨の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
   }) as HTMLInputElement;
-  input.addEventListener("input", () => {
+  const counts = (which: Shelf) => {
+    const mine = rows.filter((item) => (isMainEntry(item.entry) ? "main" : "deepen") === which);
+    return `${mine.filter((item) => item.state === "done").length}/${mine.length}`;
+  };
+  const band = h("div", { class: "ost-shelf" }, segmented<Shelf>("レッスンの種類", SHELVES.map((option) => ({ ...option, label: `${option.label} ${counts(option.value)}` })), shelf, (value) => {
+    shelf = value;
+    try { sessionStorage.setItem(SHELF_KEY, value); } catch { /* 覚えられなくても選べる */ }
+    render();
+  }));
+  const render = () => {
+    const query = input.value.trim();
+    band.hidden = !!query;
+    note.hidden = !!query;
+    note.textContent = SHELF_NOTES[shelf];
     let shown = 0;
     for (const group of groups) {
       let any = false;
       for (const item of group.mine) {
-        const hit = lessonMatches(item.entry, input.value);
+        const hit = query ? lessonMatches(item.entry, query) : group.shelf === shelf;
         item.row.hidden = !hit;
         any ||= hit;
         if (hit) shown++;
       }
-      group.title.hidden = !any;
-      group.ul.hidden = !any;
+      group.box.hidden = !any;
     }
-    const deepenShown = deepen.some((group) => !group.ul.hidden);
-    deepenTitle.hidden = !deepenShown;
-    deepenNote.hidden = !deepenShown || !!input.value.trim();
     empty.hidden = shown > 0;
-  });
+  };
+  input.addEventListener("input", render);
+  render();
   return [
-    h("h3", { class: "list-title" }, "レッスンを選ぶ"),
+    h("h3", { class: "list-title ost-pick-title" }, "レッスンを選ぶ"),
     input,
+    band,
+    note,
     empty,
-    ...bones.flatMap((group) => [group.title, group.ul]),
-    ...(deepen.length ? [deepenTitle, deepenNote, ...deepen.flatMap((group) => [group.title, group.ul])] : []),
+    ...groups.map((group) => group.box),
   ];
 }

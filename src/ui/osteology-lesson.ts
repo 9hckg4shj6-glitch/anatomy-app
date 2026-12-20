@@ -455,8 +455,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     namesMore,
     namesBox ?? "",
     names.length ? h("p", { class: "muted ost-names-note" }, names.some((name) => guideOf(name.id))
-      ? "名前を押すか3Dの骨をタップすると、その骨が光り、どこにあるか・形と目印・はたらきと、英語の発音・語源が出ます。"
-      : "名前を押すか3Dの骨をタップすると、その骨が光り、英語の発音と語源が出ます。") : "",
+      ? "名前か3Dの骨を押すと、光って説明（どこ・形・はたらき・発音・語源）が出ます。"
+      : "名前か3Dの骨を押すと、光って英語の発音と語源が出ます。") : "",
     etym,
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
@@ -1262,36 +1262,55 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const done = following
     ? h("a", { class: "primary", href: `#/osteology/lesson/${following.id}` }, `次へ：${following.title}`)
     : h("a", { class: "primary", href: "#/osteology" }, "終了");
+  // まとめの more は、名前の押し方（「下の名前を押すと…」）を名前の上に、ほか（追加の練習の説明）を練習の欄に
+  const nameNotes = (step.more ?? []).filter((text) => text.startsWith("下の名前"));
+  const practiceNotes = (step.more ?? []).filter((text) => !text.startsWith("下の名前"));
+  // 練習は、迷った問題があればそれを先に（いちばん上を勧める）
+  const practice = [
+    missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : "",
+    // 全部「見本を見る」で進んだ人には、まず1問だけ自分で（次の授業へも進める）
+    allSamples(lesson, runner.progress) ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/try` }, practiceTitle(lesson, "try")) : "",
+    // 追加練習（初回の確認とは別。手根骨8個を自分で指す）
+    lesson.practiceBank ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/bank` }, practiceTitle(lesson, "bank")) : "",
+    lesson.range ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/range` }, `${practiceTitle(lesson, "range")}（学び終えたレッスンから）`) : "",
+    checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
+  ].filter(Boolean);
+  // 記録の決まり（数え方・通常の復習に入れた語）は、閉じた「記録について」に
+  const record = [
+    `このレッスンで紹介した名前 ${counts.introduced.length}語。`,
+    counts.checks ? "初回の成績は初めの答えから、見直したい問題は最新の結果（練習・指し直しを含む）から数えます。" : "",
+    summary.registered.length ? `通常の復習に入れた語：${names(summary.registered)}（通常の復習の予定に沿って出ます）` : "",
+    summary.lessonOnly.length ? `このレッスンで見直せる語：${names(summary.lessonOnly)}（あした以降、骨学の学習の入口で見直せます）` : "",
+  ].filter(Boolean);
   showPanel(ctx,
     stepHead(lesson, step),
     h("h2", { class: "ost-title" }, step.title),
     h("p", { class: "ost-cue" }, step.cue),
-    h("ul", { class: "ost-summary" },
-      h("li", {}, `この授業で紹介する名前 ${counts.introduced.length}語`),
-      counts.checks ? h("li", {}, `今回の確認 ${counts.checks}問`, counts.answered < counts.checks ? `（回答 ${counts.answered} / ${counts.checks}）` : "") : "",
-      counts.checks ? h("li", {}, `初回に自力で正解 ${counts.firstSelf.length}問`, counts.firstSelf.length ? `（${checkNames(counts.firstSelf)}）` : "") : "",
-      missed.length ? h("li", {}, `今見直したい問題 ${missed.length}問（${checkNames(missed)}）`) : "",
-      lesson.practiceBank ? h("li", {}, `${lesson.practiceBank.goal} ${bankConfirmed(lesson, runner.progress).length} / ${lesson.practiceBank.terms.length}`) : "",
+    // ① 結果（確認の正解数・見直したい問題・追加練習の進み・字や見くらべの問いの結果）
+    h("section", { class: "ost-result", "aria-label": "結果" },
+      counts.checks ? h("p", { class: "ost-result-score" },
+        h("span", { class: "ost-result-label" }, "確認"),
+        h("b", {}, `${counts.firstSelf.length}`), ` / ${counts.checks}問 自力で正解`,
+        counts.answered < counts.checks ? h("span", { class: "ost-result-sub" }, `（回答 ${counts.answered} / ${counts.checks}）`) : "") : "",
+      counts.firstSelf.length ? h("p", { class: "ost-result-line" }, h("span", { class: "ost-result-key is-ok" }, "正解"), checkNames(counts.firstSelf)) : "",
+      missed.length ? h("p", { class: "ost-result-line" }, h("span", { class: "ost-result-key is-ng" }, "見直す"), checkNames(missed)) : "",
+      lesson.practiceBank ? h("p", { class: "ost-result-line" }, h("span", { class: "ost-result-key" }, "練習"), `${lesson.practiceBank.goal} ${bankConfirmed(lesson, runner.progress).length} / ${lesson.practiceBank.terms.length}`) : "",
+      questions.length ? h("ul", { class: "ost-summary" }, ...questions.map(({ step: question, result }) => h("li", {}, `${question.label}：${RESULT_LABELS[result]}`))) : "",
+      h("details", { class: "ost-record-more" }, h("summary", {}, "記録について"), ...record.map((text) => h("p", {}, text))),
     ),
-    counts.checks ? h("p", { class: "muted" }, "初回の成績は初めの答えから、見直したい問題は最新の結果（練習・指し直しを含む）から数えます。") : "",
-    summary.registered.length ? h("p", { class: "muted" }, `通常の復習に入れた語：${names(summary.registered)}（通常の復習の予定に沿って出ます）`) : "",
-    summary.lessonOnly.length ? h("p", { class: "muted" }, `この講座で見直せる語：${names(summary.lessonOnly)}（あした以降、この講座の入口で見直せます）`) : "",
-    questions.length ? h("ul", { class: "ost-summary" }, ...questions.map(({ step: question, result }) => h("li", {}, `${question.label}：${RESULT_LABELS[result]}`))) : "",
+    // ② もう一度見る（名前を押すと、教えた節の向きで光らせる）
+    h("h3", { class: "ost-sub-title" }, `${noun}をもう一度見る`),
+    ...nameNotes.map((text) => h("p", { class: "muted ost-sub-note" }, text)),
     h("div", { class: "ost-chips", role: "group", "aria-label": `${noun}をもう一度見る` },
       ...lesson.targetIds.map((id) => h("button", { class: "chip", type: "button", onClick: () => focusTerm(id) }, termById.get(id)!.ja, h("span", { class: "ost-chip-en", lang: "en" }, termById.get(id)!.en)))),
     detail,
     guide,
     zoomBox,
-    ...(step.more ?? []).map((text) => h("p", { class: "muted" }, text)),
-    h("div", { class: "ost-actions" },
-      // 全部「見本を見る」で進んだ人には、まず1問だけ自分で（次の授業へも進める）
-      allSamples(lesson, runner.progress) ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/try` }, practiceTitle(lesson, "try")) : "",
-      // 追加練習（初回の確認とは別。手根骨8個を自分で指す）
-      lesson.practiceBank ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/bank` }, practiceTitle(lesson, "bank")) : "",
-      lesson.range ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/range` }, `${practiceTitle(lesson, "range")}（学び終えたレッスンから）`) : "",
-      missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : "",
-      checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
-      following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
+    // ③ 練習する（いちばん上が勧める練習）
+    practice.length ? h("h3", { class: "ost-sub-title" }, "練習する") : "",
+    ...practiceNotes.map((text) => h("p", { class: "muted ost-sub-note" }, text)),
+    practice.length ? h("div", { class: "ost-actions ost-practice" }, ...practice) : "",
+    following ? h("a", { class: "text-button ost-exit", href: "#/osteology" }, "ここで終えて一覧へ戻る") : "",
     h("div", { class: "nav-row" }, back, done),
   );
   const nav = await waitNav(ctx.signal, back, null);
@@ -1331,12 +1350,21 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
       h("p", { class: "muted" }, "言葉を押すと、その説明に戻れます。"),
       h("div", { class: "ost-chips", role: "group", "aria-label": "言葉をもう一度見る" },
         ...words.map((other) => h("button", { class: "chip", type: "button", onClick: () => resolve({ to: "step", id: other.id }) }, other.title))),
-      h("div", { class: "ost-actions" }, following ? h("a", { class: "ghost-button", href: "#/osteology" }, "終了（一覧へ）") : ""),
+      following ? h("a", { class: "text-button ost-exit", href: "#/osteology" }, "ここで終えて一覧へ戻る") : "",
       h("div", { class: "nav-row" }, back, done),
     );
     back.addEventListener("click", () => resolve({ to: "prev" }), { once: true });
   });
   return jump;
+}
+
+/** 練習の終わりの結果の札（今回の自力の正解数・問題ごとの結果・閉じた「記録について」）。まとめの節の結果の札と同じ見た目 */
+function resultBox(self: number, total: number, lines: string[], record: string[], extra: HTMLElement | string = ""): HTMLElement {
+  return h("section", { class: "ost-result", "aria-label": "結果" },
+    h("p", { class: "ost-result-score" }, h("span", { class: "ost-result-label" }, "今回"), h("b", {}, String(self)), ` / ${total}問 自力で正解`),
+    extra,
+    lines.length ? h("ul", { class: "ost-summary" }, ...lines.map((line) => h("li", {}, line))) : "",
+    h("details", { class: "ost-record-more" }, h("summary", {}, "記録について"), ...record.map((text) => h("p", {}, text))));
 }
 
 export type PracticeKind = "all" | "missed" | "recheck" | "try" | "bank" | "range";
@@ -1384,10 +1412,10 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
   const missed = missedChecks(lesson, runner.progress);
   showPanel(ctx,
     h("h2", { class: "ost-title" }, `${title}　おわり`),
-    h("p", { class: "today-count" }, `今回 自力で正解 ${self} / ${results.length}`),
-    h("ul", { class: "ost-summary" }, ...results.map(({ check, attempt }) => h("li", {}, `${termById.get(check.targetId)!.ja}（${termById.get(check.targetId)!.en}）：${RESULT_LABELS[resultKind(attempt)]}`))),
-    h("p", { class: "muted" }, "練習の結果は、初めの答えとは別に残します。通常の復習の予定は変えません。"),
-    h("div", { class: "ost-actions" },
+    resultBox(self, results.length,
+      results.map(({ check, attempt }) => `${termById.get(check.targetId)!.ja}（${termById.get(check.targetId)!.en}）：${RESULT_LABELS[resultKind(attempt)]}`),
+      ["練習の結果は、初めの答えとは別に残します。通常の復習の予定は変えません。"]),
+    h("div", { class: "ost-actions ost-practice" },
       missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : ""),
     h("div", { class: "nav-row" },
       h("button", { class: "ghost-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを見直す"),
@@ -1431,13 +1459,12 @@ async function runBank(ctx: AppContext, lesson: Lesson): Promise<void> {
   const shown = checks.filter((check) => record.results[check.id]);
   showPanel(ctx,
     h("h2", { class: "ost-title" }, `${title}　おわり`),
-    h("p", { class: "today-count" }, `今回 自力で正解 ${shown.filter((check) => resultKind(record.results[check.id]) === "self").length} / ${shown.length}`),
-    h("ul", { class: "ost-summary" }, ...shown.map((check) => h("li", {},
-      `${termById.get(check.targetId)!.ja}（${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(record.results[check.id])]}`))),
-    h("p", { class: "ost-score" }, `${bank.goal} ${confirmed.length} / ${bank.terms.length}`),
+    resultBox(shown.filter((check) => resultKind(record.results[check.id]) === "self").length, shown.length,
+      shown.map((check) => `${termById.get(check.targetId)!.ja}（${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(record.results[check.id])]}`),
+      ["練習の結果は、この講座の中だけに残します。初めの答えと通常の復習の予定は変えません。"],
+      h("p", { class: "ost-result-line" }, h("span", { class: "ost-result-key" }, "練習"), `${bank.goal} ${confirmed.length} / ${bank.terms.length}`)),
     after.done ? h("p", {}, `${bank.terms.length}個を確認しました。ここからは自由に練習できます。`) : "",
-    h("p", { class: "muted" }, "練習の結果は、この講座の中だけに残します。初めの答えと通常の復習の予定は変えません。"),
-    h("div", { class: "ost-actions" }, again),
+    h("div", { class: "ost-actions ost-practice" }, again),
     h("div", { class: "nav-row" },
       h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
       h("a", { class: "primary", href: "#/osteology" }, "終了")),
@@ -1500,11 +1527,10 @@ async function runRange(ctx: AppContext, lesson: Lesson): Promise<void> {
   ctx.hint("");
   showPanel(ctx,
     h("h2", { class: "ost-title" }, `${title}　おわり`),
-    h("p", { class: "today-count" }, `今回 自力で正解 ${results.filter(({ attempt }) => resultKind(attempt) === "self").length} / ${results.length}`),
-    h("ul", { class: "ost-summary" }, ...results.map(({ check, source, attempt }) => h("li", {},
-      `${termById.get(check.targetId)!.ja}（${source.title}・${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(attempt)]}`))),
-    h("p", { class: "muted" }, "答えは元のレッスンの練習の記録に残します。初めの答えと通常の復習の予定は変えません。"),
-    h("div", { class: "ost-actions" }, h("button", { class: "ghost-button", type: "button", onClick: () => void runRange(ctx, lesson) }, `もう一度（${size}問）`)),
+    resultBox(results.filter(({ attempt }) => resultKind(attempt) === "self").length, results.length,
+      results.map(({ check, source, attempt }) => `${termById.get(check.targetId)!.ja}（${source.title}・${check.kind === "point" ? "名前→模型" : "模型→名前"}）：${RESULT_LABELS[resultKind(attempt)]}`),
+      ["答えは元のレッスンの練習の記録に残します。初めの答えと通常の復習の予定は変えません。"]),
+    h("div", { class: "ost-actions ost-practice" }, h("button", { class: "ghost-button", type: "button", onClick: () => void runRange(ctx, lesson) }, `もう一度（${size}問）`)),
     h("div", { class: "nav-row" },
       h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
       h("a", { class: "primary", href: "#/osteology" }, "終了")),

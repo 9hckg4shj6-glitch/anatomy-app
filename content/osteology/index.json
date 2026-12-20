@@ -1,13 +1,13 @@
 {
-  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順で、「次へ」もこの順。id は進み具合の保存に使うので変えない。targetIds は本体と同じにする（一覧の数と検索に使う。build の検査で確かめる）。primer は初めての骨学（目印を持たず、向きの言葉を問いの節で確かめる。いちばん初めに置く）、kind は tour（全身の骨をめぐる。主の道すじ）・words（骨のことば）・compare（骨を見分ける）で本体と同じ。tour の names は本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）、mark は一覧の左の印。regions の section が deepen の見出しは入口の「理解を深める」に出す。docs/骨学の学習.md",
+  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順で、「次へ」もこの順。id は進み具合の保存に使うので変えない。targetIds は本体と同じにする（一覧の数と検索に使う。build の検査で確かめる）。primer は初めての骨学（目印を持たず、向きの言葉を問いの節で確かめる。いちばん初めに置く）、kind は tour（全身の骨をめぐる。主の道すじ）・words（骨のことば）・compare（骨を見分ける）で本体と同じ。tour の names は本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）、mark は一覧の左の印。regions の section が deepen の見出しは入口の「理解を深める」に出す（並びは 総論〈骨のつくりとつながり〉→ 骨のことば → 骨ごとの目印 → 骨を見分ける。この順で「次へ」も進む）。docs/骨学の学習.md",
   "regions": [
     {"id": "intro", "title": "はじめに"},
     {"id": "tour", "title": "全身の骨をめぐる"},
+    {"id": "basics", "title": "骨のつくりとつながり", "section": "deepen"},
+    {"id": "words", "title": "骨のことば", "section": "deepen"},
     {"id": "upper", "title": "肩と腕の骨の目印", "section": "deepen"},
     {"id": "lower", "title": "骨盤と脚の骨の目印", "section": "deepen"},
-    {"id": "words", "title": "骨のことば", "section": "deepen"},
-    {"id": "compare", "title": "骨を見分ける", "section": "deepen"},
-    {"id": "basics", "title": "骨のつくりとつながり", "section": "deepen"}
+    {"id": "compare", "title": "骨を見分ける", "section": "deepen"}
   ],
   "lessons": [
     {"id": "first-steps", "primer": true, "mark": "初", "file": "intro/first-steps", "region": "intro", "boneId": "humerus", "title": "初めての骨学", "minutes": 5, "summary": "骨を見るときの約束（向きの言葉）", "targetIds": []},
@@ -21,6 +21,11 @@
     {"id": "foot", "kind": "tour", "mark": "足", "file": "tour/foot", "region": "tour", "boneId": "tarsal-bones", "title": "足の骨", "minutes": 6, "summary": "足根骨7個と趾の骨", "targetIds": ["calcaneus", "cuboid", "talus", "metatarsals", "navicular"], "names": ["tarsal-bones", "metatarsals", "phalanges-foot", "talus", "calcaneus", "navicular", "cuboid", "cuneiforms", "medial-cuneiform", "intermediate-cuneiform", "lateral-cuneiform", "proximal-phalanges-of-foot", "middle-phalanges-of-foot", "distal-phalanges-of-foot"]},
     {"id": "limbs-compare", "kind": "tour", "mark": "比", "file": "tour/limbs-compare", "region": "tour", "boneId": "humerus", "title": "上肢と下肢をくらべる", "minutes": 6, "summary": "腕と脚は同じ並び方", "targetIds": ["tarsal-bones", "carpal-bones", "radius", "tibia", "metatarsals"], "names": ["pectoral-girdle", "bones-of-free-upper-limb", "hip-bone", "bones-of-free-lower-limb", "humerus", "femur", "radius", "tibia", "carpal-bones", "tarsal-bones", "metacarpals", "metatarsals", "phalanges-hand", "phalanges-foot", "proximal-phalanges-of-hand", "middle-phalanges-of-hand", "distal-phalanges-of-hand", "proximal-phalanges-of-foot", "middle-phalanges-of-foot", "distal-phalanges-of-foot"]},
     {"id": "review-all", "kind": "tour", "mark": "総", "file": "tour/review-all", "region": "tour", "boneId": "vertebral-column", "title": "全身の骨 総まとめ", "minutes": 6, "summary": "頭から足まで8つを日英で", "targetIds": ["frontal-bone", "axis", "sternum", "scapula", "radius", "capitate", "femur", "calcaneus"], "names": ["frontal-bone", "axis", "sternum", "scapula", "radius", "capitate", "femur", "calcaneus"]},
+    {"id": "bone-shapes", "primer": true, "mark": "形", "file": "basics/bone-shapes", "region": "basics", "boneId": "femur", "title": "骨の形と内部構造", "minutes": 5, "summary": "長骨・短骨・扁平骨と、長骨の中", "targetIds": []},
+    {"id": "bone-joints", "kind": "compare", "mark": "関", "file": "basics/bone-joints", "region": "basics", "boneId": "scapula", "title": "骨のつながり", "minutes": 5, "summary": "関節窩と上腕骨頭、寛骨臼と大腿骨頭", "targetIds": ["glenoid-cavity", "head-of-humerus", "acetabulum", "head-of-femur"]},
+    {"id": "words-read", "kind": "words", "mark": "字", "file": "words/read", "region": "words", "boneId": "scapula", "title": "名前を分けて読む", "minutes": 4, "summary": "字の意味から場所の見当をつける", "targetIds": ["infraspinous-fossa", "posterior-superior-iliac-spine", "anterior-inferior-iliac-spine"]},
+    {"id": "words-ridges", "kind": "words", "mark": "棘", "file": "words/ridges", "region": "words", "boneId": "hip-bone", "title": "高まりと縁の字（棘・稜・縁）", "minutes": 5, "summary": "とがった所・長い高まり・骨のへり", "targetIds": ["ischial-spine", "intertrochanteric-crest", "interosseous-border-of-ulna"]},
+    {"id": "words-hollows", "kind": "words", "mark": "窩", "file": "words/hollows", "region": "words", "boneId": "humerus", "title": "くぼみの字（窩・溝・切痕）", "minutes": 6, "summary": "皿のようなくぼみ・細長いみぞ・縁の切れ込み", "targetIds": ["intertubercular-sulcus", "greater-sciatic-notch", "trochlear-notch"]},
     {"id": "scapula-basics", "file": "upper/scapula", "region": "upper", "boneId": "scapula", "title": "肩甲骨の基本", "minutes": 5, "summary": "肩甲骨の形を見てみよう", "targetIds": ["spine-of-scapula", "glenoid-cavity", "inferior-angle-of-scapula"]},
     {"id": "scapula-processes", "file": "upper/scapula-processes", "region": "upper", "boneId": "scapula", "title": "肩の2つの突起", "minutes": 4, "summary": "肩峰と烏口突起を見分けよう", "targetIds": ["acromion", "coracoid-process"]},
     {"id": "scapula-fossae", "file": "upper/scapula-fossae", "region": "upper", "boneId": "scapula", "title": "肩甲骨のくぼみ", "minutes": 5, "summary": "肩甲棘の上と下、前の面のくぼみ", "targetIds": ["supraspinous-fossa", "infraspinous-fossa", "subscapular-fossa"]},
@@ -31,13 +36,8 @@
     {"id": "femur-lower", "file": "lower/femur-lower", "region": "lower", "boneId": "femur", "title": "大腿骨の下端", "minutes": 6, "summary": "膝をつくる2つの顆と前の関節面", "targetIds": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"]},
     {"id": "hip-parts", "file": "lower/hip-parts", "region": "lower", "boneId": "hip-bone", "title": "寛骨の成り立ち", "minutes": 5, "summary": "3つの骨が1つになった骨", "targetIds": ["ilium", "ischium", "pubis"]},
     {"id": "hip-outer", "file": "lower/hip-outer", "region": "lower", "boneId": "hip-bone", "title": "寛骨の外形", "minutes": 5, "summary": "大腿骨を受けるくぼみと上の縁", "targetIds": ["acetabulum", "iliac-crest"]},
-    {"id": "words-read", "kind": "words", "mark": "字", "file": "words/read", "region": "words", "boneId": "scapula", "title": "名前を分けて読む", "minutes": 4, "summary": "字の意味から場所の見当をつける", "targetIds": ["infraspinous-fossa", "posterior-superior-iliac-spine", "anterior-inferior-iliac-spine"]},
-    {"id": "words-ridges", "kind": "words", "mark": "棘", "file": "words/ridges", "region": "words", "boneId": "hip-bone", "title": "高まりと縁の字（棘・稜・縁）", "minutes": 5, "summary": "とがった所・長い高まり・骨のへり", "targetIds": ["ischial-spine", "intertrochanteric-crest", "interosseous-border-of-ulna"]},
-    {"id": "words-hollows", "kind": "words", "mark": "窩", "file": "words/hollows", "region": "words", "boneId": "humerus", "title": "くぼみの字（窩・溝・切痕）", "minutes": 6, "summary": "皿のようなくぼみ・細長いみぞ・縁の切れ込み", "targetIds": ["intertubercular-sulcus", "greater-sciatic-notch", "trochlear-notch"]},
     {"id": "compare-scapula", "kind": "compare", "mark": "比", "file": "compare/scapula", "region": "compare", "boneId": "scapula", "title": "肩甲棘と肩峰・2つの窩", "minutes": 4, "summary": "つながっている所と、となり合うくぼみ", "targetIds": ["acromion", "spine-of-scapula", "infraspinous-fossa"]},
     {"id": "compare-joints", "kind": "compare", "mark": "比", "file": "compare/joints", "region": "compare", "boneId": "humerus", "title": "肩と股の頭とくぼみ", "minutes": 5, "summary": "上腕骨頭と大腿骨頭、関節窩と寛骨臼", "targetIds": ["head-of-femur", "glenoid-cavity"]},
-    {"id": "compare-forearm", "kind": "compare", "mark": "比", "file": "compare/forearm", "region": "compare", "boneId": "radius", "title": "橈骨と尺骨", "minutes": 4, "summary": "前腕の2本を見分ける", "targetIds": ["radius", "ulna"]},
-    {"id": "bone-shapes", "primer": true, "mark": "形", "file": "basics/bone-shapes", "region": "basics", "boneId": "femur", "title": "骨の形と内部構造", "minutes": 5, "summary": "長骨・短骨・扁平骨と、長骨の中", "targetIds": []},
-    {"id": "bone-joints", "kind": "compare", "mark": "関", "file": "basics/bone-joints", "region": "basics", "boneId": "scapula", "title": "骨のつながり", "minutes": 5, "summary": "関節窩と上腕骨頭、寛骨臼と大腿骨頭", "targetIds": ["glenoid-cavity", "head-of-humerus", "acetabulum", "head-of-femur"]}
+    {"id": "compare-forearm", "kind": "compare", "mark": "比", "file": "compare/forearm", "region": "compare", "boneId": "radius", "title": "橈骨と尺骨", "minutes": 4, "summary": "前腕の2本を見分ける", "targetIds": ["radius", "ulna"]}
   ]
 }

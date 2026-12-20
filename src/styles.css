@@ -3371,6 +3371,26 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-names-more { margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .ost-names-more[hidden] { display: none; }
 .ost-summary { margin: 0 0 12px; padding-left: 1.2em; line-height: 1.8; }
+/* まとめの節（2026-12-21 の見直し）: 結果の札・もう一度見る・練習する */
+.ost-result { margin: 4px 0 16px; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
+.ost-result > :last-child { margin-bottom: 0; }
+.ost-result-score { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 6px; margin: 0 0 6px; font-size: 15px; }
+.ost-result-score b { font-size: 26px; font-weight: 800; font-variant-numeric: tabular-nums; }
+.ost-result-label { margin-right: 4px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.ost-result-sub { font-size: 13px; color: var(--muted); }
+.ost-result-line { display: flex; gap: 8px; align-items: baseline; margin: 0 0 6px; line-height: 1.6; }
+.ost-result-key { flex: none; padding: 0 6px; border-radius: 4px; font-size: 12px; font-weight: 700; color: var(--muted); background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
+.ost-result-key.is-ok { color: var(--ok-ink); background: color-mix(in srgb, var(--ok-ink) 12%, var(--surface)); }
+.ost-result-key.is-ng { color: var(--ng-ink); background: color-mix(in srgb, var(--ng-ink) 10%, var(--surface)); }
+.ost-result .ost-summary { margin: 4px 0 6px; }
+.ost-record-more summary { min-height: 36px; display: flex; align-items: center; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--muted); }
+.ost-record-more p { margin: 0 0 6px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.ost-sub-title { margin: 14px 0 6px; font-size: 15px; font-weight: 700; }
+.ost-sub-note { margin: 0 0 8px; font-size: 13px; line-height: 1.6; }
+.ost-practice { flex-direction: column; }
+.ost-practice > .ghost-button { display: flex; justify-content: center; align-items: center; }
+.ost-practice > .ghost-button:first-child { border-color: var(--accent); color: var(--accent); font-weight: 700; }
+.ost-exit { display: block; margin: 4px auto 12px; }
 .ost-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
 .ost-chips .chip { min-height: 44px; }
 .ost-scopes { display: flex; gap: 6px; }
@@ -3409,7 +3429,6 @@ body.motion-names-none .stage-tag { display: none; }
 /* 説明が下の「前へ・次へ」の帯にかかる間は、［次の骨］を帯のすぐ上に留めて、説明と一緒に見えるようにする（小さい画面。--ost-foot は帯の高さ） */
 .ost-name-etym > .ost-guide-next { position: sticky; z-index: 1; bottom: calc(var(--tabbar, 0px) + var(--ost-foot, 0px) + 6px); display: block; width: fit-content; margin-left: auto; background: var(--surface); box-shadow: 0 2px 10px -4px rgb(43 42 39 / 0.35); }
 /* 骨の説明の一覧（#/osteology/bones。src/ui/osteology-bones.ts） */
-.ost-bones-link { display: block; margin: 0 0 12px; text-align: center; }
 .ost-bone-jumps { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
 .ost-bone-list { margin: 0 0 8px; padding: 2px 0; list-style: none; }
 .ost-bone-list li + li { border-top: 1px solid var(--line); }
@@ -3424,8 +3443,6 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-bone-lessons-title { margin: 4px 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .ost-bone-lessons .home-list { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
 /* 骨の名前の日英クイズ（#/osteology/english。src/ui/osteology-english.ts）。入口のリンクは一覧と縦に並べる */
-.ost-top-links { display: grid; gap: 8px; margin: 0 0 12px; }
-.ost-top-links .ost-bones-link { margin: 0; }
 .ost-en-known { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--muted); }
 .ost-en-known > span:first-child { flex-basis: 100%; font-size: 13px; font-weight: 700; }
 .ost-en-known-item { color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -3465,6 +3482,31 @@ body.motion-names-none .stage-tag { display: none; }
 .prompt-en { margin: 12px 0 4px; font-size: 28px; font-weight: 700; }
 .ost-state.is-done { color: var(--ok-ink); font-weight: 600; }
 .ost-top .search { margin: 0 0 8px; }
+/* 入口（2026-12-21 の見直し）: 今やることの題と大きさ・ほかの学び方の2枚の札・レッスンの切り替えの帯・見出しの右の終えた数 */
+.ost-lead { margin: 0 4px 12px; }
+.ost-now-title { margin: 6px 0 2px; font-size: 20px; font-weight: 800; line-height: 1.4; }
+.ost-now-meta { margin: 0 0 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
+.ost-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
+.ost-way {
+  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
+  border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.ost-way:active { background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+.ost-way-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; font-weight: 700; color: #8a6d3b; background: color-mix(in srgb, #8a6d3b 12%, var(--surface)); }
+.ost-way-text { display: grid; gap: 1px; min-width: 0; }
+.ost-way-title { font-size: 15px; font-weight: 700; }
+.ost-way-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
+.ost-pick-title { margin-top: 4px; }
+.ost-shelf { margin: 0 0 6px; }
+.ost-shelf .seg { width: 100%; }
+.ost-shelf .seg-item { font-size: 13.5px; padding: 4px 6px; }
+.ost-shelf[hidden], .ost-group[hidden] { display: none; }
+.ost-shelf-note { margin: 0 4px 4px; font-size: 13px; line-height: 1.6; }
+.ost-shelf-note[hidden] { display: none; }
+.ost-group-title { display: flex; align-items: baseline; gap: 8px; }
+.ost-group-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ost-mark.is-step { font-variant-numeric: tabular-nums; }
+.ost-row.is-done .ost-mark { color: var(--ok-ink); background: color-mix(in srgb, var(--ok-ink) 12%, var(--surface)); }
 /* 骨学の学習: 骨のことば（字の札・名前を分ける節・名前の行の「「窩」とは」）と、骨を見分ける（A・B の切りかえ） */
 .ost-term-wrap { margin: 0 0 8px; }
 .ost-term-wrap .ost-term { margin: 0; }
@@ -3492,4 +3534,3 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-compare p { margin: 0 0 4px; line-height: 1.7; }
 .ost-compare .ost-summary { margin: 0; }
 .ost-scale { font-size: 14px; margin: 0 0 10px; }
-.ost-section { margin-top: 20px; }
