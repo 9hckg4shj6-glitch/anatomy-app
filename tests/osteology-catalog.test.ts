@@ -270,7 +270,7 @@ describe("骨学の学習の教材", () => {
       ["色分けが多すぎる", map, (l) => { const step = l.steps.find((s) => "names" in s && s.names); if (step && "names" in step) { step.names!.push("femur"); } }, /色分けは8つまで/],
       ["日→英に lang", map, (l) => { const c = l.checks.find((x) => x.kind === "ja2en")!; c.lang = "en"; }, /lang は/],
       ["日→英の正解が無い", map, (l) => { const c = l.checks.find((x) => x.kind === "ja2en")!; c.choices = c.choices!.filter((id) => id !== c.targetId); }, /正解がちょうど1つ無い/],
-      ["骨のレッスンに色分け", copy(), (l) => { (l.steps[0] as { names?: string[] }).names = ["scapula"]; }, /色分け（names）は全身をめぐるレッスンだけ/],
+      ["骨のレッスンに色分け", copy(), (l) => { (l.steps[0] as { names?: string[] }).names = ["scapula"]; }, /色分け（names）は全身をめぐるレッスンと、骨を切った節だけ/],
     ];
     for (const [name, base, broke, message] of cases) {
       const lesson = structuredClone(base);

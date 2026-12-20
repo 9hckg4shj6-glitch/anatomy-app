@@ -8,9 +8,9 @@ const learnedAll = (unitId: string, at: string): LearnedTerm[] =>
   units.find((unit) => unit.id === unitId)!.terms.map((term) => ({ termId: term.id, unitId, learnedAt: at }));
 
 describe("レッスンのまとまり", () => {
-  it("骨格系はすべてのレッスンが骨学試験の区分（総論を除く）のどれかにあり、まとまりごとに続けて並ぶ", () => {
+  it("骨格系はすべてのレッスンが骨学試験の区分のどれかにあり、まとまりごとに続けて並ぶ（総論は骨のつくりのレッスン）", () => {
     const skeletal = units.filter((unit) => unit.system === "skeletal");
-    const areas = Object.values(areaLabels).filter((label) => label !== "総論");
+    const areas = Object.values(areaLabels);
     expect(new Set(skeletal.map((unit) => unit.group))).toEqual(new Set(areas));
     const order = skeletal.map((unit) => unit.group).filter((group, i, list) => group !== list[i - 1]);
     expect(order).toEqual(areas);

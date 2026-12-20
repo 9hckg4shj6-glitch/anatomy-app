@@ -409,7 +409,7 @@ describe("6.2 骨のつくりとつながり", async () => {
     expect(shapes.checks).toEqual([]);
     expect(shapes.targetIds).toEqual([]);
     const questions = shapes.steps.filter((s) => s.kind === "question") as { id: string; options?: { id: string }[]; answer?: string; tap?: { termId: string; hideName?: boolean } }[];
-    expect(questions.map((q) => q.id)).toEqual(["q-long", "q-short", "q-flat", "q-irregular", "q-inside"]);
+    expect(questions.map((q) => q.id)).toEqual(["q-long", "q-short", "q-flat", "q-irregular", "q-inside", "q-spongy"]);
     for (const q of questions) if (q.options) expect(q.options.map((o) => o.id)).toContain(q.answer);
     expect(questions.find((q) => q.id === "q-short")!.tap).toEqual({ termId: "carpal-bones", side: "right", hideName: true });
   });

@@ -3,7 +3,7 @@ import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
 import type { AppContext } from "../ui/context";
 import { checkBone } from "./catalog";
-import { STEP_VIEWS, type AltView, type Check, type Frame, type Scope, type StepView } from "./types";
+import { STEP_VIEWS, type AltView, type BoneCut, type Check, type Frame, type Scope, type StepView } from "./types";
 
 /**
  * 骨学の学習の3D（今ある1つの viewer に表示を頼むだけ。描画の仕組み・模型の複製は作らない）。
@@ -46,6 +46,8 @@ export interface StageState {
   faded?: string[] | null;
   /** 全身で、光らせた骨のほかを薄くする（外から見えない篩骨を、周りの骨との関係のまま見せる問題。Check の seeThrough） */
   isolate?: boolean;
+  /** 骨を切って中を見せる（この骨だけの範囲で。切り口に cut.show の語の部品を見せる） */
+  cut?: BoneCut | null;
 }
 
 /**
@@ -70,6 +72,7 @@ export function switchTo(state: StageState, alt: AltView): StageState {
     focus: alt.focus !== undefined ? alt.focus : state.focus,
     // 薄くする骨は切りかえごと（書かなければ薄くしない。「元の表示に戻す」で戻る）
     faded: alt.fade ?? null,
+    cut: alt.cut !== undefined ? alt.cut : state.cut,
     // 光らせる語を替えたら・色を消す切りかえ（plain）なら色分けをやめる（浮遊肋を光らせるとき・色なしで思い出すとき）
     paint: alt.glow || alt.plain ? null : state.paint,
   };
@@ -207,7 +210,11 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const bone = rightParts(ctx, main);
     if (!bone.length) return "missing";
     const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
-    viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay] : null);
+    // 切って中を見せるのは、この骨だけの範囲で（全身で切ると、ほかの骨の切り口も出る）
+    const cut = state.scope === "single" ? state.cut ?? null : null;
+    const inside = cut ? cut.show.flatMap((id) => rightParts(ctx, id)) : [];
+    viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay, ...inside] : null);
+    viewer.setSection(cut ? { axis: "z", at: cut.at, keep: 1, normal: cut.normal } : null);
     if (state.reveal) {
       viewer.reveal(state.reveal.correct, state.reveal.wrong, !!state.reveal.isolate, state.reveal.tap);
     } else if (state.scope === "whole") {
@@ -243,6 +250,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       viewer.select(null);
       viewer.setLabel(null);
       viewer.setVisibleParts(null);
+      viewer.setSection(null);
       viewer.setPeel([], []);
       viewer.highlight([]);
       viewer.hideCompass(false);

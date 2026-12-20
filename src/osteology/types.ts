@@ -19,6 +19,17 @@ export const SCOPES: Scope[] = ["whole", "around", "single"];
 /** 全身で映す広さ。body＝頭から足まで、upper＝上半身、arms＝両腕（肩から手首まで。前腕の骨の内側・外側を見るとき） */
 export type Frame = "body" | "upper" | "arms";
 
+/**
+ * 骨を平らな面で切って、中を見せる（長骨の中。この骨だけの範囲で）。normal・at はモデルの座標（m）で、normal·p ≥ at の側を残す
+ * （大腿骨は骨幹の軸を含む前頭面に近い面。後ろ半分を残し、前から切り口を見る）。show は切り口に見せる骨の中の語
+ * （緻密質・海綿質・骨髄腔・骨端線・骨膜。本人の右の部品。scripts/bone-inside/ で作った模式の形）
+ */
+export interface BoneCut {
+  normal: [number, number, number];
+  at: number;
+  show: string[];
+}
+
 /** 節の中で切りかえて見る別の向き・範囲（「斜めから見る」「全体を見る」） */
 export interface AltView {
   id: string;
@@ -42,6 +53,8 @@ export interface AltView {
   fade?: string[];
   /** 色分けを消す（全身をめぐるレッスン。色なしで、どこが何かを思い出す。色分けの無い切りかえを押すと戻る） */
   plain?: boolean;
+  /** 骨を切って中を見せる（null で切るのをやめ、外の形に戻す。書かなければ節のまま） */
+  cut?: BoneCut | null;
 }
 
 interface StepBase {
@@ -76,6 +89,8 @@ interface StepBase {
    * side が right でなければ左右の両方が入るように映す（頭蓋・胸郭・骨盤）。ピンではなく3Dの部品で決める
    */
   focus?: string[];
+  /** 骨を切って中を見せる（この骨だけの範囲で。長骨の中） */
+  cut?: BoneCut;
 }
 
 /** 見る節（導入・形・目印） */

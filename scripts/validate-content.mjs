@@ -111,7 +111,7 @@ for (const system of systems) {
     if (group && group !== groups[i - 1] && closed.has(group)) errors.push(`${system.id}.json: まとまり「${group}」のレッスンが離れている`);
     if (group) closed.add(group);
   });
-  if (system.id === "skeletal" && groups.some((group) => !["体幹", "上肢", "下肢", "頭蓋"].includes(group))) errors.push("skeletal.json: 骨格系のまとまりは骨学試験の区分（体幹・上肢・下肢・頭蓋）にそろえる");
+  if (system.id === "skeletal" && groups.some((group) => !["総論", "体幹", "上肢", "下肢", "頭蓋"].includes(group))) errors.push("skeletal.json: 骨格系のまとまりは骨学試験の区分（総論・体幹・上肢・下肢・頭蓋）にそろえる");
   for (const unit of parsed.data.units) {
     if (unitIds.has(unit.id)) errors.push(`レッスンIDが重複: ${unit.id}`);
     unitIds.add(unit.id);

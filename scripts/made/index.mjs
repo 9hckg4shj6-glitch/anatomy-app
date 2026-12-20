@@ -6,6 +6,7 @@
 // - 手の種子骨（SH_…、scripts/sesamoid/hand.mjs）: 母指の中手指節関節の手のひら側の2個（模式の楕円体）
 // - 第3大臼歯・爪・烏口肩峰靱帯・肘頭皮下包・関節軟骨・大腿四頭筋腱（XB_…、scripts/more-shapes/。模型とピンの欠け 段階3 その5）
 // - 膀胱の中と壁を貫く尿管（XB_urinary_bladder など、scripts/bladder/。模型とピンの欠け 段階4 その1）
+// - 長骨の中（BI_…、scripts/bone-inside/。骨学の学習「骨の形と内部構造」）: 左右の大腿骨の緻密質・海綿質・骨髄腔・骨端線・骨膜（模式）
 // - 女性の骨盤の器官・靱帯・血管・S状結腸と乳房（FM_…、scripts/female/。模型とピンの欠け 段階5）。HuBMAP の Human Reference Atlas（CC BY 4.0）の形を
 //   BodyParts3D の体に合わせたもの。アプリでは女性の体のときだけ出す（index.json の sex）
 // BodyParts3D の部品と同じ名前の部品（上の歯肉・眼球の中で切りそろえた視神経）は、その名前の BodyParts3D の部品をすべて置きかえる（readElements）。
@@ -32,6 +33,9 @@ const SETS = [
   // 膀胱の中（排尿筋＝膀胱の壁・膀胱三角・尿管口・内尿道口・内尿道括約筋）と、壁を貫く尿管の終わり（模型とピンの欠け 段階4 その1）。
   // "Urinary bladder"・"Right ureter"・"Left ureter" は同じ名前の BodyParts3D の部品を置きかえる。作り直し方: node scripts/bladder/export.mjs && python3 scripts/bladder/bladder.py
   { file: "data-raw/bladder/parts.json", error: 0.00003 },
+  // 長骨の中（大腿骨の緻密質・海綿質・骨髄腔・骨端線・骨膜。部品ごとのずれは parts.json に書く）。
+  // 作り直し方: node scripts/bone-inside/export.mjs && python3 scripts/bone-inside/bone_inside.py
+  { file: "data-raw/bone-inside/parts.json", error: 0.0001 },
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {

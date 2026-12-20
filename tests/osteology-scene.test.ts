@@ -31,6 +31,7 @@ function fakeContext(options: { rightScapula?: boolean } = {}) {
     setPeel: record("setPeel"),
     select: record("select"),
     setFrameInset: record("setFrameInset"),
+    setSection: record("setSection"),
   };
   const ctx = {
     viewer,
@@ -40,6 +41,7 @@ function fakeContext(options: { rightScapula?: boolean } = {}) {
       terms: {
         scapula: { elements: options.rightScapula === false ? ["FJ3279"] : ["FJ3279", "FJ3384"], center: [-0.11, 1.27, 0.05], radius: 0.11 },
         humerus: { elements: ["FJ3262", "FJ3368"], center: [-0.17, 1.1, 0.03], radius: 0.17 },
+        "spongy-substance": { elements: ["BI_spongy_bone_of_left_scapula", "FJ3368"], center: [-0.11, 1.27, 0.05], radius: 0.05 },
       },
     },
   } as unknown as AppContext;
@@ -118,7 +120,21 @@ describe("骨学の学習の3D", () => {
     expect(last(calls, "highlight")).toEqual([[]]);
     expect(last(calls, "hideCompass")).toEqual([false]);
     expect(last(calls, "setFrameInset")).toEqual([0]);
+    expect(last(calls, "setSection")).toEqual([null]);
     expect(stage.current()).toBeNull();
+  });
+
+  it("骨を切る（cut）: この骨だけの範囲で面で切り、切り口に中の語の右の部品を見せる。全身の範囲では切らない", async () => {
+    const { ctx, calls } = fakeContext();
+    const stage = osteologyStage(ctx, "scapula", []);
+    const cut = { normal: [0, 0, -1] as [number, number, number], at: -0.05, show: ["spongy-substance"] };
+    await stage.apply({ scope: "single", view: "front", glow: [], cut });
+    expect(last(calls, "setVisibleParts")).toEqual([["FJ3384", "FJ3368"]]);
+    expect(last(calls, "setSection")).toEqual([{ axis: "z", at: -0.05, keep: 1, normal: [0, 0, -1] }]);
+    await stage.apply({ scope: "whole", view: "front", glow: [], cut });
+    expect(last(calls, "setSection")).toEqual([null]);
+    await stage.apply({ scope: "single", view: "front", glow: [] });
+    expect(last(calls, "setSection")).toEqual([null]);
   });
 
   it("寄せて映す（closeUp）: ピンがみな入る球の中心へ寄る。無ければ骨全体", async () => {

@@ -207,7 +207,9 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     for (const frame of [step.frame, ...alts.map((a) => a.frame)]) if (frame && !["body", "upper", "arms"].includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
     for (const id of [...(step.focus ?? []), ...alts.flatMap((a) => a.focus ?? [])]) if (!known(id) || !drawn(id)) out.push(`${step.id}: 寄せる語が無い（3Dの部品が無い）: ${id}`);
     if (step.names) {
-      if (!tour) out.push(`${step.id}: 色分け（names）は全身をめぐるレッスンだけ`);
+      // 骨を切った節（長骨の中）は、切り口に見せる語の凡例（色分けはせず語の色のまま）
+      if (!tour && !step.cut) out.push(`${step.id}: 色分け（names）は全身をめぐるレッスンと、骨を切った節だけ`);
+      if (step.cut) for (const id of step.names) if (!step.cut.show.includes(id)) out.push(`${step.id}: 凡例の語が切り口に見せる語に無い: ${id}`);
       if (step.names.length > 8) out.push(`${step.id}: 色分けは8つまで`);
       if (new Set(step.names).size !== step.names.length) out.push(`${step.id}: 色分けの語が重複`);
       for (const id of step.names) {
@@ -216,6 +218,14 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
       }
     }
     for (const id of [...(step.glow ?? []), ...alts.flatMap((a) => a.glow ?? [])]) if (!known(id)) out.push(`${step.id}: 光らせる語が無い: ${id}`);
+    // 骨を切る面（長骨の中）: この骨だけの範囲で。面の向きは長さ 1、切り口に見せる語は3Dの部品を持つ語（src/osteology/catalog.ts の cutProblems と同じ）
+    for (const { cut, scope } of [{ cut: step.cut, scope: step.scope }, ...alts.map((a) => ({ cut: a.cut, scope: a.scope ?? step.scope }))]) {
+      if (!cut) continue;
+      if (scope !== "single") out.push(`${step.id}: 骨を切るのは「この骨だけ」の範囲だけ`);
+      if (Math.abs(Math.hypot(...cut.normal) - 1) > 0.01) out.push(`${step.id}: 切る面の向きの長さが 1 でない`);
+      if (!cut.show?.length) out.push(`${step.id}: 切り口に見せる語が無い`);
+      for (const id of cut.show ?? []) if (!known(id) || byId.get(id).of || !drawn(id)) out.push(`${step.id}: 切り口に見せる語が無い（3Dの部品が無い）: ${id}`);
+    }
     if (step.targetId && !known(step.targetId)) out.push(`${step.id}: 語が無い: ${step.targetId}`);
     for (const id of step.words ?? []) if (!known(id)) out.push(`${step.id}: 言葉の語が無い: ${id}`);
     for (const id of [...(step.closeUp ?? []), ...[...alts, ...sides].flatMap((a) => a.closeUp ?? [])]) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);

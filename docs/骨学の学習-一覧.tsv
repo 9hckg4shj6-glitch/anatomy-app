@@ -57,6 +57,10 @@ body-of-maxilla	上顎骨体	じょうがくこつたい	body of maxilla	skel-pt
 body-of-rib	肋骨体	ろっこつたい	body of rib	skel-pt-atlas-axis-coccyx		2	ribs	1	3点 r8mm		right			線		利用可
 body-of-sphenoid	蝶形骨体	ちょうけいこつたい	body of sphenoid bone	skel-pt-skull-divisions		3	sphenoid-bone		2点 r7mm		below			点		利用可
 body-of-sternum	胸骨体	きょうこつたい	body of sternum	skel-trunk		2		1					thorax	手がかり		利用可
+bone-diaphysis	骨幹	こっかん	diaphysis	skel-bone-structure		1	femur		9点 r20mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+bone-epiphysis	骨端	こったん	epiphysis	skel-bone-structure		1	femur		4点 r28mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+bone-nutrient-foramen	栄養孔	えいようこう	nutrient foramen	skel-bone-structure		2	femur		1点 r4mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
+bone-periosteum	骨膜	こつまく	periosteum	skel-bone-structure		1		1						骨全体		利用可
 bones-of-free-lower-limb	自由下肢骨	じゆうかしこつ	bones of free lower limb	skel-lower		2		14					skeleton-map	手がかり		利用可
 bones-of-free-upper-limb	自由上肢骨	じゆうじょうしこつ	bones of free upper limb	skel-upper		2		15					skeleton-map	手がかり		利用可
 bony-nasal-septum	骨鼻中隔	こつびちゅうかく	bony nasal septum	skel-pt-palate-nasal		2	vomer	2	3点 r9mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -81,6 +85,7 @@ clavicular-notch	鎖骨切痕	さこつせっこん	clavicular notch	skel-pt-tho
 clivus	斜台	しゃだい	clivus	skel-pt-cranial-posterior		2	occipital-bone		2点 r9mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 coccygeal-cornu	尾骨角	びこつかく	coccygeal cornu	skel-pt-atlas-axis-coccyx		3	coccyx		1点 r4mm		backRight			点		利用可
 coccyx	尾骨	びこつ	coccyx	skel-trunk	b-skel-spine	1		1				perineum-muscles	spine	手がかり		利用可
+compact-substance	緻密質	ちみつしつ	compact bone	skel-bone-structure		1		1						骨全体		利用可
 condylar-canal	顆管	かかん	condylar canal	skel-pt-skull-base		3	occipital-bone		1点 r4mm		below			通路		利用可
 condylar-process	関節突起（下顎骨）	かんせつとっき	condylar process	skel-pt-mandible		2	mandible		2点 r9mm	あり	right			点		利用可
 condyle-of-humerus	上腕骨顆	じょうわんこつか	condyle of humerus	skel-pt-arm-detail		1	humerus		3点 r11mm	あり				点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -116,6 +121,7 @@ eighth-rib	第8肋骨	だいはちろっこつ	eighth rib	skel-ribs-lower		3		1	
 eighth-thoracic-vertebra	第8胸椎	だいはちきょうつい	eighth thoracic vertebra	skel-vertebrae-lower		3		1						骨全体		利用可
 eleventh-rib	第11肋骨	だいじゅういちろっこつ	eleventh rib	skel-ribs-lower		2		1						骨全体		利用可
 eleventh-thoracic-vertebra	第11胸椎	だいじゅういちきょうつい	eleventh thoracic vertebra	skel-vertebrae-lower		3		1						骨全体		利用可
+epiphyseal-line	骨端線	こったんせん	epiphyseal line	skel-bone-structure		1		1						骨全体		利用可
 epipteric-bone	翼上骨	よくじょうこつ	epipteric bone	skel-pt-skull-variants		3	sphenoid-bone	4	1点 r6mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 ethmoid-bone	篩骨	しこつ	ethmoid bone	skel-skull		2		1					skull-bones	手がかり		利用可
 external-acoustic-opening	外耳孔	がいじこう	external acoustic opening	skel-pt-temporal	b-skel-skull-parts	1	temporal-bone		1点 r8mm		below			通路		利用可
@@ -321,6 +327,7 @@ medial-supracondylar-ridge	内側顆上稜	ないそくかじょうりょう	med
 medial-surface-of-tibia	内側面（脛骨）	ないそくめん	medial surface of tibia	skel-pt-leg-detail		2	tibia		4点 r16mm		frontLeft			面		利用可
 median-palatine-suture	正中口蓋縫合	せいちゅうこうがいほうごう	median palatine suture	skel-pt-skull-sutures-more		3	maxilla	2	4点 r3mm		below			線		利用可
 median-sacral-crest	正中仙骨稜	せいちゅうせんこつりょう	median sacral crest	skel-pt-sacrum		3	sacrum		4点 r5mm		back			線		利用可
+medullary-cavity	骨髄腔	こつずいくう	medullary cavity	skel-bone-structure		1		1						骨全体		利用可
 mental-foramen	オトガイ孔	おとがいこう	mental foramen	skel-pt-mandible		2	mandible		1点 r4mm					通路	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 mental-protuberance	オトガイ隆起	おとがいりゅうき	mental protuberance	skel-pt-mandible		2	mandible		1点 r9mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 mental-spine	オトガイ棘	おとがいきょく	mental spine	skel-pt-mandible-inner		2	mandible		1点 r4mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
@@ -457,6 +464,7 @@ sphenosquamous-suture	蝶鱗縫合	ちょうりんほうごう	sphenosquamous su
 spine-of-scapula	肩甲棘	けんこうきょく	spine of scapula	skel-pt-shoulder	b-skel-arm-parts	1	scapula		5点 r8mm		back		scapula-basics compare-scapula	観察＋名前→位置・観察＋名前→位置	ピンは肩甲棘の内側から肩峰の手前まで（5点・半径8mm）。肩峰は別の語。授業 scapula-basics で背側・右後ろから押せることを画面で確かめた	利用可
 spine-of-sphenoid	蝶形骨棘	ちょうけいこつきょく	spine of sphenoid	skel-pt-skull-base		3	sphenoid-bone		1点 r4mm		backRight			線		利用可
 spinous-process	棘突起	きょくとっき	spinous process	skel-pt-vertebra	b-skel-vertebra	1	lumbar-vertebrae	1	1点 r10mm	あり	backRight			点		利用可
+spongy-substance	海綿質	かいめんしつ	spongy bone	skel-bone-structure		1		1						骨全体		利用可
 squamous-part-of-frontal-bone	前頭鱗	ぜんとうりん	squamous part of frontal bone	skel-pt-skull-divisions		3	frontal-bone		3点 r14mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 squamous-part-of-occipital-bone	後頭鱗	こうとうりん	squamous part of occipital bone	skel-pt-skull-divisions		3	occipital-bone		3点 r12mm					線	見える向きを測っていない（ふつうの向きで映す）	要視点調整
 squamous-part-of-temporal-bone	鱗部（側頭骨）	りんぶ	squamous part of temporal bone	skel-pt-skull-divisions		3	temporal-bone		2点 r12mm					点	見える向きを測っていない（ふつうの向きで映す）	要視点調整

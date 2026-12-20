@@ -6,7 +6,7 @@
   "title": "骨の形と内部構造",
   "minutes": 5,
   "summary": "長骨・短骨・扁平骨と、長骨の中",
-  "goal": "骨を形で長骨・短骨・扁平骨・不規則骨（と種子骨）に分け、長骨の骨端・骨幹と、緻密骨・海綿骨・骨髄腔の場所が分かる",
+  "goal": "骨を形で長骨・短骨・扁平骨・不規則骨（と種子骨）に分け、長骨の骨端・骨幹と、緻密質・海綿質・骨髄腔・骨端線の場所が分かる",
   "targetIds": [],
   "contextIds": [
     "femur",
@@ -21,7 +21,14 @@
     "maxilla",
     "patella",
     "metacarpals",
-    "phalanges-hand"
+    "phalanges-hand",
+    "bone-epiphysis",
+    "bone-diaphysis",
+    "compact-substance",
+    "spongy-substance",
+    "medullary-cavity",
+    "epiphyseal-line",
+    "bone-periosteum"
   ],
   "checks": [],
   "steps": [
@@ -35,7 +42,7 @@
       "glow": [],
       "cue": "骨は形から、長骨・短骨・扁平骨・不規則骨の4つに分けます。膝蓋骨のような種子骨を加えることもあります。",
       "more": [
-        "次の節から、それぞれの例の骨を光らせます。最後に、模型では見えない骨の中を図で見ます。"
+        "次の節から、それぞれの例の骨を光らせます。最後に、大腿骨を縦に切って中を見ます。"
       ]
     },
     {
@@ -193,7 +200,7 @@
       "glow": [],
       "cue": "右の大腿骨を取り出しました。両端のふくらんだ所が骨端（epiphysis）、そのあいだの管が骨幹（diaphysis）です。",
       "more": [
-        "骨端の、ほかの骨と向き合う面は関節軟骨でおおわれます（模型には軟骨がありません）。それ以外の表面は骨膜（periosteum）がおおいます。"
+        "骨端の、ほかの骨と向き合う面は関節軟骨でおおわれます（この画面では軟骨を出していません）。それ以外の表面は骨膜（periosteum）がおおいます。"
       ],
       "alt": [
         {
@@ -207,9 +214,30 @@
           "cue": "骨頭をふくむ、ふくらんだ上の端が骨端です。"
         },
         {
+          "id": "glow-ends",
+          "label": "骨端を光らせる",
+          "closeUp": null,
+          "glow": [
+            "bone-epiphysis"
+          ],
+          "termId": "bone-epiphysis",
+          "cue": "上の端（骨頭）と下の端（内側顆・外側顆）が骨端。どちらも中は海綿質です。"
+        },
+        {
+          "id": "glow-shaft",
+          "label": "骨幹を光らせる",
+          "closeUp": null,
+          "glow": [
+            "bone-diaphysis"
+          ],
+          "termId": "bone-diaphysis",
+          "cue": "骨端と骨端のあいだの、長い管が骨幹です。"
+        },
+        {
           "id": "all",
           "label": "骨全体に戻す",
           "closeUp": null,
+          "glow": [],
           "cue": "骨端と骨端のあいだの、長い管が骨幹です。"
         }
       ]
@@ -217,21 +245,102 @@
     {
       "id": "inside",
       "kind": "shape",
-      "title": "骨の中",
+      "title": "骨の中（縦に切る）",
       "scope": "single",
       "view": "front",
-      "glow": [],
-      "cue": "模型は外の形だけなので、中は図で見ます。外側は硬い緻密骨（compact bone）、骨端の中はすき間の多い海綿骨（spongy bone）、骨幹の中は空所の骨髄腔（medullary cavity）です。",
+      "cue": "右の大腿骨を、骨幹にそって縦に切りました（後ろ半分を前から見ています）。外側の白い層が緻密質、両端の中の赤みの所が海綿質、骨幹の中の黄色の所が骨髄腔です。",
       "more": [
-        "骨髄腔には黄色骨髄が入ります。血液をつくる赤色骨髄は、海綿骨のすき間に入ります。",
-        "扁平骨（頭蓋の骨など）は、2枚の緻密骨のあいだに海綿骨（板間層）がはさまった形です。"
+        "緻密質は骨幹で厚く（この模型で約5mm）、骨端では薄い殻です。海綿質は細い骨の柱（骨梁）の網目で、模型では網目を描かず範囲だけを色で示しています。",
+        "骨髄腔には、おとなでは黄色骨髄（脂肪の多い骨髄）が入ります。血液をつくる赤色骨髄は、海綿質のすき間に入ります。",
+        "骨頭の付け根と下の端の白い線が骨端線。成長期の骨端軟骨（成長板）の跡で、骨はここで長く伸びました。",
+        "扁平骨（頭蓋の骨など）は、2枚の緻密質のあいだに海綿質（板間層）がはさまった形です。",
+        "模型は模式です。緻密質の厚さ・骨髄腔の長さ・骨端線の位置はおよそで、人によってもちがいます。"
       ],
       "links": [
         {
           "label": "図「緻密骨と骨単位」を開く",
           "href": "#/organs/tissues/compact-bone"
         }
-      ]
+      ],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      },
+      "names": [
+        "compact-substance",
+        "spongy-substance",
+        "medullary-cavity",
+        "epiphyseal-line",
+        "bone-periosteum"
+      ],
+      "alt": [
+        {
+          "id": "top",
+          "label": "上の端に寄る",
+          "closeUp": [
+            "head-of-femur",
+            "greater-trochanter",
+            "lesser-trochanter"
+          ],
+          "cue": "骨頭・頚・大転子の中は海綿質。骨頭の付け根に骨端線が見えます。"
+        },
+        {
+          "id": "bottom",
+          "label": "下の端に寄る",
+          "closeUp": [
+            "medial-condyle-of-femur",
+            "lateral-condyle-of-femur",
+            "adductor-tubercle"
+          ],
+          "cue": "顆の中も海綿質。内転筋結節の高さに骨端線が横切ります。"
+        },
+        {
+          "id": "whole",
+          "label": "骨全体に戻す",
+          "closeUp": null,
+          "cue": ""
+        },
+        {
+          "id": "outside",
+          "label": "切らずに外から見る",
+          "cut": null,
+          "closeUp": null,
+          "cue": "切らなければ、外からは緻密質の面しか見えません。"
+        },
+        {
+          "id": "inside",
+          "label": "もう一度切る",
+          "cut": {
+            "normal": [
+              0.00649,
+              -0.05472,
+              -0.99848
+            ],
+            "at": -0.12501,
+            "show": [
+              "compact-substance",
+              "spongy-substance",
+              "medullary-cavity",
+              "epiphyseal-line",
+              "bone-periosteum"
+            ]
+          },
+          "closeUp": null,
+          "cue": ""
+        }
+      ],
+      "glow": []
     },
     {
       "id": "q-long",
@@ -394,6 +503,42 @@
       "wrong": "海綿骨は骨端の中、骨膜は表面の膜、骨端は両端のふくらみです。骨幹の中の空所の名前を選びましょう。"
     },
     {
+      "id": "q-spongy",
+      "kind": "question",
+      "label": "海綿質を探す",
+      "title": "海綿質はどこ？",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cue": "右の大腿骨を縦に切り、上の端に寄っています（前から見ています）。",
+      "question": "切り口で、海綿質（骨の柱が網目に組んだ所）を1か所タップしてください。",
+      "tap": {
+        "termId": "spongy-substance",
+        "side": "right"
+      },
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line"
+        ]
+      },
+      "why": "海綿質は骨端（骨頭・顆）の中にあります。骨幹の中は骨髄腔、外側の白い層は緻密質です。",
+      "wrong": "骨幹の中の黄色は骨髄腔、外側の白い層は緻密質です。両端のふくらみの中を見てみましょう。",
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter"
+      ]
+    },
+    {
       "id": "wrap",
       "kind": "wrap",
       "title": "まとめ",
@@ -401,7 +546,7 @@
       "frame": "body",
       "view": "front",
       "glow": [],
-      "cue": "長骨は管の形（大腿骨・上腕骨・指骨）、短骨はさいころの形（手根骨・足根骨）、扁平骨は板の形（頭蓋・肩甲骨・胸骨・肋骨）、不規則骨はそれ以外（椎骨）。長骨は骨端と骨幹で、中は緻密骨・海綿骨・骨髄腔。"
+      "cue": "長骨は管の形（大腿骨・上腕骨・指骨）、短骨はさいころの形（手根骨・足根骨）、扁平骨は板の形（頭蓋・肩甲骨・胸骨・肋骨）、不規則骨はそれ以外（椎骨）。長骨は骨端と骨幹で、中は外側の緻密質・骨端の海綿質・骨幹の骨髄腔。骨端線は成長板の跡。"
     }
   ]
 }

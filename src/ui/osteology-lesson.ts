@@ -1,5 +1,5 @@
 import { canSpeak, speak, stopSpeaking } from "../audio";
-import { termById, type Term } from "../content";
+import { systemById, termById, type Term } from "../content";
 import { h, onKeys, until } from "../dom";
 import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
@@ -332,7 +332,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const term = step.targetId ? termById.get(step.targetId) : undefined;
   let state: StageState = {
     bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null,
-    label: term ? labelOf(term) : null, focus: step.focus ?? null,
+    label: term ? labelOf(term) : null, focus: step.focus ?? null, cut: step.cut ?? null,
   };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   // 名前の行（実例へ切りかえたら、その語の名前に替える）
@@ -341,8 +341,11 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const scopes = !(lesson.primer && step.scope === "whole") && lesson.kind !== "tour";
   // 色分けと凡例（全身をめぐるレッスン）。名前か3Dの骨を押すと、その骨だけを強調の色にして名前の行と語源を出す
   const names = (step.names ?? []).flatMap((id) => termById.get(id) ?? []);
-  const paint = names.map((name, i): [string, string] => [name.id, PAINT[i % PAINT.length]]);
+  // 骨を切って中を見せる節（長骨の中）は、色分けせず語のもとの色（緻密質の白・海綿質の赤み・骨髄腔の黄）のまま。凡例の点もその色に
+  const cutLegend = !!step.cut;
+  const paint = cutLegend ? [] : names.map((name, i): [string, string] => [name.id, PAINT[i % PAINT.length]]);
   if (paint.length) state.paint = paint;
+  const dotColor = (name: Term, i: number) => (cutLegend ? name.color ?? systemById.get(name.system)?.color ?? "#e9dfc9" : PAINT[i % PAINT.length]);
   let picked: string | null = null;
   const etym = h("div", { class: "ost-name-etym", "aria-live": "polite" });
   // 凡例の順に1つずつ説明を読む（選んだ骨の次の名前へ。最後の骨では出さない）
@@ -355,7 +358,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     class: "ost-name", type: "button", "aria-pressed": "false",
     onClick: () => pick(picked === name.id ? null : name.id),
   },
-  h("span", { class: "ost-name-dot", style: `--dot:${PAINT[i % PAINT.length]}`, "aria-hidden": "true" }),
+  h("span", { class: "ost-name-dot", style: `--dot:${dotColor(name, i)}`, "aria-hidden": "true" }),
   rubyName(name, "ost-name-ja"),
   h("span", { class: "ost-name-en", lang: "en" }, name.en)));
   const namesBox = names.length ? h("div", { class: "ost-names", role: "group", "aria-label": "骨の名前（日本語と英語）。押すとその骨が光ります" }, ...rows) : null;
@@ -371,6 +374,13 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     if (name) revealBelow(etym);
     if (!redraw) {
       zoomBox.replaceChildren();
+      return;
+    }
+    // 骨の中の語（切り口）は、切ったまま光らせるだけ（寄る・この骨だけの切りかえは骨の外の形のためのもの）
+    if (name && cutLegend) {
+      altCue.textContent = "";
+      zoomBox.replaceChildren();
+      void runner.show({ ...state, glow: [name.id], label: labelOf(name) }, true, false);
       return;
     }
     // 節の見せ方（state）は上書きしない。選んだ骨へ寄るのは zoomTo（何語続けて選んでも、戻す先は節の見せ方）
@@ -722,7 +732,7 @@ function wordHeads(ids: string[] | undefined): HTMLElement | string {
 async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   const tapTerm = step.tap ? termById.get(step.tap.termId) : undefined;
-  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, label: null, hideCompass: true };
+  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, label: null, hideCompass: true, cut: step.cut ?? null };
   let tapped: { element: string; point: Vec3 } | null = null;
   if (!runner.progress.answers[step.id]) {
     void runner.show(ask, false);

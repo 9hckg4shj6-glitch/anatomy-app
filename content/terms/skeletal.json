@@ -2,6 +2,75 @@
   "system": "skeletal",
   "units": [
     {
+      "id": "skel-bone-structure",
+      "title": "骨のつくり（長骨の中）",
+      "group": "総論",
+      "intro": [
+        "骨（bone）は形から、長骨（long bone）（上腕骨（humerus）・大腿骨（femur）・指骨（phalanges）など、管の形）・短骨（short bone）（手根骨（carpal bones）・足根骨（tarsal bones））・扁平骨（flat bone）（頭蓋（skull）の骨・胸骨（sternum）・肋骨（ribs））・不規則骨（椎骨（vertebra）など）に分ける。長骨は、両端のふくらんだ骨端（epiphysis）と、そのあいだの管の形の骨幹（shaft）でできる。",
+        "骨は中までつまった石ではない。外側（lateral）はすき間のない硬い緻密質（compact bone）、骨端の中は細い骨の柱が網目に組んだ海綿質（spongy bone）、骨幹の中は骨髄（bone marrow）の入る骨髄腔（medullary cavity）。軽いのに、曲げや衝撃に強い。表面は関節面（articular surface）を除いて骨膜（periosteum）がおおい、骨膜の血管（blood vessel）が栄養孔（nutrient foramen）から骨の中へ入る。",
+        "子どもの長骨では、骨端と骨幹のあいだに骨端軟骨（epiphysial cartilage）（成長板（growth plate））があり、ここで軟骨（cartilage）が増えて骨に置きかわることで骨が長くなる。成長が止まると軟骨は骨になり、骨端線（epiphyseal line）として跡が残る。",
+        "3Dでは大腿骨を例に、骨の中を模式の形で示す（緻密質の厚さ・骨髄腔の長さ・骨端線の位置はおよそ）。図鑑の「断面（section）」で大腿骨を縦に切ると、切り口に層が見える。"
+      ],
+      "terms": [
+        {
+          "id": "bone-diaphysis", "ja": "骨幹", "yomi": "こっかん", "en": "diaphysis", "enAlt": ["shaft"], "la": "diaphysis",
+          "of": "femur", "level": 1,
+          "kanji": "骨の幹（みき）",
+          "etym": "diaphysis ← ギリシャ語 dia「あいだ」＋ physis「育つこと」（両端のあいだで育つ所）",
+          "note": "長骨（long bone）の両端（骨端（epiphysis））のあいだの、管の形の部分。厚い緻密質（compact bone）の壁が、中の骨髄腔（medullary cavity）を囲む。骨端に近づいて太さが広がり始める所を骨幹端（metaphysis）という。3Dでは大腿骨（femur）の骨幹で示す（ほかの長骨も同じつくり）。"
+        },
+        {
+          "id": "bone-epiphysis", "ja": "骨端", "yomi": "こったん", "en": "epiphysis", "la": "epiphysis",
+          "of": "femur", "level": 1,
+          "kanji": "骨の端",
+          "etym": "epiphysis ← ギリシャ語 epi「上に」＋ physis「育つこと」（骨幹の上にのって育つ所）",
+          "note": "長骨（long bone）の両端のふくらんだ部分。外は薄い緻密質（compact bone）、中は海綿質（spongy bone）。ほかの骨（bone）と向き合う関節面（articular surface）は関節軟骨（articular cartilage）がおおう。成長期には骨幹（shaft）とのあいだに骨端軟骨（epiphysial cartilage）（成長板（growth plate））があり、骨はここで長く伸びる。3Dでは大腿骨（femur）の上の端（骨頭）と下の端（内側顆（medial condyle）・外側顆（lateral condyle））で示す。"
+        },
+        {
+          "id": "epiphyseal-line", "ja": "骨端線", "yomi": "こったんせん", "en": "epiphyseal line", "la": "linea epiphysialis",
+          "parts": ["epiphyseal line of femur"], "level": 1, "schematic": true, "xray": true, "color": "#fbf6e6",
+          "kanji": "骨端の軟骨の跡の線",
+          "etym": "epiphyseal「骨端の」＋ line「線」",
+          "note": "成長期の骨端軟骨（epiphyseal plate、成長板（growth plate））が、成長が止まって骨（bone）に置きかわったあとに残る線。骨端（epiphysis）と骨幹（shaft）の境の目印で、骨の断面（section）やX線写真（radiograph）で見える。骨端軟骨は思春期（puberty）の終わりごろに閉じ、それより後は骨は長くならない。3Dでは大腿骨（femur）の骨頭の付け根と下の端の、模式の薄い板で示す（位置はおよそ）。"
+        },
+        {
+          "id": "compact-substance", "ja": "緻密質", "jaAlt": ["緻密骨", "骨緻密質"], "yomi": "ちみつしつ", "en": "compact bone", "enAlt": ["compact substance", "cortical bone"], "la": "substantia compacta",
+          "parts": ["compact bone of femur"], "level": 1, "schematic": true, "xray": true, "color": "#f1ead6",
+          "kanji": "緻密（すき間がない）な質",
+          "etym": "compact「密な」＋ bone「骨」",
+          "note": "骨（bone）の外まわりをつくる、すき間のない硬い層。骨単位（osteon）（中心管（central canal）のまわりに層板が同心円に重なった円柱）が骨の長さの向きに並ぶ。長骨（long bone）の骨幹（shaft）では厚く、骨端（epiphysis）では薄い。体を支え、曲げやねじれに耐える。3Dでは大腿骨（femur）を縦に切った切り口の、外まわりの白い層として示す（厚さはおよそ）。"
+        },
+        {
+          "id": "spongy-substance", "ja": "海綿質", "jaAlt": ["海綿骨", "骨海綿質"], "yomi": "かいめんしつ", "en": "spongy bone", "enAlt": ["spongy substance", "cancellous bone", "trabecular bone"], "la": "substantia spongiosa",
+          "parts": ["spongy bone of femur"], "level": 1, "schematic": true, "xray": true, "color": "#c97b66",
+          "kanji": "海綿（スポンジ）のような質",
+          "etym": "spongy「海綿（スポンジ）のような」＋ bone「骨」",
+          "note": "細い骨（bone）の柱や板（骨梁（trabeculae））が網目に組んだ、すき間の多い部分。長骨（long bone）の骨端（epiphysis）と、短骨（short bone）・扁平骨（flat bone）・椎骨（vertebra）の中にある。骨梁は力のかかる向きにそって並び、軽いのに力を受け止める。すき間には骨髄（bone marrow）が入り、赤色骨髄（red bone marrow）が血球（blood cells）をつくる。3Dでは網目は描かず、海綿質のある範囲を赤みの色で示す（模式）。"
+        },
+        {
+          "id": "medullary-cavity", "ja": "骨髄腔", "jaAlt": ["髄腔"], "yomi": "こつずいくう", "en": "medullary cavity", "enAlt": ["marrow cavity"], "la": "cavitas medullaris",
+          "parts": ["medullary cavity of femur"], "level": 1, "schematic": true, "xray": true, "color": "#e7c45e",
+          "kanji": "骨髄の入る腔（空所）",
+          "etym": "medullary ← ラテン語 medulla「髄」＋ cavity「腔」",
+          "note": "長骨（long bone）の骨幹（shaft）の中の空所。骨髄（bone marrow）で満たされ、おとなでは多くが脂肪（fat）の多い黄色骨髄（yellow bone marrow）、子どもでは血球（blood cells）をつくる赤色骨髄（red bone marrow）が入る。内面（internal surface）は骨内膜（endosteum）がおおう。3Dでは大腿骨（femur）の骨幹の中の黄色の部分として示す（長さ・太さはおよそ）。"
+        },
+        {
+          "id": "bone-periosteum", "ja": "骨膜", "yomi": "こつまく", "en": "periosteum", "la": "periosteum",
+          "parts": ["periosteum of femur"], "level": 1, "schematic": true, "xray": true, "veil": true, "tuck": true, "color": "#e2ad99", "tissue": "ligament",
+          "kanji": "骨をおおう膜",
+          "etym": "periosteum ← ギリシャ語 peri「まわり」＋ osteon「骨」",
+          "note": "骨（bone）の表面をおおう、丈夫な線維性（fibrous）の膜（membrane）。関節軟骨（articular cartilage）のある関節面（articular surface）にはない。血管（blood vessel）と神経（nerve）に富み（骨折（fracture）がとても痛むのはこのため）、内の層の細胞（cell）が骨を太くし、骨折を治す。腱（tendon）や靱帯（ligament）の線維（fiber）は骨膜をつらぬいて骨に入り、しっかり付く。3Dでは大腿骨（femur）の表面の薄い膜として示し、強調したときだけ描く（模式）。"
+        },
+        {
+          "id": "bone-nutrient-foramen", "ja": "栄養孔", "yomi": "えいようこう", "en": "nutrient foramen", "la": "foramen nutricium",
+          "of": "femur", "level": 2,
+          "kanji": "栄養（を運ぶ血管）が入る孔",
+          "etym": "nutrient「栄養の」＋ foramen ← ラテン語「孔」",
+          "note": "骨（bone）の表面に開く小さな孔で、骨の中へ栄養動脈（nutrient artery）が入る。長骨（long bone）では骨幹（shaft）にあり、大腿骨（femur）ではふつう後ろの粗線（linea aspera）のあたり（骨幹の中ほど）。孔から骨の中へ続く管は、斜めに、よく伸びる端から離れる向きに走る（大腿骨では膝から離れて上へ）。3Dでは大腿骨の後ろの、およその位置で示す。"
+        }
+      ]
+    },
+    {
       "id": "skel-trunk",
       "title": "脊柱と胸郭",
       "group": "体幹",

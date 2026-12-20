@@ -154,11 +154,14 @@ export function lessonProblems(lesson: Lesson): string[] {
     for (const id of [...(step.focus ?? []), ...altsOf(step).flatMap((alt) => alt.focus ?? [])]) if (!known(id)) out.push(`${step.id}: 寄せる語が無い: ${id}`);
     for (const id of altsOf(step).flatMap((alt) => alt.fade ?? [])) if (!known(id)) out.push(`${step.id}: 薄くする語が無い: ${id}`);
     if ("names" in step && step.names) {
-      if (!tour) out.push(`${step.id}: 色分け（names）は全身をめぐるレッスンだけ`);
+      // 骨を切った節（長骨の中）は、切り口に見せる語の凡例（色分けはせず語の色のまま）
+      if (!tour && !step.cut) out.push(`${step.id}: 色分け（names）は全身をめぐるレッスンと、骨を切った節だけ`);
+      if (step.cut) for (const id of step.names) if (!step.cut.show.includes(id)) out.push(`${step.id}: 凡例の語が切り口に見せる語に無い: ${id}`);
       if (step.names.length > NAMES_MAX) out.push(`${step.id}: 色分けは${NAMES_MAX}つまで`);
       for (const id of step.names) if (![...lesson.targetIds, ...lesson.contextIds].includes(id)) out.push(`${step.id}: 色分けの語が目印・手がかりの語に無い: ${id}`);
     }
     if ("char" in step && step.char && !wordByChar(step.char)) out.push(`${step.id}: ことばの字が無い: ${step.char}`);
+    out.push(...cutProblems(step));
     if (step.kind === "question") out.push(...questionProblems(step));
     if (step.kind === "word") out.push(...wordProblems(step));
     if (step.kind === "compare") out.push(...compareProblems(lesson, step));
@@ -175,6 +178,27 @@ export function lessonProblems(lesson: Lesson): string[] {
   }
   if (lesson.practiceBank) out.push(...bankProblems(lesson, checks));
   out.push(...skipProblems(lesson));
+  return out;
+}
+
+/**
+ * 骨を切る面（長骨の中）: この骨だけの範囲で（全身で切ると、ほかの骨の切り口も出る）。面の向きは長さ 1、
+ * 切り口に見せる語は部品を持つ語（部位のピンではない）
+ */
+function cutProblems(step: Step): string[] {
+  const out: string[] = [];
+  const cuts = [{ cut: step.cut, scope: step.scope }, ...altsOf(step).map((alt) => ({ cut: alt.cut, scope: alt.scope ?? step.scope }))];
+  for (const { cut, scope } of cuts) {
+    if (!cut) continue;
+    if (scope !== "single") out.push(`${step.id}: 骨を切るのは「この骨だけ」の範囲だけ`);
+    if (Math.abs(Math.hypot(...cut.normal) - 1) > 0.01) out.push(`${step.id}: 切る面の向きの長さが 1 でない`);
+    if (!cut.show.length) out.push(`${step.id}: 切り口に見せる語が無い`);
+    for (const id of cut.show) {
+      const term = termById.get(id);
+      if (!term) out.push(`${step.id}: 切り口に見せる語が無い: ${id}`);
+      else if (term.of || !term.parts?.length) out.push(`${step.id}: 切り口に見せる語は部品を持つ語だけ: ${id}`);
+    }
+  }
   return out;
 }
 
