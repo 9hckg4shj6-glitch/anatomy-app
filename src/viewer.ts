@@ -8,7 +8,8 @@ import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmark
 import { preferences } from "./settings";
 import sexJson from "../content/sex.json";
 import { layoutAround, layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
-import { bindSkin, deformSkin, type SkinBinding, type SkinPathPose } from "./muscle-skin";
+import { BoneGuard, boneShape, type BoneShape } from "./bone-guard";
+import { bindSkin, deformSkin, type SkinBinding, type SkinGrip, type SkinPathPose } from "./muscle-skin";
 import type { Cinematic, CinemaLevel } from "./cinematic";
 import { GLOW_GAIN, GLOW_ON, glowing } from "./glow";
 import { expandRhythm, withFollowers } from "./joint-rhythm";
@@ -306,19 +307,44 @@ interface KineticSkin {
   mesh: THREE.Mesh;
   material: THREE.MeshPhysicalMaterial;
   /** 光の縞（MUSCLE_FLOW_*）の値 */
-  flow: { flowColor: { value: THREE.Color }; flowLevel: { value: number }; flowDir: { value: number }; flowTime: { value: number }; flowShift: { value: number } };
+  flow: { flowColor: { value: THREE.Color }; flowLevel: { value: number }; flowDir: { value: number }; flowTime: { value: number }; flowShift: { value: number }; muscleLift: { value: number } };
   /** 縞を流した時刻（秒。flowShift を積み上げる） */
   flowAt?: number;
   binding: SkinBinding;
   paths: SkinAnchor[][];
+  /** 筋を中へ入れない長い骨（src/bone-guard.ts）と、その骨を動かす関節 */
+  guards: { guard: BoneGuard; joints: string[] }[];
   position: THREE.BufferAttribute;
   normal: THREE.BufferAttribute;
+  /** 今の形を計算した姿勢と働きの大きさ */
+  posed?: string;
 }
 
-/** 筋の形の道すじの点。half の関節は角度の半分だけ回す（関節のそばに足した経由点。筋が関節に巻きつくように） */
+/**
+ * 筋の形の道すじの点。half の関節は角度の part（無ければ半分）だけ回す（関節のそばに足した経由点。筋が関節に巻きつくように。
+ * 前腕では、橈骨のそばを通るほど 1・尺骨のそばを通るほど 0）
+ */
 interface SkinAnchor extends Anchor {
   half?: string[];
+  part?: number;
 }
+
+/** 筋の付着の点（骨を動かす関節つき。r は点の広がり m） */
+interface SkinSpots {
+  origin: (Anchor & { r: number })[];
+  insertion: (Anchor & { r: number })[];
+}
+
+/** 付着面のデータが無い筋で、骨の面からこの距離までの筋の面を付着の所とみなす（m） */
+const NEAR_BONE = 0.005;
+/** 正中の縁も付着の所とみなす骨（棘突起と、その上の靱帯） */
+const SPINE = new Set(["cervical-vertebrae", "thoracic-vertebrae", "lumbar-vertebrae", "sacrum"]);
+/** 筋の形の計算がこれ（ms）より長くかかる端末では、1コマに半分ずつ計算する */
+const SKIN_BUDGET = 7;
+/** 浅い層の筋を、すぐ下の層の筋より手前に描くための奥行きのずれ（m。外腹斜筋の腱膜は腹直筋の前を通る） */
+const MUSCLE_LIFT: Record<string, number> = { "external-oblique": 0.02 };
+/** 筋を中へ入れない長い骨 */
+const GUARD_BONES = ["humerus", "radius", "ulna", "femur", "tibia", "fibula"];
 
 /** 筋の形の色: 休んでいる筋（うすい筋の色）と、働いている筋の色を混ぜるもと */
 const FLESH_REST = "#ad9c95";
@@ -412,6 +438,7 @@ varying vec3 vSurfFiber;
 varying vec3 vSurfPos;
 #ifdef SURF_REST
 attribute vec3 surfaceRest;
+uniform float muscleLift;
 attribute float muscleAlong;
 attribute float muscleBell;
 varying float vMuscleAlong;
@@ -505,6 +532,9 @@ vSurfPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
 #ifdef SURF_REST
 // 曲げる筋の形（関節と筋の動き）: 凹凸と線維の模様を、動かす前の位置で引く（模様が筋に貼りついたまま伸び縮みする）
 vSurfPos = surfaceRest;
+// 浅い層の筋は、見る人を向いた面の奥行きだけを muscleLift（m）手前にする（形は変えず、すぐ下の筋が突き抜けて見えないように）
+vec4 lifted = projectionMatrix * vec4(mvPosition.xyz - normalize(mvPosition.xyz) * muscleLift * clamp(dot(normalize(transformedNormal), -normalize(mvPosition.xyz)) * 3.0, 0.0, 1.0), 1.0);
+gl_Position.z = lifted.z / lifted.w * gl_Position.w;
 #endif
 #ifdef USE_SPOTS
 vSpotPosition = (modelMatrix * vec4(transformed, 1.0)).xyz;
@@ -685,6 +715,11 @@ export class AnatomyViewer {
   private readonly materials = new Map<string, THREE.Material>();
   private index!: ModelIndex;
   private attachments: Attachments = {};
+  /** 筋の形の計算にかかる時間（全部の筋で。ms）と、半分ずつ計算するときの番 */
+  private skinCost = 0;
+  private skinTurn = 0;
+  /** 長い骨の面の表（部品ごとに1度だけ作る。src/bone-guard.ts） */
+  private readonly boneShapes = new Map<string, BoneShape>();
   private elementTerms = new Map<string, string[]>();
   /** 男性の体・女性の体だけに出す部品（index.json の sex。content/sex.json） */
   private readonly sexOfElement = new Map<string, Sex>();
@@ -2447,7 +2482,7 @@ export class AnatomyViewer {
         surfFiberScale: { value: kind.fiberScale ?? 1 },
       };
       // 曲げる筋の形は、働き方の光の縞（muscleFlow）の値も持つ
-      const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 }, flowShift: { value: 0 } } : {};
+      const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 }, flowShift: { value: 0 }, muscleLift: { value: 0 } } : {};
       if (rest) {
         material.userData.flow = flow;
         Object.assign(material, { defaultAttributeValues: { surfaceAo: [1], surfaceFiber: [0, 0, 0], muscleAlong: [0], muscleBell: [0] } });
@@ -3016,16 +3051,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         const geometry = skinGeometry(source);
         const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
         const normals = geometry.getAttribute("normal") as THREE.BufferAttribute;
-        const wrapped = bands.map((band) => this.wrapPath(band.path, band.belly));
-        const paths = wrapped.map((path) => path.anchors);
-        const binding = bindSkin(positions.array, normals.array, wrapped.map((path) => ({ points: path.anchors.map((anchor) => anchor.rest.clone()), belly: path.belly })));
-        // 光の縞の値: 筋腹の中央からの道すじの上の距離（道すじの全長を 1）と、筋腹の中ほどの度合い
+        const spots = this.skinSpots(base, left, positions.array);
+        const paths = this.strands(spots, bands).map((path) => this.wrapPath(path));
+        const binding = bindSkin(positions.array, normals.array, paths.map((path) => ({ points: path.map((anchor) => anchor.rest.clone()) })), this.skinGrips(spots, paths), geometry.index?.array);
+        // 光の縞の値: 筋腹の中央からの道すじの上の距離（道すじの全長を 1）
         const along = new Float32Array(binding.count);
         for (let i = 0; i < binding.count; i++) {
-          const p = binding.path[i];
-          const at = binding.starts[p][binding.seg[i]] + binding.t[i] * binding.lengths[p][binding.seg[i]];
-          const middle = binding.starts[p][binding.bellies[p][0]] + binding.bellyLengths[p] / 2;
-          along[i] = (at - middle) / binding.totals[p];
+          const [from, to] = binding.bellies[binding.path[i]];
+          along[i] = binding.at[i] - (from + to) / 2;
         }
         geometry.setAttribute("muscleAlong", new THREE.BufferAttribute(along, 1));
         geometry.setAttribute("muscleBell", new THREE.BufferAttribute(binding.bell, 1));
@@ -3035,7 +3068,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         mesh.matrixAutoUpdate = false;
         mesh.frustumCulled = false;
         this.figureGroup.add(mesh);
-        kinetic.skins.push({ term, mesh, material, flow: material.userData.flow, binding, paths, position: positions, normal: normals });
+        material.userData.flow.muscleLift.value = MUSCLE_LIFT[base] ?? 0;
+        kinetic.skins.push({ term, mesh, material, flow: material.userData.flow, binding, paths, guards: this.skinGuards(paths, binding.positions, left), position: positions, normal: normals });
       }
     }
     this.applyFleshStyle();
@@ -3045,54 +3079,260 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   }
 
   /**
-   * 筋の形の道すじ: 帯の道すじの区間が関節のそばを通るとき、関節の中心をその区間に下ろした所に、関節の角度の半分だけ回る点を足す
-   * （OpenSim・MyoSuite の巻きつきの面の簡単な代わり。肘を深く曲げても、腕橈骨筋が弦のように前腕から離れない）。
-   * 区間の片方の端だけが動く関節（もう片方の端の関節の並びに無い関節）のうち、中心が区間から 8 cm 以内で、区間の端から離れた所にあるもの
+   * 筋の形の道すじ: 帯の道すじの区間ごとに、起始の骨から停止の骨までの間の関節と骨をたどって点を足す
+   * （OpenSim・MyoSuite の巻きつきの面の簡単な代わり）。
+   * - 関節: 中心が区間のそば（8 cm 以内）を通るとき、中心をその区間に下ろした所に、関節の角度の半分だけ回る点（half）
+   * - 間の骨: 関節と関節の間が 7 cm より長い所（上腕二頭筋の上腕骨、ハムストリングスの大腿骨、腓腹筋の脛骨など）に、その骨と一緒に動く点を2つ（18 cm より長ければ3つ）。
+   *   腕を上げて肘を曲げても、筋腹が骨から弦のように離れない
    */
-  private wrapPath(path: Anchor[], belly: number): { anchors: SkinAnchor[]; belly: [number, number] } {
+  private wrapPath(path: Anchor[]): SkinAnchor[] {
     const anchors: SkinAnchor[] = [path[0]];
-    let range: [number, number] = [0, 0];
-    for (let i = 0; i < path.length - 1; i++) {
-      const [a, b] = [path[i], path[i + 1]];
-      const start = anchors.length - 1;
-      anchors.push(...this.wrapVias(a, b), b);
-      if (i === belly) range = [start, anchors.length - 2];
-    }
-    return { anchors, belly: range };
+    for (let i = 0; i < path.length - 1; i++) anchors.push(...this.wrapVias(path[i], path[i + 1]), path[i + 1]);
+    return anchors;
   }
 
   private wrapVias(a: Anchor, b: Anchor): SkinAnchor[] {
     let common = 0;
     while (common < a.joints.length && common < b.joints.length && a.joints[common] === b.joints[common]) common++;
-    const restA = a.joints.slice(common);
-    const restB = b.joints.slice(common);
-    // 両方の端がそれぞれ別の関節で動く区間（まれ）は足さない
-    if (restA.length && restB.length) return [];
-    const extra = restA.length ? restA : restB;
-    const base = (restA.length ? a : b).joints.slice(0, common);
-    // 中心がほぼ同じ関節（肩の屈曲・外転・回旋など）はまとめる
-    const groups: string[][] = [];
-    for (const id of extra) {
-      const joint = joints[id];
-      if (!joint || joint.slide) continue;
-      const last = groups[groups.length - 1];
-      if (last && new THREE.Vector3(...joints[last[0]].pivot).distanceTo(new THREE.Vector3(...joint.pivot)) < 0.01 && extra.indexOf(last[last.length - 1]) === extra.indexOf(id) - 1) last.push(id);
-      else groups.push([id]);
-    }
     const ab = b.rest.clone().sub(a.rest);
-    const length2 = ab.lengthSq();
-    if (length2 < 1e-8) return [];
-    const vias: (SkinAnchor & { t: number })[] = [];
-    for (const group of groups) {
-      const pivot = new THREE.Vector3(...joints[group[0]].pivot);
-      const t = pivot.clone().sub(a.rest).dot(ab) / length2;
-      if (t < 0.08 || t > 0.92) continue;
-      const foot = a.rest.clone().addScaledVector(ab, t);
-      if (foot.distanceTo(pivot) > 0.08) continue;
-      const upto = extra.slice(0, extra.indexOf(group[group.length - 1]) + 1);
-      vias.push({ rest: foot, joints: [...base, ...upto], half: group, t });
+    const length = ab.length();
+    if (length < 1e-4) return [];
+    // 起始の骨から根元の側へさかのぼり、そこから停止の骨へ下りる順に、関節（中心がほぼ同じものはまとめる）と、それを越えた先の骨
+    const crossings: { group: string[]; half: string[]; after: string[] }[] = [];
+    const groupsOf = (ids: string[]): string[][] => {
+      const groups: string[][] = [];
+      for (const id of ids) {
+        const last = groups[groups.length - 1];
+        if (last && new THREE.Vector3(...joints[last[0]].pivot).distanceTo(new THREE.Vector3(...joints[id].pivot)) < 0.01) last.push(id);
+        else groups.push([id]);
+      }
+      return groups;
+    };
+    const up = groupsOf(a.joints.slice(common));
+    const down = groupsOf(b.joints.slice(common));
+    const base = a.joints.slice(0, common);
+    for (let k = up.length - 1; k >= 0; k--) {
+      const inner = [...base, ...up.slice(0, k).flat()];
+      crossings.push({ group: up[k], half: [...inner, ...up[k]], after: inner });
     }
-    return vias.sort((x, y) => x.t - y.t).map(({ rest, joints: ids, half }) => ({ rest, joints: ids, half }));
+    for (let k = 0; k < down.length; k++) {
+      const outer = [...base, ...down.slice(0, k + 1).flat()];
+      crossings.push({ group: down[k], half: outer, after: outer });
+    }
+    const vias: (SkinAnchor & { t: number })[] = [];
+    let from = 0;
+    const put = (t: number, ids: string[], half?: string[]) => {
+      const via: SkinAnchor & { t: number } = { rest: a.rest.clone().addScaledVector(ab, t), joints: ids, half, t };
+      // 前腕を回す関節の先（橈骨）では、尺骨のそばを通る筋は尺骨に残る
+      const turn = ids[ids.length - 1];
+      if (!half && (turn === "forearm" || turn === "forearm-l")) {
+        via.half = [turn];
+        via.part = this.radialShare(via.rest);
+      }
+      vias.push(via);
+    };
+    /** 骨に沿う所（t0〜t1）に、その骨と一緒に動く点を置き、最後の点の位置を返す */
+    const along = (t0: number, t1: number, ids: string[]): number => {
+      const span = (t1 - t0) * length;
+      // 短い所（中手骨・指節骨の上など）は真ん中に1つ
+      if (span < 0.03) return t0;
+      // 上腕・大腿などの長い所は3つ（2つだと、間の曲線が隣の関節の曲がりに引かれて、腱が骨へ沈む）
+      const marks = span < 0.07 ? [0.5] : span < 0.18 ? [0.25, 0.75] : [0.2, 0.5, 0.8];
+      for (const mark of marks) put(t0 + (t1 - t0) * mark, ids);
+      return t0 + (t1 - t0) * marks[marks.length - 1];
+    };
+    for (const [k, { group, half, after }] of crossings.entries()) {
+      const real = group.filter((id) => !joints[id].slide);
+      if (!real.length) continue;
+      const pivot = new THREE.Vector3(...joints[real[0]].pivot);
+      const t = THREE.MathUtils.clamp(pivot.clone().sub(a.rest).dot(ab) / (length * length), 0, 1);
+      if (t < from) continue;
+      const beside = a.rest.clone().addScaledVector(ab, t).distanceTo(pivot);
+      // 初めの関節までの、起始の骨と一緒に動く所（肩が動かない動きの上腕二頭筋の上腕骨など）
+      if (!from && !vias.length && beside < 0.08 && t * length > 0.07) from = along(0, t, a.joints);
+      if (t > 0.08 && t < 0.92 && t - from > 0.03 && beside < 0.08) put(t, half, real);
+      from = t;
+      // 関節のそばを通らない筋（背中から肩甲骨へ渡る菱形筋・僧帽筋にとっての鎖骨など）は、その骨に沿ってはいない
+      if (beside > 0.1) continue;
+      // この関節を越えた骨の上の、次の関節までの間
+      const next = crossings.slice(k + 1).find((c) => c.group.some((id) => !joints[id].slide));
+      if (!next) break;
+      const far = new THREE.Vector3(...joints[next.group.find((id) => !joints[id].slide)!].pivot);
+      const end = THREE.MathUtils.clamp(far.clone().sub(a.rest).dot(ab) / (length * length), 0, 1);
+      if (a.rest.clone().addScaledVector(ab, end).distanceTo(far) > 0.1) continue;
+      from = along(t, end, after);
+    }
+    return vias.map(({ rest, joints: ids, half, part }) => ({ rest, joints: ids, half, part }));
+  }
+
+  /** 前腕の中の点が、どれだけ橈骨の側か（橈骨の軸の上で 1、尺骨の軸の上で 0） */
+  private radialShare(point: THREE.Vector3): number {
+    const far = (bone: string) => {
+      const shape = this.longBone(bone, point.x > 0)?.shape;
+      if (!shape) return 1;
+      const d = point.clone().sub(shape.origin);
+      return d.addScaledVector(shape.axis, -d.dot(shape.axis)).length();
+    };
+    const [radius, ulna] = [far("radius"), far("ulna")];
+    return THREE.MathUtils.smoothstep(ulna / Math.max(1e-6, radius + ulna), 0.25, 0.75);
+  }
+
+  /** 長い骨の部品・動かす関節・面の表 */
+  private longBone(bone: string, left: boolean): { shape: BoneShape; joints: string[] } | null {
+    const element = this.index.terms[bone]?.elements.find((id) => {
+      const mesh = this.meshes.get(id);
+      return !!mesh && (this.restCenter(mesh).x > 0) === left;
+    });
+    const mesh = element ? this.meshes.get(element)! : null;
+    if (!element || !mesh) return null;
+    let shape = this.boneShapes.get(element);
+    if (!shape) {
+      const position = mesh.geometry.getAttribute("position");
+      const matrix = (mesh.userData.rest as THREE.Matrix4 | undefined) ?? mesh.matrix;
+      const points = new Float32Array(position.count * 3);
+      const v = new THREE.Vector3();
+      for (let i = 0; i < position.count; i++) v.fromBufferAttribute(position, i).applyMatrix4(matrix).toArray(points, 3 * i);
+      shape = boneShape(points, mesh.geometry.index?.array ?? null, bone === "humerus" || bone === "femur" ? 1.5 : 4);
+      this.boneShapes.set(element, shape);
+    }
+    return { shape, joints: this.motion?.meshes.get(mesh) ?? [] };
+  }
+
+  /** 筋の道すじのそばを通る長い骨。道すじの点と一緒に動く骨だけ（腕の筋に大腿骨は要らない） */
+  private skinGuards(paths: SkinAnchor[][], rest: Float32Array, left: boolean): KineticSkin["guards"] {
+    const box = new THREE.Box3().setFromArray(rest).expandByScalar(0.02);
+    const out: KineticSkin["guards"] = [];
+    for (const bone of GUARD_BONES) {
+      const found = this.longBone(bone, left);
+      if (!found) continue;
+      const { shape, joints: ids } = found;
+      if (!paths.some((path) => path.some((anchor) => anchor.joints.join() === ids.join() || (anchor.half && ids.every((id, k) => anchor.joints[k] === id))))) continue;
+      const near = new THREE.Box3().setFromPoints([shape.origin, shape.origin.clone().addScaledVector(shape.axis, shape.length)]).expandByScalar(shape.reach);
+      if (!near.intersectsBox(box)) continue;
+      const guard = new BoneGuard(shape, rest);
+      if (guard.used) out.push({ guard, joints: ids });
+    }
+    return out;
+  }
+
+  /**
+   * 筋の形の道すじ。帯（骨ごとに付着の真ん中を結ぶ1本）のうち、付着が広いもの（僧帽筋・前鋸筋・大胸筋・広背筋など）は、
+   * 付着の広がりに沿って最大4本に分ける（1本だけだと、幅の広い筋の端が、真ん中の線維と一緒に回ってめくれる）
+   */
+  private strands(all: SkinSpots, bands: KineticBand[]): Anchor[][] {
+    const spots = (kind: "origin" | "insertion", joints: string[]): THREE.Vector3[] =>
+      all[kind].filter((spot) => spot.joints.join() === joints.join()).map((spot) => spot.rest);
+    // 点の並びのいちばん長い向きに沿って並べる（いちばん離れた2点を結ぶ向き）
+    const sorted = (points: THREE.Vector3[]): { points: THREE.Vector3[]; span: THREE.Vector3 } => {
+      const span = new THREE.Vector3();
+      for (const p of points) for (const q of points) if (p.distanceToSquared(q) > span.lengthSq()) span.subVectors(q, p);
+      const at = new Map(points.map((p) => [p, p.dot(span)]));
+      return { points: [...points].sort((p, q) => at.get(p)! - at.get(q)!), span };
+    };
+    /** 並びを n 等分した k 番めの真ん中 */
+    const part = (points: THREE.Vector3[], k: number, n: number): THREE.Vector3 => {
+      const from = Math.floor((k * points.length) / n);
+      const some = points.slice(from, Math.max(from + 1, Math.ceil(((k + 1) * points.length) / n)));
+      return some.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(some.length);
+    };
+    return bands.flatMap(({ path }) => {
+      const [first, last] = [path[0], path[path.length - 1]];
+      const a = sorted(spots("origin", first.joints));
+      const b = sorted(spots("insertion", last.joints));
+      const n = Math.min(4, 1 + Math.round(Math.max(a.span.length(), b.span.length()) / 0.06));
+      if (n < 2 || path.length > 2 || a.points.length + b.points.length < 3) return [path];
+      if (a.span.dot(b.span) < 0) b.points.reverse();
+      // 扇形の筋（大胸筋など）は、付着のせまい側を1点に集める（分けると、骨が大きく回ったときに線維の束がすれ違って離れる）
+      const [wide, narrow] = [Math.max(a.span.length(), b.span.length()), Math.min(a.span.length(), b.span.length())];
+      const fan = narrow < 0.06 && wide > 2 * narrow;
+      return Array.from({ length: n }, (_, k): Anchor[] => [
+        { rest: fan && a.span.length() === narrow ? first.rest.clone() : part(a.points, k, n), joints: first.joints },
+        { rest: fan && b.span.length() === narrow ? last.rest.clone() : part(b.points, k, n), joints: last.joints },
+      ]);
+    });
+  }
+
+  /**
+   * 筋の付着の点と、その骨を動かす関節。付着面のデータ（attachments）が無い筋（僧帽筋・広背筋・菱形筋の起始など）は、
+   * 起始・停止の骨（ピンのある骨）の面から 5 mm 以内にある筋の面の点を、付着の所とみなす
+   */
+  private skinSpots(termId: string, left: boolean, skin: ArrayLike<number>): SkinSpots {
+    const term = termById.get(termId);
+    const of = (kind: "origin" | "insertion"): SkinSpots["origin"] => {
+      const known = this.attachments[termId]?.[kind] ?? [];
+      if (known.length) {
+        const out = known.map(([bone, x, y, z, r]) => ({ ...this.anchor(bone, new THREE.Vector3(left ? -x : x, y, z)), r: r ?? 0 }));
+        // 棘突起ごとの点だけなので、間をうめる正中の縁も足す
+        return known.some(([bone]) => SPINE.has(bone)) ? [...out, ...this.midline(skin, known.filter(([bone]) => SPINE.has(bone)).map(([bone, , y]) => ({ bone, y })))] : out;
+      }
+      const bones = new Set(((kind === "origin" ? term?.originAt : term?.insertionAt) ?? []).flatMap((id) => termById.get(id)?.of ?? []));
+      const out: SkinSpots["origin"] = [];
+      const box = new THREE.Box3().setFromArray(skin as number[]).expandByScalar(NEAR_BONE);
+      const cellOf = (x: number, y: number, z: number) => `${Math.floor(x / NEAR_BONE)},${Math.floor(y / NEAR_BONE)},${Math.floor(z / NEAR_BONE)}`;
+      const v = new THREE.Vector3();
+      for (const bone of bones) {
+        // 骨の点を 5 mm の升目に入れておき、筋の点のまわりの升目だけを調べる
+        const cells = new Map<string, THREE.Vector3[]>();
+        for (const element of this.index.terms[bone]?.elements ?? []) {
+          const mesh = this.meshes.get(element);
+          if (!mesh || element.startsWith("BI_")) continue;
+          const matrix = (mesh.userData.rest as THREE.Matrix4 | undefined) ?? mesh.matrix;
+          const position = mesh.geometry.getAttribute("position");
+          for (let i = 0; i < position.count; i++) {
+            v.fromBufferAttribute(position, i).applyMatrix4(matrix);
+            if (!box.containsPoint(v)) continue;
+            const key = cellOf(v.x, v.y, v.z);
+            const cell = cells.get(key);
+            if (cell) cell.push(v.clone());
+            else cells.set(key, [v.clone()]);
+          }
+        }
+        if (!cells.size) continue;
+        const near: THREE.Vector3[] = [];
+        for (let i = 0; i < skin.length; i += 3) {
+          v.set(skin[i], skin[i + 1], skin[i + 2]);
+          // 背骨から起こる筋（僧帽筋・広背筋など）は棘突起の上の靱帯にも付くので、正中の縁も付着の所
+          let hit = SPINE.has(bone) && Math.abs(v.x) < 0.01;
+          for (let dx = -1; dx <= 1 && !hit; dx++) for (let dy = -1; dy <= 1 && !hit; dy++) for (let dz = -1; dz <= 1 && !hit; dz++) {
+            const cell = cells.get(cellOf(v.x + dx * NEAR_BONE, v.y + dy * NEAR_BONE, v.z + dz * NEAR_BONE));
+            hit = !!cell?.some((p) => p.distanceToSquared(v) < NEAR_BONE * NEAR_BONE);
+          }
+          if (hit) near.push(v.clone());
+        }
+        const step = Math.max(1, Math.floor(near.length / 60));
+        for (let i = 0; i < near.length; i += step) out.push({ ...this.anchor(bone, near[i]), r: 0.002 });
+      }
+      return out;
+    };
+    return { origin: of("origin"), insertion: of("insertion") };
+  }
+
+  /** 背骨から起こる筋の、正中の縁の点（高さのいちばん近い椎骨に付ける） */
+  private midline(skin: ArrayLike<number>, origins: { bone: string; y: number }[]): SkinSpots["origin"] {
+    const edge: THREE.Vector3[] = [];
+    for (let i = 0; i < skin.length; i += 3) if (Math.abs(skin[i]) < 0.01) edge.push(new THREE.Vector3(skin[i], skin[i + 1], skin[i + 2]));
+    const step = Math.max(1, Math.floor(edge.length / 60));
+    return edge.filter((_, i) => i % step === 0).map((point) => {
+      const { bone } = origins.reduce((a, b) => (Math.abs(b.y - point.y) < Math.abs(a.y - point.y) ? b : a));
+      return { ...this.anchor(bone, point), r: 0.002 };
+    });
+  }
+
+  /** 筋の付着の点を、同じ骨から始まる・同じ骨で終わる道すじの端に結びつける */
+  private skinGrips(spots: SkinSpots, paths: SkinAnchor[][]): SkinGrip[] {
+    const grips = new Map<string, SkinGrip>();
+    for (const [end, kind] of (["origin", "insertion"] as const).entries()) {
+      for (const { rest, joints: ids, r } of spots[kind]) {
+        const key = ids.join();
+        const path = paths.findIndex((p) => p[end ? p.length - 1 : 0].joints.join() === key);
+        if (path < 0) continue;
+        const id = `${end}/${key}`;
+        const grip = grips.get(id) ?? { path, end: end as 0 | 1, points: [] };
+        grip.points.push({ x: rest.x, y: rest.y, z: rest.z, r });
+        grips.set(id, grip);
+      }
+    }
+    return [...grips.values()];
   }
 
   /** 関節と筋の動きで、動く関節のほかの骨を透かすか */
@@ -3345,11 +3585,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private poseSkins(angles: Record<string, number>): void {
     const kinetic = this.kinetic!;
     const chains = new Map<string, { matrix: THREE.Matrix4; turn: THREE.Quaternion }>();
-    const chain = (ids: string[], half: string[] = []) => {
-      const key = `${ids.join(",")}/${half.join(",")}`;
+    const chain = (ids: string[], half: string[] = [], part = 0.5) => {
+      const key = half.length ? `${ids.join(",")}/${half.join(",")}/${part}` : ids.join(",");
       let hit = chains.get(key);
       if (!hit) {
-        const halved = half.length ? { ...angles, ...Object.fromEntries(half.map((id) => [id, (angles[id] ?? 0) / 2])) } : angles;
+        const halved = half.length ? { ...angles, ...Object.fromEntries(half.map((id) => [id, (angles[id] ?? 0) * part])) } : angles;
         const matrix = this.poseMatrix(ids, halved);
         hit = { matrix, turn: new THREE.Quaternion().setFromRotationMatrix(matrix) };
         chains.set(key, hit);
@@ -3360,7 +3600,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const base = new THREE.Color(FLESH_BASE);
     const now = STILL ? 0 : performance.now() / 1000;
     const natural = new THREE.Color(systemById.get("muscular")?.color ?? "#c75b4f");
-    for (const skin of kinetic.skins) {
+    const posture = Object.values(angles).map((v) => v.toFixed(3)).join();
+    const begun = performance.now();
+    let worked = 0;
+    this.skinTurn = 1 - this.skinTurn;
+    for (const [index, skin] of kinetic.skins.entries()) {
       const look = kinetic.looks.get(skin.term);
       const level = look?.level ?? 0;
       skin.mesh.visible = kinetic.style !== "bands" && (look?.opacity ?? 1) > 0;
@@ -3389,16 +3633,26 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         flow.flowLevel.value = look.flow === undefined ? 0 : (0.25 + 0.75 * level) * Math.min(1, level / 0.1);
         flow.flowDir.value = look.flow ?? 0;
       }
-      const poses: SkinPathPose[] = skin.paths.map((path) => {
-        const placed = path.map((anchor) => chain(anchor.joints, anchor.half));
-        return { points: path.map((anchor, i) => anchor.rest.clone().applyMatrix4(placed[i].matrix)), turns: placed.map((p) => p.turn) };
-      });
-      deformSkin(skin.binding, poses, skin.paths.map(() => level), skin.position.array as Float32Array, skin.normal.array as Float32Array);
-      skin.position.needsUpdate = true;
-      skin.normal.needsUpdate = true;
       skin.mesh.matrix.copy(kinetic.root);
       skin.mesh.matrixWorldNeedsUpdate = true;
+      // 止まっている間（姿勢も働きの大きさも前のコマと同じ）は、形を計算し直さない
+      const key = `${posture}/${level.toFixed(2)}`;
+      if (skin.posed === key) continue;
+      // 遅い端末では、筋を半分ずつ交互に計算する（残りは次のコマで追いつく。はじめの1回は全部）
+      if (skin.posed && this.skinCost > SKIN_BUDGET && index % 2 === this.skinTurn) continue;
+      worked++;
+      skin.posed = key;
+      const poses: SkinPathPose[] = skin.paths.map((path) => {
+        const placed = path.map((anchor) => chain(anchor.joints, anchor.half, anchor.part));
+        return { points: path.map((anchor, i) => anchor.rest.clone().applyMatrix4(placed[i].matrix)), turns: placed.map((p) => p.turn) };
+      });
+      const guards = skin.guards.map(({ guard, joints: ids }) => guard.pose(chain(ids).matrix));
+      deformSkin(skin.binding, poses, skin.paths.map(() => level), skin.position.array as Float32Array, skin.normal.array as Float32Array, guards);
+      skin.position.needsUpdate = true;
+      skin.normal.needsUpdate = true;
     }
+    // 全部の筋を計算したときにかかる時間（ならした値。ms）
+    if (worked) this.skinCost += (((performance.now() - begun) * kinetic.skins.length) / worked - this.skinCost) * 0.1;
   }
 
   /** 筋の語の筋腹の真ん中（体の座標。札を置く所）。帯が無ければ null */

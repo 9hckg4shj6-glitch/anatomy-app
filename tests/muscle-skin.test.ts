@@ -1,6 +1,7 @@
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
-import { bindSkin, bulgeOf, deformSkin, type SkinPathPose, type SkinPathRest } from "../src/muscle-skin";
+import { boneShape, BoneGuard } from "../src/bone-guard";
+import { bindSkin, bulgeOf, deformSkin, sampleCurve, stretchMap, type SkinPathPose, type SkinPathRest } from "../src/muscle-skin";
 
 /** y 軸に沿った長さ 0.3 m の円柱の面（半径 2 cm、上下にはみ出した端つき）。道すじは x を 1 cm ずらす（骨の面を通るように） */
 function cylinder(): { positions: Float32Array; normals: Float32Array } {
@@ -17,7 +18,7 @@ function cylinder(): { positions: Float32Array; normals: Float32Array } {
   return { positions: Float32Array.from(positions), normals: Float32Array.from(normals) };
 }
 
-const restPath = (): SkinPathRest => ({ points: [new THREE.Vector3(0.01, 0, 0), new THREE.Vector3(0.01, 0.3, 0)], belly: 0 });
+const restPath = (): SkinPathRest => ({ points: [new THREE.Vector3(0.01, 0, 0), new THREE.Vector3(0.01, 0.3, 0)] });
 const turnAbout = (pivot: THREE.Vector3, axis: THREE.Vector3, deg: number) => new THREE.Matrix4()
   .makeTranslation(pivot.x, pivot.y, pivot.z)
   .multiply(new THREE.Matrix4().makeRotationAxis(axis.clone().normalize(), THREE.MathUtils.degToRad(deg)))
@@ -103,9 +104,101 @@ describe("筋の形を道すじに沿って曲げる", () => {
   it("いくつかの道すじ（扇形の筋）では、頂点はいちばん近い道すじに結びつく", () => {
     const positions = Float32Array.from([-0.1, 0.1, 0, 0.1, 0.1, 0]);
     const normals = Float32Array.from([0, 0, 1, 0, 0, 1]);
-    const left: SkinPathRest = { points: [new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(0, 0.3, 0)], belly: 0 };
-    const right: SkinPathRest = { points: [new THREE.Vector3(0.1, 0, 0), new THREE.Vector3(0, 0.3, 0)], belly: 0 };
+    const left: SkinPathRest = { points: [new THREE.Vector3(-0.1, 0, 0), new THREE.Vector3(0, 0.3, 0)] };
+    const right: SkinPathRest = { points: [new THREE.Vector3(0.1, 0, 0), new THREE.Vector3(0, 0.3, 0)] };
     const binding = bindSkin(positions, normals, [left, right]);
     expect([...binding.path]).toEqual([0, 1]);
+  });
+
+  it("伸び縮みは筋腹が受け持ち、腱の長さはほとんど変わらない", () => {
+    // 10 区切り・長さ 0.3 m。初めと終わりの3つずつが腱
+    const give = [0.06, 0.06, 0.06, 1, 1, 1, 1, 0.06, 0.06, 0.06];
+    for (const now of [0.24, 0.3, 0.33]) {
+      const map = stretchMap(give, 0.3, now);
+      expect(map[0]).toBe(0);
+      expect(map[10]).toBeCloseTo(now, 6);
+      expect(Math.abs(map[3] - 0.09)).toBeLessThan(0.004);
+      for (let i = 0; i < 10; i++) expect(map[i + 1]).toBeGreaterThan(map[i]);
+    }
+  });
+
+  it("道すじの曲線は、すべての点を通る", () => {
+    const points = [[0, 0, 0], [0.02, 0.1, 0], [0.02, 0.1, 0], [0, 0.2, 0.05], [0.1, 0.25, 0]].map(([x, y, z]) => new THREE.Vector3(x, y, z));
+    const curve = sampleCurve(points);
+    for (const p of points) {
+      let best = Infinity;
+      for (let k = 0; k < curve.at.length; k++) best = Math.min(best, at(curve.points, k).distanceTo(p));
+      expect(best).toBeLessThan(1e-6);
+    }
+    expect([...curve.points].every(Number.isFinite)).toBe(true);
+  });
+
+  it("付着の点の近くの頂点は、道すじの端から離れていても骨と一緒に動く", () => {
+    const { positions, normals } = cylinder();
+    const path = restPath();
+    // 停止は、筋の途中（y = 0.24）の面にも付いている
+    const point = at(positions, 15 * 16);
+    const binding = bindSkin(positions, normals, [path], [{ path: 0, end: 1, points: [{ x: point.x, y: point.y, z: point.z, r: 0.001 }] }]);
+    const move = turnAbout(new THREE.Vector3(0, 0.25, 0.03), new THREE.Vector3(1, 0, 0), 60);
+    const out = new Float32Array(positions.length);
+    deformSkin(binding, [poseOf(path, [new THREE.Matrix4(), move])], [0], out, new Float32Array(normals.length));
+    expect(at(out, 15 * 16).distanceTo(point.clone().applyMatrix4(move))).toBeLessThan(1e-5);
+  });
+
+  it("2本の道すじの間の頂点は、両方の動きを混ぜて動く（境目で面が裂けない）", () => {
+    const xs = Array.from({ length: 41 }, (_, i) => -0.1 + i * 0.005);
+    const positions = Float32Array.from(xs.flatMap((x) => [x, 0.15, 0]));
+    const normals = Float32Array.from(xs.flatMap(() => [0, 0, 1]));
+    const line = (x: number): SkinPathRest => ({ points: [new THREE.Vector3(x, 0, 0), new THREE.Vector3(x, 0.3, 0)] });
+    const paths = [line(-0.1), line(0.1)];
+    const binding = bindSkin(positions, normals, paths);
+    const forward = new THREE.Matrix4().makeTranslation(0, 0, 0.04);
+    const still = new THREE.Matrix4();
+    const out = new Float32Array(positions.length);
+    deformSkin(binding, [poseOf(paths[0], [still, still]), poseOf(paths[1], [forward, forward])], [0, 0], out, new Float32Array(normals.length));
+    expect(out[2]).toBeCloseTo(0, 5);
+    expect(out[3 * 40 + 2]).toBeCloseTo(0.04, 5);
+    // となりどうしの段は、元の間隔（5 mm）より小さい。混ぜなければ真ん中に 4 cm の段ができる
+    for (let i = 0; i < 40; i++) expect(Math.abs(out[3 * i + 5] - out[3 * i + 2])).toBeLessThan(0.005);
+  });
+});
+
+describe("筋を長い骨の中へ入れない", () => {
+  /** y 軸に沿った長さ 0.3 m・半径 1.2 cm の骨 */
+  const bone = () => {
+    const geometry = new THREE.CylinderGeometry(0.012, 0.012, 0.3, 32, 60).translate(0, 0.15, 0);
+    return boneShape(geometry.getAttribute("position").array, geometry.index!.array);
+  };
+
+  it("骨の中に入った点を面まで押し出し、外の点は動かさない", () => {
+    const rest = Float32Array.from([0.02, 0.15, 0, 0.02, 0.16, 0]);
+    const guard = new BoneGuard(bone(), rest).pose(new THREE.Matrix4());
+    expect(guard.used).toBe(true);
+    const now = Float32Array.from([0.009, 0.15, 0, 0.018, 0.16, 0]);
+    const out = new Float32Array(6);
+    expect(guard.push(now, out)).toBe(true);
+    expect(now[0] + out[0]).toBeGreaterThan(0.0115);
+    expect(now[0] + out[0]).toBeLessThan(0.0135);
+    expect(Math.abs(out[1])).toBeLessThan(1e-4);
+    expect([...out.slice(3)]).toEqual([0, 0, 0]);
+  });
+
+  it("骨が動いた先でも、骨の向きに合わせて押し出す", () => {
+    const rest = new THREE.Vector3(0.02, 0.15, 0);
+    const move = turnAbout(new THREE.Vector3(), new THREE.Vector3(0, 0, 1), 90);
+    const guard = new BoneGuard(bone(), Float32Array.from(rest.toArray())).pose(move);
+    const inside = new THREE.Vector3(0.009, 0.15, 0).applyMatrix4(move);
+    const out = new Float32Array(3);
+    expect(guard.push(Float32Array.from(inside.toArray()), out)).toBe(true);
+    const back = inside.add(at(out, 0)).applyMatrix4(move.clone().invert());
+    expect(Math.hypot(back.x, back.z)).toBeGreaterThan(0.0115);
+  });
+
+  it("はじめから骨の中にある点（骨に付く所）は、そのままにする", () => {
+    const rest = Float32Array.from([0.009, 0.15, 0]);
+    const guard = new BoneGuard(bone(), rest).pose(new THREE.Matrix4());
+    const out = new Float32Array(3);
+    guard.push(rest, out);
+    expect(Math.hypot(...out)).toBeLessThan(0.001);
   });
 });
