@@ -8,3 +8,6 @@ coverage/
 
 # BodyParts3D などの元データ（数百MB）。scripts/fetch-sources.sh で取り直せる。
 data-raw/
+
+# Python の中間ファイル
+__pycache__/

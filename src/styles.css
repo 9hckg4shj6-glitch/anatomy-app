@@ -1646,6 +1646,7 @@ body.no-tabs .topbar-search { margin-left: auto; }
 
 /* ===== 画面の分かりにくさの見直し（docs/普段使い.md）: 臓器の図の一覧（src/ui/organs.ts の organList） ===== */
 .panel h3.organ-group { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; font-size: 14px; font-weight: 800; }
+.joint-grid-title { margin: 8px 4px -2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .organ-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 5px)), 1fr)); gap: 10px; }
 .organ-card {
   display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 12px; border: 1px solid var(--line);

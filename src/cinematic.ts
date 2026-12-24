@@ -133,6 +133,8 @@ export class Cinematic {
     const w = 192;
     const h = Math.max(8, Math.round((w * height) / Math.max(1, width)));
     const canvas = this.backdropCanvas;
+    // 大きさの変わった絵は GPU の前の入れ物に入りきらず、一部だけ書きかわって横の継ぎ目が出る（⤢ で広げたとき）。入れ物から作り直す
+    if (canvas.width !== w || canvas.height !== h) this.backdrop.dispose();
     canvas.width = w;
     canvas.height = h;
     const g = canvas.getContext("2d")!;

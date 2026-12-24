@@ -1,0 +1,112 @@
+/**
+ * 関節と筋の動き（src/joint-motions.ts）の3Dの場面: 両手・両足で動くか、体の姿勢（あおむけ・うつぶせ・横向き）、
+ * 握った手、止めておく関節（いすに座った脚など）、器具（docs/動きの図鑑.md「器具と姿勢」）。
+ * 計算の条件（setup の文）と同じ場面が、3Dだけを見ても分かるようにする。座標は体の座標（x は本人の左・y は上・z は前。寝た姿勢では寝かせたあと）
+ */
+import type { KineticProp } from "./kinetic-props";
+import type { KineticPosture } from "./viewer";
+
+/** 握った手の指（°）: ダンベル・バーを持つ動きで、計算の軽く曲げた指の代わりに見せる */
+export const GRIP: Record<string, number> = {
+  ...Object.fromEntries([2, 3, 4, 5].flatMap((k) => [[`mcp${k}`, 62], [`pip${k}`, 88], [`dip${k}`, 42]])),
+  "thumb-flex": 18, "thumb-abd": 42, "thumb-mp": 25, "thumb-ip": 35,
+};
+
+export interface JointScene {
+  /** 両手・両足で動く（左の手足も同じ角度で動かし、左の筋も見せる） */
+  both?: boolean;
+  posture?: KineticPosture;
+  /** 物を握る（計算の軽く曲げた指の代わりに、握った指を見せる） */
+  grip?: boolean;
+  /** 止めておく関節の角度（°） */
+  hold?: Record<string, number>;
+  /** ほかの関節に合わせて動かす関節: { 関節: [元の関節, 倍率] }（体を横に倒してもダンベルを持った腕は真下に垂れる） */
+  follow?: Record<string, [string, number]>;
+  props?: KineticProp[];
+  /** 出さない筋（働いていない浅い筋が、見せたい奥の筋を隠すとき） */
+  omit?: string[];
+  /** 動かさずに置いておく関節（座面についた手） */
+  plant?: string;
+}
+
+const SEATED = { "hip-flex": 90, "hip-flex-l": 90, knee: 90, "knee-l": 90 };
+const bothSides = (angles: Record<string, number>) => Object.fromEntries(Object.entries(angles).flatMap(([id, v]) => [[id, v], [`${id}-l`, v]]));
+/** うつぶせで足の甲を床につける */
+const TOES_DOWN = { ankle: -52, "ankle-l": -52 };
+const ARM_REST: KineticProp = { kind: "block", at: [-0.225, 1.012, 0.2], size: [0.17, 0.04, 0.22] };
+
+export const JOINT_SCENES: Record<string, JointScene> = {
+  "elbow-flex": { grip: true, props: [{ kind: "dumbbell", at: "hand" }] },
+  "elbow-ext": { posture: "supine", grip: true, props: [{ kind: "dumbbell", at: "hand" }] },
+  "shoulder-abd": { props: [{ kind: "cuff", at: "wrist" }] },
+  "shoulder-ext": { both: true, grip: true, props: [{ kind: "cable", at: "hand", from: [-0.12, 2.35, 1.1], hold: true }, { kind: "cable", at: "hand-l", from: [0.12, 2.35, 1.1], hold: true }] },
+  "shoulder-rot": {
+    grip: true,
+    props: [
+      { kind: "band", at: "hand", from: [0.75, 1.08, 0.3], hold: true, during: ["er", "er-back"] },
+      { kind: "band", at: "hand", from: [-1.15, 1.08, 0.3], hold: true, during: ["ir", "ir-back"] },
+    ],
+  },
+  "forearm-rot": { grip: true, props: [{ kind: "handle", at: "hand" }] },
+  "wrist-ext": { grip: true, props: [{ kind: "dumbbell", at: "hand", size: 0.028 }, ARM_REST] },
+  "wrist-flex": { grip: true, props: [{ kind: "dumbbell", at: "hand", size: 0.03 }, ARM_REST] },
+  "wrist-dev": {
+    grip: true,
+    props: [
+      ARM_REST,
+      { kind: "band", at: "hand", from: [-0.23, 0.25, 0.42], hold: true, during: ["radial", "radial-back"] },
+      { kind: "band", at: "hand", from: [-0.23, 1.85, 0.42], hold: true, during: ["ulnar", "ulnar-back"] },
+    ],
+  },
+  grip: { props: [{ kind: "ball", at: "hand" }] },
+  "bench-press": { both: true, posture: "supine", grip: true, hold: { knee: 90, "knee-l": 90 }, props: [{ kind: "bench" }, { kind: "barbell", at: "hands" }] },
+  row: {
+    both: true, grip: true, hold: SEATED,
+    props: [{ kind: "stool" }, { kind: "cable", at: "hand", from: [-0.12, 1.1, 1.75], hold: true }, { kind: "cable", at: "hand-l", from: [0.12, 1.1, 1.75], hold: true }],
+  },
+  shrug: { both: true, grip: true, props: [{ kind: "dumbbell", at: "hand", size: 0.05 }, { kind: "dumbbell", at: "hand-l", size: 0.05 }] },
+  depress: { both: true, plant: "wrist-flex", hold: { ...SEATED, "wrist-flex": -78, "wrist-flex-l": -78 }, props: [{ kind: "stool", width: 0.78 }] },
+  protract: { hold: { "wrist-flex": -72 }, props: [{ kind: "pad", at: "hand" }] },
+  retract: { grip: true, props: [{ kind: "band", at: "hand", from: [-0.2, 1.3, 1.9], hold: true }] },
+  "overhead-press": { both: true, grip: true, hold: SEATED, props: [{ kind: "stool" }, { kind: "dumbbell", at: "hand", size: 0.044 }, { kind: "dumbbell", at: "hand-l", size: 0.044 }] },
+  pulldown: { both: true, grip: true, hold: SEATED, props: [{ kind: "stool" }, { kind: "bar", from: [0, 2.55, 0.75] }] },
+  squat: { both: true },
+  "heel-raise": { both: true },
+  "knee-ext": { hold: { "hip-flex-l": 90, "knee-l": 90 }, props: [{ kind: "stool" }, { kind: "cuff", at: "shank" }] },
+  "ankle-df": { hold: { "hip-flex-l": 90, "knee-l": 75, "ankle-l": -10 }, props: [{ kind: "stool" }] },
+  "foot-inv": {
+    hold: { "hip-flex-l": 90, "knee-l": 75, "ankle-l": -10 },
+    props: [
+      { kind: "stool" },
+      { kind: "band", at: "foot", from: [-1.0, 0.36, 0.62], during: ["invert", "invert-back"] },
+      { kind: "band", at: "foot", from: [0.75, 0.36, 0.62], during: ["evert", "evert-back"] },
+    ],
+  },
+  "knee-flex": { posture: "prone", hold: TOES_DOWN, props: [{ kind: "cuff", at: "shank" }] },
+  "hip-add": { props: [{ kind: "cable", at: "shank", from: [-1.45, 0.06, 0.12] }] },
+  "hip-rot": {
+    posture: "prone", hold: { "ankle-l": -52 },
+    props: [
+      { kind: "band", at: "shank", from: [-1.0, 1.12, -0.45], during: ["er", "er-back"] },
+      { kind: "band", at: "shank", from: [0.85, 1.12, -0.45], during: ["ir", "ir-back"] },
+    ],
+  },
+  bridge: { both: true, posture: "supine", plant: "ankle", props: [{ kind: "barbell", at: "hips", plate: 0.1 }] },
+  "trunk-curl": { both: true, posture: "supine", hold: { "hip-flex": 45, "hip-flex-l": 45, knee: 90, "knee-l": 90, ankle: -45, "ankle-l": -45 }, follow: { "neck-flex": ["trunk-flex", 0.6] } },
+  "trunk-ext": { both: true, posture: "prone", hold: TOES_DOWN },
+  "trunk-side": { grip: true, follow: { "shoulder-abd": ["trunk-side", 1] }, props: [{ kind: "dumbbell", at: "hand", size: 0.05 }] },
+  "trunk-rot": {
+    grip: true,
+    // 左は奥の内腹斜筋、右は浅い外腹斜筋が働くので、働かない方をはがしておく
+    omit: ["external-oblique@l", "internal-oblique"],
+    // 両手で胸の前の短い棒を持つ（手の位置から肩・肘の角度を解いた）
+    hold: { ...SEATED, ...bothSides({ "shoulder-flex": 15, "shoulder-abd": 16, "shoulder-rot": -41, elbow: 98, forearm: 150 }), ...bothSides(GRIP) },
+    props: [{ kind: "stool" }, { kind: "cable", at: "hands", from: [-1.5, 1.16, 0.36], hold: true }],
+  },
+  "neck-flex": { both: true, posture: "supine" },
+  "neck-ext": { both: true, posture: "prone", hold: TOES_DOWN, props: [{ kind: "bench", width: 0.62 }] },
+  "neck-rot": { hold: SEATED, props: [{ kind: "stool" }] },
+  "neck-side": { posture: "side", hold: { "shoulder-flex-l": 95, "elbow-l": 60, "hip-flex": 25, "hip-flex-l": 25, knee: 40, "knee-l": 40 } },
+};
+
+export const sceneOf = (id: string): JointScene => JOINT_SCENES[id] ?? {};

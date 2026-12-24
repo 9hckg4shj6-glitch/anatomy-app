@@ -346,8 +346,9 @@ const VERTEBRAE = ["Atlas", "Axis", "Third cervical vertebra", "Fourth cervical 
 const ORDINAL = { 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh" };
 const disks = cervical.filter(({ name }) => /disk/i.test(name)).map((m) => ({ ...m, c: centroid(m) }));
 const diskBelow = (n) => disks.find(({ name }) => new RegExp(`disk of ${ORDINAL[n]} cervical`, "i").test(name));
-// 高さ（上の椎骨の番号 2〜6）ごとの割合: 回旋・側屈
-const NECK_SHARE = { 2: [0.12, 0.17], 3: [0.11, 0.2], 4: [0.1, 0.2], 5: [0.1, 0.19], 6: [0.07, 0.16] };
+// 高さ（上の椎骨の番号 2〜6）ごとの割合: 回旋・側屈・屈曲と伸展（うなずく動きは環椎後頭関節が約2割、環軸関節が約1割、残りは下の頚椎。
+// 下の頚椎では第4〜第6頚椎の間がいちばん大きい）
+const NECK_SHARE = { 2: [0.12, 0.17, 0.1], 3: [0.11, 0.2, 0.14], 4: [0.1, 0.2, 0.17], 5: [0.1, 0.19, 0.17], 6: [0.07, 0.16, 0.12] };
 const neckLevels = {};
 for (const upper of [6, 5, 4, 3, 2]) {
   const disk = diskBelow(upper);
@@ -355,38 +356,61 @@ for (const upper of [6, 5, 4, 3, 2]) {
   const above = [...VERTEBRAE.slice(0, upper), ...disks.filter((d) => d.c[1] > center[1] + 0.002)].map(({ id }) => id);
   const moves = ["cervical-vertebrae", ...skull];
   const only = [...above, ...skullIds];
-  const [rot, side] = NECK_SHARE[upper];
+  const [rot, side, flex] = NECK_SHARE[upper];
   neckLevels[`neck-rot-c${upper}`] = { ja: `第${upper}・第${upper + 1}頚椎の間`, moves, only, pivot: center, axis: [0, 1, 0], mid: true, plus: "左を向く回旋", follow: { neck: [0, rot] } };
   neckLevels[`neck-side-c${upper}`] = { ja: `第${upper}・第${upper + 1}頚椎の間`, moves, only, pivot: center, axis: [0, 0, 1], mid: true, plus: "右への側屈", follow: { "neck-side": [0, side] } };
+  neckLevels[`neck-flex-c${upper}`] = { ja: `第${upper}・第${upper + 1}頚椎の間`, moves, only, pivot: center, axis: [1, 0, 0], mid: true, plus: "屈曲（前へ曲げる）", follow: { "neck-flex": [0, flex] } };
 }
 neckLevels["neck-c1"] = { ja: "環軸関節", moves: ["atlas", ...skull], pivot: pin("dens-of-axis"), axis: [0, 1, 0], mid: true, plus: "左を向く回旋", follow: { neck: [0, 0.5] } };
+neckLevels["neck-flex-c1"] = { ja: "環軸関節", moves: ["atlas", ...skull], pivot: pin("dens-of-axis"), axis: [1, 0, 0], mid: true, plus: "屈曲（前へ曲げる）", follow: { "neck-flex": [0, 0.1] } };
 // 環椎後頭関節: 後頭顆の間（正中）で頭だけを倒す
 const condyle = pin("occipital-condyle");
 neckLevels["neck-c0"] = { ja: "環椎後頭関節", moves: skull, pivot: [0, condyle[1], condyle[2]], axis: [0, 0, 1], mid: true, plus: "右への側屈", follow: { "neck-side": [0, 0.08] } };
+neckLevels["neck-flex-c0"] = { ja: "環椎後頭関節", moves: skull, pivot: [0, condyle[1], condyle[2]], axis: [1, 0, 0], mid: true, plus: "屈曲（うなずく）", follow: { "neck-flex": [0, 0.2] } };
 
 // ---------------------------------------------------------------- 体幹（腰椎）
-// 歩くときの骨盤と胸郭の動きの差（骨盤は回り・傾き、胸郭と頭はほとんど回らず傾かない）。腰椎の5つの高さ（第1腰椎/第2腰椎〜
+// 歩くときの骨盤と胸郭の動きの差と、体幹の動き（起こす・反らす・横に倒す・ひねる）。側屈と屈曲は腰椎の5つの高さ（第1腰椎/第2腰椎〜
 // 第5腰椎/仙骨）に等しく分け、その高さより上の骨（腰椎・胸椎・肋骨・胸骨・肩甲帯と腕・頚椎・頭）を回す。腰椎の部品は only で絞り、
-// それより上の骨（Z-Anatomy の肋軟骨も入る語）は語ごと動かす（同じ角度の2つの関節）
+// それより上の骨（Z-Anatomy の肋軟骨も入る語）は語ごと動かす（同じ角度の2つの関節）。
+// 回旋は、腰椎の椎間関節の面が前後を向いていて左右へは1つの高さで1〜2°しか回らないので、大部分を胸椎の下半分（第7胸椎〜第1腰椎）に分ける
+// （White & Panjabi の動く範囲の割合）。肋骨は第1〜第10を胸骨とひとまとまりに（肋軟骨でつながっている）、第11・第12は自分の胸椎と一緒に回す
 const lumbar = termMeshes("lumbar-vertebrae", "all").map((m) => ({ ...m, c: centroid(m) }));
 const LUMBAR_ORDINAL = ["first", "second", "third", "fourth", "fifth"];
 const UPPER_BODY = ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", ...skull, "clavicle", "scapula", ...arm];
+// 回旋の割合: 腰椎は1つの高さに 0.05、第N胸椎の下は THORAX_ROT（合わせて 1）
+const LUMBAR_ROT = 0.05;
+const THORAX_ROT = { 12: 0.05, 11: 0.07, 10: 0.13, 9: 0.16, 8: 0.17, 7: 0.17 };
 const trunkLevels = {};
 for (let n = 5; n >= 1; n--) {
   const disk = lumbar.find(({ name }) => new RegExp(`disk of ${LUMBAR_ORDINAL[n - 1]} lumbar`, "i").test(name));
   const above = lumbar.filter((m) => m.c[1] > disk.c[1] + 0.002).map(({ id }) => id);
-  for (const [kind, axis, plus] of [["rot", [0, 1, 0], "左を向く回旋"], ["side", [0, 0, 1], "右への側屈"], ["flex", [1, 0, 0], "伸展（後ろへ反る）"]]) {
-    const common = { ja: `第${n}腰椎の下`, pivot: disk.c, axis, mid: true, plus, follow: { [`trunk-${kind}`]: [0, 0.2] } };
+  for (const [kind, axis, plus] of [["rot", [0, 1, 0], "左を向く回旋"], ["side", [0, 0, 1], "右への側屈"], ["flex", [1, 0, 0], "屈曲（前へ曲げる）"]]) {
+    const common = { ja: `第${n}腰椎の下`, pivot: disk.c, axis, mid: true, plus, follow: { [`trunk-${kind}`]: [0, kind === "rot" ? LUMBAR_ROT : 0.2] } };
     trunkLevels[`trunk-${kind}-l${n}`] = { ...common, moves: ["lumbar-vertebrae"], only: above };
     trunkLevels[`trunk-${kind}-l${n}-up`] = { ...common, moves: UPPER_BODY };
   }
+}
+const THORACIC = ["first", "second", "third", "fourth", "fifth", "sixth", "seventh", "eighth", "ninth", "tenth", "eleventh", "twelfth"];
+const thoracic = termMeshes("thoracic-vertebrae", "all").map((m) => ({ ...m, c: centroid(m) }));
+const ribs = termMeshes("ribs", "all");
+for (const n of Object.keys(THORAX_ROT).map(Number).sort((a, b) => b - a)) {
+  const named = (list, k) => list.filter(({ name }) => new RegExp(`\\b${THORACIC[k - 1]}\\b`, "i").test(name));
+  // 第12胸椎の下の円板は BodyParts3D に無いので、上の円板から椎骨1つ分ずらす
+  const vertebra = (k) => named(thoracic, k).find(({ name }) => !/disk/i.test(name));
+  const disk = named(thoracic, n).find(({ name }) => /disk/i.test(name));
+  const pivot = disk ? disk.c : add(named(thoracic, n - 1).find(({ name }) => /disk/i.test(name)).c, sub(vertebra(n).c, vertebra(n - 1).c));
+  const above = thoracic.filter((m) => m.c[1] > pivot[1] + 0.002).map(({ id }) => id);
+  const carried = THORACIC.flatMap((_, i) => (i + 1 <= Math.max(n, 10) ? named(ribs, i + 1).map(({ id }) => id) : []));
+  const common = { ja: `第${n}胸椎の下`, pivot, axis: [0, 1, 0], mid: true, plus: "左を向く回旋", follow: { "trunk-rot": [0, THORAX_ROT[n]] } };
+  trunkLevels[`trunk-rot-t${n}`] = { ...common, moves: ["thoracic-vertebrae", "ribs"], only: [...above, ...carried] };
+  trunkLevels[`trunk-rot-t${n}-up`] = { ...common, moves: UPPER_BODY.filter((t) => t !== "thoracic-vertebrae" && t !== "ribs") };
 }
 
 const joints = {
   // 体幹の回旋・側屈・伸展（歩行で骨盤に対する胸郭の動き）。骨は下の trunk-…-l1〜l5 が腰椎の高さごとに分けて動かす
   "trunk-rot": { ja: "腰椎", moves: [], pivot: lumbar.find(({ name }) => /disk of third lumbar/i.test(name)).c, axis: [0, 1, 0], mid: true, plus: "左を向く回旋" },
   "trunk-side": { ja: "腰椎", moves: [], pivot: lumbar.find(({ name }) => /disk of third lumbar/i.test(name)).c, axis: [0, 0, 1], mid: true, plus: "右への側屈" },
-  "trunk-flex": { ja: "腰椎", moves: [], pivot: lumbar.find(({ name }) => /disk of third lumbar/i.test(name)).c, axis: [1, 0, 0], mid: true, plus: "伸展（後ろへ反る）" },
+  "trunk-flex": { ja: "腰椎", moves: [], pivot: lumbar.find(({ name }) => /disk of third lumbar/i.test(name)).c, axis: [1, 0, 0], mid: true, plus: "屈曲（前へ曲げる）" },
   ...trunkLevels,
   // 肩甲骨の挙上・下制（肩をすくめる）: 鎖骨を胸鎖関節で回し、肩甲骨と腕は鎖骨の外側端について上下する（向きは girdle-un で戻す）
   girdle: { ja: "胸鎖関節", moves: girdleBones, pivot: SC, axis: [0, 0, -1], plus: "挙上" },
@@ -488,20 +512,35 @@ const joints = {
   // 首の回旋・側屈（運動の用語で決める角度）。骨は下の neck-c… が、頚椎の高さごとに分けて動かす
   neck: { ja: "頚椎", moves: [], pivot: pin("dens-of-axis"), axis: [0, 1, 0], mid: true, plus: "左を向く回旋" },
   "neck-side": { ja: "頚椎", moves: [], pivot: add(pin("dens-of-axis"), [0, -0.035, 0]), axis: [0, 0, 1], mid: true, plus: "右への側屈" },
+  "neck-flex": { ja: "頚椎", moves: [], pivot: add(pin("dens-of-axis"), [0, -0.035, 0]), axis: [1, 0, 0], mid: true, plus: "屈曲（前へ曲げる）" },
   ...neckLevels,
 };
 // 左の手足の関節（<ID>-l。動きの図鑑の歩行・片脚立ちで左脚と腕の振りを動かす。docs/動きの図鑑.md「動きを増やす」）。
 // 右の関節を体の正中面で折り返す: 中心は x を反対に、回す軸は (x, -y, -z)（鏡に映した回転は向きが逆になるので、軸も反対にして
 // 同じ角度で同じ名前の運動になるように）、slide の向きは (-x, y, z)。side: "left" の関節は左の部品（x > 0）だけを動かす。
-// 手の指は折り返さない（使わない）。足の指の骨は左の部品の ID で絞る
+// 手足の指の骨は左の部品の ID で絞る（指は、両手でバーやダンベルを握る動きで使う）
 const leftToes = termMeshes("phalanges-foot", "left").filter(({ name }) => /\bleft\b/i.test(name));
+const leftHand = (pattern) => termMeshes("phalanges-hand", "left").filter(({ name }) => /\bleft\b/i.test(name) && pattern.test(name)).map(({ id }) => id);
+const LEFT_HAND = Object.fromEntries(Object.entries(FINGERS).flatMap(([finger, n]) => [
+  [`mcp${n}`, leftHand(new RegExp(`left ${finger} finger`, "i"))],
+  [`pip${n}`, leftHand(new RegExp(`(middle|distal) phalanx of left ${finger} finger`, "i"))],
+  [`dip${n}`, leftHand(new RegExp(`distal phalanx of left ${finger} finger`, "i"))],
+]));
+const leftThumb = termMeshes("phalanges-hand", "left").filter(({ name }) => /\bleft thumb/i.test(name));
+const leftFirstMetacarpal = termMeshes("metacarpals", "left").filter(({ name }) => /first/i.test(name) && /left/i.test(name)).map(({ id }) => id);
+const LEFT_THUMB = {
+  "thumb-abd": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id)], "thumb-flex": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id)],
+  "thumb-mp": leftThumb.map(({ id }) => id), "thumb-ip": leftThumb.filter(({ name }) => /distal/i.test(name)).map(({ id }) => id),
+};
 const LEFT_ONLY = {
+  ...LEFT_THUMB,
+  ...LEFT_HAND,
   hallux: leftToes.filter(({ name }) => /big toe/i.test(name)).map(({ id }) => id),
   toes: leftToes.filter(({ name }) => !/big toe/i.test(name)).map(({ id }) => id),
 };
 const MIRRORED = ["girdle", "girdle-protract", "sc-retract", "sc-elevate", "scap-unelevate", "scap-unretract", "girdle-un", "scap-r2", "scap-r3", "scap-r1",
   "scapula-rot", "hum-un-r1", "hum-un-r3", "hum-un-r2", "shoulder-flex", "shoulder-abd", "shoulder-rot", "elbow", "forearm",
-  "wrist-flex", "wrist-dev", "hip-flex", "hip-abd", "hip-rot", "knee", "patella-y", "patella-z", "patella", "ankle", "subtalar", "hallux", "toes"];
+  "wrist-flex", "wrist-dev", "hip-flex", "hip-abd", "hip-rot", "knee", "patella-y", "patella-z", "patella", "ankle", "subtalar", "hallux", "toes", ...Object.keys(LEFT_THUMB), ...Object.keys(LEFT_HAND)];
 for (const id of MIRRORED) {
   const joint = joints[id];
   const { only: _only, follow, ...rest } = joint;

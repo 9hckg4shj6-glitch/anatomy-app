@@ -15,6 +15,8 @@
 - 歩く（gait）は、関節の角度と関節のトルク（逆動力学）を Fukuchi ら 2018 の実測の平均（data-raw/gait。scripts/joint-motions/fetch_gait.py）
   からそのまま使い、そのトルクを出す筋の活動だけを求める。左脚は半周期ずらした同じ動き、腕の振りは股関節の動きからの目安。
 
+- 体幹・首・股関節の回旋（axial.py）は、MyoSuite の MyoTorso・HYOID モデル（MIT）・OpenSim の gait2392（CC BY 3.0）で同じように求める。
+
 結果は public/motions/joints/<ID>.json（アプリの関節の角度・筋の語ごとの活動と速さ・区分）と、
 public/motions/joints/index.json（一覧）。モデルの筋 → アプリの筋の語は scripts/nerve-model/analyze.py の ARM・LEG。
 
@@ -38,7 +40,9 @@ ROOT = os.path.abspath(os.path.join(HERE, "../.."))
 sys.path.insert(0, os.path.join(ROOT, "scripts/nerve-model"))
 sys.path.insert(0, os.path.join(ROOT, "scripts/upper-limb"))
 from myo import Model, build_xml  # noqa: E402
+sys.path.insert(0, HERE)
 import arm as upper  # noqa: E402
+import axial  # noqa: E402
 
 RAW = os.path.join(ROOT, "data-raw/nerve-model")
 OUT = os.path.join(ROOT, "public/motions/joints")
@@ -277,6 +281,21 @@ MOTIONS = [
         "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (60.0, 0.0, 0.0))},
         "segments": [seg(1.4, {"girdle_prot_r": -12}, "squeeze"), seg(0.8, {}, "hold"), seg(1.6, {"girdle_prot_r": 0}, "return"), seg(0.8, {}, "rest")],
     },
+    # ---- 2026-12-24 に足した動き。_u は手の道すじの上の割合（REACH。肩から見た手の位置 → 肩・肘の角度を reach_pose で解く）
+    {
+        # 腰かけて、両手のダンベル（6 kg ずつ）を肩の高さから頭の上へ押し上げる（ショルダープレス）・下ろす
+        "id": "overhead-press", "model": "arm", "supported": ARM_COORDS[4:7], "balance": ARM_COORDS[:4], "reach": "press",
+        "start": {"_u": 0, "pro_sup_r": 60, **HAND_RELAXED},
+        "load": {"weight": ("lunate", (0.0, 0.0, 0.0), 6.0)},
+        "segments": [seg(1.8, {"_u": 1}, "press"), seg(0.8, {}, "hold"), seg(2.0, {"_u": 0}, "lower"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 腰かけて、頭の上のバー（片手 180 N で上へ引かれる）を、肘を体の横へ下ろしながら胸の前まで引き下ろす（ラットプルダウン）・戻す
+        "id": "pulldown", "model": "arm", "supported": ARM_COORDS[4:7], "balance": ARM_COORDS[:4], "reach": "pulldown",
+        "start": {"_u": 0, "pro_sup_r": 60, **HAND_RELAXED},
+        "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (50.0, 0.0, 172.0))},
+        "segments": [seg(1.8, {"_u": 1}, "pull"), seg(0.8, {}, "hold"), seg(2.2, {"_u": 0}, "return"), seg(0.8, {}, "rest")],
+    },
     {
         # 前腕を台にのせ、手のひらを上にして、おもりを持った手首を曲げる（掌屈。リストカール）・下ろす
         "id": "wrist-flex", "model": "arm", "supported": HOLDING, "balance": ["deviation_r", "flexion_r"],
@@ -323,6 +342,12 @@ MOTIONS = [
         "start": {"knee_angle_r": 3, "ankle_angle_r": 0, "knee_angle_l": 3, "_share": 0.5},
         "segments": [seg(1.6, {"_share": 1.0}, "shift"), seg(1.4, {"hip_flexion_l": 45, "knee_angle_l": 75, "ankle_angle_l": -10}, "lift"), seg(1.6, {}, "hold"),
                      seg(1.4, {"hip_flexion_l": 0, "knee_angle_l": 3, "ankle_angle_l": 0}, "lower"), seg(1.6, {"_share": 0.5}, "back")],
+    },
+    {
+        # あおむけで膝を立て、足と肩を床につけたまま、骨盤の上にのせた 40 kg のバーベルごとお尻を持ち上げる（ヒップリフト）・下ろす。_h は股関節の上がった高さ（m）
+        "id": "bridge", "model": "legs", "bridge": True, "plate": 40.0, "supported": ["subtalar_angle_r", "mtp_angle_r"], "balance": LEG_COORDS[:5],
+        "start": {"_h": 0.0},
+        "segments": [seg(1.6, {"_h": 0.21}, "lift"), seg(1.0, {}, "hold"), seg(1.8, {"_h": 0.0}, "lower"), seg(0.8, {}, "rest")],
     },
     {
         # 歩く（歩行周期。右脚の踵が着いてから、次に右脚の踵が着くまで）。関節の角度と関節のトルクは実測（Fukuchi ら 2018）
@@ -709,6 +734,104 @@ def single_pose(limb: Limb, angles: dict[str, float]) -> tuple[dict[str, float],
     return a, lean, share
 
 
+# 手の道すじ: 肩（上腕骨頭）から見た手首の位置（前・右・上 m）の初めと終わりと、そのときの肘の位置の目安
+REACH = {
+    # 中ほどの点は、肘が外へ張り出して前腕がまっすぐ立つ所（決めないと肘が前へ寄り、外転 90° の近くで上腕がねじれる）
+    "press": (((0.10, 0.16, 0.06), (0.05, 0.14, -0.20)), ((0.06, 0.20, 0.27), (0.04, 0.27, 0.03)), ((0.02, 0.06, 0.52), (0.03, 0.12, 0.26))),
+    "pulldown": (((0.18, 0.10, 0.46), (0.13, 0.09, 0.22)), ((0.28, 0.10, 0.24), (0.18, 0.18, 0.03)), ((0.27, 0.10, 0.02), (-0.04, 0.10, -0.23))),
+}
+REACH_ANGLES = ["elv_angle_r", "shoulder_elv_r", "shoulder_rot_r", "elbow_flexion_r"]
+
+
+def reach_poses(M: Model, motion: dict, poses: list[dict[str, float]]) -> list[dict[str, float]]:
+    """手の道すじの割合 _u → 肩と肘の角度。_u を 0〜1 の 21 点で順に解き（前の点から続けて）、間は線形に補う"""
+    (h0, e0), (hm, em), (h1, e1) = (np.array(x) for x in REACH[motion["reach"]])
+    limb = Limb(M, [], [], [])
+    base = {k: v for k, v in motion["start"].items() if k != "_u"}
+    x = np.array([40.0, 60.0, -20.0, 110.0])
+    grid = []
+
+    def place(x: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+        M.pose(dict(base, **dict(zip(REACH_ANGLES, x))))
+        shoulder = limb.point("humerus", (0, 0, 0))
+        out = []
+        for body in ("lunate", "ulna"):
+            v = limb.point(body, (0, 0, 0)) - shoulder
+            out.append(np.array([v[0], -v[1], v[2]]))
+        return out[0], out[1]
+
+    for i in range(21):
+        u = i / 20
+        # 初め・中ほど・終わりの3点を通るなめらかな曲線（2次式）
+        w0, wm, w1 = (1 - u) * (1 - 2 * u), 4 * u * (1 - u), u * (2 * u - 1)
+        hand, elbow = h0 * w0 + hm * wm + h1 * w1, e0 * w0 + em * wm + e1 * w1
+        prev = x.copy()
+
+        def resid(q: np.ndarray) -> np.ndarray:
+            h, e = place(q)
+            return np.concatenate([(h - hand) * 10, (e - elbow) * 3, (q - prev) * (0.0 if i == 0 else 0.001)])
+
+        x = least_squares(resid, prev, bounds=([-90, 0, -90, 0], [130, 175, 60, 146]), diff_step=0.02, x_scale=30.0).x
+        grid.append(x)
+        if i in (0, 10, 20):
+            h, _ = place(x)
+            print(f"   {motion['id']} 手の道 {u:.1f}: 角度 {x.round(0)} 手 {h.round(2)}（目当て {hand.round(2)}）")
+    grid = np.array(grid)
+    return [{**{k: v for k, v in p.items() if k != "_u"}, **{a: float(np.interp(p["_u"], np.linspace(0, 1, 21), grid[:, j])) for j, a in enumerate(REACH_ANGLES)}}
+            for p in poses]
+
+
+# ブリッジ: 肩の床に着く点（股関節から頭の側へ m）・床に休んでいるときの股関節の高さ・足首の高さ、床に残る頭と腕の重さ（kg）
+BRIDGE = {"trunk": 0.45, "hip": 0.09, "ankle": 0.09, "resting": 0.18 * BODY_MASS}
+
+
+def bridge_poses(limb: Limb, poses: list[dict[str, float]], plate: float = 0.0) -> list[tuple[dict[str, float], float, float, float]]:
+    """股関節の高さ _h → 脚の角度・体の傾き ψ（ラジアン。股関節が肩より高い向き）・片足の床反力（N）・床から離れた割合。
+    肩と足首は床の上で動かさず、足の裏は床に平らに保つ。床反力は、肩のまわりの重さのモーメントのつり合いから"""
+    M = limb.M
+    m, d = M.m, M.d
+    names = ["hip_flexion_r", "knee_angle_r", "ankle_angle_r"]
+
+    def axes(psi: float) -> tuple[np.ndarray, np.ndarray]:
+        return np.array([0, -math.cos(psi), -math.sin(psi)]), np.array([0, math.sin(psi), -math.cos(psi)])  # 上・足の側（骨盤の座標）
+
+    def where(x: np.ndarray, psi: float) -> tuple[float, float, float]:
+        """股関節から見た足首の 足の側・上 の位置と、足の裏の傾き"""
+        M.pose(dict(zip(names, x)))
+        up, caudal = axes(psi)
+        v = limb.point("talus_r", (0, 0, 0)) - limb.point("femur_r", (0, 0, 0))
+        sole = limb.point("toes_r", (0, 0, 0)) - limb.point("calcn_r", (0, 0, 0))
+        return float(v @ caudal), float(v @ up), float(sole @ up)
+
+    M.pose({})
+    sole0 = limb.point("toes_r", (0, 0, 0)) - limb.point("calcn_r", (0, 0, 0))
+    flat = float(sole0[2])  # まっすぐ立ったときの、踵の骨の付け根から足の指の付け根への上下の差
+    # 休んでいる姿勢: 膝を 120° 曲げて足の裏を床に
+    start = least_squares(lambda q: [where(np.array([q[0], 120.0, q[1]]), 0)[1] - (BRIDGE["ankle"] - BRIDGE["hip"]), where(np.array([q[0], 120.0, q[1]]), 0)[2] - flat], [55.0, 10.0]).x
+    x = np.array([start[0], 120.0, start[1]])
+    foot = where(x, 0)[0] + BRIDGE["trunk"]  # 肩から足首までの床の上の距離
+    out = []
+    for p in poses:
+        h = p["_h"]
+        psi = math.asin(h / BRIDGE["trunk"])
+        hip_x = BRIDGE["trunk"] * math.cos(psi)
+        target = (foot - hip_x, BRIDGE["ankle"] - BRIDGE["hip"] - h, flat)
+        x = least_squares(lambda q: np.array(where(q, psi)) - target, x).x
+        angles = dict(zip(names, (float(v) for v in x)))
+        M.pose(angles)
+        mujoco.mj_kinematics(m, d)
+        mujoco.mj_comPos(m, d)
+        _, caudal = axes(psi)
+        hip = limb.point("femur_r", (0, 0, 0))
+        moment = sum(2 * m.body_mass[b] * (float((d.xipos[b] - hip) @ caudal) + hip_x) for b in limb.bodies)
+        pelvis = m.body_mass[m.body("pelvis").id]
+        torso = 0.62 * BODY_MASS - BRIDGE["resting"]
+        moment += pelvis * (hip_x - 0.07 * math.cos(psi)) + torso * (hip_x - 0.24 * math.cos(psi)) + plate * hip_x
+        u = min(1.0, h / 0.03)
+        out.append((angles, psi, moment * G / (foot + 0.03) / 2, u * u * (3 - 2 * u)))
+    return out
+
+
 def rot_x(phi: float) -> np.ndarray:
     c, s = math.cos(phi), math.sin(phi)
     return np.array([[1, 0, 0], [0, c, -s], [0, s, c]])
@@ -717,8 +840,19 @@ def rot_x(phi: float) -> np.ndarray:
 def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
     M = models[motion["model"]]
     arm = motion["model"] == "arm"
+    trunk = motion["model"] == "trunk"
+    if motion.get("reach"):
+        # 手の道すじは先に肩・肘の角度にしておく（初めの姿勢も）
+        times, poses, segs, spans = timeline(motion)
+        reached = reach_poses(M, motion, poses)
+        motion = {**motion, "start": reached[0]}
     names = M.muscles
-    if arm:
+    mapping = ARM_MAP if arm else axial.trunk_map(names) if trunk else LEG_MAP
+    if trunk:
+        muscles = list(range(len(names)))
+        coords = axial.TRUNK_COORDS
+        bodies = [b for b in range(M.m.nbody) if M.m.body(b).name not in ("world", "root", "sacrum")]
+    elif arm:
         muscles = [i for i, n in enumerate(names) if n in ARM_MAP]
         coords = ARM_COORDS
         bodies = [b for b in range(M.m.nbody) if M.m.body(b).name not in ("world", "ground", "thorax")]
@@ -729,7 +863,7 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         bodies = [b for b in range(M.m.nbody) if M.m.body(b).name in right]
     # つり合わせる関節（balance）。支えられている関節（supported。いす・台・床）はつり合わせない。
     # どちらでもない関節（ふだんの手の指）をまたぐ筋は使わない（指を曲げ伸ばしせずに、手首や肘だけに効かせることはできないので）
-    balance = motion.get("balance") or (ARM_BALANCE if arm else LEG_COORDS)
+    balance = motion.get("balance") or (ARM_BALANCE if arm else axial.TRUNK_COORDS if trunk else LEG_COORDS)
     supported = set(motion.get("supported", []))
     loose = [c for c in coords if c not in balance and c not in supported]
     if loose:
@@ -748,6 +882,11 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         times, poses, segs, spans, extra = gait_timeline(motion)
     else:
         times, poses, segs, spans = timeline(motion)
+    if motion.get("reach"):
+        poses = reached
+    bridge = bridge_poses(limb, poses, motion.get("plate", 0.0)) if motion.get("bridge") else None
+    if bridge:
+        poses = [b[0] for b in bridge]
     total = times[1] * FRAMES
     dt = times[1]
     shares = None
@@ -768,8 +907,9 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
     leans = np.zeros(FRAMES)
     for k, angles in enumerate(poses):
         qvel = (qs[(k + 1) % FRAMES] - qs[k - 1]) / (2 * dt)
-        gravity = np.array(motion.get("gravity", (0.0, 0.0, -G)))
-        forces = []
+        # 床に休んでいる間は、重さを床が受ける（axial.floor_share）
+        gravity = np.array(motion.get("gravity", (0.0, 0.0, -G))) * axial.floor_share(motion, angles)
+        forces = [(body, local, gravity * kg) for body, local, kg in motion.get("weights", [])]
         if "weight" in load:
             body, local, kg = load["weight"]
             forces.append((body, local, gravity / G * kg * G))
@@ -792,16 +932,32 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
                 b = M.m.body("calcn_r").id
                 local = tuple(M.d.xmat[b].reshape(3, 3).T @ (support - M.d.xpos[b]))
             forces.append((body, local, up * BODY_MASS * G * (shares[k] if shares else 0.5)))
+        if bridge:
+            _, psi, force, lifted = bridge[k]
+            up = np.array([0, -math.cos(psi), -math.sin(psi)])
+            gravity = -G * lifted * up
+            forces.append(("calcn_r", (0.03, 0.0, 0.0), up * force * lifted))
+            leans[k] = -psi
         torque = segs[k].get("torque", {})
         if torque == "PINCH_FORCE":
             torque = PINCH_FORCE
         tau, dL, dG = frame_terms(limb, angles, gravity, forces, torque)
+        if bridge and lifted > 0:
+            # 足の裏の摩擦（床の上の前後の力。肩の摩擦とつり合い、大きさは決まらない）は、膝のトルクがほぼ 0 になる大きさにする（すねをまっすぐ床に押す）
+            caudal = np.array([0, math.sin(psi), -math.cos(psi)])
+            slid, _, _ = frame_terms(limb, angles, gravity, [*forces, ("calcn_r", (0.03, 0.0, 0.0), caudal)], torque)
+            per = slid - tau
+            tau = tau - per * tau[coords.index("knee_angle_r")] / per[coords.index("knee_angle_r")]
         if "tau" in extra:
             # 歩行: 関節のトルクは実測（逆動力学。床反力・体の部分の重さと加速度を含む）をそのまま使う
             tau = np.array([extra["tau"][c][k] for c in coords])
+        if os.environ.get("DEBUG") and k % 12 == 0:
+            print("   ", k, {c[2:] if c.startswith(RAWQ) else c: round(float(v), 1) for c, v in zip(coords, tau)}, {c: round(v) for c, v in angles.items() if abs(v) > 3})
         A, P, v = tensions(limb, angles, qvel)
-        if not M.PASSIVE:
-            P = np.zeros_like(P)  # 上肢の模型は受動の張力を入れない（myo.Model.PASSIVE）
+        if trunk:
+            A = A * axial.TRUNK_STRENGTH
+        if not M.PASSIVE or bridge:
+            P = np.zeros_like(P)  # 上肢の模型は受動の張力を入れない（myo.Model.PASSIVE）。ブリッジも（膝を深く曲げて床に休む所で、広筋の受動の張力が出すぎる）
         R = -dL  # 縮むと正の向きに回す
         idx = muscles
         B = R[idx, :].T * A[idx]  # 関節 × 筋
@@ -833,7 +989,7 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
             print("   ", k, {coords[c]: round(float(err[c]), 2) for c in range(len(coords)) if abs(err[c]) > 0.3})
     return {"times": times, "poses": poses, "spans": spans, "act": act, "speed": speed, "resid": resid, "lean": leans, "period": total, "extra": extra,
             "shares": shares,
-            "names": names, "map": ARM_MAP if arm else LEG_MAP, "fmax": tensions(limb, poses[0], np.zeros(M.m.nv))[0]}
+            "names": names, "map": mapping, "fmax": tensions(limb, poses[0], np.zeros(M.m.nv))[0]}
 
 
 # ---------------------------------------------------------------- アプリの関節へ
@@ -986,15 +1142,19 @@ def main() -> None:
     with open(os.path.join(RAW, "hand-rest.json")) as f:
         rest = json.load(f)
     paths = build_xml(models[0], os.path.join(RAW, "gen"))
-    M = {"arm": upper.Arm(upper.build_xml(os.path.join(ROOT, "data-raw/upper-limb/gen"))), "legs": Model(paths["legs"])}
-    sources = {"arm": f"{upper.SOURCE_NAME} {upper.version()}（{upper.SOURCE_LICENSE}）", "legs": f"MyoSuite myo_sim MyoLeg {version[:7]}（Apache-2.0）"}
+    trunk = Model(axial.build_trunk(models[0], os.path.join(RAW, "gen")))
+    trunk.PASSIVE = False  # 体幹の筋の受動の張力は入れない（深く曲げた所で、靱帯の受け持ちと分けられないので）
+    M = {"trunk": trunk, "arm": upper.Arm(upper.build_xml(os.path.join(ROOT, "data-raw/upper-limb/gen"))), "legs": Model(paths["legs"])}
+    sources = {"arm": f"{upper.SOURCE_NAME} {upper.version()}（{upper.SOURCE_LICENSE}）", "legs": f"MyoSuite myo_sim MyoLeg {version[:7]}（Apache-2.0）",
+               "trunk": f"MyoSuite myo_sim MyoTorso {version[:7]}（Apache-2.0）", **axial.SOURCES}
+    limbs = {"arm": "upper", "legs": "lower", "hip": "lower", "trunk": "trunk", "neck": "neck"}
     os.makedirs(OUT, exist_ok=True)
     only = set(sys.argv[1:])
     index = []
-    for motion in MOTIONS:
+    for motion in MOTIONS + axial.MOTIONS:
         if only and motion["id"] not in only:
             continue
-        r = solve_motion(motion, M)
+        r = axial.solve_osim(motion, RAW, timeline, FRAMES) if motion["model"] in axial.OSIM else solve_motion(motion, M)
         _shoulder_prev[0] = None
         names, mp = r["names"], r["map"]
         # 筋の語ごと: 活動は張力（最大の力）で重みをつけた平均、速さは同じ重みの平均（筋の長さの変わる速さ m/s）
@@ -1002,7 +1162,9 @@ def main() -> None:
         for i, n in enumerate(names):
             if n not in mp:
                 continue
-            t = terms.setdefault(mp[n], {"w": 0.0, "act": np.zeros(FRAMES), "speed": np.zeros(FRAMES), "parts": []})
+            # 左右で同じ動き（上体起こしなど）は、左右の筋をまとめて右の語に（画面では左にも同じ色を出す）
+            term = mp[n].removesuffix(axial.LEFT) if motion.get("both") else mp[n]
+            t = terms.setdefault(term, {"w": 0.0, "act": np.zeros(FRAMES), "speed": np.zeros(FRAMES), "parts": []})
             w = float(r["fmax"][i])
             t["w"] += w
             t["act"] += w * r["act"][:, i]
@@ -1015,25 +1177,29 @@ def main() -> None:
             if a.max() < 0.04:
                 continue
             muscles.append({"term": term, "act": [round(float(x), 3) for x in a], "speed": [round(float(x), 4) for x in s]})
+            if term == "superior-gemellus":
+                # gait2392 は上下の双子筋を1つにまとめている
+                muscles.append({**muscles[-1], "term": "inferior-gemellus"})
         muscles.sort(key=lambda m: -max(m["act"]))
         body = None
         if motion.get("gait"):
             app, body = gait_app(r)
         else:
-            app = [app_pose(motion["model"], p, rest) for p in r["poses"]]
+            axial_model = motion["model"] in ("trunk", *axial.OSIM)
+            app = [axial.app_pose(motion, p, trunk) if axial_model else app_pose(motion["model"], p, rest) for p in r["poses"]]
         # 動く関節（明るく見せる骨）。体幹（歩行で胸郭を戻す腰椎）は見せたい動きではないので入れない
-        joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5 and not j.startswith("trunk-")})
+        joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5 and (motion["model"] == "trunk" or not j.startswith("trunk-"))})
         keep = sorted({j for p in app for j, v in p.items() if abs(v) > 0.5})
         out = {
             "id": motion["id"],
             "source": sources[motion["model"]],
-            "limb": "upper" if motion["model"] == "arm" else "lower",
+            "limb": limbs[motion["model"]],
             "period": round(r["period"], 2),
             "frames": FRAMES,
             "spans": [{"key": key, "from": round(a, 4), "to": round(b, 4)} for a, b, key in r["spans"]],
             "pose": {j: [round(p.get(j, 0), 1) for p in app] for j in keep},
             "moving": joints_used,
-            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") else None,
+            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") or motion.get("bridge") else None,
             "muscles": muscles,
         }
         if body:

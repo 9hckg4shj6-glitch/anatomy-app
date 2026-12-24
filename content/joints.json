@@ -21,7 +21,7 @@
   "pivot": [-0.0012, 0.9736, 0.091],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）"
+  "plus": "屈曲（前へ曲げる）"
  },
  "trunk-rot-l5": {
   "ja": "第5腰椎の下",
@@ -30,7 +30,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
   "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168", "FJ3212", "FJ3214", "FJ3215", "FJ3216"]
@@ -42,7 +42,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
@@ -74,7 +74,7 @@
   "pivot": [-0.0013, 0.9093, 0.0722],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -86,7 +86,7 @@
   "pivot": [-0.0013, 0.9093, 0.0722],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -99,7 +99,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
   "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3212", "FJ3214", "FJ3215"]
@@ -111,7 +111,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
@@ -143,7 +143,7 @@
   "pivot": [-0.0009, 0.9418, 0.088],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -155,7 +155,7 @@
   "pivot": [-0.0009, 0.9418, 0.088],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -168,7 +168,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
   "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3212", "FJ3214"]
@@ -180,7 +180,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
@@ -212,7 +212,7 @@
   "pivot": [-0.0012, 0.9736, 0.091],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -224,7 +224,7 @@
   "pivot": [-0.0012, 0.9736, 0.091],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -237,7 +237,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
   "only": ["FJ3157", "FJ3159", "FJ3212"]
@@ -249,7 +249,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
@@ -281,7 +281,7 @@
   "pivot": [-0.0012, 1.0079, 0.0955],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -293,7 +293,7 @@
   "pivot": [-0.0012, 1.0079, 0.0955],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -306,7 +306,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
   "only": ["FJ3157"]
@@ -318,7 +318,7 @@
   "mid": true,
   "plus": "左を向く回旋",
   "follow": {
-   "trunk-rot": [0, 0.2]
+   "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
@@ -350,7 +350,7 @@
   "pivot": [-0.0015, 1.0401, 0.0956],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
@@ -362,11 +362,149 @@
   "pivot": [-0.0015, 1.0401, 0.0956],
   "axis": [1, 0, 0],
   "mid": true,
-  "plus": "伸展（後ろへ反る）",
+  "plus": "屈曲（前へ曲げる）",
   "follow": {
    "trunk-flex": [0, 0.2]
   },
   "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t12": {
+  "ja": "第12胸椎の下",
+  "pivot": [-0.0031, 1.0702, 0.0855],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.05]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3154", "FJ3155", "FJ3156", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331", "FJ3227", "FJ3332"]
+ },
+ "trunk-rot-t12-up": {
+  "ja": "第12胸椎の下",
+  "pivot": [-0.0031, 1.0702, 0.0855],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.05]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t11": {
+  "ja": "第11胸椎の下",
+  "pivot": [-0.002, 1.0991, 0.0764],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.07]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3154", "FJ3155", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331"]
+ },
+ "trunk-rot-t11-up": {
+  "ja": "第11胸椎の下",
+  "pivot": [-0.002, 1.0991, 0.0764],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.07]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t10": {
+  "ja": "第10胸椎の下",
+  "pivot": [-0.0016, 1.1271, 0.0695],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.13]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3154", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+ },
+ "trunk-rot-t10-up": {
+  "ja": "第10胸椎の下",
+  "pivot": [-0.0016, 1.1271, 0.0695],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.13]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t9": {
+  "ja": "第9胸椎の下",
+  "pivot": [-0.0011, 1.1563, 0.0666],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.16]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+ },
+ "trunk-rot-t9-up": {
+  "ja": "第9胸椎の下",
+  "pivot": [-0.0011, 1.1563, 0.0666],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.16]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t8": {
+  "ja": "第8胸椎の下",
+  "pivot": [-0.0016, 1.1814, 0.058],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.17]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+ },
+ "trunk-rot-t8-up": {
+  "ja": "第8胸椎の下",
+  "pivot": [-0.0016, 1.1814, 0.058],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.17]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+ },
+ "trunk-rot-t7": {
+  "ja": "第7胸椎の下",
+  "pivot": [-0.0016, 1.207, 0.0523],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.17]
+  },
+  "moves": ["thoracic-vertebrae", "ribs"],
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3203", "FJ3204", "FJ3205", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+ },
+ "trunk-rot-t7-up": {
+  "ja": "第7胸椎の下",
+  "pivot": [-0.0016, 1.207, 0.0523],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左を向く回旋",
+  "follow": {
+   "trunk-rot": [0, 0.17]
+  },
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
  },
  "girdle": {
   "ja": "胸鎖関節",
@@ -793,6 +931,14 @@
   "mid": true,
   "plus": "右への側屈"
  },
+ "neck-flex": {
+  "ja": "頚椎",
+  "moves": [],
+  "pivot": [-0.0009, 1.4434, 0.0753],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）"
+ },
  "neck-rot-c6": {
   "ja": "第6・第7頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
@@ -815,6 +961,18 @@
   "plus": "右への側屈",
   "follow": {
    "neck-side": [0, 0.16]
+  }
+ },
+ "neck-flex-c6": {
+  "ja": "第6・第7頚椎の間",
+  "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3213", "FJ3218", "FJ3219", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "pivot": [-0.0019, 1.3831, 0.0807],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.12]
   }
  },
  "neck-rot-c5": {
@@ -841,6 +999,18 @@
    "neck-side": [0, 0.19]
   }
  },
+ "neck-flex-c5": {
+  "ja": "第5・第6頚椎の間",
+  "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3213", "FJ3218", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "pivot": [-0.0005, 1.3985, 0.0839],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.17]
+  }
+ },
  "neck-rot-c4": {
   "ja": "第4・第5頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
@@ -863,6 +1033,18 @@
   "plus": "右への側屈",
   "follow": {
    "neck-side": [0, 0.2]
+  }
+ },
+ "neck-flex-c4": {
+  "ja": "第4・第5頚椎の間",
+  "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3213", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "pivot": [-0.0008, 1.4152, 0.0825],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.17]
   }
  },
  "neck-rot-c3": {
@@ -889,6 +1071,18 @@
    "neck-side": [0, 0.2]
   }
  },
+ "neck-flex-c3": {
+  "ja": "第3・第4頚椎の間",
+  "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "pivot": [-0.001, 1.4299, 0.0801],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.14]
+  }
+ },
  "neck-rot-c2": {
   "ja": "第2・第3頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
@@ -913,6 +1107,18 @@
    "neck-side": [0, 0.17]
   }
  },
+ "neck-flex-c2": {
+  "ja": "第2・第3頚椎の間",
+  "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "only": ["FJ3176", "FJ3177", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "pivot": [-0.0015, 1.4476, 0.0809],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.1]
+  }
+ },
  "neck-c1": {
   "ja": "環軸関節",
   "moves": ["atlas", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
@@ -924,6 +1130,17 @@
    "neck": [0, 0.5]
   }
  },
+ "neck-flex-c1": {
+  "ja": "環軸関節",
+  "moves": ["atlas", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "pivot": [-0.0009, 1.4784, 0.0753],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（前へ曲げる）",
+  "follow": {
+   "neck-flex": [0, 0.1]
+  }
+ },
  "neck-c0": {
   "ja": "環椎後頭関節",
   "moves": ["frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
@@ -933,6 +1150,17 @@
   "plus": "右への側屈",
   "follow": {
    "neck-side": [0, 0.08]
+  }
+ },
+ "neck-flex-c0": {
+  "ja": "環椎後頭関節",
+  "moves": ["frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
+  "pivot": [0, 1.4778, 0.0649],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "屈曲（うなずく）",
+  "follow": {
+   "neck-flex": [0, 0.2]
   }
  },
  "girdle-l": {
@@ -1239,5 +1467,149 @@
   "plus": "屈曲",
   "side": "left",
   "only": ["FJ3179", "FJ3180", "FJ3181", "FJ3185", "FJ3293", "FJ3294", "FJ3295", "FJ3298", "FJ3311", "FJ3312", "FJ3315", "FJ3328"]
+ },
+ "thumb-abd-l": {
+  "ja": "母指の手根中手関節",
+  "moves": ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2799, 0.791, 0.1265],
+  "axis": [-0.8514, -0.5244, 0],
+  "plus": "掌側外転",
+  "side": "left",
+  "only": ["FJ3240", "FJ3188", "FJ3318"]
+ },
+ "thumb-flex-l": {
+  "ja": "母指の手根中手関節",
+  "moves": ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "pivot": [0.2799, 0.791, 0.1265],
+  "axis": [0, -0.5403, -0.8414],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3240", "FJ3188", "FJ3318"]
+ },
+ "thumb-mp-l": {
+  "ja": "母指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.3024, 0.7715, 0.1462],
+  "axis": [0, -0.5403, -0.8414],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3188", "FJ3318"]
+ },
+ "thumb-ip-l": {
+  "ja": "母指の指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.312, 0.738, 0.1568],
+  "axis": [0, -0.5403, -0.8414],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3188"]
+ },
+ "mcp2-l": {
+  "ja": "示指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2838, 0.727, 0.1374],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3183", "FJ3296", "FJ3313"]
+ },
+ "pip2-l": {
+  "ja": "示指の近位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2935, 0.6887, 0.1546],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3183", "FJ3296"]
+ },
+ "dip2-l": {
+  "ja": "示指の遠位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.3021, 0.673, 0.1693],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3183"]
+ },
+ "mcp3-l": {
+  "ja": "中指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2648, 0.7287, 0.135],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3186", "FJ3299", "FJ3316"]
+ },
+ "pip3-l": {
+  "ja": "中指の近位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2751, 0.6881, 0.1606],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3186", "FJ3299"]
+ },
+ "dip3-l": {
+  "ja": "中指の遠位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2791, 0.666, 0.1777],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3186"]
+ },
+ "mcp4-l": {
+  "ja": "環指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2447, 0.7336, 0.1376],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3187", "FJ3291", "FJ3317"]
+ },
+ "pip4-l": {
+  "ja": "環指の近位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2512, 0.6932, 0.1581],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3187", "FJ3291"]
+ },
+ "dip4-l": {
+  "ja": "環指の遠位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2525, 0.672, 0.1772],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3187"]
+ },
+ "mcp5-l": {
+  "ja": "小指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2315, 0.74, 0.1377],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3184", "FJ3297", "FJ3314"]
+ },
+ "pip5-l": {
+  "ja": "小指の近位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2294, 0.7066, 0.1568],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3184", "FJ3297"]
+ },
+ "dip5-l": {
+  "ja": "小指の遠位指節間関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2264, 0.6906, 0.1696],
+  "axis": [-0.9704, 0.2415, 0.007],
+  "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3184"]
  }
 }

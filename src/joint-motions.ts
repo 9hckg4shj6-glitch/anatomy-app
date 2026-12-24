@@ -4,15 +4,19 @@
  * 筋骨格モデル（上肢は Seth 2019・Holzbaur 2005・Lee 2015 の模型、下肢は MyoSuite の MyoLeg）で計算した値（scripts/joint-motions/solve.py → public/motions/joints/<ID>.json）で見せる。
  * ここは3Dに依らない内容と計算だけ（画面は src/ui/joint-motions.ts、確かめは tests/joint-motions.test.ts）
  */
+import { GRIP, sceneOf, type JointScene } from "./joint-scenes";
 import type { Vec3 } from "./landmarks";
 import { catmullRom, type CycleSpan } from "./motions";
 import type { MotionQuestion, Rng } from "./motion-quiz";
+
+/** 動かす所（計算に使った模型と、頁の下の出典が変わる） */
+export type Limb = "upper" | "lower" | "trunk" | "neck";
 
 /** 計算したデータ（1周を frames 点。angles はアプリの関節 content/joints.json の角度°） */
 export interface JointMotionData {
   id: string;
   source: string;
-  limb: "upper" | "lower";
+  limb: Limb;
   /** 1周の長さ（秒） */
   period: number;
   frames: number;
@@ -21,7 +25,7 @@ export interface JointMotionData {
   /** 動く関節 */
   moving: string[];
   lean: number[] | null;
-  /** 筋の語ごとの活動（0〜1）と、筋の長さの変わる速さ（m/s。負＝縮む） */
+  /** 筋の語ごと（左の筋は語のあとに @l）の活動（0〜1）と、筋の長さの変わる速さ（m/s。負＝縮む） */
   muscles: { term: string; act: number[]; speed: number[] }[];
   /** 体全体の動き（歩行の骨盤の左右の傾き・回旋・前傾 °。1周を frames 点） */
   body?: { roll: number[]; yaw: number[]; pitch: number[] };
@@ -109,6 +113,30 @@ export function shareAt(data: JointMotionData, u: number): number | null {
 
 /** 左の手足も動かす動き（歩行・片脚立ち。アプリの左の関節 <ID>-l を使う） */
 export const movesLeft = (data: JointMotionData): boolean => Object.keys(data.pose).some((joint) => joint.endsWith("-l"));
+
+/** 左の筋の語（<語>@l）と、もとの語 */
+export const LEFT = "@l";
+export const baseTerm = (term: string): string => (term.endsWith(LEFT) ? term.slice(0, -LEFT.length) : term);
+
+/**
+ * u の時点の、画面の骨の姿勢: 計算した角度に、止めておく関節（いすに座った脚・握った指など）を足し、
+ * 両手・両足の動き（both）では左の手足も同じ角度にする（左の関節は右を折り返したもの <ID>-l）
+ */
+export function scenePose(data: JointMotionData, scene: JointScene, u: number): Record<string, number> {
+  const pose: Record<string, number> = { ...poseAt(data, u), ...(scene.grip ? GRIP : {}) };
+  for (const [joint, [from, k]] of Object.entries(scene.follow ?? {})) pose[joint] = (pose[from] ?? 0) * k;
+  if (scene.both) for (const [joint, value] of Object.entries(pose)) if (!/^(trunk|neck)/.test(joint)) pose[`${joint}-l`] = value;
+  return { ...pose, ...scene.hold };
+}
+
+/** 画面に出す筋（帯と筋の形を作る語）: 計算で働いた筋と、働きが小さくても主な筋・拮抗筋（休みの色で）。左右とも見せる動きでは左の筋も */
+export function sceneMuscles(data: JointMotionData, info: JointMotionInfo): string[] {
+  const right = new Set([...data.muscles.map((m) => m.term), ...info.main, ...info.antagonists]);
+  const both = sceneOf(info.id).both || !!data.toeOff || info.limb === "trunk" || info.limb === "neck";
+  if (both) for (const term of [...right]) right.add(term.endsWith(LEFT) ? baseTerm(term) : `${term}${LEFT}`);
+  const omit = new Set(sceneOf(info.id).omit);
+  return [...right].filter((term) => !omit.has(term));
+}
 
 /** 働き方がこれより短く（点の数）切り替わるときは、となりの働き方にまとめる（境目の近くで色がちらつかないように） */
 export const MIN_KIND_RUN = 3;
@@ -207,13 +235,15 @@ export interface JointMotionInfo {
   /** 両脚で立つ動きで床に固定する関節（足首＝しゃがむ、足の指の付け根＝つま先立ち）。体全体を計算の前傾で傾ける */
   plant?: string;
   color: string;
-  limb: "upper" | "lower";
+  limb: Limb;
   icon: string;
 }
 
 const SIDE: Vec3 = [-1, 0.18, 0.45];
 const FRONT: Vec3 = [-0.35, 0.18, 1];
 const ARM_ICON = `<path d="M7 3v8a3 3 0 0 0 3 3h7"/><path d="M17 11v6"/><circle cx="7" cy="3" r="0.6"/>`;
+const TRUNK_ICON = `<path d="M12 3v18"/><path d="M8 6h8M7 10h10M8 14h8M9 18h6"/>`;
+const NECK_ICON = `<circle cx="12" cy="7" r="4"/><path d="M12 11v6"/><path d="M6 20c1-2 3-3 6-3s5 1 6 3"/>`;
 const LEG_ICON = `<path d="M10 3v8l-2 9h4"/><path d="M10 11l5 4"/>`;
 
 export const JOINT_MOTIONS: JointMotionInfo[] = [
@@ -245,7 +275,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "elbow-ext", ja: "肘を伸ばす（あおむけで押し上げる）", en: "elbow extension", joint: "肘関節の伸展",
     lead: "あおむけで、おもりを天井へ押し上げて下ろす。曲げるときも働くのは伸筋。",
-    setup: "あおむけに寝て上腕を天井へ立て（もう一方の手で支える）、2 kg のおもりを持った肘を伸ばし（1.6 秒）、ゆっくり曲げて下ろす（2.0 秒）。3Dは立てた向きで見せる。",
+    setup: "あおむけに寝て上腕を天井へ立て（もう一方の手で支える）、2 kg のおもりを持った肘を伸ばし（1.6 秒）、ゆっくり曲げて下ろす（2.0 秒）。",
     main: ["long-head-of-triceps-brachii", "lateral-head-of-triceps-brachii", "medial-head-of-triceps-brachii"],
     antagonists: ["brachialis", "long-head-of-biceps-brachii", "brachioradialis"],
     spans: {
@@ -487,7 +517,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "squat", ja: "しゃがんで立ち上がる（スクワット）", en: "squat", joint: "股関節・膝関節・足関節（体重を支えて）",
     lead: "体重を支えながらしゃがみ、立ち上がる。大腿四頭筋と大殿筋は、しゃがむときも働く。",
-    setup: "両脚で立ち、腰を後ろへ引きながら膝を 65° までしゃがみ（ハーフスクワット。2.0 秒）、止まり、立ち上がる（1.6 秒）。体重 70 kg の半分が右脚にかかる。足の裏は床に平らなまま、重心が足の真上に来るよう上体が前へ傾く（いちばん深い所で約 30°）。3Dでは左脚を隠している。",
+    setup: "両脚で立ち、腰を後ろへ引きながら膝を 65° までしゃがみ（ハーフスクワット。2.0 秒）、止まり、立ち上がる（1.6 秒）。体重 70 kg の半分が右脚にかかる。足の裏は床に平らなまま、重心が足の真上に来るよう上体が前へ傾く（いちばん深い所で約 30°）。左脚も右脚と同じに働くとした。",
     main: ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "gluteus-maximus", "long-head-of-biceps-femoris", "semimembranosus"],
     antagonists: [],
     spans: {
@@ -534,7 +564,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "knee-flex", ja: "うつぶせで膝を曲げる", en: "knee flexion", joint: "膝関節の屈曲",
     lead: "うつぶせで、かかとをおしりへ近づける。ハムストリング。90° を過ぎると休む。",
-    setup: "うつぶせに寝て、足首に 2 kg のおもりを付け、かかとをおしりへ近づけ（120° まで。1.8 秒）、ゆっくり戻す（2.0 秒）。3Dは立てた向きで見せる。",
+    setup: "うつぶせに寝て、足首に 2 kg のおもりを付け、かかとをおしりへ近づけ（120° まで。1.8 秒）、ゆっくり戻す（2.0 秒）。",
     main: ["semimembranosus", "long-head-of-biceps-femoris", "semitendinosus"],
     antagonists: ["vastus-lateralis", "vastus-medialis", "rectus-femoris"],
     spans: {
@@ -557,7 +587,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "heel-raise", ja: "つま先立ち（足関節の底屈）", en: "heel raise", joint: "足関節（距腿関節）の底屈",
     lead: "体重を母趾球にのせてかかとを上げる。ヒラメ筋と腓腹筋（下腿三頭筋）。",
-    setup: "両脚で立ち、かかとを上げてつま先立ちになり（1.4 秒）、止め、ゆっくり下ろす（1.8 秒）。体重の半分が右足の母趾球にかかる。3Dでは左脚を隠している。",
+    setup: "両脚で立ち、かかとを上げてつま先立ちになり（1.4 秒）、止め、ゆっくり下ろす（1.8 秒）。体重の半分が右足の母趾球にかかる。左脚も右脚と同じに働くとした。",
     main: ["soleus", "medial-head-of-gastrocnemius", "lateral-head-of-gastrocnemius", "tibialis-posterior"],
     antagonists: ["tibialis-anterior"],
     spans: {
@@ -604,7 +634,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "bench-press", ja: "腕を前へ押し出す（ベンチプレス）", en: "bench press", joint: "肩関節の水平内転と肘関節の伸展",
     lead: "あおむけでバーベルを胸から押し上げる。大胸筋・三角筋の前部・上腕三頭筋が一緒に働く「押す」動き。",
-    setup: "あおむけに寝て、片手 8 kg のバーベルを、腕を天井へ伸ばした所から胸の横まで下ろし（2.0 秒）、止め、押し上げる（1.6 秒）。いちばん下で肘は体から約 75° 開く。前腕の向きと手首はバーで決まるとした。3Dは立てた向きで見せる（天井＝前）。",
+    setup: "あおむけに寝て、片手 8 kg のバーベルを、腕を天井へ伸ばした所から胸の横まで下ろし（2.0 秒）、止め、押し上げる（1.6 秒）。いちばん下で肘は体から約 75° 開く。前腕の向きと手首はバーで決まるとした。",
     main: ["clavicular-part-of-deltoid", "sternocostal-part-of-pectoralis-major", "lateral-head-of-triceps-brachii", "medial-head-of-triceps-brachii", "long-head-of-triceps-brachii"],
     antagonists: ["spinal-part-of-deltoid", "infraspinatus", "brachialis"],
     spans: {
@@ -871,7 +901,7 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
   {
     id: "gait", ja: "歩く（歩行周期）", en: "gait cycle", joint: "股関節・膝関節・足関節（歩行）",
     lead: "健康な若い成人 24 人の実際の歩き方（関節の角度とトルクの実測）で、立脚期と遊脚期に筋が働く順を見る。",
-    setup: "ふつうの速さ（平均 1.26 m/s、1歩行周期 約 1.1 秒）で歩く。右脚の踵が着いてから、次に右脚の踵が着くまでが1周期。関節の角度と関節にかかるトルクは Fukuchi ら（2018）の実測の平均で、そのトルクを出す筋の働きをモデルで求めた。筋は右脚だけ。左脚は同じ動きを半周期ずらし、腕の振りは目安。3Dはトレッドミルの上を歩くように見せる。",
+    setup: "ふつうの速さ（平均 1.26 m/s、1歩行周期 約 1.1 秒）で歩く。右脚の踵が着いてから、次に右脚の踵が着くまでが1周期。関節の角度と関節にかかるトルクは Fukuchi ら（2018）の実測の平均で、そのトルクを出す筋の働きをモデルで求めた。左脚は右脚と同じ動き・同じ筋の働きを半周期ずらしたもの、腕の振りは目安。3Dはトレッドミルの上を歩くように見せる。",
     main: ["gluteus-maximus", "gluteus-medius", "vastus-lateralis", "tibialis-anterior", "soleus", "medial-head-of-gastrocnemius", "iliacus", "semimembranosus"],
     antagonists: [],
     spans: {
@@ -896,6 +926,302 @@ export const JOINT_MOTIONS: JointMotionInfo[] = [
       "総腓骨神経の麻痺では前脛骨筋が働かず、つま先が下がる（下垂足）ので、膝を高く上げて歩く（鶏歩）",
     ],
     view: [-1, 0.12, 0.3], color: "#4a7fb0", limb: "lower", icon: LEG_ICON,
+  },
+  {
+    id: "overhead-press", ja: "頭の上へ押し上げる（ショルダープレス）", en: "overhead press", joint: "肩関節の屈曲・外転と肘関節の伸展",
+    lead: "肩の高さのダンベルを頭の上へ。肩を上げる筋・肘を伸ばす筋・肩甲骨を回す筋が一緒に働く。",
+    setup: "いすに腰かけ、両手に 6 kg のダンベルを肩の高さで持ち、頭の上へ押し上げ（1.8 秒）、止め、ゆっくり下ろす（2.0 秒）。前腕の向きと手首は変えない。",
+    main: ["clavicular-part-of-deltoid", "acromial-part-of-deltoid", "lateral-head-of-triceps-brachii", "medial-head-of-triceps-brachii", "serratus-anterior", "descending-part-of-trapezius"],
+    antagonists: ["latissimus-dorsi", "brachialis"],
+    spans: {
+      press: { ja: "押し上げる", note: "三角筋の前（鎖骨部）と中ほど（肩峰部）が腕を上げ、上腕三頭筋が肘を伸ばす。前鋸筋と僧帽筋が肩甲骨を上へ回す。", look: "肩の前と、上腕の後ろが同時に赤くなる。わきの前鋸筋も赤い。", why: "腕は肩関節だけでは頭の上まで上がらない。肩甲骨が一緒に回って、受け皿の関節窩を上へ向ける（肩甲上腕リズム）。" },
+      hold: { ja: "上で支える", note: "肘が伸びきると、重さは腕の骨を通って肩へかかる。上腕三頭筋は休みに近づき、肩甲骨を支える前鋸筋がいちばん働く。", look: "上腕三頭筋の色がうすくなり、前鋸筋が黄色く残る。" },
+      lower: { ja: "ゆっくり下ろす", note: "同じ筋が伸ばされながら働いて、ダンベルが落ちないようにブレーキをかける（遠心性収縮）。", look: "赤かった筋が青に変わる。広背筋は灰色のまま。", why: "下ろす向きには重力が働くので、腕を下げる筋（広背筋）は要らない。" },
+      rest: { ja: "肩の高さで支える", note: "肘を曲げ、ダンベルを肩の高さで支える。三角筋と僧帽筋が長さを変えずに働き続ける。" },
+    },
+    goals: [
+      "腕を頭の上へ上げる筋を、肩・肘・肩甲骨に分けて言える",
+      "前鋸筋と僧帽筋が肩甲骨を上へ回すことが分かる",
+      "下ろすときも同じ筋がブレーキとして働くことが分かる",
+    ],
+    points: [
+      "腕を上げる: 三角筋の鎖骨部・肩峰部（腋窩神経）、棘上筋（肩甲上神経）",
+      "肘を伸ばす: 上腕三頭筋（橈骨神経）",
+      "肩甲骨の上方回旋: 前鋸筋（長胸神経）と僧帽筋（副神経）。どちらかが麻痺すると腕を頭の上まで上げにくい",
+    ],
+    view: FRONT, color: "#7a5a9e", limb: "upper", icon: ARM_ICON,
+  },
+  {
+    id: "pulldown", ja: "頭の上から引き下ろす（ラットプルダウン）", en: "lat pulldown", joint: "肩関節の伸展・内転と肘関節の屈曲",
+    lead: "頭の上のバーを胸の前へ。広背筋・大円筋が腕を下げ、菱形筋が肩甲骨を下へ回す。",
+    setup: "いすに腰かけ、頭の上のバーを両手で握り、上へ引く力（片手 約 180 N＝18 kg の重さ）に逆らって胸の前まで引き下ろし（1.8 秒）、止め、ゆっくり戻す（2.2 秒）。",
+    main: ["latissimus-dorsi", "teres-major", "rhomboid-major", "brachialis", "short-head-of-biceps-brachii"],
+    antagonists: ["clavicular-part-of-deltoid", "serratus-anterior"],
+    spans: {
+      pull: { ja: "引き下ろす", note: "広背筋・大円筋が腕を体の横へ引き寄せ、上腕筋・上腕二頭筋が肘を曲げる。菱形筋と肩甲挙筋が肩甲骨を下へ回す。", look: "後ろから見ると、背中の下から上腕へ伸びる広背筋が赤く短くなる。", why: "広背筋は背骨と骨盤から起こって上腕骨の前に付く。縮むと、上げた腕を下・後ろ・内へ引く。" },
+      hold: { ja: "胸の前で止める", note: "広背筋・大円筋・菱形筋が、長さを変えずに引く力に耐える。肩甲骨は背骨の側へ寄っている。", look: "菱形筋（背骨と肩甲骨の間）が黄色く濃くなる。" },
+      return: { ja: "ゆっくり戻す", note: "同じ筋が伸ばされながら働き、バーが急に上がらないようにブレーキをかける（遠心性収縮）。", look: "広背筋と菱形筋が青になる。三角筋の前の部分は灰色のまま。", why: "腕を上へ引いているのは重りなので、腕を上げる筋は要らない。" },
+      rest: { ja: "腕を上げて支える", note: "バーに引かれて腕が上がった所。広背筋が伸ばされたまま支えている。" },
+    },
+    goals: [
+      "上げた腕を下へ引く筋（広背筋・大円筋）を言える",
+      "広背筋が背骨・骨盤から上腕骨へ付くことを、動きと結べる",
+      "引き下ろすとき、肩甲骨が下へ回って背骨の側へ寄ることが分かる",
+    ],
+    points: [
+      "広背筋（胸背神経）: 肩関節の伸展・内転・内旋。大円筋も同じ向きに働く",
+      "菱形筋・肩甲挙筋（肩甲背神経）: 肩甲骨の下方回旋と、背骨の側へ寄せる動き",
+      "懸垂も同じ筋の働き。手が動かずに体が上がるところが違う",
+      "この計算では肩甲挙筋が大きめに出る（上へ引かれる肩甲骨を下へ回す役目を受け持つため）。実際は僧帽筋の上行部も肩を下げるのを助ける",
+    ],
+    view: [-0.75, 0.2, -1], color: "#3f7a8c", limb: "upper", icon: ARM_ICON,
+  },
+  {
+    id: "hip-rot", ja: "腿を外へ・内へひねる（股関節の外旋・内旋）", en: "hip rotation", joint: "股関節の外旋・内旋",
+    lead: "お尻の奥の小さな筋が主役。うつぶせで膝を曲げ、すねを内へ倒すと外旋になる。",
+    setup: "うつぶせに寝て右の膝を直角に曲げ、足首にかけたゴムバンド（約 8 N·m）に逆らって、すねを内へ倒し（股関節の外旋 35°。1.4 秒）戻す。次に反対からかけたバンドに逆らって、外へ倒し（内旋 30°。1.4 秒）戻す。",
+    main: ["quadratus-femoris", "piriformis", "superior-gemellus", "inferior-gemellus", "gluteus-medius"],
+    antagonists: ["gluteus-minimus", "adductor-brevis"],
+    spans: {
+      er: { ja: "外へひねる（すねは内へ）", note: "大腿方形筋・梨状筋・双子筋が縮みながら、大腿骨を外へ回す。", look: "お尻の奥で、骨盤から大転子の後ろへ横に走る筋が赤くなる。", why: "これらの筋は大転子の後ろの側に付く。縮むと大転子を後ろへ引くので、腿の前が外を向く。" },
+      "er-back": { ja: "戻す", note: "同じ外旋筋が伸ばされながら、バンドに引き戻される速さをおさえる（遠心性収縮）。", look: "奥の筋が青に変わる。" },
+      switch: { ja: "バンドをかけ直す", note: "バンドを反対の側からかける。筋は休む。" },
+      ir: { ja: "内へひねる（すねは外へ）", note: "中殿筋の前の部分・小殿筋と、内転筋が大腿骨を内へ回す。", look: "外旋筋は灰色になり、骨盤の横の中殿筋と、内ももの筋に色が移る。", why: "中殿筋の前の方の線維は大転子の前の側を通るので、縮むと大転子を前へ引く。" },
+      "ir-back": { ja: "戻す", note: "内旋の筋が伸ばされながらブレーキをかける。" },
+      rest: { ja: "休む", note: "すねを立てて休む。" },
+    },
+    goals: [
+      "股関節の外旋筋（梨状筋・双子筋・大腿方形筋・閉鎖筋）の場所が分かる",
+      "すねが内へ倒れるのが外旋、外へ倒れるのが内旋だと言える",
+      "中殿筋・小殿筋の前の部分が内旋に働くことが分かる",
+    ],
+    points: [
+      "深層外旋六筋: 梨状筋・上双子筋・内閉鎖筋・下双子筋・外閉鎖筋・大腿方形筋。計算の模型には閉鎖筋が無いので、3Dには出していない",
+      "梨状筋の下（梨状筋下孔）を坐骨神経が通る",
+      "内旋だけを受け持つ筋は無く、中殿筋・小殿筋の前の部分、大腿筋膜張筋、内転筋が助け合う",
+      "股関節を曲げると、殿筋の回す向きが変わる（伸ばした姿勢の外旋が弱まり、内旋が強くなる）",
+    ],
+    view: [-0.5, 0.15, -1], color: "#a0584f", limb: "lower", icon: LEG_ICON,
+  },
+  {
+    id: "bridge", ja: "お尻を持ち上げる（ヒップリフト）", en: "hip lift (bridge)", joint: "股関節の伸展（足を床につけて）",
+    lead: "あおむけで膝を立ててお尻を上げる。大殿筋とハムストリングスが股関節を伸ばす。",
+    setup: "あおむけで膝を立て、足の裏と肩を床につけたまま、骨盤の上にのせた 40 kg のバーベルごとお尻を 21 cm 持ち上げ（1.6 秒）、止め、ゆっくり下ろす（1.8 秒）。両足で支え、足の裏で床をまっすぐ下へ押すとした。",
+    main: ["gluteus-maximus", "semitendinosus", "semimembranosus", "long-head-of-biceps-femoris", "adductor-magnus"],
+    antagonists: ["iliacus", "psoas-major", "rectus-femoris"],
+    spans: {
+      lift: { ja: "お尻を上げる", note: "大殿筋とハムストリングス（半腱様筋・半膜様筋・大腿二頭筋の長頭）が縮みながら股関節を伸ばす。", look: "お尻と腿の裏が赤くなる。", why: "足が床で止まっているので、股関節を伸ばすと腿ではなく骨盤が動く（骨盤が持ち上がる）。" },
+      hold: { ja: "上で支える", note: "腿と体がまっすぐになった所で止める。長さを変えずに支える（等尺性収縮）。中殿筋・大内転筋も骨盤を支える。", look: "お尻のまわりと腿の裏が黄色になる。" },
+      lower: { ja: "ゆっくり下ろす", note: "同じ筋が伸ばされながら、骨盤が落ちる速さをおさえる（遠心性収縮）。", look: "赤かった筋が青に変わる。股関節を曲げる腸腰筋は灰色のまま。" },
+      rest: { ja: "床に休む", note: "骨盤が床につくと、重さは床が受けて筋は休む。" },
+    },
+    goals: [
+      "股関節を伸ばす筋（大殿筋・ハムストリングス・大内転筋の後ろの部分）を言える",
+      "足が床で止まっていると、股関節の伸展で骨盤が持ち上がることが分かる",
+      "ハムストリングスが股関節と膝関節の両方をまたぐことが分かる",
+    ],
+    points: [
+      "大殿筋（下殿神経）: 立ち上がる・階段を上がるときに強く働く股関節の伸筋",
+      "ハムストリングス（坐骨神経の脛骨神経の部分）: 股関節の伸展と膝関節の屈曲",
+      "膝を深く曲げるとハムストリングスは短くなって力が出にくくなり、大殿筋の受け持ちが増える",
+      "この計算では、バーベルの重さをハムストリングス・大内転筋・大殿筋・中殿筋が分け合う。実際の人では大殿筋がもっと強く働くことが多い",
+    ],
+    view: [-0.85, -0.5, 0.35], color: "#b8604a", limb: "lower", icon: LEG_ICON, plant: "ankle",
+  },
+  {
+    id: "trunk-curl", ja: "上体を起こす（腹筋運動）", en: "trunk curl (sit-up)", joint: "脊柱（腰椎）の屈曲",
+    lead: "あおむけから頭と肩を起こす。腹直筋が胸郭と骨盤を近づける。",
+    setup: "あおむけで膝を立て、骨盤を床につけたまま、腰から上を約 33° 起こし（2.0 秒）、止め、ゆっくり下ろす（2.0 秒）。腕は体の横。背中は上から順に床を離れるとした。",
+    main: ["rectus-abdominis", "external-oblique"],
+    antagonists: ["iliocostalis-lumborum", "longissimus-thoracis", "multifidus"],
+    spans: {
+      curl: { ja: "起こす", note: "腹直筋が縮みながら、胸郭の前を恥骨の方へ引き寄せる。外腹斜筋も助ける。", look: "お腹の真ん中を縦に走る腹直筋が赤く短くなる。", why: "腹直筋は背骨の前を通って胸郭と恥骨を結ぶ。縮むと、背骨が前へ曲がる。" },
+      hold: { ja: "止めて支える", note: "起こした所で止める。腹直筋が長さを変えずに上半身の重さを支える（等尺性収縮）。", look: "腹直筋が黄色になる。背中の筋は灰色のまま。" },
+      lower: { ja: "ゆっくり下ろす", note: "腹直筋が伸ばされながら、背中が床へ落ちないようにブレーキをかける（遠心性収縮）。", look: "腹直筋が青に変わる。", why: "下ろす向きには重力が働くので、背中の筋は要らない。" },
+      rest: { ja: "床に休む", note: "背中が床につくと筋は休む。" },
+    },
+    goals: [
+      "背骨を前へ曲げる筋（腹直筋・外腹斜筋・内腹斜筋）を言える",
+      "腹直筋の起始（恥骨）と停止（肋軟骨・剣状突起）を、動きと結べる",
+      "寝た姿勢で体を起こす・下ろすのどちらでも、働くのは腹の筋だと分かる",
+    ],
+    points: [
+      "腹直筋: 恥骨から第5〜第7肋軟骨・剣状突起へ。腱画で区切られる（肋間神経）",
+      "外腹斜筋・内腹斜筋の両側が一緒に縮むと、背骨を前へ曲げる",
+      "骨盤ごと起き上がる所からは、腸腰筋（股関節の屈曲）が主になる",
+      "腹の筋は、お腹の圧（腹圧）を高めて腰を支える・せき・排便にも働く",
+    ],
+    view: [-1, 0.2, 0.55], color: "#b0503c", limb: "trunk", icon: TRUNK_ICON,
+  },
+  {
+    id: "trunk-ext", ja: "背中を反らす（バックエクステンション）", en: "trunk extension", joint: "脊柱（腰椎）の伸展",
+    lead: "うつぶせから胸を持ち上げる。背骨の両わきの脊柱起立筋が主役。",
+    setup: "うつぶせで骨盤と脚を床につけたまま、胸を床から持ち上げて背骨を約 22° 反らし（1.6 秒）、止め、ゆっくり下ろす（2.0 秒）。腕は体の横。",
+    main: ["iliocostalis-lumborum", "longissimus-thoracis", "multifidus"],
+    antagonists: ["rectus-abdominis", "external-oblique"],
+    spans: {
+      lift: { ja: "胸を上げる", note: "腸肋筋・最長筋（脊柱起立筋）と、奥の多裂筋が縮みながら背骨を反らす。", look: "背骨の両わきを縦に走る筋が赤くなる。", why: "脊柱起立筋は背骨の後ろを通る。縮むと、椎骨の後ろどうしが近づいて背骨が反る。" },
+      hold: { ja: "反らして止める", note: "上半身の重さを、背中の筋が長さを変えずに支える（等尺性収縮）。", look: "背中の筋が黄色になる。お腹の腹直筋は灰色のまま。" },
+      lower: { ja: "ゆっくり下ろす", note: "背中の筋が伸ばされながら、胸が落ちる速さをおさえる（遠心性収縮）。", look: "背中の筋が青に変わる。" },
+      rest: { ja: "床に休む", note: "胸が床につくと筋は休む。" },
+    },
+    goals: [
+      "脊柱起立筋の3つ（腸肋筋・最長筋・棘筋）の並びが分かる",
+      "多裂筋が、脊柱起立筋の奥で椎骨どうしを結ぶことが分かる",
+      "立って前へかがむときも、同じ背中の筋がブレーキとして働くと言える",
+    ],
+    points: [
+      "脊柱起立筋: 外側から腸肋筋・最長筋・棘筋（脊髄神経の後枝）",
+      "多裂筋: 横突起から、2〜4つ上の棘突起へ。腰でいちばんよく発達し、腰椎を1つずつ支える",
+      "立ってお辞儀をするとき、体を倒す間も脊柱起立筋が伸ばされながら働く",
+    ],
+    view: [-0.75, 0.2, -1], color: "#8a6a3a", limb: "trunk", icon: TRUNK_ICON,
+  },
+  {
+    id: "trunk-side", ja: "体を横に倒す（脊柱の側屈）", en: "lateral bending of the trunk", joint: "脊柱（腰椎）の側屈",
+    lead: "右手におもりを持って右へ倒す。働くのは反対側、左の腰の筋。",
+    setup: "立って右手に 10 kg のダンベルを下げ、体を右へ約 26° 倒し（1.8 秒）、止め、まっすぐに起こす（1.6 秒）。骨盤は動かさない。",
+    main: ["iliocostalis-lumborum@l", "external-oblique@l", "internal-oblique@l"],
+    antagonists: ["iliocostalis-lumborum", "external-oblique", "quadratus-lumborum"],
+    spans: {
+      bend: { ja: "右へ倒す", note: "左の腸肋筋・外腹斜筋・内腹斜筋が伸ばされながら、体が右へ倒れる速さをおさえる（遠心性収縮）。", look: "倒れていくのは右なのに、青く働くのは左の筋。", why: "右へ倒す力は、ダンベルと体の重さがもう出している。筋の仕事はブレーキをかけること。" },
+      hold: { ja: "倒して止める", note: "左の筋が長さを変えずに、上半身とダンベルの重さを支える（等尺性収縮）。", look: "左の筋が黄色になり、いちばん濃い。" },
+      raise: { ja: "起こす", note: "左の筋が縮みながら、体をまっすぐに引き戻す（求心性収縮）。", look: "左の筋が赤くなって短くなる。" },
+      rest: { ja: "まっすぐ立つ", note: "右手のダンベルとつり合うように、まっすぐ立っている間も左の筋が少し働き続ける。" },
+    },
+    goals: [
+      "体を横に倒す筋（同じ側の腹斜筋・腸肋筋・腰方形筋）を言える",
+      "おもりを片手に持つと、反対側の筋が働くわけが分かる",
+      "倒す・起こすで同じ筋の働き方（遠心性・求心性）が入れかわることが分かる",
+    ],
+    points: [
+      "側屈は、縮む筋と同じ側へ倒れる: 腸肋筋・腰方形筋・外腹斜筋・内腹斜筋",
+      "かばんを片手に持って歩くときも、反対側の腰の筋が体を支えている",
+      "腰方形筋（腸骨稜から第12肋骨・腰椎の横突起へ）も側屈を助ける。この計算では小さく出る",
+    ],
+    view: [0.35, 0.12, 1], color: "#5e7a46", limb: "trunk", icon: TRUNK_ICON,
+  },
+  {
+    id: "trunk-rot", ja: "体をひねる（脊柱の回旋）", en: "trunk rotation", joint: "胸椎・腰椎の回旋",
+    lead: "左へひねるのは、右の外腹斜筋と左の内腹斜筋の組。",
+    setup: "いすに腰かけ、両手で持った短い棒を右から引くケーブル（体の軸のまわりに約 32 N·m）に逆らって、体を左へ約 34° ひねり（1.6 秒）、止め、ゆっくり戻す（1.8 秒）。回るのは主に胸椎の下の方で、腰椎は 1 つの高さで 1〜2° しか回らない。",
+    main: ["internal-oblique@l", "external-oblique"],
+    antagonists: ["internal-oblique", "external-oblique@l", "rectus-abdominis"],
+    spans: {
+      turn: { ja: "左へひねる", note: "左の内腹斜筋が縮みながら、胸郭を左へ回す。右の外腹斜筋が助ける。", look: "左右のお腹で、働く筋が違う（左は内腹斜筋、右は外腹斜筋）。", why: "右の外腹斜筋と左の内腹斜筋は、お腹の前の腱膜でつながって1本の斜めの帯になる。縮むと右の肋骨を左の骨盤へ引く。" },
+      hold: { ja: "ひねって止める", note: "左の内腹斜筋・右の外腹斜筋が長さを変えずに、ケーブルの引く力に耐える。前へ曲がらないよう、背中の筋も一緒に働く。", look: "ひねりを増やすほど、右の外腹斜筋の色が濃くなる。" },
+      return: { ja: "ゆっくり戻す", note: "同じ組が伸ばされながら、引き戻される速さをおさえる（遠心性収縮）。", look: "左の内腹斜筋が青に変わる。" },
+      rest: { ja: "正面で支える", note: "正面を向いたまま、右へ引かれないように左の内腹斜筋が支える。" },
+    },
+    goals: [
+      "左へひねる筋の組（右の外腹斜筋と左の内腹斜筋）を言える",
+      "外腹斜筋と内腹斜筋の線維の向きが、直角に交わることが分かる",
+      "背骨のひねりは、腰椎より胸椎で大きいことが分かる",
+    ],
+    points: [
+      "外腹斜筋は反対側へ、内腹斜筋は同じ側へ胸郭を回す（3Dでは、左の外腹斜筋をはがして奥の内腹斜筋を見せている）",
+      "外腹斜筋の線維は上外側から下内側へ（ポケットに手を入れる向き）、内腹斜筋はそれと直角に交わる",
+      "腰椎の椎間関節の面は前後の向きに近いので、回旋はほとんどできない",
+      "脊柱起立筋・多裂筋・大腰筋にも色が付くのは、ひねるときに体が前や横へ曲がらないように支えるため",
+    ],
+    view: [0.25, 0.15, 1], color: "#4a7a78", limb: "trunk", icon: TRUNK_ICON,
+  },
+  {
+    id: "neck-flex", ja: "頭を持ち上げる（首の屈曲）", en: "neck flexion", joint: "頚椎と環椎後頭関節の屈曲",
+    lead: "あおむけで頭を起こす。胸鎖乳突筋と、首の奥の頭長筋・頚長筋が働く。",
+    setup: "あおむけで、頭（約 4 kg）を床から持ち上げて首を約 38° 曲げ（1.4 秒）、止め、ゆっくり下ろす（1.6 秒）。",
+    main: ["sternocleidomastoid", "longus-capitis", "longus-colli", "anterior-scalene"],
+    antagonists: ["semispinalis-capitis", "splenius-capitis"],
+    spans: {
+      lift: { ja: "頭を上げる", note: "左右の胸鎖乳突筋が首を前へ曲げ、奥の頭長筋・頚長筋があごを引く。", look: "首の横を斜めに走る胸鎖乳突筋が赤くなる。頚椎のすぐ前の頭長筋は、長さがほとんど変わらないので黄色。", why: "胸鎖乳突筋だけでは、上の頚椎が反ってあごが上がる。奥の頭長筋が頭の付け根を曲げて、あごを引いたまま上げる。" },
+      hold: { ja: "止めて支える", note: "頭の重さを、首の前の筋が長さを変えずに支える（等尺性収縮）。", look: "首の前の筋が黄色になる。後ろの筋は灰色のまま。" },
+      lower: { ja: "ゆっくり下ろす", note: "胸鎖乳突筋が伸ばされながら、頭が落ちる速さをおさえる（遠心性収縮）。頭長筋は短いまま頭の付け根を支える。", look: "胸鎖乳突筋が青に変わる。" },
+      rest: { ja: "床に休む", note: "頭が床につくと筋は休む。" },
+    },
+    goals: [
+      "首を前へ曲げる筋を、浅い筋（胸鎖乳突筋）と深い筋（頭長筋・頚長筋）に分けて言える",
+      "胸鎖乳突筋の起始（胸骨・鎖骨）と停止（乳様突起）が分かる",
+      "頭を起こす・下ろすのどちらでも、働くのは首の前の筋だと分かる",
+    ],
+    points: [
+      "胸鎖乳突筋（副神経・頚神経叢）: 両側が縮むと首を前へ曲げる。片側なら顔を反対へ向ける",
+      "頭長筋・頚長筋（頚神経の前枝）: 頚椎の前の面にある深い筋。あごを引く・首の並びを保つ",
+      "斜角筋: 首を曲げるほか、第1・第2肋骨を引き上げて吸気を助ける",
+    ],
+    view: [-1, 0.1, 0.6], color: "#a85468", limb: "neck", icon: NECK_ICON,
+  },
+  {
+    id: "neck-ext", ja: "頭を反らす（首の伸展）", en: "neck extension", joint: "頚椎と環椎後頭関節の伸展",
+    lead: "うつぶせで垂らした頭を持ち上げる。首の後ろの板状筋・半棘筋が頭を支える。",
+    setup: "うつぶせで台の端から頭を出し、前へ 30° 垂らした頭（約 4 kg）を、後ろへ 25° 反るまで持ち上げ（1.6 秒）、止め、ゆっくり下ろす（1.8 秒）。",
+    main: ["semispinalis-capitis", "semispinalis-cervicis", "splenius-capitis", "splenius-cervicis", "levator-scapulae"],
+    antagonists: ["sternocleidomastoid", "longus-colli"],
+    spans: {
+      lift: { ja: "頭を上げる", note: "頭半棘筋・頚半棘筋と、頭板状筋・頚板状筋が縮みながら頭を起こす。", look: "首の後ろで、背骨のわきの筋が赤く短くなる。", why: "頭の重心は環椎後頭関節より前にある。うつぶせでも立っていても、頭は前へ倒れようとするので、後ろの筋が引いて支える。" },
+      hold: { ja: "反らして止める", note: "首の後ろの筋が、長さを変えずに頭の重さを支える（等尺性収縮）。", look: "首の後ろの筋が黄色になる。前の頚長筋は灰色のまま。" },
+      lower: { ja: "ゆっくり下ろす", note: "同じ筋が伸ばされながら、頭が垂れる速さをおさえる（遠心性収縮）。", look: "首の後ろの筋が青に変わる。" },
+      rest: { ja: "垂らして支える", note: "頭を垂らした所でも、筋は伸ばされたまま支えている。うつむいて画面を見続けると首が疲れるのはこのため。" },
+    },
+    goals: [
+      "首を反らす筋（板状筋・半棘筋・最長筋）を言える",
+      "頭の重心が前にあるので、首の後ろの筋がいつも働くことが分かる",
+      "浅い順に僧帽筋・板状筋・半棘筋と重なることが分かる",
+    ],
+    points: [
+      "頭半棘筋: 首の後ろでいちばん太い筋。後頭骨の上項線と下項線の間に付く",
+      "頭板状筋・頚板状筋: 両側で伸展、片側では同じ側へ顔を向ける",
+      "立っているときも、頭が前へ倒れないように首の後ろの筋が働き続ける",
+    ],
+    view: [-1, 0.15, -0.55], color: "#7c6440", limb: "neck", icon: NECK_ICON,
+  },
+  {
+    id: "neck-rot", ja: "横を向く（首の回旋）", en: "neck rotation", joint: "環軸関節と頚椎の回旋",
+    lead: "左を向くのは、左の下頭斜筋・板状筋と、右の僧帽筋・胸鎖乳突筋。",
+    setup: "いすに腰かけ、頭を手で軽く押さえた抵抗（約 1.5 N·m）に逆らって顔を左へ 45° 向け（1.4 秒）、止め、ゆっくり戻す（1.6 秒）。回る分の約半分は環軸関節、残りは第2頚椎より下で少しずつ。",
+    main: ["obliquus-capitis-inferior@l", "splenius-cervicis@l", "descending-part-of-trapezius", "sternocleidomastoid"],
+    antagonists: ["obliquus-capitis-inferior", "splenius-capitis"],
+    spans: {
+      turn: { ja: "左を向く", note: "左の下頭斜筋が環椎ごと頭を左へ回し、左の頚板状筋と右の僧帽筋（下行部）が首全体を回す。", look: "左の首の後ろの奥と、右の僧帽筋が赤くなる。左右で働く筋が違う。", why: "下頭斜筋は軸椎の棘突起から環椎の横突起へ張る。縮むと、環椎が歯突起のまわりを同じ側へ回る。" },
+      hold: { ja: "横を向いて止める", note: "同じ筋が、長さを変えずに抵抗に耐える（等尺性収縮）。短くなった下頭斜筋は、活動がいちばん大きい。", look: "左の下頭斜筋が濃い黄色になる。" },
+      return: { ja: "ゆっくり戻す", note: "同じ筋が伸ばされながら、押し戻される速さをおさえる（遠心性収縮）。", look: "左の下頭斜筋が青に変わる。" },
+      rest: { ja: "正面で休む", note: "正面を向いて休む。頭の重さをのせておくだけなら、筋の力はごくわずか。" },
+    },
+    goals: [
+      "顔を左へ向ける筋を、左の筋と右の筋に分けて言える",
+      "環軸関節が首の回旋の約半分を受け持つことが分かる",
+      "胸鎖乳突筋は、顔を反対側へ向ける筋だと言える",
+    ],
+    points: [
+      "同じ側へ向ける: 下頭斜筋・頭板状筋・頚板状筋",
+      "反対側へ向ける: 胸鎖乳突筋・僧帽筋の下行部",
+      "環軸関節: 環椎が軸椎の歯突起を軸に回る車軸関節",
+      "この計算では胸鎖乳突筋の活動が小さい（首を曲げる・倒す力も出てしまい、打ち消す筋が余分に要るため）。実際は顔を強く横へ向けるときによく働き、首に浮き出て見える",
+    ],
+    view: [0.55, 0.3, -1], color: "#6a5f9a", limb: "neck", icon: NECK_ICON,
+  },
+  {
+    id: "neck-side", ja: "首を横に倒す（首の側屈）", en: "lateral flexion of the neck", joint: "頚椎の側屈",
+    lead: "横向きに寝て頭を持ち上げる。上になった側の斜角筋・肩甲挙筋・胸鎖乳突筋が働く。",
+    setup: "左を下にして横向きに寝て、床へ少し垂れた頭（約 4 kg）を、右へ 25° 倒れるまで持ち上げ（1.4 秒）、止め、ゆっくり下ろす（1.6 秒）。",
+    main: ["anterior-scalene", "middle-scalene", "levator-scapulae", "sternocleidomastoid", "splenius-cervicis"],
+    antagonists: ["anterior-scalene@l", "middle-scalene@l", "levator-scapulae@l"],
+    spans: {
+      lift: { ja: "頭を上げる", note: "上になった右の前斜角筋・中斜角筋・肩甲挙筋・胸鎖乳突筋が縮みながら、頭を右へ倒す。", look: "首の右側が赤くなる。下になった左の斜角筋は灰色。", why: "首の横を通る筋は、前にある筋も後ろにある筋も、一緒に縮めば前後の向きが打ち消し合って真横へ倒れる。" },
+      hold: { ja: "止めて支える", note: "右の筋が、長さを変えずに頭の重さを支える（等尺性収縮）。", look: "右の筋が黄色になる。" },
+      lower: { ja: "ゆっくり下ろす", note: "右の筋が伸ばされながら、頭が落ちる速さをおさえる（遠心性収縮）。", look: "右の筋が青に変わる。" },
+      rest: { ja: "床に休む", note: "頭が床につくと筋は休む。" },
+    },
+    goals: [
+      "首を横に倒す筋（斜角筋・肩甲挙筋・胸鎖乳突筋・板状筋）を言える",
+      "首の横で、前から前斜角筋・中斜角筋・後斜角筋と並ぶことが分かる",
+      "横向きに寝ると、上の側の筋が頭を持ち上げると分かる",
+    ],
+    points: [
+      "斜角筋: 頚椎の横突起から第1・第2肋骨へ。前斜角筋と中斜角筋の間（斜角筋隙）を腕神経叢と鎖骨下動脈が通る",
+      "胸鎖乳突筋の片側だけが縮むと、同じ側へ倒れて、顔は反対側を向く（斜頚の姿勢）",
+      "肩甲挙筋: 肩甲骨が止まっているときは、首を同じ側へ倒す",
+    ],
+    view: [-0.5, 0.1, 1], color: "#4c7f9a", limb: "neck", icon: NECK_ICON,
   },
 ];
 
@@ -969,7 +1295,7 @@ export function jointQuestion(rng: Rng, info: JointMotionInfo, data: JointMotion
   }
   // 止めた時点で問えないとき（どの区分も活動が小さい）は、主に動かす筋を問う
   const span = spans[0];
-  const others = shuffle(rng, [...new Set(JOINT_MOTIONS.flatMap((m) => m.main))].filter((t) => !info.main.includes(t))).slice(0, 3);
+  const others = shuffle(rng, [...new Set(JOINT_MOTIONS.flatMap((m) => m.main).map(baseTerm))].filter((t) => !info.main.map(baseTerm).includes(t))).slice(0, 3);
   const choices = shuffle(rng, [info.main[0], ...others]);
   return { u: (span.from + span.to) / 2, prompt: `この動き（${info.ja}）を主に動かす筋は？`, choices: choices.map(name), answer: choices.indexOf(info.main[0]), explain: info.points[0] };
 }

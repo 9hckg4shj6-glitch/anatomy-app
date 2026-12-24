@@ -1,10 +1,12 @@
-import { termById } from "../content";
+import { joints, termById } from "../content";
 import { h } from "../dom";
 import {
-  ACTIVE, bodyAt, CONTRACTION, frameAt, kindsOf, jointQuestion, leanAt, loadJointMotion, movesLeft, musclesAt, poseAt, shareAt, spanSummary,
+  ACTIVE, baseTerm, bodyAt, CONTRACTION, frameAt, kindsOf, jointQuestion, LEFT, leanAt, loadJointMotion, movesLeft, musclesAt, sceneMuscles, scenePose, shareAt, spanSummary,
   type Contraction, type JointMotionData, type JointMotionInfo,
 } from "../joint-motions";
+import { sceneOf } from "../joint-scenes";
 import { spanAt, spanStart } from "../motions";
+import { calloutLimit } from "../tag-layout";
 import type { KineticBody, KineticLook, KineticStyle, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
 import { GUIDE_STOP, MotionCaption } from "./motion-caption";
@@ -20,7 +22,12 @@ import { segmented } from "./settings-kit";
  * 内容と計算は src/joint-motions.ts、3Dは viewer の setKinetic・poseKinetic
  */
 
-const nameOf = (term: string) => termById.get(term)?.ja ?? term;
+/** 筋の名前。左右で働き方の違う動き（体をひねる・横を向くなど）では（右）（左）を添える */
+const nameOf = (term: string, sided = false) => {
+  const base = baseTerm(term);
+  const side = term !== base ? "（左）" : sided ? "（右）" : "";
+  return `${termById.get(base)?.ja ?? base}${side}`;
+};
 /** 隠す左の手足の骨（右の手足の動きが奥の左に重ならないように） */
 const ARM_BONES = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"];
 const LEG_BONES = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"];
@@ -95,11 +102,21 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   viewer.setStage(null);
   viewer.highlight([]);
   // 奥の左の手足は隠す（右の手足の動きに重ならないように）。左の手足も動かす動き（歩行・片脚立ち）は隠さない
-  const hideLeft = movesLeft(data) ? [] : info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
+  // 両手・両足で動く動き（scene.both）と体幹・首の動きでは、左の手足も見せる
+  const scene = sceneOf(info.id);
+  const sided = !scene.both && (info.limb === "trunk" || info.limb === "neck");
+  const name = (term: string) => nameOf(term, sided);
+  const hideLeft = movesLeft(data) || scene.both || sided ? [] : info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
   // 歩行: トレッドミルのベルト（床に着いている足と一緒に流れる。縞の間隔 16 cm）
   const belt = data.ground ? { width: 0.52, length: 1.9, spacing: 0.16 } : undefined;
   viewer.setKineticStyle(style);
-  viewer.setKinetic({ joints: Object.keys(data.pose), muscles: data.muscles.map((m) => m.term), plant: info.plant, hideLeft, focus: data.moving, ground: data.ground, belt });
+  const muscles = sceneMuscles(data, info);
+  const start = scenePose(data, scene, 0);
+  const focus = [...data.moving, ...(scene.both ? data.moving.map((id) => `${id}-l`) : []), ...Object.keys(scene.follow ?? {})].filter((id) => joints[id]);
+  viewer.setKinetic({
+    joints: Object.keys(start).filter((id) => joints[id]), muscles, plant: scene.plant ?? info.plant, hideLeft, focus, ground: data.ground, belt,
+    posture: scene.posture, props: scene.props, start: { angles: start, lean: leanAt(data, 0) },
+  });
   const bodyOf = (u: number): KineticBody | undefined => bodyAt(data, u) ?? undefined;
   const drawn = new Set(viewer.kineticMuscles);
   const peak = new Map(data.muscles.map((m) => [m.term, Math.max(...m.act)]));
@@ -110,7 +127,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   const spans = data.spans;
   const caption = new MotionCaption(ctx, player, (i) => player.seek(spanStart(spans, i, player.guided ? GUIDE_STOP : undefined), period()),
     spans.map((span) => ({ label: info.spans[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
-  const poses = Array.from({ length: 12 }, (_, i) => ({ angles: poseAt(data, i / 12), lean: leanAt(data, i / 12), body: bodyOf(i / 12) }));
+  const poses = Array.from({ length: 12 }, (_, i) => ({ angles: scenePose(data, scene, i / 12), lean: leanAt(data, i / 12), body: bodyOf(i / 12) }));
   // 左右の手足を動かす動き（歩行・片脚立ち）は、体全体の釣り合いを見るので頭から足まで映す
   const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9, movesLeft(data));
   frame();
@@ -142,9 +159,9 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   // ---------------------------------------------------------------- 3Dの札（今働いている筋のうち大きい順に5つ）
   const tags = new Map<string, { tag: SchematicTag; state: HTMLElement }>();
   for (const m of data.muscles) {
-    if (!drawn.has(m.term)) continue;
+    if (!drawn.has(m.term)) continue; // 左右とも同じに働く動きの札は右の筋だけ
     const state = h("b", { class: "stage-tag-state" });
-    const element = h("div", { class: `stage-tag joint-tag${info.main.includes(m.term) ? " main" : ""}` }, nameOf(m.term), state);
+    const element = h("div", { class: `stage-tag joint-tag${info.main.includes(m.term) ? " main" : ""}` }, name(m.term), state);
     element.hidden = true;
     tags.set(m.term, { tag: { element, at: [0, 0, 0], callout: true }, state });
   }
@@ -159,7 +176,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   for (const m of data.muscles) {
     const bar = h("i", { class: "joint-live-bar" });
     const state = h("span", { class: "joint-live-state" });
-    const li = h("li", {}, h("a", { href: `#/explore/${m.term}`, class: "joint-live-name" }, nameOf(m.term), info.main.includes(m.term) ? h("small", {}, " 主") : ""),
+    const li = h("li", {}, h("a", { href: `#/explore/${baseTerm(m.term)}`, class: "joint-live-name" }, name(m.term), info.main.includes(m.term) ? h("small", {}, " 主") : ""),
       h("span", { class: "joint-live-meter" }, bar), state);
     liveRows.set(m.term, { li, bar, state });
   }
@@ -177,17 +194,38 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   };
 
   // ---------------------------------------------------------------- グラフ（角度と、筋ごとの働き方の帯）
-  const graph = timeline(data, info, (u) => player.seek(u, period()));
+  const graph = timeline(data, info, name, (u) => player.seek(u, period()));
 
+  // 計算で働きの小さかった筋（主な筋・拮抗筋）は、休みの見え方で出しておく
+  const measured = new Set(data.muscles.map((m) => m.term));
+  const mirrored = scene.both || !!data.toeOff;
+  const idle = muscles.filter((term) => !measured.has(term) && !(mirrored && term.endsWith(LEFT) && measured.has(baseTerm(term))));
   let lastK = -1;
   const ease = new LookEase();
   let shownTags = new Set<string>();
+  let tagSpan = -1;
+  // 札の列に使える高さ: 3Dの枠から、上の案内と下の字幕を除いた所（区分や画面の大きさで変わるので、0.4 秒ごとに測り直す）
+  let room = { at: -Infinity, limit: 5 };
+  const tagRoom = (): number => {
+    const now = performance.now();
+    if (now - room.at < 400) return room.limit;
+    const stage = document.getElementById("stage");
+    const height = stage?.clientHeight ?? 0;
+    if (!height) return room.limit;
+    const hint = document.getElementById("stage-hint")?.offsetHeight ?? 0;
+    const captionHeight = stage!.querySelector<HTMLElement>(".motion-caption")?.offsetHeight ?? 0;
+    room = { at: now, limit: calloutLimit(height - hint - captionHeight - 34) };
+    return room.limit;
+  };
   player.onFrame((time) => {
     const u = (time / period()) % 1;
-    const pose = poseAt(data, u);
+    const pose = scenePose(data, scene, u);
     const now = musclesAt(data, u);
     const looks: Record<string, KineticLook> = {};
     for (const m of now) looks[m.term] = bandLook(m.kind, m.act, peak.get(m.term) ?? 1, showRest, masked);
+    for (const term of idle) looks[term] = bandLook("rest", 0, 1, showRest, masked);
+    // 左の筋: 両手・両足の動きは右と同じ、歩行は半周期ずらす
+    if (mirrored) for (const m of data.toeOff ? musclesAt(data, u + 0.5) : now) looks[`${m.term}${LEFT}`] = bandLook(m.kind, m.act, peak.get(m.term) ?? 1, showRest, masked);
     viewer.poseKinetic(pose, ease.step(looks), leanAt(data, u), bodyOf(u));
     const share = shareAt(data, u);
     const state = share !== null ? `右脚にかかる体重 ${Math.round(share * 100)}%（${Math.round(share * 70)} kg）`
@@ -195,14 +233,23 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     if (nowState.textContent !== state) nowState.textContent = state;
     const at = spanAt(spans, u);
     const text = info.spans[spans[at.index].key];
+    viewer.setKineticStage(spans[at.index].key);
     caption.update(at.index, at.frac, text?.ja ?? "", text?.note ?? "", text?.look);
     graph.cursor(u);
-    // 札: 大きい順に5つ（問題の間は出さない）。順位が入れかわる境目で札が出たり消えたりをくり返さないよう、
-    // 出ている札は 7番目までにいるうちは残し（活動 3% 以上）、空いた所に大きい順に足す
-    const ranked = masked || !showTags ? [] : [...now].filter((m) => m.act >= ACTIVE && tags.has(m.term)).sort((a, b) => b.act - a.act);
-    const top = new Set(ranked.slice(0, 7).filter((m) => shownTags.has(m.term)).slice(0, 5).map((m) => m.term));
+    // 札: 大きい順に5つ（小さい画面では収まる数だけ）（問題の間は出さない）。順位が入れかわる境目で札が出たり消えたりをくり返さないよう、
+    // 出ている札は 上から（出す数＋2）番目までにいるうちは残し（活動 3% 以上）、空いた所に大きい順に足す
+    if (at.index !== tagSpan) {
+      // 区分が変わったら選び直す（前の区分の筋を引きずらない）
+      tagSpan = at.index;
+      shownTags = new Set();
+    }
+    const limit = tagRoom();
+    // 説明に出てくる主な筋を先に（ひねる動きの大腰筋のような、支えるだけの筋より）
+    const weight = (m: { term: string; act: number }) => m.act * (info.main.includes(m.term) ? 2 : 1);
+    const ranked = masked || !showTags ? [] : [...now].filter((m) => m.act >= ACTIVE && tags.has(m.term)).sort((a, b) => weight(b) - weight(a));
+    const top = new Set(ranked.slice(0, limit + 2).filter((m) => shownTags.has(m.term)).slice(0, limit).map((m) => m.term));
     for (const m of ranked) {
-      if (top.size >= 5) break;
+      if (top.size >= limit) break;
       if (m.act >= 0.04) top.add(m.term);
     }
     shownTags = top;
@@ -225,13 +272,13 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   });
 
   // ---------------------------------------------------------------- 欄
-  const main = info.main.filter((term) => termById.has(term));
+  const main = info.main.filter((term) => termById.has(baseTerm(term)));
   const legend = h("ul", { class: "joint-legend", "aria-label": "帯の色" }, ...(["concentric", "eccentric", "isometric", "rest"] as Contraction[]).map((kind) =>
     h("li", {}, h("i", { style: `background:${CONTRACTION[kind].color}` }), CONTRACTION[kind].ja)));
   const roles = h("div", { class: "joint-roles" },
-    h("p", {}, h("b", {}, "主に動かす筋（主動作筋）"), " ", ...main.map((term) => h("a", { class: "chip", href: `#/explore/${term}` }, nameOf(term)))),
-    info.antagonists.length ? h("p", {}, h("b", {}, "反対に動かす筋（拮抗筋）"), " ", ...info.antagonists.map((term) => h("a", { class: "chip", href: `#/explore/${term}` }, nameOf(term)))) : "",
-    h("p", { class: "home-note" }, spanTable(data, info)),
+    h("p", {}, h("b", {}, "主に動かす筋（主動作筋）"), " ", ...main.map((term) => h("a", { class: "chip", href: `#/explore/${baseTerm(term)}` }, name(term)))),
+    info.antagonists.length ? h("p", {}, h("b", {}, "反対に動かす筋（拮抗筋）"), " ", ...info.antagonists.map((term) => h("a", { class: "chip", href: `#/explore/${baseTerm(term)}` }, name(term)))) : "",
+    h("p", { class: "home-note" }, spanTable(data, info, name)),
   );
   const views: [string, () => void][] = [
     ["はじめの向き", () => frame()],
@@ -259,7 +306,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     h("ul", { class: "motion-points" }, ...info.points.map((point) => h("li", {}, point))),
     h("h3", { class: "list-title" }, "確かめる"),
     motionCheck(ctx, {
-      make: (rng) => jointQuestion(rng, info, data, nameOf),
+      make: (rng) => jointQuestion(rng, info, data, name),
       show: (q) => player.seek(q.u ?? 0, period()),
       mask: (on) => {
         masked = on;
@@ -281,28 +328,37 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     }),
     toggle("動く関節のほかの骨を透かす", viewer.kineticFaded, (on) => viewer.setKineticFade(on)),
     h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms([...new Set([...main, ...info.antagonists])]),
+    relatedTerms([...new Set([...main, ...info.antagonists].map(baseTerm))]),
     data.toeOff ? h("p", { class: "plate-credit muted" },
       `歩き方（関節の角度と関節のトルク）は、C. A. Fukuchi・R. K. Fukuchi・M. Duarte「A public dataset of overground and treadmill walking kinematics and kinetics in healthy individuals」（PeerJ 2018、データ figshare doi:10.6084/m9.figshare.5722711、CC BY 4.0）の若い成人 ${data.subjects ?? 24} 人が地面をふつうの速さで歩いたときの平均。トルクは床反力と体の部分の重さ・加速度から求めた値（逆動力学）。`) : "",
     h("p", { class: "plate-credit muted" },
-      `筋の働きは ${data.limb === "upper" ? "上肢の筋骨格モデル（Seth ら 2019 の肩〈CC BY 4.0〉・Holzbaur ら 2005 の肘〈BSD 3-Clause〉・Lee ら 2015 の手〈MIT〉。肩甲骨と鎖骨も筋で動く）" : "MyoSuite の筋骨格モデル（myo_sim の MyoLeg：Rajagopal ら 2016 から、Apache License 2.0）"}を MuJoCo で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る${data.limb === "upper" ? "。上肢は伸ばされて出る受動の張力を入れていない" : ""}）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`),
+      `筋の働きは ${modelCredit(data)}で動かし、重さ・持った物・床からの力につり合う筋の力を、活動の2乗の和がいちばん小さくなるように求めた値（静的最適化）。筋の力は長さと速さで変わる（伸ばされながらの方が少ない活動で同じ力が出る${data.limb === "lower" && data.source.startsWith("MyoSuite") ? "" : "。伸ばされて出る受動の張力は入れていない"}）。実際の筋電図とは違うことがある。筋の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）・Z-Anatomy（CC BY-SA 4.0）の筋の面を、同じ起始・停止の道すじに沿って曲げたもの（腱の滑りや筋どうしの押し合いは入れていない）。`),
   );
   player.startHint();
 }
 
+/** 計算に使った筋骨格モデル（出典） */
+function modelCredit(data: JointMotionData): string {
+  if (data.limb === "upper") return "上肢の筋骨格モデル（Seth ら 2019 の肩〈CC BY 4.0〉・Holzbaur ら 2005 の肘〈BSD 3-Clause〉・Lee ら 2015 の手〈MIT〉。肩甲骨と鎖骨も筋で動く）を MuJoCo ";
+  if (data.limb === "trunk") return "MyoSuite の体幹の筋骨格モデル（myo_sim の MyoTorso：Christophy ら 2012・Bruno ら 2015 の腰の模型から、Apache License 2.0。筋の強さは実測の最大の力に合わせて 1.8 倍）を MuJoCo ";
+  if (data.limb === "neck") return "頭と首の筋骨格モデル（HYOID：Mortensen・Vasavada・Merryweather 2018、MIT）を OpenSim ";
+  if (data.source.startsWith("OpenSim")) return "OpenSim の下肢の筋骨格モデル（gait2392：Delp ら 1990 から、CC BY 3.0）を OpenSim ";
+  return "MyoSuite の筋骨格モデル（myo_sim の MyoLeg：Rajagopal ら 2016 から、Apache License 2.0）を MuJoCo ";
+}
+
 /** 区分ごとの主動作筋の働き方（例: 持ち上げる＝縮みながら／下ろす＝伸ばされながら） */
-function spanTable(data: JointMotionData, info: JointMotionInfo): string {
+function spanTable(data: JointMotionData, info: JointMotionInfo, name: (term: string) => string): string {
   const term = info.main.find((t) => data.muscles.some((m) => m.term === t)) ?? data.muscles[0]?.term;
   if (!term) return "";
   const parts = data.spans.filter((span) => span.to - span.from > 0.08).map((span) => {
     const { kind } = spanSummary(data, span, term);
     return `${info.spans[span.key]?.ja ?? span.key}＝${CONTRACTION[kind].short}`;
   });
-  return `${nameOf(term)}の働き方: ${parts.join("／")}`;
+  return `${name(term)}の働き方: ${parts.join("／")}`;
 }
 
 /** 角度（いちばん大きく動く関節）と、筋ごとの働き方の帯（色＝働き方・濃さ＝活動）。押すとその時点へ */
-function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number) => void): { svg: SVGSVGElement; cursor: (u: number) => void } {
+function timeline(data: JointMotionData, info: JointMotionInfo, name: (term: string) => string, seek: (u: number) => void): { svg: SVGSVGElement; cursor: (u: number) => void } {
   const labelW = 150;
   const x = (u: number) => labelW + u * (CHART_W - labelW - 8);
   const rows = [
@@ -349,7 +405,7 @@ function timeline(data: JointMotionData, info: JointMotionInfo, seek: (u: number
   // 筋ごとの帯
   rows.forEach((m, r) => {
     const y0 = top + angleH + 10 + r * rowH;
-    svg.append(el("text", { x: 4, y: y0 + 12, class: "motion-axis", fill: info.main.includes(m.term) ? "#2b2a27" : "#77736a" }, nameOf(m.term).slice(0, 11)));
+    svg.append(el("text", { x: 4, y: y0 + 12, class: "motion-axis", fill: info.main.includes(m.term) ? "#2b2a27" : "#77736a" }, name(m.term).slice(0, 13)));
     const peakAct = Math.max(...m.act);
     const kinds = kindsOf(data, m);
     for (let k = 0; k < data.frames; k++) {

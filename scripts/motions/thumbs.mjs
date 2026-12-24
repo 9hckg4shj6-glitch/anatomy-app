@@ -5,6 +5,7 @@
  *   npm run dev  （別の窓で。表示されたアドレスを MOTION_URL に）
  *   MOTION_URL=http://localhost:5173/ PLAYWRIGHT=<playwright の node_modules がある所> node scripts/motions/thumbs.mjs
  *
+ * Chromium の場所を決めたいときは CHROME に渡す。
  * playwright はこのアプリの依存に入れていないので、npx などで入れた所を PLAYWRIGHT で渡す（scripts/guide-images.mjs と同じ）。
  * 字幕・札・ボタンは隠し、見せたい時期（3Dの下の字幕の区分）で止めて撮る。横 3：縦 2（一覧のカードの絵の枠）
  */
@@ -31,7 +32,9 @@ const SHOTS = [
   // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
   ...["elbow-flex", "elbow-ext", "shoulder-abd", "shoulder-flex", "shoulder-ext", "shoulder-rot", "forearm-rot", "wrist-ext", "grip",
     "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df",
-    "bench-press", "row", "wrist-flex", "wrist-dev", "hip-add", "foot-inv", "shrug", "depress", "protract", "retract"].map((id) => ({ id, span: 1, crop: 0.95, joint: true })),
+    "bench-press", "row", "wrist-flex", "wrist-dev", "hip-add", "foot-inv", "shrug", "depress", "protract", "retract",
+    // 2026-12-24 に足した動き（肩・股関節・体幹・首）
+    "overhead-press", "pulldown", "hip-rot", "bridge", "trunk-curl", "trunk-ext", "trunk-side", "trunk-rot", "neck-flex", "neck-ext", "neck-rot", "neck-side"].map((id) => ({ id, span: 1, crop: 0.95, joint: true })),
   // 片脚立ちは片脚で立つ所、歩行は踵が着く所（体全体を映すので明るい所で切らない）
   { id: "single-leg", span: 2, crop: 0.95, joint: true },
   { id: "gait", span: 3, crop: 0.95, joint: true },
@@ -39,7 +42,7 @@ const SHOTS = [
 
 // Mac では GPU（Metal）で描く（映画のような描画の陰り・光のにじみは、ソフトウェアの描画では重くて自動で軽くされるので）
 const gpu = process.platform === "darwin" && process.env.GL !== "sw";
-const browser = await chromium.launch({ args: gpu ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+const browser = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: gpu ? ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] : ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
 const page = await browser.newPage({ viewport: { width: 1200, height: 900 }, deviceScaleFactor: 2 });
 // スタート画面を出さないよう、見本の名前と所属・コースを入れてから開く（この撮影用のブラウザの中だけ）
 await page.goto(`${base}#/credits`);
@@ -63,6 +66,11 @@ for (const shot of SHOTS) {
   await page.waitForTimeout(5000);
   // 関節と筋の動きは筋の形（筋系の GLB）を読み込むまで待つ
   if (shot.joint) await page.waitForTimeout(7000);
+  // 3Dの枠は縦長なので、そのまま 3:2 に切ると腕を上げた手先などが切れる。枠を画面いっぱい（横長）に広げてから撮る
+  if (shot.joint) {
+    await page.addStyleTag({ content: "#stage { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-height: none !important; z-index: 9999 !important; }" });
+    await page.waitForTimeout(800);
+  }
   if (shot.span === null) {
     await page.waitForTimeout(3000);
     await page.locator(".motion-caption-play").click();
@@ -86,7 +94,8 @@ for (const shot of SHOTS) {
   if (shot.joint) {
     const box = await brightBox(buffer, Math.round(usable));
     if (box) {
-      const margin = 0.14;
+      // 器具（暗い色のダンベルなど）は明るい所に入らないので、少し広めに取る
+      const margin = 0.2;
       const bw = box.x1 - box.x0;
       const bh = box.y1 - box.y0;
       h = Math.round(Math.min(usable, width / 1.5, Math.max(bh, bw / 1.5) * (1 + margin * 2)));

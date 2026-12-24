@@ -150,6 +150,11 @@ export function layoutCallouts(tags: TagBox[], avoid: Rect[], width: number, hei
   return { places, side: chosen };
 }
 
+/** 1列に並べられる吹き出しの札の数（2〜most）。使える高さ room に収まる分だけにする（小さい画面で札どうし・上の案内に重ならないように） */
+export function calloutLimit(room: number, most = 5, tag = 37, gap = 6): number {
+  return Math.max(2, Math.min(most, Math.floor((room + gap) / (tag + gap))));
+}
+
 /** layoutAround のよける所の横へ出したときの choice（100 + 側 × 40 + 上下のずらしの番号） */
 const AROUND = 100;
 /** よける所の横での上下のずらし（札の高さ＋すき間に対する倍率） */

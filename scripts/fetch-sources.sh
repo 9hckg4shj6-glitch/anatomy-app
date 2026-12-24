@@ -102,6 +102,22 @@ if [ ! -d "$NM/myo_sim-$MYO_SIM/myo_sim/models" ]; then
   (cd "$NM" && tar xzf myo_sim.tar.gz && rm myo_sim.tar.gz)
 fi
 
+# 首（HYOID、Mortensen ら 2018。mjhmilla/kinematicPassengerModel の配布版、MIT）と、股関節の回旋（OpenSim の gait2392、CC BY 3.0）。
+# 決まった版の .osim だけを取り、中身が同じかをハッシュで確かめる（scripts/joint-motions/osim.py・axial.py が読む）
+fetch_checked() { # URL 置き場 sha256
+  if [ ! -f "$2" ]; then
+    mkdir -p "$(dirname "$2")"
+    curl -fSL "$1" -o "$2.part"
+    echo "$3  $2.part" | shasum -a 256 -c - || { rm -f "$2.part"; echo "中身が控えと違う: $1"; exit 1; }
+    mv "$2.part" "$2"
+  fi
+}
+KPM="https://raw.githubusercontent.com/mjhmilla/kinematicPassengerModel/b0eb96127ca07dea0266764e837faeaa397092b5"
+fetch_checked "$KPM/models/reference/Mortensen2018.osim" "$NM/neck/Mortensen2018.osim" f85b25349a0132938769c18a9f1e6c3049b6e1395c12ffb693e03f38e51acf0b
+fetch_checked "$KPM/LICENSE" "$NM/neck/LICENSE-kinematicPassengerModel.txt" 978a634b33edbd7f4768f214ed1e46c79bd87f9772414e3fb70a694e1bb54af6
+fetch_checked "https://raw.githubusercontent.com/opensim-org/opensim-models/d9b05d470b1a481c222372c85b75772faf8f7792/Models/Gait2392_Simbody/gait2392_thelen2003muscle.osim" \
+  "$NM/gait2392/gait2392_thelen2003muscle.osim" 3af1ca20aa87bc88b0b8cd54f2504331afa2aa03537cc868f1175fa1f50f3c0f
+
 # 動きの図鑑の歩行周期（docs/動きの図鑑.md「動きを増やす」）: Fukuchi ら 2018（figshare、CC BY 4.0）の関節の角度とトルク。
 # 約 690 MB の zip から要るファイルだけを Range で取る。そのあと python3 scripts/joint-motions/solve.py gait
 if [ ! -f "data-raw/gait/wbds/WBDSinfo.csv" ]; then

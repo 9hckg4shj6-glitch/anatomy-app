@@ -127,8 +127,8 @@ function motionList(ctx: AppContext): void {
       itemRow("#/ecg/electrodes", "ecg", "#c8323c", "電極の貼り方", "胸骨角から肋間を数えて V1〜V6 を貼る"),
     ),
     h("h3", { class: "list-title", id: "joint-motions" }, "関節と筋の動き"),
-    h("p", { class: "muted" }, "ふだんの動きで、どの筋が・どれだけ・どう働くか（縮みながら・伸ばされながら・長さを変えずに）を、筋骨格モデルで計算して骨と筋の帯で見せます。"),
-    ...(["upper", "lower"] as const).map((limb) => h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": limb === "upper" ? "上肢" : "下肢" },
+    h("p", { class: "muted" }, "ふだんの動きで、どの筋が・どれだけ・どう働くか（縮みながら・伸ばされながら・長さを変えずに）を、筋骨格モデルで計算して、骨と筋と道具（ダンベル・ケーブルなど）で見せます。"),
+    ...([["upper", "腕と手"], ["lower", "脚と足"], ["trunk", "体幹"], ["neck", "首"]] as const).flatMap(([limb, label]) => [h("h4", { class: "joint-grid-title" }, label), h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": label },
       ...JOINT_MOTIONS.filter((motion) => motion.limb === limb).map((motion) => {
         const art = h("img", { class: "organ-thumb motion-photo", src: `${import.meta.env.BASE_URL}motions/thumbs/${motion.id}.webp`, alt: "", loading: "lazy", decoding: "async" });
         art.addEventListener("error", () => {
@@ -140,8 +140,8 @@ function motionList(ctx: AppContext): void {
           art,
           h("span", { class: "organ-name" }, motion.ja),
           h("span", { class: "organ-meta motion-lead" }, motion.lead)));
-      }))),
-    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは上肢が Seth ら 2019・Holzbaur ら 2005・Lee ら 2015 の筋骨格モデル（CC BY 4.0・BSD・MIT）、下肢が MyoSuite の筋骨格モデル（Apache-2.0）、歩行周期は Fukuchi ら 2018 の実測（CC BY 4.0）から。骨格筋の収縮・胎児循環・嚥下は教科書の模式図にならった模型。くわしくは「出典・クレジット」に。"),
+      }))]),
+    h("p", { class: "home-note" }, "呼吸の動きは 4DMRI moving meshes（CC BY 4.0）、心周期の圧と容積は ModularCirc（MIT）のモデル、関節と筋の動きは上肢が Seth ら 2019・Holzbaur ら 2005・Lee ら 2015 の筋骨格モデル（CC BY 4.0・BSD・MIT）、下肢と体幹が MyoSuite の筋骨格モデル（Apache-2.0）、首が Mortensen ら 2018 の HYOID モデル（MIT）、股関節の回旋が OpenSim の gait2392（CC BY 3.0）、歩行周期は Fukuchi ら 2018 の実測（CC BY 4.0）から。骨格筋の収縮・胎児循環・嚥下は教科書の模式図にならった模型。くわしくは「出典・クレジット」に。"),
   );
 }
 

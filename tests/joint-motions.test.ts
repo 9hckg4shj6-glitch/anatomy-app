@@ -1,9 +1,10 @@
 import fs from "node:fs";
 import { joints, pins, termById } from "../src/content";
 import {
-  ACTIVE, CONTRACTION, contractionOf, JOINT_MOTIONS, jointQuestion, leanAt, musclesAt, poseAt, spanSummary,
+  ACTIVE, baseTerm, CONTRACTION, contractionOf, JOINT_MOTIONS, jointQuestion, leanAt, LEFT, musclesAt, poseAt, sceneMuscles, scenePose, spanSummary,
   type Contraction, type JointMotionData,
 } from "../src/joint-motions";
+import { JOINT_SCENES, sceneOf } from "../src/joint-scenes";
 
 /** 動きの図鑑の「関節と筋の動き」（docs/動きの図鑑.md「関節と筋の動き」）。データは scripts/joint-motions/solve.py が作る */
 
@@ -63,15 +64,15 @@ describe("関節と筋の動きのデータ", () => {
       for (const joint of Object.keys(d.pose)) expect(joints[joint], `${info.id} ${joint}`).toBeTruthy();
       for (const joint of d.moving) expect(d.pose[joint], `${info.id} ${joint}`).toBeTruthy();
       if (info.plant) expect(joints[info.plant]).toBeTruthy();
-      for (const m of d.muscles) expect(termById.get(m.term)?.system, `${info.id} ${m.term}`).toBe("muscular");
+      for (const m of d.muscles) expect(termById.get(baseTerm(m.term))?.system, `${info.id} ${m.term}`).toBe("muscular");
       // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。骨間筋・虫様筋は起始・停止の点が無く、
       // 長掌筋は骨に付かない（手掌腱膜。scripts/pins/rules/attach.mjs は示さない）ので一覧だけ
       const shown = d.muscles.filter((m) => !/interossei|lumbricals|palmaris-longus/.test(m.term) && (info.main.includes(m.term) || Math.max(...m.act) >= 0.1));
       for (const m of shown) {
-        expect(ends(m.term, "origin").length, `${m.term} の起始`).toBeGreaterThan(0);
-        expect(ends(m.term, "insertion").length, `${m.term} の停止`).toBeGreaterThan(0);
+        expect(ends(baseTerm(m.term), "origin").length, `${m.term} の起始`).toBeGreaterThan(0);
+        expect(ends(baseTerm(m.term), "insertion").length, `${m.term} の停止`).toBeGreaterThan(0);
       }
-      for (const term of [...info.main, ...info.antagonists]) expect(termById.has(term), `${info.id} ${term}`).toBe(true);
+      for (const term of [...info.main, ...info.antagonists]) expect(termById.has(baseTerm(term)), `${info.id} ${term}`).toBe(true);
     }
   });
 
@@ -294,7 +295,97 @@ describe("肩甲骨の動きも教科書どおり（2026-12-19。上肢の模型
   });
 });
 
+describe("体幹・首・股関節・肩の足した動きも教科書どおり（2026-12-24）", () => {
+  const cases: [string, string, string, string[]][] = [
+    ["overhead-press", "press", "lower", ["clavicular-part-of-deltoid", "lateral-head-of-triceps-brachii", "serratus-anterior"]],
+    ["pulldown", "pull", "return", ["latissimus-dorsi", "teres-major", "rhomboid-major"]],
+    ["hip-rot", "er", "er-back", ["quadratus-femoris", "piriformis"]],
+    ["bridge", "lift", "lower", ["gluteus-maximus", "semimembranosus", "long-head-of-biceps-femoris"]],
+    ["trunk-curl", "curl", "lower", ["rectus-abdominis", "external-oblique"]],
+    ["trunk-ext", "lift", "lower", ["iliocostalis-lumborum", "longissimus-thoracis", "multifidus"]],
+    ["neck-flex", "lift", "lower", ["sternocleidomastoid"]],
+    ["neck-ext", "lift", "lower", ["splenius-capitis", "semispinalis-capitis"]],
+    ["neck-side", "lift", "lower", ["anterior-scalene", "sternocleidomastoid"]],
+    ["neck-rot", "turn", "return", ["obliquus-capitis-inferior@l", "descending-part-of-trapezius"]],
+  ];
+  it.each(cases)("%s: 主な筋は縮みながら働き、戻すと伸ばされながら", (id, up, down, terms) => {
+    for (const term of terms) {
+      expect(kindIn(id, up, term), term).toBe("concentric");
+      expect(kindIn(id, down, term), term).toBe("eccentric");
+    }
+  });
+
+  it("体を起こすと背中の筋は休み、反らすとお腹の筋は休む", () => {
+    expect(actIn("trunk-curl", "hold", "longissimus-thoracis")).toBeLessThan(ACTIVE);
+    expect(actIn("trunk-ext", "hold", "rectus-abdominis")).toBeLessThan(ACTIVE);
+    // 奥の頭長筋は長さをほとんど変えずに、あごを引いたまま支える
+    expect(actIn("neck-flex", "lift", "longus-capitis")).toBeGreaterThan(0.2);
+    expect(actIn("neck-flex", "hold", "splenius-capitis")).toBeLessThan(ACTIVE);
+    expect(actIn("bridge", "hold", "iliacus")).toBeLessThan(ACTIVE);
+  });
+
+  it("右手におもりを持って右へ倒すと、左の筋が伸ばされながら働き、起こすと縮む", () => {
+    for (const term of ["iliocostalis-lumborum@l", "external-oblique@l"]) {
+      expect(kindIn("trunk-side", "bend", term), term).toBe("eccentric");
+      expect(kindIn("trunk-side", "raise", term), term).toBe("concentric");
+      expect(actIn("trunk-side", "hold", term), term).toBeGreaterThan(actIn("trunk-side", "hold", baseTerm(term)) * 3);
+    }
+  });
+
+  it("左へひねるのは、左の内腹斜筋と右の外腹斜筋（反対の組は休む）", () => {
+    expect(kindIn("trunk-rot", "turn", "internal-oblique@l")).toBe("concentric");
+    expect(kindIn("trunk-rot", "return", "internal-oblique@l")).toBe("eccentric");
+    expect(actIn("trunk-rot", "hold", "external-oblique")).toBeGreaterThan(0.1);
+    for (const term of ["internal-oblique", "external-oblique@l"]) expect(actIn("trunk-rot", "hold", term), term).toBeLessThan(ACTIVE);
+  });
+
+  it("腿の外旋と内旋では、働く筋が入れかわる", () => {
+    expect(actIn("hip-rot", "ir", "quadratus-femoris")).toBeLessThan(ACTIVE);
+    expect(actIn("hip-rot", "ir", "gluteus-medius")).toBeGreaterThan(actIn("hip-rot", "er", "gluteus-medius"));
+  });
+});
+
+describe("3Dの場面（器具・姿勢・左右の筋。src/joint-scenes.ts）", () => {
+  it("場面は実在する動き・関節・区分・筋だけを使う", () => {
+    for (const [id, scene] of Object.entries(JOINT_SCENES)) {
+      const info = JOINT_MOTIONS.find((m) => m.id === id)!;
+      expect(info, id).toBeTruthy();
+      for (const joint of [...Object.keys(scene.hold ?? {}), ...Object.keys(scene.follow ?? {}), ...Object.values(scene.follow ?? {}).map(([from]) => from)]) expect(joints[joint], `${id} ${joint}`).toBeTruthy();
+      if (scene.plant) expect(joints[scene.plant], id).toBeTruthy();
+      for (const prop of scene.props ?? []) for (const key of prop.during ?? []) expect(info.spans[key], `${id} ${key}`).toBeTruthy();
+      for (const term of scene.omit ?? []) {
+        expect(termById.has(baseTerm(term)), `${id} ${term}`).toBe(true);
+        expect(info.main, `${id} ${term}`).not.toContain(term);
+      }
+    }
+  });
+
+  it("手足の関節はどれも、左の相手がある（両手・両足の動きが左右対称になる）", () => {
+    for (const info of JOINT_MOTIONS.filter((m) => sceneOf(m.id).both)) {
+      const pose = scenePose(data.get(info.id)!, sceneOf(info.id), 0.3);
+      for (const [joint, value] of Object.entries(pose)) {
+        if (/^(trunk|neck)|-l$/.test(joint)) continue;
+        expect(joints[`${joint}-l`], `${info.id} ${joint}`).toBeTruthy();
+        expect(pose[`${joint}-l`], `${info.id} ${joint}`).toBeCloseTo(value, 6);
+      }
+    }
+  });
+
+  it("両側で働く動きは左の筋も出し、片手・片足の動きは右だけ。はがす筋は出さない", () => {
+    const of = (id: string) => sceneMuscles(data.get(id)!, JOINT_MOTIONS.find((m) => m.id === id)!);
+    expect(of("squat")).toContain(`vastus-lateralis${LEFT}`);
+    expect(of("elbow-flex").some((term) => term.endsWith(LEFT))).toBe(false);
+    expect(of("trunk-rot")).toContain(`internal-oblique${LEFT}`);
+    expect(of("trunk-rot")).not.toContain(`external-oblique${LEFT}`);
+    for (const info of JOINT_MOTIONS) for (const term of info.main) expect(of(info.id), `${info.id} ${term}`).toContain(term);
+  });
+});
+
 describe("計算の道具", () => {
+  it("使い方ガイドに書いた動きの数が合う", () => {
+    expect(fs.readFileSync("src/ui/guide.ts", "utf8")).toContain(`など ${JOINT_MOTIONS.length}）`);
+  });
+
   it("働き方の分け方", () => {
     expect(contractionOf(0.01, -0.05)).toBe("rest");
     expect(contractionOf(0.2, -0.05)).toBe("concentric");
@@ -314,7 +405,8 @@ describe("計算の道具", () => {
   it("確かめるの問題は、止めた時点の答えと合う", () => {
     let seed = 7;
     const rng = () => ((seed = (seed * 16807) % 2147483647) - 1) / 2147483646;
-    const name = (term: string) => termById.get(term)?.ja ?? term;
+    // 画面と同じく、左右で働く筋が違う動きでは（左）（右）を付ける
+    const name = (term: string) => `${termById.get(baseTerm(term))?.ja ?? term}${term.endsWith(LEFT) ? "（左）" : ""}`;
     for (const info of JOINT_MOTIONS) {
       const d = data.get(info.id)!;
       for (let i = 0; i < 30; i++) {
