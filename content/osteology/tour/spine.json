@@ -108,6 +108,37 @@
       ]
     },
     {
+      "id": "q-letters",
+      "kind": "question",
+      "label": "略号 L3",
+      "title": "略号を読む",
+      "cue": "C・T・L は、首・胸・腰の頭文字です。",
+      "question": "L3 は、どの骨？",
+      "options": [
+        {
+          "id": "c",
+          "label": "3番目の頚椎"
+        },
+        {
+          "id": "t",
+          "label": "3番目の胸椎"
+        },
+        {
+          "id": "l",
+          "label": "3番目の腰椎"
+        }
+      ],
+      "answer": "l",
+      "why": "L は lumbar（腰）の頭文字。L3 は、上から3番目の腰椎です。",
+      "wrong": "C は cervical（首）、T は thoracic（胸）、L は lumbar（腰）です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": []
+    },
+    {
       "id": "typical",
       "kind": "intro",
       "title": "1個の椎骨のつくり",
@@ -275,6 +306,35 @@
           "glow": [],
           "cue": "脊柱に戻しました。環椎・軸椎は頚椎の上の2つです。"
         }
+      ]
+    },
+    {
+      "id": "q-atlas",
+      "kind": "question",
+      "label": "環椎と軸椎",
+      "title": "1番目？ 2番目？",
+      "cue": "首のいちばん上の2つのうち、1つを光らせました。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "atlas",
+          "label": "環椎"
+        },
+        {
+          "id": "axis",
+          "label": "軸椎"
+        }
+      ],
+      "answer": "atlas",
+      "why": "頭蓋をのせる、いちばん上の第1頚椎が環椎です。その下の第2頚椎が軸椎です。",
+      "wrong": "上から1番目か2番目かを見ましょう。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "atlas"
       ]
     },
     {

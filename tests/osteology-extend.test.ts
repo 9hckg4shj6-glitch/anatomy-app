@@ -107,7 +107,7 @@ describe("E 足の骨", async () => {
   });
 
   it("節の ID は前のまま（足した節は楔状骨だけ）。足の指骨は初出で「趾骨」と言い換える", () => {
-    expect(foot.steps.map((s) => s.id)).toEqual(["foot", "tarsal", "cuneiforms", "toes", "recall", "wrap"]);
+    expect(foot.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["foot", "tarsal", "cuneiforms", "toes", "recall", "wrap"]);
     expect(foot.steps[0].cue).toContain("趾骨（足の指骨）");
   });
 
@@ -125,7 +125,7 @@ describe("E 頭蓋の骨", async () => {
   it("初回の5問・revision・節の ID はそのまま。初出に「舌骨を含めて23個／含めない教材では22個」", () => {
     expect(skull.checks.map((c) => c.id)).toEqual(["c-temporal", "c-occipital", "c-mandible", "c-zygomatic", "c-parietal"]);
     expect(skull.revision).toBe(1);
-    expect(skull.steps.map((s) => s.id)).toEqual(["skull", "neuro", "face", "hyoid", "recall", "wrap"]);
+    expect(skull.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["skull", "neuro", "face", "hyoid", "recall", "wrap"]);
     expect(skull.steps[0].cue).toContain("舌骨を含めて23個");
     expect(skull.steps[0].cue).toContain("22個");
     expect(lessonProblems(skull)).toEqual([]);
@@ -157,7 +157,7 @@ describe("E 脊柱", async () => {
   it("初回の5問・revision はそのまま。足した節は「1個の椎骨のつくり」「頚椎・胸椎・腰椎をくらべる」だけ", () => {
     expect(spine.checks.map((c) => c.id)).toEqual(["c-lumbar", "c-sacrum", "c-cervical", "c-atlas", "c-thoracic"]);
     expect(spine.revision).toBe(1);
-    expect(spine.steps.map((s) => s.id)).toEqual(["column", "letters", "typical", "types", "atlas", "sacrum", "recall", "wrap"]);
+    expect(spine.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["column", "letters", "typical", "types", "atlas", "sacrum", "recall", "wrap"]);
     expect(lessonProblems(spine)).toEqual([]);
   });
 
@@ -189,7 +189,7 @@ describe("E 全身の骨の地図", async () => {
   it("初回の5問・revision・節の ID はそのまま。帯と自由肢・からだの芯を光らせ、色を消して思い出し、色を戻せる", () => {
     expect(map.checks.map((c) => c.id)).toEqual(["c-spine", "c-sternum", "c-girdle", "c-hip", "c-ribs"]);
     expect(map.revision).toBe(1);
-    expect(map.steps.map((s) => s.id)).toEqual(["map", "axial", "limbs", "count", "recall", "wrap"]);
+    expect(map.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["map", "axial", "limbs", "count", "recall", "wrap"]);
     const alts = (id: string) => (map.steps.find((s) => s.id === id) as { alt?: { id: string; plain?: boolean; glow?: string[] }[] }).alt ?? [];
     expect(alts("limbs").map((a) => a.id)).toEqual(["girdles", "plain", "color"]);
     expect(alts("limbs")[0].glow).toEqual(["pectoral-girdle", "hip-bone"]);
@@ -216,7 +216,7 @@ describe("E 胸郭", async () => {
   it("初回の5問・revision はそのまま。足した節は「1本の肋骨をたどる」だけ（第7・第8・第11肋骨を光らせる）", () => {
     expect(thorax.checks.map((c) => c.id)).toEqual(["c-xiphoid", "c-floating", "c-sternum", "c-manubrium", "c-cartilage"]);
     expect(thorax.revision).toBe(1);
-    expect(thorax.steps.map((s) => s.id)).toEqual(["cage", "sternum", "ribs", "trace", "recall", "wrap"]);
+    expect(thorax.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["cage", "sternum", "ribs", "trace", "recall", "wrap"]);
     const trace = thorax.steps.find((s) => s.id === "trace") as { glow?: string[]; alt?: { glow?: string[] }[] };
     expect(trace.glow).toEqual(["seventh-rib"]);
     expect(trace.alt!.map((a) => a.glow?.[0]).filter(Boolean)).toEqual(["eighth-rib", "eleventh-rib", "seventh-rib"]);
@@ -241,7 +241,7 @@ describe("E 上肢", async () => {
   it("初回の5問・revision はそのまま。足した節は「親指側と小指側」だけ（本人の右の前腕と手に寄せる）", () => {
     expect(upper.checks.map((c) => c.id)).toEqual(["c-clavicle", "c-ulna", "c-scapula", "c-humerus", "c-metacarpals"]);
     expect(upper.revision).toBe(1);
-    expect(upper.steps.map((s) => s.id)).toEqual(["limb", "girdle", "arm", "forearm", "hand", "recall", "wrap"]);
+    expect(upper.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["limb", "girdle", "arm", "forearm", "hand", "recall", "wrap"]);
     const forearm = upper.steps.find((s) => s.id === "forearm")!;
     expect(forearm).toMatchObject({ side: "right", glow: ["radius"] });
     expect(forearm.focus).toContain("phalanges-hand");
@@ -266,7 +266,7 @@ describe("E 下肢", async () => {
   it("初回の5問・revision はそのまま。足した節は「脛骨と腓骨を足首まで」「大腿骨の前と後ろ」（大腿骨を取り出して後ろから、全身に戻す）", () => {
     expect(lower.checks.map((c) => c.id)).toEqual(["c-fibula", "c-tibia", "c-hip", "c-femur", "c-patella"]);
     expect(lower.revision).toBe(1);
-    expect(lower.steps.map((s) => s.id)).toEqual(["limb", "pelvis", "leg", "shin", "thigh", "foot", "recall", "wrap"]);
+    expect(lower.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["limb", "pelvis", "leg", "shin", "thigh", "foot", "recall", "wrap"]);
     const thigh = lower.steps.find((s) => s.id === "thigh") as { glow?: string[]; alt?: { scope?: string; bone?: string }[] };
     expect(thigh.glow).toEqual(["patella"]);
     expect(thigh.alt!.map((a) => [a.scope, a.bone])).toEqual([["single", "femur"], ["whole", "femur"]]);
@@ -291,7 +291,7 @@ describe("E 上肢と下肢をくらべる", async () => {
   it("初回の5問・revision はそのまま。足した節は「8個と7個」と指の3つの骨（手・足を別の節にして同じ並びの色）", () => {
     expect(limbs.checks.map((c) => c.id)).toEqual(["c-tarsal", "c-carpal", "c-radius", "c-tibia", "c-metatarsals"]);
     expect(limbs.revision).toBe(1);
-    expect(limbs.steps.map((s) => s.id)).toEqual(["pattern", "girdle", "one", "two", "wrist", "count", "meta", "digits", "segments", "toe-segments", "recall", "wrap"]);
+    expect(limbs.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["pattern", "girdle", "one", "two", "wrist", "count", "meta", "digits", "segments", "toe-segments", "recall", "wrap"]);
     const names = (id: string) => (limbs.steps.find((s) => s.id === id) as { names?: string[] }).names;
     expect(names("segments")).toEqual(SEG.slice(0, 3));
     expect(names("toe-segments")).toEqual(SEG.slice(3));

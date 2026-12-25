@@ -12,7 +12,7 @@
  *
  * 全身をめぐるレッスン（kind tour）の授業ID を渡すと、初回の確認と追加の練習（practiceBank）の問題を、授業と同じ映し方（src/osteology/scene.ts の
  * checkState。全身で寄せる・zoom・本人の右・骨1本・周りを薄く）で映し、正解の骨（骨の集まりなら部品のどれか）に当たる面を数える。
- * 名前→位置は押せる面、位置→名前は光った所の見える面（周りを薄くする問題は、薄くした骨を通して見える面）。
+ * 途中の問いの節のうち、骨をタップして答えるものも測る（「途中」）。名前→位置は押せる面、位置→名前は光った所の見える面（周りを薄くする問題は、薄くした骨を通して見える面）。
  *   --terms 語ID,… --focus 語ID,… [--zoom 0.7] [--side right] [--see]   候補の語を10の向きから数える（教材を書く前に向きを選ぶ。--see は周りを薄くして光らせる）
  * playwright はこのアプリの依存に入れていないので、npx などで入れた所を PLAYWRIGHT で渡す（scripts/point-views.mjs と同じ）。
  */
@@ -178,9 +178,13 @@ if (candidates.length) {
   }
 }
 
+/** 途中の問いの節で、どちら側でもよいタップの問い（tap.side が無い）を、問題と同じ形で測る */
+const tapChecks = (lesson) => lesson.steps.filter((s) => s.kind === "question" && s.tap && !s.tap.side)
+  .map((s) => ({ id: s.id, kind: "point", targetId: s.tap.termId, scope: s.scope, frame: s.frame, focus: s.focus, zoom: s.zoom, side: s.side, view: s.view, practiceViews: [] }));
+
 for (const lesson of lessons.filter((l) => l.kind === "tour")) {
   console.log(`\n授業 ${lesson.id}（全身をめぐる。初回の確認と追加の練習）`);
-  for (const [where, check] of [...lesson.checks.map((c) => ["初回", c]), ...(lesson.practiceBank?.checks ?? []).map((c) => ["追加", c])]) {
+  for (const [where, check] of [...tapChecks(lesson).map((c) => ["途中", c]), ...lesson.checks.map((c) => ["初回", c]), ...(lesson.practiceBank?.checks ?? []).map((c) => ["追加", c])]) {
     if (check.kind !== "point" && check.kind !== "locate") continue;
     for (const [kind, view] of [["授業", check.view], ...check.practiceViews.map((v) => ["練習", v])]) {
       const px = await page.evaluate(([c, v]) => window.__ostTour(c, v), [check, view]);

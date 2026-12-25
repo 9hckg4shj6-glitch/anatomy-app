@@ -265,6 +265,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (step.kind === "question") {
       // タップか選ぶかのどちらか1つ。選ぶなら正解がちょうど1つ。タップは骨の語
       if (!!step.tap === !!step.options) out.push(`${step.id}: タップ（tap）か選択肢（options）のどちらか1つにする`);
+      if (step.tap?.side && step.tap.side !== "right") out.push(`${step.id}: タップの side は right だけ（どちら側でもよいなら書かない）`);
+      if (step.tap && known(step.tap.termId) && !drawn(step.tap.termId)) out.push(`${step.id}: タップで答える骨に3Dの部品が無い: ${step.tap.termId}`);
       if (step.tap && (!known(step.tap.termId) || byId.get(step.tap.termId).of)) out.push(`${step.id}: タップで答える骨の語が無い: ${step.tap.termId}`);
       if (step.options) {
         if (step.options.filter((o) => o.id === step.answer).length !== 1) out.push(`${step.id}: 選択肢に正解がちょうど1つ無い`);
@@ -279,6 +281,9 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((c) => c.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
   if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
+  // はじめの一歩: 全身をめぐるレッスンの形。さわること・覚え方は、書くなら空にしない（docs/骨学の教え方.md）
+  if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
+  for (const step of lesson.steps) for (const key of ["touch", "memo"]) if (step[key] !== undefined && !String(step[key]).trim()) out.push(`${step.id}: ${key} が空`);
   // 初めての骨学: 目印・確認の問題を持たず、問いの節で向きの言葉を確かめる
   if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
   if (lesson.primer && !lesson.steps.some((s) => s.kind === "question")) out.push("初めての骨学に問いの節が無い");
@@ -449,6 +454,7 @@ export function audit(data = loadData()) {
     if (lesson.boneId !== entry.boneId) errors.push(`${file}: boneId が目次と違う`);
     if (JSON.stringify(entry.targetIds) !== JSON.stringify(lesson.targetIds)) errors.push(`${entry.id}: 目次の targetIds が本体と違う`);
     if (!!entry.primer !== !!lesson.primer) errors.push(`${entry.id}: 目次の primer が本体と違う`);
+    if (!!entry.starter !== !!lesson.starter) errors.push(`${entry.id}: 目次の starter が本体と違う`);
     if ((entry.kind ?? "bone") !== (lesson.kind ?? "bone")) errors.push(`${entry.id}: 目次の kind が本体と違う`);
     if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
@@ -462,6 +468,8 @@ export function audit(data = loadData()) {
       for (const alt of lesson.steps.flatMap((s) => s.alt ?? [])) {
         if (alt.termId && alt.glow?.includes(alt.termId) && !byId.get(alt.termId)?.of && !data.guide?.[alt.termId]) errors.push(`${entry.id}: 骨の説明が無い（切りかえ ${alt.id}）: ${alt.termId}`);
       }
+      // はじめの一歩は、教え方の穴の数え方（全身をめぐる10本）に入れない（その段の決まりは tests/osteology-starter.test.ts）
+      if (lesson.starter) continue;
       for (const check of lesson.checks) {
         asked.add(check.targetId);
         if (check.kind === "point") continue;

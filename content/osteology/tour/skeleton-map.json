@@ -115,6 +115,35 @@
       ]
     },
     {
+      "id": "q-axial",
+      "kind": "question",
+      "label": "からだの芯",
+      "title": "すぐに思い出す",
+      "cue": "からだの芯の4つから選びます。",
+      "question": "胸の前のまん中に、1つだけある骨は？",
+      "options": [
+        {
+          "id": "vertebral-column",
+          "label": "脊柱"
+        },
+        {
+          "id": "ribs",
+          "label": "肋骨"
+        },
+        {
+          "id": "sternum",
+          "label": "胸骨"
+        }
+      ],
+      "answer": "sternum",
+      "why": "胸の前のまん中にある縦長の骨が胸骨です。肋骨は左右から囲みます。",
+      "wrong": "左右から囲む細い骨ではなく、その真ん中にある1つの骨です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
+    },
+    {
       "id": "limbs",
       "kind": "intro",
       "title": "腕と脚の骨",
@@ -159,6 +188,33 @@
           "glow": [],
           "cue": "色を戻しました。上肢帯は鎖骨と肩甲骨、自由上肢骨は上腕骨から指まで。"
         }
+      ]
+    },
+    {
+      "id": "q-limbs",
+      "kind": "question",
+      "label": "帯と自由な骨",
+      "title": "帯？ その先？",
+      "cue": "光っているのは鎖骨と肩甲骨です。",
+      "question": "光っているまとまりの名前は？",
+      "options": [
+        {
+          "id": "pectoral-girdle",
+          "label": "上肢帯"
+        },
+        {
+          "id": "bones-of-free-upper-limb",
+          "label": "自由上肢骨"
+        }
+      ],
+      "answer": "pectoral-girdle",
+      "why": "鎖骨と肩甲骨が上肢帯。腕をからだにつなぐ「帯」です。その先の、上腕骨から指までが自由上肢骨です。",
+      "wrong": "肩から先の腕ではなく、腕をからだにつないでいる骨です。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [
+        "pectoral-girdle"
       ]
     },
     {

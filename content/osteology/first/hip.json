@@ -1,0 +1,293 @@
+{
+  "id": "first-hip",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "腰の骨",
+  "minutes": 4,
+  "summary": "寛骨・仙骨・尾骨",
+  "goal": "寛骨・仙骨・尾骨を、名前を見て指せる",
+  "targetIds": [
+    "hip-bone",
+    "sacrum",
+    "coccyx"
+  ],
+  "contextIds": [
+    "clavicle",
+    "skull",
+    "vertebral-column",
+    "ribs",
+    "humerus",
+    "radius",
+    "ulna",
+    "femur",
+    "patella",
+    "tibia",
+    "fibula",
+    "scapula",
+    "sternum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：鎖骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "鎖骨をタップしてください。",
+      "tap": {
+        "termId": "clavicle"
+      },
+      "why": "首の下から肩の先へ、横に伸びる細い骨が、鎖骨です。",
+      "wrong": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "glow": []
+    },
+    {
+      "id": "hip",
+      "kind": "intro",
+      "targetId": "hip-bone",
+      "title": "腰の左右の骨",
+      "cue": "腰の左右に1つずつある、大きな平たい骨が「寛骨」です。",
+      "touch": "腰に手を当てましょう。手がのる固い所が、寛骨の上の縁です。",
+      "memo": "「寛」は「ひろい」という字。広い腰の骨、と覚えます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [
+        "hip-bone"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、丸いくぼみに大腿骨の頭がはまっています。"
+        },
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "前から見ると、左右の寛骨が前のまん中で出会います。"
+        }
+      ]
+    },
+    {
+      "id": "sacrum",
+      "kind": "intro",
+      "targetId": "sacrum",
+      "title": "お尻の上の三角",
+      "cue": "左右の寛骨の間に、後ろからはまる逆三角形の骨が「仙骨」です。",
+      "touch": "腰の後ろのまん中、お尻の割れ目のすぐ上にさわりましょう。平らで固い所です。",
+      "memo": "背骨のいちばん下にある、大きな三角。場所で覚えます。",
+      "more": [
+        "仙骨は、脊柱の下の端でもあります。上半身の重さを、ここで左右の寛骨へ伝えます。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [
+        "sacrum"
+      ]
+    },
+    {
+      "id": "q-hip",
+      "kind": "question",
+      "label": "寛骨と仙骨",
+      "title": "どっちの骨？",
+      "cue": "左右にあるか、まん中にあるかを見て答えましょう。",
+      "question": "光っているのは、寛骨？仙骨？",
+      "options": [
+        {
+          "id": "hip-bone",
+          "label": "寛骨"
+        },
+        {
+          "id": "sacrum",
+          "label": "仙骨"
+        }
+      ],
+      "answer": "hip-bone",
+      "why": "腰の左右にある、大きな平たい骨が、寛骨です。",
+      "wrong": "左右に1つずつあるのが寛骨、まん中にはまるのが仙骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "coccyx",
+      "kind": "intro",
+      "targetId": "coccyx",
+      "title": "しっぽの名残り",
+      "cue": "仙骨の先に付く小さな骨が「尾骨」です。「尾てい骨」とも呼びます。",
+      "touch": "いすに浅く座って、背中を丸めてみましょう。座面に当たりそうになるのが尾骨です。",
+      "memo": "「尾」は「しっぽ」。いちばん下の先です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "sacrum",
+        "coccyx"
+      ],
+      "glow": [
+        "coccyx"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つを合わせて「骨盤」",
+      "cue": "寛骨・仙骨・尾骨が組んだ、器のような形が「骨盤（こつばん）」です。骨盤は1つの骨ではありません。",
+      "names": [
+        "hip-bone",
+        "sacrum",
+        "coccyx"
+      ],
+      "more": [
+        "「骨盤」はよく聞く言葉ですが、いくつかの骨をまとめた呼び名です。左右の寛骨2つ・仙骨1つ・尾骨1つでできています。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [],
+      "checks": [
+        "c-hip",
+        "c-sacrum",
+        "c-coccyx"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腰の左右が寛骨、後ろのまん中が仙骨、その先が尾骨。合わせて骨盤です。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-hip",
+      "kind": "point",
+      "targetId": "hip-bone",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back",
+        "frontRight"
+      ],
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "hint": "腰の左右にある、大きな平たい骨です。",
+      "feedback": "腰の左右にある、大きな平たい骨が、寛骨です。",
+      "confusions": {
+        "sacrum": "そこは仙骨。左右の寛骨の間にある、逆三角形の骨です。寛骨は、腰の左右にある、大きな平たい骨です。",
+        "femur": "そこは大腿骨。太ももの長い骨です。寛骨は、腰の左右にある、大きな平たい骨です。",
+        "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。寛骨は、腰の左右にある、大きな平たい骨です。"
+      },
+      "generic": "寛骨は、腰の左右にある、大きな平たい骨です。"
+    },
+    {
+      "id": "c-sacrum",
+      "kind": "point",
+      "targetId": "sacrum",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "front"
+      ],
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "hint": "左右の寛骨の間にある、逆三角形の骨です。",
+      "feedback": "左右の寛骨の間にある、逆三角形の骨が、仙骨です。",
+      "confusions": {
+        "hip-bone": "そこは寛骨。腰の左右にある、大きな平たい骨です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。",
+        "coccyx": "そこは尾骨。仙骨の先に付く、小さな骨です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。",
+        "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+      },
+      "generic": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+    },
+    {
+      "id": "c-coccyx",
+      "kind": "locate",
+      "targetId": "coccyx",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "sacrum",
+        "coccyx"
+      ],
+      "choices": [
+        "coccyx",
+        "sacrum",
+        "hip-bone"
+      ],
+      "hint": "仙骨の先に付く、小さな骨です。",
+      "feedback": "仙骨の先に付く、小さな骨が、尾骨です。",
+      "confusions": {
+        "sacrum": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。光っているのは、仙骨の先に付く、小さな骨です。",
+        "hip-bone": "寛骨は、腰の左右にある、大きな平たい骨です。光っているのは、仙骨の先に付く、小さな骨です。"
+      },
+      "generic": "尾骨は、仙骨の先に付く、小さな骨です。"
+    }
+  ]
+}

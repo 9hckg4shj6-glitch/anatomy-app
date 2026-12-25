@@ -99,6 +99,40 @@
       ]
     },
     {
+      "id": "q-proximal",
+      "kind": "question",
+      "label": "舟状骨",
+      "title": "近位列の親指側",
+      "cue": "近位列の4つから選びます。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "scaphoid",
+          "label": "舟状骨（手）"
+        },
+        {
+          "id": "lunate",
+          "label": "月状骨"
+        },
+        {
+          "id": "triquetrum",
+          "label": "三角骨"
+        }
+      ],
+      "answer": "scaphoid",
+      "why": "近位列の親指の側の端が舟状骨。小指の側へ、月状骨・三角骨・豆状骨と続きます。",
+      "wrong": "親指の側の端から数えて、1番目の骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "scaphoid"
+      ]
+    },
+    {
       "id": "distal",
       "kind": "intro",
       "title": "手根骨の遠位列",
@@ -137,6 +171,44 @@
       ]
     },
     {
+      "id": "q-distal",
+      "kind": "question",
+      "label": "有頭骨",
+      "title": "遠位列のまん中",
+      "cue": "遠位列の4つから選びます。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "trapezium",
+          "label": "大菱形骨"
+        },
+        {
+          "id": "trapezoid",
+          "label": "小菱形骨"
+        },
+        {
+          "id": "capitate",
+          "label": "有頭骨"
+        },
+        {
+          "id": "hamate",
+          "label": "有鈎骨"
+        }
+      ],
+      "answer": "capitate",
+      "why": "手根骨でいちばん大きく、中指のすじにあるのが有頭骨です。",
+      "wrong": "中指の付け根からまっすぐ手首へ下りた所にあります。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "capitate"
+      ]
+    },
+    {
       "id": "fingers",
       "kind": "intro",
       "title": "中手骨と指の骨",
@@ -158,6 +230,41 @@
       "more": [
         "proximal＝近位（付け根の側）、middle＝中、distal＝遠位（指先の側）。初めての骨学の向きの言葉が、そのまま名前になっています。",
         "示指（人さし指）で、中手骨から基節骨・中節骨・末節骨と指先へたどりましょう。親指では中節骨がありません。"
+      ]
+    },
+    {
+      "id": "q-fingers",
+      "kind": "question",
+      "label": "中節骨",
+      "title": "指の3つの骨",
+      "cue": "付け根から指先へ、3つの骨が並びます。",
+      "question": "光っている、まん中の骨は？",
+      "options": [
+        {
+          "id": "proximal-phalanges-of-hand",
+          "label": "基節骨（手）"
+        },
+        {
+          "id": "middle-phalanges-of-hand",
+          "label": "中節骨（手）"
+        },
+        {
+          "id": "distal-phalanges-of-hand",
+          "label": "末節骨（手）"
+        }
+      ],
+      "answer": "middle-phalanges-of-hand",
+      "why": "付け根から基節骨・中節骨・末節骨。まん中が中節骨で、親指にはありません。",
+      "wrong": "付け根が「基」、指先が「末」です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "middle-phalanges-of-hand"
       ]
     },
     {

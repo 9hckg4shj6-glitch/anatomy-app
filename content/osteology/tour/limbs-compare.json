@@ -134,6 +134,31 @@
       ]
     },
     {
+      "id": "q-two",
+      "kind": "question",
+      "label": "橈骨と脛骨",
+      "title": "親指の側はどっち？",
+      "cue": "腕と脚の、2本の骨の組をくらべます。",
+      "question": "前腕の親指側は橈骨。下腿の、足の親指（母趾）の側は？",
+      "options": [
+        {
+          "id": "tibia",
+          "label": "脛骨"
+        },
+        {
+          "id": "fibula",
+          "label": "腓骨"
+        }
+      ],
+      "answer": "tibia",
+      "why": "母趾の側（内側）にあるのが脛骨です。親指側の橈骨と、母趾側の脛骨が対になります。",
+      "wrong": "足の親指は内側にあります。内側の太い方の骨です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
+    },
+    {
       "id": "wrist",
       "kind": "compare",
       "title": "手首と足首の骨",
@@ -156,6 +181,35 @@
         "手根骨（carpal）は8個、足根骨（tarsal）は7個",
         "足根骨の踵骨と距骨は大きく、体重を受ける"
       ]
+    },
+    {
+      "id": "q-wrist",
+      "kind": "question",
+      "label": "手根骨と足根骨",
+      "title": "足ではどの骨？",
+      "cue": "手首と足首は、同じ役目の集まりです。",
+      "question": "手首の手根骨と対になる、足の骨の集まりは？",
+      "options": [
+        {
+          "id": "tarsal",
+          "label": "足根骨"
+        },
+        {
+          "id": "metatarsal",
+          "label": "中足骨"
+        },
+        {
+          "id": "toe",
+          "label": "指骨（足）"
+        }
+      ],
+      "answer": "tarsal",
+      "why": "手根骨と対になるのは足根骨。手首と足首の、小さな骨の集まりです。",
+      "wrong": "「手」を「足」に替えてみましょう。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
     },
     {
       "id": "count",

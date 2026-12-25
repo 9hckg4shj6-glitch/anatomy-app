@@ -78,6 +78,35 @@
       ]
     },
     {
+      "id": "q-skull",
+      "kind": "question",
+      "label": "脳頭蓋と顔面頭蓋",
+      "title": "脳？ 顔？",
+      "cue": "頭蓋の2つの部分のうち、片方を光らせました。",
+      "question": "光っているのは、どちら？",
+      "options": [
+        {
+          "id": "neurocranium",
+          "label": "脳頭蓋"
+        },
+        {
+          "id": "viscerocranium",
+          "label": "顔面頭蓋"
+        }
+      ],
+      "answer": "neurocranium",
+      "why": "脳を入れる丸い部分が脳頭蓋、目・鼻・口のまわりが顔面頭蓋です。",
+      "wrong": "丸い入れ物の部分か、目・鼻・口のまわりかを見ましょう。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [
+        "neurocranium"
+      ]
+    },
+    {
       "id": "neuro",
       "kind": "intro",
       "title": "脳頭蓋の骨",
@@ -97,6 +126,7 @@
         "ethmoid-bone"
       ],
       "more": [
+        "はじめは、外から見える前頭骨・頭頂骨・側頭骨・後頭骨の4つで十分です。奥にある蝶形骨と篩骨は、そのあとで。",
         "frontal＝ひたい、parietal＝壁、temporal＝こめかみ、occipital＝後頭部（どれもラテン語から）。",
         "sphenoid は「くさびの形」。頭蓋の底のまん中にあり、横からはこめかみの奥に少し見えます。篩骨（ethmoid＝ふるい）は眼と眼の間の奥で、外からはほとんど見えません。"
       ],
@@ -142,6 +172,43 @@
       ]
     },
     {
+      "id": "q-neuro",
+      "kind": "question",
+      "label": "側頭骨",
+      "title": "耳のまわりの骨",
+      "cue": "まず外から見える4つ（前頭骨・頭頂骨・側頭骨・後頭骨）を確かめます。",
+      "question": "横から見て、耳のまわりで光っている骨は？",
+      "options": [
+        {
+          "id": "frontal-bone",
+          "label": "前頭骨"
+        },
+        {
+          "id": "parietal-bone",
+          "label": "頭頂骨"
+        },
+        {
+          "id": "temporal-bone",
+          "label": "側頭骨"
+        },
+        {
+          "id": "occipital-bone",
+          "label": "後頭骨"
+        }
+      ],
+      "answer": "temporal-bone",
+      "why": "頭の側面、耳のまわりにあるのが側頭骨です。「側」は横のことです。",
+      "wrong": "前が前頭骨、てっぺんが頭頂骨、後ろが後頭骨。残った横の骨です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "glow": [
+        "temporal-bone"
+      ]
+    },
+    {
       "id": "face",
       "kind": "intro",
       "title": "顔面頭蓋の骨",
@@ -163,6 +230,7 @@
         "inferior-nasal-concha"
       ],
       "more": [
+        "はじめは、上顎骨・下顎骨・頬骨の3つで十分です。残りの小さな5つは、場所をながめておくだけでかまいません。",
         "下顎骨と鋤骨は1個、ほかは左右1対。舌骨（次の節）を入れて9種15個です。",
         "口蓋骨・鋤骨・下鼻甲介は鼻と口の奥にあり、前からはほとんど見えません。名前を押して［周りを薄く］にすると、奥の位置が見えます。",
         "maxilla＝あご、mandible＝かむ、nasal＝鼻、lacrimal＝涙、palatine＝口蓋、vomer＝すきの刃、concha＝貝がら。"
@@ -174,6 +242,39 @@
           "view": "frontRight",
           "cue": "頬骨は、ほおの出っぱりから耳の方へ弓をつくります。"
         }
+      ]
+    },
+    {
+      "id": "q-face",
+      "kind": "question",
+      "label": "頬骨",
+      "title": "ほおの骨",
+      "cue": "大きな3つから選びます。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "maxilla",
+          "label": "上顎骨"
+        },
+        {
+          "id": "mandible",
+          "label": "下顎骨"
+        },
+        {
+          "id": "zygomatic-bone",
+          "label": "頬骨"
+        }
+      ],
+      "answer": "zygomatic-bone",
+      "why": "ほおの出っ張りをつくるのが頬骨です。上あごが上顎骨、下あごが下顎骨です。",
+      "wrong": "自分のほおの、高く出た所にさわってみましょう。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [
+        "zygomatic-bone"
       ]
     },
     {

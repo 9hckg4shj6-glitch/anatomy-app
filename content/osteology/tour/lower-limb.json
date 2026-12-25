@@ -87,6 +87,40 @@
       ]
     },
     {
+      "id": "q-pelvis",
+      "kind": "question",
+      "label": "仙骨",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "hip-bone",
+          "label": "寛骨"
+        },
+        {
+          "id": "sacrum",
+          "label": "仙骨"
+        },
+        {
+          "id": "coccyx",
+          "label": "尾骨"
+        }
+      ],
+      "answer": "sacrum",
+      "why": "左右の寛骨の間にはまる、逆三角形の骨が仙骨です。",
+      "wrong": "左右にあるのが寛骨、いちばん下の小さな先が尾骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [
+        "sacrum"
+      ]
+    },
+    {
       "id": "leg",
       "kind": "intro",
       "title": "大腿と下腿",
@@ -181,6 +215,28 @@
           "cue": "内側の太い脛骨。下の端が内側のくるぶし（内果）です。"
         }
       ]
+    },
+    {
+      "id": "q-shin",
+      "kind": "question",
+      "label": "脛骨と腓骨",
+      "title": "どっちの骨？",
+      "cue": "太さと、内側か外側かを見て答えましょう。",
+      "question": "脛骨をタップしてください。",
+      "tap": {
+        "termId": "tibia"
+      },
+      "why": "内側の太い方が脛骨、外側の細い方が腓骨です。",
+      "wrong": "脛骨は、内側の太い方です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": []
     },
     {
       "id": "thigh",

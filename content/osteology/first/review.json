@@ -1,0 +1,1546 @@
+{
+  "id": "first-review",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "はじめの一歩のまとめ",
+  "minutes": 6,
+  "summary": "大きな骨22語をまとめて",
+  "goal": "大きな骨22語を、名前を見てヒントなしで指せる",
+  "targetIds": [
+    "ulna",
+    "fibula",
+    "sternum",
+    "scapula",
+    "sacrum",
+    "tarsal-bones",
+    "tibia",
+    "radius"
+  ],
+  "contextIds": [
+    "skull",
+    "vertebral-column",
+    "ribs",
+    "hip-bone",
+    "coccyx",
+    "clavicle",
+    "humerus",
+    "carpal-bones",
+    "metacarpals",
+    "phalanges-hand",
+    "femur",
+    "patella",
+    "metatarsals",
+    "phalanges-foot"
+  ],
+  "steps": [
+    {
+      "id": "start",
+      "kind": "intro",
+      "title": "22語をふり返る",
+      "cue": "ここまでに、大きな骨の名前を22語覚えました。まず名前を見ずに試しても、見直してからでもかまいません。",
+      "skipTo": {
+        "label": "見直さずに、まず確かめる",
+        "to": "recall"
+      },
+      "next": "見直す",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "trunk",
+      "kind": "shape",
+      "title": "からだのまん中の骨",
+      "cue": "頭から下へ、順に名前を言いましょう。言えない名前だけ、押して見直せば十分です。",
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs",
+        "sternum",
+        "hip-bone",
+        "sacrum",
+        "coccyx"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "frame": "body",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "arm",
+      "kind": "shape",
+      "title": "肩から手の骨",
+      "cue": "肩から指先へ、順に名前を言いましょう。親指の側が橈骨です。",
+      "names": [
+        "clavicle",
+        "scapula",
+        "humerus",
+        "radius",
+        "ulna",
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "leg",
+      "kind": "shape",
+      "title": "脚から足の骨",
+      "cue": "太ももから指先へ、順に名前を言いましょう。すねの太い方が脛骨です。",
+      "names": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "まとめて確かめる",
+      "cue": "まちがえやすい骨を中心に8問。名前と場所が結びついているか確かめましょう。",
+      "scope": "whole",
+      "view": "front",
+      "frame": "body",
+      "glow": [],
+      "checks": [
+        "c-ulna",
+        "c-fibula",
+        "c-sternum",
+        "c-scapula",
+        "c-sacrum",
+        "c-tarsal",
+        "c-tibia",
+        "c-radius"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "大きな骨22語が、からだの地図になりました。次は、この骨を細かく分け、英語の名前も覚えます。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。",
+        "「大きな骨を5つ探す」は、毎回ちがう5語が出ます。22語をみな自力で指せたら、この段は卒業です（途中で次へ進んでもかまいません）。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "frame": "body"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-ulna",
+      "kind": "point",
+      "targetId": "ulna",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "hint": "肘から手首までの、小指側の骨です。",
+      "feedback": "肘から手首までの、小指側の骨が、尺骨です。",
+      "confusions": {
+        "radius": "そこは橈骨。肘から手首までの、親指側の骨です。尺骨は、肘から手首までの、小指側の骨です。",
+        "humerus": "そこは上腕骨。肩から肘までの1本の骨です。尺骨は、肘から手首までの、小指側の骨です。"
+      },
+      "generic": "尺骨は、肘から手首までの、小指側の骨です。"
+    },
+    {
+      "id": "c-fibula",
+      "kind": "locate",
+      "targetId": "fibula",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "fibula",
+        "tibia",
+        "femur",
+        "patella"
+      ],
+      "hint": "すねの外側の、細い方の骨です。",
+      "feedback": "すねの外側の、細い方の骨が、腓骨です。",
+      "confusions": {
+        "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、すねの外側の、細い方の骨です。",
+        "femur": "大腿骨は、太ももの長い骨です。光っているのは、すねの外側の、細い方の骨です。",
+        "patella": "膝蓋骨は、膝の前の「お皿」です。光っているのは、すねの外側の、細い方の骨です。"
+      },
+      "generic": "腓骨は、すねの外側の、細い方の骨です。"
+    },
+    {
+      "id": "c-sternum",
+      "kind": "locate",
+      "targetId": "sternum",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "ribs",
+        "sternum"
+      ],
+      "choices": [
+        "sternum",
+        "ribs",
+        "clavicle",
+        "vertebral-column"
+      ],
+      "hint": "胸の前のまん中にある、縦に長い骨です。",
+      "feedback": "胸の前のまん中にある、縦に長い骨が、胸骨です。",
+      "confusions": {
+        "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、胸の前のまん中にある、縦に長い骨です。",
+        "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、胸の前のまん中にある、縦に長い骨です。",
+        "vertebral-column": "脊柱は、背中のまん中を縦に通る柱です。光っているのは、胸の前のまん中にある、縦に長い骨です。"
+      },
+      "generic": "胸骨は、胸の前のまん中にある、縦に長い骨です。"
+    },
+    {
+      "id": "c-scapula",
+      "kind": "point",
+      "targetId": "scapula",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "hint": "背中の上の方にある、三角の平たい骨です。",
+      "feedback": "背中の上の方にある、三角の平たい骨が、肩甲骨です。",
+      "confusions": {
+        "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+        "humerus": "そこは上腕骨。肩から肘までの1本の骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+        "clavicle": "そこは鎖骨。首の下から肩の先へ、横に伸びる細い骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+        "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+      },
+      "generic": "肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+    },
+    {
+      "id": "c-sacrum",
+      "kind": "locate",
+      "targetId": "sacrum",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "front"
+      ],
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "choices": [
+        "sacrum",
+        "hip-bone",
+        "coccyx",
+        "femur"
+      ],
+      "hint": "左右の寛骨の間にある、逆三角形の骨です。",
+      "feedback": "左右の寛骨の間にある、逆三角形の骨が、仙骨です。",
+      "confusions": {
+        "hip-bone": "寛骨は、腰の左右にある、大きな平たい骨です。光っているのは、左右の寛骨の間にある、逆三角形の骨です。",
+        "coccyx": "尾骨は、仙骨の先に付く、小さな骨です。光っているのは、左右の寛骨の間にある、逆三角形の骨です。",
+        "femur": "大腿骨は、太ももの長い骨です。光っているのは、左右の寛骨の間にある、逆三角形の骨です。"
+      },
+      "generic": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+    },
+    {
+      "id": "c-tarsal",
+      "kind": "point",
+      "targetId": "tarsal-bones",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "hint": "足首とかかとの7個の骨です。",
+      "feedback": "足首とかかとの7個の骨が、足根骨です。",
+      "confusions": {
+        "metatarsals": "そこは中足骨。足の甲の5本の骨です。足根骨は、足首とかかとの7個の骨です。",
+        "tibia": "そこは脛骨。すねの内側の、太い方の骨です。足根骨は、足首とかかとの7個の骨です。",
+        "fibula": "そこは腓骨。すねの外側の、細い方の骨です。足根骨は、足首とかかとの7個の骨です。"
+      },
+      "generic": "足根骨は、足首とかかとの7個の骨です。"
+    },
+    {
+      "id": "c-tibia",
+      "kind": "point",
+      "targetId": "tibia",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "back"
+      ],
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "hint": "すねの内側の、太い方の骨です。",
+      "feedback": "すねの内側の、太い方の骨が、脛骨です。",
+      "confusions": {
+        "fibula": "そこは腓骨。すねの外側の、細い方の骨です。脛骨は、すねの内側の、太い方の骨です。",
+        "femur": "そこは大腿骨。太ももの長い骨です。脛骨は、すねの内側の、太い方の骨です。",
+        "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。脛骨は、すねの内側の、太い方の骨です。"
+      },
+      "generic": "脛骨は、すねの内側の、太い方の骨です。"
+    },
+    {
+      "id": "c-radius",
+      "kind": "locate",
+      "targetId": "radius",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "choices": [
+        "radius",
+        "ulna",
+        "humerus",
+        "clavicle"
+      ],
+      "hint": "肘から手首までの、親指側の骨です。",
+      "feedback": "肘から手首までの、親指側の骨が、橈骨です。",
+      "confusions": {
+        "ulna": "尺骨は、肘から手首までの、小指側の骨です。光っているのは、肘から手首までの、親指側の骨です。",
+        "humerus": "上腕骨は、肩から肘までの1本の骨です。光っているのは、肘から手首までの、親指側の骨です。",
+        "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、肘から手首までの、親指側の骨です。"
+      },
+      "generic": "橈骨は、肘から手首までの、親指側の骨です。"
+    }
+  ],
+  "practiceBank": {
+    "id": "first22",
+    "title": "大きな骨を5つ探す",
+    "goal": "大きな骨を自力で指した",
+    "terms": [
+      "radius",
+      "tibia",
+      "hip-bone",
+      "sternum",
+      "metacarpals",
+      "femur",
+      "scapula",
+      "ulna",
+      "skull",
+      "fibula",
+      "carpal-bones",
+      "clavicle",
+      "sacrum",
+      "metatarsals",
+      "humerus",
+      "ribs",
+      "patella",
+      "tarsal-bones",
+      "vertebral-column",
+      "phalanges-hand",
+      "coccyx",
+      "phalanges-foot"
+    ],
+    "size": 5,
+    "checks": [
+      {
+        "id": "p-radius-point",
+        "kind": "point",
+        "targetId": "radius",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "hint": "肘から手首までの、親指側の骨です。",
+        "feedback": "肘から手首までの、親指側の骨が、橈骨です。",
+        "confusions": {
+          "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。橈骨は、肘から手首までの、親指側の骨です。",
+          "humerus": "そこは上腕骨。肩から肘までの1本の骨です。橈骨は、肘から手首までの、親指側の骨です。"
+        },
+        "generic": "橈骨は、肘から手首までの、親指側の骨です。"
+      },
+      {
+        "id": "p-radius-locate",
+        "kind": "locate",
+        "targetId": "radius",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "choices": [
+          "radius",
+          "ulna",
+          "fibula"
+        ],
+        "hint": "肘から手首までの、親指側の骨です。",
+        "feedback": "肘から手首までの、親指側の骨が、橈骨です。",
+        "confusions": {
+          "ulna": "尺骨は、肘から手首までの、小指側の骨です。光っているのは、肘から手首までの、親指側の骨です。",
+          "fibula": "腓骨は、すねの外側の、細い方の骨です。光っているのは、肘から手首までの、親指側の骨です。"
+        },
+        "generic": "橈骨は、肘から手首までの、親指側の骨です。"
+      },
+      {
+        "id": "p-tibia-point",
+        "kind": "point",
+        "targetId": "tibia",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "back"
+        ],
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "hint": "すねの内側の、太い方の骨です。",
+        "feedback": "すねの内側の、太い方の骨が、脛骨です。",
+        "confusions": {
+          "fibula": "そこは腓骨。すねの外側の、細い方の骨です。脛骨は、すねの内側の、太い方の骨です。",
+          "femur": "そこは大腿骨。太ももの長い骨です。脛骨は、すねの内側の、太い方の骨です。",
+          "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。脛骨は、すねの内側の、太い方の骨です。"
+        },
+        "generic": "脛骨は、すねの内側の、太い方の骨です。"
+      },
+      {
+        "id": "p-tibia-locate",
+        "kind": "locate",
+        "targetId": "tibia",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight",
+          "back"
+        ],
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "choices": [
+          "tibia",
+          "fibula",
+          "radius"
+        ],
+        "hint": "すねの内側の、太い方の骨です。",
+        "feedback": "すねの内側の、太い方の骨が、脛骨です。",
+        "confusions": {
+          "fibula": "腓骨は、すねの外側の、細い方の骨です。光っているのは、すねの内側の、太い方の骨です。",
+          "radius": "橈骨は、肘から手首までの、親指側の骨です。光っているのは、すねの内側の、太い方の骨です。"
+        },
+        "generic": "脛骨は、すねの内側の、太い方の骨です。"
+      },
+      {
+        "id": "p-hip-bone-point",
+        "kind": "point",
+        "targetId": "hip-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "sacrum"
+        ],
+        "hint": "腰の左右にある、大きな平たい骨です。",
+        "feedback": "腰の左右にある、大きな平たい骨が、寛骨です。",
+        "confusions": {
+          "sacrum": "そこは仙骨。左右の寛骨の間にある、逆三角形の骨です。寛骨は、腰の左右にある、大きな平たい骨です。",
+          "femur": "そこは大腿骨。太ももの長い骨です。寛骨は、腰の左右にある、大きな平たい骨です。",
+          "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。寛骨は、腰の左右にある、大きな平たい骨です。"
+        },
+        "generic": "寛骨は、腰の左右にある、大きな平たい骨です。"
+      },
+      {
+        "id": "p-hip-bone-locate",
+        "kind": "locate",
+        "targetId": "hip-bone",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "frontRight"
+        ],
+        "focus": [
+          "hip-bone",
+          "sacrum"
+        ],
+        "choices": [
+          "hip-bone",
+          "sacrum",
+          "femur"
+        ],
+        "hint": "腰の左右にある、大きな平たい骨です。",
+        "feedback": "腰の左右にある、大きな平たい骨が、寛骨です。",
+        "confusions": {
+          "sacrum": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。光っているのは、腰の左右にある、大きな平たい骨です。",
+          "femur": "大腿骨は、太ももの長い骨です。光っているのは、腰の左右にある、大きな平たい骨です。"
+        },
+        "generic": "寛骨は、腰の左右にある、大きな平たい骨です。"
+      },
+      {
+        "id": "p-sternum-point",
+        "kind": "point",
+        "targetId": "sternum",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "ribs",
+          "sternum"
+        ],
+        "hint": "胸の前のまん中にある、縦に長い骨です。",
+        "feedback": "胸の前のまん中にある、縦に長い骨が、胸骨です。",
+        "confusions": {
+          "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。胸骨は、胸の前のまん中にある、縦に長い骨です。",
+          "clavicle": "そこは鎖骨。首の下から肩の先へ、横に伸びる細い骨です。胸骨は、胸の前のまん中にある、縦に長い骨です。",
+          "costal-cartilages": "そこは肋骨と胸骨をつなぐ、やわらかい部分（肋軟骨）です。胸骨は、そのすぐ内側のまん中の骨です。"
+        },
+        "generic": "胸骨は、胸の前のまん中にある、縦に長い骨です。"
+      },
+      {
+        "id": "p-sternum-locate",
+        "kind": "locate",
+        "targetId": "sternum",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "ribs",
+          "sternum"
+        ],
+        "choices": [
+          "sternum",
+          "ribs",
+          "clavicle"
+        ],
+        "hint": "胸の前のまん中にある、縦に長い骨です。",
+        "feedback": "胸の前のまん中にある、縦に長い骨が、胸骨です。",
+        "confusions": {
+          "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、胸の前のまん中にある、縦に長い骨です。",
+          "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、胸の前のまん中にある、縦に長い骨です。"
+        },
+        "generic": "胸骨は、胸の前のまん中にある、縦に長い骨です。"
+      },
+      {
+        "id": "p-metacarpals-point",
+        "kind": "point",
+        "targetId": "metacarpals",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "hint": "手のひらの中の5本の骨です。",
+        "feedback": "手のひらの中の5本の骨が、中手骨です。",
+        "confusions": {
+          "carpal-bones": "そこは手根骨。手首にある8個の小さな骨です。中手骨は、手のひらの中の5本の骨です。",
+          "phalanges-hand": "そこは指骨（手）。手の指の骨です。中手骨は、手のひらの中の5本の骨です。"
+        },
+        "generic": "中手骨は、手のひらの中の5本の骨です。"
+      },
+      {
+        "id": "p-metacarpals-locate",
+        "kind": "locate",
+        "targetId": "metacarpals",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "choices": [
+          "metacarpals",
+          "metatarsals",
+          "carpal-bones"
+        ],
+        "hint": "手のひらの中の5本の骨です。",
+        "feedback": "手のひらの中の5本の骨が、中手骨です。",
+        "confusions": {
+          "metatarsals": "中足骨は、足の甲の5本の骨です。光っているのは、手のひらの中の5本の骨です。",
+          "carpal-bones": "手根骨は、手首にある8個の小さな骨です。光っているのは、手のひらの中の5本の骨です。"
+        },
+        "generic": "中手骨は、手のひらの中の5本の骨です。"
+      },
+      {
+        "id": "p-femur-point",
+        "kind": "point",
+        "targetId": "femur",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "back"
+        ],
+        "focus": [
+          "femur",
+          "tibia",
+          "fibula"
+        ],
+        "side": "right",
+        "hint": "太ももの長い骨です。",
+        "feedback": "太ももの長い骨が、大腿骨です。",
+        "confusions": {
+          "tibia": "そこは脛骨。すねの内側の、太い方の骨です。大腿骨は、太ももの長い骨です。",
+          "patella": "そこは膝蓋骨。膝の前の「お皿」です。大腿骨は、太ももの長い骨です。",
+          "hip-bone": "そこは寛骨。腰の左右にある、大きな平たい骨です。大腿骨は、太ももの長い骨です。",
+          "fibula": "そこは腓骨。すねの外側の、細い方の骨です。大腿骨は、太ももの長い骨です。"
+        },
+        "generic": "大腿骨は、太ももの長い骨です。"
+      },
+      {
+        "id": "p-femur-locate",
+        "kind": "locate",
+        "targetId": "femur",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "back"
+        ],
+        "focus": [
+          "femur",
+          "tibia",
+          "fibula"
+        ],
+        "side": "right",
+        "choices": [
+          "femur",
+          "humerus",
+          "tibia"
+        ],
+        "hint": "太ももの長い骨です。",
+        "feedback": "太ももの長い骨が、大腿骨です。",
+        "confusions": {
+          "humerus": "上腕骨は、肩から肘までの1本の骨です。光っているのは、太ももの長い骨です。",
+          "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、太ももの長い骨です。"
+        },
+        "generic": "大腿骨は、太ももの長い骨です。"
+      },
+      {
+        "id": "p-scapula-point",
+        "kind": "point",
+        "targetId": "scapula",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "hint": "背中の上の方にある、三角の平たい骨です。",
+        "feedback": "背中の上の方にある、三角の平たい骨が、肩甲骨です。",
+        "confusions": {
+          "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+          "humerus": "そこは上腕骨。肩から肘までの1本の骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+          "clavicle": "そこは鎖骨。首の下から肩の先へ、横に伸びる細い骨です。肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+          "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+        },
+        "generic": "肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+      },
+      {
+        "id": "p-scapula-locate",
+        "kind": "locate",
+        "targetId": "scapula",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight"
+        ],
+        "focus": [
+          "pectoral-girdle",
+          "humerus",
+          "ribs"
+        ],
+        "choices": [
+          "scapula",
+          "clavicle",
+          "ribs"
+        ],
+        "hint": "背中の上の方にある、三角の平たい骨です。",
+        "feedback": "背中の上の方にある、三角の平たい骨が、肩甲骨です。",
+        "confusions": {
+          "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、背中の上の方にある、三角の平たい骨です。",
+          "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、背中の上の方にある、三角の平たい骨です。"
+        },
+        "generic": "肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+      },
+      {
+        "id": "p-ulna-point",
+        "kind": "point",
+        "targetId": "ulna",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "hint": "肘から手首までの、小指側の骨です。",
+        "feedback": "肘から手首までの、小指側の骨が、尺骨です。",
+        "confusions": {
+          "radius": "そこは橈骨。肘から手首までの、親指側の骨です。尺骨は、肘から手首までの、小指側の骨です。",
+          "humerus": "そこは上腕骨。肩から肘までの1本の骨です。尺骨は、肘から手首までの、小指側の骨です。"
+        },
+        "generic": "尺骨は、肘から手首までの、小指側の骨です。"
+      },
+      {
+        "id": "p-ulna-locate",
+        "kind": "locate",
+        "targetId": "ulna",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "choices": [
+          "ulna",
+          "radius",
+          "tibia"
+        ],
+        "hint": "肘から手首までの、小指側の骨です。",
+        "feedback": "肘から手首までの、小指側の骨が、尺骨です。",
+        "confusions": {
+          "radius": "橈骨は、肘から手首までの、親指側の骨です。光っているのは、肘から手首までの、小指側の骨です。",
+          "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、肘から手首までの、小指側の骨です。"
+        },
+        "generic": "尺骨は、肘から手首までの、小指側の骨です。"
+      },
+      {
+        "id": "p-skull-point",
+        "kind": "point",
+        "targetId": "skull",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "back",
+          "right"
+        ],
+        "focus": [
+          "skull",
+          "ribs"
+        ],
+        "hint": "頭と顔の骨です。",
+        "feedback": "頭と顔の骨が、頭蓋です。",
+        "confusions": {
+          "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。頭蓋は、頭と顔の骨です。"
+        },
+        "generic": "頭蓋は、頭と顔の骨です。"
+      },
+      {
+        "id": "p-skull-locate",
+        "kind": "locate",
+        "targetId": "skull",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "back",
+          "right"
+        ],
+        "focus": [
+          "skull",
+          "ribs"
+        ],
+        "choices": [
+          "skull",
+          "ribs",
+          "vertebral-column"
+        ],
+        "hint": "頭と顔の骨です。",
+        "feedback": "頭と顔の骨が、頭蓋です。",
+        "confusions": {
+          "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、頭と顔の骨です。",
+          "vertebral-column": "脊柱は、背中のまん中を縦に通る柱です。光っているのは、頭と顔の骨です。"
+        },
+        "generic": "頭蓋は、頭と顔の骨です。"
+      },
+      {
+        "id": "p-fibula-point",
+        "kind": "point",
+        "targetId": "fibula",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "back"
+        ],
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "hint": "すねの外側の、細い方の骨です。",
+        "feedback": "すねの外側の、細い方の骨が、腓骨です。",
+        "confusions": {
+          "tibia": "そこは脛骨。すねの内側の、太い方の骨です。腓骨は、すねの外側の、細い方の骨です。",
+          "femur": "そこは大腿骨。太ももの長い骨です。腓骨は、すねの外側の、細い方の骨です。",
+          "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。腓骨は、すねの外側の、細い方の骨です。"
+        },
+        "generic": "腓骨は、すねの外側の、細い方の骨です。"
+      },
+      {
+        "id": "p-fibula-locate",
+        "kind": "locate",
+        "targetId": "fibula",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "right",
+          "back"
+        ],
+        "focus": [
+          "tibia",
+          "fibula",
+          "tarsal-bones"
+        ],
+        "side": "right",
+        "choices": [
+          "fibula",
+          "tibia",
+          "ulna"
+        ],
+        "hint": "すねの外側の、細い方の骨です。",
+        "feedback": "すねの外側の、細い方の骨が、腓骨です。",
+        "confusions": {
+          "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、すねの外側の、細い方の骨です。",
+          "ulna": "尺骨は、肘から手首までの、小指側の骨です。光っているのは、すねの外側の、細い方の骨です。"
+        },
+        "generic": "腓骨は、すねの外側の、細い方の骨です。"
+      },
+      {
+        "id": "p-carpal-bones-point",
+        "kind": "point",
+        "targetId": "carpal-bones",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "hint": "手首にある8個の小さな骨です。",
+        "feedback": "手首にある8個の小さな骨が、手根骨です。",
+        "confusions": {
+          "metacarpals": "そこは中手骨。手のひらの中の5本の骨です。手根骨は、手首にある8個の小さな骨です。",
+          "radius": "そこは橈骨。肘から手首までの、親指側の骨です。手根骨は、手首にある8個の小さな骨です。",
+          "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。手根骨は、手首にある8個の小さな骨です。"
+        },
+        "generic": "手根骨は、手首にある8個の小さな骨です。"
+      },
+      {
+        "id": "p-carpal-bones-locate",
+        "kind": "locate",
+        "targetId": "carpal-bones",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "choices": [
+          "carpal-bones",
+          "tarsal-bones",
+          "metacarpals"
+        ],
+        "hint": "手首にある8個の小さな骨です。",
+        "feedback": "手首にある8個の小さな骨が、手根骨です。",
+        "confusions": {
+          "tarsal-bones": "足根骨は、足首とかかとの7個の骨です。光っているのは、手首にある8個の小さな骨です。",
+          "metacarpals": "中手骨は、手のひらの中の5本の骨です。光っているのは、手首にある8個の小さな骨です。"
+        },
+        "generic": "手根骨は、手首にある8個の小さな骨です。"
+      },
+      {
+        "id": "p-clavicle-point",
+        "kind": "point",
+        "targetId": "clavicle",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "pectoral-girdle"
+        ],
+        "hint": "首の下から肩の先へ、横に伸びる細い骨です。",
+        "feedback": "首の下から肩の先へ、横に伸びる細い骨が、鎖骨です。",
+        "confusions": {
+          "scapula": "そこは肩甲骨。背中の上の方にある、三角の平たい骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+          "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+          "sternum": "そこは胸骨。胸の前のまん中にある、縦に長い骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+          "humerus": "そこは上腕骨。肩から肘までの1本の骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。"
+        },
+        "generic": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。"
+      },
+      {
+        "id": "p-clavicle-locate",
+        "kind": "locate",
+        "targetId": "clavicle",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "pectoral-girdle"
+        ],
+        "choices": [
+          "clavicle",
+          "scapula",
+          "sternum"
+        ],
+        "hint": "首の下から肩の先へ、横に伸びる細い骨です。",
+        "feedback": "首の下から肩の先へ、横に伸びる細い骨が、鎖骨です。",
+        "confusions": {
+          "scapula": "肩甲骨は、背中の上の方にある、三角の平たい骨です。光っているのは、首の下から肩の先へ、横に伸びる細い骨です。",
+          "sternum": "胸骨は、胸の前のまん中にある、縦に長い骨です。光っているのは、首の下から肩の先へ、横に伸びる細い骨です。"
+        },
+        "generic": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。"
+      },
+      {
+        "id": "p-sacrum-point",
+        "kind": "point",
+        "targetId": "sacrum",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "front"
+        ],
+        "focus": [
+          "hip-bone",
+          "sacrum"
+        ],
+        "hint": "左右の寛骨の間にある、逆三角形の骨です。",
+        "feedback": "左右の寛骨の間にある、逆三角形の骨が、仙骨です。",
+        "confusions": {
+          "hip-bone": "そこは寛骨。腰の左右にある、大きな平たい骨です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。",
+          "coccyx": "そこは尾骨。仙骨の先に付く、小さな骨です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。",
+          "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+        },
+        "generic": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+      },
+      {
+        "id": "p-sacrum-locate",
+        "kind": "locate",
+        "targetId": "sacrum",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "front"
+        ],
+        "focus": [
+          "hip-bone",
+          "sacrum"
+        ],
+        "choices": [
+          "sacrum",
+          "hip-bone",
+          "coccyx"
+        ],
+        "hint": "左右の寛骨の間にある、逆三角形の骨です。",
+        "feedback": "左右の寛骨の間にある、逆三角形の骨が、仙骨です。",
+        "confusions": {
+          "hip-bone": "寛骨は、腰の左右にある、大きな平たい骨です。光っているのは、左右の寛骨の間にある、逆三角形の骨です。",
+          "coccyx": "尾骨は、仙骨の先に付く、小さな骨です。光っているのは、左右の寛骨の間にある、逆三角形の骨です。"
+        },
+        "generic": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。"
+      },
+      {
+        "id": "p-metatarsals-point",
+        "kind": "point",
+        "targetId": "metatarsals",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "hint": "足の甲の5本の骨です。",
+        "feedback": "足の甲の5本の骨が、中足骨です。",
+        "confusions": {
+          "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。中足骨は、足の甲の5本の骨です。",
+          "phalanges-foot": "そこは指骨（足）。足の指の骨です。中足骨は、足の甲の5本の骨です。"
+        },
+        "generic": "中足骨は、足の甲の5本の骨です。"
+      },
+      {
+        "id": "p-metatarsals-locate",
+        "kind": "locate",
+        "targetId": "metatarsals",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "choices": [
+          "metatarsals",
+          "metacarpals",
+          "tarsal-bones"
+        ],
+        "hint": "足の甲の5本の骨です。",
+        "feedback": "足の甲の5本の骨が、中足骨です。",
+        "confusions": {
+          "metacarpals": "中手骨は、手のひらの中の5本の骨です。光っているのは、足の甲の5本の骨です。",
+          "tarsal-bones": "足根骨は、足首とかかとの7個の骨です。光っているのは、足の甲の5本の骨です。"
+        },
+        "generic": "中足骨は、足の甲の5本の骨です。"
+      },
+      {
+        "id": "p-humerus-point",
+        "kind": "point",
+        "targetId": "humerus",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "right"
+        ],
+        "focus": [
+          "humerus",
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "hint": "肩から肘までの1本の骨です。",
+        "feedback": "肩から肘までの1本の骨が、上腕骨です。",
+        "confusions": {
+          "radius": "そこは橈骨。肘から手首までの、親指側の骨です。上腕骨は、肩から肘までの1本の骨です。",
+          "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。上腕骨は、肩から肘までの1本の骨です。",
+          "scapula": "そこは肩甲骨。背中の上の方にある、三角の平たい骨です。上腕骨は、肩から肘までの1本の骨です。"
+        },
+        "generic": "上腕骨は、肩から肘までの1本の骨です。"
+      },
+      {
+        "id": "p-humerus-locate",
+        "kind": "locate",
+        "targetId": "humerus",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back",
+          "right"
+        ],
+        "focus": [
+          "humerus",
+          "radius",
+          "ulna"
+        ],
+        "side": "right",
+        "choices": [
+          "humerus",
+          "femur",
+          "ulna"
+        ],
+        "hint": "肩から肘までの1本の骨です。",
+        "feedback": "肩から肘までの1本の骨が、上腕骨です。",
+        "confusions": {
+          "femur": "大腿骨は、太ももの長い骨です。光っているのは、肩から肘までの1本の骨です。",
+          "ulna": "尺骨は、肘から手首までの、小指側の骨です。光っているのは、肩から肘までの1本の骨です。"
+        },
+        "generic": "上腕骨は、肩から肘までの1本の骨です。"
+      },
+      {
+        "id": "p-ribs-point",
+        "kind": "point",
+        "targetId": "ribs",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "front",
+          "back"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "hint": "胸を左右から囲む、弓の形の骨です。",
+        "feedback": "胸を左右から囲む、弓の形の骨が、肋骨です。",
+        "confusions": {
+          "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。肋骨は、胸を左右から囲む、弓の形の骨です。",
+          "sternum": "そこは胸骨。胸の前のまん中にある、縦に長い骨です。肋骨は、胸を左右から囲む、弓の形の骨です。",
+          "scapula": "そこは肩甲骨。背中の上の方にある、三角の平たい骨です。肋骨は、胸を左右から囲む、弓の形の骨です。",
+          "clavicle": "そこは鎖骨。首の下から肩の先へ、横に伸びる細い骨です。肋骨は、胸を左右から囲む、弓の形の骨です。",
+          "costal-cartilages": "そこは肋骨の前の先に付く、やわらかい部分（肋軟骨）です。肋骨は、その後ろに続く弓の形の骨です。"
+        },
+        "generic": "肋骨は、胸を左右から囲む、弓の形の骨です。"
+      },
+      {
+        "id": "p-ribs-locate",
+        "kind": "locate",
+        "targetId": "ribs",
+        "scope": "whole",
+        "view": "frontRight",
+        "practiceViews": [
+          "front",
+          "back"
+        ],
+        "focus": [
+          "thoracic-cage"
+        ],
+        "choices": [
+          "ribs",
+          "sternum",
+          "clavicle"
+        ],
+        "hint": "胸を左右から囲む、弓の形の骨です。",
+        "feedback": "胸を左右から囲む、弓の形の骨が、肋骨です。",
+        "confusions": {
+          "sternum": "胸骨は、胸の前のまん中にある、縦に長い骨です。光っているのは、胸を左右から囲む、弓の形の骨です。",
+          "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、胸を左右から囲む、弓の形の骨です。"
+        },
+        "generic": "肋骨は、胸を左右から囲む、弓の形の骨です。"
+      },
+      {
+        "id": "p-patella-point",
+        "kind": "point",
+        "targetId": "patella",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "patella"
+        ],
+        "side": "right",
+        "zoom": 1.5,
+        "hint": "膝の前の「お皿」です。",
+        "feedback": "膝の前の「お皿」が、膝蓋骨です。",
+        "confusions": {
+          "femur": "そこは大腿骨。太ももの長い骨です。膝蓋骨は、膝の前の「お皿」です。",
+          "tibia": "そこは脛骨。すねの内側の、太い方の骨です。膝蓋骨は、膝の前の「お皿」です。"
+        },
+        "generic": "膝蓋骨は、膝の前の「お皿」です。"
+      },
+      {
+        "id": "p-patella-locate",
+        "kind": "locate",
+        "targetId": "patella",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "frontRight"
+        ],
+        "focus": [
+          "patella"
+        ],
+        "side": "right",
+        "zoom": 1.5,
+        "choices": [
+          "patella",
+          "tibia",
+          "femur"
+        ],
+        "hint": "膝の前の「お皿」です。",
+        "feedback": "膝の前の「お皿」が、膝蓋骨です。",
+        "confusions": {
+          "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、膝の前の「お皿」です。",
+          "femur": "大腿骨は、太ももの長い骨です。光っているのは、膝の前の「お皿」です。"
+        },
+        "generic": "膝蓋骨は、膝の前の「お皿」です。"
+      },
+      {
+        "id": "p-tarsal-bones-point",
+        "kind": "point",
+        "targetId": "tarsal-bones",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "above",
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "hint": "足首とかかとの7個の骨です。",
+        "feedback": "足首とかかとの7個の骨が、足根骨です。",
+        "confusions": {
+          "metatarsals": "そこは中足骨。足の甲の5本の骨です。足根骨は、足首とかかとの7個の骨です。",
+          "tibia": "そこは脛骨。すねの内側の、太い方の骨です。足根骨は、足首とかかとの7個の骨です。",
+          "fibula": "そこは腓骨。すねの外側の、細い方の骨です。足根骨は、足首とかかとの7個の骨です。"
+        },
+        "generic": "足根骨は、足首とかかとの7個の骨です。"
+      },
+      {
+        "id": "p-tarsal-bones-locate",
+        "kind": "locate",
+        "targetId": "tarsal-bones",
+        "scope": "whole",
+        "view": "right",
+        "practiceViews": [
+          "above",
+          "frontRight"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "choices": [
+          "tarsal-bones",
+          "carpal-bones",
+          "metatarsals"
+        ],
+        "hint": "足首とかかとの7個の骨です。",
+        "feedback": "足首とかかとの7個の骨が、足根骨です。",
+        "confusions": {
+          "carpal-bones": "手根骨は、手首にある8個の小さな骨です。光っているのは、足首とかかとの7個の骨です。",
+          "metatarsals": "中足骨は、足の甲の5本の骨です。光っているのは、足首とかかとの7個の骨です。"
+        },
+        "generic": "足根骨は、足首とかかとの7個の骨です。"
+      },
+      {
+        "id": "p-vertebral-column-point",
+        "kind": "point",
+        "targetId": "vertebral-column",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "focus": [
+          "vertebral-column"
+        ],
+        "hint": "背中のまん中を縦に通る柱です。",
+        "feedback": "背中のまん中を縦に通る柱が、脊柱です。",
+        "confusions": {
+          "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。脊柱は、背中のまん中を縦に通る柱です。",
+          "skull": "そこは頭蓋。頭と顔の骨です。脊柱は、背中のまん中を縦に通る柱です。"
+        },
+        "generic": "脊柱は、背中のまん中を縦に通る柱です。"
+      },
+      {
+        "id": "p-vertebral-column-locate",
+        "kind": "locate",
+        "targetId": "vertebral-column",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "right",
+          "backRight"
+        ],
+        "focus": [
+          "vertebral-column"
+        ],
+        "choices": [
+          "vertebral-column",
+          "ribs",
+          "sternum"
+        ],
+        "hint": "背中のまん中を縦に通る柱です。",
+        "feedback": "背中のまん中を縦に通る柱が、脊柱です。",
+        "confusions": {
+          "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、背中のまん中を縦に通る柱です。",
+          "sternum": "胸骨は、胸の前のまん中にある、縦に長い骨です。光っているのは、背中のまん中を縦に通る柱です。"
+        },
+        "generic": "脊柱は、背中のまん中を縦に通る柱です。"
+      },
+      {
+        "id": "p-phalanges-hand-point",
+        "kind": "point",
+        "targetId": "phalanges-hand",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "hint": "手の指の骨です。",
+        "feedback": "手の指の骨が、指骨（手）です。",
+        "confusions": {
+          "metacarpals": "そこは中手骨。手のひらの中の5本の骨です。指骨（手）は、手の指の骨です。",
+          "carpal-bones": "そこは手根骨。手首にある8個の小さな骨です。指骨（手）は、手の指の骨です。"
+        },
+        "generic": "指骨（手）は、手の指の骨です。"
+      },
+      {
+        "id": "p-phalanges-hand-locate",
+        "kind": "locate",
+        "targetId": "phalanges-hand",
+        "scope": "whole",
+        "view": "front",
+        "practiceViews": [
+          "back"
+        ],
+        "focus": [
+          "carpal-bones",
+          "metacarpals",
+          "phalanges-hand"
+        ],
+        "side": "right",
+        "choices": [
+          "phalanges-hand",
+          "metacarpals",
+          "carpal-bones"
+        ],
+        "hint": "手の指の骨です。",
+        "feedback": "手の指の骨が、指骨（手）です。",
+        "confusions": {
+          "metacarpals": "中手骨は、手のひらの中の5本の骨です。光っているのは、手の指の骨です。",
+          "carpal-bones": "手根骨は、手首にある8個の小さな骨です。光っているのは、手の指の骨です。"
+        },
+        "generic": "指骨（手）は、手の指の骨です。"
+      },
+      {
+        "id": "p-coccyx-point",
+        "kind": "point",
+        "targetId": "coccyx",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight"
+        ],
+        "focus": [
+          "sacrum",
+          "coccyx"
+        ],
+        "hint": "仙骨の先に付く、小さな骨です。",
+        "feedback": "仙骨の先に付く、小さな骨が、尾骨です。",
+        "confusions": {
+          "sacrum": "そこは仙骨。左右の寛骨の間にある、逆三角形の骨です。尾骨は、仙骨の先に付く、小さな骨です。"
+        },
+        "generic": "尾骨は、仙骨の先に付く、小さな骨です。"
+      },
+      {
+        "id": "p-coccyx-locate",
+        "kind": "locate",
+        "targetId": "coccyx",
+        "scope": "whole",
+        "view": "back",
+        "practiceViews": [
+          "backRight"
+        ],
+        "focus": [
+          "sacrum",
+          "coccyx"
+        ],
+        "choices": [
+          "coccyx",
+          "sacrum",
+          "hip-bone"
+        ],
+        "hint": "仙骨の先に付く、小さな骨です。",
+        "feedback": "仙骨の先に付く、小さな骨が、尾骨です。",
+        "confusions": {
+          "sacrum": "仙骨は、左右の寛骨の間にある、逆三角形の骨です。光っているのは、仙骨の先に付く、小さな骨です。",
+          "hip-bone": "寛骨は、腰の左右にある、大きな平たい骨です。光っているのは、仙骨の先に付く、小さな骨です。"
+        },
+        "generic": "尾骨は、仙骨の先に付く、小さな骨です。"
+      },
+      {
+        "id": "p-phalanges-foot-point",
+        "kind": "point",
+        "targetId": "phalanges-foot",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "front"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "hint": "足の指の骨です。",
+        "feedback": "足の指の骨が、指骨（足）です。",
+        "confusions": {
+          "metatarsals": "そこは中足骨。足の甲の5本の骨です。指骨（足）は、足の指の骨です。",
+          "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。指骨（足）は、足の指の骨です。"
+        },
+        "generic": "指骨（足）は、足の指の骨です。"
+      },
+      {
+        "id": "p-phalanges-foot-locate",
+        "kind": "locate",
+        "targetId": "phalanges-foot",
+        "scope": "whole",
+        "view": "above",
+        "practiceViews": [
+          "front"
+        ],
+        "focus": [
+          "tarsal-bones",
+          "metatarsals",
+          "phalanges-foot"
+        ],
+        "side": "right",
+        "choices": [
+          "phalanges-foot",
+          "metatarsals",
+          "tarsal-bones"
+        ],
+        "hint": "足の指の骨です。",
+        "feedback": "足の指の骨が、指骨（足）です。",
+        "confusions": {
+          "metatarsals": "中足骨は、足の甲の5本の骨です。光っているのは、足の指の骨です。",
+          "tarsal-bones": "足根骨は、足首とかかとの7個の骨です。光っているのは、足の指の骨です。"
+        },
+        "generic": "指骨（足）は、足の指の骨です。"
+      }
+    ]
+  }
+}

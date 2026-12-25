@@ -1,0 +1,291 @@
+{
+  "id": "first-hand",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手の骨（3つの集まり）",
+  "minutes": 4,
+  "summary": "手根骨・中手骨・指骨",
+  "goal": "手根骨・中手骨・指骨を、名前を見て指せる",
+  "targetIds": [
+    "carpal-bones",
+    "metacarpals",
+    "phalanges-hand"
+  ],
+  "contextIds": [
+    "sacrum",
+    "skull",
+    "vertebral-column",
+    "ribs",
+    "humerus",
+    "radius",
+    "ulna",
+    "femur",
+    "patella",
+    "tibia",
+    "fibula",
+    "clavicle",
+    "scapula",
+    "sternum",
+    "hip-bone",
+    "coccyx"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：仙骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。からだを後ろから見ています。",
+      "question": "仙骨をタップしてください。",
+      "tap": {
+        "termId": "sacrum"
+      },
+      "why": "左右の寛骨の間にある、逆三角形の骨が、仙骨です。",
+      "wrong": "仙骨は、左右の寛骨の間にはまる、逆三角形の骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": []
+    },
+    {
+      "id": "carpal",
+      "kind": "intro",
+      "targetId": "carpal-bones",
+      "title": "手首の骨",
+      "cue": "手首には、小さな骨が8個集まっています。まとめて「手根骨」です。",
+      "touch": "手のひらの付け根を押しましょう。親指側と小指側に、固い所があります。",
+      "memo": "「手根」は、手の根もと。手首のことです。",
+      "more": [
+        "8個の1つ1つにも名前があります。それは「全身をめぐる」の「手の骨」で覚えます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "carpal-bones"
+      ]
+    },
+    {
+      "id": "metacarpal",
+      "kind": "intro",
+      "targetId": "metacarpals",
+      "title": "手のひらの骨",
+      "cue": "手のひらの中に並ぶ5本の骨が「中手骨」です。",
+      "touch": "こぶしを握りましょう。手の甲に並ぶ山が、中手骨の先の端です。",
+      "memo": "「中手」は、手のまん中。手首と指の間です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "metacarpals"
+      ]
+    },
+    {
+      "id": "q-metacarpal",
+      "kind": "question",
+      "label": "中手骨",
+      "title": "すぐに思い出す",
+      "cue": "手のひらの骨をさがしましょう。",
+      "question": "中手骨をタップしてください。",
+      "tap": {
+        "termId": "metacarpals"
+      },
+      "why": "手のひらの中の5本の骨が、中手骨です。",
+      "wrong": "中手骨は、手首の小さな骨と、指の骨の間に並ぶ5本です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
+      "id": "finger",
+      "kind": "intro",
+      "targetId": "phalanges-hand",
+      "title": "指の骨",
+      "cue": "指の中の骨を、まとめて「指骨」と言います。",
+      "touch": "指を1本曲げてみましょう。折れ曲がる所が、骨と骨の境目です。",
+      "memo": "指の骨だから、指骨。そのままです。",
+      "more": [
+        "親指は2個、ほかの指は3個ずつ。片手で14個あります。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "phalanges-hand"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "手首から指先へ",
+      "cue": "手首に近い方から、手根骨・中手骨・指骨の順です。色を消して、手首から順に言いましょう。",
+      "names": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-carpal",
+        "c-metacarpal",
+        "c-finger"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "手首が手根骨、手のひらが中手骨、指が指骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-carpal",
+      "kind": "point",
+      "targetId": "carpal-bones",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "hint": "手首にある8個の小さな骨です。",
+      "feedback": "手首にある8個の小さな骨が、手根骨です。",
+      "confusions": {
+        "metacarpals": "そこは中手骨。手のひらの中の5本の骨です。手根骨は、手首にある8個の小さな骨です。",
+        "radius": "そこは橈骨。肘から手首までの、親指側の骨です。手根骨は、手首にある8個の小さな骨です。",
+        "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。手根骨は、手首にある8個の小さな骨です。"
+      },
+      "generic": "手根骨は、手首にある8個の小さな骨です。"
+    },
+    {
+      "id": "c-metacarpal",
+      "kind": "locate",
+      "targetId": "metacarpals",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "choices": [
+        "metacarpals",
+        "carpal-bones",
+        "phalanges-hand"
+      ],
+      "hint": "手のひらの中の5本の骨です。",
+      "feedback": "手のひらの中の5本の骨が、中手骨です。",
+      "confusions": {
+        "carpal-bones": "手根骨は、手首にある8個の小さな骨です。光っているのは、手のひらの中の5本の骨です。",
+        "phalanges-hand": "指骨（手）は、手の指の骨です。光っているのは、手のひらの中の5本の骨です。"
+      },
+      "generic": "中手骨は、手のひらの中の5本の骨です。"
+    },
+    {
+      "id": "c-finger",
+      "kind": "point",
+      "targetId": "phalanges-hand",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "hint": "手の指の骨です。",
+      "feedback": "手の指の骨が、指骨（手）です。",
+      "confusions": {
+        "metacarpals": "そこは中手骨。手のひらの中の5本の骨です。指骨（手）は、手の指の骨です。",
+        "carpal-bones": "そこは手根骨。手首にある8個の小さな骨です。指骨（手）は、手の指の骨です。"
+      },
+      "generic": "指骨（手）は、手の指の骨です。"
+    }
+  ]
+}

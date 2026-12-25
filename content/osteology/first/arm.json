@@ -1,0 +1,286 @@
+{
+  "id": "first-arm",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "腕の骨",
+  "minutes": 4,
+  "summary": "上腕骨・橈骨・尺骨",
+  "goal": "上腕骨・橈骨・尺骨を、名前を見て指せる",
+  "targetIds": [
+    "humerus",
+    "radius",
+    "ulna"
+  ],
+  "contextIds": [
+    "vertebral-column",
+    "skull",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：脊柱",
+      "title": "前回の骨",
+      "cue": "新しい骨の前に、前回の骨を1つ思い出しましょう。",
+      "question": "脊柱をタップしてください。",
+      "tap": {
+        "termId": "vertebral-column"
+      },
+      "why": "背中のまん中を縦に通る柱が、脊柱です。",
+      "wrong": "脊柱は、背中のまん中を縦に通る柱です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": []
+    },
+    {
+      "id": "humerus",
+      "kind": "intro",
+      "targetId": "humerus",
+      "title": "二の腕の骨",
+      "cue": "肩から肘（ひじ）までに、長い骨が1本あります。これが「上腕骨」です。",
+      "touch": "肘のすぐ上を、両側から指ではさみましょう。固い出っ張りが、上腕骨の下の端です。",
+      "memo": "「上腕」は、腕の上の方。肩から肘までのことです。",
+      "more": [
+        "肘から手首までは「前腕（ぜんわん）」と言います。前腕の骨は、次の2本です。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right",
+      "glow": [
+        "humerus"
+      ]
+    },
+    {
+      "id": "radius",
+      "kind": "intro",
+      "targetId": "radius",
+      "title": "親指側の骨",
+      "cue": "肘から手首までには、骨が2本。親指の側が「橈骨」です。",
+      "touch": "手首の親指側を、指で押してみましょう。固く出た所が、橈骨の下の端です。",
+      "memo": "今日は「親指の側＝橈骨」だけを確実に。覚えるのは、2本のうち1本で足ります。",
+      "more": [
+        "手のひらを前に向けた姿勢で見ています。親指は、からだの外側に来ます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "radius"
+      ]
+    },
+    {
+      "id": "ulna",
+      "kind": "intro",
+      "targetId": "ulna",
+      "title": "小指側の骨",
+      "cue": "もう1本、小指の側が「尺骨」です。",
+      "touch": "肘を曲げて、いちばんとがった所にさわりましょう。それが尺骨の上の端です。",
+      "memo": "迷ったら「親指＝橈骨」を思い出しましょう。残った方が尺骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "ulna"
+      ]
+    },
+    {
+      "id": "q-forearm",
+      "kind": "question",
+      "label": "橈骨と尺骨",
+      "title": "どっちの骨？",
+      "cue": "2本のうち、1本だけが光っています。手の親指をさがしてから答えましょう。",
+      "question": "光っているのは、橈骨？尺骨？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "radius",
+      "why": "肘から手首までの、親指側の骨が、橈骨です。",
+      "wrong": "親指の側にある方が橈骨、小指の側が尺骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "radius"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3本を並べて見る",
+      "cue": "上に1本、下に2本。腕はこの並び方です。色を消して、名前が言えるか試しましょう。",
+      "names": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-humerus",
+        "c-ulna",
+        "c-radius"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩から肘が上腕骨。肘から先は、親指側が橈骨、小指側が尺骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-humerus",
+      "kind": "point",
+      "targetId": "humerus",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "hint": "肩から肘までの1本の骨です。",
+      "feedback": "肩から肘までの1本の骨が、上腕骨です。",
+      "confusions": {
+        "radius": "そこは橈骨。肘から手首までの、親指側の骨です。上腕骨は、肩から肘までの1本の骨です。",
+        "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。上腕骨は、肩から肘までの1本の骨です。"
+      },
+      "generic": "上腕骨は、肩から肘までの1本の骨です。"
+    },
+    {
+      "id": "c-ulna",
+      "kind": "locate",
+      "targetId": "ulna",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "choices": [
+        "ulna",
+        "radius",
+        "humerus"
+      ],
+      "hint": "肘から手首までの、小指側の骨です。",
+      "feedback": "肘から手首までの、小指側の骨が、尺骨です。",
+      "confusions": {
+        "radius": "橈骨は、肘から手首までの、親指側の骨です。光っているのは、肘から手首までの、小指側の骨です。",
+        "humerus": "上腕骨は、肩から肘までの1本の骨です。光っているのは、肘から手首までの、小指側の骨です。"
+      },
+      "generic": "尺骨は、肘から手首までの、小指側の骨です。"
+    },
+    {
+      "id": "c-radius",
+      "kind": "point",
+      "targetId": "radius",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "focus": [
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "hint": "肘から手首までの、親指側の骨です。",
+      "feedback": "肘から手首までの、親指側の骨が、橈骨です。",
+      "confusions": {
+        "ulna": "そこは尺骨。肘から手首までの、小指側の骨です。橈骨は、肘から手首までの、親指側の骨です。",
+        "humerus": "そこは上腕骨。肩から肘までの1本の骨です。橈骨は、肘から手首までの、親指側の骨です。"
+      },
+      "generic": "橈骨は、肘から手首までの、親指側の骨です。"
+    }
+  ]
+}

@@ -1,11 +1,11 @@
 import { termById } from "../content";
 import { db } from "../db";
 import { h } from "../dom";
-import { catalog, checksOf, isLessonId, isMainEntry, lessonMatches, loadLesson, nextEntry, regions } from "../osteology/catalog";
+import { catalog, checksOf, isLessonId, lessonMatches, loadLesson, nextEntry, regions, shelfOf, type Shelf } from "../osteology/catalog";
 import { boneGuides } from "../osteology/guide";
 import { dueInReview, progressKey } from "../osteology/progress";
 import {
-  bankConfirmed, lastConfusion, lessonState, missedChecks, parseProgress, pickNow, pickRecheck, practiceTitle, recheckChecks, type LessonState, type Progress,
+  bankConfirmed, lastConfusion, lessonState, missedChecks, parseProgress, pickRecheck, pickToday, practiceTitle, recheckChecks, type LessonState, type Progress,
 } from "../osteology/session";
 import type { CatalogEntry, Lesson } from "../osteology/types";
 import type { AppContext } from "./context";
@@ -65,15 +65,16 @@ async function statuses(): Promise<Status[]> {
 
 /**
  * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す。全身の骨をめぐるレッスンを先に）②前回迷ったところ（記録があるときだけ1件）
- * ③ほかの学び方（骨の説明を読む・日英クイズの2枚の札）④レッスンを選ぶ（切り替えの帯で「全身をめぐる」「理解を深める」の一方だけを出す。
+ * ③ほかの学び方（骨の説明を読む・日英クイズの2枚の札）④レッスンを選ぶ（切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」の1つだけを出す。
  * 探すと両方から絞る）。2026-12-21 の見直し（docs/骨学の学習.md「入口の見せ方」）: 28本を1列に並べていたのを、帯で半分に分けた
  */
 async function top(ctx: AppContext): Promise<void> {
   ctx.hint("");
   const list = await statuses();
   if (ctx.signal.aborted) return;
-  // 全身の骨をめぐるレッスンを先に（理解を深めるのレッスンを途中にしていても）
-  const picked = pickNow(list, (item) => isMainEntry(item.entry));
+  // はじめの一歩 → 全身の骨をめぐるレッスンを先に（理解を深めるのレッスンを途中にしていても）。
+  // もう全身をめぐるを始めている人には、はじめの一歩を勧めない
+  const picked = pickToday(list, (item) => shelfOf(item.entry));
   const now = picked && { status: picked.item, state: picked.state };
   if (!now) {
     ctx.panel.replaceChildren(h("h2", {}, "骨学の学習"), h("p", {}, "いま開けるレッスンがありません。"));
@@ -101,11 +102,11 @@ async function top(ctx: AppContext): Promise<void> {
   const started = list.some((item) => item.progress?.visitedStepIds.length);
   ctx.panel.replaceChildren(h("div", { class: "home ost-top" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨学の学習")),
-    h("p", { class: "muted ost-lead" }, "全身の骨を頭から足まで、日本語と英語の名前で覚えます。1レッスン約5分。"),
+    h("p", { class: "muted ost-lead" }, "骨の名前を、ゼロから1つずつ。大きな骨から始めて、全身の骨を日本語と英語で言えるまで。1レッスン3〜6分。"),
     nowCard(now.status, now.state, started),
     again,
     otherWays(),
-    ...lessonPicker(list, isMainEntry(now.status.entry) ? "main" : "deepen"),
+    ...lessonPicker(list, shelfOf(now.status.entry)),
     h("p", { class: "muted ost-device-note" }, "レッスンの続きと練習の結果は、この端末に保存します。自分で答えた語は、設定のコースと問い方に合わせて通常の復習にも入ります。"),
   ));
 }
@@ -139,6 +140,12 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
     return card(started ? "次のレッスン" : "今やること", entry.title, `${entry.summary}・${size}`, href, "はじめる",
       skip ? h("a", { class: "text-button", href: `#/osteology/lesson/${skip.id}` }, `とばして「${skip.title}」から始める`) : "");
   }
+  if (state === "new" && entry.starter && !started) {
+    // はじめての人の1本目。もう大きな骨の名前を知っている人は、全身をめぐるから
+    const tour = catalog.find((other) => shelfOf(other) === "main");
+    return card("今やること", entry.title, `${entry.summary}・${size}`, href, "はじめる",
+      tour ? h("a", { class: "text-button", href: `#/osteology/lesson/${tour.id}` }, `大きな骨の名前を知っている人は「${tour.title}」から`) : "");
+  }
   if (state === "new") return card(started ? "次のレッスン" : "今やること", entry.title, `${entry.summary}・${size}`, href, "はじめる");
   if (state === "doing" && lesson && progress) {
     return card("つづきから", entry.title, `${stepWhere(lesson, progress)}から・約${entry.minutes}分`, href, "つづきから",
@@ -148,7 +155,7 @@ function nowCard({ entry, lesson, progress }: Status, state: LessonState, starte
   // 練習の名前は練習の画面・まとめと同じ（問題がみなタップなら「違う角度から探す」、名前を選ぶ・日英が混じれば「5問をもう一度」）
   const count = lesson ? checksOf(lesson).length : entry.targetIds.length;
   const label = lesson ? practiceTitle(lesson, "all") : `${count}問をもう一度`;
-  const meta = entry.kind === "tour" ? `終えました・日本語と英語の名前を${count}問確かめる` : `終えました・${count}問の確認をもう一度`;
+  const meta = entry.starter ? `終えました・${count}問の確認をもう一度` : entry.kind === "tour" ? `終えました・日本語と英語の名前を${count}問確かめる` : `終えました・${count}問の確認をもう一度`;
   // 追加練習のある授業は、まだ自分で指していない語があれば練習を先に（「手根骨を3つ探す」）
   const bank = lesson?.practiceBank;
   if (lesson && progress && bank && bankConfirmed(lesson, progress).length < bank.terms.length) {
@@ -207,6 +214,7 @@ const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", do
 
 /** 授業の大きさ（今やることの札。初めての骨学は目印を持たないので時間だけ。全身をめぐるレッスンは見せる骨の名前の数） */
 const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分`
+  : entry.starter && entry.names?.length === entry.targetIds.length ? `約${entry.minutes}分・新しい骨${entry.targetIds.length}つ`
   : entry.kind === "tour" ? `約${entry.minutes}分・${entry.names?.length ?? entry.targetIds.length}語`
     : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
 
@@ -227,11 +235,11 @@ function lessonRow(entry: CatalogEntry, state: LessonState, order: number | null
   ));
 }
 
-type Shelf = "main" | "deepen";
 const SHELF_KEY = "osteology.shelf";
-const SHELVES: { value: Shelf; label: string }[] = [{ value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
+const SHELVES: { value: Shelf; label: string }[] = [{ value: "start", label: "はじめの一歩" }, { value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
 const SHELF_NOTES: Record<Shelf, string> = {
-  main: "はじめに「初めての骨学」、そのあと全身の地図から足の骨まで順に。最後に総まとめ。",
+  start: "骨の名前を1つも知らない人は、ここから。1回に3〜4つずつ、自分のからだでさわりながら大きな骨22語を覚えます。",
+  main: "全身の骨を、頭から足まで日本語と英語で。大きな骨を、さらに細かく分けていきます。",
   deepen: "骨のつくり、名前の字の意味、1つの骨の目印、まちがえやすい2つの見分け方。全身をひととおりめぐったあとに。",
 };
 
@@ -239,20 +247,21 @@ const SHELF_NOTES: Record<Shelf, string> = {
 function rememberedShelf(fallback: Shelf): Shelf {
   try {
     const value = sessionStorage.getItem(SHELF_KEY);
-    return value === "main" || value === "deepen" ? value : fallback;
+    return SHELVES.some((option) => option.value === value) ? value as Shelf : fallback;
   } catch {
     return fallback;
   }
 }
 
 /**
- * レッスンを選ぶ。切り替えの帯で「全身をめぐる」（はじめに・全身の骨をめぐる）と「理解を深める」（regions の section が deepen）の一方を出す。
- * 見出しの右にその見出しの終えた数。名前で探すと帯をはずして両方から絞る（見出しの下に当たる授業が無ければ見出しごと隠す）。授業が1つなら出さない
+ * レッスンを選ぶ。切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」（regions の section が start・無し・deepen）の1つを出す。
+ * はじめの一歩（骨を1つも知らない人の段）は section が start。見出しの右にその見出しの終えた数。名前で探すと帯をはずして両方から絞る（見出しの下に当たる授業が無ければ見出しごと隠す）。授業が1つなら出さない
  */
 function lessonPicker(list: Status[], fallback: Shelf): HTMLElement[] {
   if (list.length < 2) return [];
   // 全身をめぐるレッスンの道すじの番号（目次の順）
-  const tourOrder = new Map(list.filter(({ entry }) => entry.kind === "tour").map(({ entry }, i) => [entry.id, i + 1]));
+  // （はじめの一歩と全身をめぐるは、それぞれ1から）
+  const tourOrder = new Map((["start", "main"] as Shelf[]).flatMap((which) => list.filter(({ entry }) => shelfOf(entry) === which).map(({ entry }, i): [string, number] => [entry.id, i + 1])));
   const rows = list.map(({ entry, progress }) => {
     const state = lessonState(progress);
     return { entry, state, row: lessonRow(entry, state, tourOrder.get(entry.id) ?? null) };
@@ -265,7 +274,7 @@ function lessonPicker(list: Status[], fallback: Shelf): HTMLElement[] {
       mine.length > 1 ? h("span", { class: "ost-group-count" }, `終えた ${done} / ${mine.length}`) : "");
     const ul = h("ul", { class: "home-card home-list ways" }, ...mine.map((item) => item.row));
     const box = h("div", { class: "ost-group" }, title, ul);
-    return { region, box, mine, shelf: (region.section === "deepen" ? "deepen" : "main") as Shelf };
+    return { region, box, mine, shelf: region.section ?? ("main" as Shelf) };
   }).filter((group) => group.mine.length);
   let shelf = rememberedShelf(fallback);
   const note = h("p", { class: "muted ost-shelf-note" });
@@ -274,10 +283,10 @@ function lessonPicker(list: Status[], fallback: Shelf): HTMLElement[] {
     class: "search", type: "search", placeholder: "骨の名前で探す（読み・英語でも）", "aria-label": "骨学の学習のレッスンを探す", enterkeyhint: "search",
   }) as HTMLInputElement;
   const counts = (which: Shelf) => {
-    const mine = rows.filter((item) => (isMainEntry(item.entry) ? "main" : "deepen") === which);
+    const mine = rows.filter((item) => shelfOf(item.entry) === which);
     return `${mine.filter((item) => item.state === "done").length}/${mine.length}`;
   };
-  const band = h("div", { class: "ost-shelf" }, segmented<Shelf>("レッスンの種類", SHELVES.map((option) => ({ ...option, label: `${option.label} ${counts(option.value)}` })), shelf, (value) => {
+  const band = h("div", { class: "ost-shelf" }, segmented<Shelf>("レッスンの種類", SHELVES.map((option) => ({ ...option, label: `${option.label}\n${counts(option.value)}` })), shelf, (value) => {
     shelf = value;
     try { sessionStorage.setItem(SHELF_KEY, value); } catch { /* 覚えられなくても選べる */ }
     render();

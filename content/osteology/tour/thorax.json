@@ -92,6 +92,39 @@
       ]
     },
     {
+      "id": "q-sternum",
+      "kind": "question",
+      "label": "胸骨柄",
+      "title": "胸骨の3つの部分",
+      "cue": "胸骨を上から3つに分けた、その1つです。",
+      "question": "光っている部分の名前は？",
+      "options": [
+        {
+          "id": "manubrium",
+          "label": "胸骨柄"
+        },
+        {
+          "id": "body-of-sternum",
+          "label": "胸骨体"
+        },
+        {
+          "id": "xiphoid-process",
+          "label": "剣状突起"
+        }
+      ],
+      "answer": "manubrium",
+      "why": "いちばん上の広い部分が胸骨柄。まん中が胸骨体、下のとがった先が剣状突起です。",
+      "wrong": "上から順に、柄（え）・体・剣の先です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "manubrium"
+      ]
+    },
+    {
       "id": "ribs",
       "kind": "intro",
       "title": "真肋と仮肋",
@@ -190,6 +223,35 @@
           "view": "frontRight",
           "cue": "真肋（第1〜第7）は胸骨に直接、仮肋（第8〜第12）は直接つかない。仮肋のうち第11・第12が浮遊肋です。"
         }
+      ]
+    },
+    {
+      "id": "q-ribs",
+      "kind": "question",
+      "label": "真肋と仮肋",
+      "title": "真肋？ 仮肋？",
+      "cue": "上から9番目の肋骨を光らせました。",
+      "question": "第9肋骨は、どちら？",
+      "options": [
+        {
+          "id": "true-ribs",
+          "label": "真肋"
+        },
+        {
+          "id": "false-ribs",
+          "label": "仮肋"
+        }
+      ],
+      "answer": "false-ribs",
+      "why": "自分の肋軟骨で胸骨に直接つくのは第1〜第7だけ。第9肋骨は直接つかないので仮肋です。",
+      "wrong": "胸骨に直接つくのは、上から7番目までです。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "ninth-rib"
       ]
     },
     {

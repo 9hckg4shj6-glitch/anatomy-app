@@ -146,7 +146,7 @@ export function sayButton(term: Term): HTMLElement {
 
 /** 全身めぐりのレッスン（骨が出る節と向き・外から見えない骨を知るため。小さい JSON を開いたときに読む） */
 export async function loadTours(): Promise<Lesson[]> {
-  return (await Promise.all(catalog.filter((entry) => entry.kind === "tour").map((entry) => loadLesson(entry.id))))
+  return (await Promise.all(catalog.filter((entry) => entry.kind === "tour" && !entry.starter).map((entry) => loadLesson(entry.id))))
     .flatMap(({ lesson }) => (lesson ? [lesson] : []));
 }
 

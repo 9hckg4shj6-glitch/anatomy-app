@@ -426,6 +426,23 @@ export function pickNow<T extends { progress: Progress | null }>(list: T[], main
 }
 
 /**
+ * 入口の「今やること」を段（はじめの一歩 → 全身をめぐる → 理解を深める）で選ぶ。
+ * 全身をめぐるレッスンを1つでも始めている人（はじめの一歩ができる前からの人・とばした人）には、まだの「はじめの一歩」を勧めない（途中にしているものは残す）。
+ * はじめの一歩は、前のレッスンの骨だけを使って進むので、目次の順に初めのまだのレッスンから（後ろの「向きの言葉」だけを先に終えていても、1本目から）
+ */
+export function pickToday<T extends { progress: Progress | null }>(list: T[], shelf: (item: T) => "start" | "main" | "deepen"): { item: T; state: LessonState } | null {
+  const state = (item: T) => lessonState(item.progress);
+  const main = (item: T) => shelf(item) !== "deepen";
+  const starters = list.filter((item) => shelf(item) === "start");
+  if (list.some((item) => shelf(item) === "main" && state(item) !== "new")) {
+    return pickNow(list.filter((item) => shelf(item) !== "start" || state(item) !== "new"), main);
+  }
+  const fresh = starters.find((item) => state(item) === "new");
+  if (fresh && !starters.some((item) => state(item) === "doing")) return { item: fresh, state: "new" };
+  return pickNow(list, main);
+}
+
+/**
  * 途中の授業があれば最後にさわったもの。
  * 無ければ、最後にさわった授業の次から目次の順に（最後まで行ったら初めから）まだ始めていない授業（上腕骨の上端を終えたら下端）。
  * みな終えていれば最後にさわった授業（「もう一度探す」）

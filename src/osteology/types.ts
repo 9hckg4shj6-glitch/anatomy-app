@@ -122,6 +122,10 @@ export interface ObserveStep extends StepBase {
    * （模型に無い骨の中のつくり・関節の動き）。教材の検査で、開く先があるかを確かめる
    */
   links?: { label: string; href: string }[];
+  /** 自分のからだでさわって確かめること（はじめの一歩。1つだけ。docs/骨学の教え方.md） */
+  touch?: string;
+  /** 覚え方（字の意味か、くらべ方を1つ。はじめの一歩） */
+  memo?: string;
 }
 
 /**
@@ -190,7 +194,9 @@ export interface OrientStep extends StepBase {
 
 /**
  * 問いの節（初めての骨学。講座の中だけに残し、通常の復習には入れない）。
- * tap＝3Dで骨をタップして答える（本人の右の上腕骨。反対側の同じ骨はまちがい、ほかの骨は答えにしない）、
+ * tap＝3Dで骨をタップして答える。side が right なら本人の右の1本（反対側の同じ骨はまちがい、ほかの骨は答えにしない）、
+ * side が無ければ左右どちらでも正解で、ほかの骨を押したらまちがい（押した骨の名前を言う。はじめの一歩・全身をめぐるの途中の問い）。
+ * まちがえた・答えを見たあとは、その場でもう一度さがせる（残すのは初めの答えだけ）、
  * options＝言葉を選ぶ（answer が正解の id）。問う間は step の scope・view・glow で見せ、向きの目印は隠す
  */
 export interface QuestionStep extends StepBase {
@@ -199,9 +205,11 @@ export interface QuestionStep extends StepBase {
   label: string;
   question: string;
   /** 3Dでその骨をタップ。hideName は案内に骨の名前を出さない（「短骨を1つ」のように、名前が答えになる問い） */
-  tap?: { termId: string; side: "right"; hideName?: boolean };
+  tap?: { termId: string; side?: "right"; hideName?: boolean };
   options?: { id: string; label: string }[];
   answer?: string;
+  /** 寄せる広さの倍率（focus の球の半径にかける。小さい骨をタップで問うとき。Check の zoom と同じ） */
+  zoom?: number;
   /** 正解の根拠（答えのあとにいつも出す） */
   why: string;
   /** まちがえたときに先に出す一言（「そこは本人の左です。…」） */
@@ -316,6 +324,11 @@ export interface Lesson {
    * boneId は例に使う骨（右の1本を見せる）で、targetIds・checks は空
    */
   primer?: boolean;
+  /**
+   * はじめの一歩（骨を1つも知らない人の段。docs/骨学の教え方.md）。kind は tour と同じで、1回に新しい骨3〜4つ・さわる・覚え方・すぐ問う。
+   * 英語は見せるだけで問わない。全身をめぐる（10本）とは番号を分ける
+   */
+  starter?: boolean;
   /** 正解や学習目標を変えたら上げる（文言の直しでは上げない） */
   revision: number;
   boneId: string;
@@ -345,6 +358,8 @@ export interface CatalogEntry {
   kind?: "bone" | "words" | "compare" | "tour";
   /** 初めての骨学（本体の primer と同じ） */
   primer?: boolean;
+  /** はじめの一歩（本体の starter と同じ） */
+  starter?: boolean;
   /** 一覧の左の印（無ければ骨の名前の頭文字） */
   mark?: string;
   file: string;

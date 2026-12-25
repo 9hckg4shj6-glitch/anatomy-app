@@ -1,0 +1,323 @@
+{
+  "id": "first-shoulder",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "clavicle",
+  "title": "肩と胸の骨",
+  "minutes": 4,
+  "summary": "鎖骨・肩甲骨・胸骨",
+  "goal": "鎖骨・肩甲骨・胸骨を、名前を見て指せる",
+  "targetIds": [
+    "clavicle",
+    "scapula",
+    "sternum"
+  ],
+  "contextIds": [
+    "tibia",
+    "ribs",
+    "skull",
+    "vertebral-column",
+    "humerus",
+    "radius",
+    "ulna",
+    "femur",
+    "patella",
+    "fibula"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：脛骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "脛骨をタップしてください。",
+      "tap": {
+        "termId": "tibia"
+      },
+      "why": "すねの内側の、太い方の骨が、脛骨です。",
+      "wrong": "脛骨は、すねの2本のうち、内側の太い方です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
+      "id": "clavicle",
+      "kind": "intro",
+      "targetId": "clavicle",
+      "title": "首の下の横の骨",
+      "cue": "首の下から肩の先へ、横に伸びる細い骨が「鎖骨」です。",
+      "touch": "首の下を、まん中から肩へ指でなぞりましょう。端から端まで、皮膚の上からさわれます。",
+      "memo": "「鎖」は「くさり」。胸と肩をつなぐ鎖、と覚えます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "glow": [
+        "clavicle"
+      ]
+    },
+    {
+      "id": "scapula",
+      "kind": "intro",
+      "targetId": "scapula",
+      "title": "背中の三角の骨",
+      "cue": "背中の上の方に、左右1枚ずつある三角の平たい骨が「肩甲骨」です。",
+      "touch": "片手を反対の肩ごしに背中へ回し、もう片方の腕を動かしましょう。皮膚の下で動くのが肩甲骨です。",
+      "memo": "「甲」は「こうら」。肩の後ろのこうら、と覚えます。",
+      "more": [
+        "鎖骨は前、肩甲骨は後ろ。この2つが、腕をからだにつないでいます。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "glow": [
+        "scapula"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "前から見ると、肋骨の後ろにかくれて、一部しか見えません。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、三角の形がよく分かります。"
+        }
+      ]
+    },
+    {
+      "id": "q-scapula",
+      "kind": "question",
+      "label": "肩甲骨",
+      "title": "すぐに思い出す",
+      "cue": "からだを後ろから見ています。",
+      "question": "肩甲骨をタップしてください。",
+      "tap": {
+        "termId": "scapula"
+      },
+      "why": "背中の上の方にある、三角の平たい骨が、肩甲骨です。",
+      "wrong": "肩甲骨は、背中の上の方にある、三角の平たい骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "glow": []
+    },
+    {
+      "id": "sternum",
+      "kind": "intro",
+      "targetId": "sternum",
+      "title": "胸のまん中の骨",
+      "cue": "胸の前のまん中に、縦に長い平たい骨が1つあります。「胸骨」です。",
+      "touch": "のどの下のくぼみから、胸のまん中を下へ、そっと指でたどりましょう。",
+      "memo": "ネクタイが垂れる所、と覚えます。",
+      "more": [
+        "名前の似た肋骨は、左右に12本ずつ。胸骨は、まん中に1つだけです。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "ribs",
+        "sternum"
+      ],
+      "glow": [
+        "sternum"
+      ]
+    },
+    {
+      "id": "q-chest",
+      "kind": "question",
+      "label": "胸骨と肋骨",
+      "title": "どっちの骨？",
+      "cue": "まん中に1つの骨か、左右から囲む骨かを見て答えましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "sternum",
+          "label": "胸骨"
+        },
+        {
+          "id": "ribs",
+          "label": "肋骨"
+        },
+        {
+          "id": "clavicle",
+          "label": "鎖骨"
+        }
+      ],
+      "answer": "sternum",
+      "why": "胸の前のまん中にある、縦に長い骨が、胸骨です。",
+      "wrong": "まん中に1つだけあるのが胸骨、左右から囲む細い骨が肋骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "ribs",
+        "sternum"
+      ],
+      "glow": [
+        "sternum"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つを並べて見る",
+      "cue": "前に鎖骨と胸骨、後ろに肩甲骨。3Dを回して、前と後ろの両方から見ましょう。",
+      "names": [
+        "clavicle",
+        "scapula",
+        "sternum"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "glow": [],
+      "checks": [
+        "c-clavicle",
+        "c-sternum",
+        "c-scapula"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "首の下の横の骨が鎖骨、背中の三角が肩甲骨、胸のまん中が胸骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-clavicle",
+      "kind": "point",
+      "targetId": "clavicle",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "hint": "首の下から肩の先へ、横に伸びる細い骨です。",
+      "feedback": "首の下から肩の先へ、横に伸びる細い骨が、鎖骨です。",
+      "confusions": {
+        "scapula": "そこは肩甲骨。背中の上の方にある、三角の平たい骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+        "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+        "sternum": "そこは胸骨。胸の前のまん中にある、縦に長い骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。",
+        "humerus": "そこは上腕骨。肩から肘までの1本の骨です。鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。"
+      },
+      "generic": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。"
+    },
+    {
+      "id": "c-sternum",
+      "kind": "point",
+      "targetId": "sternum",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "ribs",
+        "sternum"
+      ],
+      "hint": "胸の前のまん中にある、縦に長い骨です。",
+      "feedback": "胸の前のまん中にある、縦に長い骨が、胸骨です。",
+      "confusions": {
+        "ribs": "そこは肋骨。胸を左右から囲む、弓の形の骨です。胸骨は、胸の前のまん中にある、縦に長い骨です。",
+        "clavicle": "そこは鎖骨。首の下から肩の先へ、横に伸びる細い骨です。胸骨は、胸の前のまん中にある、縦に長い骨です。",
+        "costal-cartilages": "そこは肋骨と胸骨をつなぐ、やわらかい部分（肋軟骨）です。胸骨は、そのすぐ内側のまん中の骨です。"
+      },
+      "generic": "胸骨は、胸の前のまん中にある、縦に長い骨です。"
+    },
+    {
+      "id": "c-scapula",
+      "kind": "locate",
+      "targetId": "scapula",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "focus": [
+        "pectoral-girdle",
+        "humerus",
+        "ribs"
+      ],
+      "choices": [
+        "scapula",
+        "ribs",
+        "clavicle",
+        "sternum"
+      ],
+      "hint": "背中の上の方にある、三角の平たい骨です。",
+      "feedback": "背中の上の方にある、三角の平たい骨が、肩甲骨です。",
+      "confusions": {
+        "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、背中の上の方にある、三角の平たい骨です。",
+        "clavicle": "鎖骨は、首の下から肩の先へ、横に伸びる細い骨です。光っているのは、背中の上の方にある、三角の平たい骨です。",
+        "sternum": "胸骨は、胸の前のまん中にある、縦に長い骨です。光っているのは、背中の上の方にある、三角の平たい骨です。"
+      },
+      "generic": "肩甲骨は、背中の上の方にある、三角の平たい骨です。"
+    }
+  ]
+}

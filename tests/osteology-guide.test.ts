@@ -79,7 +79,7 @@ describe("骨の説明の一覧", () => {
   });
 
   it("骨が出る全身めぐりの節と、その骨を扱うレッスン", async () => {
-    const tours = (await Promise.all(catalog.filter((entry) => entry.kind === "tour").map((entry) => loadLesson(entry.id)))).flatMap(({ lesson }) => (lesson ? [lesson] : []));
+    const tours = (await Promise.all(catalog.filter((entry) => entry.kind === "tour" && !entry.starter).map((entry) => loadLesson(entry.id)))).flatMap(({ lesson }) => (lesson ? [lesson] : []));
     // 切りかえで光らせる骨は、その節と切りかえの向き
     expect(guidePlaces(tours, "thoracic-cage")).toEqual([{ lessonId: "thorax", stepId: "cage", stepTitle: "胸郭", view: "frontRight" }]);
     expect(guidePlaces(tours, "vertebra-prominens")[0]).toMatchObject({ lessonId: "spine", stepId: "letters", view: "back" });

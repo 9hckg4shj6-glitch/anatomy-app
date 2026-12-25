@@ -1,0 +1,307 @@
+{
+  "id": "first-foot",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足の骨（3つの集まり）",
+  "minutes": 4,
+  "summary": "足根骨・中足骨・指骨",
+  "goal": "足根骨・中足骨・足の指骨を、手と対にして指せる",
+  "targetIds": [
+    "tarsal-bones",
+    "metatarsals",
+    "phalanges-foot"
+  ],
+  "contextIds": [
+    "carpal-bones",
+    "metacarpals",
+    "phalanges-hand",
+    "skull",
+    "vertebral-column",
+    "ribs",
+    "humerus",
+    "radius",
+    "ulna",
+    "femur",
+    "patella",
+    "tibia",
+    "fibula",
+    "clavicle",
+    "scapula",
+    "sternum",
+    "hip-bone",
+    "sacrum",
+    "coccyx"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：手根骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "carpal-bones",
+          "label": "手根骨"
+        },
+        {
+          "id": "metacarpals",
+          "label": "中手骨"
+        },
+        {
+          "id": "phalanges-hand",
+          "label": "指骨（手）"
+        }
+      ],
+      "answer": "carpal-bones",
+      "why": "手首にある8個の小さな骨が、手根骨です。",
+      "wrong": "手首の小さな骨の集まりが手根骨、手のひらの5本が中手骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "carpal-bones"
+      ]
+    },
+    {
+      "id": "tarsal",
+      "kind": "intro",
+      "targetId": "tarsal-bones",
+      "title": "足首とかかとの骨",
+      "cue": "足の骨は、手と同じ並び方です。足首とかかとの7個が「足根骨」です。",
+      "touch": "かかとを、後ろからつまみましょう。かかとの骨も、足根骨の1つです。",
+      "memo": "手根骨の「手」を「足」に替えるだけです。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "tarsal-bones"
+      ]
+    },
+    {
+      "id": "metatarsal",
+      "kind": "intro",
+      "targetId": "metatarsals",
+      "title": "足の甲の骨",
+      "cue": "足の甲に並ぶ5本の骨が「中足骨」です。",
+      "touch": "足の甲を、上から横になでましょう。細長い骨が並んでいるのが分かります。",
+      "memo": "中手骨の「手」を「足」に替えるだけです。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "q-tarsal",
+      "kind": "question",
+      "label": "足根骨",
+      "title": "すぐに思い出す",
+      "cue": "足を外側から見ています。",
+      "question": "足根骨をタップしてください。",
+      "tap": {
+        "termId": "tarsal-bones"
+      },
+      "why": "足首とかかとの7個の骨が、足根骨です。",
+      "wrong": "足根骨は、かかとと足首の骨の集まりです。中足骨より後ろにあります。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
+      "id": "toe",
+      "kind": "intro",
+      "targetId": "phalanges-foot",
+      "title": "足の指の骨",
+      "cue": "足の指の骨も「指骨」です。足では「趾骨（しこつ）」とも書きます。",
+      "touch": "足の親指をつまんで、曲げてみましょう。中に骨が2個あります。",
+      "memo": "手も足も、指の骨は指骨。新しく覚えることはありません。",
+      "more": [
+        "足の親指は2個、ほかの指は3個ずつ。片足で14個で、手と同じ数です。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "phalanges-foot"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "かかとから指先へ",
+      "cue": "かかとに近い方から、足根骨・中足骨・指骨の順です。手と同じ順に言えるか試しましょう。",
+      "names": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-metatarsal",
+        "c-tarsal",
+        "c-toe"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "足首とかかとが足根骨、足の甲が中足骨、指が指骨。手の名前の「手」が「足」に替わるだけです。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-metatarsal",
+      "kind": "point",
+      "targetId": "metatarsals",
+      "scope": "whole",
+      "view": "above",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "hint": "足の甲の5本の骨です。",
+      "feedback": "足の甲の5本の骨が、中足骨です。",
+      "confusions": {
+        "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。中足骨は、足の甲の5本の骨です。",
+        "phalanges-foot": "そこは指骨（足）。足の指の骨です。中足骨は、足の甲の5本の骨です。"
+      },
+      "generic": "中足骨は、足の甲の5本の骨です。"
+    },
+    {
+      "id": "c-tarsal",
+      "kind": "locate",
+      "targetId": "tarsal-bones",
+      "scope": "whole",
+      "view": "right",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "choices": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "hint": "足首とかかとの7個の骨です。",
+      "feedback": "足首とかかとの7個の骨が、足根骨です。",
+      "confusions": {
+        "metatarsals": "中足骨は、足の甲の5本の骨です。光っているのは、足首とかかとの7個の骨です。",
+        "phalanges-foot": "指骨（足）は、足の指の骨です。光っているのは、足首とかかとの7個の骨です。"
+      },
+      "generic": "足根骨は、足首とかかとの7個の骨です。"
+    },
+    {
+      "id": "c-toe",
+      "kind": "point",
+      "targetId": "phalanges-foot",
+      "scope": "whole",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "hint": "足の指の骨です。",
+      "feedback": "足の指の骨が、指骨（足）です。",
+      "confusions": {
+        "metatarsals": "そこは中足骨。足の甲の5本の骨です。指骨（足）は、足の指の骨です。",
+        "tarsal-bones": "そこは足根骨。足首とかかとの7個の骨です。指骨（足）は、足の指の骨です。"
+      },
+      "generic": "指骨（足）は、足の指の骨です。"
+    }
+  ]
+}

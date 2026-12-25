@@ -97,6 +97,26 @@
       ]
     },
     {
+      "id": "q-tarsal",
+      "kind": "question",
+      "label": "踵骨",
+      "title": "かかとの骨",
+      "cue": "足を外側から見ています。",
+      "question": "踵骨をタップしてください。",
+      "tap": {
+        "termId": "calcaneus"
+      },
+      "why": "かかとをつくる、いちばん大きな足根骨が踵骨です。",
+      "wrong": "「踵」は「かかと」という字です。足のいちばん後ろの下をさがしましょう。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
       "id": "cuneiforms",
       "kind": "intro",
       "title": "楔状骨を3つに分ける",
@@ -138,6 +158,40 @@
           "view": "above",
           "cue": "足の甲から。母趾の側から内側・中間・外側楔状骨、そのとなりが立方骨です。"
         }
+      ]
+    },
+    {
+      "id": "q-cuneiforms",
+      "kind": "question",
+      "label": "立方骨",
+      "title": "小指側の骨",
+      "cue": "足の甲から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "navicular",
+          "label": "舟状骨（足）"
+        },
+        {
+          "id": "lateral-cuneiform",
+          "label": "外側楔状骨"
+        },
+        {
+          "id": "cuboid",
+          "label": "立方骨"
+        }
+      ],
+      "answer": "cuboid",
+      "why": "楔状骨3つの外側（小指の側）に並ぶ、四角い骨が立方骨です。",
+      "wrong": "楔状骨は内側（親指の側）から3つ。光っているのは、そのさらに外側です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "cuboid"
       ]
     },
     {

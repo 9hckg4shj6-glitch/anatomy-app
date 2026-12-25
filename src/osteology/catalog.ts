@@ -18,17 +18,21 @@ export const NAMES_MAX = 8;
 export const catalog: CatalogEntry[] = (indexJson as { lessons: CatalogEntry[] }).lessons;
 
 /**
- * 一覧の見出し（並びもこの順）。section が deepen の見出し（骨のことば・骨を見分ける）は「理解を深める」に、
- * ほかは「骨から選ぶ」に出す
+ * 一覧の見出し（並びもこの順）。section が start の見出しは「はじめの一歩」、deepen の見出し（骨のことば・骨を見分ける）は「理解を深める」に、
+ * ほかは「全身をめぐる」に出す
  */
 export interface Region {
   id: string;
   title: string;
-  section?: "deepen";
+  section?: "start" | "deepen";
 }
 export const regions: Region[] = (indexJson as { regions: Region[] }).regions;
 
-/** 主の道すじ（全身の骨をめぐる・はじめに）のレッスンか。理解を深める（目印・ことば・見分ける）は false */
+/** 段（はじめの一歩 → 全身をめぐる → 理解を深める）。入口の切り替えの帯と同じ */
+export type Shelf = "start" | "main" | "deepen";
+export const shelfOf = (entry: Pick<CatalogEntry, "region">): Shelf => regions.find((region) => region.id === entry.region)?.section ?? "main";
+
+/** 主の道すじ（はじめの一歩・全身の骨をめぐる）のレッスンか。理解を深める（目印・ことば・見分ける）は false */
 export const isMainEntry = (entry: CatalogEntry): boolean => regions.find((region) => region.id === entry.region)?.section !== "deepen";
 
 /** 授業を探す言葉（授業の名前と、骨・目印の名前・読み・別名・英語。表記ゆれをそろえた形） */
@@ -168,6 +172,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     for (const id of closeUpsOf(step)) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
+  if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
   if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
   if (lesson.primer && !lesson.steps.some((step) => step.kind === "question")) out.push("初めての骨学に問いの節が無い");
   const checks = new Set<string>();

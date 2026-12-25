@@ -61,7 +61,7 @@ export const etymLine = (term: Term): HTMLElement | string => (term.etym ? h("p"
  * 骨の説明（content/osteology/bone-guide.json）。どこ・形と目印・はたらきの3行。only で1行だけ（まちがえたときの「形と目印」）。
  * 説明の無い語（部位など）では何も出さない
  */
-export function guideBox(term: Term, only?: "look"): HTMLElement | string {
+export function guideBox(term: Term, only?: "look" | "where"): HTMLElement | string {
   const guide = guideOf(term.id);
   if (!guide) return "";
   const rows = GUIDE_LABELS.filter(([key]) => !only || key === only);
@@ -263,6 +263,20 @@ function moreBox(texts: string[], term?: Term): HTMLElement | string {
   return h("details", { class: "ost-more" }, h("summary", {}, "くわしく"), ...notes.map((text) => h("p", {}, text)));
 }
 
+/** 自分のからだでさわること・覚え方（はじめの一歩） */
+function tipsBox(step: ObserveStep): HTMLElement | string {
+  const rows = ([["さわる", step.touch], ["覚え方", step.memo]] as const).filter(([, text]) => !!text);
+  return rows.length ? h("dl", { class: "ost-guide ost-tips" }, ...rows.flatMap(([key, text]) => [h("dt", {}, key), h("dd", {}, text!)])) : "";
+}
+
+/**
+ * 押した部品の骨の語（部位は除く）。この問題・レッスンの語（own）を先に（「第7肋骨」より「肋骨」）、無ければ細かいもの
+ */
+function bonesAt(ctx: AppContext, element: string, own: Set<string>): string[] {
+  const list = ctx.viewer.partTerms(element).filter((id) => { const other = termById.get(id); return other?.system === "skeletal" && !other.of; });
+  return [...list.filter((id) => own.has(id)), ...list.filter((id) => !own.has(id))];
+}
+
 /** 授業を最初から最後まで進める（節を移るたびに保存） */
 export async function runLesson(ctx: AppContext, lesson: Lesson): Promise<void> {
   const runner = new Runner(ctx, lesson, await loadOrCreate(lesson));
@@ -370,7 +384,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     const name = id ? termById.get(id) : undefined;
     for (const [i, row] of rows.entries()) row.setAttribute("aria-pressed", String(names[i].id === id));
     head.replaceChildren(name ? termHead(name) : term ? termHead(term) : "");
-    etym.replaceChildren(...(name ? [guideBox(name), nextName(name.id), etymLine(name)] : []));
+    etym.replaceChildren(...(name ? lesson.starter ? [guideBox(name, "where"), nextName(name.id)] : [guideBox(name), nextName(name.id), etymLine(name)] : []));
     if (name) revealBelow(etym);
     if (!redraw) {
       zoomBox.replaceChildren();
@@ -451,16 +465,17 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     head,
     wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
+    tipsBox(step),
     altCue,
     namesMore,
     namesBox ?? "",
-    names.length ? h("p", { class: "muted ost-names-note" }, names.some((name) => guideOf(name.id))
+    names.length ? h("p", { class: "muted ost-names-note" }, lesson.starter ? "名前か3Dの骨を押すと、光って場所が出ます。" : names.some((name) => guideOf(name.id))
       ? "名前か3Dの骨を押すと、光って説明（どこ・形・はたらき・発音・語源）が出ます。"
       : "名前か3Dの骨を押すと、光って英語の発音と語源が出ます。") : "",
     etym,
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
-    moreBox(step.more ?? [], term),
+    moreBox(step.more ?? [], lesson.starter ? undefined : term),
     step.links?.length ? h("div", { class: "ost-actions ost-links" }, ...step.links.map((link) => h("a", { class: "ghost-button", href: link.href }, link.label))) : "",
     step.links?.length ? h("p", { class: "muted" }, "開いた画面から戻ると、この節から続きます。") : "",
     skip ? h("div", { class: "ost-actions ost-skip" }, skip) : "",
@@ -726,109 +741,128 @@ function wordHeads(ids: string[] | undefined): HTMLElement | string {
 
 /**
  * 問いの節（初めての骨学）。問う間は向きの目印を隠し、名前の札も出さない。答えは初めの1回だけ講座の中に残す（通常の復習には入れない）。
- * タップの問いは、1回目のタップで選び（青い点）、もう一度か「これで答える」で決める。反対側の同じ骨はまちがい、ほかの骨・背景は答えにしない。
+ * タップの問いは、1回目のタップで選び（青い点）、もう一度か「これで答える」で決める。本人の右を問う（tap.side）なら、反対側の同じ骨はまちがい、
+ * ほかの骨・背景は答えにしない。side が無ければ、ほかの骨はまちがい（押した骨の名前を言う）で、そのあと「もう一度さがす」で指し直せる。
  * 答えたあと・戻ってきたときは、結果と根拠と見くらべる向きを出す
  */
 async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   const tapTerm = step.tap ? termById.get(step.tap.termId) : undefined;
-  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, label: null, hideCompass: true, cut: step.cut ?? null };
+  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, hideCompass: true, cut: step.cut ?? null };
   let tapped: { element: string; point: Vec3 } | null = null;
-  if (!runner.progress.answers[step.id]) {
-    void runner.show(ask, false);
-    const local = new AbortController();
-    ctx.signal.addEventListener("abort", () => local.abort(), { once: true, signal: local.signal });
-    const decided = await until<{ outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev">(ctx.signal, (settle) => {
-      const resolve = (value: { outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev") => {
-        local.abort();
-        ctx.viewer.onPick = null;
-        ctx.viewer.select(null);
-        settle(value);
-      };
-      const back = h("button", { class: "ghost-button", type: "button", onClick: () => resolve("prev") }, "前へ");
-      const sample = h("button", { class: "text-button", type: "button", onClick: () => resolve({ outcome: "sample", tap: null }) }, "答えを見る");
-      const head = [stepHead(lesson, step), h("h2", { class: "ost-title" }, step.title), h("p", { class: "ost-cue" }, step.cue), h("p", { class: "prompt" }, step.question)];
-      if (step.options) {
-        showPanel(ctx, ...head,
-          h("div", { class: step.options.length === 2 ? "choices ost-two" : "choices" }, ...step.options.map((option) => h("button", {
-            class: "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
-          }, option.label))),
-          sample,
-          h("div", { class: "nav-row" }, back));
-        return;
-      }
-      const elements = ctx.index.terms[step.tap!.termId]?.elements ?? [];
-      // 名前が答えになる問い（「短骨を1つ」）は、案内に骨の名前を出さない
-      const name = step.tap!.hideName ? "骨" : tapTerm?.ja ?? "骨";
-      const status = h("p", { class: "tap-status", "aria-live": "polite" }, `${name}の上をタップしてください（回す・拡大もできます）`);
-      const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
-      let selected: { element: string; point: Vec3 } | null = null;
-      let armed = false;
-      document.addEventListener("pointerdown", (event) => {
-        if ((event.target as Element | null)?.closest?.("#stage canvas")) armed = true;
-      }, { capture: true, signal: local.signal });
-      const finish = (tap: { element: string; point: Vec3 }) => resolve({ outcome: ctx.viewer.sideOf(tap.element) === -1 ? "correct" : "wrong", tap });
-      confirm.addEventListener("click", () => selected && finish(selected));
-      onKeys(local.signal, (key) => {
-        if (key !== "Enter" || !selected) return false;
-        finish(selected);
-        return true;
-      });
-      ctx.viewer.onPick = (element, point) => {
-        if (!armed) return;
-        if (!element || !point || !elements.includes(element)) {
-          status.textContent = `${name}の上をタップしてください`;
+  // どちら側でもよいタップの問い（side が無い）。again は「もう一度さがす」の答え（初めの答えは書きかえず、ここで見せるだけ）
+  const anySide = !!step.tap && !step.tap.side;
+  const targetElements = step.tap ? ctx.index.terms[step.tap.termId]?.elements ?? [] : [];
+  let again: "correct" | "wrong" | "sample" | null = null;
+  let asking = !runner.progress.answers[step.id];
+  for (;;) {
+    if (asking) {
+      void runner.show(ask, false);
+      const local = new AbortController();
+      ctx.signal.addEventListener("abort", () => local.abort(), { once: true, signal: local.signal });
+      const decided = await until<{ outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev">(ctx.signal, (settle) => {
+        const resolve = (value: { outcome: "correct" | "wrong" | "sample"; tap: { element: string; point: Vec3 } | null } | "prev") => {
+          local.abort();
+          ctx.viewer.onPick = null;
+          ctx.viewer.select(null);
+          settle(value);
+        };
+        const back = h("button", { class: "ghost-button", type: "button", onClick: () => resolve("prev") }, "前へ");
+        const sample = h("button", { class: "text-button", type: "button", onClick: () => resolve({ outcome: "sample", tap: null }) }, "答えを見る");
+        const head = [stepHead(lesson, step), h("h2", { class: "ost-title" }, step.title), h("p", { class: "ost-cue" }, step.cue), h("p", { class: "prompt" }, step.question)];
+        if (step.options) {
+          showPanel(ctx, ...head,
+            h("div", { class: step.options.length === 2 ? "choices ost-two" : "choices" }, ...step.options.map((option) => h("button", {
+              class: "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
+            }, option.label))),
+            sample,
+            h("div", { class: "nav-row" }, back));
           return;
         }
-        if (selected && selected.element === element && Math.hypot(...point.map((v, k) => v - selected!.point[k])) <= 0.012) {
+        const pickable = (element: string) => (anySide ? bonesAt(ctx, element, new Set()).length > 0 : targetElements.includes(element));
+        // 名前が答えになる問い（「短骨を1つ」）は、案内に骨の名前を出さない
+        const name = step.tap!.hideName ? "骨" : tapTerm?.ja ?? "骨";
+        const where = anySide ? "骨" : name;
+        const status = h("p", { class: "tap-status", "aria-live": "polite" }, `${where}の上をタップしてください（回す・拡大もできます）`);
+        const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
+        let selected: { element: string; point: Vec3 } | null = null;
+        let armed = false;
+        document.addEventListener("pointerdown", (event) => {
+          if ((event.target as Element | null)?.closest?.("#stage canvas")) armed = true;
+        }, { capture: true, signal: local.signal });
+        const finish = (tap: { element: string; point: Vec3 }) => resolve({ outcome: (anySide ? targetElements.includes(tap.element) : ctx.viewer.sideOf(tap.element) === -1) ? "correct" : "wrong", tap });
+        confirm.addEventListener("click", () => selected && finish(selected));
+        onKeys(local.signal, (key) => {
+          if (key !== "Enter" || !selected) return false;
           finish(selected);
-          return;
-        }
-        selected = { element, point };
-        ctx.viewer.select(selected);
-        confirm.disabled = false;
-        status.textContent = "青い点でよければ、もう一度タップするか「これで答える」。ちがえば別の所をタップ";
-      };
-      ctx.hint(`${name}の上をタップして答える`);
-      showPanel(ctx, ...head, status, sample, h("div", { class: "nav-row" }, back, confirm));
-    });
-    ctx.hint("");
-    if (decided === "prev") return { to: "prev" };
-    await runner.save(answerQuestion(runner.progress, step.id, decided.outcome, new Date()));
-    tapped = decided.outcome === "wrong" ? decided.tap : null;
+          return true;
+        });
+        ctx.viewer.onPick = (element, point) => {
+          if (!armed) return;
+          if (!element || !point || !pickable(element)) {
+            status.textContent = `${where}の上をタップしてください`;
+            return;
+          }
+          if (selected && selected.element === element && Math.hypot(...point.map((v, k) => v - selected!.point[k])) <= 0.012) {
+            finish(selected);
+            return;
+          }
+          selected = { element, point };
+          ctx.viewer.select(selected);
+          confirm.disabled = false;
+          status.textContent = "青い点でよければ、もう一度タップするか「これで答える」。ちがえば別の所をタップ";
+        };
+        ctx.hint(`${name}の上をタップして答える`);
+        showPanel(ctx, ...head, status, sample, h("div", { class: "nav-row" }, back, confirm));
+      });
+      ctx.hint("");
+      if (decided === "prev") return { to: "prev" };
+      if (runner.progress.answers[step.id]) again = decided.outcome;
+      else await runner.save(answerQuestion(runner.progress, step.id, decided.outcome, new Date()));
+      tapped = decided.outcome === "wrong" ? decided.tap : null;
+    }
+    const outcome = again ?? runner.progress.answers[step.id]?.outcome ?? "sample";
+    // まちがえて押した骨の名前（どちら側でもよい問い）
+    const pickedId = anySide && tapped ? bonesAt(ctx, tapped.element, new Set([...lesson.targetIds, ...lesson.contextIds]))[0] : undefined;
+    const pickedTerm = pickedId ? termById.get(pickedId) : undefined;
+    // 答えのあと: タップの問いは本人の右の骨を光らせて札を付け、まちがえてタップした所に青い点。選ぶ問いは問うときの光のまま
+    let state: StageState = step.tap
+      ? { ...ask, glow: [step.tap.termId], side: anySide ? ask.side : "right", hideCompass: false, label: tapTerm ? (anySide ? labelOf(tapTerm) : { termId: tapTerm.id, text: `本人の右の${tapTerm.ja}` }) : null }
+      : { ...ask, hideCompass: false };
+    const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
+    const show = (next: StageState, cue = "") => {
+      state = next;
+      altCue.textContent = cue;
+      void runner.show(state).then((ok) => { if (ok && tapped && next === first) ctx.viewer.select(tapped); });
+    };
+    const first = state;
+    show(state);
+    const answerLabel = step.options?.find((option) => option.id === step.answer)?.label;
+    const banner = outcome === "correct" ? h("div", { class: "result ok", role: "status" }, "正解")
+      : outcome === "wrong" ? h("div", { class: "result ng", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "ちがいます")
+        : h("div", { class: "result close", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "答え");
+    const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
+    const next = h("button", { class: "primary", type: "button" }, "次へ");
+    const retry = anySide && outcome !== "correct" ? h("button", { class: "ghost-button", type: "button" }, "もう一度さがす") : null;
+    showPanel(ctx,
+      stepHead(lesson, step),
+      h("h2", { class: "ost-title" }, step.title),
+      banner,
+      h("p", { class: "prompt" }, step.question),
+      outcome === "wrong" ? h("p", { class: "ost-cue" }, pickedTerm ? `そこは「${pickedTerm.ja}」です。` : "", step.wrong) : "",
+      h("p", { class: "ost-cue" }, step.why),
+      altCue,
+      step.compare?.length ? h("div", { class: "ost-actions" }, ...step.compare.map((alt) => h("button", { class: "ghost-button", type: "button", onClick: () => show(switchTo(state, alt), alt.cue) }, alt.label))) : "",
+      retry ? h("div", { class: "ost-actions" }, retry) : "",
+      h("div", { class: "nav-row" }, back, next),
+    );
+    next.focus({ preventScroll: true });
+    const nav = await waitNav(ctx.signal, back, next, retry ? { button: retry, to: step.id } : null);
+    // もう一度さがす: 同じ問いを、色と札を消して出し直す
+    if (nav.to !== "step" || nav.id !== step.id) return nav;
+    ctx.viewer.select(null);
+    asking = true;
   }
-  const outcome = runner.progress.answers[step.id]?.outcome ?? "sample";
-  // 答えのあと: タップの問いは本人の右の骨を光らせて札を付け、まちがえてタップした所に青い点。選ぶ問いは問うときの光のまま
-  let state: StageState = step.tap
-    ? { ...ask, glow: [step.tap.termId], side: "right", hideCompass: false, label: tapTerm ? { termId: tapTerm.id, text: `本人の右の${tapTerm.ja}` } : null }
-    : { ...ask, hideCompass: false };
-  const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
-  const show = (next: StageState, cue = "") => {
-    state = next;
-    altCue.textContent = cue;
-    void runner.show(state).then((ok) => { if (ok && tapped && next === first) ctx.viewer.select(tapped); });
-  };
-  const first = state;
-  show(state);
-  const answerLabel = step.options?.find((option) => option.id === step.answer)?.label;
-  const banner = outcome === "correct" ? h("div", { class: "result ok", role: "status" }, "正解")
-    : outcome === "wrong" ? h("div", { class: "result ng", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "ちがいます")
-      : h("div", { class: "result close", role: "status" }, answerLabel ? `答えは「${answerLabel}」` : "答え");
-  const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
-  const next = h("button", { class: "primary", type: "button" }, "次へ");
-  showPanel(ctx,
-    stepHead(lesson, step),
-    h("h2", { class: "ost-title" }, step.title),
-    banner,
-    h("p", { class: "prompt" }, step.question),
-    outcome === "wrong" ? h("p", { class: "ost-cue" }, step.wrong) : "",
-    h("p", { class: "ost-cue" }, step.why),
-    altCue,
-    step.compare?.length ? h("div", { class: "ost-actions" }, ...step.compare.map((alt) => h("button", { class: "ghost-button", type: "button", onClick: () => show(switchTo(state, alt), alt.cue) }, alt.label))) : "",
-    h("div", { class: "nav-row" }, back, next),
-  );
-  next.focus({ preventScroll: true });
-  return waitNav(ctx.signal, back, next);
 }
 
 /** 思い出す節: 3つの確認を順に。答えた問題は結果を見せるだけで、もう一度記録しない */
@@ -986,13 +1020,9 @@ async function askCheck(
     const status = h("p", { class: "tap-status", "aria-live": "polite" }, "骨の上をタップしてください（回す・拡大もできます）");
     const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
     const bone = ctx.index.terms[boneId]?.elements ?? [];
-    // 骨1本の問題は、骨格のどの部品でも選べる。押した骨の名前は、部品を含む骨の語のうち、この問題・レッスンの語を先に（「第7肋骨」より「肋骨」）、
-    // 無ければ細かいもの
+    // 骨1本の問題は、骨格のどの部品でも選べる
     const own = new Set([...Object.keys(check.confusions ?? {}), ...lesson.targetIds, ...lesson.contextIds]);
-    const bonesOf = (element: string) => {
-      const list = ctx.viewer.partTerms(element).filter((id) => { const other = termById.get(id); return other?.system === "skeletal" && !other.of; });
-      return [...list.filter((id) => own.has(id)), ...list.filter((id) => !own.has(id))];
-    };
+    const bonesOf = (element: string) => bonesAt(ctx, element, own);
     const pickable = (element: string) => (wholeBone ? !!ctx.viewer.partTerms(element).some((id) => termById.get(id)?.system === "skeletal") : bone.includes(element));
     let selected: { element: string; point: Vec3; normal: Vec3 | null } | null = null;
     let armed = false;
@@ -1098,6 +1128,8 @@ async function feedback(
   const term = termById.get(check.targetId)!;
   const picked = attempt.picked ? termById.get(attempt.picked) : undefined;
   const tour = lesson.kind === "tour";
+  // はじめの一歩では、語源と骨のくわしい説明を出さない（まだ教えていない部位の言葉が入るので）
+  const full = tour && !lesson.starter;
   const reveal = { correct: check.targetId, wrong: picked?.id ?? null, tap: picked ? null : tap };
   const label = labelOf(term);
   void runner.show({ ...checkState(check, attempt.view ?? check.view, []), reveal, label });
@@ -1162,14 +1194,14 @@ async function feedback(
     const assist = wrong && mode !== "assist" && japaneseCheck(original) ? button("日本語で確かめる", "assist") : "";
     const extra = [
       // まちがえたときは、語源・全体の並び・正解の根拠を後ろに（説明の重なりは除く）
-      ...(wrong ? [termHead(term), tour ? guideBox(term, "look") : "", tour ? etymLine(term) : "", clue !== check.generic ? h("p", {}, check.generic) : "", h("p", {}, check.feedback)] : []),
+      ...(wrong ? [termHead(term), full ? guideBox(term, "look") : "", full ? etymLine(term) : "", clue !== check.generic ? h("p", {}, check.generic) : "", h("p", {}, check.feedback)] : []),
     ];
     showPanel(ctx, header,
       banner,
       pair,
       wrong ? h("p", { class: "ost-cue ost-clue" }, clue) : "",
       wrong ? "" : termHead(term),
-      !wrong && tour ? etymLine(term) : "",
+      !wrong && full ? etymLine(term) : "",
       !wrong ? h("p", { class: "ost-cue" }, check.feedback) : "",
       // まちがいの一言（「もう一度、違いを確かめましょう。」）は、選んだ相手の説明と操作で足りるので出さない（小さい画面で操作を上に）
       note.lead && !(wrong && mode !== "assist") ? h("p", { class: "ost-note-lead" }, note.lead) : "",
@@ -1234,7 +1266,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     const term = termById.get(id)!;
     const taught = teachState(lesson, id);
     detail.textContent = `${term.ja}（${term.en}）：${taught.cue}`;
-    if (tour) guide.replaceChildren(guideBox(term));
+    if (tour) guide.replaceChildren(guideBox(term, lesson.starter ? "where" : undefined));
     // 全身めぐりは、その骨へ寄って周囲と見る（C1。教えた節の見せ方を基準に）
     if (tour) zoomBox.replaceChildren(zoomTo(runner, taught.state, id, { paint: null }));
     else void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });

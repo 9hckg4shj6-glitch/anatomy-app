@@ -74,6 +74,25 @@
       ]
     },
     {
+      "id": "q-girdle",
+      "kind": "question",
+      "label": "鎖骨",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "鎖骨をタップしてください。",
+      "tap": {
+        "termId": "clavicle"
+      },
+      "why": "首の下から肩の先へ、横に伸びる細い骨が鎖骨です。",
+      "wrong": "鎖骨は前、肩甲骨は後ろにあります。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "glow": []
+    },
+    {
       "id": "arm",
       "kind": "intro",
       "title": "上腕と前腕",
@@ -145,6 +164,38 @@
           "view": "front",
           "cue": "親指側が橈骨。肘頭を持たないほうの骨です。"
         }
+      ]
+    },
+    {
+      "id": "q-forearm",
+      "kind": "question",
+      "label": "橈骨と尺骨",
+      "title": "どっちの骨？",
+      "cue": "親指をさがしてから答えましょう。",
+      "question": "光っているのは、橈骨？尺骨？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "ulna",
+      "why": "小指の側（内側）が尺骨、親指の側（外側）が橈骨です。",
+      "wrong": "親指の側が橈骨です。光っているのは反対の側です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "ulna"
       ]
     },
     {

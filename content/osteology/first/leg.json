@@ -1,0 +1,393 @@
+{
+  "id": "first-leg",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "femur",
+  "title": "脚の骨",
+  "minutes": 5,
+  "summary": "大腿骨・膝蓋骨・脛骨・腓骨",
+  "goal": "大腿骨・膝蓋骨・脛骨・腓骨を、名前を見て指せる",
+  "targetIds": [
+    "femur",
+    "patella",
+    "tibia",
+    "fibula"
+  ],
+  "contextIds": [
+    "radius",
+    "ulna",
+    "skull",
+    "vertebral-column",
+    "ribs",
+    "humerus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：尺骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "光っているのは、橈骨？尺骨？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "ulna",
+      "why": "肘から手首までの、小指側の骨が、尺骨です。",
+      "wrong": "親指の側が橈骨です。光っているのは反対の、小指の側です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "ulna"
+      ]
+    },
+    {
+      "id": "femur",
+      "kind": "intro",
+      "targetId": "femur",
+      "title": "太ももの骨",
+      "cue": "太ももの中に、からだでいちばん長い骨があります。「大腿骨」です。",
+      "touch": "膝のすぐ上を、両側から指ではさみましょう。固い所が、大腿骨の下の端です。",
+      "memo": "「腿」は「もも」という字。大腿は、太もものことです。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right",
+      "glow": [
+        "femur"
+      ]
+    },
+    {
+      "id": "patella",
+      "kind": "intro",
+      "targetId": "patella",
+      "title": "膝のお皿",
+      "cue": "膝の前にある、丸い「お皿」が「膝蓋骨」です。",
+      "touch": "脚を伸ばして力を抜き、お皿の両わきを軽く押しましょう。少し左右に動きます。",
+      "memo": "「膝」はひざ、「蓋」はふた。頭蓋の「蓋」と同じ字で、膝のふたです。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "patella"
+      ],
+      "side": "right",
+      "glow": [
+        "patella"
+      ],
+      "alt": [
+        {
+          "id": "far",
+          "label": "脚の中で見る",
+          "focus": [
+            "femur",
+            "patella",
+            "tibia"
+          ],
+          "cue": "太ももの骨と、すねの骨の間、膝の前にあります。"
+        },
+        {
+          "id": "near",
+          "label": "近くで見る",
+          "focus": [
+            "patella"
+          ],
+          "cue": "大腿骨の下の端の前に、お皿がのっています。"
+        }
+      ]
+    },
+    {
+      "id": "q-patella",
+      "kind": "question",
+      "label": "膝蓋骨",
+      "title": "すぐに思い出す",
+      "cue": "今見た骨を、自分でさがしましょう。",
+      "question": "膝蓋骨をタップしてください。",
+      "tap": {
+        "termId": "patella"
+      },
+      "why": "膝の前の「お皿」が、膝蓋骨です。",
+      "wrong": "膝蓋骨は、膝の前にある小さな丸い骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "patella"
+      ],
+      "side": "right",
+      "zoom": 1.5,
+      "glow": []
+    },
+    {
+      "id": "tibia",
+      "kind": "intro",
+      "targetId": "tibia",
+      "title": "すねの太い骨",
+      "cue": "膝から足首までにも、骨が2本。内側の太い方が「脛骨」です。",
+      "touch": "すねの前を、上から下へ指でなぞりましょう。皮膚のすぐ下の固い面が、脛骨です。",
+      "memo": "「脛」は「すね」という字。ぶつけると痛い、あのすねの骨です。",
+      "more": [
+        "足首の内側の「内くるぶし」は、脛骨の下の端です。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "tibia"
+      ]
+    },
+    {
+      "id": "fibula",
+      "kind": "intro",
+      "targetId": "fibula",
+      "title": "すねの細い骨",
+      "cue": "外側の細い方が「腓骨」です。",
+      "touch": "足首の外側の「外くるぶし」にさわりましょう。その出っ張りが、腓骨の下の端です。",
+      "memo": "今日は「すねの太い方＝脛骨」だけを確実に。残った細い方が腓骨です。",
+      "more": [
+        "「腓」は「こむら（ふくらはぎ）」という字です。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "fibula"
+      ]
+    },
+    {
+      "id": "q-shin",
+      "kind": "question",
+      "label": "脛骨と腓骨",
+      "title": "どっちの骨？",
+      "cue": "太さをくらべてから答えましょう。",
+      "question": "光っているのは、脛骨？腓骨？",
+      "options": [
+        {
+          "id": "tibia",
+          "label": "脛骨"
+        },
+        {
+          "id": "fibula",
+          "label": "腓骨"
+        }
+      ],
+      "answer": "fibula",
+      "why": "すねの外側の、細い方の骨が、腓骨です。",
+      "wrong": "太い方が脛骨、細い方が腓骨です。光っているのは細い方です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "fibula"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "4つを並べて見る",
+      "cue": "上に1本、膝にお皿、下に2本。腕と似た並び方です。色を消して、名前が言えるか試しましょう。",
+      "names": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-femur",
+        "c-fibula",
+        "c-patella",
+        "c-tibia"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "太ももが大腿骨、膝のお皿が膝蓋骨。すねは、太い方が脛骨、細い方が腓骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-femur",
+      "kind": "point",
+      "targetId": "femur",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "focus": [
+        "femur",
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "hint": "太ももの長い骨です。",
+      "feedback": "太ももの長い骨が、大腿骨です。",
+      "confusions": {
+        "tibia": "そこは脛骨。すねの内側の、太い方の骨です。大腿骨は、太ももの長い骨です。",
+        "patella": "そこは膝蓋骨。膝の前の「お皿」です。大腿骨は、太ももの長い骨です。",
+        "fibula": "そこは腓骨。すねの外側の、細い方の骨です。大腿骨は、太ももの長い骨です。"
+      },
+      "generic": "大腿骨は、太ももの長い骨です。"
+    },
+    {
+      "id": "c-fibula",
+      "kind": "point",
+      "targetId": "fibula",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "hint": "すねの外側の、細い方の骨です。",
+      "feedback": "すねの外側の、細い方の骨が、腓骨です。",
+      "confusions": {
+        "tibia": "そこは脛骨。すねの内側の、太い方の骨です。腓骨は、すねの外側の、細い方の骨です。",
+        "femur": "そこは大腿骨。太ももの長い骨です。腓骨は、すねの外側の、細い方の骨です。"
+      },
+      "generic": "腓骨は、すねの外側の、細い方の骨です。"
+    },
+    {
+      "id": "c-patella",
+      "kind": "locate",
+      "targetId": "patella",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "focus": [
+        "patella"
+      ],
+      "side": "right",
+      "zoom": 1.5,
+      "choices": [
+        "patella",
+        "femur",
+        "tibia"
+      ],
+      "hint": "膝の前の「お皿」です。",
+      "feedback": "膝の前の「お皿」が、膝蓋骨です。",
+      "confusions": {
+        "femur": "大腿骨は、太ももの長い骨です。光っているのは、膝の前の「お皿」です。",
+        "tibia": "脛骨は、すねの内側の、太い方の骨です。光っているのは、膝の前の「お皿」です。"
+      },
+      "generic": "膝蓋骨は、膝の前の「お皿」です。"
+    },
+    {
+      "id": "c-tibia",
+      "kind": "locate",
+      "targetId": "tibia",
+      "scope": "whole",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "back"
+      ],
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "choices": [
+        "tibia",
+        "fibula",
+        "femur"
+      ],
+      "hint": "すねの内側の、太い方の骨です。",
+      "feedback": "すねの内側の、太い方の骨が、脛骨です。",
+      "confusions": {
+        "fibula": "腓骨は、すねの外側の、細い方の骨です。光っているのは、すねの内側の、太い方の骨です。",
+        "femur": "大腿骨は、太ももの長い骨です。光っているのは、すねの内側の、太い方の骨です。"
+      },
+      "generic": "脛骨は、すねの内側の、太い方の骨です。"
+    }
+  ]
+}

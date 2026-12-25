@@ -1,0 +1,303 @@
+{
+  "id": "first-core",
+  "kind": "tour",
+  "starter": true,
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭・背中・胸の骨",
+  "minutes": 4,
+  "summary": "頭蓋・脊柱・肋骨",
+  "goal": "頭蓋・脊柱・肋骨を、名前を見て指せる",
+  "targetIds": [
+    "skull",
+    "vertebral-column",
+    "ribs"
+  ],
+  "contextIds": [],
+  "steps": [
+    {
+      "id": "hello",
+      "kind": "intro",
+      "title": "骨のしごと",
+      "cue": "骨は、からだを支え、脳や心臓を守り、筋（きん）に引かれて動きます。名前を1つも知らなくて大丈夫。1つずつ覚えましょう。",
+      "more": [
+        "3Dは、1本の指でなぞると回り、2本の指で広げると大きくなります。",
+        "大人の骨は、およそ206個。「はじめの一歩」では、そのうち大きなものを22語だけ覚えます。",
+        "名前の横の英語は、今は読まなくてかまいません。次の「全身をめぐる」で覚えます。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": [],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ました。同じ骨でも、向きが変わると見え方が変わります。"
+        },
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "前から見ました。"
+        }
+      ]
+    },
+    {
+      "id": "skull",
+      "kind": "intro",
+      "targetId": "skull",
+      "title": "頭の骨",
+      "cue": "頭と顔の骨を、まとめて「頭蓋」と言います。脳を入れる、丸い入れ物です。",
+      "touch": "頭のてっぺんを、指で軽くたたいてみましょう。固い所が頭蓋です。",
+      "memo": "「蓋」は「ふた」という字。脳をおおうふた、と覚えます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull",
+        "ribs"
+      ],
+      "glow": [
+        "skull"
+      ]
+    },
+    {
+      "id": "q-skull",
+      "kind": "question",
+      "label": "頭蓋",
+      "title": "さわって答える練習",
+      "cue": "骨をタップして答えます。1回目のタップで青い点が付き、もう一度タップすると決まります。",
+      "question": "頭蓋をタップしてください。",
+      "tap": {
+        "termId": "skull"
+      },
+      "why": "頭と顔の骨が、頭蓋です。",
+      "wrong": "頭蓋は、いちばん上にある頭の骨です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [],
+      "frame": "body",
+      "glow": []
+    },
+    {
+      "id": "column",
+      "kind": "intro",
+      "targetId": "vertebral-column",
+      "title": "背中の骨",
+      "cue": "背中のまん中を縦に通る柱が「脊柱」です。ふだん「背骨」と呼んでいる所です。",
+      "touch": "首の後ろから背中へ、まん中のでこぼこを指でたどりましょう。1つ1つが、脊柱をつくる骨の出っ張りです。",
+      "memo": "「脊」はせぼね、「柱」ははしら。背中の柱です。",
+      "more": [
+        "脊柱は1本の骨ではなく、小さな骨が縦に積み重なった柱です。だから、背中を曲げられます。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [
+        "vertebral-column"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、まっすぐではなく、ゆるいS字に曲がっています。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、まん中をまっすぐ通っています。"
+        }
+      ]
+    },
+    {
+      "id": "ribs",
+      "kind": "intro",
+      "targetId": "ribs",
+      "title": "胸の骨",
+      "cue": "胸を左右から囲む、弓の形の細い骨が「肋骨」です。いわゆる「あばら骨」です。",
+      "touch": "わきの下から下へ、指でたどりましょう。骨の固さと、すき間のくぼみが交互に来ます。",
+      "memo": "「肋」は「あばら」という字。あばらの骨、そのままです。",
+      "more": [
+        "左右に12本ずつ、合わせて24本あります。",
+        "心臓と肺を、かごのように囲んで守ります。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "ribs"
+      ]
+    },
+    {
+      "id": "q-ribs",
+      "kind": "question",
+      "label": "肋骨",
+      "title": "名前を思い出す",
+      "cue": "光っている骨を見て、名前を選びます。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "skull",
+          "label": "頭蓋"
+        },
+        {
+          "id": "vertebral-column",
+          "label": "脊柱"
+        },
+        {
+          "id": "ribs",
+          "label": "肋骨"
+        }
+      ],
+      "answer": "ribs",
+      "why": "胸を左右から囲む、弓の形の骨が、肋骨です。",
+      "wrong": "背中のまん中の柱が脊柱、胸を左右から囲むのが肋骨です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "ribs"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つを並べて見る",
+      "cue": "頭蓋・脊柱・肋骨。どれも、からだのまん中をつくる骨です。色を消して、名前が言えるか試しましょう。",
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "frame": "body",
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "frame": "body",
+      "glow": [],
+      "checks": [
+        "c-column",
+        "c-ribs",
+        "c-skull"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭は頭蓋、背中の柱は脊柱、胸を囲むのが肋骨。まず3つ、覚えました。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "frame": "body"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-column",
+      "kind": "locate",
+      "targetId": "vertebral-column",
+      "scope": "whole",
+      "view": "back",
+      "practiceViews": [
+        "right",
+        "backRight"
+      ],
+      "focus": [
+        "vertebral-column"
+      ],
+      "choices": [
+        "vertebral-column",
+        "ribs",
+        "skull"
+      ],
+      "hint": "背中のまん中を縦に通る柱です。",
+      "feedback": "背中のまん中を縦に通る柱が、脊柱です。",
+      "confusions": {
+        "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、背中のまん中を縦に通る柱です。",
+        "skull": "頭蓋は、頭と顔の骨です。光っているのは、背中のまん中を縦に通る柱です。"
+      },
+      "generic": "脊柱は、背中のまん中を縦に通る柱です。"
+    },
+    {
+      "id": "c-ribs",
+      "kind": "point",
+      "targetId": "ribs",
+      "scope": "whole",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "back"
+      ],
+      "focus": [
+        "thoracic-cage"
+      ],
+      "hint": "胸を左右から囲む、弓の形の骨です。",
+      "feedback": "胸を左右から囲む、弓の形の骨が、肋骨です。",
+      "confusions": {
+        "vertebral-column": "そこは脊柱。背中のまん中を縦に通る柱です。肋骨は、胸を左右から囲む、弓の形の骨です。",
+        "costal-cartilages": "そこは肋骨の前の先に付く、やわらかい部分（肋軟骨）です。肋骨は、その後ろに続く弓の形の骨です。"
+      },
+      "generic": "肋骨は、胸を左右から囲む、弓の形の骨です。"
+    },
+    {
+      "id": "c-skull",
+      "kind": "locate",
+      "targetId": "skull",
+      "scope": "whole",
+      "view": "frontRight",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "focus": [
+        "skull",
+        "ribs"
+      ],
+      "choices": [
+        "skull",
+        "ribs",
+        "vertebral-column"
+      ],
+      "hint": "頭と顔の骨です。",
+      "feedback": "頭と顔の骨が、頭蓋です。",
+      "confusions": {
+        "ribs": "肋骨は、胸を左右から囲む、弓の形の骨です。光っているのは、頭と顔の骨です。",
+        "vertebral-column": "脊柱は、背中のまん中を縦に通る柱です。光っているのは、頭と顔の骨です。"
+      },
+      "generic": "頭蓋は、頭と顔の骨です。"
+    }
+  ]
+}
