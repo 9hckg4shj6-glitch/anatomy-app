@@ -1,0 +1,400 @@
+{
+  "id": "hand-far",
+  "kind": "tour",
+  "meet": "hand",
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手首の骨（指の側の4つ）",
+  "minutes": 5,
+  "summary": "大菱形骨・小菱形骨・有頭骨・有鈎骨",
+  "goal": "手首の指の側の4個を、親指側から順に言える",
+  "targetIds": [
+    "trapezium",
+    "trapezoid",
+    "capitate",
+    "hamate"
+  ],
+  "contextIds": [
+    "scaphoid",
+    "lunate",
+    "pisiform"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：豆状骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "scaphoid",
+          "label": "舟状骨"
+        },
+        {
+          "id": "lunate",
+          "label": "月状骨"
+        },
+        {
+          "id": "pisiform",
+          "label": "豆状骨"
+        }
+      ],
+      "answer": "pisiform",
+      "why": "手のひらの付け根の、小指側にある小さな骨が豆状骨です。",
+      "wrong": "親指側ではなく、小指側です。いちばん小さい骨を思い出しましょう。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "pisiform"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "trapezium",
+      "kind": "intro",
+      "targetId": "trapezium",
+      "title": "親指の付け根の骨",
+      "cue": "手首の、指の側の列に進みます。親指側の端が「大菱形骨」です。",
+      "touch": "親指の中手骨を、手首の方へたどりましょう。骨が切れたすぐ先の固い所が、大菱形骨です。",
+      "memo": "「菱形」は、ひしがた。大きい方が、親指の側です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "trapezium"
+      ]
+    },
+    {
+      "id": "trapezoid",
+      "kind": "intro",
+      "targetId": "trapezoid",
+      "title": "人さし指の付け根の骨",
+      "cue": "大菱形骨のとなり、人さし指の付け根にあるのが「小菱形骨」です。",
+      "touch": "手の甲で、人さし指の中手骨を手首の方へたどりましょう。付け根のすぐ先が小菱形骨です。",
+      "memo": "親指側から、大・小の順。大菱形骨と並べて覚えます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "trapezoid"
+      ],
+      "alt": [
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲の側からは、大菱形骨との境目がよく見えます。"
+        },
+        {
+          "id": "palm",
+          "label": "手のひらから見る",
+          "view": "front",
+          "cue": "手のひらの側からは、少しだけ見えます。"
+        }
+      ]
+    },
+    {
+      "id": "q-trapezium",
+      "kind": "question",
+      "label": "大菱形骨",
+      "title": "すぐに思い出す",
+      "cue": "親指の付け根をさがしましょう。",
+      "question": "大菱形骨をタップしてください。",
+      "tap": {
+        "termId": "trapezium"
+      },
+      "why": "指の側の列の、親指側の端が大菱形骨です。",
+      "wrong": "親指の中手骨の、すぐ手首側をさがしましょう。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "capitate",
+      "kind": "intro",
+      "targetId": "capitate",
+      "title": "いちばん大きい骨",
+      "cue": "中指の付け根にある、手首でいちばん大きい骨が「有頭骨」です。",
+      "touch": "手の甲で、中指の中手骨を手首の方へたどりましょう。付け根のすぐ先の、浅いくぼみの奥が有頭骨です。",
+      "memo": "「有頭」は、頭が有ること。前腕の側に、丸い頭があります。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "capitate"
+      ]
+    },
+    {
+      "id": "hamate",
+      "kind": "intro",
+      "targetId": "hamate",
+      "title": "かぎのある骨",
+      "cue": "指の側の列の、小指側の端が「有鈎骨」です。手のひらの側へ、かぎが出ています。",
+      "touch": "豆状骨から人さし指の付け根へ向かって、親指の幅ほど進みましょう。そっと押すと、奥の固い所がかぎです。",
+      "memo": "「鈎」は、かぎという字。かぎが有る骨で、有鈎骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "hamate"
+      ]
+    },
+    {
+      "id": "q-hamate",
+      "kind": "question",
+      "label": "有鈎骨",
+      "title": "どちらの端？",
+      "cue": "親指側か、小指側かを見ましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "trapezium",
+          "label": "大菱形骨"
+        },
+        {
+          "id": "capitate",
+          "label": "有頭骨"
+        },
+        {
+          "id": "hamate",
+          "label": "有鈎骨"
+        }
+      ],
+      "answer": "hamate",
+      "why": "指の側の列の、小指側の端が有鈎骨です。",
+      "wrong": "親指側の端が大菱形骨、中指の所が有頭骨。光っているのは小指側です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "hamate"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "親指側から順に見る",
+      "cue": "指の側の4個です。色を消して、親指側から順に言いましょう。",
+      "memo": "親指側から、大・小・頭・鈎。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "names": [
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲の側から。親指と小指の左右が、入れかわって見えます。"
+        },
+        {
+          "id": "palm",
+          "label": "手のひらから見る",
+          "view": "front",
+          "cue": "手のひらの側から。親指側から、大・小・頭・鈎です。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-trapezoid",
+        "c-trapezium",
+        "c-hamate",
+        "c-capitate"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指側から、大菱形骨・小菱形骨・有頭骨・有鈎骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-trapezoid",
+      "kind": "point",
+      "targetId": "trapezoid",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "hint": "人さし指の付け根の骨です。",
+      "feedback": "人さし指の付け根の骨が、小菱形骨です。",
+      "confusions": {
+        "trapezium": "そこは大菱形骨。指の側の列の、親指側の端の骨です。小菱形骨は、人さし指の付け根の骨です。",
+        "capitate": "そこは有頭骨。中指の付け根の、手首でいちばん大きい骨です。小菱形骨は、人さし指の付け根の骨です。",
+        "scaphoid": "そこは舟状骨。前腕の側の列の、親指側の端の骨です。小菱形骨は、人さし指の付け根の骨です。"
+      },
+      "generic": "小菱形骨は、人さし指の付け根の骨です。"
+    },
+    {
+      "id": "c-trapezium",
+      "kind": "locate",
+      "targetId": "trapezium",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate"
+      ],
+      "hint": "指の側の列の、親指側の端の骨です。",
+      "feedback": "指の側の列の、親指側の端の骨が、大菱形骨です。",
+      "confusions": {
+        "trapezoid": "小菱形骨は、人さし指の付け根の骨です。光っているのは、指の側の列の、親指側の端の骨です。",
+        "capitate": "有頭骨は、中指の付け根の、手首でいちばん大きい骨です。光っているのは、指の側の列の、親指側の端の骨です。",
+        "hamate": "有鈎骨は、指の側の列の、小指側の端の骨です。光っているのは、指の側の列の、親指側の端の骨です。"
+      },
+      "generic": "大菱形骨は、指の側の列の、親指側の端の骨です。"
+    },
+    {
+      "id": "c-hamate",
+      "kind": "ja2en",
+      "targetId": "hamate",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "hamate",
+        "capitate",
+        "trapezium",
+        "trapezoid"
+      ],
+      "hint": "ラテン語の「釣り針・かぎ」からできた名前です。",
+      "feedback": "指の側の列の、小指側の端の骨が、hamate（有鈎骨）です。",
+      "confusions": {
+        "capitate": "capitate は有頭骨。中指の付け根の、手首でいちばん大きい骨です。有鈎骨は hamate です。",
+        "trapezium": "trapezium は大菱形骨。指の側の列の、親指側の端の骨です。有鈎骨は hamate です。",
+        "trapezoid": "trapezoid は小菱形骨。人さし指の付け根の骨です。有鈎骨は hamate です。"
+      },
+      "generic": "hamate（有鈎骨）は、指の側の列の、小指側の端の骨です。"
+    },
+    {
+      "id": "c-capitate",
+      "kind": "locate",
+      "targetId": "capitate",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "capitate",
+        "hamate",
+        "trapezoid",
+        "lunate"
+      ],
+      "hint": "中指の付け根の、手首でいちばん大きい骨です。",
+      "feedback": "中指の付け根の、手首でいちばん大きい骨が、capitate（有頭骨）です。",
+      "confusions": {
+        "hamate": "hamate（有鈎骨）は、指の側の列の、小指側の端の骨です。光っているのは、中指の付け根の、手首でいちばん大きい骨です。",
+        "trapezoid": "trapezoid（小菱形骨）は、人さし指の付け根の骨です。光っているのは、中指の付け根の、手首でいちばん大きい骨です。",
+        "lunate": "lunate（月状骨）は、舟状骨の、小指側のとなりの骨です。光っているのは、中指の付け根の、手首でいちばん大きい骨です。"
+      },
+      "generic": "capitate（有頭骨）は、中指の付け根の、手首でいちばん大きい骨です。"
+    }
+  ]
+}

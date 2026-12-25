@@ -80,20 +80,87 @@ describe("はじめの一歩", () => {
   });
 });
 
+const tours: Lesson[] = [];
+for (const entry of catalog.filter((other) => other.kind === "tour" && !other.starter)) tours.push((await loadLesson(entry.id)).lesson!);
+const meetings = tours.filter((lesson) => lesson.meet);
+
+describe("全身をめぐる: 骨に出会うレッスン", () => {
+  it("新しい骨は1本に3〜4つで、画面1つに骨1つ。さわる所と覚え方があり、3つ先の画面までに問う", () => {
+    expect(meetings.length).toBe(10);
+    for (const lesson of meetings) {
+      const fresh = meets(lesson);
+      expect(fresh.length, lesson.id).toBeGreaterThanOrEqual(3);
+      expect(fresh.length, lesson.id).toBeLessThanOrEqual(4);
+      expect(fresh, lesson.id).toEqual(lesson.targetIds);
+      lesson.steps.forEach((step, i) => {
+        if (!("targetId" in step) || !step.targetId) return;
+        const where = `${lesson.id} ${step.id}`;
+        expect(step.touch, where).toBeTruthy();
+        expect(step.memo, where).toBeTruthy();
+        expect(step.cue, where).toContain(`「${termById.get(step.targetId)!.ja.replace(/（.*）$/, "")}」`);
+        expect(lesson.steps.slice(i + 1, i + 4).some((other) => other.kind === "question" || other.kind === "recall"), where).toBe(true);
+      });
+      // 並べて見る（色を消して思い出せる）→ 確かめる → まとめ
+      expect(lesson.steps.slice(-3).map((step) => step.id), lesson.id).toEqual(["together", "recall", "wrap"]);
+      const together = lesson.steps.at(-3)!;
+      expect("names" in together && together.names, lesson.id).toEqual(lesson.targetIds);
+      expect("alt" in together && together.alt!.some((alt) => alt.plain), lesson.id).toBe(true);
+      // 名前→場所 と 場所→名前 を混ぜる
+      const kinds = new Set(checksOf(lesson).map((check) => check.kind));
+      expect(kinds.has("point") && kinds.has("locate"), lesson.id).toBe(true);
+    }
+  });
+
+  it("まとめて見るレッスンの骨は、頭の奥の小さな4つのほか、前に出会った骨か大きなまとまり（新しい骨は1本に4つまで）", () => {
+    // 骨1本の名前ではない、大きなまとまり
+    const known = new Set([...starters.flatMap(meets), "neurocranium", "viscerocranium", "pectoral-girdle", "bones-of-free-upper-limb", "bones-of-free-lower-limb"]);
+    for (const lesson of tours) {
+      if (lesson.meet) {
+        for (const id of meets(lesson)) known.add(id);
+        continue;
+      }
+      const fresh = [...new Set(lesson.steps.flatMap((step) => ("names" in step ? step.names ?? [] : [])))].filter((id) => !known.has(id));
+      expect(fresh.length, `${lesson.id} ${fresh.join("・")}`).toBeLessThanOrEqual(4);
+      for (const id of fresh) known.add(id);
+    }
+  });
+
+  it("1つの文は長くしない（まとめのほか、本文・さわる・覚え方は1文50字まで）", () => {
+    for (const lesson of tours) for (const step of lesson.steps) {
+      if (step.kind === "wrap") continue;
+      for (const text of [step.cue, "touch" in step ? step.touch : "", "memo" in step ? step.memo : ""]) {
+        for (const sentence of (text ?? "").split("。")) expect(sentence.length, `${lesson.id} ${step.id}: ${sentence}`).toBeLessThanOrEqual(50);
+      }
+    }
+  });
+});
+
 describe("全身をめぐるの途中の問い", () => {
-  it("5つ以上の名前を続けて見せるレッスンは、確かめる節の前にも問いがある。問う骨はそれまでに見せている", async () => {
-    for (const entry of catalog.filter((other) => other.kind === "tour" && !other.starter && other.id !== "review-all")) {
-      const lesson = (await loadLesson(entry.id)).lesson!;
+  it("どのレッスンにも途中の問いがあり、2本目からは前回の骨の1問で始まる。教えていない骨は、問いにも選択肢にも出さない", () => {
+    // はじめの一歩からの順で、それまでに見せた骨
+    const known = new Set(lessons.flatMap((lesson) => lesson.steps.flatMap(stepTargets)));
+    tours.forEach((lesson, at) => {
       const questions = lesson.steps.filter((step) => step.kind === "question");
-      expect(questions.length, entry.id).toBeGreaterThanOrEqual(2);
-      const known = new Set<string>();
+      if (lesson.id !== "review-all") {
+        expect(questions.length, lesson.id).toBeGreaterThanOrEqual(2);
+        if (at > 0) expect(lesson.steps[0].id, lesson.id).toBe("q-before");
+      }
+      const before = lesson.steps[0];
+      if (before.id === "q-before" && before.kind === "question") {
+        // 前回の骨は、すぐ前のレッスンで見せた骨
+        expect(tours[at - 1].steps.flatMap(stepTargets), lesson.id).toContain(before.tap?.termId ?? before.answer);
+      }
       for (const step of lesson.steps) {
+        if (step.kind === "question") for (const id of asks(step)) expect(known.has(id), `${lesson.id} ${step.id} ${id}`).toBe(true);
         for (const id of stepTargets(step)) known.add(id);
         // 見くらべる節で2つ一緒に光らせる骨（橈骨と尺骨、脛骨と腓骨）
         if (step.kind === "compare") for (const id of step.pair.flatMap((side) => side.glow ?? [])) known.add(id);
-        if (step.kind === "question") for (const id of asks(step)) expect(known.has(id), `${entry.id} ${step.id} ${id}`).toBe(true);
       }
-    }
+      if (lesson.meet) for (const check of checksOf(lesson)) {
+        for (const id of [check.targetId, ...(check.choices ?? []), ...Object.keys(check.confusions ?? {})]) expect(known.has(id), `${lesson.id} ${check.id} ${id}`).toBe(true);
+        for (const id of check.choices ?? []) if (id !== check.targetId) expect(check.confusions?.[id], `${lesson.id} ${check.id} ${id}`).toBeTruthy();
+      }
+    });
   });
 });
 
@@ -116,5 +183,15 @@ describe("今やることを段で選ぶ", () => {
     expect(pickToday([row("first-core", "done"), row("first-review", "done"), row("skeleton-map", "new"), row("scapula-basics", "new")], shelf)?.item.id).toBe("skeleton-map");
     expect(pickToday([row("first-core", "new"), row("skeleton-map", "done"), row("skull-bones", "new")], shelf)?.item.id).toBe("skull-bones");
     expect(pickToday([row("first-core", "new"), row("skeleton-map", "done"), row("scapula-basics", "new")], shelf)?.item.id).toBe("scapula-basics");
+  });
+
+  it("まとめて見るレッスンを始めている人には、その前の「骨に出会う」レッスンを勧めない。まだの人には目次の順に勧める", () => {
+    const pick = (list: ReturnType<typeof row>[]) => pickToday(list, shelf, (item) => list.find((other) => other.id === catalog.find((entry) => entry.id === item.id)!.meet))?.item.id;
+    expect(pick([row("skeleton-map", "done"), row("skull-cover", "new"), row("skull-bones", "new")])).toBe("skull-cover");
+    expect(pick([row("skeleton-map", "done"), row("skull-cover", "new"), row("skull-bones", "done"), row("spine-parts", "new"), row("spine", "new")])).toBe("spine-parts");
+    // 途中にしている「骨に出会う」レッスンは残す
+    expect(pick([row("skeleton-map", "done"), row("skull-cover", "doing"), row("skull-bones", "done")])).toBe("skull-cover");
+    // 前からの人（まとめて見る10本をみな終えた人）は、理解を深めるへ
+    expect(pick([row("skeleton-map", "done"), row("hand-near", "new"), row("hand", "done"), row("review-all", "done"), row("scapula-basics", "new")])).toBe("scapula-basics");
   });
 });

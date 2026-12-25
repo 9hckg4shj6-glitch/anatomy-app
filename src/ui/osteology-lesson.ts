@@ -47,10 +47,13 @@ type Nav = { to: "next" } | { to: "prev" } | { to: "step"; id: string };
  */
 export const labelOf = (term: Term): { termId: string; text: string } => ({ termId: term.id, text: `${term.ja}  ${term.en}` });
 
+/** 新しい骨に会うレッスン（はじめの一歩・骨に出会う）。まだ教えていない部位の言葉が入るくわしい説明を出さず、説明は「どこ」だけ */
+const isFirstMeeting = (lesson: Lesson): boolean => !!lesson.starter || !!lesson.meet;
+
 /** 全身をめぐるレッスンの、節・問題を出していないときの見せ方（全身で寄せる）。ほかのレッスンは「この骨だけ」 */
 function restState(lesson: Lesson, step: Step, glow: string[] = []): StageState {
   return lesson.kind === "tour"
-    ? { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow, side: step.side ?? null, focus: step.focus ?? null, label: null }
+    ? { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow, side: step.side ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null }
     : { bone: stepBone(lesson, step), scope: "single", view: step.view, glow, closeUp: step.closeUp ?? null, label: null };
 }
 
@@ -346,7 +349,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const term = step.targetId ? termById.get(step.targetId) : undefined;
   let state: StageState = {
     bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null,
-    label: term ? labelOf(term) : null, focus: step.focus ?? null, cut: step.cut ?? null,
+    label: term ? labelOf(term) : null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null,
   };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   // 名前の行（実例へ切りかえたら、その語の名前に替える）
@@ -384,7 +387,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     const name = id ? termById.get(id) : undefined;
     for (const [i, row] of rows.entries()) row.setAttribute("aria-pressed", String(names[i].id === id));
     head.replaceChildren(name ? termHead(name) : term ? termHead(term) : "");
-    etym.replaceChildren(...(name ? lesson.starter ? [guideBox(name, "where"), nextName(name.id)] : [guideBox(name), nextName(name.id), etymLine(name)] : []));
+    etym.replaceChildren(...(name ? isFirstMeeting(lesson) ? [guideBox(name, "where"), nextName(name.id)] : [guideBox(name), nextName(name.id), etymLine(name)] : []));
     if (name) revealBelow(etym);
     if (!redraw) {
       zoomBox.replaceChildren();
@@ -465,17 +468,19 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     head,
     wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
-    tipsBox(step),
+    // 色分けの凡例がある節は凡例を先に（札が凡例を画面の下へ押し出さないように）、骨に会う節は札を本文のすぐ下に
+    names.length ? "" : tipsBox(step),
     altCue,
     namesMore,
     namesBox ?? "",
-    names.length ? h("p", { class: "muted ost-names-note" }, lesson.starter ? "名前か3Dの骨を押すと、光って場所が出ます。" : names.some((name) => guideOf(name.id))
+    names.length ? tipsBox(step) : "",
+    names.length ? h("p", { class: "muted ost-names-note" }, isFirstMeeting(lesson) ? "名前か3Dの骨を押すと、光って場所が出ます。" : names.some((name) => guideOf(name.id))
       ? "名前か3Dの骨を押すと、光って説明（どこ・形・はたらき・発音・語源）が出ます。"
       : "名前か3Dの骨を押すと、光って英語の発音と語源が出ます。") : "",
     etym,
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
-    moreBox(step.more ?? [], lesson.starter ? undefined : term),
+    moreBox(step.more ?? [], isFirstMeeting(lesson) ? undefined : term),
     step.links?.length ? h("div", { class: "ost-actions ost-links" }, ...step.links.map((link) => h("a", { class: "ghost-button", href: link.href }, link.label))) : "",
     step.links?.length ? h("p", { class: "muted" }, "開いた画面から戻ると、この節から続きます。") : "",
     skip ? h("div", { class: "ost-actions ost-skip" }, skip) : "",
@@ -1128,8 +1133,8 @@ async function feedback(
   const term = termById.get(check.targetId)!;
   const picked = attempt.picked ? termById.get(attempt.picked) : undefined;
   const tour = lesson.kind === "tour";
-  // はじめの一歩では、語源と骨のくわしい説明を出さない（まだ教えていない部位の言葉が入るので）
-  const full = tour && !lesson.starter;
+  // はじめの一歩・骨に出会うレッスンでは、語源と骨のくわしい説明を出さない（まだ教えていない部位の言葉が入るので）
+  const full = tour && !isFirstMeeting(lesson);
   const reveal = { correct: check.targetId, wrong: picked?.id ?? null, tap: picked ? null : tap };
   const label = labelOf(term);
   void runner.show({ ...checkState(check, attempt.view ?? check.view, []), reveal, label });
@@ -1266,7 +1271,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     const term = termById.get(id)!;
     const taught = teachState(lesson, id);
     detail.textContent = `${term.ja}（${term.en}）：${taught.cue}`;
-    if (tour) guide.replaceChildren(guideBox(term, lesson.starter ? "where" : undefined));
+    if (tour) guide.replaceChildren(guideBox(term, isFirstMeeting(lesson) ? "where" : undefined));
     // 全身めぐりは、その骨へ寄って周囲と見る（C1。教えた節の見せ方を基準に）
     if (tour) zoomBox.replaceChildren(zoomTo(runner, taught.state, id, { paint: null }));
     else void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });

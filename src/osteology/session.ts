@@ -428,10 +428,15 @@ export function pickNow<T extends { progress: Progress | null }>(list: T[], main
 /**
  * 入口の「今やること」を段（はじめの一歩 → 全身をめぐる → 理解を深める）で選ぶ。
  * 全身をめぐるレッスンを1つでも始めている人（はじめの一歩ができる前からの人・とばした人）には、まだの「はじめの一歩」を勧めない（途中にしているものは残す）。
- * はじめの一歩は、前のレッスンの骨だけを使って進むので、目次の順に初めのまだのレッスンから（後ろの「向きの言葉」だけを先に終えていても、1本目から）
+ * はじめの一歩は、前のレッスンの骨だけを使って進むので、目次の順に初めのまだのレッスンから（後ろの「向きの言葉」だけを先に終えていても、1本目から）。
+ * whole は、骨に出会うレッスン（meet）の骨をまとめて見るレッスン。それをもう始めている人には、まだの「骨に出会う」レッスンを勧めない（一覧からは開ける）
  */
-export function pickToday<T extends { progress: Progress | null }>(list: T[], shelf: (item: T) => "start" | "main" | "deepen"): { item: T; state: LessonState } | null {
+export function pickToday<T extends { progress: Progress | null }>(all: T[], shelf: (item: T) => "start" | "main" | "deepen", whole?: (item: T) => T | undefined): { item: T; state: LessonState } | null {
   const state = (item: T) => lessonState(item.progress);
+  const list = all.filter((item) => {
+    const later = whole?.(item);
+    return !later || state(item) !== "new" || state(later) === "new";
+  });
   const main = (item: T) => shelf(item) !== "deepen";
   const starters = list.filter((item) => shelf(item) === "start");
   if (list.some((item) => shelf(item) === "main" && state(item) !== "new")) {

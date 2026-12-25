@@ -31,14 +31,54 @@
     "distal-phalanges-of-hand",
     "proximal-phalanges-of-foot",
     "middle-phalanges-of-foot",
-    "distal-phalanges-of-foot"
+    "distal-phalanges-of-foot",
+    "talus",
+    "calcaneus",
+    "navicular"
   ],
   "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：距骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。足を斜め前から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "talus",
+          "label": "距骨"
+        },
+        {
+          "id": "calcaneus",
+          "label": "踵骨"
+        },
+        {
+          "id": "navicular",
+          "label": "舟状骨"
+        }
+      ],
+      "answer": "talus",
+      "why": "踵骨の上にのり、すねの骨を受けとめるのが距骨です。",
+      "wrong": "かかとの大きな骨が踵骨。光っているのは、その上です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "talus"
+      ],
+      "zoom": 0.7
+    },
     {
       "id": "pattern",
       "kind": "intro",
       "title": "同じ並び方",
       "cue": "腕と脚の骨は同じ並び方。体幹につなぐ帯 → 1本 → 2本 → 手首・足首の小さな骨 → 5本 → 指。",
+      "touch": "肩から指先へ、次に股から足の指へ、手でたどりましょう。曲がる所が、同じ順に出てきます。",
+      "memo": "帯・1本・2本・小さな骨・5本・指。腕も脚も、この順です。",
       "scope": "whole",
       "view": "front",
       "frame": "body",
@@ -316,6 +356,7 @@
       "kind": "intro",
       "title": "指の3つの骨（手）",
       "cue": "指の骨は、付け根から基節骨・中節骨・末節骨。親指には中節骨がありません。",
+      "memo": "付け根から、基・中・末。",
       "scope": "whole",
       "view": "front",
       "focus": [
@@ -337,7 +378,8 @@
       "id": "toe-segments",
       "kind": "intro",
       "title": "指の3つの骨（足）",
-      "cue": "足の趾（足の指）も、付け根から基節骨・中節骨・末節骨。手と同じ色で塗っています。母趾（足の親指）には中節骨がありません。",
+      "cue": "足の指も、付け根から基節骨・中節骨・末節骨です。手と同じ色で塗りました。",
+      "memo": "親指だけ2個。手も足も同じです。",
       "scope": "whole",
       "view": "above",
       "focus": [

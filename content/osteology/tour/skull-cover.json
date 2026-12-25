@@ -1,0 +1,381 @@
+{
+  "id": "skull-cover",
+  "kind": "tour",
+  "meet": "skull-bones",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭の骨（外から見える4つ）",
+  "minutes": 5,
+  "summary": "前頭骨・頭頂骨・側頭骨・後頭骨",
+  "goal": "前頭骨・頭頂骨・側頭骨・後頭骨を、名前を見て指せる",
+  "targetIds": [
+    "frontal-bone",
+    "parietal-bone",
+    "temporal-bone",
+    "occipital-bone"
+  ],
+  "contextIds": [
+    "hip-bone",
+    "sacrum",
+    "sternum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：寛骨",
+      "title": "前回の骨",
+      "cue": "前のレッスンの骨を1つ思い出しましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "hip-bone",
+          "label": "寛骨"
+        },
+        {
+          "id": "sacrum",
+          "label": "仙骨"
+        },
+        {
+          "id": "sternum",
+          "label": "胸骨"
+        }
+      ],
+      "answer": "hip-bone",
+      "why": "腰の両わきにある大きな骨が、寛骨です。",
+      "wrong": "左右に1つずつある、大きな骨です。まん中の骨ではありません。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "sacrum"
+      ],
+      "glow": [
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "frontal",
+      "kind": "intro",
+      "targetId": "frontal-bone",
+      "title": "ひたいの骨",
+      "cue": "ひたいをつくる骨が「前頭骨」です。眼の上の縁まで続きます。",
+      "touch": "眉のすぐ上を指で押しましょう。固い所が前頭骨です。",
+      "memo": "前の頭と書いて、前頭。英語の frontal も「ひたいの」という意味です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.7,
+      "glow": [
+        "frontal-bone"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "前から見ると、ひたいの全体が1つの骨です。"
+        }
+      ]
+    },
+    {
+      "id": "parietal",
+      "kind": "intro",
+      "targetId": "parietal-bone",
+      "title": "頭のてっぺんの骨",
+      "cue": "頭のてっぺんから横へ広がる骨が「頭頂骨」です。左右に1つずつあります。",
+      "touch": "頭のてっぺんに手のひらをのせましょう。その下で、左右の頭頂骨が並んでいます。",
+      "memo": "「頂」は、いただき。山の頂上の「頂」と同じ字です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.7,
+      "glow": [
+        "parietal-bone"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、左右の頭頂骨がまん中で合わさっています。"
+        }
+      ]
+    },
+    {
+      "id": "q-frontal",
+      "kind": "question",
+      "label": "前頭骨",
+      "title": "すぐに思い出す",
+      "cue": "頭の前の方をさがしましょう。",
+      "question": "前頭骨をタップしてください。",
+      "tap": {
+        "termId": "frontal-bone"
+      },
+      "why": "ひたいをつくる骨が、前頭骨です。",
+      "wrong": "前頭骨は、頭の前。ひたいの所です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "temporal",
+      "kind": "intro",
+      "targetId": "temporal-bone",
+      "title": "耳のまわりの骨",
+      "cue": "耳のまわりにある骨が「側頭骨」です。頭頂骨の下、頭の横にあります。",
+      "touch": "耳のすぐ後ろの、下へふくらんだ固い所をさわりましょう。ここも側頭骨です。",
+      "memo": "「側」は、横のこと。頭の横の骨です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.7,
+      "glow": [
+        "temporal-bone"
+      ]
+    },
+    {
+      "id": "occipital",
+      "kind": "intro",
+      "targetId": "occipital-bone",
+      "title": "頭の後ろの骨",
+      "cue": "頭の後ろから底へ続く骨が「後頭骨」です。",
+      "touch": "頭の後ろのまん中を、首の方へなでおろしましょう。首の手前の固い所が後頭骨です。",
+      "memo": "前頭・頭頂・側頭・後頭。どれも、頭のどこかを言っているだけです。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.7,
+      "glow": [
+        "occipital-bone"
+      ]
+    },
+    {
+      "id": "q-occipital",
+      "kind": "question",
+      "label": "後頭骨",
+      "title": "すぐに思い出す",
+      "cue": "頭を後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "parietal-bone",
+          "label": "頭頂骨"
+        },
+        {
+          "id": "temporal-bone",
+          "label": "側頭骨"
+        },
+        {
+          "id": "occipital-bone",
+          "label": "後頭骨"
+        }
+      ],
+      "answer": "occipital-bone",
+      "why": "頭の後ろにあるのが、後頭骨です。その上に、左右の頭頂骨があります。",
+      "wrong": "てっぺんでも横でもなく、後ろの下の方です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "glow": [
+        "occipital-bone"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "4つを並べて見る",
+      "cue": "前頭・頭頂・側頭・後頭の4つが、頭をぐるりと囲んでいます。色を消して、前から順に言いましょう。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.7,
+      "names": [
+        "frontal-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "occipital-bone"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、上に頭頂骨、下に後頭骨が見えます。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "right",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "right",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "checks": [
+        "c-parietal-bone",
+        "c-temporal-bone",
+        "c-frontal-bone",
+        "c-occipital-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "ひたいが前頭骨、てっぺんが頭頂骨、耳のまわりが側頭骨、後ろが後頭骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-parietal-bone",
+      "kind": "point",
+      "targetId": "parietal-bone",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.7,
+      "hint": "頭のてっぺんから横へ広がる骨です。",
+      "feedback": "頭のてっぺんから横へ広がる骨が、頭頂骨です。",
+      "confusions": {
+        "occipital-bone": "そこは後頭骨。頭の後ろの骨です。頭頂骨は、頭のてっぺんから横へ広がる骨です。",
+        "temporal-bone": "そこは側頭骨。耳のまわりの骨です。頭頂骨は、頭のてっぺんから横へ広がる骨です。",
+        "frontal-bone": "そこは前頭骨。ひたいの骨です。頭頂骨は、頭のてっぺんから横へ広がる骨です。"
+      },
+      "generic": "頭頂骨は、頭のてっぺんから横へ広がる骨です。"
+    },
+    {
+      "id": "c-temporal-bone",
+      "kind": "locate",
+      "targetId": "temporal-bone",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "temporal-bone",
+        "parietal-bone",
+        "frontal-bone",
+        "occipital-bone"
+      ],
+      "hint": "耳のまわりの骨です。",
+      "feedback": "耳のまわりの骨が、側頭骨です。",
+      "confusions": {
+        "parietal-bone": "頭頂骨は、頭のてっぺんから横へ広がる骨です。光っているのは、耳のまわりの骨です。",
+        "frontal-bone": "前頭骨は、ひたいの骨です。光っているのは、耳のまわりの骨です。",
+        "occipital-bone": "後頭骨は、頭の後ろの骨です。光っているのは、耳のまわりの骨です。"
+      },
+      "generic": "側頭骨は、耳のまわりの骨です。"
+    },
+    {
+      "id": "c-frontal-bone",
+      "kind": "en2ja",
+      "targetId": "frontal-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "front"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "frontal-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "occipital-bone"
+      ],
+      "hint": "frontal は「ひたいの」という意味です。",
+      "feedback": "ひたいの骨が、frontal bone（前頭骨）です。",
+      "confusions": {
+        "parietal-bone": "頭頂骨は parietal bone。頭のてっぺんから横へ広がる骨です。frontal bone は、ひたいの骨です。",
+        "temporal-bone": "側頭骨は temporal bone。耳のまわりの骨です。frontal bone は、ひたいの骨です。",
+        "occipital-bone": "後頭骨は occipital bone。頭の後ろの骨です。frontal bone は、ひたいの骨です。"
+      },
+      "generic": "frontal bone（前頭骨）は、ひたいの骨です。"
+    },
+    {
+      "id": "c-occipital-bone",
+      "kind": "locate",
+      "targetId": "occipital-bone",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "backRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "occipital-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "frontal-bone"
+      ],
+      "hint": "頭の後ろの骨です。",
+      "feedback": "頭の後ろの骨が、occipital bone（後頭骨）です。",
+      "confusions": {
+        "parietal-bone": "parietal bone（頭頂骨）は、頭のてっぺんから横へ広がる骨です。光っているのは、頭の後ろの骨です。",
+        "temporal-bone": "temporal bone（側頭骨）は、耳のまわりの骨です。光っているのは、頭の後ろの骨です。",
+        "frontal-bone": "frontal bone（前頭骨）は、ひたいの骨です。光っているのは、頭の後ろの骨です。"
+      },
+      "generic": "occipital bone（後頭骨）は、頭の後ろの骨です。"
+    }
+  ]
+}

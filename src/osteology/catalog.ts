@@ -173,6 +173,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
   if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
+  if (lesson.meet && !tour) out.push("骨に出会うレッスンは全身をめぐるレッスンの形（kind: tour）で書く");
   if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
   if (lesson.primer && !lesson.steps.some((step) => step.kind === "question")) out.push("初めての骨学に問いの節が無い");
   const checks = new Set<string>();

@@ -1,0 +1,419 @@
+{
+  "id": "hand-near",
+  "kind": "tour",
+  "meet": "hand",
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手首の骨（前腕の側の4つ）",
+  "minutes": 5,
+  "summary": "舟状骨・月状骨・三角骨・豆状骨",
+  "goal": "手首の前腕の側の4個を、親指側から順に言える",
+  "targetIds": [
+    "scaphoid",
+    "lunate",
+    "triquetrum",
+    "pisiform"
+  ],
+  "contextIds": [
+    "radius",
+    "ulna"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "光っているのは、橈骨？尺骨？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "radius",
+      "why": "親指の側が橈骨、小指の側が尺骨です。",
+      "wrong": "親指をさがしましょう。光っているのは、その側の骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "radius",
+        "ulna",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "radius"
+      ]
+    },
+    {
+      "id": "scaphoid",
+      "kind": "intro",
+      "targetId": "scaphoid",
+      "title": "親指側の、舟の骨",
+      "cue": "手首の骨は、4個ずつ2列です。前腕の側の列の、親指側の端が「舟状骨」です。",
+      "touch": "親指をぴんと反らすと、手首の親指側にくぼみができます。くぼみの底を軽く押すと、奥が舟状骨です。",
+      "memo": "「舟状」は、舟のような形。英語の scaphoid も「小舟の形」です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "scaphoid"
+      ],
+      "alt": [
+        {
+          "id": "far",
+          "label": "手の中で見る",
+          "view": "front",
+          "focus": [
+            "carpal-bones",
+            "metacarpals",
+            "phalanges-hand"
+          ],
+          "cue": "親指の付け根の、手首に近い所にあります。"
+        },
+        {
+          "id": "near",
+          "label": "近くで見る",
+          "view": "front",
+          "focus": [
+            "carpal-bones"
+          ],
+          "zoom": 0.7,
+          "cue": "前腕の側の列の、親指側の端です。"
+        }
+      ]
+    },
+    {
+      "id": "lunate",
+      "kind": "intro",
+      "targetId": "lunate",
+      "title": "月の骨",
+      "cue": "舟状骨の、小指側のとなりが「月状骨」です。",
+      "touch": "手の甲の側で手首のまん中に指をあて、手首を手のひらの側へ曲げましょう。奥で動くのが、舟状骨と月状骨のあたりです。",
+      "memo": "「月状」は、月のような形。横から見ると、三日月に似ています。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "lunate"
+      ]
+    },
+    {
+      "id": "q-scaphoid",
+      "kind": "question",
+      "label": "舟状骨",
+      "title": "すぐに思い出す",
+      "cue": "手のひらの側から見ています。",
+      "question": "舟状骨をタップしてください。",
+      "tap": {
+        "termId": "scaphoid"
+      },
+      "why": "前腕の側の列の、親指側の端が舟状骨です。",
+      "wrong": "親指の側をさがしましょう。前腕に近い列の、端の骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "triquetrum",
+      "kind": "intro",
+      "targetId": "triquetrum",
+      "title": "三角の骨",
+      "cue": "手の甲の側から見ています。月状骨の、小指側のとなりが「三角骨」です。",
+      "touch": "手の甲の側で、小指側の手首の出っぱり（尺骨）のすぐ先を押しましょう。そこが三角骨です。",
+      "memo": "角が3つあるから、三角骨。英語の triquetrum も「三つの角」です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "triquetrum"
+      ],
+      "alt": [
+        {
+          "id": "palm",
+          "label": "手のひらから見る",
+          "view": "front",
+          "cue": "手のひらの側から見ると、三角骨の前に小さな骨がのっています。次に覚える骨です。"
+        },
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲の側からは、かくれずに見えます。"
+        }
+      ]
+    },
+    {
+      "id": "pisiform",
+      "kind": "intro",
+      "targetId": "pisiform",
+      "title": "豆の骨",
+      "cue": "三角骨の手のひらの側に、豆のような小さな骨がのっています。「豆状骨」です。",
+      "touch": "手のひらの付け根の、小指側の端を押しましょう。丸くて固い所が豆状骨です。",
+      "memo": "豆の形だから、豆状骨。手首の8個の中で、いちばん小さい骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "pisiform"
+      ]
+    },
+    {
+      "id": "q-lunate",
+      "kind": "question",
+      "label": "月状骨",
+      "title": "何番目の骨？",
+      "cue": "親指側から順に数えましょう。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "scaphoid",
+          "label": "舟状骨"
+        },
+        {
+          "id": "lunate",
+          "label": "月状骨"
+        },
+        {
+          "id": "triquetrum",
+          "label": "三角骨"
+        }
+      ],
+      "answer": "lunate",
+      "why": "舟状骨の小指側のとなりが、月状骨です。",
+      "wrong": "親指側の端が舟状骨。光っているのは、そのとなりです。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "lunate"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "親指側から順に見る",
+      "cue": "前腕の側の4個です。色を消して、親指側から順に言いましょう。",
+      "memo": "親指側から、舟・月・三角・豆。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "names": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲の側からは、豆状骨がかくれて、舟状骨・月状骨・三角骨の3個が見えます。"
+        },
+        {
+          "id": "palm",
+          "label": "手のひらから見る",
+          "view": "front",
+          "cue": "手のひらの側から。豆状骨は、三角骨の上にのっています。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-lunate",
+        "c-triquetrum",
+        "c-scaphoid",
+        "c-pisiform"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指側から、舟状骨・月状骨・三角骨。三角骨の上に豆状骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-lunate",
+      "kind": "point",
+      "targetId": "lunate",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "hint": "舟状骨の、小指側のとなりの骨です。",
+      "feedback": "舟状骨の、小指側のとなりの骨が、月状骨です。",
+      "confusions": {
+        "scaphoid": "そこは舟状骨。前腕の側の列の、親指側の端の骨です。月状骨は、舟状骨の、小指側のとなりの骨です。",
+        "triquetrum": "そこは三角骨。月状骨の、小指側のとなりの骨です。月状骨は、舟状骨の、小指側のとなりの骨です。",
+        "pisiform": "そこは豆状骨。三角骨の手のひらの側にのる、いちばん小さい骨です。月状骨は、舟状骨の、小指側のとなりの骨です。"
+      },
+      "generic": "月状骨は、舟状骨の、小指側のとなりの骨です。"
+    },
+    {
+      "id": "c-triquetrum",
+      "kind": "locate",
+      "targetId": "triquetrum",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "triquetrum",
+        "lunate",
+        "scaphoid",
+        "pisiform"
+      ],
+      "hint": "月状骨の、小指側のとなりの骨です。",
+      "feedback": "月状骨の、小指側のとなりの骨が、三角骨です。",
+      "confusions": {
+        "lunate": "月状骨は、舟状骨の、小指側のとなりの骨です。光っているのは、月状骨の、小指側のとなりの骨です。",
+        "scaphoid": "舟状骨は、前腕の側の列の、親指側の端の骨です。光っているのは、月状骨の、小指側のとなりの骨です。",
+        "pisiform": "豆状骨は、三角骨の手のひらの側にのる、いちばん小さい骨です。光っているのは、月状骨の、小指側のとなりの骨です。"
+      },
+      "generic": "三角骨は、月状骨の、小指側のとなりの骨です。"
+    },
+    {
+      "id": "c-scaphoid",
+      "kind": "en2ja",
+      "targetId": "scaphoid",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform"
+      ],
+      "hint": "scaphoid は「小舟の形」という意味です。",
+      "feedback": "前腕の側の列の、親指側の端の骨が、scaphoid（舟状骨）です。",
+      "confusions": {
+        "lunate": "月状骨は lunate。舟状骨の、小指側のとなりの骨です。scaphoid は、前腕の側の列の、親指側の端の骨です。",
+        "triquetrum": "三角骨は triquetrum。月状骨の、小指側のとなりの骨です。scaphoid は、前腕の側の列の、親指側の端の骨です。",
+        "pisiform": "豆状骨は pisiform。三角骨の手のひらの側にのる、いちばん小さい骨です。scaphoid は、前腕の側の列の、親指側の端の骨です。"
+      },
+      "generic": "scaphoid（舟状骨）は、前腕の側の列の、親指側の端の骨です。"
+    },
+    {
+      "id": "c-pisiform",
+      "kind": "locate",
+      "targetId": "pisiform",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "pisiform",
+        "triquetrum",
+        "lunate",
+        "scaphoid"
+      ],
+      "hint": "三角骨の手のひらの側にのる、いちばん小さい骨です。",
+      "feedback": "三角骨の手のひらの側にのる、いちばん小さい骨が、pisiform（豆状骨）です。",
+      "confusions": {
+        "triquetrum": "triquetrum（三角骨）は、月状骨の、小指側のとなりの骨です。光っているのは、三角骨の手のひらの側にのる、いちばん小さい骨です。",
+        "lunate": "lunate（月状骨）は、舟状骨の、小指側のとなりの骨です。光っているのは、三角骨の手のひらの側にのる、いちばん小さい骨です。",
+        "scaphoid": "scaphoid（舟状骨）は、前腕の側の列の、親指側の端の骨です。光っているのは、三角骨の手のひらの側にのる、いちばん小さい骨です。"
+      },
+      "generic": "pisiform（豆状骨）は、三角骨の手のひらの側にのる、いちばん小さい骨です。"
+    }
+  ]
+}

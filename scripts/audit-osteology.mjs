@@ -283,6 +283,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
   if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
   // はじめの一歩: 全身をめぐるレッスンの形。さわること・覚え方は、書くなら空にしない（docs/骨学の教え方.md）
   if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
+  if (lesson.meet && !tour) out.push("骨に出会うレッスンは全身をめぐるレッスンの形（kind: tour）で書く");
   for (const step of lesson.steps) for (const key of ["touch", "memo"]) if (step[key] !== undefined && !String(step[key]).trim()) out.push(`${step.id}: ${key} が空`);
   // 初めての骨学: 目印・確認の問題を持たず、問いの節で向きの言葉を確かめる
   if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
@@ -455,6 +456,11 @@ export function audit(data = loadData()) {
     if (JSON.stringify(entry.targetIds) !== JSON.stringify(lesson.targetIds)) errors.push(`${entry.id}: 目次の targetIds が本体と違う`);
     if (!!entry.primer !== !!lesson.primer) errors.push(`${entry.id}: 目次の primer が本体と違う`);
     if (!!entry.starter !== !!lesson.starter) errors.push(`${entry.id}: 目次の starter が本体と違う`);
+    if ((entry.meet ?? "") !== (lesson.meet ?? "")) errors.push(`${entry.id}: 目次の meet が本体と違う`);
+    if (entry.meet) {
+      const [at, whole] = [data.lessons.findIndex((l) => l.entry.id === entry.id), data.lessons.findIndex((l) => l.entry.id === entry.meet)];
+      if (whole < 0 || whole < at || data.lessons[whole].entry.region !== entry.region) errors.push(`${entry.id}: まとめて見るレッスン（meet: ${entry.meet}）が、同じ見出しの後ろに無い`);
+    }
     if ((entry.kind ?? "bone") !== (lesson.kind ?? "bone")) errors.push(`${entry.id}: 目次の kind が本体と違う`);
     if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
@@ -468,14 +474,14 @@ export function audit(data = loadData()) {
       for (const alt of lesson.steps.flatMap((s) => s.alt ?? [])) {
         if (alt.termId && alt.glow?.includes(alt.termId) && !byId.get(alt.termId)?.of && !data.guide?.[alt.termId]) errors.push(`${entry.id}: 骨の説明が無い（切りかえ ${alt.id}）: ${alt.termId}`);
       }
-      // はじめの一歩は、教え方の穴の数え方（全身をめぐる10本）に入れない（その段の決まりは tests/osteology-starter.test.ts）
+      // はじめの一歩と骨に出会うレッスンは、教え方の穴の数え方（まとめて見る10本）に入れない。骨に出会うレッスンは語の一覧の「対応レッスン」には入れる（その決まりは tests/osteology-starter.test.ts）
       if (lesson.starter) continue;
-      for (const check of lesson.checks) {
+      for (const check of lesson.meet ? [] : lesson.checks) {
         asked.add(check.targetId);
         if (check.kind === "point") continue;
         for (const id of check.choices ?? []) if (id !== check.targetId && !check.confusions?.[id]) gaps.confusions.push(`${entry.id} ${check.id}: ${id}`);
       }
-      for (const id of names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
+      for (const id of lesson.meet ? [] : names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
       const bank = lesson.practiceBank;
       for (const check of bank?.checks ?? []) {
         bankAsked.add(check.targetId);

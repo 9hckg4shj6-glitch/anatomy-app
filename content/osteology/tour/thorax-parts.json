@@ -1,0 +1,342 @@
+{
+  "id": "thorax-parts",
+  "kind": "tour",
+  "meet": "thorax",
+  "revision": 1,
+  "boneId": "sternum",
+  "title": "胸骨の3つの部分と肋軟骨",
+  "minutes": 5,
+  "summary": "胸骨柄・胸骨体・剣状突起・肋軟骨",
+  "goal": "胸骨柄・胸骨体・剣状突起・肋軟骨を、名前を見て指せる",
+  "targetIds": [
+    "manubrium",
+    "body-of-sternum",
+    "xiphoid-process",
+    "costal-cartilages"
+  ],
+  "contextIds": [
+    "atlas",
+    "axis",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：軸椎",
+      "title": "前回の骨",
+      "cue": "首の骨を思い出しましょう。後ろから見ています。",
+      "question": "光っているのは、環椎？軸椎？",
+      "options": [
+        {
+          "id": "atlas",
+          "label": "環椎"
+        },
+        {
+          "id": "axis",
+          "label": "軸椎"
+        }
+      ],
+      "answer": "axis",
+      "why": "上から2番目の頚椎が、軸椎です。1番目が環椎です。",
+      "wrong": "いちばん上が環椎です。光っているのは、その下です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "axis"
+      ]
+    },
+    {
+      "id": "manubrium",
+      "kind": "intro",
+      "targetId": "manubrium",
+      "title": "胸骨のいちばん上",
+      "cue": "胸骨は、上から3つに分かれます。いちばん上の広い所が「胸骨柄」です。",
+      "touch": "首の付け根の前の、くぼみに指をあてましょう。すぐ下の固い所が胸骨柄です。",
+      "memo": "「柄」は、手で持つ所。胸骨を下向きの剣に見立てると、上の持つ所です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "manubrium"
+      ]
+    },
+    {
+      "id": "body",
+      "kind": "intro",
+      "targetId": "body-of-sternum",
+      "title": "胸骨のまん中",
+      "cue": "胸骨柄の下に続く、縦に長い所が「胸骨体」です。",
+      "touch": "胸骨柄から下へ、指をすべらせましょう。小さな段をこえた先が胸骨体です。",
+      "memo": "「体」は、本体のこと。剣なら、刃の所です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "body-of-sternum"
+      ]
+    },
+    {
+      "id": "q-manubrium",
+      "kind": "question",
+      "label": "胸骨柄",
+      "title": "すぐに思い出す",
+      "cue": "胸骨を前から見ています。",
+      "question": "胸骨柄をタップしてください。",
+      "tap": {
+        "termId": "manubrium"
+      },
+      "why": "いちばん上の広い所が、胸骨柄です。",
+      "wrong": "胸骨柄は、剣の持つ所。上の方です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": []
+    },
+    {
+      "id": "xiphoid",
+      "kind": "intro",
+      "targetId": "xiphoid-process",
+      "title": "胸骨の先",
+      "cue": "胸骨のいちばん下の、小さな先が「剣状突起」です。",
+      "touch": "胸のまん中を下へたどりましょう。みぞおちで固い所が終わります。そこが剣状突起です。強くは押しません。",
+      "memo": "「剣状」は、剣のような形。剣の先と覚えます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "xiphoid-process"
+      ]
+    },
+    {
+      "id": "cartilage",
+      "kind": "intro",
+      "targetId": "costal-cartilages",
+      "title": "肋骨と胸骨の間",
+      "cue": "肋骨の前の端と胸骨の間は、骨ではなく軟骨です。「肋軟骨」と言います。",
+      "touch": "胸骨のすぐ横を指で押しましょう。固いすじのような所が肋軟骨です。",
+      "memo": "肋骨の先の軟骨で、肋軟骨。骨よりしなやかなので、息を吸うと胸が広がります。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "costal-cartilages"
+      ]
+    },
+    {
+      "id": "q-xiphoid",
+      "kind": "question",
+      "label": "剣状突起",
+      "title": "3つのうちのどれ？",
+      "cue": "胸骨の3つの部分から選びます。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "manubrium",
+          "label": "胸骨柄"
+        },
+        {
+          "id": "body-of-sternum",
+          "label": "胸骨体"
+        },
+        {
+          "id": "xiphoid-process",
+          "label": "剣状突起"
+        }
+      ],
+      "answer": "xiphoid-process",
+      "why": "胸骨のいちばん下の小さな先が、剣状突起です。",
+      "wrong": "上の持つ所でも、まん中の長い所でもありません。いちばん下の先です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "xiphoid-process"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "4つを並べて見る",
+      "cue": "上から、胸骨柄・胸骨体・剣状突起。その横に肋軟骨がつきます。色を消して言いましょう。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "names": [
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process",
+        "costal-cartilages"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [],
+      "checks": [
+        "c-costal-cartilages",
+        "c-body-of-sternum",
+        "c-xiphoid-process",
+        "c-manubrium"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "胸骨は上から胸骨柄・胸骨体・剣状突起。肋骨との間が肋軟骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "thoracic-cage"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-costal-cartilages",
+      "kind": "point",
+      "targetId": "costal-cartilages",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "hint": "肋骨の前の端と胸骨の間の軟骨です。",
+      "feedback": "肋骨の前の端と胸骨の間の軟骨が、肋軟骨です。",
+      "confusions": {
+        "ribs": "そこは肋骨。胸を左右から囲む細長い骨です。肋軟骨は、肋骨の前の端と胸骨の間の軟骨です。",
+        "body-of-sternum": "そこは胸骨体。胸骨のまん中の、縦に長い所です。肋軟骨は、肋骨の前の端と胸骨の間の軟骨です。"
+      },
+      "generic": "肋軟骨は、肋骨の前の端と胸骨の間の軟骨です。"
+    },
+    {
+      "id": "c-body-of-sternum",
+      "kind": "locate",
+      "targetId": "body-of-sternum",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "choices": [
+        "body-of-sternum",
+        "manubrium",
+        "xiphoid-process",
+        "costal-cartilages"
+      ],
+      "hint": "胸骨のまん中の、縦に長い所です。",
+      "feedback": "胸骨のまん中の、縦に長い所が、胸骨体です。",
+      "confusions": {
+        "manubrium": "胸骨柄は、胸骨のいちばん上の、広い所です。光っているのは、胸骨のまん中の、縦に長い所です。",
+        "xiphoid-process": "剣状突起は、胸骨のいちばん下の、小さな先です。光っているのは、胸骨のまん中の、縦に長い所です。",
+        "costal-cartilages": "肋軟骨は、肋骨の前の端と胸骨の間の軟骨です。光っているのは、胸骨のまん中の、縦に長い所です。"
+      },
+      "generic": "胸骨体は、胸骨のまん中の、縦に長い所です。"
+    },
+    {
+      "id": "c-xiphoid-process",
+      "kind": "en2ja",
+      "targetId": "xiphoid-process",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "choices": [
+        "xiphoid-process",
+        "manubrium",
+        "body-of-sternum",
+        "costal-cartilages"
+      ],
+      "hint": "xiphoid は「剣の形の」という意味です。",
+      "feedback": "胸骨のいちばん下の、小さな先が、xiphoid process（剣状突起）です。",
+      "confusions": {
+        "manubrium": "胸骨柄は manubrium of sternum。胸骨のいちばん上の、広い所です。xiphoid process は、胸骨のいちばん下の、小さな先です。",
+        "body-of-sternum": "胸骨体は body of sternum。胸骨のまん中の、縦に長い所です。xiphoid process は、胸骨のいちばん下の、小さな先です。",
+        "costal-cartilages": "肋軟骨は costal cartilages。肋骨の前の端と胸骨の間の軟骨です。xiphoid process は、胸骨のいちばん下の、小さな先です。"
+      },
+      "generic": "xiphoid process（剣状突起）は、胸骨のいちばん下の、小さな先です。"
+    },
+    {
+      "id": "c-manubrium",
+      "kind": "locate",
+      "targetId": "manubrium",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "lang": "en",
+      "choices": [
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process",
+        "costal-cartilages"
+      ],
+      "hint": "胸骨のいちばん上の、広い所です。",
+      "feedback": "胸骨のいちばん上の、広い所が、manubrium of sternum（胸骨柄）です。",
+      "confusions": {
+        "body-of-sternum": "body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。光っているのは、胸骨のいちばん上の、広い所です。",
+        "xiphoid-process": "xiphoid process（剣状突起）は、胸骨のいちばん下の、小さな先です。光っているのは、胸骨のいちばん上の、広い所です。",
+        "costal-cartilages": "costal cartilages（肋軟骨）は、肋骨の前の端と胸骨の間の軟骨です。光っているのは、胸骨のいちばん上の、広い所です。"
+      },
+      "generic": "manubrium of sternum（胸骨柄）は、胸骨のいちばん上の、広い所です。"
+    }
+  ]
+}

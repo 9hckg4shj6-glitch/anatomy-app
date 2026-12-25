@@ -1,0 +1,341 @@
+{
+  "id": "spine-parts",
+  "kind": "tour",
+  "meet": "spine",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "背骨の3つの区分",
+  "minutes": 4,
+  "summary": "頚椎・胸椎・腰椎",
+  "goal": "頚椎・胸椎・腰椎を、名前を見て指せる",
+  "targetIds": [
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae"
+  ],
+  "contextIds": [
+    "temporal-bone",
+    "sacrum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：側頭骨",
+      "title": "前回の骨",
+      "cue": "頭の骨を1つ思い出しましょう。横から見ています。",
+      "question": "側頭骨をタップしてください。",
+      "tap": {
+        "termId": "temporal-bone"
+      },
+      "why": "耳のまわりの骨が、側頭骨です。",
+      "wrong": "側頭骨は頭の横、耳のまわりです。その上は頭頂骨です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "glow": []
+    },
+    {
+      "id": "cervical",
+      "kind": "intro",
+      "targetId": "cervical-vertebrae",
+      "title": "首の骨",
+      "cue": "背骨のうち、首にある7個が「頚椎」です。",
+      "touch": "頭を前に倒し、首の後ろの付け根をさわりましょう。出っぱる所が、頚椎のいちばん下のあたりです。",
+      "memo": "「頚」は、くび。「椎」は、背骨の1つ1つのことです。",
+      "more": [
+        "背骨の1つ1つの骨を「椎骨」と言います。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "zoom": 0.92,
+      "glow": [
+        "cervical-vertebrae"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、首の骨が頭を支えています。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ています。"
+        }
+      ]
+    },
+    {
+      "id": "thoracic",
+      "kind": "intro",
+      "targetId": "thoracic-vertebrae",
+      "title": "胸の高さの骨",
+      "cue": "頚椎の下、胸の高さにある12個が「胸椎」です。肋骨は、ここにつきます。",
+      "touch": "首の付け根から、背中の方へ手を伸ばしましょう。まん中に並ぶ出っぱりが胸椎です。",
+      "memo": "胸の高さの椎骨で、胸椎。肋骨も12対、胸椎も12個です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "zoom": 0.92,
+      "glow": [
+        "thoracic-vertebrae"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横からは、肋骨にかくれて少ししか見えません。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ています。"
+        }
+      ]
+    },
+    {
+      "id": "q-cervical",
+      "kind": "question",
+      "label": "頚椎",
+      "title": "すぐに思い出す",
+      "cue": "背中の側から見ています。",
+      "question": "光っているのは、頚椎？胸椎？",
+      "options": [
+        {
+          "id": "cervical-vertebrae",
+          "label": "頚椎"
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
+        }
+      ],
+      "answer": "cervical-vertebrae",
+      "why": "首にある7個が、頚椎です。その下が胸椎です。",
+      "wrong": "肋骨のつく高さか、その上の首かを見ましょう。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [
+        "cervical-vertebrae"
+      ],
+      "zoom": 0.92
+    },
+    {
+      "id": "lumbar",
+      "kind": "intro",
+      "targetId": "lumbar-vertebrae",
+      "title": "腰の骨",
+      "cue": "胸椎の下、腰にある5個が「腰椎」です。上の椎骨より大きくなっています。",
+      "touch": "腰に両手をあて、親指で背中のまん中をさわりましょう。縦に並ぶ出っぱりが腰椎です。",
+      "memo": "上から7・12・5個。朝7時、昼12時、夕方5時のごはんの時間と覚えます。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "zoom": 0.92,
+      "glow": [
+        "lumbar-vertebrae"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、前へふくらんで並んでいます。"
+        },
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ています。"
+        }
+      ]
+    },
+    {
+      "id": "q-lumbar",
+      "kind": "question",
+      "label": "腰椎",
+      "title": "すぐに思い出す",
+      "cue": "背中の側から見ています。",
+      "question": "腰椎をタップしてください。",
+      "tap": {
+        "termId": "lumbar-vertebrae"
+      },
+      "why": "腰にある大きな5個が、腰椎です。",
+      "wrong": "腰椎は、肋骨のつく胸椎より下、仙骨より上の5個です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [],
+      "zoom": 0.92
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "上から順に見る",
+      "cue": "首が頚椎、胸が胸椎、腰が腰椎。色を消して、上から順に、名前と数を言いましょう。",
+      "memo": "上から、7・12・5。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "zoom": 0.92,
+      "names": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、まっすぐではなく、ゆるく曲がっています。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "back",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "back",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [],
+      "checks": [
+        "c-cervical-vertebrae",
+        "c-thoracic-vertebrae",
+        "c-lumbar-vertebrae"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "首が頚椎7個、胸が胸椎12個、腰が腰椎5個。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-cervical-vertebrae",
+      "kind": "point",
+      "targetId": "cervical-vertebrae",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "practiceViews": [
+        "backRight"
+      ],
+      "zoom": 0.92,
+      "hint": "首にある7個の骨です。",
+      "feedback": "首にある7個の骨が、頚椎です。",
+      "confusions": {
+        "thoracic-vertebrae": "そこは胸椎。胸の高さにある12個の骨です。頚椎は、首にある7個の骨です。",
+        "lumbar-vertebrae": "そこは腰椎。腰にある5個の骨です。頚椎は、首にある7個の骨です。"
+      },
+      "generic": "頚椎は、首にある7個の骨です。"
+    },
+    {
+      "id": "c-thoracic-vertebrae",
+      "kind": "locate",
+      "targetId": "thoracic-vertebrae",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "practiceViews": [
+        "backRight"
+      ],
+      "zoom": 0.92,
+      "lang": "en",
+      "choices": [
+        "thoracic-vertebrae",
+        "cervical-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum"
+      ],
+      "hint": "胸の高さにある12個の骨です。",
+      "feedback": "胸の高さにある12個の骨が、thoracic vertebrae（胸椎）です。",
+      "confusions": {
+        "cervical-vertebrae": "cervical vertebrae（頚椎）は、首にある7個の骨です。光っているのは、胸の高さにある12個の骨です。",
+        "lumbar-vertebrae": "lumbar vertebrae（腰椎）は、腰にある5個の骨です。光っているのは、胸の高さにある12個の骨です。",
+        "sacrum": "sacrum（仙骨）は、腰椎の下の、逆三角形の骨です。光っているのは、胸の高さにある12個の骨です。"
+      },
+      "generic": "thoracic vertebrae（胸椎）は、胸の高さにある12個の骨です。"
+    },
+    {
+      "id": "c-lumbar-vertebrae",
+      "kind": "en2ja",
+      "targetId": "lumbar-vertebrae",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "vertebral-column"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.92,
+      "choices": [
+        "lumbar-vertebrae",
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "sacrum"
+      ],
+      "hint": "lumbar は「腰の」という意味です。",
+      "feedback": "腰にある5個の骨が、lumbar vertebrae（腰椎）です。",
+      "confusions": {
+        "cervical-vertebrae": "頚椎は cervical vertebrae。首にある7個の骨です。lumbar vertebrae は、腰にある5個の骨です。",
+        "thoracic-vertebrae": "胸椎は thoracic vertebrae。胸の高さにある12個の骨です。lumbar vertebrae は、腰にある5個の骨です。",
+        "sacrum": "仙骨は sacrum。腰椎の下の、逆三角形の骨です。lumbar vertebrae は、腰にある5個の骨です。"
+      },
+      "generic": "lumbar vertebrae（腰椎）は、腰にある5個の骨です。"
+    }
+  ]
+}

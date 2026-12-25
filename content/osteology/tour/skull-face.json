@@ -1,0 +1,374 @@
+{
+  "id": "skull-face",
+  "kind": "tour",
+  "meet": "skull-bones",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "顔の骨（大きな3つと鼻骨）",
+  "minutes": 5,
+  "summary": "上顎骨・下顎骨・頬骨・鼻骨",
+  "goal": "上顎骨・下顎骨・頬骨・鼻骨を、名前を見て指せる",
+  "targetIds": [
+    "maxilla",
+    "mandible",
+    "zygomatic-bone",
+    "nasal-bone"
+  ],
+  "contextIds": [
+    "occipital-bone",
+    "temporal-bone",
+    "frontal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後頭骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。頭を後ろから見ています。",
+      "question": "後頭骨をタップしてください。",
+      "tap": {
+        "termId": "occipital-bone"
+      },
+      "why": "頭の後ろの骨が、後頭骨です。",
+      "wrong": "後頭骨は、頭の後ろの下の方です。上の左右2つは頭頂骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "zoom": 0.6
+    },
+    {
+      "id": "maxilla",
+      "kind": "intro",
+      "targetId": "maxilla",
+      "title": "上あごの骨",
+      "cue": "上の歯が並ぶ骨が「上顎骨」です。鼻の両わきまで広がっています。",
+      "touch": "鼻の下、上くちびるの上から押しましょう。歯ぐきの奥の固い所が、上顎骨です。",
+      "memo": "「顎」は、あごという字。上の顎で、上顎です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.6,
+      "glow": [
+        "maxilla"
+      ]
+    },
+    {
+      "id": "mandible",
+      "kind": "intro",
+      "targetId": "mandible",
+      "title": "下あごの骨",
+      "cue": "下の歯が並ぶ骨が「下顎骨」です。口を開けると、この骨が動きます。",
+      "touch": "あごの先から耳の下まで、縁を指でたどりましょう。みな下顎骨です。",
+      "memo": "下の顎で、下顎。上顎骨と、上と下の対で覚えます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.6,
+      "glow": [
+        "mandible"
+      ]
+    },
+    {
+      "id": "q-mandible",
+      "kind": "question",
+      "label": "下顎骨",
+      "title": "すぐに思い出す",
+      "cue": "上か下かを考えてから押しましょう。",
+      "question": "下顎骨をタップしてください。",
+      "tap": {
+        "termId": "mandible"
+      },
+      "why": "下の歯が並ぶ骨が、下顎骨です。",
+      "wrong": "下顎骨は、下のあごです。上の歯が並ぶ骨は上顎骨です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "zoom": 0.6
+    },
+    {
+      "id": "zygomatic",
+      "kind": "intro",
+      "targetId": "zygomatic-bone",
+      "title": "ほおの骨",
+      "cue": "ほおの高い所をつくる骨が「頬骨」です。左右に1つずつあります。",
+      "touch": "眼の外側の下を押しましょう。ほおのいちばん高い所が頬骨です。",
+      "memo": "「頬」は、ほおという字。ふだん「ほおぼね」と呼んでいる所です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.6,
+      "glow": [
+        "zygomatic-bone"
+      ]
+    },
+    {
+      "id": "nasal",
+      "kind": "intro",
+      "targetId": "nasal-bone",
+      "title": "鼻すじの骨",
+      "cue": "鼻すじの上の方にある小さな骨が「鼻骨」です。左右2枚が合わさっています。",
+      "touch": "鼻すじを上から下へなでましょう。上の固い所が鼻骨で、先のやわらかい所は骨ではありません。",
+      "memo": "鼻の骨だから、鼻骨。英語の nasal も「鼻の」という意味です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.6,
+      "glow": [
+        "nasal-bone"
+      ],
+      "alt": [
+        {
+          "id": "near",
+          "label": "近くで見る",
+          "view": "front",
+          "focus": [
+            "nasal-bone",
+            "maxilla"
+          ],
+          "cue": "2枚の細長い板が、まん中で合わさっています。"
+        },
+        {
+          "id": "far",
+          "label": "頭の中で見る",
+          "view": "front",
+          "focus": [
+            "skull"
+          ],
+          "zoom": 0.6,
+          "cue": "顔の中では、眼と眼の間のすぐ下です。"
+        }
+      ]
+    },
+    {
+      "id": "q-nasal",
+      "kind": "question",
+      "label": "鼻骨",
+      "title": "小さな骨の名前",
+      "cue": "顔を前から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-bone",
+          "label": "頬骨"
+        },
+        {
+          "id": "maxilla",
+          "label": "上顎骨"
+        },
+        {
+          "id": "nasal-bone",
+          "label": "鼻骨"
+        }
+      ],
+      "answer": "nasal-bone",
+      "why": "鼻すじの上の方の、小さな骨が鼻骨です。",
+      "wrong": "ほおでも、歯の並ぶ骨でもありません。鼻すじの骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "nasal-bone",
+        "maxilla"
+      ],
+      "glow": [
+        "nasal-bone"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "4つを並べて見る",
+      "cue": "上のあご、下のあご、ほお、鼻すじ。色を消して、1つずつ名前を言いましょう。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "zoom": 0.6,
+      "names": [
+        "maxilla",
+        "mandible",
+        "zygomatic-bone",
+        "nasal-bone"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "side",
+          "label": "斜めから見る",
+          "view": "frontRight",
+          "cue": "斜めから見ると、頬骨がほおから横へ張り出しています。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "checks": [
+        "c-zygomatic-bone",
+        "c-maxilla",
+        "c-mandible",
+        "c-nasal-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の歯が並ぶのが上顎骨、下の歯が並ぶのが下顎骨、ほおが頬骨、鼻すじが鼻骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-zygomatic-bone",
+      "kind": "point",
+      "targetId": "zygomatic-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "front"
+      ],
+      "zoom": 0.6,
+      "hint": "ほおの高い所の骨です。",
+      "feedback": "ほおの高い所の骨が、頬骨です。",
+      "confusions": {
+        "maxilla": "そこは上顎骨。上の歯が並ぶ骨です。頬骨は、ほおの高い所の骨です。",
+        "temporal-bone": "そこは側頭骨。耳のまわりの骨です。頬骨は、ほおの高い所の骨です。",
+        "frontal-bone": "そこは前頭骨。ひたいの骨です。頬骨は、ほおの高い所の骨です。",
+        "mandible": "そこは下顎骨。下の歯が並ぶ骨です。頬骨は、ほおの高い所の骨です。"
+      },
+      "generic": "頬骨は、ほおの高い所の骨です。"
+    },
+    {
+      "id": "c-maxilla",
+      "kind": "locate",
+      "targetId": "maxilla",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.6,
+      "choices": [
+        "maxilla",
+        "mandible",
+        "zygomatic-bone",
+        "nasal-bone"
+      ],
+      "hint": "上の歯が並ぶ骨です。",
+      "feedback": "上の歯が並ぶ骨が、上顎骨です。",
+      "confusions": {
+        "mandible": "下顎骨は、下の歯が並ぶ骨です。光っているのは、上の歯が並ぶ骨です。",
+        "zygomatic-bone": "頬骨は、ほおの高い所の骨です。光っているのは、上の歯が並ぶ骨です。",
+        "nasal-bone": "鼻骨は、鼻すじの上の方の、小さな骨です。光っているのは、上の歯が並ぶ骨です。"
+      },
+      "generic": "上顎骨は、上の歯が並ぶ骨です。"
+    },
+    {
+      "id": "c-mandible",
+      "kind": "ja2en",
+      "targetId": "mandible",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.6,
+      "choices": [
+        "mandible",
+        "maxilla",
+        "zygomatic-bone",
+        "nasal-bone"
+      ],
+      "hint": "mandible は、ラテン語の「かむ」から。動く方のあごです。",
+      "feedback": "下の歯が並ぶ骨が、mandible（下顎骨）です。",
+      "confusions": {
+        "maxilla": "maxilla は上顎骨。上の歯が並ぶ骨です。下顎骨は mandible です。",
+        "zygomatic-bone": "zygomatic bone は頬骨。ほおの高い所の骨です。下顎骨は mandible です。",
+        "nasal-bone": "nasal bone は鼻骨。鼻すじの上の方の、小さな骨です。下顎骨は mandible です。"
+      },
+      "generic": "mandible（下顎骨）は、下の歯が並ぶ骨です。"
+    },
+    {
+      "id": "c-nasal-bone",
+      "kind": "locate",
+      "targetId": "nasal-bone",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.6,
+      "lang": "en",
+      "choices": [
+        "nasal-bone",
+        "frontal-bone",
+        "zygomatic-bone",
+        "maxilla"
+      ],
+      "hint": "鼻すじの上の方の、小さな骨です。",
+      "feedback": "鼻すじの上の方の、小さな骨が、nasal bone（鼻骨）です。",
+      "confusions": {
+        "frontal-bone": "frontal bone（前頭骨）は、ひたいの骨です。光っているのは、鼻すじの上の方の、小さな骨です。",
+        "zygomatic-bone": "zygomatic bone（頬骨）は、ほおの高い所の骨です。光っているのは、鼻すじの上の方の、小さな骨です。",
+        "maxilla": "maxilla（上顎骨）は、上の歯が並ぶ骨です。光っているのは、鼻すじの上の方の、小さな骨です。"
+      },
+      "generic": "nasal bone（鼻骨）は、鼻すじの上の方の、小さな骨です。"
+    }
+  ]
+}

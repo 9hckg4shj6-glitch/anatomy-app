@@ -70,6 +70,7 @@ export function switchTo(state: StageState, alt: AltView): StageState {
     ...state, bone: alt.bone ?? state.bone, view: alt.view ?? state.view, scope: alt.scope ?? state.scope, frame: alt.frame ?? state.frame, overlay: null,
     closeUp: alt.closeUp !== undefined ? alt.closeUp : state.closeUp, glow: alt.glow ?? state.glow,
     focus: alt.focus !== undefined ? alt.focus : state.focus,
+    ...(alt.zoom !== undefined ? { zoom: alt.zoom } : alt.focus !== undefined ? { zoom: null } : {}),
     // 薄くする骨は切りかえごと（書かなければ薄くしない。「元の表示に戻す」で戻る）
     faded: alt.fade ?? null,
     cut: alt.cut !== undefined ? alt.cut : state.cut,

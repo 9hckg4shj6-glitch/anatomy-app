@@ -1,0 +1,343 @@
+{
+  "id": "foot-back",
+  "kind": "tour",
+  "meet": "foot",
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足の骨（かかとと足首の3つ）",
+  "minutes": 4,
+  "summary": "踵骨・距骨・舟状骨",
+  "goal": "踵骨・距骨・舟状骨を、名前を見て指せる",
+  "targetIds": [
+    "calcaneus",
+    "talus",
+    "navicular"
+  ],
+  "contextIds": [
+    "fibula",
+    "scaphoid"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：腓骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "腓骨をタップしてください。",
+      "tap": {
+        "termId": "fibula"
+      },
+      "why": "すねの外側の、細い方が腓骨です。",
+      "wrong": "太い方は脛骨です。腓骨は、その外側の細い骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula",
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
+      "id": "calcaneus",
+      "kind": "intro",
+      "targetId": "calcaneus",
+      "title": "かかとの骨",
+      "cue": "かかとをつくる、足でいちばん大きな骨が「踵骨」です。",
+      "touch": "かかとを、後ろと両わきからつかみましょう。中の固い所が踵骨です。",
+      "memo": "「踵」は、かかとという字。かかとの骨、そのままです。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "calcaneus"
+      ]
+    },
+    {
+      "id": "talus",
+      "kind": "intro",
+      "targetId": "talus",
+      "title": "足首の骨",
+      "cue": "踵骨の上にのり、すねの骨を受けとめる骨が「距骨」です。",
+      "touch": "内くるぶしと外くるぶしを、指ではさみましょう。距骨は、その間にはまっています。",
+      "memo": "かかとの上に、距骨。踵骨と、上と下の対で覚えます。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "talus"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "斜め前から見る",
+          "view": "frontRight",
+          "cue": "上の丸い面に、すねの骨がのります。"
+        },
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "踵骨の上に、前よりにのっています。"
+        }
+      ]
+    },
+    {
+      "id": "q-talus",
+      "kind": "question",
+      "label": "距骨",
+      "title": "すぐに思い出す",
+      "cue": "足を外側から見ています。",
+      "question": "光っているのは、距骨？踵骨？",
+      "options": [
+        {
+          "id": "talus",
+          "label": "距骨"
+        },
+        {
+          "id": "calcaneus",
+          "label": "踵骨"
+        }
+      ],
+      "answer": "talus",
+      "why": "踵骨の上にのっているのが、距骨です。",
+      "wrong": "かかとの大きな骨が踵骨。光っているのは、その上です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "talus"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "navicular",
+      "kind": "intro",
+      "targetId": "navicular",
+      "title": "足の、舟の骨",
+      "cue": "距骨のすぐ前、足の内側にある骨が「舟状骨」です。",
+      "touch": "内くるぶしから、斜め前の下へ指2本分ほど進みましょう。出っぱる固い所が舟状骨です。",
+      "memo": "手にも舟状骨がありました。英語は別で、手が scaphoid、足が navicular です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "navicular"
+      ],
+      "alt": [
+        {
+          "id": "medial",
+          "label": "内側から見る",
+          "view": "frontLeft",
+          "cue": "足の内側から見ると、距骨のすぐ前にあります。"
+        },
+        {
+          "id": "top",
+          "label": "上から見る",
+          "view": "above",
+          "cue": "上から見ています。上が足首、下が指先です。"
+        }
+      ]
+    },
+    {
+      "id": "q-navicular",
+      "kind": "question",
+      "label": "舟状骨",
+      "title": "すぐに思い出す",
+      "cue": "足を上から見ています。",
+      "question": "舟状骨をタップしてください。",
+      "tap": {
+        "termId": "navicular"
+      },
+      "why": "距骨のすぐ前、足の内側にあるのが舟状骨です。",
+      "wrong": "足首にはまる距骨の、すぐ前をさがしましょう。親指の側です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つを並べて見る",
+      "cue": "かかとの踵骨、その上の距骨、距骨の前の舟状骨。色を消して言いましょう。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "names": [
+        "calcaneus",
+        "talus",
+        "navicular"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "外側からは、踵骨と、その上の距骨がよく見えます。"
+        },
+        {
+          "id": "above",
+          "label": "上から見る",
+          "view": "above",
+          "cue": "上からは、距骨と、その前の舟状骨がよく見えます。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-talus",
+        "c-calcaneus",
+        "c-navicular"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "かかとが踵骨、その上が距骨、距骨の前が舟状骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-talus",
+      "kind": "point",
+      "targetId": "talus",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "hint": "踵骨の上にのる骨です。",
+      "feedback": "踵骨の上にのる骨が、距骨です。",
+      "confusions": {
+        "calcaneus": "そこは踵骨。かかとの、足でいちばん大きな骨です。距骨は、踵骨の上にのる骨です。",
+        "navicular": "そこは舟状骨。距骨の前の、足の内側の骨です。距骨は、踵骨の上にのる骨です。"
+      },
+      "generic": "距骨は、踵骨の上にのる骨です。"
+    },
+    {
+      "id": "c-calcaneus",
+      "kind": "locate",
+      "targetId": "calcaneus",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "calcaneus",
+        "talus",
+        "navicular",
+        "fibula"
+      ],
+      "hint": "かかとの、足でいちばん大きな骨です。",
+      "feedback": "かかとの、足でいちばん大きな骨が、calcaneus（踵骨）です。",
+      "confusions": {
+        "talus": "talus（距骨）は、踵骨の上にのる骨です。光っているのは、かかとの、足でいちばん大きな骨です。",
+        "navicular": "navicular（舟状骨）は、距骨の前の、足の内側の骨です。光っているのは、かかとの、足でいちばん大きな骨です。",
+        "fibula": "fibula（腓骨）は、すねの外側の細い骨です。光っているのは、かかとの、足でいちばん大きな骨です。"
+      },
+      "generic": "calcaneus（踵骨）は、かかとの、足でいちばん大きな骨です。"
+    },
+    {
+      "id": "c-navicular",
+      "kind": "ja2en",
+      "targetId": "navicular",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "navicular",
+        "scaphoid",
+        "talus",
+        "calcaneus"
+      ],
+      "hint": "足の舟は navicular、手の舟は scaphoid です。",
+      "feedback": "距骨の前の、足の内側の骨が、navicular（舟状骨）です。",
+      "confusions": {
+        "scaphoid": "scaphoid は舟状骨。手首の、親指側の舟の骨です。舟状骨は navicular です。",
+        "talus": "talus は距骨。踵骨の上にのる骨です。舟状骨は navicular です。",
+        "calcaneus": "calcaneus は踵骨。かかとの、足でいちばん大きな骨です。舟状骨は navicular です。"
+      },
+      "generic": "足の舟状骨は navicular、手の舟状骨は scaphoid です。"
+    }
+  ]
+}

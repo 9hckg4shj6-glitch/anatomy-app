@@ -94,8 +94,8 @@ describe("骨学の学習の教材", () => {
     // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
     expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
     expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "femur-upper", "femur-lower", "compare-joints"]);
-    expect(ids("舟状骨")).toEqual(["hand", "foot"]);
-    expect(ids("navicular")).toEqual(["foot"]);
+    expect(ids("舟状骨")).toEqual(["hand-near", "hand", "foot-back", "foot"]);
+    expect(ids("navicular")).toEqual(["foot-back", "foot"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows"]);
     expect(ids("上後腸骨棘")).toEqual(["words-read"]);
@@ -227,10 +227,11 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("全身の骨をめぐる: はじめの一歩のすぐあとに10本。目印は骨の語で、どのレッスンにも日本語と英語を結ぶ問題がある", async () => {
+  it("全身の骨をめぐる: はじめの一歩のすぐあとに、まとめて見る10本と、その前の骨に出会う10本。目印は骨の語で、どのレッスンにも日本語と英語を結ぶ問題がある", async () => {
     const tour = catalog.filter((entry) => entry.kind === "tour" && !entry.starter);
-    expect(tour.map((entry) => entry.id)).toEqual(["skeleton-map", "skull-bones", "spine", "thorax", "upper-limb", "hand", "lower-limb", "foot", "limbs-compare", "review-all"]);
-    expect(catalog.slice(9, 19).map((entry) => entry.id)).toEqual(tour.map((entry) => entry.id));
+    expect(tour.filter((entry) => !entry.meet).map((entry) => entry.id)).toEqual(["skeleton-map", "skull-bones", "spine", "thorax", "upper-limb", "hand", "lower-limb", "foot", "limbs-compare", "review-all"]);
+    expect(tour.filter((entry) => entry.meet).map((entry) => entry.id)).toEqual(["skull-cover", "skull-face", "skull-deep", "spine-parts", "thorax-parts", "hand-near", "hand-far", "hand-fingers", "foot-back", "foot-front"]);
+    expect(catalog.slice(9, 29).map((entry) => entry.id)).toEqual(tour.map((entry) => entry.id));
     // 主の道すじは、はじめの一歩と全身めぐり。肩甲骨などの目印のレッスンは理解を深めるへ
     expect(catalog.filter(isMainEntry).map((entry) => entry.id)).toEqual([...catalog.slice(0, 9).map((entry) => entry.id), ...tour.map((entry) => entry.id)]);
     expect(isMainEntry(entryOf("scapula-basics")!)).toBe(false);
@@ -238,7 +239,7 @@ describe("骨学の学習の教材", () => {
     for (const entry of tour) {
       const { lesson } = await loadLesson(entry.id);
       expect(lesson!.kind, entry.id).toBe("tour");
-      expect(entry.region, entry.id).toBe("tour");
+      expect(["tour", "tour-arm", "tour-leg", "tour-all"], entry.id).toContain(entry.region);
       // 目次の names は本体の節の names と見くらべる2つを合わせたもの
       expect(entry.names, entry.id).toEqual([...new Set(lesson!.steps.flatMap((step) => [...("names" in step ? step.names ?? [] : []), ...(step.kind === "compare" ? step.pair.map((side) => side.termId) : [])]))]);
       for (const id of lesson!.targetIds) {

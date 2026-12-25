@@ -1,0 +1,396 @@
+{
+  "id": "foot-front",
+  "kind": "tour",
+  "meet": "foot",
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足の骨（足の甲の4つ）",
+  "minutes": 5,
+  "summary": "立方骨と、3つの楔状骨",
+  "goal": "立方骨と、内側・中間・外側の楔状骨を、名前を見て指せる",
+  "targetIds": [
+    "cuboid",
+    "medial-cuneiform",
+    "intermediate-cuneiform",
+    "lateral-cuneiform"
+  ],
+  "contextIds": [
+    "calcaneus",
+    "navicular"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：踵骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。足を外側から見ています。",
+      "question": "踵骨をタップしてください。",
+      "tap": {
+        "termId": "calcaneus"
+      },
+      "why": "かかとをつくる、いちばん大きな骨が踵骨です。",
+      "wrong": "「踵」は、かかとという字です。足の後ろの下をさがしましょう。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "cuboid",
+      "kind": "intro",
+      "targetId": "cuboid",
+      "title": "足の外側の骨",
+      "cue": "踵骨のすぐ前、足の外側にある骨が「立方骨」です。",
+      "touch": "足の外側の縁のまん中に、出っぱる所があります。そのすぐ後ろの奥が立方骨です。",
+      "memo": "立方体の「立方」。さいころのような形です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "cuboid"
+      ],
+      "alt": [
+        {
+          "id": "top",
+          "label": "上から見る",
+          "view": "above",
+          "cue": "上から見ると、小指の側にあります。"
+        },
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "外側から見ると、踵骨のすぐ前にあります。"
+        }
+      ]
+    },
+    {
+      "id": "medial",
+      "kind": "intro",
+      "targetId": "medial-cuneiform",
+      "title": "くさびの骨の、親指側",
+      "cue": "舟状骨の前に、くさびの形の骨が3つ並びます。親指の側が「内側楔状骨」です。",
+      "touch": "足の内側で、舟状骨の出っぱりのすぐ前をさわりましょう。そこが内側楔状骨です。",
+      "memo": "「楔」は、くさび。木を割るときに打ちこむ、先の細い道具です。",
+      "more": [
+        "3つまとめて「楔状骨」と言います。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "medial-cuneiform"
+      ],
+      "alt": [
+        {
+          "id": "medial",
+          "label": "内側から見る",
+          "view": "frontLeft",
+          "cue": "足の内側から見ると、舟状骨の前に大きく見えます。"
+        },
+        {
+          "id": "top",
+          "label": "上から見る",
+          "view": "above",
+          "cue": "上から見ると、親指の側にあります。"
+        }
+      ]
+    },
+    {
+      "id": "q-cuboid",
+      "kind": "question",
+      "label": "立方骨",
+      "title": "すぐに思い出す",
+      "cue": "足を外側から見ています。",
+      "question": "立方骨をタップしてください。",
+      "tap": {
+        "termId": "cuboid"
+      },
+      "why": "踵骨の前、足の外側にあるのが立方骨です。",
+      "wrong": "立方骨は、小指の側。かかとの踵骨の、すぐ前です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "intermediate",
+      "kind": "intro",
+      "targetId": "intermediate-cuneiform",
+      "title": "くさびの骨の、まん中",
+      "cue": "3つのまん中が「中間楔状骨」です。3つの中で、いちばん小さい骨です。",
+      "touch": "足の甲で、親指のとなりの中足骨を足首の方へたどりましょう。付け根のすぐ後ろが中間楔状骨です。",
+      "memo": "内側・中間・外側。並んでいる順の、そのままの名前です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "intermediate-cuneiform"
+      ]
+    },
+    {
+      "id": "lateral",
+      "kind": "intro",
+      "targetId": "lateral-cuneiform",
+      "title": "くさびの骨の、小指側",
+      "cue": "3つのうち、小指の側が「外側楔状骨」です。そのとなりは立方骨です。",
+      "touch": "足の甲で、まん中の指の中足骨を足首の方へたどりましょう。付け根のすぐ後ろが外側楔状骨です。",
+      "memo": "「外側」でも、いちばん外ではありません。さらに外に、立方骨があります。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "glow": [
+        "lateral-cuneiform"
+      ]
+    },
+    {
+      "id": "q-intermediate",
+      "kind": "question",
+      "label": "中間楔状骨",
+      "title": "3つのうちのどれ？",
+      "cue": "3つの楔状骨から選びます。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "medial-cuneiform",
+          "label": "内側楔状骨"
+        },
+        {
+          "id": "intermediate-cuneiform",
+          "label": "中間楔状骨"
+        },
+        {
+          "id": "lateral-cuneiform",
+          "label": "外側楔状骨"
+        }
+      ],
+      "answer": "intermediate-cuneiform",
+      "why": "3つのまん中が、中間楔状骨です。",
+      "wrong": "親指の側から、内側・中間・外側。光っているのは2番目です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [
+        "intermediate-cuneiform"
+      ],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "親指側から順に見る",
+      "cue": "親指側から、内側・中間・外側の楔状骨、そして立方骨。色を消して言いましょう。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "zoom": 0.7,
+      "side": "right",
+      "names": [
+        "cuboid",
+        "medial-cuneiform",
+        "intermediate-cuneiform",
+        "lateral-cuneiform"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "外側からは、踵骨の前の立方骨がよく見えます。"
+        },
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "above",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "above",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-medial-cuneiform",
+        "c-intermediate-cuneiform",
+        "c-cuboid",
+        "c-lateral-cuneiform"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指側から、内側・中間・外側の楔状骨。いちばん外が立方骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-medial-cuneiform",
+      "kind": "point",
+      "targetId": "medial-cuneiform",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "zoom": 0.7,
+      "hint": "楔状骨の、親指側の骨です。",
+      "feedback": "楔状骨の、親指側の骨が、内側楔状骨です。",
+      "confusions": {
+        "intermediate-cuneiform": "そこは中間楔状骨。楔状骨の、まん中の骨です。内側楔状骨は、楔状骨の、親指側の骨です。",
+        "lateral-cuneiform": "そこは外側楔状骨。楔状骨の、小指側の骨です。内側楔状骨は、楔状骨の、親指側の骨です。",
+        "navicular": "そこは舟状骨。距骨の前の、足の内側の骨です。内側楔状骨は、楔状骨の、親指側の骨です。",
+        "cuboid": "そこは立方骨。踵骨の前の、足の外側の骨です。内側楔状骨は、楔状骨の、親指側の骨です。"
+      },
+      "generic": "内側楔状骨は、楔状骨の、親指側の骨です。"
+    },
+    {
+      "id": "c-intermediate-cuneiform",
+      "kind": "locate",
+      "targetId": "intermediate-cuneiform",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "intermediate-cuneiform",
+        "medial-cuneiform",
+        "lateral-cuneiform",
+        "cuboid"
+      ],
+      "hint": "楔状骨の、まん中の骨です。",
+      "feedback": "楔状骨の、まん中の骨が、中間楔状骨です。",
+      "confusions": {
+        "medial-cuneiform": "内側楔状骨は、楔状骨の、親指側の骨です。光っているのは、楔状骨の、まん中の骨です。",
+        "lateral-cuneiform": "外側楔状骨は、楔状骨の、小指側の骨です。光っているのは、楔状骨の、まん中の骨です。",
+        "cuboid": "立方骨は、踵骨の前の、足の外側の骨です。光っているのは、楔状骨の、まん中の骨です。"
+      },
+      "generic": "中間楔状骨は、楔状骨の、まん中の骨です。"
+    },
+    {
+      "id": "c-cuboid",
+      "kind": "en2ja",
+      "targetId": "cuboid",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "cuboid",
+        "lateral-cuneiform",
+        "navicular",
+        "calcaneus"
+      ],
+      "hint": "cube（立方体）からできた名前です。",
+      "feedback": "踵骨の前の、足の外側の骨が、cuboid（立方骨）です。",
+      "confusions": {
+        "lateral-cuneiform": "外側楔状骨は lateral cuneiform。楔状骨の、小指側の骨です。cuboid は、踵骨の前の、足の外側の骨です。",
+        "navicular": "舟状骨は navicular。距骨の前の、足の内側の骨です。cuboid は、踵骨の前の、足の外側の骨です。",
+        "calcaneus": "踵骨は calcaneus。かかとの、足でいちばん大きな骨です。cuboid は、踵骨の前の、足の外側の骨です。"
+      },
+      "generic": "cuboid（立方骨）は、踵骨の前の、足の外側の骨です。"
+    },
+    {
+      "id": "c-lateral-cuneiform",
+      "kind": "locate",
+      "targetId": "lateral-cuneiform",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "lateral-cuneiform",
+        "intermediate-cuneiform",
+        "medial-cuneiform",
+        "cuboid"
+      ],
+      "hint": "楔状骨の、小指側の骨です。",
+      "feedback": "楔状骨の、小指側の骨が、lateral cuneiform（外側楔状骨）です。",
+      "confusions": {
+        "intermediate-cuneiform": "intermediate cuneiform（中間楔状骨）は、楔状骨の、まん中の骨です。光っているのは、楔状骨の、小指側の骨です。",
+        "medial-cuneiform": "medial cuneiform（内側楔状骨）は、楔状骨の、親指側の骨です。光っているのは、楔状骨の、小指側の骨です。",
+        "cuboid": "cuboid（立方骨）は、踵骨の前の、足の外側の骨です。光っているのは、楔状骨の、小指側の骨です。"
+      },
+      "generic": "lateral cuneiform（外側楔状骨）は、楔状骨の、小指側の骨です。"
+    }
+  ]
+}

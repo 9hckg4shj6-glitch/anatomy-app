@@ -49,6 +49,8 @@ export interface AltView {
   termId?: string;
   /** 全身で寄せて映す語（書かなければ節のまま。[] で寄せをやめる） */
   focus?: string[];
+  /** 寄せる広さの倍率（書かなければ、focus を替えるときは 1、替えないときは節のまま） */
+  zoom?: number;
   /** 薄くして透かす語（「豆状骨を薄くする」。書かなければ薄くしない） */
   fade?: string[];
   /** 色分けを消す（全身をめぐるレッスン。色なしで、どこが何かを思い出す。色分けの無い切りかえを押すと戻る） */
@@ -89,6 +91,8 @@ interface StepBase {
    * side が right でなければ左右の両方が入るように映す（頭蓋・胸郭・骨盤）。ピンではなく3Dの部品で決める
    */
   focus?: string[];
+  /** 寄せる広さの倍率（focus の球の半径にかける。小さい骨を見せる・押させるとき。Check の zoom と同じ） */
+  zoom?: number;
   /** 骨を切って中を見せる（この骨だけの範囲で。長骨の中） */
   cut?: BoneCut;
 }
@@ -122,9 +126,9 @@ export interface ObserveStep extends StepBase {
    * （模型に無い骨の中のつくり・関節の動き）。教材の検査で、開く先があるかを確かめる
    */
   links?: { label: string; href: string }[];
-  /** 自分のからだでさわって確かめること（はじめの一歩。1つだけ。docs/骨学の教え方.md） */
+  /** 自分のからだでさわって確かめること（はじめの一歩・全身をめぐる。1つだけ。docs/骨学の教え方.md） */
   touch?: string;
-  /** 覚え方（字の意味か、くらべ方を1つ。はじめの一歩） */
+  /** 覚え方（字の意味か、くらべ方を1つ。はじめの一歩・全身をめぐる） */
   memo?: string;
 }
 
@@ -208,8 +212,6 @@ export interface QuestionStep extends StepBase {
   tap?: { termId: string; side?: "right"; hideName?: boolean };
   options?: { id: string; label: string }[];
   answer?: string;
-  /** 寄せる広さの倍率（focus の球の半径にかける。小さい骨をタップで問うとき。Check の zoom と同じ） */
-  zoom?: number;
   /** 正解の根拠（答えのあとにいつも出す） */
   why: string;
   /** まちがえたときに先に出す一言（「そこは本人の左です。…」） */
@@ -326,9 +328,14 @@ export interface Lesson {
   primer?: boolean;
   /**
    * はじめの一歩（骨を1つも知らない人の段。docs/骨学の教え方.md）。kind は tour と同じで、1回に新しい骨3〜4つ・さわる・覚え方・すぐ問う。
-   * 英語は見せるだけで問わない。全身をめぐる（10本）とは番号を分ける
+   * 英語は見せるだけで問わない。全身をめぐるとは番号を分ける
    */
   starter?: boolean;
+  /**
+   * 骨に出会うレッスン（全身をめぐるで、新しい骨に3〜4つずつ初めて会う。docs/骨学の教え方.md の型）。値は、その骨をまとめて見るレッスンの ID
+   * （目次ではそのすぐ前に並べる）。くわしい説明は、まとめて見るレッスンで出す
+   */
+  meet?: string;
   /** 正解や学習目標を変えたら上げる（文言の直しでは上げない） */
   revision: number;
   boneId: string;
@@ -360,6 +367,8 @@ export interface CatalogEntry {
   primer?: boolean;
   /** はじめの一歩（本体の starter と同じ） */
   starter?: boolean;
+  /** 骨に出会うレッスン（本体の meet と同じ。まとめて見るレッスンの ID） */
+  meet?: string;
   /** 一覧の左の印（無ければ骨の名前の頭文字） */
   mark?: string;
   file: string;

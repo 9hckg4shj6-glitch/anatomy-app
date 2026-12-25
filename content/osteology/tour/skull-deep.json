@@ -1,0 +1,404 @@
+{
+  "id": "skull-deep",
+  "kind": "tour",
+  "meet": "skull-bones",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "かくれた骨（頭の奥とのど）",
+  "minutes": 5,
+  "summary": "蝶形骨・篩骨・舌骨",
+  "goal": "蝶形骨・篩骨・舌骨の場所を言える",
+  "targetIds": [
+    "sphenoid-bone",
+    "ethmoid-bone",
+    "hyoid-bone"
+  ],
+  "contextIds": [
+    "zygomatic-bone",
+    "mandible",
+    "frontal-bone",
+    "temporal-bone",
+    "maxilla",
+    "nasal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頬骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "頬骨をタップしてください。",
+      "tap": {
+        "termId": "zygomatic-bone"
+      },
+      "why": "ほおの高い所をつくる骨が、頬骨です。",
+      "wrong": "頬骨は、眼の外側の下。ほおの高い所です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "glow": [],
+      "zoom": 0.6
+    },
+    {
+      "id": "sphenoid",
+      "kind": "intro",
+      "targetId": "sphenoid-bone",
+      "title": "チョウの形の骨",
+      "cue": "頭の底のまん中に、羽を広げたチョウの形の骨があります。「蝶形骨」です。",
+      "touch": "こめかみに指をあてましょう。羽の先は、この奥にあります。じかにはさわれません。",
+      "memo": "蝶の形だから、蝶形骨。形がそのまま名前です。",
+      "more": [
+        "英語の sphenoid は「くさびの形」という意味で、チョウではありません。"
+      ],
+      "scope": "single",
+      "bone": "sphenoid-bone",
+      "view": "front",
+      "glow": [],
+      "alt": [
+        {
+          "id": "in",
+          "label": "頭の中で見る",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "right",
+          "focus": [
+            "skull"
+          ],
+          "zoom": 0.6,
+          "glow": [
+            "sphenoid-bone"
+          ],
+          "termId": "sphenoid-bone",
+          "cue": "横から見ると、こめかみの奥に羽の先だけが見えます。"
+        },
+        {
+          "id": "fade",
+          "label": "周りを薄くする",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "focus": [
+            "skull"
+          ],
+          "zoom": 0.6,
+          "glow": [
+            "sphenoid-bone"
+          ],
+          "termId": "sphenoid-bone",
+          "fade": [
+            "frontal-bone",
+            "parietal-bone",
+            "temporal-bone",
+            "occipital-bone",
+            "maxilla",
+            "mandible",
+            "zygomatic-bone",
+            "nasal-bone",
+            "lacrimal-bone",
+            "palatine-bone",
+            "vomer",
+            "inferior-nasal-concha",
+            "ethmoid-bone"
+          ],
+          "cue": "周りを薄くすると、頭の底のまん中に、左右へ広がっているのが分かります。"
+        },
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "sphenoid-bone",
+          "view": "front",
+          "glow": [],
+          "termId": "sphenoid-bone",
+          "fade": [],
+          "cue": "取り出すと、チョウが羽を広げた形です。"
+        }
+      ]
+    },
+    {
+      "id": "ethmoid",
+      "kind": "intro",
+      "targetId": "ethmoid-bone",
+      "title": "ふるいのような骨",
+      "cue": "左右の眼の間の奥に「篩骨」があります。外からはほとんど見えません。",
+      "touch": "左右の眼の間、鼻の付け根に指をあてましょう。篩骨はこの奥です。じかにはさわれません。",
+      "memo": "「篩」は、ふるい。粉をふるう道具のように、小さな穴がたくさんあります。",
+      "scope": "single",
+      "bone": "ethmoid-bone",
+      "view": "frontRight",
+      "glow": [],
+      "alt": [
+        {
+          "id": "fade",
+          "label": "頭の中の場所を見る",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "focus": [
+            "skull"
+          ],
+          "zoom": 0.6,
+          "glow": [
+            "ethmoid-bone"
+          ],
+          "termId": "ethmoid-bone",
+          "fade": [
+            "frontal-bone",
+            "parietal-bone",
+            "temporal-bone",
+            "occipital-bone",
+            "maxilla",
+            "mandible",
+            "zygomatic-bone",
+            "nasal-bone",
+            "lacrimal-bone",
+            "palatine-bone",
+            "vomer",
+            "inferior-nasal-concha",
+            "sphenoid-bone"
+          ],
+          "cue": "周りの骨を薄くしました。左右の眼の間の奥にあります。"
+        },
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "ethmoid-bone",
+          "view": "frontRight",
+          "glow": [],
+          "termId": "ethmoid-bone",
+          "fade": [],
+          "cue": "取り出すと、うすい板でできた小さな骨です。"
+        }
+      ]
+    },
+    {
+      "id": "q-sphenoid",
+      "kind": "question",
+      "label": "蝶形骨",
+      "title": "すぐに思い出す",
+      "cue": "頭の中から、骨を1つ取り出しました。",
+      "question": "この骨の名前は？",
+      "options": [
+        {
+          "id": "sphenoid-bone",
+          "label": "蝶形骨"
+        },
+        {
+          "id": "ethmoid-bone",
+          "label": "篩骨"
+        },
+        {
+          "id": "mandible",
+          "label": "下顎骨"
+        }
+      ],
+      "answer": "sphenoid-bone",
+      "why": "羽を広げたチョウの形が、蝶形骨です。",
+      "wrong": "左右に羽を広げた形を見ましょう。何に似ていますか。",
+      "scope": "single",
+      "bone": "sphenoid-bone",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "hyoid",
+      "kind": "intro",
+      "targetId": "hyoid-bone",
+      "title": "あごの下の骨",
+      "cue": "あごの下に、Uの字の小さな骨があります。「舌骨」です。",
+      "touch": "のどぼとけの少し上に指を軽くあて、つばを飲みましょう。舌骨が上へ動きます。強くは押しません。",
+      "memo": "舌の付け根にある骨だから、舌骨。ほかの骨からは、はなれています。",
+      "scope": "whole",
+      "view": "below",
+      "focus": [
+        "mandible",
+        "hyoid-bone"
+      ],
+      "glow": [
+        "hyoid-bone"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、下顎骨の下、首の前にあります。"
+        }
+      ]
+    },
+    {
+      "id": "q-hyoid",
+      "kind": "question",
+      "label": "舌骨",
+      "title": "すぐに思い出す",
+      "cue": "頭を下から見上げています。",
+      "question": "舌骨をタップしてください。",
+      "tap": {
+        "termId": "hyoid-bone"
+      },
+      "why": "あごの下の、Uの字の小さな骨が舌骨です。",
+      "wrong": "大きいのは下顎骨です。舌骨は、その内側の小さなUの字です。",
+      "scope": "whole",
+      "view": "below",
+      "focus": [
+        "mandible",
+        "hyoid-bone"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つの場所を確かめる",
+      "cue": "名前を押して、場所を確かめましょう。篩骨は［周りを薄く］を押すと見えます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull",
+        "hyoid-bone"
+      ],
+      "names": [
+        "sphenoid-bone",
+        "ethmoid-bone",
+        "hyoid-bone"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull",
+        "hyoid-bone"
+      ],
+      "glow": [],
+      "checks": [
+        "c-sphenoid-bone",
+        "c-ethmoid-bone",
+        "c-hyoid-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭の底のまん中が蝶形骨、眼の間の奥が篩骨、あごの下が舌骨。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull",
+        "hyoid-bone"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-sphenoid-bone",
+      "kind": "point",
+      "targetId": "sphenoid-bone",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.6,
+      "hint": "眼のくぼみの奥をさがしましょう。",
+      "feedback": "眼のくぼみの奥に見えているのが、蝶形骨です。",
+      "confusions": {
+        "zygomatic-bone": "そこは頬骨。ほおの高い所の骨です。蝶形骨は、頭の底のまん中の、チョウの形の骨です。",
+        "frontal-bone": "そこは前頭骨。ひたいの骨です。蝶形骨は、頭の底のまん中の、チョウの形の骨です。",
+        "temporal-bone": "そこは側頭骨。耳のまわりの骨です。蝶形骨は、頭の底のまん中の、チョウの形の骨です。",
+        "maxilla": "そこは上顎骨。上の歯が並ぶ骨です。蝶形骨は、頭の底のまん中の、チョウの形の骨です。"
+      },
+      "generic": "蝶形骨は、頭の底のまん中の骨です。前からは、眼のくぼみの奥に見えます。"
+    },
+    {
+      "id": "c-ethmoid-bone",
+      "kind": "locate",
+      "targetId": "ethmoid-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.6,
+      "lang": "en",
+      "seeThrough": true,
+      "choices": [
+        "ethmoid-bone",
+        "sphenoid-bone",
+        "nasal-bone",
+        "maxilla"
+      ],
+      "hint": "左右の眼の間の奥の、軽い骨です。",
+      "feedback": "左右の眼の間の奥の、軽い骨が、ethmoid bone（篩骨）です。",
+      "confusions": {
+        "sphenoid-bone": "sphenoid bone（蝶形骨）は、頭の底のまん中の、チョウの形の骨です。光っているのは、左右の眼の間の奥の、軽い骨です。",
+        "nasal-bone": "nasal bone（鼻骨）は、鼻すじの上の方の、小さな骨です。光っているのは、左右の眼の間の奥の、軽い骨です。",
+        "maxilla": "maxilla（上顎骨）は、上の歯が並ぶ骨です。光っているのは、左右の眼の間の奥の、軽い骨です。"
+      },
+      "generic": "ethmoid bone（篩骨）は、左右の眼の間の奥の、軽い骨です。"
+    },
+    {
+      "id": "c-hyoid-bone",
+      "kind": "ja2en",
+      "targetId": "hyoid-bone",
+      "scope": "whole",
+      "view": "below",
+      "focus": [
+        "mandible",
+        "hyoid-bone"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "choices": [
+        "hyoid-bone",
+        "sphenoid-bone",
+        "ethmoid-bone",
+        "mandible"
+      ],
+      "hint": "ギリシャ文字のυ（ユプシロン）の形、という名前です。",
+      "feedback": "あごの下の、Uの字の骨が、hyoid bone（舌骨）です。",
+      "confusions": {
+        "sphenoid-bone": "sphenoid bone は蝶形骨。頭の底のまん中の、チョウの形の骨です。舌骨は hyoid bone です。",
+        "ethmoid-bone": "ethmoid bone は篩骨。左右の眼の間の奥の、軽い骨です。舌骨は hyoid bone です。",
+        "mandible": "mandible は下顎骨。下の歯が並ぶ骨です。舌骨は hyoid bone です。"
+      },
+      "generic": "hyoid bone（舌骨）は、あごの下の、Uの字の骨です。"
+    }
+  ]
+}

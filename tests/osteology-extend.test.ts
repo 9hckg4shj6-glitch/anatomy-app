@@ -108,7 +108,7 @@ describe("E 足の骨", async () => {
 
   it("節の ID は前のまま（足した節は楔状骨だけ）。足の指骨は初出で「趾骨」と言い換える", () => {
     expect(foot.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["foot", "tarsal", "cuneiforms", "toes", "recall", "wrap"]);
-    expect(foot.steps[0].cue).toContain("趾骨（足の指骨）");
+    expect(foot.steps.find((s) => s.id === "foot")!.cue).toContain("趾骨（足の指骨）");
   });
 
   it("選択肢で同じ語を別の答えにしない（趾骨と指骨（足）は同じ語 phalanges-foot）。手の舟状骨 scaphoid と足の navicular の取りちがえに説明がある", () => {
@@ -126,8 +126,10 @@ describe("E 頭蓋の骨", async () => {
     expect(skull.checks.map((c) => c.id)).toEqual(["c-temporal", "c-occipital", "c-mandible", "c-zygomatic", "c-parietal"]);
     expect(skull.revision).toBe(1);
     expect(skull.steps.filter((s) => s.kind !== "question").map((s) => s.id)).toEqual(["skull", "neuro", "face", "hyoid", "recall", "wrap"]);
-    expect(skull.steps[0].cue).toContain("舌骨を含めて23個");
-    expect(skull.steps[0].cue).toContain("22個");
+    // 数は「くわしく」の先頭に（docs/骨学の教え方.md「くわしい数は『くわしく』に」。2026-12-25）
+    const first = skull.steps.find((s) => s.id === "skull")!;
+    expect(first.more![0]).toContain("舌骨を含めて23個");
+    expect(first.more![0]).toContain("22個");
     expect(lessonProblems(skull)).toEqual([]);
   });
 

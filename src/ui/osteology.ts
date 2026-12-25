@@ -74,7 +74,8 @@ async function top(ctx: AppContext): Promise<void> {
   if (ctx.signal.aborted) return;
   // はじめの一歩 → 全身の骨をめぐるレッスンを先に（理解を深めるのレッスンを途中にしていても）。
   // もう全身をめぐるを始めている人には、はじめの一歩を勧めない
-  const picked = pickToday(list, (item) => shelfOf(item.entry));
+  // まとめて見るレッスン（頭蓋の骨）を始めている人には、その前の「骨に出会う」レッスンも勧めない
+  const picked = pickToday(list, (item) => shelfOf(item.entry), (item) => list.find((other) => other.entry.id === item.entry.meet));
   const now = picked && { status: picked.item, state: picked.state };
   if (!now) {
     ctx.panel.replaceChildren(h("h2", {}, "骨学の学習"), h("p", {}, "いま開けるレッスンがありません。"));
@@ -214,13 +215,13 @@ const STATE_LABELS: Record<LessonState, string> = { new: "", doing: "途中", do
 
 /** 授業の大きさ（今やることの札。初めての骨学は目印を持たないので時間だけ。全身をめぐるレッスンは見せる骨の名前の数） */
 const sizeText = (entry: CatalogEntry): string => (entry.primer ? `約${entry.minutes}分`
-  : entry.starter && entry.names?.length === entry.targetIds.length ? `約${entry.minutes}分・新しい骨${entry.targetIds.length}つ`
+  : (entry.starter || entry.meet) && entry.names?.length === entry.targetIds.length ? `約${entry.minutes}分・新しい骨${entry.targetIds.length}つ`
   : entry.kind === "tour" ? `約${entry.minutes}分・${entry.names?.length ?? entry.targetIds.length}語`
     : `約${entry.minutes}分・目印${entry.targetIds.length}つ`);
 
 /**
  * 一覧の1行（学ぶの一覧 src/ui/study-hub.ts の itemRow と同じ見た目）。study-hub は骨学試験の読み込みにつながるので読まない
- * （tests/osteology-independence.test.ts）。左の印は、全身をめぐるレッスンは道すじの番号（1〜10）、ほかは目次の mark か骨の頭文字。
+ * （tests/osteology-independence.test.ts）。左の印は、全身をめぐるレッスンは道すじの番号、ほかは目次の mark か骨の頭文字。
  * 下の行は何を学ぶかだけ（1行に収める）。右は 途中・終えた、まだなら時間
  */
 function lessonRow(entry: CatalogEntry, state: LessonState, order: number | null): HTMLElement {
@@ -239,7 +240,7 @@ const SHELF_KEY = "osteology.shelf";
 const SHELVES: { value: Shelf; label: string }[] = [{ value: "start", label: "はじめの一歩" }, { value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
 const SHELF_NOTES: Record<Shelf, string> = {
   start: "骨の名前を1つも知らない人は、ここから。1回に3〜4つずつ、自分のからだでさわりながら大きな骨22語を覚えます。",
-  main: "全身の骨を、頭から足まで日本語と英語で。大きな骨を、さらに細かく分けていきます。",
+  main: "全身の骨を、頭から足まで日本語と英語で。新しい骨に3〜4つずつ出会ってから、まとめて見ます。",
   deepen: "骨のつくり、名前の字の意味、1つの骨の目印、まちがえやすい2つの見分け方。全身をひととおりめぐったあとに。",
 };
 

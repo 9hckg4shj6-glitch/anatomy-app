@@ -1,0 +1,298 @@
+{
+  "id": "hand-fingers",
+  "kind": "tour",
+  "meet": "hand",
+  "revision": 1,
+  "boneId": "phalanges-hand",
+  "title": "指の3つの骨",
+  "minutes": 4,
+  "summary": "基節骨・中節骨・末節骨",
+  "goal": "基節骨・中節骨・末節骨を、名前を見て指せる",
+  "targetIds": [
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand"
+  ],
+  "contextIds": [
+    "capitate",
+    "metacarpals"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：有頭骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。",
+      "question": "有頭骨をタップしてください。",
+      "tap": {
+        "termId": "capitate"
+      },
+      "why": "中指の付け根にある、いちばん大きい骨が有頭骨です。",
+      "wrong": "中指からまっすぐ手首へ下りた所の、大きな骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "proximal",
+      "kind": "intro",
+      "targetId": "proximal-phalanges-of-hand",
+      "title": "指の付け根の骨",
+      "cue": "中手骨のすぐ先にある、指の1番目の骨が「基節骨」です。",
+      "touch": "人さし指の付け根から、初めに曲がる所までをつまみましょう。中の骨が基節骨です。",
+      "memo": "「基」は、もと。指のもとにある骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "proximal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "middle",
+      "kind": "intro",
+      "targetId": "middle-phalanges-of-hand",
+      "title": "指のまん中の骨",
+      "cue": "指のまん中の骨が「中節骨」です。親指にはありません。",
+      "touch": "人さし指を曲げ、2つの折れ目の間をつまみましょう。中の骨が中節骨です。",
+      "memo": "まん中の節だから、中節骨。親指は2個、ほかの指は3個です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "middle-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "q-middle",
+      "kind": "question",
+      "label": "中節骨",
+      "title": "すぐに思い出す",
+      "cue": "親指ではない指で、まん中の骨をさがしましょう。",
+      "question": "中節骨をタップしてください。",
+      "tap": {
+        "termId": "middle-phalanges-of-hand"
+      },
+      "why": "指のまん中の骨が、中節骨です。",
+      "wrong": "中手骨につながるのが基節骨。中節骨は、その1つ先です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "distal",
+      "kind": "intro",
+      "targetId": "distal-phalanges-of-hand",
+      "title": "指先の骨",
+      "cue": "指のいちばん先の骨が「末節骨」です。爪の下にあります。",
+      "touch": "爪の両わきをつまみましょう。中の固い所が末節骨です。",
+      "memo": "「末」は、すえ。指の末にある骨です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "q-proximal",
+      "kind": "question",
+      "label": "基節骨",
+      "title": "すぐに思い出す",
+      "cue": "付け根から、基・中・末の順です。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "proximal-phalanges-of-hand",
+          "label": "基節骨"
+        },
+        {
+          "id": "middle-phalanges-of-hand",
+          "label": "中節骨"
+        },
+        {
+          "id": "distal-phalanges-of-hand",
+          "label": "末節骨"
+        }
+      ],
+      "answer": "proximal-phalanges-of-hand",
+      "why": "指の付け根の骨が、基節骨です。",
+      "wrong": "指先が「末」、まん中が「中」。光っているのは付け根です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [
+        "proximal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "付け根から指先へ",
+      "cue": "付け根から、基節骨・中節骨・末節骨。色を消して、付け根から順に言いましょう。",
+      "memo": "付け根から、基・中・末。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "names": [
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-proximal-phalanges-of-hand",
+        "c-middle-phalanges-of-hand",
+        "c-distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "付け根が基節骨、まん中が中節骨、指先が末節骨。親指に中節骨は無い。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-proximal-phalanges-of-hand",
+      "kind": "point",
+      "targetId": "proximal-phalanges-of-hand",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "hint": "指の付け根の骨です。",
+      "feedback": "指の付け根の骨が、基節骨です。",
+      "confusions": {
+        "middle-phalanges-of-hand": "そこは中節骨。指のまん中の骨です。基節骨は、指の付け根の骨です。",
+        "distal-phalanges-of-hand": "そこは末節骨。指先の骨です。基節骨は、指の付け根の骨です。",
+        "metacarpals": "そこは中手骨。手のひらの中の5本の骨です。基節骨は、指の付け根の骨です。"
+      },
+      "generic": "基節骨は、指の付け根の骨です。"
+    },
+    {
+      "id": "c-middle-phalanges-of-hand",
+      "kind": "en2ja",
+      "targetId": "middle-phalanges-of-hand",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "choices": [
+        "middle-phalanges-of-hand",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "hint": "middle は「まん中の」という意味です。",
+      "feedback": "指のまん中の骨が、middle phalanges of hand（中節骨）です。",
+      "confusions": {
+        "proximal-phalanges-of-hand": "基節骨は proximal phalanges of hand。指の付け根の骨です。middle phalanges of hand は、指のまん中の骨です。",
+        "distal-phalanges-of-hand": "末節骨は distal phalanges of hand。指先の骨です。middle phalanges of hand は、指のまん中の骨です。"
+      },
+      "generic": "middle phalanges of hand（中節骨）は、指のまん中の骨です。"
+    },
+    {
+      "id": "c-distal-phalanges-of-hand",
+      "kind": "locate",
+      "targetId": "distal-phalanges-of-hand",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "distal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "proximal-phalanges-of-hand"
+      ],
+      "hint": "distal は、からだから遠い側のことです。",
+      "feedback": "指先の骨が、distal phalanges of hand（末節骨）です。",
+      "confusions": {
+        "middle-phalanges-of-hand": "middle phalanges of hand（中節骨）は、指のまん中の骨です。光っているのは、指先の骨です。",
+        "proximal-phalanges-of-hand": "proximal phalanges of hand（基節骨）は、指の付け根の骨です。光っているのは、指先の骨です。"
+      },
+      "generic": "distal phalanges of hand（末節骨）は、指先の骨です。"
+    }
+  ]
+}
