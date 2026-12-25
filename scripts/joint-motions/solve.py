@@ -43,6 +43,7 @@ from myo import Model, build_xml  # noqa: E402
 sys.path.insert(0, HERE)
 import arm as upper  # noqa: E402
 import axial  # noqa: E402
+import whole  # noqa: E402
 
 RAW = os.path.join(ROOT, "data-raw/nerve-model")
 OUT = os.path.join(ROOT, "public/motions/joints")
@@ -94,6 +95,19 @@ HOLDING = ARM_COORDS[:5] + ARM_COORDS[7:]
 ARM_BALANCE = ARM_COORDS[:7]
 # 手の指はふつう軽く曲げておく（握る動き以外）
 HAND_RELAXED = {**{MCP[k]: 20 for k in FINGERS}, **{PIP[k]: 25 for k in FINGERS}, **{DIP[k]: 10 for k in FINGERS}}
+
+
+# 指を伸ばす・開く動き: 曲げた指の形、伸ばす指に逆らうゴムの輪のトルク（N·m）、中指を軸に指を開く角度（°。または開く向きのトルク N·m）
+FINGER_CURL = {**{MCP[k]: 50 for k in FINGERS}, **{PIP[k]: 50 for k in FINGERS}, **{DIP[k]: 25 for k in FINGERS}}
+FINGER_BAND = {**{MCP[k]: 0.12 for k in FINGERS}, **{PIP[k]: 0.05 for k in FINGERS}, **{DIP[k]: 0.02 for k in FINGERS}}
+
+
+# 指を開くときのゴムの輪は、いちばん外の示指と小指を強く閉じる向きに押す（示指は大きな第1背側骨間筋が受け持つ）
+SPREAD_BAND = {ABD[2]: -0.17, ABD[4]: 0.04, ABD[5]: 0.12}
+
+
+def fan(x: float) -> dict[str, float]:
+    return {ABD[2]: x, ABD[4]: -0.8 * x, ABD[5]: -1.2 * x}
 
 
 def seg(seconds: float, to: dict[str, float], key: str, **extra) -> dict:
@@ -352,6 +366,43 @@ MOTIONS = [
     {
         # 歩く（歩行周期。右脚の踵が着いてから、次に右脚の踵が着くまで）。関節の角度と関節のトルクは実測（Fukuchi ら 2018）
         "id": "gait", "model": "legs", "gait": True, "supported": ["subtalar_angle_r", "mtp_angle_r"], "balance": LEG_COORDS[:5],
+    },
+    # ---- 2026-12-25 に足した動き（docs/動きの図鑑.md「動きの種類を広げる」）。体全体で体重を支える動きは whole.py、あごと眼は head.mjs
+    {
+        # 肘を台について、指にかけたゴムの輪に逆らって指を伸ばして開く・ゆっくり戻す。手首は動かさない
+        "id": "finger-ext", "model": "arm", "supported": [*ARM_COORDS[:5], *ARM_COORDS[7:11]], "balance": ["deviation_r", "flexion_r", *MCP.values(), *ABD.values(), *PIP.values(), *DIP.values()],
+        "rename": {"UI_UB5": "abductor-digiti-minimi-of-hand"},
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": 0, **FINGER_CURL},
+        "segments": [seg(1.4, {**{MCP[k]: 0 for k in FINGERS}, **{PIP[k]: 5 for k in FINGERS}, **{DIP[k]: 3 for k in FINGERS}}, "open", torque=FINGER_BAND),
+                     seg(0.8, {}, "hold", torque=FINGER_BAND), seg(1.6, FINGER_CURL, "back", torque=FINGER_BAND), seg(0.8, {}, "rest")],
+    },
+    {
+        # 手のひらを下にして、指にかけたゴムの輪に逆らって指を開く（外転）・戻す。次に、指の間にはさんだスポンジを押しつぶして閉じる（内転）
+        "id": "finger-spread", "model": "arm", "supported": [*ARM_COORDS[:7], *ARM_COORDS[7:11]], "balance": [*MCP.values(), *ABD.values(), *PIP.values(), *DIP.values()],
+        "still": 0.0005, "rename": {"UI_UB5": "abductor-digiti-minimi-of-hand"},
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": 80, **fan(0)},
+        "segments": [seg(1.3, fan(15), "spread", torque=SPREAD_BAND), seg(0.8, {}, "spread-hold", torque=SPREAD_BAND), seg(1.4, fan(0), "spread-back", torque=SPREAD_BAND),
+                     seg(0.9, fan(11), "switch"), seg(1.3, fan(-3), "close", torque=fan(0.1)), seg(0.8, {}, "close-hold", torque=fan(0.1)), seg(0.9, fan(0), "rest")],
+    },
+    {
+        # いすに腰かけて膝を直角に曲げ、膝の上に約 30 kg をのせて、かかとを上げる・ゆっくり下ろす（ヒラメ筋のつま先立ち）
+        "id": "seated-calf", "model": "legs", "supported": [*LEG_COORDS[:4], "subtalar_angle_r", "mtp_angle_r"], "balance": ["ankle_angle_r"], "app": "heel",
+        "start": {"hip_flexion_r": 90, "knee_angle_r": 90, "ankle_angle_r": 3},
+        "segments": [seg(1.4, {"ankle_angle_r": -25}, "rise", torque={"ankle_angle_r": 40.0}), seg(0.8, {}, "hold", torque={"ankle_angle_r": 40.0}),
+                     seg(1.8, {"ankle_angle_r": 3}, "lower", torque={"ankle_angle_r": 40.0}), seg(0.8, {}, "rest")],
+    },
+    {
+        # あおむけで、右の膝を伸ばしたまま脚を持ち上げる（下肢伸展挙上。SLR）・ゆっくり下ろす
+        "id": "leg-raise", "model": "legs", "gravity": (0.0, G, 0.0), "floor": ("hip_flexion_r", 0.0, 6.0),
+        "start": {"hip_flexion_r": 0, "knee_angle_r": 2, "ankle_angle_r": -10},
+        "segments": [seg(1.6, {"hip_flexion_r": 55}, "raise"), seg(0.8, {}, "hold"), seg(2.0, {"hip_flexion_r": 0}, "lower"), seg(0.8, {}, "rest")],
+    },
+    {
+        # いすに腰かけ、足の指にかけたゴムバンド（付け根で約 2 N·m）に逆らって指を曲げる・戻す。次に甲の側へ反らす・戻す
+        "id": "toes", "model": "legs", "supported": [*LEG_COORDS[:4], "subtalar_angle_r"], "balance": ["ankle_angle_r", "mtp_angle_r"], "still": 0.0015,
+        "start": {"hip_flexion_r": 90, "knee_angle_r": 75, "ankle_angle_r": 0, "mtp_angle_r": 0},
+        "segments": [seg(1.2, {"mtp_angle_r": 28}, "curl", torque={"mtp_angle_r": -2.0}), seg(1.4, {"mtp_angle_r": 0}, "curl-back", torque={"mtp_angle_r": -2.0}), seg(0.6, {}, "switch"),
+                     seg(1.2, {"mtp_angle_r": -38}, "extend", torque={"mtp_angle_r": 2.0}), seg(1.4, {"mtp_angle_r": 0}, "extend-back", torque={"mtp_angle_r": 2.0}), seg(0.6, {}, "rest")],
     },
 ]
 
@@ -1067,6 +1118,8 @@ def app_pose(model: str, a: dict[str, float], rest: dict, lean: float = 0.0) -> 
             out[f"mcp{k}"] = a.get(MCP[k], 0) - r["mcp"]
             out[f"pip{k}"] = a.get(PIP[k], 0) - r["pip"]
             out[f"dip{k}"] = a.get(DIP[k], 0) - r["dip"]
+            if ABD[k] in a:
+                out[f"mcp{k}-abd"] = a[ABD[k]]
         out["thumb-mp"] = -a.get("mp_flexion_r", 0)
         out["thumb-ip"] = -a.get("ip_flexion_r", 0)
         # 母指の手根中手関節: モデルの屈曲（負＝手のひらの前へ回す対立の向き）→ アプリの屈曲（母指が手のひらを横切る）と掌側外転
@@ -1151,12 +1204,13 @@ def main() -> None:
     os.makedirs(OUT, exist_ok=True)
     only = set(sys.argv[1:])
     index = []
-    for motion in MOTIONS + axial.MOTIONS:
+    for motion in MOTIONS + axial.MOTIONS + whole.MOTIONS:
         if only and motion["id"] not in only:
             continue
-        r = axial.solve_osim(motion, RAW, timeline, FRAMES) if motion["model"] in axial.OSIM else solve_motion(motion, M)
+        r = (axial.solve_osim(motion, RAW, timeline, FRAMES) if motion["model"] in axial.OSIM
+             else whole.solve(motion, M, sys.modules[__name__]) if motion.get("whole") else solve_motion(motion, M))
         _shoulder_prev[0] = None
-        names, mp = r["names"], r["map"]
+        names, mp = r["names"], {**r["map"], **motion.get("rename", {})}
         # 筋の語ごと: 活動は張力（最大の力）で重みをつけた平均、速さは同じ重みの平均（筋の長さの変わる速さ m/s）
         terms: dict[str, dict] = {}
         for i, n in enumerate(names):
@@ -1187,6 +1241,10 @@ def main() -> None:
         else:
             axial_model = motion["model"] in ("trunk", *axial.OSIM)
             app = [axial.app_pose(motion, p, trunk) if axial_model else app_pose(motion["model"], p, rest) for p in r["poses"]]
+            if motion.get("whole"):
+                app = whole.app_arms(motion, app, r["lean"])
+            elif motion.get("app") == "heel":
+                app = whole.app_heel(app)
         # 動く関節（明るく見せる骨）。体幹（歩行で胸郭を戻す腰椎）は見せたい動きではないので入れない
         joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5 and (motion["model"] == "trunk" or not j.startswith("trunk-"))})
         keep = sorted({j for p in app for j, v in p.items() if abs(v) > 0.5})
@@ -1199,7 +1257,7 @@ def main() -> None:
             "spans": [{"key": key, "from": round(a, 4), "to": round(b, 4)} for a, b, key in r["spans"]],
             "pose": {j: [round(p.get(j, 0), 1) for p in app] for j in keep},
             "moving": joints_used,
-            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") or motion.get("bridge") else None,
+            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") or motion.get("bridge") or motion.get("whole") else None,
             "muscles": muscles,
         }
         if body:

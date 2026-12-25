@@ -13,7 +13,10 @@ const own = JSON.parse(fs.readFileSync("content/attachments.json", "utf8")) as R
 const za = JSON.parse(fs.readFileSync("public/models/attachments-za.json", "utf8")) as Record<string, { origin?: unknown[][]; insertion?: unknown[][] }>;
 
 /** 起始・停止の点がある骨（src/viewer.ts の bandPaths と同じ集め方） */
+const paths = JSON.parse(fs.readFileSync("content/motion-paths.json", "utf8")) as Record<string, [string, number, number, number][][]>;
 function ends(term: string, kind: "origin" | "insertion"): string[] {
+  // 道すじを別に決めてある筋（骨間筋・あごと眼の筋。scripts/joint-motions/paths.mjs）
+  if (paths[term]) return paths[term].map((path) => path[kind === "origin" ? 0 : path.length - 1][0]);
   const t = termById.get(term)!;
   const bones = new Set<string>();
   for (const row of [...(za[term]?.[kind] ?? []), ...(own[term]?.[kind] ?? [])]) bones.add(String(row[0]));
@@ -64,10 +67,9 @@ describe("関節と筋の動きのデータ", () => {
       for (const joint of Object.keys(d.pose)) expect(joints[joint], `${info.id} ${joint}`).toBeTruthy();
       for (const joint of d.moving) expect(d.pose[joint], `${info.id} ${joint}`).toBeTruthy();
       if (info.plant) expect(joints[info.plant]).toBeTruthy();
-      for (const m of d.muscles) expect(termById.get(baseTerm(m.term))?.system, `${info.id} ${m.term}`).toBe("muscular");
-      // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。骨間筋・虫様筋は起始・停止の点が無く、
-      // 長掌筋は骨に付かない（手掌腱膜。scripts/pins/rules/attach.mjs は示さない）ので一覧だけ
-      const shown = d.muscles.filter((m) => !/interossei|lumbricals|palmaris-longus/.test(m.term) && (info.main.includes(m.term) || Math.max(...m.act) >= 0.1));
+      for (const m of d.muscles) expect(termById.get(baseTerm(m.term))?.system, `${info.id} ${m.term}`).toBe(info.id.startsWith("gaze") ? "sensory" : "muscular");
+      // 主動作筋と、よく働く筋（活動の最大 10% 以上）は3Dに帯が出る。長掌筋は骨に付かない（手掌腱膜。scripts/pins/rules/attach.mjs は示さない）ので一覧だけ
+      const shown = d.muscles.filter((m) => !/palmaris-longus/.test(m.term) && (info.main.includes(m.term) || Math.max(...m.act) >= 0.1));
       for (const m of shown) {
         expect(ends(baseTerm(m.term), "origin").length, `${m.term} の起始`).toBeGreaterThan(0);
         expect(ends(baseTerm(m.term), "insertion").length, `${m.term} の停止`).toBeGreaterThan(0);
@@ -345,12 +347,96 @@ describe("体幹・首・股関節・肩の足した動きも教科書どおり�
   });
 });
 
+describe("動きの種類を広げた12も教科書どおり（2026-12-25。scripts/joint-motions/whole.py・head.mjs）", () => {
+  const cases: [string, string, string, string[]][] = [
+    ["sit-stand", "rise", "sit", ["gluteus-maximus", "vastus-lateralis"]],
+    ["step-up", "up", "down", ["gluteus-maximus", "vastus-lateralis"]],
+    ["lift", "lift", "lower", ["gluteus-maximus", "semimembranosus", "vastus-lateralis"]],
+    ["seated-calf", "rise", "lower", ["soleus"]],
+    ["leg-raise", "raise", "lower", ["psoas-major", "rectus-femoris"]],
+    ["toes", "curl", "curl-back", ["flexor-hallucis-longus", "flexor-digitorum-longus"]],
+    ["toes", "extend", "extend-back", ["extensor-digitorum-longus", "extensor-hallucis-longus"]],
+    ["finger-ext", "open", "back", ["extensor-digitorum", "extensor-indicis"]],
+    ["finger-spread", "spread", "spread-back", ["abductor-digiti-minimi-of-hand"]],
+    ["jaw-side", "left", "left-back", ["lateral-pterygoid"]],
+    ["jaw-side", "right", "right-back", ["lateral-pterygoid@l"]],
+  ];
+  it.each(cases)("%s: %s で縮みながら、%s で伸ばされながら", (id, up, down, terms) => {
+    for (const term of terms) {
+      expect(kindIn(id, up, term), term).toBe("concentric");
+      expect(kindIn(id, down, term), term).toBe("eccentric");
+    }
+  });
+
+  it("物を持ち上げる: 背中の筋は、倒す間も起こす間も長さを変えずに働き、立つと休む", () => {
+    for (const term of ["iliocostalis-lumborum", "longissimus-thoracis", "multifidus"]) {
+      for (const key of ["lower", "bottom", "lift"]) expect(kindIn("lift", key, term), `${term} ${key}`).toBe("isometric");
+      expect(actIn("lift", "stand", term), term).toBeLessThan(actIn("lift", "bottom", term) / 4);
+    }
+  });
+
+  it("段の上で片脚で立つ間は中殿筋がいちばん働く", () => {
+    const top = data.get("step-up")!.muscles.map((m) => [m.term, actIn("step-up", "top", m.term)] as const).sort((a, b) => b[1] - a[1])[0];
+    expect(top[0]).toBe("gluteus-medius");
+  });
+
+  it("膝を曲げて踵を上げると、ヒラメ筋が主で腓腹筋は小さい（立ってのつま先立ちより差が開く）", () => {
+    const ratio = (id: string) => actIn(id, "hold", "medial-head-of-gastrocnemius") / actIn(id, "hold", "soleus");
+    expect(ratio("seated-calf")).toBeLessThan(0.5);
+    expect(ratio("seated-calf")).toBeLessThan(ratio("heel-raise"));
+  });
+
+  it("足の指を曲げる筋と反らす筋は、互いに反対の間は休む", () => {
+    expect(actIn("toes", "extend", "flexor-hallucis-longus")).toBeLessThan(ACTIVE);
+    expect(actIn("toes", "curl", "extensor-digitorum-longus")).toBeLessThan(ACTIVE);
+  });
+
+  it("指を伸ばす間、手根屈筋が手首を止める。指を開くのは背側・閉じるのは掌側の骨間筋", () => {
+    expect(kindIn("finger-ext", "hold", "flexor-carpi-radialis")).toBe("isometric");
+    expect(actIn("finger-spread", "spread-hold", "dorsal-interossei-of-hand")).toBeGreaterThan(ACTIVE);
+    expect(actIn("finger-spread", "close-hold", "dorsal-interossei-of-hand")).toBeLessThan(ACTIVE);
+    expect(actIn("finger-spread", "close-hold", "palmar-interossei")).toBeGreaterThan(0.2);
+    expect(actIn("finger-spread", "spread-hold", "palmar-interossei")).toBeLessThan(ACTIVE);
+  });
+
+  it("口を開けるのは外側翼突筋と舌骨の上の筋、閉じるのは咬筋・側頭筋・内側翼突筋", () => {
+    const closers = ["masseter", "temporalis", "medial-pterygoid"];
+    for (const term of ["lateral-pterygoid", "geniohyoid"]) {
+      expect(kindIn("jaw-open", "open", term), term).toBe("concentric");
+      expect(actIn("jaw-open", "clench", term), term).toBeLessThan(ACTIVE);
+    }
+    for (const term of closers) {
+      expect(actIn("jaw-open", "open", term), term).toBeLessThan(ACTIVE);
+      expect(kindIn("jaw-open", "close", term), term).toBe("concentric");
+      expect(kindIn("jaw-open", "clench", term), term).toBe("isometric");
+    }
+    // あごを左へ動かすのは右（反対側）の外側翼突筋
+    expect(actIn("jaw-side", "left", "lateral-pterygoid@l")).toBeLessThan(ACTIVE);
+  });
+
+  it("眼: 右を見るのは右の外側直筋と左の内側直筋の組。上は上直筋と下斜筋、下は下直筋と上斜筋", () => {
+    for (const term of ["lateral-rectus", "medial-rectus@l"]) {
+      expect(kindIn("gaze-side", "right", term), term).toBe("concentric");
+      expect(actIn("gaze-side", "left-hold", term), term).toBeLessThan(ACTIVE);
+    }
+    for (const term of ["superior-rectus", "inferior-oblique"]) {
+      expect(actIn("gaze-updown", "up-hold", term), term).toBeGreaterThan(0.15);
+      expect(actIn("gaze-updown", "down-hold", term), term).toBeLessThan(ACTIVE);
+    }
+    for (const term of ["inferior-rectus", "superior-oblique"]) {
+      expect(actIn("gaze-updown", "down-hold", term), term).toBeGreaterThan(0.15);
+      expect(actIn("gaze-updown", "up-hold", term), term).toBeLessThan(ACTIVE);
+    }
+  });
+});
+
 describe("3Dの場面（器具・姿勢・左右の筋。src/joint-scenes.ts）", () => {
   it("場面は実在する動き・関節・区分・筋だけを使う", () => {
     for (const [id, scene] of Object.entries(JOINT_SCENES)) {
       const info = JOINT_MOTIONS.find((m) => m.id === id)!;
       expect(info, id).toBeTruthy();
-      for (const joint of [...Object.keys(scene.hold ?? {}), ...Object.keys(scene.follow ?? {}), ...Object.values(scene.follow ?? {}).map(([from]) => from)]) expect(joints[joint], `${id} ${joint}`).toBeTruthy();
+      for (const joint of [...Object.keys(scene.hold ?? {}), ...Object.keys(scene.follow ?? {}), ...Object.values(scene.follow ?? {}).map(([from]) => from), ...(scene.bright ?? [])]) expect(joints[joint], `${id} ${joint}`).toBeTruthy();
+      for (const term of [...(scene.extra ?? []), ...(scene.hide ?? []), ...(scene.veil ?? [])]) expect(termById.has(term), `${id} ${term}`).toBe(true);
       if (scene.plant) expect(joints[scene.plant], id).toBeTruthy();
       for (const prop of scene.props ?? []) for (const key of prop.during ?? []) expect(info.spans[key], `${id} ${key}`).toBeTruthy();
       for (const term of scene.omit ?? []) {
@@ -364,7 +450,7 @@ describe("3Dの場面（器具・姿勢・左右の筋。src/joint-scenes.ts）"
     for (const info of JOINT_MOTIONS.filter((m) => sceneOf(m.id).both)) {
       const pose = scenePose(data.get(info.id)!, sceneOf(info.id), 0.3);
       for (const [joint, value] of Object.entries(pose)) {
-        if (/^(trunk|neck)|-l$/.test(joint)) continue;
+        if (/^(trunk|neck|jaw)|-l$/.test(joint)) continue;
         expect(joints[`${joint}-l`], `${info.id} ${joint}`).toBeTruthy();
         expect(pose[`${joint}-l`], `${info.id} ${joint}`).toBeCloseTo(value, 6);
       }

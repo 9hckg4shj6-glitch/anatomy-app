@@ -3,9 +3,11 @@ import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
+import motionPathsJson from "../content/motion-paths.json";
 import sexJson from "../content/sex.json";
 import { layoutAround, layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
 import { BoneGuard, boneShape, type BoneShape } from "./bone-guard";
@@ -341,6 +343,8 @@ const NEAR_BONE = 0.005;
 const SPINE = new Set(["cervical-vertebrae", "thoracic-vertebrae", "lumbar-vertebrae", "sacrum"]);
 /** 筋の形の計算がこれ（ms）より長くかかる端末では、1コマに半分ずつ計算する */
 const SKIN_BUDGET = 7;
+/** 付着の点が無い（または左右まとめて入っている）筋の、関節と筋の動きでの道すじ（scripts/joint-motions/paths.mjs。右側） */
+const MOTION_PATHS = motionPathsJson as unknown as Record<string, [string, number, number, number][][]>;
 /** 浅い層の筋を、すぐ下の層の筋より手前に描くための奥行きのずれ（m。外腹斜筋の腱膜は腹直筋の前を通る） */
 const MUSCLE_LIFT: Record<string, number> = { "external-oblique": 0.02 };
 /** 筋を中へ入れない長い骨 */
@@ -692,6 +696,26 @@ function skinGeometry(source: THREE.Mesh): THREE.BufferGeometry {
   return geometry;
 }
 
+/** 腱が別の部品になっている筋と、その腱（筋の形につないで一緒に曲げる） */
+const TENDON_OF: Record<string, string> = { soleus: "calcaneal-tendon" };
+
+/** 筋の面に腱の面をつなぐ（片方に無い値は、面の見え方が変わらない値で埋める） */
+function joinTendon(muscle: THREE.BufferGeometry, tendon: THREE.BufferGeometry): THREE.BufferGeometry {
+  const fill = (to: THREE.BufferGeometry, from: THREE.BufferGeometry) => {
+    for (const [name, attribute] of Object.entries(from.attributes)) {
+      if (to.getAttribute(name)) continue;
+      const size = attribute.itemSize;
+      to.setAttribute(name, new THREE.BufferAttribute(new Float32Array(to.getAttribute("position").count * size).fill(name === "surfaceAo" ? 1 : 0), size));
+    }
+  };
+  fill(muscle, tendon);
+  fill(tendon, muscle);
+  const joined = mergeGeometries([muscle, tendon]);
+  if (!joined) return muscle;
+  for (const name of ["position", "normal"]) (joined.getAttribute(name) as THREE.BufferAttribute).setUsage(THREE.DynamicDrawUsage);
+  return joined;
+}
+
 export class AnatomyViewer {
   readonly ready: Promise<void>;
   /** タップされた部品IDとその点・面の外向き（何も無い所なら null） */
@@ -804,6 +828,10 @@ export class AnatomyViewer {
     /** 動く関節（この関節で動く骨は明るく、ほかの骨は少し沈めて、見る所を目立たせる） */
     focus: Set<string>;
     /** 寝た姿勢（体全体を回す）と、その回転（向きの目印を体に合わせる）・初めの姿勢（床と器具の置き場を決める）・器具 */
+    /** 骨のほかに見せる部品（眼球・歯）・見せない骨・骨を全部透かすか */
+    extra: Set<string>; hide: Set<string>; glass: boolean;
+    /** 奥の働く筋が見えるように透かすもの（骨の部品はいつも、筋の語は休んでいる間だけ） */
+    veil: { bones: Set<string>; muscles: Set<string> };
     posture: THREE.Matrix4; prone: boolean; start: { angles: Record<string, number>; lean: number }; propSpecs: KineticProp[]; props: KineticProps | null; propChains: Map<PropSite, string[]>;
     /** 明るく見せる骨（動く関節で動く骨と、動く関節の中心がその骨の範囲に入る骨＝関節の反対側の骨。buildKinetic で決める） */
     bright: Set<THREE.Mesh>;
@@ -2658,7 +2686,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const outsideOrgan = !!this.organ && !this.organ.elements.has(elementId) && !highlightedElements.has(elementId) && !spotElements.has(elementId);
       // 長骨の中（切り口の部品 BI_…）は大腿骨と一緒に動かないので、骨を動かす間は出さない（元の位置にもう1本の大腿骨が残って見える）
       const boneInside = !!this.motion && elementId.startsWith("BI_") && !highlightedElements.has(elementId);
-      mesh.visible = !otherSex && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
+      mesh.visible = !otherSex && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
         && (!this.visibleParts || this.visibleParts.has(elementId))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
@@ -2668,8 +2696,12 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       } else if ((this.actionTerm || this.kinetic) && system === "skeletal") {
         // 関節と筋の動きでは、動く関節で動く骨のほかを少し沈める（見る所を目立たせる）
         // 関節と筋の動きでは、動く関節の骨のほかを透かす（見る所の手足が浮き立つ。Complete Anatomy などの「フェード」と同じ考え）
-        const focused = !this.kinetic?.built || !this.kineticFade || this.kinetic.bright.has(mesh);
-        if (focused) mesh.material = this.solid(base, mesh);
+        const focused = !this.kinetic?.built || !this.kineticFade || (this.kinetic.bright.has(mesh) && !this.kinetic.glass);
+        if (focused && this.kinetic?.veil.bones.has(elementId)) {
+          mesh.material = this.glass(base, 0.6, 0.22);
+          mesh.renderOrder = 2;
+          this.ghosted.add(elementId);
+        } else if (focused) mesh.material = this.solid(base, mesh);
         else {
           mesh.material = this.glass(KINETIC_DIM, 0.62, 0.1);
           mesh.renderOrder = 1;
@@ -2841,6 +2873,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private bandPaths(term: Term, left = false): Anchor[][] {
     // 左の筋は、右の付着の点を体の正中面で折り返す
     const flip = (point: THREE.Vector3) => (left ? point.setX(-point.x) : point);
+    // 関節と筋の動きで、道すじを別に決めてある筋（骨間筋・あごと眼の筋）
+    const own = this.kinetic ? MOTION_PATHS[term.id] : undefined;
+    if (own) return own.map((path) => path.map(([bone, x, y, z]) => this.anchor(bone, flip(new THREE.Vector3(x, y, z)))));
     const anchors = (kind: "origin" | "insertion"): Anchor[] => {
       const byBone = new Map<string, THREE.Vector3[]>();
       const add = (bone: string, point: THREE.Vector3) => byBone.set(bone, [...(byBone.get(bone) ?? []), point]);
@@ -2860,9 +2895,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
 
   /**
    * 関節と筋の動き（src/ui/joint-motions.ts）を始める（null でやめる）。骨格だけを見せ、joints の関節で動く骨を
-   * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す
+   * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す。
+   * extra は骨のほかに見せる語（眼球・歯。その系統を読み込んでおく）、hide は見せない語（眼を上から見るときの前頭骨など）、glass は骨を全部透かす
    */
-  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[]; ground?: boolean; belt?: { width: number; length: number; spacing: number }; posture?: KineticPosture; start?: { angles: Record<string, number>; lean: number }; props?: KineticProp[] } | null): void {
+  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[]; ground?: boolean; belt?: { width: number; length: number; spacing: number }; posture?: KineticPosture; start?: { angles: Record<string, number>; lean: number }; props?: KineticProp[]; extra?: string[]; hide?: string[]; glass?: boolean; veil?: string[] } | null): void {
     this.stopAction();
     this.setFigure(null);
     for (const root of this.kinetic?.roots ?? []) {
@@ -2901,6 +2937,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         skins: [], style: this.fleshStyle, looks: new Map(), lean: 0, focus: new Set(withFollowers(joints, spec.focus ?? spec.joints)), bright: new Set(),
         body: {}, ground: spec.ground ? [] : null, groundY: 0, hips: new THREE.Vector3(),
         posture: postureMatrix(spec.posture), prone: spec.posture === "prone", start: spec.start ?? { angles: {}, lean: 0 }, propSpecs: spec.props ?? [], props: null, propChains: new Map(),
+        extra: new Set((spec.extra ?? []).flatMap((id) => this.index.terms[id]?.elements ?? [])), glass: !!spec.glass, hide: new Set((spec.hide ?? []).flatMap((id) => this.index.terms[id]?.elements ?? [])),
+        veil: { bones: new Set((spec.veil ?? []).flatMap((id) => this.index.terms[id]?.elements ?? [])), muscles: new Set(spec.veil ?? []) },
         belt: { spec: spec.belt ?? { width: 0, length: 0, spacing: 1 }, mesh: null, travel: 0, last: null },
       };
       const zero = Object.fromEntries(spec.joints.map((id) => [id, 0]));
@@ -2916,6 +2954,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const kinetic = this.kinetic;
     if (!kinetic || kinetic.built || !this.motion?.meshes.size) return;
     kinetic.built = true;
+    for (const element of kinetic.hide) kinetic.hidden.add(element);
     for (const term of kinetic.hideLeft) {
       for (const element of this.index.terms[term]?.elements ?? []) {
         const mesh = this.meshes.get(element);
@@ -3031,10 +3070,15 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 筋系は読み込むだけで、ふだんの筋の面は出さない（refresh は関節と筋の動きの間、骨のほかを隠す）
    */
   private async buildSkins(kinetic: NonNullable<AnatomyViewer["kinetic"]>): Promise<void> {
-    const root = await this.group("muscular").catch(() => null);
-    if (this.kinetic !== kinetic || !root) return;
-    if (!this.active.has("muscular") && !this.context.has("muscular")) root.visible = false;
-    root.updateMatrixWorld(true);
+    // 筋のある系統（眼を動かす筋は感覚器系）
+    const systems = [...new Set([...kinetic.bands.keys()].map((id) => termById.get(sideOf(id).base)?.system ?? "muscular"))];
+    const groups = await Promise.all(systems.map((system) => this.group(system).catch(() => null)));
+    if (this.kinetic !== kinetic) return;
+    for (const [i, root] of groups.entries()) {
+      if (!root) continue;
+      if (!this.active.has(systems[i]) && !this.context.has(systems[i])) root.visible = false;
+      root.updateMatrixWorld(true);
+    }
     const used = new Set<string>();
     const center = new THREE.Vector3();
     const natural = systemById.get("muscular")?.color ?? "#c75b4f";
@@ -3048,11 +3092,17 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         const x = source.geometry.boundingBox!.getCenter(center).applyMatrix4(source.matrixWorld).x;
         if (left ? x <= 0 : x > 0) continue;
         used.add(element);
-        const geometry = skinGeometry(source);
+        let geometry = skinGeometry(source);
+        const tendon = (this.index.terms[TENDON_OF[base]]?.elements ?? []).map((id) => this.meshes.get(id)).find((mesh) => {
+          mesh?.geometry.computeBoundingBox();
+          return mesh && mesh.geometry.boundingBox!.getCenter(center).applyMatrix4(mesh.matrixWorld).x > 0 === left;
+        });
+        if (tendon) geometry = joinTendon(geometry, skinGeometry(tendon));
         const positions = geometry.getAttribute("position") as THREE.BufferAttribute;
         const normals = geometry.getAttribute("normal") as THREE.BufferAttribute;
-        const spots = this.skinSpots(base, left, positions.array);
-        const paths = this.strands(spots, bands).map((path) => this.wrapPath(path));
+        const fixed = base in MOTION_PATHS;
+        const spots = fixed ? { origin: [], insertion: [] } : this.skinSpots(base, left, positions.array);
+        const paths = this.strands(spots, bands, fixed).map((path) => this.wrapPath(path));
         const binding = bindSkin(positions.array, normals.array, paths.map((path) => ({ points: path.map((anchor) => anchor.rest.clone()) })), this.skinGrips(spots, paths), geometry.index?.array);
         // 光の縞の値: 筋腹の中央からの道すじの上の距離（道すじの全長を 1）
         const along = new Float32Array(binding.count);
@@ -3219,7 +3269,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 筋の形の道すじ。帯（骨ごとに付着の真ん中を結ぶ1本）のうち、付着が広いもの（僧帽筋・前鋸筋・大胸筋・広背筋など）は、
    * 付着の広がりに沿って最大4本に分ける（1本だけだと、幅の広い筋の端が、真ん中の線維と一緒に回ってめくれる）
    */
-  private strands(all: SkinSpots, bands: KineticBand[]): Anchor[][] {
+  private strands(all: SkinSpots, bands: KineticBand[], fixed = false): Anchor[][] {
     const spots = (kind: "origin" | "insertion", joints: string[]): THREE.Vector3[] =>
       all[kind].filter((spot) => spot.joints.join() === joints.join()).map((spot) => spot.rest);
     // 点の並びのいちばん長い向きに沿って並べる（いちばん離れた2点を結ぶ向き）
@@ -3235,6 +3285,18 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       const some = points.slice(from, Math.max(from + 1, Math.ceil(((k + 1) * points.length) / n)));
       return some.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(some.length);
     };
+    if (fixed) return bands.map(({ path }) => path);
+    // 何本もの指へ分かれる筋（指伸筋・浅指屈筋・深指屈筋）は、指ごとに道すじを分ける（1本だと、指を開いたときに腱がその指についていかない）。
+    // 指を動かさない手首の動きでは分けない（分けると、手のひらの腱が骨から浮く）
+    const fingers = new Map<string, Anchor[]>();
+    for (const spot of all.insertion) fingers.set(spot.joints.join(), [...(fingers.get(spot.joints.join()) ?? []), spot]);
+    const moving = [...(this.kinetic?.focus ?? [])].some((id) => /^mcp\d/.test(id));
+    if (moving && fingers.size > 1 && [...fingers.values()].every(([spot]) => spot.joints.some((id) => /^mcp\d/.test(id)))) {
+      return bands.flatMap(({ path }) => [...fingers.values()].map((spots): Anchor[] => [
+        ...path.slice(0, -1),
+        { rest: spots.reduce((sum, spot) => sum.add(spot.rest), new THREE.Vector3()).divideScalar(spots.length), joints: spots[0].joints },
+      ]));
+    }
     return bands.flatMap(({ path }) => {
       const [first, last] = [path[0], path[path.length - 1]];
       const a = sorted(spots("origin", first.joints));
@@ -3432,6 +3494,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     // うつぶせでは頭を台の端から出す
     const trunk = kinetic.prone ? of("ribs", "sternum", "sacrum", "femur") : of("ribs", "thoracic-vertebrae", "sacrum", "scapula", "skull");
     const seat = pelvis.getCenter(new THREE.Vector3());
+    // 右足（右の足の骨だけ）の、初めの姿勢の下の面
+    const foot = new Set(["tarsal-bones", "metatarsals", "phalanges-foot"].flatMap((term) => this.index.terms[term]?.elements ?? []).filter((element) => {
+      const mesh = this.meshes.get(element);
+      return !!mesh && this.restCenter(mesh).x < 0;
+    }));
+    const sole = this.posedBox((element) => foot.has(element));
+    const finger = (n: number) => pivot(`pip${n}`).add(pivot(`dip${n}`)).multiplyScalar(0.5);
+    const thumb = pivot("thumb-ip");
     return {
       grips, shankAxis, wristAxis, floor,
       sites: {
@@ -3441,8 +3511,20 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         foot: toes.clone().add(new THREE.Vector3(0.02, 0.01, -0.03)),
         // 骨盤の前（恥骨の上）
         hips: hips.clone().add(new THREE.Vector3(0, 0.03, 0.115)),
+        // 足の指の腹・太ももの先の上（座って膝の上にのせた物）
+        toes: toes.clone().add(new THREE.Vector3(0.01, -0.006, 0.035)),
+        thigh: knee.clone().add(new THREE.Vector3(0, 0.075, 0.062)),
+        "finger-1": thumb.clone().add(thumb.clone().sub(pivot("thumb-mp")).multiplyScalar(0.35)),
+        "finger-2": finger(2), "finger-3": finger(3), "finger-4": finger(4), "finger-5": finger(5),
+        // 足の指（母指は末節と基節の間、ほかは中節骨）
+        "toe-1": new THREE.Vector3(-0.108, -0.0625, 0.213), "toe-2": new THREE.Vector3(-0.1323, -0.0637, 0.2161), "toe-3": new THREE.Vector3(-0.1453, -0.0649, 0.2073),
+        "toe-4": new THREE.Vector3(-0.1552, -0.0659, 0.1921), "toe-5": new THREE.Vector3(-0.1624, -0.067, 0.1752),
+        // あごの先（オトガイ）と、右の下の第1大臼歯のかむ面
+        chin: new THREE.Vector3(0, 1.4235, 0.168), molar: new THREE.Vector3(-0.0235, 1.4645, 0.1395),
+        eye: pivot("eye-yaw"), "eye-l": pivot("eye-yaw-l"),
       },
       seat: { x: seat.x, y: pelvis.min.y - 0.012, z: seat.z + 0.05 },
+      step: { y: sole.min.y - 0.006, z0: sole.min.z, z1: sole.max.z },
       bench: { x: 0, y: trunk.min.y - 0.012, z0: trunk.min.z - (kinetic.prone ? 0.02 : 0.03), z1: (kinetic.prone ? trunk.max.z : pelvis.max.z) + 0.02 },
     };
   }
@@ -3454,6 +3536,13 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       hand: ["metacarpals", new THREE.Vector3(...joints.mcp3.pivot)], "hand-l": ["metacarpals", new THREE.Vector3(...joints["mcp3-l"].pivot)],
       wrist: ["radius", new THREE.Vector3(...joints["wrist-flex"].pivot)],
       shank: ["tibia", new THREE.Vector3(...joints.ankle.pivot)], foot: ["metatarsals", new THREE.Vector3(...joints.toes.pivot)], hips: null,
+      toes: ["phalanges-foot", new THREE.Vector3(...joints.toes.pivot).add(new THREE.Vector3(0.01, -0.006, 0.035))], thigh: ["femur", new THREE.Vector3(...joints.knee.pivot)],
+      "finger-1": ["phalanges-hand", new THREE.Vector3(...joints["thumb-ip"].pivot).multiplyScalar(1.6).sub(new THREE.Vector3(...joints["thumb-mp"].pivot).multiplyScalar(0.6))],
+      ...Object.fromEntries([2, 3, 4, 5].map((n) => [`finger-${n}`, ["phalanges-hand", new THREE.Vector3(...joints[`pip${n}`].pivot).add(new THREE.Vector3(...joints[`dip${n}`].pivot)).multiplyScalar(0.5)]])) as Record<"finger-2" | "finger-3" | "finger-4" | "finger-5", [string, THREE.Vector3]>,
+      "toe-1": ["phalanges-foot", new THREE.Vector3(-0.108, -0.0625, 0.213)],
+      ...Object.fromEntries([[2, -0.1323, 0.2161], [3, -0.1453, 0.2073], [4, -0.1552, 0.1921], [5, -0.1624, 0.1752]].map(([n, x, z]) => [`toe-${n}`, ["phalanges-foot", new THREE.Vector3(x, -0.065, z)]])) as Record<"toe-2" | "toe-3" | "toe-4" | "toe-5", [string, THREE.Vector3]>,
+      chin: ["mandible", new THREE.Vector3(0, 1.43, 0.16)], molar: ["mandible", new THREE.Vector3(0, 1.43, 0.16)],
+      eye: ["sclera", new THREE.Vector3(...joints["eye-yaw"].pivot)], "eye-l": ["sclera", new THREE.Vector3(...joints["eye-yaw-l"].pivot)],
     };
     return (site) => {
       let chain = kinetic.propChains.get(site);
@@ -3610,6 +3699,16 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       skin.mesh.visible = kinetic.style !== "bands" && (look?.opacity ?? 1) > 0;
       if (!skin.mesh.visible) continue;
       const flow = skin.flow;
+      if (kinetic.veil.muscles.has(skin.term.replace(/@l$/, "")) && kinetic.style === "flesh") {
+        // 浅い筋は、休んでいる間だけ透かして、奥の働く筋を見せる
+        const clear = level < 0.1;
+        if (skin.material.transparent !== clear) {
+          skin.material.transparent = clear;
+          skin.material.depthWrite = !clear;
+          skin.material.needsUpdate = true;
+        }
+        skin.material.opacity = clear ? 0.16 + 0.84 * (level / 0.1) : 1;
+      }
       // 縞の流れ: 向き（flowDir）× 経った時間を積み上げる（向きが少しずつ変わっても縞が跳ばない）
       if (!STILL) flow.flowShift.value += Math.min(0.1, Math.max(0, now - (skin.flowAt ?? now))) * flow.flowDir.value * 1.1;
       skin.flowAt = now;
@@ -3690,7 +3789,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     // 動く関節で動く骨（と関節の反対側の骨）と、筋腹（帯のいちばん長い区間）だけを入れる（起始が遠い筋で、映す所が広がりすぎないように）
     const bright = this.kinetic.bright;
-    const focused = [...bright].map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
+    // 骨を全部透かす動き（眼）は、骨のほかに見せる部品（眼球）と筋だけに合わせる
+    const shown = this.kinetic.glass ? [...this.meshes].filter(([element]) => this.kinetic!.extra.has(element)).map(([, mesh]) => mesh) : [...bright];
+    const focused = shown.map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
     for (const pose of poses) {
       const { lean, body } = pose;
       const angles = expandRhythm(joints, pose.angles);

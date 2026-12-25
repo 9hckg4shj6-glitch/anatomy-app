@@ -1,7 +1,7 @@
 import { joints, termById } from "../content";
 import { h } from "../dom";
 import {
-  ACTIVE, baseTerm, bodyAt, CONTRACTION, frameAt, kindsOf, jointQuestion, LEFT, leanAt, loadJointMotion, movesLeft, musclesAt, sceneMuscles, scenePose, shareAt, spanSummary,
+  ACTIVE, baseTerm, bodyAt, CONTRACTION, frameAt, kindsOf, isAxial, jointQuestion, LEFT, leanAt, loadJointMotion, movesLeft, musclesAt, sceneMuscles, scenePose, shareAt, spanSummary,
   type Contraction, type JointMotionData, type JointMotionInfo,
 } from "../joint-motions";
 import { sceneOf } from "../joint-scenes";
@@ -96,7 +96,7 @@ let style: KineticStyle = "flesh";
 export async function jointMotionScene(ctx: AppContext, player: Player, info: JointMotionInfo): Promise<void> {
   const { viewer, panel } = ctx;
   ctx.hint("読み込み中…");
-  const [data] = await Promise.all([loadJointMotion(info.id), viewer.show({ systems: ["skeletal"] })]);
+  const [data] = await Promise.all([loadJointMotion(info.id), viewer.show({ systems: ["skeletal", ...(sceneOf(info.id).systems ?? [])] })]);
   if (ctx.signal.aborted) return;
   ctx.hint("");
   viewer.setStage(null);
@@ -104,7 +104,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   // 奥の左の手足は隠す（右の手足の動きに重ならないように）。左の手足も動かす動き（歩行・片脚立ち）は隠さない
   // 両手・両足で動く動き（scene.both）と体幹・首の動きでは、左の手足も見せる
   const scene = sceneOf(info.id);
-  const sided = !scene.both && (info.limb === "trunk" || info.limb === "neck");
+  const sided = !scene.both && isAxial(info.limb);
   const name = (term: string) => nameOf(term, sided);
   const hideLeft = movesLeft(data) || scene.both || sided ? [] : info.limb === "upper" ? ARM_BONES : info.plant ? LEG_BONES : [];
   // 歩行: トレッドミルのベルト（床に着いている足と一緒に流れる。縞の間隔 16 cm）
@@ -112,10 +112,10 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   viewer.setKineticStyle(style);
   const muscles = sceneMuscles(data, info);
   const start = scenePose(data, scene, 0);
-  const focus = [...data.moving, ...(scene.both ? data.moving.map((id) => `${id}-l`) : []), ...Object.keys(scene.follow ?? {})].filter((id) => joints[id]);
+  const focus = [...data.moving, ...(scene.both ? data.moving.map((id) => `${id}-l`) : []), ...Object.keys(scene.follow ?? {}), ...(scene.bright ?? [])].filter((id) => joints[id]);
   viewer.setKinetic({
     joints: Object.keys(start).filter((id) => joints[id]), muscles, plant: scene.plant ?? info.plant, hideLeft, focus, ground: data.ground, belt,
-    posture: scene.posture, props: scene.props, start: { angles: start, lean: leanAt(data, 0) },
+    posture: scene.posture, props: scene.props, extra: scene.extra, hide: scene.hide, glass: scene.glass, veil: scene.veil, start: { angles: start, lean: leanAt(data, 0) },
   });
   const bodyOf = (u: number): KineticBody | undefined => bodyAt(data, u) ?? undefined;
   const drawn = new Set(viewer.kineticMuscles);
@@ -129,7 +129,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
     spans.map((span) => ({ label: info.spans[span.key]?.ja ?? span.key, width: span.to - span.from, share: span.to - span.from })), period);
   const poses = Array.from({ length: 12 }, (_, i) => ({ angles: scenePose(data, scene, i / 12), lean: leanAt(data, i / 12), body: bodyOf(i / 12) }));
   // 左右の手足を動かす動き（歩行・片脚立ち）は、体全体の釣り合いを見るので頭から足まで映す
-  const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9, movesLeft(data));
+  const frame = (from = info.view) => viewer.frameKinetic(from, poses, 0.9, movesLeft(data) || scene.whole);
   frame();
   // 字幕の高さが決まってから映し直す（はじめは字幕の分を少なく見積もることがある）
   requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -340,6 +340,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
 /** 計算に使った筋骨格モデル（出典） */
 function modelCredit(data: JointMotionData): string {
   if (data.limb === "upper") return "上肢の筋骨格モデル（Seth ら 2019 の肩〈CC BY 4.0〉・Holzbaur ら 2005 の肘〈BSD 3-Clause〉・Lee ら 2015 の手〈MIT〉。肩甲骨と鎖骨も筋で動く）を MuJoCo ";
+  if (data.limb === "head") return "アプリの骨と筋の形から作った簡単な模型（筋の出せる力は形の体積と長さから、てこは骨を動かしたときの筋の長さの変わり方から）";
   if (data.limb === "trunk") return "MyoSuite の体幹の筋骨格モデル（myo_sim の MyoTorso：Christophy ら 2012・Bruno ら 2015 の腰の模型から、Apache License 2.0。筋の強さは実測の最大の力に合わせて 1.8 倍）を MuJoCo ";
   if (data.limb === "neck") return "頭と首の筋骨格モデル（HYOID：Mortensen・Vasavada・Merryweather 2018、MIT）を OpenSim ";
   if (data.source.startsWith("OpenSim")) return "OpenSim の下肢の筋骨格モデル（gait2392：Delp ら 1990 から、CC BY 3.0）を OpenSim ";

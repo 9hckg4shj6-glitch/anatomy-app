@@ -30,9 +30,11 @@ function points(termId) {
   return out;
 }
 
+const middle = (pts) => [0, 1, 2].map((k) => (Math.min(...pts.map((p) => p[k])) + Math.max(...pts.map((p) => p[k]))) / 2);
+
 /** 骨頭（上腕骨頭・大腿骨頭）の中心: ピンの近くの点に球を当てはめ、球面から離れた点（頚・結節）を除いて当てはめ直す */
 function headCenter(termId, pinId, reach) {
-  let pts = points(termId).filter((p) => Math.hypot(...sub(p, pin(pinId))) < reach);
+  let pts = pinId ? points(termId).filter((p) => Math.hypot(...sub(p, pin(pinId))) < reach) : points(termId);
   let center = null, radius = 0;
   for (let round = 0; round < 4; round++) {
     // |p|² = 2c·p + (r² - |c|²) を最小二乗で解く
@@ -53,6 +55,40 @@ function headCenter(termId, pinId, reach) {
   }
   console.log(`${termId}: 骨頭の半径 ${(radius * 1000).toFixed(1)}mm`);
   return center;
+}
+
+/**
+ * あごと眼の関節（動きの図鑑「あごを動かす」「眼を動かす」。docs/動きの図鑑.md「動きの種類を広げる」）。骨のほかに、下の歯と眼球の部品も動かす
+ * （歯は消化器系・眼球は感覚器系の GLB なので、動きの画面がその系統を読み込んだときだけ動く）。
+ * - あご: 口を開けると、下顎頭は回りながら関節結節の下へ前に滑る（回転と滑走）。滑りは開く角度に連動する（follow）。
+ *   横へ動かすときは、動く側の下顎頭がほぼその場で回り、反対側の下顎頭が前へ出る
+ * - 眼: 眼球の中心（強膜の丸みの中心）のまわりに、外・内と上・下
+ */
+function headJoints() {
+  const lower = ["incisors", "canines", "premolars", "molars"].flatMap((id) => termMeshes(id, "all").filter(({ name }) => /lower/i.test(name)).map((m) => m.id));
+  const moves = ["mandible", "incisors", "canines", "premolars", "molars"];
+  const only = [...termMeshes("mandible", "all").map(({ id }) => id), ...lower];
+  if (lower.length !== 16 && lower.length !== 14) console.log(`下の歯: ${lower.length} 本`);
+  const right = pin("head-of-mandible");
+  // ピンは下顎頭の上の面なので、頭の丸みの中心は 5 mm 下
+  const head = [right[0], right[1] - 0.005, right[2]];
+  const left = [-head[0], head[1], head[2]];
+  const center = [0, head[1], head[2]];
+  const eye = headCenter("sclera", null, Infinity);
+  // 1° あたり mm の滑り（follow は ラジアン → m）
+  const slideBy = (mm) => [0, +((mm / 1000) * (180 / Math.PI)).toFixed(5)];
+  return {
+    // 並びは根元から: 滑る・横へ回る のあとに、口を開ける回転（滑りの向きは頭の向きのまま）
+    "jaw-forward": { ja: "顎関節", moves, only, pivot: center, axis: [0, 0, 1], mid: true, slide: true, plus: "前へ（mm）", follow: { "jaw-open": slideBy(0.42) } },
+    "jaw-down": { ja: "顎関節", moves, only, pivot: center, axis: [0, -1, 0], mid: true, slide: true, plus: "下へ（mm）", follow: { "jaw-open": slideBy(0.2), "jaw-left": slideBy(0.15), "jaw-right": slideBy(0.15) } },
+    "jaw-left": { ja: "顎関節", moves, only, pivot: left, axis: [0, 1, 0], mid: true, plus: "左へ（右の下顎頭が前へ出る）" },
+    "jaw-right": { ja: "顎関節", moves, only, pivot: head, axis: [0, -1, 0], mid: true, plus: "右へ（左の下顎頭が前へ出る）" },
+    "jaw-open": { ja: "顎関節", moves, only, pivot: center, axis: [1, 0, 0], mid: true, plus: "口を開ける" },
+    // 口を開けると舌骨も下と後ろへ下がる（指2本分ほど開けて 1 cm ほど）。オトガイが下りても、舌骨との間の筋があごを引き下げ続けられる
+    "hyoid-drop": { ja: "舌骨", moves: ["hyoid-bone"], pivot: round(middle(points("hyoid-bone"))), axis: unit([0, -1, -0.5]).map((v) => +v.toFixed(4)), mid: true, slide: true, plus: "下へ（mm）", follow: { "jaw-open": slideBy(0.6) } },
+    "eye-yaw": { ja: "眼球", moves: ["eyeball"], pivot: eye, axis: [0, -1, 0], plus: "外転（外を向く）" },
+    "eye-pitch": { ja: "眼球", moves: ["eyeball"], pivot: eye, axis: [-1, 0, 0], plus: "上を向く" },
+  };
 }
 
 function solve(A, b) {
@@ -474,6 +510,8 @@ const joints = {
     const head = metacarpalEnds[{ 2: "second", 3: "third", 4: "fourth", 5: "fifth" }[n]].head;
     return [
       [`mcp${n}`, { ja: `${name}の中手指節関節`, moves: ["phalanges-hand"], only: [proximal.id, middle.id, distal.id], pivot: head, axis, plus: "屈曲" }],
+      // 指を開く・閉じる（動きの図鑑）。手のひらに直角な軸で、正の角度で親指の側へ
+      [`mcp${n}-abd`, { ja: `${name}の中手指節関節`, moves: ["phalanges-hand"], only: [proximal.id, middle.id, distal.id], pivot: head, axis: [0, 0, -1], plus: "橈側へ" }],
     ];
   })),
   ...Object.fromEntries(Object.entries(FINGERS).map(([, n]) => {
@@ -514,6 +552,7 @@ const joints = {
   "neck-side": { ja: "頚椎", moves: [], pivot: add(pin("dens-of-axis"), [0, -0.035, 0]), axis: [0, 0, 1], mid: true, plus: "右への側屈" },
   "neck-flex": { ja: "頚椎", moves: [], pivot: add(pin("dens-of-axis"), [0, -0.035, 0]), axis: [1, 0, 0], mid: true, plus: "屈曲（前へ曲げる）" },
   ...neckLevels,
+  ...headJoints(),
 };
 // 左の手足の関節（<ID>-l。動きの図鑑の歩行・片脚立ちで左脚と腕の振りを動かす。docs/動きの図鑑.md「動きを増やす」）。
 // 右の関節を体の正中面で折り返す: 中心は x を反対に、回す軸は (x, -y, -z)（鏡に映した回転は向きが逆になるので、軸も反対にして
@@ -523,6 +562,7 @@ const leftToes = termMeshes("phalanges-foot", "left").filter(({ name }) => /\ble
 const leftHand = (pattern) => termMeshes("phalanges-hand", "left").filter(({ name }) => /\bleft\b/i.test(name) && pattern.test(name)).map(({ id }) => id);
 const LEFT_HAND = Object.fromEntries(Object.entries(FINGERS).flatMap(([finger, n]) => [
   [`mcp${n}`, leftHand(new RegExp(`left ${finger} finger`, "i"))],
+  [`mcp${n}-abd`, leftHand(new RegExp(`left ${finger} finger`, "i"))],
   [`pip${n}`, leftHand(new RegExp(`(middle|distal) phalanx of left ${finger} finger`, "i"))],
   [`dip${n}`, leftHand(new RegExp(`distal phalanx of left ${finger} finger`, "i"))],
 ]));
@@ -538,7 +578,7 @@ const LEFT_ONLY = {
   hallux: leftToes.filter(({ name }) => /big toe/i.test(name)).map(({ id }) => id),
   toes: leftToes.filter(({ name }) => !/big toe/i.test(name)).map(({ id }) => id),
 };
-const MIRRORED = ["girdle", "girdle-protract", "sc-retract", "sc-elevate", "scap-unelevate", "scap-unretract", "girdle-un", "scap-r2", "scap-r3", "scap-r1",
+const MIRRORED = ["eye-yaw", "eye-pitch", "girdle", "girdle-protract", "sc-retract", "sc-elevate", "scap-unelevate", "scap-unretract", "girdle-un", "scap-r2", "scap-r3", "scap-r1",
   "scapula-rot", "hum-un-r1", "hum-un-r3", "hum-un-r2", "shoulder-flex", "shoulder-abd", "shoulder-rot", "elbow", "forearm",
   "wrist-flex", "wrist-dev", "hip-flex", "hip-abd", "hip-rot", "knee", "patella-y", "patella-z", "patella", "ankle", "subtalar", "hallux", "toes", ...Object.keys(LEFT_THUMB), ...Object.keys(LEFT_HAND)];
 for (const id of MIRRORED) {

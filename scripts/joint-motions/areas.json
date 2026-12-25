@@ -1,0 +1,47 @@
+{
+ "superior-rectus": [
+  11.7
+ ],
+ "inferior-rectus": [
+  13.9
+ ],
+ "medial-rectus": [
+  11.1
+ ],
+ "lateral-rectus": [
+  11.5
+ ],
+ "superior-oblique": [
+  7.3
+ ],
+ "inferior-oblique": [
+  8.3
+ ],
+ "masseter": [
+  124.2,
+  144.8
+ ],
+ "temporalis": [
+  45.5,
+  45.5,
+  45.5
+ ],
+ "medial-pterygoid": [
+  88.9
+ ],
+ "lateral-pterygoid": [
+  22.5,
+  31.1
+ ],
+ "anterior-belly-of-digastric": [
+  19.3
+ ],
+ "mylohyoid": [
+  26.7,
+  26.7,
+  26.7
+ ],
+ "geniohyoid": [
+  16
+ ]
+}

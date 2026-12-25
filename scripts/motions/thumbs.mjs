@@ -38,6 +38,9 @@ const SHOTS = [
   // 片脚立ちは片脚で立つ所、歩行は踵が着く所（体全体を映すので明るい所で切らない）
   { id: "single-leg", span: 2, crop: 0.95, joint: true },
   { id: "gait", span: 3, crop: 0.95, joint: true },
+  // 2026-12-25 に足した動き（体全体・手足の指・あご・眼）。主役の筋が働いている区分
+  ...Object.entries({ "sit-stand": 2, "step-up": 1, lift: 2, "seated-calf": 1, "leg-raise": 1, toes: 3, "finger-ext": 1, "finger-spread": 1, "jaw-open": 3, "jaw-side": 1, "gaze-side": 1, "gaze-updown": 1 })
+    .map(([id, span]) => ({ id, span, crop: 0.95, joint: true })),
 ].filter((shot) => !process.env.ONLY || process.env.ONLY.split(",").includes(shot.id));
 
 // Mac では GPU（Metal）で描く（映画のような描画の陰り・光のにじみは、ソフトウェアの描画では重くて自動で軽くされるので）

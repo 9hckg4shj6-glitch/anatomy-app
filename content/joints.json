@@ -737,6 +737,14 @@
   "axis": [-0.9704, -0.2415, -0.007],
   "plus": "屈曲"
  },
+ "mcp2-abd": {
+  "ja": "示指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "only": ["FJ3322", "FJ3303", "FJ3193"],
+  "pivot": [-0.2838, 0.727, 0.1374],
+  "axis": [0, 0, -1],
+  "plus": "橈側へ"
+ },
  "mcp3": {
   "ja": "中指の中手指節関節",
   "moves": ["phalanges-hand"],
@@ -744,6 +752,14 @@
   "pivot": [-0.2648, 0.7287, 0.135],
   "axis": [-0.9704, -0.2415, -0.007],
   "plus": "屈曲"
+ },
+ "mcp3-abd": {
+  "ja": "中指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "only": ["FJ3325", "FJ3306", "FJ3196"],
+  "pivot": [-0.2648, 0.7287, 0.135],
+  "axis": [0, 0, -1],
+  "plus": "橈側へ"
  },
  "mcp4": {
   "ja": "環指の中手指節関節",
@@ -753,6 +769,14 @@
   "axis": [-0.9704, -0.2415, -0.007],
   "plus": "屈曲"
  },
+ "mcp4-abd": {
+  "ja": "環指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "only": ["FJ3326", "FJ3292", "FJ3197"],
+  "pivot": [-0.2447, 0.7336, 0.1376],
+  "axis": [0, 0, -1],
+  "plus": "橈側へ"
+ },
  "mcp5": {
   "ja": "小指の中手指節関節",
   "moves": ["phalanges-hand"],
@@ -760,6 +784,14 @@
   "pivot": [-0.2315, 0.74, 0.1377],
   "axis": [-0.9704, -0.2415, -0.007],
   "plus": "屈曲"
+ },
+ "mcp5-abd": {
+  "ja": "小指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "only": ["FJ3323", "FJ3304", "FJ3194"],
+  "pivot": [-0.2315, 0.74, 0.1377],
+  "axis": [0, 0, -1],
+  "plus": "橈側へ"
  },
  "pip2": {
   "ja": "示指の近位指節間関節",
@@ -1163,6 +1195,103 @@
    "neck-flex": [0, 0.2]
   }
  },
+ "jaw-forward": {
+  "ja": "顎関節",
+  "moves": ["mandible", "incisors", "canines", "premolars", "molars"],
+  "only": ["FJ3289", "FJ1258", "FJ1259", "FJ1272", "FJ1273", "FJ1260", "FJ1274", "FJ1255", "FJ1257", "FJ1269", "FJ1271", "FJ1254", "FJ1256", "FJ1268", "FJ1270", "XB_Left_lower_third_secondary_molar_tooth", "XB_Right_lower_third_secondary_molar_tooth"],
+  "pivot": [0, 1.5011, 0.0946],
+  "axis": [0, 0, 1],
+  "mid": true,
+  "slide": true,
+  "plus": "前へ（mm）",
+  "follow": {
+   "jaw-open": [0, 0.02406]
+  }
+ },
+ "jaw-down": {
+  "ja": "顎関節",
+  "moves": ["mandible", "incisors", "canines", "premolars", "molars"],
+  "only": ["FJ3289", "FJ1258", "FJ1259", "FJ1272", "FJ1273", "FJ1260", "FJ1274", "FJ1255", "FJ1257", "FJ1269", "FJ1271", "FJ1254", "FJ1256", "FJ1268", "FJ1270", "XB_Left_lower_third_secondary_molar_tooth", "XB_Right_lower_third_secondary_molar_tooth"],
+  "pivot": [0, 1.5011, 0.0946],
+  "axis": [0, -1, 0],
+  "mid": true,
+  "slide": true,
+  "plus": "下へ（mm）",
+  "follow": {
+   "jaw-open": [0, 0.01146],
+   "jaw-left": [0, 0.00859],
+   "jaw-right": [0, 0.00859]
+  }
+ },
+ "jaw-left": {
+  "ja": "顎関節",
+  "moves": ["mandible", "incisors", "canines", "premolars", "molars"],
+  "only": ["FJ3289", "FJ1258", "FJ1259", "FJ1272", "FJ1273", "FJ1260", "FJ1274", "FJ1255", "FJ1257", "FJ1269", "FJ1271", "FJ1254", "FJ1256", "FJ1268", "FJ1270", "XB_Left_lower_third_secondary_molar_tooth", "XB_Right_lower_third_secondary_molar_tooth"],
+  "pivot": [0.0441, 1.5011, 0.0946],
+  "axis": [0, 1, 0],
+  "mid": true,
+  "plus": "左へ（右の下顎頭が前へ出る）"
+ },
+ "jaw-right": {
+  "ja": "顎関節",
+  "moves": ["mandible", "incisors", "canines", "premolars", "molars"],
+  "only": ["FJ3289", "FJ1258", "FJ1259", "FJ1272", "FJ1273", "FJ1260", "FJ1274", "FJ1255", "FJ1257", "FJ1269", "FJ1271", "FJ1254", "FJ1256", "FJ1268", "FJ1270", "XB_Left_lower_third_secondary_molar_tooth", "XB_Right_lower_third_secondary_molar_tooth"],
+  "pivot": [-0.0441, 1.5011, 0.0946],
+  "axis": [0, -1, 0],
+  "mid": true,
+  "plus": "右へ（左の下顎頭が前へ出る）"
+ },
+ "jaw-open": {
+  "ja": "顎関節",
+  "moves": ["mandible", "incisors", "canines", "premolars", "molars"],
+  "only": ["FJ3289", "FJ1258", "FJ1259", "FJ1272", "FJ1273", "FJ1260", "FJ1274", "FJ1255", "FJ1257", "FJ1269", "FJ1271", "FJ1254", "FJ1256", "FJ1268", "FJ1270", "XB_Left_lower_third_secondary_molar_tooth", "XB_Right_lower_third_secondary_molar_tooth"],
+  "pivot": [0, 1.5011, 0.0946],
+  "axis": [1, 0, 0],
+  "mid": true,
+  "plus": "口を開ける"
+ },
+ "hyoid-drop": {
+  "ja": "舌骨",
+  "moves": ["hyoid-bone"],
+  "pivot": [-0.0006, 1.4316, 0.112],
+  "axis": [0, -0.8944, -0.4472],
+  "mid": true,
+  "slide": true,
+  "plus": "下へ（mm）",
+  "follow": {
+   "jaw-open": [0, 0.03438]
+  }
+ },
+ "eye-yaw": {
+  "ja": "眼球",
+  "moves": ["eyeball"],
+  "pivot": [-0.0305, 1.5181, 0.152],
+  "axis": [0, -1, 0],
+  "plus": "外転（外を向く）"
+ },
+ "eye-pitch": {
+  "ja": "眼球",
+  "moves": ["eyeball"],
+  "pivot": [-0.0305, 1.5181, 0.152],
+  "axis": [-1, 0, 0],
+  "plus": "上を向く"
+ },
+ "eye-yaw-l": {
+  "ja": "眼球",
+  "moves": ["eyeball"],
+  "pivot": [0.0305, 1.5181, 0.152],
+  "axis": [0, 1, 0],
+  "plus": "外転（外を向く）",
+  "side": "left"
+ },
+ "eye-pitch-l": {
+  "ja": "眼球",
+  "moves": ["eyeball"],
+  "pivot": [0.0305, 1.5181, 0.152],
+  "axis": [-1, 0, 0],
+  "plus": "上を向く",
+  "side": "left"
+ },
  "girdle-l": {
   "ja": "胸鎖関節",
   "moves": ["clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
@@ -1513,6 +1642,15 @@
   "side": "left",
   "only": ["FJ3183", "FJ3296", "FJ3313"]
  },
+ "mcp2-abd-l": {
+  "ja": "示指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2838, 0.727, 0.1374],
+  "axis": [0, 0, 1],
+  "plus": "橈側へ",
+  "side": "left",
+  "only": ["FJ3183", "FJ3296", "FJ3313"]
+ },
  "pip2-l": {
   "ja": "示指の近位指節間関節",
   "moves": ["phalanges-hand"],
@@ -1537,6 +1675,15 @@
   "pivot": [0.2648, 0.7287, 0.135],
   "axis": [-0.9704, 0.2415, 0.007],
   "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3186", "FJ3299", "FJ3316"]
+ },
+ "mcp3-abd-l": {
+  "ja": "中指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2648, 0.7287, 0.135],
+  "axis": [0, 0, 1],
+  "plus": "橈側へ",
   "side": "left",
   "only": ["FJ3186", "FJ3299", "FJ3316"]
  },
@@ -1567,6 +1714,15 @@
   "side": "left",
   "only": ["FJ3187", "FJ3291", "FJ3317"]
  },
+ "mcp4-abd-l": {
+  "ja": "環指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2447, 0.7336, 0.1376],
+  "axis": [0, 0, 1],
+  "plus": "橈側へ",
+  "side": "left",
+  "only": ["FJ3187", "FJ3291", "FJ3317"]
+ },
  "pip4-l": {
   "ja": "環指の近位指節間関節",
   "moves": ["phalanges-hand"],
@@ -1591,6 +1747,15 @@
   "pivot": [0.2315, 0.74, 0.1377],
   "axis": [-0.9704, 0.2415, 0.007],
   "plus": "屈曲",
+  "side": "left",
+  "only": ["FJ3184", "FJ3297", "FJ3314"]
+ },
+ "mcp5-abd-l": {
+  "ja": "小指の中手指節関節",
+  "moves": ["phalanges-hand"],
+  "pivot": [0.2315, 0.74, 0.1377],
+  "axis": [0, 0, 1],
+  "plus": "橈側へ",
   "side": "left",
   "only": ["FJ3184", "FJ3297", "FJ3314"]
  },

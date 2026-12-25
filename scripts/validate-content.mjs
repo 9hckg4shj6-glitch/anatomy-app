@@ -170,6 +170,8 @@ for (const id of Object.keys(pins)) if (!seen.get(id)?.of) errors.push(`content/
 const joints = JSON.parse(fs.readFileSync(path.join(ROOT, "content/joints.json"), "utf8"));
 for (const [id, joint] of Object.entries(joints)) {
   for (const bone of joint.moves) {
+    // 骨のほかに一緒に動くもの: 下顎と動く歯・眼球（scripts/joints.mjs）
+    if (["incisors", "canines", "premolars", "molars", "eyeball"].includes(bone)) continue;
     if (seen.get(bone)?.system !== "skeletal" || seen.get(bone).of) errors.push(`content/joints.json: ${id} の「${bone}」は骨の語ではありません`);
   }
 }

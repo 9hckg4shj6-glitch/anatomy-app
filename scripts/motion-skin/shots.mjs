@@ -21,7 +21,7 @@ for (const target of targets[0] === "all" ? MOTIONS : targets) {
     const data = await loadJointMotion(motion);
     const info = JOINT_MOTIONS.find((m) => m.id === motion);
     const poses = Array.from({ length: 12 }, (_, i) => ({ angles: scenePose(data, sceneOf(motion), i / 12), lean: leanAt(data, i / 12), body: bodyAt(data, i / 12) ?? undefined }));
-    window.__viewer.frameKinetic(from ? from.split(",").map(Number) : info.view, poses, 0.9, false);
+    window.__viewer.frameKinetic(from ? from.split(",").map(Number) : info.view, poses, 0.9, !!sceneOf(motion).whole);
   }, [id, dir]);
   await page.waitForTimeout(500);
   // 動く所（明るい骨）の範囲を全部のコマで合わせて、正方形に切る
