@@ -3,18 +3,37 @@
   "revision": 1,
   "boneId": "scapula",
   "title": "肩の2つの突起",
-  "minutes": 4,
+  "minutes": 5,
   "summary": "肩峰と烏口突起を見分けよう",
   "goal": "肩甲棘から続く肩峰と、前へ曲がる烏口突起を見分けて、どちらが前・後ろかが分かる",
   "targetIds": ["acromion", "coracoid-process"],
   "contextIds": ["scapula", "clavicle", "humerus", "spine-of-scapula", "glenoid-cavity"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肩甲棘",
+      "title": "前回の目印",
+      "cue": "前回の目印を1つ思い出しましょう。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "spine-of-scapula", "label": "肩甲棘" },
+        { "id": "glenoid-cavity", "label": "関節窩" },
+        { "id": "inferior-angle-of-scapula", "label": "下角" }
+      ],
+      "answer": "spine-of-scapula",
+      "why": "背中側を横に走る出っ張りが、肩甲棘です。",
+      "wrong": "光っているのは出っ張りです。くぼみや角ではありません。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["spine-of-scapula"]
+    },
+    {
       "id": "two",
       "kind": "intro",
       "title": "肩の上の2つの突起",
-      "cue": "肩甲骨の上の外側には、突き出した所が2つあります。後ろから回ってくる肩峰と、前へ曲がる烏口突起です。",
-      "more": ["光っているのが2つの突起です。鎖骨の外側の端は肩峰につながり、烏口突起は鎖骨のすぐ下にあります。"],
+      "cue": "肩甲骨の上の外側に、突き出した所が2つあります。1つは後ろから回りこみ、1つは前へ曲がります。",
+      "more": ["光っているのが2つの突起です。どちらも、鎖骨の外側の端の近くにあります。"],
       "scope": "around",
       "view": "frontRight",
       "closeUp": ["acromion", "coracoid-process", "glenoid-cavity"],
@@ -26,8 +45,10 @@
       "kind": "landmark",
       "targetId": "acromion",
       "title": "目印1　肩峰",
-      "cue": "肩峰は、肩甲棘を外側へたどった先が、平たく広がった所です。肩のいちばん上の出っ張りです。",
-      "more": ["「峰（ほう）」は山のいただき。肩のいちばん高い所という意味です。"],
+      "cue": "肩甲棘を外側へたどった先の、平たく広い所が「肩峰」です。",
+      "touch": "肩の先の、いちばん高い所を押しましょう。平たくて固い所です。",
+      "memo": "「峰」は山のいただき。肩のいちばん高い所と覚えます。",
+      "more": ["鎖骨の外側の端は、肩峰につながります。"],
       "scope": "single",
       "view": "backRight",
       "glow": ["spine-of-scapula", "acromion"],
@@ -36,12 +57,33 @@
       ]
     },
     {
+      "id": "q-acromion",
+      "kind": "question",
+      "label": "肩峰",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。光っているのは、平たい所です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "acromion", "label": "肩峰" },
+        { "id": "spine-of-scapula", "label": "肩甲棘" }
+      ],
+      "answer": "acromion",
+      "why": "肩甲棘の外側の端が、平たく広がった所です。",
+      "wrong": "肩甲棘は細長い出っ張り、肩峰はその先の平たい所です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": ["acromion", "coracoid-process", "glenoid-cavity"],
+      "glow": ["acromion"]
+    },
+    {
       "id": "coracoid",
       "kind": "landmark",
       "targetId": "coracoid-process",
       "title": "目印2　烏口突起",
-      "cue": "烏口突起は、肩甲骨の上の縁から前へ曲がって突き出す突起です。からすのくちばしに似ています。",
-      "more": ["「烏（う）」はからす、「口（こう）」はくちばしのことです。"],
+      "cue": "肩甲骨の上の縁から、前へ曲がって突き出すのが「烏口突起」です。",
+      "touch": "鎖骨の外側寄りの、指2本分ほど下です。奥の固い出っ張りを、軽く押しましょう。",
+      "memo": "「烏」はからす、「口」はくちばし。からすのくちばしの形です。",
+      "more": ["烏口突起は、鎖骨のすぐ下にあります。"],
       "scope": "single",
       "view": "front",
       "closeUp": ["acromion", "coracoid-process", "glenoid-cavity"],
@@ -50,6 +92,26 @@
         { "id": "above", "label": "上から見る", "view": "above", "cue": "上から見ると、指のように前へ曲がった形が分かります。" }
       ],
       "overlay": { "termId": "clavicle", "label": "鎖骨を重ねて見る", "cue": "烏口突起は鎖骨のすぐ下にあります。もう一度押すと鎖骨を消します。" }
+    },
+    {
+      "id": "q-coracoid",
+      "kind": "question",
+      "label": "烏口突起",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "acromion", "label": "肩峰" },
+        { "id": "glenoid-cavity", "label": "関節窩" },
+        { "id": "coracoid-process", "label": "烏口突起" }
+      ],
+      "answer": "coracoid-process",
+      "why": "前へ曲がって突き出すのが、烏口突起です。",
+      "wrong": "肩峰は後ろから続き、烏口突起は前へ突き出します。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["acromion", "coracoid-process", "glenoid-cavity"],
+      "glow": ["coracoid-process"]
     },
     {
       "id": "orient",
@@ -63,7 +125,7 @@
         { "id": "back", "label": "背中側（後ろ）", "view": "back" }
       ],
       "answer": "chest",
-      "why": "烏口突起は、肩甲骨の上の縁から前（胸側）へ曲がって突き出します。背中側から肩の上へ回ってくるのは、肩甲棘とその先の肩峰です。",
+      "why": "烏口突起は、前（胸側）へ突き出します。肩峰は、後ろの肩甲棘から続きます。",
       "after": { "correct": "背中側からも見て、肩甲棘から肩峰へ続く形を確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
       "scope": "single",
       "view": "front",
@@ -105,11 +167,11 @@
       "hint": "背中側の肩甲棘を外側へたどった先の、平たく広い所です。",
       "feedback": "肩甲棘の外側の端が平たく広がった所が肩峰です。",
       "confusions": {
-        "coracoid-process": "そこは烏口突起（前へ曲がる突起）です。肩峰は、後ろの肩甲棘から続く平たい所です。",
-        "glenoid-cavity": "そこは関節窩（腕の骨を受けるくぼみ）です。肩峰は、関節窩の上に張り出しています。",
-        "spine-of-scapula": "そこは肩甲棘です。肩甲棘を外側（肩の方）へたどると、平たく広がって肩峰になります。"
+        "coracoid-process": "そこは烏口突起です。烏口突起は前へ曲がり、肩峰は後ろから続きます。",
+        "glenoid-cavity": "そこは関節窩です。関節窩はくぼみ、肩峰はその上に張り出す平たい所です。",
+        "spine-of-scapula": "そこは肩甲棘です。肩甲棘は細長い出っ張り、肩峰はその先の平たい所です。"
       },
-      "generic": "肩甲棘から外側へたどって、平たく広がる所を探しましょう。"
+      "generic": "肩峰は、肩甲棘を外側へたどった先の平たい所です。"
     },
     {
       "id": "name-coracoid",
@@ -123,8 +185,8 @@
       "feedback": "烏口突起です。肩甲骨の上の縁から前へ曲がって突き出します。",
       "choices": ["acromion", "coracoid-process", "glenoid-cavity"],
       "confusions": {
-        "acromion": "肩峰は、後ろの肩甲棘から続く平たい所です。光っているのは、前へ曲がる突起です。",
-        "glenoid-cavity": "関節窩は腕の骨を受けるくぼみです。光っているのは、前へ突き出す突起です。"
+        "acromion": "肩峰は、後ろから続く平たい所です。光っているのは、前へ曲がる突起です。",
+        "glenoid-cavity": "関節窩はくぼみです。光っているのは、突き出した所です。"
       },
       "generic": "光っている所が、前へ曲がっているか、後ろから続いているかを確かめましょう。"
     }

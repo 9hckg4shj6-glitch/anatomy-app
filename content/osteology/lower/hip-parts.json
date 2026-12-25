@@ -3,17 +3,38 @@
   "revision": 1,
   "boneId": "hip-bone",
   "title": "寛骨の成り立ち",
-  "minutes": 5,
+  "minutes": 6,
   "summary": "3つの骨が1つになった骨",
   "goal": "寛骨が腸骨・坐骨・恥骨の3つからできていることと、それぞれの位置（上・後ろ下・前下）が分かる",
   "targetIds": ["ilium", "ischium", "pubis"],
   "contextIds": ["hip-bone", "sacrum", "femur", "acetabulum", "iliac-crest", "ischial-tuberosity"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：顆間窩",
+      "title": "前回の目印",
+      "cue": "前回は大腿骨の下の端。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "patellar-surface", "label": "膝蓋面" },
+        { "id": "intercondylar-fossa", "label": "顆間窩" },
+        { "id": "lateral-condyle-of-femur", "label": "外側顆" }
+      ],
+      "answer": "intercondylar-fossa",
+      "why": "2つの顆の間の深いくぼみが、顆間窩です。",
+      "wrong": "膝蓋面は前、顆間窩は後ろにあります。",
+      "bone": "femur",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["patellar-surface", "medial-condyle-of-femur", "lateral-condyle-of-femur", "intercondylar-fossa"],
+      "glow": ["intercondylar-fossa"]
+    },
+    {
       "id": "where",
       "kind": "intro",
       "title": "寛骨はどこ？",
-      "cue": "寛骨は、骨盤の左右をつくる大きな骨です。左右に1つずつあり、後ろで仙骨とつながります（光っている所）。",
+      "cue": "寛骨は、骨盤の左右をつくる大きな骨です（光っている所）。後ろで仙骨とつながります。",
       "more": ["いまは、からだを前から見ています。次に、本人の右の寛骨だけを取り出して見ます。"],
       "scope": "whole",
       "frame": "body",
@@ -25,7 +46,7 @@
       "id": "shape",
       "kind": "shape",
       "title": "形を見る",
-      "cue": "外側から見ると、上の大きく広がった所と、下の孔のあいた所に分かれ、8の字のような形です。",
+      "cue": "外側から見ると、8の字のような形です。上は大きく広がり、下には孔があります。",
       "more": ["右の寛骨を外側から見ています。この骨は、もとは3つの骨でした。"],
       "scope": "single",
       "view": "right",
@@ -40,7 +61,9 @@
       "kind": "landmark",
       "targetId": "ilium",
       "title": "目印1　腸骨",
-      "cue": "腸骨は、上の大きく広がった部分です。上の縁（腸骨稜）は、腰に手を当てると触れます。",
+      "cue": "上の、大きく広がった部分が「腸骨」です。",
+      "touch": "腰に手を当てましょう。手がのる固い縁が、腸骨の上の端です。",
+      "memo": "広がった所で、腸を下から受ける骨と覚えます。",
       "scope": "single",
       "view": "right",
       "glow": ["ilium"],
@@ -53,21 +76,44 @@
       "kind": "landmark",
       "targetId": "ischium",
       "title": "目印2　坐骨",
-      "cue": "坐骨は、後ろ下の部分です。下の端の大きな高まり（坐骨結節）に、座ったときの体重がかかります。",
-      "more": ["「坐」は座ること。座るときに当たる骨という意味です。"],
+      "cue": "後ろ下の部分が「坐骨」です。",
+      "touch": "固いいすに座り、お尻の下に手を入れましょう。手に当たる固い所です。",
+      "memo": "「坐」は座ること。座るときに当たる骨です。",
+      "more": ["座ると、下の端に体重がかかります。いすに当たる大きな高まりを、坐骨結節といいます。"],
       "scope": "single",
       "view": "backRight",
       "glow": ["ischium"],
       "alt": [
-        { "id": "tuberosity", "label": "座る所を見る", "view": "below", "glow": ["ischial-tuberosity"], "cue": "下から見ると、坐骨結節が下を向いているのが分かります。" }
+        { "id": "tuberosity", "label": "座る所を見る", "view": "below", "glow": ["ischial-tuberosity"], "cue": "下から見ると、いすに当たる大きな高まりが下を向いています。" }
       ]
+    },
+    {
+      "id": "q-ilium",
+      "kind": "question",
+      "label": "腸骨",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "ilium", "label": "腸骨" },
+        { "id": "ischium", "label": "坐骨" }
+      ],
+      "answer": "ilium",
+      "why": "上の大きく広がった部分が、腸骨です。",
+      "wrong": "坐骨は下、腸骨は上にあります。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["ilium"]
     },
     {
       "id": "pubis",
       "kind": "landmark",
       "targetId": "pubis",
       "title": "目印3　恥骨",
-      "cue": "恥骨は、前下の部分です。左右の恥骨は、からだの真ん中で向き合います（恥骨結合）。",
+      "cue": "前下の部分が「恥骨」です。",
+      "touch": "おへそから、まっすぐ下へたどりましょう。下腹の下の端で当たる固い所です。",
+      "memo": "前にあるのが恥骨、後ろにあるのが坐骨。前と後ろで1組です。",
+      "more": ["左右の恥骨は、からだの前のまん中で向き合います。そこを、恥骨結合といいます。"],
       "scope": "single",
       "view": "frontRight",
       "glow": ["pubis"],
@@ -76,17 +122,55 @@
       ]
     },
     {
+      "id": "q-ischium",
+      "kind": "question",
+      "label": "坐骨",
+      "title": "前？後ろ？",
+      "cue": "外側から見ています。右の方が前です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "pubis", "label": "恥骨" },
+        { "id": "ilium", "label": "腸骨" },
+        { "id": "ischium", "label": "坐骨" }
+      ],
+      "answer": "ischium",
+      "why": "後ろ下の部分が、坐骨です。",
+      "wrong": "恥骨は前、坐骨は後ろにあります。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["ischium"]
+    },
+    {
       "id": "join",
       "kind": "shape",
       "title": "3つが合わさる所",
-      "cue": "3つの部分は、外側の深いくぼみ（寛骨臼）のところで合わさっています。",
+      "cue": "3つの部分は、外側の深いくぼみ（寛骨臼）で合わさっています。",
       "more": ["子どものうちは、3つの骨が軟骨でつながっています。16〜17歳ごろまでに、つなぎ目が骨になって1つの寛骨になります。"],
       "scope": "single",
       "view": "right",
       "glow": ["ilium", "ischium", "pubis"],
       "alt": [
-        { "id": "socket", "label": "寛骨臼を見る", "view": "right", "glow": ["acetabulum"], "cue": "寛骨臼の上の部分を腸骨、後ろ下を坐骨、前下を恥骨がつくります。" }
+        { "id": "socket", "label": "寛骨臼を見る", "view": "right", "glow": ["acetabulum"], "cue": "寛骨臼は、上を腸骨、後ろ下を坐骨、前下を恥骨がつくります。" }
       ]
+    },
+    {
+      "id": "q-pubis",
+      "kind": "question",
+      "label": "恥骨",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "ischium", "label": "坐骨" },
+        { "id": "pubis", "label": "恥骨" },
+        { "id": "ilium", "label": "腸骨" }
+      ],
+      "answer": "pubis",
+      "why": "前下の部分が、恥骨です。",
+      "wrong": "坐骨は後ろ、恥骨は前にあります。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["pubis"]
     },
     {
       "id": "orient",
@@ -100,7 +184,7 @@
         { "id": "back", "label": "後ろ", "view": "back" }
       ],
       "answer": "back",
-      "why": "坐骨は寛骨の後ろ下にあります。前下にあるのは恥骨です。",
+      "why": "坐骨は、後ろ下にあります。前下にあるのは恥骨です。",
       "after": { "correct": "前からも見て、恥骨の位置を確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
       "scope": "single",
       "view": "back",
@@ -138,10 +222,10 @@
       "hint": "寛骨の上の、大きく広がった部分です。",
       "feedback": "上の大きく広がった部分が腸骨です。",
       "confusions": {
-        "ischium": "そこは坐骨（後ろ下の部分）です。上の大きく広がった部分を探しましょう。",
-        "pubis": "そこは恥骨（前下の部分）です。上の大きく広がった部分を探しましょう。"
+        "ischium": "そこは坐骨です。坐骨は下、腸骨は上にあります。",
+        "pubis": "そこは恥骨です。恥骨は下、腸骨は上にあります。"
       },
-      "generic": "寛骨の上の方を探しましょう。"
+      "generic": "腸骨は、寛骨の上の大きく広がった部分です。"
     },
     {
       "id": "find-ischium",
@@ -152,10 +236,10 @@
       "hint": "寛骨の後ろ下の部分です。座ったときに体重がかかる所があります。",
       "feedback": "後ろ下の部分が坐骨です。",
       "confusions": {
-        "pubis": "そこは恥骨（前下の部分）です。後ろ下の部分を探しましょう。",
-        "ilium": "そこは腸骨（上の広い部分）です。下の、後ろの部分を探しましょう。"
+        "pubis": "そこは恥骨です。恥骨は前、坐骨は後ろにあります。",
+        "ilium": "そこは腸骨です。腸骨は上、坐骨は下にあります。"
       },
-      "generic": "3Dの向きの目印で後ろを確かめて、下の方を探しましょう。"
+      "generic": "坐骨は、寛骨の後ろ下の部分です。"
     },
     {
       "id": "name-pubis",
@@ -168,8 +252,8 @@
       "feedback": "恥骨です。寛骨の前下の部分です。",
       "choices": ["ilium", "ischium", "pubis"],
       "confusions": {
-        "ilium": "腸骨は上の広い部分です。光っているのは、前下の部分です。",
-        "ischium": "坐骨は後ろ下の部分です。光っているのは、前下の部分です。"
+        "ilium": "腸骨は上にあります。光っているのは、下の部分です。",
+        "ischium": "坐骨は後ろにあります。光っているのは、前の部分です。"
       },
       "generic": "光っている所が、上下と前後のどこにあるかを確かめましょう。"
     }

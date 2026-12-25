@@ -3,18 +3,37 @@
   "revision": 1,
   "boneId": "scapula",
   "title": "肩甲骨の縁と角",
-  "minutes": 4,
+  "minutes": 5,
   "summary": "長い2つの縁と上の角",
   "goal": "背骨の方の内側縁、わきの下の方の外側縁、内側縁の上の端の上角を見分けて、骨を正しい向きに置ける",
   "targetIds": ["medial-border-of-scapula", "lateral-border-of-scapula", "superior-angle-of-scapula"],
   "contextIds": ["scapula", "inferior-angle-of-scapula", "glenoid-cavity", "spine-of-scapula", "superior-border-of-scapula"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肩甲下窩",
+      "title": "前回の目印",
+      "cue": "胸側（前）から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "supraspinous-fossa", "label": "棘上窩" },
+        { "id": "infraspinous-fossa", "label": "棘下窩" },
+        { "id": "subscapular-fossa", "label": "肩甲下窩" }
+      ],
+      "answer": "subscapular-fossa",
+      "why": "胸側の面の広いくぼみが、肩甲下窩です。",
+      "wrong": "棘上窩と棘下窩は背中側の面、肩甲下窩は胸側の面にあります。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["subscapular-fossa"]
+    },
+    {
       "id": "triangle",
       "kind": "intro",
       "title": "三角形の縁と角",
-      "cue": "肩甲骨は三角形に近い形なので、縁が3つ、角が3つあります。光っているのは、いちばん下の角（下角）です。",
-      "more": ["ここでは、下角から上へのびる長い2つの縁と、上の角（上角）を見ます。"],
+      "cue": "肩甲骨は三角形に近く、縁が3つ、角が3つあります。光っているのは、いちばん下の下角です。",
+      "more": ["ここでは、下角から上へのびる長い2つの縁と、上の角を見ます。"],
       "scope": "single",
       "view": "back",
       "glow": ["inferior-angle-of-scapula"],
@@ -25,7 +44,9 @@
       "kind": "landmark",
       "targetId": "medial-border-of-scapula",
       "title": "目印1　内側縁",
-      "cue": "内側縁は、背骨（脊柱）の方を向く長い縁です。",
+      "cue": "背骨の方を向く、長い縁が「内側縁」です。",
+      "touch": "片手を反対の肩ごしに回し、肩甲棘を背骨の方へたどりましょう。終わるあたりです。",
+      "memo": "からだのまん中に近い側が「内側」。背骨に近い縁が内側縁です。",
       "more": ["右の肩甲骨を後ろから見ているときは、内側（背骨の方）が画面の左になります。"],
       "scope": "single",
       "view": "back",
@@ -39,17 +60,37 @@
       "kind": "landmark",
       "targetId": "lateral-border-of-scapula",
       "title": "目印2　外側縁",
-      "cue": "外側縁は、わきの下（腋窩）の方を向く厚い縁です。下角から、関節窩の下まで続きます。",
+      "cue": "わきの下の方を向く、厚い縁が「外側縁」です。関節窩の下から、下角まで続きます。",
+      "memo": "内側縁の反対の側。腕に近い縁が外側縁です。",
       "scope": "single",
       "view": "backRight",
       "glow": ["lateral-border-of-scapula"]
+    },
+    {
+      "id": "q-medial",
+      "kind": "question",
+      "label": "内側縁",
+      "title": "すぐに思い出す",
+      "cue": "右の肩甲骨を、後ろから見ています。背骨は、画面の左の方です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "medial-border-of-scapula", "label": "内側縁" },
+        { "id": "lateral-border-of-scapula", "label": "外側縁" }
+      ],
+      "answer": "medial-border-of-scapula",
+      "why": "背骨の方を向く長い縁が、内側縁です。",
+      "wrong": "外側縁はわきの下の方、内側縁は背骨の方を向きます。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["medial-border-of-scapula"]
     },
     {
       "id": "superior",
       "kind": "landmark",
       "targetId": "superior-angle-of-scapula",
       "title": "目印3　上角",
-      "cue": "上角は、内側縁の上の端の角です。",
+      "cue": "内側縁の上の端の角が「上角」です。",
+      "memo": "内側縁の下の端が下角、上の端が上角。上と下で1組です。",
       "more": ["上角から外側へ走る縁が上縁です。3つの縁でいちばん短く薄い縁です。"],
       "scope": "single",
       "view": "back",
@@ -57,6 +98,25 @@
       "alt": [
         { "id": "border", "label": "上の縁も見る", "view": "back", "glow": ["superior-angle-of-scapula", "superior-border-of-scapula"], "cue": "上角から外側へ、短く薄い上縁が続きます。" }
       ]
+    },
+    {
+      "id": "q-lateral",
+      "kind": "question",
+      "label": "外側縁",
+      "title": "もう1つ思い出す",
+      "cue": "関節窩のある側をさがしましょう。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "superior-angle-of-scapula", "label": "上角" },
+        { "id": "lateral-border-of-scapula", "label": "外側縁" },
+        { "id": "medial-border-of-scapula", "label": "内側縁" }
+      ],
+      "answer": "lateral-border-of-scapula",
+      "why": "関節窩の下から下角へ続く縁が、外側縁です。",
+      "wrong": "光っているのは、関節窩のある側の縁です。内側縁は、その反対の側です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["lateral-border-of-scapula"]
     },
     {
       "id": "recall",
@@ -90,11 +150,11 @@
       "hint": "背骨の方を向く長い縁です。関節窩とは反対の側です。",
       "feedback": "背骨の方を向く長い縁が内側縁です。",
       "confusions": {
-        "lateral-border-of-scapula": "そこは外側縁（わきの下の方の縁）です。関節窩と反対の、背骨の方の縁を探しましょう。",
-        "superior-angle-of-scapula": "そこは上角です。上角から下へのびる長い縁が内側縁です。",
-        "inferior-angle-of-scapula": "そこは下角です。下角から上へ、背骨の方の縁をたどりましょう。"
+        "lateral-border-of-scapula": "そこは外側縁です。外側縁はわきの下の方、内側縁は背骨の方を向きます。",
+        "superior-angle-of-scapula": "そこは上角です。上角は端の角、内側縁はそこから下へのびる縁です。",
+        "inferior-angle-of-scapula": "そこは下角です。下角は端の角、内側縁はそこから背骨の側を上へのびる縁です。"
       },
-      "generic": "関節窩がどちらにあるかを見て、その反対側の長い縁を探しましょう。"
+      "generic": "内側縁は、関節窩とは反対の側の長い縁です。"
     },
     {
       "id": "find-lateral",
@@ -105,11 +165,11 @@
       "hint": "関節窩の下から、下角へ向かう厚い縁です。",
       "feedback": "わきの下の方を向く厚い縁が外側縁です。",
       "confusions": {
-        "medial-border-of-scapula": "そこは内側縁（背骨の方の縁）です。関節窩の側の縁を探しましょう。",
-        "inferior-angle-of-scapula": "そこは下角です。下角から上へ、関節窩の方へのびる縁をたどりましょう。",
-        "glenoid-cavity": "そこは関節窩です。そのすぐ下から下角へのびる縁が外側縁です。"
+        "medial-border-of-scapula": "そこは内側縁です。内側縁は背骨の方、外側縁はわきの下の方を向きます。",
+        "inferior-angle-of-scapula": "そこは下角です。下角は端の角、外側縁はそこから関節窩へのびる縁です。",
+        "glenoid-cavity": "そこは関節窩です。関節窩はくぼみ、外側縁はその下からのびる縁です。"
       },
-      "generic": "関節窩を見つけて、そこから下角へ向かう縁をたどりましょう。"
+      "generic": "外側縁は、関節窩の下から下角へ向かう縁です。"
     },
     {
       "id": "name-superior",
@@ -122,8 +182,8 @@
       "feedback": "上角です。内側縁の上の端の角です。",
       "choices": ["superior-angle-of-scapula", "inferior-angle-of-scapula", "acromion"],
       "confusions": {
-        "inferior-angle-of-scapula": "下角は骨のいちばん下の角です。光っているのは、上の内側の角です。",
-        "acromion": "肩峰は外側の肩の先です。光っているのは、内側縁の上の端の角です。"
+        "inferior-angle-of-scapula": "下角は下の端の角です。光っているのは、上の端の角です。",
+        "acromion": "肩峰は外側の、肩の先です。光っているのは、背骨に近い内側の角です。"
       },
       "generic": "光っている所が、上と下、内側と外側のどちらにあるかを確かめましょう。"
     }

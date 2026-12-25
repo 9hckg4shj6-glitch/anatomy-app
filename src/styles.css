@@ -3511,10 +3511,11 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-mark.is-step { font-variant-numeric: tabular-nums; }
 .ost-row.is-done .ost-mark { color: var(--ok-ink); background: color-mix(in srgb, var(--ok-ink) 12%, var(--surface)); }
 /* 骨学の学習: 骨のことば（字の札・名前を分ける節・名前の行の「「窩」とは」）と、骨を見分ける（A・B の切りかえ） */
-.ost-term-wrap { margin: 0 0 8px; }
-.ost-term-wrap .ost-term { margin: 0; }
-.ost-char-toggle { min-height: 44px; padding: 0; }
-.ost-char-note { margin: 0 0 4px; padding: 8px 12px; border-radius: 8px; background: var(--warm-tint); border: 1px solid var(--warm-line); line-height: 1.7; }
+/* 「窩」とは のボタンは名前の行に並べる（入らないときだけ次の行へ。下の「さわる」「覚え方」が画面の下へ押し出されないように） */
+.ost-term-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }
+.ost-term-wrap .ost-term { display: contents; }
+.ost-char-toggle { min-height: 44px; margin: 0; padding: 0; }
+.ost-char-note { flex-basis: 100%; margin: 0 0 4px; padding: 8px 12px; border-radius: 8px; background: var(--warm-tint); border: 1px solid var(--warm-line); line-height: 1.7; }
 .ost-char-note b { margin-right: 2px; }
 .ost-char { display: flex; align-items: center; gap: 14px; margin: 0 0 12px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--warm-line); background: var(--warm-tint); }
 .ost-char-big { flex: none; font-size: 40px; font-weight: 700; line-height: 1.1; }

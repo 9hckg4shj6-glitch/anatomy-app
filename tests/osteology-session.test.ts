@@ -63,9 +63,10 @@ describe("初めての骨学の問いの節（講座の中だけ）", () => {
 describe("骨学の学習の進み方", () => {
   it("初めは最初の節、前後へ移れて、まとめを見たら終わり", () => {
     let p = newProgress(lesson, at);
-    expect(p.currentStepId).toBe("where");
+    expect(p.currentStepId).toBe("q-before");
     expect(lessonState(p)).toBe("new");
-    expect(prevStepId(lesson, "where")).toBeNull();
+    expect(prevStepId(lesson, "q-before")).toBeNull();
+    expect(prevStepId(lesson, "where")).toBe("q-before");
     expect(nextStepId(lesson, "where")).toBe("shape");
     expect(nextStepId(lesson, "wrap")).toBeNull();
     p = visit(lesson, p, "shape", at);
@@ -88,7 +89,8 @@ describe("骨学の学習の進み方", () => {
   });
 
   it("教材の版が上がったら確認の答えは消し、見た節は残す。消えた節にいたら見ていない最初の節へ", () => {
-    let p = visit(lesson, newProgress(lesson, at), "where", at);
+    let p = visit(lesson, newProgress(lesson, at), "q-before", at);
+    p = visit(lesson, p, "where", at);
     p = visit(lesson, p, "shape", at);
     p = answer(p, check("find-spine"), attempt("correct"), true).progress;
     const newer = { ...lesson, revision: lesson.revision + 1 };

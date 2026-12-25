@@ -3,12 +3,31 @@
   "revision": 1,
   "boneId": "humerus",
   "title": "上腕骨の上端",
-  "minutes": 5,
+  "minutes": 6,
   "summary": "丸い頭と2つの高まり",
   "goal": "上腕骨の上の端で、内側を向く骨頭と、外側の大結節・前の小結節を見分けて、左右と前後が分かる",
   "targetIds": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
   "contextIds": ["humerus", "scapula", "glenoid-cavity", "intertubercular-sulcus", "surgical-neck"],
   "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：上角",
+      "title": "前回の目印",
+      "cue": "前回は肩甲骨。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "inferior-angle-of-scapula", "label": "下角" },
+        { "id": "superior-angle-of-scapula", "label": "上角" }
+      ],
+      "answer": "superior-angle-of-scapula",
+      "why": "内側縁の上の端の角が、上角です。",
+      "wrong": "下角は下の端、上角は上の端の角です。",
+      "bone": "scapula",
+      "scope": "single",
+      "view": "back",
+      "glow": ["superior-angle-of-scapula"]
+    },
     {
       "id": "where",
       "kind": "intro",
@@ -37,7 +56,8 @@
       "kind": "landmark",
       "targetId": "head-of-humerus",
       "title": "目印1　上腕骨頭",
-      "cue": "上腕骨頭は、上の端の半球の形の所です。内側（体の中心の方）を向いています。",
+      "cue": "上の端の、半球の形の所が「上腕骨頭」です。内側（体の中心の方）を向きます。",
+      "memo": "「頭」は、骨の端の丸い所。上腕骨の頭だから、上腕骨頭。",
       "scope": "single",
       "view": "frontLeft",
       "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
@@ -49,21 +69,44 @@
       "kind": "landmark",
       "targetId": "greater-tubercle",
       "title": "目印2　大結節",
-      "cue": "大結節は、骨頭の外側にある大きな高まりです。「結節」は、こぶのような高まりのことです。",
+      "cue": "上腕骨頭の外側の、大きな高まりが「大結節」です。",
+      "touch": "肩の先の少し下を、外側から押しましょう。腕を内と外へ回すと、奥で動きます。",
+      "memo": "「結節」は、こぶのような高まり。大きい方のこぶが大結節です。",
       "scope": "single",
       "view": "right",
       "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
       "glow": ["greater-tubercle"],
       "alt": [
-        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、大結節は骨頭の外側に張り出し、小結節より大きいのが分かります。" }
+        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、上腕骨頭とは反対の外側に張り出しています。" }
       ]
+    },
+    {
+      "id": "q-head",
+      "kind": "question",
+      "label": "上腕骨頭",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "greater-tubercle", "label": "大結節" },
+        { "id": "head-of-humerus", "label": "上腕骨頭" }
+      ],
+      "answer": "head-of-humerus",
+      "why": "内側を向く半球の所が、上腕骨頭です。",
+      "wrong": "大結節はこぶのような高まり、上腕骨頭は丸くなめらかな所です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["head-of-humerus"]
     },
     {
       "id": "lesser",
       "kind": "landmark",
       "targetId": "lesser-tubercle",
       "title": "目印3　小結節",
-      "cue": "小結節は、骨頭の前にある小さな高まりです。大結節との間を、縦の溝（結節間溝）が走ります。",
+      "cue": "上腕骨頭の前の、小さな高まりが「小結節」です。",
+      "memo": "大は外側、小は前と覚えます。",
+      "more": ["大結節との間を、縦の溝（結節間溝）が走ります。"],
       "scope": "single",
       "view": "front",
       "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
@@ -71,6 +114,26 @@
       "alt": [
         { "id": "groove", "label": "溝も見る", "view": "front", "glow": ["greater-tubercle", "lesser-tubercle", "intertubercular-sulcus"], "cue": "大結節と小結節の間の溝が結節間溝です。上腕二頭筋の腱が通ります。" }
       ]
+    },
+    {
+      "id": "q-greater",
+      "kind": "question",
+      "label": "大結節",
+      "title": "もう1つ思い出す",
+      "cue": "外側の斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "greater-tubercle", "label": "大結節" },
+        { "id": "lesser-tubercle", "label": "小結節" },
+        { "id": "head-of-humerus", "label": "上腕骨頭" }
+      ],
+      "answer": "greater-tubercle",
+      "why": "上腕骨頭の外側の大きな高まりが、大結節です。",
+      "wrong": "小結節は前の小さな高まり、大結節は外側の大きな高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["greater-tubercle"]
     },
     {
       "id": "orient",
@@ -84,7 +147,7 @@
         { "id": "lateral", "label": "外側", "view": "right" }
       ],
       "answer": "medial",
-      "why": "上腕骨頭は内側を向き、肩甲骨の関節窩と向き合います。外側には大結節が張り出しています。",
+      "why": "上腕骨頭は内側を向き、肩甲骨の関節窩と向き合います。外側に張り出すのは大結節です。",
       "after": { "correct": "外側からも見て、大結節が張り出しているのを確かめられます。", "wrong": "内側と外側から見くらべてみましょう。" },
       "scope": "single",
       "view": "left",
@@ -126,11 +189,10 @@
       "hint": "上の端の、丸くなめらかな半球の所です。",
       "feedback": "内側を向く半球の所が上腕骨頭です。",
       "confusions": {
-        "greater-tubercle": "そこは大結節（外側の高まり）です。骨頭は、内側を向く丸くなめらかな所です。",
-        "lesser-tubercle": "そこは小結節（前の小さな高まり）です。骨頭は、内側を向く丸くなめらかな所です。",
-        "surgical-neck": "そこは外科頚（細くなった所）です。もっと上の、丸い所が骨頭です。"
+        "greater-tubercle": "そこは大結節です。大結節はこぶのような高まり、上腕骨頭は丸くなめらかな所です。",
+        "lesser-tubercle": "そこは小結節です。小結節は小さなこぶ、上腕骨頭は丸くなめらかな所です。"
       },
-      "generic": "上の端の、丸くなめらかな所を探しましょう。"
+      "generic": "上腕骨頭は、上の端の丸くなめらかな所です。"
     },
     {
       "id": "name-greater",
@@ -144,8 +206,8 @@
       "feedback": "大結節です。骨頭の外側の大きな高まりです。",
       "choices": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
       "confusions": {
-        "head-of-humerus": "骨頭は内側を向く丸い面です。光っているのは、外側のこぶのような高まりです。",
-        "lesser-tubercle": "小結節は前の小さな高まりです。光っているのは、外側の大きな高まりです。"
+        "head-of-humerus": "上腕骨頭は丸くなめらかです。光っているのは、こぶのような高まりです。",
+        "lesser-tubercle": "小結節は前にあります。光っているのは、外側の高まりです。"
       },
       "generic": "光っている所が、内側・外側・前のどれにあるかを確かめましょう。"
     },
@@ -159,11 +221,11 @@
       "hint": "骨頭の前の、小さな高まりです。縦の溝の内側にあります。",
       "feedback": "骨頭の前の小さな高まりが小結節です。",
       "confusions": {
-        "greater-tubercle": "そこは大結節（外側の大きな高まり）です。縦の溝をはさんで内側の、小さな高まりを探しましょう。",
-        "head-of-humerus": "そこは骨頭です。骨頭の前の、小さな高まりを探しましょう。",
-        "intertubercular-sulcus": "そこは結節間溝（2つの高まりの間の溝）です。溝の内側の高まりが小結節です。"
+        "greater-tubercle": "そこは大結節です。大結節は外側、小結節は前にあります。",
+        "head-of-humerus": "そこは上腕骨頭です。上腕骨頭は丸くなめらかな所、小結節は小さなこぶです。",
+        "intertubercular-sulcus": "そこは結節間溝です。結節間溝は縦のみぞ、小結節はその内側の高まりです。"
       },
-      "generic": "縦の溝を見つけて、その内側の小さな高まりを探しましょう。"
+      "generic": "小結節は、上腕骨頭の前の小さな高まりです。"
     }
   ]
 }

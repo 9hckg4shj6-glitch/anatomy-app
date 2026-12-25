@@ -31,10 +31,12 @@ describe("骨学の学習の答え合わせ", () => {
   });
 
   it("押した所が別の目印だと言い切れるときだけ名前を出し、その説明を見せる", () => {
-    const acromion = center("acromion");
-    const judged = judgeTap({ element: RIGHT, point: acromion, normal: pins["acromion"].n as Vec3 }, spine.targetId, bone, names);
-    expect(judged).toEqual({ kind: "wrong", picked: "acromion" });
-    expect(wrongText(spine, "acromion")).toBe(spine.confusions!["acromion"]);
+    const fossa = center("infraspinous-fossa");
+    const judged = judgeTap({ element: RIGHT, point: fossa, normal: pins["infraspinous-fossa"].n as Vec3 }, spine.targetId, bone, names);
+    expect(judged).toEqual({ kind: "wrong", picked: "infraspinous-fossa" });
+    expect(wrongText(spine, "infraspinous-fossa")).toBe(spine.confusions!["infraspinous-fossa"]);
+    // まだ教えていない肩峰は、押しても名前を言わない（形を見直す一言だけ）
+    expect(judgeTap({ element: RIGHT, point: center("acromion"), normal: pins["acromion"].n as Vec3 }, spine.targetId, bone, names)).toEqual({ kind: "wrong", picked: null });
     // 下角は肩甲棘の問題でも名前を言ってよい（授業の目印）
     const angle = judgeTap({ element: RIGHT, point: center("inferior-angle-of-scapula") }, spine.targetId, bone, names);
     expect(angle).toEqual({ kind: "wrong", picked: "inferior-angle-of-scapula" });

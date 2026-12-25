@@ -10,6 +10,27 @@
   "contextIds": ["femur", "hip-bone", "acetabulum"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：上腕骨滑車",
+      "title": "前回の目印",
+      "cue": "前回は上腕骨の下の端。前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "capitulum-of-humerus", "label": "上腕骨小頭" },
+        { "id": "trochlea-of-humerus", "label": "上腕骨滑車" },
+        { "id": "olecranon-fossa", "label": "肘頭窩" }
+      ],
+      "answer": "trochlea-of-humerus",
+      "why": "内側の、まん中がくびれた関節面が上腕骨滑車です。",
+      "wrong": "小頭は外側（親指の側）、滑車は内側（小指の側）です。",
+      "bone": "humerus",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["trochlea-of-humerus"]
+    },
+    {
       "id": "where",
       "kind": "intro",
       "title": "大腿骨はどこ？",
@@ -25,7 +46,7 @@
       "id": "shape",
       "kind": "shape",
       "title": "形を見る",
-      "cue": "上の端は、体の部分から内側の上へ折れ曲がり、その先に丸い頭があります。",
+      "cue": "上の端は、内側の上へ折れ曲がっています。その先に、丸い頭があります。",
       "more": ["右の大腿骨を前から見ています。次から、上の端に寄って目印を見ます。"],
       "scope": "single",
       "view": "front",
@@ -37,7 +58,8 @@
       "kind": "landmark",
       "targetId": "head-of-femur",
       "title": "目印1　大腿骨頭",
-      "cue": "大腿骨頭は、上の端の球の形の所です。内側（体の中心の方）を向いています。",
+      "cue": "上の端の、球の形の所が「大腿骨頭」です。内側（体の中心の方）を向きます。",
+      "memo": "上腕骨頭は半球の形、大腿骨頭はもっと丸い球の形です。",
       "scope": "single",
       "view": "front",
       "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
@@ -49,7 +71,8 @@
       "kind": "landmark",
       "targetId": "neck-of-femur",
       "title": "目印2　大腿骨頚",
-      "cue": "大腿骨頚は、骨頭と体の部分をつなぐ、斜めの細い所です。骨頭から外側の下へたどります。",
+      "cue": "大腿骨頭から続く、斜めの細い所が「大腿骨頚」です。",
+      "memo": "「頚」は首のこと。頭の下の、細い首です。",
       "scope": "single",
       "view": "front",
       "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
@@ -59,11 +82,32 @@
       ]
     },
     {
+      "id": "q-head",
+      "kind": "question",
+      "label": "大腿骨頭",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-femur", "label": "大腿骨頭" },
+        { "id": "neck-of-femur", "label": "大腿骨頚" }
+      ],
+      "answer": "head-of-femur",
+      "why": "上の端の球の形の所が、大腿骨頭です。",
+      "wrong": "大腿骨頚は細い所、大腿骨頭はその先の丸い所です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": ["head-of-femur"]
+    },
+    {
       "id": "greater",
       "kind": "landmark",
       "targetId": "greater-trochanter",
       "title": "目印3　大転子",
-      "cue": "大転子は、上の端の外側の大きな出っ張りです。腰の横で、皮膚の上から触れます。",
+      "cue": "上の端の外側の、大きな出っ張りが「大転子」です。",
+      "touch": "立って、腰の横の出っ張りに手をあてましょう。つま先を内と外へ回すと動きます。",
+      "memo": "「転」は回ること。脚を回すと動く所、と覚えます。",
       "scope": "single",
       "view": "right",
       "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
@@ -73,11 +117,32 @@
       ]
     },
     {
+      "id": "q-neck",
+      "kind": "question",
+      "label": "大腿骨頚",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "greater-trochanter", "label": "大転子" },
+        { "id": "head-of-femur", "label": "大腿骨頭" },
+        { "id": "neck-of-femur", "label": "大腿骨頚" }
+      ],
+      "answer": "neck-of-femur",
+      "why": "大腿骨頭から続く細い所が、大腿骨頚です。",
+      "wrong": "光っているのは、細くくびれた所です。球や出っ張りではありません。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": ["neck-of-femur"]
+    },
+    {
       "id": "lesser",
       "kind": "landmark",
       "targetId": "lesser-trochanter",
       "title": "目印4　小転子",
-      "cue": "小転子は、頚の下の、後ろ内側にある小さな出っ張りです。",
+      "cue": "大腿骨頚の下の、後ろ内側の小さな出っ張りが「小転子」です。",
+      "memo": "大は外側、小は後ろの内側と覚えます。",
       "scope": "single",
       "view": "backLeft",
       "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
@@ -85,6 +150,26 @@
       "alt": [
         { "id": "back", "label": "真後ろから見る", "view": "back", "glow": ["greater-trochanter", "lesser-trochanter"], "cue": "後ろから見ると、外側の大転子と内側の小転子が、上と下に並んでいます。" }
       ]
+    },
+    {
+      "id": "q-greater",
+      "kind": "question",
+      "label": "大転子",
+      "title": "大きい方？小さい方？",
+      "cue": "外側の斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lesser-trochanter", "label": "小転子" },
+        { "id": "greater-trochanter", "label": "大転子" },
+        { "id": "neck-of-femur", "label": "大腿骨頚" }
+      ],
+      "answer": "greater-trochanter",
+      "why": "上の端の外側の大きな出っ張りが、大転子です。",
+      "wrong": "小転子は後ろ内側、大転子は外側にあります。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": ["greater-trochanter"]
     },
     {
       "id": "orient",
@@ -98,7 +183,7 @@
         { "id": "lateral", "label": "外側", "view": "right" }
       ],
       "answer": "lateral",
-      "why": "大転子は上の端の外側にあり、腰の横で触れます。内側を向くのは骨頭で、小転子は後ろ内側にあります。",
+      "why": "大転子は、上の端の外側にあります。内側を向くのは大腿骨頭です。",
       "after": { "correct": "内側からも見て、骨頭の向きを確かめられます。", "wrong": "内側と外側から見くらべてみましょう。" },
       "scope": "single",
       "view": "right",
@@ -140,11 +225,11 @@
       "hint": "上の端の、内側を向く球の形の所です。",
       "feedback": "内側を向く球の形の所が大腿骨頭です。",
       "confusions": {
-        "greater-trochanter": "そこは大転子（外側の出っ張り）です。反対の内側の、球の形の所を探しましょう。",
-        "neck-of-femur": "そこは頚（細い所）です。頚の先の、球の形の所が骨頭です。",
-        "lesser-trochanter": "そこは小転子（後ろ内側の小さな出っ張り）です。もっと上の、球の形の所を探しましょう。"
+        "greater-trochanter": "そこは大転子です。大転子は外側の出っ張り、大腿骨頭は内側の丸い所です。",
+        "neck-of-femur": "そこは大腿骨頚です。大腿骨頚は細い所、大腿骨頭はその先の丸い所です。",
+        "lesser-trochanter": "そこは小転子です。小転子は小さな出っ張り、大腿骨頭はもっと上の丸い所です。"
       },
-      "generic": "上の端の、なめらかな球の形の所を探しましょう。"
+      "generic": "大腿骨頭は、上の端のなめらかな球の形の所です。"
     },
     {
       "id": "name-neck",
@@ -158,8 +243,8 @@
       "feedback": "大腿骨頚です。骨頭と体の部分をつなぐ、斜めの細い所です。",
       "choices": ["head-of-femur", "neck-of-femur", "greater-trochanter"],
       "confusions": {
-        "head-of-femur": "骨頭は先の球の形の所です。光っているのは、骨頭から続く細い所です。",
-        "greater-trochanter": "大転子は外側の出っ張りです。光っているのは、骨頭と体の部分をつなぐ細い所です。"
+        "head-of-femur": "大腿骨頭は丸い所です。光っているのは、そこから続く細い所です。",
+        "greater-trochanter": "大転子は出っ張りです。光っているのは、細くくびれた所です。"
       },
       "generic": "光っている所が、球・出っ張り・つなぐ細い所のどれかを確かめましょう。"
     },
@@ -173,11 +258,11 @@
       "hint": "上の端の外側の、大きな出っ張りです。",
       "feedback": "上の端の外側の大きな出っ張りが大転子です。",
       "confusions": {
-        "lesser-trochanter": "そこは小転子（後ろ内側の小さな出っ張り）です。外側の大きな出っ張りを探しましょう。",
-        "head-of-femur": "そこは骨頭です。骨頭とは反対の外側を探しましょう。",
-        "neck-of-femur": "そこは頚です。頚を外側へたどった先の、大きな出っ張りを探しましょう。"
+        "lesser-trochanter": "そこは小転子です。小転子は後ろ内側、大転子は外側にあります。",
+        "head-of-femur": "そこは大腿骨頭です。大腿骨頭は内側、大転子は反対の外側にあります。",
+        "neck-of-femur": "そこは大腿骨頚です。大腿骨頚は細い所、大転子はその外側の大きな出っ張りです。"
       },
-      "generic": "骨頭と反対の外側を探しましょう。"
+      "generic": "大転子は、大腿骨頭とは反対の外側の出っ張りです。"
     },
     {
       "id": "find-lesser",
@@ -189,11 +274,11 @@
       "hint": "頚の下の、後ろ内側の小さな出っ張りです。",
       "feedback": "頚の下の後ろ内側の小さな出っ張りが小転子です。",
       "confusions": {
-        "greater-trochanter": "そこは大転子（外側の大きな出っ張り）です。内側の下の、小さな出っ張りを探しましょう。",
-        "head-of-femur": "そこは骨頭です。頚をはさんで下の、小さな出っ張りを探しましょう。",
-        "neck-of-femur": "そこは頚です。頚の下の、小さな出っ張りを探しましょう。"
+        "greater-trochanter": "そこは大転子です。大転子は外側、小転子は後ろ内側にあります。",
+        "head-of-femur": "そこは大腿骨頭です。大腿骨頭は上の端の丸い所、小転子はその下の小さな出っ張りです。",
+        "neck-of-femur": "そこは大腿骨頚です。大腿骨頚は細い所、小転子はその下の小さな出っ張りです。"
       },
-      "generic": "頚の下の、内側を探しましょう。"
+      "generic": "小転子は、大腿骨頚の下の、後ろ内側の出っ張りです。"
     }
   ]
 }

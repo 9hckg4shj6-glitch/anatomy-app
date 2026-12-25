@@ -232,7 +232,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     // 全身をめぐるレッスンは、骨の語なら何でも取り出して見せられる（3Dの部品がある骨）
     for (const bone of [step.bone, ...[...alts, ...sides].map((a) => a.bone)]) {
       if (!bone) continue;
-      if (tour ? !known(bone) || byId.get(bone).of || !drawn(bone) : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
+      // 前回の1問（q-before）は、前のレッスンの骨を見せられる
+      if (tour || (step.kind === "question" && step.id === "q-before") ? !known(bone) || byId.get(bone).of || !drawn(bone) : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
     }
     for (const id of taught(step)) if (!known(id)) out.push(`${step.id}: 語が無い: ${id}`);
     if (step.char && !words.has(step.char)) out.push(`${step.id}: ことばの字が無い: ${step.char}`);
@@ -274,7 +275,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
       }
       if (!step.question || !step.why || !step.wrong || !step.label) out.push(`${step.id}: 問い・根拠・まちがいの説明・名前のどれかが無い`);
     }
-    // 目印の節は授業の目印か、見るだけの手がかりの語（閉鎖孔のように光らせて問うのに向かない所）
+    // 目印の節は授業の目印か、手がかりの語（閉鎖孔のように、光らせて問う確認の問題に向かない所）
     if (step.kind === "landmark" && ![...lesson.targetIds, ...lesson.contextIds].includes(step.targetId)) out.push(`${step.id}: 目印の節の語が授業の目印・手がかりの語に無い: ${step.targetId}`);
     if (step.overlay && !known(step.overlay.termId)) out.push(`${step.id}: 重ねる語が無い: ${step.overlay.termId}`);
     if (step.kind === "orient" && !step.options.some((o) => o.id === step.answer)) out.push(`${step.id}: 答えが選択肢に無い`);
@@ -338,6 +339,55 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (!link.label || !/^#\/(organs\/[a-z0-9-]+\/[a-z0-9-]+|motions\/[a-z0-9-]+)$/.test(link.href)) out.push(`${step.id}: 開く先の名前が無いか、アドレスの形がちがう: ${link.href}`);
   }
   if (lesson.range && (lesson.kind !== "tour" || !lesson.range.title || !(lesson.range.size >= 1 && lesson.range.size <= 5))) out.push("全範囲から復習は全身をめぐるレッスンだけで、title と1〜5の size");
+  return out;
+}
+
+/** 節で教える語（目印の節・色分けの骨・名前を分ける節・見くらべる2つ・切りかえた先の実例。src/osteology/catalog.ts の stepTargets と同じ） */
+const stepTaught = (step) => [
+  ...(step.targetId ? [step.targetId] : []),
+  ...(step.names ?? []),
+  ...Object.values(step.forms ?? {}).map((form) => form.termId),
+  ...(step.pair ?? []).map((side) => side.termId),
+  ...(step.alt ?? []).flatMap((alt) => (alt.termId ? [alt.termId] : [])),
+];
+
+/** 目印を見せてから、この数の画面までに問う（docs/骨学の教え方.md） */
+const ASK_WITHIN = 3;
+
+/**
+ * 骨ごとの目印のレッスン（kind の無いレッスン）の、問いの順の決まり（docs/骨学の教え方.md。2026-12-25）。lessons は目次の順の { entry, lesson }
+ * - 先頭は前回の1問（q-before）で、答えは目次で1つ前のレッスンで教えた語（ことばのレッスンなら、その字でもよい）
+ * - どの目印も、見せてから3画面以内に、その名前を答えにする問いか、思い出す節がある
+ * - 問いの選択肢・確認の問題の選択肢・まちがいの説明に、まだ教えていない語を出さない
+ */
+export function orderProblems(lessons, byId) {
+  const out = [];
+  const known = new Set();
+  let previous = null;
+  for (const { entry, lesson } of lessons) {
+    if (!lesson) continue;
+    const bone = !lesson.primer && (lesson.kind ?? "bone") === "bone";
+    if (bone) {
+      const first = lesson.steps[0];
+      const taught = new Set((previous?.steps ?? []).flatMap((step) => [...stepTaught(step), ...(step.char ? [step.char] : [])]));
+      if (first?.kind !== "question" || first.id !== "q-before") out.push(`${entry.id}: 前回の1問（q-before）で始まっていない`);
+      else if (!taught.has(first.answer)) out.push(`${entry.id}: 前回の1問の答えが、前のレッスンで教えたものでない: ${first.answer}`);
+    }
+    for (const [i, step] of lesson.steps.entries()) {
+      if (bone && step.kind === "question") {
+        for (const option of step.options ?? []) if (byId.has(option.id) && !known.has(option.id)) out.push(`${entry.id}: ${step.id}: まだ教えていない語が選択肢にある: ${option.id}`);
+      }
+      for (const id of stepTaught(step)) known.add(id);
+      if (bone && step.kind === "landmark") {
+        const asked = lesson.steps.slice(i + 1, i + 1 + ASK_WITHIN).some((next) => next.kind === "recall" || (next.kind === "question" && next.answer === step.targetId));
+        if (!asked) out.push(`${entry.id}: ${step.id}: 見せてから${ASK_WITHIN}画面以内に、その名前を問う節が無い`);
+      }
+    }
+    if (bone) for (const check of lesson.checks) {
+      for (const id of new Set([...(check.choices ?? []), ...Object.keys(check.confusions ?? {})])) if (!known.has(id)) out.push(`${entry.id}: ${check.id}: まだ教えていない語が選択肢か、まちがいの説明にある: ${id}`);
+    }
+    previous = lesson;
+  }
   return out;
 }
 
@@ -444,6 +494,8 @@ export function audit(data = loadData()) {
     }
     for (const id of listed) if (!data.guide[id]) errors.push(`骨の説明の一覧: 説明が無い: ${id}`);
   }
+  // 目印のレッスンの、問いの順の決まり（前回の1問・3画面以内の問い・教えていない語を出さない）
+  errors.push(...orderProblems(data.lessons, byId));
   // 公開している授業
   const lessonOf = new Map();
   const ids = new Set();

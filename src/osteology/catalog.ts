@@ -102,6 +102,9 @@ export const lessonBones = (lesson: Lesson): string[] => [lesson.boneId, ...(les
 /** 問題で見せて押す骨（目印の骨。骨1本の語の問題はその骨） */
 export const checkBone = (check: Check): string => boneOfTerm(check.targetId);
 
+/** 前回の1問（レッスンの先頭で、前のレッスンで教えたものを1つ思い出す問いの節。docs/骨学の教え方.md） */
+export const isBefore = (step: Step): boolean => step.kind === "question" && step.id === "q-before";
+
 /** 節で見せる骨 */
 export const stepBone = (lesson: Lesson, step: Step): string => step.bone ?? lesson.boneId;
 
@@ -152,7 +155,8 @@ export function lessonProblems(lesson: Lesson): string[] {
     // 全身をめぐるレッスンは、骨の語なら何でも取り出して見せられる（頭蓋の中の篩骨、典型的な椎骨としての第3腰椎）
     for (const bone of [step.bone, ...altsOf(step).map((alt) => alt.bone), ...(step.kind === "compare" ? step.pair.map((side) => side.bone) : [])]) {
       if (!bone) continue;
-      if (tour ? !known(bone) || !!termById.get(bone)?.of : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
+      // 前回の1問（q-before）は、前のレッスンの骨を見せられる（上腕骨のレッスンの初めに、肩甲骨の上角を問う）
+      if (tour || isBefore(step) ? !known(bone) || !!termById.get(bone)?.of : !bones.includes(bone)) out.push(`${step.id}: 見せる骨が授業の骨に無い: ${bone}`);
     }
     for (const id of stepTargets(step)) if (!known(id)) out.push(`${step.id}: 語が無い: ${id}`);
     for (const id of [...(step.focus ?? []), ...altsOf(step).flatMap((alt) => alt.focus ?? [])]) if (!known(id)) out.push(`${step.id}: 寄せる語が無い: ${id}`);

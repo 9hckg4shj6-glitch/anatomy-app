@@ -27,8 +27,8 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("肩甲骨の基本は8つの節と3つの確認（肩甲棘・関節窩・下角）", () => {
-    expect(scapula.steps.map((step) => step.id)).toEqual(["where", "shape", "spine", "socket", "angle", "orient", "recall", "wrap"]);
+  it("肩甲骨の基本は前回の1問・途中の問い2つを入れて11の節と、3つの確認（肩甲棘・関節窩・下角）", () => {
+    expect(scapula.steps.map((step) => step.id)).toEqual(["q-before", "where", "shape", "spine", "socket", "q-spine", "angle", "q-socket", "orient", "recall", "wrap"]);
     expect(checksOf(scapula).map((check) => [check.id, check.kind, check.targetId])).toEqual([
       ["find-spine", "point", "spine-of-scapula"],
       ["name-socket", "locate", "glenoid-cavity"],
@@ -298,7 +298,7 @@ describe("骨学の学習の教材", () => {
       ["向きの名前", (l) => (l.steps[0].view = "upside" as never), /向きの名前が無い: upside/],
       // 真上から（top）は見る節・切りかえだけ。問題の向きには使えない（押せる広さを測る向きに無い）
       ["問題の向きに真上から", (l) => (l.checks[0].view = "top" as never), /向きの名前が無い: top/],
-      ["節の重複", (l) => (l.steps[1].id = "where"), /節の ID が重複: where/],
+      ["節の重複", (l) => (l.steps[2].id = "where"), /節の ID が重複: where/],
       ["問題が無い", (l) => { const recall = l.steps.find((s) => s.kind === "recall"); if (recall?.kind === "recall") recall.checks.push("missing"); }, /問題が無い: missing/],
       ["正解が無い選択肢", (l) => { const c = l.checks.find((x) => x.kind === "locate")!; c.choices = c.choices!.filter((id) => id !== c.targetId); }, /正解がちょうど1つ無い/],
       ["正解が2つ", (l) => { const c = l.checks.find((x) => x.kind === "locate")!; c.choices = [...c.choices!, c.targetId]; }, /正解がちょうど1つ無い/],
