@@ -7,14 +7,14 @@
     { "char": "窩", "yomi": "か", "meaning": "くぼみ", "en": "fossa など", "note": "関節窩は glenoid cavity、大腿骨頭窩は fovea、肋骨窩は costal facet のように、英語は一対一ではありません。", "instances": ["supraspinous-fossa", "olecranon-fossa", "acetabular-fossa"], "lesson": "words-hollows" },
     { "char": "溝", "yomi": "こう", "meaning": "細長いみぞ", "en": "groove / sulcus", "note": "神経や腱が沿って通る所が多く、通るものの名前が付きます（橈骨神経溝）。", "instances": ["intertubercular-sulcus", "radial-groove", "costal-groove"], "lesson": "words-hollows" },
     { "char": "切痕", "yomi": "せっこん", "meaning": "ふちを切り込んだようなくぼみ", "en": "notch", "note": "骨の縁にできた切れ込みです。くぼみ全体が面の「窩」とは、縁にあることで見分けます。", "instances": ["suprascapular-notch", "greater-sciatic-notch", "trochlear-notch"], "lesson": "words-hollows" },
-    { "char": "孔", "yomi": "こう", "meaning": "骨をつらぬく穴", "en": "foramen", "note": "神経や血管が通ります。", "instances": ["obturator-foramen", "foramen-magnum", "intervertebral-foramen"] },
-    { "char": "管", "yomi": "かん", "meaning": "骨の中をトンネルのように通る道", "en": "canal", "note": "「孔」より長く、入口と出口があります。", "instances": ["hypoglossal-canal", "optic-canal", "carotid-canal"] },
-    { "char": "裂", "yomi": "れつ", "meaning": "細長いすき間", "en": "fissure", "note": "骨と骨の間に残った、細長い割れ目です。", "instances": ["superior-orbital-fissure", "inferior-orbital-fissure"] },
-    { "char": "頭", "yomi": "とう", "meaning": "端の丸くふくらんだ所", "en": "head", "note": "多くは関節面になっています。上腕骨小頭（capitulum）は「小さな頭」です。肘頭（olecranon）のように、関節面でない端の出っ張りに使う名前もあります。", "instances": ["head-of-humerus", "head-of-femur", "head-of-radius"] },
-    { "char": "頚", "yomi": "けい", "meaning": "頭のすぐ下の、くびれた所", "en": "neck", "instances": ["neck-of-femur", "anatomical-neck", "neck-of-radius"] },
-    { "char": "顆", "yomi": "か", "meaning": "端の大きく丸いふくらみ（関節をつくる）", "en": "condyle", "note": "上顆（epicondyle）は、顆のそばの出っ張りです。", "instances": ["medial-condyle-of-femur", "lateral-condyle-of-tibia", "occipital-condyle"] },
-    { "char": "突起", "yomi": "とっき", "meaning": "突き出た所", "en": "process", "instances": ["coracoid-process", "mastoid-process", "radial-styloid-process"] },
-    { "char": "結節", "yomi": "けっせつ", "meaning": "小さなこぶ", "en": "tubercle", "note": "坐骨結節（ischial tuberosity）のように、大きいものは tuberosity とも言います。", "instances": ["greater-tubercle", "lesser-tubercle", "pubic-tubercle"] },
-    { "char": "粗面", "yomi": "そめん", "meaning": "ざらざらした面（筋や腱が付く所）", "en": "tuberosity", "instances": ["deltoid-tuberosity", "tibial-tuberosity", "radial-tuberosity"] }
+    { "char": "孔", "yomi": "こう", "meaning": "骨をつらぬく穴", "en": "foramen", "note": "神経や血管が通ります。", "instances": ["obturator-foramen", "foramen-magnum", "intervertebral-foramen"], "lesson": "words-holes" },
+    { "char": "管", "yomi": "かん", "meaning": "骨の中をトンネルのように通る道", "en": "canal", "note": "入口と出口があります。", "instances": ["hypoglossal-canal", "optic-canal", "carotid-canal"], "lesson": "words-holes" },
+    { "char": "裂", "yomi": "れつ", "meaning": "細長いすき間", "en": "fissure", "note": "骨と骨の間に残った、細長い割れ目です。", "instances": ["superior-orbital-fissure", "inferior-orbital-fissure"], "lesson": "words-holes" },
+    { "char": "頭", "yomi": "とう", "meaning": "端の丸くふくらんだ所", "en": "head", "note": "多くは関節の面です。肘頭のように、端の出っ張りに使うこともあります。", "instances": ["head-of-humerus", "head-of-femur", "head-of-radius"], "lesson": "words-ends" },
+    { "char": "頚", "yomi": "けい", "meaning": "頭のすぐ下の、くびれた所", "en": "neck", "instances": ["neck-of-femur", "anatomical-neck", "neck-of-radius"], "lesson": "words-ends" },
+    { "char": "顆", "yomi": "か", "meaning": "関節をつくる、丸いふくらみ", "en": "condyle", "note": "多くは2つ並びます。「上顆」は、顆のそばの出っ張りです。", "instances": ["medial-condyle-of-femur", "lateral-condyle-of-tibia", "occipital-condyle"], "lesson": "words-ends" },
+    { "char": "突起", "yomi": "とっき", "meaning": "突き出た所", "en": "process", "instances": ["coracoid-process", "mastoid-process", "radial-styloid-process"], "lesson": "words-bumps" },
+    { "char": "結節", "yomi": "けっせつ", "meaning": "こぶ（盛り上がった所）", "en": "tubercle", "note": "大きいものは tuberosity とも言います（坐骨結節）。", "instances": ["greater-tubercle", "lesser-tubercle", "pubic-tubercle"], "lesson": "words-bumps" },
+    { "char": "粗面", "yomi": "そめん", "meaning": "ざらざらした面（筋や腱が付く所）", "en": "tuberosity", "instances": ["deltoid-tuberosity", "tibial-tuberosity", "radial-tuberosity"], "lesson": "words-bumps" }
   ]
 }

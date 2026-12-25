@@ -190,16 +190,17 @@ export function rubyName(term: Term, className: string): HTMLElement {
 
 /**
  * 語の名前の行（ふりがな・英語・発音）。名前の終わりが形を表す字（窩・切痕など。content/osteology/words.json）なら、
- * 「「窩」とは」を押すとその場で字の意味を開く（授業の節を離れない）
+ * 「「窩」とは」を押すとその場で字の意味を開く（授業の節を離れない）。carded はその節で字の札（charCard）を出している字で、
+ * 同じ字なら「「窩」とは」は出さない（同じ説明が2つ並び、本文が画面の下へ押し出される）
  */
-export function termHead(term: Term): HTMLElement {
+export function termHead(term: Term, carded?: string): HTMLElement {
   const word = charOf(term);
   const row = h("div", { class: "ost-term" },
     rubyName(term, "ost-term-ja"),
     h("span", { class: "ost-term-en", lang: "en" }, term.en),
     speakButton(term),
   );
-  if (!word) return row;
+  if (!word || word.char === carded) return row;
   const box = h("p", { class: "ost-char-note", hidden: true });
   box.append(...charText(word, term.id));
   const toggle = h("button", { class: "text-button ost-char-toggle", type: "button", "aria-expanded": "false" }, `「${word.char}」とは`);
@@ -353,7 +354,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   // 名前の行（実例へ切りかえたら、その語の名前に替える）
-  const head = h("div", { class: "ost-head" }, term ? termHead(term) : "");
+  const head = h("div", { class: "ost-head" }, term ? termHead(term, step.char) : "");
   // 初めての骨学の全身の節・全身をめぐるレッスンでは、見る範囲（この骨だけ＝例の骨）を出さない
   const scopes = !(lesson.primer && step.scope === "whole") && lesson.kind !== "tour";
   // 色分けと凡例（全身をめぐるレッスン）。名前か3Dの骨を押すと、その骨だけを強調の色にして名前の行と語源を出す
@@ -430,7 +431,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
       // 切りかえるときは、凡例で選んだ骨を外してから（選んだ骨へ寄ったカメラ・薄くした骨を残さない）
       const reset = names.length > 0;
       if (reset) pick(null, false);
-      if (example) head.replaceChildren(termHead(example));
+      if (example) head.replaceChildren(termHead(example, step.char));
       else if (alt.bone) head.replaceChildren();
       // 全身をめぐるレッスンで凡例に無い骨（胸郭・骨盤・肋骨弓など）を光らせたら、その骨の説明と語源も出す
       if (example && lesson.kind === "tour" && guideOf(example.id)) {
@@ -746,7 +747,7 @@ async function orientStep(runner: Runner, step: OrientStep): Promise<Nav> {
 /** 節で教える言葉の行（初めての骨学の「右」「左」など。語が無ければ出さない） */
 function wordHeads(ids: string[] | undefined): HTMLElement | string {
   const terms = (ids ?? []).flatMap((id) => termById.get(id) ?? []);
-  return terms.length ? h("div", { class: "ost-words" }, ...terms.map(termHead)) : "";
+  return terms.length ? h("div", { class: "ost-words" }, ...terms.map((term) => termHead(term))) : "";
 }
 
 /**

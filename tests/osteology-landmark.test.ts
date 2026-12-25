@@ -80,7 +80,7 @@ describe("目印のレッスン26本を教え方の型に", () => {
     type Row = { entry: { id: string }; lesson: Lesson };
     const cases: [string, (lesson: Lesson) => void, RegExp][] = [
       ["前回の1問が無い", (l) => { l.steps.shift(); }, /前回の1問（q-before）で始まっていない/],
-      ["前のレッスンで教えていない答え", (l) => { (l.steps[0] as { answer: string }).answer = "greater-tubercle"; }, /前のレッスンで教えたものでない/],
+      ["前のレッスンで教えていない答え", (l) => { (l.steps[0] as { answer: string }).answer = "olecranon-fossa"; }, /前のレッスンで教えたものでない/],
       ["途中の問いが無い", (l) => { l.steps = l.steps.filter((step) => !["q-spine", "q-socket"].includes(step.id)); }, /spine: 見せてから3画面以内に/],
       ["教えていない選択肢", (l) => { const q = l.steps.find((step) => step.id === "q-spine") as { options: { id: string; label: string }[] }; q.options.push({ id: "acromion", label: "肩峰" }); }, /q-spine: まだ教えていない語が選択肢にある: acromion/],
       ["教えていない語の説明", (l) => { l.checks[0].confusions!.acromion = "そこは肩峰です。"; }, /find-spine: まだ教えていない語が.*acromion/],

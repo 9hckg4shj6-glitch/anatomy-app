@@ -3,6 +3,8 @@
 export const REGIONS = {
   // 大腿骨
   "head-of-femur": { tip: { d: [0.8575, 0.5145, 0.15], h: 0.026 } },
+  // 頚の軸（骨頭と同じ向き）に直角な2枚の面のあいだの帯
+  "neck-of-femur": { center: [-0.1066, 0.7985, 0.0746], max: 0.024, cuts: [{ d: [0.848, 0.5088, 0.1483], off: 0.009 }, { d: [-0.848, -0.5088, -0.1483], off: 0.009 }] },
   "greater-trochanter": { tip: { d: "lat+0.3sup", h: 0.014, within: 0.015 }, cuts: [{ d: "sup", off: 0.035 }, { d: "lat", off: 0.03 }] },
   "lesser-trochanter": { tip: { d: "med+0.6post", h: 0.008, within: 0.01 }, cuts: [{ d: "inf", off: 0.012 }, { d: "sup", off: 0.015 }] },
   "medial-condyle-of-femur": { tip: { d: "inf", h: 0.035, within: 0.04 }, cuts: [{ d: "med", through: "intercondylar-fossa" }] },

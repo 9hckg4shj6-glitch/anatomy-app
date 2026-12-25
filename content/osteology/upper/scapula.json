@@ -12,21 +12,22 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：窩",
+      "label": "前回：結節",
       "title": "前回のことば",
-      "cue": "前回の字を1つ思い出しましょう。",
-      "question": "皿のようなくぼみを表す字は？",
+      "cue": "上腕骨の上の端を、右からです。",
+      "question": "この大きなこぶに付く字は？",
       "options": [
-        { "id": "溝", "label": "溝（こう）" },
-        { "id": "窩", "label": "窩（か）" },
-        { "id": "切痕", "label": "切痕（せっこん）" }
+        { "id": "突起", "label": "突起（とっき）" },
+        { "id": "結節", "label": "結節（けっせつ）" }
       ],
-      "answer": "窩",
-      "why": "皿のようなくぼみには、「窩」が付きます。",
-      "wrong": "「溝」は細長いみぞ、「切痕」は縁の切れ込みです。",
+      "answer": "結節",
+      "why": "こぶには「結節」が付きます。名前は大結節です。",
+      "wrong": "「突起」は、骨からはっきり突き出た所です。",
+      "bone": "humerus",
       "scope": "single",
-      "view": "back",
-      "glow": ["supraspinous-fossa"]
+      "view": "right",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "glow": ["greater-tubercle"]
     },
     {
       "id": "where",

@@ -3,7 +3,8 @@ const BOT = [0, 0.8, 1, 1];
 export const RULES = {
   "head-of-femur": { ext: "med+0.6sup", box: { s: [0.85, 1] }, r: 0.02 },
   "fovea-of-head-of-femur": { ext: "med+0.1inf", box: { s: [0.88, 1] }, r: 0.005 },
-  "neck-of-femur": { ring: true, slices: [{ view: "ant", s: 0.925, m: 0.32 }, { view: "post", s: 0.925, m: 0.32 }, { view: "sup", s: 0.94, m: 0.3 }], r: 0.009, n: "ant+sup" },
+  // 頚のいちばん細い所（前・後ろ・上）。前は m が 0.3 前後で、上の点が大腿骨頭のてっぺんに乗っていた（2026-12-25 に直した）
+  "neck-of-femur": { ring: true, slices: [{ view: "ant", s: 0.925, m: 0.5 }, { view: "post", s: 0.925, m: 0.5 }, { view: "sup", s: 0.925, m: 0.5 }], r: 0.009, n: "ant+sup" },
   "greater-trochanter": { ext: "sup+0.8lat", box: { m: [0.6, 1], s: [0.8, 1] }, r: 0.013, n: "lat+sup" },
   "lesser-trochanter": { ext: "med+0.6post", box: { s: [0.78, 0.88] }, r: 0.009 },
   "intertrochanteric-crest": { slices: [{ view: "post", s: 0.925, m: 0.8 }, { view: "post", s: 0.89, m: 0.6 }, { view: "post", s: 0.855, m: 0.4 }], r: 0.006 },

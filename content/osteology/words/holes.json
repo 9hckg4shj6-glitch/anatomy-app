@@ -1,0 +1,251 @@
+{
+  "id": "words-holes",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "sphenoid-bone",
+  "bones": ["occipital-bone", "mandible", "hip-bone", "sacrum", "skull"],
+  "title": "穴とすき間の字（孔・管・裂）",
+  "minutes": 6,
+  "summary": "つらぬく穴・トンネル・細長いすき間",
+  "goal": "孔・管・裂の字の意味が分かり、初めて見る穴やすき間でも形からどの字か見当がつく",
+  "targetIds": ["foramen-magnum", "optic-canal", "superior-orbital-fissure"],
+  "contextIds": ["mental-foramen", "obturator-foramen", "sacral-canal", "sacral-hiatus", "posterior-sacral-foramina", "inferior-orbital-fissure", "foramen-rotundum"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：切痕",
+      "title": "前回のことば",
+      "cue": "寛骨を、後ろから見ています。",
+      "question": "光った切れ込みに付く字は？",
+      "options": [
+        { "id": "窩", "label": "窩（か）" },
+        { "id": "切痕", "label": "切痕（せっこん）" }
+      ],
+      "answer": "切痕",
+      "why": "縁の切れ込みには「切痕」が付きます。名前は大坐骨切痕です。",
+      "wrong": "「窩」は、面にある皿のようなくぼみです。",
+      "bone": "hip-bone",
+      "scope": "single",
+      "view": "back",
+      "glow": ["greater-sciatic-notch"]
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "穴とすき間の字",
+      "cue": "骨には、神経や血管の通り道があります。このレッスンでは、通り道の字「孔」「管」「裂」の3つです。",
+      "more": ["「孔」は骨をつらぬく穴、「管」はトンネル、「裂」は細長いすき間です。", "光っているのは、頭の奥の蝶形骨にある「裂」です。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["superior-orbital-fissure"]
+    },
+    {
+      "id": "foramen",
+      "kind": "landmark",
+      "targetId": "foramen-magnum",
+      "char": "孔",
+      "bone": "occipital-bone",
+      "title": "孔　つらぬく穴",
+      "cue": "「大後頭孔」は、後頭骨の底をつらぬく大きな穴です。光っているのは、穴の縁です。",
+      "memo": "「後頭」骨の「大」きな「孔」だから、大後頭孔。",
+      "more": ["脳から続く脊髄が、この穴を通って背骨の中へ下ります。"],
+      "scope": "single",
+      "view": "below",
+      "glow": ["foramen-magnum"],
+      "alt": [
+        { "id": "mental", "label": "オトガイ孔を見る", "bone": "mandible", "termId": "mental-foramen", "view": "frontRight", "glow": ["mental-foramen"], "closeUp": null, "cue": "オトガイ孔は、下顎骨の前の方の小さな穴です。小さくても「孔」を使います。" },
+        { "id": "obturator", "label": "閉鎖孔を見る", "bone": "hip-bone", "termId": "obturator-foramen", "view": "frontRight", "glow": ["obturator-foramen"], "closeUp": null, "cue": "閉鎖孔は、寛骨の下の方の大きな穴です。光っているのは、縁の一部です。" },
+        { "id": "occipital", "label": "大後頭孔に戻る", "bone": "occipital-bone", "termId": "foramen-magnum", "view": "below", "glow": ["foramen-magnum"], "closeUp": null, "cue": "大後頭孔は、後頭骨の底の大きな穴です。" }
+      ]
+    },
+    {
+      "id": "q-foramen",
+      "kind": "question",
+      "label": "大後頭孔",
+      "title": "すぐに思い出す",
+      "cue": "後頭骨を、前の上から見ています。",
+      "question": "縁が光っている穴の名前は？",
+      "options": [
+        { "id": "mental-foramen", "label": "オトガイ孔" },
+        { "id": "foramen-magnum", "label": "大後頭孔" }
+      ],
+      "answer": "foramen-magnum",
+      "why": "後頭骨をつらぬく大きな穴が、大後頭孔です。",
+      "wrong": "オトガイ孔は、下顎骨にある小さな穴です。",
+      "bone": "occipital-bone",
+      "scope": "single",
+      "view": "above",
+      "glow": ["foramen-magnum"]
+    },
+    {
+      "id": "canal",
+      "kind": "landmark",
+      "targetId": "optic-canal",
+      "char": "管",
+      "title": "管　骨の中のトンネル",
+      "cue": "「視神経管」は、目の奥から頭の中へ通じるトンネルです。光っているのは、入口です。",
+      "memo": "「視神経」が通る「管」だから、視神経管。",
+      "more": ["蝶形骨を前から見ています。左右に1つずつあります。", "この3Dの模型では、管の中は開いていません。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "glow": ["optic-canal"],
+      "alt": [
+        { "id": "sacral", "label": "仙骨管を見る", "bone": "sacrum", "termId": "sacral-canal", "view": "above", "glow": ["sacral-canal"], "closeUp": null, "cue": "仙骨管は、仙骨の中を縦に走る長いトンネルです。光っているのは、上の入口です。" },
+        { "id": "exit", "label": "仙骨管の出口を見る", "bone": "sacrum", "view": "back", "glow": ["sacral-hiatus"], "closeUp": null, "cue": "仙骨管の下の出口です。「管」には、入口と出口があります。" },
+        { "id": "sphenoid", "label": "視神経管に戻る", "bone": "sphenoid-bone", "termId": "optic-canal", "view": "front", "glow": ["optic-canal"], "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"], "cue": "視神経管は、蝶形骨にある、目の神経の通り道です。" }
+      ]
+    },
+    {
+      "id": "fissure",
+      "kind": "landmark",
+      "targetId": "superior-orbital-fissure",
+      "char": "裂",
+      "title": "裂　細長いすき間",
+      "cue": "「上眼窩裂」は、視神経管のすぐ外側の、細長いすき間です。目を動かす神経が通ります。",
+      "memo": "「眼窩」の「上」の方の「裂」だから、上眼窩裂。",
+      "more": ["「眼窩」は、目が入る大きなくぼみのことです。", "光っているのは、すき間の縁です。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "glow": ["superior-orbital-fissure"],
+      "alt": [
+        { "id": "behind", "label": "後ろから見る", "view": "back", "cue": "頭の中の側です。すき間が、斜めに長く開いています。" },
+        { "id": "inferior", "label": "下眼窩裂を見る", "bone": "skull", "termId": "inferior-orbital-fissure", "view": "front", "glow": ["inferior-orbital-fissure"], "closeUp": ["superior-orbital-fissure", "inferior-orbital-fissure", "infra-orbital-foramen", "supra-orbital-foramen"], "cue": "下眼窩裂は、眼窩の下の方の、骨と骨の間のすき間です。" },
+        { "id": "sphenoid", "label": "上眼窩裂に戻る", "bone": "sphenoid-bone", "termId": "superior-orbital-fissure", "view": "front", "glow": ["superior-orbital-fissure"], "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"], "cue": "上眼窩裂は、蝶形骨の細長いすき間です。" }
+      ]
+    },
+    {
+      "id": "q-canal",
+      "kind": "question",
+      "label": "視神経管",
+      "title": "すぐに思い出す",
+      "cue": "蝶形骨を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "superior-orbital-fissure", "label": "上眼窩裂" },
+        { "id": "optic-canal", "label": "視神経管" }
+      ],
+      "answer": "optic-canal",
+      "why": "内側にある丸い入口が、視神経管です。",
+      "wrong": "上眼窩裂は、そのすぐ外側の細長いすき間です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "glow": ["optic-canal"]
+    },
+    {
+      "id": "q-new",
+      "kind": "question",
+      "label": "新しい穴（字を当てる）",
+      "title": "どの字？",
+      "cue": "仙骨を、後ろから見ています。",
+      "question": "光った所は、孔・管・裂のどれ？",
+      "options": [
+        { "id": "foramen", "label": "孔（こう）" },
+        { "id": "canal", "label": "管（かん）" },
+        { "id": "fissure", "label": "裂（れつ）" }
+      ],
+      "answer": "foramen",
+      "why": "向こう側が見える、つらぬく穴なので「孔」です。名前は後仙骨孔です。",
+      "wrong": "「管」は長いトンネル、「裂」は細長いすき間です。",
+      "bone": "sacrum",
+      "scope": "single",
+      "view": "back",
+      "glow": ["posterior-sacral-foramina"]
+    },
+    {
+      "id": "q-fissure",
+      "kind": "question",
+      "label": "上眼窩裂",
+      "title": "もう1つ思い出す",
+      "cue": "頭蓋の右の眼窩を、前からです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "superior-orbital-fissure", "label": "上眼窩裂" },
+        { "id": "inferior-orbital-fissure", "label": "下眼窩裂" }
+      ],
+      "answer": "superior-orbital-fissure",
+      "why": "眼窩の奥の、上の方にある細長いすき間が、上眼窩裂です。",
+      "wrong": "下眼窩裂は、眼窩の下の方にあるすき間です。",
+      "bone": "skull",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["superior-orbital-fissure", "inferior-orbital-fissure", "infra-orbital-foramen", "supra-orbital-foramen"],
+      "glow": ["superior-orbital-fissure"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "思い出してみよう",
+      "cue": "今見た3つの所を、自分で思い出しましょう。",
+      "more": ["骨は問題ごとに替わります。回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["name-foramen-magnum", "find-optic-canal", "name-orbital-fissure"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "孔＝つらぬく穴、管＝骨の中のトンネル、裂＝細長いすき間。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "glow": ["optic-canal", "superior-orbital-fissure"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-foramen-magnum",
+      "kind": "locate",
+      "targetId": "foramen-magnum",
+      "view": "below",
+      "practiceViews": ["above"],
+      "prompt": "縁が光っている穴の名前は？",
+      "hint": "後頭骨の、大きな穴です。名前には、骨の名前と大きさの字が入ります。",
+      "feedback": "大後頭孔は、後頭骨の底をつらぬく大きな穴です。",
+      "choices": ["foramen-magnum", "mental-foramen", "obturator-foramen"],
+      "confusions": {
+        "mental-foramen": "オトガイ孔は、下顎骨の小さな穴です。光っているのは、後頭骨の大きな穴の縁です。",
+        "obturator-foramen": "閉鎖孔は、寛骨の穴です。光っているのは、後頭骨の底の穴の縁です。"
+      },
+      "generic": "見えている骨が、後頭骨であることを確かめましょう。"
+    },
+    {
+      "id": "find-optic-canal",
+      "kind": "point",
+      "targetId": "optic-canal",
+      "view": "front",
+      "practiceViews": ["above"],
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "hint": "蝶形骨の前の、細長いすき間のすぐ内側にある、丸い入口です。",
+      "feedback": "視神経管は、上眼窩裂のすぐ内側の、丸い入口です。",
+      "confusions": {
+        "superior-orbital-fissure": "そこは上眼窩裂（細長いすき間）です。そのすぐ内側の、丸い入口を探しましょう。",
+        "foramen-rotundum": "そこは正円孔（下の方の穴）です。もっと上の、丸い入口を探しましょう。"
+      },
+      "generic": "蝶形骨を前から見て、細長いすき間の内側の端を探しましょう。"
+    },
+    {
+      "id": "name-orbital-fissure",
+      "kind": "locate",
+      "targetId": "superior-orbital-fissure",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["superior-orbital-fissure", "optic-canal", "foramen-rotundum"],
+      "prompt": "縁が光っている所の名前は？",
+      "hint": "丸い穴か、細長いすき間かを見ましょう。",
+      "feedback": "上眼窩裂は、蝶形骨の細長いすき間です。目を動かす神経が通ります。",
+      "choices": ["superior-orbital-fissure", "inferior-orbital-fissure", "optic-canal"],
+      "confusions": {
+        "inferior-orbital-fissure": "下眼窩裂は、眼窩の下の方にあります。光っているのは、上の方のすき間です。",
+        "optic-canal": "視神経管は、丸いトンネルです。光っているのは、細長いすき間です。"
+      },
+      "generic": "形が細長いか、丸いかを確かめましょう。"
+    }
+  ]
+}

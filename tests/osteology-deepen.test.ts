@@ -1,11 +1,13 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error 型の無い node のスクリプト
 import { loadData, orderProblems } from "../scripts/audit-osteology.mjs";
-import { termById } from "../src/content";
-import { lessonProblems, loadLesson } from "../src/osteology/catalog";
+import { pins, termById } from "../src/content";
+import { hitsPin, type Vec3 } from "../src/landmarks";
+import { catalog, lessonProblems, loadLesson } from "../src/osteology/catalog";
 import type { Lesson, QuestionStep } from "../src/osteology/types";
+import { boneWords, charOf } from "../src/osteology/words";
 
-/** 理解を深めるのうち、骨ごとの目印でない8本（骨のつくりとつながり・骨のことば・骨を見分ける。書き方の決まりは docs/骨学の教え方.md） */
+/** 理解を深めるのうち、骨ごとの目印でない11本（骨のつくりとつながり・骨のことば・骨を見分ける。書き方の決まりは docs/骨学の教え方.md） */
 
 /** 前からある節（問いの節の、足す前からのものも）。消さない・ID を変えない（学ぶ人の記録が節の ID で残っているため） */
 const BEFORE: Record<string, string> = {
@@ -29,6 +31,12 @@ const ADDED: Record<string, string> = {
   "compare-joints": "q-before q-head q-socket",
   "compare-forearm": "q-before q-ulna q-radius-head",
 };
+/** 骨のことばの続きの3本（孔・管・裂／頭・頚・顆／突起・結節・粗面）の節の順。公開したあとは、消さない・ID を変えない */
+const WORDS_MORE: Record<string, string> = {
+  "words-holes": "q-before intro foramen q-foramen canal fissure q-canal q-new q-fissure recall wrap",
+  "words-ends": "q-before intro head neck q-head condyle q-neck q-new-condyle q-new-head recall wrap",
+  "words-bumps": "q-before intro process q-process tubercle tuberosity q-tubercle q-new-process q-new-tuberosity recall wrap",
+};
 /** 確認の問題（ID と順・正解の語） */
 const CHECKS: Record<string, string> = {
   "bone-shapes": "",
@@ -36,15 +44,18 @@ const CHECKS: Record<string, string> = {
   "words-read": "find-infra:infraspinous-fossa find-psis:posterior-superior-iliac-spine name-aiis:anterior-inferior-iliac-spine",
   "words-ridges": "find-ischial-spine:ischial-spine find-intertrochanteric-crest:intertrochanteric-crest find-interosseous-border:interosseous-border-of-ulna",
   "words-hollows": "find-sulcus:intertubercular-sulcus find-sciatic-notch:greater-sciatic-notch find-trochlear-notch:trochlear-notch",
+  "words-holes": "name-foramen-magnum:foramen-magnum find-optic-canal:optic-canal name-orbital-fissure:superior-orbital-fissure",
+  "words-ends": "find-radial-head:head-of-radius find-femoral-neck:neck-of-femur find-medial-condyle:medial-condyle-of-femur",
+  "words-bumps": "find-coracoid:coracoid-process name-greater-tubercle:greater-tubercle find-tibial-tuberosity:tibial-tuberosity",
   "compare-scapula": "name-acromion:acromion find-spine:spine-of-scapula name-infra:infraspinous-fossa",
   "compare-joints": "name-head:head-of-femur name-socket:glenoid-cavity",
   "compare-forearm": "name-radius:radius name-ulna:ulna",
 };
 /** 「さわる」のある節（からだの外から本当にさわれる所だけ） */
-const TOUCH = ["words-read spines", "compare-scapula spine-acromion", "compare-forearm pair", "compare-forearm ends"];
+const TOUCH = ["words-read spines", "words-ends head", "words-ends condyle", "words-bumps process", "words-bumps tubercle", "words-bumps tuberosity", "compare-scapula spine-acromion", "compare-forearm pair", "compare-forearm ends"];
 
 const lessons: Lesson[] = [];
-for (const id of Object.keys(BEFORE)) lessons.push((await loadLesson(id)).lesson!);
+for (const { id } of catalog) if (BEFORE[id] || WORDS_MORE[id]) lessons.push((await loadLesson(id)).lesson!);
 const sentences = (text: string) => text.split("。").filter(Boolean);
 const questions = (lesson: Lesson) => lesson.steps.filter((step): step is QuestionStep => step.kind === "question");
 type Row = { entry: { id: string }; lesson: Lesson };
@@ -54,11 +65,11 @@ const problems = (id: string, damage: (lesson: Lesson) => void): string => {
   return orderProblems(data.lessons, new Map(data.terms.map((term: { id: string }) => [term.id, term]))).join("\n");
 };
 
-describe("骨のつくり・骨のことば・骨を見分けるの8本を教え方の型に", () => {
+describe("骨のつくり・骨のことば・骨を見分けるの11本を教え方の型に", () => {
   it("前からある節・確認の問題・revision は変えず、足したのは問いの節だけ", () => {
     for (const lesson of lessons) {
-      const added = ADDED[lesson.id].split(" ");
-      expect(lesson.steps.map((step) => step.id).filter((id) => !added.includes(id)).join(" "), lesson.id).toBe(BEFORE[lesson.id]);
+      const added = ADDED[lesson.id]?.split(" ") ?? [];
+      expect(lesson.steps.map((step) => step.id).filter((id) => !added.includes(id)).join(" "), lesson.id).toBe(BEFORE[lesson.id] ?? WORDS_MORE[lesson.id]);
       for (const id of added) expect(lesson.steps.find((step) => step.id === id)?.kind, `${lesson.id} ${id}`).toBe("question");
       expect(lesson.checks.map((check) => `${check.id}:${check.targetId}`).join(" "), lesson.id).toBe(CHECKS[lesson.id]);
       expect(lesson.revision, lesson.id).toBe(1);
@@ -130,6 +141,28 @@ describe("骨のつくり・骨のことば・骨を見分けるの8本を教え
       for (const [id, text] of Object.entries(check.confusions ?? {})) expect(text, `${lesson.id} ${check.id} ${id}`).toMatch(check.kind === "point" ? /^そこは/ : /。光っているのは、/);
       for (const id of check.choices ?? []) if (id !== check.targetId) expect(check.confusions?.[id], `${lesson.id} ${check.id} ${id}`).toBeTruthy();
     }
+  });
+
+  it("骨のことば: 辞書の15字は、どれも教えるレッスンがあり、字の札の節と、字か名前を問う節がある", () => {
+    const words = lessons.filter((lesson) => lesson.kind === "words");
+    for (const word of boneWords) {
+      const lesson = words.find((other) => other.id === word.lesson);
+      expect(lesson, word.char).toBeTruthy();
+      const step = lesson!.steps.find((other) => "char" in other && other.char === word.char);
+      expect(step, word.char).toBeTruthy();
+      expect(lesson!.title, word.char).toContain(word.char);
+      // 字の札の節の目印は、その字で終わる名前（別の骨の実例も）
+      if (step?.kind !== "landmark") throw new Error(word.char);
+      for (const id of [step.targetId!, ...(step.alt ?? []).flatMap((alt) => alt.termId ?? [])]) expect(charOf(termById.get(id)!)?.char, id).toBe(word.char);
+      expect(new Set([step.targetId, ...(step.alt ?? []).map((alt) => alt.termId)].filter(Boolean)).size, word.char).toBeGreaterThanOrEqual(2);
+    }
+  });
+
+  it("大腿骨頚は、頭と転子の間の帯だけが正解（前は上の点が大腿骨頭のてっぺんに乗っていた）", () => {
+    const neck = pins["neck-of-femur"];
+    expect(hitsPin([-0.1066, 0.7993, 0.0915], neck)).toBe(true);
+    expect(hitsPin([-0.0878, 0.8342, 0.0781], neck)).toBe(false);
+    for (const id of ["head-of-femur", "greater-trochanter", "lesser-trochanter"]) for (const at of pins[id].at) expect(hitsPin(at as Vec3, neck), id).toBe(false);
   });
 
   it("つくりの名前は、語の名前と同じ「海綿質」「緻密質」にそろえる", () => {

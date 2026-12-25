@@ -1,0 +1,252 @@
+{
+  "id": "words-bumps",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "scapula",
+  "bones": ["humerus", "tibia", "radius", "ulna", "hip-bone", "temporal-bone"],
+  "title": "出っ張りの字（突起・結節・粗面）",
+  "minutes": 6,
+  "summary": "突き出た所・こぶ・ざらざらした面",
+  "goal": "突起・結節・粗面の字の意味が分かり、初めて見る出っ張りでも形からどの字か見当がつく",
+  "targetIds": ["coracoid-process", "greater-tubercle", "tibial-tuberosity"],
+  "contextIds": ["radial-styloid-process", "coronoid-process-of-ulna", "lesser-tubercle", "ischial-tuberosity", "radial-tuberosity", "mastoid-process", "deltoid-tuberosity", "acromion", "glenoid-cavity", "medial-condyle-of-tibia", "lateral-condyle-of-tibia"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：顆",
+      "title": "前回のことば",
+      "cue": "大腿骨の下の端を、後ろからです。",
+      "question": "2つ並ぶふくらみに付く字は？",
+      "options": [
+        { "id": "顆", "label": "顆（か）" },
+        { "id": "頭", "label": "頭（とう）" },
+        { "id": "頚", "label": "頚（けい）" }
+      ],
+      "answer": "顆",
+      "why": "関節をつくる丸いふくらみには「顆」が付きます。内側顆と外側顆です。",
+      "wrong": "「頭」は端に1つある丸い所、「頚」は頭の下の細い所です。",
+      "bone": "femur",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["medial-condyle-of-femur", "lateral-condyle-of-femur", "patellar-surface"],
+      "glow": ["medial-condyle-of-femur", "lateral-condyle-of-femur"]
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "出っ張りの字",
+      "cue": "骨の出っ張りには、筋や靱帯がよく付きます。このレッスンでは「突起」「結節」「粗面」の3つです。",
+      "more": ["「突起」は突き出た所、「結節」はこぶ、「粗面」はざらざらした面です。", "最後に、名前をかくした新しい出っ張りが、どの字か当ててみます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": ["coracoid-process"]
+    },
+    {
+      "id": "process",
+      "kind": "landmark",
+      "targetId": "coracoid-process",
+      "char": "突起",
+      "title": "突起　突き出た所",
+      "cue": "「烏口突起」は、肩甲骨の上の方から、前へ突き出ています。右から見ると、よく分かります。",
+      "touch": "鎖骨の外側寄りの、指2本分ほど下です。奥の固い出っ張りを、軽く押しましょう。",
+      "memo": "「烏」の「口」（くちばし）のような「突起」だから、烏口突起。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["coracoid-process", "acromion", "glenoid-cavity"],
+      "glow": ["coracoid-process"],
+      "alt": [
+        { "id": "radius", "label": "橈骨の茎状突起を見る", "bone": "radius", "termId": "radial-styloid-process", "view": "front", "glow": ["radial-styloid-process"], "closeUp": ["radial-styloid-process", "ulnar-notch-of-radius"], "cue": "茎状突起は、橈骨の下の端から、手首の方へ突き出ています。" },
+        { "id": "ulna", "label": "尺骨の鈎状突起を見る", "bone": "ulna", "termId": "coronoid-process-of-ulna", "view": "right", "glow": ["coronoid-process-of-ulna"], "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"], "cue": "鈎状突起は、尺骨の上の方から、前へ突き出ています。" },
+        { "id": "scapula", "label": "烏口突起に戻る", "bone": "scapula", "termId": "coracoid-process", "view": "right", "glow": ["coracoid-process"], "closeUp": ["coracoid-process", "acromion", "glenoid-cavity"], "cue": "烏口突起は、肩甲骨から前へ突き出ています。" }
+      ]
+    },
+    {
+      "id": "q-process",
+      "kind": "question",
+      "label": "烏口突起",
+      "title": "すぐに思い出す",
+      "cue": "肩甲骨を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "coronoid-process-of-ulna", "label": "鈎状突起" },
+        { "id": "coracoid-process", "label": "烏口突起" }
+      ],
+      "answer": "coracoid-process",
+      "why": "肩甲骨から前へ突き出た所が、烏口突起です。",
+      "wrong": "鈎状突起は、尺骨にある突起です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["coracoid-process", "acromion", "glenoid-cavity"],
+      "glow": ["coracoid-process"]
+    },
+    {
+      "id": "tubercle",
+      "kind": "landmark",
+      "targetId": "greater-tubercle",
+      "char": "結節",
+      "bone": "humerus",
+      "title": "結節　こぶ",
+      "cue": "「大結節」は、上腕骨の上の端の、外側にある大きなこぶです。",
+      "touch": "肩の先の少し下を、外側から押しましょう。腕を内と外へ回すと、奥で動きます。",
+      "memo": "大きい方の「結節」（こぶ）だから、大結節。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "glow": ["greater-tubercle"],
+      "alt": [
+        { "id": "lesser", "label": "小結節を見る", "bone": "humerus", "termId": "lesser-tubercle", "view": "front", "glow": ["lesser-tubercle"], "cue": "小結節は、前にある小さい方のこぶです。" },
+        { "id": "ischial", "label": "坐骨結節を見る", "bone": "hip-bone", "termId": "ischial-tuberosity", "view": "back", "glow": ["ischial-tuberosity"], "closeUp": null, "cue": "坐骨結節は、寛骨のいちばん下の大きなこぶです。座ると、いすに当たります。" },
+        { "id": "humerus", "label": "大結節に戻る", "bone": "humerus", "termId": "greater-tubercle", "view": "frontRight", "glow": ["greater-tubercle"], "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"], "cue": "大結節は、上腕骨の外側の大きなこぶです。" }
+      ]
+    },
+    {
+      "id": "tuberosity",
+      "kind": "landmark",
+      "targetId": "tibial-tuberosity",
+      "char": "粗面",
+      "bone": "tibia",
+      "title": "粗面　ざらざらした面",
+      "cue": "「脛骨粗面」は、脛骨の上の方の、前にある低い高まりです。太ももの筋につながる、太いすじが付きます。",
+      "touch": "お皿の下の固いすじを下へたどり、骨の高まりにさわりましょう。",
+      "memo": "「粗」は、あらいこと。すじが付く、ざらざらした面です。",
+      "more": ["3Dの模型では、ざらざらはよく見えません。実物の骨では、まわりよりざらざらしています。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["tibial-tuberosity"],
+      "alt": [
+        { "id": "radius", "label": "橈骨粗面を見る", "bone": "radius", "termId": "radial-tuberosity", "view": "frontLeft", "glow": ["radial-tuberosity"], "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"], "cue": "橈骨粗面は、橈骨頚の少し下です。腕の力こぶの筋が付きます。" },
+        { "id": "tibia", "label": "脛骨粗面に戻る", "bone": "tibia", "termId": "tibial-tuberosity", "view": "front", "glow": ["tibial-tuberosity"], "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"], "cue": "脛骨粗面は、膝のお皿の下にあります。" }
+      ]
+    },
+    {
+      "id": "q-tubercle",
+      "kind": "question",
+      "label": "大結節",
+      "title": "もう1つ思い出す",
+      "cue": "右の上腕骨を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lesser-tubercle", "label": "小結節" },
+        { "id": "greater-tubercle", "label": "大結節" }
+      ],
+      "answer": "greater-tubercle",
+      "why": "外側にある大きいこぶが、大結節です。",
+      "wrong": "小結節は、前にある小さい方のこぶです。",
+      "bone": "humerus",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "glow": ["greater-tubercle"]
+    },
+    {
+      "id": "q-new-process",
+      "kind": "question",
+      "label": "新しい出っ張り1（字を当てる）",
+      "title": "どの字？　その1",
+      "cue": "右の側頭骨の、下の方です。",
+      "question": "光った所は、突起・粗面のどちら？",
+      "options": [
+        { "id": "process", "label": "突起（とっき）" },
+        { "id": "tuberosity", "label": "粗面（そめん）" }
+      ],
+      "answer": "process",
+      "why": "骨から下へ突き出ているので「突起」です。名前は乳様突起です。",
+      "wrong": "「粗面」は、突き出さずに、低く広がる面です。",
+      "bone": "temporal-bone",
+      "scope": "single",
+      "view": "right",
+      "glow": ["mastoid-process"]
+    },
+    {
+      "id": "q-new-tuberosity",
+      "kind": "question",
+      "label": "新しい出っ張り2（字を当てる）",
+      "title": "どの字？　その2",
+      "cue": "三角筋という筋が付く所です。",
+      "question": "光った所は、突起・粗面のどちら？",
+      "options": [
+        { "id": "process", "label": "突起（とっき）" },
+        { "id": "tuberosity", "label": "粗面（そめん）" }
+      ],
+      "answer": "tuberosity",
+      "why": "突き出さず、筋が付くざらざらした面なので「粗面」です。名前は三角筋粗面です。",
+      "wrong": "「突起」は、骨からはっきり突き出た所です。",
+      "bone": "humerus",
+      "scope": "single",
+      "view": "right",
+      "glow": ["deltoid-tuberosity"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの所を、自分で探しましょう。色や名前は消してあります。",
+      "more": ["骨は問題ごとに替わります。回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["find-coracoid", "name-greater-tubercle", "find-tibial-tuberosity"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "突起＝突き出た所、結節＝こぶ、粗面＝筋やすじが付く、ざらざらした面。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["coracoid-process", "acromion", "glenoid-cavity"],
+      "glow": ["coracoid-process"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-coracoid",
+      "kind": "point",
+      "targetId": "coracoid-process",
+      "view": "right",
+      "practiceViews": ["front"],
+      "closeUp": ["coracoid-process", "acromion", "glenoid-cavity"],
+      "hint": "肩甲骨の上の方で、前へ突き出た所です。",
+      "feedback": "烏口突起は、肩甲骨の上の方から前へ突き出た突起です。",
+      "confusions": {
+        "acromion": "そこは肩峰（肩の先の平たい所）です。それより前へ突き出た所を探しましょう。",
+        "glenoid-cavity": "そこは関節窩（浅いくぼみ）です。そのすぐ上から、前へ突き出た所を探しましょう。"
+      },
+      "generic": "肩甲骨の上の方で、前へ突き出た所を探しましょう。"
+    },
+    {
+      "id": "name-greater-tubercle",
+      "kind": "locate",
+      "targetId": "greater-tubercle",
+      "view": "right",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"],
+      "hint": "上腕骨の外側の、大きいこぶです。",
+      "feedback": "大結節は、上腕骨の上の端の、外側の大きなこぶです。",
+      "choices": ["greater-tubercle", "lesser-tubercle", "ischial-tuberosity"],
+      "confusions": {
+        "lesser-tubercle": "小結節は、前にある小さい方のこぶです。光っているのは、外側の大きいこぶです。",
+        "ischial-tuberosity": "坐骨結節は、寛骨のこぶです。光っているのは、上腕骨のこぶです。"
+      },
+      "generic": "どの骨の、どちらの側のこぶかを確かめましょう。"
+    },
+    {
+      "id": "find-tibial-tuberosity",
+      "kind": "point",
+      "targetId": "tibial-tuberosity",
+      "view": "front",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "hint": "脛骨の上の端の少し下で、前にある高まりです。",
+      "feedback": "脛骨粗面は、脛骨の上の方の、前にある高まりです。",
+      "confusions": {
+        "medial-condyle-of-tibia": "そこは内側顆です。その少し下の、前のまん中の高まりを探しましょう。",
+        "lateral-condyle-of-tibia": "そこは外側顆です。その少し下の、前のまん中の高まりを探しましょう。"
+      },
+      "generic": "脛骨を前から見て、上の端の少し下の高まりを探しましょう。"
+    }
+  ]
+}

@@ -1,0 +1,251 @@
+{
+  "id": "words-ends",
+  "kind": "words",
+  "revision": 1,
+  "boneId": "femur",
+  "bones": ["radius", "humerus", "tibia", "fibula", "occipital-bone"],
+  "title": "骨の端の字（頭・頚・顆）",
+  "minutes": 6,
+  "summary": "端の丸い所・その下の細い所・2つ並ぶふくらみ",
+  "goal": "頭・頚・顆の字の意味が分かり、長い骨の端を見て、頭と頚と顆を見分けられる",
+  "targetIds": ["head-of-radius", "neck-of-femur", "medial-condyle-of-femur"],
+  "contextIds": ["head-of-femur", "head-of-humerus", "neck-of-radius", "medial-condyle-of-tibia", "lateral-condyle-of-femur", "head-of-fibula", "occipital-condyle", "radial-tuberosity", "greater-trochanter"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：裂",
+      "title": "前回のことば",
+      "cue": "蝶形骨を、後ろから見ています。",
+      "question": "光った細長いすき間に付く字は？",
+      "options": [
+        { "id": "孔", "label": "孔（こう）" },
+        { "id": "管", "label": "管（かん）" },
+        { "id": "裂", "label": "裂（れつ）" }
+      ],
+      "answer": "裂",
+      "why": "細長いすき間には「裂」が付きます。名前は上眼窩裂です。",
+      "wrong": "「孔」はつらぬく穴、「管」は骨の中のトンネルです。",
+      "bone": "sphenoid-bone",
+      "scope": "single",
+      "view": "back",
+      "glow": ["superior-orbital-fissure"]
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "骨の端の字",
+      "cue": "長い骨の端には、形を表す字が付きます。このレッスンでは「頭」「頚」「顆」の3つです。",
+      "more": ["「頭」はあたま、「頚」は首のことです。「顆」は丸いふくらみです。", "光っているのは、大腿骨の上の端の「頭」と、下の端の「顆」です。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["head-of-femur", "medial-condyle-of-femur", "lateral-condyle-of-femur"]
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-radius",
+      "char": "頭",
+      "bone": "radius",
+      "title": "頭　端の丸い所",
+      "cue": "「橈骨頭」は、橈骨の上の端の、円盤のように丸い所です。",
+      "touch": "肘の外側のくぼみに指を当て、手のひらを返しましょう。奥で骨が回ります。",
+      "memo": "「橈骨」の「頭」だから、橈骨頭。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["head-of-radius"],
+      "alt": [
+        { "id": "femur", "label": "大腿骨頭を見る", "bone": "femur", "termId": "head-of-femur", "view": "front", "glow": ["head-of-femur"], "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter"], "cue": "大腿骨頭は、球のような形です。" },
+        { "id": "humerus", "label": "上腕骨頭を見る", "bone": "humerus", "termId": "head-of-humerus", "view": "back", "glow": ["head-of-humerus"], "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle"], "cue": "上腕骨頭は、半分の球のような形です。どの「頭」も、骨の端にあります。" },
+        { "id": "radius", "label": "橈骨頭に戻る", "bone": "radius", "termId": "head-of-radius", "view": "front", "glow": ["head-of-radius"], "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"], "cue": "橈骨頭は、肘の側の端にあります。" }
+      ]
+    },
+    {
+      "id": "neck",
+      "kind": "landmark",
+      "targetId": "neck-of-femur",
+      "char": "頚",
+      "title": "頚　頭の下の細い所",
+      "cue": "「大腿骨頚」は、大腿骨頭のすぐ下の、細くくびれた所です。",
+      "memo": "「頚」は首のこと。頭の下には、首があります。",
+      "more": ["お年寄りが転んだときに、折れやすい所です。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter"],
+      "glow": ["neck-of-femur"],
+      "alt": [
+        { "id": "both", "label": "頭と頚を並べて見る", "view": "back", "glow": ["head-of-femur", "neck-of-femur"], "cue": "後ろからです。丸い「頭」の下に、細い「頚」が続きます。" },
+        { "id": "radius", "label": "橈骨頚を見る", "bone": "radius", "termId": "neck-of-radius", "view": "front", "glow": ["neck-of-radius"], "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"], "cue": "橈骨頚も、橈骨頭のすぐ下の細い所です。" },
+        { "id": "femur", "label": "大腿骨頚に戻る", "bone": "femur", "termId": "neck-of-femur", "view": "front", "glow": ["neck-of-femur"], "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter"], "cue": "大腿骨頚は、大腿骨頭のすぐ下です。" }
+      ]
+    },
+    {
+      "id": "q-head",
+      "kind": "question",
+      "label": "橈骨頭",
+      "title": "すぐに思い出す",
+      "cue": "橈骨の上の端を、後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "neck-of-radius", "label": "橈骨頚" },
+        { "id": "head-of-radius", "label": "橈骨頭" }
+      ],
+      "answer": "head-of-radius",
+      "why": "いちばん端の丸い所が、橈骨頭です。",
+      "wrong": "橈骨頚は、頭のすぐ下の細い所です。",
+      "bone": "radius",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["head-of-radius"]
+    },
+    {
+      "id": "condyle",
+      "kind": "landmark",
+      "targetId": "medial-condyle-of-femur",
+      "char": "顆",
+      "title": "顆　関節の丸いふくらみ",
+      "cue": "「内側顆」は、大腿骨の下の端の、内側のふくらみです。外側顆と2つ並んで、膝の関節をつくります。",
+      "touch": "膝を曲げて座り、お皿の内側のすぐ横を押しましょう。固く丸い所です。",
+      "memo": "「頭」は1つ、「顆」は2つ並ぶことが多い、と覚えます。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-femur", "lateral-condyle-of-femur", "patellar-surface"],
+      "glow": ["medial-condyle-of-femur"],
+      "alt": [
+        { "id": "pair", "label": "2つの顆を見る", "view": "back", "glow": ["medial-condyle-of-femur", "lateral-condyle-of-femur"], "cue": "後ろから見ると、2つのふくらみがよく分かります。" },
+        { "id": "tibia", "label": "脛骨の内側顆を見る", "bone": "tibia", "termId": "medial-condyle-of-tibia", "view": "front", "glow": ["medial-condyle-of-tibia"], "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"], "cue": "脛骨の上の端にも、内側顆があります。どちらの骨の顆かを、一緒に言います。" },
+        { "id": "femur", "label": "大腿骨の内側顆に戻る", "bone": "femur", "termId": "medial-condyle-of-femur", "view": "front", "glow": ["medial-condyle-of-femur"], "closeUp": ["medial-condyle-of-femur", "lateral-condyle-of-femur", "patellar-surface"], "cue": "大腿骨の下の端の、内側のふくらみです。" }
+      ]
+    },
+    {
+      "id": "q-neck",
+      "kind": "question",
+      "label": "大腿骨頚",
+      "title": "もう1つ思い出す",
+      "cue": "大腿骨の上の端を、後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "neck-of-femur", "label": "大腿骨頚" },
+        { "id": "head-of-femur", "label": "大腿骨頭" }
+      ],
+      "answer": "neck-of-femur",
+      "why": "頭のすぐ下の、細くくびれた所が大腿骨頚です。",
+      "wrong": "大腿骨頭は、その先の丸い所です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter"],
+      "glow": ["neck-of-femur"]
+    },
+    {
+      "id": "q-new-condyle",
+      "kind": "question",
+      "label": "新しい端1（字を当てる）",
+      "title": "どの字？　その1",
+      "cue": "後頭骨を、下から見ています。",
+      "question": "光った2つは、頭・頚・顆のどれ？",
+      "options": [
+        { "id": "頭", "label": "頭（とう）" },
+        { "id": "頚", "label": "頚（けい）" },
+        { "id": "顆", "label": "顆（か）" }
+      ],
+      "answer": "顆",
+      "why": "関節をつくる丸いふくらみが、2つ並ぶので「顆」です。名前は後頭顆です。",
+      "wrong": "「頭」は端に1つある丸い所、「頚」は細い所です。",
+      "bone": "occipital-bone",
+      "scope": "single",
+      "view": "below",
+      "glow": ["occipital-condyle"]
+    },
+    {
+      "id": "q-new-head",
+      "kind": "question",
+      "label": "新しい端2（字を当てる）",
+      "title": "どの字？　その2",
+      "cue": "腓骨の上の端を、前からです。",
+      "question": "光った所は、頭・頚・顆のどれ？",
+      "options": [
+        { "id": "頭", "label": "頭（とう）" },
+        { "id": "頚", "label": "頚（けい）" },
+        { "id": "顆", "label": "顆（か）" }
+      ],
+      "answer": "頭",
+      "why": "骨のいちばん端に、1つだけあるふくらみなので「頭」です。名前は腓骨頭です。",
+      "wrong": "「頚」は頭の下の細い所、「顆」は2つ並ぶことが多いふくらみです。",
+      "bone": "fibula",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-fibula", "neck-of-fibula"],
+      "glow": ["head-of-fibula"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの所を、自分で探しましょう。色や名前は消してあります。",
+      "more": ["骨は問題ごとに替わります。回して、ほかの向きからも見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["find-radial-head", "find-femoral-neck", "find-medial-condyle"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭＝端の丸い所、頚＝頭の下の細い所、顆＝関節をつくる丸いふくらみ。",
+      "more": ["下の名前を押すと、その所をもう一度見られます。", "尺骨の「肘頭」のように、丸くない端に「頭」を使う名前もあります。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["head-of-femur", "neck-of-femur", "medial-condyle-of-femur"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-radial-head",
+      "kind": "point",
+      "targetId": "head-of-radius",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "hint": "橈骨のいちばん上の、円盤のような所です。",
+      "feedback": "橈骨頭は、橈骨の上の端の丸い所です。",
+      "confusions": {
+        "neck-of-radius": "そこは橈骨頚（頭の下の細い所）です。そのすぐ上の、丸い端を探しましょう。",
+        "radial-tuberosity": "そこは橈骨粗面（頚の下の高まり）です。もっと上の、丸い端を探しましょう。"
+      },
+      "generic": "橈骨のいちばん上の端を探しましょう。"
+    },
+    {
+      "id": "find-femoral-neck",
+      "kind": "point",
+      "targetId": "neck-of-femur",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-femur", "neck-of-femur", "greater-trochanter"],
+      "hint": "丸い頭のすぐ下の、細くくびれた所です。",
+      "feedback": "大腿骨頚は、大腿骨頭のすぐ下の細い所です。",
+      "confusions": {
+        "head-of-femur": "そこは大腿骨頭（丸い所）です。そのすぐ下の、細い所を探しましょう。",
+        "greater-trochanter": "そこは大転子（外側の出っ張り）です。大転子と頭の間の、細い所を探しましょう。"
+      },
+      "generic": "大腿骨の上の端で、丸い頭の下の細い所を探しましょう。"
+    },
+    {
+      "id": "find-medial-condyle",
+      "kind": "point",
+      "targetId": "medial-condyle-of-femur",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["medial-condyle-of-femur", "lateral-condyle-of-femur", "patellar-surface"],
+      "hint": "右の大腿骨です。からだのまん中に近い方のふくらみです。",
+      "feedback": "内側顆は、からだのまん中に近い方のふくらみです。",
+      "confusions": {
+        "lateral-condyle-of-femur": "そこは外側顆です。からだのまん中に近い、反対のふくらみを探しましょう。",
+        "patellar-surface": "そこは膝蓋面（膝のお皿がすべる面）です。内側のふくらみを探しましょう。"
+      },
+      "generic": "大腿骨の下の端で、からだのまん中に近いふくらみを探しましょう。"
+    }
+  ]
+}
