@@ -328,6 +328,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     }
     for (const id of Object.keys(check.confusions ?? {})) {
       if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
+      // 選択肢の語なら、骨1本（橈骨と尺骨）の説明も書ける
+      else if (check.choices?.includes(id)) continue;
       else if (tour ? !known(id) : check.bone || lesson.bones ? !byId.get(id)?.of || !bones.some((b) => b === byId.get(id).of || overlaps(b, byId.get(id).of)) : byId.get(id)?.of !== boneOf(check.targetId)) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
     }
   }
@@ -361,10 +363,12 @@ const stepTaught = (step) => [
 const ASK_WITHIN = 3;
 
 /**
- * 骨ごとの目印のレッスン（kind の無いレッスン）の、問いの順の決まり（docs/骨学の教え方.md。2026-12-25）。lessons は目次の順の { entry, lesson }
+ * 理解を深めるのレッスン（目印・骨のつくりとつながり・骨のことば・骨を見分ける）の、問いの順の決まり（docs/骨学の教え方.md。2026-12-25）。lessons は目次の順の { entry, lesson }
  * - 先頭は前回の1問（q-before）で、答えは目次で1つ前のレッスンで教えた語（ことばのレッスンなら、その字でもよい）
- * - どの目印も、見せてから3画面以内に、その名前を答えにする問いか、思い出す節がある
- * - 問いの選択肢・確認の問題の選択肢・まちがいの説明に、まだ教えていない語を出さない
+ * - どの目印も、見せてから3画面以内に、その名前（字の札のある節は、その字でもよい）を答えにする問いか、思い出す節がある。
+ *   名前を分ける節・見くらべる節は、見せた名前のどれか1つを問う
+ * - 問いの選択肢・確認の問題の選択肢に、まだ教えていない語を出さない。目印のレッスンは、まちがいの説明にも出さない
+ *   （ことば・見分けるは、名前を知らない所を押したときに「そこは坐骨結節（…）です」と言う）
  */
 export function orderProblems(lessons, byId) {
   const out = [];
@@ -372,25 +376,28 @@ export function orderProblems(lessons, byId) {
   let previous = null;
   for (const { entry, lesson } of lessons) {
     if (!lesson) continue;
-    const bone = !lesson.primer && (lesson.kind ?? "bone") === "bone";
-    if (bone) {
+    const deepen = lesson.kind !== "tour" && entry.region !== "intro";
+    const bone = deepen && !lesson.primer && (lesson.kind ?? "bone") === "bone";
+    if (deepen) {
       const first = lesson.steps[0];
       const taught = new Set((previous?.steps ?? []).flatMap((step) => [...stepTaught(step), ...(step.char ? [step.char] : [])]));
       if (first?.kind !== "question" || first.id !== "q-before") out.push(`${entry.id}: 前回の1問（q-before）で始まっていない`);
       else if (!taught.has(first.answer)) out.push(`${entry.id}: 前回の1問の答えが、前のレッスンで教えたものでない: ${first.answer}`);
     }
     for (const [i, step] of lesson.steps.entries()) {
-      if (bone && step.kind === "question") {
+      if (deepen && step.kind === "question") {
         for (const option of step.options ?? []) if (byId.has(option.id) && !known.has(option.id)) out.push(`${entry.id}: ${step.id}: まだ教えていない語が選択肢にある: ${option.id}`);
       }
       for (const id of stepTaught(step)) known.add(id);
-      if (bone && step.kind === "landmark") {
-        const asked = lesson.steps.slice(i + 1, i + 1 + ASK_WITHIN).some((next) => next.kind === "recall" || (next.kind === "question" && next.answer === step.targetId));
+      if (deepen && ["landmark", "word", "compare"].includes(step.kind)) {
+        const own = step.kind === "landmark" ? [step.targetId] : stepTaught(step);
+        const asks = (next) => own.includes(next.answer) || (step.char && next.options?.some((option) => option.id === next.answer && option.label.startsWith(step.char)));
+        const asked = lesson.steps.slice(i + 1, i + 1 + ASK_WITHIN).some((next) => next.kind === "recall" || (next.kind === "question" && asks(next)));
         if (!asked) out.push(`${entry.id}: ${step.id}: 見せてから${ASK_WITHIN}画面以内に、その名前を問う節が無い`);
       }
     }
-    if (bone) for (const check of lesson.checks) {
-      for (const id of new Set([...(check.choices ?? []), ...Object.keys(check.confusions ?? {})])) if (!known.has(id)) out.push(`${entry.id}: ${check.id}: まだ教えていない語が選択肢か、まちがいの説明にある: ${id}`);
+    if (deepen) for (const check of lesson.checks) {
+      for (const id of new Set([...(check.choices ?? []), ...(bone ? Object.keys(check.confusions ?? {}) : [])])) if (!known.has(id)) out.push(`${entry.id}: ${check.id}: まだ教えていない語が選択肢か、まちがいの説明にある: ${id}`);
     }
     previous = lesson;
   }

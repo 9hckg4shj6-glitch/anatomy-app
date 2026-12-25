@@ -5,17 +5,36 @@
   "boneId": "hip-bone",
   "bones": ["scapula", "femur", "ulna"],
   "title": "高まりと縁の字（棘・稜・縁）",
-  "minutes": 5,
+  "minutes": 6,
   "summary": "とがった所・長い高まり・骨のへり",
   "goal": "棘・稜・縁の字の意味が分かり、別々の骨の実例（坐骨棘・肩甲棘、転子間稜・腸骨稜、骨間縁・内側縁）で形を見分けられる",
   "targetIds": ["ischial-spine", "intertrochanteric-crest", "interosseous-border-of-ulna"],
   "contextIds": ["radius", "spine-of-scapula", "iliac-crest", "medial-border-of-scapula", "interosseous-border-of-radius", "greater-trochanter", "lesser-trochanter", "ischial-tuberosity", "greater-sciatic-notch", "neck-of-femur", "posterior-border-of-ulna"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：上後腸骨棘",
+      "title": "前回の名前",
+      "cue": "前回は寛骨。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "anterior-superior-iliac-spine", "label": "上前腸骨棘" },
+        { "id": "posterior-superior-iliac-spine", "label": "上後腸骨棘" }
+      ],
+      "answer": "posterior-superior-iliac-spine",
+      "why": "後ろの縁の、上の方の棘だから、上後腸骨棘です。",
+      "wrong": "「前」は前の縁、「後」は後ろの縁の棘です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["posterior-superior-iliac-spine", "posterior-inferior-iliac-spine", "greater-sciatic-notch"],
+      "glow": ["posterior-superior-iliac-spine"]
+    },
+    {
       "id": "intro",
       "kind": "intro",
       "title": "高まりと縁の字",
-      "cue": "骨の表面の高まりや縁には、形に合わせた字が付きます。このレッスンでは「棘」「稜」「縁」を、別々の骨の実例で見くらべます。",
+      "cue": "骨の高まりや縁には、形に合った字が付きます。このレッスンでは「棘」「稜」「縁」の3つです。",
       "more": ["名前の行の「「棘」とは」などを押すと、どのレッスンでも字の意味を開けます。"],
       "scope": "single",
       "view": "back",
@@ -27,7 +46,8 @@
       "targetId": "ischial-spine",
       "char": "棘",
       "title": "棘　とがって突き出た所",
-      "cue": "坐骨棘は、寛骨の後ろの縁から、とげのようにとがって突き出ています。",
+      "cue": "「坐骨棘」は、寛骨の後ろの縁から、とげのように突き出ています。",
+      "memo": "坐骨にある「棘（とげ）」だから、坐骨棘。",
       "scope": "single",
       "view": "back",
       "glow": ["ischial-spine"],
@@ -37,19 +57,39 @@
       ]
     },
     {
+      "id": "q-spine",
+      "kind": "question",
+      "label": "坐骨棘",
+      "title": "すぐに思い出す",
+      "cue": "寛骨を、左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "posterior-inferior-iliac-spine", "label": "下後腸骨棘" },
+        { "id": "ischial-spine", "label": "坐骨棘" }
+      ],
+      "answer": "ischial-spine",
+      "why": "坐骨から、とげのように突き出た所が坐骨棘です。",
+      "wrong": "下後腸骨棘は、もっと上の、腸骨にある棘です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": ["ischial-spine", "greater-sciatic-notch", "ischial-tuberosity"],
+      "glow": ["ischial-spine"]
+    },
+    {
       "id": "crest",
       "kind": "landmark",
       "targetId": "intertrochanteric-crest",
       "char": "稜",
       "bone": "femur",
       "title": "稜　長く続く高まり",
-      "cue": "転子間稜は、大腿骨の後ろで、大転子と小転子を結ぶ高まりです。「転子間」は転子と転子の間という意味です。",
+      "cue": "「転子間稜」は、大腿骨の後ろを斜めに走る高まりです。2つの出っ張り（大転子と小転子）を結びます。",
+      "memo": "2つの「転子」の「間」の「稜」だから、転子間稜。",
       "scope": "single",
       "view": "back",
       "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"],
       "glow": ["intertrochanteric-crest"],
       "alt": [
-        { "id": "iliac", "label": "腸骨稜を見る", "bone": "hip-bone", "termId": "iliac-crest", "view": "right", "glow": ["iliac-crest"], "closeUp": null, "cue": "腸骨稜は、寛骨のいちばん上の縁に沿って長く続く稜です。「棘」より長く続く高まりに「稜」を使います。" },
+        { "id": "iliac", "label": "腸骨稜を見る", "bone": "hip-bone", "termId": "iliac-crest", "view": "right", "glow": ["iliac-crest"], "closeUp": null, "cue": "腸骨稜は、寛骨のいちばん上の縁に長く続く稜です。腰に手を当てると、さわれます。" },
         { "id": "femur", "label": "転子間稜に戻る", "bone": "femur", "termId": "intertrochanteric-crest", "view": "back", "glow": ["intertrochanteric-crest"], "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"], "cue": "大転子から小転子へ、斜めに下りる高まりです。" }
       ]
     },
@@ -60,7 +100,8 @@
       "char": "縁",
       "bone": "ulna",
       "title": "縁　骨のへり",
-      "cue": "骨間縁は、前腕の2本の骨（尺骨と橈骨）が向き合う縁です。「骨間」は骨と骨の間という意味です。",
+      "cue": "「骨間縁」は、前腕の2本の骨（尺骨と橈骨）が向き合う縁です。",
+      "memo": "「骨」と「骨」の「間」の「縁」だから、骨間縁。",
       "more": ["光っているのは、尺骨と橈骨の骨間縁です。2本の骨は、この縁の間に張った膜でつながっています。"],
       "scope": "around",
       "view": "front",
@@ -70,6 +111,46 @@
         { "id": "scapula", "label": "肩甲骨の内側縁を見る", "bone": "scapula", "termId": "medial-border-of-scapula", "scope": "single", "view": "back", "glow": ["medial-border-of-scapula"], "closeUp": null, "cue": "肩甲骨の内側縁は、背骨に向く長い縁です。「縁」は、骨の板や柱のへりの線です。" },
         { "id": "ulna", "label": "骨間縁に戻る", "bone": "ulna", "termId": "interosseous-border-of-ulna", "scope": "around", "view": "front", "glow": ["interosseous-border-of-ulna", "interosseous-border-of-radius"], "closeUp": ["interosseous-border-of-ulna", "interosseous-border-of-radius"], "cue": "尺骨の骨間縁は、橈骨のある外側（親指の側）を向いています。" }
       ]
+    },
+    {
+      "id": "q-crest",
+      "kind": "question",
+      "label": "転子間稜",
+      "title": "すぐに思い出す",
+      "cue": "大腿骨を、右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "iliac-crest", "label": "腸骨稜" },
+        { "id": "intertrochanteric-crest", "label": "転子間稜" }
+      ],
+      "answer": "intertrochanteric-crest",
+      "why": "2つの転子の間に長く続く高まりが、転子間稜です。",
+      "wrong": "腸骨稜は、寛骨の上の縁に続く高まりです。",
+      "bone": "femur",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["greater-trochanter", "lesser-trochanter", "intertrochanteric-crest"],
+      "glow": ["intertrochanteric-crest"]
+    },
+    {
+      "id": "q-new",
+      "kind": "question",
+      "label": "新しい線（字を当てる）",
+      "title": "どの字？",
+      "cue": "名前をかくした、肩甲骨の線です。",
+      "question": "光った所は、棘・稜・縁のどれ？",
+      "options": [
+        { "id": "spine", "label": "棘（きょく）" },
+        { "id": "crest", "label": "稜（りょう）" },
+        { "id": "border", "label": "縁（えん）" }
+      ],
+      "answer": "border",
+      "why": "肩甲骨の板のへりなので「縁」です。名前は外側縁です。",
+      "wrong": "光っているのは、肩甲骨の板の、外側のへりです。",
+      "bone": "scapula",
+      "scope": "single",
+      "view": "back",
+      "glow": ["lateral-border-of-scapula"]
     },
     {
       "id": "recall",

@@ -4,17 +4,37 @@
   "revision": 1,
   "boneId": "scapula",
   "title": "肩甲棘と肩峰・2つの窩",
-  "minutes": 4,
+  "minutes": 5,
   "summary": "つながっている所と、となり合うくぼみ",
   "goal": "肩甲棘と肩峰、棘上窩と棘下窩を、同じ向きで見くらべて見分けられる",
   "targetIds": ["acromion", "spine-of-scapula", "infraspinous-fossa"],
   "contextIds": ["supraspinous-fossa", "coracoid-process", "subscapular-fossa", "head-of-humerus"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：筋突起",
+      "title": "前回の目印",
+      "cue": "前回は下顎骨。右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-mandible", "label": "下顎頭" },
+        { "id": "coronoid-process-of-mandible", "label": "筋突起" }
+      ],
+      "answer": "coronoid-process-of-mandible",
+      "why": "前の方の、うすくとがった突起が筋突起です。",
+      "wrong": "下顎頭は、後ろの方の、先の丸い所です。",
+      "bone": "mandible",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["coronoid-process-of-mandible"]
+    },
+    {
       "id": "intro",
       "kind": "intro",
       "title": "まちがえやすい所",
-      "cue": "肩甲骨には、つながっていたり、となり合っていたりして、まちがえやすい所があります。同じ向きのまま光る所を切りかえて、見分ける手がかりを探しましょう。",
+      "cue": "肩甲骨には、まちがえやすい所が2組あります。光る所を切りかえて、見分ける手がかりを探しましょう。",
       "scope": "single",
       "view": "back",
       "glow": ["spine-of-scapula", "acromion"]
@@ -24,6 +44,7 @@
       "kind": "compare",
       "title": "肩甲棘と肩峰",
       "cue": "A・B を押して切りかえましょう。向きは同じまま、光る所だけが替わります。",
+      "touch": "肩の先の平たい骨（肩峰）から、背中の方へ肩甲棘をたどりましょう。",
       "scope": "single",
       "view": "back",
       "pair": [
@@ -32,6 +53,24 @@
       ],
       "common": "どちらも背中側の同じ高まりで、肩甲棘を外側へたどると肩峰に続きます。",
       "clues": ["肩甲棘は、背中側の面の上を横に走る（面から立ち上がる壁）", "肩峰は外側の端で、面から離れて上腕骨頭の上にかぶさる"]
+    },
+    {
+      "id": "q-spine",
+      "kind": "question",
+      "label": "肩甲棘",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "acromion", "label": "肩峰" },
+        { "id": "spine-of-scapula", "label": "肩甲棘" }
+      ],
+      "answer": "spine-of-scapula",
+      "why": "面の上を横に走る、壁のような高まりが肩甲棘です。",
+      "wrong": "肩峰は、肩甲棘の外側の端の、平たい所です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["spine-of-scapula"]
     },
     {
       "id": "fossae",
@@ -46,6 +85,24 @@
       ],
       "common": "どちらも背中側の面のくぼみで、肩甲棘が境目です。",
       "clues": ["肩甲棘より上か、下か", "下の棘下窩の方が、ずっと広い"]
+    },
+    {
+      "id": "q-supra",
+      "kind": "question",
+      "label": "棘上窩",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "infraspinous-fossa", "label": "棘下窩" },
+        { "id": "supraspinous-fossa", "label": "棘上窩" }
+      ],
+      "answer": "supraspinous-fossa",
+      "why": "肩甲棘より上の、小さめのくぼみが棘上窩です。",
+      "wrong": "棘下窩は、肩甲棘より下の広いくぼみです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["supraspinous-fossa"]
     },
     {
       "id": "recall",
@@ -80,8 +137,8 @@
       "hint": "光った所が、面の上を横に走る壁か、外側の端かを見ましょう。",
       "feedback": "肩甲棘を外側へたどった先の、平たい所が肩峰です。",
       "confusions": {
-        "spine-of-scapula": "肩甲棘は背中側の面を横に走る高まりです。光ったのは、その外側の端の平たい所です。",
-        "coracoid-process": "烏口突起は、前へ曲がって突き出た所です。光ったのは、肩甲棘から続く外側の端です。"
+        "spine-of-scapula": "肩甲棘は、背中側の面を横に走る高まりです。光っているのは、その外側の端です。",
+        "coracoid-process": "烏口突起は、前へ曲がって突き出た所です。光っているのは、肩甲棘から続く端です。"
       },
       "generic": "肩甲棘を外側へたどってみましょう。"
     },
@@ -110,8 +167,8 @@
       "hint": "光ったくぼみが、肩甲棘より上か下かを見ましょう。",
       "feedback": "肩甲棘より下の広いくぼみが棘下窩です。",
       "confusions": {
-        "supraspinous-fossa": "棘上窩は肩甲棘より上の小さめのくぼみです。光ったのは下の広いくぼみです。",
-        "subscapular-fossa": "肩甲下窩は前の面（胸側）のくぼみです。光ったのは背中側の面です。"
+        "supraspinous-fossa": "棘上窩は、肩甲棘より上のくぼみです。光っているのは、下の広いくぼみです。",
+        "subscapular-fossa": "肩甲下窩は、前の面（胸側）のくぼみです。光っているのは、背中側の面です。"
       },
       "generic": "肩甲棘を境目にして、上か下かを見ましょう。"
     }

@@ -141,6 +141,8 @@ export interface WordStep extends StepBase {
   parts: WordPart[];
   /** 字をつないだ名前 → その語と映す向き（書かなければ節の向き） */
   forms: Record<string, { termId: string; view?: ViewName }>;
+  /** 自分のからだでさわって確かめること（名前のうち、外からさわれる所だけ。覚え方は字の意味そのもの） */
+  touch?: string;
 }
 
 export interface WordPart {
@@ -167,8 +169,10 @@ export interface CompareStep extends StepBase {
   pair: [CompareSide, CompareSide];
   /** 共通点（1つ） */
   common: string;
-  /** 見分ける手がかり（1〜2つ） */
+  /** 見分ける手がかり（1〜2つ。覚え方の代わり） */
   clues: string[];
+  /** 自分のからだでさわって確かめること（2つのうち、外からさわれる所だけ） */
+  touch?: string;
 }
 
 export interface CompareSide {

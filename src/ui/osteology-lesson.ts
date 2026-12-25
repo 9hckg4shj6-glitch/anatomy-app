@@ -266,8 +266,8 @@ function moreBox(texts: string[], term?: Term): HTMLElement | string {
   return h("details", { class: "ost-more" }, h("summary", {}, "くわしく"), ...notes.map((text) => h("p", {}, text)));
 }
 
-/** 自分のからだでさわること・覚え方（はじめの一歩） */
-function tipsBox(step: ObserveStep): HTMLElement | string {
+/** 自分のからだでさわること・覚え方（見る節の両方と、名前を分ける節・見くらべる節の「さわる」） */
+function tipsBox(step: Pick<ObserveStep, "touch" | "memo">): HTMLElement | string {
   const rows = ([["さわる", step.touch], ["覚え方", step.memo]] as const).filter(([, text]) => !!text);
   return rows.length ? h("dl", { class: "ost-guide ost-tips" }, ...rows.flatMap(([key, text]) => [h("dt", {}, key), h("dd", {}, text!)])) : "";
 }
@@ -461,6 +461,8 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   const next = h("button", { class: "primary", type: "button" }, step.next ?? "次へ");
   // 先の節へとぶ（総まとめの「まず思い出す」）。「次へ」と並べて、どちらも選べる
   const skip = step.skipTo ? h("button", { class: "primary", type: "button" }, step.skipTo.label) : null;
+  // 骨を重ねる節・骨の形の節は、本文が「下のボタンで」と言うので、札はボタンの下（スマホでボタンが画面の下へ押し出されないように）
+  const tipsLast = !names.length && (!!step.overlay || (step.kind === "shape" && lesson.kind !== "tour"));
   showPanel(ctx,
     stepHead(lesson, step),
     h("h2", { class: "ost-title" }, step.title),
@@ -469,7 +471,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
     // 色分けの凡例がある節は凡例を先に（札が凡例を画面の下へ押し出さないように）、骨に会う節は札を本文のすぐ下に
-    names.length ? "" : tipsBox(step),
+    names.length || tipsLast ? "" : tipsBox(step),
     altCue,
     namesMore,
     namesBox ?? "",
@@ -480,6 +482,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     etym,
     zoomBox,
     altButtons.length || overlayButton ? h("div", { class: "ost-actions" }, ...altButtons, overlayButton ?? "") : "",
+    tipsLast ? tipsBox(step) : "",
     moreBox(step.more ?? [], isFirstMeeting(lesson) ? undefined : term),
     step.links?.length ? h("div", { class: "ost-actions ost-links" }, ...step.links.map((link) => h("a", { class: "ghost-button", href: link.href }, link.label))) : "",
     step.links?.length ? h("p", { class: "muted" }, "開いた画面から戻ると、この節から続きます。") : "",
@@ -616,6 +619,7 @@ async function wordStep(runner: Runner, step: WordStep): Promise<Nav> {
     enLine,
     head,
     h("p", { class: "ost-cue" }, step.cue),
+    tipsBox(step),
     moreBox(step.more ?? []),
     h("div", { class: "nav-row" }, back, next),
   );
@@ -691,6 +695,7 @@ async function compareStep(runner: Runner, step: CompareStep): Promise<Nav> {
       h("p", {}, h("b", {}, "共通点　"), step.common),
       h("p", {}, h("b", {}, "見分ける手がかり")),
       h("ul", { class: "ost-summary" }, ...step.clues.map((clue) => h("li", {}, clue)))),
+    tipsBox(step),
     moreBox(step.more ?? []),
     h("div", { class: "nav-row" }, back, next),
   );

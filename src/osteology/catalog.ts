@@ -402,7 +402,8 @@ function checkProblems(lesson: Lesson, check: Check): string[] {
   }
   for (const id of Object.keys(check.confusions ?? {})) {
     if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
-    // 全身をめぐるレッスンでは、押しやすい別の骨の説明も書ける
+    // 選択肢の語（橈骨と尺骨）と、全身をめぐるレッスンの押しやすい別の骨は、骨1本の説明も書ける
+    else if (check.choices?.includes(id)) continue;
     else if (lesson.kind === "tour" ? !termById.has(id) : check.bone || lesson.bones ? !termById.get(id)?.of : termById.get(id)?.of !== bone) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
   }
   return out;

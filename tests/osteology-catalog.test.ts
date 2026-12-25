@@ -216,7 +216,7 @@ describe("骨学の学習の教材", () => {
     const cases: [string, Lesson, (lesson: Lesson) => void, RegExp][] = [
       ["名前の欠け", read, (l) => { const step = l.steps.find((s) => s.kind === "word" && s.id === "spines"); if (step?.kind === "word") delete step.forms["下後腸骨棘"]; }, /「下後腸骨棘」の語が forms に無い/],
       ["名前が違う", read, (l) => { const step = l.steps.find((s) => s.kind === "word" && s.id === "spines"); if (step?.kind === "word") step.forms["下後腸骨棘"].termId = "ischial-spine"; }, /「下後腸骨棘」の語の名前が違う/],
-      ["授業に無い骨", read, (l) => { l.steps[0].bone = "femur"; }, /見せる骨が授業の骨に無い: femur/],
+      ["授業に無い骨", read, (l) => { l.steps.find((s) => s.id === "intro")!.bone = "femur"; }, /見せる骨が授業の骨に無い: femur/],
       ["骨1本をタップで", forearm, (l) => { l.checks[0].kind = "point"; }, /骨1本の目印は名前を選ぶ問題/],
       ["共通点が無い", forearm, (l) => { const step = l.steps.find((s) => s.kind === "compare"); if (step?.kind === "compare") step.common = ""; }, /共通点1つと見分ける手がかり/],
     ];

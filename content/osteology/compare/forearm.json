@@ -5,17 +5,37 @@
   "boneId": "radius",
   "bones": ["ulna"],
   "title": "橈骨と尺骨",
-  "minutes": 4,
+  "minutes": 5,
   "summary": "前腕の2本を見分ける",
   "goal": "橈骨と尺骨を、太い端と位置（親指の側・小指の側）で見分けられる",
   "targetIds": ["radius", "ulna"],
   "contextIds": ["ulna", "humerus", "head-of-radius", "olecranon", "trochlear-notch"],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：大腿骨頭",
+      "title": "前回の目印",
+      "cue": "前回は大腿骨。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-humerus", "label": "上腕骨頭" },
+        { "id": "head-of-femur", "label": "大腿骨頭" }
+      ],
+      "answer": "head-of-femur",
+      "why": "長い頚の先の、球に近い頭が大腿骨頭です。",
+      "wrong": "上腕骨頭は半球ほどで、首がごく短い頭です。",
+      "bone": "femur",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"],
+      "glow": ["head-of-femur"]
+    },
+    {
       "id": "intro",
       "kind": "intro",
       "title": "前腕の2本",
-      "cue": "前腕には、橈骨と尺骨の2本の骨が並んでいます。解剖学的正位（手のひらを前）で見て、どちらがどちらかを見分けましょう。",
+      "cue": "前腕には、橈骨と尺骨の2本が並んでいます。手のひらを前に向けた姿勢で、見分けましょう。",
       "scope": "around",
       "view": "front",
       "glow": ["radius", "ulna"]
@@ -25,6 +45,7 @@
       "kind": "compare",
       "title": "橈骨と尺骨",
       "cue": "A・B を押して切りかえましょう。同じ向きのまま、光る骨だけが替わります。",
+      "touch": "手首の親指の側が橈骨、小指の側が尺骨です。両方の骨にさわりましょう。",
       "scope": "around",
       "view": "front",
       "pair": [
@@ -35,10 +56,29 @@
       "clues": ["太いのが下（手首）なら橈骨、上（肘）なら尺骨", "解剖学的正位で、外側（親指の側）が橈骨、内側（小指の側）が尺骨"]
     },
     {
+      "id": "q-ulna",
+      "kind": "question",
+      "label": "尺骨",
+      "title": "すぐに思い出す",
+      "cue": "今度は、後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        { "id": "radius", "label": "橈骨" },
+        { "id": "ulna", "label": "尺骨" }
+      ],
+      "answer": "ulna",
+      "why": "小指の側にあり、肘の側が太いので尺骨です。",
+      "wrong": "橈骨は親指の側にあり、手首の側が太い骨です。",
+      "scope": "around",
+      "view": "back",
+      "glow": ["ulna"]
+    },
+    {
       "id": "ends",
       "kind": "compare",
       "title": "上の端どうし",
       "cue": "肘の側の端を、外側から見くらべましょう。",
+      "touch": "肘を曲げて、後ろのいちばん出た所にさわりましょう。そこが肘頭です。",
       "scope": "around",
       "view": "right",
       "closeUp": ["head-of-radius", "olecranon", "trochlear-notch"],
@@ -48,6 +88,25 @@
       ],
       "common": "どちらも肘の関節をつくる、上の端です。",
       "clues": ["橈骨の上の端は、小さな円板（橈骨頭）", "尺骨の上の端は大きく、肘頭と滑車切痕で上腕骨の滑車をはさむ"]
+    },
+    {
+      "id": "q-radius-head",
+      "kind": "question",
+      "label": "橈骨頭",
+      "title": "すぐに思い出す",
+      "cue": "肘の所を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "olecranon", "label": "肘頭" },
+        { "id": "head-of-radius", "label": "橈骨頭" }
+      ],
+      "answer": "head-of-radius",
+      "why": "小さな円板の形の端が、橈骨頭です。",
+      "wrong": "肘頭は、肘の後ろの大きな出っ張りです。",
+      "scope": "around",
+      "view": "frontRight",
+      "closeUp": ["head-of-radius", "olecranon", "trochlear-notch"],
+      "glow": ["head-of-radius"]
     },
     {
       "id": "recall",
@@ -82,6 +141,9 @@
       "prompt": "光った骨の名前は？",
       "hint": "太いのが上の端か下の端かを見ましょう。",
       "feedback": "下（手首の側）が太く、上は小さな円板の頭なので橈骨です。",
+      "confusions": {
+        "ulna": "尺骨は、肘の側が太い骨です。光っているのは、手首の側が太い骨です。"
+      },
       "generic": "橈骨は下が太く、尺骨は上が太くて肘頭があります。"
     },
     {
@@ -94,6 +156,9 @@
       "prompt": "光った骨の名前は？",
       "hint": "上の端に、大きな出っ張りと切れ込みがあるかを見ましょう。",
       "feedback": "上（肘の側）が太く、肘頭と大きな切れ込み（滑車切痕）があるので尺骨です。",
+      "confusions": {
+        "radius": "橈骨は、手首の側が太い骨です。光っているのは、肘の側が太い骨です。"
+      },
       "generic": "尺骨は上が太くて肘頭があり、橈骨は下が太くなります。"
     }
   ]

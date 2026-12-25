@@ -9,7 +9,7 @@
     "femur"
   ],
   "title": "骨のつながり",
-  "minutes": 5,
+  "minutes": 6,
   "summary": "関節窩と上腕骨頭、寛骨臼と大腿骨頭",
   "goal": "肩と股関節で向き合う面（関節窩と上腕骨頭、寛骨臼と大腿骨頭）を、相手の骨を重ねて探し、場所が分かる",
   "targetIds": [
@@ -26,6 +26,25 @@
   ],
   "steps": [
     {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：緻密質",
+      "title": "前回のつくり",
+      "cue": "前回の大腿骨を、前から見ています。",
+      "question": "骨の外まわりをつくる、硬い層は？",
+      "options": [
+        { "id": "spongy-substance", "label": "海綿質" },
+        { "id": "compact-substance", "label": "緻密質" }
+      ],
+      "answer": "compact-substance",
+      "why": "骨の外まわりの、すき間のない硬い層が緻密質です。",
+      "wrong": "海綿質は、骨端の中の、すき間の多い所です。",
+      "bone": "femur",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
       "id": "intro",
       "kind": "intro",
       "title": "向き合う面",
@@ -39,8 +58,9 @@
         "femur"
       ],
       "side": "right",
-      "cue": "骨と骨は、向き合う面でつながります（関節）。肩と股関節は、丸い頭がくぼみにはまる球関節。相手の骨を重ねたり消したりして、接する面を探しましょう。",
+      "cue": "骨と骨が、向き合う面でつながる所が関節です。肩と股関節は、丸い頭がくぼみにはまります。",
       "more": [
+        "丸い頭がくぼみにはまる関節を、球関節といいます。",
         "向き合う面は関節軟骨でおおわれ、こすれを減らします（模型には軟骨がありません）。",
         "光っているのは、本人の右の肩甲骨・上腕骨と、寛骨・大腿骨です。"
       ]
@@ -55,7 +75,8 @@
       "glow": [
         "glenoid-cavity"
       ],
-      "cue": "肩甲骨の外側の、浅く小さなくぼみが関節窩です。上腕骨を重ねて、向き合う頭を確かめましょう。",
+      "cue": "肩甲骨の外側の、浅く小さなくぼみが「関節窩」です。上腕骨を重ねてみましょう。",
+      "memo": "「窩」はくぼみ。関節をつくるくぼみだから、関節窩。",
       "overlay": {
         "termId": "humerus",
         "label": "上腕骨を重ねる",
@@ -79,7 +100,8 @@
       "glow": [
         "head-of-humerus"
       ],
-      "cue": "上腕骨の上の端の、内側を向く半球が上腕骨頭です。肩甲骨を重ねて、関節窩と向き合う面を探しましょう。",
+      "cue": "上腕骨の上の端の、内側を向く半球が「上腕骨頭」です。肩甲骨を重ねてみましょう。",
+      "memo": "骨の端の丸い所が「頭」。上腕骨の頭だから、上腕骨頭。",
       "overlay": {
         "termId": "scapula",
         "label": "肩甲骨を重ねる",
@@ -93,6 +115,44 @@
       ]
     },
     {
+      "id": "q-glenoid",
+      "kind": "question",
+      "label": "関節窩",
+      "title": "すぐに思い出す",
+      "cue": "肩甲骨を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-humerus", "label": "上腕骨頭" },
+        { "id": "glenoid-cavity", "label": "関節窩" }
+      ],
+      "answer": "glenoid-cavity",
+      "why": "肩甲骨の外側の、浅いくぼみが関節窩です。",
+      "wrong": "上腕骨頭は、上腕骨の側の丸い頭です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": ["glenoid-cavity"]
+    },
+    {
+      "id": "q-humeral-head",
+      "kind": "question",
+      "label": "上腕骨頭",
+      "title": "もう1つ思い出す",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "glenoid-cavity", "label": "関節窩" },
+        { "id": "head-of-humerus", "label": "上腕骨頭" }
+      ],
+      "answer": "head-of-humerus",
+      "why": "関節窩に向き合う、丸い端が上腕骨頭です。",
+      "wrong": "関節窩は、肩甲骨の側のくぼみです。",
+      "bone": "humerus",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-humerus", "greater-tubercle", "lesser-tubercle", "surgical-neck"],
+      "glow": ["head-of-humerus"]
+    },
+    {
       "id": "acetabulum",
       "kind": "landmark",
       "targetId": "acetabulum",
@@ -103,7 +163,8 @@
       "glow": [
         "acetabulum"
       ],
-      "cue": "寛骨の外側の、深いおわんの形のくぼみが寛骨臼です。大腿骨を重ねて、はまる頭を確かめましょう。",
+      "cue": "寛骨の外側の、深いおわんの形のくぼみが「寛骨臼」です。大腿骨を重ねてみましょう。",
+      "memo": "「臼」は、もちをつくうす。うすのように深いくぼみです。",
       "overlay": {
         "termId": "femur",
         "label": "大腿骨を重ねる",
@@ -127,7 +188,8 @@
       "glow": [
         "head-of-femur"
       ],
-      "cue": "大腿骨の上の端の、内側上を向く球に近い頭が大腿骨頭です。寛骨を重ねて、包まれる面を探しましょう。",
+      "cue": "大腿骨の上の端の、内側を向く球に近い頭が「大腿骨頭」です。寛骨を重ねてみましょう。",
+      "memo": "上腕骨頭は半球の形、大腿骨頭はもっと丸い球の形です。",
       "overlay": {
         "termId": "hip-bone",
         "label": "寛骨を重ねる",
@@ -139,6 +201,45 @@
           "href": "#/motions/hip-flex"
         }
       ]
+    },
+    {
+      "id": "q-acetabulum",
+      "kind": "question",
+      "label": "寛骨臼",
+      "title": "すぐに思い出す",
+      "cue": "寛骨を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "glenoid-cavity", "label": "関節窩" },
+        { "id": "acetabulum", "label": "寛骨臼" }
+      ],
+      "answer": "acetabulum",
+      "why": "寛骨の外側の、深いくぼみが寛骨臼です。",
+      "wrong": "関節窩は、肩甲骨の浅いくぼみです。",
+      "bone": "hip-bone",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": ["acetabulum"]
+    },
+    {
+      "id": "q-partner",
+      "kind": "question",
+      "label": "寛骨臼の相手",
+      "title": "相手を思い出す",
+      "cue": "光っているのは、寛骨臼です。",
+      "question": "ここにはまるのは、どちらの頭？",
+      "options": [
+        { "id": "head-of-humerus", "label": "上腕骨頭" },
+        { "id": "head-of-femur", "label": "大腿骨頭" }
+      ],
+      "answer": "head-of-femur",
+      "why": "寛骨臼には、大腿骨頭がはまります。股関節です。",
+      "wrong": "上腕骨頭は、肩で関節窩と向き合います。",
+      "bone": "hip-bone",
+      "scope": "single",
+      "view": "right",
+      "glow": ["acetabulum"],
+      "compare": [{"id": "partner", "label": "大腿骨頭を見る", "bone": "femur", "termId": "head-of-femur", "view": "front", "glow": ["head-of-femur"], "closeUp": ["head-of-femur", "greater-trochanter", "lesser-trochanter"], "cue": "球に近い頭が、寛骨臼にはまります。"}]
     },
     {
       "id": "recall",
