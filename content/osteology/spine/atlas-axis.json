@@ -1,0 +1,186 @@
+{
+  "id": "atlas-axis",
+  "revision": 1,
+  "boneId": "atlas",
+  "bones": ["axis", "cervical-vertebrae"],
+  "title": "首の上の2つの椎骨",
+  "minutes": 5,
+  "summary": "輪の形の環椎と、歯突起のある軸椎",
+  "goal": "環椎の前弓と後弓、軸椎の歯突起を見分けて、首が左右に回るしくみが分かる",
+  "targetIds": ["anterior-arch-of-atlas", "posterior-arch-of-atlas", "dens-of-axis"],
+  "contextIds": ["atlas", "axis", "cervical-vertebrae"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下関節突起",
+      "title": "前回の目印",
+      "cue": "前回は腰の椎骨。斜め後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "superior-articular-process", "label": "上関節突起" },
+        { "id": "inferior-articular-process", "label": "下関節突起" },
+        { "id": "transverse-process", "label": "横突起" }
+      ],
+      "answer": "inferior-articular-process",
+      "why": "椎弓から下へ出た突起が、下関節突起です。",
+      "wrong": "上関節突起は上へ、下関節突起は下へ出ます。",
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": ["inferior-articular-process"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "環椎と軸椎はどこ？",
+      "cue": "首の椎骨7個を、外側から見ています。いちばん上が環椎、2番目が軸椎です。",
+      "more": ["この2つは、ほかの椎骨と形がちがいます。次に、環椎だけを見ます。"],
+      "bone": "cervical-vertebrae",
+      "scope": "single",
+      "view": "right",
+      "glow": ["atlas", "axis"],
+      "next": "環椎だけを見る"
+    },
+    {
+      "id": "anterior",
+      "kind": "landmark",
+      "targetId": "anterior-arch-of-atlas",
+      "title": "目印1　前弓",
+      "cue": "環椎は輪の形です。輪の前の、短い弓が「前弓」です。",
+      "memo": "輪の前にある弓だから、前弓。",
+      "more": ["環椎には、椎体も棘突起もありません。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["anterior-arch-of-atlas"]
+    },
+    {
+      "id": "posterior",
+      "kind": "landmark",
+      "targetId": "posterior-arch-of-atlas",
+      "title": "目印2　後弓",
+      "cue": "輪の後ろの、長い弓が「後弓」です。",
+      "memo": "前は短く、後ろは長い弓と覚えます。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["posterior-arch-of-atlas"],
+      "alt": [
+        { "id": "top", "label": "真上から見る", "view": "top", "glow": ["anterior-arch-of-atlas", "posterior-arch-of-atlas"], "cue": "真上から見ると、前弓と後弓の長さのちがいが分かります。" }
+      ]
+    },
+    {
+      "id": "q-anterior",
+      "kind": "question",
+      "label": "前弓",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "posterior-arch-of-atlas", "label": "後弓" },
+        { "id": "anterior-arch-of-atlas", "label": "前弓" }
+      ],
+      "answer": "anterior-arch-of-atlas",
+      "why": "輪の前の短い弓が、前弓です。",
+      "wrong": "後弓は、輪の後ろの長い弓です。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["anterior-arch-of-atlas"]
+    },
+    {
+      "id": "dens",
+      "kind": "landmark",
+      "targetId": "dens-of-axis",
+      "title": "目印3　歯突起",
+      "cue": "軸椎から上へのびる、歯のような突起が「歯突起」です。",
+      "memo": "歯の形の突起だから、歯突起。首を回す軸になります。",
+      "more": ["首を左右に回すと、環椎と頭が歯突起のまわりを回ります。"],
+      "bone": "axis",
+      "scope": "single",
+      "view": "front",
+      "glow": ["dens-of-axis"],
+      "overlay": { "termId": "atlas", "label": "環椎を重ねて見る", "cue": "歯突起が、前弓のすぐ後ろに入っています。もう一度押すと環椎を消します。" }
+    },
+    {
+      "id": "q-posterior",
+      "kind": "question",
+      "label": "後弓",
+      "title": "もう1つ思い出す",
+      "cue": "環椎を、斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "dens-of-axis", "label": "歯突起" },
+        { "id": "anterior-arch-of-atlas", "label": "前弓" },
+        { "id": "posterior-arch-of-atlas", "label": "後弓" }
+      ],
+      "answer": "posterior-arch-of-atlas",
+      "why": "輪の後ろの長い弓が、後弓です。",
+      "wrong": "前弓は前の短い弓、歯突起は軸椎の突起です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": ["posterior-arch-of-atlas"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": ["find-anterior-arch", "name-posterior-arch", "find-dens"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "環椎は、前弓と後弓でできた輪。その輪に、軸椎の歯突起が下から入る。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["anterior-arch-of-atlas", "posterior-arch-of-atlas"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-arch",
+      "kind": "point",
+      "targetId": "anterior-arch-of-atlas",
+      "view": "above",
+      "practiceViews": ["front"],
+      "hint": "短い弓と長い弓。前にあるのはどちらでしょう？",
+      "feedback": "輪の前の短い弓が前弓です。すぐ後ろに歯突起が入ります。",
+      "confusions": {
+        "posterior-arch-of-atlas": "そこは後弓です。前弓は、反対の短い弓です。"
+      },
+      "generic": "前弓は、輪の前のまん中の、短い弓です。"
+    },
+    {
+      "id": "name-posterior-arch",
+      "kind": "locate",
+      "targetId": "posterior-arch-of-atlas",
+      "view": "back",
+      "practiceViews": ["above"],
+      "prompt": "光ったところの名前は？",
+      "hint": "輪の前ですか？　後ろですか？",
+      "feedback": "後弓です。輪の後ろの長い弓です。",
+      "choices": ["posterior-arch-of-atlas", "anterior-arch-of-atlas", "dens-of-axis"],
+      "confusions": {
+        "anterior-arch-of-atlas": "前弓は、輪の前の短い弓です。光っているのは、後ろの長い弓です。",
+        "dens-of-axis": "歯突起は、軸椎の突起です。光っているのは、環椎の弓です。"
+      },
+      "generic": "光っている弓が、輪の前か後ろかを確かめましょう。"
+    },
+    {
+      "id": "find-dens",
+      "kind": "point",
+      "targetId": "dens-of-axis",
+      "view": "front",
+      "practiceViews": ["backRight"],
+      "hint": "上へのびる、歯のような突起です。",
+      "feedback": "軸椎から上へのびる突起が歯突起です。環椎の輪に下から入ります。",
+      "generic": "歯突起は、軸椎のまん中から、上へのびる突起です。"
+    }
+  ]
+}

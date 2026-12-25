@@ -1,0 +1,233 @@
+{
+  "id": "tibia-upper",
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "脛骨の上端",
+  "minutes": 6,
+  "summary": "膝を受ける2つの顆と、前の粗面",
+  "goal": "脛骨の上の端で、内側顆・外側顆・脛骨粗面を見分けて、前と内側が分かる",
+  "targetIds": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+  "contextIds": ["tibia", "fibula", "femur", "patella"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：腸骨稜",
+      "title": "前回の目印",
+      "cue": "前回は寛骨。外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "acetabulum", "label": "寛骨臼" },
+        { "id": "iliac-crest", "label": "腸骨稜" },
+        { "id": "obturator-foramen", "label": "閉鎖孔" }
+      ],
+      "answer": "iliac-crest",
+      "why": "腸骨の上の縁の、長く続く高まりが腸骨稜です。",
+      "wrong": "寛骨臼は外側のくぼみ、腸骨稜は上の縁です。",
+      "bone": "hip-bone",
+      "scope": "single",
+      "view": "right",
+      "glow": ["iliac-crest"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "脛骨はどこ？",
+      "cue": "脛骨は、すねの内側にある太い骨です。左右に1本ずつあります（光っている所）。",
+      "more": ["いまは、からだを前から見ています。次に、本人の右の脛骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": ["tibia"],
+      "next": "脛骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "上の端は大きく広がり、下へ行くほど細くなります。",
+      "more": ["右の脛骨を前から見ています。画面の右が、からだのまん中の側です。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "next": "上の端に寄る"
+    },
+    {
+      "id": "medial",
+      "kind": "landmark",
+      "targetId": "medial-condyle-of-tibia",
+      "title": "目印1　内側顆",
+      "cue": "上の端の、内側の太い所が「内側顆」です。",
+      "touch": "膝を曲げ、お皿の下の内側で、固い骨の縁にさわりましょう。",
+      "memo": "「顆」は、こぶのようなふくらみ。内側のふくらみです。",
+      "more": ["大腿骨にも、内側顆と外側顆があります。同じ名前の所どうしが、上と下で向き合います。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["medial-condyle-of-tibia"],
+      "alt": [
+        { "id": "above", "label": "上から見る", "view": "above", "cue": "上の面は平らで、大腿骨をのせる台のようです。" }
+      ]
+    },
+    {
+      "id": "lateral",
+      "kind": "landmark",
+      "targetId": "lateral-condyle-of-tibia",
+      "title": "目印2　外側顆",
+      "cue": "上の端の、外側の太い所が「外側顆」です。",
+      "memo": "腓骨のある側が、外側顆と覚えます。",
+      "more": ["後ろ寄りの下の面で、腓骨と関節をつくります。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["lateral-condyle-of-tibia"],
+      "alt": [
+        { "id": "partner", "label": "となりの骨と見る", "scope": "around", "cue": "外側顆のすぐ下に、腓骨の上の端があります。" }
+      ]
+    },
+    {
+      "id": "q-medial",
+      "kind": "question",
+      "label": "内側顆",
+      "title": "すぐに思い出す",
+      "cue": "前からです。右の方が、体の中心です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lateral-condyle-of-tibia", "label": "外側顆" },
+        { "id": "medial-condyle-of-tibia", "label": "内側顆" }
+      ],
+      "answer": "medial-condyle-of-tibia",
+      "why": "からだのまん中の側の太い所が、内側顆です。",
+      "wrong": "外側顆は腓骨のある側、内側顆はその反対です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["medial-condyle-of-tibia"]
+    },
+    {
+      "id": "tuberosity",
+      "kind": "landmark",
+      "targetId": "tibial-tuberosity",
+      "title": "目印3　脛骨粗面",
+      "cue": "上の端の少し下、前にある高まりが「脛骨粗面」です。",
+      "touch": "お皿の下の固いすじを下へたどり、骨の高まりにさわりましょう。",
+      "memo": "橈骨粗面と同じ「粗面」。太いすじが付く、ざらざらした所です。",
+      "more": ["太ももの前の筋（大腿四頭筋）の力が、お皿と固いすじ（膝蓋靱帯）を通ってここに伝わり、膝を伸ばします。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["tibial-tuberosity"]
+    },
+    {
+      "id": "q-lateral",
+      "kind": "question",
+      "label": "外側顆",
+      "title": "もう1つ思い出す",
+      "cue": "外側の斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "tibial-tuberosity", "label": "脛骨粗面" },
+        { "id": "medial-condyle-of-tibia", "label": "内側顆" },
+        { "id": "lateral-condyle-of-tibia", "label": "外側顆" }
+      ],
+      "answer": "lateral-condyle-of-tibia",
+      "why": "外側の太い所が、外側顆です。",
+      "wrong": "脛骨粗面は前の高まり、外側顆は外側の太い所です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["lateral-condyle-of-tibia"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "脛骨粗面の向きで、前と後ろが分かります。",
+      "question": "脛骨粗面があるのは、前と後ろのどちら？",
+      "askView": "left",
+      "options": [
+        { "id": "front", "label": "前", "view": "front" },
+        { "id": "back", "label": "後ろ", "view": "back" }
+      ],
+      "answer": "front",
+      "why": "脛骨粗面は前にあります。後ろの面に、この高まりはありません。",
+      "after": { "correct": "後ろからも見て、高まりが無いことを確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["tibial-tuberosity"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": [],
+      "checks": ["name-medial-condyle", "find-lateral-condyle", "find-tibial-tuberosity"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の端の内側が内側顆、外側が外側顆。その少し下の前に、脛骨粗面。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-medial-condyle",
+      "kind": "locate",
+      "targetId": "medial-condyle-of-tibia",
+      "view": "front",
+      "practiceViews": ["back"],
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "prompt": "光ったところの名前は？",
+      "hint": "からだのまん中の側ですか？　腓骨のある側ですか？",
+      "feedback": "内側顆です。上の端の、内側の太い所です。",
+      "choices": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "confusions": {
+        "lateral-condyle-of-tibia": "外側顆は、腓骨のある側です。光っているのは、からだのまん中の側です。",
+        "tibial-tuberosity": "脛骨粗面は、前の高まりです。光っているのは、上の端の太い所です。"
+      },
+      "generic": "光っている所が、内側と外側のどちらかを確かめましょう。"
+    },
+    {
+      "id": "find-lateral-condyle",
+      "kind": "point",
+      "targetId": "lateral-condyle-of-tibia",
+      "view": "front",
+      "practiceViews": ["backRight"],
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "hint": "上の端の、腓骨のある側です。",
+      "feedback": "上の端の、外側の太い所が外側顆です。",
+      "confusions": {
+        "medial-condyle-of-tibia": "そこは内側顆です。外側顆は、反対の腓骨のある側です。",
+        "tibial-tuberosity": "そこは脛骨粗面です。外側顆は、その上の外側の太い所です。"
+      },
+      "generic": "外側顆は、上の端の、腓骨のある側の太い所です。"
+    },
+    {
+      "id": "find-tibial-tuberosity",
+      "kind": "point",
+      "targetId": "tibial-tuberosity",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "hint": "前の面の、上の端の少し下にある高まりです。",
+      "feedback": "上の端の少し下、前の高まりが脛骨粗面です。",
+      "confusions": {
+        "medial-condyle-of-tibia": "そこは内側顆です。脛骨粗面は、その下の前の高まりです。",
+        "lateral-condyle-of-tibia": "そこは外側顆です。脛骨粗面は、その下の前の高まりです。"
+      },
+      "generic": "脛骨粗面は、上の端の少し下の、前のまん中の高まりです。"
+    }
+  ]
+}

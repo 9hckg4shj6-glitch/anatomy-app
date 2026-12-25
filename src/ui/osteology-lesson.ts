@@ -4,7 +4,7 @@ import { h, onKeys, until } from "../dom";
 import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
 import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } from "../osteology/answer";
-import { boneOfTerm, catalog, checkBone, checksOf, loadLesson, nextEntry, stepBone, wordName } from "../osteology/catalog";
+import { boneOfTerm, catalog, checkBone, checksOf, loadLesson, nextEntry, stepBone, targetBone, wordName } from "../osteology/catalog";
 import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, loadProgress, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
 import { checkState, osteologyStage, switchTo, PAINT, rightParts, zoomNeeded, type OsteologyStage, type StageState } from "../osteology/scene";
@@ -781,7 +781,7 @@ async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
               class: "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
             }, option.label))),
             sample,
-            h("div", { class: "nav-row" }, back));
+            h("div", { class: "nav-row ost-ask-nav" }, back));
           return;
         }
         const pickable = (element: string) => (anySide ? bonesAt(ctx, element, new Set()).length > 0 : targetElements.includes(element));
@@ -1262,7 +1262,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const wrapBone = stepBone(lesson, step);
   const tour = lesson.kind === "tour";
   // 全身をめぐるレッスンは、目印の骨を全身の中でまとめて光らせる
-  void runner.show(restState(lesson, step, step.glow ?? (tour ? lesson.targetIds : lesson.targetIds.filter((id) => boneOfTerm(id) === wrapBone))));
+  void runner.show(restState(lesson, step, step.glow ?? (tour ? lesson.targetIds : lesson.targetIds.filter((id) => targetBone(lesson, id) === wrapBone))));
   // 目印の名前（3Dの部位をタップしても）で、その目印を教えた節の向きでもう一度見る
   const zoomBox = h("div", { class: "ost-zoom-box" });
   // 全身めぐりは、骨の説明（どこ・形と目印・はたらき）も
@@ -1277,7 +1277,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     else void runner.show({ ...taught.state, glow: [id], paint: null, label: labelOf(term) });
   };
   const bone = ctx.index.terms[wrapBone]?.elements ?? [];
-  const tappable = lesson.targetIds.filter((id) => termById.get(id)?.of === wrapBone);
+  const tappable = lesson.targetIds.filter((id) => !!termById.get(id)?.of && targetBone(lesson, id) === wrapBone);
   ctx.viewer.onPick = (element, point) => {
     if (!element || !point) return;
     if (tour) {
@@ -1444,7 +1444,7 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
   }
   const self = results.filter(({ attempt }) => resultKind(attempt) === "self").length;
   const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
-  void runner.show(restState(lesson, wrap, lesson.kind === "tour" ? lesson.targetIds : lesson.targetIds.filter((id) => boneOfTerm(id) === stepBone(lesson, wrap))));
+  void runner.show(restState(lesson, wrap, lesson.kind === "tour" ? lesson.targetIds : lesson.targetIds.filter((id) => targetBone(lesson, id) === stepBone(lesson, wrap))));
   ctx.hint("");
   const missed = missedChecks(lesson, runner.progress);
   showPanel(ctx,

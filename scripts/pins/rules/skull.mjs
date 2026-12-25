@@ -8,7 +8,8 @@ export const RULES = {
   "external-occipital-protuberance": { ext: "post+0.7inf", box: { m: [0.45, 0.55] }, r: 0.008, n: "post" },
   "foramen-magnum": { rays: [["inf", 0.5, 0.22], ["inf", 0.5, 0.55], ["inf", 0.355, 0.36], ["inf", 0.645, 0.36]], center: true, r: 0.019, n: "inf" },
   "occipital-condyle": { ext: "inf", box: { m: [0.55, 0.85] }, r: 0.008, n: "inf+lat" },
-  "mastoid-process": { ext: "inf+0.5post+0.3lat", box: { a: [0, 0.5] }, r: 0.009 },
+  // 外耳孔のすぐ後ろで、最も下へ出た所（後ろの端まで探すと、頭頂骨・後頭骨との境の平らな所に落ちる）
+  "mastoid-process": { ext: "inf+0.3lat", box: { z: [0.056, 0.066] }, r: 0.009 },
   "styloid-process-of-temporal-bone": { ext: "inf+0.3ant+0.3med", r: 0.005 },
   "external-acoustic-opening": { ray: ["lat", 0.5, 0.58, TEMP], r: 0.008, inset: -0.005 },
   "zygomatic-arch": { ridge: { dir: "lat", along: "a", from: 0.55, to: 0.8, k: 4 }, box: { s: [0.3, 0.45] }, r: 0.006, n: "lat" },

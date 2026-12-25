@@ -346,7 +346,7 @@
     "masseteric-tuberosity": "left",
     "mastoid-foramen": "backLeft",
     "mastoid-notch": "backLeft",
-    "mastoid-process": "backRight",
+    "mastoid-process": "left",
     "maxillary-tuberosity": "back",
     "medial-border-of-scapula": "back",
     "medial-circumflex-femoral-artery": "above",
@@ -664,7 +664,6 @@
     "ulnolunate-ligament": "left",
     "uncus-of-body": "above",
     "vermis-of-cerebellum": "back",
-    "vertebral-arch": "backRight",
     "vertebral-foramen": "below",
     "visceral-surface-of-liver": "below",
     "zygomatic-process-of-temporal-bone": "right"

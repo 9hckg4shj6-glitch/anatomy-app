@@ -1,0 +1,239 @@
+{
+  "id": "vertebra-parts",
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "title": "椎骨のつくり",
+  "minutes": 6,
+  "summary": "前の椎体、後ろの椎弓、とげの棘突起",
+  "goal": "1つの椎骨で、椎体・椎弓・椎孔・棘突起を見分けて、前と後ろが分かる",
+  "targetIds": ["vertebral-body", "vertebral-arch", "spinous-process"],
+  "contextIds": ["vertebral-column", "lumbar-vertebrae", "third-lumbar-vertebra", "vertebral-foramen"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：中足骨頭",
+      "title": "前回の目印",
+      "cue": "前回は足。中足骨を前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "tuberosity-of-fifth-metatarsal", "label": "第5中足骨粗面" },
+        { "id": "tuberosity-of-navicular", "label": "舟状骨粗面" },
+        { "id": "head-of-metatarsal", "label": "中足骨頭" }
+      ],
+      "answer": "head-of-metatarsal",
+      "why": "中足骨の、趾の側の丸い端が中足骨頭です。",
+      "wrong": "第5中足骨粗面は、小指の側の根もとにあります。",
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": ["head-of-metatarsal"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "椎骨はどこ？",
+      "cue": "背骨は、椎骨という骨が積み重なった柱です。光っているのは、腰の椎骨の1つです。",
+      "more": ["腰椎の上から3番目（第3腰椎）です。次に、この1つだけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "backRight",
+      "glow": ["third-lumbar-vertebra"],
+      "next": "1つだけを見る"
+    },
+    {
+      "id": "body",
+      "kind": "landmark",
+      "targetId": "vertebral-body",
+      "title": "目印1　椎体",
+      "cue": "前にある、太い円柱のような所が「椎体」です。",
+      "memo": "椎骨の本体だから、椎体。からだの重さを支えます。",
+      "more": ["上下の椎体のあいだに、椎間円板というクッションがはさまります。"],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": ["vertebral-body"]
+    },
+    {
+      "id": "arch",
+      "kind": "landmark",
+      "targetId": "vertebral-arch",
+      "title": "目印2　椎弓",
+      "cue": "椎体の後ろに付く、弓の形の所が「椎弓」です。",
+      "memo": "「弓」の字のとおり、後ろへ張り出した形です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["vertebral-arch"],
+      "alt": [
+        { "id": "top", "label": "真上から見る", "view": "top", "glow": ["vertebral-body", "vertebral-arch"], "cue": "前の椎体と後ろの椎弓が、輪をつくっています。" }
+      ]
+    },
+    {
+      "id": "q-body",
+      "kind": "question",
+      "label": "椎体",
+      "title": "すぐに思い出す",
+      "cue": "外側からです。右の方が、体の前です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "vertebral-arch", "label": "椎弓" },
+        { "id": "vertebral-body", "label": "椎体" }
+      ],
+      "answer": "vertebral-body",
+      "why": "前の太い円柱のような所が、椎体です。",
+      "wrong": "椎弓は後ろ、椎体は前にあります。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["vertebral-body"]
+    },
+    {
+      "id": "foramen",
+      "kind": "landmark",
+      "targetId": "vertebral-foramen",
+      "title": "見てみよう　椎孔",
+      "cue": "椎体と椎弓に囲まれた孔が「椎孔」です。光っているのは、孔を囲む所です。",
+      "memo": "椎骨の孔だから、椎孔。",
+      "more": ["上下の椎孔がつながって、1本の管（脊柱管）になります。その中を、脊髄と神経の束が通ります。"],
+      "scope": "single",
+      "view": "top",
+      "glow": ["vertebral-body", "vertebral-arch"]
+    },
+    {
+      "id": "q-arch",
+      "kind": "question",
+      "label": "椎弓",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "vertebral-body", "label": "椎体" },
+        { "id": "vertebral-arch", "label": "椎弓" },
+        { "id": "vertebral-foramen", "label": "椎孔" }
+      ],
+      "answer": "vertebral-arch",
+      "why": "椎体の後ろの、弓の形の所が椎弓です。",
+      "wrong": "椎孔は孔、椎弓は孔を後ろから囲む骨です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": ["vertebral-arch"]
+    },
+    {
+      "id": "spinous",
+      "kind": "landmark",
+      "targetId": "spinous-process",
+      "title": "目印3　棘突起",
+      "cue": "椎弓から、後ろへのびる突起が「棘突起」です。",
+      "touch": "背中を丸め、背骨のまん中に並ぶ出っ張りにさわりましょう。",
+      "memo": "「棘」は、とげ。背中でさわれるとげです。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["spinous-process"]
+    },
+    {
+      "id": "q-foramen",
+      "kind": "question",
+      "label": "椎孔",
+      "title": "孔の名前を思い出す",
+      "cue": "光る所が、孔を囲んでいます。",
+      "question": "まん中の、大きな孔の名前は？",
+      "options": [
+        { "id": "spinous-process", "label": "棘突起" },
+        { "id": "vertebral-foramen", "label": "椎孔" },
+        { "id": "vertebral-arch", "label": "椎弓" }
+      ],
+      "answer": "vertebral-foramen",
+      "why": "椎体と椎弓に囲まれた孔が、椎孔です。",
+      "wrong": "椎弓と棘突起は骨、椎孔は囲まれた孔です。",
+      "scope": "single",
+      "view": "above",
+      "glow": ["vertebral-body", "vertebral-arch"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "棘突起の向きで、前と後ろが分かります。",
+      "question": "棘突起が出ているのは、前と後ろのどちら？",
+      "askView": "left",
+      "options": [
+        { "id": "front", "label": "前（おなかの側）", "view": "front" },
+        { "id": "back", "label": "後ろ（背中の側）", "view": "back" }
+      ],
+      "answer": "back",
+      "why": "棘突起は、背中の側へのびています。前には、太い椎体があります。",
+      "after": { "correct": "前からも見て、椎体の太さを確かめられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "back",
+      "glow": ["spinous-process"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": ["name-vertebral-body", "find-arch", "find-spinous"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前に椎体、後ろに椎弓、あいだに椎孔。棘突起は、椎弓から後ろへ。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["vertebral-body", "vertebral-arch", "spinous-process"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-vertebral-body",
+      "kind": "locate",
+      "targetId": "vertebral-body",
+      "bone": "third-lumbar-vertebra",
+      "view": "frontRight",
+      "practiceViews": ["left"],
+      "prompt": "光ったところの名前は？",
+      "hint": "太い円柱ですか？　うすい弓ですか？",
+      "feedback": "椎体です。前にある太い円柱のような所で、重さを支えます。",
+      "choices": ["vertebral-body", "vertebral-arch", "spinous-process"],
+      "confusions": {
+        "vertebral-arch": "椎弓は、後ろの弓の形の所です。光っているのは、前の太い円柱です。",
+        "spinous-process": "棘突起は、後ろへのびるとげです。光っているのは、前の太い円柱です。"
+      },
+      "generic": "光っている所が、前の太い所か、後ろの細い所かを確かめましょう。"
+    },
+    {
+      "id": "find-arch",
+      "kind": "point",
+      "targetId": "vertebral-arch",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": ["back"],
+      "hint": "椎体の後ろに付いて、孔を囲む所です。",
+      "feedback": "椎体の後ろの、弓の形の所が椎弓です。",
+      "confusions": {
+        "vertebral-body": "そこは椎体です。椎弓は、その後ろの弓の形の所です。",
+        "spinous-process": "そこは棘突起です。椎弓は、その根もとの弓の形の所です。"
+      },
+      "generic": "椎弓は、椎体と棘突起のあいだの、弓の形の所です。"
+    },
+    {
+      "id": "find-spinous",
+      "kind": "point",
+      "targetId": "spinous-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "right",
+      "practiceViews": ["backLeft"],
+      "hint": "いちばん後ろへのびた突起です。",
+      "feedback": "椎弓から後ろへのびる突起が棘突起です。",
+      "confusions": {
+        "vertebral-body": "そこは椎体です。棘突起は、反対の後ろの側にあります。"
+      },
+      "generic": "棘突起は、まん中から、いちばん後ろへのびた突起です。"
+    }
+  ]
+}

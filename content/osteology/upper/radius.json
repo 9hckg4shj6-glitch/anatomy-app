@@ -1,0 +1,225 @@
+{
+  "id": "radius-landmarks",
+  "revision": 1,
+  "boneId": "radius",
+  "title": "橈骨の目印",
+  "minutes": 6,
+  "summary": "肘の側の頭と、手首の側の突起",
+  "goal": "橈骨の上の端の橈骨頭と橈骨粗面、下の端の茎状突起を見分けて、親指の側が分かる",
+  "targetIds": ["head-of-radius", "radial-tuberosity", "radial-styloid-process"],
+  "contextIds": ["radius", "ulna", "humerus", "capitulum-of-humerus"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肘頭窩",
+      "title": "前回の目印",
+      "cue": "前回は上腕骨の下の端。後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "trochlea-of-humerus", "label": "上腕骨滑車" },
+        { "id": "olecranon-fossa", "label": "肘頭窩" },
+        { "id": "capitulum-of-humerus", "label": "上腕骨小頭" }
+      ],
+      "answer": "olecranon-fossa",
+      "why": "後ろの深いくぼみが、肘頭窩です。",
+      "wrong": "小頭と滑車は関節面、肘頭窩は後ろのくぼみです。",
+      "bone": "humerus",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
+      "glow": ["olecranon-fossa"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "橈骨はどこ？",
+      "cue": "橈骨は、前腕の親指の側にある長い骨です。左右に1本ずつあります（光っている所）。",
+      "more": ["いまは、からだを前から見ています。次に、本人の右の橈骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": ["radius"],
+      "next": "橈骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "上の端（肘の側）は細く、下の端（手首の側）は太く広がっています。",
+      "more": ["右の橈骨を前から見ています。次から、上の端に寄って目印を見ます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "next": "上の端に寄る"
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-radius",
+      "title": "目印1　橈骨頭",
+      "cue": "上の端の、円盤のような丸い所が「橈骨頭」です。",
+      "touch": "肘の外側のくぼみに指を当て、手のひらを返しましょう。奥で骨が回ります。",
+      "memo": "上の端の丸い所が「頭」。上腕骨頭と同じです。",
+      "more": ["上の面は少しくぼんで、上腕骨小頭と向き合います。手のひらを返すと、橈骨頭はその場で回ります。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["head-of-radius"],
+      "alt": [
+        { "id": "above", "label": "上から見る", "view": "above", "cue": "上の面が、浅い皿のようにくぼんでいます。" },
+        { "id": "partner", "label": "相手の骨と見る", "scope": "around", "cue": "橈骨頭の上に、上腕骨小頭が向き合っています。" }
+      ]
+    },
+    {
+      "id": "tuberosity",
+      "kind": "landmark",
+      "targetId": "radial-tuberosity",
+      "title": "目印2　橈骨粗面",
+      "cue": "橈骨頭の少し下の、内側（小指の側）の高まりが「橈骨粗面」です。",
+      "memo": "「粗面」は、ざらざらした面。筋の腱が付く所です。",
+      "more": ["力こぶをつくる筋（上腕二頭筋）の腱が付いて、肘を曲げます。"],
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["radial-tuberosity"]
+    },
+    {
+      "id": "q-head",
+      "kind": "question",
+      "label": "橈骨頭",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "radial-tuberosity", "label": "橈骨粗面" },
+        { "id": "head-of-radius", "label": "橈骨頭" }
+      ],
+      "answer": "head-of-radius",
+      "why": "上の端の円盤のような所が、橈骨頭です。",
+      "wrong": "粗面は少し下の高まり、頭はいちばん上の端です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["head-of-radius"]
+    },
+    {
+      "id": "styloid",
+      "kind": "landmark",
+      "targetId": "radial-styloid-process",
+      "title": "目印3　茎状突起",
+      "cue": "下の端の、親指の側にのびた突起が「茎状突起」です。",
+      "touch": "手首の親指の側で、とがった骨の先にさわりましょう。",
+      "memo": "草の「茎」のようにのびた突起と覚えます。",
+      "more": ["尺骨にも、同じ名前の小さな突起があります。橈骨の方が、下までのびています。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["radial-styloid-process", "dorsal-tubercle-of-radius", "ulnar-notch-of-radius"],
+      "glow": ["radial-styloid-process"]
+    },
+    {
+      "id": "q-tuberosity",
+      "kind": "question",
+      "label": "橈骨粗面",
+      "title": "もう1つ思い出す",
+      "cue": "内側（小指の側）から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "radial-styloid-process", "label": "茎状突起" },
+        { "id": "head-of-radius", "label": "橈骨頭" },
+        { "id": "radial-tuberosity", "label": "橈骨粗面" }
+      ],
+      "answer": "radial-tuberosity",
+      "why": "橈骨頭の少し下の高まりが、橈骨粗面です。",
+      "wrong": "頭は上の端、茎状突起は下の端にあります。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["radial-tuberosity"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "下の端の突起で、親指の側が分かります。",
+      "question": "茎状突起があるのは、親指の側と小指の側のどちら？",
+      "askView": "back",
+      "options": [
+        { "id": "thumb", "label": "親指の側（外側）", "view": "right" },
+        { "id": "little", "label": "小指の側（内側）", "view": "left" }
+      ],
+      "answer": "thumb",
+      "why": "橈骨の茎状突起は、親指の側へのびています。",
+      "after": { "correct": "小指の側からも見て、突起が無いことを確かめられます。", "wrong": "親指の側と小指の側から見くらべてみましょう。" },
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["radial-styloid-process", "dorsal-tubercle-of-radius", "ulnar-notch-of-radius"],
+      "glow": ["radial-styloid-process"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["name-radial-head", "find-radial-tuberosity", "find-radial-styloid"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の端に橈骨頭、その少し下に橈骨粗面。下の端は太く、親指の側に茎状突起。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["head-of-radius", "radial-tuberosity", "radial-styloid-process"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-radial-head",
+      "kind": "locate",
+      "targetId": "head-of-radius",
+      "view": "front",
+      "practiceViews": ["backRight"],
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "prompt": "光ったところの名前は？",
+      "hint": "骨の端ですか？　少し下がった所の高まりですか？",
+      "feedback": "橈骨頭です。上の端の円盤のような所で、上腕骨小頭と向き合います。",
+      "choices": ["head-of-radius", "radial-tuberosity", "radial-styloid-process"],
+      "confusions": {
+        "radial-tuberosity": "橈骨粗面は、少し下の高まりです。光っているのは、いちばん上の端です。",
+        "radial-styloid-process": "茎状突起は、手首の側にあります。光っているのは、肘の側の端です。"
+      },
+      "generic": "光っている所が、端なのか、途中の高まりなのかを確かめましょう。"
+    },
+    {
+      "id": "find-radial-tuberosity",
+      "kind": "point",
+      "targetId": "radial-tuberosity",
+      "view": "frontLeft",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "hint": "橈骨頭の少し下の、内側に出た高まりです。",
+      "feedback": "橈骨頭の少し下の、内側の高まりが橈骨粗面です。",
+      "confusions": {
+        "head-of-radius": "そこは橈骨頭です。橈骨粗面は、その少し下の内側の高まりです。"
+      },
+      "generic": "橈骨粗面は、橈骨頭の少し下の、小指の側の高まりです。"
+    },
+    {
+      "id": "find-radial-styloid",
+      "kind": "point",
+      "targetId": "radial-styloid-process",
+      "view": "front",
+      "practiceViews": ["backRight"],
+      "closeUp": ["radial-styloid-process", "dorsal-tubercle-of-radius", "ulnar-notch-of-radius"],
+      "hint": "下の端の、親指の側にのびた先です。",
+      "feedback": "下の端の、親指の側にのびた先が茎状突起です。",
+      "generic": "茎状突起は、下の端の、親指の側にのびた先です。"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins } from "../src/content";
-import { closeUpSphere, osteologyStage } from "../src/osteology/scene";
+import { closeUpSphere, osteologyStage, shownParts } from "../src/osteology/scene";
 import { STEP_VIEWS, type Lesson } from "../src/osteology/types";
 import { VIEW_DIRECTIONS } from "../src/point-views";
 import type { AppContext } from "../src/ui/context";
@@ -73,6 +73,15 @@ describe("骨学の学習の3D", () => {
     // 書かなければ初めに渡した骨
     await stage.apply({ scope: "single", view: "back", glow: [] });
     expect(last(calls, "setVisibleParts")).toEqual([["FJ3384"]]);
+  });
+
+  it("この骨だけ: 右と正中の部品がある集まり（頭蓋）は左も見せる。左右1本ずつの骨は右だけ", () => {
+    const side: Record<string, number | null> = { r: -1, l: 1, mid: 0 };
+    const ctx = { viewer: { sideOf: (e: string) => side[e] ?? null }, index: { terms: { skull: { elements: ["r", "l", "mid"] }, femur: { elements: ["l", "r"] }, atlas: { elements: ["mid"] } } } } as unknown as AppContext;
+    expect(shownParts(ctx, "skull")).toEqual(["r", "l", "mid"]);
+    expect(shownParts(ctx, "femur")).toEqual(["r"]);
+    expect(shownParts(ctx, "atlas")).toEqual(["mid"]);
+    expect(shownParts(ctx, "nothing")).toEqual([]);
   });
 
   it("周囲の骨・全身: 部品は隠さず、周囲の骨はふだんの色、全身は皮膚も", async () => {

@@ -58,13 +58,13 @@ export function guidePlaces(lessons: Lesson[], id: string): GuidePlace[] {
 }
 
 /**
- * その骨を扱うレッスン（目次の順）。全身めぐりは骨が出るレッスン（places）、理解を深めるは目印を学ぶ骨（boneId）か目印の語にその骨があるもの。
+ * その骨を扱うレッスン（目次の順）。全身めぐりは骨が出るレッスン（places）、理解を深めるは目印を学ぶ骨（boneId）か、目印の語がその骨・その骨の部位のもの。
  * 初めての骨学・骨の形と内部構造（primer）は骨ごとのレッスンではないので出さない
  */
 export function guideLessons(catalog: CatalogEntry[], places: GuidePlace[], id: string): CatalogEntry[] {
   return catalog.filter((entry) => (entry.kind === "tour"
     ? places.some((place) => place.lessonId === entry.id)
-    : !entry.primer && (entry.boneId === id || entry.targetIds.includes(id))));
+    : !entry.primer && (entry.boneId === id || entry.targetIds.some((target) => target === id || termById.get(target)?.of === id))));
 }
 
 /** 一覧の検索（空なら全部。名前・読み・別名・英語。ひらがな・カタカナ・ローマ字の読みでも） */

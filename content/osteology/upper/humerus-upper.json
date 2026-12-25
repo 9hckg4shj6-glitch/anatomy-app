@@ -12,21 +12,21 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：上角",
+      "label": "前回：肩峰端",
       "title": "前回の目印",
-      "cue": "前回は肩甲骨。後ろから見ています。",
+      "cue": "前回は鎖骨。前の上から見ています。",
       "question": "光っている所の名前は？",
       "options": [
-        { "id": "inferior-angle-of-scapula", "label": "下角" },
-        { "id": "superior-angle-of-scapula", "label": "上角" }
+        { "id": "sternal-end-of-clavicle", "label": "胸骨端" },
+        { "id": "acromial-end-of-clavicle", "label": "肩峰端" }
       ],
-      "answer": "superior-angle-of-scapula",
-      "why": "内側縁の上の端の角が、上角です。",
-      "wrong": "下角は下の端、上角は上の端の角です。",
-      "bone": "scapula",
+      "answer": "acromial-end-of-clavicle",
+      "why": "肩の側の平たい端が、肩峰端です。",
+      "wrong": "胸骨端はまん中の側、肩峰端は肩の側です。",
+      "bone": "clavicle",
       "scope": "single",
-      "view": "back",
-      "glow": ["superior-angle-of-scapula"]
+      "view": "above",
+      "glow": ["acromial-end-of-clavicle"]
     },
     {
       "id": "where",

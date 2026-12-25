@@ -1,0 +1,216 @@
+{
+  "id": "skull-base",
+  "revision": 1,
+  "boneId": "neurocranium",
+  "bones": ["occipital-bone", "skull"],
+  "title": "頭の後ろと底",
+  "minutes": 5,
+  "summary": "外後頭隆起・大後頭孔・後頭顆",
+  "goal": "後頭骨の外後頭隆起・大後頭孔・後頭顆を見分けて、頭が首にのる所が分かる",
+  "targetIds": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+  "contextIds": ["neurocranium", "occipital-bone", "atlas", "vertebral-column"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：ラムダ縫合",
+      "title": "前回の目印",
+      "cue": "前回はつなぎ目。斜め後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "coronal-suture", "label": "冠状縫合" },
+        { "id": "lambdoid-suture", "label": "ラムダ縫合" },
+        { "id": "sagittal-suture", "label": "矢状縫合" }
+      ],
+      "answer": "lambdoid-suture",
+      "why": "頭頂骨と後頭骨のあいだが、ラムダ縫合です。",
+      "wrong": "矢状縫合は、左右の頭頂骨のあいだです。",
+      "bone": "skull",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["lambdoid-suture"]
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "脳を入れる骨だけを見る",
+      "cue": "顔の骨を外して、後ろから見ています。光っているのが、後頭骨です。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["occipital-bone"],
+      "alt": [
+        { "id": "below", "label": "下から見る", "view": "below", "cue": "後頭骨は、頭の底まで回りこんでいます。" }
+      ],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "protuberance",
+      "kind": "landmark",
+      "targetId": "external-occipital-protuberance",
+      "title": "目印1　外後頭隆起",
+      "cue": "後頭骨の後ろの、まん中の出っ張りが「外後頭隆起」です。",
+      "touch": "頭の後ろのまん中を、首の方へなでて、出っ張りをさがしましょう。",
+      "memo": "外から分かる、後頭骨の盛り上がり。だから外後頭隆起。",
+      "more": ["首の後ろの筋や靱帯が付きます。出っ張り方は、人によってちがいます。"],
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["external-occipital-protuberance"]
+    },
+    {
+      "id": "foramen",
+      "kind": "landmark",
+      "targetId": "foramen-magnum",
+      "title": "目印2　大後頭孔",
+      "cue": "後頭骨の底の、大きな孔が「大後頭孔」です。光っているのは、孔の縁です。",
+      "memo": "頭の骨でいちばん大きな孔だから、「大」が付きます。",
+      "more": ["この孔で、脳が首の脊髄へ続きます。"],
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["foramen-magnum"]
+    },
+    {
+      "id": "q-protuberance",
+      "kind": "question",
+      "label": "外後頭隆起",
+      "title": "すぐに思い出す",
+      "cue": "後ろの斜め横から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "foramen-magnum", "label": "大後頭孔" },
+        { "id": "external-occipital-protuberance", "label": "外後頭隆起" }
+      ],
+      "answer": "external-occipital-protuberance",
+      "why": "後ろのまん中の出っ張りが、外後頭隆起です。",
+      "wrong": "大後頭孔は底の孔、外後頭隆起は後ろの出っ張りです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["external-occipital-protuberance"]
+    },
+    {
+      "id": "condyle",
+      "kind": "landmark",
+      "targetId": "occipital-condyle",
+      "title": "目印3　後頭顆",
+      "cue": "大後頭孔の両わきの、丸くふくらんだ所が「後頭顆」です。",
+      "memo": "大腿骨の内側顆と同じ「顆」。丸いふくらみです。",
+      "more": ["環椎の上にのって、頭を支えます。うなずく動きは、おもにここで起こります。"],
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["occipital-condyle"]
+    },
+    {
+      "id": "q-foramen",
+      "kind": "question",
+      "label": "大後頭孔",
+      "title": "もう1つ思い出す",
+      "cue": "後頭骨だけを、下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "occipital-condyle", "label": "後頭顆" },
+        { "id": "external-occipital-protuberance", "label": "外後頭隆起" },
+        { "id": "foramen-magnum", "label": "大後頭孔" }
+      ],
+      "answer": "foramen-magnum",
+      "why": "底の大きな孔が、大後頭孔です。",
+      "wrong": "後頭顆は孔の両わきのふくらみです。",
+      "bone": "occipital-bone",
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["foramen-magnum"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "大後頭孔の向きで、頭の底が分かります。",
+      "question": "大後頭孔が開いているのは、下と後ろのどちら？",
+      "askView": "right",
+      "options": [
+        { "id": "below", "label": "下（首の方）", "view": "below" },
+        { "id": "back", "label": "後ろ", "view": "back" }
+      ],
+      "answer": "below",
+      "why": "大後頭孔は下を向き、その下に首の椎骨が続きます。",
+      "after": { "correct": "後ろからも見て、孔が見えないことを確かめられます。", "wrong": "下と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["foramen-magnum"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": [],
+      "checks": ["find-protuberance", "name-foramen-magnum", "find-condyle"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "後ろに外後頭隆起、底に大後頭孔、その両わきに後頭顆。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["foramen-magnum", "occipital-condyle"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-protuberance",
+      "kind": "point",
+      "targetId": "external-occipital-protuberance",
+      "bone": "neurocranium",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "hint": "後頭骨の後ろの、まん中です。",
+      "feedback": "後頭骨の後ろの、まん中の出っ張りが外後頭隆起です。",
+      "generic": "外後頭隆起は、後頭骨の後ろの、まん中の出っ張りです。"
+    },
+    {
+      "id": "name-foramen-magnum",
+      "kind": "locate",
+      "targetId": "foramen-magnum",
+      "bone": "occipital-bone",
+      "view": "below",
+      "practiceViews": ["above"],
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っている縁は、何を囲んでいますか？",
+      "feedback": "大後頭孔です。この孔で、脳が脊髄へ続きます。",
+      "choices": ["foramen-magnum", "occipital-condyle", "external-occipital-protuberance"],
+      "confusions": {
+        "occipital-condyle": "後頭顆は、孔の両わきのふくらみです。光っているのは、孔の縁です。",
+        "external-occipital-protuberance": "外後頭隆起は、後ろの出っ張りです。光っているのは、底の孔の縁です。"
+      },
+      "generic": "光っている所が、孔の縁か、ふくらみかを確かめましょう。"
+    },
+    {
+      "id": "find-condyle",
+      "kind": "point",
+      "targetId": "occipital-condyle",
+      "bone": "occipital-bone",
+      "view": "below",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "hint": "大後頭孔の両わきです。右と左の、どちらでもかまいません。",
+      "feedback": "大後頭孔の両わきの丸いふくらみが後頭顆です。環椎の上にのります。",
+      "confusions": {
+        "external-occipital-protuberance": "そこは外後頭隆起です。後頭顆は、大後頭孔の両わきにあります。"
+      },
+      "generic": "後頭顆は、大後頭孔の両わきの、丸くふくらんだ所です。"
+    }
+  ]
+}

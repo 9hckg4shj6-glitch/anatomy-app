@@ -1,0 +1,222 @@
+{
+  "id": "mandible-parts",
+  "revision": 1,
+  "boneId": "mandible",
+  "bones": ["skull"],
+  "title": "下顎骨の目印",
+  "minutes": 6,
+  "summary": "下顎角・下顎頭・筋突起",
+  "goal": "下顎骨の下顎角・下顎頭・筋突起を見分けて、あごの関節をつくる所が分かる",
+  "targetIds": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+  "contextIds": ["mandible", "skull", "temporal-bone", "zygomatic-arch"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後頭顆",
+      "title": "前回の目印",
+      "cue": "前回は頭の底。下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "foramen-magnum", "label": "大後頭孔" },
+        { "id": "external-occipital-protuberance", "label": "外後頭隆起" },
+        { "id": "occipital-condyle", "label": "後頭顆" }
+      ],
+      "answer": "occipital-condyle",
+      "why": "大後頭孔の両わきのふくらみが、後頭顆です。",
+      "wrong": "大後頭孔は、2つの後頭顆のあいだの孔です。",
+      "bone": "occipital-bone",
+      "scope": "single",
+      "view": "below",
+      "closeUp": ["external-occipital-protuberance", "foramen-magnum", "occipital-condyle"],
+      "glow": ["occipital-condyle"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "下顎骨はどこ？",
+      "cue": "下顎骨は、下あごの骨です（光っている所）。口を開け閉めすると動きます。",
+      "more": ["頭の骨を右から見ています。次に、下顎骨だけを取り出して見ます。"],
+      "bone": "skull",
+      "scope": "single",
+      "view": "right",
+      "glow": ["mandible"],
+      "next": "下顎骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "前はUの字に曲がり、後ろは上へ立ち上がっています。立ち上がった先は、2つに分かれます。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "angle",
+      "kind": "landmark",
+      "targetId": "angle-of-mandible",
+      "title": "目印1　下顎角",
+      "cue": "下の縁が、上へ曲がるかどが「下顎角」です。",
+      "touch": "耳の下で、あごの骨のかど（えら）にさわりましょう。",
+      "memo": "下あごの「かど」だから、下顎角。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["angle-of-mandible"]
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-mandible",
+      "title": "目印2　下顎頭",
+      "cue": "2つに分かれた後ろの方の、先の丸い所が「下顎頭」です。",
+      "touch": "耳の孔のすぐ前に指を当て、口をゆっくり開け閉めしましょう。動く所です。",
+      "memo": "丸い端が「頭」。側頭骨と、あごの関節をつくります。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["head-of-mandible"],
+      "alt": [
+        { "id": "skull", "label": "頭の骨の中で見る", "bone": "skull", "view": "right", "closeUp": ["head-of-mandible", "external-acoustic-opening", "zygomatic-arch"], "cue": "外耳孔のすぐ前で、側頭骨のくぼみに入っています。" }
+      ]
+    },
+    {
+      "id": "q-angle",
+      "kind": "question",
+      "label": "下顎角",
+      "title": "すぐに思い出す",
+      "cue": "右からです。右の方が、顔の前です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-mandible", "label": "下顎頭" },
+        { "id": "angle-of-mandible", "label": "下顎角" }
+      ],
+      "answer": "angle-of-mandible",
+      "why": "下の縁が上へ曲がるかどが、下顎角です。",
+      "wrong": "下顎頭は上の端、下顎角は下のかどです。",
+      "scope": "single",
+      "view": "right",
+      "glow": ["angle-of-mandible"]
+    },
+    {
+      "id": "coronoid",
+      "kind": "landmark",
+      "targetId": "coronoid-process-of-mandible",
+      "title": "目印3　筋突起",
+      "cue": "2つに分かれた前の方の、うすくとがった突起が「筋突起」です。",
+      "memo": "かむ筋（側頭筋）が付くから、筋突起。",
+      "more": ["口を閉じているとき、筋突起は頬骨弓の内側にあります。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["coronoid-process-of-mandible"]
+    },
+    {
+      "id": "q-head",
+      "kind": "question",
+      "label": "下顎頭",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの斜め横から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "coronoid-process-of-mandible", "label": "筋突起" },
+        { "id": "angle-of-mandible", "label": "下顎角" },
+        { "id": "head-of-mandible", "label": "下顎頭" }
+      ],
+      "answer": "head-of-mandible",
+      "why": "後ろの方の、先の丸い所が下顎頭です。",
+      "wrong": "筋突起は前のとがった方、下顎頭は後ろの丸い方です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["head-of-mandible"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "2つの突起の並びで、前と後ろが分かります。",
+      "question": "下顎頭があるのは、筋突起の前と後ろのどちら？",
+      "askView": "front",
+      "options": [
+        { "id": "front", "label": "前（顔の側）", "view": "frontRight" },
+        { "id": "back", "label": "後ろ（耳の側）", "view": "backRight" }
+      ],
+      "answer": "back",
+      "why": "前が筋突起、後ろが下顎頭です。下顎頭は、耳のすぐ前にあります。",
+      "after": { "correct": "斜め前からも見て、2つの並びを確かめられます。", "wrong": "斜め前と斜め後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["head-of-mandible"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": [],
+      "checks": ["name-mandible-head", "find-angle", "find-coronoid"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "下のかどが下顎角。上は2つに分かれて、前が筋突起、後ろが下顎頭。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "glow": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-mandible-head",
+      "kind": "locate",
+      "targetId": "head-of-mandible",
+      "view": "right",
+      "practiceViews": ["backRight"],
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "prompt": "光ったところの名前は？",
+      "hint": "前のとがった方ですか？　後ろの丸い方ですか？",
+      "feedback": "下顎頭です。側頭骨と、あごの関節をつくります。",
+      "choices": ["head-of-mandible", "coronoid-process-of-mandible", "angle-of-mandible"],
+      "confusions": {
+        "coronoid-process-of-mandible": "筋突起は、前のうすくとがった方です。光っているのは、後ろの丸い方です。",
+        "angle-of-mandible": "下顎角は、下の縁のかどです。光っているのは、上の端です。"
+      },
+      "generic": "上の2つの突起のうち、前と後ろのどちらかを確かめましょう。"
+    },
+    {
+      "id": "find-angle",
+      "kind": "point",
+      "targetId": "angle-of-mandible",
+      "view": "right",
+      "practiceViews": ["backRight"],
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "hint": "えらと呼ぶ、下のかどです。",
+      "feedback": "下の縁が上へ曲がるかどが下顎角です。",
+      "generic": "下顎角は、下の縁が上へ曲がるかどです。"
+    },
+    {
+      "id": "find-coronoid",
+      "kind": "point",
+      "targetId": "coronoid-process-of-mandible",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["angle-of-mandible", "head-of-mandible", "coronoid-process-of-mandible"],
+      "hint": "上の2つの突起のうち、前の方です。",
+      "feedback": "前の、うすくとがった突起が筋突起です。側頭筋が付きます。",
+      "confusions": {
+        "head-of-mandible": "そこは下顎頭です。筋突起は、その前のとがった方です。"
+      },
+      "generic": "筋突起は、上の2つの突起のうち、前のうすくとがった方です。"
+    }
+  ]
+}

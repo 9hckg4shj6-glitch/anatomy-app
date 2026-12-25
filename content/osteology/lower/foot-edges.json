@@ -1,0 +1,224 @@
+{
+  "id": "foot-edges",
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "bones": ["metatarsals"],
+  "title": "足の内側と外側の目印",
+  "minutes": 5,
+  "summary": "舟状骨粗面・第5中足骨粗面・中足骨頭",
+  "goal": "足の縁でさわれる舟状骨粗面と第5中足骨粗面、足の裏で体重を受ける中足骨頭を見分けられる",
+  "targetIds": ["tuberosity-of-navicular", "tuberosity-of-fifth-metatarsal", "head-of-metatarsal"],
+  "contextIds": ["tarsal-bones", "navicular", "metatarsals", "phalanges-foot"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：距骨滑車",
+      "title": "前回の目印",
+      "cue": "前回は足首。前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "trochlea-of-talus", "label": "距骨滑車" },
+        { "id": "sustentaculum-tali", "label": "載距突起" },
+        { "id": "calcaneal-tuberosity", "label": "踵骨隆起" }
+      ],
+      "answer": "trochlea-of-talus",
+      "why": "距骨の上のなめらかな関節面が、距骨滑車です。",
+      "wrong": "踵骨隆起は後ろ、距骨滑車は上の面です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["trochlea-of-talus"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "足の骨を見わたす",
+      "cue": "右の足を、前の上から見ます。足根骨の前に、中足骨が5本並びます。",
+      "more": ["画面の右が、親指の側です。"],
+      "scope": "around",
+      "view": "above",
+      "closeUp": ["tuberosity-of-navicular", "sustentaculum-tali", "trochlea-of-talus", "head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": [],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "navicular",
+      "kind": "landmark",
+      "targetId": "tuberosity-of-navicular",
+      "title": "目印1　舟状骨粗面",
+      "cue": "舟状骨の、内側へ出た所が「舟状骨粗面」です。",
+      "touch": "内くるぶしの斜め前の下で、土踏まずの上の出っ張りにさわりましょう。",
+      "memo": "土踏まずの上にある粗面。足の内側の目印です。",
+      "more": ["土踏まずを引き上げる筋（後脛骨筋）の腱が付きます。"],
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["tuberosity-of-navicular", "sustentaculum-tali", "trochlea-of-talus"],
+      "glow": ["tuberosity-of-navicular"]
+    },
+    {
+      "id": "fifth",
+      "kind": "landmark",
+      "targetId": "tuberosity-of-fifth-metatarsal",
+      "title": "目印2　第5中足骨粗面",
+      "cue": "小指の中足骨の、根もとの出っ張りが「第5中足骨粗面」です。",
+      "touch": "足の外側の縁をたどり、まん中あたりの出っ張りにさわりましょう。",
+      "memo": "中足骨は、親指から数えて第1〜第5。小指の側が第5です。",
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": ["tuberosity-of-fifth-metatarsal"],
+      "alt": [
+        { "id": "around", "label": "足の中で見る", "scope": "around", "view": "right", "cue": "足の外側の縁の、まん中あたりに出ています。" }
+      ]
+    },
+    {
+      "id": "q-navicular",
+      "kind": "question",
+      "label": "舟状骨粗面",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "tuberosity-of-fifth-metatarsal", "label": "第5中足骨粗面" },
+        { "id": "tuberosity-of-navicular", "label": "舟状骨粗面" }
+      ],
+      "answer": "tuberosity-of-navicular",
+      "why": "舟状骨の内側へ出た所が、舟状骨粗面です。",
+      "wrong": "第5中足骨粗面は、足の外側にあります。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["tuberosity-of-navicular", "sustentaculum-tali", "trochlea-of-talus"],
+      "glow": ["tuberosity-of-navicular"]
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-metatarsal",
+      "title": "目印3　中足骨頭",
+      "cue": "中足骨の、趾の側の丸い端が「中足骨頭」です。5本とも、同じ所にあります。",
+      "touch": "足の裏の、親指の付け根のふくらみを押してみましょう。奥の固い所です。",
+      "memo": "手の中手骨頭と同じ。先の丸い端が頭です。",
+      "more": ["立つと、体重はかかとと中足骨頭にかかります。"],
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": ["head-of-metatarsal"]
+    },
+    {
+      "id": "q-fifth",
+      "kind": "question",
+      "label": "第5中足骨粗面",
+      "title": "もう1つ思い出す",
+      "cue": "中足骨を、外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-metatarsal", "label": "中足骨頭" },
+        { "id": "tuberosity-of-navicular", "label": "舟状骨粗面" },
+        { "id": "tuberosity-of-fifth-metatarsal", "label": "第5中足骨粗面" }
+      ],
+      "answer": "tuberosity-of-fifth-metatarsal",
+      "why": "小指の中足骨の根もとの出っ張りが、第5中足骨粗面です。",
+      "wrong": "中足骨頭は趾の側、粗面は根もとの側にあります。",
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": ["tuberosity-of-fifth-metatarsal"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "舟状骨粗面で、足の内側が分かります。",
+      "question": "舟状骨粗面があるのは、親指の側と小指の側のどちら？",
+      "askView": "back",
+      "options": [
+        { "id": "medial", "label": "親指の側（内側）", "view": "left" },
+        { "id": "lateral", "label": "小指の側（外側）", "view": "right" }
+      ],
+      "answer": "medial",
+      "why": "舟状骨粗面は、足の内側の土踏まずの上にあります。",
+      "after": { "correct": "外側からも見て、舟状骨粗面が見えないことを確かめられます。", "wrong": "内側と外側から見くらべてみましょう。" },
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["tuberosity-of-navicular", "sustentaculum-tali", "trochlea-of-talus"],
+      "glow": ["tuberosity-of-navicular"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": [],
+      "checks": ["find-navicular-tuberosity", "name-fifth-tuberosity", "find-metatarsal-head"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側の縁に舟状骨粗面、外側の縁に第5中足骨粗面。趾の付け根に、中足骨頭。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "bone": "metatarsals",
+      "scope": "single",
+      "view": "above",
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "glow": ["tuberosity-of-fifth-metatarsal", "head-of-metatarsal"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-navicular-tuberosity",
+      "kind": "point",
+      "targetId": "tuberosity-of-navicular",
+      "bone": "tarsal-bones",
+      "view": "frontLeft",
+      "practiceViews": ["left"],
+      "closeUp": ["tuberosity-of-navicular", "sustentaculum-tali", "trochlea-of-talus"],
+      "hint": "足の内側で、いちばん出た所です。",
+      "feedback": "舟状骨の内側へ出た所が舟状骨粗面です。",
+      "confusions": {
+        "sustentaculum-tali": "そこは載距突起です。舟状骨粗面は、その前の出っ張りです。"
+      },
+      "generic": "舟状骨粗面は、距骨のすぐ前の骨の、内側へ出た所です。"
+    },
+    {
+      "id": "name-fifth-tuberosity",
+      "kind": "locate",
+      "targetId": "tuberosity-of-fifth-metatarsal",
+      "view": "backRight",
+      "practiceViews": ["right"],
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "prompt": "光ったところの名前は？",
+      "hint": "趾の側の端ですか？　根もとの側ですか？",
+      "feedback": "第5中足骨粗面です。小指の中足骨の、根もとの出っ張りです。",
+      "choices": ["tuberosity-of-fifth-metatarsal", "head-of-metatarsal", "tuberosity-of-navicular"],
+      "confusions": {
+        "head-of-metatarsal": "中足骨頭は、趾の側の丸い端です。光っているのは、根もとの出っ張りです。",
+        "tuberosity-of-navicular": "舟状骨粗面は、足の内側にあります。光っているのは、小指の側の中足骨です。"
+      },
+      "generic": "光っている所が、趾の側か根もとの側かを確かめましょう。"
+    },
+    {
+      "id": "find-metatarsal-head",
+      "kind": "point",
+      "targetId": "head-of-metatarsal",
+      "view": "front",
+      "practiceViews": ["above"],
+      "closeUp": ["head-of-metatarsal", "tuberosity-of-fifth-metatarsal"],
+      "hint": "趾の側の、丸い端です。5本のどれでもかまいません。",
+      "feedback": "中足骨の、趾の側の丸い端が中足骨頭です。",
+      "confusions": {
+        "tuberosity-of-fifth-metatarsal": "そこは第5中足骨粗面です。中足骨頭は、反対の趾の側の端です。"
+      },
+      "generic": "中足骨頭は、趾の側の丸い端です。"
+    }
+  ]
+}

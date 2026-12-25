@@ -3,7 +3,7 @@ import path from "node:path";
 import indexJson from "../content/osteology/index.json";
 import scapulaJson from "../content/osteology/upper/scapula.json";
 import { pins, termById } from "../src/content";
-import { catalog, checkBone, checksOf, entryOf, isLessonId, isMainEntry, lessonBones, lessonMatches, lessonProblems, loadLesson, NAMES_MAX, nextEntry, regions, stepTargets, wordName } from "../src/osteology/catalog";
+import { catalog, checkBone, checksOf, entryOf, isLessonId, isMainEntry, lessonBones, lessonMatches, lessonProblems, loadLesson, NAMES_MAX, nextEntry, regions, stepTargets, targetBone, wordName } from "../src/osteology/catalog";
 import { PAINT } from "../src/osteology/scene";
 import { boneWords, charOf } from "../src/osteology/words";
 import type { Lesson } from "../src/osteology/types";
@@ -46,7 +46,7 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("どの骨の授業も: 目印はその骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
+  it("どの骨の授業も: 目印は授業で見せる骨の部位でピンがあり、目印ごとに見る節と問題が1つずつ。練習の向きは授業の向きと違う", async () => {
     for (const entry of catalog) {
       if (entry.primer || entry.kind) continue;
       const { lesson } = await loadLesson(entry.id);
@@ -54,7 +54,8 @@ describe("骨学の学習の教材", () => {
       expect(lesson!.targetIds.length, entry.id).toBeGreaterThanOrEqual(2);
       expect(lesson!.targetIds.length, entry.id).toBeLessThanOrEqual(4);
       for (const id of lesson!.targetIds) {
-        expect(termById.get(id)?.of, id).toBe(entry.boneId);
+        expect(termById.get(id)?.of, id).toBeTruthy();
+        expect(lessonBones(lesson!), id).toContain(targetBone(lesson!, id));
         expect(pins[id], id).toBeTruthy();
         expect(lesson!.steps.filter((step) => step.kind === "landmark" && step.targetId === id).length, id).toBe(1);
         expect(checksOf(lesson!).filter((check) => check.targetId === id).length, id).toBe(1);
@@ -84,18 +85,18 @@ describe("骨学の学習の教材", () => {
   it("骨から選ぶ: 骨・目印の名前、読み（ローマ字も）、英語で探せる", () => {
     const ids = (query: string) => catalog.filter((entry) => lessonMatches(entry, query)).map((entry) => entry.id);
     expect(ids("")).toEqual(catalog.map((entry) => entry.id));
-    // 骨を見分けるのレッスン（肩甲棘と肩峰）も、目印の名前で出る
-    expect(ids("肩峰")).toEqual(["scapula-processes", "compare-scapula"]);
-    expect(ids("けんぽう")).toEqual(["scapula-processes", "compare-scapula"]);
-    expect(ids("ケンポウ")).toEqual(["scapula-processes", "compare-scapula"]);
-    expect(ids("kenpou")).toEqual(["scapula-processes", "compare-scapula"]);
+    // 骨を見分けるのレッスン（肩甲棘と肩峰）も、目印の名前で出る（鎖骨の両端は「肩峰端」で当たる）
+    expect(ids("肩峰")).toEqual(["scapula-processes", "clavicle-ends", "compare-scapula"]);
+    expect(ids("けんぽう")).toEqual(["scapula-processes", "clavicle-ends", "compare-scapula"]);
+    expect(ids("ケンポウ")).toEqual(["scapula-processes", "clavicle-ends", "compare-scapula"]);
+    expect(ids("kenpou")).toEqual(["scapula-processes", "clavicle-ends", "compare-scapula"]);
     expect(ids("Acromion")).toEqual(["scapula-processes", "compare-scapula"]);
     // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
     // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
     expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
     expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "femur-upper", "femur-lower", "compare-joints"]);
-    expect(ids("舟状骨")).toEqual(["hand-near", "hand", "foot-back", "foot"]);
-    expect(ids("navicular")).toEqual(["foot-back", "foot"]);
+    expect(ids("舟状骨")).toEqual(["hand-near", "hand", "foot-back", "foot", "hand-landmarks", "foot-edges"]);
+    expect(ids("navicular")).toEqual(["foot-back", "foot", "foot-edges"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows"]);
     expect(ids("上後腸骨棘")).toEqual(["words-read"]);

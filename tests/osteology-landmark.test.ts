@@ -1,11 +1,12 @@
 import { describe, expect, it } from "vitest";
 // @ts-expect-error 型の無い node のスクリプト
 import { audit, loadData, orderProblems } from "../scripts/audit-osteology.mjs";
-import { termById } from "../src/content";
-import { catalog, loadLesson } from "../src/osteology/catalog";
+import { pins, termById } from "../src/content";
+import { hitsPin, type Vec3 } from "../src/landmarks";
+import { catalog, checkBone, lessonProblems, loadLesson, targetBone } from "../src/osteology/catalog";
 import type { Lesson } from "../src/osteology/types";
 
-/** 骨ごとの目印のレッスン10本（理解を深めるの「肩と腕の骨の目印」「骨盤と脚の骨の目印」。書き方の決まりは docs/骨学の教え方.md） */
+/** 骨ごとの目印のレッスン26本（理解を深めるの「肩と腕」「骨盤と脚」「背骨」「頭」の骨の目印。書き方の決まりは docs/骨学の教え方.md） */
 const lessons: Lesson[] = [];
 for (const entry of catalog.filter((other) => !other.kind && !other.primer)) lessons.push((await loadLesson(entry.id)).lesson!);
 const byLesson = (id: string) => lessons.find((lesson) => lesson.id === id)!;
@@ -22,17 +23,42 @@ const BEFORE: Record<string, string> = {
   "femur-lower": "knee patellar medial lateral fossa orient recall wrap",
   "hip-parts": "where shape ilium ischium pubis join orient recall wrap",
   "hip-outer": "outside acetabulum obturator crest orient recall wrap",
+  "clavicle-ends": "where shape sternal acromial orient recall wrap",
+  "radius-landmarks": "where shape head tuberosity styloid orient recall wrap",
+  "ulna-landmarks": "where shape olecranon coronoid head orient recall wrap",
+  "hand-landmarks": "where metacarpal-head scaphoid hook orient recall wrap",
+  "tibia-upper": "where shape medial lateral tuberosity orient recall wrap",
+  "fibula-ankle": "where shape head lateral medial recall wrap",
+  "foot-heel": "where tuberosity sustentaculum trochlea orient recall wrap",
+  "foot-edges": "where navicular fifth head orient recall wrap",
+  "vertebra-parts": "where body arch foramen spinous orient recall wrap",
+  "vertebra-processes": "shape transverse superior inferior recall wrap",
+  "atlas-axis": "where anterior posterior dens recall wrap",
+  "skull-front": "shape orbit piriform mental recall wrap",
+  "skull-side": "shape arch acoustic mastoid orient recall wrap",
+  "skull-sutures": "shape coronal sagittal lambdoid recall wrap",
+  "skull-base": "shape protuberance foramen condyle orient recall wrap",
+  "mandible-parts": "where shape angle head coronoid orient recall wrap",
 };
 
 /** からだの外からさわれる目印だけに「さわる」がある（ほかは、深い・筋の下・確かでない） */
 const TOUCH = [
   "spine-of-scapula", "inferior-angle-of-scapula", "acromion", "coracoid-process", "medial-border-of-scapula", "greater-tubercle",
   "greater-trochanter", "medial-condyle-of-femur", "lateral-condyle-of-femur", "ilium", "ischium", "pubis", "iliac-crest",
+  // 鎖骨・前腕・手
+  "sternal-end-of-clavicle", "acromial-end-of-clavicle", "head-of-radius", "radial-styloid-process", "olecranon", "head-of-ulna",
+  "head-of-metacarpal", "tubercle-of-scaphoid",
+  // 下腿・足
+  "medial-condyle-of-tibia", "tibial-tuberosity", "head-of-fibula", "lateral-malleolus", "medial-malleolus", "calcaneal-tuberosity",
+  "tuberosity-of-navicular", "tuberosity-of-fifth-metatarsal", "head-of-metatarsal",
+  // 背骨・頭
+  "spinous-process", "orbit", "mental-protuberance", "zygomatic-arch", "mastoid-process", "external-occipital-protuberance",
+  "angle-of-mandible", "head-of-mandible",
 ];
 
 const sentences = (text: string) => text.split("。").filter(Boolean);
 
-describe("目印のレッスン10本を教え方の型に", () => {
+describe("目印のレッスン26本を教え方の型に", () => {
   it("前からある節の順と ID・revision は変えず、足したのは問いの節だけ", () => {
     expect(lessons.map((lesson) => lesson.id).sort()).toEqual(Object.keys(BEFORE).sort());
     for (const lesson of lessons) {
@@ -106,8 +132,44 @@ describe("目印のレッスン10本を教え方の型に", () => {
     }
   });
 
-  it("前回の1問は、前のレッスンの骨を見せられる（上腕骨の初めに肩甲骨、大腿骨の初めに上腕骨、寛骨の初めに大腿骨）", () => {
+  it("前回の1問は、前のレッスンの骨を見せられる（上腕骨の初めに鎖骨、大腿骨の初めに手根骨、寛骨の初めに大腿骨）", () => {
     const bones = ["humerus-upper", "femur-upper", "hip-parts"].map((id) => byLesson(id).steps[0].bone);
-    expect(bones).toEqual(["scapula", "humerus", "femur"]);
+    expect(bones).toEqual(["clavicle", "carpal-bones", "femur"]);
+  });
+
+  it("問題の bone（見せる骨）: まとまりの中の1本（第3腰椎）や頭蓋の中で問える。授業の骨だけで、目印の骨と部品が重なるもの", () => {
+    const vertebra = byLesson("vertebra-parts"), side = byLesson("skull-side"), sound = byLesson("humerus-upper");
+    expect(vertebra.checks.map(checkBone)).toEqual(vertebra.checks.map(() => "third-lumbar-vertebra"));
+    expect(termById.get("external-acoustic-opening")!.of).toBe("temporal-bone");
+    expect(targetBone(side, "external-acoustic-opening")).toBe("skull");
+    // 書かなければ目印の骨
+    expect(targetBone(sound, "head-of-humerus")).toBe("humerus");
+    const bad = structuredClone(side);
+    bad.checks[0].bone = "femur";
+    expect(lessonProblems(bad).join("\n")).toContain("見せる骨が授業の骨に無い: femur");
+    // 授業の骨に足しても、部品が重ならなければ build の検査が見つける
+    type Row = { entry: { id: string }; lesson: Lesson };
+    const data = loadData();
+    const lesson = (data.lessons as Row[]).find((row) => row.entry.id === "skull-side")!.lesson;
+    lesson.bones = [...(lesson.bones ?? []), "femur"];
+    lesson.checks[0].bone = "femur";
+    expect(audit(data).errors.join("\n")).toMatch(/見せる骨 femur に、目印の骨 .* の部品が無い/);
+  });
+
+  it("目印のピンの範囲: となりの目印にかからない（筋突起と下顎頭、乳様突起と外耳孔、椎体と椎弓）", () => {
+    const center = (id: string) => pins[id].region!.c as Vec3;
+    // 筋突起の範囲に下顎頭の先を入れない（前は下顎頭まで光っていた）
+    expect(hitsPin(center("head-of-mandible"), pins["coronoid-process-of-mandible"], 0)).toBe(false);
+    // 乳様突起は外耳孔の後ろの下で、先まで 3cm も離れない
+    const ear = pins["external-acoustic-opening"].at[0], mastoid = pins["mastoid-process"].at[0];
+    expect(mastoid[2]).toBeLessThan(ear[2]);
+    expect(mastoid[1]).toBeLessThan(ear[1]);
+    expect(ear[2] - mastoid[2]).toBeLessThan(0.03);
+    // 椎体は前、椎弓は後ろ
+    expect(center("vertebral-body")[2]).toBeGreaterThan(center("vertebral-arch")[2]);
+    expect(hitsPin(center("vertebral-body"), pins["vertebral-arch"], 0)).toBe(false);
+    // 頬骨弓は、ピンの4点の間も切れずに入る
+    const arch = pins["zygomatic-arch"].at;
+    for (let i = 1; i < arch.length; i++) expect(hitsPin([0, 1, 2].map((k) => (arch[i - 1][k] + arch[i][k]) / 2) as Vec3, pins["zygomatic-arch"], 0)).toBe(true);
   });
 });

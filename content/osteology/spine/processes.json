@@ -1,0 +1,203 @@
+{
+  "id": "vertebra-processes",
+  "revision": 1,
+  "boneId": "sixth-thoracic-vertebra",
+  "bones": ["third-lumbar-vertebra", "lumbar-vertebrae"],
+  "title": "椎骨の横と上下の突起",
+  "minutes": 5,
+  "summary": "横突起と、上下の関節突起",
+  "goal": "椎弓から出る横突起・上関節突起・下関節突起を、出る向きで見分けられる",
+  "targetIds": ["transverse-process", "superior-articular-process", "inferior-articular-process"],
+  "contextIds": ["sixth-thoracic-vertebra", "third-lumbar-vertebra", "thoracic-vertebrae", "lumbar-vertebrae", "ribs", "spinous-process", "vertebral-body"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：椎弓",
+      "title": "前回の目印",
+      "cue": "前回は腰の椎骨。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "spinous-process", "label": "棘突起" },
+        { "id": "vertebral-body", "label": "椎体" },
+        { "id": "vertebral-arch", "label": "椎弓" }
+      ],
+      "answer": "vertebral-arch",
+      "why": "椎体の後ろの、弓の形の所が椎弓です。",
+      "wrong": "棘突起は、椎弓から後ろへのびる突起です。",
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "back",
+      "glow": ["vertebral-arch"]
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "胸の椎骨を見る",
+      "cue": "胸の椎骨の1つ（第6胸椎）です。椎弓から、いくつもの突起が出ています。",
+      "more": ["後ろへのびるのが、前回学んだ棘突起です。胸の椎骨では、下へかたむいています。"],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "alt": [
+        { "id": "spinous", "label": "棘突起を光らせる", "view": "right", "glow": ["spinous-process"], "bone": "third-lumbar-vertebra", "cue": "腰の椎骨の棘突起です。胸の椎骨より短く、まっすぐ後ろへ出ます。" }
+      ],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "transverse",
+      "kind": "landmark",
+      "targetId": "transverse-process",
+      "title": "目印1　横突起",
+      "cue": "椎弓から、左右へ出た突起が「横突起」です。",
+      "memo": "横へ出るから横突起。後ろへ出るのは棘突起です。",
+      "more": ["胸の椎骨では、横突起の先に肋骨が付きます。", "腰の椎骨で横へ長く出ているのは、肋骨にあたる突起（肋骨突起）で、名前がちがいます。"],
+      "scope": "single",
+      "view": "back",
+      "glow": ["transverse-process"]
+    },
+    {
+      "id": "superior",
+      "kind": "landmark",
+      "targetId": "superior-articular-process",
+      "title": "目印2　上関節突起",
+      "cue": "腰の椎骨です。椎弓から上へ出た突起が「上関節突起」です。",
+      "memo": "上の椎骨と関節をつくるから、上関節突起。",
+      "more": ["左右に1つずつあります。"],
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": ["superior-articular-process"]
+    },
+    {
+      "id": "q-transverse",
+      "kind": "question",
+      "label": "横突起",
+      "title": "すぐに思い出す",
+      "cue": "胸の椎骨を、斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "superior-articular-process", "label": "上関節突起" },
+        { "id": "spinous-process", "label": "棘突起" },
+        { "id": "transverse-process", "label": "横突起" }
+      ],
+      "answer": "transverse-process",
+      "why": "左右へ出た突起が、横突起です。",
+      "wrong": "棘突起はまん中から後ろへ、横突起は左右へ出ます。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["transverse-process"]
+    },
+    {
+      "id": "inferior",
+      "kind": "landmark",
+      "targetId": "inferior-articular-process",
+      "title": "目印3　下関節突起",
+      "cue": "椎弓から下へ出た突起が「下関節突起」です。",
+      "memo": "上関節突起と組になる、下向きの突起です。",
+      "more": ["下の椎骨の上関節突起と、関節をつくります。左右に1つずつあります。"],
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": ["inferior-articular-process"],
+      "alt": [
+        { "id": "stack", "label": "上下の椎骨と見る", "bone": "lumbar-vertebrae", "view": "backRight", "glow": ["superior-articular-process", "inferior-articular-process"], "cue": "積み重なると、上と下の椎骨の関節突起が向き合います。" }
+      ]
+    },
+    {
+      "id": "q-superior",
+      "kind": "question",
+      "label": "上関節突起",
+      "title": "もう1つ思い出す",
+      "cue": "腰の椎骨を、斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "inferior-articular-process", "label": "下関節突起" },
+        { "id": "superior-articular-process", "label": "上関節突起" },
+        { "id": "transverse-process", "label": "横突起" }
+      ],
+      "answer": "superior-articular-process",
+      "why": "上へ出た関節突起が、上関節突起です。",
+      "wrong": "下関節突起は下へ、上関節突起は上へ出ます。",
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": ["superior-articular-process"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": [],
+      "checks": ["find-transverse", "name-superior-articular", "find-inferior-articular"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "左右へ横突起、上へ上関節突起、下へ下関節突起。棘突起は、まん中から後ろへ。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "bone": "third-lumbar-vertebra",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "glow": ["superior-articular-process", "inferior-articular-process"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-transverse",
+      "kind": "point",
+      "targetId": "transverse-process",
+      "bone": "sixth-thoracic-vertebra",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "hint": "左右へ出た突起です。右と左の、どちらでもかまいません。",
+      "feedback": "椎弓から左右へ出た突起が横突起です。",
+      "generic": "横突起は、左右へ出た突起です。まん中の突起は、棘突起です。"
+    },
+    {
+      "id": "name-superior-articular",
+      "kind": "locate",
+      "targetId": "superior-articular-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "prompt": "光ったところの名前は？",
+      "hint": "上へ出ていますか？　下へ出ていますか？",
+      "feedback": "上関節突起です。上の椎骨と関節をつくります。",
+      "choices": ["superior-articular-process", "inferior-articular-process", "spinous-process"],
+      "confusions": {
+        "inferior-articular-process": "下関節突起は、下へ出ています。光っているのは、上へ出た突起です。",
+        "spinous-process": "棘突起は、まん中から後ろへのびます。光っているのは、上へ出た突起です。"
+      },
+      "generic": "光っている突起が、上・下・後ろのどこへ出ているかを確かめましょう。"
+    },
+    {
+      "id": "find-inferior-articular",
+      "kind": "point",
+      "targetId": "inferior-articular-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": ["left"],
+      "closeUp": ["spinous-process", "superior-articular-process", "inferior-articular-process"],
+      "hint": "椎弓から、下へ出た突起です。",
+      "feedback": "椎弓から下へ出た突起が下関節突起です。下の椎骨と関節をつくります。",
+      "confusions": {
+        "superior-articular-process": "そこは上関節突起です。下関節突起は、反対の下へ出た突起です。",
+        "spinous-process": "そこは棘突起です。下関節突起は、その前の下へ出た突起です。"
+      },
+      "generic": "下関節突起は、椎弓から下へ出た突起です。"
+    }
+  ]
+}

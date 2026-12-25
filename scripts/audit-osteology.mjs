@@ -168,7 +168,11 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
   const tour = lesson.kind === "tour";
   // 全身をめぐるレッスンで3Dに出す語（色分け・目印・寄せる語）は、3Dの部品がある
   const drawn = (id) => !modelTerms || modelTerms.has(id);
-  if (lesson.bones && lesson.kind !== "words" && lesson.kind !== "compare") out.push("bones は、ことば・見分けるのレッスンだけ");
+  if (lesson.bones && tour) out.push("bones は、全身をめぐるレッスンには書かない（骨の語なら何でも見せられる）");
+  // 目印を見せる骨（問題に bone があればその骨。src/osteology/catalog.ts の targetBone と同じ）
+  const targetBone = (id) => lesson.checks.find((c) => c.targetId === id)?.bone ?? boneOf(id);
+  // 見せる骨と目印の骨の3Dの部品が重なる（第3腰椎と腰椎、頭蓋と側頭骨）
+  const overlaps = (shown, own) => !modelElements || (modelElements.get(shown) ?? []).some((e) => (modelElements.get(own) ?? []).includes(e));
   for (const id of bones) if (!known(id) || byId.get(id).of) out.push(`骨の語が無い: ${id}`);
   for (const id of [...lesson.targetIds, ...lesson.contextIds]) if (!known(id)) out.push(`語が無い: ${id}`);
   for (const id of lesson.targetIds) {
@@ -180,7 +184,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
       if (!drawn(id)) out.push(`${id}: 3Dの部品が無い`);
       continue;
     }
-    if (term.of ? !bones.includes(term.of) : !bones.includes(id)) out.push(`${id} は ${bones.join("・")} の部位ではない`);
+    if (term.of ? !bones.includes(targetBone(id)) : !bones.includes(id)) out.push(`${id} は ${bones.join("・")} の部位ではない`);
     else if (term.of && !pins[id]) out.push(`${id} にピンが無い`);
     // 骨1本の目印（見分けるの「橈骨」）は、光らせて名前を選ぶ問題だけ（骨1本にはピンが無い）
     if (!term.of && lesson.checks.some((c) => c.targetId === id && c.kind === "point")) out.push(`${id}: 骨1本の目印は名前を選ぶ問題だけ`);
@@ -310,6 +314,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (check.kind === "point" && check.closeUp?.length === 1 && check.closeUp[0] === check.targetId) out.push(`${check.id}: 寄せる語が正解だけ（答えが分かる）`);
     if (!check.hint || !check.feedback || !check.generic) out.push(`${check.id}: ヒント・正解の根拠・まちがいの説明のどれかが無い`);
     if (!["point", "locate", "ja2en", "en2ja"].includes(check.kind)) out.push(`${check.id}: 問題の種類の名前が無い: ${check.kind}`);
+    if (check.bone && (tour || !bones.includes(check.bone))) out.push(`${check.id}: 見せる骨が授業の骨に無い: ${check.bone}`);
+    else if (check.bone && !overlaps(check.bone, boneOf(check.targetId))) out.push(`${check.id}: 見せる骨 ${check.bone} に、目印の骨 ${boneOf(check.targetId)} の部品が無い`);
     out.push(...shows(check));
     if (check.lang && (check.lang !== "en" || (check.kind !== "point" && check.kind !== "locate"))) out.push(`${check.id}: lang は en で、名前→位置・位置→名前だけ`);
     if ((check.scope || check.focus || check.side) && !tour) out.push(`${check.id}: 問題の範囲（scope・focus・side）は全身をめぐるレッスンだけ`);
@@ -322,7 +328,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     }
     for (const id of Object.keys(check.confusions ?? {})) {
       if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
-      else if (tour ? !known(id) : byId.get(id)?.of !== boneOf(check.targetId)) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
+      else if (tour ? !known(id) : check.bone || lesson.bones ? !byId.get(id)?.of || !bones.some((b) => b === byId.get(id).of || overlaps(b, byId.get(id).of)) : byId.get(id)?.of !== boneOf(check.targetId)) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
     }
   }
   // 切りかえで薄くする語

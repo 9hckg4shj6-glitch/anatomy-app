@@ -12,23 +12,23 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：上腕骨滑車",
+      "label": "前回：有鈎骨鈎",
       "title": "前回の目印",
-      "cue": "前回は上腕骨の下の端。前から見ています。",
+      "cue": "前回は手。手のひらの側からです。",
       "question": "光っている所の名前は？",
       "options": [
-        { "id": "capitulum-of-humerus", "label": "上腕骨小頭" },
-        { "id": "trochlea-of-humerus", "label": "上腕骨滑車" },
-        { "id": "olecranon-fossa", "label": "肘頭窩" }
+        { "id": "tubercle-of-scaphoid", "label": "舟状骨結節" },
+        { "id": "head-of-metacarpal", "label": "中手骨頭" },
+        { "id": "hook-of-hamate", "label": "有鈎骨鈎" }
       ],
-      "answer": "trochlea-of-humerus",
-      "why": "内側の、まん中がくびれた関節面が上腕骨滑車です。",
-      "wrong": "小頭は外側（親指の側）、滑車は内側（小指の側）です。",
-      "bone": "humerus",
+      "answer": "hook-of-hamate",
+      "why": "小指の側の、手のひらの側へのびたかぎが有鈎骨鈎です。",
+      "wrong": "舟状骨結節は親指の側、有鈎骨鈎は小指の側です。",
+      "bone": "carpal-bones",
       "scope": "single",
       "view": "front",
-      "closeUp": ["capitulum-of-humerus", "trochlea-of-humerus", "medial-epicondyle-of-humerus", "lateral-epicondyle-of-humerus"],
-      "glow": ["trochlea-of-humerus"]
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["hook-of-hamate"]
     },
     {
       "id": "where",

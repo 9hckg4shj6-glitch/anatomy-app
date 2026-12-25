@@ -64,7 +64,7 @@
     { "term": "foramen-magnum", "than": "external-occipital-protuberance", "dir": "anterior", "why": "大後頭孔（foramen magnum）は頭蓋底（cranial base）の後頭骨（occipital bone）にあり、外後頭隆起（external occipital protuberance）はその後ろ上。" },
     { "term": "infra-orbital-foramen", "than": "supra-orbital-foramen", "dir": "inferior", "why": "眼窩（orbit）の上縁（superior border）に眼窩上孔（supra-orbital foramen）（前頭骨（frontal bone））、下縁（inferior border）の下に眼窩下孔（infra-orbital foramen）（上顎骨（maxilla））。" },
     { "term": "zygomatic-arch", "than": "external-acoustic-opening", "dir": "anterior", "why": "頬骨弓（zygomatic arch）は外耳孔（external acoustic opening）の前から頬（cheek）へのびる。" },
-    { "term": "mastoid-process", "than": "external-acoustic-opening", "dir": "posterior", "why": "乳様突起（mastoid process）は外耳孔（external acoustic opening）の後ろ下にあり、耳（ear）の後ろで触れる。" },
+    { "term": "mastoid-process", "than": "head-of-mandible", "dir": "posterior", "why": "下顎頭（head of mandible）は外耳孔（external acoustic opening）のすぐ前、乳様突起（mastoid process）は外耳孔の後ろ下にあり、耳（ear）の後ろで触れる。" },
     { "term": "styloid-process-of-temporal-bone", "than": "mastoid-process", "dir": "anterior", "why": "茎状突起（styloid process）は乳様突起（mastoid process）の前内側（anteromedial）から前下方（anteroinferior）へ細くのびる。間に茎乳突孔（stylomastoid foramen）（顔面神経（facial nerve））。" },
     { "term": "head-of-mandible", "than": "coronoid-process-of-mandible", "dir": "posterior", "why": "下顎枝（ramus of mandible）の上は、後ろの関節突起（condylar process）（下顎頭（head of mandible））と前の筋突起に分かれ、間が下顎切痕（mandibular notch）。" },
     { "term": "angle-of-mandible", "than": "mental-protuberance", "dir": "posterior", "why": "下顎体（body of mandible）の前の正中（median）にオトガイ隆起（mental protuberance）、後ろの下顎体と下顎枝（ramus of mandible）の境が下顎角（angle of mandible）。" },

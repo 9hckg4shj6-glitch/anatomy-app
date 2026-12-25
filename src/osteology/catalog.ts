@@ -99,8 +99,14 @@ export const boneOfTerm = (id: string): string => termById.get(id)?.of ?? id;
 /** 授業で見せる骨（boneId と bones） */
 export const lessonBones = (lesson: Lesson): string[] => [lesson.boneId, ...(lesson.bones ?? [])];
 
-/** 問題で見せて押す骨（目印の骨。骨1本の語の問題はその骨） */
-export const checkBone = (check: Check): string => boneOfTerm(check.targetId);
+/** 問題で見せて押す骨（目印の骨。骨1本の語の問題はその骨。問題に bone があればその骨） */
+export const checkBone = (check: Check): string => check.bone ?? boneOfTerm(check.targetId);
+
+/** 授業でその目印を見せる骨（問題と同じ骨。第3腰椎で見せる椎体、頭蓋の中で見せる外耳孔） */
+export function targetBone(lesson: Lesson, id: string): string {
+  const check = lesson.checks.find((other) => other.targetId === id);
+  return check ? checkBone(check) : boneOfTerm(id);
+}
 
 /** 前回の1問（レッスンの先頭で、前のレッスンで教えたものを1つ思い出す問いの節。docs/骨学の教え方.md） */
 export const isBefore = (step: Step): boolean => step.kind === "question" && step.id === "q-before";
@@ -139,7 +145,7 @@ export function lessonProblems(lesson: Lesson): string[] {
       continue;
     }
     // 目印は見せる骨の部位か、骨1本（見分けるレッスンの「橈骨」）。骨1本は光らせて名前を選ぶ問題だけ
-    if (term.of ? !bones.includes(term.of) : !bones.includes(id)) out.push(`${id} は ${bones.join("・")} の部位ではない`);
+    if (term.of ? !bones.includes(targetBone(lesson, id)) : !bones.includes(id)) out.push(`${id} は ${bones.join("・")} の部位ではない`);
     else if (term.of && !pins[id]) out.push(`${id} にピンが無い`);
     if (!term.of && lesson.checks.some((check) => check.targetId === id && check.kind === "point")) out.push(`${id}: 骨1本の目印は名前を選ぶ問題だけ`);
   }
@@ -383,6 +389,8 @@ function checkProblems(lesson: Lesson, check: Check): string[] {
   const bone = checkBone(check);
   for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
   for (const id of check.closeUp ?? []) if (!pins[id]) out.push(`${check.id}: 寄せる語にピンが無い: ${id}`);
+  // 見せる骨は授業の骨（目印の骨と部品が重なることは scripts/audit-osteology.mjs が模型の索引で確かめる）
+  if (check.bone && (lesson.kind === "tour" || !lessonBones(lesson).includes(check.bone))) out.push(`${check.id}: 見せる骨が授業の骨に無い: ${check.bone}`);
   if (check.facing && !pins[check.targetId]?.n) out.push(`${check.id}: 面の向きで判定するが、ピンに向きが無い`);
   for (const id of check.focus ?? []) if (!termById.has(id)) out.push(`${check.id}: 寄せる語が無い: ${id}`);
   if (check.lang && check.kind !== "point" && check.kind !== "locate") out.push(`${check.id}: lang は名前→位置・位置→名前だけ`);
@@ -395,7 +403,7 @@ function checkProblems(lesson: Lesson, check: Check): string[] {
   for (const id of Object.keys(check.confusions ?? {})) {
     if (id === check.targetId) out.push(`${check.id}: 正解をまちがいの説明に入れている`);
     // 全身をめぐるレッスンでは、押しやすい別の骨の説明も書ける
-    else if (lesson.kind === "tour" ? !termById.has(id) : termById.get(id)?.of !== bone) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
+    else if (lesson.kind === "tour" ? !termById.has(id) : check.bone || lesson.bones ? !termById.get(id)?.of : termById.get(id)?.of !== bone) out.push(`${check.id}: まちがいの説明の語が同じ骨の部位ではない: ${id}`);
   }
   return out;
 }

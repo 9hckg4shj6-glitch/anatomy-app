@@ -1,0 +1,223 @@
+{
+  "id": "hand-landmarks",
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "bones": ["metacarpals"],
+  "title": "手の骨の目印",
+  "minutes": 5,
+  "summary": "こぶしの山と、手首の2つの高まり",
+  "goal": "手の骨で、中手骨頭・舟状骨結節・有鈎骨鈎を見分けて、手のひらの側が分かる",
+  "targetIds": ["head-of-metacarpal", "tubercle-of-scaphoid", "hook-of-hamate"],
+  "contextIds": ["carpal-bones", "metacarpals", "scaphoid", "hamate", "phalanges-hand"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：尺骨頭",
+      "title": "前回の目印",
+      "cue": "前回は尺骨の下の端。後ろからです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "olecranon", "label": "肘頭" },
+        { "id": "head-of-ulna", "label": "尺骨頭" },
+        { "id": "coronoid-process-of-ulna", "label": "鈎状突起" }
+      ],
+      "answer": "head-of-ulna",
+      "why": "尺骨の下の端の丸い所が、尺骨頭です。",
+      "wrong": "肘頭と鈎状突起は、反対の肘の側にあります。",
+      "bone": "ulna",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-ulna", "ulnar-styloid-process"],
+      "glow": ["head-of-ulna"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "手の骨を見わたす",
+      "cue": "右の手を、手のひらの側から見ます。手首の骨が8個、その先に中手骨が5本です。",
+      "more": ["画面の左が、親指の側です。次に、中手骨だけを見ます。"],
+      "scope": "around",
+      "view": "front",
+      "closeUp": ["head-of-metacarpal", "base-of-metacarpal", "hook-of-hamate", "tubercle-of-scaphoid"],
+      "glow": [],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "metacarpal-head",
+      "kind": "landmark",
+      "targetId": "head-of-metacarpal",
+      "title": "目印1　中手骨頭",
+      "cue": "中手骨の、指の側の丸い端が「中手骨頭」です。5本とも、同じ所にあります。",
+      "touch": "こぶしを握って、手の甲に並ぶ山にさわりましょう。",
+      "memo": "こぶしの山が、中手骨の頭です。",
+      "more": ["指の付け根の骨（基節骨）と関節をつくります。"],
+      "bone": "metacarpals",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["head-of-metacarpal", "base-of-metacarpal"],
+      "glow": ["head-of-metacarpal"],
+      "alt": [
+        { "id": "back", "label": "手の甲の側から見る", "view": "back", "cue": "こぶしを握ると、この丸い端が山になって出ます。" }
+      ]
+    },
+    {
+      "id": "scaphoid",
+      "kind": "landmark",
+      "targetId": "tubercle-of-scaphoid",
+      "title": "目印2　舟状骨結節",
+      "cue": "舟状骨の、手のひらの側へ出た高まりが「舟状骨結節」です。",
+      "touch": "手のひらの付け根の、親指の側の小さな出っ張りにさわりましょう。",
+      "memo": "「結節」は、小さなこぶ。舟状骨のこぶです。",
+      "more": ["手首の骨だけを、手のひらの側から見ています。画面の左が、親指の側です。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["tubercle-of-scaphoid"]
+    },
+    {
+      "id": "q-metacarpal",
+      "kind": "question",
+      "label": "中手骨頭",
+      "title": "すぐに思い出す",
+      "cue": "手の甲の側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "tubercle-of-scaphoid", "label": "舟状骨結節" },
+        { "id": "head-of-metacarpal", "label": "中手骨頭" }
+      ],
+      "answer": "head-of-metacarpal",
+      "why": "指の側の丸い端が、中手骨頭です。",
+      "wrong": "舟状骨結節は手首、中手骨頭は指の付け根です。",
+      "bone": "metacarpals",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-metacarpal", "base-of-metacarpal"],
+      "glow": ["head-of-metacarpal"]
+    },
+    {
+      "id": "hook",
+      "kind": "landmark",
+      "targetId": "hook-of-hamate",
+      "title": "目印3　有鈎骨鈎",
+      "cue": "有鈎骨の、手のひらの側へのびたかぎが「有鈎骨鈎」です。",
+      "memo": "「鈎」は、かぎ。かぎの有る骨だから、有鈎骨です。",
+      "more": ["舟状骨結節と有鈎骨鈎のあたりを両はしにして、帯のような靱帯が張ります。その奥のトンネル（手根管）を、指を曲げる筋の腱が通ります。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["hook-of-hamate"],
+      "alt": [
+        { "id": "below", "label": "指の側から見る", "view": "below", "glow": ["hook-of-hamate", "tubercle-of-scaphoid"], "cue": "両はしが手のひらの側へ出て、あいだが溝のようにくぼんでいます。" }
+      ]
+    },
+    {
+      "id": "q-scaphoid",
+      "kind": "question",
+      "label": "舟状骨結節",
+      "title": "もう1つ思い出す",
+      "cue": "手のひらの側から。左が親指の側です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "hook-of-hamate", "label": "有鈎骨鈎" },
+        { "id": "tubercle-of-scaphoid", "label": "舟状骨結節" },
+        { "id": "head-of-metacarpal", "label": "中手骨頭" }
+      ],
+      "answer": "tubercle-of-scaphoid",
+      "why": "親指の側の小さな高まりが、舟状骨結節です。",
+      "wrong": "有鈎骨鈎は小指の側、舟状骨結節は親指の側です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["tubercle-of-scaphoid"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "かぎの向きで、手のひらの側が分かります。",
+      "question": "有鈎骨鈎が出ているのは、手のひらの側と手の甲の側のどちら？",
+      "askView": "left",
+      "options": [
+        { "id": "palm", "label": "手のひらの側", "view": "front" },
+        { "id": "dorsum", "label": "手の甲の側", "view": "back" }
+      ],
+      "answer": "palm",
+      "why": "有鈎骨鈎は、手のひらの側へのびています。",
+      "after": { "correct": "手の甲の側からも見て、かぎが見えないことを確かめられます。", "wrong": "手のひらの側と手の甲の側から見くらべてみましょう。" },
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["hook-of-hamate"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": [],
+      "checks": ["find-metacarpal-head", "name-scaphoid-tubercle", "find-hook"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "こぶしの山が中手骨頭。手首の手のひらの側は、親指の側に舟状骨結節、小指の側に有鈎骨鈎。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "glow": ["tubercle-of-scaphoid", "hook-of-hamate"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-metacarpal-head",
+      "kind": "point",
+      "targetId": "head-of-metacarpal",
+      "view": "front",
+      "practiceViews": ["below"],
+      "closeUp": ["head-of-metacarpal", "base-of-metacarpal"],
+      "hint": "指の側の、丸い端です。5本のどれでもかまいません。",
+      "feedback": "中手骨の、指の側の丸い端が中手骨頭です。",
+      "generic": "中手骨頭は、指の側の丸い端です。手首の側の端ではありません。"
+    },
+    {
+      "id": "name-scaphoid-tubercle",
+      "kind": "locate",
+      "targetId": "tubercle-of-scaphoid",
+      "bone": "carpal-bones",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "prompt": "光ったところの名前は？",
+      "hint": "親指の側ですか？　小指の側ですか？",
+      "feedback": "舟状骨結節です。手首の親指の側で、手のひらの側へ出た高まりです。",
+      "choices": ["tubercle-of-scaphoid", "hook-of-hamate", "head-of-metacarpal"],
+      "confusions": {
+        "hook-of-hamate": "有鈎骨鈎は、小指の側のかぎです。光っているのは、親指の側の高まりです。",
+        "head-of-metacarpal": "中手骨頭は、指の付け根にあります。光っているのは、手首の骨の高まりです。"
+      },
+      "generic": "光っている所が、親指の側と小指の側のどちらかを確かめましょう。"
+    },
+    {
+      "id": "find-hook",
+      "kind": "point",
+      "targetId": "hook-of-hamate",
+      "bone": "carpal-bones",
+      "view": "front",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["hook-of-hamate", "tubercle-of-scaphoid", "carpal-groove"],
+      "hint": "小指の側で、手のひらの側へのびたかぎです。",
+      "feedback": "小指の側の、手のひらの側へのびたかぎが有鈎骨鈎です。",
+      "confusions": {
+        "tubercle-of-scaphoid": "そこは舟状骨結節です。有鈎骨鈎は、反対の小指の側にあります。"
+      },
+      "generic": "有鈎骨鈎は、小指の側で、手のひらの側へのびたかぎです。"
+    }
+  ]
+}

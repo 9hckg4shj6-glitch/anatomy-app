@@ -398,6 +398,8 @@ body.is-trial .topbar-search { display: none; }
 .panel-foot > .primary { width: 100%; }
 /* 長い一覧の終わりの「ホームへ」は留めない（上の帯にもホームがあり、留めると一覧のボタンに重なる） */
 .panel > .nav-row.list-end:last-child { position: static; padding: 0; background: none; }
+/* 骨学の学習の問い: 背の低い画面では、選択肢の3つめが［前へ］の下に隠れて2つに見えるので、下に付けず選択肢のあとに置く */
+@media (max-height: 620px) { .panel > .nav-row.ost-ask-nav:last-child { position: static; padding: 0; background: none; } }
 
 .today-count { font-size: 28px; font-weight: 700; margin: 4px 0 12px; }
 .panel > .next-lesson { width: 100%; }

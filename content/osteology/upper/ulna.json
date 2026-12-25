@@ -1,0 +1,229 @@
+{
+  "id": "ulna-landmarks",
+  "revision": 1,
+  "boneId": "ulna",
+  "title": "尺骨の目印",
+  "minutes": 6,
+  "summary": "肘の後ろの肘頭と、手首の側の頭",
+  "goal": "尺骨の上の端の肘頭と鈎状突起、下の端の尺骨頭を見分けて、頭が手首の側にあることが分かる",
+  "targetIds": ["olecranon", "coronoid-process-of-ulna", "head-of-ulna"],
+  "contextIds": ["ulna", "radius", "humerus", "trochlear-notch", "head-of-radius", "olecranon-fossa"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨粗面",
+      "title": "前回の目印",
+      "cue": "前回は橈骨。内側の斜め前からです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-radius", "label": "橈骨頭" },
+        { "id": "radial-tuberosity", "label": "橈骨粗面" },
+        { "id": "radial-styloid-process", "label": "茎状突起" }
+      ],
+      "answer": "radial-tuberosity",
+      "why": "橈骨頭の少し下の高まりが、橈骨粗面です。",
+      "wrong": "頭は上の端、茎状突起は下の端にあります。",
+      "bone": "radius",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["head-of-radius", "neck-of-radius", "radial-tuberosity"],
+      "glow": ["radial-tuberosity"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "尺骨はどこ？",
+      "cue": "尺骨は、前腕の小指の側にある長い骨です。橈骨と並んでいます（光っている所）。",
+      "more": ["いまは、からだを前から見ています。次に、本人の右の尺骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": ["ulna"],
+      "next": "尺骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "橈骨とは反対に、上の端（肘の側）が太く、下の端が細い骨です。",
+      "more": ["右の尺骨を外側から見ています。上の端は、前に口を開けたような形です。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "next": "上の端に寄る"
+    },
+    {
+      "id": "olecranon",
+      "kind": "landmark",
+      "targetId": "olecranon",
+      "title": "目印1　肘頭",
+      "cue": "上の端の、後ろへ大きく出た所が「肘頭」です。",
+      "touch": "肘を曲げて、後ろのいちばん出た所にさわりましょう。机に肘をつく所です。",
+      "memo": "肘の「頭」と書いて、肘頭。",
+      "more": ["二の腕の後ろの筋（上腕三頭筋）が付いて、肘を伸ばします。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "glow": ["olecranon"],
+      "overlay": { "termId": "humerus", "label": "上腕骨を重ねて見る", "cue": "肘を伸ばした姿勢では、肘頭が上腕骨の後ろの肘頭窩に向き合います。もう一度押すと上腕骨を消します。" }
+    },
+    {
+      "id": "coronoid",
+      "kind": "landmark",
+      "targetId": "coronoid-process-of-ulna",
+      "title": "目印2　鈎状突起",
+      "cue": "上の端の、前へ出た小さめの突起が「鈎状突起」です。",
+      "memo": "「鈎」は、かぎ。かぎのように前へ出た突起と覚えます。",
+      "more": ["肘頭と鈎状突起のあいだの、半月形のくぼみが滑車切痕です。上腕骨滑車をはさみます。"],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "glow": ["coronoid-process-of-ulna"],
+      "alt": [
+        { "id": "notch", "label": "滑車切痕も見る", "view": "right", "glow": ["trochlear-notch"], "cue": "後ろの肘頭と前の鈎状突起が、上と下からくぼみをはさんでいます。" }
+      ]
+    },
+    {
+      "id": "q-olecranon",
+      "kind": "question",
+      "label": "肘頭",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "coronoid-process-of-ulna", "label": "鈎状突起" },
+        { "id": "olecranon", "label": "肘頭" }
+      ],
+      "answer": "olecranon",
+      "why": "上の端の、後ろへ大きく出た所が肘頭です。",
+      "wrong": "鈎状突起は前、肘頭は後ろにあります。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "glow": ["olecranon"]
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-ulna",
+      "title": "目印3　尺骨頭",
+      "cue": "尺骨の頭は、下の端にあります。手首の側の丸い所が「尺骨頭」です。",
+      "touch": "手の甲を上に向け、手首の小指の側の丸い出っ張りにさわりましょう。",
+      "memo": "橈骨頭は肘、尺骨頭は手首。頭の場所が、上と下で逆です。",
+      "more": ["いちばん下の小さくとがった所は、尺骨の茎状突起です。"],
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-ulna", "ulnar-styloid-process"],
+      "glow": ["head-of-ulna"],
+      "alt": [
+        { "id": "both", "label": "橈骨頭と見くらべる", "scope": "around", "view": "front", "closeUp": null, "glow": ["head-of-ulna", "head-of-radius"], "cue": "橈骨頭は上の端、尺骨頭は下の端です。" }
+      ]
+    },
+    {
+      "id": "q-coronoid",
+      "kind": "question",
+      "label": "鈎状突起",
+      "title": "もう1つ思い出す",
+      "cue": "上の端を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "head-of-ulna", "label": "尺骨頭" },
+        { "id": "olecranon", "label": "肘頭" },
+        { "id": "coronoid-process-of-ulna", "label": "鈎状突起" }
+      ],
+      "answer": "coronoid-process-of-ulna",
+      "why": "前へ出た小さめの突起が、鈎状突起です。",
+      "wrong": "肘頭は後ろの大きな所、鈎状突起は前の突起です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "glow": ["coronoid-process-of-ulna"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "上の端の出っ張りで、前と後ろが分かります。",
+      "question": "肘頭が出ているのは、前と後ろのどちら？",
+      "askView": "left",
+      "options": [
+        { "id": "front", "label": "前", "view": "front" },
+        { "id": "back", "label": "後ろ", "view": "back" }
+      ],
+      "answer": "back",
+      "why": "肘頭は、肘の後ろの出っ張りです。",
+      "after": { "correct": "前からも見て、鈎状突起の大きさと見くらべられます。", "wrong": "前と後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "glow": ["olecranon"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": ["find-olecranon", "name-coronoid", "find-ulnar-head"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の端は、後ろに肘頭、前に鈎状突起。尺骨頭は、下の端の手首の側。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": ["olecranon", "coronoid-process-of-ulna", "head-of-ulna"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-olecranon",
+      "kind": "point",
+      "targetId": "olecranon",
+      "view": "right",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "hint": "机に肘をつく所。後ろの大きな出っ張りです。",
+      "feedback": "上の端の、後ろへ大きく出た所が肘頭です。",
+      "confusions": {
+        "coronoid-process-of-ulna": "そこは鈎状突起です。肘頭は、後ろの大きな出っ張りです。",
+        "trochlear-notch": "そこは滑車切痕です。肘頭は、このくぼみの後ろの出っ張りです。"
+      },
+      "generic": "肘頭は、上の端の後ろへ大きく出た所です。"
+    },
+    {
+      "id": "name-coronoid",
+      "kind": "locate",
+      "targetId": "coronoid-process-of-ulna",
+      "view": "frontRight",
+      "practiceViews": ["left"],
+      "closeUp": ["olecranon", "coronoid-process-of-ulna", "trochlear-notch"],
+      "prompt": "光ったところの名前は？",
+      "hint": "前へ出ていますか？　後ろへ出ていますか？",
+      "feedback": "鈎状突起です。上の端の、前へ出た小さめの突起です。",
+      "choices": ["coronoid-process-of-ulna", "olecranon", "head-of-ulna"],
+      "confusions": {
+        "olecranon": "肘頭は、後ろの大きな出っ張りです。光っているのは、前へ出た突起です。",
+        "head-of-ulna": "尺骨頭は、手首の側にあります。光っているのは、肘の側の突起です。"
+      },
+      "generic": "光っている所が、前と後ろのどちらへ出ているかを確かめましょう。"
+    },
+    {
+      "id": "find-ulnar-head",
+      "kind": "point",
+      "targetId": "head-of-ulna",
+      "view": "back",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["head-of-ulna", "ulnar-styloid-process"],
+      "hint": "手首の側の端の、丸い所です。",
+      "feedback": "下の端の丸い所が尺骨頭です。橈骨頭とは、上と下が逆です。",
+      "generic": "尺骨頭は、下の端の丸い所です。"
+    }
+  ]
+}

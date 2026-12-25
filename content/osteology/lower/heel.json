@@ -1,0 +1,220 @@
+{
+  "id": "foot-heel",
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "かかとと足首の目印",
+  "minutes": 5,
+  "summary": "踵骨隆起・載距突起・距骨滑車",
+  "goal": "足根骨の中で、踵骨隆起・載距突起・距骨滑車を見分けて、足の内側が分かる",
+  "targetIds": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus"],
+  "contextIds": ["tarsal-bones", "calcaneus", "talus", "tibia", "fibula", "metatarsals"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内果",
+      "title": "前回の目印",
+      "cue": "前回はくるぶし。内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lateral-malleolus", "label": "外果" },
+        { "id": "medial-malleolus", "label": "内果" },
+        { "id": "head-of-fibula", "label": "腓骨頭" }
+      ],
+      "answer": "medial-malleolus",
+      "why": "脛骨の下の端の、内側の出っ張りが内果です。",
+      "wrong": "外果と腓骨頭は、となりの腓骨にあります。",
+      "bone": "tibia",
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["medial-malleolus", "articular-facet-of-medial-malleolus", "inferior-articular-surface-of-tibia"],
+      "glow": ["medial-malleolus"]
+    },
+    {
+      "id": "where",
+      "kind": "shape",
+      "title": "足根骨を見わたす",
+      "cue": "右の足の、後ろ半分の7個の骨（足根骨）です。外側から見ています。",
+      "more": ["かかとの大きな骨が踵骨、その上にのるのが距骨です。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "alt": [
+        { "id": "leg", "label": "すねの骨と見る", "scope": "around", "closeUp": ["trochlea-of-talus", "calcaneal-tuberosity", "head-of-metatarsal"], "cue": "距骨の上に、脛骨と腓骨がのっています。" }
+      ],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "tuberosity",
+      "kind": "landmark",
+      "targetId": "calcaneal-tuberosity",
+      "title": "目印1　踵骨隆起",
+      "cue": "踵骨の後ろの、大きなふくらみが「踵骨隆起」です。",
+      "touch": "かかとの後ろの、固い所にさわりましょう。",
+      "memo": "「隆起」は、盛り上がった所。かかとの盛り上がりです。",
+      "more": ["ふくらはぎの筋の太い腱（アキレス腱）が付きます。"],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["calcaneal-tuberosity"]
+    },
+    {
+      "id": "sustentaculum",
+      "kind": "landmark",
+      "targetId": "sustentaculum-tali",
+      "title": "目印2　載距突起",
+      "cue": "踵骨の内側に、棚のように出た所が「載距突起」です。",
+      "memo": "距骨を載せる突起だから、載距突起。",
+      "more": ["内側から見ると、上にのる距骨を下から支えているのが分かります。"],
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["sustentaculum-tali"]
+    },
+    {
+      "id": "q-tuberosity",
+      "kind": "question",
+      "label": "踵骨隆起",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "sustentaculum-tali", "label": "載距突起" },
+        { "id": "calcaneal-tuberosity", "label": "踵骨隆起" }
+      ],
+      "answer": "calcaneal-tuberosity",
+      "why": "かかとの後ろのふくらみが、踵骨隆起です。",
+      "wrong": "載距突起は内側の棚、踵骨隆起は後ろにあります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["calcaneal-tuberosity"]
+    },
+    {
+      "id": "trochlea",
+      "kind": "landmark",
+      "targetId": "trochlea-of-talus",
+      "title": "目印3　距骨滑車",
+      "cue": "距骨の上の、なめらかな関節面が「距骨滑車」です。",
+      "memo": "上腕骨滑車と同じ「滑車」。まん中が浅くくぼみます。",
+      "more": ["脛骨と腓骨にはさまれて、足首の関節をつくります。"],
+      "scope": "single",
+      "view": "above",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["trochlea-of-talus"],
+      "overlay": { "termId": "tibia", "label": "脛骨を重ねて見る", "cue": "脛骨が、距骨滑車の上にのっています。もう一度押すと脛骨を消します。" }
+    },
+    {
+      "id": "q-sustentaculum",
+      "kind": "question",
+      "label": "載距突起",
+      "title": "もう1つ思い出す",
+      "cue": "内側の斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "trochlea-of-talus", "label": "距骨滑車" },
+        { "id": "calcaneal-tuberosity", "label": "踵骨隆起" },
+        { "id": "sustentaculum-tali", "label": "載距突起" }
+      ],
+      "answer": "sustentaculum-tali",
+      "why": "踵骨の内側の、棚のような所が載距突起です。",
+      "wrong": "距骨滑車は上の関節面、載距突起は内側の棚です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["sustentaculum-tali"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "棚のような突起で、足の内側が分かります。",
+      "question": "載距突起が出ているのは、内側と外側のどちら？",
+      "askView": "back",
+      "options": [
+        { "id": "medial", "label": "内側（親指の側）", "view": "left" },
+        { "id": "lateral", "label": "外側（小指の側）", "view": "right" }
+      ],
+      "answer": "medial",
+      "why": "載距突起は、踵骨の内側に出ています。",
+      "after": { "correct": "外側からも見て、棚が無いことを確かめられます。", "wrong": "内側と外側から見くらべてみましょう。" },
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["sustentaculum-tali"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": [],
+      "checks": ["find-calcaneal-tuberosity", "name-sustentaculum", "find-talar-trochlea"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "後ろに踵骨隆起、内側に載距突起、いちばん上に距骨滑車。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "glow": ["calcaneal-tuberosity", "sustentaculum-tali"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-calcaneal-tuberosity",
+      "kind": "point",
+      "targetId": "calcaneal-tuberosity",
+      "bone": "tarsal-bones",
+      "view": "right",
+      "practiceViews": ["backLeft"],
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "hint": "かかとの、いちばん後ろです。",
+      "feedback": "踵骨の後ろの大きなふくらみが踵骨隆起です。",
+      "confusions": {
+        "trochlea-of-talus": "そこは距骨滑車です。踵骨隆起は、かかとの後ろのふくらみです。"
+      },
+      "generic": "踵骨隆起は、踵骨の後ろの大きなふくらみです。"
+    },
+    {
+      "id": "name-sustentaculum",
+      "kind": "locate",
+      "targetId": "sustentaculum-tali",
+      "bone": "tarsal-bones",
+      "view": "left",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "prompt": "光ったところの名前は？",
+      "hint": "上の骨を、下から支えていますか？",
+      "feedback": "載距突起です。踵骨の内側に出て、距骨を下から支えます。",
+      "choices": ["sustentaculum-tali", "calcaneal-tuberosity", "trochlea-of-talus"],
+      "confusions": {
+        "calcaneal-tuberosity": "踵骨隆起は、かかとの後ろです。光っているのは、内側の棚のような所です。",
+        "trochlea-of-talus": "距骨滑車は、上の関節面です。光っているのは、距骨の下の突起です。"
+      },
+      "generic": "光っている所が、後ろ・内側・上のどこにあるかを確かめましょう。"
+    },
+    {
+      "id": "find-talar-trochlea",
+      "kind": "point",
+      "targetId": "trochlea-of-talus",
+      "bone": "tarsal-bones",
+      "view": "above",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["calcaneal-tuberosity", "sustentaculum-tali", "trochlea-of-talus", "tuberosity-of-navicular"],
+      "hint": "いちばん上の、なめらかな関節面です。",
+      "feedback": "距骨の上のなめらかな関節面が距骨滑車です。",
+      "confusions": {
+        "calcaneal-tuberosity": "そこは踵骨隆起です。距骨滑車は、その前の、距骨の上の面です。"
+      },
+      "generic": "距骨滑車は、距骨の上の、なめらかな関節面です。"
+    }
+  ]
+}

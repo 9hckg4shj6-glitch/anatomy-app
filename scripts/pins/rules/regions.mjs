@@ -43,11 +43,19 @@ export const REGIONS = {
   // 頭蓋・脊柱
   "head-of-mandible": { tip: { d: "sup", h: 0.007 } },
   "condylar-process": { tip: { d: "sup", h: 0.016 } },
-  "coronoid-process-of-mandible": { tip: { d: "sup", h: 0.012 } },
-  "mastoid-process": { tip: { d: "inf", h: 0.012, within: 0.01 }, cuts: [{ d: "post", off: 0.01 }, { d: "lat", off: 0.012 }] },
+  // 前の突起だけ（下顎切痕より後ろ＝下顎頭の側を入れない）
+  "coronoid-process-of-mandible": { tip: { d: "sup", h: 0.01 }, cuts: [{ d: "ant", off: 0.015 }] },
+  "mastoid-process": { tip: { d: "inf", h: 0.014, within: 0.01 }, cuts: [{ d: "post", off: 0.014 }, { d: "ant", off: 0.009 }, { d: "lat", off: 0.009 }] },
+  // 孔の縁の輪（上からも下からも見える）
+  "foramen-magnum": { center: [-0.0006, 1.4845, 0.0592], max: 0.0195, cuts: [{ d: "inf", off: 0.02 }] },
+  // 側頭骨と頬骨の突起がつながった橋のぜんぶ（ピンの点4つだと、間が切れて見える）
+  "zygomatic-arch": { center: [-0.0645, 1.5045, 0.118], max: 0.0185, cuts: [{ d: "lat", off: 0.009 }, { d: "sup", off: 0.0045 }, { d: "inf", off: 0.009 }, { d: "ant", off: 0.0175 }] },
   "occipital-condyle": { tip: { d: "inf", h: 0.005, within: 0.01 }, cuts: [{ d: "lat", off: 0.008 }, { d: "ant", off: 0.015 }] },
   "dens-of-axis": { tip: { d: "sup", h: 0.014 }, cuts: [{ d: "lat", off: 0.006 }, { d: "med", off: 0.006 }] },
   "spinous-process": { tip: { d: "post", h: 0.02 } },
+  // 椎体は前の円柱の全体、椎弓は椎体の後ろから棘突起の根もとまで（第3腰椎。横の肋骨突起の先・上下の関節突起の先は入れない）
+  "vertebral-body": { part: "third lumbar vertebra", center: [-0.0007, 0.988, 0.0965], cuts: [{ d: "ant", off: 0.018 }, { d: "sup", off: 0.022 }, { d: "inf", off: 0.0215 }] },
+  "vertebral-arch": { part: "third lumbar vertebra", center: [-0.0007, 0.989, 0.064], max: 0.023, cuts: [{ d: "post", off: 0.0145 }, { d: "ant", off: 0.0145 }, { d: "sup", off: 0.015 }, { d: "inf", off: 0.015 }] },
   "transverse-process": { tip: { d: "lat+post", h: 0.015 } },
   // 寛骨・膝蓋骨
   "ischial-tuberosity": { tip: { d: "inf+0.5post", h: 0.014 } },

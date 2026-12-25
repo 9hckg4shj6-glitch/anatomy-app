@@ -1,0 +1,207 @@
+{
+  "id": "fibula-ankle",
+  "revision": 1,
+  "boneId": "fibula",
+  "bones": ["tibia"],
+  "title": "腓骨と2つのくるぶし",
+  "minutes": 6,
+  "summary": "膝の下の腓骨頭と、外果・内果",
+  "goal": "腓骨頭・外果・内果を見分けて、外くるぶしと内くるぶしが別の骨だと分かる",
+  "targetIds": ["head-of-fibula", "lateral-malleolus", "medial-malleolus"],
+  "contextIds": ["fibula", "tibia", "talus", "calcaneus"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：脛骨粗面",
+      "title": "前回の目印",
+      "cue": "前回は脛骨。内側の斜め前からです。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "medial-condyle-of-tibia", "label": "内側顆" },
+        { "id": "tibial-tuberosity", "label": "脛骨粗面" },
+        { "id": "lateral-condyle-of-tibia", "label": "外側顆" }
+      ],
+      "answer": "tibial-tuberosity",
+      "why": "上の端の少し下、前の高まりが脛骨粗面です。",
+      "wrong": "内側顆と外側顆は、上の端の太い所です。",
+      "bone": "tibia",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": ["medial-condyle-of-tibia", "lateral-condyle-of-tibia", "tibial-tuberosity"],
+      "glow": ["tibial-tuberosity"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "腓骨はどこ？",
+      "cue": "腓骨は、すねの外側にある細い骨です。脛骨と並んでいます（光っている所）。",
+      "more": ["いまは、からだを右の斜め前から見ています。次に、本人の右の腓骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "body",
+      "view": "frontRight",
+      "glow": ["fibula"],
+      "next": "腓骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "細い棒のような骨で、両方の端がふくらんでいます。",
+      "more": ["右の腓骨を外側から見ています。次に、上の端に寄ります。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "next": "上の端に寄る"
+    },
+    {
+      "id": "head",
+      "kind": "landmark",
+      "targetId": "head-of-fibula",
+      "title": "目印1　腓骨頭",
+      "cue": "上の端の、丸いふくらみが「腓骨頭」です。",
+      "touch": "膝を曲げ、膝の外側の少し下で、丸い出っ張りにさわりましょう。",
+      "memo": "膝のすぐ下の、外側にある頭と覚えます。",
+      "more": ["すぐ下を、足首を上げる筋へ行く神経が回っています。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["head-of-fibula", "neck-of-fibula"],
+      "glow": ["head-of-fibula"],
+      "alt": [
+        { "id": "partner", "label": "となりの骨と見る", "scope": "around", "view": "right", "cue": "脛骨の外側顆の、すぐ下に付いています。" }
+      ]
+    },
+    {
+      "id": "lateral",
+      "kind": "landmark",
+      "targetId": "lateral-malleolus",
+      "title": "目印2　外果",
+      "cue": "腓骨の下の端の、外側の出っ張りが「外果」です。",
+      "touch": "足首の外側の出っ張り（外くるぶし）にさわりましょう。",
+      "memo": "外果は、外くるぶし。腓骨の下の端です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["lateral-malleolus", "articular-facet-of-lateral-malleolus", "malleolar-fossa"],
+      "glow": ["lateral-malleolus"]
+    },
+    {
+      "id": "q-head",
+      "kind": "question",
+      "label": "腓骨頭",
+      "title": "すぐに思い出す",
+      "cue": "上の端を、後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lateral-malleolus", "label": "外果" },
+        { "id": "head-of-fibula", "label": "腓骨頭" }
+      ],
+      "answer": "head-of-fibula",
+      "why": "上の端の丸いふくらみが、腓骨頭です。",
+      "wrong": "外果は足首、腓骨頭は膝の少し下にあります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": ["head-of-fibula", "neck-of-fibula"],
+      "glow": ["head-of-fibula"]
+    },
+    {
+      "id": "medial",
+      "kind": "landmark",
+      "targetId": "medial-malleolus",
+      "title": "目印3　内果",
+      "cue": "脛骨の下の端の、内側の出っ張りが「内果」です。",
+      "touch": "足首の内側の出っ張り（内くるぶし）にさわりましょう。",
+      "memo": "内果は、内くるぶし。外果とは別の骨の端です。",
+      "more": ["内果と外果が、足首の骨（距骨）を両側からはさみます。"],
+      "bone": "tibia",
+      "scope": "single",
+      "view": "left",
+      "closeUp": ["medial-malleolus", "articular-facet-of-medial-malleolus", "inferior-articular-surface-of-tibia"],
+      "glow": ["medial-malleolus"],
+      "alt": [
+        { "id": "both", "label": "外果と見くらべる", "bone": "fibula", "scope": "around", "view": "front", "closeUp": ["lateral-malleolus", "medial-malleolus", "inferior-articular-surface-of-tibia"], "glow": ["medial-malleolus", "lateral-malleolus"], "cue": "外果の方が、低い所まで出ています。" }
+      ]
+    },
+    {
+      "id": "q-lateral",
+      "kind": "question",
+      "label": "外果",
+      "title": "もう1つ思い出す",
+      "cue": "下の端を、斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "medial-malleolus", "label": "内果" },
+        { "id": "lateral-malleolus", "label": "外果" },
+        { "id": "head-of-fibula", "label": "腓骨頭" }
+      ],
+      "answer": "lateral-malleolus",
+      "why": "腓骨の下の端が、外果です。",
+      "wrong": "内果は脛骨の端、外果は腓骨の端です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["lateral-malleolus", "articular-facet-of-lateral-malleolus", "malleolar-fossa"],
+      "glow": ["lateral-malleolus"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": ["find-fibular-head", "name-lateral-malleolus", "find-medial-malleolus"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腓骨の上の端が腓骨頭、下の端が外果。内果は、となりの脛骨の下の端。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "right",
+      "glow": ["head-of-fibula", "lateral-malleolus"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-fibular-head",
+      "kind": "point",
+      "targetId": "head-of-fibula",
+      "view": "right",
+      "practiceViews": ["back"],
+      "closeUp": ["head-of-fibula", "neck-of-fibula"],
+      "hint": "上の端の、丸いふくらみです。",
+      "feedback": "上の端の丸いふくらみが腓骨頭です。膝の外側の少し下でさわれます。",
+      "generic": "腓骨頭は、上の端の丸いふくらみです。細くなった所ではありません。"
+    },
+    {
+      "id": "name-lateral-malleolus",
+      "kind": "locate",
+      "targetId": "lateral-malleolus",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["lateral-malleolus", "articular-facet-of-lateral-malleolus", "malleolar-fossa"],
+      "prompt": "光ったところの名前は？",
+      "hint": "見えているのは腓骨です。外くるぶしは、どちらの骨の端でしょう？",
+      "feedback": "外果です。腓骨の下の端で、外くるぶしになります。",
+      "choices": ["lateral-malleolus", "medial-malleolus", "head-of-fibula"],
+      "confusions": {
+        "medial-malleolus": "内果は、脛骨の下の端です。光っているのは、腓骨の下の端です。",
+        "head-of-fibula": "腓骨頭は、上の端です。光っているのは、下の端です。"
+      },
+      "generic": "腓骨の上の端か、下の端かを確かめましょう。"
+    },
+    {
+      "id": "find-medial-malleolus",
+      "kind": "point",
+      "targetId": "medial-malleolus",
+      "view": "left",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["medial-malleolus", "articular-facet-of-medial-malleolus", "inferior-articular-surface-of-tibia"],
+      "hint": "脛骨の下の端で、いちばん下まで出た所です。",
+      "feedback": "脛骨の下の端の、内側の出っ張りが内果です。",
+      "generic": "内果は、脛骨の下の端の、内側の出っ張りです。"
+    }
+  ]
+}

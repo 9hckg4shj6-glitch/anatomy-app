@@ -1,0 +1,217 @@
+{
+  "id": "skull-side",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭を横から見る",
+  "minutes": 5,
+  "summary": "頬骨弓・外耳孔・乳様突起",
+  "goal": "頭の骨を横から見て、頬骨弓・外耳孔・乳様突起を前から順に指せる",
+  "targetIds": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process"],
+  "contextIds": ["skull", "temporal-bone", "zygomatic-bone", "mandible"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：オトガイ隆起",
+      "title": "前回の目印",
+      "cue": "前回は、頭を前から見ました。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "orbit", "label": "眼窩" },
+        { "id": "mental-protuberance", "label": "オトガイ隆起" },
+        { "id": "piriform-aperture", "label": "梨状口" }
+      ],
+      "answer": "mental-protuberance",
+      "why": "あごの先の高まりが、オトガイ隆起です。",
+      "wrong": "眼窩は目の所、梨状口は鼻の所です。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["mental-protuberance"]
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "頭の骨を右から見ます。光っているのが、耳のまわりの側頭骨です。",
+      "more": ["画面の右が、顔の側です。次から、耳のまわりに寄ります。"],
+      "scope": "single",
+      "view": "right",
+      "glow": ["temporal-bone"],
+      "next": "耳のまわりに寄る"
+    },
+    {
+      "id": "arch",
+      "kind": "landmark",
+      "targetId": "zygomatic-arch",
+      "title": "目印1　頬骨弓",
+      "cue": "頬の横で、橋のように渡る細い骨が「頬骨弓」です。",
+      "touch": "頬の出っ張りから耳の方へ、横にのびる骨をたどりましょう。",
+      "memo": "頬骨から耳の前へ、弓なりに張るから頬骨弓。",
+      "more": ["頬骨と側頭骨から出た突起が、つながってできています。内側を、物をかむ筋（側頭筋）が通ります。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["zygomatic-arch"]
+    },
+    {
+      "id": "acoustic",
+      "kind": "landmark",
+      "targetId": "external-acoustic-opening",
+      "title": "目印2　外耳孔",
+      "cue": "頬骨弓の後ろの端にある、耳の孔の入り口が「外耳孔」です。",
+      "memo": "外から見える耳の孔だから、外耳孔。",
+      "more": ["奥へ進むと、音を伝える小さな骨のある部屋があります。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["external-acoustic-opening"]
+    },
+    {
+      "id": "q-arch",
+      "kind": "question",
+      "label": "頬骨弓",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "external-acoustic-opening", "label": "外耳孔" },
+        { "id": "zygomatic-arch", "label": "頬骨弓" }
+      ],
+      "answer": "zygomatic-arch",
+      "why": "橋のように渡る細い骨が、頬骨弓です。",
+      "wrong": "外耳孔は耳の孔、頬骨弓は頬の横の橋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["zygomatic-arch"]
+    },
+    {
+      "id": "mastoid",
+      "kind": "landmark",
+      "targetId": "mastoid-process",
+      "title": "目印3　乳様突起",
+      "cue": "外耳孔の後ろの下にある、太い突起が「乳様突起」です。",
+      "touch": "耳たぶのすぐ後ろの、固い骨の出っ張りにさわりましょう。",
+      "memo": "「乳様」は、乳房のような形。丸くふくらんだ突起です。",
+      "more": ["首を回す筋（胸鎖乳突筋）が付きます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["mastoid-process"]
+    },
+    {
+      "id": "q-acoustic",
+      "kind": "question",
+      "label": "外耳孔",
+      "title": "もう1つ思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "mastoid-process", "label": "乳様突起" },
+        { "id": "zygomatic-arch", "label": "頬骨弓" },
+        { "id": "external-acoustic-opening", "label": "外耳孔" }
+      ],
+      "answer": "external-acoustic-opening",
+      "why": "耳の孔の入り口が、外耳孔です。",
+      "wrong": "乳様突起は、外耳孔の後ろの下の突起です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["external-acoustic-opening"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "3つの目印の並びで、頭の前と後ろが分かります。",
+      "question": "乳様突起があるのは、外耳孔の前と後ろのどちら？",
+      "askView": "front",
+      "options": [
+        { "id": "front", "label": "前（顔の側）", "view": "frontRight" },
+        { "id": "back", "label": "後ろ（首の側）", "view": "backRight" }
+      ],
+      "answer": "back",
+      "why": "前から順に、頬骨弓・外耳孔・乳様突起と並びます。",
+      "after": { "correct": "斜め前からも見て、並び方を確かめられます。", "wrong": "斜め前と斜め後ろから見くらべてみましょう。" },
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["mastoid-process"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": [],
+      "checks": ["find-zygomatic-arch", "name-acoustic", "find-mastoid"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前から順に、頬骨弓・外耳孔・乳様突起。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-zygomatic-arch",
+      "kind": "point",
+      "targetId": "zygomatic-arch",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "hint": "頬の横で、橋のように渡る骨です。",
+      "feedback": "頬の横で橋のように渡る骨が頬骨弓です。",
+      "confusions": {
+        "external-acoustic-opening": "そこは外耳孔です。頬骨弓は、その前の橋のような骨です。",
+        "mastoid-process": "そこは乳様突起です。頬骨弓は、外耳孔より前にあります。"
+      },
+      "generic": "頬骨弓は、外耳孔の前の、橋のように渡る細い骨です。"
+    },
+    {
+      "id": "name-acoustic",
+      "kind": "locate",
+      "targetId": "external-acoustic-opening",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "prompt": "光ったところの名前は？",
+      "hint": "孔ですか？　突起ですか？",
+      "feedback": "外耳孔です。耳の孔の入り口です。",
+      "choices": ["external-acoustic-opening", "mastoid-process", "zygomatic-arch"],
+      "confusions": {
+        "mastoid-process": "乳様突起は、後ろの下の太い突起です。光っているのは、その前の孔の所です。",
+        "zygomatic-arch": "頬骨弓は、前へのびる細い骨です。光っているのは、その後ろの端の孔です。"
+      },
+      "generic": "光っている所が、橋・孔・突起のどれかを確かめましょう。"
+    },
+    {
+      "id": "find-mastoid",
+      "kind": "point",
+      "targetId": "mastoid-process",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": ["backRight"],
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "hint": "外耳孔の後ろの、下へ出た太い突起です。",
+      "feedback": "外耳孔の後ろの下の太い突起が乳様突起です。",
+      "confusions": {
+        "external-acoustic-opening": "そこは外耳孔です。乳様突起は、その後ろの下の突起です。",
+        "zygomatic-arch": "そこは頬骨弓です。乳様突起は、外耳孔より後ろにあります。"
+      },
+      "generic": "乳様突起は、外耳孔のすぐ後ろの、下へ出た太い突起です。"
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "clavicle-ends",
+  "revision": 1,
+  "boneId": "clavicle",
+  "title": "鎖骨の両はし",
+  "minutes": 5,
+  "summary": "太い胸骨端と、平たい肩峰端",
+  "goal": "鎖骨の太い端と平たい端を見分けて、どちらが胸の側かが分かる",
+  "targetIds": ["sternal-end-of-clavicle", "acromial-end-of-clavicle"],
+  "contextIds": ["clavicle", "sternum", "scapula", "acromion"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：上角",
+      "title": "前回の目印",
+      "cue": "前回は肩甲骨。後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "inferior-angle-of-scapula", "label": "下角" },
+        { "id": "superior-angle-of-scapula", "label": "上角" }
+      ],
+      "answer": "superior-angle-of-scapula",
+      "why": "内側縁の上の端の角が、上角です。",
+      "wrong": "下角は下の端、上角は上の端の角です。",
+      "bone": "scapula",
+      "scope": "single",
+      "view": "back",
+      "glow": ["superior-angle-of-scapula"]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "鎖骨はどこ？",
+      "cue": "鎖骨は、首の下を横にのびる細長い骨です。左右に1本ずつあります（光っている所）。",
+      "more": ["いまは、からだを前から見ています。次に、本人の右の鎖骨だけを取り出して見ます。"],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": ["clavicle"],
+      "next": "鎖骨だけを見る"
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "前の上から見ると、ゆるいSの字に曲がっています。両方の端は、形がちがいます。",
+      "more": ["右の鎖骨です。画面の右がからだのまん中の側、左が肩の側です。"],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "alt": [
+        { "id": "front", "label": "前から見る", "view": "front", "cue": "前から見ると、ほとんどまっすぐに見えます。" }
+      ],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "sternal",
+      "kind": "landmark",
+      "targetId": "sternal-end-of-clavicle",
+      "title": "目印1　胸骨端",
+      "cue": "内側（からだのまん中の側）の、太い端が「胸骨端」です。",
+      "touch": "のどの下のくぼみの、すぐ横の出っ張りにさわりましょう。",
+      "memo": "胸骨に向く端だから、胸骨端。",
+      "more": ["胸骨と関節をつくります。腕の骨は、ここで胴の骨とつながっています。"],
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": ["sternal-end-of-clavicle"],
+      "alt": [
+        { "id": "partner", "label": "相手の骨と見る", "scope": "around", "view": "front", "cue": "太い端が、胸骨の上の端と向き合っています。" }
+      ]
+    },
+    {
+      "id": "acromial",
+      "kind": "landmark",
+      "targetId": "acromial-end-of-clavicle",
+      "title": "目印2　肩峰端",
+      "cue": "外側（肩の側）の、平たい端が「肩峰端」です。",
+      "touch": "鎖骨を肩の先の方へたどり、平たくなる所にさわりましょう。",
+      "memo": "肩甲骨の肩峰に向く端だから、肩峰端。",
+      "more": ["肩峰と関節をつくります。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["acromial-end-of-clavicle"],
+      "alt": [
+        { "id": "partner", "label": "相手の骨と見る", "scope": "around", "view": "above", "glow": ["acromial-end-of-clavicle", "acromion"], "cue": "平たい端が、肩甲骨の肩峰と向き合っています。" }
+      ]
+    },
+    {
+      "id": "q-sternal",
+      "kind": "question",
+      "label": "胸骨端",
+      "title": "すぐに思い出す",
+      "cue": "前からです。右の方が、体の中心です。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "acromial-end-of-clavicle", "label": "肩峰端" },
+        { "id": "sternal-end-of-clavicle", "label": "胸骨端" }
+      ],
+      "answer": "sternal-end-of-clavicle",
+      "why": "からだのまん中の側の太い端が、胸骨端です。",
+      "wrong": "肩峰端は肩の側、胸骨端はまん中の側にあります。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["sternal-end-of-clavicle"]
+    },
+    {
+      "id": "q-acromial",
+      "kind": "question",
+      "label": "肩峰端",
+      "title": "もう1つ思い出す",
+      "cue": "右の斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "sternal-end-of-clavicle", "label": "胸骨端" },
+        { "id": "acromial-end-of-clavicle", "label": "肩峰端" }
+      ],
+      "answer": "acromial-end-of-clavicle",
+      "why": "肩の側の平たい端が、肩峰端です。",
+      "wrong": "胸骨端は太い端、肩峰端は平たい端です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": ["acromial-end-of-clavicle"]
+    },
+    {
+      "id": "orient",
+      "kind": "orient",
+      "title": "向きを確かめる",
+      "cue": "端の形で、内側と外側が分かります。",
+      "question": "平たい端があるのは、内側と外側のどちら？",
+      "askView": "front",
+      "options": [
+        { "id": "medial", "label": "内側（からだのまん中の側）", "view": "frontLeft" },
+        { "id": "lateral", "label": "外側（肩の側）", "view": "above" }
+      ],
+      "answer": "lateral",
+      "why": "外側の肩峰端は平たく、内側の胸骨端は太い形です。",
+      "after": { "correct": "内側の端も見て、太さのちがいを確かめられます。", "wrong": "2つの端を見くらべてみましょう。" },
+      "scope": "single",
+      "view": "above",
+      "glow": ["acromial-end-of-clavicle"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た2つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["find-sternal", "find-acromial"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "まん中の側の太い端が胸骨端、肩の側の平たい端が肩峰端。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["sternal-end-of-clavicle", "acromial-end-of-clavicle"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-sternal",
+      "kind": "point",
+      "targetId": "sternal-end-of-clavicle",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "hint": "太い端と、平たい端。どちらが胸骨の側でしょう？",
+      "feedback": "からだのまん中の側の太い端が胸骨端です。",
+      "confusions": {
+        "acromial-end-of-clavicle": "そこは肩峰端です。胸骨端は、反対の太い端です。"
+      },
+      "generic": "胸骨端は、からだのまん中の側の太い端です。"
+    },
+    {
+      "id": "find-acromial",
+      "kind": "point",
+      "targetId": "acromial-end-of-clavicle",
+      "view": "above",
+      "practiceViews": ["backRight"],
+      "hint": "肩の側の、平たい端です。",
+      "feedback": "肩の側の平たい端が肩峰端です。肩甲骨の肩峰と向き合います。",
+      "confusions": {
+        "sternal-end-of-clavicle": "そこは胸骨端です。肩峰端は、反対の平たい端です。"
+      },
+      "generic": "肩峰端は、肩の側の平たい端です。"
+    }
+  ]
+}

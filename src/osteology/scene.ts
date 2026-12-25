@@ -95,6 +95,16 @@ export function rightParts(ctx: AppContext, termId: string): string[] {
   return right.length ? right : elements.filter((element) => ctx.viewer.sideOf(element) === 0);
 }
 
+/**
+ * この骨だけの範囲で見せる部品。右の骨（rightParts）。右の部品と正中の部品の両方がある集まり（頭蓋・脳頭蓋）は、
+ * 半分だけにならないよう左の部品も
+ */
+export function shownParts(ctx: AppContext, termId: string): string[] {
+  const elements = ctx.index.terms[termId]?.elements ?? [];
+  const sides = new Set(elements.map((element) => ctx.viewer.sideOf(element)));
+  return sides.has(-1) && sides.has(0) ? elements.filter((element) => ctx.viewer.sideOf(element) !== null) : rightParts(ctx, termId);
+}
+
 /** 全身をめぐるレッスンの色分けの色（強調の橙・まちがいの青・骨の色と見分けられる8色。凡例の点にも使う） */
 export const PAINT = ["#d1495b", "#2a9d8f", "#8e6bd1", "#d4a017", "#4c9a2a", "#d65db1", "#3f51b5", "#5c7c99"];
 
@@ -208,7 +218,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
     if (mine !== generation || ctx.signal.aborted) return "stale";
     const main = state.bone ?? boneId;
-    const bone = rightParts(ctx, main);
+    const bone = shownParts(ctx, main);
     if (!bone.length) return "missing";
     const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
     // 切って中を見せるのは、この骨だけの範囲で（全身で切ると、ほかの骨の切り口も出る）

@@ -1,0 +1,183 @@
+{
+  "id": "skull-sutures",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭の骨のつなぎ目",
+  "minutes": 5,
+  "summary": "冠状縫合・矢状縫合・ラムダ縫合",
+  "goal": "頭の上と後ろの3つの縫合を、どの骨のあいだかで見分けられる",
+  "targetIds": ["coronal-suture", "sagittal-suture", "lambdoid-suture"],
+  "contextIds": ["skull", "frontal-bone", "parietal-bone", "occipital-bone"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：乳様突起",
+      "title": "前回の目印",
+      "cue": "前回は、頭を横から見ました。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "external-acoustic-opening", "label": "外耳孔" },
+        { "id": "mastoid-process", "label": "乳様突起" },
+        { "id": "zygomatic-arch", "label": "頬骨弓" }
+      ],
+      "answer": "mastoid-process",
+      "why": "外耳孔の後ろの下の太い突起が、乳様突起です。",
+      "wrong": "頬骨弓は前の橋、外耳孔は耳の孔です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": ["zygomatic-arch", "external-acoustic-opening", "mastoid-process", "infra-orbital-margin"],
+      "glow": ["mastoid-process"]
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "つなぎ目を見る",
+      "cue": "頭の骨は、ぎざぎざの線でかみ合っています。このつなぎ目を、縫合といいます。",
+      "more": ["前の上から見ています。光っているのが、左右の頭頂骨です。前に前頭骨、後ろに後頭骨があります。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["parietal-bone"],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "coronal",
+      "kind": "landmark",
+      "targetId": "coronal-suture",
+      "title": "目印1　冠状縫合",
+      "cue": "前頭骨と、左右の頭頂骨のあいだのつなぎ目が「冠状縫合」です。",
+      "memo": "かんむりをのせるように、頭を左右に横切ります。",
+      "scope": "single",
+      "view": "above",
+      "glow": ["coronal-suture"]
+    },
+    {
+      "id": "sagittal",
+      "kind": "landmark",
+      "targetId": "sagittal-suture",
+      "title": "目印2　矢状縫合",
+      "cue": "左右の頭頂骨のあいだの、前後に走るつなぎ目が「矢状縫合」です。",
+      "memo": "矢がまっすぐ飛ぶように、まん中を前後に走ります。",
+      "more": ["赤ちゃんでは、矢状縫合の前の端と後ろの端に、まだ骨になっていないすきま（泉門）があります。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["sagittal-suture"]
+    },
+    {
+      "id": "q-coronal",
+      "kind": "question",
+      "label": "冠状縫合",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "sagittal-suture", "label": "矢状縫合" },
+        { "id": "coronal-suture", "label": "冠状縫合" }
+      ],
+      "answer": "coronal-suture",
+      "why": "前頭骨と頭頂骨のあいだが、冠状縫合です。",
+      "wrong": "矢状縫合は、左右の頭頂骨のあいだにあります。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": ["coronal-suture"]
+    },
+    {
+      "id": "lambdoid",
+      "kind": "landmark",
+      "targetId": "lambdoid-suture",
+      "title": "目印3　ラムダ縫合",
+      "cue": "頭頂骨と、後頭骨のあいだのつなぎ目が「ラムダ縫合」です。",
+      "memo": "後ろから見ると、ギリシャ文字の「λ（ラムダ）」に似ています。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["lambdoid-suture"]
+    },
+    {
+      "id": "q-sagittal",
+      "kind": "question",
+      "label": "矢状縫合",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "lambdoid-suture", "label": "ラムダ縫合" },
+        { "id": "coronal-suture", "label": "冠状縫合" },
+        { "id": "sagittal-suture", "label": "矢状縫合" }
+      ],
+      "answer": "sagittal-suture",
+      "why": "左右の頭頂骨のあいだが、矢状縫合です。",
+      "wrong": "ラムダ縫合は、頭頂骨と後頭骨のあいだです。",
+      "scope": "single",
+      "view": "back",
+      "glow": ["sagittal-suture"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": ["find-coronal", "name-sagittal", "find-lambdoid"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前を横切る冠状縫合、まん中を前後に走る矢状縫合、後ろのラムダ縫合。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "above",
+      "glow": ["coronal-suture", "sagittal-suture", "lambdoid-suture"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-coronal",
+      "kind": "point",
+      "targetId": "coronal-suture",
+      "bone": "skull",
+      "view": "above",
+      "practiceViews": ["frontRight"],
+      "hint": "前頭骨と頭頂骨のあいだの線です。",
+      "feedback": "前頭骨と、左右の頭頂骨のあいだが冠状縫合です。",
+      "confusions": {
+        "sagittal-suture": "そこは矢状縫合です。冠状縫合は、頭を左右に横切ります。"
+      },
+      "generic": "冠状縫合は、前頭骨の後ろの縁で、頭を左右に横切ります。"
+    },
+    {
+      "id": "name-sagittal",
+      "kind": "locate",
+      "targetId": "sagittal-suture",
+      "bone": "skull",
+      "view": "above",
+      "practiceViews": ["back"],
+      "prompt": "光ったところの名前は？",
+      "hint": "左右に横切っていますか？　前後に走っていますか？",
+      "feedback": "矢状縫合です。左右の頭頂骨のあいだを、前後に走ります。",
+      "choices": ["sagittal-suture", "coronal-suture", "lambdoid-suture"],
+      "confusions": {
+        "coronal-suture": "冠状縫合は、頭を左右に横切ります。光っているのは、前後に走る線です。",
+        "lambdoid-suture": "ラムダ縫合は、後頭骨の上の縁です。光っているのは、左右の頭頂骨のあいだです。"
+      },
+      "generic": "光っている線が、どの骨とどの骨のあいだかを確かめましょう。"
+    },
+    {
+      "id": "find-lambdoid",
+      "kind": "point",
+      "targetId": "lambdoid-suture",
+      "bone": "skull",
+      "view": "back",
+      "practiceViews": ["backRight"],
+      "hint": "後頭骨の、上の縁の線です。",
+      "feedback": "頭頂骨と後頭骨のあいだがラムダ縫合です。",
+      "confusions": {
+        "sagittal-suture": "そこは矢状縫合です。ラムダ縫合は、その下で左右に分かれる線です。"
+      },
+      "generic": "ラムダ縫合は、後頭骨の上の縁の、山の形の線です。"
+    }
+  ]
+}

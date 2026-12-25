@@ -1,0 +1,187 @@
+{
+  "id": "skull-front",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭を前から見る",
+  "minutes": 5,
+  "summary": "眼窩・梨状口・オトガイ隆起",
+  "goal": "頭の骨を前から見て、眼窩・梨状口・オトガイ隆起を指せる",
+  "targetIds": ["orbit", "piriform-aperture", "mental-protuberance"],
+  "contextIds": ["skull", "mandible", "maxilla", "frontal-bone", "nasal-bone", "zygomatic-bone"],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：歯突起",
+      "title": "前回の目印",
+      "cue": "前回は軸椎。前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "posterior-arch-of-atlas", "label": "後弓" },
+        { "id": "dens-of-axis", "label": "歯突起" },
+        { "id": "anterior-arch-of-atlas", "label": "前弓" }
+      ],
+      "answer": "dens-of-axis",
+      "why": "軸椎から上へのびる突起が、歯突起です。",
+      "wrong": "前弓と後弓は、輪の形の環椎にあります。",
+      "bone": "axis",
+      "scope": "single",
+      "view": "front",
+      "glow": ["dens-of-axis"]
+    },
+    {
+      "id": "shape",
+      "kind": "shape",
+      "title": "形を見る",
+      "cue": "頭の骨を前から見ます。目の所に2つ、鼻の所に1つ、大きな入り口があります。",
+      "more": ["光っている下顎骨は、下あごの骨です。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["mandible"],
+      "next": "目印を見てみる"
+    },
+    {
+      "id": "orbit",
+      "kind": "landmark",
+      "targetId": "orbit",
+      "title": "目印1　眼窩",
+      "cue": "目玉が入る、深いくぼみが「眼窩」です。左右に1つずつあります。",
+      "touch": "目のまわりの固い骨の縁を、そっと1周たどりましょう。",
+      "memo": "「窩」は、くぼみ。眼のくぼみだから、眼窩。",
+      "more": ["前頭骨・頬骨・上顎骨など、7つの骨が集まってできています。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["orbit"]
+    },
+    {
+      "id": "piriform",
+      "kind": "landmark",
+      "targetId": "piriform-aperture",
+      "title": "目印2　梨状口",
+      "cue": "鼻の所の、西洋なしの形の入り口が「梨状口」です。光っているのは、その縁です。",
+      "memo": "梨（なし）の形をした口だから、梨状口。",
+      "more": ["鼻の先は、骨ではなく軟骨でできています。骨だけになると、大きな入り口が残ります。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["piriform-aperture"]
+    },
+    {
+      "id": "q-orbit",
+      "kind": "question",
+      "label": "眼窩",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "piriform-aperture", "label": "梨状口" },
+        { "id": "orbit", "label": "眼窩" }
+      ],
+      "answer": "orbit",
+      "why": "目玉が入る深いくぼみが、眼窩です。",
+      "wrong": "梨状口は鼻の所、眼窩は目の所です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": ["orbit"]
+    },
+    {
+      "id": "mental",
+      "kind": "landmark",
+      "targetId": "mental-protuberance",
+      "title": "目印3　オトガイ隆起",
+      "cue": "下顎骨の前の、あご先の高まりが「オトガイ隆起」です。",
+      "touch": "あごの先の、固い出っ張りにさわりましょう。",
+      "memo": "「オトガイ」は、あごの先のこと。古くからの言葉です。",
+      "scope": "single",
+      "view": "front",
+      "glow": ["mental-protuberance"]
+    },
+    {
+      "id": "q-piriform",
+      "kind": "question",
+      "label": "梨状口",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        { "id": "mental-protuberance", "label": "オトガイ隆起" },
+        { "id": "orbit", "label": "眼窩" },
+        { "id": "piriform-aperture", "label": "梨状口" }
+      ],
+      "answer": "piriform-aperture",
+      "why": "鼻の所の入り口が、梨状口です。",
+      "wrong": "眼窩は目の所、オトガイ隆起はあごの先です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": ["orbit", "piriform-aperture", "mental-protuberance"],
+      "glow": ["piriform-aperture"]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": ["わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": ["find-orbit", "name-piriform", "find-mental"]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "目の所に眼窩、鼻の所に梨状口、あごの先にオトガイ隆起。",
+      "more": ["下の名前を押すと、その目印をもう一度見られます。"],
+      "scope": "single",
+      "view": "front",
+      "glow": ["orbit", "piriform-aperture", "mental-protuberance"]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-orbit",
+      "kind": "point",
+      "targetId": "orbit",
+      "bone": "skull",
+      "view": "front",
+      "practiceViews": ["frontRight"],
+      "closeUp": ["orbit", "piriform-aperture", "mental-protuberance"],
+      "hint": "目玉が入る所です。右と左の、どちらでもかまいません。",
+      "feedback": "目玉が入る深いくぼみが眼窩です。",
+      "confusions": {
+        "piriform-aperture": "そこは梨状口の縁です。眼窩は、その斜め上のくぼみです。"
+      },
+      "generic": "眼窩は、鼻の両側の上にある、深いくぼみです。"
+    },
+    {
+      "id": "name-piriform",
+      "kind": "locate",
+      "targetId": "piriform-aperture",
+      "bone": "skull",
+      "view": "front",
+      "practiceViews": ["frontLeft"],
+      "closeUp": ["orbit", "piriform-aperture", "mental-protuberance"],
+      "prompt": "光ったところの名前は？",
+      "hint": "目の所ですか？　鼻の所ですか？",
+      "feedback": "梨状口です。鼻の所の、なしの形の入り口です。",
+      "choices": ["piriform-aperture", "orbit", "mental-protuberance"],
+      "confusions": {
+        "orbit": "眼窩は、目の所のくぼみです。光っているのは、鼻の所の入り口の縁です。",
+        "mental-protuberance": "オトガイ隆起は、あごの先です。光っているのは、鼻の所の入り口の縁です。"
+      },
+      "generic": "光っている所が、目・鼻・あごのどこにあるかを確かめましょう。"
+    },
+    {
+      "id": "find-mental",
+      "kind": "point",
+      "targetId": "mental-protuberance",
+      "bone": "skull",
+      "view": "front",
+      "practiceViews": ["below"],
+      "closeUp": ["orbit", "piriform-aperture", "mental-protuberance"],
+      "hint": "下顎骨の、いちばん前の下です。",
+      "feedback": "あごの先の高まりがオトガイ隆起です。",
+      "generic": "オトガイ隆起は、下顎骨の前の、あご先の高まりです。"
+    }
+  ]
+}

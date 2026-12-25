@@ -102,7 +102,7 @@ await page.evaluate(async () => {
     let hits = 0;
     for (let y = y0 + 1; y < y1; y += step) for (let x = x0 + 1; x < x1; x += step) {
       const hit = viewer.pick(x, y, false);
-      if (hit && viewer.sideOf(hit.element) === -1 && judgeTap(hit, targetId, bone, [], facing).kind === "correct") hits++;
+      if (hit && viewer.sideOf(hit.element) !== 1 && judgeTap(hit, targetId, bone, [], facing).kind === "correct") hits++;
     }
     return { px: hits * step * step, size: [Math.round(rect.width), Math.round(rect.height)] };
   };
@@ -149,7 +149,10 @@ await page.evaluate(async () => {
   };
   window.__ostParts = async (boneId) => {
     const { terms } = await import("/src/content.ts");
-    return terms.filter((t) => t.of === boneId && pins[t.id]).map((t) => ({ id: t.id, ja: t.ja }));
+    // 骨の集まり・まとまりの中の1本（頭蓋・第3腰椎）は、部品が重なる骨の部位も
+    const own = new Set(viewer.index.terms[boneId]?.elements ?? []);
+    const shares = (of) => of === boneId || (viewer.index.terms[of]?.elements ?? []).some((e) => own.has(e));
+    return terms.filter((t) => t.of && pins[t.id] && shares(t.of)).map((t) => ({ id: t.id, ja: t.ja }));
   };
 });
 
@@ -199,7 +202,8 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
   console.log(`\n授業 ${lesson.id}`);
   for (const check of lesson.checks) {
     // 問題の骨（ことば・見分けるの授業は問題ごとに替わる）
-    const { bone, pinned } = await page.evaluate((id) => window.__ostBoneOf(id), check.targetId);
+    const { bone: own, pinned } = await page.evaluate((id) => window.__ostBoneOf(id), check.targetId);
+    const bone = check.bone ?? own;
     if (!pinned) {
       console.log(`${check.id.padEnd(22)} 骨1本（${bone}）を光らせて名前を選ぶ（押す広さは測らない）`);
       continue;
@@ -235,7 +239,7 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       }
     }
     for (const check of lesson.checks) {
-      const { bone } = await page.evaluate((id) => window.__ostBoneOf(id), check.targetId);
+      const bone = check.bone ?? (await page.evaluate((id) => window.__ostBoneOf(id), check.targetId)).bone;
       for (const view of [check.view, ...check.practiceViews]) {
         await page.evaluate(([b, s]) => window.__ostShow(b, s), [bone, { scope: "single", view, glow: [check.targetId], closeUp: check.closeUp ?? null }]);
         await page.locator("#stage").screenshot({ path: path.join(shots, `${lesson.id}-check-${check.id}-${view}.png`) });
