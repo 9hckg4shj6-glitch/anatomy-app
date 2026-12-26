@@ -62,15 +62,13 @@ export function profileComplete(profile: Partial<Profile> | null): profile is Pr
 }
 
 /**
- * はじめにの3語（#/learn/<TRIAL_LESSON>/try）を、名前を入れる前に始めたことを残す db.settings のキー。
+ * はじめの体験（#/start/tour。src/ui/first-tour.ts）を、名前を入れる前に3問まで進めたことを残す db.settings のキー。
  * 3語を学んだあとも「はじめての人」として、名前・所属のあとに目的と覚える量を聞く（今まで使っていた人とは分ける）
  */
 export const START_TRIAL_KEY = "startTrial";
-/** はじめにの3語のレッスン（初心者コースの「脚の骨」。大腿骨・膝蓋骨・脛骨は正面から見えて、3Dをタップして答えられる） */
-export const TRIAL_LESSON = "b-skel-leg";
 
 /**
- * スタート画面（#/start）を出すか。名前と所属がまだか、はじめての人（何も学んでいないか、はじめにの3語だけ）がまだコースを選んでいないとき。
+ * スタート画面（#/start）を出すか。名前と所属がまだか、はじめての人（何も学んでいないか、はじめの体験の3語だけ）がまだコースを選んでいないとき。
  * docs/普段使い.md「はじめての人の使いにくさの見直し」
  */
 export function needsStart(profile: Partial<Profile> | null, learnedCount: number, trialStarted: boolean, course: string): boolean {

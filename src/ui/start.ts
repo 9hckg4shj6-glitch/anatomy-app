@@ -1,14 +1,15 @@
-import { organs, terms } from "../content";
+import { organs, termById, terms } from "../content";
 import { h } from "../dom";
 import { COURSES, courseOf, preferences, setCourse, setPreference, type Preferences } from "../settings";
 import { PURPOSES, recommendCourse, shownPurposes, type Purpose } from "../purposes";
 import { db, nowIso } from "../db";
 import { inIosBrowser, isStandalone } from "../install";
 import { installGuide } from "./install-guide";
-import { loadProfile, NAME_MAX, needsStart, profileComplete, saveProfile, START_TRIAL_KEY, TRIAL_LESSON, type Profile } from "../profile";
+import { loadProfile, NAME_MAX, needsStart, profileComplete, saveProfile, START_TRIAL_KEY, type Profile } from "../profile";
 import { account, accountAvailable } from "../account";
 import { googleButton, inAppNote } from "./account-section";
-import type { AppContext } from "./context";
+import { termAt, type AppContext } from "./context";
+import { bodyLayers, LAYERS } from "./body-layers";
 import { planCard } from "./plan-card";
 import { lessonMinutes } from "./home";
 import { nextLesson } from "./lessons";
@@ -18,33 +19,35 @@ type Step = "install" | "welcome" | "name" | "profile" | "course" | "ready";
 /** 「ホーム画面に追加」の案内を飛ばしたこと（この端末だけ。src/db.ts の DEVICE_SETTINGS） */
 const INSTALL_SKIP_KEY = "installGuideSkipped";
 
-/** 名前の画面の3Dで選べるもの（選んだものは覚える） */
-const MODELS = [
-  { id: "skeletal", label: "骨格", spec: { systems: ["skeletal"], body: true } },
-  { id: "muscular", label: "筋", spec: { systems: ["skeletal", "muscular"], body: false } },
-] as const;
-const MODEL_KEY = "startModel";
+/** はじめの画面の人体が、次の層へ自分でめくれるまで（秒） */
+const LAYER_SECONDS = 4.5;
 
 /**
  * スタート画面（#/start。docs/普段使い.md「スタート画面」「はじめての人の使いにくさの見直し」）。基礎医学演習アプリにならう。
- * はじめて: はじめ（回る3Dと、できること。「まず3語を試す」）→ 3語のレッスン（#/learn/<TRIAL_LESSON>/try。3Dをタップして答える問題も）
- * → ① 名前 → ② 所属（大学・学部学科・学年。管理者に送る）→ ③ 使う目的・覚える量（コース）・英語の発音 → 準備ができました（あなたの使い方）。
- * 3語を試さずに名前から始めることもできる。名前と所属は飛ばせない（3語のあとも、入れるまでスタート画面に戻る）。
+ * はじめて: はじめ（筋→骨→内臓→心臓と血管と自分でめくれる3D。さわると名前が出る。「からだの中へ」）
+ * → 体験「ひざから心臓へ」（#/start/tour。src/ui/first-tour.ts。出会った3語を3問で確かめる。docs/最初の体験.md）
+ * → iPhone・iPad のブラウザなら「ホーム画面に追加」の案内 → ① 名前 → ② 所属（大学・学部学科・学年。管理者に送る）
+ * → ③ 使う目的・覚える量（コース）・英語の発音 → 準備ができました（あなたの使い方）。
+ * 体験をしないで名前から始めることもできる。名前と所属は飛ばせない（体験のあとも、入れるまでスタート画面に戻る）。
  * 今使っている人で所属がまだなら ①② だけ（コースはもう選んでいる）。
  * 2回目からは出さない（おかえりの画面は作らない）。#/start/edit は設定から名前と所属を直すとき（終われば設定へ戻る）。
- * iPhone・iPad のブラウザでは、はじめの前に「ホーム画面に追加」の案内のページ（src/ui/install-guide.ts）を出す
+ * 「ホーム画面に追加」の案内（src/ui/install-guide.ts）は、中身を見る前に手順を読ませないよう、名前を入れる直前に出す
  * （記録が別々になる前に）。#/start/install は今日・設定からその案内だけを開くとき
  */
 export async function start(ctx: AppContext, arg = ""): Promise<void> {
+  if (arg === "tour") {
+    await (await import("./first-tour")).firstTour(ctx);
+    return;
+  }
   const edit = arg === "edit";
   const guideOnly = arg === "install";
-  const [learned, saved, savedModel, trialRecord, installSkipped] = await Promise.all([
-    db.learned.count(), loadProfile(), db.settings.get(MODEL_KEY), db.settings.get(START_TRIAL_KEY), db.settings.get(INSTALL_SKIP_KEY),
+  const [learned, saved, trialRecord, installSkipped] = await Promise.all([
+    db.learned.count(), loadProfile(), db.settings.get(START_TRIAL_KEY), db.settings.get(INSTALL_SKIP_KEY),
   ]);
   if (ctx.signal.aborted) return;
   const draft: Partial<Profile> = { name: saved?.name ?? "", university: saved?.university ?? "", faculty: saved?.faculty ?? "", grade: saved?.grade ?? "" };
   const trialStarted = !!trialRecord?.value;
-  // はじめての人: まだ何も学んでいないか、はじめにの3語だけを学んだ人（今まで使っていた人とは分ける）
+  // はじめての人: まだ何も学んでいないか、はじめの体験の3語だけを学んだ人（今まで使っていた人とは分ける）
   const fresh = !learned || trialStarted;
   // コースを選ぶのは、はじめての人でコースをまだ選んでいない人だけ
   const needCourse = !edit && fresh && !preferences.course;
@@ -53,7 +56,9 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     : !learned && !trialStarted && !draft.name ? "welcome"
       : !draft.name ? "name" : !profileComplete(draft) ? "profile" : "course";
   if (guideOnly) step = "install";
-  else if (step === "welcome" && inIosBrowser() && !installSkipped?.value) step = "install";
+  // 名前を入れる前に、ホーム画面への追加をすすめる（はじめての人だけ。飛ばしたらこの端末では出さない）
+  let askInstall = !edit && fresh && !draft.name && inIosBrowser() && !installSkipped?.value;
+  if (step === "name" && askInstall) step = "install";
   if (step !== "welcome" && step !== "install" && !steps.includes(step)) {
     location.replace("#/");
     return;
@@ -65,7 +70,6 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
   let examDate = preferences.examDate;
   let speak = preferences.autoSpeak;
   let missing = false;
-  let model: string = MODELS.some((m) => m.id === savedModel?.value) ? String(savedModel!.value) : "skeletal";
 
   const counter = () => h("span", { class: "start-count" }, `${steps.indexOf(step) + 1} / ${steps.length}`);
   const go = (next: Step) => {
@@ -75,61 +79,91 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     window.scrollTo(0, 0);
   };
 
-  const showModel = () => {
-    const spec = MODELS.find((m) => m.id === model)!.spec;
-    void ctx.viewer.show({ systems: [...spec.systems], body: spec.body });
-    ctx.tools.replaceChildren(h("div", { class: "start-models", role: "group", "aria-label": "回すモデルを選ぶ" },
-      ...MODELS.map((m) => h("button", {
-        class: m.id === model ? "chip on" : "chip", type: "button", "aria-pressed": String(m.id === model),
-        onClick: () => {
-          model = m.id;
-          void db.settings.put({ key: MODEL_KEY, value: model, updatedAt: nowIso() });
-          showModel();
-        },
-      }, m.label))));
-  };
+  /** 名前へ。まだなら、その前に「ホーム画面に追加」の案内 */
+  const toName = () => go(askInstall ? "install" : "name");
 
-  const hero = (withCounter: boolean) => h("div", { class: "start-hero" },
-    withCounter ? counter() : "",
-    h("p", { class: "start-eyebrow" }, "3D解剖学の単語帳"),
-    h("h1", { class: "start-brand" }, "からだ", h("span", {}, "見聞録")),
-    h("p", { class: "start-catch" }, "回して、見て、", h("b", {}, "名前と場所"), "をいっしょに覚える。"));
+  const layout = ctx.panel.closest<HTMLElement>(".layout");
+  ctx.signal.addEventListener("abort", () => layout?.classList.remove("is-welcome"), { once: true });
 
-  /** はじめ: 何ができるかを見せて、名前を入れる前に3語を試してもらう */
-  const welcomeStep = (): Parts => {
-    ctx.fold(false);
-    showModel();
-    const tryButton = h("button", { class: "primary start-go", type: "button", "data-key": "try" }, "まず3語を試す（約1分）");
-    tryButton.addEventListener("click", async () => {
-      await db.settings.put({ key: START_TRIAL_KEY, value: true, updatedAt: nowIso() });
-      location.hash = `#/learn/${TRIAL_LESSON}/try`;
-    }, { once: true });
-    return {
-      body: [
-        hero(false),
-        contentStats(),
-        h("ol", { class: "start-points" },
-          h("li", {}, h("b", {}, "3Dで場所を見る"), h("span", {}, "人体を回して拡大し、骨や臓器がどこにあるかを見る")),
-          h("li", {}, h("b", {}, "名前を覚える"), h("span", {}, "光った所の名前を1語ずつ。3Dをタップして場所も答える")),
-          h("li", {}, h("b", {}, "忘れる前に復習"), h("span", {}, "覚えた語は、忘れかけたころに「今日の復習」に出る"))),
-        // iPhone・iPad のブラウザでは、記録が別々になる前に（何も入れる前に）ホーム画面への追加をすすめる
-        inIosBrowser() ? h("aside", { class: "start-install" },
-          h("b", {}, "iPhone・iPad では、先にホーム画面に追加するのがおすすめです"),
-          h("span", {}, "ブラウザとホーム画面のアプリでは、学んだ記録が別々になります（Google でログインすれば同じにできます）。"),
-          h("button", { class: "start-link", type: "button", onClick: () => go("install") }, "追加のしかたを見る ›")) : "",
-        h("p", { class: "muted start-note" }, "名前と所属は、試したあとに伺います。"),
-        h("div", { class: "start-links" },
-          h("button", { class: "start-link", type: "button", onClick: () => go("name") }, "試さずに始める（名前を入れる）"),
-          h("a", { class: "start-link", href: "#/settings" }, "前の記録を読み込む（別の端末から）")),
-        signInBlock(),
-      ],
-      // 小さい画面でも、できること3つの下に隠れないよう画面の下に留める
-      foot: tryButton,
+  /** はじめの人体: 骨から始めて、残りの系統を読み終えたら自分でめくれていく。さわると名前が出る（めくるのは止まる） */
+  let stopHero = () => {};
+  const showHero = () => {
+    const life = new AbortController();
+    ctx.signal.addEventListener("abort", () => life.abort(), { once: true, signal: life.signal });
+    const layers = bodyLayers(ctx.viewer, life.signal);
+    let auto = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const chips = LAYERS.map((layer, i) => h("button", {
+      class: "chip", type: "button", "aria-pressed": "false",
+      onClick: () => {
+        auto = false;
+        turn(i);
+      },
+    }, layer.ja));
+    const name = h("p", { class: "hero-name", role: "status" }, "からだに、さわってみてください");
+    const turn = (i: number) => {
+      layers.select([]);
+      layers.to(i, 1100);
+      mark(i);
+    };
+    const mark = (i: number) => chips.forEach((chip, k) => {
+      chip.classList.toggle("on", k === i);
+      chip.setAttribute("aria-pressed", String(k === i));
+    });
+    ctx.tools.replaceChildren(h("div", { class: "hero-tools" }, name, h("div", { class: "start-models", role: "group", "aria-label": "見る層を選ぶ" }, ...chips)));
+    ctx.viewer.onPick = (element, point) => {
+      const term = termAt(ctx, element, point);
+      if (!term || !element) return;
+      auto = false;
+      ctx.viewer.spin(false);
+      const whole = term.of ? termById.get(term.of) ?? term : term;
+      const parts = ctx.index.terms[whole.id]?.elements ?? [element];
+      layers.select(parts);
+      name.replaceChildren(h("b", {}, whole.ja), h("span", { lang: "en" }, whole.en));
+    };
+    const BONES = 1;
+    const bones = layers.set(BONES);
+    mark(BONES);
+    // 骨を見せている間に残りを裏で読み、読めたらめくり始める（通信量を抑える設定の端末では、押されるまで読まない）
+    const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
+    if (!saving) {
+      void bones.then(() => ctx.viewer.preload(["muscular", "cardiovascular", "respiratory", "digestive", "urogenital"], life.signal)).then(async () => {
+        const order = [2, 3, 0, 1];
+        for (let i = 0; auto && !life.signal.aborted; i = (i + 1) % order.length) {
+          turn(order[i]);
+          await new Promise((resolve) => setTimeout(resolve, LAYER_SECONDS * 1000));
+        }
+      });
+    }
+    stopHero = () => {
+      stopHero = () => {};
+      life.abort();
+      ctx.viewer.onPick = null;
+      void ctx.viewer.setModel(null);
+      ctx.tools.replaceChildren();
     };
   };
 
+  /** はじめ: 人体にさわれることを見せて、名前を入れる前に体験へ */
+  const welcomeStep = (): Parts => ({
+    body: [
+      h("div", { class: "start-hero" },
+        h("p", { class: "start-eyebrow" }, "3D解剖学の単語帳"),
+        h("h1", { class: "start-brand" }, "からだ", h("span", {}, "見聞録")),
+        h("p", { class: "start-catch" }, "さわって、動かして、", h("b", {}, "名前と場所"), "をいっしょに覚える。")),
+      contentStats(),
+      h("div", { class: "start-links" },
+        h("button", { class: "start-link", type: "button", onClick: toName }, "体験せずに始める（名前を入れる）"),
+        h("a", { class: "start-link", href: "#/settings" }, "前の記録を読み込む（別の端末から）")),
+      h("div", { class: "start-signin-slot" }, signInBlock()),
+    ],
+    // 小さい画面でも、画面の下に留める
+    foot: h("div", { class: "hero-go" },
+      h("a", { class: "primary start-go", href: "#/start/tour" }, "からだの中へ"),
+      h("p", { class: "muted" }, "約2分・登録はあとで")),
+  });
+
   /**
-   * 「ホーム画面に追加」の案内（iPhone・iPad のブラウザで、はじめの前）。追加はブラウザのボタンでしかできないので、
+   * 「ホーム画面に追加」の案内（iPhone・iPad のブラウザで、名前を入れる前）。追加はブラウザのボタンでしかできないので、
    * ここのボタンは「このまま始める」だけ（押したらこの端末では出さない）。ホーム画面から開いていれば、もう追加できていると伝える
    */
   const installStep = (): Parts => {
@@ -147,11 +181,16 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     }
     const skip = async () => {
       await db.settings.put({ key: INSTALL_SKIP_KEY, value: true, updatedAt: nowIso() });
+      askInstall = false;
       if (guideOnly) location.hash = "#/";
-      else go("welcome");
+      else go("name");
     };
     return {
-      body: [installGuide()],
+      body: [
+        // 体験のあとに追加すると、アプリの側ははじめからになる。もう一度しなくてよいことを先に伝える
+        learned && !guideOnly ? h("p", { class: "trial-note" }, "追加したアプリでは、「体験せずに始める」を押せば名前の入力から続けられます。") : "",
+        installGuide(),
+      ],
       foot: guideOnly
         ? h("a", { class: "ghost-button", href: "#/" }, "今日へ戻る")
         : h("div", { class: "ig-foot" },
@@ -161,8 +200,8 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
   };
 
   const nameStep = (): Parts => {
-    ctx.fold(false);
-    showModel();
+    ctx.fold(true);
+    ctx.tools.replaceChildren();
     const input = h("input", {
       id: "start-name", class: "start-input", maxlength: String(NAME_MAX), autocomplete: "nickname", placeholder: "例：解剖 花子",
       value: draft.name ?? "", "aria-describedby": "start-name-error",
@@ -191,9 +230,10 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
       h("button", { class: "primary start-go", type: "submit" }, "次へ（所属）"));
     return {
       body: [
-        hero(true),
-        // 3語を試したあとなら、続けるために入れることを一言。今使っている人には、なぜ聞くのかを一言
-        trialStarted && learned && !edit ? h("p", { class: "trial-note" }, "続けるには、名前と所属を教えてください。") : "",
+        h("div", { class: "start-top" }, h("p", { class: "start-eyebrow" }, "からだ見聞録"), counter()),
+        h("h2", { class: "start-title" }, edit ? "名前を直す" : "何とお呼びしますか？"),
+        // 体験のあとなら、覚えた語が残っていることと、続けるために入れることを一言。今使っている人には、なぜ聞くのかを一言
+        trialStarted && learned && !edit ? h("p", { class: "trial-note" }, `覚えた ${learned}語は残っています。続けるために、名前と所属を教えてください（約1分）。`) : "",
         learned && !trialStarted && !saved?.name && !edit ? h("p", { class: "trial-note" }, "名前と所属を伺うようになりました。1回だけ入れてください。") : "",
         form,
         // 名前を入れるとアカウントがあるように思えるので、記録の置き場所を先に伝える
@@ -202,7 +242,7 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
           : "学んだ記録はこの端末の中に保存されます（アカウントはありません）。機種を変えるときは、設定 から書き出して、新しい端末で読み込みます。"),
         edit ? h("a", { class: "start-link", href: "#/settings" }, "やめて設定へ戻る")
           : fresh ? h("a", { class: "start-link", href: "#/settings" }, "前の記録を読み込む（別の端末から）") : "",
-        edit || !fresh ? "" : signInBlock(),
+        edit || !fresh ? "" : h("div", { class: "start-signin-slot" }, signInBlock()),
       ],
     };
   };
@@ -296,7 +336,7 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
           h("span", { class: "course-sub" }, course.sub)),
       );
     });
-    // 英語の発音を自動で鳴らすか（3語を試す間は鳴らしていない。講義中や電車で急に鳴らないように、ここで選んでもらう）
+    // 英語の発音を自動で鳴らすか（体験の間は鳴らしていない。講義中や電車で急に鳴らないように、ここで選んでもらう）
     const speakChoice = (value: boolean, label: string) => h("button", {
       class: speak === value ? "segment on" : "segment", type: "button", "aria-pressed": String(speak === value), "data-key": `speak-${value}`,
       onClick: () => {
@@ -341,11 +381,10 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     ctx.tools.replaceChildren();
     const learnedNow = await db.learned.toArray();
     const next = nextLesson(learnedNow);
-    // 3語を試したレッスンなら「続きから」（残りの語の分の目安）
+    // 体験で出会った語のレッスンなら「続きから」（残りの語の分の目安）
     const learnedIds = new Set(learnedNow.map((item) => item.termId));
     const rest = next ? next.terms.filter((term) => !learnedIds.has(term.id)).length : 0;
-    const label = !next ? "" : rest < next.terms.length ? `続きから「${next.title}」（約${lessonMinutes(rest)}分）`
-      : `${learnedNow.length ? "次" : "最初"}のレッスン「${next.title}」（約${lessonMinutes(next.terms.length)}分）`;
+    const minutes = next ? `約${lessonMinutes(rest || next.terms.length)}分` : "";
     return {
       body: [
         h("p", { class: "start-eyebrow" }, `${draft.name}さん`),
@@ -353,9 +392,11 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
         h("p", {}, "これからは「今日」を開いて、今日の復習を解くだけで続きます。新しい語は「学ぶ」のレッスンで覚えます。"),
         planCard(),
       ],
-      foot: h("div", { class: "nav-row" },
-        h("a", { class: "ghost-button", href: "#/" }, "今日へ"),
-        next ? h("a", { class: "primary", href: `#/learn/${next.id}` }, label) : h("a", { class: "primary", href: "#/" }, "はじめる")),
+      foot: h("div", { class: "ready-foot" },
+        next ? h("a", { class: "home-primary", href: `#/learn/${next.id}` }, h("span", { class: "home-primary-text" },
+          h("span", { class: "home-primary-title" }, `最初のレッスン「${next.title}」`), h("span", { class: "home-primary-sub" }, `${rest || next.terms.length}語・${minutes}`)))
+          : h("a", { class: "primary", href: "#/" }, "はじめる"),
+        next ? h("a", { class: "start-link", href: "#/" }, "あとで（今日の画面へ）") : ""),
     };
   };
 
@@ -378,8 +419,8 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
 
   // ログインの状態が変わったら、はじめ（入力の無い画面）だけ描き直す。ほかの端末の記録を受けて名前・所属・コースがそろったら今日へ
   window.addEventListener("anatomy:account", () => {
-    if (step === "welcome") void render();
-    else ctx.panel.querySelector(".start-signin, .start-signed")?.replaceWith(signInBlock() || "");
+    // 3Dを作り直さないよう、ログインの所だけを替える（描く前なら何もしない）
+    ctx.panel.querySelector(".start-signin-slot")?.replaceChildren(signInBlock());
   }, { signal: ctx.signal });
   window.addEventListener("anatomy:synced", async () => {
     if (edit) return;
@@ -390,10 +431,14 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
   async function render(focusKey?: string) {
     ctx.hint("");
     ctx.viewer.highlight([]);
-    if (step === "welcome" || step === "name") {
+    stopHero();
+    layout?.classList.toggle("is-welcome", step === "welcome");
+    if (step === "welcome") {
+      ctx.fold(false);
+      showHero();
       ctx.viewer.overview();
       ctx.viewer.spin(!matchMedia("(prefers-reduced-motion: reduce)").matches);
-    }
+    } else ctx.viewer.spin(false);
     const { body, foot } = step === "install" ? installStep() : step === "welcome" ? welcomeStep() : step === "name" ? nameStep() : step === "profile" ? profileStep()
       : step === "course" ? courseStep() : await readyStep();
     if (ctx.signal.aborted) return;

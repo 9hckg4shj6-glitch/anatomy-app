@@ -734,6 +734,8 @@ export class AnatomyViewer {
   private readonly loading = new Map<string, { system: string; loaded: number; total: number }>();
   /** 読み込めなかった系統（ほかの系統が読み込めても印を消さない） */
   private readonly failed = new Set<string>();
+  /** 裏で先に読んでいる系統（preload）。3Dの真ん中の札を出さず、読み終えても show で選ぶまで見せない */
+  private readonly quiet = new Set<string>();
   private readonly loadingBox: HTMLDivElement;
   private readonly meshes = new Map<string, THREE.Mesh>();
   private readonly materials = new Map<string, THREE.Material>();
@@ -1118,6 +1120,9 @@ export class AnatomyViewer {
     await this.ready;
     const context = [...(spec.context ?? []), ...(spec.body ? ["body"] : [])];
     const wanted = [...spec.systems, ...context].filter((id) => this.index.systems[id]);
+    // 裏で読んでいた系統を見せるときは、残りの読み込みを札に出す
+    for (const id of wanted) this.quiet.delete(id);
+    if (this.loading.size) this.showLoading();
     await Promise.all(wanted.map((id) => this.group(id)));
     if (seq !== this.showSeq) return;
     this.active = new Set(spec.systems);
@@ -1131,6 +1136,23 @@ export class AnatomyViewer {
     this.setOrgan(spec.organ ?? null);
     for (const [id, group] of await this.loadedGroups()) group.visible = wanted.includes(id);
     this.refresh();
+  }
+
+  /**
+   * あとで見せる系統を、1つずつ裏で先に読んでおく（はじめの体験。src/ui/first-tour.ts）。画面は変えず、札も出さない。
+   * 読めなくても何もしない（show のときにもう一度読む）。signal が止まったら、次の系統からは読まない
+   */
+  async preload(systems: string[], signal: AbortSignal): Promise<void> {
+    await this.ready;
+    for (const id of systems) {
+      // いま見せる系統の読み込みを先に終わらせる（遅い回線で、裏の読み込みが割り込んで待たせないように）
+      await Promise.allSettled([...this.groups].filter(([other]) => !this.quiet.has(other)).map(([, group]) => group));
+      if (signal.aborted) return;
+      if (!this.index.systems[id] || this.groups.has(id)) continue;
+      this.quiet.add(id);
+      await this.group(id).catch(() => undefined);
+      this.quiet.delete(id);
+    }
   }
 
   /** 臓器の場面にする（null でやめる）。臓器の語の部品だけを箱の中に切って見せる。表示する系統は show で読み込む */
@@ -2355,7 +2377,8 @@ export class AnatomyViewer {
   }
 
   private async loadedGroups(): Promise<[string, THREE.Group][]> {
-    return Promise.all([...this.groups].map(async ([id, group]) => [id, await group] as [string, THREE.Group]));
+    // 裏で読んでいる途中の系統（preload）は待たない（読み終えても、show で選ぶまで見せない）
+    return Promise.all([...this.groups].filter(([id]) => !this.quiet.has(id)).map(async ([id, group]) => [id, await group] as [string, THREE.Group]));
   }
 
   private group(systemId: string): Promise<THREE.Group> {
@@ -2398,13 +2421,14 @@ export class AnatomyViewer {
             this.meshes.set(object.name, object);
           }
         });
+        root.visible = !this.quiet.has(systemId);
         this.scene.add(root);
         return root;
       });
       this.groups.set(systemId, group);
       const settle = (ok: boolean) => {
         if (ok) this.failed.delete(systemId);
-        else this.failed.add(systemId);
+        else if (!this.quiet.has(systemId)) this.failed.add(systemId);
         // 読み込めなかった系統（オフラインでまだ保存していないなど）は、次に表示するときにやり直す
         if (!ok) this.groups.delete(systemId);
         this.showLoading();
@@ -2416,7 +2440,7 @@ export class AnatomyViewer {
 
   /** 3Dの真ん中の札: 読み込み中なら系統の名前と MB、読み込めなかった系統があればそのこと */
   private showLoading(): void {
-    const files = [...this.loading.values()];
+    const files = [...this.loading.values()].filter((file) => !this.quiet.has(file.system));
     let text = "";
     if (files.length) {
       const names = [...new Set(files.map((file) => file.system))].map((id) => systemById.get(id)?.ja ?? "3D");

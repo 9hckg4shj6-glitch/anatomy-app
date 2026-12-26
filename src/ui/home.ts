@@ -11,6 +11,7 @@ import { account } from "../account";
 import { nextLesson } from "./lessons";
 import { finishRow, todayCounts } from "./review";
 import { sceneFor, termAt, type AppContext } from "./context";
+import { showcase, SHOWCASE_KEY, showsShowcase } from "./showcase";
 import { currentSpecimen } from "./specimen";
 import { systemPicker } from "./system-picker";
 import { tabIntro } from "./tab-intro";
@@ -32,12 +33,12 @@ export async function home(ctx: AppContext): Promise<void> {
   const startOfDay = new Date();
   startOfDay.setHours(0, 0, 0, 0);
   const since = new Date(startOfDay.getTime() - 7 * 86_400_000).toISOString();
-  const [learned, counts, recentEvents, hintClosed, schedules, profile, trial] = await Promise.all([
+  const [learned, counts, recentEvents, hintClosed, schedules, profile, trial, sightsClosed] = await Promise.all([
     db.learned.toArray(), todayCounts(), db.reviewEvents.where("reviewedAt").aboveOrEqual(since).toArray(),
-    db.settings.get("installHintClosed"), db.schedules.toArray(), loadProfile(), db.settings.get(START_TRIAL_KEY),
+    db.settings.get("installHintClosed"), db.schedules.toArray(), loadProfile(), db.settings.get(START_TRIAL_KEY), db.settings.get(SHOWCASE_KEY),
   ]);
   if (signal.aborted) return;
-  // 名前と所属がまだの人（今使っている人も）と、はじめての人（はじめにの3語だけの人も）はスタート画面へ（src/ui/start.ts）
+  // 名前と所属がまだの人（今使っている人も）と、はじめての人（はじめの体験の3語だけの人も）はスタート画面へ（src/ui/start.ts）
   if (needsStart(profile, learned.length, !!trial?.value, preferences.course)) {
     location.replace("#/start");
     return;
@@ -99,6 +100,7 @@ export async function home(ctx: AppContext): Promise<void> {
     today(counts, nextUnit, learnedIds, weekDays(recentEvents), answeredToday.length, !learned.length),
     // 仕上げ（今日学んだ語。やらなくてよい）は今日の復習とは別の行に
     counts.finish ? finishRow(counts.finish) : "",
+    showsShowcase(learned.length, sightsClosed?.value) ? showcase() : "",
     intro,
     ...rows,
     backupReminder(learned),

@@ -1,9 +1,7 @@
 import "fake-indexeddb/auto";
 import { db, markLearned, type StoredSchedule } from "../src/db";
 import { State } from "../src/fsrs";
-import { needsStart, TRIAL_LESSON } from "../src/profile";
-import { lessonById } from "../src/course";
-import { facetsFor } from "../src/study";
+import { needsStart } from "../src/profile";
 import { preferences } from "../src/settings";
 import { todayCounts } from "../src/ui/review";
 
@@ -28,13 +26,6 @@ describe("はじめての人の使いにくさの見直し", () => {
     // 今まで使っていた人（3語のレッスンを通っていない）はコースを聞かない
     expect(needsStart(profile, 40, false, "")).toBe(false);
     expect(needsStart({ ...profile, grade: "" }, 40, false, "")).toBe(true);
-  });
-
-  it("はじめにの3語は、正面から見えて3Dをタップして答えられる骨", () => {
-    const unit = lessonById.get(TRIAL_LESSON)!;
-    const trial = unit.terms.slice(0, 3);
-    expect(trial.map((term) => term.id)).toEqual(["femur", "patella", "tibia"]);
-    for (const term of trial) expect(facetsFor(term)).toContain("point");
   });
 
   it("学び直した語は、初めに学んだ日時のまま（仕上げに移さない）", async () => {

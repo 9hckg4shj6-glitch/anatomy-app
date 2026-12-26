@@ -13,7 +13,7 @@ export function stepList(steps: PurposeInfo["steps"]): HTMLElement {
 }
 
 /**
- * 3語のレッスンのあとに1回だけ出す「あなたの使い方」。選んだ目的ごとに初めの2つの手順（目的を選んでいなければ授業の予習・復習）。
+ * はじめの体験のあとに1回だけ出す「あなたの使い方」。選んだ目的ごとに初めの2つの手順（目的を選んでいなければ授業の予習・復習）。
  * 全部は使い方のページで
  */
 export function planCard(): HTMLElement {

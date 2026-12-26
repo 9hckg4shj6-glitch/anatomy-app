@@ -109,18 +109,6 @@ function showCrumbs(name: string): void {
   // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）。
   // 日英クイズ（#/osteology/english）は解いている間だけ画面の側で隠す（src/ui/osteology-english.ts）
   document.body.classList.toggle("no-tabs", NO_TABS.has(name) || (name === "osteology" && /^#\/osteology\/(lesson|practice)\//.test(location.hash)));
-  // はじめにの3語（#/learn/<ID>/try）は、上の帯を「‹ はじめに」と「3語を試す」にする（学ぶから来ていないので）。検索も出さない
-  const trial = name === "learn" && location.hash.endsWith("/try");
-  document.body.classList.toggle("is-trial", trial);
-  if (trial) {
-    brand.href = "#/start";
-    brandBack.textContent = "はじめに";
-    brand.setAttribute("aria-label", "はじめにへ");
-    for (const link of tabbar.querySelectorAll<HTMLAnchorElement>(".tab")) link.removeAttribute("aria-current");
-    crumbs.replaceChildren(h("span", { class: "crumb", "aria-current": "page" }, "3語を試す"));
-    document.title = `3語を試す - ${APP_NAME}`;
-    return;
-  }
   for (const link of tabbar.querySelectorAll<HTMLAnchorElement>(".tab")) {
     if (link.dataset.tab === tab && !inSettings) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
@@ -354,11 +342,10 @@ async function boot(): Promise<void> {
     layout.classList.toggle("is-motion", name === "motions" || ecg3d);
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);
-    // 3Dを動かして見る画面（レッスン・図鑑・動きの図鑑）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
-    // 臓器の図は立体のときだけ organs.ts が出す（平面図では向きの目印を出さず、隠して確かめるの案内を出す）
-    // はじめにの3語（#/learn/<ID>/try）では出さない（吹き出しが光った骨に重なるので。最初のレッスンから出す）
-    const trialLesson = name === "learn" && arg.endsWith("/try");
-    if ((name === "learn" && !trialLesson) || name === "explore" || name === "model" || (name === "motions" && arg) || ecg3d) void stageTip(stage, ctx.signal);
+    // 3Dを動かして見る画面（レッスン・図鑑・3D模型）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
+    // 臓器の図は立体のときだけ organs.ts が出す（平面図では向きの目印を出さず、隠して確かめるの案内を出す）。
+    // 動きの図鑑・心電図では出さない（字幕と札があり、動いている所を隠すので。docs/最初の体験.md）
+    if (name === "learn" || name === "explore" || name === "model") void stageTip(stage, ctx.signal);
     window.scrollTo(0, 0);
     try {
       if (name === "learn") await lesson(ctx, arg);

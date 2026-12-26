@@ -1,8 +1,7 @@
-import { autoSpeak, holdAutoSpeak } from "../audio";
+import { autoSpeak } from "../audio";
 import { isPlateUnit, organOfLesson, systemById, type Term, type Unit } from "../content";
 import { courseLesson, isBeginner, organLessons, studyFacets } from "../course";
 import { db, markLearned, type Facet } from "../db";
-import { loadProfile, profileComplete } from "../profile";
 import { finishRow, todayCounts } from "./review";
 import { h, onKeys, until } from "../dom";
 import { preferences, setPreference } from "../settings";
@@ -13,7 +12,6 @@ import { nextLesson } from "./lessons";
 import { plateOverlay } from "./plate-view";
 import { ask, showPanel } from "./quiz";
 import { termCard } from "./term-card";
-import { planCard } from "./plan-card";
 import { noteText } from "../en-notes";
 
 /**
@@ -21,20 +19,13 @@ import { noteText } from "../en-notes";
  * 確認テストで答えた語から1つずつ「学んだ」に入れるので、途中でやめても答えた語は復習に入り、次に開くと残りの語から続ける。
  */
 export async function lesson(ctx: AppContext, arg: string): Promise<void> {
-  // "<ID>/try" ははじめにの3語だけの短いレッスン（始めの画面を出さず、位置→名前と名前→位置で）
-  const [unitId, mode] = arg.split("/");
-  const trial = mode === "try";
+  const [unitId] = arg.split("/");
   const unit = courseLesson(unitId);
   if (!unit) {
     ctx.panel.replaceChildren(h("p", {}, "レッスンが見つかりません。"), h("a", { href: "#/lessons" }, "レッスンの一覧へ"));
     return;
   }
   const { viewer, signal } = ctx;
-  // はじめにの3語では発音を自動で鳴らさない（鳴らすかどうかは、このあと目的と覚える量の画面で聞く）
-  if (trial) {
-    holdAutoSpeak(true);
-    signal.addEventListener("abort", () => holdAutoSpeak(false), { once: true });
-  }
   await viewer.show(sceneFor(unit.system, unit.id));
 
   // 始めの画面: レッスンの初めの説明（基本の用語の「解剖学的正位」など）、確認テストの問い方、
@@ -49,9 +40,7 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   const plates = plateOverlay(ctx);
   const firstOnPlate = unit.terms.find((term) => term.plate || term.seePlate);
   if (firstOnPlate) void plates.show(firstOnPlate, { names: true, mark: false });
-  const { list, browse } = trial
-    ? { list: unit.terms.filter((term) => !learnedIds.has(term.id)).slice(0, TRIAL_TERMS), browse: true }
-    : await startScreen(ctx, unit, partial ? rest : null);
+  const { list, browse } = await startScreen(ctx, unit, partial ? rest : null);
 
   for (let i = 0; browse && i < list.length; ) {
     const term = list[i];
@@ -70,7 +59,6 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
       ? h("button", { class: "head-skip", type: "button", title: "残りの語を飛ばして確認テストへ" }, "確認テストへ ›")
       : null;
     showPanel(ctx,
-      trial && i === 0 ? h("p", { class: "trial-note" }, "3Dで光った所と名前を見て、「次へ」。3語見たら、名前を選ぶ問題と、3Dをタップして場所を答える問題に答えます。") : "",
       h("div", { class: "quiz-head" }, h("span", { class: "facet" }, unit.title), h("span", { class: "count" }, skip ?? "", `${i + 1} / ${list.length}`)),
       termCard(term, { motion: motionPlayer(ctx, term) }),
       h("div", { class: "nav-row" }, back, next),
@@ -83,7 +71,7 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
 
   viewer.setLabel(null);
   // 確認テストは、選んだ問い方を語ごとに順に回す（初めは位置→名前と名前→位置を交互に）
-  const chosen = trial ? (["locate", "point"] as Facet[]).filter((facet) => studies(facet)) : testFacets();
+  const chosen = testFacets();
   const items: QueueItem[] = shuffle(list).map((term, i) => ({ termId: term.id, facet: lessonFacet(facetsFor(term, false, studyFacets()), chosen, i), isNew: true }));
   let correct = 0;
   for (const [i, item] of items.entries()) {
@@ -108,33 +96,6 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   const next = organ && !isBeginner()
     ? organLessons(organ).find((other) => other !== unit && other.terms.some((term) => !doneNow.has(term.id)))
     : nextLesson(learnedNow);
-  const left = unit.terms.filter((term) => !list.includes(term) && !learnedIds.has(term.id)).length;
-  holdAutoSpeak(false);
-  if (trial) {
-    ctx.fold(true);
-    // はじめに（名前を入れる前）の3語なら、続けるために名前・所属・目的と覚える量へ（src/ui/start.ts。「あなたの使い方」はその最後に出す）
-    if (!profileComplete(await loadProfile())) {
-      showPanel(ctx,
-        h("h2", {}, "これで3語を覚え始めました"),
-        h("p", { class: "today-count" }, `確認 ${correct} / ${items.length}`),
-        h("p", {}, "答えた語は、明日から「今日」の復習に出ます。毎日、今日の復習を解くだけで続きます。"),
-        h("p", {}, "続けるには、名前と所属、使う目的を教えてください（約1分）。"),
-        h("a", { class: "primary", href: "#/start" }, "次へ（名前を入れる）"),
-      );
-      return;
-    }
-    showPanel(ctx,
-      h("h2", {}, "これで3語を覚え始めました"),
-      h("p", { class: "today-count" }, `確認 ${correct} / ${items.length}`),
-      h("p", {}, "答えた語は、明日から「今日」の復習に出ます。毎日、今日の復習を解くだけで続きます。"),
-      planCard(),
-      h("div", { class: "nav-row" },
-        h("a", { class: "ghost-button", href: "#/study" }, "学ぶへ"),
-        left ? h("a", { class: "primary", href: `#/learn/${unit.id}` }, `続きの${left}語も学ぶ`) : h("a", { class: "primary", href: "#/" }, "今日へ"),
-      ),
-    );
-    return;
-  }
   // 今日学んだ語は明日から今日の復習に出る。今日のうちに解き直すなら仕上げ（やらなくてよい。src/ui/review.ts）
   const counts = await todayCounts();
   if (signal.aborted) return;
@@ -171,9 +132,6 @@ function reviewKinds(unit: Unit): string {
   const facets = BASIC_FACETS.filter((facet) => unit.terms.some((term) => facetsFor(term, false, studyFacets()).includes(facet)));
   return facets.map((facet) => `「${facetLabels[facet]}」`).join("");
 }
-
-/** はじめにの短いレッスンの語の数 */
-const TRIAL_TERMS = 3;
 
 /**
  * レッスンの始めの画面（1画面で始められる）。系統とまとまり・題・語の数と目安の分、語の一覧、初めの説明の1段落（続きは開く）、
