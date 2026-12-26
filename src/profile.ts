@@ -62,13 +62,13 @@ export function profileComplete(profile: Partial<Profile> | null): profile is Pr
 }
 
 /**
- * はじめの体験（#/start/tour。src/ui/first-tour.ts）を、名前を入れる前に3問まで進めたことを残す db.settings のキー。
- * 3語を学んだあとも「はじめての人」として、名前・所属のあとに目的と覚える量を聞く（今まで使っていた人とは分ける）
+ * はじめの体験（#/start/tour。src/ui/first-tour.ts）を、名前を入れる前に終わりまで進めたことを残す db.settings のキー。
+ * 体験の語を学んだあとも「はじめての人」として、名前・所属のあとに目的と覚える量を聞く（今まで使っていた人とは分ける）
  */
 export const START_TRIAL_KEY = "startTrial";
 
 /**
- * スタート画面（#/start）を出すか。名前と所属がまだか、はじめての人（何も学んでいないか、はじめの体験の3語だけ）がまだコースを選んでいないとき。
+ * スタート画面（#/start）を出すか。名前と所属がまだか、はじめての人（何も学んでいないか、はじめの体験の語だけ）がまだコースを選んでいないとき。
  * docs/普段使い.md「はじめての人の使いにくさの見直し」
  */
 export function needsStart(profile: Partial<Profile> | null, learnedCount: number, trialStarted: boolean, course: string): boolean {

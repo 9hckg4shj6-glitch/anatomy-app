@@ -1,50 +1,54 @@
-import { termById, terms, type Term } from "../content";
+import { pins, termById, terms } from "../content";
 import { beginnerUnits, pointOf } from "../course";
-import { db, markLearned, nowIso, type Facet } from "../db";
+import { db, markLearned, nowIso } from "../db";
 import { h, until } from "../dom";
-import { Rating, recordReview } from "../fsrs";
-import { jointMotionById, loadJointMotion, musclesAt, scenePose } from "../joint-motions";
+import { loadJointMotion, musclesAt, scenePose } from "../joint-motions";
 import { sceneOf } from "../joint-scenes";
 import { cardiacTimeline, loadMotionData, type CardiacCycle, type HeartData } from "../motions";
 import { profileComplete, loadProfile, START_TRIAL_KEY } from "../profile";
-import { shuffle } from "../study";
 import type { KineticLook, SchematicTag } from "../viewer";
 import { canSpeak, speak } from "../audio";
-import type { Vec3 } from "../landmarks";
-import { termAt, type AppContext } from "./context";
+import { pinCenter, type Vec3 } from "../landmarks";
+import type { AppContext } from "./context";
 import { beatingHeart, elementsOf, HeartSound } from "./motions";
 import { tag as stageTag } from "../motion-models/common";
-import { bodyLayers, LAYERS } from "./body-layers";
 
 /**
- * はじめの体験「ひざから心臓へ」（#/start/tour。docs/最初の体験.md）。はじめて開いた人が、名前を入れる前に、自分の指で
- * さわる（膝蓋骨）→ 動かす（大腿四頭筋で膝を伸ばす）→ めくる（筋→骨→内臓→心臓と血管）→ 聞く（胸の中で打つ心臓・左心室）と進み、
- * 出会った3語を3問で確かめる。3語はそのまま最初に学んだ語になる（復習に入る）。
+ * はじめの体験「どこにある？」（#/start/tour。docs/最初の体験.md）。はじめて開いた人が、名前を入れる前に約1分で通る。
+ * 機能は紹介しない。自分の体のことなのに外しやすい2つだけを、先に予想してもらってから3Dで見せる:
+ * ① 心臓の場所（胸をタップ → ほぼ真ん中で打ち始める。自分の脈にも合わせられる）
+ * ② 指を曲げる筋の場所（手ではなく前腕。自分のこぶしと前腕で確かめられる）
+ * 出会った2語（心尖・前腕）は、最初に学んだ語になる。予想は採点せず、復習の記録にも入れない（習う前なので）。
  * 開いたときに読む別のファイル（src/ui/start.ts から import()）。発音は自動では鳴らさない
  */
 
-/** この体験で出会う3語（学んだ語に入れる順。最後の膝蓋骨の「脚の骨」が、次の「続きから」になる） */
-export const TOUR_WORDS = ["left-ventricle", "quadriceps-femoris", "patella"] as const;
-/** 大腿四頭筋の4つ（3Dで動かす筋） */
-const QUADS = ["vastus-lateralis", "vastus-medialis", "vastus-intermedius", "rectus-femoris"];
-/** 膝を伸ばす動き（動きの図鑑の「腰かけて膝を伸ばす」）のうち、曲げた所から伸ばしきるまで */
-const KNEE = { id: "knee-ext", from: 0, to: 0.36 };
-/** 心臓の場面で名前の札を付ける4つの部屋 */
-const CHAMBERS = ["right-atrium", "left-atrium", "right-ventricle", "left-ventricle"];
-/** 札を付ける所: 部屋の中心からこの向きへ離れた点にいちばん近い、部屋の表面（左心室は前からは縁だけ、左心房は左心耳だけが見える） */
-const CHAMBER_SIDE: Record<string, Vec3> = { "right-atrium": [-0.08, 0, 0.12], "left-atrium": [0.12, 0.02, 0.1], "right-ventricle": [-0.03, -0.09, 0.2], "left-ventricle": [0.12, 0.01, 0.1] };
-/** 3Dに先に読んでおく系統（めくる・心臓で使う順） */
-const AHEAD = ["muscular", "cardiovascular", "respiratory", "digestive", "urogenital"];
+/** この体験で出会う語（学んだ語に入れる順。最後の心尖の「心臓」が、次の「続きから」になる） */
+export const TOUR_WORDS = ["forearm", "apex-of-heart"] as const;
+type TourWord = (typeof TOUR_WORDS)[number];
+/** 指を曲げる筋（3Dで見せる筋）。はじめのものに名前の札を付ける */
+export const FINGER_FLEXORS = ["flexor-digitorum-superficialis", "flexor-digitorum-profundus", "flexor-pollicis-longus"];
 
-/** 確かめる3問。選択肢は、この体験で名前を見た語だけ（まだ見ていない語でまちがえさせない） */
-export const TOUR_QUESTIONS: { term: string; facet: Facet; prompt: string; choices?: string[] }[] = [
-  { term: "patella", facet: "locate", prompt: "オレンジ色の骨の名前は？", choices: ["patella", "femur", "tibia"] },
-  { term: "quadriceps-femoris", facet: "point", prompt: "ひざを伸ばす「大腿四頭筋」はどこ？" },
-  { term: "left-ventricle", facet: "locate", prompt: "全身へ血液を送り出す、壁のいちばん厚い部屋は？", choices: CHAMBERS },
-];
+/** 指を曲げる筋の予想の選択肢 */
+export const FLEXOR_CHOICES = [
+  { id: "finger", ja: "指の中" },
+  { id: "palm", ja: "手のひら" },
+  { id: "forearm", ja: "ひじから手首" },
+] as const;
 
 /** 初心者コースで、その語の入るレッスン（まだコースを選んでいないので） */
 export const tourUnitOf = (termId: string): string => beginnerUnits.find((unit) => unit.terms.some((term) => term.id === termId))?.id ?? termById.get(termId)!.unit;
+
+/** 心臓の左右の端と上下の端（体の座標。m。x は正が本人の左） */
+export interface HeartBox { x: [number, number]; y: [number, number] }
+
+/** 3Dの心臓の壁（2つの心房と2つの心室）の端。形から測った値 */
+const HEART_BOX: HeartBox = { x: [-0.036, 0.079], y: [1.174, 1.279] };
+
+/** 予想した点が、正面から見て心臓の中に入っているか（端に接する楕円で。四角だと、心臓の外の角も当たりになる） */
+export function inHeart([x, y]: Vec3, box: HeartBox): boolean {
+  const off = (v: number, [lo, hi]: [number, number]) => (v - (lo + hi) / 2) / ((hi - lo) / 2);
+  return off(x, box.x) ** 2 + off(y, box.y) ** 2 <= 1;
+}
 
 /** 脈に合わせてたたいた時刻（ms）から、1分の拍の数。4回たたくまでと、間が空きすぎたときは null */
 export function tappedRate(times: number[]): number | null {
@@ -56,19 +60,24 @@ export function tappedRate(times: number[]): number | null {
 }
 
 const calm = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** 握る動きの、手のひらの向き（動きの図鑑の「こぶしを握る」は下向き）。上へ向けて、前腕の筋のふくらみと指先への腱を見せる */
+const PALM_UP = { forearm: 0 };
+/** 奥で重なる左の腕の骨は隠す */
+const LEFT_ARM = ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"];
 
 export async function firstTour(ctx: AppContext): Promise<void> {
   const { viewer, signal, panel } = ctx;
   const layout = panel.closest<HTMLElement>(".layout");
   const sound = new HeartSound();
+  /** 答えを見た語（とばした場面の語は、学んだことにしない） */
+  const seen = new Set<TourWord>();
   const clear = () => {
     viewer.onTick = null;
-    viewer.onPick = null;
+    viewer.onAim = null;
     viewer.setKinetic(null);
     viewer.setTags(null);
     viewer.restoreDeform();
     viewer.setStage(null);
-    viewer.setLabel(null);
     ctx.tools.replaceChildren();
     ctx.hint("");
   };
@@ -80,14 +89,13 @@ export async function firstTour(ctx: AppContext): Promise<void> {
   }, { once: true });
   ctx.fold(false);
   viewer.spin(false);
+  viewer.highlight([]);
 
-  const steps = ["さわる", "動かす", "めくる", "心臓", "たしかめる"];
-  /** 欄の上の「2 / 5 動かす」と進み具合の点、とばす */
-  const head = (step: number, onSkip?: () => void, note = "", skipLabel = "とばす") => h("div", { class: "tour-head" },
-    h("ol", { class: "tour-dots", "aria-label": `${steps.length}つのうち ${step + 1}つめ：${steps[step]}` },
-      ...steps.map((_, i) => h("li", { class: i < step ? "done" : i === step ? "on" : "", "aria-hidden": "true" }))),
-    h("span", { class: "tour-step" }, note ? `${steps[step]} ${note}` : steps[step]),
-    onSkip ? h("button", { class: "tour-skip", type: "button", onClick: onSkip }, skipLabel) : "");
+  /** 欄の上の進み具合の点と、とばす */
+  const head = (step: number, onSkip?: () => void) => h("div", { class: "tour-head" },
+    h("ol", { class: "tour-dots", "aria-label": `2つのうち ${step + 1}つめ` },
+      ...[0, 1].map((i) => h("li", { class: i < step ? "done" : i === step ? "on" : "", "aria-hidden": "true" }))),
+    onSkip ? h("button", { class: "tour-skip", type: "button", onClick: onSkip }, "とばす") : "");
   /** 欄を書きかえる。最後のボタン（リンク）は画面の下に留める */
   const show = (...nodes: (Node | string)[]) => {
     const last = nodes.at(-1);
@@ -99,381 +107,217 @@ export async function firstTour(ctx: AppContext): Promise<void> {
   const button = (label: string, onClick: () => void, solid = true) =>
     h("button", { class: solid ? "primary" : "ghost-button", type: "button", onClick }, label);
 
-  /** 両ひざが真ん中に入るように映す。half は中心から上下・左右に入れる長さ（m） */
-  const viewKnees = (half: number) => {
-    const [, y, z] = ctx.index.terms.patella.center;
-    const canvas = panel.ownerDocument.querySelector<HTMLElement>("#stage")!;
-    const distance = half / Math.tan((17.5 * Math.PI) / 180) / Math.min(1, canvas.clientWidth / Math.max(1, canvas.clientHeight));
-    viewer.setView([[0, y, z], [distance * 0.1, y + distance * 0.06, z + distance]]);
-  };
-
-  // ---------------------------------------------------------------- 1 さわる
-  // 骨格を読み終えるまで（はじめて開いた遅い回線では10秒ほど）も、これからすることを見せておく
-  const ask = () => h("h2", { class: "tour-title" }, "ひざのお皿を、", h("wbr"), "さわってみてください");
-  show(head(0), ask(), h("p", { class: "tour-lead", role: "status" }, "骨の3Dを読み込んでいます…"));
+  // ---------------------------------------------------------------- 1 心臓はどこ？
+  const askHeart = () => h("h2", { class: "tour-title" }, "心臓は、", h("wbr"), "どこにある？");
+  show(head(0), askHeart(), h("p", { class: "tour-lead", role: "status" }, "3Dを読み込んでいます…"));
+  const apex = pinCenter(pins["apex-of-heart"]);
   await viewer.show({ systems: ["skeletal"], body: true });
   if (signal.aborted) return;
-  void viewer.preload(AHEAD, signal);
-  await until<void>(signal, (next) => {
-    let found = false;
-    let missed = 0;
-    viewer.highlight([]);
-    viewKnees(0.24);
-    const said = h("p", { class: "tour-said", role: "status" });
-    const find = () => {
-      if (found) return;
-      found = true;
-      viewer.highlight(["patella"]);
-      viewKnees(0.19);
-      viewer.setLabel("patella", "膝蓋骨");
-      // すぐ上と下の骨の名前も添える（たしかめるの選択肢に出るので）
-      const [x, y, z] = ctx.index.terms.patella.center;
-      viewer.setTags([["femur", 0.095], ["tibia", -0.105]].map(([id, dy]): SchematicTag =>
-        ({ element: stageTag(termById.get(id as string)!.ja, "chamber"), at: [-Math.abs(x), y + (dy as number), z] })));
-      show(head(0),
-        h("p", { class: "tour-lead" }, "それが、解剖学の名前では"),
-        wordCard("patella"),
-        button("次へ：この骨を動かす", next));
-    };
-    viewer.onPick = (element, point) => {
-      if (found) return;
-      const term = termAt(ctx, element, point);
-      if (!term) return;
-      if (term.id === "patella" || term.of === "patella") {
-        find();
-        return;
-      }
-      // ちがう骨でも、名前はその場で分かる（調べる道具としても使えることが伝わる）
-      missed++;
-      const bone = term.of ? termById.get(term.of)! : term;
-      viewer.setLabel(bone.id, bone.ja);
-      said.replaceChildren("そこは", h("b", {}, bone.ja), missed > 1 ? "。ひざの前の、小さくて丸い骨です。" : "。さわった所の名前が出ます。お皿はどこでしょう。");
-      if (missed > 1) viewer.highlight(["patella"]);
-    };
-    show(head(0, next),
-      ask(),
-      h("p", { class: "tour-lead" }, "3Dの骨をタップします。指で回す・2本指で大きくすることもできます。"),
-      said,
-      button("どこか分からない", find, false));
+  // 予想している間に、答えで見せる心臓を読む。次の場面の筋はそのあと
+  void viewer.preload(["cardiovascular", "muscular"], signal);
+  const heartFiles = Promise.all([loadMotionData<CardiacCycle>("cardiac-cycle"), loadMotionData<HeartData>("heart")]);
+  heartFiles.catch(() => undefined);
+  const heartBox = ctx.index.terms.heart;
+  // 胸の全体（肩まで）を正面から
+  const canvas = panel.ownerDocument.querySelector<HTMLElement>("#stage")!;
+  const viewChest = (half: number, x = 0, covered = 0) => {
+    const height = Math.max(1, canvas.clientHeight);
+    const tall = half / Math.min(1, canvas.clientWidth / height);
+    // covered は3Dの下の端のボタンが隠す高さ（px）。その分だけ上に映す
+    const y = heartBox.center[1] + 0.03 - (covered / height) * tall;
+    const distance = tall / Math.tan((17.5 * Math.PI) / 180);
+    viewer.setView([[x, y, 0.05], [x, y, 0.05 + distance]]);
+  };
+  viewChest(0.24);
+  const sides = (): SchematicTag[] => ([["本人の右", -0.2], ["本人の左", 0.2]] as const).map(([ja, x]) => ({ element: stageTag(ja, "note"), at: [x, heartBox.center[1] + 0.21, 0.05] as Vec3 }));
+  viewer.setTags(sides());
+  const guess = await until<Vec3 | null | "skip">(signal, (answer) => {
+    viewer.onAim = { z: heartBox.center[2], at: answer };
+    show(head(0, () => answer("skip")),
+      askHeart(),
+      h("p", { class: "tour-lead" }, "自分の胸に手を当ててから、3Dの胸の同じ所をタップしてください。"),
+      button("わからない", () => answer(null), false));
   });
+  viewer.onAim = null;
+
+  if (guess !== "skip") {
+    seen.add("apex-of-heart");
+    const mark = (): SchematicTag[] => (guess ? [{ element: stageTag("あなたの予想", "tracer"), at: guess }] : []);
+    viewer.setTags(mark());
+    show(head(0), askHeart(), h("p", { class: "tour-lead", role: "status" }, "答えの心臓を読み込んでいます…"));
+    const [[cycle, heartData]] = await Promise.all([heartFiles, viewer.show({ systems: ["cardiovascular"], context: ["skeletal"], body: true })]);
+    if (signal.aborted) return;
+    await until<void>(signal, (next) => {
+      const beat = { rate: Math.round(60 / cycle.period), u: 0, last: 0, on: !calm() };
+      const heart = beatingHeart(ctx, heartData);
+      const timeline = cardiacTimeline(cycle);
+      const colors: Record<string, string> = {};
+      for (const [id, color] of [["left-ventricle", "#d8453f"], ["right-ventricle", "#5b7fc7"], ["left-atrium", "#e58a7c"], ["right-atrium", "#86a3da"]] as const) for (const el of elementsOf(ctx, [id])) colors[el] = color;
+      const vessels = new Set(heart.vessels);
+      for (const id of ["superior-vena-cava", "inferior-vena-cava", "pulmonary-trunk", "right-pulmonary-artery", "left-pulmonary-artery"]) for (const el of elementsOf(ctx, [id])) if (vessels.has(el)) colors[el] = "#4a67b0";
+      viewer.setStage({
+        solid: [...heart.walls, ...heart.vessels], ghost: elementsOf(ctx, ["ribs", "costal-cartilages", "sternum", "thoracic-vertebrae", "clavicle"]), body: true, colors,
+      });
+      viewer.setTags([...mark(), { element: stageTag("心尖", "chamber"), at: apex }]);
+      heart.apply(cycle, 0);
+      viewer.onTick = (now) => {
+        const dt = beat.last ? Math.min(0.1, (now - beat.last) / 1000) : 0;
+        beat.last = now;
+        if (!beat.on || !dt) return;
+        const before = beat.u;
+        beat.u = (beat.u + (dt * beat.rate) / 60) % 1;
+        heart.apply(cycle, beat.u);
+        sound.cross(before, beat.u, timeline);
+      };
+
+      let audible = false;
+      const listen = h("button", {
+        class: "chip", type: "button", "aria-pressed": "false",
+        onClick: () => {
+          audible = !audible;
+          sound.enable(audible);
+          listen.setAttribute("aria-pressed", String(audible));
+          listen.classList.toggle("on", audible);
+          listen.textContent = audible ? "♪ 心音を止める" : "♪ 心音を聞く";
+        },
+      }, "♪ 心音を聞く");
+      const times: number[] = [];
+      const pulse = h("button", {
+        class: "chip tour-pulse", type: "button",
+        onClick: () => {
+          const now = performance.now();
+          if (times.length && now - times.at(-1)! > 2500) times.length = 0;
+          times.push(now);
+          // 自分でたたいたら、動きを減らす設定でも動かす
+          beat.on = true;
+          const found = tappedRate(times);
+          if (found) {
+            beat.rate = found;
+            // 欄の下に隠れないよう、3Dの上に出す
+            ctx.hint(`あなたの脈：1分に約${found}回`);
+          } else ctx.hint(times.length < 4 ? `手首か首の脈に合わせて、あと ${4 - times.length}回` : "もう少し、脈に合わせてたたいてください");
+        },
+      }, "♥ 自分の脈に合わせてたたく");
+      // 欄の下に隠れないよう、3Dの上に置く
+      const chips = h("div", { class: "start-models" }, listen, pulse);
+      ctx.tools.replaceChildren(chips);
+      // 予想の印も心臓も入るくらいに、少しだけ寄る
+      viewChest(0.15, 0.015, Math.max(0, canvas.getBoundingClientRect().bottom - chips.getBoundingClientRect().top));
+      show(head(0),
+        h("h2", { class: "tour-title" }, guess && inHeart(guess, HEART_BOX) ? "そのとおり。" : guess ? "じつは、" : "ここです。", h("wbr"), "胸のほぼ真ん中です"),
+        wordCard("apex-of-heart", `${pointOf("apex-of-heart")}だから、心臓は左にあるように感じます。`),
+        button("次へ：もう1つ", next));
+    });
+    sound.enable(false);
+  }
   clear();
 
-  // ---------------------------------------------------------------- 2 動かす
-  const info = jointMotionById.get(KNEE.id)!;
-  const [data] = await Promise.all([loadJointMotion(info.id), viewer.show({ systems: ["skeletal"] })]);
+  // ---------------------------------------------------------------- 2 指を曲げる筋はどこ？
+  const askFist = () => h("h2", { class: "tour-title" }, "指を曲げる筋は、", h("wbr"), "どこにある？");
+  show(head(1), askFist(), h("p", { class: "tour-lead", role: "status" }, "3Dを読み込んでいます…"));
+  const [grip] = await Promise.all([loadJointMotion("grip"), viewer.show({ systems: ["skeletal"] })]);
   if (signal.aborted) return;
   await until<void>(signal, (next) => {
-    const scene = sceneOf(info.id);
-    const uOf = (v: number) => KNEE.from + (KNEE.to - KNEE.from) * v;
-    const start = scenePose(data, scene, KNEE.from);
-    viewer.highlight([]);
+    const scene = sceneOf("grip");
+    const angles = (u: number) => ({ ...scenePose(grip, scene, u), ...PALM_UP });
+    const start = angles(0);
     viewer.setKineticStyle("flesh");
     viewer.setKinetic({
-      joints: Object.keys(start), muscles: QUADS, hideLeft: LEFT_LEG, focus: data.moving, props: scene.props?.filter((prop) => prop.kind === "stool"),
-      hide: scene.hide, start: { angles: start, lean: 0 },
+      joints: Object.keys(start), muscles: FINGER_FLEXORS, hideLeft: LEFT_ARM, focus: [...grip.moving, "wrist-flex"], props: scene.props, start: { angles: start, lean: 0 },
     });
-    viewer.frameKinetic([-1, 0.16, 0.42], [0, 0.5, 1].map((v) => ({ angles: scenePose(data, scene, uOf(v)), lean: 0 })), 1);
-    /** 4つの筋のまとまりの働き（いちばん働く外側広筋の割合で。実測の姿勢から計算した活動） */
-    const peak = Math.max(...data.muscles.filter((m) => QUADS.includes(m.term)).flatMap((m) => m.act));
-    const pose = (v: number) => {
-      const u = uOf(v);
-      const act = Math.max(...musclesAt(data, u).filter((m) => QUADS.includes(m.term)).map((m) => m.act)) / peak;
-      const level = Math.min(1, act);
-      const look: KineticLook = { color: "#ff4a3a", width: 0.003 + 0.004 * level, opacity: 0.6 + 0.3 * level, level: Math.max(0.05, level) };
-      viewer.poseKinetic(scenePose(data, scene, u), Object.fromEntries(QUADS.map((id) => [id, look])));
+    const squeeze = grip.spans.find((span) => span.key === "squeeze")!;
+    const poses = [0, squeeze.from].map((u) => ({ angles: angles(u), lean: 0 }));
+    viewer.frameKinetic([-1, 1.1, 0.3], poses, 1.05);
+    const peak = new Map(FINGER_FLEXORS.map((id) => [id, Math.max(0.01, ...grip.muscles.filter((m) => m.term === id).flatMap((m) => m.act))]));
+    const nameTag: SchematicTag = { element: stageTag(termById.get(FINGER_FLEXORS[0])!.ja, "chamber"), at: [0, 0, 0] };
+    let revealed = false;
+    const pose = (u: number) => {
+      const now = new Map(musclesAt(grip, u).map((m) => [m.term, m.act]));
+      viewer.poseKinetic(angles(u), Object.fromEntries(FINGER_FLEXORS.map((id): [string, KineticLook] => {
+        const level = Math.min(1, (now.get(id) ?? 0) / peak.get(id)!);
+        return [id, { color: "#ff4a3a", width: 0.003, opacity: revealed ? 1 : 0, level: Math.max(0.05, level) }];
+      })));
+      const belly = revealed && viewer.kineticPoint(FINGER_FLEXORS[0]);
+      // 札は筋の少し上に（筋と腱を隠さない）
+      if (belly) nameTag.at = [belly[0], belly[1] + 0.045, belly[2]];
     };
-    // はじめに1回だけ自分で伸びて見せ、さわったら止まる
-    let hand = calm();
     let t0 = 0;
-    const slider = h("input", {
-      class: "tour-slider", type: "range", min: "0", max: "100", value: "0", "aria-label": "ひざを伸ばす",
-      onInput: () => {
-        hand = true;
-        slider.style.setProperty("--fill", `${slider.value}%`);
-        pose(Number(slider.value) / 100);
-        if (Number(slider.value) > 75) reveal();
-      },
-    }) as HTMLInputElement;
-    const lead = h("p", { class: "tour-lead" }, "太ももの前の筋が縮んで、さっきの膝蓋骨ごと、すねを引き上げます。");
-    const title = h("h2", { class: "tour-title" }, "つまみを動かして、", h("wbr"), "ひざを伸ばす");
-    const card = h("div", { class: "tour-reveal", hidden: true });
-    const reveal = () => {
-      if (!card.hidden) return;
-      card.append(wordCard("quadriceps-femoris"));
-      card.hidden = false;
-      lead.hidden = true;
-      title.hidden = true;
-      go.className = "primary";
-    };
-    viewer.onTick = (now) => {
-      if (hand) return;
-      t0 ||= now;
-      const t = (now - t0) / 1000 - 0.7;
-      const v = t < 0 ? 0 : t < 3.4 ? Math.sin((Math.PI * t) / 3.4) ** 2 : 0;
-      if (t >= 3.4) hand = true;
-      slider.value = String(Math.round(v * 100));
-      slider.style.setProperty("--fill", `${v * 100}%`);
-      pose(v);
-    };
-    pose(0);
-    const go = button("次へ：からだをめくる", next, false);
-    show(head(1, next),
-      title,
-      lead,
-      h("div", { class: "tour-range" }, slider, h("div", { class: "tour-ends", "aria-hidden": "true" }, h("span", {}, "曲げる"), h("span", {}, "伸ばす"))),
-      card, go);
-  });
-  clear();
-
-  // ---------------------------------------------------------------- 3 めくる
-  await until<void>(signal, (next) => {
-    const layers = bodyLayers(viewer, signal);
-    viewer.overview();
-    const label = h("b", {});
-    const note = h("span", {});
-    const names = h("div", { class: "tour-ends tour-layers", "aria-hidden": "true" }, ...LAYERS.map((layer) => h("span", {}, layer.ja)));
-    const set = (v: number) => {
-      void layers.set(v);
-      const at = Math.round(v);
-      if (label.textContent !== LAYERS[at].ja) {
-        label.textContent = LAYERS[at].ja;
-        note.textContent = LAYERS[at].note;
-        for (const [i, el] of [...names.children].entries()) el.classList.toggle("on", i === at);
-      }
-      slider.style.setProperty("--fill", `${(v / (LAYERS.length - 1)) * 100}%`);
-      if (v > LAYERS.length - 1.25) go.className = "primary";
-    };
-    const slider = h("input", {
-      class: "tour-slider", type: "range", min: "0", max: String(LAYERS.length - 1), step: "0.05", value: "0", "aria-label": "からだをめくる",
-      onInput: () => set(Number(slider.value)),
-      // 指を離したら、近い層にそろえる
-      onChange: () => {
-        slider.value = String(Math.round(Number(slider.value)));
-        set(Number(slider.value));
-      },
-    }) as HTMLInputElement;
-    const go = button("次へ：心臓へ", next, false);
-    show(head(2, next),
-      h("h2", { class: "tour-title" }, "つまみを右へ。", h("wbr"), "からだの奥が見えてきます"),
-      h("div", { class: "tour-range" }, slider, names),
-      h("p", { class: "tour-now", role: "status" }, label, note),
-      go);
-    set(0);
-  });
-  await viewer.setModel(null);
-  clear();
-
-  // ---------------------------------------------------------------- 4 心臓
-  const [cycle, heartData] = await Promise.all([
-    loadMotionData<CardiacCycle>("cardiac-cycle"), loadMotionData<HeartData>("heart"),
-    viewer.show({ systems: ["cardiovascular"], context: ["skeletal"], body: true }),
-  ]);
-  if (signal.aborted) return;
-  const beat = { rate: Math.round(60 / cycle.period), u: 0, last: 0, on: !calm() };
-  const startHeart = (tags: string[], zoom = 0.72) => {
-    const heart = beatingHeart(ctx, heartData);
-    const timeline = cardiacTimeline(cycle);
-    const colors: Record<string, string> = {};
-    for (const [id, color] of [["left-ventricle", "#d8453f"], ["right-ventricle", "#5b7fc7"], ["left-atrium", "#e58a7c"], ["right-atrium", "#86a3da"]] as const) for (const el of elementsOf(ctx, [id])) colors[el] = color;
-    const vessels = new Set(heart.vessels);
-    for (const id of ["superior-vena-cava", "inferior-vena-cava", "pulmonary-trunk", "right-pulmonary-artery", "left-pulmonary-artery"]) for (const el of elementsOf(ctx, [id])) if (vessels.has(el)) colors[el] = "#4a67b0";
-    viewer.setStage({
-      solid: [...heart.walls, ...heart.vessels], ghost: elementsOf(ctx, ["ribs", "costal-cartilages", "sternum", "thoracic-vertebrae", "clavicle"]), body: true, colors,
-    });
-    // 心臓は胸の中で見せる（肋骨がうすく見えるくらい引く）
-    viewer.frameStage([0.12, 0.06, 1], [...heart.walls], zoom);
-    viewer.setTags(tags.flatMap((id): SchematicTag[] => {
-      const elements = elementsOf(ctx, [id]);
-      const center = viewer.partCenter(elements);
-      const at = center && viewer.nearestPoint(elements, center.map((v, k) => v + CHAMBER_SIDE[id][k]) as Vec3);
-      return at ? [{ element: stageTag(termById.get(id)!.ja, "chamber"), at }] : [];
-    }));
-    heart.apply(cycle, beat.u);
-    beat.last = 0;
-    viewer.onTick = (now) => {
-      const dt = beat.last ? Math.min(0.1, (now - beat.last) / 1000) : 0;
-      beat.last = now;
-      if (!beat.on || !dt) return;
-      const before = beat.u;
-      beat.u = (beat.u + (dt * beat.rate) / 60) % 1;
-      heart.apply(cycle, beat.u);
-      sound.cross(before, beat.u, timeline);
-    };
-  };
-  await until<void>(signal, (next) => {
-    startHeart(CHAMBERS);
-    let audible = false;
-    const listen = h("button", {
-      class: "chip", type: "button", "aria-pressed": "false",
-      onClick: () => {
-        audible = !audible;
-        sound.enable(audible);
-        listen.setAttribute("aria-pressed", String(audible));
-        listen.classList.toggle("on", audible);
-        listen.textContent = audible ? "♪ 心音を止める" : "♪ 心音を聞く";
-      },
-    }, "♪ 心音を聞く");
-    const times: number[] = [];
-    const pulse = h("button", {
-      class: "chip tour-pulse", type: "button",
-      onClick: () => {
-        const now = performance.now();
-        if (times.length && now - times.at(-1)! > 2500) times.length = 0;
-        times.push(now);
-        // 自分でたたいたら、動きを減らす設定でも動かす
-        beat.on = true;
-        const found = tappedRate(times);
-        if (found) {
-          beat.rate = found;
-          // 欄の下に隠れないよう、3Dの上に出す
-          ctx.hint(`あなたの脈：1分に約${found}回`);
-        } else ctx.hint(times.length < 4 ? `手首か首の脈に合わせて、あと ${4 - times.length}回` : "もう少し、脈に合わせてたたいてください");
-      },
-    }, "♥ 自分の脈に合わせてたたく");
-    // 欄の下に隠れないよう、3Dの上に置く
-    ctx.tools.replaceChildren(h("div", { class: "start-models" }, listen, pulse));
-    show(head(3, next),
-      h("h2", { class: "tour-title" }, "胸の中で、", h("wbr"), "心臓が動いています"),
-      wordCard("left-ventricle", "向かい合って見るので、画面では右。"),
-      button("3問でたしかめる", next));
-  });
-  sound.enable(false);
-  clear();
-
-  // ---------------------------------------------------------------- 5 たしかめる
-  const learnedBefore = new Set((await db.learned.bulkGet([...TOUR_WORDS])).flatMap((item) => (item ? [item.termId] : [])));
-  // ここから先は「はじめての人」として、名前・所属のあとに目的とコースを聞く（src/profile.ts の needsStart）
-  if (!learnedBefore.size) await db.settings.put({ key: START_TRIAL_KEY, value: true, updatedAt: nowIso() });
-  let correct = 0;
-  for (const [i, question] of TOUR_QUESTIONS.entries()) {
-    const term = termById.get(question.term)!;
-    const started = performance.now();
-    if (question.term === "left-ventricle") {
-      await viewer.show({ systems: ["cardiovascular"], context: ["skeletal"], body: true });
-      if (signal.aborted) return;
-      startHeart([]);
-    } else {
-      await viewer.show(question.facet === "point" ? { systems: ["muscular"], context: ["skeletal"], body: true } : { systems: ["skeletal"], body: true });
-      if (signal.aborted) return;
-      if (question.facet === "point") viewer.overview();
-      else {
-        viewer.highlight([term.id]);
-        viewKnees(0.24);
-      }
-    }
-    const right = question.choices ? await pick(question.prompt, question.choices, term, i) : await tap(question.prompt, term, i);
-    if (right) correct++;
-    // 前に学んだ語なら、体験をもう一度しても復習の予定は動かさない
-    if (!learnedBefore.has(term.id)) {
-      await recordReview(term.id, question.facet, right ? Rating.Good : Rating.Again, { durationMs: Math.round(performance.now() - started), source: "lesson" });
-    }
-    viewer.onPick = null;
-    if (question.term === "left-ventricle") startHeart([term.id]);
+    // 動きを減らす設定では、握った形で止めておく
+    if (calm()) pose(squeeze.from);
     else {
-      viewer.highlight([term.id]);
-      if (term.id === "patella") viewKnees(0.19);
-      else viewer.focus(term.id, 2.4, true, undefined, [0.2, 0.08, 1]);
-      viewer.setLabel(term.id, term.ja);
+      pose(0);
+      viewer.onTick = (now) => {
+        t0 ||= now;
+        pose(((now - t0) / 1000 / grip.period) % 1);
+      };
     }
-    await until<void>(signal, (next) => show(head(4, undefined, count(i)),
-      h("p", { class: right ? "tour-result ok" : "tour-result", role: "status" }, right ? "正解！" : "ここで覚えれば大丈夫です"),
-      wordCard(term.id),
-      button(i < TOUR_QUESTIONS.length - 1 ? "次の問題" : "おわる", next)));
-    clear();
-  }
-  // 最後に学んだ語のレッスンが「続きから」になるので、TOUR_WORDS の順に時刻をずらして入れる
-  const base = Date.now();
-  for (const [i, id] of TOUR_WORDS.entries()) {
-    await markLearned([{ termId: id, unitId: tourUnitOf(id) }], new Date(base + i).toISOString());
-  }
-  void navigator.storage?.persist?.().catch(() => false);
+    const reveal = (choice: (typeof FLEXOR_CHOICES)[number]["id"] | null) => {
+      revealed = true;
+      seen.add("forearm");
+      if (calm()) pose(squeeze.from);
+      viewer.setTags([nameTag]);
+      show(head(1),
+        h("h2", { class: "tour-title" }, choice === "forearm" ? "そのとおり。" : "じつは、", h("wbr"), "手ではなく前腕です"),
+        wordCard("forearm", "ひじから手首まで。ここの筋が、長い腱で指先を引く。"),
+        h("p", { class: "tour-lead" }, "前腕をつかんでこぶしを握ると、かたくなります。"),
+        button("おわる", next));
+    };
+    show(head(1, next),
+      askFist(),
+      h("p", { class: "tour-lead" }, "自分の手を、握って開いてみてください。力を出しているのは？"),
+      h("div", { class: "tour-choices" }, ...FLEXOR_CHOICES.map(({ id, ja }) => h("button", { class: "choice", type: "button", onClick: () => reveal(id) }, ja))),
+      button("わからない", () => reveal(null), false));
+  });
+  clear();
 
-  // ---------------------------------------------------------------- おわり: 覚えた3か所を、自分の体の中に光らせる
-  await viewer.show({ systems: ["skeletal", "muscular", "cardiovascular"], body: true });
-  if (signal.aborted) return;
-  viewer.highlight([...TOUR_WORDS], { isolate: true });
-  viewer.overview();
-  // 体の3か所に名前の札（左右に振り分ける。x が負は本人の右＝画面の左）
-  viewer.setTags(([["left-ventricle", 0.4], ["quadriceps-femoris", -0.4], ["patella", 0.4]] as const).flatMap(([id, x]): SchematicTag[] => {
-    const elements = elementsOf(ctx, [id]);
-    const center = viewer.partCenter(elements);
-    const at = center && viewer.nearestPoint(elements, [x, center[1], center[2] + 0.2]);
-    return at ? [{ element: stageTag(termById.get(id)!.ja, "chamber"), at }] : [];
-  }));
+  // ---------------------------------------------------------------- おわり
+  const count = await db.learned.count();
+  const before = new Set((await db.learned.bulkGet([...TOUR_WORDS])).flatMap((item) => (item ? [item.termId] : [])));
+  // ここから先は「はじめての人」として、名前・所属のあとに目的とコースを聞く（src/profile.ts の needsStart）
+  if (!count) await db.settings.put({ key: START_TRIAL_KEY, value: true, updatedAt: nowIso() });
+  // 最後に学んだ語のレッスンが「続きから」になるので、TOUR_WORDS の順に時刻をずらして入れる
+  const words = TOUR_WORDS.filter((id) => seen.has(id));
+  const base = Date.now();
+  for (const [i, id] of words.entries()) await markLearned([{ termId: id, unitId: tourUnitOf(id) }], new Date(base + i).toISOString());
+  void navigator.storage?.persist?.().catch(() => false);
   const registered = profileComplete(await loadProfile());
   if (signal.aborted) return;
-  const rest = Math.floor((terms.length - TOUR_WORDS.length) / 100) * 100;
+  // 2つともとばしたら、まとめるものが無い
+  if (!words.length) {
+    location.hash = registered ? "#/" : "#/start";
+    return;
+  }
+  // 出会った所を、自分の体の中に光らせる
+  await viewer.show({ systems: ["skeletal", "muscular", "cardiovascular"], body: true });
+  if (signal.aborted) return;
+  viewer.highlight([...(seen.has("forearm") ? FINGER_FLEXORS : []), ...(seen.has("apex-of-heart") ? ["heart"] : [])], { isolate: true });
+  viewer.overview();
+  const forearmAt = viewer.partCenter(elementsOf(ctx, [FINGER_FLEXORS[0]]).filter((el) => (viewer.partCenter([el])?.[0] ?? 0) < 0));
+  viewer.setTags(words.flatMap((id): SchematicTag[] => {
+    const at = id === "forearm" ? forearmAt : apex;
+    return at ? [{ element: stageTag(termById.get(id)!.ja, "chamber"), at }] : [];
+  }));
+  const rest = Math.floor((terms.length - words.length) / 100) * 100;
   show(
-    h("p", { class: "start-eyebrow" }, correct === TOUR_QUESTIONS.length ? "3問とも正解" : correct ? `3問のうち ${correct}問 正解` : "体験おわり"),
-    h("h2", { class: "tour-title" }, "からだの3か所に、", h("wbr"), "名前がつきました"),
-    h("ul", { class: "tour-words" }, ...[...TOUR_WORDS].reverse().map((id) => {
+    h("h2", { class: "tour-title" }, `からだの${words.length}か所に、`, h("wbr"), "名前がつきました"),
+    h("ul", { class: "tour-words" }, ...[...words].reverse().map((id) => {
       const term = termById.get(id)!;
       return h("li", {}, h("b", {}, term.ja), h("span", { lang: "en" }, term.en));
     })),
-    // 前から学んでいた語は、復習の予定を変えていない
-    learnedBefore.size ? "" : h("p", { class: "tour-lead" }, "明日の「今日の復習」に、この3語が出ます。"),
-    h("h3", { class: "tour-more" }, `あと ${rest.toLocaleString("ja-JP")}語あまりと、動く人体が待っています`),
-    showcaseStrip(),
+    h("p", { class: "tour-lead" }, `こうして、からだの名前と場所を1つずつ覚えていきます（収録 ${rest.toLocaleString("ja-JP")}語あまり）。`,
+      // 前から学んでいた語は、復習の予定を変えていない
+      before.size ? "" : `明日の「今日の復習」に、この${words.length}語が出ます。`),
     registered ? h("a", { class: "primary", href: "#/" }, "今日へ") : h("a", { class: "primary", href: "#/start" }, "続ける（名前を入れる）"),
   );
-
-  // ---------------------------------------------------------------- 部品
-  function count(i: number): string {
-    return `${i + 1} / ${TOUR_QUESTIONS.length}`;
-  }
-
-  /** 名前を選ぶ */
-  function pick(prompt: string, choices: string[], term: Term, i: number): Promise<boolean> {
-    return until<boolean>(signal, (resolve) => {
-      show(head(4, () => resolve(false), count(i), "わからない"), h("h2", { class: "tour-title" }, prompt),
-        h("div", { class: choices.length === 3 ? "choices tour-choices three" : "choices tour-choices" }, ...shuffle(choices).map((id) =>
-          h("button", { class: "choice", type: "button", onClick: () => resolve(id === term.id) }, termById.get(id)!.ja))));
-    });
-  }
-
-  /** 3Dをタップして答える。1回目で選んで青く光らせ、「これで答える」か同じ所をもう一度で決まる（回そうとして触れただけで決まらないように） */
-  function tap(prompt: string, term: Term, i: number): Promise<boolean> {
-    return until<boolean>(signal, (resolve) => {
-      let picked: string | null = null;
-      const own = new Set(ctx.index.terms[term.id].elements);
-      const lead = h("p", { class: "tour-lead", role: "status" }, "3Dの筋をタップしてください。");
-      const go = button("わからない", () => resolve(!!picked && own.has(picked)), false);
-      viewer.onPick = (element, point) => {
-        if (!element || !point) return;
-        const same = picked !== null && (picked === element || (own.has(picked) && own.has(element)));
-        picked = element;
-        if (same) {
-          resolve(own.has(element));
-          return;
-        }
-        viewer.select({ element, point }, own.has(element) ? term.id : viewer.termsOf(element)[0] ?? null);
-        lead.textContent = "青い所でよければ「これで答える」。ちがえば、別の所をタップ。";
-        go.textContent = "これで答える";
-        go.className = "primary";
-      };
-      show(head(4, undefined, count(i)), h("h2", { class: "tour-title" }, prompt), lead, go);
-    });
-  }
 }
 
-/** 左の脚の骨（右の脚の動きに重ならないように隠す） */
-const LEFT_LEG = ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"];
-
-/** 体験の中の語のカード: 読み・名前・英語と発音・覚えること1文だけ */
-function wordCard(termId: string, note = ""): HTMLElement {
+/** 体験の中の語のカード: 読み・名前・英語と発音・1〜2文だけ */
+function wordCard(termId: string, text: string): HTMLElement {
   const term = termById.get(termId)!;
   const listen = h("button", { class: "speak", type: "button", hidden: true, "aria-label": `${term.en} の発音を聞く`, onClick: () => void speak(term) }, "🔊");
   void canSpeak(term).then((ok) => (listen.hidden = !ok));
   return h("article", { class: "tour-card" },
     h("p", { class: "tour-yomi" }, term.yomi),
     h("div", { class: "tour-name" }, h("b", {}, term.ja), h("span", { lang: "en" }, term.en), listen),
-    h("p", { class: "tour-point" }, `${pointOf(termId) ?? ""}${note}`));
-}
-
-/** この先に待っているもの（絵だけ。名前と所属を入れたあとは今日の「見どころ」から開ける。src/ui/showcase.ts） */
-function showcaseStrip(): HTMLElement {
-  const items: [string, string][] = [["heartbeat", "心臓の1拍"], ["gait", "歩く筋"], ["breathing", "呼吸"], ["conduction", "心臓の電気"], ["swallowing", "飲み込む"], ["circulation", "血液の循環"]];
-  return h("ul", { class: "tour-strip", "aria-label": "動きの図鑑の一部" }, ...items.map(([id, ja]) => h("li", {},
-    h("img", { src: `${import.meta.env.BASE_URL}motions/thumbs/${id}.webp`, alt: "", loading: "lazy", decoding: "async", width: "360", height: "240" }),
-    h("span", {}, ja))));
+    h("p", { class: "tour-point" }, text));
 }

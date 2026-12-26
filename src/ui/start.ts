@@ -24,8 +24,8 @@ const LAYER_SECONDS = 4.5;
 
 /**
  * スタート画面（#/start。docs/普段使い.md「スタート画面」「はじめての人の使いにくさの見直し」）。基礎医学演習アプリにならう。
- * はじめて: はじめ（筋→骨→内臓→心臓と血管と自分でめくれる3D。さわると名前が出る。「からだの中へ」）
- * → 体験「ひざから心臓へ」（#/start/tour。src/ui/first-tour.ts。出会った3語を3問で確かめる。docs/最初の体験.md）
+ * はじめて: はじめ（筋→骨→内臓→心臓と血管と自分でめくれる3D。さわると名前が出る。「心臓の場所を当ててみる」）
+ * → 体験「どこにある？」（#/start/tour。src/ui/first-tour.ts。心臓と、指を曲げる筋の2つだけ。docs/最初の体験.md）
  * → iPhone・iPad のブラウザなら「ホーム画面に追加」の案内 → ① 名前 → ② 所属（大学・学部学科・学年。管理者に送る）
  * → ③ 使う目的・覚える量（コース）・英語の発音 → 準備ができました（あなたの使い方）。
  * 体験をしないで名前から始めることもできる。名前と所属は飛ばせない（体験のあとも、入れるまでスタート画面に戻る）。
@@ -47,7 +47,7 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
   if (ctx.signal.aborted) return;
   const draft: Partial<Profile> = { name: saved?.name ?? "", university: saved?.university ?? "", faculty: saved?.faculty ?? "", grade: saved?.grade ?? "" };
   const trialStarted = !!trialRecord?.value;
-  // はじめての人: まだ何も学んでいないか、はじめの体験の3語だけを学んだ人（今まで使っていた人とは分ける）
+  // はじめての人: まだ何も学んでいないか、はじめの体験の語だけを学んだ人（今まで使っていた人とは分ける）
   const fresh = !learned || trialStarted;
   // コースを選ぶのは、はじめての人でコースをまだ選んでいない人だけ
   const needCourse = !edit && fresh && !preferences.course;
@@ -123,10 +123,10 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     const BONES = 1;
     const bones = layers.set(BONES);
     mark(BONES);
-    // 骨を見せている間に残りを裏で読み、読めたらめくり始める（通信量を抑える設定の端末では、押されるまで読まない）
+    // 骨を見せている間に残りを裏で読み（体験の始めに要る心臓を先に）、読めたらめくり始める（通信量を抑える設定の端末では、押されるまで読まない）
     const saving = (navigator as { connection?: { saveData?: boolean } }).connection?.saveData;
     if (!saving) {
-      void bones.then(() => ctx.viewer.preload(["muscular", "cardiovascular", "respiratory", "digestive", "urogenital"], life.signal)).then(async () => {
+      void bones.then(() => ctx.viewer.preload(["cardiovascular", "muscular", "respiratory", "digestive", "urogenital"], life.signal)).then(async () => {
         const order = [2, 3, 0, 1];
         for (let i = 0; auto && !life.signal.aborted; i = (i + 1) % order.length) {
           turn(order[i]);
@@ -158,8 +158,8 @@ export async function start(ctx: AppContext, arg = ""): Promise<void> {
     ],
     // 小さい画面でも、画面の下に留める
     foot: h("div", { class: "hero-go" },
-      h("a", { class: "primary start-go", href: "#/start/tour" }, "からだの中へ"),
-      h("p", { class: "muted" }, "約2分・登録はあとで")),
+      h("a", { class: "primary start-go", href: "#/start/tour" }, "心臓の場所を当ててみる"),
+      h("p", { class: "muted" }, "約1分・登録はあとで")),
   });
 
   /**

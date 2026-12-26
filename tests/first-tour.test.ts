@@ -1,40 +1,43 @@
 import "fake-indexeddb/auto";
-import { existsSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { termById } from "../src/content";
 import { beginnerUnits } from "../src/course";
 import { nextLesson } from "../src/ui/lessons";
 import type { LearnedTerm } from "../src/db";
-import { facetsFor } from "../src/study";
 import { preferences } from "../src/settings";
 import { LAYERS, layerAt } from "../src/ui/body-layers";
-import { tappedRate, TOUR_QUESTIONS, TOUR_WORDS, tourUnitOf } from "../src/ui/first-tour";
+import { FINGER_FLEXORS, FLEXOR_CHOICES, inHeart, tappedRate, TOUR_WORDS, tourUnitOf, type HeartBox } from "../src/ui/first-tour";
 import { SHOWCASE_UNTIL, showsShowcase, SIGHTS } from "../src/ui/showcase";
 import * as motionList from "../src/motion-list";
-import { JOINT_MOTIONS } from "../src/joint-motions";
+import { JOINT_MOTIONS, type JointMotionData } from "../src/joint-motions";
 
 /** docs/最初の体験.md */
 describe("最初の体験", () => {
-  it("学ぶ3語は初心者コースのレッスンにあり、確かめる問い方で出せる", () => {
+  it("学ぶ2語は初心者コースのレッスンにあり、指を曲げる筋は動きのデータにある", () => {
+    expect(TOUR_WORDS).toHaveLength(2);
     for (const id of TOUR_WORDS) expect(beginnerUnits.map((unit) => unit.id)).toContain(tourUnitOf(id));
-    expect(TOUR_QUESTIONS.map((question) => question.term).sort()).toEqual([...TOUR_WORDS].sort());
-    for (const { term, facet } of TOUR_QUESTIONS) expect(facetsFor(termById.get(term)!)).toContain(facet);
-  });
-
-  it("選択肢に答えがあり、すべて語としてある", () => {
-    for (const { term, facet, choices } of TOUR_QUESTIONS) {
-      if (facet === "point") continue;
-      expect(choices).toContain(term);
-      for (const id of choices!) expect(termById.has(id)).toBe(true);
+    const grip = JSON.parse(readFileSync("public/motions/joints/grip.json", "utf8")) as JointMotionData;
+    for (const id of FINGER_FLEXORS) {
+      expect(termById.has(id), id).toBe(true);
+      expect(grip.muscles.map((m) => m.term)).toContain(id);
     }
+    expect(grip.spans.map((span) => span.key)).toContain("squeeze");
+    expect(FLEXOR_CHOICES.map((choice) => choice.id)).toContain("forearm");
   });
 
-  it("体験のあとの「次の1つ」は、体験で最後に学んだ膝蓋骨のレッスン（脚の骨）", () => {
+  it("心臓の予想は、正面から見て心臓の中かどうかで分ける", () => {
+    const box: HeartBox = { x: [-0.04, 0.07], y: [1.16, 1.29] };
+    expect(inHeart([0.01, 1.22, 0.1], box)).toBe(true);
+    for (const point of [[0.1, 1.22, 0.1], [-0.1, 1.22, 0.1], [0.01, 1.0, 0.1], [0.065, 1.285, 0.1]] as [number, number, number][]) expect(inHeart(point, box)).toBe(false);
+  });
+
+  it("体験のあとの「次の1つ」は、体験で最後に学んだ心尖のレッスン（心臓）", () => {
     const before = { ...preferences };
     preferences.mode = "beginner";
     try {
       const learned: LearnedTerm[] = TOUR_WORDS.map((termId, i) => ({ termId, unitId: tourUnitOf(termId), learnedAt: new Date(2026, 11, 25, 10, 0, i).toISOString() }));
-      expect(nextLesson(learned)?.id).toBe(tourUnitOf("patella"));
+      expect(nextLesson(learned)?.id).toBe("b-cv-heart");
     } finally {
       Object.assign(preferences, before);
     }
@@ -56,6 +59,8 @@ describe("最初の体験", () => {
 });
 
 describe("今日の見どころ", () => {
+  it("3つだけに絞ってある", () => expect(SIGHTS).toHaveLength(3));
+
   it("はじめのうちだけ出し、× で閉じたら出さない", () => {
     expect(showsShowcase(3, undefined)).toBe(true);
     expect(showsShowcase(3, true)).toBe(false);

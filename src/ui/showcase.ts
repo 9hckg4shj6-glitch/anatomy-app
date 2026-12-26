@@ -16,14 +16,13 @@ interface Sight {
 
 /**
  * 今日の「見どころ」（docs/最初の体験.md）: 覚えるほかに何ができるかを、始めて間もない人に絵で見せる。押すとその画面へ。
- * 学ぶの一番下（しくみを体験）や調べるの中（心電図）にあって、はじめのうちは見つけにくいもの
+ * 多いと選べないので3つだけ。はじめの体験（心臓・前腕）の続きになるものを選んだ。
+ * 学ぶの一番下（しくみを体験）にあって、はじめのうちは見つけにくいもの
  */
 export const SIGHTS: Sight[] = [
   { href: "#/motions/heartbeat", image: "motions/thumbs/heartbeat.webp", title: "心臓の1拍", sub: "弁が開き、血液が流れる" },
-  { href: "#/journey/blood", image: "showcase/journey.webp", title: "血液の1滴の旅", sub: "心臓から脳や腕へ" },
   { href: "#/cut/radial-nerve", image: "showcase/cut.webp", title: "神経を切ると", sub: "手首が上がらなくなる" },
-  { href: "#/motions/gait", image: "motions/thumbs/gait.webp", title: "歩くときの筋", sub: "どの筋がいつ働くか" },
-  { href: "#/ecg", image: "showcase/ecg.webp", title: "心電図モニター", sub: "波と心臓の電気を一緒に" },
+  { href: "#/journey/blood", image: "showcase/journey.webp", title: "血液の1滴の旅", sub: "心臓から脳や腕へ" },
 ];
 
 /** 出すかどうか。学んだ語が増えるか、× で閉じたら出さない */

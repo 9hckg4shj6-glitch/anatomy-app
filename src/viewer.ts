@@ -720,6 +720,8 @@ export class AnatomyViewer {
   readonly ready: Promise<void>;
   /** タップされた部品IDとその点・面の外向き（何も無い所なら null） */
   onPick: ((elementId: string | null, point: Vec3 | null, normal: Vec3 | null) => void) | null = null;
+  /** 部品ではなく、体の中の面（z＝前後の位置）のどこをタップしたかを受ける（はじめの体験の「心臓はどこ？」。部品のすき間でも当たる） */
+  onAim: { z: number; at: (point: Vec3) => void } | null = null;
   private hoverName: ((elementId: string, point: Vec3) => string | null) | null = null;
 
   private readonly renderer: THREE.WebGLRenderer;
@@ -1017,6 +1019,14 @@ export class AnatomyViewer {
       if (this.schematic && this.onSchematicPick) {
         const hit = this.pickSchematic(event.clientX, event.clientY);
         this.onSchematicPick(hit?.id ?? null, hit?.point ?? null);
+        return;
+      }
+      if (this.onAim) {
+        const rect = this.renderer.domElement.getBoundingClientRect();
+        const ray = new THREE.Raycaster();
+        ray.setFromCamera(new THREE.Vector2(((event.clientX - rect.left) / rect.width) * 2 - 1, -((event.clientY - rect.top) / rect.height) * 2 + 1), this.camera);
+        const point = ray.ray.intersectPlane(new THREE.Plane(new THREE.Vector3(0, 0, 1), -this.onAim.z), new THREE.Vector3());
+        if (point) this.onAim.at(point.toArray() as Vec3);
         return;
       }
       const hit = this.pick(event.clientX, event.clientY);
