@@ -74,8 +74,9 @@ async function top(ctx: AppContext): Promise<void> {
   if (ctx.signal.aborted) return;
   // はじめの一歩 → 全身の骨をめぐるレッスンを先に（理解を深めるのレッスンを途中にしていても）。
   // もう全身をめぐるを始めている人には、はじめの一歩を勧めない
-  // まとめて見るレッスン（頭蓋の骨）を始めている人には、その前の「骨に出会う」レッスンも勧めない
-  const picked = pickToday(list, (item) => shelfOf(item.entry), (item) => list.find((other) => other.entry.id === item.entry.meet));
+  // まとめて見るレッスン（頭蓋の骨）を始めている人には、その前の「骨に出会う」レッスンも、
+  // 先の部位（上肢の骨）を始めている人には、その前の区切りのまとめも勧めない
+  const picked = pickToday(list, (item) => shelfOf(item.entry), (item) => list.find((other) => other.entry.id === (item.entry.meet ?? item.entry.checkpoint)));
   const now = picked && { status: picked.item, state: picked.state };
   if (!now) {
     ctx.panel.replaceChildren(h("h2", {}, "骨学の学習"), h("p", {}, "いま開けるレッスンがありません。"));
@@ -240,7 +241,7 @@ const SHELF_KEY = "osteology.shelf";
 const SHELVES: { value: Shelf; label: string }[] = [{ value: "start", label: "はじめの一歩" }, { value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
 const SHELF_NOTES: Record<Shelf, string> = {
   start: "骨の名前を1つも知らない人は、ここから。1回に3〜4つずつ、自分のからだでさわりながら大きな骨22語を覚えます。",
-  main: "全身の骨を、頭から足まで日本語と英語で。新しい骨に3〜4つずつ出会ってから、まとめて見ます。",
+  main: "全身の骨を、頭から足まで日本語と英語で。新しい骨に3〜4つずつ出会ってから、まとめて見ます。部位の区切りごとに、前の骨を思い出します。",
   deepen: "骨のつくり、名前の字の意味、1つの骨の目印、まちがえやすい2つの見分け方。全身をひととおりめぐったあとに。",
 };
 

@@ -27,34 +27,34 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：胸骨体",
+      "label": "前回：真肋",
       "title": "前回の骨",
-      "cue": "前回の骨を1つ思い出しましょう。胸骨を前から見ています。",
-      "question": "光っている所の名前は？",
+      "cue": "上の7対の肋骨を光らせました。",
+      "question": "光っている肋骨の名前は？",
       "options": [
         {
-          "id": "manubrium",
-          "label": "胸骨柄"
+          "id": "true-ribs",
+          "label": "真肋"
         },
         {
-          "id": "body-of-sternum",
-          "label": "胸骨体"
+          "id": "false-ribs",
+          "label": "仮肋"
         },
         {
-          "id": "xiphoid-process",
-          "label": "剣状突起"
+          "id": "floating-ribs",
+          "label": "浮遊肋"
         }
       ],
-      "answer": "body-of-sternum",
-      "why": "胸骨のまん中の、縦に長い所が胸骨体です。",
-      "wrong": "上の広い所が胸骨柄、下の小さな先が剣状突起。光っているのは、まん中です。",
+      "answer": "true-ribs",
+      "why": "胸骨に直接つく上の7対が、真肋です。",
+      "wrong": "先の軟骨が、胸骨に直接ついています。直接つかないのが仮肋です。",
       "scope": "whole",
-      "view": "front",
+      "view": "frontRight",
       "focus": [
-        "sternum"
+        "thoracic-cage"
       ],
       "glow": [
-        "body-of-sternum"
+        "true-ribs"
       ]
     },
     {

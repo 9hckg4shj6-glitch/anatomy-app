@@ -86,7 +86,7 @@ const meetings = tours.filter((lesson) => lesson.meet);
 
 describe("全身をめぐる: 骨に出会うレッスン", () => {
   it("新しい骨は1本に3〜4つで、画面1つに骨1つ。さわる所と覚え方があり、3つ先の画面までに問う", () => {
-    expect(meetings.length).toBe(10);
+    expect(meetings.length).toBe(14);
     for (const lesson of meetings) {
       const fresh = meets(lesson);
       expect(fresh.length, lesson.id).toBeGreaterThanOrEqual(3);
@@ -111,17 +111,16 @@ describe("全身をめぐる: 骨に出会うレッスン", () => {
     }
   });
 
-  it("まとめて見るレッスンの骨は、頭の奥の小さな4つのほか、前に出会った骨か大きなまとまり（新しい骨は1本に4つまで）", () => {
+  it("まとめて見るレッスンの骨は、みな前に出会った骨か大きなまとまり（まとめて見る画面で初めて会う骨は無い）", () => {
     // 骨1本の名前ではない、大きなまとまり
-    const known = new Set([...starters.flatMap(meets), "neurocranium", "viscerocranium", "pectoral-girdle", "bones-of-free-upper-limb", "bones-of-free-lower-limb"]);
+    const known = new Set([...starters.flatMap(meets), "neurocranium", "viscerocranium", "pectoral-girdle", "bones-of-free-upper-limb", "bones-of-free-lower-limb", "cuneiforms"]);
     for (const lesson of tours) {
       if (lesson.meet) {
         for (const id of meets(lesson)) known.add(id);
         continue;
       }
       const fresh = [...new Set(lesson.steps.flatMap((step) => ("names" in step ? step.names ?? [] : [])))].filter((id) => !known.has(id));
-      expect(fresh.length, `${lesson.id} ${fresh.join("・")}`).toBeLessThanOrEqual(4);
-      for (const id of fresh) known.add(id);
+      expect(fresh, lesson.id).toEqual([]);
     }
   });
 
@@ -132,6 +131,40 @@ describe("全身をめぐる: 骨に出会うレッスン", () => {
         for (const sentence of (text ?? "").split("。")) expect(sentence.length, `${lesson.id} ${step.id}: ${sentence}`).toBeLessThanOrEqual(50);
       }
     }
+  });
+});
+
+describe("全身をめぐる: 区切りのまとめ", () => {
+  const reviews = catalog.filter((entry) => entry.checkpoint);
+
+  it("部位の見出しの終わりにあり、値はすぐ次のレッスン。新しい骨は出さない", () => {
+    expect(reviews.map((entry) => entry.id)).toEqual(["trunk-review", "arm-review", "leg-review"]);
+    for (const entry of reviews) {
+      const next = nextEntry(entry.id)!;
+      expect(next.id, entry.id).toBe(entry.checkpoint);
+      expect(next.region, entry.id).not.toBe(entry.region);
+      const before = new Set([...lessons, ...tours.slice(0, tours.findIndex((lesson) => lesson.id === entry.id))].flatMap((lesson) => lesson.steps.flatMap(stepTargets)));
+      const lesson = tours.find((other) => other.id === entry.id)!;
+      for (const id of lesson.steps.flatMap(stepTargets)) expect(before.has(id), `${entry.id} ${id}`).toBe(true);
+    }
+  });
+
+  it("見直す前に思い出す問いが3つ（前回の1問と、何本か前の骨2つ）。確かめる問題の選択肢には、みな説明がある", () => {
+    for (const entry of reviews) {
+      const lesson = tours.find((other) => other.id === entry.id)!;
+      expect(lesson.steps.slice(0, 3).map((step) => step.kind), entry.id).toEqual(["question", "question", "question"]);
+      expect(lesson.steps.slice(3).some((step) => step.kind === "question"), entry.id).toBe(false);
+      const previous = tours[tours.indexOf(lesson) - 1].steps.flatMap(stepTargets);
+      for (const step of lesson.steps.slice(1, 3)) if (step.kind === "question") expect(previous, `${entry.id} ${step.id}`).not.toContain(step.tap?.termId ?? step.answer);
+      for (const check of checksOf(lesson)) for (const id of check.choices ?? []) if (id !== check.targetId) expect(check.confusions?.[id], `${entry.id} ${check.id} ${id}`).toBeTruthy();
+      expect(lesson.range?.size, entry.id).toBe(3);
+    }
+  });
+
+  it("総まとめまでに、骨の名前はどれも一度は英語で問う（頭蓋の区分・自由上肢骨などの大きなまとまりのほか）", () => {
+    const english = new Set(tours.flatMap((lesson) => checksOf(lesson).filter((check) => check.lang === "en" || check.kind === "ja2en" || check.kind === "en2ja").map((check) => check.targetId)));
+    const taught = new Set([...starters, ...meetings].flatMap(meets));
+    expect([...taught].filter((id) => !english.has(id))).toEqual([]);
   });
 });
 
@@ -189,6 +222,11 @@ describe("今やることを段で選ぶ", () => {
     const pick = (list: ReturnType<typeof row>[]) => pickToday(list, shelf, (item) => list.find((other) => other.id === catalog.find((entry) => entry.id === item.id)!.meet))?.item.id;
     expect(pick([row("skeleton-map", "done"), row("skull-cover", "new"), row("skull-bones", "new")])).toBe("skull-cover");
     expect(pick([row("skeleton-map", "done"), row("skull-cover", "new"), row("skull-bones", "done"), row("spine-parts", "new"), row("spine", "new")])).toBe("spine-parts");
+    // 区切りのまとめも、先の部位を始めている人には勧めない
+    const next = (list: ReturnType<typeof row>[]) => pickToday(list, shelf, (item) => { const entry = catalog.find((other) => other.id === item.id)!; return list.find((other) => other.id === (entry.meet ?? entry.checkpoint)); })?.item.id;
+    expect(next([row("thorax", "done"), row("trunk-review", "new"), row("upper-limb", "new")])).toBe("trunk-review");
+    expect(next([row("thorax", "done"), row("trunk-review", "new"), row("upper-limb", "done"), row("hand-near", "new"), row("hand", "new")])).toBe("hand-near");
+    expect(next([row("thorax", "done"), row("trunk-review", "new"), row("upper-limb", "done"), row("review-all", "done"), row("scapula-basics", "new")])).toBe("scapula-basics");
     // 途中にしている「骨に出会う」レッスンは残す
     expect(pick([row("skeleton-map", "done"), row("skull-cover", "doing"), row("skull-bones", "done")])).toBe("skull-cover");
     // 前からの人（まとめて見る10本をみな終えた人）は、理解を深めるへ

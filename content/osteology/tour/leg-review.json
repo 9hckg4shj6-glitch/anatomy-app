@@ -1,0 +1,430 @@
+{
+  "id": "leg-review",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "femur",
+  "title": "脚と足のまとめ",
+  "minutes": 6,
+  "summary": "腰からつま先までを思い出す",
+  "goal": "腰からつま先までの骨を、何日かあとでも日本語と英語で思い出せる",
+  "targetIds": [
+    "fibula",
+    "patella",
+    "calcaneus",
+    "navicular",
+    "medial-cuneiform",
+    "intermediate-cuneiform",
+    "phalanges-foot"
+  ],
+  "contextIds": [
+    "hip-bone",
+    "sacrum",
+    "coccyx",
+    "femur",
+    "tibia",
+    "talus",
+    "cuboid",
+    "lateral-cuneiform",
+    "metatarsals"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：立方骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。足を外側から見ています。",
+      "question": "立方骨をタップしてください。",
+      "tap": {
+        "termId": "cuboid"
+      },
+      "why": "踵骨の前の、足の外側の骨が立方骨です。",
+      "wrong": "かかとの大きな骨が踵骨。立方骨は、その前です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "q-ulna",
+      "kind": "question",
+      "label": "何本か前：尺骨",
+      "title": "少し前の骨",
+      "cue": "脚より前に会った、腕の骨です。本人の右の前腕です。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "ulna",
+      "why": "前腕の、小指側の骨が尺骨です。",
+      "wrong": "親指の側が橈骨です。光っているのは、小指の側です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front",
+      "focus": [
+        "radius",
+        "ulna",
+        "carpal-bones"
+      ],
+      "glow": [
+        "ulna"
+      ]
+    },
+    {
+      "id": "q-capitate",
+      "kind": "question",
+      "label": "何本か前：有頭骨",
+      "title": "少し前の骨",
+      "cue": "手首を、手のひらの側から見ています。",
+      "question": "有頭骨をタップしてください。",
+      "tap": {
+        "termId": "capitate"
+      },
+      "why": "手首のまん中の、いちばん大きい骨が有頭骨です。",
+      "wrong": "中指からまっすぐ手首へ下りた所の、大きな骨です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "leg",
+      "kind": "shape",
+      "title": "腰から足首まで",
+      "cue": "腰の3つと、脚の4つ。英語も声に出してから、名前を押して確かめましょう。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ],
+      "names": [
+        "hip-bone",
+        "sacrum",
+        "coccyx",
+        "femur",
+        "patella",
+        "tibia",
+        "fibula"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "foot",
+      "kind": "shape",
+      "title": "足首からつま先まで",
+      "cue": "かかとから前へ、順に言ってみましょう。言えなかった名前だけ、押せば十分です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "names": [
+        "calcaneus",
+        "talus",
+        "navicular",
+        "cuboid",
+        "medial-cuneiform",
+        "intermediate-cuneiform",
+        "lateral-cuneiform",
+        "phalanges-foot"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "above",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "above",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        },
+        {
+          "id": "side",
+          "label": "外側から見る",
+          "view": "right",
+          "cue": "外側から見ると、踵骨の上に距骨がのっています。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "まとめて確かめる",
+      "cue": "英語の名前も入れて、まとめて確かめましょう。まちがえたら、日本語の名前から見直せます。",
+      "scope": "whole",
+      "side": "right",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "glow": [],
+      "checks": [
+        "c-fibula",
+        "c-patella",
+        "c-calcaneus",
+        "c-navicular",
+        "c-medial-cuneiform",
+        "c-intermediate-cuneiform",
+        "c-phalanges-foot"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腰は寛骨・仙骨・尾骨、太ももは大腿骨、すねは脛骨と腓骨。足首の7個、足の甲、指の骨が続きます。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "side": "right",
+      "view": "front",
+      "focus": [
+        "hip-bone",
+        "bones-of-free-lower-limb"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-fibula",
+      "kind": "point",
+      "targetId": "fibula",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "tibia",
+        "fibula"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "right"
+      ],
+      "lang": "en",
+      "hint": "すねの2本のうち、細い方です。",
+      "feedback": "すねの、小指側の細い骨が、fibula（腓骨）です。",
+      "confusions": {
+        "tibia": "そこは tibia（脛骨）。すねの、親指側の太い骨です。fibula（腓骨）は、すねの、小指側の細い骨です。",
+        "femur": "そこは femur（大腿骨）。太ももの、いちばん長い骨です。fibula（腓骨）は、すねの、小指側の細い骨です。",
+        "calcaneus": "そこは calcaneus（踵骨）。かかとの、足でいちばん大きな骨です。fibula（腓骨）は、すねの、小指側の細い骨です。",
+        "talus": "そこは talus（距骨）。踵骨の上にのる、足首の骨です。fibula（腓骨）は、すねの、小指側の細い骨です。"
+      },
+      "generic": "fibula（腓骨）は、すねの、小指側の細い骨です。"
+    },
+    {
+      "id": "c-patella",
+      "kind": "ja2en",
+      "targetId": "patella",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "femur",
+        "tibia"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "choices": [
+        "patella",
+        "scapula",
+        "fibula",
+        "tibia"
+      ],
+      "hint": "ラテン語の「小さな皿」という意味です。",
+      "feedback": "膝のお皿が、patella（膝蓋骨）です。",
+      "confusions": {
+        "scapula": "scapula は肩甲骨。背中の上の、三角の平たい骨です。膝蓋骨は patella です。",
+        "fibula": "fibula は腓骨。すねの、小指側の細い骨です。膝蓋骨は patella です。",
+        "tibia": "tibia は脛骨。すねの、親指側の太い骨です。膝蓋骨は patella です。"
+      },
+      "generic": "patella（膝蓋骨）は、膝のお皿です。"
+    },
+    {
+      "id": "c-calcaneus",
+      "kind": "point",
+      "targetId": "calcaneus",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "hint": "足の、いちばん後ろの骨です。",
+      "feedback": "かかとの、足でいちばん大きな骨が、踵骨です。",
+      "confusions": {
+        "talus": "そこは距骨。踵骨の上にのる、足首の骨です。踵骨は、かかとの、足でいちばん大きな骨です。",
+        "cuboid": "そこは立方骨。踵骨の前の、足の外側の骨です。踵骨は、かかとの、足でいちばん大きな骨です。",
+        "navicular": "そこは舟状骨。距骨の前の、足の内側の骨です。踵骨は、かかとの、足でいちばん大きな骨です。",
+        "tibia": "そこは脛骨。すねの、親指側の太い骨です。踵骨は、かかとの、足でいちばん大きな骨です。"
+      },
+      "generic": "踵骨は、かかとの、足でいちばん大きな骨です。"
+    },
+    {
+      "id": "c-navicular",
+      "kind": "ja2en",
+      "targetId": "navicular",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "choices": [
+        "navicular",
+        "scaphoid",
+        "cuboid",
+        "talus"
+      ],
+      "hint": "足の舟状骨です。手の舟状骨とは、英語の名前がちがいます。",
+      "feedback": "距骨の前の、足の内側の骨が、navicular（舟状骨）です。",
+      "confusions": {
+        "scaphoid": "scaphoid は手の舟状骨。手首の、親指側の骨です。足の舟状骨は navicular です。",
+        "cuboid": "cuboid は立方骨。踵骨の前の、足の外側の骨です。舟状骨は navicular です。",
+        "talus": "talus は距骨。踵骨の上にのる、足首の骨です。舟状骨は navicular です。"
+      },
+      "generic": "navicular（舟状骨）は、距骨の前の、足の内側の骨です。"
+    },
+    {
+      "id": "c-medial-cuneiform",
+      "kind": "en2ja",
+      "targetId": "medial-cuneiform",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "medial-cuneiform",
+        "intermediate-cuneiform",
+        "lateral-cuneiform",
+        "cuboid"
+      ],
+      "hint": "medial は「内側の」。親指の側です。",
+      "feedback": "楔状骨の、親指側の骨が、medial cuneiform（内側楔状骨）です。",
+      "confusions": {
+        "intermediate-cuneiform": "中間楔状骨は intermediate cuneiform。楔状骨の、まん中の骨です。medial cuneiform は、楔状骨の、親指側の骨です。",
+        "lateral-cuneiform": "外側楔状骨は lateral cuneiform。楔状骨の、小指側の骨です。medial cuneiform は、楔状骨の、親指側の骨です。",
+        "cuboid": "立方骨は cuboid。踵骨の前の、足の外側の骨です。medial cuneiform は、楔状骨の、親指側の骨です。"
+      },
+      "generic": "medial cuneiform（内側楔状骨）は、楔状骨の、親指側の骨です。"
+    },
+    {
+      "id": "c-intermediate-cuneiform",
+      "kind": "locate",
+      "targetId": "intermediate-cuneiform",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "intermediate-cuneiform",
+        "medial-cuneiform",
+        "lateral-cuneiform",
+        "navicular"
+      ],
+      "hint": "intermediate は「間の」という意味です。",
+      "feedback": "楔状骨の、まん中の骨が、intermediate cuneiform（中間楔状骨）です。",
+      "confusions": {
+        "medial-cuneiform": "medial cuneiform（内側楔状骨）は、楔状骨の、親指側の骨です。光っているのは、楔状骨の、まん中の骨です。",
+        "lateral-cuneiform": "lateral cuneiform（外側楔状骨）は、楔状骨の、小指側の骨です。光っているのは、楔状骨の、まん中の骨です。",
+        "navicular": "navicular（舟状骨）は、距骨の前の、足の内側の骨です。光っているのは、楔状骨の、まん中の骨です。"
+      },
+      "generic": "intermediate cuneiform（中間楔状骨）は、楔状骨の、まん中の骨です。"
+    },
+    {
+      "id": "c-phalanges-foot",
+      "kind": "locate",
+      "targetId": "phalanges-foot",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals",
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "lang": "en",
+      "choices": [
+        "phalanges-foot",
+        "metatarsals",
+        "tarsal-bones",
+        "phalanges-hand"
+      ],
+      "hint": "足の、いちばん先にある骨です。",
+      "feedback": "足の指の骨が、phalanges of foot（指骨）です。",
+      "confusions": {
+        "metatarsals": "metatarsals（中足骨）は、足の甲の、5本の骨です。光っているのは、足の指の骨です。",
+        "tarsal-bones": "tarsal bones（足根骨）は、足首とかかとの、7個の骨です。光っているのは、足の指の骨です。",
+        "phalanges-hand": "phalanges of hand（指骨）は、手の指の骨です。光っているのは、足の指の骨です。"
+      },
+      "generic": "phalanges of foot（指骨）は、足の指の骨です。"
+    }
+  ],
+  "range": {
+    "title": "ここまでの範囲から3問",
+    "size": 3
+  }
+}

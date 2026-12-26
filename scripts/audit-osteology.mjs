@@ -526,6 +526,11 @@ export function audit(data = loadData()) {
       const [at, whole] = [data.lessons.findIndex((l) => l.entry.id === entry.id), data.lessons.findIndex((l) => l.entry.id === entry.meet)];
       if (whole < 0 || whole < at || data.lessons[whole].entry.region !== entry.region) errors.push(`${entry.id}: まとめて見るレッスン（meet: ${entry.meet}）が、同じ見出しの後ろに無い`);
     }
+    // 区切りのまとめは全身をめぐるレッスンで、checkpoint は目次ですぐ次のレッスン
+    if (entry.checkpoint) {
+      const next = data.lessons[data.lessons.findIndex((l) => l.entry.id === entry.id) + 1];
+      if (lesson.kind !== "tour" || entry.meet || next?.entry.id !== entry.checkpoint) errors.push(`${entry.id}: 区切りのまとめ（checkpoint: ${entry.checkpoint}）が、すぐ次のレッスンでない`);
+    }
     if ((entry.kind ?? "bone") !== (lesson.kind ?? "bone")) errors.push(`${entry.id}: 目次の kind が本体と違う`);
     if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
@@ -541,12 +546,13 @@ export function audit(data = loadData()) {
       }
       // はじめの一歩と骨に出会うレッスンは、教え方の穴の数え方（まとめて見る10本）に入れない。骨に出会うレッスンは語の一覧の「対応レッスン」には入れる（その決まりは tests/osteology-starter.test.ts）
       if (lesson.starter) continue;
+      // 区切りのまとめも、まとめて見る10本で問わない語の数には入れない（選択肢の説明の欠けは数える）
       for (const check of lesson.meet ? [] : lesson.checks) {
-        asked.add(check.targetId);
+        if (!entry.checkpoint) asked.add(check.targetId);
         if (check.kind === "point") continue;
         for (const id of check.choices ?? []) if (id !== check.targetId && !check.confusions?.[id]) gaps.confusions.push(`${entry.id} ${check.id}: ${id}`);
       }
-      for (const id of lesson.meet ? [] : names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
+      for (const id of lesson.meet || entry.checkpoint ? [] : names) if (!gaps.unasked.some((g) => g.id === id)) gaps.unasked.push({ id, lesson: entry.id });
       const bank = lesson.practiceBank;
       for (const check of bank?.checks ?? []) {
         bankAsked.add(check.targetId);

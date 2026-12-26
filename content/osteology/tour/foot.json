@@ -31,23 +31,36 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：内側楔状骨",
+      "label": "前回：末節骨",
       "title": "前回の骨",
-      "cue": "前回の骨を1つ思い出しましょう。足を上から見ています。",
-      "question": "内側楔状骨をタップしてください。",
-      "tap": {
-        "termId": "medial-cuneiform"
-      },
-      "why": "3つの楔状骨の、親指側の骨が内側楔状骨です。",
-      "wrong": "「内側」は、親指の側。3つ並ぶうちの、端の骨です。",
+      "cue": "足を上から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "proximal-phalanges-of-foot",
+          "label": "基節骨"
+        },
+        {
+          "id": "middle-phalanges-of-foot",
+          "label": "中節骨"
+        },
+        {
+          "id": "distal-phalanges-of-foot",
+          "label": "末節骨"
+        }
+      ],
+      "answer": "distal-phalanges-of-foot",
+      "why": "足の指の、いちばん先の骨が末節骨です。",
+      "wrong": "付け根から、基・中・末の順です。光っているのは、指先です。",
       "scope": "whole",
       "view": "above",
       "focus": [
-        "tarsal-bones"
+        "phalanges-foot"
       ],
       "side": "right",
-      "glow": [],
-      "zoom": 0.7
+      "glow": [
+        "distal-phalanges-of-foot"
+      ]
     },
     {
       "id": "foot",

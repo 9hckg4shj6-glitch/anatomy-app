@@ -378,6 +378,8 @@ export interface CatalogEntry {
   starter?: boolean;
   /** 骨に出会うレッスン（本体の meet と同じ。まとめて見るレッスンの ID） */
   meet?: string;
+  /** 区切りのまとめ（頭・背中・胸／腕と手／脚と足）。値はすぐ次のレッスンの ID で、次をもう始めている人には勧めない（一覧からは開ける） */
+  checkpoint?: string;
   /** 一覧の左の印（無ければ骨の名前の頭文字） */
   mark?: string;
   file: string;

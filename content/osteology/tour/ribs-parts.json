@@ -1,0 +1,327 @@
+{
+  "id": "ribs-parts",
+  "kind": "tour",
+  "meet": "thorax",
+  "revision": 1,
+  "boneId": "ribs",
+  "title": "肋骨の3つの呼び名",
+  "minutes": 4,
+  "summary": "真肋・仮肋・浮遊肋",
+  "goal": "真肋・仮肋・浮遊肋を、胸骨へのつき方で言い分けられる",
+  "targetIds": [
+    "true-ribs",
+    "false-ribs",
+    "floating-ribs"
+  ],
+  "contextIds": [
+    "sternum",
+    "costal-cartilages",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：胸骨体",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。胸骨を前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "manubrium",
+          "label": "胸骨柄"
+        },
+        {
+          "id": "body-of-sternum",
+          "label": "胸骨体"
+        },
+        {
+          "id": "xiphoid-process",
+          "label": "剣状突起"
+        }
+      ],
+      "answer": "body-of-sternum",
+      "why": "胸骨のまん中の、縦に長い所が胸骨体です。",
+      "wrong": "上の広い所が胸骨柄、下の小さな先が剣状突起。光っているのは、まん中です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": [
+        "body-of-sternum"
+      ]
+    },
+    {
+      "id": "true",
+      "kind": "intro",
+      "targetId": "true-ribs",
+      "title": "胸骨に直接つく肋骨",
+      "cue": "上から7番目までの肋骨は、自分の軟骨で胸骨につきます。「真肋」です。",
+      "touch": "鎖骨の少し下に指をあて、下へ動かしましょう。固い高まりが、真肋です。",
+      "memo": "「真」は、本当の。胸骨まで届くのが、本当の肋骨と覚えます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "true-ribs"
+      ],
+      "alt": [
+        {
+          "id": "front",
+          "label": "前から見る",
+          "view": "front",
+          "cue": "光っている肋骨の先の軟骨が、まん中の胸骨につきます。"
+        }
+      ]
+    },
+    {
+      "id": "false",
+      "kind": "intro",
+      "targetId": "false-ribs",
+      "title": "胸骨に直接はつかない肋骨",
+      "cue": "8番目から下の5対は、胸骨に直接はつきません。「仮肋」です。",
+      "touch": "みぞおちから、胸の下のふちを横へたどりましょう。ふちは、おもに仮肋の先の軟骨です。",
+      "memo": "「仮」は、かりの。直接は届かないので、仮の肋骨と覚えます。",
+      "more": [
+        "8〜10番目の軟骨は、すぐ上の軟骨につながります。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "false-ribs"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろでは、仮肋も背骨につきます。"
+        }
+      ]
+    },
+    {
+      "id": "q-true",
+      "kind": "question",
+      "label": "真肋",
+      "title": "真肋？ 仮肋？",
+      "cue": "上から3番目の肋骨を光らせました。",
+      "question": "第3肋骨は、どちら？",
+      "options": [
+        {
+          "id": "true-ribs",
+          "label": "真肋"
+        },
+        {
+          "id": "false-ribs",
+          "label": "仮肋"
+        }
+      ],
+      "answer": "true-ribs",
+      "why": "上から7番目までは、胸骨に直接つく真肋です。",
+      "wrong": "先の軟骨を前へたどりましょう。胸骨に直接ついています。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [
+        "third-rib"
+      ]
+    },
+    {
+      "id": "floating",
+      "kind": "intro",
+      "targetId": "floating-ribs",
+      "title": "前の端が、どこにもつかない肋骨",
+      "cue": "仮肋のうち、いちばん下の2対が「浮遊肋」です。前の端は、どこにもつきません。",
+      "touch": "腰に手をあて、背中の側で指を上へ動かしましょう。固くふれるのが、下の肋骨です。はっきりしない人もいます。",
+      "memo": "「浮遊」は、浮いてただようこと。前の端が、浮いています。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "floating-ribs",
+        "lumbar-vertebrae"
+      ],
+      "glow": [
+        "floating-ribs"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "短くて、前の端がわき腹で終わります。"
+        }
+      ]
+    },
+    {
+      "id": "q-floating",
+      "kind": "question",
+      "label": "浮遊肋",
+      "title": "すぐに思い出す",
+      "cue": "胸の下の方を、後ろから見ています。",
+      "question": "浮遊肋をタップしてください。",
+      "tap": {
+        "termId": "floating-ribs"
+      },
+      "why": "いちばん下の2対、第11・第12肋骨が浮遊肋です。",
+      "wrong": "いちばん下の2対です。その上の肋骨は、前で軟骨につながります。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "floating-ribs",
+        "lumbar-vertebrae"
+      ],
+      "glow": []
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つの呼び名を並べて見る",
+      "cue": "上の7対が真肋、下の5対が仮肋。仮肋のうち、いちばん下の2対が浮遊肋です。",
+      "memo": "上から7、下は5。そのうち2つが、浮いています。",
+      "scope": "whole",
+      "view": "backRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "names": [
+        "true-ribs",
+        "false-ribs",
+        "floating-ribs"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "backRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "backRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "glow": [],
+      "checks": [
+        "c-true-ribs",
+        "c-floating-ribs",
+        "c-false-ribs"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "胸骨に直接つくのが真肋、直接つかないのが仮肋、前の端がどこにもつかないのが浮遊肋。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-true-ribs",
+      "kind": "locate",
+      "targetId": "true-ribs",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "practiceViews": [
+        "front"
+      ],
+      "lang": "en",
+      "choices": [
+        "true-ribs",
+        "false-ribs",
+        "floating-ribs",
+        "costal-cartilages"
+      ],
+      "hint": "true は「本当の」という意味です。",
+      "feedback": "胸骨に直接つく、上の7対の肋骨が、true ribs（真肋）です。",
+      "confusions": {
+        "false-ribs": "false ribs（仮肋）は、胸骨に直接はつかない、下の5対の肋骨です。光っているのは、胸骨に直接つく、上の7対の肋骨です。",
+        "floating-ribs": "floating ribs（浮遊肋）は、前の端がどこにもつかない、いちばん下の2対の肋骨です。光っているのは、胸骨に直接つく、上の7対の肋骨です。",
+        "costal-cartilages": "costal cartilages（肋軟骨）は、肋骨の前の端と、胸骨の間の軟骨です。光っているのは、胸骨に直接つく、上の7対の肋骨です。"
+      },
+      "generic": "true ribs（真肋）は、胸骨に直接つく、上の7対の肋骨です。"
+    },
+    {
+      "id": "c-floating-ribs",
+      "kind": "point",
+      "targetId": "floating-ribs",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "floating-ribs",
+        "lumbar-vertebrae"
+      ],
+      "practiceViews": [
+        "backRight"
+      ],
+      "hint": "いちばん下の2対の肋骨です。",
+      "feedback": "前の端がどこにもつかない、いちばん下の2対の肋骨が、浮遊肋です。",
+      "confusions": {
+        "false-ribs": "そこは仮肋ですが、前の端が上の軟骨につながる肋骨です。浮遊肋は、その下のいちばん下の2対です。",
+        "true-ribs": "そこは真肋。胸骨に直接つく、上の7対の肋骨です。浮遊肋は、前の端がどこにもつかない、いちばん下の2対の肋骨です。",
+        "lumbar-vertebrae": "そこは腰椎。腰にある5個の骨です。浮遊肋は、前の端がどこにもつかない、いちばん下の2対の肋骨です。"
+      },
+      "generic": "浮遊肋は、前の端がどこにもつかない、いちばん下の2対の肋骨です。"
+    },
+    {
+      "id": "c-false-ribs",
+      "kind": "en2ja",
+      "targetId": "false-ribs",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "thoracic-cage"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "choices": [
+        "false-ribs",
+        "true-ribs",
+        "costal-cartilages",
+        "sternum"
+      ],
+      "hint": "false は「本物でない」という意味です。",
+      "feedback": "胸骨に直接はつかない、下の5対の肋骨が、false ribs（仮肋）です。",
+      "confusions": {
+        "true-ribs": "真肋は true ribs。胸骨に直接つく、上の7対の肋骨です。false ribs は、胸骨に直接はつかない、下の5対の肋骨です。",
+        "costal-cartilages": "肋軟骨は costal cartilages。肋骨の前の端と、胸骨の間の軟骨です。false ribs は、胸骨に直接はつかない、下の5対の肋骨です。",
+        "sternum": "胸骨は sternum。胸のまん中の、縦長の骨です。false ribs は、胸骨に直接はつかない、下の5対の肋骨です。"
+      },
+      "generic": "false ribs（仮肋）は、胸骨に直接はつかない、下の5対の肋骨です。"
+    }
+  ]
+}

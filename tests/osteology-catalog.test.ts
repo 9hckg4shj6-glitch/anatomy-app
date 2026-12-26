@@ -93,10 +93,10 @@ describe("骨学の学習の教材", () => {
     expect(ids("Acromion")).toEqual(["scapula-processes", "compare-scapula"]);
     // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
     // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
-    expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
-    expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "compare-joints"]);
-    expect(ids("舟状骨")).toEqual(["hand-near", "hand", "foot-back", "foot", "hand-landmarks", "foot-edges"]);
-    expect(ids("navicular")).toEqual(["foot-back", "foot", "foot-edges"]);
+    expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "hip-outer", "compare-joints"]);
+    expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "compare-joints"]);
+    expect(ids("舟状骨")).toEqual(["hand-near", "hand", "arm-review", "foot-back", "foot", "leg-review", "hand-landmarks", "foot-edges"]);
+    expect(ids("navicular")).toEqual(["foot-back", "foot", "leg-review", "foot-edges"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows"]);
     expect(ids("上後腸骨棘")).toEqual(["words-read"]);
@@ -228,11 +228,12 @@ describe("骨学の学習の教材", () => {
     }
   });
 
-  it("全身の骨をめぐる: はじめの一歩のすぐあとに、まとめて見る10本と、その前の骨に出会う10本。目印は骨の語で、どのレッスンにも日本語と英語を結ぶ問題がある", async () => {
+  it("全身の骨をめぐる: はじめの一歩のすぐあとに、まとめて見る10本と、その前の骨に出会う14本、区切りのまとめ3本。目印は骨の語で、どのレッスンにも日本語と英語を結ぶ問題がある", async () => {
     const tour = catalog.filter((entry) => entry.kind === "tour" && !entry.starter);
-    expect(tour.filter((entry) => !entry.meet).map((entry) => entry.id)).toEqual(["skeleton-map", "skull-bones", "spine", "thorax", "upper-limb", "hand", "lower-limb", "foot", "limbs-compare", "review-all"]);
-    expect(tour.filter((entry) => entry.meet).map((entry) => entry.id)).toEqual(["skull-cover", "skull-face", "skull-deep", "spine-parts", "thorax-parts", "hand-near", "hand-far", "hand-fingers", "foot-back", "foot-front"]);
-    expect(catalog.slice(9, 29).map((entry) => entry.id)).toEqual(tour.map((entry) => entry.id));
+    expect(tour.filter((entry) => !entry.meet && !entry.checkpoint).map((entry) => entry.id)).toEqual(["skeleton-map", "skull-bones", "spine", "thorax", "upper-limb", "hand", "lower-limb", "foot", "limbs-compare", "review-all"]);
+    expect(tour.filter((entry) => entry.meet).map((entry) => entry.id)).toEqual(["skull-cover", "skull-face", "skull-deep", "skull-small", "spine-parts", "spine-top", "thorax-parts", "ribs-parts", "hand-near", "hand-far", "hand-fingers", "foot-back", "foot-front", "foot-toes"]);
+    expect(tour.filter((entry) => entry.checkpoint).map((entry) => entry.id)).toEqual(["trunk-review", "arm-review", "leg-review"]);
+    expect(catalog.slice(9, 36).map((entry) => entry.id)).toEqual(tour.map((entry) => entry.id));
     // 主の道すじは、はじめの一歩と全身めぐり。肩甲骨などの目印のレッスンは理解を深めるへ
     expect(catalog.filter(isMainEntry).map((entry) => entry.id)).toEqual([...catalog.slice(0, 9).map((entry) => entry.id), ...tour.map((entry) => entry.id)]);
     expect(isMainEntry(entryOf("scapula-basics")!)).toBe(false);

@@ -33,37 +33,31 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：舌骨",
+      "label": "前回：下鼻甲介",
       "title": "前回の骨",
-      "cue": "前回の骨を1つ思い出しましょう。頭を下から見上げています。",
-      "question": "光っている骨の名前は？",
+      "cue": "鼻の中から、前回の骨を1つ取り出しました。",
+      "question": "この骨の名前は？",
       "options": [
         {
-          "id": "mandible",
-          "label": "下顎骨"
+          "id": "inferior-nasal-concha",
+          "label": "下鼻甲介"
         },
         {
-          "id": "hyoid-bone",
-          "label": "舌骨"
+          "id": "vomer",
+          "label": "鋤骨"
         },
         {
-          "id": "sphenoid-bone",
-          "label": "蝶形骨"
+          "id": "palatine-bone",
+          "label": "口蓋骨"
         }
       ],
-      "answer": "hyoid-bone",
-      "why": "あごの下の、Uの字の小さな骨が舌骨です。",
-      "wrong": "大きい下顎骨の内側にある、小さなUの字の骨です。",
-      "scope": "whole",
-      "view": "below",
-      "focus": [
-        "mandible",
-        "hyoid-bone"
-      ],
-      "glow": [
-        "hyoid-bone"
-      ],
-      "zoom": 0.7
+      "answer": "inferior-nasal-concha",
+      "why": "鼻の中の横の壁から、巻いて張り出す骨が下鼻甲介です。",
+      "wrong": "まっすぐな1枚の板が鋤骨。これは、貝がらのように巻いた骨です。",
+      "scope": "single",
+      "bone": "inferior-nasal-concha",
+      "view": "right",
+      "glow": []
     },
     {
       "id": "skull",
@@ -253,7 +247,7 @@
       "kind": "intro",
       "title": "顔面頭蓋の骨",
       "cue": "顔の大きな骨は、上顎骨・下顎骨・頬骨です。ほかは、すき間や奥にある小さな骨です。",
-      "memo": "小さな骨は、ながめるだけで十分。涙骨は、涙が流れる所の骨と覚えます。",
+      "memo": "まず、大きな3つ。言えたら、奥の小さな骨も名前を押して確かめましょう。",
       "scope": "whole",
       "view": "front",
       "focus": [
@@ -271,7 +265,7 @@
         "inferior-nasal-concha"
       ],
       "more": [
-        "はじめは、上顎骨・下顎骨・頬骨の3つで十分です。残りの小さな5つは、場所をながめておくだけでかまいません。",
+        "大切なのは、上顎骨・下顎骨・頬骨の3つです。残りの小さな5つは、場所を思い出せれば十分です。",
         "下顎骨と鋤骨は1個、ほかは左右1対。舌骨（次の節）を入れて9種15個です。",
         "口蓋骨・鋤骨・下鼻甲介は鼻と口の奥にあり、前からはほとんど見えません。名前を押して［周りを薄く］にすると、奥の位置が見えます。",
         "maxilla＝あご、mandible＝かむ、nasal＝鼻、lacrimal＝涙、palatine＝口蓋、vomer＝すきの刃、concha＝貝がら。"

@@ -27,34 +27,34 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：腰椎",
+      "label": "前回：隆椎",
       "title": "前回の骨",
-      "cue": "前回の骨を1つ思い出しましょう。からだを横から見ています。",
+      "cue": "首を後ろから見ています。",
       "question": "光っている骨の名前は？",
       "options": [
         {
-          "id": "cervical-vertebrae",
-          "label": "頚椎"
+          "id": "atlas",
+          "label": "環椎"
         },
         {
-          "id": "thoracic-vertebrae",
-          "label": "胸椎"
+          "id": "axis",
+          "label": "軸椎"
         },
         {
-          "id": "lumbar-vertebrae",
-          "label": "腰椎"
+          "id": "vertebra-prominens",
+          "label": "隆椎"
         }
       ],
-      "answer": "lumbar-vertebrae",
-      "why": "腰にある大きな5個が、腰椎です。",
-      "wrong": "首が頚椎、胸が胸椎。光っているのは、その下の腰です。",
+      "answer": "vertebra-prominens",
+      "why": "頚椎のいちばん下、首の付け根で出っぱるのが隆椎です。",
+      "wrong": "環椎と軸椎は、いちばん上の2つ。光っているのは、いちばん下です。",
       "scope": "whole",
-      "view": "right",
+      "view": "back",
       "focus": [
-        "vertebral-column"
+        "cervical-vertebrae"
       ],
       "glow": [
-        "lumbar-vertebrae"
+        "vertebra-prominens"
       ]
     },
     {

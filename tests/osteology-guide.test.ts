@@ -82,7 +82,7 @@ describe("骨の説明の一覧", () => {
     const tours = (await Promise.all(catalog.filter((entry) => entry.kind === "tour" && !entry.starter).map((entry) => loadLesson(entry.id)))).flatMap(({ lesson }) => (lesson ? [lesson] : []));
     // 切りかえで光らせる骨は、その節と切りかえの向き
     expect(guidePlaces(tours, "thoracic-cage")).toEqual([{ lessonId: "thorax", stepId: "cage", stepTitle: "胸郭", view: "frontRight" }]);
-    expect(guidePlaces(tours, "vertebra-prominens")[0]).toMatchObject({ lessonId: "spine", stepId: "letters", view: "back" });
+    expect(guidePlaces(tours, "vertebra-prominens")[0]).toMatchObject({ lessonId: "spine-top", stepId: "together", view: "back" });
     // 凡例に出る骨は、出るレッスンを目次の順に。理解を深めるのレッスンは目印を学ぶ骨
     const scapula = guideLessons(catalog, guidePlaces(tours, "scapula"), "scapula").map((entry) => entry.id);
     expect(scapula.slice(0, 1)).toEqual(["upper-limb"]);

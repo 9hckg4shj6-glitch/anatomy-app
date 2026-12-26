@@ -1,0 +1,478 @@
+{
+  "id": "trunk-review",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "頭・背中・胸のまとめ",
+  "minutes": 6,
+  "summary": "ここまでの骨を思い出す",
+  "goal": "頭・背中・胸の骨を、何日かあとでも日本語と英語で思い出せる",
+  "targetIds": [
+    "skull",
+    "temporal-bone",
+    "maxilla",
+    "sphenoid-bone",
+    "vertebral-column",
+    "sacrum",
+    "coccyx",
+    "body-of-sternum"
+  ],
+  "contextIds": [
+    "ribs",
+    "sternum",
+    "frontal-bone",
+    "parietal-bone",
+    "occipital-bone",
+    "mandible",
+    "zygomatic-bone",
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae",
+    "manubrium",
+    "xiphoid-process",
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：胸骨柄",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。胸骨を前から見ています。",
+      "question": "胸骨柄をタップしてください。",
+      "tap": {
+        "termId": "manubrium"
+      },
+      "why": "胸骨のいちばん上の、幅の広い所が胸骨柄です。",
+      "wrong": "剣の持つ所にたとえた、いちばん上の部分です。",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "glow": []
+    },
+    {
+      "id": "q-hyoid",
+      "kind": "question",
+      "label": "何本か前：舌骨",
+      "title": "少し前の骨",
+      "cue": "もっと前に会った骨です。頭を下から見上げています。",
+      "question": "舌骨をタップしてください。",
+      "tap": {
+        "termId": "hyoid-bone"
+      },
+      "why": "あごの下の、Uの字の小さな骨が舌骨です。",
+      "wrong": "大きいのは下顎骨。舌骨は、その内側の小さなUの字です。",
+      "scope": "whole",
+      "view": "below",
+      "focus": [
+        "mandible",
+        "hyoid-bone"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "q-axis",
+      "kind": "question",
+      "label": "何本か前：軸椎",
+      "title": "少し前の骨",
+      "cue": "首を後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "atlas",
+          "label": "環椎"
+        },
+        {
+          "id": "axis",
+          "label": "軸椎"
+        },
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        }
+      ],
+      "answer": "axis",
+      "why": "上から2番目の頚椎が、軸椎です。",
+      "wrong": "輪の形がいちばん上、出っぱるのがいちばん下。光っているのは2番目です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "axis"
+      ]
+    },
+    {
+      "id": "whole",
+      "kind": "shape",
+      "title": "からだのまん中の、4つ",
+      "cue": "頭蓋・脊柱・肋骨・胸骨。英語も声に出してから、名前を押して確かめましょう。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull",
+        "vertebral-column"
+      ],
+      "names": [
+        "skull",
+        "vertebral-column",
+        "ribs",
+        "sternum"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "head",
+      "kind": "shape",
+      "title": "頭と顔の骨",
+      "cue": "大きな8つを見直しましょう。言えなかった名前だけ、押せば十分です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "names": [
+        "frontal-bone",
+        "parietal-bone",
+        "temporal-bone",
+        "occipital-bone",
+        "sphenoid-bone",
+        "maxilla",
+        "mandible",
+        "zygomatic-bone"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "trunk",
+      "kind": "shape",
+      "title": "背骨と胸骨",
+      "cue": "背骨は上から5つ、胸骨は上から3つに分かれます。順に言ってみましょう。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "vertebral-column"
+      ],
+      "names": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae",
+        "sacrum",
+        "coccyx",
+        "manubrium",
+        "body-of-sternum",
+        "xiphoid-process"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "まとめて確かめる",
+      "cue": "英語の名前も入れて、まとめて確かめましょう。まちがえたら、日本語の名前から見直せます。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [],
+      "checks": [
+        "c-skull",
+        "c-temporal-bone",
+        "c-maxilla",
+        "c-sphenoid-bone",
+        "c-vertebral-column",
+        "c-sacrum",
+        "c-coccyx",
+        "c-body-of-sternum"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭は脳を入れる骨と顔の骨、背中は上から5つ、胸は胸骨と12対の肋骨。ここまでが、からだのまん中です。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "vertebral-column"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-skull",
+      "kind": "ja2en",
+      "targetId": "skull",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "front"
+      ],
+      "choices": [
+        "skull",
+        "scapula",
+        "sacrum",
+        "sternum"
+      ],
+      "hint": "s で始まる骨の、いちばん短い名前です。",
+      "feedback": "頭と顔の骨のまとまりが、skull（頭蓋）です。",
+      "confusions": {
+        "scapula": "scapula は肩甲骨。背中の上の、三角の平たい骨です。頭蓋は skull です。",
+        "sacrum": "sacrum は仙骨。腰椎の下の、逆三角形の骨です。頭蓋は skull です。",
+        "sternum": "sternum は胸骨。胸のまん中の、縦長の骨です。頭蓋は skull です。"
+      },
+      "generic": "skull（頭蓋）は、頭と顔の骨のまとまりです。"
+    },
+    {
+      "id": "c-temporal-bone",
+      "kind": "point",
+      "targetId": "temporal-bone",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "lang": "en",
+      "hint": "耳のまわりの骨です。",
+      "feedback": "耳のまわりの骨が、temporal bone（側頭骨）です。",
+      "confusions": {
+        "parietal-bone": "そこは parietal bone（頭頂骨）。頭のてっぺんから横へ広がる骨です。temporal bone（側頭骨）は、耳のまわりの骨です。",
+        "occipital-bone": "そこは occipital bone（後頭骨）。頭の後ろの骨です。temporal bone（側頭骨）は、耳のまわりの骨です。",
+        "frontal-bone": "そこは frontal bone（前頭骨）。ひたいの骨です。temporal bone（側頭骨）は、耳のまわりの骨です。",
+        "zygomatic-bone": "そこは zygomatic bone（頬骨）。ほおの高い所の骨です。temporal bone（側頭骨）は、耳のまわりの骨です。",
+        "sphenoid-bone": "そこは sphenoid bone（蝶形骨）。頭の底のまん中の、チョウの形の骨です。temporal bone（側頭骨）は、耳のまわりの骨です。",
+        "mandible": "そこは mandible（下顎骨）。下の歯が並ぶ骨です。temporal bone（側頭骨）は、耳のまわりの骨です。"
+      },
+      "generic": "temporal bone（側頭骨）は、耳のまわりの骨です。"
+    },
+    {
+      "id": "c-maxilla",
+      "kind": "en2ja",
+      "targetId": "maxilla",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.6,
+      "choices": [
+        "maxilla",
+        "mandible",
+        "zygomatic-bone",
+        "nasal-bone"
+      ],
+      "hint": "歯が並ぶ骨のうち、動かない方です。",
+      "feedback": "上の歯が並ぶ骨が、maxilla（上顎骨）です。",
+      "confusions": {
+        "mandible": "下顎骨は mandible。下の歯が並ぶ骨です。maxilla は、上の歯が並ぶ骨です。",
+        "zygomatic-bone": "頬骨は zygomatic bone。ほおの高い所の骨です。maxilla は、上の歯が並ぶ骨です。",
+        "nasal-bone": "鼻骨は nasal bone。鼻すじの上の方の、小さな骨です。maxilla は、上の歯が並ぶ骨です。"
+      },
+      "generic": "maxilla（上顎骨）は、上の歯が並ぶ骨です。"
+    },
+    {
+      "id": "c-sphenoid-bone",
+      "kind": "locate",
+      "targetId": "sphenoid-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "skull"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.6,
+      "lang": "en",
+      "seeThrough": true,
+      "choices": [
+        "sphenoid-bone",
+        "ethmoid-bone",
+        "temporal-bone",
+        "palatine-bone"
+      ],
+      "hint": "羽を広げた、チョウの形の骨です。",
+      "feedback": "頭の底のまん中の、チョウの形の骨が、sphenoid bone（蝶形骨）です。",
+      "confusions": {
+        "ethmoid-bone": "ethmoid bone（篩骨）は、左右の眼の間の奥の、軽い骨です。光っているのは、頭の底のまん中の、チョウの形の骨です。",
+        "temporal-bone": "temporal bone（側頭骨）は、耳のまわりの骨です。光っているのは、頭の底のまん中の、チョウの形の骨です。",
+        "palatine-bone": "palatine bone（口蓋骨）は、口の天井の、後ろの骨です。光っているのは、頭の底のまん中の、チョウの形の骨です。"
+      },
+      "generic": "sphenoid bone（蝶形骨）は、頭の底のまん中の、チョウの形の骨です。"
+    },
+    {
+      "id": "c-vertebral-column",
+      "kind": "en2ja",
+      "targetId": "vertebral-column",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "vertebral-column"
+      ],
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "vertebral-column",
+        "sternum",
+        "ribs",
+        "sacrum"
+      ],
+      "hint": "column は「柱」という意味です。",
+      "feedback": "背中のまん中の、骨の柱が、vertebral column（脊柱）です。",
+      "confusions": {
+        "sternum": "胸骨は sternum。胸のまん中の、縦長の骨です。vertebral column は、背中のまん中の、骨の柱です。",
+        "ribs": "肋骨は ribs。胸を囲む、細長い骨です。vertebral column は、背中のまん中の、骨の柱です。",
+        "sacrum": "仙骨は sacrum。腰椎の下の、逆三角形の骨です。vertebral column は、背中のまん中の、骨の柱です。"
+      },
+      "generic": "vertebral column（脊柱）は、背中のまん中の、骨の柱です。"
+    },
+    {
+      "id": "c-sacrum",
+      "kind": "locate",
+      "targetId": "sacrum",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "sacrum",
+        "coccyx",
+        "lumbar-vertebrae"
+      ],
+      "practiceViews": [
+        "backRight"
+      ],
+      "lang": "en",
+      "choices": [
+        "sacrum",
+        "coccyx",
+        "lumbar-vertebrae",
+        "sternum"
+      ],
+      "hint": "腰椎のすぐ下の、大きな骨です。",
+      "feedback": "腰椎の下の、逆三角形の骨が、sacrum（仙骨）です。",
+      "confusions": {
+        "coccyx": "coccyx（尾骨）は、仙骨の先の、しっぽの名残りです。光っているのは、腰椎の下の、逆三角形の骨です。",
+        "lumbar-vertebrae": "lumbar vertebrae（腰椎）は、腰にある5個の骨です。光っているのは、腰椎の下の、逆三角形の骨です。",
+        "sternum": "sternum（胸骨）は、胸のまん中の、縦長の骨です。光っているのは、腰椎の下の、逆三角形の骨です。"
+      },
+      "generic": "sacrum（仙骨）は、腰椎の下の、逆三角形の骨です。"
+    },
+    {
+      "id": "c-coccyx",
+      "kind": "ja2en",
+      "targetId": "coccyx",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "sacrum",
+        "coccyx"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "choices": [
+        "coccyx",
+        "sacrum",
+        "axis",
+        "atlas"
+      ],
+      "hint": "脊柱のいちばん下。c で始まります。",
+      "feedback": "仙骨の先の、しっぽの名残りが、coccyx（尾骨）です。",
+      "confusions": {
+        "sacrum": "sacrum は仙骨。腰椎の下の、逆三角形の骨です。尾骨は coccyx です。",
+        "axis": "axis は軸椎。首の上から2番目の、突起が上へのびる骨です。尾骨は coccyx です。",
+        "atlas": "atlas は環椎。首のいちばん上の、輪の形の骨です。尾骨は coccyx です。"
+      },
+      "generic": "coccyx（尾骨）は、仙骨の先の、しっぽの名残りです。"
+    },
+    {
+      "id": "c-body-of-sternum",
+      "kind": "point",
+      "targetId": "body-of-sternum",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "sternum"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "lang": "en",
+      "hint": "body は「からだ、本体」という意味です。",
+      "feedback": "胸骨のまん中の、縦に長い所が、body of sternum（胸骨体）です。",
+      "confusions": {
+        "manubrium": "そこは manubrium of sternum（胸骨柄）。胸骨のいちばん上の、幅の広い所です。body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。",
+        "xiphoid-process": "そこは xiphoid process（剣状突起）。胸骨のいちばん下の、小さな先です。body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。",
+        "costal-cartilages": "そこは costal cartilages（肋軟骨）。肋骨の前の端と、胸骨の間の軟骨です。body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。",
+        "ribs": "そこは ribs（肋骨）。胸を囲む、細長い骨です。body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。"
+      },
+      "generic": "body of sternum（胸骨体）は、胸骨のまん中の、縦に長い所です。"
+    }
+  ],
+  "range": {
+    "title": "ここまでの範囲から3問",
+    "size": 3
+  }
+}

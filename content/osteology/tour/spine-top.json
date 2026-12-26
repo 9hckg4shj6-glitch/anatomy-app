@@ -1,0 +1,356 @@
+{
+  "id": "spine-top",
+  "kind": "tour",
+  "meet": "spine",
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "首の骨で、名前のある3つ",
+  "minutes": 4,
+  "summary": "環椎・軸椎・隆椎",
+  "goal": "環椎・軸椎・隆椎を、名前を見て指せる",
+  "targetIds": [
+    "atlas",
+    "axis",
+    "vertebra-prominens"
+  ],
+  "contextIds": [
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：腰椎",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。からだを横から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "cervical-vertebrae",
+          "label": "頚椎"
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
+        },
+        {
+          "id": "lumbar-vertebrae",
+          "label": "腰椎"
+        }
+      ],
+      "answer": "lumbar-vertebrae",
+      "why": "腰にある大きな5個が、腰椎です。",
+      "wrong": "首が頚椎、胸が胸椎。光っているのは、その下の腰です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [
+        "lumbar-vertebrae"
+      ]
+    },
+    {
+      "id": "atlas",
+      "kind": "intro",
+      "targetId": "atlas",
+      "title": "いちばん上の、輪の骨",
+      "cue": "頚椎のいちばん上は、輪の形の骨です。「環椎」といいます。",
+      "touch": "小さくうなずきましょう。おもに、頭と環椎の間が動いています。",
+      "memo": "「環」は、輪のこと。輪の形の椎骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "atlas"
+      ],
+      "alt": [
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "atlas",
+          "termId": "atlas",
+          "view": "above",
+          "glow": [],
+          "cue": "上から見ると、まん中が大きくあいた輪です。"
+        },
+        {
+          "id": "in",
+          "label": "首に戻す",
+          "scope": "whole",
+          "bone": "vertebral-column",
+          "view": "back",
+          "glow": [
+            "atlas"
+          ],
+          "cue": "頭のすぐ下の骨です。"
+        }
+      ]
+    },
+    {
+      "id": "axis",
+      "kind": "intro",
+      "targetId": "axis",
+      "title": "2番目の、軸の骨",
+      "cue": "環椎のすぐ下、上から2番目が「軸椎」です。上へのびる突起があります。",
+      "touch": "首を左右に振りましょう。環椎が頭をのせて、軸椎の上で回っています。",
+      "memo": "「軸」は、回る中心。輪が、軸のまわりを回ります。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "axis"
+      ],
+      "alt": [
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "axis",
+          "termId": "axis",
+          "view": "frontRight",
+          "glow": [],
+          "cue": "上へのびた突起が、環椎の輪の中に入ります。"
+        },
+        {
+          "id": "in",
+          "label": "首に戻す",
+          "scope": "whole",
+          "bone": "vertebral-column",
+          "view": "back",
+          "glow": [
+            "axis"
+          ],
+          "cue": "上から2番目の骨です。"
+        }
+      ]
+    },
+    {
+      "id": "q-axis",
+      "kind": "question",
+      "label": "軸椎",
+      "title": "1番目？ 2番目？",
+      "cue": "首を後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "atlas",
+          "label": "環椎"
+        },
+        {
+          "id": "axis",
+          "label": "軸椎"
+        }
+      ],
+      "answer": "axis",
+      "why": "上から2番目が軸椎。その上の輪が環椎です。",
+      "wrong": "いちばん上が環椎です。光っているのは、その下です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "axis"
+      ]
+    },
+    {
+      "id": "prominens",
+      "kind": "intro",
+      "targetId": "vertebra-prominens",
+      "title": "首の付け根の、出っぱる骨",
+      "cue": "頚椎のいちばん下、上から7番目が「隆椎」です。後ろの突起が長い骨です。",
+      "touch": "首を前に曲げ、付け根の後ろをさわりましょう。よく出っぱる骨が、たいてい隆椎です。",
+      "memo": "「隆」は、盛り上がること。首の付け根で盛り上がります。",
+      "more": [
+        "すぐ下の第1胸椎の方が、よく出っぱる人もいます。",
+        "背骨を体の外から数えるときの、目印にします。"
+      ],
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [
+        "vertebra-prominens"
+      ],
+      "alt": [
+        {
+          "id": "back",
+          "label": "後ろから見る",
+          "view": "back",
+          "cue": "後ろから見ると、頚椎のいちばん下です。"
+        }
+      ]
+    },
+    {
+      "id": "q-prominens",
+      "kind": "question",
+      "label": "隆椎",
+      "title": "すぐに思い出す",
+      "cue": "首を後ろから見ています。",
+      "question": "隆椎をタップしてください。",
+      "tap": {
+        "termId": "vertebra-prominens"
+      },
+      "why": "頚椎のいちばん下、7番目の骨が隆椎です。",
+      "wrong": "首の付け根の骨です。頚椎の、いちばん下をさがしましょう。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": []
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "3つを並べて見る",
+      "cue": "上から、環椎・軸椎・隆椎。間には、番号だけの頚椎が4つあります。",
+      "memo": "1番目が環、2番目が軸、7番目が隆。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "names": [
+        "atlas",
+        "axis",
+        "vertebra-prominens"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "back",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "back",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "glow": [],
+      "checks": [
+        "c-atlas",
+        "c-axis",
+        "c-vertebra-prominens"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "いちばん上の輪が環椎、2番目の軸が軸椎、首の付け根の出っぱりが隆椎。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-atlas",
+      "kind": "point",
+      "targetId": "atlas",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "hint": "首のいちばん上の、輪の形の骨です。",
+      "feedback": "首のいちばん上の、輪の形の骨が、環椎です。",
+      "confusions": {
+        "axis": "そこは軸椎。首の上から2番目の、突起が上へのびる骨です。環椎は、首のいちばん上の、輪の形の骨です。",
+        "vertebra-prominens": "そこは隆椎。首の付け根の、後ろへ出っぱる骨です。環椎は、首のいちばん上の、輪の形の骨です。",
+        "cervical-vertebrae": "そこも頚椎ですが、環椎ではありません。環椎は、首のいちばん上の、輪の形の骨です。",
+        "occipital-bone": "そこは後頭骨。頭の後ろの骨です。環椎は、首のいちばん上の、輪の形の骨です。"
+      },
+      "generic": "環椎は、首のいちばん上の、輪の形の骨です。"
+    },
+    {
+      "id": "c-axis",
+      "kind": "ja2en",
+      "targetId": "axis",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "choices": [
+        "axis",
+        "atlas",
+        "vertebra-prominens",
+        "sacrum"
+      ],
+      "hint": "「軸」という意味の、短い英語です。",
+      "feedback": "首の上から2番目の、突起が上へのびる骨が、axis（軸椎）です。",
+      "confusions": {
+        "atlas": "atlas は環椎。首のいちばん上の、輪の形の骨です。軸椎は axis です。",
+        "vertebra-prominens": "vertebra prominens は隆椎。首の付け根の、後ろへ出っぱる骨です。軸椎は axis です。",
+        "sacrum": "sacrum は仙骨。腰椎の下の、逆三角形の骨です。軸椎は axis です。"
+      },
+      "generic": "axis（軸椎）は、首の上から2番目の、突起が上へのびる骨です。"
+    },
+    {
+      "id": "c-vertebra-prominens",
+      "kind": "locate",
+      "targetId": "vertebra-prominens",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "lang": "en",
+      "choices": [
+        "vertebra-prominens",
+        "atlas",
+        "axis",
+        "coccyx"
+      ],
+      "hint": "prominent は「突き出た」という意味です。",
+      "feedback": "首の付け根の、後ろへ出っぱる骨が、vertebra prominens（隆椎）です。",
+      "confusions": {
+        "atlas": "atlas（環椎）は、首のいちばん上の、輪の形の骨です。光っているのは、首の付け根の、後ろへ出っぱる骨です。",
+        "axis": "axis（軸椎）は、首の上から2番目の、突起が上へのびる骨です。光っているのは、首の付け根の、後ろへ出っぱる骨です。",
+        "coccyx": "coccyx（尾骨）は、仙骨の先の、しっぽの名残りです。光っているのは、首の付け根の、後ろへ出っぱる骨です。"
+      },
+      "generic": "vertebra prominens（隆椎）は、首の付け根の、後ろへ出っぱる骨です。"
+    }
+  ]
+}

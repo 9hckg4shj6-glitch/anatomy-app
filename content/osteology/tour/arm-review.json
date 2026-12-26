@@ -1,0 +1,503 @@
+{
+  "id": "arm-review",
+  "kind": "tour",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "腕と手のまとめ",
+  "minutes": 6,
+  "summary": "肩から指先までを思い出す",
+  "goal": "肩から指先までの骨を、何日かあとでも日本語と英語で思い出せる",
+  "targetIds": [
+    "clavicle",
+    "radius",
+    "lunate",
+    "triquetrum",
+    "trapezium",
+    "trapezoid",
+    "phalanges-hand",
+    "proximal-phalanges-of-hand"
+  ],
+  "contextIds": [
+    "scapula",
+    "humerus",
+    "ulna",
+    "carpal-bones",
+    "metacarpals",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "scaphoid",
+    "pisiform",
+    "capitate",
+    "hamate"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：有鈎骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。手首を、手のひらの側から見ています。",
+      "question": "有鈎骨をタップしてください。",
+      "tap": {
+        "termId": "hamate"
+      },
+      "why": "指の側の列の、小指側の端が有鈎骨です。",
+      "wrong": "指の側の列で、小指の側の端をさがしましょう。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "q-parietal",
+      "kind": "question",
+      "label": "何本か前：頭頂骨",
+      "title": "少し前の骨",
+      "cue": "腕より前に会った、頭の骨です。後ろから見ています。",
+      "question": "頭頂骨をタップしてください。",
+      "tap": {
+        "termId": "parietal-bone"
+      },
+      "why": "頭のてっぺんから横へ広がる骨が、頭頂骨です。",
+      "wrong": "頭のてっぺんの骨です。その下が、後頭骨です。",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "skull"
+      ],
+      "glow": []
+    },
+    {
+      "id": "q-lumbar",
+      "kind": "question",
+      "label": "何本か前：腰椎",
+      "title": "少し前の骨",
+      "cue": "背骨を横から見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "cervical-vertebrae",
+          "label": "頚椎"
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
+        },
+        {
+          "id": "lumbar-vertebrae",
+          "label": "腰椎"
+        }
+      ],
+      "answer": "lumbar-vertebrae",
+      "why": "腰にある大きな5個が、腰椎です。",
+      "wrong": "首が頚椎、胸が胸椎。光っているのは、その下です。",
+      "scope": "whole",
+      "view": "right",
+      "focus": [
+        "vertebral-column"
+      ],
+      "glow": [
+        "lumbar-vertebrae"
+      ]
+    },
+    {
+      "id": "arm",
+      "kind": "shape",
+      "title": "肩から指先まで",
+      "cue": "肩から指先へ、順に言ってみましょう。英語も声に出してから、名前を押して確かめます。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ],
+      "names": [
+        "clavicle",
+        "scapula",
+        "humerus",
+        "radius",
+        "ulna",
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "wrist",
+      "kind": "shape",
+      "title": "手首の8個",
+      "cue": "前腕の側の4つ、指の側の4つ。親指の側から順に言ってみましょう。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "names": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform",
+        "trapezium",
+        "trapezoid",
+        "capitate",
+        "hamate"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        },
+        {
+          "id": "dorsal",
+          "label": "手の甲から見る",
+          "view": "back",
+          "cue": "手の甲から見ると、豆状骨にかくれていた三角骨が見えます。"
+        }
+      ]
+    },
+    {
+      "id": "fingers",
+      "kind": "shape",
+      "title": "手のひらと指",
+      "cue": "手のひらの5本の先に、指の骨が3つずつ並びます。親指だけは、2つです。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "names": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "front",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "front",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "まとめて確かめる",
+      "cue": "英語の名前も入れて、まとめて確かめましょう。まちがえたら、日本語の名前から見直せます。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [],
+      "checks": [
+        "c-clavicle",
+        "c-radius",
+        "c-lunate",
+        "c-trapezium",
+        "c-triquetrum",
+        "c-trapezoid",
+        "c-phalanges-hand",
+        "c-proximal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩は鎖骨と肩甲骨、二の腕は上腕骨、前腕は橈骨と尺骨。手首の8個、手のひら、指の骨が続きます。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "pectoral-girdle",
+        "bones-of-free-upper-limb"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-clavicle",
+      "kind": "point",
+      "targetId": "clavicle",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "pectoral-girdle"
+      ],
+      "practiceViews": [
+        "frontRight"
+      ],
+      "lang": "en",
+      "hint": "胸の上で、横にのびる骨です。",
+      "feedback": "首の下の、横にのびる骨が、clavicle（鎖骨）です。",
+      "confusions": {
+        "scapula": "そこは scapula（肩甲骨）。背中の上の、三角の平たい骨です。clavicle（鎖骨）は、首の下の、横にのびる骨です。",
+        "sternum": "そこは sternum（胸骨）。胸のまん中の、縦長の骨です。clavicle（鎖骨）は、首の下の、横にのびる骨です。",
+        "ribs": "そこは ribs（肋骨）。胸を囲む、細長い骨です。clavicle（鎖骨）は、首の下の、横にのびる骨です。",
+        "manubrium": "そこは manubrium of sternum（胸骨柄）。胸骨のいちばん上の、幅の広い所です。clavicle（鎖骨）は、首の下の、横にのびる骨です。",
+        "humerus": "そこは humerus（上腕骨）。肘より上の、1本の骨です。clavicle（鎖骨）は、首の下の、横にのびる骨です。"
+      },
+      "generic": "clavicle（鎖骨）は、首の下の、横にのびる骨です。"
+    },
+    {
+      "id": "c-radius",
+      "kind": "ja2en",
+      "targetId": "radius",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "humerus",
+        "radius",
+        "ulna"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "radius",
+        "ulna",
+        "humerus",
+        "fibula"
+      ],
+      "hint": "r で始まります。数学の「半径」と同じ言葉です。",
+      "feedback": "前腕の、親指側の骨が、radius（橈骨）です。",
+      "confusions": {
+        "ulna": "ulna は尺骨。前腕の、小指側の骨です。橈骨は radius です。",
+        "humerus": "humerus は上腕骨。肘より上の、1本の骨です。橈骨は radius です。",
+        "fibula": "fibula は腓骨。すねの、小指側の細い骨です。橈骨は radius です。"
+      },
+      "generic": "radius（橈骨）は、前腕の、親指側の骨です。"
+    },
+    {
+      "id": "c-lunate",
+      "kind": "ja2en",
+      "targetId": "lunate",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "back"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "lunate",
+        "scaphoid",
+        "triquetrum",
+        "pisiform"
+      ],
+      "hint": "ラテン語の luna（月）からできた名前です。",
+      "feedback": "手首の、前腕の側の列の親指側から2番目の骨が、lunate（月状骨）です。",
+      "confusions": {
+        "scaphoid": "scaphoid は舟状骨。手首の、前腕の側の列の親指側の骨です。月状骨は lunate です。",
+        "triquetrum": "triquetrum は三角骨。手首の、前腕の側の列の親指側から3番目の骨です。月状骨は lunate です。",
+        "pisiform": "pisiform は豆状骨。三角骨の手のひら側にのる、豆の形の骨です。月状骨は lunate です。"
+      },
+      "generic": "lunate（月状骨）は、手首の、前腕の側の列の親指側から2番目の骨です。"
+    },
+    {
+      "id": "c-trapezium",
+      "kind": "locate",
+      "targetId": "trapezium",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "trapezium",
+        "trapezoid",
+        "scaphoid",
+        "capitate"
+      ],
+      "hint": "親指の付け根の骨です。",
+      "feedback": "手首の、親指の付け根の骨が、trapezium（大菱形骨）です。",
+      "confusions": {
+        "trapezoid": "trapezoid（小菱形骨）は、手首の、人さし指の付け根の骨です。光っているのは、手首の、親指の付け根の骨です。",
+        "scaphoid": "scaphoid（舟状骨）は、手首の、前腕の側の列の親指側の骨です。光っているのは、手首の、親指の付け根の骨です。",
+        "capitate": "capitate（有頭骨）は、手首の、いちばん大きい骨です。光っているのは、手首の、親指の付け根の骨です。"
+      },
+      "generic": "trapezium（大菱形骨）は、手首の、親指の付け根の骨です。"
+    },
+    {
+      "id": "c-triquetrum",
+      "kind": "en2ja",
+      "targetId": "triquetrum",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "zoom": 0.7,
+      "choices": [
+        "triquetrum",
+        "lunate",
+        "pisiform",
+        "hamate"
+      ],
+      "hint": "tri は「3」。3つの角という意味です。",
+      "feedback": "手首の、前腕の側の列の親指側から3番目の骨が、triquetrum（三角骨）です。",
+      "confusions": {
+        "lunate": "月状骨は lunate。手首の、前腕の側の列の親指側から2番目の骨です。triquetrum は、手首の、前腕の側の列の親指側から3番目の骨です。",
+        "pisiform": "豆状骨は pisiform。三角骨の手のひら側にのる、豆の形の骨です。triquetrum は、手首の、前腕の側の列の親指側から3番目の骨です。",
+        "hamate": "有鈎骨は hamate。手首の、指の側の列の小指側の骨です。triquetrum は、手首の、前腕の側の列の親指側から3番目の骨です。"
+      },
+      "generic": "triquetrum（三角骨）は、手首の、前腕の側の列の親指側から3番目の骨です。"
+    },
+    {
+      "id": "c-trapezoid",
+      "kind": "locate",
+      "targetId": "trapezoid",
+      "scope": "whole",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "backRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "trapezoid",
+        "trapezium",
+        "capitate",
+        "scaphoid"
+      ],
+      "hint": "人さし指の付け根の、小さな骨です。",
+      "feedback": "手首の、人さし指の付け根の骨が、trapezoid（小菱形骨）です。",
+      "confusions": {
+        "trapezium": "trapezium（大菱形骨）は、手首の、親指の付け根の骨です。光っているのは、手首の、人さし指の付け根の骨です。",
+        "capitate": "capitate（有頭骨）は、手首の、いちばん大きい骨です。光っているのは、手首の、人さし指の付け根の骨です。",
+        "scaphoid": "scaphoid（舟状骨）は、手首の、前腕の側の列の親指側の骨です。光っているのは、手首の、人さし指の付け根の骨です。"
+      },
+      "generic": "trapezoid（小菱形骨）は、手首の、人さし指の付け根の骨です。"
+    },
+    {
+      "id": "c-phalanges-hand",
+      "kind": "en2ja",
+      "targetId": "phalanges-hand",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "carpal-bones",
+        "metacarpals",
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "choices": [
+        "phalanges-hand",
+        "metacarpals",
+        "carpal-bones",
+        "phalanges-foot"
+      ],
+      "hint": "hand は手。その先の方にある骨です。",
+      "feedback": "手の指の骨が、phalanges of hand（指骨）です。",
+      "confusions": {
+        "metacarpals": "中手骨は metacarpals。手のひらの中の、5本の骨です。phalanges of hand は、手の指の骨です。",
+        "carpal-bones": "手根骨は carpal bones。手首の、8個の小さな骨です。phalanges of hand は、手の指の骨です。",
+        "phalanges-foot": "足の指骨は phalanges of foot。足の指の骨です。hand は手なので、手の指の骨です。"
+      },
+      "generic": "phalanges of hand（指骨）は、手の指の骨です。"
+    },
+    {
+      "id": "c-proximal-phalanges-of-hand",
+      "kind": "locate",
+      "targetId": "proximal-phalanges-of-hand",
+      "scope": "whole",
+      "view": "front",
+      "focus": [
+        "phalanges-hand"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.7,
+      "lang": "en",
+      "choices": [
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand",
+        "metacarpals"
+      ],
+      "hint": "proximal は、からだに近い側のことです。",
+      "feedback": "手の指の、付け根の骨が、proximal phalanges of hand（基節骨）です。",
+      "confusions": {
+        "middle-phalanges-of-hand": "middle phalanges of hand（中節骨）は、手の指の、まん中の骨です。光っているのは、手の指の、付け根の骨です。",
+        "distal-phalanges-of-hand": "distal phalanges of hand（末節骨）は、手の指の、先の骨です。光っているのは、手の指の、付け根の骨です。",
+        "metacarpals": "metacarpals（中手骨）は、手のひらの中の、5本の骨です。光っているのは、手の指の、付け根の骨です。"
+      },
+      "generic": "proximal phalanges of hand（基節骨）は、手の指の、付け根の骨です。"
+    }
+  ],
+  "range": {
+    "title": "ここまでの範囲から3問",
+    "size": 3
+  }
+}

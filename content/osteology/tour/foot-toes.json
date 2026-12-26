@@ -1,0 +1,305 @@
+{
+  "id": "foot-toes",
+  "kind": "tour",
+  "meet": "foot",
+  "revision": 1,
+  "boneId": "phalanges-foot",
+  "title": "足の指の3つの骨",
+  "minutes": 4,
+  "summary": "基節骨・中節骨・末節骨（足）",
+  "goal": "足の指の基節骨・中節骨・末節骨を、名前を見て指せる",
+  "targetIds": [
+    "proximal-phalanges-of-foot",
+    "middle-phalanges-of-foot",
+    "distal-phalanges-of-foot"
+  ],
+  "contextIds": [
+    "metatarsals",
+    "medial-cuneiform"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内側楔状骨",
+      "title": "前回の骨",
+      "cue": "前回の骨を1つ思い出しましょう。足を上から見ています。",
+      "question": "内側楔状骨をタップしてください。",
+      "tap": {
+        "termId": "medial-cuneiform"
+      },
+      "why": "3つの楔状骨の、親指側の骨が内側楔状骨です。",
+      "wrong": "「内側」は、親指の側。3つ並ぶうちの、端の骨です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "tarsal-bones"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.7
+    },
+    {
+      "id": "proximal",
+      "kind": "intro",
+      "targetId": "proximal-phalanges-of-foot",
+      "title": "足の指の、付け根の骨",
+      "cue": "中足骨のすぐ先にある、指の1番目の骨です。手と同じく「基節骨」といいます。",
+      "touch": "足の親指の付け根から、折れる所までをつまみましょう。中の骨が基節骨です。",
+      "memo": "「基」は、もと。手の指と、同じ名前です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "proximal-phalanges-of-foot"
+      ]
+    },
+    {
+      "id": "middle",
+      "kind": "intro",
+      "targetId": "middle-phalanges-of-foot",
+      "title": "足の指の、まん中の骨",
+      "cue": "指のまん中の、とても短い骨が「中節骨」です。親指にはありません。",
+      "touch": "足の2番目の指の、まん中をつまみましょう。中の短い骨が中節骨です。",
+      "memo": "親指は2個、ほかの指は3個。ここも、手と同じです。",
+      "more": [
+        "小指では、中節骨と先の骨がくっついている人も多くいます。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "middle-phalanges-of-foot"
+      ]
+    },
+    {
+      "id": "q-proximal",
+      "kind": "question",
+      "label": "基節骨",
+      "title": "すぐに思い出す",
+      "cue": "足を上から見ています。",
+      "question": "足の基節骨をタップしてください。",
+      "tap": {
+        "termId": "proximal-phalanges-of-foot"
+      },
+      "why": "指の付け根の、いちばん長い骨が基節骨です。",
+      "wrong": "中足骨のすぐ先、指の付け根の骨です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "zoom": 0.8
+    },
+    {
+      "id": "distal",
+      "kind": "intro",
+      "targetId": "distal-phalanges-of-foot",
+      "title": "足の指先の骨",
+      "cue": "足の指の、いちばん先の骨が「末節骨」です。爪の下にあります。",
+      "touch": "足の親指の、爪の両わきをつまみましょう。中の固い所が末節骨です。",
+      "memo": "「末」は、すえ。付け根から、基・中・末の順です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [
+        "distal-phalanges-of-foot"
+      ]
+    },
+    {
+      "id": "q-big-toe",
+      "kind": "question",
+      "label": "親指の骨の数",
+      "title": "親指だけ、2個",
+      "cue": "足の親指には、骨が2個だけあります。",
+      "question": "親指に無いのは、どの骨？",
+      "options": [
+        {
+          "id": "proximal-phalanges-of-foot",
+          "label": "基節骨"
+        },
+        {
+          "id": "middle-phalanges-of-foot",
+          "label": "中節骨"
+        },
+        {
+          "id": "distal-phalanges-of-foot",
+          "label": "末節骨"
+        }
+      ],
+      "answer": "middle-phalanges-of-foot",
+      "why": "親指は、基節骨と末節骨の2個。中節骨がありません。",
+      "wrong": "付け根の骨と、指先の骨はあります。無いのは、その間です。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": []
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "付け根から指先へ",
+      "cue": "付け根から、基節骨・中節骨・末節骨。色を消して、付け根から順に言いましょう。",
+      "memo": "手も足も、基・中・末。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "names": [
+        "proximal-phalanges-of-foot",
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "above",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "above",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "glow": [],
+      "checks": [
+        "c-proximal-phalanges-of-foot",
+        "c-middle-phalanges-of-foot",
+        "c-distal-phalanges-of-foot"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "付け根が基節骨、まん中が中節骨、指先が末節骨。足の親指にも、中節骨は無い。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right"
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-proximal-phalanges-of-foot",
+      "kind": "locate",
+      "targetId": "proximal-phalanges-of-foot",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.8,
+      "lang": "en",
+      "choices": [
+        "proximal-phalanges-of-foot",
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot",
+        "metatarsals"
+      ],
+      "hint": "proximal は、からだに近い側のことです。",
+      "feedback": "足の指の、付け根の骨が、proximal phalanges of foot（基節骨）です。",
+      "confusions": {
+        "middle-phalanges-of-foot": "middle phalanges of foot（中節骨）は、足の指の、まん中の短い骨です。光っているのは、足の指の、付け根の骨です。",
+        "distal-phalanges-of-foot": "distal phalanges of foot（末節骨）は、足の指の、先の骨です。光っているのは、足の指の、付け根の骨です。",
+        "metatarsals": "metatarsals（中足骨）は、足の甲の、5本の骨です。光っているのは、足の指の、付け根の骨です。"
+      },
+      "generic": "proximal phalanges of foot（基節骨）は、足の指の、付け根の骨です。"
+    },
+    {
+      "id": "c-middle-phalanges-of-foot",
+      "kind": "en2ja",
+      "targetId": "middle-phalanges-of-foot",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.8,
+      "choices": [
+        "middle-phalanges-of-foot",
+        "proximal-phalanges-of-foot",
+        "distal-phalanges-of-foot",
+        "metatarsals"
+      ],
+      "hint": "middle は「まん中の」という意味です。",
+      "feedback": "足の指の、まん中の短い骨が、middle phalanges of foot（中節骨）です。",
+      "confusions": {
+        "proximal-phalanges-of-foot": "基節骨は proximal phalanges of foot。足の指の、付け根の骨です。middle phalanges of foot は、足の指の、まん中の短い骨です。",
+        "distal-phalanges-of-foot": "末節骨は distal phalanges of foot。足の指の、先の骨です。middle phalanges of foot は、足の指の、まん中の短い骨です。",
+        "metatarsals": "中足骨は metatarsals。足の甲の、5本の骨です。middle phalanges of foot は、足の指の、まん中の短い骨です。"
+      },
+      "generic": "middle phalanges of foot（中節骨）は、足の指の、まん中の短い骨です。"
+    },
+    {
+      "id": "c-distal-phalanges-of-foot",
+      "kind": "point",
+      "targetId": "distal-phalanges-of-foot",
+      "scope": "whole",
+      "view": "above",
+      "focus": [
+        "phalanges-foot"
+      ],
+      "side": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "zoom": 0.8,
+      "lang": "en",
+      "hint": "distal は、からだから遠い側のことです。",
+      "feedback": "足の指の、先の骨が、distal phalanges of foot（末節骨）です。",
+      "confusions": {
+        "middle-phalanges-of-foot": "そこは middle phalanges of foot（中節骨）。足の指の、まん中の短い骨です。distal phalanges of foot（末節骨）は、足の指の、先の骨です。",
+        "proximal-phalanges-of-foot": "そこは proximal phalanges of foot（基節骨）。足の指の、付け根の骨です。distal phalanges of foot（末節骨）は、足の指の、先の骨です。",
+        "metatarsals": "そこは metatarsals（中足骨）。足の甲の、5本の骨です。distal phalanges of foot（末節骨）は、足の指の、先の骨です。"
+      },
+      "generic": "distal phalanges of foot（末節骨）は、足の指の、先の骨です。"
+    }
+  ]
+}

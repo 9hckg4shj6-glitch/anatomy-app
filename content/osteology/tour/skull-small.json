@@ -1,0 +1,504 @@
+{
+  "id": "skull-small",
+  "kind": "tour",
+  "meet": "skull-bones",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "顔の奥の小さな骨（4つ）",
+  "minutes": 5,
+  "summary": "涙骨・口蓋骨・鋤骨・下鼻甲介",
+  "goal": "涙骨・口蓋骨・鋤骨・下鼻甲介の場所を言える",
+  "targetIds": [
+    "lacrimal-bone",
+    "palatine-bone",
+    "vomer",
+    "inferior-nasal-concha"
+  ],
+  "contextIds": [
+    "ethmoid-bone",
+    "sphenoid-bone",
+    "nasal-bone",
+    "maxilla",
+    "zygomatic-bone",
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：篩骨",
+      "title": "前回の骨",
+      "cue": "頭の中から、前回の骨を1つ取り出しました。",
+      "question": "この骨の名前は？",
+      "options": [
+        {
+          "id": "ethmoid-bone",
+          "label": "篩骨"
+        },
+        {
+          "id": "sphenoid-bone",
+          "label": "蝶形骨"
+        },
+        {
+          "id": "hyoid-bone",
+          "label": "舌骨"
+        }
+      ],
+      "answer": "ethmoid-bone",
+      "why": "眼の間の奥にある、うすい板でできた骨が篩骨です。",
+      "wrong": "チョウの形でも、Uの字でもありません。ふるいのように、小さな穴がある骨です。",
+      "scope": "single",
+      "bone": "ethmoid-bone",
+      "view": "frontRight",
+      "glow": []
+    },
+    {
+      "id": "lacrimal",
+      "kind": "intro",
+      "targetId": "lacrimal-bone",
+      "title": "眼のくぼみの内側の骨",
+      "cue": "眼のくぼみの内側、鼻に近い所に、とても薄い「涙骨」があります。",
+      "touch": "目頭のわきを、指で軽くさわりましょう。涙骨はこの奥です。強くは押しません。",
+      "memo": "涙の通り道にある骨だから、涙骨。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "lacrimal-bone",
+        "nasal-bone",
+        "zygomatic-bone"
+      ],
+      "zoom": 0.6,
+      "glow": [
+        "lacrimal-bone"
+      ],
+      "alt": [
+        {
+          "id": "side",
+          "label": "横から見る",
+          "view": "right",
+          "cue": "横から見ると、眼のくぼみの内側の壁の、前の方にあります。"
+        }
+      ]
+    },
+    {
+      "id": "palatine",
+      "kind": "intro",
+      "targetId": "palatine-bone",
+      "title": "口の天井の、後ろの骨",
+      "cue": "口の固い天井の、後ろの方をつくるのが「口蓋骨」です。",
+      "touch": "舌の先で、口の天井を後ろへたどりましょう。固い所の後ろの方が、口蓋骨です。",
+      "memo": "「口蓋」は、口のふた。口の天井のことです。",
+      "more": [
+        "固い天井の前の方は、上顎骨です。左右1対の骨です。"
+      ],
+      "scope": "single",
+      "bone": "palatine-bone",
+      "view": "frontRight",
+      "glow": [],
+      "alt": [
+        {
+          "id": "fade",
+          "label": "頭の中の場所を見る",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "focus": [
+            "maxilla",
+            "nasal-bone"
+          ],
+          "zoom": 0.8,
+          "glow": [
+            "palatine-bone"
+          ],
+          "termId": "palatine-bone",
+          "fade": [
+            "frontal-bone",
+            "parietal-bone",
+            "temporal-bone",
+            "occipital-bone",
+            "maxilla",
+            "mandible",
+            "zygomatic-bone",
+            "nasal-bone",
+            "lacrimal-bone",
+            "vomer",
+            "inferior-nasal-concha",
+            "ethmoid-bone",
+            "sphenoid-bone"
+          ],
+          "cue": "周りの骨を薄くしました。上の歯の列の、奥にあります。"
+        },
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "palatine-bone",
+          "view": "frontRight",
+          "glow": [],
+          "termId": "palatine-bone",
+          "fade": [],
+          "cue": "取り出すと、薄い板を立てた形です。下の端が、口の天井になります。"
+        }
+      ]
+    },
+    {
+      "id": "q-lacrimal",
+      "kind": "question",
+      "label": "涙骨",
+      "title": "すぐに思い出す",
+      "cue": "眼のくぼみを、斜め前から見ています。",
+      "question": "涙骨をタップしてください。",
+      "tap": {
+        "termId": "lacrimal-bone"
+      },
+      "why": "眼のくぼみの内側の、鼻に近い小さな骨が涙骨です。",
+      "wrong": "涙は、目頭から鼻へ流れます。その通り道の、小さな骨です。",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "lacrimal-bone",
+        "nasal-bone",
+        "zygomatic-bone"
+      ],
+      "zoom": 0.6,
+      "glow": []
+    },
+    {
+      "id": "vomer",
+      "kind": "intro",
+      "targetId": "vomer",
+      "title": "鼻の仕切りの骨",
+      "cue": "鼻の中には、左右を分ける仕切りがあります。その後ろの下の薄い板が「鋤骨」です。",
+      "touch": "鼻の先をつまみましょう。左右の穴の間の仕切りの、ずっと奥です。じかにはさわれません。",
+      "memo": "「鋤」は、土を掘る道具のすき。すきの刃に似た、薄い板です。",
+      "scope": "single",
+      "bone": "vomer",
+      "view": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "fade",
+          "label": "頭の中の場所を見る",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "focus": [
+            "maxilla",
+            "nasal-bone"
+          ],
+          "zoom": 0.8,
+          "glow": [
+            "vomer"
+          ],
+          "termId": "vomer",
+          "fade": [
+            "frontal-bone",
+            "parietal-bone",
+            "temporal-bone",
+            "occipital-bone",
+            "maxilla",
+            "mandible",
+            "zygomatic-bone",
+            "nasal-bone",
+            "lacrimal-bone",
+            "palatine-bone",
+            "inferior-nasal-concha",
+            "ethmoid-bone",
+            "sphenoid-bone"
+          ],
+          "cue": "周りの骨を薄くしました。顔のまん中の、奥にあります。"
+        },
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "vomer",
+          "view": "right",
+          "glow": [],
+          "termId": "vomer",
+          "fade": [],
+          "cue": "取り出すと、薄い1枚の板です。1個だけの骨です。"
+        }
+      ]
+    },
+    {
+      "id": "concha",
+      "kind": "intro",
+      "targetId": "inferior-nasal-concha",
+      "title": "鼻の中の、貝がらの骨",
+      "cue": "鼻の中の横の壁から、巻いて張り出す骨が「下鼻甲介」です。",
+      "touch": "鼻から、ゆっくり息を吸いましょう。空気が下鼻甲介の横を通ります。じかにはさわれません。",
+      "memo": "「甲介」は、貝がらのこと。鼻の中の、下の貝がらです。",
+      "more": [
+        "上と中の鼻甲介もありますが、篩骨の一部です。1つの骨として数えるのは、下鼻甲介だけです。"
+      ],
+      "scope": "single",
+      "bone": "inferior-nasal-concha",
+      "view": "right",
+      "glow": [],
+      "alt": [
+        {
+          "id": "fade",
+          "label": "頭の中の場所を見る",
+          "scope": "whole",
+          "bone": "skull",
+          "view": "frontRight",
+          "focus": [
+            "maxilla",
+            "nasal-bone"
+          ],
+          "zoom": 0.8,
+          "glow": [
+            "inferior-nasal-concha"
+          ],
+          "termId": "inferior-nasal-concha",
+          "fade": [
+            "frontal-bone",
+            "parietal-bone",
+            "temporal-bone",
+            "occipital-bone",
+            "maxilla",
+            "mandible",
+            "zygomatic-bone",
+            "nasal-bone",
+            "lacrimal-bone",
+            "palatine-bone",
+            "vomer",
+            "ethmoid-bone",
+            "sphenoid-bone"
+          ],
+          "cue": "周りの骨を薄くしました。鼻の穴の奥の、横の壁にあります。"
+        },
+        {
+          "id": "out",
+          "label": "取り出して見る",
+          "scope": "single",
+          "bone": "inferior-nasal-concha",
+          "view": "right",
+          "glow": [],
+          "termId": "inferior-nasal-concha",
+          "fade": [],
+          "cue": "取り出すと、内側へ巻いた薄い骨です。左右に1つずつあります。"
+        }
+      ]
+    },
+    {
+      "id": "q-vomer",
+      "kind": "question",
+      "label": "鋤骨",
+      "title": "すぐに思い出す",
+      "cue": "鼻の中から、骨を1つ取り出しました。",
+      "question": "この骨の名前は？",
+      "options": [
+        {
+          "id": "vomer",
+          "label": "鋤骨"
+        },
+        {
+          "id": "palatine-bone",
+          "label": "口蓋骨"
+        },
+        {
+          "id": "inferior-nasal-concha",
+          "label": "下鼻甲介"
+        }
+      ],
+      "answer": "vomer",
+      "why": "鼻の仕切りをつくる、薄い1枚の板が鋤骨です。",
+      "wrong": "巻いていない、まっすぐな1枚の板です。どの道具に似ていましたか。",
+      "scope": "single",
+      "bone": "vomer",
+      "view": "right",
+      "glow": []
+    },
+    {
+      "id": "together",
+      "kind": "shape",
+      "title": "4つの場所を確かめる",
+      "cue": "名前を押して、場所を確かめましょう。奥の骨は［周りを薄く］を押すと見えます。",
+      "view": "frontRight",
+      "scope": "whole",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "zoom": 0.8,
+      "names": [
+        "lacrimal-bone",
+        "palatine-bone",
+        "vomer",
+        "inferior-nasal-concha"
+      ],
+      "glow": [],
+      "alt": [
+        {
+          "id": "plain",
+          "label": "色を消す",
+          "view": "frontRight",
+          "plain": true,
+          "cue": "色を消しました。1つずつ、名前を声に出してから、下の名前を押して確かめましょう。"
+        },
+        {
+          "id": "color",
+          "label": "色を戻す",
+          "view": "frontRight",
+          "cue": "色を戻しました。言えなかった名前だけ、もう一度押して見ましょう。"
+        }
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "今日の骨を確かめる",
+      "cue": "名前と場所が結びついたか、1つずつ確かめましょう。英語の名前も問います。まちがえても、その場で見直せます。",
+      "view": "frontRight",
+      "scope": "whole",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "zoom": 0.8,
+      "glow": [],
+      "checks": [
+        "c-lacrimal-bone",
+        "c-palatine-bone",
+        "c-vomer",
+        "c-inferior-nasal-concha"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "眼のくぼみの内側が涙骨、口の天井の後ろが口蓋骨、鼻の仕切りの奥が鋤骨、鼻の横の壁が下鼻甲介。",
+      "more": [
+        "下の名前を押すと、その骨へ寄って周囲と見られます。"
+      ],
+      "view": "frontRight",
+      "scope": "whole",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "zoom": 0.8
+    }
+  ],
+  "checks": [
+    {
+      "id": "c-lacrimal-bone",
+      "kind": "point",
+      "targetId": "lacrimal-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "lacrimal-bone",
+        "nasal-bone",
+        "zygomatic-bone"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.6,
+      "lang": "en",
+      "hint": "ラテン語の lacrima は「涙」という意味です。",
+      "feedback": "眼のくぼみの内側の、薄い骨が、lacrimal bone（涙骨）です。",
+      "confusions": {
+        "nasal-bone": "そこは nasal bone（鼻骨）。鼻すじの上の方の、小さな骨です。lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。",
+        "maxilla": "そこは maxilla（上顎骨）。上の歯が並ぶ骨です。lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。",
+        "frontal-bone": "そこは frontal bone（前頭骨）。ひたいの骨です。lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。",
+        "zygomatic-bone": "そこは zygomatic bone（頬骨）。ほおの高い所の骨です。lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。",
+        "ethmoid-bone": "そこは ethmoid bone（篩骨）。左右の眼の間の奥の、軽い骨です。lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。"
+      },
+      "generic": "lacrimal bone（涙骨）は、眼のくぼみの内側の、薄い骨です。"
+    },
+    {
+      "id": "c-palatine-bone",
+      "kind": "locate",
+      "targetId": "palatine-bone",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.8,
+      "lang": "en",
+      "seeThrough": true,
+      "choices": [
+        "palatine-bone",
+        "vomer",
+        "maxilla",
+        "inferior-nasal-concha"
+      ],
+      "hint": "palate は「口の天井」という意味です。",
+      "feedback": "口の天井の、後ろの骨が、palatine bone（口蓋骨）です。",
+      "confusions": {
+        "vomer": "vomer（鋤骨）は、鼻の仕切りの、後ろの下の薄い板です。光っているのは、口の天井の、後ろの骨です。",
+        "maxilla": "maxilla（上顎骨）は、上の歯が並ぶ骨です。光っているのは、口の天井の、後ろの骨です。",
+        "inferior-nasal-concha": "inferior nasal concha（下鼻甲介）は、鼻の中の横の壁の、巻いた骨です。光っているのは、口の天井の、後ろの骨です。"
+      },
+      "generic": "palatine bone（口蓋骨）は、口の天井の、後ろの骨です。"
+    },
+    {
+      "id": "c-vomer",
+      "kind": "ja2en",
+      "targetId": "vomer",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.8,
+      "choices": [
+        "vomer",
+        "ethmoid-bone",
+        "palatine-bone",
+        "lacrimal-bone"
+      ],
+      "hint": "bone が付かない、短い名前です。ラテン語の「すきの刃」のままです。",
+      "feedback": "鼻の仕切りの、後ろの下の薄い板が、vomer（鋤骨）です。",
+      "confusions": {
+        "ethmoid-bone": "ethmoid bone は篩骨。左右の眼の間の奥の、軽い骨です。鋤骨は vomer です。",
+        "palatine-bone": "palatine bone は口蓋骨。口の天井の、後ろの骨です。鋤骨は vomer です。",
+        "lacrimal-bone": "lacrimal bone は涙骨。眼のくぼみの内側の、薄い骨です。鋤骨は vomer です。"
+      },
+      "generic": "vomer（鋤骨）は、鼻の仕切りの、後ろの下の薄い板です。"
+    },
+    {
+      "id": "c-inferior-nasal-concha",
+      "kind": "en2ja",
+      "targetId": "inferior-nasal-concha",
+      "scope": "whole",
+      "view": "frontRight",
+      "focus": [
+        "maxilla",
+        "nasal-bone"
+      ],
+      "practiceViews": [
+        "right"
+      ],
+      "zoom": 0.8,
+      "choices": [
+        "inferior-nasal-concha",
+        "vomer",
+        "palatine-bone",
+        "lacrimal-bone"
+      ],
+      "hint": "concha は、ラテン語で「貝がら」という意味です。",
+      "feedback": "鼻の中の横の壁の、巻いた骨が、inferior nasal concha（下鼻甲介）です。",
+      "confusions": {
+        "vomer": "鋤骨は vomer。鼻の仕切りの、後ろの下の薄い板です。inferior nasal concha は、鼻の中の横の壁の、巻いた骨です。",
+        "palatine-bone": "口蓋骨は palatine bone。口の天井の、後ろの骨です。inferior nasal concha は、鼻の中の横の壁の、巻いた骨です。",
+        "lacrimal-bone": "涙骨は lacrimal bone。眼のくぼみの内側の、薄い骨です。inferior nasal concha は、鼻の中の横の壁の、巻いた骨です。"
+      },
+      "generic": "inferior nasal concha（下鼻甲介）は、鼻の中の横の壁の、巻いた骨です。"
+    }
+  ]
+}
