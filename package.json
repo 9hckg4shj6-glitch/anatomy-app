@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite --host 0.0.0.0",
+    "dev:held": "vite --mode held --host 127.0.0.1",
     "fetch:sources": "./scripts/fetch-sources.sh",
     "build:models": "node scripts/build-models.mjs",
     "build:attachments": "node scripts/za/attachments.mjs",

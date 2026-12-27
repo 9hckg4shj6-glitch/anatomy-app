@@ -42,6 +42,8 @@ function motionLinks(organ: Organ): HTMLElement | string {
   });
   // 心臓は心電図（#/ecg）へも
   const ecg = organ.id === "heart" ? [h("a", { class: "chip", href: "#/ecg" }, "▶ 心電図")] : [];
+  // 骨盤のある臓器の図は、男女の骨盤の比較（#/pelvis）へ
+  if (["female", "male", "hip"].includes(organ.id)) finds.push(h("a", { class: "chip", href: "#/pelvis" }, "▶ 男女の骨盤をくらべる"));
   // 発生の図は、同じ時期の胚の3D（#/embryo）へ
   if (organ.id === "development") return h("div", { class: "chip-list motion-links" }, h("span", { class: "muted" }, "3Dで見る："), h("a", { class: "chip", href: "#/embryo" }, "▶ 胚の育ち（受精から4〜8週）"));
   return list.length || routes.length || finds.length ? h("div", { class: "chip-list motion-links" }, h("span", { class: "muted" }, list.length ? "動きで見る：" : "見比べる："),

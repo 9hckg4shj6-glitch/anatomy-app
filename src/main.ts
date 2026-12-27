@@ -32,6 +32,7 @@ import { settingsScreen } from "./ui/settings-screen";
 import { setupSplitter } from "./ui/splitter";
 import { stageTip } from "./ui/stage-tip";
 import { AnatomyViewer } from "./viewer";
+import { loadHeld } from "./held";
 import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-version";
 import { hideSplash, watchTheme } from "./theme";
 import { startPhraseBreaks } from "./phrase";
@@ -56,7 +57,7 @@ const APP_NAME = "からだ見聞録";
 const PAGES: Record<string, [title: string, href: string]> = {
   study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["しくみを体験", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
-  exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], embryo: ["胚の育ち", "#/embryo"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
+  exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], embryo: ["胚の育ち", "#/embryo"], pelvis: ["男女の骨盤", "#/pelvis"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], trace: ["なぞって描く", "#/trace"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
@@ -69,7 +70,7 @@ const TABS: Record<string, [label: string, href: string]> = {
 };
 const TAB_OF: Record<string, string> = {
   study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study", trace: "study",
-  play: "study", journey: "study", cut: "study", motions: "study", embryo: "study",
+  play: "study", journey: "study", cut: "study", motions: "study", embryo: "study", pelvis: "study",
   look: "look", explore: "look", ecg: "look", clinical: "look",
   model: "model",
   records: "records", progress: "records", specimen: "records",
@@ -227,6 +228,8 @@ document.addEventListener("visibilitychange", () => {
 });
 
 async function boot(): Promise<void> {
+  const held = await loadHeld();
+  if (held) for (const [name, page] of Object.entries(held.pages)) { PAGES[name] = page; TAB_OF[name] = "study"; }
   let viewer: AnatomyViewer;
   try {
     viewer = new AnatomyViewer(stage);
@@ -342,7 +345,7 @@ async function boot(): Promise<void> {
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
     // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
     const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor|drill)/.test(arg));
-    layout.classList.toggle("is-motion", name === "motions" || (name === "embryo" && arg !== "quiz") || ecg3d);
+    layout.classList.toggle("is-motion", name === "motions" || (name === "embryo" && arg !== "quiz") || name === "pelvis" || held?.stage.includes(name) || ecg3d);
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);
     // 3Dを動かして見る画面（レッスン・図鑑・3D模型）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
@@ -377,6 +380,8 @@ async function boot(): Promise<void> {
       else if (name === "journey") await (await import("./ui/journey")).journeyScreen(ctx, arg);
       // 胚の育ち（受精から4〜8週の本物の胚の3D。docs/使えそうな素材とUI.md の⑤）
       else if (name === "embryo") await (await import("./ui/embryo")).embryoScreen(ctx, arg);
+      // 男女の骨盤をくらべる（同 ④）
+      else if (name === "pelvis") await (await import("./ui/pelvis")).pelvisScreen(ctx, arg);
       else if (name === "exam") await (await loadExam()).ui.exam(ctx, arg);
       // 骨学の学習（学ぶの中。骨を回して形と名前を覚える。開いたときに読む別のファイル。骨学試験には頼らない。docs/骨学の学習.md）
       else if (name === "osteology") await (await import("./ui/osteology")).osteologyScreen(ctx, arg);
@@ -389,6 +394,8 @@ async function boot(): Promise<void> {
       else if (name === "guide") (await import("./ui/guide")).guide(ctx, arg);
       else if (name === "credits") credits(ctx);
       else if (name === "admin") await admin(ctx, arg);
+      // 公開を止めている画面（npm run dev:held のときだけ。src/held.ts）
+      else if (held?.screens[name]) await held.screens[name](ctx, arg);
       else await home(ctx);
     } catch (error) {
       if (ctx.signal.aborted) return; // 途中で別の画面へ移った

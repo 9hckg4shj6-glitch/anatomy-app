@@ -9,6 +9,7 @@ import { etymOfTerm } from "../etym";
 import { rootsOf, splitAtRoot, type Root } from "../roots";
 import { markOf, setMark } from "../marks";
 import { cutById, NERVE_CUTS } from "../nerve-cut";
+import { PELVIS_TERMS } from "../pelvis";
 import { preferences, setPreference } from "../settings";
 import { INSERTION_COLOR, ORIGIN_COLOR, REGION_BOUND } from "../viewer";
 
@@ -286,7 +287,7 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
       h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"), h("span", { class: "term-clinical-hint" }, "なぜ大事か")),
       h("p", {}, ...linked(clinicalText)))
     : null;
-  const cut = options.compact ? null : cutLink(term);
+  const cut = options.compact ? null : cutLink(term) ?? pelvisLink(term);
   // 語源で単語は「はじめての解剖」では使えないので、標準とすべての語だけ
   const etym = options.compact || beginner ? null : etymLink(term);
   if (beginner) {
@@ -315,6 +316,16 @@ function etymLink(term: Term): HTMLElement | null {
     h("span", { "aria-hidden": "true" }, "⌗"),
     h("span", {}, "語源で単語：部品に分けて読む"),
     h("small", { lang: "en" }, word.parts.map((part) => part.text).join(" · ")));
+}
+
+/** 骨盤の男女差が出る語から、男女の骨盤をくらべる画面へ（src/ui/pelvis.ts） */
+function pelvisLink(term: Term): HTMLElement | null {
+  const point = PELVIS_TERMS.get(term.id);
+  if (point === undefined) return null;
+  return h("a", { class: "term-cut-link", href: `#/pelvis${point && `/${point}`}` },
+    h("span", { "aria-hidden": "true" }, "⇄"),
+    h("span", {}, "男女でどう違う？"),
+    h("small", {}, "3Dで並べてくらべる"));
 }
 
 /** 神経の語と、その神経で動く筋の語に「神経を切る」への入口（src/ui/nerve-cut.ts） */

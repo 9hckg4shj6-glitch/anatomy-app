@@ -37,6 +37,24 @@ function pinWriter(): Plugin {
   };
 }
 
+// 公開を止めている画面の絵と音（held/public）。npm run dev:held のときだけ手もとで配る（src/held.ts）
+function heldFiles(): Plugin {
+  const root = path.resolve(import.meta.dirname, "held/public");
+  return {
+    name: "anatomy-held-files",
+    apply: (_, { command, mode }) => command === "serve" && mode === "held",
+    configureServer(server) {
+      server.middlewares.use((req, res, next) => {
+        const url = decodeURIComponent((req.url ?? "").split("?")[0]);
+        const file = path.join(root, url);
+        if (!/^\/(histology|heart-sounds)\//.test(url) || !file.startsWith(root + path.sep) || !fs.existsSync(file)) return next();
+        res.setHeader("Content-Type", file.endsWith(".webp") ? "image/webp" : "audio/mp4");
+        res.end(fs.readFileSync(file));
+      });
+    },
+  };
+}
+
 /**
  * 臓器の図（content/organs.json）を2つに分けて読む（2026-11-24 初めの読み込みを軽くする）。
  * virtual:organs-core はほかの画面でも使う所（名前・レッスン・3Dの箱・平面図のIDと名前とラベル）で、はじめの JS に入る。
@@ -127,6 +145,7 @@ export default defineConfig({
   test: { environment: "jsdom", globals: true },
   plugins: [
     pinWriter(),
+    heldFiles(),
     organSplit(),
     versionFile(),
     VitePWA({

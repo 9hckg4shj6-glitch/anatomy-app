@@ -1,7 +1,7 @@
 /**
  * 3Dで見た場所を断面図で探す（docs/追加・改訂案.md の⑥）。
  * 局所解剖の語（region に section のある語）の3Dの切り口で場所を見てから、同じ高さの平面図（断面図）で同じ所を指す。
- * 答えたあとは、3Dと断面図の両方で同じ所を示す。手根管（図譜の断面図）と、大腿の中央（人体の写真の断面。docs/使えそうな素材とUI.md の③）
+ * 答えたあとは、3Dと断面図の両方で同じ所を示す。いまは手根管（図譜の断面図）だけ
  */
 
 export interface SectionTarget {
@@ -52,27 +52,6 @@ export const SECTION_FINDS: SectionFind[] = [
       { term: "flexor-pollicis-longus", where: "手根管の中で、いちばん母指側（橈側）を通る腱。手根管を通る9本の腱の1本。" },
       { term: "ulnar-nerve", where: "屈筋支帯の前（浅い所）で、手根管の外。尺骨動脈と並んで尺骨神経管（ギヨン管）を通るので、手根管症候群ではしびれない（小指側は残る）。" },
       { term: "hamate", where: "手根管の床と小指側の壁をつくる手根骨（遠位列）。有鈎骨鈎に屈筋支帯が付く。" },
-    ],
-  },
-  {
-    id: "mid-thigh",
-    title: "大腿の中央",
-    region: "anterior-compartment-of-thigh",
-    organ: "passages",
-    plate: "thigh-midsection",
-    lead: "太ももを中ほどで輪切りにした3Dで場所を見てから、人体の写真の断面で同じ所を探します。",
-    orient: "3Dも写真も、上が前・左が外側（右の太ももを足の側から見た向き）。3Dと写真は別の人なので、筋の太さや位置は少し違います。",
-    caption: "上が前・左が外側（右の太もも）",
-    view: [0, 0, 1, 1],
-    contents: ["rectus-femoris", "vastus-lateralis", "vastus-intermedius", "vastus-medialis", "adductor-longus", "adductor-magnus", "gracilis", "sartorius", "long-head-of-biceps-femoris", "short-head-of-biceps-femoris", "semitendinosus", "semimembranosus"],
-    boundLabel: "区画を分ける仕切り（筋間中隔）",
-    answerLayer: "map",
-    targets: [
-      { term: "vastus-intermedius", where: "大腿骨の前と外側にじかに付く筋。大腿直筋のすぐ深くにあり、前から触れない。" },
-      { term: "sartorius", where: "前内側の浅い所の、細長い三角の筋。そのすぐ深くに内転筋管（大腿動脈・大腿静脈）がある。" },
-      { term: "gracilis", where: "いちばん内側の浅い所の、薄い筋。閉鎖神経が支配する内側区画の筋。" },
-      { term: "sciatic-nerve", where: "大内転筋の後ろ、大腿二頭筋長頭の深く。写真では、つぶつぶの束に見える。" },
-      { term: "semimembranosus", where: "後ろの内側。半腱様筋の深く・内側にある。後ろの3つの筋は、外側から大腿二頭筋・半腱様筋・半膜様筋の順。" },
     ],
   },
 ];
