@@ -39,7 +39,7 @@ export const EMBRYO_STAGES: EmbryoStage[] = [
       { ja: "卵黄嚢の切り口", en: "yolk sac (cut)", note: "腸のもとと広くつながっている所。標本では切り取ってある。", at: [-0.0004, -0.0134, 0.0025] },
       { ja: "尾", en: "tail", note: "この時期の胚には尾がある。8週までに目立たなくなる。", at: [0.0053, -0.0259, 0.0176] },
     ],
-    plates: [["embryo-folding", "胚の折りたたみと原始腸管"], ["heart-tube", "原始心筒と心臓ループ"], ["heart-partitioning", "心臓の4つの部屋への分かれ方"]],
+    plates: [["neurulation", "神経管と体節のでき方"], ["embryo-folding", "胚の折りたたみと原始腸管"], ["heart-tube", "原始心筒と心臓ループ"], ["heart-partitioning", "心臓の4つの部屋への分かれ方"]],
   },
   {
     stage: 14, week: "第5週", days: "32〜33日", length: [5, 7], title: "手足の芽が出る",

@@ -28,6 +28,7 @@ export async function records(ctx: AppContext): Promise<void> {
   const course = courseTerms();
   const learnedInCourse = course.filter((term) => learnedIds.has(term.id)).length;
   const today = events.filter((event) => event.reviewedAt >= startOfDay.toISOString()).length;
+  const week = Math.min(weekDays(events), 7);
   const stat = (label: string, value: string, unit: string) =>
     h("div", { class: "rec-stat" }, h("span", { class: "rec-label" }, label), h("span", { class: "rec-value" }, value, h("small", {}, ` ${unit}`)));
   const exam = isBeginner() ? null : examLeft(learnedIds, schedules);
@@ -39,7 +40,7 @@ export async function records(ctx: AppContext): Promise<void> {
     h("div", { class: "tab-head" }, h("h2", {}, "記録")),
     intro,
     h("section", { class: "home-card rec-stats" },
-      stat("今週", String(Math.min(weekDays(events), 7)), "/ 5日"),
+      stat("今週", String(week), week > 5 ? "日" : "/ 5日"),
       stat("今日", String(today), "問"),
       stat("学んだ語", learnedInCourse.toLocaleString(), `/ ${course.length.toLocaleString()}語`),
     ),

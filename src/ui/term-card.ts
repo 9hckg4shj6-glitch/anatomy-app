@@ -1,11 +1,12 @@
 import { speak } from "../audio";
-import { clinicalOf } from "../clinical";
+import { clinicalNear, clinicalOf } from "../clinical";
 import { systemById, termById, terms, type Term } from "../content";
 import { beginnerPoints, isBeginner, isStandard, pointOf } from "../course";
 import { h } from "../dom";
 import { noteText } from "../en-notes";
 import { examLoaded } from "../exam-lazy";
 import { etymOfTerm } from "../etym";
+import { experiencesOf } from "../experiences";
 import { rootsOf, splitAtRoot, type Root } from "../roots";
 import { markOf, setMark } from "../marks";
 import { cutById, NERVE_CUTS } from "../nerve-cut";
@@ -282,30 +283,48 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   const motion = term.motion && options.motion ? motionButton(options.motion) : null;
   // 臨床項目（なぜ大事かの1文、content/clinical.json）。どのコースでも、はじめは閉じた状態で出す
   const clinicalText = clinicalOf(term.id);
-  const clinical = clinicalText
+  // 自分の項目が無くても、関係する語の項目があれば、その語の名前を添えて出す（椎間円板に髄核の「椎間板ヘルニア」）
+  const nearby = clinicalNear(term.id);
+  const clinical = clinicalText || nearby.length
     ? h("details", { class: "term-clinical" },
       h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"), h("span", { class: "term-clinical-hint" }, "なぜ大事か")),
-      h("p", {}, ...linked(clinicalText)))
+      clinicalText ? h("p", {}, ...linked(clinicalText)) : null,
+      ...nearby.map((item) => h("p", { class: "term-clinical-near" },
+        h("span", {}, options.open ? h("button", { class: "text-button", type: "button", onClick: () => options.open!(item.term) }, item.term.ja) : h("b", {}, item.term.ja)),
+        ...linked(item.text))))
     : null;
   const cut = options.compact ? null : cutLink(term) ?? pelvisLink(term);
+  // 体験への道は、語を調べているとき（図鑑・3D模型・臓器の図。open を渡す所）だけ。レッスンと復習の途中では気を散らさない
+  const experiences = options.open ? experienceLinks(term) : null;
   // 語源で単語は「はじめての解剖」では使えないので、標準とすべての語だけ
   const etym = options.compact || beginner ? null : etymLink(term);
   if (beginner) {
     return h("article", { class: "term-card is-beginner" }, head, english, rootChips(term), schematic,
       pointBox(point, "覚えること") ?? h("div", { class: "term-point" }, h("span", { class: "term-point-label" }, "覚えること"),
         h("p", { class: "muted" }, "初心者コースには入っていない語です。くわしい説明は下から。")),
-      clinical, motion, cut, memoRow(term), more, gloss);
+      clinical, motion, cut, experiences, memoRow(term), more, gloss);
   }
   if (standard) {
     // 標準のコース: 覚えること → 筋の起始・停止など・通るもの → 局所の境界 → メモ → くわしく（説明はここ）
     return h("article", { class: "term-card is-standard" }, head, english, rootChips(term), schematic,
       pointBox(pointOf(term.id), "覚えること"),
-      muscle, ...facts, clinical, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
+      muscle, ...facts, clinical, motion, cut, experiences, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
   }
   // 詳細モードは説明がそのまま「覚えること」（初心者コースの短い point と重なるので、point は出さない）
   return h("article", { class: "term-card" }, head, english, rootChips(term), schematic,
     desc,
-    muscle, ...facts, clinical, motion, cut, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
+    muscle, ...facts, clinical, motion, cut, experiences, etym, regionNotes(term, options.open), memoRow(term), more, gloss);
+}
+
+/** その語が出てくる体験（動きの図鑑・からだの旅・心電図・骨学の学習・胚の育ち。src/experiences.ts） */
+function experienceLinks(term: Term): HTMLElement | null {
+  const list = experiencesOf(term.id);
+  if (!list.length) return null;
+  return h("div", { class: "term-exp", role: "group", "aria-label": `${term.ja}が出てくる体験` },
+    ...list.map((item) => h("a", { class: "term-exp-link", href: item.href },
+      h("span", { class: "term-exp-mark", style: `--item:${item.color}`, "aria-hidden": "true" }, item.mark),
+      h("span", { class: "term-exp-title" }, item.title),
+      h("small", {}, item.kind))));
 }
 
 /** 語源で単語（content/etym-words.json）に入っている語なら、部品に分けた形と入口（#/etym/word/<語ID>） */

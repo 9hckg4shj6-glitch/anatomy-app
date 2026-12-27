@@ -10,7 +10,7 @@
 #   脳幹から大脳の中は HCP1065 の線維束の平均の道（Yeh 2022、CC BY-SA 4.0。data-raw/journey/hcp1065）をアプリの脳に合わせて置く。
 #
 # 元データ: node scripts/journey/export.mjs → data-raw/journey/app.json、python3 scripts/journey/adan56.py → data-raw/journey/adan56.json
-# 使い方: python3 scripts/journey/build.py [blood|food|pain] → public/journeys/<旅>.json
+# 使い方: python3 scripts/journey/build.py [blood|food|pain|light|reflex] → public/journeys/<旅>.json
 import gzip
 import json
 import math
@@ -839,6 +839,176 @@ def pain():
     return seg, {"slow": 200}, bad
 
 
+# ---------------------------------------------------------------- 光の信号（視覚の経路）
+
+def curve(pts, step=0.0008):
+    """点を通るなめらかな線（Catmull-Rom）"""
+    p = np.asarray(pts, float)
+    p = np.vstack([2 * p[0] - p[1], p, 2 * p[-1] - p[-2]])
+    out = []
+    for i in range(1, len(p) - 2):
+        n = max(2, int(np.linalg.norm(p[i + 1] - p[i]) / step))
+        for t in np.linspace(0, 1, n, endpoint=False):
+            out.append(0.5 * (2 * p[i] + (p[i + 1] - p[i - 1]) * t + (2 * p[i - 1] - 5 * p[i] + 4 * p[i + 1] - p[i + 2]) * t ** 2 + (3 * p[i] - p[i - 1] - 3 * p[i + 1] + p[i + 2]) * t ** 3))
+    out.append(p[-2])
+    return np.array(out)
+
+
+def light():
+    global STEP
+    STEP = 0.001
+    seg = {}
+
+    def add(*a, **k):
+        s_ = Segment(*a, **k)
+        seg[s_.id] = s_
+
+    eye = lambda t: points(t, R)
+    pupil = eye("pupil").mean(0)
+    cornea = eye("cornea")
+    front = np.array([pupil[0], pupil[1], cornea[:, 2].max()])
+    lens = eye("lens")
+    lens_c = lens.mean(0)
+    lens_back = np.array([lens_c[0], lens_c[1], lens[:, 2].min()])
+    retina = eye("retina")
+    disc = eye("optic-disc").mean(0)
+    globe = eye("vitreous-body").mean(0)
+
+    def ray(deg):
+        """瞳孔から見て、鼻側へ deg 度の向き（負は耳側）に当たる網膜の点。右眼の鼻側は体の左（+x）"""
+        a = np.radians(deg)
+        d = np.array([np.sin(a), 0.0, -np.cos(a)])
+        v = retina - lens_back
+        u = v / np.linalg.norm(v, axis=1)[:, None]
+        near = u @ d > np.cos(np.radians(6))
+        return lens_back + d * float((v[near] @ d).max() - 0.0006)
+
+    # 目の中の光は一瞬（約 0.1 ナノ秒）なので、見せる秒数を決めて進める
+    flash = lambda show: {"time": 1e-10, "show": show}
+    # 視野の右から来た光は鼻側の網膜に、左から来た光は耳側の網膜に当たる（瞳孔を通ってまっすぐ進む）
+    for side, deg in (("right", 27), ("left", -27)):
+        a = np.radians(deg)
+        far = front + np.array([-np.sin(a), 0.0, np.cos(a)]) * 0.07
+        add(f"air-{side}", [([far, front], flash(1.6))], ["cornea"], f"{'右' if side == 'right' else '左'}の視野から来た光", None, "light")
+    add("cornea", [([front, front + np.array([0, 0, -0.0008])], flash(0.5))], ["pupil"], "角膜", "cornea", "light")
+    add("pupil", [([front + np.array([0, 0, -0.0008]), pupil], flash(0.8))], ["lens"], "前眼房 → 瞳孔", "pupil", "light")
+    add("lens", [([pupil, lens_back], flash(0.9))], ["retina-n", "retina-t"], "水晶体", "lens", "light")
+    center = np.array([globe[0], globe[1], globe[2]])
+    for k, deg, name in (("n", 27, "硝子体 → 鼻側の網膜"), ("t", -27, "硝子体 → 耳側の網膜")):
+        hit = ray(deg)
+        # 視細胞 → 双極細胞 → 神経節細胞（数十ミリ秒かかる）。線は網膜の表面にそって視神経円板へ
+        add(f"retina-{k}", [([lens_back, hit], flash(1.4))], [f"layer-{k}"], name, "retina", "light")
+        u0, u1 = hit - center, disc - center
+        r0, r1 = np.linalg.norm(u0), np.linalg.norm(u1)
+        w = np.arccos(np.clip(u0 @ u1 / (r0 * r1), -1, 1))
+        arc = [center + (np.sin((1 - t) * w) * u0 / r0 + np.sin(t * w) * u1 / r1) / np.sin(w) * (r0 + (r1 - r0) * t) for t in np.linspace(0, 1, 24)]
+        add(f"layer-{k}", [(arc[:3], {"time": 0.035, "show": 1.5}), (arc[2:], {"v": 1.5})], ["nerve"], "視細胞 → 双極細胞 → 神経節細胞の軸索", "retina", "nerve")
+    chiasm = np.concatenate([E[e] for e in app["terms"]["optic-chiasm"]])
+    mid = np.array([0.5 * (chiasm[:, 0].min() + chiasm[:, 0].max()), chiasm[:, 1].mean(), chiasm[:, 2].mean()])
+    nerve_pts = eye("optic-nerve")
+    nerve_end = nerve_pts[np.argmin(np.linalg.norm(nerve_pts - mid, axis=1))]
+    nerve = centerline(nerve_pts, start_near=disc, end_near=nerve_end)
+    # 視神経の線維は約 10 m/s（細い線維が多い）
+    slow = {"v": 10}
+    before = mid + np.array([-0.0035, 0, 0.0025])
+    add("nerve", [(np.concatenate([[disc], nerve]), slow)], ["chiasm"], "視神経", "optic-nerve", "nerve")
+    add("chiasm", [([nerve[-1], before], slow)], ["tract-l", "tract-r"], "視交叉", "optic-chiasm", "nerve")
+    for k, side, ja in (("l", L, "左"), ("r", R, "右")):
+        tract_pts = points("optic-tract", side)
+        lgn = points("lateral-geniculate-body", side).mean(0)
+        tract_start = tract_pts[np.argmin(np.linalg.norm(tract_pts - mid, axis=1))]
+        tract = centerline(tract_pts, start_near=tract_start, end_near=lgn)
+        enter = [before, mid] if k == "l" else [before]
+        add(f"tract-{k}", [(np.concatenate([enter, tract]), slow)], [f"lgn-{k}", f"sc-{k}"], f"{'視交叉で反対側へ → ' if k == 'l' else '交叉せずに → '}{ja}の視索", "optic-tract", "nerve")
+        sc = points("superior-colliculus", side).mean(0)
+        add(f"sc-{k}", [(curve([tract[-1], (tract[-1] + sc) / 2 + np.array([side * 0.001, 0.001, -0.002]), sc]), slow)], [], f"上丘腕 → {ja}の上丘", "superior-colliculus", "nerve")
+        add(f"lgn-{k}", [([tract[-1], lgn], {"time": 0.002})], [f"radiation-{k}"], f"{ja}の外側膝状体（シナプス）", "lateral-geniculate-body", "synapse")
+        # 視放線は3Dの部品が無いので、外側膝状体から側脳室の外側を回って鳥距溝へ、大脳の白質の中を通る線を推定で置く
+        cal = np.array([side * 0.0085, 1.5500, 0.0140])
+        rad = curve([lgn, [side * 0.0300, 1.5425, 0.0720], [side * 0.0365, 1.5455, 0.0560], [side * 0.0340, 1.5485, 0.0370], [side * 0.0220, 1.5500, 0.0210], cal])
+        add(f"radiation-{k}", [(rad, {"v": 10})], [f"cortex-{k}"], f"{ja}の視放線（推定の道）", "optic-radiation", "tract")
+        add(f"cortex-{k}", [([cal, [side * 0.0045, 1.5505, 0.0110]], {"time": 0.002})], [], f"{ja}の一次視覚野（鳥距溝のまわり）", "primary-visual-cortex", "tract")
+        occ = points("occipital-lobe", side)
+        print(f"  視放線（{ja}）: 後半の線から後頭葉の面まで {np.linalg.norm(occ[:, None] - rad[None, -40::8], axis=2).min(0).round(4)}")
+    bad = check(seg)
+    return seg, {"slow": 200}, bad
+
+
+# ---------------------------------------------------------------- 膝蓋腱反射
+
+def reflex():
+    seg = {}
+
+    def add(*a, **k):
+        s_ = Segment(*a, **k)
+        seg[s_.id] = s_
+
+    lig = points("patellar-ligament", R)
+    lig_c = lig[np.abs(lig[:, 1] - lig[:, 1].mean()) < 0.006].mean(0)
+    skin = np.array([lig_c[0], lig_c[1], lig[:, 2].max() + 0.012])
+    pat = points("patella", R)
+    rf = points("rectus-femoris", R)
+
+    def belly(y):
+        return rf[np.abs(rf[:, 1] - y) < 0.012].mean(0)
+
+    top = np.array([pat[:, 0].mean(), pat[:, 1].max(), pat[:, 2].mean()])
+    spindle = belly(0.640)
+    stretch = curve([lig_c, pat.mean(0), top, belly(0.47), belly(0.55), spindle], 0.003)
+    add("hammer", [([skin + np.array([0, 0, 0.05]), skin], {"time": 0.001, "show": 0.7}), ([skin, lig_c], {"time": 0.001, "show": 0.4})], ["stretch"], "ハンマーが膝蓋靱帯をたたく", "patellar-ligament", "touch")
+    add("stretch", [(stretch, {"time": 0.003, "show": 1.6})], ["spindle"], "膝蓋靱帯 → 膝蓋骨 → 大腿四頭筋が引き伸ばされる", "quadriceps-femoris", "touch")
+    add("spindle", [([spindle, spindle + np.array([0.001, 0.004, -0.001])], {"time": 0.002})], ["afferent"], "筋紡錘（らせんに巻くIa群線維の終末）", "muscle-spindle", "synapse")
+    # 大腿神経: 右の本幹と枝。筋の中の点から一番近い枝へ入り、鼡径靱帯の下をくぐって腰神経叢へ
+    fem = points("femoral-nerve", R)
+    plexus = points("lumbar-plexus", R)
+    start = fem[np.argmin(np.linalg.norm(fem - spindle, axis=1))]
+    l4 = points("fourth-lumbar-vertebra")
+    l5 = points("fifth-lumbar-vertebra")
+    # 第4腰神経の椎間孔（第4・第5腰椎の間、右）
+    y = 0.5 * (l4[:, 1].mean() + l5[:, 1].mean()) + 0.004
+    foramen = np.array([-0.022, y, 0.058])
+    end = fem[np.argmin(np.linalg.norm(fem - foramen, axis=1))]
+    up = centerline(fem, start_near=start, end_near=end)
+    pstart = plexus[np.argmin(np.linalg.norm(plexus - up[-1], axis=1))]
+    pend = plexus[np.argmin(np.linalg.norm(plexus - foramen, axis=1))]
+    inside = centerline(plexus, start_near=pstart, end_near=pend)
+    print("  大腿神経の上の端", r4(up[-1]), "腰神経叢", r4(inside[0]), r4(inside[-1]), "椎間孔", r4(foramen), "筋の中の点", r4(spindle), "神経まで", round(float(np.linalg.norm(start - spindle)), 3))
+    fast = {"v": 60}
+    motor = {"v": 50}
+    path_up = np.concatenate([[spindle + np.array([0.001, 0.004, -0.001])], up, inside, [foramen]])
+    add("afferent", [(path_up, fast)], ["posterior-root"], "Ia群線維: 大腿神経 → 腰神経叢 → 第4腰神経", "femoral-nerve", "nerve")
+    # 脊髄の第4腰髄節は、第12胸椎の高さのあたりにある。根は馬尾として脊柱管を上る
+    t12 = points("twelfth-thoracic-vertebra")
+    level = float(t12[:, 1].mean()) - 0.012
+    phorn = E["ZA_Posterior_horn_of_spinal_cord"]
+    ahorn = E["ZA_Anterior_horn_of_spinal_cord"]
+    cut = lambda a: a[(a[:, 0] < -0.0008) & (np.abs(a[:, 1] - level) < 0.005)]
+    ph, ah = cut(phorn), cut(ahorn)
+    entry = ph[np.argmin(ph[:, 2] + 0.3 * ph[:, 0])]
+    motor_cell = ah.mean(0)
+    cauda = E["ZA_Cauda_equina"]
+
+    def canal(y_, dx, dz):
+        c = cauda[np.abs(cauda[:, 1] - y_) < 0.01]
+        return c.mean(0) * np.array([1, 0, 1]) + np.array([dx, y_, dz])
+
+    ys = np.linspace(foramen[1] + 0.02, level - 0.02, 5)
+    back = curve([foramen, *[canal(v, -0.005, -0.002) for v in ys], entry + np.array([-0.002, -0.006, -0.001]), entry], 0.003)
+    fore = curve([motor_cell, motor_cell + np.array([-0.003, -0.004, 0.003]), *[canal(v, -0.005, 0.002) for v in ys[::-1]], foramen], 0.003)
+    add("posterior-root", [(back, fast)], ["horn", "inter", "up"], "脊髄神経節 → 後根（馬尾の中を上る）→ 第4腰髄節", "posterior-root", "nerve")
+    add("horn", [([entry, 0.5 * (entry + motor_cell), motor_cell], {"time": 0.0008})], ["anterior-root"], "前角の運動ニューロン（シナプスは1つだけ）", "anterior-horn", "synapse")
+    middle = 0.5 * (entry + motor_cell) + np.array([0.0012, 0, 0])
+    add("inter", [([entry, middle, motor_cell + np.array([0.0008, -0.006, -0.0005])], {"time": 0.002})], [], "介在ニューロン → ハムストリングの運動ニューロンをおさえる", "anterior-horn", "synapse")
+    gr = E["ZA_Gracile_fasciculus"]
+    gr = gr[(gr[:, 0] < -0.0002) & (gr[:, 1] > level - 0.006)]
+    gline = centerline(gr, start_near=gr[np.argmin(gr[:, 1])], end_near=gr[np.argmax(gr[:, 1])])
+    add("up", [(np.concatenate([[entry], gline]), fast)], [], "後索（右の薄束）→ 延髄", "gracile-fasciculus", "tract")
+    add("anterior-root", [(fore, motor)], ["efferent"], "前根（馬尾の中を下る）→ 第4腰神経", "anterior-root", "nerve")
+    add("efferent", [(path_up[::-1], motor), ([spindle, spindle + np.array([0, -0.01, 0.002])], {"time": 0.001})], [], "α運動ニューロンの軸索: 腰神経叢 → 大腿神経 → 大腿四頭筋", "femoral-nerve", "nerve")
+    bad = check(seg)
+    return seg, {"slow": 200}, bad
+
+
 def write(name, segments, extra):
     os.makedirs(OUT, exist_ok=True)
     data = {"segments": {k: s.json() for k, s in segments.items()}, **extra}
@@ -849,10 +1019,10 @@ def write(name, segments, extra):
 
 
 def main():
-    which = sys.argv[1:] or ["blood", "food", "pain"]
+    which = sys.argv[1:] or ["blood", "food", "pain", "light", "reflex"]
     for name in which:
         print("====", name)
-        segments, extra, bad = {"blood": blood, "food": food, "pain": pain}[name]()
+        segments, extra, bad = {"blood": blood, "food": food, "pain": pain, "light": light, "reflex": reflex}[name]()
         write(name, segments, extra)
         if bad:
             print(f"!! つなぎ目の問題 {bad} 件")

@@ -391,7 +391,7 @@
       ],
       "terms": [
         {
-          "id": "axilla", "ja": "腋窩", "yomi": "えきか", "en": "axilla", "enAlt": ["axillary fossa", "armpit"], "la": "axilla",
+          "id": "axilla", "ja": "腋窩", "jaAlt": ["脇の下", "わきの下"], "yomi": "えきか", "en": "axilla", "enAlt": ["axillary fossa", "armpit"], "la": "axilla",
           "level": 1,
           "kanji": "わきの下のくぼみ（腋＝わき、窩＝くぼみ）",
           "etym": "axilla ← ラテン語「わきの下」",
@@ -474,7 +474,7 @@
           "region": { "bounds": ["flexor-retinaculum-of-wrist", "carpal-bones"], "contents": ["median-nerve", "flexor-digitorum-superficialis", "flexor-digitorum-profundus", "flexor-pollicis-longus"], "boundsLabel": "壁と屋根", "section": { "axis": "y", "at": 0.79, "keep": 1 }, "view": { "target": [-0.258, 0.79, 0.125], "from": [0, -1, 0.02], "size": 0.045 }, "prompt": "手根骨と屈筋支帯に囲まれ、正中神経と屈筋の腱が通る所は？" }
         },
         {
-          "id": "ulnar-canal", "ja": "尺骨神経管", "yomi": "しゃっこつしんけいかん", "en": "ulnar canal", "enAlt": ["guyon's canal", "ulnar tunnel"], "la": "canalis ulnaris",
+          "id": "ulnar-canal", "ja": "尺骨神経管", "jaAlt": ["ギヨン管"], "yomi": "しゃっこつしんけいかん", "en": "ulnar canal", "enAlt": ["guyon's canal", "ulnar tunnel"], "la": "canalis ulnaris",
           "level": 2,
           "kanji": "尺骨神経が通る管",
           "etym": "ulnar「尺骨の」＋ canal「管」。ギヨン管ともいう",
@@ -482,7 +482,7 @@
           "region": { "bounds": ["pisiform", "hook-of-hamate", "flexor-retinaculum-of-wrist"], "contents": ["ulnar-nerve", "ulnar-artery"], "outline": [[-0.2441, 0.7958, 0.1381], [-0.236, 0.798, 0.1366], [-0.2349, 0.7916, 0.1357], [-0.2435, 0.7895, 0.1379]], "view": { "target": [-0.24, 0.794, 0.137], "from": [0.2, 0.05, 1], "size": 0.05 } }
         },
         {
-          "id": "anatomical-snuffbox", "ja": "解剖学的嗅ぎタバコ入れ", "yomi": "かいぼうがくてきかぎたばこいれ", "en": "anatomical snuffbox", "la": "fovea radialis",
+          "id": "anatomical-snuffbox", "ja": "解剖学的嗅ぎタバコ入れ", "jaAlt": ["タバチエール"], "yomi": "かいぼうがくてきかぎたばこいれ", "en": "anatomical snuffbox", "la": "fovea radialis",
           "level": 2,
           "kanji": "嗅ぎタバコをのせたくぼみ",
           "etym": "anatomical「解剖学の」＋ snuffbox「嗅ぎタバコ入れ」。親指を反らすと出るくぼみに嗅ぎタバコをのせて吸ったことから",
@@ -545,7 +545,7 @@
       ],
       "terms": [
         {
-          "id": "femoral-triangle", "ja": "大腿三角", "yomi": "だいたいさんかく", "en": "femoral triangle", "enAlt": ["scarpa's triangle"], "la": "trigonum femorale",
+          "id": "femoral-triangle", "ja": "大腿三角", "jaAlt": ["スカルパ三角"], "yomi": "だいたいさんかく", "en": "femoral triangle", "enAlt": ["scarpa's triangle"], "la": "trigonum femorale",
           "level": 1,
           "kanji": "大腿の前上部の三角形の領域",
           "etym": "femoral「大腿の」＋ triangle「三角形」。スカルパ三角ともいう",
@@ -553,7 +553,7 @@
           "region": { "bounds": ["inguinal-ligament", "sartorius", "adductor-longus"], "contents": ["femoral-nerve", "femoral-artery", "femoral-vein", "deep-femoral-artery", "great-saphenous-vein"], "outline": [[-0.1255, 0.8975, 0.142], [-0.058, 0.841, 0.141], [-0.0165, 0.8025, 0.141], [-0.028, 0.72, 0.142], [-0.045, 0.63, 0.142], [-0.075, 0.73, 0.143], [-0.105, 0.83, 0.142]], "view": { "target": [-0.07, 0.76, 0.13], "from": [-0.15, 0.05, 1], "size": 0.13 } }
         },
         {
-          "id": "adductor-canal", "ja": "内転筋管", "yomi": "ないてんきんかん", "en": "adductor canal", "enAlt": ["hunter's canal", "subsartorial canal"], "la": "canalis adductorius",
+          "id": "adductor-canal", "ja": "内転筋管", "jaAlt": ["ハンター管"], "yomi": "ないてんきんかん", "en": "adductor canal", "enAlt": ["hunter's canal", "subsartorial canal"], "la": "canalis adductorius",
           "level": 2,
           "kanji": "内転筋（長内転筋・大内転筋）に沿う管",
           "etym": "adductor「内転筋の」＋ canal「管」。ハンター管ともいう",
@@ -723,7 +723,7 @@
       ],
       "terms": [
         {
-          "id": "medial-longitudinal-arch", "ja": "内側縦足弓", "yomi": "ないそくじゅうそくきゅう", "en": "medial longitudinal arch of foot", "la": "arcus pedis longitudinalis pars medialis",
+          "id": "medial-longitudinal-arch", "ja": "内側縦足弓", "jaAlt": ["土踏まず", "つちふまず"], "yomi": "ないそくじゅうそくきゅう", "en": "medial longitudinal arch of foot", "la": "arcus pedis longitudinalis pars medialis",
           "level": 2,
           "kanji": "足の内側の縦の弓",
           "etym": "medial「内側の」＋ longitudinal「縦の」＋ arch「弓」",

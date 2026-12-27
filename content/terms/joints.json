@@ -2,12 +2,65 @@
   "system": "joints",
   "units": [
     {
+      "id": "joint-types",
+      "title": "関節の種類（形と動き）",
+      "group": "関節の種類",
+      "intro": [
+        "骨（bone）と骨の間に、滑液（synovial fluid）の入った関節腔（joint cavity）があってよく動くつなぎ目を、滑膜性（synovial）の連結（ふつうにいう関節（joint））という。向き合う面は関節軟骨（articular cartilage）でおおわれ、関節包（joint capsule）が包む。",
+        "動く向きは、関節面（articular surface）の形で決まる。1つの軸だけで動く1軸性（蝶番関節（hinge joint）・車軸関節（pivot joint））、2つの軸の2軸性（楕円関節（ellipsoid joint）・鞍関節（saddle joint））、どの向きにも動く多軸性（球関節（ball-and-socket joint））に分ける。"
+      ],
+      "terms": [
+        {
+          "id": "ball-and-socket-joint", "ja": "球関節", "yomi": "きゅうかんせつ", "en": "ball-and-socket joint", "enAlt": ["spheroidal joint"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "球の形の関節",
+          "etym": "ball（球）＋ socket（受け口）",
+          "note": "球の形の関節頭（articular head）が、くぼみにはまる関節（joint）。どの向きにも動く多軸性で、いちばんよく動く。肩関節（shoulder joint）と股関節（hip joint）が代表。股関節はくぼみが深いので、臼状関節として分けることもある。"
+        },
+        {
+          "id": "hinge-joint", "ja": "蝶番関節", "yomi": "ちょうばんかんせつ", "en": "hinge joint", "enAlt": ["ginglymus"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "蝶番（ちょうつがい）の形の関節",
+          "etym": "hinge（蝶番）",
+          "note": "円柱の形の面が、溝のある面にはまる関節（joint）。ドアの蝶番のように、1つの軸で曲げ伸ばしだけをする。肘（elbow）の腕尺関節（humero-ulnar joint）と、指（finger）の指節間関節が代表。"
+        },
+        {
+          "id": "ellipsoid-joint", "ja": "楕円関節", "jaAlt": ["顆状関節"], "yomi": "だえんかんせつ", "en": "ellipsoid joint", "enAlt": ["condyloid joint"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "楕円の形の関節",
+          "etym": "ellipsoid（楕円体の）",
+          "note": "楕円の形の関節頭（articular head）が、浅いくぼみにはまる関節（joint）。曲げ伸ばしと左右への動きの2軸で動き、軸のまわりの回転はほとんどできない。手首（wrist）の橈骨手根関節（radiocarpal joint）が代表で、指（finger）の中手指節関節（metacarpophalangeal joints）も近い形。"
+        },
+        {
+          "id": "saddle-joint", "ja": "鞍関節", "yomi": "あんかんせつ", "en": "saddle joint", "enAlt": ["sellar joint"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "鞍（くら）の形の関節",
+          "etym": "saddle（鞍）",
+          "note": "馬の鞍の形の面どうしが、直角に組み合う関節（joint）。2軸で動く。母指の手根中手関節（carpometacarpal joint of thumb）が代表で、母指（thumb）がほかの指（finger）と向かい合えるのはこの形のため。"
+        },
+        {
+          "id": "pivot-joint", "ja": "車軸関節", "yomi": "しゃじくかんせつ", "en": "pivot joint", "enAlt": ["trochoid joint"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "車の軸の形の関節",
+          "etym": "pivot（回転の軸）",
+          "note": "円柱の形の骨（bone）が、輪の中で軸のまわりに回る1軸の関節（joint）。前腕（forearm）をひねる上橈尺関節（proximal radio-ulnar joint）・下橈尺関節（distal radio-ulnar joint）と、首（neck）を回す正中環軸関節（median atlanto-axial joint）が代表。"
+        },
+        {
+          "id": "plane-joint", "ja": "平面関節", "yomi": "へいめんかんせつ", "en": "plane joint", "enAlt": ["gliding joint"],
+          "plate": "joint-types", "level": 1,
+          "kanji": "平らな面の関節",
+          "etym": "plane（平らな）",
+          "note": "平らに近い面どうしが向き合い、わずかに滑る関節（joint）。1つずつの動きは小さいが、いくつも合わさると大きく動く。椎間関節（zygapophysial joints）・肩鎖関節（acromioclavicular joint）・足根骨（tarsal bones）の間の関節の多くがこの形。"
+        }
+      ]
+    },
+    {
       "id": "joint-spine",
       "title": "脊柱と胸郭の連結",
       "group": "体幹と頭",
       "terms": [
         {
-          "id": "intervertebral-disc", "ja": "椎間円板", "yomi": "ついかんえんばん", "en": "intervertebral disc", "enAlt": ["intervertebral disk"], "la": "discus intervertebralis",
+          "id": "intervertebral-disc", "ja": "椎間円板", "jaAlt": ["椎間板"], "yomi": "ついかんえんばん", "en": "intervertebral disc", "enAlt": ["intervertebral disk"], "la": "discus intervertebralis",
           "parts": ["intervertebral disk of *"], "level": 1,
           "kanji": "椎骨の間の円い板",
           "etym": "inter-「間」＋ vertebral「椎骨の」＋ disc「円板」",
@@ -374,14 +427,14 @@
           "note": "上腕骨（humerus）・尺骨（ulna）・橈骨（radius）の3つの骨（bone）の関節（joint）（腕尺関節（humero-ulnar joint）・腕橈関節（humeroradial joint）・上橈尺関節（proximal radio-ulnar joint））が1つの関節包（joint capsule）に包まれた複関節（compound joint）。屈曲（flexion）・伸展（extension）と、前腕（forearm）の回内（pronation）・回外（supination）を行う。"
         },
         {
-          "id": "ulnar-collateral-ligament", "ja": "尺側側副靱帯", "yomi": "しゃくそくそくふくじんたい", "en": "ulnar collateral ligament", "la": "ligamentum collaterale ulnare",
+          "id": "ulnar-collateral-ligament", "ja": "尺側側副靱帯", "jaAlt": ["内側側副靱帯（肘）"], "yomi": "しゃくそくそくふくじんたい", "en": "ulnar collateral ligament", "la": "ligamentum collaterale ulnare",
           "parts": ["za:ulnar collateral ligament"], "level": 1,
           "kanji": "尺骨側（内側）の、わきを補う靱帯",
           "etym": "ulnar「尺骨の」＋ collateral「わきの・並んだ」",
           "note": "上腕骨（humerus）の内側上顆（medial epicondyle）から尺骨（ulna）の鈎状突起（coronoid process of ulna）・肘頭（olecranon）へ扇形に張る。肘（elbow）の内側（medial）を補強し、外反（eversion）を防ぐ。投球で傷みやすい（野球肘（baseball elbow））。内側側副靱帯（medial collateral ligament）ともいう。"
         },
         {
-          "id": "radial-collateral-ligament", "ja": "橈側側副靱帯", "yomi": "とうそくそくふくじんたい", "en": "radial collateral ligament", "la": "ligamentum collaterale radiale",
+          "id": "radial-collateral-ligament", "ja": "橈側側副靱帯", "jaAlt": ["外側側副靱帯（肘）"], "yomi": "とうそくそくふくじんたい", "en": "radial collateral ligament", "la": "ligamentum collaterale radiale",
           "parts": ["za:radial collateral ligament"], "level": 1,
           "kanji": "橈骨側（外側）の、わきを補う靱帯",
           "etym": "radial「橈骨の」＋ collateral「わきの」",
@@ -479,21 +532,21 @@
           "note": "下橈尺関節（distal radio-ulnar joint）の前を補強する靱帯（ligament）。関節円板（articular disc）（三角線維軟骨（triangular fibrocartilage））の縁と一緒に、回内（pronation）・回外（supination）で橈骨（radius）が尺骨頭（head of ulna）のまわりを回るのを支える。"
         },
         {
-          "id": "metacarpophalangeal-joints", "ja": "中手指節関節", "yomi": "ちゅうしゅしせつかんせつ", "en": "metacarpophalangeal joints", "enAlt": ["mcp joints", "mp joints"], "la": "articulationes metacarpophalangeae",
+          "id": "metacarpophalangeal-joints", "ja": "中手指節関節", "jaAlt": ["MP関節"], "yomi": "ちゅうしゅしせつかんせつ", "en": "metacarpophalangeal joints", "enAlt": ["mcp joints", "mp joints"], "la": "articulationes metacarpophalangeae",
           "parts": ["za:articular capsules of metacarpophalangeal joints"], "level": 1, "xray": true, "veil": true,
           "kanji": "中手骨と指節骨（基節骨）の関節",
           "etym": "metacarpo-「中手骨の」＋ phalangeal「指節骨の」（ギリシャ語 phalanx＝兵の隊列）",
           "note": "中手骨頭（head of metacarpal bone）と基節骨（proximal phalanx）の底の関節（MP関節（MP joint））。こぶしの山（ナックル）の所。指（finger）の屈曲（flexion）・伸展（extension）のほか、指を開く・閉じる動き（外転（abduction）・内転（adduction））もできる。"
         },
         {
-          "id": "proximal-interphalangeal-joints-of-hand", "ja": "近位指節間関節（手）", "yomi": "きんいしせつかんかんせつ", "en": "proximal interphalangeal joints of hand", "enAlt": ["pip joints"], "la": "articulationes interphalangeae proximales manus",
+          "id": "proximal-interphalangeal-joints-of-hand", "ja": "近位指節間関節（手）", "jaAlt": ["PIP関節"], "yomi": "きんいしせつかんかんせつ", "en": "proximal interphalangeal joints of hand", "enAlt": ["pip joints"], "la": "articulationes interphalangeae proximales manus",
           "parts": ["za:articular capsules of proximal interphalangeal joints"], "level": 2, "xray": true, "veil": true,
           "kanji": "指節骨の間の、近い方の関節",
           "etym": "proximal「近位の」＋ inter-「間の」＋ phalangeal「指節骨の」",
           "note": "基節骨（proximal phalanx）と中節骨（middle phalanx）の間の蝶番関節（PIP関節（PIP joint））。曲げ・伸ばしだけを行う。浅指屈筋（flexor digitorum superficialis）が曲げる。関節リウマチ（rheumatoid arthritis）でよく腫れる。"
         },
         {
-          "id": "distal-interphalangeal-joints-of-hand", "ja": "遠位指節間関節（手）", "yomi": "えんいしせつかんかんせつ", "en": "distal interphalangeal joints of hand", "enAlt": ["dip joints"], "la": "articulationes interphalangeae distales manus",
+          "id": "distal-interphalangeal-joints-of-hand", "ja": "遠位指節間関節（手）", "jaAlt": ["DIP関節"], "yomi": "えんいしせつかんかんせつ", "en": "distal interphalangeal joints of hand", "enAlt": ["dip joints"], "la": "articulationes interphalangeae distales manus",
           "parts": ["za:articular capsules of distal interphalangeal joints"], "level": 2, "xray": true, "veil": true,
           "kanji": "指節骨の間の、遠い方の関節",
           "etym": "distal「遠位の」＋ inter-「間の」＋ phalangeal「指節骨の」",
@@ -585,7 +638,7 @@
           "region": {"bounds": ["ulnar-notch-of-radius", "articular-circumference-of-ulna"], "contents": [], "boundsLabel": "向き合う関節面", "view": {"target": [-0.2466, 0.8167, 0.1189], "from": [0.4, 0, 1], "size": 0.06}, "prompt": "橈骨の尺骨切痕と尺骨頭の関節環状面がつくる関節は？"}
         },
         {
-          "id": "carpometacarpal-joint-of-thumb", "ja": "母指の手根中手関節", "yomi": "ぼしのしゅこんちゅうしゅかんせつ", "en": "carpometacarpal joint of thumb", "enAlt": ["first carpometacarpal joint","trapeziometacarpal joint"], "la": "articulatio carpometacarpalis pollicis",
+          "id": "carpometacarpal-joint-of-thumb", "ja": "母指の手根中手関節", "jaAlt": ["CM関節"], "yomi": "ぼしのしゅこんちゅうしゅかんせつ", "en": "carpometacarpal joint of thumb", "enAlt": ["first carpometacarpal joint","trapeziometacarpal joint"], "la": "articulatio carpometacarpalis pollicis",
           "level": 1,
           "kanji": "母指の手根骨と中手骨の関節",
           "etym": "carpo-「手根の」＋ metacarpal「中手骨の」。articulatio ← ラテン語 articulus「小さな関節」",
@@ -707,14 +760,14 @@
           "note": "大腿骨（femur）・脛骨（tibia）・膝蓋骨（patella）の間の、人体で最も大きい関節（joint）。おもに屈曲（flexion）・伸展（extension）し、曲げたときは少し回旋（rotation）もできる。骨（bone）の形だけでは安定しないので、十字靱帯（cruciate ligaments）・側副靱帯（collateral ligament）・半月が支える。"
         },
         {
-          "id": "anterior-cruciate-ligament", "ja": "前十字靱帯", "yomi": "ぜんじゅうじじんたい", "en": "anterior cruciate ligament", "la": "ligamentum cruciatum anterius",
+          "id": "anterior-cruciate-ligament", "ja": "前十字靱帯", "jaAlt": ["ACL"], "yomi": "ぜんじゅうじじんたい", "en": "anterior cruciate ligament", "la": "ligamentum cruciatum anterius",
           "parts": ["za:anterior cruciate ligament"], "level": 1,
           "kanji": "前の、十字に交わる靱帯",
           "etym": "anterior「前の」＋ cruciate「十字の」（ラテン語 crux＝十字架）",
           "note": "脛骨（tibia）の前顆間区（anterior intercondylar area）から大腿骨（femur）の外側顆（lateral condyle）の内面（internal surface）へ斜めに張る。脛骨が前へずれるのを防ぐ。スポーツの着地や切り返しで切れやすい（ACL損傷（ACL injury））。"
         },
         {
-          "id": "posterior-cruciate-ligament", "ja": "後十字靱帯", "yomi": "こうじゅうじじんたい", "en": "posterior cruciate ligament", "la": "ligamentum cruciatum posterius",
+          "id": "posterior-cruciate-ligament", "ja": "後十字靱帯", "jaAlt": ["PCL"], "yomi": "こうじゅうじじんたい", "en": "posterior cruciate ligament", "la": "ligamentum cruciatum posterius",
           "parts": ["za:posterior cruciate ligament"], "level": 1,
           "kanji": "後ろの、十字に交わる靱帯",
           "etym": "posterior「後ろの」＋ cruciate「十字の」",
@@ -735,14 +788,14 @@
           "note": "脛骨（tibia）の外側顆（lateral condyle）の上にのる、ほぼO字形の線維軟骨（fibrocartilage）。内側半月（medial meniscus）より小さく、よく動く。"
         },
         {
-          "id": "tibial-collateral-ligament", "ja": "脛側側副靱帯", "yomi": "けいそくそくふくじんたい", "en": "tibial collateral ligament", "enAlt": ["medial collateral ligament"], "la": "ligamentum collaterale tibiale",
+          "id": "tibial-collateral-ligament", "ja": "脛側側副靱帯", "jaAlt": ["内側側副靱帯", "MCL"], "yomi": "けいそくそくふくじんたい", "en": "tibial collateral ligament", "enAlt": ["medial collateral ligament"], "la": "ligamentum collaterale tibiale",
           "parts": ["za:superficial part of tibial collateral ligament", "za:deep part of tibial collateral ligament"], "level": 1,
           "kanji": "脛骨側（内側）の、わきを補う靱帯",
           "etym": "tibial「脛骨の」＋ collateral「わきの」",
           "note": "大腿骨（femur）の内側上顆（medial epicondyle）から脛骨（tibia）の内側面（medial surface）へ張る平たい靱帯（ligament）。膝（knee）の内側（medial）を補強し、外反（eversion）（膝が内へ入る動き）を防ぐ。臨床では内側側副靱帯（MCL）とよび、膝の靱帯で最も傷みやすい。"
         },
         {
-          "id": "fibular-collateral-ligament", "ja": "腓側側副靱帯", "yomi": "ひそくそくふくじんたい", "en": "fibular collateral ligament", "enAlt": ["lateral collateral ligament"], "la": "ligamentum collaterale fibulare",
+          "id": "fibular-collateral-ligament", "ja": "腓側側副靱帯", "jaAlt": ["外側側副靱帯", "LCL"], "yomi": "ひそくそくふくじんたい", "en": "fibular collateral ligament", "enAlt": ["lateral collateral ligament"], "la": "ligamentum collaterale fibulare",
           "parts": ["za:fibular collateral ligament"], "level": 1,
           "kanji": "腓骨側（外側）の、わきを補う靱帯",
           "etym": "fibular「腓骨の」＋ collateral「わきの」",
@@ -1102,7 +1155,7 @@
           "region": {"bounds": ["calcaneus", "cuboid"], "contents": [], "boundsLabel": "関節する骨", "view": {"target": [0, 0, 0], "from": [-1, 0.5, 0.3], "size": 0.08}, "prompt": "踵骨と立方骨がつくる関節は？"}
         },
         {
-          "id": "transverse-tarsal-joint", "ja": "横足根関節", "yomi": "おうそっこんかんせつ", "en": "transverse tarsal joint", "enAlt": ["chopart joint","midtarsal joint"], "la": "articulatio tarsi transversa",
+          "id": "transverse-tarsal-joint", "ja": "横足根関節", "jaAlt": ["ショパール関節"], "yomi": "おうそっこんかんせつ", "en": "transverse tarsal joint", "enAlt": ["chopart joint","midtarsal joint"], "la": "articulatio tarsi transversa",
           "level": 2,
           "kanji": "足根を横切る関節",
           "etym": "transverse「横の」＋ tarsal「足根の」。articulatio ← ラテン語 articulus「小さな関節」",
@@ -1110,7 +1163,7 @@
           "region": {"bounds": ["head-of-talus"], "contents": ["navicular", "calcaneus", "cuboid"], "boundsLabel": "向き合う関節面", "contentsLabel": "関節する骨", "outline": [[-0.065, -0.012, 0.104],[-0.075, -0.009, 0.103],[-0.0838, -0.0106, 0.1006],[-0.089, -0.02, 0.094],[-0.0935, -0.027, 0.087],[-0.1, -0.033, 0.082]], "open": true, "view": {"target": [-0.0728, -0.0154, 0.0976], "from": [0, 1, 0.3], "size": 0.09}, "prompt": "橙色の線で示す、足根を横切る関節は？"}
         },
         {
-          "id": "tarsometatarsal-joints", "ja": "足根中足関節", "yomi": "そっこんちゅうそくかんせつ", "en": "tarsometatarsal joints", "enAlt": ["lisfranc joint"], "la": "articulationes tarsometatarsales",
+          "id": "tarsometatarsal-joints", "ja": "足根中足関節", "jaAlt": ["リスフラン関節"], "yomi": "そっこんちゅうそくかんせつ", "en": "tarsometatarsal joints", "enAlt": ["lisfranc joint"], "la": "articulationes tarsometatarsales",
           "level": 2,
           "kanji": "足根骨と中足骨の関節",
           "etym": "tarso-「足根の」＋ metatarsal「中足骨の」。articulatio ← ラテン語 articulus「小さな関節」",

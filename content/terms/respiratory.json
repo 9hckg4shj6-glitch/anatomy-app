@@ -846,7 +846,7 @@
           "note": "咽頭（pharynx）と気管（trachea）の間にある、軟骨（cartilage）で囲まれた気道（airway）の部分（第4〜6頚椎（fourth to sixth cervical vertebrae）の高さ）。中の声帯ひだ（vocal fold）で声を出し、飲み込むときは持ち上がって喉頭蓋（epiglottis）で入口をふさぐ。内腔（lumen）（喉頭腔（laryngeal cavity））は上下2対のひだ（fold）（上の前庭ひだ（vestibular fold）、下の声帯ひだ）で、喉頭前庭（laryngeal vestibule）・喉頭室（laryngeal ventricle）・声門下（subglottis）の3つに分かれる。左右の声帯ひだとその間の声門裂（rima glottidis）をあわせて声門（glottis）という。入口（喉頭口（laryngeal inlet））の両わきの溝が梨状陥凹（piriform fossa）で、飲みこんだ物は喉頭蓋の上とここを通って食道（esophagus）へ行く。"
         },
         {
-          "id": "laryngeal-prominence", "ja": "喉頭隆起", "yomi": "こうとうりゅうき", "en": "laryngeal prominence", "enAlt": ["adam's apple"], "la": "prominentia laryngea",
+          "id": "laryngeal-prominence", "ja": "喉頭隆起", "jaAlt": ["のどぼとけ"], "yomi": "こうとうりゅうき", "en": "laryngeal prominence", "enAlt": ["adam's apple"], "la": "prominentia laryngea",
           "of": "thyroid-cartilage", "level": 1,
           "kanji": "喉頭の盛り上がり",
           "etym": "prominence ← ラテン語 prominere「突き出る」",

@@ -3,11 +3,12 @@ import { courseUnitOf, courseUnits, inCourse, pointOf } from "../course";
 import { h } from "../dom";
 import { noteText } from "../en-notes";
 import { markOf, recentTerms, starredIds } from "../marks";
-import { foldKeep, lookup, romajiToKana, suggest, type Hit } from "../search";
+import { fold, foldKeep, lookup, romajiToKana, suggest, type Hit } from "../search";
 import { figureHref, findFigures, findOrgans, organThumb, type FigureHit } from "../organ-figures";
 import { figureThumbElement } from "./figure-strip";
 import type { AppContext } from "./context";
 import { clinicalCount, findClinical } from "../clinical";
+import { findExperiences } from "../experiences";
 import { clinicalRow } from "./clinical";
 import { itemRow } from "./study-hub";
 import { tabIntro } from "./tab-intro";
@@ -43,7 +44,7 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
   /** 矢印キーで選んでいる結果の行（Enter で開く） */
   let active = 0;
   // 矢印キーと Enter は語の行だけ（上の臓器の図・臨床知識の行は押して開く。Enter はこれまでどおりいちばん当たった語を開く）
-  const links = () => [...results.querySelectorAll<HTMLAnchorElement>("a.look-row:not(.fig-row, .clin-row, .look-more-row)")];
+  const links = () => [...results.querySelectorAll<HTMLAnchorElement>("a.look-row:not(.fig-row, .clin-row, .exp-row, .look-more-row)")];
   const setActive = (index: number) => {
     const list = links();
     if (!list.length) return;
@@ -62,10 +63,11 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     active = 0;
     const figures = figureBlock(query, !hits.length);
     const clinical = clinicalBlock(query, !hits.length);
+    const experiences = experienceBlock(query);
     if (!hits.length) {
       const near = suggest(query);
       results.replaceChildren(
-        figures, clinical,
+        figures, experiences.element, clinical,
         h("p", { class: "look-count" }, `「${query}」という語は見つかりませんでした。`),
         near.length ? h("h3", { class: "list-title" }, "もしかして") : "",
         near.length ? h("ul", { class: "home-card look-list" }, ...near.map((term) => lookRow({ term, score: 0, via: "ja", inCourse: inCourse(term.id) }, []))) : "",
@@ -76,13 +78,16 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     const shown = all ? hits : hits.slice(0, FIRST_RESULTS);
     const outside = hits.filter((hit) => !hit.inCourse).length;
     // 語が少ない（病名・症状を打った）ときは臨床知識を語の上に、語が多いときは語の下に
-    const clinicalFirst = hits.length <= 3;
+    // ただし、打った言葉が語の名前そのもの（「髄液」＝脳脊髄液の別名）なら、その語がいちばん上
+    const named = fold(query);
+    const top = hits[0].term;
+    const clinicalFirst = hits.length <= 3 && ![top.ja, ...(top.jaAlt ?? []), top.yomi, top.en].some((name) => fold(name) === named);
     results.replaceChildren(
-      figures, clinicalFirst ? clinical : "",
+      figures, experiences.strong || clinicalFirst ? experiences.element : "", clinicalFirst ? clinical : "",
       h("p", { class: "look-count" }, `${hits.length}語`, outside ? h("span", { class: "muted" }, `（うちコースの外 ${outside}語）`) : ""),
       h("ul", { class: "home-card look-list" }, ...shown.map((hit) => lookRow(hit, marks))),
       shown.length < hits.length ? h("button", { class: "ghost-button look-more", type: "button", onClick: () => show(true) }, `さらに ${hits.length - shown.length}語を表示`) : "",
-      clinicalFirst ? "" : clinical,
+      experiences.strong || clinicalFirst ? "" : experiences.element, clinicalFirst ? "" : clinical,
     );
     if (document.activeElement === search) setActive(0);
   };
@@ -133,7 +138,7 @@ function restSections(): (HTMLElement | "")[] {
     const count = units.filter((unit) => unit.system === system.id).reduce((sum, unit) => sum + unit.terms.length, 0);
     const total = terms.filter((term) => term.system === system.id).length;
     return count ? [h("a", { class: "look-system", href: `#/look/${system.id}`, style: `--system:${system.color}` },
-      h("span", { class: "look-system-name" }, system.ja),
+      h("span", { class: "look-system-name" }, system.id === "urogenital" ? "泌尿・生殖" : system.ja),
       total > count
         ? h("span", { class: "look-system-count", title: `コースの語 ${count}・全部で ${total}語` }, String(count), h("small", {}, ` / ${total}`), "語")
         : h("span", { class: "look-system-count" }, `${count}語`))] : [];
@@ -210,6 +215,25 @@ function figureBlock(query: string, loose: boolean): HTMLElement | "" {
   );
 }
 
+/** 調べるの結果に出す体験の数（はじめ） */
+const EXPERIENCE_ROWS = 2;
+
+/**
+ * 調べるの結果の「動かして・たどって見る」: 動きの図鑑・からだの旅・心電図・骨学の学習・胚の育ちのうち、題に当たるもの（「歩く」「嚥下」「大腿骨」）。
+ * 題の頭から当たれば語の上に、そうでなければ語の下に
+ */
+function experienceBlock(query: string): { element: HTMLElement | ""; strong: boolean } {
+  const hits = findExperiences(query);
+  if (!hits.length) return { element: "", strong: false };
+  const list = h("ul", { class: "home-card look-list" });
+  const fill = (count: number) => list.replaceChildren(...hits.slice(0, count).map(({ item }) => h("li", {}, h("a", { class: "look-row exp-row", href: item.href },
+    h("span", { class: "term-exp-mark", style: `--item:${item.color}`, "aria-hidden": "true" }, item.mark),
+    h("span", { class: "look-text" }, h("span", { class: "look-ja" }, ...marked(item.title, markers(query))), h("span", { class: "look-where" }, item.kind))))),
+  hits.length > count ? h("li", {}, h("button", { class: "look-row look-more-row", type: "button", onClick: () => fill(hits.length) }, `ほかの ${hits.length - count}件も見る`)) : "");
+  fill(EXPERIENCE_ROWS);
+  return { element: h("div", { class: "look-figures look-exp" }, h("h3", { class: "list-title" }, "動かして・たどって見る"), list), strong: hits[0].strong };
+}
+
 /** 調べるの結果の上に出す臨床知識の数 */
 const CLINICAL_ROWS = 2;
 
@@ -269,6 +293,13 @@ function marked(text: string, marks: string[]): (Node | string)[] {
   return [text];
 }
 
+/** 当たった日本語の別名（1つも絞れなければ全部） */
+function altNames(term: Term, marks: string[]): string {
+  const alts = term.jaAlt ?? [];
+  const hit = alts.filter((alt) => marks.some((mark) => foldKeep(alt).includes(mark)));
+  return (hit.length ? hit : alts).join("・");
+}
+
 /** 語の短い説明（覚えることがあればそれ、無ければ説明の最初の1文） */
 function meaningOf(term: Term): string {
   const point = pointOf(term.id);
@@ -288,7 +319,7 @@ function lookRow(hit: Hit, marks: string[], where = true): HTMLElement {
   const parent = term.of ? termById.get(term.of)?.ja : undefined;
   const memo = markOf(term.id).memo;
   const place = where ? [system?.ja ?? "", parent ? `${parent}の部位` : courseUnitOf(term.id)?.title ?? ""].filter(Boolean).join(" › ") : parent ? `${parent}の部位` : "";
-  const extra = hit.via === "la" ? `ラテン ${term.la}` : hit.via === "enAlt" ? `別名 ${term.enAlt?.join("・")}` : hit.via === "jaAlt" ? `別名 ${term.jaAlt?.join("・")}` : "";
+  const extra = hit.via === "la" ? `ラテン ${term.la}` : hit.via === "enAlt" ? `別名 ${term.enAlt?.join("・")}` : hit.via === "jaAlt" ? `別名 ${altNames(term, marks)}` : "";
   return h("li", {}, h("a", { class: "look-row", href: `#/explore/${term.id}` },
     h("span", { class: "look-dot", style: `background:${system?.color ?? "#999"}`, "aria-hidden": "true" }),
     h("span", { class: "look-text" },

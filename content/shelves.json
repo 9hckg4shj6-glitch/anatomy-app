@@ -108,6 +108,7 @@
     "mammillary-body": "brain-inferior",
     "superior-colliculus": "brainstem-dorsal",
     "inferior-colliculus": "brainstem-dorsal",
+    "oculomotor-nucleus": "midbrain-section",
     "ciliary-ganglion": "autonomic-overview",
     "spinal-nerve": "spinal-nerve-rami",
     "gray-ramus-communicans": "spinal-nerve-rami",

@@ -103,21 +103,21 @@
           "note": "第7〜第10肋軟骨（seventh to tenth costal cartilages）が連なってできる、胸郭（thoracic cage）の前の下のふち。第8〜第10肋軟骨（eighth to tenth costal cartilages）はそれぞれすぐ上の肋軟骨（costal cartilages）に付き、第7肋軟骨（seventh costal cartilage）を通して胸骨（sternum）につながる。体表（body surface）でよく触れ、左右の肋骨弓は剣状突起（xiphoid process）のつけ根で胸骨下角（infrasternal angle）をつくる。最も低い所は第10肋軟骨（tenth costal cartilage）で、ここを通る水平面（horizontal plane）（肋骨下平面（subcostal plane））はおよそ第3腰椎（third lumbar vertebra）の高さ。右の肋骨弓の下には肝臓（liver）の下縁（inferior border）と胆嚢（gallbladder）が、左の下には胃（stomach）がある。"
         },
         {
-          "id": "atlas", "ja": "環椎", "jaAlt": ["第1頚椎"], "yomi": "かんつい", "en": "atlas", "la": "atlas",
+          "id": "atlas", "ja": "環椎", "jaAlt": ["第1頚椎", "アトラス", "C1"], "yomi": "かんつい", "en": "atlas", "la": "atlas",
           "parts": ["atlas"], "level": 2,
           "kanji": "環（わ）の形をした椎骨。椎体がなく輪になっている",
           "etym": "atlas ← 天球を支えるギリシャ神話の巨人アトラス。頭を支えることから",
           "note": "第1頚椎（first cervical vertebra）。椎体（vertebral body）と棘突起（spinous process）が無く、前弓（anterior arch）と後弓（posterior arch）が左右の外側塊（lateral mass）を結ぶ輪の形。外側塊の上に後頭骨（occipital bone）の後頭顆（occipital condyle）がのって環椎後頭関節（atlanto-occipital joint）（うなずく動き）をつくる。頭を左右に回すときは、頭をのせたまま軸椎（axis）の歯突起（dens）のまわりを回る。"
         },
         {
-          "id": "axis", "ja": "軸椎", "jaAlt": ["第2頚椎"], "yomi": "じくつい", "en": "axis", "la": "axis",
+          "id": "axis", "ja": "軸椎", "jaAlt": ["第2頚椎", "アキシス", "C2"], "yomi": "じくつい", "en": "axis", "la": "axis",
           "parts": ["axis"], "level": 2,
           "kanji": "回る軸になる椎骨",
           "etym": "axis ← ラテン語「軸」",
           "note": "第2頚椎（second cervical vertebra）。椎体（vertebral body）から上へ歯突起（dens）が出る（もとは環椎（atlas）の椎体だった部分）。環椎は頭をのせたまま、この歯突起を軸に左右に約40°ずつ回る（正中（median）・外側環軸関節（lateral atlanto-axial joint））。軸椎の名はこのため。"
         },
         {
-          "id": "cervical-vertebrae", "ja": "頚椎", "yomi": "けいつい", "en": "cervical vertebrae", "enAlt": ["cervical vertebra"], "la": "vertebrae cervicales",
+          "id": "cervical-vertebrae", "ja": "頚椎", "jaAlt": ["首の骨"], "yomi": "けいつい", "en": "cervical vertebrae", "enAlt": ["cervical vertebra"], "la": "vertebrae cervicales",
           "parts": ["atlas", "axis", "* cervical vertebra"], "level": 1,
           "kanji": "頚＝くび",
           "etym": "cervical ← ラテン語 cervix「くび」、vertebra ← ラテン語 vertere「回す」",
@@ -146,7 +146,7 @@
           "note": "5個の仙椎（sacral vertebra）が癒合（fusion）した逆三角形の骨（bone）（17〜18歳ごろに癒合が終わる）。前面はへこみ、後面はでこぼこして凸。左右の寛骨（hip bone）と仙腸関節（sacro-iliac joint）をつくり、骨盤（pelvis）の後ろの壁になる。男性では幅が狭く長く、女性では幅が広く短い。"
         },
         {
-          "id": "coccyx", "ja": "尾骨", "jaAlt": ["尾骶骨", "尾てい骨"], "yomi": "びこつ", "en": "coccyx", "la": "os coccygis",
+          "id": "coccyx", "ja": "尾骨", "jaAlt": ["尾骶骨", "尾てい骨", "しっぽの骨"], "yomi": "びこつ", "en": "coccyx", "la": "os coccygis",
           "parts": ["coccyx"], "level": 1,
           "kanji": "尾＝しっぽ。しっぽの名残の骨",
           "etym": "coccyx ← ギリシャ語 kokkyx「カッコウ」。形がカッコウのくちばしに似るため",
@@ -336,70 +336,70 @@
       ],
       "terms": [
         {
-          "id": "third-cervical-vertebra", "ja": "第3頚椎", "yomi": "だいさんけいつい", "en": "third cervical vertebra", "la": "vertebra cervicalis III",
+          "id": "third-cervical-vertebra", "ja": "第3頚椎", "jaAlt": ["C3"], "yomi": "だいさんけいつい", "en": "third cervical vertebra", "la": "vertebra cervicalis III",
           "parts": ["third cervical vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から3番目の頚椎",
           "etym": "third「3番目の」＋ cervical「首の」（ラテン語 cervix「首」）＋ vertebra「椎骨」",
           "note": "第3〜第6頚椎（third to sixth cervical vertebrae）は形のそろった「ふつうの頚椎（cervical vertebrae）」で、その最初の1つ。椎体（vertebral body）が小さく横に長く、横突起（transverse process）に横突孔（foramen transversarium）があり、棘突起（spinous process）の先が2つに分かれる。舌骨（hyoid bone）はおよそこの高さにある。"
         },
         {
-          "id": "fourth-cervical-vertebra", "ja": "第4頚椎", "yomi": "だいよんけいつい", "en": "fourth cervical vertebra", "la": "vertebra cervicalis IV",
+          "id": "fourth-cervical-vertebra", "ja": "第4頚椎", "jaAlt": ["C4"], "yomi": "だいよんけいつい", "en": "fourth cervical vertebra", "la": "vertebra cervicalis IV",
           "parts": ["fourth cervical vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から4番目の頚椎",
           "etym": "fourth「4番目の」＋ cervical「首の」（ラテン語 cervix「首」）＋ vertebra「椎骨」",
           "note": "総頚動脈（common carotid artery）が内頚動脈（internal carotid artery）と外頚動脈（external carotid artery）に分かれるのは、およそ甲状軟骨（thyroid cartilage）の上縁（superior border）・第4頚椎の高さ。"
         },
         {
-          "id": "fifth-cervical-vertebra", "ja": "第5頚椎", "yomi": "だいごけいつい", "en": "fifth cervical vertebra", "la": "vertebra cervicalis V",
+          "id": "fifth-cervical-vertebra", "ja": "第5頚椎", "jaAlt": ["C5"], "yomi": "だいごけいつい", "en": "fifth cervical vertebra", "la": "vertebra cervicalis V",
           "parts": ["fifth cervical vertebra"], "level": 3,
           "kanji": "上から5番目の頚椎",
           "etym": "fifth「5番目の」＋ cervical「首の」（ラテン語 cervix「首」）＋ vertebra「椎骨」",
           "note": "甲状軟骨（thyroid cartilage）（のどぼとけ（laryngeal prominence））はおよそ第4〜第5頚椎（fourth to fifth cervical vertebrae）の高さにある。横突孔（foramen transversarium）の部位（region）のレッスンは、この椎骨（vertebra）の上で示している。"
         },
         {
-          "id": "sixth-cervical-vertebra", "ja": "第6頚椎", "yomi": "だいろくけいつい", "en": "sixth cervical vertebra", "la": "vertebra cervicalis VI",
+          "id": "sixth-cervical-vertebra", "ja": "第6頚椎", "jaAlt": ["C6"], "yomi": "だいろくけいつい", "en": "sixth cervical vertebra", "la": "vertebra cervicalis VI",
           "parts": ["sixth cervical vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から6番目の頚椎",
           "etym": "sixth「6番目の」＋ cervical「首の」（ラテン語 cervix「首」）＋ vertebra「椎骨」",
           "note": "輪状軟骨（cricoid cartilage）と同じ高さで、ここで喉頭（larynx）が気管（trachea）に、咽頭（pharynx）が食道（esophagus）に移る。横突起（transverse process）の前結節（anterior tubercle）が大きく（頚動脈結節（carotid tubercle））、総頚動脈（common carotid artery）をこれに押しつけて止血（hemostasis）できる。椎骨動脈（vertebral artery）はふつう第6頚椎の横突孔（foramen transversarium）から入る。"
         },
         {
-          "id": "first-thoracic-vertebra", "ja": "第1胸椎", "yomi": "だいいちきょうつい", "en": "first thoracic vertebra", "la": "vertebra thoracica I",
+          "id": "first-thoracic-vertebra", "ja": "第1胸椎", "jaAlt": ["T1", "Th1"], "yomi": "だいいちきょうつい", "en": "first thoracic vertebra", "la": "vertebra thoracica I",
           "parts": ["first thoracic vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から1番目の胸椎",
           "etym": "first「1番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "第1肋骨（first rib）の肋骨頭（head of rib）がそっくり入る肋骨窩（costal facet）と、第2肋骨（second rib）のための半分の肋骨窩をもつ。棘突起（spinous process）が長く水平に近く、隆椎（vertebra prominens）のすぐ下でよく触れる。"
         },
         {
-          "id": "second-thoracic-vertebra", "ja": "第2胸椎", "yomi": "だいにきょうつい", "en": "second thoracic vertebra", "la": "vertebra thoracica II",
+          "id": "second-thoracic-vertebra", "ja": "第2胸椎", "jaAlt": ["T2", "Th2"], "yomi": "だいにきょうつい", "en": "second thoracic vertebra", "la": "vertebra thoracica II",
           "parts": ["second thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から2番目の胸椎",
           "etym": "second「2番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "胸骨（sternum）の上端（superior end）の頚切痕（jugular notch）は、およそ第2・第3胸椎（second and third thoracic vertebrae）の間の高さにある。"
         },
         {
-          "id": "third-thoracic-vertebra", "ja": "第3胸椎", "yomi": "だいさんきょうつい", "en": "third thoracic vertebra", "la": "vertebra thoracica III",
+          "id": "third-thoracic-vertebra", "ja": "第3胸椎", "jaAlt": ["T3", "Th3"], "yomi": "だいさんきょうつい", "en": "third thoracic vertebra", "la": "vertebra thoracica III",
           "parts": ["third thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から3番目の胸椎",
           "etym": "third「3番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "腕（arm）を下ろしたとき、肩甲棘（spine of scapula）の内側（medial）の端（根もと）はおよそ第3胸椎の棘突起（spinous process）の高さにある。"
         },
         {
-          "id": "fourth-thoracic-vertebra", "ja": "第4胸椎", "yomi": "だいよんきょうつい", "en": "fourth thoracic vertebra", "la": "vertebra thoracica IV",
+          "id": "fourth-thoracic-vertebra", "ja": "第4胸椎", "jaAlt": ["T4", "Th4"], "yomi": "だいよんきょうつい", "en": "fourth thoracic vertebra", "la": "vertebra thoracica IV",
           "parts": ["fourth thoracic vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から4番目の胸椎",
           "etym": "fourth「4番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "胸骨角（sternal angle）はおよそ第4・第5胸椎（fourth and fifth thoracic vertebrae）の間の高さ。この水平面（horizontal plane）で上縦隔（superior mediastinum）と下縦隔（inferior mediastinum）が分かれ、気管（trachea）が左右の主気管支（main bronchus）に分かれ、大動脈弓（arch of aorta）が始まって終わる。"
         },
         {
-          "id": "fifth-thoracic-vertebra", "ja": "第5胸椎", "yomi": "だいごきょうつい", "en": "fifth thoracic vertebra", "la": "vertebra thoracica V",
+          "id": "fifth-thoracic-vertebra", "ja": "第5胸椎", "jaAlt": ["T5", "Th5"], "yomi": "だいごきょうつい", "en": "fifth thoracic vertebra", "la": "vertebra thoracica V",
           "parts": ["fifth thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から5番目の胸椎",
           "etym": "fifth「5番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "典型的な胸椎（thoracic vertebrae）の形。椎体（vertebral body）はハートの形で、両わきに上下の肋骨窩（costal facet）、横突起（transverse process）に横突肋骨窩（transverse costal facet）があり、棘突起（spinous process）は長く下へ傾いて下の椎骨（vertebra）に重なる。"
         },
         {
-          "id": "sixth-thoracic-vertebra", "ja": "第6胸椎", "yomi": "だいろくきょうつい", "en": "sixth thoracic vertebra", "la": "vertebra thoracica VI",
+          "id": "sixth-thoracic-vertebra", "ja": "第6胸椎", "jaAlt": ["T6", "Th6"], "yomi": "だいろくきょうつい", "en": "sixth thoracic vertebra", "la": "vertebra thoracica VI",
           "parts": ["sixth thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から6番目の胸椎",
           "etym": "sixth「6番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
@@ -417,77 +417,77 @@
       ],
       "terms": [
         {
-          "id": "seventh-thoracic-vertebra", "ja": "第7胸椎", "yomi": "だいななきょうつい", "en": "seventh thoracic vertebra", "la": "vertebra thoracica VII",
+          "id": "seventh-thoracic-vertebra", "ja": "第7胸椎", "jaAlt": ["T7", "Th7"], "yomi": "だいななきょうつい", "en": "seventh thoracic vertebra", "la": "vertebra thoracica VII",
           "parts": ["seventh thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から7番目の胸椎",
           "etym": "seventh「7番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "腕（arm）を下ろしたとき、肩甲骨（scapula）の下角（inferior angle）はおよそ第7胸椎の棘突起（spinous process）の高さにある。胸（chest）の後弯（kyphosis）（後ろへの曲がり）の頂点もこのあたり。"
         },
         {
-          "id": "eighth-thoracic-vertebra", "ja": "第8胸椎", "yomi": "だいはちきょうつい", "en": "eighth thoracic vertebra", "la": "vertebra thoracica VIII",
+          "id": "eighth-thoracic-vertebra", "ja": "第8胸椎", "jaAlt": ["T8", "Th8"], "yomi": "だいはちきょうつい", "en": "eighth thoracic vertebra", "la": "vertebra thoracica VIII",
           "parts": ["eighth thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から8番目の胸椎",
           "etym": "eighth「8番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "横隔膜（diaphragm）の大静脈孔（caval opening）（下大静脈（inferior vena cava）が通る）は、およそ第8胸椎の高さにある。"
         },
         {
-          "id": "ninth-thoracic-vertebra", "ja": "第9胸椎", "yomi": "だいきゅうきょうつい", "en": "ninth thoracic vertebra", "la": "vertebra thoracica IX",
+          "id": "ninth-thoracic-vertebra", "ja": "第9胸椎", "jaAlt": ["T9", "Th9"], "yomi": "だいきゅうきょうつい", "en": "ninth thoracic vertebra", "la": "vertebra thoracica IX",
           "parts": ["ninth thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から9番目の胸椎",
           "etym": "ninth「9番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "胸骨体（body of sternum）と剣状突起（xiphoid process）の境（剣胸結合（xiphisternal joint））は、およそ第9胸椎の高さにある。"
         },
         {
-          "id": "tenth-thoracic-vertebra", "ja": "第10胸椎", "yomi": "だいじゅうきょうつい", "en": "tenth thoracic vertebra", "la": "vertebra thoracica X",
+          "id": "tenth-thoracic-vertebra", "ja": "第10胸椎", "jaAlt": ["T10", "Th10"], "yomi": "だいじゅうきょうつい", "en": "tenth thoracic vertebra", "la": "vertebra thoracica X",
           "parts": ["tenth thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から10番目の胸椎",
           "etym": "tenth「10番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "横隔膜（diaphragm）の食道裂孔（esophageal hiatus）（食道（esophagus）と迷走神経（vagus nerve）が通る）は、およそ第10胸椎の高さにある。椎体（vertebral body）の肋骨窩（costal facet）は上の端の半分のものだけで、第9胸椎（ninth thoracic vertebra）の下の肋骨窩と合わせて第10肋骨（tenth rib）を受ける。"
         },
         {
-          "id": "eleventh-thoracic-vertebra", "ja": "第11胸椎", "yomi": "だいじゅういちきょうつい", "en": "eleventh thoracic vertebra", "la": "vertebra thoracica XI",
+          "id": "eleventh-thoracic-vertebra", "ja": "第11胸椎", "jaAlt": ["T11", "Th11"], "yomi": "だいじゅういちきょうつい", "en": "eleventh thoracic vertebra", "la": "vertebra thoracica XI",
           "parts": ["eleventh thoracic vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から11番目の胸椎",
           "etym": "eleventh「11番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "椎体（vertebral body）の肋骨窩（costal facet）は第11肋骨（eleventh rib）のための1つだけで、横突起（transverse process）に横突肋骨窩（transverse costal facet）が無い（浮遊肋（floating ribs）は横突起と関節（joint）しない）。"
         },
         {
-          "id": "twelfth-thoracic-vertebra", "ja": "第12胸椎", "yomi": "だいじゅうにきょうつい", "en": "twelfth thoracic vertebra", "la": "vertebra thoracica XII",
+          "id": "twelfth-thoracic-vertebra", "ja": "第12胸椎", "jaAlt": ["T12", "Th12"], "yomi": "だいじゅうにきょうつい", "en": "twelfth thoracic vertebra", "la": "vertebra thoracica XII",
           "parts": ["twelfth thoracic vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から12番目の胸椎",
           "etym": "twelfth「12番目の」＋ thoracic「胸の」（ギリシャ語 thorax「胸」）＋ vertebra「椎骨」",
           "note": "最後の胸椎（thoracic vertebrae）。第12肋骨（twelfth rib）とだけ関節（joint）し、横突肋骨窩（transverse costal facet）が無い。下関節突起（inferior articular process）は腰椎（lumbar vertebrae）の形で、胸椎と腰椎の移り目。横隔膜（diaphragm）の大動脈裂孔（aortic hiatus）と腹腔動脈（celiac trunk）の起始（origin）は、およそこの高さ。"
         },
         {
-          "id": "first-lumbar-vertebra", "ja": "第1腰椎", "yomi": "だいいちようつい", "en": "first lumbar vertebra", "la": "vertebra lumbalis I",
+          "id": "first-lumbar-vertebra", "ja": "第1腰椎", "jaAlt": ["L1"], "yomi": "だいいちようつい", "en": "first lumbar vertebra", "la": "vertebra lumbalis I",
           "parts": ["first lumbar vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から1番目の腰椎",
           "etym": "first「1番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
           "note": "幽門平面（transpyloric plane）（頚切痕（jugular notch）と恥骨結合（pubic symphysis）の上縁（superior border）の中点を通る水平面（horizontal plane））はおよそ第1腰椎の高さで、幽門（pylorus）・膵頚（neck of pancreas）・腎門（renal hilum）が並ぶ。成人の脊髄（spinal cord）の下端（inferior end）（脊髄円錐（conus medullaris））は第1〜第2腰椎（first to second lumbar vertebrae）の高さ。"
         },
         {
-          "id": "second-lumbar-vertebra", "ja": "第2腰椎", "yomi": "だいにようつい", "en": "second lumbar vertebra", "la": "vertebra lumbalis II",
+          "id": "second-lumbar-vertebra", "ja": "第2腰椎", "jaAlt": ["L2"], "yomi": "だいにようつい", "en": "second lumbar vertebra", "la": "vertebra lumbalis II",
           "parts": ["second lumbar vertebra"], "level": 3, "from": [-0.4, 0.25, -1],
           "kanji": "上から2番目の腰椎",
           "etym": "second「2番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
           "note": "腎動脈（renal artery）・腎静脈（renal vein）は、およそ第1〜第2腰椎（first to second lumbar vertebrae）の高さで腎門（renal hilum）に出入りする。横隔膜（diaphragm）の右脚（right crus）は第1〜第3腰椎（first to third lumbar vertebrae）、左脚（left crus）は第1〜第2腰椎の椎体（vertebral body）から起こる。"
         },
         {
-          "id": "third-lumbar-vertebra", "ja": "第3腰椎", "yomi": "だいさんようつい", "en": "third lumbar vertebra", "la": "vertebra lumbalis III",
+          "id": "third-lumbar-vertebra", "ja": "第3腰椎", "jaAlt": ["L3"], "yomi": "だいさんようつい", "en": "third lumbar vertebra", "la": "vertebra lumbalis III",
           "parts": ["third lumbar vertebra"], "level": 3,
           "kanji": "上から3番目の腰椎",
           "etym": "third「3番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
           "note": "肋骨突起（costal process）が長い腰椎（lumbar vertebrae）。肋骨下平面（subcostal plane）（肋骨弓（costal arch）の最も低い所＝第10肋軟骨（tenth costal cartilage）を通る）はおよそ第3腰椎の高さで、下腸間膜動脈（inferior mesenteric artery）はこの高さで腹大動脈（abdominal aorta）から出る。臍（umbilicus）はふつう第3・第4腰椎（third and fourth lumbar vertebrae）の間の高さ。腰椎の部位（region）のレッスンは、この椎骨（vertebra）の上で示している。"
         },
         {
-          "id": "fourth-lumbar-vertebra", "ja": "第4腰椎", "yomi": "だいよんようつい", "en": "fourth lumbar vertebra", "la": "vertebra lumbalis IV",
+          "id": "fourth-lumbar-vertebra", "ja": "第4腰椎", "jaAlt": ["L4"], "yomi": "だいよんようつい", "en": "fourth lumbar vertebra", "la": "vertebra lumbalis IV",
           "parts": ["fourth lumbar vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から4番目の腰椎",
           "etym": "fourth「4番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
           "note": "肋骨突起（costal process）が最も長い腰椎（lumbar vertebrae）（第3腰椎（third lumbar vertebra）とする本もある）。左右の腸骨稜（iliac crest）のいちばん高い所を結ぶ線（ヤコビー線（supracristal line））がこの棘突起（spinous process）の高さを通り、腰椎穿刺（lumbar puncture）（ふつう第3・第4腰椎（third and fourth lumbar vertebrae）の間）の目印になる。腹大動脈（abdominal aorta）はおよそこの高さで左右の総腸骨動脈（common iliac artery）に分かれる。"
         },
         {
-          "id": "fifth-lumbar-vertebra", "ja": "第5腰椎", "yomi": "だいごようつい", "en": "fifth lumbar vertebra", "la": "vertebra lumbalis V",
+          "id": "fifth-lumbar-vertebra", "ja": "第5腰椎", "jaAlt": ["L5"], "yomi": "だいごようつい", "en": "fifth lumbar vertebra", "la": "vertebra lumbalis V",
           "parts": ["fifth lumbar vertebra"], "level": 2, "from": [-0.4, 0.25, -1],
           "kanji": "上から5番目の腰椎",
           "etym": "fifth「5番目の」＋ lumbar「腰の」（ラテン語 lumbus「腰」）＋ vertebra「椎骨」",
@@ -584,7 +584,7 @@
           "note": "軸椎（axis）の椎体（vertebral body）から上へ突き出す、歯（tooth）のような突起（process）。環椎（atlas）の前弓（anterior arch）の後ろにはまり、首（neck）を左右に回す軸になる。"
         },
         {
-          "id": "vertebra-prominens", "ja": "隆椎", "jaAlt": ["第7頚椎"], "yomi": "りゅうつい", "en": "vertebra prominens", "enAlt": ["seventh cervical vertebra"], "la": "vertebra prominens",
+          "id": "vertebra-prominens", "ja": "隆椎", "jaAlt": ["第7頚椎", "C7"], "yomi": "りゅうつい", "en": "vertebra prominens", "enAlt": ["seventh cervical vertebra"], "la": "vertebra prominens",
           "parts": ["seventh cervical vertebra"], "level": 2,
           "kanji": "隆（たかく盛り上がる）椎骨",
           "etym": "prominens ← ラテン語「突き出た」→ 英語 prominent",
@@ -1828,7 +1828,7 @@
           "note": "人体で最も長い骨（bone）（身長の約1/4）。股関節（hip joint）で寛骨（hip bone）と、膝関節（knee joint）で脛骨（tibia）と関節（joint）をつくる。頚（neck）は体に対して120〜130°の角度で内上へ曲がり（頚体角（neck-shaft angle））、体は外上から内下（inferomedial）へ想像以上に傾いて立つ。"
         },
         {
-          "id": "patella", "ja": "膝蓋骨", "yomi": "しつがいこつ", "en": "patella", "la": "patella",
+          "id": "patella", "ja": "膝蓋骨", "jaAlt": ["膝のお皿"], "yomi": "しつがいこつ", "en": "patella", "la": "patella",
           "parts": ["patella"], "fma": "FMA24485", "level": 1,
           "kanji": "膝の蓋（ふた）＝ひざのお皿",
           "etym": "patella ← ラテン語 patera「平たい皿」の縮小形",
@@ -1886,7 +1886,7 @@
           "note": "脛骨（tibia）・腓骨（fibula）と足関節（ankle joint）（距腿関節（ankle joint））をつくる骨。立つと全身（whole body）の体重がかかる。上の距骨滑車は前が広いので、足首（ankle）を背屈（dorsiflexion）すると内果（medial malleolus）と外果（lateral malleolus）の間にしっかりはまって安定し、底屈（plantar flexion）するとゆるむ（ねんざは底屈で起こりやすい）。"
         },
         {
-          "id": "calcaneus", "ja": "踵骨", "yomi": "しょうこつ", "en": "calcaneus", "la": "calcaneus",
+          "id": "calcaneus", "ja": "踵骨", "jaAlt": ["かかと"], "yomi": "しょうこつ", "en": "calcaneus", "la": "calcaneus",
           "parts": ["calcaneus"], "level": 2,
           "kanji": "踵＝かかと",
           "etym": "calcaneus ← ラテン語 calx「かかと」",
@@ -2355,7 +2355,7 @@
           "note": "脛骨（tibia）の後面（posterior surface）の上部を斜めに走る線。ヒラメ筋（soleus）が起こる。"
         },
         {
-          "id": "medial-malleolus", "ja": "内果", "yomi": "ないか", "en": "medial malleolus", "la": "malleolus medialis",
+          "id": "medial-malleolus", "ja": "内果", "jaAlt": ["内くるぶし", "うちくるぶし"], "yomi": "ないか", "en": "medial malleolus", "la": "malleolus medialis",
           "of": "tibia", "level": 1,
           "kanji": "内側の果（木の実のような丸い出っぱり）",
           "etym": "malleolus ← ラテン語「小さな槌（つち）」(malleus 槌)",
@@ -2372,7 +2372,7 @@
           "note": "腓骨頭（head of fibula）の下の細い部分。総腓骨神経（common fibular nerve）が巻きつくように通り、ここを圧迫すると足首（ankle）が上がらなくなる（下垂足（foot drop））。"
         },
         {
-          "id": "lateral-malleolus", "ja": "外果", "yomi": "がいか", "en": "lateral malleolus", "la": "malleolus lateralis",
+          "id": "lateral-malleolus", "ja": "外果", "jaAlt": ["外くるぶし", "そとくるぶし"], "yomi": "がいか", "en": "lateral malleolus", "la": "malleolus lateralis",
           "of": "fibula", "level": 1,
           "kanji": "外側の果",
           "note": "腓骨（fibula）の下端（inferior end）の突出。外くるぶし（lateral malleolus）。内果（medial malleolus）より約1cm低く、後ろにある。足（foot）を強く内反（inversion）すると、靱帯（ligament）に引かれて先から約1cm上で折れることがある。"

@@ -250,6 +250,44 @@
       ]
     },
     {
+      "id": "tis-osteon",
+      "title": "緻密質の中の骨単位",
+      "intro": [
+        "骨（bone）の外側（lateral）の緻密質（compact bone）は、骨単位（osteon）という細い円柱が、骨の長い向きにそろって束になったもの。まん中の中心管（central canal）を血管（blood vessel）と神経（nerve）が通り、まわりを骨層板（lamella of bone）が年輪のように囲む。",
+        "骨の外から入った血管は、貫通管（perforating canal）を横に通って中心管へつながる。海綿質（spongy bone）には、ふつう骨単位が無く、骨梁（trabeculae）の表面の血管から直に養われる。"
+      ],
+      "terms": [
+        {
+          "id": "osteon", "ja": "骨単位", "jaAlt": ["オステオン"], "yomi": "こつたんい", "en": "osteon", "enAlt": ["haversian system"],
+          "plate": "compact-bone", "level": 1,
+          "kanji": "骨の基本の単位",
+          "etym": "ギリシャ語 osteon（骨）",
+          "note": "緻密質（compact bone）の基本の単位。血管（blood vessel）と神経（nerve）の通る中心管（central canal）を、骨層板（lamella of bone）が同心円に囲む細長い円柱で、直径は約0.2mm。骨（bone）の長い向きにそろって並び、曲げやねじれに耐える。古い骨単位は、生涯をとおして新しいものに置きかわる。"
+        },
+        {
+          "id": "central-canal-of-osteon", "ja": "骨単位の中心管", "jaAlt": ["ハバース管"], "yomi": "こつたんいのちゅうしんかん", "en": "central canal of osteon", "enAlt": ["haversian canal"],
+          "plate": "compact-bone", "level": 2,
+          "kanji": "中心を通る管",
+          "etym": "central（中心の）＋ canal（管）",
+          "note": "骨単位（osteon）のまん中を縦に通る管。細い血管（blood vessel）と神経（nerve）が通り、骨細胞（osteocyte）を養う。イギリスの医師ハバースの名からハバース管ともいう。脊髄（spinal cord）の中心管（central canal）とは別。"
+        },
+        {
+          "id": "lamella-of-bone", "ja": "骨層板", "yomi": "こつそうばん", "en": "lamella of bone", "enAlt": ["bone lamella"],
+          "plate": "compact-bone", "level": 2,
+          "kanji": "骨の層の板",
+          "etym": "ラテン語 lamella（薄い板）",
+          "note": "骨（bone）の基質が、厚さ数μmの薄い層になったもの。骨単位（osteon）では中心管（central canal）を同心円に囲む。膠原線維（collagen fiber）の向きが層ごとに変わるので、合板のように強い。層の間の小さな穴（骨小腔）に骨細胞（osteocyte）が入る。"
+        },
+        {
+          "id": "perforating-canal", "ja": "貫通管", "jaAlt": ["フォルクマン管"], "yomi": "かんつうかん", "en": "perforating canal", "enAlt": ["volkmann canal"],
+          "plate": "compact-bone", "level": 3,
+          "kanji": "貫いて通る管",
+          "etym": "perforate（穴をあける）",
+          "note": "骨（bone）の表面や髄腔から、中心管（central canal）へ横につながる管。血管（blood vessel）と神経（nerve）を通す。骨層板（lamella of bone）に囲まれていないのが中心管とのちがい。ドイツの解剖学者フォルクマンの名からフォルクマン管ともいう。"
+        }
+      ]
+    },
+    {
       "id": "tis-blood",
       "title": "血液",
       "intro": [
@@ -314,6 +352,49 @@
       ]
     },
     {
+      "id": "tis-sarcomere",
+      "title": "筋節と筋の縮み方",
+      "intro": [
+        "骨格筋（skeletal muscle）の線維（fiber）の中には、筋原線維がぎっしり並ぶ。筋原線維は、Z線（z disc）からZ線までの筋節（sarcomere）が縦につながったもの。太いミオシンフィラメント（myosin filament）のある所が暗く（A帯）、細いアクチンフィラメント（actin filament）だけの所が明るく（I帯）見えるので、横紋になる。",
+        "筋（muscle）が縮むとき、2種類のフィラメントの長さは変わらず、アクチンがミオシンの間へ滑りこんで筋節が短くなる（滑り説）。A帯の幅は変わらず、I帯とH帯がせまくなる。合図は、筋小胞体から出るカルシウムイオン。"
+      ],
+      "terms": [
+        {
+          "id": "sarcomere", "ja": "筋節", "jaAlt": ["サルコメア"], "yomi": "きんせつ", "en": "sarcomere",
+          "plate": "sarcomere", "level": 1,
+          "kanji": "筋の節",
+          "etym": "sarco-（肉・筋）＋ -mere（部分）",
+          "note": "横紋筋（striated muscle）が縮むときの、いちばん小さな単位。となり合うZ線（z disc）の間で、長さは約2〜2.5μm。アクチンがミオシンの間へ滑りこむと短くなる。筋（muscle）の全体の縮みは、縦につながった多くの筋節の縮みを足したもの。"
+        },
+        {
+          "id": "z-disc", "ja": "Z線", "jaAlt": ["Z帯"], "yomi": "ぜっとせん", "en": "z disc", "enAlt": ["z line"],
+          "plate": "sarcomere", "level": 2,
+          "kanji": "ドイツ語 Zwischenscheibe（間の円板）の頭文字",
+          "etym": "ドイツ語 Zwischenscheibe（間の円板）",
+          "note": "筋節（sarcomere）の両端の境。アクチンフィラメント（actin filament）の端が付く。I帯のまん中に見える。筋（muscle）が縮むと、となりのZ線との間がせまくなる。"
+        },
+        {
+          "id": "actin-filament", "ja": "アクチンフィラメント", "yomi": "あくちんふぃらめんと", "en": "actin filament", "enAlt": ["thin filament"],
+          "plate": "sarcomere", "level": 2,
+          "etym": "actin ← ラテン語 actus（動き）",
+          "note": "筋節（sarcomere）の細いフィラメント。球の形のアクチンが、二重のらせんにつながる。片方の端がZ線（z disc）に付く。上にトロポミオシンとトロポニンがのり、カルシウムイオンがトロポニンに付くとミオシンと結合できるようになる。"
+        },
+        {
+          "id": "myosin-filament", "ja": "ミオシンフィラメント", "yomi": "みおしんふぃらめんと", "en": "myosin filament", "enAlt": ["thick filament"],
+          "plate": "sarcomere", "level": 2,
+          "etym": "myosin ← ギリシャ語 mys（筋）",
+          "note": "筋節（sarcomere）のまん中の太いフィラメント。横に出た頭がアクチンに付き、ATPのエネルギーで首（neck）を振ってアクチンを筋節のまん中へ引く。長さは変わらないので、A帯の幅は縮んでも同じ。"
+        },
+        {
+          "id": "m-line", "ja": "M線", "yomi": "えむせん", "en": "m line", "enAlt": ["m band"],
+          "plate": "sarcomere", "level": 3,
+          "kanji": "ドイツ語 Mittelscheibe（まん中の円板）の頭文字",
+          "etym": "ドイツ語 Mittelscheibe（まん中の円板）",
+          "note": "筋節（sarcomere）のちょうどまん中の線。ミオシンフィラメント（myosin filament）どうしをつないで、並びを保つ。両側（bilateral）へ、アクチンのとどかないH帯が広がる。"
+        }
+      ]
+    },
+    {
       "id": "tis-neuron",
       "title": "神経細胞",
       "intro": [
@@ -337,7 +418,7 @@
           "note": "神経細胞体（cell body）から1本だけ出る長い突起（process）で、信号を遠くへ伝える（出力）。神経突起とも言い、髄鞘（myelin sheath）などの鞘と合わせて神経線維（nerve fiber）と言う。長いものは1m を超える（脊髄（spinal cord）から足（foot）の指（toe）へ）。細胞体（cell body）から出る所が軸索小丘。"
         },
         {
-          "id": "myelin-sheath", "ja": "髄鞘", "yomi": "ずいしょう", "en": "myelin sheath", "la": "stratum myelini", "plate": "neuron", "level": 1,
+          "id": "myelin-sheath", "ja": "髄鞘", "jaAlt": ["ミエリン"], "yomi": "ずいしょう", "en": "myelin sheath", "la": "stratum myelini", "plate": "neuron", "level": 1,
           "kanji": "髄（脂の多い白い物質）の鞘", "etym": "ギリシャ語 myelos（髄）",
           "note": "軸索（axon）を何重にも巻いた、脂質の多い膜（membrane）。ミエリン鞘とも言う。電気を通しにくく（絶縁）、信号がランビエ絞輪（node of ranvier）から次の絞輪へ跳んで速く伝わる（跳躍伝導）。末梢ではシュワン細胞（schwann cell）、中枢（center）では稀突起膠細胞（oligodendrocyte）がつくる。髄鞘のある線維（fiber）を有髄線維と言う。"
         },
@@ -354,12 +435,12 @@
         {
           "id": "axon-terminal", "ja": "軸索終末", "yomi": "じくさくしゅうまつ", "en": "axon terminal", "enAlt": ["terminal bouton", "nerve ending"], "plate": "neuron", "level": 1,
           "kanji": "軸索の終わり", "etym": "terminal（終わりの）",
-          "note": "軸索（axon）の先が枝分かれした末端のふくらみ（終末ボタン）。神経終末とも言う。中のシナプス小胞に神経伝達物質を入れる。"
+          "note": "軸索（axon）の先が枝分かれした末端のふくらみ（終末ボタン）。神経終末とも言う。中のシナプス小胞（synaptic vesicle）に神経伝達物質を入れる。"
         },
         {
           "id": "synapse", "ja": "シナプス", "yomi": "しなぷす", "en": "synapse", "la": "synapsis", "plate": "neuron", "level": 1,
           "etym": "ギリシャ語 synapsis（つなぎ合わせ）",
-          "note": "神経細胞（neuron）が次の細胞（cell）（神経細胞・筋（muscle）・腺（gland））へ信号を渡すつなぎ目。軸索終末（axon terminal）からごく狭いすき間（シナプス間隙）へ神経伝達物質（アセチルコリン（acetylcholine）など）を出し、相手の受容体が受け取る。信号は一方向にだけ伝わる。"
+          "note": "神経細胞（neuron）が次の細胞（cell）（神経細胞・筋（muscle）・腺（gland））へ信号を渡すつなぎ目。軸索終末（axon terminal）からごく狭いすき間（シナプス間隙（synaptic cleft））へ神経伝達物質（アセチルコリン（acetylcholine）など）を出し、相手の受容体が受け取る。信号は一方向にだけ伝わる。"
         }
       ]
     },
@@ -377,12 +458,12 @@
           "note": "神経組織（nervous tissue）の中で信号を伝える細胞（cell）。ニューロン（neuron）とも言う。神経細胞体（cell body）・樹状突起（dendrite）・軸索（axon）からなる。ふつう分裂して増えない。"
         },
         {
-          "id": "astrocyte", "ja": "星状膠細胞", "yomi": "せいじょうこうさいぼう", "en": "astrocyte", "la": "astrocytus", "plate": "neuroglia-cns", "level": 1,
+          "id": "astrocyte", "ja": "星状膠細胞", "jaAlt": ["アストロサイト"], "yomi": "せいじょうこうさいぼう", "en": "astrocyte", "la": "astrocytus", "plate": "neuroglia-cns", "level": 1,
           "kanji": "星の形の膠細胞", "etym": "ギリシャ語 astron（星）＋cyte",
           "note": "中枢神経系で最も多い神経膠細胞。星のように突起（process）をのばし、毛細血管（capillary）に終足を付けて血液脳関門（BBB）を支え、神経細胞（neuron）に栄養を渡し、まわりのイオンや伝達物質を整える。アストロサイトとも言う。"
         },
         {
-          "id": "oligodendrocyte", "ja": "稀突起膠細胞", "yomi": "きとっきこうさいぼう", "en": "oligodendrocyte", "la": "oligodendrocytus", "plate": "neuroglia-cns", "level": 1,
+          "id": "oligodendrocyte", "ja": "稀突起膠細胞", "jaAlt": ["オリゴデンドロサイト"], "yomi": "きとっきこうさいぼう", "en": "oligodendrocyte", "la": "oligodendrocytus", "plate": "neuroglia-cns", "level": 1,
           "kanji": "突起の少ない（稀な）膠細胞", "etym": "ギリシャ語 oligos（少ない）＋dendron（木）＋cyte",
           "note": "中枢神経系の髄鞘（myelin sheath）をつくる神経膠細胞。1つの細胞（cell）が数本の突起（process）で、何本もの軸索（axon）に髄鞘をつくる（末梢のシュワン細胞（schwann cell）は1本の1節だけ）。乏突起膠細胞・オリゴデンドロサイトとも言う。"
         },
@@ -400,6 +481,72 @@
           "id": "satellite-cell", "ja": "衛星細胞", "yomi": "えいせいさいぼう", "en": "satellite cell", "enAlt": ["satellite glial cell"], "la": "gliocytus ganglii", "plate": "neuroglia-pns", "level": 2,
           "kanji": "衛星のように囲む細胞", "etym": "satellite ← ラテン語 satelles（お供）",
           "note": "末梢神経系の神経節（ganglion）（脊髄神経節（spinal ganglion）・自律神経節）で、神経細胞体（cell body）のまわりを1層で囲む平たい神経膠細胞。神経細胞（neuron）を守り、まわりの環境を整える。外套細胞とも言う。骨格筋（skeletal muscle）の筋衛星細胞（筋（muscle）の幹細胞（stem cell））とは別のもの。"
+        }
+      ]
+    },
+    {
+      "id": "tis-neuromuscular",
+      "title": "神経と筋のつながり",
+      "intro": [
+        "脊髄（spinal cord）の前角（anterior horn）の運動ニューロン（motor neuron）は、軸索（axon）を筋まで伸ばし、筋線維と神経筋接合部（neuromuscular junction）でつながる。信号が着くと、シナプス小胞（synaptic vesicle）からアセチルコリン（acetylcholine）が出て、運動終板（motor end plate）の受容体に付き、筋線維に活動電位が起こる。",
+        "筋（muscle）の中には、伸びを感じる筋紡錘（muscle spindle）もある。筋が急に伸ばされると筋紡錘から脊髄へ信号が行き、同じ筋の運動ニューロンを直に興奮（excitation）させて縮ませる（伸張反射）。膝蓋腱反射（patellar reflex）はその代表で、間にシナプス（synapse）が1つしかない。"
+      ],
+      "terms": [
+        {
+          "id": "motor-neuron", "ja": "運動ニューロン", "jaAlt": ["運動神経細胞"], "yomi": "うんどうにゅーろん", "en": "motor neuron", "enAlt": ["motoneuron"],
+          "plate": "motor-unit", "level": 1,
+          "kanji": "運動の指令を伝える神経細胞",
+          "etym": "motor（動かす）＋ neuron（神経細胞）",
+          "note": "筋（muscle）へ指令を送る神経細胞（neuron）。脊髄（spinal cord）の前角（anterior horn）と脳幹（brainstem）の運動核にあって筋に直につながるものを下位運動ニューロン、大脳皮質（cerebral cortex）からそこまでを上位運動ニューロンという。下位が傷つくと弛緩性麻痺（腱反射は消える）、上位が傷つくと痙性麻痺（腱反射は強まる）になる。"
+        },
+        {
+          "id": "motor-unit", "ja": "運動単位", "yomi": "うんどうたんい", "en": "motor unit",
+          "plate": "motor-unit", "level": 1,
+          "kanji": "運動の単位",
+          "etym": "motor（動かす）＋ unit（単位）",
+          "note": "1つの運動ニューロン（motor neuron）と、それがつながる筋線維をまとめたもの。同じ単位の筋線維は、いっしょに縮む。細かく動かす外眼筋（extraocular muscles）では1つのニューロン（neuron）に約10本、大きな力を出す下肢（lower limb）の筋（muscle）では1000本をこえる。"
+        },
+        {
+          "id": "neuromuscular-junction", "ja": "神経筋接合部", "yomi": "しんけいきんせつごうぶ", "en": "neuromuscular junction",
+          "plate": "neuromuscular-junction", "level": 1,
+          "kanji": "神経と筋が接合する所",
+          "etym": "neuro-（神経）＋ muscular（筋の）＋ junction（つなぎ目）",
+          "note": "運動神経の終末と骨格筋（skeletal muscle）の線維（fiber）の間のシナプス（synapse）。伝えるのはアセチルコリン（acetylcholine）で、すぐにアセチルコリンエステラーゼが分解する。重症筋無力症では、受容体への自己抗体で伝わりにくくなり、筋（muscle）が疲れやすくなる。"
+        },
+        {
+          "id": "motor-end-plate", "ja": "運動終板", "yomi": "うんどうしゅうばん", "en": "motor end plate",
+          "plate": "neuromuscular-junction", "level": 2,
+          "kanji": "運動神経の終わりの板",
+          "etym": "end（終わり）＋ plate（板）",
+          "note": "神経筋接合部（neuromuscular junction）の、筋線維の側の膜（membrane）。深いひだ（fold）になって面積を広げ、アセチルコリン（acetylcholine）の受容体が集まる。ここに生じた終板電位から、筋線維の活動電位が起こる。"
+        },
+        {
+          "id": "synaptic-vesicle", "ja": "シナプス小胞", "yomi": "しなぷすしょうほう", "en": "synaptic vesicle",
+          "plate": "neuromuscular-junction", "level": 2,
+          "kanji": "シナプスの小さな胞（ふくろ）",
+          "etym": "vesicle ← ラテン語 vesicula（小さなふくろ）",
+          "note": "軸索終末（axon terminal）の中の、神経伝達物質が入った小さなふくろ。活動電位が着いてカルシウムイオンが入ると、膜（membrane）に合わさって中身をシナプス間隙（synaptic cleft）へ出す（開口放出）。ボツリヌス毒素はこれを止める。"
+        },
+        {
+          "id": "synaptic-cleft", "ja": "シナプス間隙", "yomi": "しなぷすかんげき", "en": "synaptic cleft",
+          "plate": "neuromuscular-junction", "level": 2,
+          "kanji": "シナプスのすき間",
+          "etym": "cleft（裂け目）",
+          "note": "軸索終末（axon terminal）と相手の細胞（cell）の間の、数十nmのすき間。電気の信号はここを越えられないので、神経伝達物質が広がって伝える。そのぶん伝わるのが少し遅れる（シナプス遅延）。"
+        },
+        {
+          "id": "muscle-spindle", "ja": "筋紡錘", "yomi": "きんぼうすい", "en": "muscle spindle", "enAlt": ["neuromuscular spindle"],
+          "plate": "muscle-spindle", "level": 1,
+          "kanji": "筋の中の紡錘（糸をつむぐ道具）の形のもの",
+          "etym": "spindle（紡錘）",
+          "note": "骨格筋（skeletal muscle）の中にある、長さ数mmの紡錘形の感覚器。被膜の中に錘内筋線維（intrafusal muscle fiber）があり、筋（muscle）の長さと伸びる速さを感じる。急に伸ばされると、Ia群線維が脊髄（spinal cord）へ信号を送って伸張反射（膝蓋腱反射（patellar reflex）など）が起こる。"
+        },
+        {
+          "id": "intrafusal-muscle-fiber", "ja": "錘内筋線維", "yomi": "すいないきんせんい", "en": "intrafusal muscle fiber", "enAlt": ["intrafusal fiber"],
+          "plate": "muscle-spindle", "level": 3,
+          "kanji": "紡錘の中の筋線維",
+          "etym": "intra-（中の）＋ fusal ← ラテン語 fusus（紡錘）",
+          "note": "筋紡錘（muscle spindle）の中の細い筋線維。まん中に核（nucleus）が集まる核袋線維と、核が1列に並ぶ核鎖線維がある。両端だけが縮み、γ運動ニューロン（motor neuron）の指令で張りを整えて、筋（muscle）が縮んだときも感度を保つ。"
         }
       ]
     },
@@ -466,6 +613,145 @@
           "id": "third-degree-burn", "ja": "Ⅲ度熱傷", "yomi": "さんどねっしょう", "en": "third degree burn", "enAlt": ["full thickness burn"], "plate": "burn-depth", "level": 1,
           "kanji": "3番目（最も深い）の熱傷",
           "note": "皮膚（skin）の全層がこわれ、皮下組織（subcutaneous tissue）まで達した熱傷。白〜黒っぽく乾いて硬く、神経終末もこわれるので痛みが無い（知覚脱失）。皮膚が再生しないので、小さいもの以外は植皮が必要。感染しやすい。"
+        }
+      ]
+    },
+    {
+      "id": "tis-implantation",
+      "title": "受精から着床まで",
+      "intro": [
+        "受精（fertilization）は、ふつう卵管膨大部（ampulla of uterine tube）で起こる。受精卵は卵割で細胞（cell）の数を増やしながら卵管（uterine tube）を運ばれ、受精後3〜4日に桑実胚として子宮（uterus）に着く。5日ごろ中に腔ができて胚盤胞（blastocyst）になり、6〜7日に子宮内膜（endometrium）にもぐりこみ始める（着床（implantation））。",
+        "胚盤胞の外側（lateral）の栄養膜（trophoblast）は胎盤（placenta）に、中の内細胞塊（inner cell mass）は胚（体）になる。2週目に内細胞塊は、胚盤葉上層（epiblast）と胚盤葉下層（hypoblast）の2層の板（二層胚盤）になる。上層の側に羊膜腔（amniotic cavity）、下層の側に卵黄嚢（yolk sac）ができる。"
+      ],
+      "terms": [
+        {
+          "id": "fertilization", "ja": "受精", "yomi": "じゅせい", "en": "fertilization", "enAlt": ["fertilisation"],
+          "plate": "implantation", "level": 1,
+          "kanji": "精子を受け入れること",
+          "etym": "fertile（実りのある）",
+          "note": "卵子と精子（sperm）が合わさって1つの細胞（cell）（受精卵）になること。ふつう卵管膨大部（ampulla of uterine tube）で、排卵から24時間以内に起こる。染色体が23本ずつ合わさって46本になり、性も決まる。受精の日から数えた週数が胎齢で、妊娠週数より2週少ない。"
+        },
+        {
+          "id": "blastocyst", "ja": "胚盤胞", "yomi": "はいばんほう", "en": "blastocyst",
+          "plate": "implantation", "level": 1,
+          "kanji": "胚の盤（板）ができる胞（ふくろ）",
+          "etym": "blasto-（芽）＋ cyst（袋）",
+          "note": "受精後5日ごろの胚。中に液のたまった腔があり、外側（lateral）を栄養膜（trophoblast）が囲み、片側に内細胞塊（inner cell mass）がかたまる。透明帯から抜け出して、子宮内膜（endometrium）に着床（implantation）する。"
+        },
+        {
+          "id": "inner-cell-mass", "ja": "内細胞塊", "jaAlt": ["胚結節"], "yomi": "ないさいぼうかい", "en": "inner cell mass", "enAlt": ["embryoblast"],
+          "plate": "implantation", "level": 2,
+          "kanji": "内側の細胞の塊",
+          "etym": "inner（内側の）＋ mass（塊）",
+          "note": "胚盤胞（blastocyst）の中の片側にかたまる細胞（cell）。胚（体）になる。着床（implantation）のころ、胚盤葉上層（epiblast）と胚盤葉下層（hypoblast）の2層に分かれる。ES細胞は、ここから取り出して育てた細胞。"
+        },
+        {
+          "id": "trophoblast", "ja": "栄養膜", "jaAlt": ["栄養芽層"], "yomi": "えいようまく", "en": "trophoblast",
+          "plate": "implantation", "level": 2,
+          "kanji": "栄養を取る膜",
+          "etym": "tropho-（栄養）＋ -blast（芽・もとの細胞）",
+          "note": "胚盤胞（blastocyst）の外側（lateral）を囲む細胞（cell）の層。子宮内膜（endometrium）にもぐりこみ、胎盤（placenta）の胎児（fetus）の側（絨毛（villi））になる。外側の合胞体栄養膜はヒト絨毛性ゴナドトロピン（hCG）を出し、妊娠検査薬はこれを調べる。"
+        },
+        {
+          "id": "implantation", "ja": "着床", "yomi": "ちゃくしょう", "en": "implantation",
+          "plate": "implantation", "level": 1,
+          "kanji": "床（子宮内膜）に着く",
+          "etym": "in-（中へ）＋ plant（植える）",
+          "note": "胚盤胞（blastocyst）が子宮内膜（endometrium）にもぐりこむこと。受精後6〜7日に始まり、12日ごろには内膜の中にすっかり埋まる。ふつうは子宮体（body of uterus）の上部の後壁（posterior wall）か前壁（anterior wall）に着く。子宮腔（uterine cavity）の外に着くと異所性妊娠で、卵管膨大部（ampulla of uterine tube）に多い。"
+        },
+        {
+          "id": "epiblast", "ja": "胚盤葉上層", "yomi": "はいばんようじょうそう", "en": "epiblast",
+          "plate": "implantation", "level": 2,
+          "kanji": "胚盤の上の層",
+          "etym": "epi-（上の）＋ -blast（芽）",
+          "note": "二層胚盤の上（背側（dorsal））の層。羊膜腔（amniotic cavity）に面する。3週目に、この細胞（cell）が原始線条から入りこんで中胚葉（mesoderm）と内胚葉（endoderm）をつくり、残りが外胚葉（ectoderm）になる。体の3つの胚葉は、すべてここからできる。"
+        },
+        {
+          "id": "hypoblast", "ja": "胚盤葉下層", "yomi": "はいばんようかそう", "en": "hypoblast",
+          "plate": "embryo-folding", "level": 3,
+          "kanji": "胚盤の下の層",
+          "etym": "hypo-（下の）＋ -blast（芽）",
+          "note": "二層胚盤の下（腹側（ventral））の層。卵黄嚢（yolk sac）の内面（internal surface）をおおう。3週目に内胚葉（endoderm）に置きかわり、胚の体そのものにはほとんど残らない。"
+        },
+        {
+          "id": "amniotic-cavity", "ja": "羊膜腔", "yomi": "ようまくくう", "en": "amniotic cavity",
+          "plate": "embryo-folding", "level": 2,
+          "kanji": "羊膜に囲まれた腔",
+          "etym": "ギリシャ語 amnion（子羊・胎児の膜）",
+          "note": "羊膜に囲まれ、羊水で満たされた腔。受精後8日ごろに胚盤葉上層（epiblast）の側にでき、折りたたみのあとは胚の全体を包む。羊水は衝撃をやわらげ、胎児（fetus）が動けるようにする。羊水の検査で胎児の染色体を調べられる。"
+        }
+      ]
+    },
+    {
+      "id": "tis-germ-layers",
+      "title": "三胚葉と神経管・体節",
+      "intro": [
+        "胎齢3週に、胚盤葉上層（epiblast）の細胞（cell）が原始線条から入りこんで、外胚葉（ectoderm）・中胚葉（mesoderm）・内胚葉（endoderm）の3層（三胚葉）になる。体のすべての組織（tissue）と器官（organ）は、この3つのどれかからできる。",
+        "外胚葉のまん中は、脊索（notochord）からの合図で厚くなって神経板（neural plate）になる。くぼんで神経溝になり、閉じて神経管（neural tube）（脳（brain）と脊髄（spinal cord））になる。そのとき離れた細胞が神経堤（neural crest）で、体のあちこちへ移動する。神経管の両わきの中胚葉は、節に分かれて体節（somite）になる。"
+      ],
+      "terms": [
+        {
+          "id": "ectoderm", "ja": "外胚葉", "yomi": "がいはいよう", "en": "ectoderm",
+          "plate": "embryo-folding", "level": 1,
+          "kanji": "外側の胚葉",
+          "etym": "ecto-（外）＋ -derm（皮・層）",
+          "note": "三胚葉の外側（lateral）（背側（dorsal））の層。まん中の部分は神経管（neural tube）と神経堤（neural crest）（脳（brain）・脊髄（spinal cord）・末梢神経）に、残りは表皮（epidermis）・毛（hair）・爪（nail）・汗腺（sweat gland）・乳腺（mammary gland）・水晶体（lens）・歯（tooth）のエナメル質（enamel）になる。"
+        },
+        {
+          "id": "mesoderm", "ja": "中胚葉", "yomi": "ちゅうはいよう", "en": "mesoderm",
+          "plate": "embryo-folding", "level": 1,
+          "kanji": "中間の胚葉",
+          "etym": "meso-（中間）＋ -derm（層）",
+          "note": "三胚葉のまん中の層。骨（bone）・軟骨（cartilage）・筋（muscle）・真皮（dermis）・心臓（heart）・血管（blood vessel）・血液（blood）・脾臓（spleen）・腎臓（kidney）・生殖腺・副腎皮質（adrenal cortex）になる。神経管（neural tube）に近い方から、沿軸中胚葉（体節（somite））・中間中胚葉（泌尿生殖器）・側板中胚葉に分かれる。"
+        },
+        {
+          "id": "endoderm", "ja": "内胚葉", "yomi": "ないはいよう", "en": "endoderm",
+          "plate": "embryo-folding", "level": 1,
+          "kanji": "内側の胚葉",
+          "etym": "endo-（内）＋ -derm（層）",
+          "note": "三胚葉の内側（medial）（腹側（ventral））の層。消化管（digestive tract）と気道（airway）の上皮（epithelium）、肝臓（liver）・膵臓（pancreas）・甲状腺（thyroid gland）・上皮小体（parathyroid gland）・胸腺（thymus）の上皮、膀胱（urinary bladder）の上皮になる。まわりの平滑筋（smooth muscle）と結合組織（connective tissue）は中胚葉（mesoderm）からできる。"
+        },
+        {
+          "id": "notochord", "ja": "脊索", "yomi": "せきさく", "en": "notochord",
+          "plate": "neurulation", "level": 2,
+          "kanji": "背骨の所の索（ひも）",
+          "etym": "noto-（背）＋ chord（ひも）",
+          "note": "胚の正中（median）を頭尾の向きに通る中胚葉（mesoderm）の棒。上の外胚葉（ectoderm）にはたらきかけて神経板（neural plate）をつくらせる。まわりに椎体（vertebral body）ができると消えていき、椎間円板（intervertebral disc）の髄核（nucleus pulposus）に名残りがある。"
+        },
+        {
+          "id": "neural-plate", "ja": "神経板", "yomi": "しんけいばん", "en": "neural plate",
+          "plate": "neurulation", "level": 2,
+          "kanji": "神経になる板",
+          "etym": "neural（神経の）＋ plate（板）",
+          "note": "胎齢3週に、脊索（notochord）の上の外胚葉（ectoderm）が厚くなった板。まん中がくぼんで神経溝になり、両わきの高まり（神経ヒダ）が合わさって神経管（neural tube）になる。"
+        },
+        {
+          "id": "neural-tube", "ja": "神経管", "yomi": "しんけいかん", "en": "neural tube",
+          "plate": "neurulation", "level": 1,
+          "kanji": "神経になる管",
+          "etym": "neural（神経の）＋ tube（管）",
+          "note": "神経板（neural plate）が巻いて閉じた管。頭側（cranial）は脳（brain）に、尾側（caudal）は脊髄（spinal cord）に、中の腔は脳室（ventricle）と中心管（central canal）になる。胎齢4週の終わりまでに両端の口も閉じる。閉じないと、頭側では無脳症、尾側では二分脊椎になる。妊娠（pregnancy）の前からの葉酸の摂取で、危険を減らせる。"
+        },
+        {
+          "id": "neural-crest", "ja": "神経堤", "yomi": "しんけいてい", "en": "neural crest",
+          "plate": "neurulation", "level": 2,
+          "kanji": "神経の堤（土手）",
+          "etym": "neural（神経の）＋ crest（とさか・稜）",
+          "note": "神経管（neural tube）が閉じるとき、神経板（neural plate）の縁から離れる細胞（cell）の集まり。体のあちこちへ移動して、脊髄神経節（spinal ganglion）・自律神経節・シュワン細胞（schwann cell）・副腎髄質（adrenal medulla）・メラノサイト・顔（face）の骨（bone）と軟骨（cartilage）などになる。腸まで届かないと、腸（intestine）の動かないヒルシュスプルング病になる。"
+        },
+        {
+          "id": "somite", "ja": "体節", "yomi": "たいせつ", "en": "somite",
+          "plate": "neurulation", "level": 2,
+          "kanji": "体の節",
+          "etym": "ギリシャ語 soma（体）",
+          "note": "神経管（neural tube）の両わきの中胚葉（mesoderm）が、頭側（cranial）から順に節に分かれたかたまり。胎齢20日ごろからでき、42〜44対になる。椎骨（vertebra）・肋骨（ribs）（椎板）、骨格筋（skeletal muscle）（筋板）、背中（back）の真皮（dermis）（皮板）になる。皮膚分節（dermatome）と筋（muscle）の神経支配が節ごとに並ぶもとになる。"
+        },
+        {
+          "id": "intraembryonic-coelom", "ja": "胚内体腔", "yomi": "はいないたいくう", "en": "intraembryonic coelom",
+          "plate": "embryo-folding", "level": 3,
+          "kanji": "胚の中の体の腔",
+          "etym": "ギリシャ語 koiloma（うつろ）",
+          "note": "側板中胚葉が2枚に分かれてできる腔。のちの心膜腔（pericardial cavity）・胸膜腔（pleural cavity）・腹膜腔（peritoneal cavity）になる。腔の外側（lateral）の壁は壁側の膜（membrane）に、器官（organ）の側の壁は臓側の膜になる。"
         }
       ]
     }

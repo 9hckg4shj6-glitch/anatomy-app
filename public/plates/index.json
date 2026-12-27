@@ -7038,18 +7038,14 @@
       0.1201,
       0.2192
      ],
-     "ja": "心臓発生域",
-     "en": "cardiogenic area",
-     "note": "胎齢18日ごろ、胚盤の頭側（cranial）の中胚葉（mesoderm）。ここから心臓（heart）ができる"
+     "term": "cardiogenic-area"
     },
     {
      "at": [
       0.3828,
       0.1995
      ],
-     "ja": "心内膜筒",
-     "en": "endocardial tube",
-     "note": "左右1対。胚の折りたたみで正中（median）に寄って合わさる"
+     "term": "endocardial-tube"
     },
     {
      "at": [
@@ -7098,18 +7094,14 @@
       0.5953,
       0.7808
      ],
-     "ja": "心臓ループ",
-     "en": "cardiac looping",
-     "note": "胎齢23〜28日、心筒が右へ曲がってS字になる（灰色の矢印の向き）"
+     "term": "cardiac-looping"
     },
     {
      "at": [
       0.9447,
       0.5961
      ],
-     "ja": "咽頭弓動脈",
-     "en": "pharyngeal arch arteries",
-     "note": "大動脈弓動脈（aortic arch arteries）とも。のちに大動脈弓（aortic arch）・肺動脈（pulmonary artery）などになる"
+     "term": "pharyngeal-arch-arteries"
     },
     {
      "at": [
@@ -8094,16 +8086,14 @@
       0.7329,
       0.4505
      ],
-     "ja": "骨単位（オステオン）",
-     "en": "osteon"
+     "term": "osteon"
     },
     {
      "at": [
       0.675,
       0.399
      ],
-     "ja": "中心管（ハバース管）",
-     "en": "central canal"
+     "term": "central-canal-of-osteon"
     },
     {
      "at": [
@@ -8117,40 +8107,35 @@
       0.5689,
       0.2574
      ],
-     "ja": "骨層板",
-     "en": "lamella"
+     "term": "lamella-of-bone"
     },
     {
      "at": [
       0.3472,
       0.695
      ],
-     "ja": "貫通管（フォルクマン管）",
-     "en": "perforating canal"
+     "term": "perforating-canal"
     },
     {
      "at": [
       0.3105,
       0.4376
      ],
-     "ja": "骨膜",
-     "en": "periosteum"
+     "term": "bone-periosteum"
     },
     {
      "at": [
       0.9161,
       0.5534
      ],
-     "ja": "海綿骨",
-     "en": "spongy bone"
+     "term": "spongy-substance"
     },
     {
      "at": [
       0.5014,
       0.8237
      ],
-     "ja": "緻密骨",
-     "en": "compact bone"
+     "term": "compact-substance"
     }
    ]
   },
@@ -12821,6 +12806,14 @@
      "ja": "S3〜S5",
      "en": "S3–S5",
      "note": "肛門（anus）と会陰（perineum）のまわり（同心円状に並ぶ）。"
+    },
+    {
+     "at": [
+      0.3765,
+      0.3367
+     ],
+     "term": "dermatome",
+     "note": "1つの帯が、1本の脊髄神経の受けもつ区域"
     }
    ]
   },
@@ -14934,45 +14927,35 @@
       0.1605,
       0.1125
      ],
-     "ja": "羊膜腔",
-     "en": "amniotic cavity",
-     "note": "羊膜（amnion）に囲まれ羊水が入る。胚をくるむ"
+     "term": "amniotic-cavity"
     },
     {
      "at": [
       0.1509,
       0.1537
      ],
-     "ja": "胚盤葉下層",
-     "en": "hypoblast",
-     "note": "2層の胚盤の下の層。のちに内胚葉（endoderm）に置きかわる"
+     "term": "hypoblast"
     },
     {
      "at": [
       0.1289,
       0.5994
      ],
-     "ja": "外胚葉",
-     "en": "ectoderm",
-     "note": "表皮（epidermis）・神経系（nervous system）になる"
+     "term": "ectoderm"
     },
     {
      "at": [
       0.1657,
       0.6106
      ],
-     "ja": "中胚葉",
-     "en": "mesoderm",
-     "note": "原始線条（primitive streak）から入りこむ細胞（cell）。筋（muscle）・骨（bone）・心臓（heart）・血管（blood vessel）・腎臓（kidney）などになる"
+     "term": "mesoderm"
     },
     {
      "at": [
       0.1889,
       0.6325
      ],
-     "ja": "内胚葉",
-     "en": "endoderm",
-     "note": "消化管（digestive tract）と気道の上皮（epithelium）、肝臓（liver）・膵臓（pancreas）になる"
+     "term": "endoderm"
     },
     {
      "at": [
@@ -14986,9 +14969,7 @@
       0.8459,
       0.0912
      ],
-     "ja": "原始腸管",
-     "en": "primitive gut",
-     "note": "折りたたみで内胚葉（endoderm）が筒になったもの。頭側から前腸（foregut）・中腸（midgut）・後腸（hindgut）"
+     "term": "primitive-gut"
     },
     {
      "at": [
@@ -15002,27 +14983,21 @@
       0.8536,
       0.7925
      ],
-     "ja": "神経管",
-     "en": "neural tube",
-     "note": "外胚葉（ectoderm）からでき、脳（brain）と脊髄（spinal cord）になる"
+     "term": "neural-tube"
     },
     {
      "at": [
       0.8536,
       0.8263
      ],
-     "ja": "脊索",
-     "en": "notochord",
-     "note": "のちに椎間円板（intervertebral disc）の髄核に残る"
+     "term": "notochord"
     },
     {
      "at": [
       0.8536,
       0.8488
      ],
-     "ja": "背側大動脈",
-     "en": "dorsal aorta",
-     "note": "左右1対。のちに合わさって大動脈（aorta）になる"
+     "term": "dorsal-aorta"
     },
     {
      "at": [
@@ -15045,9 +15020,7 @@
       0.7937,
       0.8962
      ],
-     "ja": "胚内体腔",
-     "en": "intraembryonic coelom",
-     "note": "のちの腹膜腔（peritoneal cavity）"
+     "term": "intraembryonic-coelom"
     }
    ]
   },
@@ -15272,6 +15245,652 @@
       0.8788
      ],
      "term": "appendix"
+    }
+   ]
+  },
+  "cortex-areas": {
+   "url": "plates/cortex-areas.5273ab4e16.webp",
+   "w": 1381,
+   "h": 1367,
+   "labels": [
+    {
+     "at": [
+      0.3867,
+      0.1741
+     ],
+     "term": "premotor-cortex"
+    },
+    {
+     "at": [
+      0.5025,
+      0.1683
+     ],
+     "term": "primary-motor-cortex"
+    },
+    {
+     "at": [
+      0.672,
+      0.1339
+     ],
+     "term": "primary-somatosensory-cortex"
+    },
+    {
+     "at": [
+      0.2607,
+      0.417
+     ],
+     "term": "broca-area"
+    },
+    {
+     "at": [
+      0.5793,
+      0.4009
+     ],
+     "term": "primary-auditory-cortex"
+    },
+    {
+     "at": [
+      0.6626,
+      0.4082
+     ],
+     "term": "wernicke-area"
+    },
+    {
+     "at": [
+      0.9558,
+      0.4718
+     ],
+     "term": "primary-visual-cortex"
+    },
+    {
+     "at": [
+      0.7965,
+      0.6584
+     ],
+     "term": "cerebellum"
+    },
+    {
+     "at": [
+      0.3802,
+      0.6803
+     ],
+     "term": "temporal-lobe"
+    }
+   ]
+  },
+  "midbrain-section": {
+   "url": "plates/midbrain-section.9910c93eab.webp",
+   "w": 1400,
+   "h": 1063,
+   "labels": [
+    {
+     "at": [
+      0.2865,
+      0.0988
+     ],
+     "term": "superior-colliculus"
+    },
+    {
+     "at": [
+      0.5,
+      0.2111
+     ],
+     "term": "cerebral-aqueduct"
+    },
+    {
+     "at": [
+      0.4025,
+      0.2156
+     ],
+     "ja": "中心灰白質",
+     "en": "periaqueductal gray",
+     "note": "中脳水道（cerebral aqueduct）のまわりの灰白質（gray matter）。痛みをおさえる下行の経路の中継所。"
+    },
+    {
+     "at": [
+      0.4707,
+      0.3522
+     ],
+     "term": "oculomotor-nucleus"
+    },
+    {
+     "at": [
+      0.5921,
+      0.6217
+     ],
+     "term": "red-nucleus"
+    },
+    {
+     "at": [
+      0.1951,
+      0.6685
+     ],
+     "term": "substantia-nigra"
+    },
+    {
+     "at": [
+      0.2572,
+      0.6029
+     ],
+     "term": "medial-lemniscus"
+    },
+    {
+     "at": [
+      0.1542,
+      0.8131
+     ],
+     "term": "cerebral-peduncle",
+     "note": "赤い所は錐体路（pyramidal tract）（皮質脊髄路（corticospinal tract）と皮質核路）"
+    },
+    {
+     "at": [
+      0.5559,
+      0.8131
+     ],
+     "term": "oculomotor-nerve",
+     "note": "動眼神経核（oculomotor nucleus）から赤核（red nucleus）を貫いて前へ出る線維（fiber）"
+    },
+    {
+     "at": [
+      0.5716,
+      0.3953
+     ],
+     "ja": "内側縦束",
+     "en": "medial longitudinal fasciculus",
+     "note": "動眼（oculomotor）・滑車（trochlear）・外転（abduction）の3つの神経核（nucleus）と前庭神経核（vestibular nuclei）をつなぎ、左右の眼（eye）の動きをそろえる線維（fiber）の束。"
+    }
+   ]
+  },
+  "visual-pathway": {
+   "url": "plates/visual-pathway.20f8f9c866.webp",
+   "w": 1042,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.1874,
+      0.312
+     ],
+     "term": "retina"
+    },
+    {
+     "at": [
+      0.3458,
+      0.4392
+     ],
+     "term": "optic-nerve"
+    },
+    {
+     "at": [
+      0.4999,
+      0.5633
+     ],
+     "term": "optic-chiasm"
+    },
+    {
+     "at": [
+      0.4624,
+      0.5943
+     ],
+     "term": "optic-tract"
+    },
+    {
+     "at": [
+      0.3791,
+      0.6625
+     ],
+     "term": "lateral-geniculate-body"
+    },
+    {
+     "at": [
+      0.2416,
+      0.7804
+     ],
+     "term": "optic-radiation"
+    },
+    {
+     "at": [
+      0.4624,
+      0.8735
+     ],
+     "term": "primary-visual-cortex"
+    }
+   ]
+  },
+  "implantation": {
+   "url": "plates/implantation.02a17354fc.webp",
+   "w": 1400,
+   "h": 976,
+   "labels": [
+    {
+     "at": [
+      0.1383,
+      0.2139
+     ],
+     "term": "fertilization",
+     "note": "2つの黒い点は、卵子の核（nucleus）と精子（sperm）の核（まだ合わさっていない）"
+    },
+    {
+     "at": [
+      0.492,
+      0.0951
+     ],
+     "ja": "卵割",
+     "en": "cleavage",
+     "note": "受精卵が大きさを変えずに分かれて、細胞（cell）の数を増やすこと。2日目に2〜4個、3〜4日目に16個ほど（桑実胚）になる。"
+    },
+    {
+     "at": [
+      0.8298,
+      0.223
+     ],
+     "term": "blastocyst"
+    },
+    {
+     "at": [
+      0.8043,
+      0.0996
+     ],
+     "term": "inner-cell-mass"
+    },
+    {
+     "at": [
+      0.8936,
+      0.1956
+     ],
+     "term": "trophoblast"
+    },
+    {
+     "at": [
+      0.1033,
+      0.6389
+     ],
+     "term": "implantation"
+    },
+    {
+     "at": [
+      0.2371,
+      0.6252
+     ],
+     "term": "endometrium"
+    },
+    {
+     "at": [
+      0.4729,
+      0.5567
+     ],
+     "term": "epiblast"
+    },
+    {
+     "at": [
+      0.4283,
+      0.6161
+     ],
+     "term": "hypoblast"
+    },
+    {
+     "at": [
+      0.8266,
+      0.5841
+     ],
+     "term": "amniotic-cavity"
+    },
+    {
+     "at": [
+      0.8266,
+      0.6892
+     ],
+     "term": "yolk-sac"
+    }
+   ]
+  },
+  "neurulation": {
+   "url": "plates/neurulation.20990fa22e.webp",
+   "w": 1400,
+   "h": 965,
+   "labels": [
+    {
+     "at": [
+      0.1544,
+      0.1533
+     ],
+     "term": "neural-plate"
+    },
+    {
+     "at": [
+      0.7502,
+      0.2323
+     ],
+     "ja": "神経溝",
+     "en": "neural groove",
+     "note": "神経板のまん中がくぼんだ溝。両わきの高まりを神経ヒダといい、これが合わさって神経管になる。"
+    },
+    {
+     "at": [
+      0.385,
+      0.1673
+     ],
+     "term": "neural-crest"
+    },
+    {
+     "at": [
+      0.2921,
+      0.2788
+     ],
+     "term": "mesoderm",
+     "note": "神経管の両わきの中胚葉（沿軸中胚葉）。節に分かれて体節になる"
+    },
+    {
+     "at": [
+      0.2088,
+      0.2881
+     ],
+     "term": "notochord"
+    },
+    {
+     "at": [
+      0.0775,
+      0.5762
+     ],
+     "term": "ectoderm",
+     "note": "この部分は表皮になる"
+    },
+    {
+     "at": [
+      0.2152,
+      0.7435
+     ],
+     "term": "neural-tube"
+    },
+    {
+     "at": [
+      0.6092,
+      0.7993
+     ],
+     "term": "somite"
+    },
+    {
+     "at": [
+      0.7854,
+      0.7714
+     ],
+     "ja": "脊髄神経節のもと",
+     "en": "future spinal ganglion",
+     "note": "神経堤の細胞が、神経管の両わきに集まった所。感覚の神経細胞になる。"
+    }
+   ]
+  },
+  "sarcomere": {
+   "url": "plates/sarcomere.e763c9bb85.webp",
+   "w": 1250,
+   "h": 1076,
+   "labels": [
+    {
+     "at": [
+      0.5016,
+      0.4833
+     ],
+     "term": "sarcomere",
+     "note": "Z線（z disc）からZ線までの全体"
+    },
+    {
+     "at": [
+      0.0352,
+      0.2509
+     ],
+     "term": "z-disc"
+    },
+    {
+     "at": [
+      0.3192,
+      0.0892
+     ],
+     "term": "actin-filament"
+    },
+    {
+     "at": [
+      0.7512,
+      0.1441
+     ],
+     "term": "myosin-filament"
+    },
+    {
+     "at": [
+      0.5016,
+      0.4089
+     ],
+     "term": "m-line"
+    },
+    {
+     "at": [
+      0.5312,
+      0.197
+     ],
+     "ja": "H帯",
+     "en": "H band",
+     "note": "アクチンのとどかない、ミオシンだけの所。縮むとせまくなる（下の図）。"
+    },
+    {
+     "at": [
+      0.0952,
+      0.1441
+     ],
+     "ja": "タイチン",
+     "en": "titin",
+     "note": "ミオシンフィラメント（myosin filament）をZ線（z disc）につなぐ、ばねのようなタンパク質。引き伸ばされた筋（muscle）を元へ戻す。"
+    }
+   ]
+  },
+  "neuromuscular-junction": {
+   "url": "plates/neuromuscular-junction.b53707c4f6.webp",
+   "w": 1131,
+   "h": 861,
+   "labels": [
+    {
+     "at": [
+      0.504,
+      0.151
+     ],
+     "term": "axon-terminal",
+     "note": "運動神経の軸索終末。中にシナプス小胞とミトコンドリアが多い"
+    },
+    {
+     "at": [
+      0.6808,
+      0.2497
+     ],
+     "term": "synaptic-vesicle"
+    },
+    {
+     "at": [
+      0.4244,
+      0.6504
+     ],
+     "term": "synaptic-cleft"
+    },
+    {
+     "at": [
+      0.672,
+      0.842
+     ],
+     "term": "motor-end-plate"
+    },
+    {
+     "at": [
+      0.7471,
+      0.6852
+     ],
+     "ja": "アセチルコリン受容体",
+     "en": "acetylcholine receptor",
+     "note": "アセチルコリンが付くと開いて、ナトリウムイオンを通す。重症筋無力症では、ここに自己抗体が付く。"
+    },
+    {
+     "at": [
+      0.2653,
+      0.511
+     ],
+     "term": "neuromuscular-junction",
+     "note": "軸索終末・シナプス間隙・運動終板を合わせた全体"
+    },
+    {
+     "at": [
+      0.1326,
+      0.8595
+     ],
+     "term": "skeletal-muscle",
+     "note": "骨格筋の線維の中（筋形質）"
+    }
+   ]
+  },
+  "motor-unit": {
+   "url": "plates/motor-unit.79142cf876.webp",
+   "w": 1400,
+   "h": 1140,
+   "labels": [
+    {
+     "at": [
+      0.6686,
+      0.3397
+     ],
+     "term": "motor-neuron"
+    },
+    {
+     "at": [
+      0.6202,
+      0.2698
+     ],
+     "term": "anterior-horn"
+    },
+    {
+     "at": [
+      0.5943,
+      0.1508
+     ],
+     "term": "posterior-horn"
+    },
+    {
+     "at": [
+      0.4231,
+      0.7024
+     ],
+     "term": "motor-unit",
+     "note": "同じ色の筋線維と、そこへ行く運動ニューロンの全体"
+    },
+    {
+     "at": [
+      0.3618,
+      0.3714
+     ],
+     "term": "axon",
+     "note": "運動ニューロンの軸索。前根から脊髄神経・末梢神経を通って筋へ行く"
+    },
+    {
+     "at": [
+      0.2952,
+      0.8476
+     ],
+     "ja": "筋線維（横断）",
+     "en": "muscle fibers, cross section",
+     "note": "1つ1つが筋線維の切り口。色は、つながる運動ニューロンを示す。"
+    }
+   ]
+  },
+  "muscle-spindle": {
+   "url": "plates/muscle-spindle.c3c5571ee6.webp",
+   "w": 871,
+   "h": 1373,
+   "labels": [
+    {
+     "at": [
+      0.1378,
+      0.4807
+     ],
+     "term": "muscle-spindle",
+     "note": "被膜に包まれた全体"
+    },
+    {
+     "at": [
+      0.5741,
+      0.8157
+     ],
+     "term": "intrafusal-muscle-fiber",
+     "note": "まん中に核（nucleus）が集まる核袋線維。左の細い方は、核が1列の核鎖線維"
+    },
+    {
+     "at": [
+      0.907,
+      0.4326
+     ],
+     "ja": "Ia群線維",
+     "en": "group Ia afferent fiber",
+     "note": "錘内筋線維（intrafusal muscle fiber）のまん中にらせんに巻きつく、太くて速い感覚（sensation）の線維（fiber）。伸びる速さと長さを脊髄（spinal cord）へ伝える。"
+    },
+    {
+     "at": [
+      0.6315,
+      0.7174
+     ],
+     "ja": "γ運動ニューロンの軸索",
+     "en": "axon of gamma motor neuron",
+     "note": "錘内筋線維（intrafusal muscle fiber）の両端を縮ませる細い運動の線維（fiber）。筋そのものを縮ませるのは、α運動ニューロン（motor neuron）。"
+    },
+    {
+     "at": [
+      0.6429,
+      0.5025
+     ],
+     "ja": "核（核袋）",
+     "en": "nuclei (nuclear bag)",
+     "note": "核袋線維のまん中に集まる核（nucleus）。この部分は縮まず、伸びを感じる所になる。"
+    }
+   ]
+  },
+  "joint-types": {
+   "url": "plates/joint-types.6af84a313c.webp",
+   "w": 1400,
+   "h": 969,
+   "labels": [
+    {
+     "at": [
+      0.1875,
+      0.1716
+     ],
+     "term": "ball-and-socket-joint"
+    },
+    {
+     "at": [
+      0.4938,
+      0.2258
+     ],
+     "term": "hinge-joint"
+    },
+    {
+     "at": [
+      0.8375,
+      0.3162
+     ],
+     "term": "ellipsoid-joint"
+    },
+    {
+     "at": [
+      0.25,
+      0.7498
+     ],
+     "term": "saddle-joint"
+    },
+    {
+     "at": [
+      0.4844,
+      0.6865
+     ],
+     "term": "pivot-joint"
+    },
+    {
+     "at": [
+      0.875,
+      0.804
+     ],
+     "term": "plane-joint"
     }
    ]
   }

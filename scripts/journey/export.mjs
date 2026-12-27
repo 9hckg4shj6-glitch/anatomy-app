@@ -27,6 +27,10 @@ const TERMS = [
   "spinal-cord", "gracile-fasciculus", "cuneate-fasciculus", "lateral-spinothalamic-tract", "posterior-horn", "anterior-horn",
   "medulla-oblongata", "pons", "midbrain", "thalamus", "internal-capsule", "postcentral-gyrus", "precentral-gyrus", "cerebellum", "cerebrum",
   "cervical-vertebrae", "distal-phalanges-of-hand",
+  // 光の信号
+  "cornea", "pupil", "lens", "vitreous-body", "retina", "optic-disc", "optic-nerve", "optic-chiasm", "optic-tract", "lateral-geniculate-body", "superior-colliculus", "occipital-lobe",
+  // 膝蓋腱反射
+  "patellar-ligament", "patella", "rectus-femoris", "femoral-nerve", "lumbar-plexus", "cauda-equina", "lumbar-vertebrae", "fourth-lumbar-vertebra", "fifth-lumbar-vertebra", "twelfth-thoracic-vertebra",
 ].filter((id) => id !== "brain-hemisphere-placeholder");
 
 await MeshoptDecoder.ready;

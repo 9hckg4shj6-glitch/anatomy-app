@@ -1,4 +1,5 @@
 import clinicalJson from "../content/clinical.json";
+import nearJson from "../content/clinical-near.json";
 import kindsJson from "../content/clinical-kinds.json";
 import { systems, termById, terms, unitById, type Term } from "./content";
 import { foldKeep } from "./search";
@@ -13,6 +14,19 @@ const clinical = new Map(Object.entries(clinicalJson as Record<string, string>))
 /** その語の臨床項目（無ければ undefined） */
 export function clinicalOf(termId: string): string | undefined {
   return clinical.get(termId);
+}
+
+/**
+ * 関係する語の臨床項目（content/clinical-near.json。椎間円板 ← 髄核 など）。1文は1つの語にだけ書いてあるので、
+ * 調べる人が先に開きそうな語（まとまりの語・相手の語）のカードにも、どの語の項目かを添えて出す
+ */
+const near = new Map(Object.entries(nearJson as Record<string, string[]>));
+export function clinicalNear(termId: string): { term: Term; text: string }[] {
+  return (near.get(termId) ?? []).flatMap((id) => {
+    const term = termById.get(id);
+    const text = clinical.get(id);
+    return term && text ? [{ term, text }] : [];
+  });
 }
 
 /** 臨床項目のある語の数（使い方ガイドなどで使う） */

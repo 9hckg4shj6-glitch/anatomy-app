@@ -571,7 +571,7 @@ function showPlate(ctx: AppContext, organ: Organ, spec: PlateSpec, index: PlateI
     // 通り道の見比べと「3Dで見た場所を断面図で探す」は、要点より先に（図の帯からすぐ見えるように）
     routeBox?.element ?? "",
     find ? sectionFindCard(find, ctx.signal) : "",
-    organ.id === "development" ? h("a", { class: "ghost-button embryo-link", href: embryoHref(spec.id) }, "このころの胚を3Dで見る ›") : "",
+    organ.id === "development" && spec.id !== "implantation" ? h("a", { class: "ghost-button embryo-link", href: embryoHref(spec.id) }, "このころの胚を3Dで見る ›") : "",
     spec.points?.length ? h("div", { class: "plate-points" }, h("h3", {}, "この図の要点"), h("ul", {}, ...spec.points.map((point) => h("li", {}, noteText(point))))) : "",
     listBox,
     // 紙のプリント（名前を番号の空欄に。src/ui/print.ts）。手で描いた模式図（血液の流れ）は紙にしない

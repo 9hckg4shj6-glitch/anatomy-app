@@ -10,9 +10,10 @@ describe("発生の図を教科書・論文の図に", () => {
   const specs = organsJson.organs.find((organ) => organ.id === "development")!.plates as Spec[];
   const labelsOf = (plate: string) => organById.get("development")!.plates.find((item) => item.id === plate)!.labels.map((label) => (typeof label === "string" ? label : label.term));
 
-  it("心臓 → 消化管の順に8枚", () => {
+  it("心臓 → 消化管 → 着床と神経管の順に10枚", () => {
     expect(specs.map((plate) => plate.id)).toEqual([
       "heart-tube", "heart-partitioning", "atrial-septation", "embryo-folding", "gut-tube", "gut-mesentery", "midgut-rotation", "pancreas-development",
+      "implantation", "neurulation",
     ]);
   });
 

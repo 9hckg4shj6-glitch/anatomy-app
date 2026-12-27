@@ -146,7 +146,7 @@ function today(counts: { review: number; fresh: number }, nextUnit: Unit | undef
       bigButton("#/review/now", `今日の復習 ${size}問`, `約${Math.max(1, Math.ceil((size * SECONDS_PER_ITEM) / 60))}分・押すとすぐ1問目`),
       h("p", { class: "home-split" },
         h("span", {}, `復習 ${counts.review}・新しい ${counts.fresh}${size < due ? `（今日は全部で ${due}問）` : ""}`),
-        h("a", { class: "home-split-link", href: "#/review" }, "範囲を選ぶ ›")),
+        h("a", { class: "home-split-link no-phrase", href: "#/review" }, "範囲を選ぶ ›")),
     );
   }
   return h("section", { class: "home-card home-today" }, kicker,
@@ -164,7 +164,7 @@ function today(counts: { review: number; fresh: number }, nextUnit: Unit | undef
 function weekDots(days: number): HTMLElement {
   return h("span", { class: "home-week", title: "今週、1問でも解いた日（週5日が目安）" },
     ...Array.from({ length: 5 }, (_, i) => h("span", { class: i < days ? "home-dot on" : "home-dot" })),
-    h("span", {}, `今週 ${Math.min(days, 7)}/5日`));
+    h("span", {}, days > 5 ? `今週 ${Math.min(days, 7)}日` : `今週 ${days}/5日`));
 }
 
 /** 今週（月曜から今日まで）に解いた日の数 */

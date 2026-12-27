@@ -310,6 +310,8 @@ async function boot(): Promise<void> {
     viewer.colorTerms(null);
     viewer.highlight([]);
     tools.replaceChildren();
+    // 前の画面の左上の一言（復習の問題文など）を残さない
+    ctx.hint("");
     // 3Dの読み込みを待つ画面（レッスンなど）でも、欄が空のままにならないように
     panel.replaceChildren(h("p", { class: "muted" }, "読み込み中…"));
     panel.scrollTop = 0;

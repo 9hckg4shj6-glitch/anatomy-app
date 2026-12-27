@@ -97,6 +97,21 @@ export function modeSwitch(item: MotionItem, real: boolean): HTMLElement {
   }));
 }
 
+/** 関節と筋の動きのまとまり（一覧の見出しと、頭の行き先の札） */
+const LIMBS = [["upper", "腕と手"], ["lower", "脚と足"], ["trunk", "体幹"], ["neck", "首"], ["head", "頭と顔"]] as const;
+
+/** 一覧の頭の行き先の札。60本を超えて長いので、押したまとまりの見出しへ送る（アドレスは画面の切り替えに使うので # は使わない） */
+function motionJump(): HTMLElement {
+  const go = (id: string) => {
+    const target = document.getElementById(id);
+    target?.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    target?.focus({ preventScroll: true });
+  };
+  return h("div", { class: "motion-jump", role: "group", "aria-label": "動きのまとまりへ" },
+    ...[["organ-motions", "臓器と血液"], ["ecg", "心電図"], ...LIMBS.map(([limb, label]) => [`joint-${limb}`, label])]
+      .map(([id, label]) => h("button", { class: "chip", type: "button", onClick: () => go(id) }, label)));
+}
+
 /** 動きの図鑑の一覧（3Dは使わないので、スマホでは3Dごとたたむ） */
 function motionList(ctx: AppContext): void {
   ctx.fold(true);
@@ -106,6 +121,8 @@ function motionList(ctx: AppContext): void {
   ctx.panel.replaceChildren(
     h("h2", {}, "動きの図鑑"),
     h("p", { class: "muted" }, "体の中の動きを、3Dの模型を動かして学びます。3Dの下の ▶ を押すと、時期ごとに止まりながら動きます。黄色の字（ここを見る）の所を見て、欄の「見る」で何が起きるかを読み、「覚える」の4択で仕上げます。"),
+    motionJump(),
+    h("h3", { class: "list-title motion-sec", id: "organ-motions", tabindex: "-1" }, "臓器と血液の動き"),
     h("ul", { class: "organ-grid motion-grid" }, ...MOTIONS.map((motion) => {
       // 絵はわかりやすい模型を撮ったもの（scripts/motions/thumbs.mjs）。読めないときは記号の絵
       const art = h("img", { class: "organ-thumb motion-photo", src: `${import.meta.env.BASE_URL}motions/thumbs/${motion.id}.webp`, alt: "", loading: "lazy", decoding: "async" });
@@ -120,7 +137,7 @@ function motionList(ctx: AppContext): void {
         h("span", { class: "organ-meta motion-lead" }, motion.lead)));
     })),
     // 心電図（循環器のしくみ。#/ecg、src/ui/ecg.ts）
-    h("h3", { class: "list-title", id: "ecg" }, "心電図"),
+    h("h3", { class: "list-title motion-sec", id: "ecg", tabindex: "-1" }, "心電図"),
     h("ul", { class: "home-card home-list" },
       itemRow("#/ecg", "ecg", "#c8323c", "心電図モニター", "実際の心電図が流れ、心臓の光る所と合わせて見られる。速い・ばらばら・伝わらない・心室細動などに切り替え"),
       itemRow("#/ecg/drill", "ecg", "#c8323c", "名前を当てる練習", "名前を隠したモニターを見て4択で当てる。まちがえた波形はあとでもう一度"),
@@ -130,7 +147,7 @@ function motionList(ctx: AppContext): void {
     ),
     h("h3", { class: "list-title", id: "joint-motions" }, "関節と筋の動き"),
     h("p", { class: "muted" }, "ふだんの動きで、どの筋が・どれだけ・どう働くか（縮みながら・伸ばされながら・長さを変えずに）を、筋骨格モデルで計算して、骨と筋と道具（ダンベル・ケーブルなど）で見せます。"),
-    ...([["upper", "腕と手"], ["lower", "脚と足"], ["trunk", "体幹"], ["neck", "首"], ["head", "頭と顔"]] as const).flatMap(([limb, label]) => [h("h4", { class: "joint-grid-title" }, label), h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": label },
+    ...LIMBS.flatMap(([limb, label]) => [h("h4", { class: "joint-grid-title motion-sec", id: `joint-${limb}`, tabindex: "-1" }, label), h("ul", { class: "organ-grid motion-grid joint-grid", "aria-label": label },
       ...JOINT_MOTIONS.filter((motion) => motion.limb === limb).map((motion) => {
         const art = h("img", { class: "organ-thumb motion-photo", src: `${import.meta.env.BASE_URL}motions/thumbs/${motion.id}.webp`, alt: "", loading: "lazy", decoding: "async" });
         art.addEventListener("error", () => {

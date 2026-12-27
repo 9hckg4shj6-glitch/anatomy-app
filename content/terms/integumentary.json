@@ -86,7 +86,7 @@
           "note": "表皮（epidermis）のいちばん外の層。核（nucleus）の無い死んだ細胞（cell）（角質細胞（corneocyte））がケラチン（keratin）で満ちて何十層も重なり、水分が逃げるのと病原体が入るのを防ぐ。表面から少しずつ垢としてはがれる。"
         },
         {
-          "id": "melanocyte", "ja": "メラニン細胞", "yomi": "めらにんさいぼう", "en": "melanocyte", "la": "melanocytus", "plate": "skin-epidermis", "level": 2,
+          "id": "melanocyte", "ja": "メラニン細胞", "jaAlt": ["メラノサイト"], "yomi": "めらにんさいぼう", "en": "melanocyte", "la": "melanocytus", "plate": "skin-epidermis", "level": 2,
           "kanji": "メラニン（黒い色素）をつくる細胞",
           "etym": "melas「黒い」＋ -cyte「細胞」（ギリシャ語）",
           "note": "基底層（stratum basale）にある、突起（process）をのばした細胞（cell）（神経堤（neural crest）から来る）。メラニン（melanin）をつくって周りの表皮（epidermis）の細胞へ渡し、紫外線から核（nucleus）を守る。肌の色の違いは細胞の数でなく、つくるメラニンの量で決まる。"
@@ -117,7 +117,7 @@
           "note": "毛（hair）のうち皮膚（skin）の中に埋まっている部分で、毛包（hair follicle）に包まれる。下の端はふくらんで毛球（hair bulb）となり、そのくぼみに真皮（dermis）の毛乳頭（hair papilla）が入って血管（blood vessel）から栄養を受け、毛母基（hair matrix）の細胞（cell）が分裂して毛がのびる。"
         },
         {
-          "id": "hair-follicle", "ja": "毛包", "yomi": "もうほう", "en": "hair follicle", "la": "folliculus pili", "plate": "skin-section", "level": 2,
+          "id": "hair-follicle", "ja": "毛包", "jaAlt": ["毛穴"], "yomi": "もうほう", "en": "hair follicle", "la": "folliculus pili", "plate": "skin-section", "level": 2,
           "kanji": "毛を包むさや",
           "etym": "folliculus「小さな袋」（ラテン語）",
           "note": "毛根（hair root）を包むさやで、表皮（epidermis）が真皮（dermis）（ときに皮下組織（subcutaneous tissue））まで落ちこんでできる。脂腺（sebaceous gland）が開き、立毛筋（arrector pili muscle）が付く。毛（hair）の生えかわりは毛包の周期による。毛包の根もとはななめに傾いている。"
@@ -147,13 +147,13 @@
           "note": "エクリン腺（eccrine gland）の導管（duct）が皮膚（skin）の表面に開く小さな孔。指紋（fingerprint）の隆線（ridge）の上に並ぶ。"
         },
         {
-          "id": "tactile-corpuscle", "ja": "触覚小体", "yomi": "しょっかくしょうたい", "en": "tactile corpuscle", "enAlt": ["meissner corpuscle", "meissner's corpuscle"], "la": "corpusculum tactus", "plate": "skin-section", "level": 2,
+          "id": "tactile-corpuscle", "ja": "触覚小体", "jaAlt": ["マイスネル小体", "マイスナー小体"], "yomi": "しょっかくしょうたい", "en": "tactile corpuscle", "enAlt": ["meissner corpuscle", "meissner's corpuscle"], "la": "corpusculum tactus", "plate": "skin-section", "level": 2,
           "kanji": "触覚を受ける小さな体",
           "etym": "マイスネル小体（Georg Meissner にちなむ）",
           "note": "真皮乳頭（dermal papillae）の中にある楕円の小体で、軽い触覚（touch）とその変化を感じる。指先（fingertip）・手のひら（palm）・唇など毛（hair）の無い所に多い。"
         },
         {
-          "id": "lamellar-corpuscle", "ja": "層板小体", "yomi": "そうばんしょうたい", "en": "lamellar corpuscle", "enAlt": ["pacinian corpuscle"], "la": "corpusculum lamellosum", "plate": "skin-section", "level": 2,
+          "id": "lamellar-corpuscle", "ja": "層板小体", "jaAlt": ["パチニ小体", "ファーター・パチニ小体"], "yomi": "そうばんしょうたい", "en": "lamellar corpuscle", "enAlt": ["pacinian corpuscle"], "la": "corpusculum lamellosum", "plate": "skin-section", "level": 2,
           "kanji": "層板（うすい膜）が重なった小体",
           "etym": "lamella「うすい板」（ラテン語）。パチニ小体（Filippo Pacini にちなむ）",
           "note": "皮下組織（subcutaneous tissue）などにある大きな（1〜数mm）小体で、神経（nerve）の終末を玉ねぎのような層板が包む。圧と速い振動（vibration）を感じる。断面（section）では玉ねぎの輪切りのように見える。"

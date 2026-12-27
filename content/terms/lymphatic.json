@@ -11,7 +11,7 @@
       ],
       "terms": [
         {
-          "id": "palatine-tonsil", "ja": "口蓋扁桃", "yomi": "こうがいへんとう", "en": "palatine tonsil", "la": "tonsilla palatina",
+          "id": "palatine-tonsil", "ja": "口蓋扁桃", "jaAlt": ["扁桃腺"], "yomi": "こうがいへんとう", "en": "palatine tonsil", "la": "tonsilla palatina",
           "parts": ["palatine tonsil"], "level": 1, "schematic": true,
           "kanji": "口蓋のわきの扁桃（へんとう＝アーモンドの形）",
           "etym": "palatine「口蓋の」＋ tonsil ← ラテン語 tonsilla「アーモンド」",
@@ -67,7 +67,7 @@
           "note": "胸鎖乳突筋（sternocleidomastoid）の下で内頚静脈（internal jugular vein）にそって縦に並ぶリンパ節（lymph node）の鎖。頭頚部（head and neck）のすべてのリンパ（lymph）が最後にここに集まり、頚リンパ本幹（jugular trunk）から静脈角（venous angle）へ行く。顎二腹筋（digastric）の後腹の下の頚静脈二腹筋リンパ節（jugulodigastric lymph node）は扁桃（tonsil）のリンパを受ける。"
         },
         {
-          "id": "supraclavicular-nodes", "ja": "鎖骨上リンパ節", "yomi": "さこつじょうりんぱせつ", "en": "supraclavicular nodes", "la": "nodi lymphoidei supraclaviculares",
+          "id": "supraclavicular-nodes", "ja": "鎖骨上リンパ節", "jaAlt": ["ウィルヒョウリンパ節"], "yomi": "さこつじょうりんぱせつ", "en": "supraclavicular nodes", "la": "nodi lymphoidei supraclaviculares",
           "parts": ["za:supraclavicular nodes"], "level": 1,
           "kanji": "鎖骨の上のリンパ節",
           "etym": "supra-「上」＋ clavicular「鎖骨の」",
@@ -88,7 +88,7 @@
       "intro": ["口と鼻から入る病原体を見張るリンパ組織（lymphoid tissue）（扁桃（tonsil））が、咽頭（pharynx）の入口を輪のように囲む（ワルダイエル（Waldeyer）の咽頭輪（pharyngeal ring））。上の咽頭扁桃（pharyngeal tonsil）（1つ）、両わきの口蓋扁桃（palatine tonsil）（1対）と耳管扁桃（tubal tonsil）（1対）、下の舌扁桃（lingual tonsil）（1つ）。どれも粘膜（mucosa）の下のリンパ小節（lymphoid nodule）の集まりで、表面の上皮（epithelium）が深いくぼみ（陰窩）をつくる。"],
       "terms": [
         {
-          "id": "pharyngeal-tonsil", "ja": "咽頭扁桃", "yomi": "いんとうへんとう", "en": "pharyngeal tonsil", "enAlt": ["adenoid", "adenoids"], "la": "tonsilla pharyngea",
+          "id": "pharyngeal-tonsil", "ja": "咽頭扁桃", "jaAlt": ["アデノイド"], "yomi": "いんとうへんとう", "en": "pharyngeal tonsil", "enAlt": ["adenoid", "adenoids"], "la": "tonsilla pharyngea",
           "parts": ["za:pharyngeal tonsil"], "level": 1, "schematic": true,
           "kanji": "咽頭にある扁桃（平たい桃の形）",
           "etym": "pharyngeal「咽頭の」＋ tonsil ← ラテン語 tonsilla「扁桃」",

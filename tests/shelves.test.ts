@@ -83,7 +83,7 @@ describe("語の棚（docs/学びやすさ.md の案1）", () => {
       expect(plateUnits.length).toBeGreaterThan(50);
       for (const unit of plateUnits) expect(organOfLesson(unit), unit.id).toBeTruthy();
       expect(organLessons(organById.get("tissues")!).map((unit) => unit.id)).toContain("tis-levels");
-      expect(organLessons(organById.get("development")!).map((unit) => unit.id)).toEqual(["cv-heart-tube", "cv-heart-septation", "dig-gut-development", "dig-liver-pancreas-development"]);
+      expect(organLessons(organById.get("development")!).map((unit) => unit.id)).toEqual(["cv-heart-tube", "cv-heart-septation", "dig-gut-development", "dig-liver-pancreas-development", "tis-implantation", "tis-germ-layers"]);
     });
     await withMode("beginner", () => {
       for (const unit of beginnerUnits.filter(isPlateUnit)) expect(organOfLesson(unit), unit.id).toBeTruthy();

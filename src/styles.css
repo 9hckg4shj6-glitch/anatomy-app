@@ -252,16 +252,16 @@ body { padding-bottom: var(--tabbar); }
 }
 /* 右上の ⤢・?・向きの目印の説明（src/ui/stage-tip.ts）。はじめのうちだけ、向きの目印の左に吹き出しで出す */
 .stage-tip {
-  position: absolute; z-index: 5; top: 54px; right: calc(98px + var(--safe-right)); width: min(224px, calc(100% - 116px - var(--safe-left) - var(--safe-right)));
+  position: absolute; z-index: 5; top: 222px; right: calc(8px + var(--safe-right)); width: min(224px, calc(100% - 16px - var(--safe-left) - var(--safe-right)));
   padding: 8px 10px 9px 12px; border-radius: 12px; background: rgb(250 247 241 / 0.96); color: var(--ink); font-size: 14px; line-height: 1.4;
   box-shadow: 0 6px 18px rgb(0 0 0 / 0.35);
 }
-/* 吹き出しの先は向きの目印（右上 92px から 84px の丸）のまん中へ */
+/* 人体の顔に重ならないよう、向きの目印（右上 92px から 84px の丸と「前から見ている」）の下に。吹き出しの先は目印のまん中へ */
 .stage-tip::after {
-  content: ""; position: absolute; top: 73px; right: -7px; width: 14px; height: 14px; rotate: 45deg; background: inherit; border-radius: 2px;
+  content: ""; position: absolute; top: -7px; right: 34px; width: 14px; height: 14px; rotate: 45deg; background: inherit; border-radius: 2px;
 }
 .stage-tip.no-compass { top: 8px; right: calc(60px + var(--safe-right)); }
-.stage-tip.no-compass::after { top: 14px; }
+.stage-tip.no-compass::after { top: 14px; right: -7px; }
 /* 案内は1つずつ（src/ui/coach.ts）。3D模型では、右上の印の吹き出しが出ている間は左上の「部位をタップすると…」も隠す */
 .layout.is-model .stage:has(> .stage-tip) .stage-hint { visibility: hidden; }
 .stage-tip-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; }
@@ -279,8 +279,6 @@ body { padding-bottom: var(--tabbar); }
   border: 0; background: var(--accent); color: var(--accent-ink); font-size: 14px; font-weight: 700;
 }
 @media (pointer: coarse) {
-  .stage-tip { right: calc(100px + var(--safe-right)); }
-  .stage-tip::after { top: 89px; }
   .stage-tip.no-compass { right: calc(62px + var(--safe-right)); }
   .stage-tip-close { min-height: 36px; }
 }
@@ -366,9 +364,9 @@ body { padding-bottom: var(--tabbar); }
   .stage-compass svg { width: 64px; height: 64px; }
   .stage-hint { max-width: calc(100% - 132px - var(--safe-left) - var(--safe-right)); }
   .stage:has(> .stage-reset:not([hidden])) .stage-hint { max-width: calc(100% - 250px - var(--safe-left) - var(--safe-right)); }
-  /* 吹き出しは向きの目印の左に。先は目印のまん中（58 + 32 = 90px） */
-  .stage-tip { top: 54px; right: calc(80px + var(--safe-right)); }
-  .stage-tip::after { top: 29px; }
+  /* 吹き出しは向きの目印（58px から 64px の丸）の下に */
+  .stage-tip { top: 156px; }
+  .stage-tip::after { right: 25px; }
   .stage-tip.no-compass { top: 58px; right: calc(8px + var(--safe-right)); }
   .stage-tip.no-compass::after { display: none; }
 }
@@ -478,6 +476,9 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .term-clinical-label { font-weight: 700; color: var(--ink); }
 .term-clinical-hint { font-size: 13px; color: var(--muted); }
 .term-clinical > p { margin: 0; padding: 0 14px 12px; font-size: 15px; line-height: 1.7; }
+/* 関係する語の臨床項目（椎間円板に、髄核の項目）。どの語の項目かを上に */
+.term-clinical-near > span:first-child { display: block; font-size: 13px; }
+.term-clinical-near .text-button { min-height: 32px; padding: 0; font-size: 13px; font-weight: 700; }
 .term-more { margin-top: 12px; }
 .term-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .term-more > .root-chips { margin-top: 10px; }
@@ -1646,6 +1647,10 @@ body.no-tabs .topbar-search { margin-left: auto; }
 
 /* ===== 画面の分かりにくさの見直し（docs/普段使い.md）: 臓器の図の一覧（src/ui/organs.ts の organList） ===== */
 .panel h3.organ-group { display: flex; align-items: center; gap: 8px; margin: 20px 2px 8px; font-size: 14px; font-weight: 800; }
+/* 動きの図鑑の一覧の頭の「行き先」（src/ui/motions.ts の motionList） */
+.motion-jump { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 14px; }
+.motion-jump .chip { min-height: 44px; padding: 6px 14px; }
+.panel :is(.motion-sec) { scroll-margin-top: 12px; }
 .joint-grid-title { margin: 8px 4px -2px; font-size: 13px; font-weight: 700; color: var(--muted); }
 .organ-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, calc(50% - 5px)), 1fr)); gap: 10px; }
 .organ-card {
@@ -1692,7 +1697,7 @@ body.no-tabs .topbar-search { margin-left: auto; }
 .fig-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .fig-thumb-3d, .fig-thumb-text { display: flex; align-items: center; justify-content: center; font-weight: 800; }
 .fig-thumb-3d { color: #f1eee8; font-size: 20px; letter-spacing: 0.04em; background: radial-gradient(circle at 50% 35%, #4b5058 0%, #24272c 70%, #17191c 100%); }
-.fig-thumb-text { color: var(--muted); font-size: 13px; }
+.fig-thumb-text { color: #5d574c; font-size: 13px; }
 .fig-title { padding: 6px 8px 8px; font-size: 13px; font-weight: 600; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 /* ほかの臓器の図は、絵の左上に臓器の名前の札（札の高さをそろえる） */
 .fig-sub {
@@ -2229,7 +2234,7 @@ body.motion-quiz .stage-tag.step small { visibility: hidden; }
   flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid rgb(255 255 255 / 0.25); background: rgb(255 255 255 / 0.08);
   color: #f1eee8; font-size: 18px; line-height: 1; cursor: pointer;
 }
-.motion-caption-bar { position: relative; display: flex; gap: 2px; margin-top: 8px; height: 24px; }
+.motion-caption-bar { position: relative; display: flex; gap: 2px; margin-top: 8px; height: 26px; }
 .motion-caption-span {
   flex-basis: 0; min-width: 6px; padding: 0 2px; border: none; border-radius: 5px; cursor: pointer;
   background: rgb(255 255 255 / 0.13); color: rgb(241 238 232 / 0.9); font-size: 11.5px; white-space: nowrap; overflow: hidden;
@@ -2307,7 +2312,7 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   .motion-caption-step { width: 32px; height: 32px; font-size: 16px; }
   .motion-caption-title { font-size: 13.5px; }
   .motion-caption-note { font-size: 12px; }
-  .motion-caption-bar { margin-top: 6px; height: 20px; }
+  .motion-caption-bar { margin-top: 6px; height: 26px; }
   .motion-caption-span { font-size: 10.5px; }
   /* 細い区分は、選んでいる間だけ名前を出す（字幕の名前でも分かる） */
   .motion-caption-span.slim:not(.on) { color: transparent; }
@@ -2652,6 +2657,17 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
   background: var(--warm-tint); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none;
 }
 .term-cut-link small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 500; }
+/* 語が出てくる体験（動きの図鑑・からだの旅・心電図・骨学の学習・胚の育ち）への道。語のカードでは1枚にまとめて行で、調べるでは結果の行で */
+.term-exp { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.term-exp-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px 12px; color: var(--ink); font-size: 14px; text-decoration: none; }
+.term-exp-link + .term-exp-link { border-top: 1px solid var(--line); }
+.term-exp-title { flex: 1 1 auto; min-width: 0; font-weight: 600; line-height: 1.4; }
+.term-exp-link small { flex: none; color: var(--muted); font-size: 12px; }
+.term-exp-mark {
+  flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-size: 13px; line-height: 1;
+  color: var(--ink); background: color-mix(in srgb, var(--item, #888) 22%, var(--surface));
+}
+button.look-more-row { width: 100%; border: 0; background: none; font-family: inherit; text-align: left; cursor: pointer; }
 
 /* からだの旅（src/ui/journey.ts）。3Dの下の帯に今いる所と分かれ道の問い・選択肢、欄に説明と選んだ道 */
 .journey-bar {

@@ -94,6 +94,29 @@ describe("からだの旅の実際の形", () => {
     expect(pain).toBeLessThan(0.12);
   });
 
+  it("膝蓋腱反射: たたいてから筋に戻るまで 0.02〜0.035 秒", () => {
+    const data = load("reflex");
+    const speed = speedContext(data);
+    const segments = realSegments(data);
+    const time = ["stretch", "spindle", "afferent", "posterior-root", "horn", "anterior-root", "efferent"].reduce((sum, id) => {
+      const segment = segments.get(id)!;
+      return sum + segment.data.speed.reduce((s, [a, b]) => s + (b - a) / motionAt(speed, segment, (a + b) / 2, 0).body, 0);
+    }, 0);
+    expect(time).toBeGreaterThan(0.02);
+    expect(time).toBeLessThan(0.035);
+  });
+
+  it("光: 右の視野の道は体の左へ渡り、左の視野の道は右にとどまる。前（眼）から後ろ（後頭葉）へ進む", () => {
+    const segments = realSegments(load("light"));
+    const end = (id: string) => segments.get(id)!.data.p.slice(-3).map((v) => v / 10000);
+    // 体の左が +x、前が +z
+    expect(end("cortex-l")[0]).toBeGreaterThan(0);
+    expect(end("cortex-r")[0]).toBeLessThan(0);
+    expect(end("retina-n")[0]).toBeGreaterThan(end("lens")[0]);
+    expect(end("retina-t")[0]).toBeLessThan(end("lens")[0]);
+    for (const [a, b] of [["lens", "retina-n"], ["retina-n", "nerve"], ["nerve", "tract-l"], ["tract-l", "cortex-l"]]) expect(end(b)[2], `${a} → ${b}`).toBeLessThan(end(a)[2]);
+  });
+
   it("食べ物: 体の中の時間は早送りで、小腸と大腸に長くとどまる", () => {
     const data = load("food");
     const time = (id: string) => data.segments[id].speed.reduce((sum, [, , spec]) => sum + ("time" in spec ? spec.time : 0), 0);

@@ -1,11 +1,11 @@
 /**
- * からだの旅（#/journey。docs/普段使い.md「からだの旅」）。血液の1滴・食べ物・痛みの信号になって、分かれ道ごとに次の名前を選んで進む。
+ * からだの旅（#/journey。docs/普段使い.md「からだの旅」）。血液の1滴・食べ物・痛みの信号・光・膝蓋腱反射の信号になって、分かれ道ごとに次の名前を選んで進む。
  * 旅は「所（stop）」のつながり。所は模型の道（at）の終わりにあり、分かれ道（fork）の選択肢を選ぶとその先の所へ動く。
  * 選択肢は3つの形: 正しい道（目当てに向かう）・違う所に着く道（to が行き先 dest の所。着いたら分かれ道に戻る）・
  * つながっていない道（blocked。動かずにその場で理由を出す）。目当て（mission）の通る所（checkpoints）へ向かうかで正しいかを決める
  */
 
-export type JourneyId = "blood" | "food" | "pain";
+export type JourneyId = "blood" | "food" | "pain" | "light" | "reflex";
 
 export interface JourneyOption {
   /** ボタンの名前（器官・血管・神経の名前） */
@@ -66,6 +66,10 @@ export interface Journey {
   credit: string;
   /** 目当てと違う道を選んで動かないときの一言（{goal} に目当て） */
   offRoute: string;
+  /** 一覧の目当ての前に付ける言葉 */
+  goals: string;
+  /** 「わかりやすい模型」が無く、実際の形だけで進む旅 */
+  realOnly?: boolean;
 }
 
 const RETURN = "静脈血になった。右心房へ戻る道は？";
@@ -75,6 +79,7 @@ const tissue = (place: string) => `${place}の細胞に酸素と栄養を渡し�
 
 const BLOOD: Journey = {
   id: "blood",
+  goals: "行き先:",
   title: "血液の1滴の旅",
   sub: "右心房から肺を回り、選んだ臓器へ。分かれ道で血管の名前を選ぶ",
   traveler: "1滴",
@@ -290,6 +295,7 @@ const BLOOD: Journey = {
 
 const FOOD: Journey = {
   id: "food",
+  goals: "行き先:",
   title: "食べ物の旅",
   sub: "口から肛門まで。飲み込む・胃・小腸・大腸の順に、次の器官を選ぶ",
   traveler: "食べ物",
@@ -489,6 +495,7 @@ const FOOD: Journey = {
 
 const PAIN: Journey = {
   id: "pain",
+  goals: "信号:",
   title: "痛みの信号の旅",
   sub: "指先から脊髄を通って脳まで。根・後角・伝導路・視床の順に選ぶ",
   traveler: "信号",
@@ -635,7 +642,283 @@ const PAIN: Journey = {
   ],
 };
 
-export const JOURNEYS: Journey[] = [BLOOD, FOOD, PAIN];
+// ---------------------------------------------------------------- 光が見えるまで（視覚の経路）
+
+/** 視交叉から先は、左右どちらの脳でも同じ形（k は道の ID の終わり、side は体の左右） */
+const visualHalf = (k: "l" | "r", side: string): JourneyStop[] => [
+  {
+    id: `tract-${k}`, title: `${side}の視索`, term: "optic-tract", at: `tract-${k}`,
+    note: k === "l"
+      ? "鼻側の網膜からの線維は、視交叉で反対側へ渡った。右の視野の信号は、右眼の分も左眼の分も左の視索に集まる。"
+      : "耳側の網膜からの線維は、渡らずに同じ側へ進んだ。左の視野の信号は、右眼の分も左眼の分も右の視索に集まる。",
+    fork: {
+      prompt: "視索の線維の大部分が着いて、次のニューロンに乗りかえる所は？",
+      options: [
+        { label: "外側膝状体", term: "lateral-geniculate-body", to: `lgn-${k}`, why: "視床の後ろの外側膝状体が、視覚の中継所。" },
+        { label: "内側膝状体", term: "medial-geniculate-body", blocked: "内側膝状体は聴覚の中継所。「外側は見る、内側は聞く」と覚える。" },
+        { label: "上丘", term: "superior-colliculus", to: `sc-${k}`, why: "上丘へ行くのは一部の線維だけ。" },
+      ],
+    },
+  },
+  {
+    id: `sc-${k}`, title: `${side}の上丘に着いた`, term: "superior-colliculus", at: `sc-${k}`, dest: true,
+    note: "", arrive: "中脳の上丘に着いた。ここは、目に入ったものの方へ眼と頭を向ける反射の中枢。すぐ前の視蓋前域は、明るいと瞳孔をせばめる対光反射の中継所。ただし、「見えた」と感じるのはここではない。",
+  },
+  {
+    id: `lgn-${k}`, title: `${side}の外側膝状体`, term: "lateral-geniculate-body", at: `lgn-${k}`,
+    note: "視床の後ろの外側膝状体で乗りかえた（シナプス）。",
+    fork: {
+      prompt: "ここから後頭葉へ、扇のように広がって進む線維の束は？",
+      options: [
+        { label: "視放線", term: "optic-radiation", to: `radiation-${k}`, why: "側脳室の外側を回って、後頭葉へ向かう。" },
+        { label: "聴放線", blocked: "聴放線は、内側膝状体から側頭葉の聴覚野へ行く線維。" },
+        { label: "外側皮質脊髄路", term: "lateral-corticospinal-tract", blocked: "皮質脊髄路は、大脳皮質から脊髄へ下りる運動の道。" },
+      ],
+    },
+  },
+  {
+    id: `radiation-${k}`, title: `${side}の視放線`, term: "optic-radiation", at: `radiation-${k}`,
+    note: "上の視野の線維は、側頭葉の中を前へ回ってから後ろへ進む（マイヤーのループ）。そのため側頭葉が傷つくと、視野の上4分の1が欠けることがある。",
+    fork: {
+      prompt: "視放線が着く、大脳皮質の場所は？",
+      options: [
+        { label: "一次視覚野（鳥距溝のまわり）", term: "primary-visual-cortex", to: `cortex-${k}`, why: "後頭葉の内側面、鳥距溝をはさむ上下の皮質。" },
+        { label: "一次聴覚野（横側頭回）", term: "primary-auditory-cortex", blocked: "横側頭回は、音の信号が着く所。" },
+        { label: "一次体性感覚野（中心後回）", term: "primary-somatosensory-cortex", blocked: "中心後回は、触った感じや痛みの信号が着く所。" },
+      ],
+    },
+  },
+  {
+    id: `cortex-${k}`, title: `${side}の一次視覚野`, term: "primary-visual-cortex", at: `cortex-${k}`,
+    note: `ここで初めて「見えた」になる。${k === "l" ? "右" : "左"}の視野は${side}の脳に映る。上の視野は鳥距溝の下、中心窩からの信号は後頭極のあたりの広い区域に着く。`,
+  },
+];
+
+const LIGHT: Journey = {
+  id: "light",
+  goals: "光の来る方:",
+  realOnly: true,
+  title: "光が見えるまで",
+  sub: "右眼の角膜から後頭葉まで。網膜・視交叉・外側膝状体・視放線の順に選ぶ",
+  traveler: "光",
+  offRoute: "{goal}の光は、こちらへは進まない。",
+  color: "#3f7fae",
+  start: "cornea",
+  credit: "右眼に入った光が、左右どちらの大脳に映るかをたどります。",
+  missions: [
+    {
+      id: "right", label: "右の視野", checkpoints: ["retina-n", "tract-l", "cortex-l"],
+      lead: "右の方にある花から、光が右眼に入ってきた。左右どちらの脳に映るか、たどってみよう。",
+      done: "右の視野 → 右眼の鼻側の網膜 → 視交叉で反対側へ → 左の視索 → 左の外側膝状体 → 視放線 → 左の一次視覚野。視交叉のまん中が下垂体の腫瘍などで押されると、ここを渡る線維が切れて、両眼の耳側の視野が欠ける（両耳側半盲）。",
+    },
+    {
+      id: "left", label: "左の視野", checkpoints: ["retina-t", "tract-r", "cortex-r"],
+      lead: "左の方にある花から、光が右眼に入ってきた。左右どちらの脳に映るか、たどってみよう。",
+      done: "左の視野 → 右眼の耳側の網膜 → 視交叉で渡らずに → 右の視索 → 右の外側膝状体 → 視放線 → 右の一次視覚野。視索から後ろの右側が傷つくと、両眼とも左の視野が欠ける（左同名半盲）。",
+    },
+  ],
+  stops: [
+    {
+      id: "cornea", title: "角膜", term: "cornea", at: "cornea",
+      note: "眼の表面の透明な膜。血管が無く、光をいちばん強く曲げるのは水晶体ではなく角膜。",
+      fork: {
+        prompt: "角膜と前眼房を抜けた光が、次に通る穴は？",
+        options: [
+          { label: "瞳孔", term: "pupil", to: "pupil", why: "虹彩のまん中の穴。" },
+          { label: "視神経円板", term: "optic-disc", blocked: "視神経円板は眼球の後ろで、神経の線維が出ていく所。光の入り口ではない。" },
+          { label: "涙点", term: "lacrimal-punctum", blocked: "涙点は、涙が鼻へ流れる管の入り口。" },
+        ],
+      },
+    },
+    {
+      id: "pupil", title: "瞳孔", term: "pupil", at: "pupil",
+      note: "虹彩の筋が、瞳孔の大きさを変えて光の量を調節する。瞳孔括約筋（副交感神経）がせばめ、瞳孔散大筋（交感神経）が広げる。",
+      fork: {
+        prompt: "瞳孔のすぐ後ろで、厚さを変えてピントを合わせるのは？",
+        options: [
+          { label: "水晶体", term: "lens", to: "lens", why: "毛様体筋が縮むと厚くなり、近くにピントが合う。" },
+          { label: "硝子体", term: "vitreous-body", blocked: "硝子体は水晶体の後ろを満たすゼリー。形を変えてピントを合わせることはしない。" },
+          { label: "虹彩", term: "iris", blocked: "虹彩は瞳孔のまわりで、光の量を調節する。" },
+        ],
+      },
+    },
+    {
+      id: "lens", title: "水晶体", term: "lens", at: "lens",
+      note: "ここから硝子体を通って、眼球の後ろの網膜へ進む。網膜の像は、上下も左右も逆さになる。",
+      fork: {
+        prompt: "{goal}から来た光は、右眼の網膜のどちら側に当たる？",
+        options: [
+          { label: "鼻側の網膜", term: "retina", to: "retina-n", why: "右から来た光は、瞳孔を通ってまっすぐ左へ進み、右眼の鼻側に当たる。" },
+          { label: "耳側の網膜", term: "retina", to: "retina-t", why: "左から来た光は、瞳孔を通ってまっすぐ右へ進み、右眼の耳側に当たる。" },
+        ],
+      },
+    },
+    ...(["n", "t"] as const).map((k): JourneyStop => ({
+      id: `retina-${k}`, title: k === "n" ? "鼻側の網膜" : "耳側の網膜", term: "retina", at: `layer-${k}`,
+      note: "視細胞（杆体と錐体）が光を電気の信号に変え、双極細胞、神経節細胞の順に伝えた。神経節細胞の軸索は、網膜の表面をはって1か所に集まる。",
+      fork: {
+        prompt: "神経節細胞の軸索が集まって、眼球を出る所は？",
+        options: [
+          { label: "視神経円板", term: "optic-disc", to: "nerve", why: "視細胞が無いので、ここに映ったものは見えない（盲点）。ここから視神経になる。" },
+          { label: "黄斑", term: "macula", blocked: "黄斑は、ものがいちばんくっきり見える所。まん中が中心窩で、線維の出口ではない。" },
+          { label: "毛様体", term: "ciliary-body", blocked: "毛様体は眼球の前の方にあり、水晶体の厚さを変える。" },
+        ],
+      },
+    })),
+    {
+      id: "nerve", title: "視神経", term: "optic-nerve", at: "nerve",
+      note: "視神経円板から出て、視神経管を通って頭の中に入った。片方の視神経が切れると、その眼がまったく見えなくなる。",
+      fork: {
+        prompt: "左右の視神経が出会うのは？",
+        options: [
+          { label: "視交叉", term: "optic-chiasm", to: "chiasm", why: "下垂体のすぐ上にある。" },
+          { label: "外側膝状体", term: "lateral-geniculate-body", blocked: "外側膝状体は、視交叉と視索のあと。" },
+          { label: "下垂体", term: "pituitary-gland", blocked: "下垂体は視交叉のすぐ下にあり、視神経はつながらない。" },
+        ],
+      },
+    },
+    {
+      id: "chiasm", title: "視交叉", term: "optic-chiasm", at: "chiasm",
+      note: "左右の視神経の線維が、ここで半分だけ入れかわる（半交叉）。",
+      fork: {
+        prompt: "{goal}から来た光の信号は、どちらの視索へ？",
+        options: [
+          { label: "左の視索（反対側へ渡る）", term: "optic-tract", to: "tract-l", why: "渡るのは、鼻側の網膜からの線維。" },
+          { label: "右の視索（渡らない）", term: "optic-tract", to: "tract-r", why: "渡らずに同じ側へ進むのは、耳側の網膜からの線維。" },
+        ],
+      },
+    },
+    ...visualHalf("l", "左"),
+    ...visualHalf("r", "右"),
+  ],
+};
+
+// ---------------------------------------------------------------- 膝蓋腱反射（伸張反射）
+
+const REFLEX: Journey = {
+  id: "reflex",
+  goals: "はたらき:",
+  realOnly: true,
+  title: "膝蓋腱反射の一周",
+  sub: "膝の下をたたくと足が上がるまで。筋紡錘から脊髄へ行って、筋へ戻る（伸張反射）",
+  traveler: "信号",
+  offRoute: "「{goal}」信号は、こちらへは進まない。",
+  color: "#7a6bb0",
+  start: "tendon",
+  credit: "右の膝をたたいてから、右の大腿四頭筋が縮むまでをたどります。",
+  missions: [
+    {
+      id: "extend", label: "膝を伸ばす", checkpoints: ["ahorn", "quadriceps"],
+      lead: "ハンマーで右の膝蓋靱帯をたたいた。足がぽんと上がるまでの信号の道を、一周してみよう。",
+      done: "膝蓋靱帯 → 大腿四頭筋の筋紡錘 → 大腿神経 → 後根 → 前角（シナプスは1つ）→ 前根 → 大腿神経 → 大腿四頭筋。脳を通らず、シナプスが1つだけなので速い。大腿神経や第2〜第4腰髄が傷つくと弱くなり、脳や脊髄の上の方（上位運動ニューロン）が傷つくと強くなる。",
+    },
+    {
+      id: "relax", label: "膝を曲げる筋をゆるめる", checkpoints: ["inter"],
+      lead: "足が上がるには、膝を曲げるハムストリングがじゃまをしないことも大事。そのための信号の道をたどってみよう。",
+      done: "Ia群線維は枝分かれして、介在ニューロンも興奮させる。介在ニューロンは、反対の動きをするハムストリングの運動ニューロンをおさえる（相反抑制）。だから膝がなめらかに伸びる。",
+    },
+  ],
+  stops: [
+    {
+      id: "tendon", title: "膝蓋靱帯", term: "patellar-ligament", at: "hammer",
+      note: "膝蓋骨と脛骨粗面をつなぐ靱帯（大腿四頭筋の腱の続き）。たたかれてへこむと、つながっている筋が一瞬引き伸ばされる。",
+      fork: {
+        prompt: "この靱帯につながっていて、引き伸ばされる筋は？",
+        options: [
+          { label: "大腿四頭筋", term: "quadriceps-femoris", to: "muscle", why: "大腿四頭筋の腱は、膝蓋骨を包んで膝蓋靱帯に続く。" },
+          { label: "ハムストリング", term: "hamstrings", blocked: "ハムストリングは大腿の後ろの筋で、膝の後ろ側を通る。" },
+          { label: "下腿三頭筋", term: "triceps-surae", blocked: "下腿三頭筋はアキレス腱につながる。アキレス腱反射（S1、S2）で縮む筋。" },
+        ],
+      },
+    },
+    {
+      id: "muscle", title: "大腿四頭筋が伸びた", term: "quadriceps-femoris", at: "stretch",
+      note: "筋がほんの少し、急に引き伸ばされた。",
+      fork: {
+        prompt: "筋の中で「急に伸びた」ことを感じ取るのは？",
+        options: [
+          { label: "筋紡錘", term: "muscle-spindle", to: "spindle", why: "筋線維と並んで入っていて、筋の長さと伸びる速さを感じる。" },
+          { label: "腱器官", blocked: "腱器官（ゴルジの腱器官）は腱にあって、張りの強さを感じる。強く引かれすぎると、その筋をゆるめる。" },
+          { label: "運動終板", term: "motor-end-plate", blocked: "運動終板は、神経から筋へ「縮め」を伝える所。" },
+        ],
+      },
+    },
+    {
+      id: "spindle", title: "筋紡錘", term: "muscle-spindle", at: "spindle",
+      note: "錘内筋線維にらせんに巻きついたIa群線維が、伸びを電気の信号に変えた。Ia群線維は太く、体の中でいちばん速い線維のなかま。",
+      fork: {
+        prompt: "大腿四頭筋から脊髄へ信号を運ぶ神経は？",
+        options: [
+          { label: "大腿神経", term: "femoral-nerve", to: "nerve", why: "大腿神経（第2〜第4腰神経）は、大腿四頭筋の運動も感覚も受けもつ。" },
+          { label: "坐骨神経", term: "sciatic-nerve", blocked: "坐骨神経は、大腿の後ろの筋と、膝から下を受けもつ。" },
+          { label: "閉鎖神経", term: "obturator-nerve", blocked: "閉鎖神経は、大腿の内側の内転筋群を受けもつ。" },
+        ],
+      },
+    },
+    {
+      id: "nerve", title: "大腿神経から腰神経へ", term: "femoral-nerve", at: "afferent",
+      note: "鼡径靱帯の下をくぐり、腰神経叢を通って、第2〜第4腰神経（ここでは第4腰神経）に入った。",
+      fork: {
+        prompt: "感覚の信号が脊髄へ入る根は？",
+        options: [
+          { label: "後根", term: "posterior-root", to: "root", why: "後根には、感覚の神経細胞の集まる脊髄神経節がある。" },
+          { label: "前根", term: "anterior-root", blocked: "前根は、運動の信号が脊髄から出ていく道。帰りに通る。" },
+        ],
+      },
+    },
+    {
+      id: "root", title: "後根から脊髄へ", term: "posterior-root", at: "posterior-root",
+      note: "腰神経の根は、馬尾の中を上って第12胸椎のあたりの脊髄に入る。脊髄はおとなでは第1・第2腰椎の間の高さで終わるので、椎骨の番号と脊髄の番号がずれる。",
+      fork: {
+        prompt: "脊髄の中で、「{goal}」ための信号が向かうのは？",
+        options: [
+          { label: "前角の、大腿四頭筋の運動ニューロン", term: "anterior-horn", to: "ahorn", why: "間に介在ニューロンをはさまず、直につながる（単シナプス反射）。" },
+          { label: "介在ニューロン", to: "inter", why: "介在ニューロンは、反対の動きをする筋をおさえる。" },
+          { label: "後索を上って脳へ", term: "gracile-fasciculus", to: "up", why: "脳へも上るが、反射はその前に終わる。" },
+        ],
+      },
+    },
+    {
+      id: "up", title: "延髄に着いた", term: "gracile-fasciculus", at: "up", dest: true,
+      note: "", arrive: "後索（薄束）を上って延髄に着いた。この信号は大脳へも行くので、「たたかれた」「足が動いた」とあとから分かる。でも反射そのものは、脳を待たずに脊髄だけで起こる。",
+    },
+    {
+      id: "inter", title: "介在ニューロン（相反抑制）", term: "anterior-horn", at: "inter",
+      note: "介在ニューロンが、ハムストリングの運動ニューロンをおさえた。膝を曲げる筋がゆるみ、膝が伸びやすくなる。",
+    },
+    {
+      id: "ahorn", title: "前角の運動ニューロン", term: "motor-neuron", at: "horn",
+      note: "Ia群線維から、運動ニューロンへ直に伝わった。途中のシナプスはここ1つだけ。",
+      fork: {
+        prompt: "運動ニューロンの軸索が、脊髄から出る根は？",
+        options: [
+          { label: "前根", term: "anterior-root", to: "aroot", why: "運動の線維は前根から出る。" },
+          { label: "後根", term: "posterior-root", blocked: "後根は、感覚の信号が入ってきた道。" },
+          { label: "白交通枝", term: "white-ramus-communicans", blocked: "白交通枝は、交感神経の線維が交感神経幹へ行く道。" },
+        ],
+      },
+    },
+    {
+      id: "aroot", title: "前根", term: "anterior-root", at: "anterior-root",
+      note: "馬尾の中を下り、椎間孔の所で後根と合わさって、第4腰神経になった。",
+      fork: {
+        prompt: "大腿四頭筋へ戻る神経は？",
+        options: [
+          { label: "大腿神経", term: "femoral-nerve", to: "quadriceps", why: "行きと同じ大腿神経の中の、運動の線維を通る。" },
+          { label: "坐骨神経", term: "sciatic-nerve", blocked: "坐骨神経は、膝を曲げるハムストリングへ行く。" },
+          { label: "伏在神経", term: "saphenous-nerve", blocked: "伏在神経は大腿神経の枝だが、下腿の内側の皮膚の感覚だけを受けもつ。" },
+        ],
+      },
+    },
+    {
+      id: "quadriceps", title: "大腿四頭筋が縮んだ", term: "quadriceps-femoris", at: "efferent",
+      note: "神経筋接合部で筋に伝わり、大腿四頭筋が縮んで膝が伸びた。たたいてから筋が縮み始めるまで、およそ 0.02〜0.03 秒。",
+      see: { href: "#/motions/knee-ext", label: "膝が伸びる動きを見る ›" },
+    },
+  ],
+};
+
+export const JOURNEYS: Journey[] = [BLOOD, FOOD, PAIN, LIGHT, REFLEX];
 export const journeyById = new Map(JOURNEYS.map((journey) => [journey.id, journey]));
 
 export function stopOf(journey: Journey, id: string): JourneyStop {

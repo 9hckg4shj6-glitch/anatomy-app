@@ -6,8 +6,8 @@ export function normalize(text: string): string {
   return text.normalize("NFKC").toLowerCase().replace(/[ァ-ヶ]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 0x60));
 }
 
-/** 教科書で字の違う漢字（頸と頚など）と、読みの「ぢ・づ」。語の表記（content/terms）の側にそろえる */
-const VARIANTS: Record<string, string> = { 頸: "頚", 彎: "弯", 鉤: "鈎", 鼠: "鼡", 軀: "躯", 臟: "臓", 體: "体", 髓: "髄", 脉: "脈", ぢ: "じ", づ: "ず" };
+/** 教科書や変換で字の違う漢字（頸と頚、靭と靱、臀と殿など）と、読みの「ぢ・づ」。語の表記（content/terms）の側にそろえる */
+const VARIANTS: Record<string, string> = { 靭: "靱", 臀: "殿", 膣: "腟", 頰: "頬", 囊: "嚢", 頸: "頚", 彎: "弯", 鉤: "鈎", 鼠: "鼡", 軀: "躯", 臟: "臓", 體: "体", 髓: "髄", 脉: "脈", ぢ: "じ", づ: "ず" };
 const VARIANT_PATTERN = new RegExp(`[${Object.keys(VARIANTS).join("")}]`, "g");
 /** 区切り（空白・中黒・ハイフン・かっこ・点など）。sacro-iliac と sacroiliac、「上腕 骨」と「上腕骨」を同じにする */
 const SEPARATORS = /[\s・･\-‐–—'’.,、。()（）［］[\]/／~〜]/g;

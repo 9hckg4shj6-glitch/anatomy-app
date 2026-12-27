@@ -15,7 +15,7 @@
           "hormones": "レニン（傍糸球体細胞）・エリスロポエチン（赤血球を増やす）・活性型ビタミンD"
         },
         {
-          "id": "renal-pelvis", "ja": "腎盤", "yomi": "じんばん", "en": "renal pelvis", "la": "pelvis renalis",
+          "id": "renal-pelvis", "ja": "腎盤", "jaAlt": ["腎盂"], "yomi": "じんばん", "en": "renal pelvis", "la": "pelvis renalis",
           "parts": ["za:renal pelvis proper"], "level": 1, "xray": true,
           "kanji": "腎臓の中の、たらい（盤）のような部分",
           "etym": "pelvis ← ラテン語「たらい・鉢」",
@@ -347,7 +347,7 @@
           "note": "輸入細動脈（afferent arteriole）が分かれてできた毛細血管（capillary）の糸玉。毛細血管の内皮（endothelium）の小さな孔・基底膜（basement membrane）・足細胞（podocyte）のすき間の3重のふるいで、血液（blood）から血球（blood cells）とたんぱく質を残して血漿をこし、原尿（primary urine）をつくる（糸球体ろ過）。毛細血管の間をメサンギウム細胞（mesangial cell）が支える。動脈（artery）（輸入細動脈）と動脈（輸出細動脈（efferent arteriole））の間にある毛細血管。"
         },
         {
-          "id": "glomerular-capsule", "ja": "糸球体包", "yomi": "しきゅうたいほう", "en": "glomerular capsule", "enAlt": ["bowman's capsule", "bowman capsule"], "la": "capsula glomerularis", "plate": "renal-corpuscle", "level": 2,
+          "id": "glomerular-capsule", "ja": "糸球体包", "jaAlt": ["ボウマン嚢"], "yomi": "しきゅうたいほう", "en": "glomerular capsule", "enAlt": ["bowman's capsule", "bowman capsule"], "la": "capsula glomerularis", "plate": "renal-corpuscle", "level": 2,
           "kanji": "糸球体を包む袋",
           "etym": "capsule「小さな箱」。ボウマン（Bowman、イギリスの解剖学者）",
           "note": "糸球体（glomerulus）を包む二重の袋（ボウマン嚢）。尿細管の始まりがふくらんでへこんだ形で、内葉（臓側板（visceral layer））は糸球体の毛細血管（capillary）にはりつく足細胞（podocyte）、外葉（壁側板）は単層扁平上皮（simple squamous epithelium）。内葉と外葉の間の腔（ボウマン腔）にこされた原尿（primary urine）がたまり、尿細管極（urinary pole）から近位尿細管（proximal tubule）へ流れる。"
@@ -359,7 +359,7 @@
           "note": "糸球体包（glomerular capsule）に続く尿細管の最初の部分。腎小体（renal corpuscle）のまわりで曲がりくねる曲部と、髄質（medulla）へ向かってまっすぐ下る直部がある。上皮（epithelium）の表面に微絨毛（microvilli）（刷子縁（brush border））が密に並び、原尿（primary urine）の水と塩類の約3分の2、ブドウ糖とアミノ酸のほぼすべてを取りもどす。"
         },
         {
-          "id": "nephron-loop", "ja": "ヘンレのわな", "yomi": "へんれのわな", "en": "nephron loop", "enAlt": ["loop of henle", "henle's loop", "henle loop"], "la": "ansa nephroni", "plate": "nephron", "level": 2,
+          "id": "nephron-loop", "ja": "ヘンレのわな", "jaAlt": ["ヘンレループ", "ヘンレ係蹄"], "yomi": "へんれのわな", "en": "nephron loop", "enAlt": ["loop of henle", "henle's loop", "henle loop"], "la": "ansa nephroni", "plate": "nephron", "level": 2,
           "kanji": "わな（輪）＝U字に折り返す管",
           "etym": "ヘンレ（Henle、ドイツの解剖学者）。nephron loop「ネフロンのわな」",
           "note": "近位尿細管（proximal tubule）の直部に続き、髄質（medulla）へ下ってU字に折り返し、皮質（cortex）へ戻る部分（ヘンレループ・ヘンレ係蹄）。下る脚（下行脚）は水を通し、上る脚（上行脚）は水を通さずに塩化ナトリウムをくみ出す。この仕組み（対向流）で髄質の深い所ほど濃くなり、集合管（collecting duct）で尿を濃くできる。髄質に近い腎小体（renal corpuscle）のネフロン（nephron）ほど長い。"
@@ -464,7 +464,7 @@
       "group": "男性生殖器",
       "terms": [
         {
-          "id": "testis", "ja": "精巣", "yomi": "せいそう", "en": "testis", "enAlt": ["testes", "testicle"], "la": "testis",
+          "id": "testis", "ja": "精巣", "jaAlt": ["睾丸"], "yomi": "せいそう", "en": "testis", "enAlt": ["testes", "testicle"], "la": "testis",
           "parts": ["testis"], "level": 1,
           "kanji": "精子の巣",
           "etym": "testis ← ラテン語「証人」とする説がある",
@@ -472,14 +472,14 @@
           "hormones": "テストステロン（間質細胞＝ライディッヒ細胞）・インヒビン（セルトリ細胞）"
         },
         {
-          "id": "epididymis", "ja": "精巣上体", "yomi": "せいそうじょうたい", "en": "epididymis", "la": "epididymis",
+          "id": "epididymis", "ja": "精巣上体", "jaAlt": ["副睾丸"], "yomi": "せいそうじょうたい", "en": "epididymis", "la": "epididymis",
           "parts": ["epididymis"], "level": 2,
           "kanji": "精巣の上にのる体",
           "etym": "epi-「上」＋ didymos「双子（精巣）」",
           "note": "精巣（testis）の後ろ上にのる細長い器官（organ）で、頭・体・尾に分かれる。精巣から出た10〜20本の精巣輸出管（efferent ductules）が頭に入り、1本の精巣上体管（duct of epididymis）（のばすと約4m）にまとまって強く曲がりくねりながら尾へ下り、精管（ductus deferens）に続く。精子（sperm）は頭と体を通る間に成熟し、尾にためられる。"
         },
         {
-          "id": "ductus-deferens", "ja": "精管", "yomi": "せいかん", "en": "ductus deferens", "enAlt": ["vas deferens", "deferent duct"], "la": "ductus deferens",
+          "id": "ductus-deferens", "ja": "精管", "jaAlt": ["輸精管"], "yomi": "せいかん", "en": "ductus deferens", "enAlt": ["vas deferens", "deferent duct"], "la": "ductus deferens",
           "parts": ["deferent duct"], "level": 2,
           "kanji": "精子を運ぶ管",
           "etym": "deferens ← ラテン語 deferre「運び去る」",
@@ -654,7 +654,7 @@
           "note": "精巣（testis）と精巣上体（epididymis）・精索（spermatic cord）の下の部分を入れる皮膚（skin）の袋。中隔（septum）で左右に分かれる。皮膚の下の肉様膜（平滑筋（smooth muscle））と精巣挙筋（cremaster）が縮んだりゆるんだりして、精巣を体温（body temperature）より2〜3℃低く保つ（精子（sperm）をつくるのに必要）。女性の大陰唇（labium majus）にあたる。3Dでは、精巣・精巣上体と精索の下の部分を包む皮膚と肉様膜の袋と、左右を分ける陰嚢中隔として示す（模式。ふだんは薄く透かす。上の端は開いている）。"
         },
         {
-          "id": "bulbourethral-gland", "ja": "尿道球腺", "yomi": "にょうどうきゅうせん", "en": "bulbourethral gland", "enAlt": ["cowper's gland"], "la": "glandula bulbourethralis", "parts": ["za:bulbourethral gland"], "level": 2, "from": [-1, -0.3, 0], "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true,
+          "id": "bulbourethral-gland", "ja": "尿道球腺", "jaAlt": ["カウパー腺"], "yomi": "にょうどうきゅうせん", "en": "bulbourethral gland", "enAlt": ["cowper's gland"], "la": "glandula bulbourethralis", "parts": ["za:bulbourethral gland"], "level": 2, "from": [-1, -0.3, 0], "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true,
           "kanji": "尿道球の（後ろにある）腺",
           "etym": "bulbus「球根」＋ urethra。Cowper はイギリスの解剖学者",
           "note": "尿道球（bulb of penis）の後ろ上、深会陰隙の中にある豆粒ほどの1対の腺（gland）（カウパー腺）。導管（duct）が尿道（urethra）の海綿体部（spongy part）（尿道球の所）に開き、射精の前に透明な粘液（mucus）を出して尿道をなめらかにする。女性の大前庭腺（greater vestibular gland）にあたる。3Dでは、膜性部の両わきの豆粒ほどの楕円体と、尿道球の中を前へ走って海綿体部に開く細い導管として示す（模式）。"
@@ -785,7 +785,7 @@
           "parts": ["ampulla of uterine tube"], "level": 2, "color": "#d98f7f", "xray": true, "from": [0, 0.15, 1],
           "kanji": "卵管のふくらんで大きい部分",
           "etym": "ampulla「とっくり・小さなつぼ」（ラテン語）",
-          "note": "卵管（uterine tube）の外側（lateral）の2/3を占める、太く壁の薄い部分。ふつう受精はここで起こる。子宮外妊娠（卵管妊娠）がいちばん多い所。"
+          "note": "卵管（uterine tube）の外側（lateral）の2/3を占める、太く壁の薄い部分。ふつう受精（fertilization）はここで起こる。子宮外妊娠（卵管妊娠）がいちばん多い所。"
         },
         {
           "id": "isthmus-of-uterine-tube", "ja": "卵管峡部", "yomi": "らんかんきょうぶ", "en": "isthmus of uterine tube", "la": "isthmus tubae uterinae",
@@ -813,7 +813,7 @@
           "parts": ["body of uterus"], "level": 2, "color": "#c97a86", "xray": true, "from": [1, 0.2, 0.4],
           "kanji": "子宮の体（本体）",
           "etym": "corpus「体」（ラテン語）",
-          "note": "子宮（uterus）の上2/3の、平たく広い主な部分。中に三角形の子宮腔（uterine cavity）があり、受精卵はここの子宮内膜（endometrium）に着床する。下は細い子宮峡部を経て子宮頚（cervix of uterus）に続く。3Dでは子宮体の部分を示す（子宮底（fundus of uterus）と子宮峡部は別の部品）。"
+          "note": "子宮（uterus）の上2/3の、平たく広い主な部分。中に三角形の子宮腔（uterine cavity）があり、受精卵はここの子宮内膜（endometrium）に着床（implantation）する。下は細い子宮峡部を経て子宮頚（cervix of uterus）に続く。3Dでは子宮体の部分を示す（子宮底（fundus of uterus）と子宮峡部は別の部品）。"
         },
         {
           "id": "cervix-of-uterus", "ja": "子宮頚", "yomi": "しきゅうけい", "en": "cervix of uterus", "enAlt": ["cervix", "uterine cervix"], "la": "cervix uteri",
@@ -832,7 +832,7 @@
           "id": "endometrium", "ja": "子宮内膜", "yomi": "しきゅうないまく", "en": "endometrium", "la": "tunica mucosa uteri", "parts": ["endometrium"], "level": 2, "schematic": true, "color": "#d9707f", "xray": true, "veil": true, "tuck": true, "from": [0, 1, 0.7],
           "kanji": "子宮の内側の膜（粘膜）",
           "etym": "endo-「内」＋ metra「子宮」（ギリシャ語）",
-          "note": "子宮腔（uterine cavity）をおおう粘膜（mucosa）。卵巣（ovary）のホルモンに合わせて月ごとに厚くなり（エストロゲンで増え、プロゲステロンで着床の準備をする）、受精卵が着床しなければ表面の層（機能層）がはがれて月経になる。3Dでは、子宮腔を包む厚さ約2mmの層として示す（模式）。"
+          "note": "子宮腔（uterine cavity）をおおう粘膜（mucosa）。卵巣（ovary）のホルモンに合わせて月ごとに厚くなり（エストロゲンで増え、プロゲステロンで着床（implantation）の準備をする）、受精卵が着床しなければ表面の層（機能層）がはがれて月経になる。3Dでは、子宮腔を包む厚さ約2mmの層として示す（模式）。"
         },
         {
           "id": "ovarian-ligament", "ja": "卵巣固有索", "yomi": "らんそうこゆうさく", "en": "ligament of ovary", "enAlt": ["ovarian ligament", "proper ovarian ligament"], "la": "ligamentum ovarii proprium",
@@ -915,7 +915,7 @@
       "intro": ["正中断の図で子宮（uterus）・膀胱（urinary bladder）・直腸（rectum）の位置と腹膜（peritoneum）のくぼみを、下から見た外陰部（external genitalia）の図で腟前庭（vestibule of vagina）のまわりを見る。3Dでは膀胱子宮窩（vesicouterine pouch）と直腸子宮窩（recto-uterine pouch）、外陰部の大陰唇（labium majus）・小陰唇（labium minus）・腟前庭・陰核（clitoris）・前庭球（bulb of vestibule）・大前庭腺（greater vestibular gland）などを示す（外陰部の形は模式。下から見る）。", "外陰部は男性の陰嚢（scrotum）・陰茎（penis）にあたるつくりをもつ（大陰唇は陰嚢、陰核は陰茎海綿体（corpus cavernosum of penis）、前庭球は尿道海綿体（corpus spongiosum of penis）、大前庭腺は尿道球腺（bulbo-urethral gland）にあたる）。"],
       "terms": [
         {
-          "id": "rectouterine-pouch", "ja": "直腸子宮窩", "yomi": "ちょくちょうしきゅうか", "en": "rectouterine pouch", "enAlt": ["pouch of douglas"], "la": "excavatio rectouterina", "parts": ["rectouterine pouch"], "level": 1, "schematic": true, "color": "#9fd0c0", "xray": true, "veil": true, "tuck": true, "from": [1, 0.2, -0.3],
+          "id": "rectouterine-pouch", "ja": "直腸子宮窩", "jaAlt": ["ダグラス窩"], "yomi": "ちょくちょうしきゅうか", "en": "rectouterine pouch", "enAlt": ["pouch of douglas"], "la": "excavatio rectouterina", "parts": ["rectouterine pouch"], "level": 1, "schematic": true, "color": "#9fd0c0", "xray": true, "veil": true, "tuck": true, "from": [1, 0.2, -0.3],
           "kanji": "直腸と子宮の間の窩（くぼみ）",
           "etym": "excavatio「くぼみ」（ラテン語）。Douglas はスコットランドの解剖学者",
           "note": "子宮（uterus）（と腟（vagina）の上部）と直腸（rectum）の間で、腹膜（peritoneum）が深く落ちこんだくぼみ（ダグラス窩（pouch of Douglas））。立っても寝ても腹膜腔（peritoneal cavity）のいちばん低い所なので、血液（blood）・膿・腹水がたまりやすい。後ろの腟円蓋と接するので、腟から針を刺して中を調べられる。男性の直腸膀胱窩（rectovesical pouch）にあたる。3Dでは、子宮頚（cervix of uterus）と腟の上部の後ろ・直腸の前・左右の仙骨子宮靱帯（uterosacral ligament）の間の、腹膜の落ちこんだ空所として示す（模式）。"
@@ -976,7 +976,7 @@
           "note": "腟前庭（vestibule of vagina）の両わき、小陰唇（labium minus）の深くにある細長い海綿体（cavernous body）。球海綿体筋（bulbospongiosus）におおわれる。男性の尿道球（bulb of penis）（尿道海綿体（corpus spongiosum of penis））にあたる。3Dでは、腟口（vaginal orifice）と腟前庭の両わきを前後にのびる細長いふくらみとして示す（模式）。"
         },
         {
-          "id": "greater-vestibular-gland", "ja": "大前庭腺", "yomi": "だいぜんていせん", "en": "greater vestibular gland", "enAlt": ["bartholin's gland"], "la": "glandula vestibularis major", "parts": ["greater vestibular gland"], "level": 2, "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true, "from": [0, -1, 0.35],
+          "id": "greater-vestibular-gland", "ja": "大前庭腺", "jaAlt": ["バルトリン腺"], "yomi": "だいぜんていせん", "en": "greater vestibular gland", "enAlt": ["bartholin's gland"], "la": "glandula vestibularis major", "parts": ["greater vestibular gland"], "level": 2, "schematic": true, "color": "#e0b25a", "tissue": "gland", "xray": true, "from": [0, -1, 0.35],
           "kanji": "（腟）前庭の大きな腺",
           "etym": "vestibulum「玄関」＋ glandula「腺」。Bartholin はデンマークの解剖学者",
           "note": "前庭球（bulb of vestibule）の後ろの端にある豆粒ほどの1対の腺（gland）（バルトリン腺）。導管（duct）が腟口（vaginal orifice）の両わき（処女膜（hymen）の外）に開き、粘液（mucus）を出して腟前庭（vestibule of vagina）をうるおす。導管がつまると腫れる（バルトリン腺嚢胞）。男性の尿道球腺（bulbo-urethral gland）にあたる。3Dでは、前庭球の後ろの端の小さな腺と、腟口の後ろ外側（lateral）に開く導管として示す（模式）。"
@@ -999,7 +999,7 @@
           "id": "oocyte", "ja": "卵母細胞", "yomi": "らんぼさいぼう", "en": "oocyte", "enAlt": ["egg cell"], "la": "oocytus", "plate": "ovary-follicles", "level": 1,
           "kanji": "卵子の母（もと）になる細胞",
           "etym": "oo-「卵」（ギリシャ語 oon）＋ -cyte「細胞」",
-          "note": "卵胞（ovarian follicle）の中で育つ、卵子のもとの細胞（cell）。胎児（fetus）のうちに減数分裂を始めて止まったまま（一次卵母細胞）で、排卵（ovulation）の直前に第1減数分裂を終え（二次卵母細胞）、受精すると第2減数分裂を終える。まわりを透明帯が包む。"
+          "note": "卵胞（ovarian follicle）の中で育つ、卵子のもとの細胞（cell）。胎児（fetus）のうちに減数分裂を始めて止まったまま（一次卵母細胞）で、排卵（ovulation）の直前に第1減数分裂を終え（二次卵母細胞）、受精（fertilization）すると第2減数分裂を終える。まわりを透明帯が包む。"
         },
         {
           "id": "primordial-follicle", "ja": "原始卵胞", "yomi": "げんしらんぽう", "en": "primordial follicle", "la": "folliculus ovaricus primordialis", "plate": "ovary-follicles", "level": 2,
@@ -1035,7 +1035,7 @@
           "id": "corpus-luteum", "ja": "黄体", "yomi": "おうたい", "en": "corpus luteum", "la": "corpus luteum", "plate": "ovary-follicles", "level": 1,
           "kanji": "黄色い体",
           "etym": "corpus「体」＋ luteus「黄色の」（ラテン語）。脂質の色素（ルテイン）で黄色く見える",
-          "note": "排卵（ovulation）のあとの卵胞（ovarian follicle）が変わってできる、黄色の内分泌腺（endocrine gland）。黄体ホルモン（プロゲステロン（progesterone））とエストロゲン（estrogen）を出して子宮内膜（endometrium）を分泌期にし、受精卵が着床できるようにする。妊娠（pregnancy）しなければ約14日で退化し（月経が起こる）、妊娠すれば胎盤（placenta）のhCGで保たれる（妊娠黄体）。",
+          "note": "排卵（ovulation）のあとの卵胞（ovarian follicle）が変わってできる、黄色の内分泌腺（endocrine gland）。黄体ホルモン（プロゲステロン（progesterone））とエストロゲン（estrogen）を出して子宮内膜（endometrium）を分泌期にし、受精卵が着床（implantation）できるようにする。妊娠（pregnancy）しなければ約14日で退化し（月経が起こる）、妊娠すれば胎盤（placenta）のhCGで保たれる（妊娠黄体）。",
           "hormones": "プロゲステロン・エストロゲン"
         },
         {

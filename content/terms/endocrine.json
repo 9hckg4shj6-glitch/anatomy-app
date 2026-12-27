@@ -6,7 +6,7 @@
       "title": "内分泌腺",
       "terms": [
         {
-          "id": "pituitary-gland", "ja": "下垂体", "yomi": "かすいたい", "en": "pituitary gland", "enAlt": ["hypophysis", "pituitary"], "la": "hypophysis",
+          "id": "pituitary-gland", "ja": "下垂体", "jaAlt": ["脳下垂体"], "yomi": "かすいたい", "en": "pituitary gland", "enAlt": ["hypophysis", "pituitary"], "la": "hypophysis",
           "parts": ["za:adenohypophysis", "za:neurohypophysis"], "level": 1,
           "kanji": "（脳から）下に垂れ下がった体",
           "etym": "pituitary ← ラテン語 pituita「粘液」（鼻汁を出すと誤解されていた）。hypophysis ← 「下に生えたもの」",
@@ -29,7 +29,7 @@
           "hormones": "甲状腺ホルモン（サイロキシン・トリヨードサイロニン。濾胞の上皮細胞）と、血液のカルシウムを下げるカルシトニン（傍濾胞細胞＝C細胞）"
         },
         {
-          "id": "parathyroid-gland", "ja": "上皮小体", "yomi": "じょうひしょうたい", "en": "parathyroid gland", "enAlt": ["parathyroid glands", "parathyroid"], "la": "glandula parathyroidea",
+          "id": "parathyroid-gland", "ja": "上皮小体", "jaAlt": ["副甲状腺"], "yomi": "じょうひしょうたい", "en": "parathyroid gland", "enAlt": ["parathyroid glands", "parathyroid"], "la": "glandula parathyroidea",
           "parts": ["za:*parathyroid gland"], "level": 2, "xray": true,
           "kanji": "上皮でできた小さな体（ドイツ語 Epithelkörperchen の訳）",
           "etym": "para-「そば」＋ thyroid「甲状腺」",
@@ -59,7 +59,7 @@
       "title": "下垂体・甲状腺・上皮小体の部位",
       "terms": [
         {
-          "id": "adenohypophysis", "ja": "腺下垂体", "yomi": "せんかすいたい", "en": "adenohypophysis", "enAlt": ["anterior pituitary", "anterior lobe of pituitary"], "la": "adenohypophysis",
+          "id": "adenohypophysis", "ja": "腺下垂体", "jaAlt": ["下垂体前葉"], "yomi": "せんかすいたい", "en": "adenohypophysis", "enAlt": ["anterior pituitary", "anterior lobe of pituitary"], "la": "adenohypophysis",
           "parts": ["za:adenohypophysis"], "level": 1,
           "kanji": "腺でできた下垂体（前葉）",
           "etym": "adeno-「腺」（ギリシャ語 aden）＋ hypophysis「下に生えたもの」",
@@ -67,7 +67,7 @@
           "hormones": "成長ホルモン・プロラクチン・甲状腺刺激ホルモン（TSH）・副腎皮質刺激ホルモン（ACTH）・卵胞刺激ホルモン（FSH）・黄体形成ホルモン（LH）"
         },
         {
-          "id": "neurohypophysis", "ja": "神経下垂体", "yomi": "しんけいかすいたい", "en": "neurohypophysis", "enAlt": ["posterior pituitary", "posterior lobe of pituitary"], "la": "neurohypophysis",
+          "id": "neurohypophysis", "ja": "神経下垂体", "jaAlt": ["下垂体後葉"], "yomi": "しんけいかすいたい", "en": "neurohypophysis", "enAlt": ["posterior pituitary", "posterior lobe of pituitary"], "la": "neurohypophysis",
           "parts": ["za:neurohypophysis"], "level": 1,
           "kanji": "神経（脳）でできた下垂体（後葉）",
           "etym": "neuro-「神経」＋ hypophysis",
@@ -156,7 +156,7 @@
     {
       "id": "endo-adrenal-layers",
       "title": "副腎の皮質と髄質",
-      "intro": ["副腎（suprarenal gland）は、外の皮質（cortex）（中胚葉から）と内の髄質（medulla）（神経堤（neural crest）から）の2つの違う腺（gland）が重なったもの。皮質は外から球状帯（zona glomerulosa）・束状帯（zona fasciculata）・網状帯（zona reticularis）の3層で、それぞれ鉱質コルチコイド・糖質コルチコイド・男性ホルモン（androgen）を出す（外から「塩・糖・性」と覚える）。髄質は交感神経（sympathetic nerve）の節後ニューロンのなかまで、アドレナリン（adrenaline）を出す。"],
+      "intro": ["副腎（suprarenal gland）は、外の皮質（cortex）（中胚葉（mesoderm）から）と内の髄質（medulla）（神経堤（neural crest）から）の2つの違う腺（gland）が重なったもの。皮質は外から球状帯（zona glomerulosa）・束状帯（zona fasciculata）・網状帯（zona reticularis）の3層で、それぞれ鉱質コルチコイド・糖質コルチコイド・男性ホルモン（androgen）を出す（外から「塩・糖・性」と覚える）。髄質は交感神経（sympathetic nerve）の節後ニューロンのなかまで、アドレナリン（adrenaline）を出す。"],
       "terms": [
         {
           "id": "adrenal-cortex", "ja": "副腎皮質", "yomi": "ふくじんひしつ", "en": "adrenal cortex", "enAlt": ["suprarenal cortex"], "la": "cortex glandulae suprarenalis",

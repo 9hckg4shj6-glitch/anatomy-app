@@ -60,6 +60,13 @@
     "tis-muscle": "micro",
     "tis-neuron": "micro",
     "tis-glia": "micro",
+    "tis-osteon": "micro",
+    "tis-sarcomere": "micro",
+    "tis-neuromuscular": "micro",
+    "tis-implantation": "dev",
+    "tis-germ-layers": "dev",
+    "nerv-cortex-areas": "concept",
+    "joint-types": "concept",
     "tis-layers": "concept",
     "tis-burn": "concept"
   },
@@ -82,6 +89,10 @@
     "peritubular-capillaries": "micro",
     "seminiferous-tubules": "micro",
     "straight-tubules": "micro",
-    "renal-capsule": "inner"
+    "renal-capsule": "inner",
+    "dermatome": "concept",
+    "optic-radiation": "path",
+    "medial-lemniscus": "path",
+    "substantia-nigra": "inner"
   }
 }

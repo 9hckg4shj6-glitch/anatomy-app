@@ -45,10 +45,16 @@ interface RealScene {
   traveler: string;
   /** 粒の大きさ（m） */
   dot: number;
+  /** 寄って映す区間では、寄ったぶんだけ粒も小さくする（脊髄の中・眼の中） */
+  dotFits?: boolean;
   /** 帯に出す速さの言い方 */
   rate: "flow" | "conduction" | "time";
   /** 出発の前に流れてくる道（血液は上大静脈から右心房へ入ってくる） */
   entry?: string[];
+  /** 目当てごとの、出発の前に来る道（光は視野の右・左から） */
+  entryBy?: Record<string, string[]>;
+  /** 3Dに形が無い道に、管を描く（区間 → 色） */
+  tubes?: { segment: string; color: string; radius: number }[];
   /**
    * スロー再生: 区間の平均の速さがこの速さ（m/s）に見えるまで、区間ごとに遅くして見せる（slowest 倍まで）。
    * ただし区間を通るのに maxShow 秒より長くはしない。無ければ実際の速さ（data.slow・show のまま）
@@ -189,6 +195,87 @@ export const REAL_SCENES: Partial<Record<Journey["id"], RealScene>> = {
   },
 };
 
+REAL_SCENES.light = {
+  systems: ["sensory", "nervous"],
+  glass: ["cornea", "iris", "lens", "vitreous-body", "retina", "sclera", "optic-disc", "optic-nerve", "optic-chiasm", "optic-tract", "lateral-geniculate-body", "superior-colliculus"],
+  ghost: ["cerebrum", "thalamus", "midbrain"],
+  colors: { cornea: "#a9d8ee", iris: "#8a6a4a", lens: "#e8f2f6", "vitreous-body": "#cfe4ea", retina: "#e89a5b", sclera: "#e9e4da", "optic-disc": "#f6d58a", "optic-nerve": "#f0c94a", "optic-chiasm": "#f0c94a", "optic-tract": "#f0c94a",
+    "lateral-geniculate-body": "#c89ad6", "superior-colliculus": "#a7a2c8", cerebrum: "#d8c3bb", thalamus: "#d8c3bb", midbrain: "#d8c3bb" },
+  tubes: [{ segment: "radiation-l", color: "#e6b93a", radius: 0.0022 }, { segment: "radiation-r", color: "#e6b93a", radius: 0.0022 }],
+  // 眼の中は上から、頭の中は後ろ上から見下ろす（左右の振り分けが見える）
+  fromBy: {
+    cornea: [-0.75, 0.9, 0.75], pupil: [-0.75, 0.9, 0.6], lens: [-0.5, 1.1, 0.5], "layer-n": [-0.25, 1.2, 0.35], "layer-t": [-0.25, 1.2, 0.35], nerve: [-0.15, 1.2, 0.35], chiasm: [0, 1.2, 0.3],
+    "tract-l": [0, 1.2, 0.2], "tract-r": [0, 1.2, 0.2], "sc-l": [0, 1.2, -0.2], "sc-r": [0, 1.2, -0.2], "lgn-l": [0, 1.2, 0.1], "lgn-r": [0, 1.2, 0.1],
+    "radiation-l": [0, 1.2, -0.25], "radiation-r": [0, 1.2, -0.25], "cortex-l": [0, 1.0, -0.6], "cortex-r": [0, 1.0, -0.6],
+  },
+  traveler: "#fff6b0",
+  dot: 0.0008,
+  dotFits: true,
+  near: 0.025,
+  nearBy: { cornea: 0.022, pupil: 0.016, lens: 0.016, "layer-n": 0.017, "layer-t": 0.017, nerve: 0.035, chiasm: 0.03, "radiation-l": 0.055, "radiation-r": 0.055, "cortex-l": 0.05, "cortex-r": 0.05 },
+  entryBy: { right: ["air-right"], left: ["air-left"] },
+  clock: "目に入ってから {time}",
+  rate: "time",
+  tags: [
+    { text: "角膜", segment: "cornea", along: 0, stop: "cornea", kind: "organ" },
+    { text: "瞳孔", segment: "pupil", stop: "pupil", kind: "note" },
+    { text: "水晶体", segment: "lens", along: 0.6, stop: "lens", kind: "organ" },
+    { text: "鼻側の網膜", segment: "retina-n", stop: "retina-n", kind: "note" },
+    { text: "耳側の網膜", segment: "retina-t", stop: "retina-t", kind: "note" },
+    { text: "視神経", segment: "nerve", along: 0.5, stop: "nerve", kind: "vessel" },
+    { text: "視交叉", segment: "chiasm", stop: "chiasm", kind: "vessel" },
+    { text: "左の視索", segment: "tract-l", along: 0.55, stop: "tract-l", kind: "vessel" },
+    { text: "右の視索", segment: "tract-r", along: 0.55, stop: "tract-r", kind: "vessel" },
+    { text: "左の外側膝状体", segment: "lgn-l", stop: "lgn-l", kind: "organ" },
+    { text: "右の外側膝状体", segment: "lgn-r", stop: "lgn-r", kind: "organ" },
+    { text: "左の上丘", segment: "sc-l", stop: "sc-l", kind: "note" },
+    { text: "右の上丘", segment: "sc-r", stop: "sc-r", kind: "note" },
+    { text: "左の視放線", segment: "radiation-l", along: 0.5, stop: "radiation-l", kind: "vessel" },
+    { text: "右の視放線", segment: "radiation-r", along: 0.5, stop: "radiation-r", kind: "vessel" },
+    { text: "左の一次視覚野", segment: "cortex-l", stop: "cortex-l", kind: "organ" },
+    { text: "右の一次視覚野", segment: "cortex-r", stop: "cortex-r", kind: "organ" },
+  ],
+  views: [
+    { label: "上から（眼から後頭葉まで）", from: [0, 1.2, 0.15], terms: ["retina", "optic-tract", "occipital-lobe"], zoom: 1 },
+    { label: "右眼", from: [-0.75, 0.9, 0.5], terms: ["cornea", "retina"], side: -1, zoom: 1 },
+    { label: "視交叉", from: [0, 1.2, 0.3], terms: ["optic-chiasm", "optic-tract"], zoom: 1.2 },
+  ],
+};
+
+REAL_SCENES.reflex = {
+  systems: ["nervous", "muscular", "skeletal", "joints"],
+  glass: ["patellar-ligament", "quadriceps-femoris", "femoral-nerve", "lumbar-plexus", "cauda-equina", "spinal-ganglion", "posterior-root", "anterior-root", "posterior-horn", "anterior-horn", "gracile-fasciculus"],
+  ghost: ["hamstrings", "femur", "patella", "tibia", "hip-bone", "sacrum", "lumbar-vertebrae", "twelfth-thoracic-vertebra", "spinal-cord"],
+  tint: "#e8c35a",
+  colors: { "patellar-ligament": "#e9e2cf", "quadriceps-femoris": "#c4655a", "posterior-horn": "#b9b2a6", "anterior-horn": "#b9b2a6", "gracile-fasciculus": "#7ac7ff" },
+  fromBy: { hammer: [-0.6, 0.15, 1], stretch: [-0.6, 0.15, 1], spindle: [-0.5, 0.15, 1], afferent: [-0.45, 0.15, 1], "posterior-root": [-0.55, 0.15, -1], horn: [-0.45, 0.9, -0.7], inter: [-0.45, 0.9, -0.7], up: [-0.4, 0.3, -1],
+    "anterior-root": [-0.6, 0.2, 1], efferent: [-0.45, 0.15, 1] },
+  traveler: "#fff4b8",
+  dot: 0.0018,
+  dotFits: true,
+  near: 0.08,
+  nearBy: { hammer: 0.09, stretch: 0.16, spindle: 0.07, afferent: 0.17, "posterior-root": 0.07, horn: 0.016, inter: 0.016, "anterior-root": 0.07, efferent: 0.17, up: 0.12 },
+  entry: [],
+  clock: "たたいてから {time}",
+  rate: "conduction",
+  tags: [
+    { text: "膝蓋靱帯", segment: "hammer", stop: "tendon", kind: "organ" },
+    { text: "大腿四頭筋", segment: "stretch", along: 0.6, stop: "muscle", kind: "organ" },
+    { text: "筋紡錘（筋の中）", segment: "spindle", stop: "spindle", kind: "note" },
+    { text: "大腿神経", segment: "afferent", along: 0.5, stop: "nerve", kind: "vessel" },
+    { text: "第4腰神経の後根", segment: "posterior-root", along: 0.5, stop: "root", kind: "vessel" },
+    { text: "前角", segment: "horn", stop: "ahorn", kind: "note" },
+    { text: "前根", segment: "anterior-root", along: 0.3, stop: "aroot", kind: "vessel" },
+    { text: "介在ニューロン", segment: "inter", along: 0.6, stop: "inter", kind: "note" },
+    { text: "延髄へ", segment: "up", stop: "up", kind: "note" },
+    { text: "筋が縮む", segment: "efferent", stop: "quadriceps", kind: "note" },
+  ],
+  views: [
+    { label: "全体（膝から腰まで）", from: [-0.45, 0.12, 1], terms: ["patellar-ligament", "quadriceps-femoris", "lumbar-plexus", "cauda-equina"], zoom: 1 },
+    { label: "脊髄（第4腰髄節の高さ）", from: [-0.45, 0.7, -0.9], terms: ["cauda-equina"], zoom: 1.4 },
+  ],
+};
+
 /** 札の位置（区間の点か、語の部品の中心） */
 function tagPoint(ctx: AppContext, segments: Map<string, RealSegment>, t: RealScene["tags"][number]): Vec3 | null {
   if (t.segment) {
@@ -241,6 +328,19 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   const pathLine = new THREE.Line(pathGeometry, new THREE.LineBasicMaterial({ color: scene.traveler, transparent: true, opacity: 0.55, depthTest: false }));
   pathLine.renderOrder = 10;
   root.add(pathLine);
+
+  // 3Dに形が無い道（視放線）は、中心線にそった半透明の管で見せる
+  for (const t of scene.tubes ?? []) {
+    const p = segments.get(t.segment)?.data.p;
+    if (!p) continue;
+    const points = Array.from({ length: p.length / 3 }, (_, i) => new THREE.Vector3(p[i * 3], p[i * 3 + 1], p[i * 3 + 2]).multiplyScalar(1e-4));
+    const tube = new THREE.Mesh(
+      new THREE.TubeGeometry(new THREE.CatmullRomCurve3(points), 60, t.radius, 10),
+      new THREE.MeshStandardMaterial({ color: t.color, transparent: true, opacity: 0.45, depthWrite: false, roughness: 0.6 }),
+    );
+    tube.renderOrder = 5;
+    root.add(tube);
+  }
 
   const next = (id: string) => segments.get(id)?.data.to ?? [];
   let route: string[] = [journey.stops[0].at];
@@ -397,13 +497,14 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
         viewer.overview();
         return;
       }
-      viewer.frameStage(view.from, elementsOf(ctx, view.terms), view.zoom ?? 1);
+      const side = view.side;
+      viewer.frameStage(view.from, elementsOf(ctx, view.terms).filter((e) => !side || (viewer.sideOf(e) ?? side) * side >= 0), view.zoom ?? 1);
     }]),
     stopTags: new Map(),
     showNames: () => {},
     setGoal: () => {},
   };
-  route = [...(scene.entry ?? []), journey.stops[0].at];
+  route = [...(scene.entryBy?.[mission] ?? scene.entry ?? []), journey.stops[0].at];
   s = 0;
   arrived = false;
   pointOn(seg(route[0]), 0, here);
@@ -493,12 +594,13 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
       sincePath = 0;
       showPath();
     }
+    const fit = scene.dotFits ? Math.min(1, nearOf(route[route.length - 1]) / scene.near) : 1;
     const points = [here, ...trail];
     points.forEach((p, i) => {
       dots.position.set(p, i * 3);
       const fade = i === 0 ? 1 : 0.85 - (i / (TRAIL + 1)) * 0.6;
       dots.color.set([color.r * fade + (1 - fade) * 0.2, color.g * fade + (1 - fade) * 0.2, color.b * fade + (1 - fade) * 0.2], i * 3);
-      dots.size[i] = i === 0 ? 2.2 : 1.4 - (i / TRAIL) * 1.0;
+      dots.size[i] = (i === 0 ? 2.2 : 1.4 - (i / TRAIL) * 1.0) * fit;
     });
     viewer.dotsChanged(points.length);
   });

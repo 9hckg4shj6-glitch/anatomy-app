@@ -14,21 +14,21 @@
           "note": "直径約24mmの球。外から線維膜（fibrous layer）（角膜（cornea）・強膜（sclera））、血管膜（vascular layer）（虹彩（iris）・毛様体（ciliary body）・脈絡膜（choroid））、網膜（retina）の3層でできている。"
         },
         {
-          "id": "cornea", "ja": "角膜", "yomi": "かくまく", "en": "cornea", "la": "cornea",
+          "id": "cornea", "ja": "角膜", "jaAlt": ["黒目（角膜）"], "yomi": "かくまく", "en": "cornea", "la": "cornea",
           "parts": ["cornea"], "level": 1, "color": "#dfe9ee", "tissue": "clear",
           "kanji": "角（つの）のように硬く透明な膜",
           "etym": "cornea ← ラテン語 corneus「角（つの）でできた」",
           "note": "眼球（eyeball）の前面（anterior surface）をおおう透明な膜（membrane）（中央の厚さ約0.5mm）。まわりの角膜縁で強膜（sclera）に続く。光を大きく曲げて、眼（eye）の屈折の約2/3をつくる。血管（blood vessel）がなく、栄養は涙（tears）と眼房水（aqueous humor）からとる（移植しても拒絶が起こりにくい）。三叉神経（trigeminal nerve）（眼神経（ophthalmic nerve））の感覚（sensation）の神経（nerve）がとても多く、触れるとまばたきする（角膜反射（corneal reflex））。"
         },
         {
-          "id": "sclera", "ja": "強膜", "yomi": "きょうまく", "en": "sclera", "la": "sclera",
+          "id": "sclera", "ja": "強膜", "jaAlt": ["白目"], "yomi": "きょうまく", "en": "sclera", "la": "sclera",
           "parts": ["sclera"], "level": 1, "color": "#ece6dc", "tissue": "sclera",
           "kanji": "強く硬い膜",
           "etym": "sclera ← ギリシャ語 skleros「硬い」",
           "note": "眼球（eyeball）の後ろ5分の6をおおう白く硬い線維（fiber）の膜（membrane）で、眼球の形を保つ。いわゆる白目（white of eye）。前は角膜縁で角膜（cornea）に、後ろは視神経（optic nerve）が出る所で視神経の鞘（硬膜（dura mater））に続く。外眼筋（extraocular muscles）が付く。"
         },
         {
-          "id": "iris", "ja": "虹彩", "yomi": "こうさい", "en": "iris", "la": "iris",
+          "id": "iris", "ja": "虹彩", "jaAlt": ["黒目（虹彩）"], "yomi": "こうさい", "en": "iris", "la": "iris",
           "parts": ["iris"], "level": 1, "color": "#86593a", "tissue": "iris", "xray": true,
           "kanji": "虹のような彩り（瞳の色の部分）",
           "etym": "iris ← ギリシャ神話の虹の女神イリス",
@@ -173,6 +173,17 @@
           "kanji": "涙を鼻へ流す管",
           "etym": "naso-「鼻」＋ lacrimal「涙の」＋ duct",
           "note": "涙嚢（lacrimal sac）から下へ続く長さ約1.5〜2cmの管で、上顎骨（maxilla）の鼻涙管の中を下り、下鼻甲介（inferior nasal concha）の下（下鼻道（inferior nasal meatus））の前の方に開く。泣くと鼻水が出るのはこのため。生まれつき出口が膜（membrane）でふさがっていると、赤ちゃんの目やにと涙目の原因になる。"
+        },
+        {
+          "id": "extraocular-muscles", "ja": "外眼筋", "yomi": "がいがんきん", "en": "extraocular muscles",
+          "parts": ["superior rectus", "inferior rectus", "medial rectus", "lateral rectus", "superior oblique", "inferior oblique"], "level": 1, "color": "#c75b4f",
+          "kanji": "眼球の外の筋",
+          "etym": "extra-（外の）＋ ocular（眼の）",
+          "note": "眼球（eyeball）を動かす6つの筋（muscle）（上直筋（superior rectus）・下直筋（inferior rectus）・内側直筋（medial rectus）・外側直筋（lateral rectus）・上斜筋（superior oblique）・下斜筋（inferior oblique））の総称。外側直筋は外転神経（abducens nerve）、上斜筋は滑車神経（trochlear nerve）、残りは動眼神経（oculomotor nerve）が支配（innervation）する。麻痺（paralysis）すると、ものが二重に見える（複視）。上眼瞼挙筋（levator palpebrae superioris）を加えることもある。",
+          "origin": "総腱輪（上斜筋は蝶形骨体、下斜筋は上顎骨の眼窩面）",
+          "insertion": "眼球の強膜",
+          "nerve": "動眼神経・滑車神経・外転神経",
+          "action": "眼球を上下・内外へ向け、回す"
         }
       ]
     },
@@ -288,7 +299,7 @@
           "note": "黄斑（macula）の真ん中の小さなくぼみ。錐体（petrous part）だけがすき間なく並び、上の層がわきへよけて光が直接届くので、視力がいちばん良い。ものを見つめると、その像がここに結ぶ。"
         },
         {
-          "id": "optic-disc", "ja": "視神経円板", "yomi": "ししんけいえんばん", "en": "optic disc", "enAlt": ["optic disk", "optic papilla"], "la": "discus nervi optici",
+          "id": "optic-disc", "ja": "視神経円板", "jaAlt": ["盲点"], "yomi": "ししんけいえんばん", "en": "optic disc", "enAlt": ["optic disk", "optic papilla"], "la": "discus nervi optici",
           "parts": ["optic disc"], "level": 1, "schematic": true, "xray": true, "color": "#f1cda4",
           "kanji": "視神経の（出る所の）円い板",
           "etym": "discus「円盤」（ギリシャ語 diskos）。視神経乳頭とも",
@@ -392,14 +403,14 @@
           "note": "耳小骨（auditory ossicles）のいちばん内側（medial）で、人体で最も小さい骨（bone）（約3mm）。底が内耳（internal ear）の前庭窓（oval window）（卵円窓（oval window））にはまり、振動（vibration）を内耳の液へ伝える。アブミ骨筋（stapedius）（顔面神経（facial nerve））が付く。"
         },
         {
-          "id": "auditory-tube", "ja": "耳管", "yomi": "じかん", "en": "auditory tube", "enAlt": ["eustachian tube", "pharyngotympanic tube"], "la": "tuba auditiva",
+          "id": "auditory-tube", "ja": "耳管", "jaAlt": ["ユースタキー管"], "yomi": "じかん", "en": "auditory tube", "enAlt": ["eustachian tube", "pharyngotympanic tube"], "la": "tuba auditiva",
           "parts": ["za:auditory tube", "za:bony part of auditory tube"], "level": 1,
           "kanji": "耳と咽頭をつなぐ管",
           "etym": "auditory「耳の・聴覚の」＋ tube「管」",
           "note": "中耳（middle ear）の鼓室（tympanic cavity）と咽頭鼻部（nasopharynx）をつなぐ約3.5cmの管。鼓室に近い外側（lateral）の1/3は側頭骨（temporal bone）の中の骨部、残りの2/3は軟骨部で、その境がいちばん細い（峡部（isthmus））。飲み込むと開き、鼓膜（tympanic membrane）の内外の気圧をそろえる。子どもは短く水平なので、のど（throat）の細菌が中耳へ入りやすい（中耳炎（otitis media））。"
         },
         {
-          "id": "cochlea", "ja": "蝸牛", "yomi": "かぎゅう", "en": "cochlea", "la": "cochlea",
+          "id": "cochlea", "ja": "蝸牛", "jaAlt": ["うずまき管"], "yomi": "かぎゅう", "en": "cochlea", "la": "cochlea",
           "parts": ["za:scala vestibuli", "za:cochlear duct", "za:scala tympani"], "level": 1, "schematic": true,
           "kanji": "かたつむり（蝸牛）の形",
           "etym": "cochlea「かたつむり・巻き貝」（ラテン語）",
@@ -447,7 +458,7 @@
           "note": "鼓膜（tympanic membrane）の内側（medial）の、空気の入った小さな部屋（中耳（middle ear）の本体）。耳小骨（auditory ossicles）（ツチ骨（malleus）・キヌタ骨（incus）・アブミ骨（stapes））が並び、鼓膜の振動（vibration）を前庭窓（oval window）へ伝える。前は耳管（auditory tube）で咽頭鼻部（nasopharynx）に、後ろは乳突洞（mastoid antrum）・乳突蜂巣（mastoid cells）に通じる。上の壁（鼓室蓋（tegmen tympani））の上は中頭蓋窩（middle cranial fossa）、内側の壁の向こうは内耳（internal ear）。"
         },
         {
-          "id": "semicircular-canals", "ja": "半規管", "yomi": "はんきかん", "en": "semicircular canals", "la": "canales semicirculares", "parts": ["za:bony * semicircular canal", "za:common bony limb", "za:* semicircular duct", "za:common membranous limb"], "level": 1,
+          "id": "semicircular-canals", "ja": "半規管", "jaAlt": ["三半規管"], "yomi": "はんきかん", "en": "semicircular canals", "la": "canales semicirculares", "parts": ["za:bony * semicircular canal", "za:common bony limb", "za:* semicircular duct", "za:common membranous limb"], "level": 1,
           "kanji": "半円（半分の規＝コンパスで描いた円）の管",
           "etym": "semi-「半分」＋ circulus「輪」（ラテン語）",
           "note": "前・後・外側（lateral）の3つの半円形の管で、互いにほぼ直角の面に並ぶ。中の膜半規管の内リンパ（endolymph）が頭の回転で流れ、根もとの膨大部稜（ampullary crest）の有毛細胞（hair cell）がそれを感じる（回転の加速度）。前庭神経（vestibular nerve）で脳（brain）へ伝える。"
@@ -551,7 +562,7 @@
           "note": "ラセン器（spiral organ）の上にかぶさるゼラチンの膜（membrane）。外有毛細胞（outer hair cell）の毛（hair）の先が付き、基底板（basilar membrane）がゆれると毛が曲げられて有毛細胞（hair cell）が興奮（excitation）する。"
         },
         {
-          "id": "spiral-organ", "ja": "ラセン器", "yomi": "らせんき", "en": "spiral organ", "enAlt": ["organ of corti"], "la": "organum spirale", "plate": "ear-cochlea", "level": 1,
+          "id": "spiral-organ", "ja": "ラセン器", "jaAlt": ["コルチ器"], "yomi": "らせんき", "en": "spiral organ", "enAlt": ["organ of corti"], "la": "organum spirale", "plate": "ear-cochlea", "level": 1,
           "kanji": "ラセン（蝸牛のうず巻き）にそった器官",
           "etym": "spiralis「らせんの」（ラテン語）。Corti はイタリアの解剖学者",
           "note": "基底板（basilar membrane）の上にのる聴覚（hearing）の感覚（sensation）の装置（コルチ器（organ of Corti））。1列の内有毛細胞（inner hair cell）と3列の外有毛細胞（outer hair cell）、それを支える細胞（cell）からなり、蝸牛（cochlea）のうず巻きにそって続く。内有毛細胞が音を蝸牛神経（cochlear nerve）へ伝え、外有毛細胞は基底板のゆれを強める。大きな音や薬・年齢で有毛細胞（hair cell）が傷むと聞こえが悪くなる（感音難聴）。"

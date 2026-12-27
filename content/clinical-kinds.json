@@ -615,5 +615,8 @@
  "calcaneal-tuberosity":"injury",
  "bregma":"congenital",
  "subcutaneous-injection":"procedure",
- "intravenous-injection":"procedure"
+ "intravenous-injection":"procedure",
+ "enamel":"infection",
+ "tibial-nerve":"nerve",
+ "sacrum":"other"
 }

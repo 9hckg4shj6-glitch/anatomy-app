@@ -78,7 +78,7 @@ export function lockedRow(icon: keyof typeof ICONS, color: string, title: string
 /** しくみを体験の一覧（学ぶの「しくみを体験」の欄と、#/play の一覧で同じもの） */
 export function playRows(): HTMLElement[] {
   return [
-    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号になって、からだの中を進む。クイズで進むこともできる"),
+    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号・光・反射の信号になって、からだの中を進む。クイズで進むこともできる"),
     itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、止まる筋が灰色に。下垂手・猿手などの形と、症状から神経を当てる問い"),
     itemRow("#/embryo", "embryo", "#c77a55", "胚の育ち", "受精から4〜8週の本物の胚の3D。手足の芽が指になるまでを、つまみで順に"),
     itemRow("#/pelvis", "pelvis", "#4f7f8f", "男女の骨盤をくらべる", "男性と女性の本物の骨盤を並べて、角度や入口の形の違いを見る。骨だけで男女を当てる問いも"),

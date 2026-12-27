@@ -467,7 +467,7 @@
           "note": "幽門（pylorus）で輪走筋層（circular layer）が厚くなった平滑筋（smooth muscle）の輪。胃（stomach）の中身を少しずつ十二指腸（duodenum）へ送り、逆流を防ぐ。赤ちゃんで厚くなりすぎると吐く（肥厚性幽門狭窄症（hypertrophic pyloric stenosis））。"
         },
         {
-          "id": "major-duodenal-papilla", "ja": "大十二指腸乳頭", "yomi": "だいじゅうにしちょうにゅうとう", "en": "major duodenal papilla", "enAlt": ["papilla of vater"], "la": "papilla duodeni major", "plate": "liver-biliary", "level": 1,
+          "id": "major-duodenal-papilla", "ja": "大十二指腸乳頭", "jaAlt": ["ファーター乳頭"], "yomi": "だいじゅうにしちょうにゅうとう", "en": "major duodenal papilla", "enAlt": ["papilla of vater"], "la": "papilla duodeni major", "plate": "liver-biliary", "level": 1,
           "kanji": "十二指腸の大きな乳頭（乳首のような高まり）",
           "etym": "papilla「乳首」（ラテン語）。Vater はドイツの解剖学者",
           "note": "十二指腸（duodenum）の下行部（descending part）の内側（medial）（後内側（posteromedial））の壁の小さな高まり（ファーター乳頭（papilla of Vater））。総胆管（bile duct）と膵管（pancreatic duct）が合わさった胆膵管膨大部（hepatopancreatic ampulla）がここに開き、胆汁（bile）と膵液（pancreatic juice）が出る。オディ括約筋（sphincter of Oddi）が取り巻く。少し上に副膵管（accessory pancreatic duct）が開く小十二指腸乳頭（minor duodenal papilla）がある。"
@@ -526,7 +526,7 @@
       "intro": ["十二指腸（duodenum）は初め腹膜内器官（intraperitoneal organs）としてでき、胃（stomach）の回転のときに後腹壁（posterior abdominal wall）にくっついて二次的な腹膜後器官（retroperitoneal organs）になる。最後の十二指腸空腸曲（duodenojejunal flexure）は十二指腸提筋（suspensory muscle of duodenum）（トライツ靱帯（ligament of Treitz））でつり上げられ、ここから先が腹膜内器官の空腸（jejunum）。", "下行部（descending part）の内側（medial）の壁には2つの十二指腸乳頭がある。総胆管（bile duct）と膵管（pancreatic duct）が合わさって開く大十二指腸乳頭（major duodenal papilla）（ファーター乳頭（papilla of Vater））と、その約2cm上の、副膵管（accessory pancreatic duct）が開く小十二指腸乳頭（minor duodenal papilla）。"],
       "terms": [
         {
-          "id": "suspensory-muscle-of-duodenum", "ja": "十二指腸提筋", "yomi": "じゅうにしちょうていきん", "en": "suspensory muscle of duodenum", "enAlt": ["suspensory ligament of duodenum"], "la": "musculus suspensorius duodeni",
+          "id": "suspensory-muscle-of-duodenum", "ja": "十二指腸提筋", "jaAlt": ["トライツ靱帯"], "yomi": "じゅうにしちょうていきん", "en": "suspensory muscle of duodenum", "enAlt": ["suspensory ligament of duodenum"], "la": "musculus suspensorius duodeni",
           "of": "duodenum", "level": 2,
           "kanji": "十二指腸をつり上げる（提げる）筋",
           "etym": "suspensory「つり下げる」（ラテン語 suspendere）＋ muscle「筋」",
@@ -628,13 +628,13 @@
           "note": "粘膜下組織（submucosa）の外の平滑筋（smooth muscle）の層で、内の輪走筋層（circular layer）と外の縦走筋層（longitudinal layer）の2層（胃（stomach）は内に斜走筋（oblique muscle fibers）が加わる3層）。2層が交互に縮んで内容物を先へ送る（蠕動運動）。食道（esophagus）の上1/3は横紋筋（striated muscle）。"
         },
         {
-          "id": "submucosal-plexus", "ja": "粘膜下神経叢", "yomi": "ねんまくかしんけいそう", "en": "submucosal plexus", "enAlt": ["meissner plexus"], "la": "plexus submucosus", "plate": "gi-wall", "level": 2,
+          "id": "submucosal-plexus", "ja": "粘膜下神経叢", "jaAlt": ["マイスネル神経叢", "マイスナー神経叢"], "yomi": "ねんまくかしんけいそう", "en": "submucosal plexus", "enAlt": ["meissner plexus"], "la": "plexus submucosus", "plate": "gi-wall", "level": 2,
           "kanji": "粘膜下組織の中の神経の網",
           "etym": "sub-「下」＋ mucosa「粘膜」＋ plexus「網・叢」（ラテン語）",
           "note": "粘膜下組織（submucosa）の中の神経細胞（neuron）と線維（fiber）の網（マイスネル神経叢）。腸（intestine）の神経系（腸管神経系）の一部で、粘膜（mucosa）の分泌（secretion）・血流（blood flow）・粘膜筋板（muscularis mucosae）の動きを調節する。"
         },
         {
-          "id": "myenteric-plexus", "ja": "筋層間神経叢", "yomi": "きんそうかんしんけいそう", "en": "myenteric plexus", "enAlt": ["auerbach plexus"], "la": "plexus myentericus", "plate": "gi-wall", "level": 2,
+          "id": "myenteric-plexus", "ja": "筋層間神経叢", "jaAlt": ["アウエルバッハ神経叢"], "yomi": "きんそうかんしんけいそう", "en": "myenteric plexus", "enAlt": ["auerbach plexus"], "la": "plexus myentericus", "plate": "gi-wall", "level": 2,
           "kanji": "筋層の2層の間の神経の網",
           "etym": "myo-「筋」＋ enteron「腸」（ギリシャ語）＋ plexus「網」",
           "note": "輪走筋層（circular layer）と縦走筋層（longitudinal layer）の間の神経（nerve）の網（アウエルバッハ神経叢）。蠕動運動を起こす。生まれつきこの神経細胞（neuron）が欠けるとその部分が動かず、上の大腸（large intestine）が太くなる（ヒルシュスプルング病）。迷走神経（vagus nerve）（副交感（parasympathetic））と交感神経（sympathetic nerve）がこの網を通して腸（intestine）を調節する。"
@@ -720,7 +720,7 @@
           "note": "肛門管（anal canal）の上半分の、縦に並ぶ6〜10本の粘膜（mucosa）のひだ（fold）（モルガニー柱）。中を上直腸動静脈の枝（branch）が通る。下の端どうしの間のくぼみが肛門洞で、肛門腺が開く。"
         },
         {
-          "id": "pectinate-line", "ja": "櫛状線", "yomi": "くしじょうせん", "en": "pectinate line", "enAlt": ["dentate line"], "la": "linea pectinata", "plate": "rectum-anal", "level": 1,
+          "id": "pectinate-line", "ja": "櫛状線", "jaAlt": ["歯状線"], "yomi": "くしじょうせん", "en": "pectinate line", "enAlt": ["dentate line"], "la": "linea pectinata", "plate": "rectum-anal", "level": 1,
           "kanji": "櫛（くし）の歯のような形の線",
           "etym": "pecten「くし」（ラテン語）。歯状線とも",
           "note": "肛門柱（anal columns）の下の端をつなぐぎざぎざの線（歯状線（dentate line））。上は内胚葉（endoderm）からできた粘膜（mucosa）（円柱上皮、内臓（viscera）の神経（nerve）・門脈系（portal system）の静脈（vein））、下は外胚葉（ectoderm）からできた重層扁平上皮（stratified squamous epithelium）（体の神経（陰部神経（pudendal nerve））・大静脈系（caval system）の静脈）。このため櫛状線より上の内痔核（internal hemorrhoid）は痛みが少なく、下の外痔核（external hemorrhoid）は痛む。"
@@ -760,7 +760,7 @@
           "note": "小腸（small intestine）の吸収上皮細胞（absorptive cell）の、内腔（lumen）に向く面にぎっしり（1つの細胞（cell）に数千本）並ぶ、長さ約1μmの細い突起（process）。光学顕微鏡では刷子縁（brush border）（ブラシの縁）に見える。表面積を約20倍に広げ、表面に糖やペプチドを分解する酵素がある。腎臓（kidney）の近位尿細管（proximal tubule）の上皮（epithelium）にもある。線毛（cilia）とちがって自分では動かない。"
         },
         {
-          "id": "ileal-orifice", "ja": "回腸口", "yomi": "かいちょうこう", "en": "ileal orifice", "enAlt": ["ileocecal valve", "ileal papilla", "ileocecal orifice"], "la": "ostium ileale",
+          "id": "ileal-orifice", "ja": "回腸口", "jaAlt": ["回盲弁", "バウヒン弁"], "yomi": "かいちょうこう", "en": "ileal orifice", "enAlt": ["ileocecal valve", "ileal papilla", "ileocecal orifice"], "la": "ostium ileale",
           "of": "cecum", "level": 1,
           "kanji": "回腸の（大腸への）口",
           "etym": "ileal「回腸の」＋ orifice ← ラテン語 orificium「口」",
@@ -853,7 +853,7 @@
           "note": "腹膜腔（peritoneal cavity）の後ろ（後腹壁（posterior abdominal wall）と壁側腹膜（parietal peritoneum）の間の腹膜後隙）にあり、前の面だけを腹膜（peritoneum）におおわれる器官（organ）（後腹膜臓器）。はじめから腹膜の後ろにできる腎臓（kidney）・副腎（suprarenal gland）・尿管（ureter）・腹大動脈（abdominal aorta）・下大静脈（inferior vena cava）と、発生（development）の途中で後腹壁に癒着した二次腹膜後器官（secondarily retroperitoneal organs）（十二指腸（duodenum）・膵臓（pancreas）・上行結腸（ascending colon）・下行結腸（descending colon））がある。3Dは、はじめから腹膜の後ろにある器官。動かず、背中（back）の側から腹膜腔を開けずに近づける。"
         },
         {
-          "id": "hepatorenal-recess", "ja": "肝腎陥凹", "yomi": "かんじんかんおう", "en": "hepatorenal recess", "enAlt": ["morison pouch", "hepatorenal pouch"], "la": "recessus hepatorenalis",
+          "id": "hepatorenal-recess", "ja": "肝腎陥凹", "jaAlt": ["モリソン窩"], "yomi": "かんじんかんおう", "en": "hepatorenal recess", "enAlt": ["morison pouch", "hepatorenal pouch"], "la": "recessus hepatorenalis",
           "parts": ["za:hepatorenal recess"], "level": 2, "schematic": true, "color": "#2f9e7e", "xray": true, "veil": true, "tuck": true, "from": [-1, 0.1, 0.4],
           "kanji": "肝臓と腎臓の間のくぼみ",
           "etym": "hepato-「肝臓の」＋ renal「腎臓の」＋ recess「くぼみ」。モリソン窩とも",
@@ -886,25 +886,25 @@
       "id": "dig-gut-development",
       "title": "消化管の発生（前腸・中腸・後腸）",
       "group": "消化管",
-      "intro": ["内胚葉（endoderm）の消化管（digestive tract）は胎齢4週に胚の折りたたみで卵黄嚢（yolk sac）の上の部分がくびれてでき、頭側（cranial）の前腸（foregut）・まん中の中腸（midgut）・尾側（caudal）の後腸（hindgut）に分かれる。中腸は卵黄腸管（vitelline duct）で卵黄嚢とつながる。","前腸は食道（esophagus）・胃（stomach）・十二指腸（duodenum）の上半と肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）、中腸は十二指腸の下半から横行結腸（transverse colon）の右2/3、後腸は横行結腸の左1/3から直腸（rectum）・肛門管（anal canal）の上部になる。大人ではそれぞれ腹腔動脈（celiac trunk）・上腸間膜動脈（superior mesenteric artery）・下腸間膜動脈（inferior mesenteric artery）が養う（発生（development）の区分と動脈（artery）の区分が一致する）。","胃は胎齢5〜8週に縦の軸のまわりに右へ90°回転し（左の面が前に）、背側胃間膜がふくらんで大網（greater omentum）に、後ろに網嚢（omental bursa）ができる。中腸は伸びが速く、胎齢6〜10週に臍帯の中へ出て（生理的臍帯ヘルニア（physiological umbilical herniation））上腸間膜動脈を軸に反時計回りに90°、腹腔（abdominal cavity）へ戻るときにさらに180°、合わせて270°回転し、盲腸（cecum）が右下に収まる。"],
+      "intro": ["内胚葉（endoderm）の消化管（digestive tract）は胎齢4週に胚の折りたたみで卵黄嚢（yolk sac）の上の部分がくびれてでき、頭側（cranial）の前腸（foregut）・まん中の中腸（midgut）・尾側（caudal）の後腸（hindgut）に分かれる。中腸は卵黄腸管（vitelline duct）で卵黄嚢とつながる。","前腸は食道（esophagus）・胃（stomach）・十二指腸（duodenum）の上半と肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）、中腸は十二指腸の下半から横行結腸（transverse colon）の右2/3、後腸は横行結腸の左1/3から直腸（rectum）・肛門管（anal canal）の上部になる。大人ではそれぞれ腹腔動脈（celiac trunk）・上腸間膜動脈（superior mesenteric artery）・下腸間膜動脈（inferior mesenteric artery）が養う（発生（development）の区分と動脈（artery）の区分が一致する）。","胃は胎齢5〜8週に縦の軸のまわりに右へ90°回転し（左の面が前に）、背側胃間膜（dorsal mesogastrium）がふくらんで大網（greater omentum）に、後ろに網嚢（omental bursa）ができる。中腸は伸びが速く、胎齢6〜10週に臍帯の中へ出て（生理的臍帯ヘルニア（physiological umbilical herniation））上腸間膜動脈を軸に反時計回りに90°、腹腔（abdominal cavity）へ戻るときにさらに180°、合わせて270°回転し、盲腸（cecum）が右下に収まる。"],
       "terms": [
         {
           "id": "foregut", "ja": "前腸", "yomi": "ぜんちょう", "en": "foregut", "la": "proenteron", "plate": "gut-tube", "level": 2,
           "kanji": "前（頭側）の腸",
           "etym": "fore-「前」＋ gut「腸」",
-          "note": "原始腸管の頭側（cranial）の部分。咽頭（pharynx）・食道（esophagus）・胃（stomach）・十二指腸（duodenum）の上半（大十二指腸乳頭（major duodenal papilla）まで）と、そこから芽を出す肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）・気管（trachea）と肺（lung）になる。腹部（abdomen）では腹腔動脈（celiac trunk）が養う。"
+          "note": "原始腸管（primitive gut）の頭側（cranial）の部分。咽頭（pharynx）・食道（esophagus）・胃（stomach）・十二指腸（duodenum）の上半（大十二指腸乳頭（major duodenal papilla）まで）と、そこから芽を出す肝臓（liver）・胆嚢（gallbladder）・膵臓（pancreas）・気管（trachea）と肺（lung）になる。腹部（abdomen）では腹腔動脈（celiac trunk）が養う。"
         },
         {
           "id": "midgut", "ja": "中腸", "yomi": "ちゅうちょう", "en": "midgut", "la": "mesenteron", "plate": "gut-tube", "level": 2,
           "kanji": "まん中の腸",
           "etym": "mid-「まん中」＋ gut「腸」",
-          "note": "原始腸管のまん中の部分で、卵黄腸管（vitelline duct）で卵黄嚢（yolk sac）とつながる。十二指腸（duodenum）の下半・空腸（jejunum）・回腸（ileum）・盲腸（cecum）と虫垂（appendix）・上行結腸（ascending colon）・横行結腸（transverse colon）の右2/3になり、上腸間膜動脈（superior mesenteric artery）が養う。伸びが速いので一次腸ループ（primary intestinal loop）をつくり、270°回転して腹腔（abdominal cavity）に収まる。"
+          "note": "原始腸管（primitive gut）のまん中の部分で、卵黄腸管（vitelline duct）で卵黄嚢（yolk sac）とつながる。十二指腸（duodenum）の下半・空腸（jejunum）・回腸（ileum）・盲腸（cecum）と虫垂（appendix）・上行結腸（ascending colon）・横行結腸（transverse colon）の右2/3になり、上腸間膜動脈（superior mesenteric artery）が養う。伸びが速いので一次腸ループ（primary intestinal loop）をつくり、270°回転して腹腔（abdominal cavity）に収まる。"
         },
         {
           "id": "hindgut", "ja": "後腸", "yomi": "こうちょう", "en": "hindgut", "la": "metenteron", "plate": "gut-tube", "level": 2,
           "kanji": "後ろ（尾側）の腸",
           "etym": "hind-「後ろ」＋ gut「腸」",
-          "note": "原始腸管の尾側（caudal）の部分。横行結腸（transverse colon）の左1/3・下行結腸（descending colon）・S状結腸（sigmoid colon）・直腸（rectum）・肛門管（anal canal）の上部（櫛状線（pectinate line）より上）になり、下腸間膜動脈（inferior mesenteric artery）が養う。端は総排泄腔（cloaca）。"
+          "note": "原始腸管（primitive gut）の尾側（caudal）の部分。横行結腸（transverse colon）の左1/3・下行結腸（descending colon）・S状結腸（sigmoid colon）・直腸（rectum）・肛門管（anal canal）の上部（櫛状線（pectinate line）より上）になり、下腸間膜動脈（inferior mesenteric artery）が養う。端は総排泄腔（cloaca）。"
         },
         {
           "id": "vitelline-duct", "ja": "卵黄腸管", "yomi": "らんおうちょうかん", "en": "vitelline duct", "enAlt": ["omphaloenteric duct","yolk stalk"], "la": "ductus vitellinus", "plate": "gut-tube", "level": 2,
@@ -916,13 +916,13 @@
           "id": "yolk-sac", "ja": "卵黄嚢", "yomi": "らんおうのう", "en": "yolk sac", "enAlt": ["umbilical vesicle"], "la": "saccus vitellinus", "plate": "gut-tube", "level": 2,
           "kanji": "卵黄の袋",
           "etym": "yolk「卵黄」＋ sac「袋」",
-          "note": "胚の腹側（ventral）の袋で、ヒトでは卵黄（栄養）をほとんどもたない。胎齢17日ごろから壁の中胚葉に血島ができて最初の血液（blood）と血管（blood vessel）をつくり（のちに造血は肝臓（liver）・脾臓（spleen）・骨髄（bone marrow）へ移る）、原始生殖細胞もここから生殖腺へ移る。上の部分が胚の中に取りこまれて原始腸管になる。"
+          "note": "胚の腹側（ventral）の袋で、ヒトでは卵黄（栄養）をほとんどもたない。胎齢17日ごろから壁の中胚葉（mesoderm）に血島ができて最初の血液（blood）と血管（blood vessel）をつくり（のちに造血は肝臓（liver）・脾臓（spleen）・骨髄（bone marrow）へ移る）、原始生殖細胞もここから生殖腺へ移る。上の部分が胚の中に取りこまれて原始腸管（primitive gut）になる。"
         },
         {
           "id": "cloaca", "ja": "総排泄腔", "yomi": "そうはいせつくう", "en": "cloaca", "la": "cloaca", "plate": "gut-tube", "level": 2,
           "kanji": "（尿と便を）まとめて出す腔",
           "etym": "cloaca「下水溝」（ラテン語）",
-          "note": "後腸（hindgut）の尾側（caudal）の端のふくらみで、尿膜（尿膜管（urachus））もここに開く。胎齢4〜7週に尿直腸中隔が下へ伸びて前の尿生殖洞（膀胱（urinary bladder）・尿道（urethra）になる）と後ろの肛門直腸管（直腸（rectum）・肛門管（anal canal）の上部）に分ける。鳥類・爬虫類では大人でも総排泄腔のまま。"
+          "note": "後腸（hindgut）の尾側（caudal）の端のふくらみで、尿膜（allantois）（尿膜管（urachus））もここに開く。胎齢4〜7週に尿直腸中隔が下へ伸びて前の尿生殖洞（膀胱（urinary bladder）・尿道（urethra）になる）と後ろの肛門直腸管（直腸（rectum）・肛門管（anal canal）の上部）に分ける。鳥類・爬虫類では大人でも総排泄腔のまま。"
         },
         {
           "id": "primary-intestinal-loop", "ja": "一次腸ループ", "yomi": "いちじちょうるーぷ", "en": "primary intestinal loop", "enAlt": ["midgut loop"], "la": "ansa umbilicalis intestini", "plate": "midgut-rotation", "level": 3,
@@ -934,13 +934,46 @@
           "id": "dorsal-mesentery", "ja": "背側腸間膜", "yomi": "はいそくちょうかんまく", "en": "dorsal mesentery", "la": "mesenterium dorsale", "plate": "gut-mesentery", "level": 3,
           "kanji": "背中側の腸間膜",
           "etym": "dorsal「背の」（ラテン語 dorsum）＋ mesentery「腸間膜」（mesos「間」＋ enteron「腸」）",
-          "note": "原始腸管を後ろの体壁（大動脈（aorta）の前）からつり下げる膜（membrane）で、腸（intestine）へ行く動脈（artery）・神経（nerve）がここを通る。胃（stomach）の部分（背側胃間膜）は胃の回転でふくらんで大網（greater omentum）と胃脾間膜（gastrosplenic ligament）になり、ほかは小腸（small intestine）の腸間膜（mesentery）・横行結腸間膜（transverse mesocolon）・S状結腸間膜（sigmoid mesocolon）として残る。十二指腸（duodenum）・上行結腸（ascending colon）・下行結腸（descending colon）の部分は後腹壁（posterior abdominal wall）に癒着して消える（二次的な腹膜後器官（retroperitoneal organs））。"
+          "note": "原始腸管（primitive gut）を後ろの体壁（大動脈（aorta）の前）からつり下げる膜（membrane）で、腸（intestine）へ行く動脈（artery）・神経（nerve）がここを通る。胃（stomach）の部分（背側胃間膜（dorsal mesogastrium））は胃の回転でふくらんで大網（greater omentum）と胃脾間膜（gastrosplenic ligament）になり、ほかは小腸（small intestine）の腸間膜（mesentery）・横行結腸間膜（transverse mesocolon）・S状結腸間膜（sigmoid mesocolon）として残る。十二指腸（duodenum）・上行結腸（ascending colon）・下行結腸（descending colon）の部分は後腹壁（posterior abdominal wall）に癒着して消える（二次的な腹膜後器官（retroperitoneal organs））。"
         },
         {
           "id": "ventral-mesentery", "ja": "腹側腸間膜", "yomi": "ふくそくちょうかんまく", "en": "ventral mesentery", "la": "mesenterium ventrale", "plate": "gut-mesentery", "level": 3,
           "kanji": "腹側の腸間膜",
           "etym": "ventral「腹の」（ラテン語 venter）＋ mesentery「腸間膜」",
           "note": "前腸（foregut）（胃（stomach）と十二指腸（duodenum）の上部）だけにある、前の腹壁（abdominal wall）へ渡る膜（membrane）（横中隔（septum transversum）から）。中に肝臓（liver）が育ち、肝臓と胃の間の部分が小網（lesser omentum）（肝胃間膜・肝十二指腸間膜（hepatoduodenal ligament））に、肝臓と前腹壁（anterior abdominal wall）の間の部分が肝鎌状間膜（falciform ligament of liver）になる。"
+        },
+        {
+          "id": "primitive-gut", "ja": "原始腸管", "yomi": "げんしちょうかん", "en": "primitive gut", "enAlt": ["gut tube"],
+          "plate": "embryo-folding", "level": 2,
+          "kanji": "はじめの腸の管",
+          "etym": "primitive（はじめの）",
+          "note": "胎齢4週に、胚の折りたたみで内胚葉（endoderm）が筒になったもの。頭側（cranial）から前腸（foregut）・中腸（midgut）・後腸（hindgut）に分かれ、消化管（digestive tract）の上皮（epithelium）と肝臓（liver）・膵臓（pancreas）・気道（airway）の上皮になる。まわりの平滑筋（smooth muscle）と結合組織（connective tissue）は中胚葉（mesoderm）からできる。"
+        },
+        {
+          "id": "respiratory-diverticulum", "ja": "呼吸器憩室", "jaAlt": ["肺芽"], "yomi": "こきゅうきけいしつ", "en": "respiratory diverticulum", "enAlt": ["lung bud"],
+          "plate": "gut-tube", "level": 2,
+          "kanji": "呼吸器になるふくらみ（憩室）",
+          "etym": "diverticulum ← ラテン語 diverto（わきへそれる）",
+          "note": "胎齢4週に前腸（foregut）の腹側（ventral）から出る芽。喉頭（larynx）・気管（trachea）・気管支（bronchus）・肺（lung）の上皮（epithelium）になる。気管食道中隔で食道（esophagus）と分かれ、分かれ方が悪いと食道閉鎖や気管食道瘻になる。"
+        },
+        {
+          "id": "allantois", "ja": "尿膜", "yomi": "にょうまく", "en": "allantois",
+          "plate": "gut-tube", "level": 3,
+          "etym": "ギリシャ語 allas（ソーセージ）＋ -oid（の形の）",
+          "note": "後腸（hindgut）の端（のちの総排泄腔（cloaca））から臍帯の中へのびる細い管。ヒトではほとんどはたらかず、膀胱（urinary bladder）と臍（umbilicus）をつなぐ部分が尿膜管（urachus）として閉じ、生まれたあとは正中臍索（median umbilical ligament）になる。"
+        },
+        {
+          "id": "dorsal-mesogastrium", "ja": "背側胃間膜", "yomi": "はいそくいかんまく", "en": "dorsal mesogastrium",
+          "plate": "gut-mesentery", "level": 3,
+          "kanji": "胃の背側の間膜",
+          "etym": "meso-（間膜）＋ gastrium（胃）",
+          "note": "胃（stomach）を後ろの体の壁につなぐ、背側腸間膜（dorsal mesentery）の一部。中に脾臓（spleen）ができる。胃が回るにつれて左へふくらんで網嚢（omental bursa）をつくり、大網（greater omentum）・胃脾間膜（gastrosplenic ligament）・脾腎ひだになる。"
+        },
+        {
+          "id": "cecal-bud", "ja": "盲腸の芽", "yomi": "もうちょうのめ", "en": "cecal bud", "enAlt": ["cecal swelling"],
+          "plate": "midgut-rotation", "level": 3,
+          "etym": "cecum ← ラテン語 caecus（盲の・行き止まりの）",
+          "note": "胎齢6週に一次腸ループ（primary intestinal loop）の尾側（caudal）の脚にできるふくらみ。盲腸（cecum）と虫垂（appendix）になる。中腸（midgut）が回って腹腔（abdominal cavity）へ戻るとき最後に戻り、肝臓（liver）の下から右の腸骨窩（iliac fossa）へ下りる。下りるのが途中で止まると、虫垂の位置が高くなる。"
         }
       ]
     },
@@ -955,7 +988,7 @@
           "plate": "gut-tube", "level": 2,
           "kanji": "横に渡る中隔（仕切り）",
           "etym": "septum「仕切り」＋ transversum「横の」（ラテン語）",
-          "note": "胚の心臓（heart）のすぐ尾側（caudal）で、胸（chest）の心膜腔（pericardial cavity）と腹（abdomen）の腹膜腔（peritoneal cavity）の間に横に渡る、中胚葉の厚い板。肝憩室（hepatic diverticulum）がこの中へ伸びて肝臓（liver）が育ち、横中隔の一部は横隔膜（diaphragm）の腱中心（central tendon）になる（肝臓の無漿膜野（bare area of liver）・冠状間膜（coronary ligament）・肝鎌状間膜（falciform ligament of liver）もここからできる）。頚（neck）の高さでできてから下がるので、横隔膜は頚神経（cervical nerve）（第3〜5頚神経）の横隔神経（phrenic nerve）に支配（innervation）される。"
+          "note": "胚の心臓（heart）のすぐ尾側（caudal）で、胸（chest）の心膜腔（pericardial cavity）と腹（abdomen）の腹膜腔（peritoneal cavity）の間に横に渡る、中胚葉（mesoderm）の厚い板。肝憩室（hepatic diverticulum）がこの中へ伸びて肝臓（liver）が育ち、横中隔の一部は横隔膜（diaphragm）の腱中心（central tendon）になる（肝臓の無漿膜野（bare area of liver）・冠状間膜（coronary ligament）・肝鎌状間膜（falciform ligament of liver）もここからできる）。頚（neck）の高さでできてから下がるので、横隔膜は頚神経（cervical nerve）（第3〜5頚神経）の横隔神経（phrenic nerve）に支配（innervation）される。"
         },
         {
           "id": "hepatic-diverticulum", "ja": "肝憩室", "yomi": "かんけいしつ", "en": "hepatic diverticulum", "enAlt": ["liver bud"], "la": "diverticulum hepaticum",
@@ -1335,7 +1368,7 @@
           "note": "膵臓（pancreas）の大部分を占める、外分泌（exocrine）の腺細胞のふくろ（腺房細胞）。トリプシン（はじめは働かないトリプシノゲンとして）・リパーゼ・アミラーゼなどの消化酵素（digestive enzyme）を出し、導管（duct）が重炭酸イオンを足してアルカリ性の膵液（pancreatic juice）にする（胃酸（gastric acid）を中和）。膵液は膵管（pancreatic duct）から大十二指腸乳頭（major duodenal papilla）へ出る。"
         },
         {
-          "id": "pancreatic-islets", "ja": "膵島", "yomi": "すいとう", "en": "pancreatic islets", "enAlt": ["islets of langerhans","pancreatic islet"], "la": "insulae pancreaticae", "plate": "pancreas-islets", "level": 1,
+          "id": "pancreatic-islets", "ja": "膵島", "jaAlt": ["ランゲルハンス島"], "yomi": "すいとう", "en": "pancreatic islets", "enAlt": ["islets of langerhans","pancreatic islet"], "la": "insulae pancreaticae", "plate": "pancreas-islets", "level": 1,
           "kanji": "膵臓の中の島",
           "etym": "islet「小島」。Langerhans はドイツの病理学者",
           "note": "腺房の間に島のように散らばる内分泌細胞のかたまり（ランゲルハンス島（islets of Langerhans））で、膵臓全体の1〜2%（約100万個）。膵尾（tail of pancreas）に多い。B細胞（β細胞（beta cell））がインスリン（insulin）（血糖を下げる）、A細胞（α細胞（alpha cell））がグルカゴン（血糖を上げる）、D細胞がソマトスタチン（両方を抑える）を毛細血管（capillary）へ出す。B細胞が壊れるのが1型糖尿病。"
@@ -1753,7 +1786,7 @@
           "note": "軟口蓋（soft palate）の後ろの縁の中央から垂れ下がる小さな突起（process）（いわゆる「のどちんこ」）。片側の迷走神経（vagus nerve）がまひすると、声を出したとき口蓋垂は健康な側へ引かれる。"
         },
         {
-          "id": "pharynx", "ja": "咽頭", "yomi": "いんとう", "en": "pharynx", "la": "pharynx",
+          "id": "pharynx", "ja": "咽頭", "jaAlt": ["のど"], "yomi": "いんとう", "en": "pharynx", "la": "pharynx",
           "parts": ["za:nasopharynx", "za:oropharynx", "za:laryngopharynx"], "level": 1,
           "kanji": "のど（咽）の上の部分",
           "etym": "pharynx ← ギリシャ語「のど」。pharyngeal「咽頭の」",

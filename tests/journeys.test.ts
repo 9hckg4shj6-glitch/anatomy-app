@@ -1,7 +1,7 @@
 import { termById } from "../src/content";
 import { JOURNEYS, optionResult, reaches, rightPath, stopOf, type Journey } from "../src/journeys";
 import { BODY_PATHS } from "../src/motion-models/body";
-import { LINE_MODELS } from "../src/motion-models/journey-models";
+import { LINE_MODELS, type LineModel } from "../src/motion-models/journey-models";
 import { shortestRoute } from "../src/motion-models/route";
 
 /** からだの旅（src/journeys.ts）: 語・模型の道・正しい道・違う所に着く道 */
@@ -14,14 +14,18 @@ const HEART_NEXT: Record<string, string[]> = {
 };
 const bloodNext = (id: string): string[] => HEART_NEXT[id] ?? BODY_PATHS[id]?.to.filter(([, w]) => w > 0).map(([to]) => to) ?? [];
 
+/** 「わかりやすい模型」のある旅（光と反射の旅は実際の形だけ。道は tests/journey-real.test.ts が確かめる） */
+const MODELS: Record<string, LineModel> = LINE_MODELS;
+const WITH_MODEL = JOURNEYS.filter((journey) => !journey.realOnly);
+
 function modelNext(journey: Journey): (id: string) => string[] {
   if (journey.id === "blood") return bloodNext;
-  const model = LINE_MODELS[journey.id];
+  const model = MODELS[journey.id];
   return (id) => model.segments[id]?.to ?? [];
 }
 function modelHas(journey: Journey, id: string): boolean {
   if (journey.id === "blood") return id in HEART_NEXT || id in BODY_PATHS;
-  return id in LINE_MODELS[journey.id].segments;
+  return id in MODELS[journey.id].segments;
 }
 
 describe("からだの旅のデータ", () => {
@@ -48,14 +52,14 @@ describe("からだの旅のデータ", () => {
         if (stop.term) expect(termById.has(stop.term), `${journey.id}/${stop.id}: ${stop.term}`).toBe(true);
         for (const option of stop.fork?.options ?? []) if (option.term) expect(termById.has(option.term), `${journey.id}/${stop.id}/${option.label}: ${option.term}`).toBe(true);
       }
-      if (journey.id !== "blood") {
-        for (const [id, segment] of Object.entries(LINE_MODELS[journey.id].segments)) if (segment.term) expect(termById.has(segment.term), `${journey.id} の道 ${id}: ${segment.term}`).toBe(true);
+      if (journey.id in MODELS) {
+        for (const [id, segment] of Object.entries(MODELS[journey.id].segments)) if (segment.term) expect(termById.has(segment.term), `${journey.id} の道 ${id}: ${segment.term}`).toBe(true);
       }
     }
   });
 
   it("所の道が模型にあり、選択肢の先まで模型の道でつながる", () => {
-    for (const journey of JOURNEYS) {
+    for (const journey of WITH_MODEL) {
       const next = modelNext(journey);
       for (const stop of journey.stops) {
         expect(modelHas(journey, stop.at), `${journey.id}/${stop.id}: 道 ${stop.at}`).toBe(true);
@@ -66,7 +70,7 @@ describe("からだの旅のデータ", () => {
         }
       }
       if (journey.id !== "blood") {
-        const segments = LINE_MODELS[journey.id].segments;
+        const segments = MODELS[journey.id].segments;
         for (const [id, segment] of Object.entries(segments)) for (const to of segment.to) {
           expect(segments[to], `${journey.id}: ${id} → ${to}`).toBeTruthy();
           // 道の終わりと次の道の初めがつながっている
@@ -76,6 +80,10 @@ describe("からだの旅のデータ", () => {
         }
       }
     }
+  });
+
+  it("模型の無い旅だけが実際の形だけで進む", () => {
+    for (const journey of JOURNEYS) expect(!!journey.realOnly, journey.id).toBe(journey.id !== "blood" && !(journey.id in MODELS));
   });
 
   it("どの目当ても正しい道を選び続けるとゴールに着く", () => {
@@ -120,5 +128,18 @@ describe("からだの旅のデータ", () => {
         expect(right.length, `${mission.id}/${fork}`).toBe(1);
       }
     }
+  });
+
+  it("光: 右の視野は左の脳に、左の視野は右の脳に映る（鼻側の網膜の線維だけが視交叉で渡る）", () => {
+    const light = JOURNEYS.find((j) => j.id === "light")!;
+    const path = (id: string) => rightPath(light, light.missions.find((m) => m.id === id)!);
+    expect(path("right")).toEqual(["cornea", "pupil", "lens", "retina-n", "nerve", "chiasm", "tract-l", "lgn-l", "radiation-l", "cortex-l"]);
+    expect(path("left")).toEqual(["cornea", "pupil", "lens", "retina-t", "nerve", "chiasm", "tract-r", "lgn-r", "radiation-r", "cortex-r"]);
+  });
+
+  it("膝蓋腱反射: 後根から入って前角で1回だけ乗りかえ、前根から大腿四頭筋へ戻る", () => {
+    const reflex = JOURNEYS.find((j) => j.id === "reflex")!;
+    expect(rightPath(reflex, reflex.missions[0])).toEqual(["tendon", "muscle", "spindle", "nerve", "root", "ahorn", "aroot", "quadriceps"]);
+    expect(rightPath(reflex, reflex.missions[1])).toEqual(["tendon", "muscle", "spindle", "nerve", "root", "inter"]);
   });
 });

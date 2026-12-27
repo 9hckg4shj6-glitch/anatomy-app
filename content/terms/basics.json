@@ -391,7 +391,7 @@
           "region": {"bounds": ["thoracic-vertebrae", "lumbar-vertebrae", "scapula", "trapezius", "latissimus-dorsi"], "contents": [], "both": true, "boundsLabel": "目安の骨と筋", "view": {"target": [0, 1.12, 0.03], "from": [0.35, 0.2, -1], "size": 0.32}, "prompt": "後ろから見て、オレンジ色の骨と筋がある部位は？"}
         },
         {
-          "id": "gluteal-region", "ja": "殿部", "yomi": "でんぶ", "en": "gluteal region", "enAlt": ["buttock"], "la": "regio glutealis", "level": 1,
+          "id": "gluteal-region", "ja": "殿部", "jaAlt": ["お尻"], "yomi": "でんぶ", "en": "gluteal region", "enAlt": ["buttock"], "la": "regio glutealis", "level": 1,
           "kanji": "しり（殿）の部分", "etym": "ギリシャ語 gloutos（しり）。大殿筋 gluteus maximus も同じ",
           "note": "骨盤（pelvis）の後ろの、しりのふくらみの部分。大殿筋（gluteus maximus）・中殿筋（gluteus medius）がつくり、下に寛骨（hip bone）と仙骨（sacrum）。「臀部」とも書くが、解剖学用語（anatomical term）では「殿」。筋肉注射（intramuscular injection）は、坐骨神経（sciatic nerve）を避けて殿部の上外側（superolateral）（中殿筋）に打つ。3Dは後ろから。",
           "region": {"bounds": ["gluteus-maximus", "gluteus-medius"], "contents": [], "both": true, "boundsLabel": "つくる筋", "view": {"target": [0, 0.84, 0.03], "from": [0.4, 0.15, -1], "size": 0.2}, "prompt": "後ろから見て、オレンジ色の筋がつくる部位は？"}
@@ -420,7 +420,7 @@
           "region": {"bounds": ["humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand"], "contents": [], "boundsLabel": "目安の骨", "view": {"target": [-0.22, 1.0, 0.1], "from": [-0.4, 0.1, 1], "size": 0.4}, "prompt": "オレンジ色の骨が目安になる部位は？"}
         },
         {
-          "id": "arm", "ja": "上腕", "yomi": "じょうわん", "en": "arm", "enAlt": ["upper arm"], "la": "brachium", "level": 1,
+          "id": "arm", "ja": "上腕", "jaAlt": ["二の腕"], "yomi": "じょうわん", "en": "arm", "enAlt": ["upper arm"], "la": "brachium", "level": 1,
           "kanji": "腕の上の部分", "etym": "ラテン語 brachium（腕）。上腕二頭筋 biceps brachii・腕神経叢 brachial plexus",
           "note": "肩から肘までの部分。骨（bone）は上腕骨（humerus）1本。英語の arm は解剖学（anatomy）ではこの部分だけを指す（腕全体は upper limb）。一般の言葉の「二の腕（arm）」。",
           "region": {"bounds": ["humerus"], "contents": [], "boundsLabel": "目安の骨", "view": {"target": [-0.19, 1.17, 0.08], "from": [-0.4, 0.1, 1], "size": 0.22}, "prompt": "オレンジ色の骨が目安になる部位は？"}
@@ -444,7 +444,7 @@
           "region": {"bounds": ["femur", "patella", "tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot"], "contents": [], "boundsLabel": "目安の骨", "view": {"target": [-0.09, 0.38, 0.09], "from": [-0.45, 0.1, 1], "size": 0.52}, "prompt": "オレンジ色の骨が目安になる部位は？"}
         },
         {
-          "id": "thigh", "ja": "大腿", "yomi": "だいたい", "en": "thigh", "la": "femur", "level": 1,
+          "id": "thigh", "ja": "大腿", "jaAlt": ["太もも", "ふともも"], "yomi": "だいたい", "en": "thigh", "la": "femur", "level": 1,
           "kanji": "大きな腿（もも）", "etym": "ラテン語 femur（もも）。部位も骨（大腿骨）も femur と言う",
           "note": "股関節（hip joint）から膝までの部分（ふともも）。骨（bone）は大腿骨（femur）1本で、人体でいちばん長い骨。前の膝蓋骨（patella）は膝（knee）（膝蓋部）の骨。",
           "region": {"bounds": ["femur"], "contents": [], "boundsLabel": "目安の骨", "view": {"target": [-0.09, 0.6, 0.08], "from": [-0.45, 0.1, 1], "size": 0.28}, "prompt": "オレンジ色の骨が目安になる部位は？"}
@@ -477,7 +477,7 @@
           "region": {"bounds": ["costal-arch"], "contents": ["liver", "gallbladder"], "both": true, "boundsLabel": "目安の骨", "contentsLabel": "中にある器官", "outline": [[-0.145, 1.17, 0.1391], [-0.141, 1.17, 0.1418], [-0.1316, 1.17, 0.1477], [-0.1182, 1.17, 0.1554], [-0.1048, 1.17, 0.1622], [-0.0914, 1.17, 0.1683], [-0.082, 1.17, 0.172], [-0.078, 1.17, 0.1735], [-0.078, 1.166, 0.1745], [-0.078, 1.1578, 0.1765], [-0.078, 1.1457, 0.1796], [-0.078, 1.1335, 0.1826], [-0.078, 1.1214, 0.1857], [-0.078, 1.1092, 0.1887], [-0.078, 1.0971, 0.191], [-0.078, 1.0849, 0.191], [-0.078, 1.0728, 0.191], [-0.078, 1.0606, 0.191], [-0.078, 1.0485, 0.191], [-0.078, 1.0363, 0.191], [-0.078, 1.0242, 0.191], [-0.078, 1.016, 0.191], [-0.078, 1.012, 0.191], [-0.082, 1.012, 0.1895], [-0.0914, 1.012, 0.1858], [-0.1048, 1.012, 0.1797], [-0.1182, 1.012, 0.1729], [-0.1316, 1.012, 0.1652], [-0.141, 1.012, 0.1593], [-0.145, 1.012, 0.1566], [-0.145, 1.016, 0.1566], [-0.145, 1.0242, 0.1566], [-0.145, 1.0363, 0.1566], [-0.145, 1.0485, 0.1566], [-0.145, 1.0606, 0.1566], [-0.145, 1.0728, 0.1566], [-0.145, 1.0849, 0.1566], [-0.145, 1.0971, 0.1566], [-0.145, 1.1092, 0.1543], [-0.145, 1.1214, 0.1513], [-0.145, 1.1335, 0.1483], [-0.145, 1.1457, 0.1452], [-0.145, 1.1578, 0.1422], [-0.145, 1.166, 0.1401]], "view": {"target": [0, 0.99, 0.13], "from": [0, 0.12, 1], "size": 0.34}, "prompt": "腹部の9区分で、オレンジ色の線で囲んだ部位は？"}
         },
         {
-          "id": "epigastric-region", "ja": "上胃部", "yomi": "じょういぶ", "en": "epigastric region", "enAlt": ["epigastrium"], "la": "regio epigastrica",
+          "id": "epigastric-region", "ja": "上胃部", "jaAlt": ["みぞおち"], "yomi": "じょういぶ", "en": "epigastric region", "enAlt": ["epigastrium"], "la": "regio epigastrica",
           "level": 1,
           "kanji": "胃の上（のあたり）の部分。臨床では心窩部（みぞおち）",
           "etym": "epi-「上の」＋ gastric「胃の」（ギリシャ語 gaster）＋ region「部位」",
@@ -501,7 +501,7 @@
           "region": {"bounds": ["costal-arch", "iliac-crest"], "contents": ["ascending-colon"], "both": true, "boundsLabel": "目安の骨", "contentsLabel": "中にある器官", "outline": [[-0.145, 1.012, 0.1566], [-0.141, 1.012, 0.1593], [-0.1316, 1.012, 0.1652], [-0.1182, 1.012, 0.1729], [-0.1048, 1.012, 0.1797], [-0.0914, 1.012, 0.1858], [-0.082, 1.012, 0.1895], [-0.078, 1.012, 0.191], [-0.078, 1.008, 0.191], [-0.078, 0.9984, 0.191], [-0.078, 0.9848, 0.191], [-0.078, 0.9712, 0.191], [-0.078, 0.9576, 0.191], [-0.078, 0.948, 0.191], [-0.078, 0.944, 0.191], [-0.082, 0.944, 0.1895], [-0.0914, 0.944, 0.1858], [-0.1048, 0.944, 0.1797], [-0.1182, 0.944, 0.1729], [-0.1316, 0.944, 0.1652], [-0.141, 0.944, 0.1593], [-0.145, 0.944, 0.1566], [-0.145, 0.948, 0.1566], [-0.145, 0.9576, 0.1566], [-0.145, 0.9712, 0.1566], [-0.145, 0.9848, 0.1566], [-0.145, 0.9984, 0.1566], [-0.145, 1.008, 0.1566]], "view": {"target": [0, 0.99, 0.13], "from": [0, 0.12, 1], "size": 0.34}, "prompt": "腹部の9区分で、オレンジ色の線で囲んだ部位は？"}
         },
         {
-          "id": "umbilical-region", "ja": "臍部", "yomi": "さいぶ", "en": "umbilical region", "la": "regio umbilicalis",
+          "id": "umbilical-region", "ja": "臍部", "jaAlt": ["へそ"], "yomi": "さいぶ", "en": "umbilical region", "la": "regio umbilicalis",
           "level": 1,
           "kanji": "臍（へそ）のまわりの部分",
           "etym": "umbilical ← ラテン語 umbilicus「へそ」＋ region「部位」",

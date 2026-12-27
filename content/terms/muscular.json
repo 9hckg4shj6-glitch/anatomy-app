@@ -1035,7 +1035,7 @@
           "motion": { "from": { "wrist-flex": 30, "wrist-dev": 10 }, "to": { "wrist-flex": -40, "wrist-dev": -25 }, "via": ["head-of-ulna"] }
         },
         {
-          "id": "extensor-digitorum", "ja": "指伸筋", "yomi": "ししんきん", "en": "extensor digitorum", "la": "musculus extensor digitorum",
+          "id": "extensor-digitorum", "ja": "指伸筋", "jaAlt": ["総指伸筋"], "yomi": "ししんきん", "en": "extensor digitorum", "la": "musculus extensor digitorum",
           "parts": ["extensor digitorum"], "level": 2,
           "kanji": "指を伸展する筋。旧称「総指伸筋」",
           "etym": "extensor ＋ digitorum「指の」",
@@ -1577,7 +1577,7 @@
       "group": "上肢",
       "terms": [
         {
-          "id": "rotator-cuff", "ja": "回旋筋腱板", "yomi": "かいせんきんけんばん", "en": "rotator cuff", "enAlt": ["musculotendinous cuff"],
+          "id": "rotator-cuff", "ja": "回旋筋腱板", "jaAlt": ["ローテーターカフ"], "yomi": "かいせんきんけんばん", "en": "rotator cuff", "enAlt": ["musculotendinous cuff"],
           "parts": ["supraspinatus", "infraspinatus muscle", "teres minor", "subscapularis"], "level": 1,
           "kanji": "上腕骨を回す筋の腱がつくる板",
           "etym": "rotator「回すもの」＋ cuff「袖口」。4つの腱が上腕骨頭を袖口のように包む",
@@ -2107,7 +2107,7 @@
           "motion": { "from": { "ankle": -25 }, "to": { "ankle": 15, "subtalar": 15 } }
         },
         {
-          "id": "triceps-surae", "ja": "下腿三頭筋", "yomi": "かたいさんとうきん", "en": "triceps surae", "la": "musculus triceps surae",
+          "id": "triceps-surae", "ja": "下腿三頭筋", "jaAlt": ["ふくらはぎ"], "yomi": "かたいさんとうきん", "en": "triceps surae", "la": "musculus triceps surae",
           "parts": ["*gastrocnemius", "soleus"], "level": 1,
           "kanji": "下腿にある、頭が3つの筋",
           "etym": "tri-「3」＋ caput「頭」、surae「ふくらはぎの」",
@@ -2149,7 +2149,7 @@
           "motion": { "from": { "ankle": 15 }, "to": { "ankle": -35 } }
         },
         {
-          "id": "calcaneal-tendon", "ja": "踵骨腱", "yomi": "しょうこつけん", "en": "calcaneal tendon", "enAlt": ["achilles tendon", "tendo calcaneus"], "la": "tendo calcaneus",
+          "id": "calcaneal-tendon", "ja": "踵骨腱", "jaAlt": ["アキレス腱"], "yomi": "しょうこつけん", "en": "calcaneal tendon", "enAlt": ["achilles tendon", "tendo calcaneus"], "la": "tendo calcaneus",
           "parts": ["calcaneal tendon"], "level": 1,
           "kanji": "踵骨につく腱。通称アキレス腱",
           "etym": "calcaneal ← ラテン語 calx「かかと」。Achilles はかかとが弱点だったギリシャ神話の英雄",
@@ -2873,6 +2873,17 @@
           "insertion": "オトガイの皮膚",
           "nerve": "顔面神経",
           "action": "オトガイの皮膚を引き上げる・下唇を突き出す"
+        },
+        {
+          "id": "muscles-of-facial-expression", "ja": "表情筋", "jaAlt": ["顔面筋"], "yomi": "ひょうじょうきん", "en": "muscles of facial expression", "enAlt": ["facial muscles"],
+          "parts": ["za:frontalis muscle", "za:*orbicularis oculi", "za:corrugator supercilii", "za:orbicularis oris muscle", "za:bucinator", "za:zygomaticus major muscle", "za:zygomaticus minor muscle", "za:risorius muscle", "za:levator labii superioris", "za:levator nasolabialis", "za:depressor anguli oris", "za:levator anguli oris", "za:depressor labii inferioris", "za:mentalis muscle", "za:occipitalis muscle", "za:procerus muscle", "za:nasalis muscle"], "level": 1,
+          "kanji": "表情をつくる筋",
+          "etym": "facial（顔の）＋ expression（表情）",
+          "note": "顔（face）と頭の皮膚（skin）に付いて、目・鼻（nose）・口のまわりを動かし表情（facial expression）をつくる筋（muscle）の総称。多くは骨から起こって皮膚に付く。すべて顔面神経（facial nerve）が支配（innervation）するので、顔面神経麻痺（facial palsy）では、その側の額（forehead）にしわを寄せられず、目が閉じられず、口角（angle of mouth）が下がる。",
+          "origin": "頭蓋の骨（一部は筋膜と皮膚）",
+          "insertion": "顔と頭の皮膚",
+          "nerve": "顔面神経",
+          "action": "顔の皮膚を動かして表情をつくる・目と口を開け閉めする"
         }
       ]
     },
@@ -3017,6 +3028,17 @@
           "nerve": "下顎神経",
           "action": "下顎を前に出す・口を開ける・反対側へ動かす",
           "insertionAt": ["pterygoid-fovea"]
+        },
+        {
+          "id": "muscles-of-mastication", "ja": "咀嚼筋", "yomi": "そしゃくきん", "en": "muscles of mastication", "enAlt": ["masticatory muscles"],
+          "parts": ["za:temporalis muscle", "za:*masseter", "za:medial pterygoid muscle", "za:*head of lateral pterygoid muscle"], "level": 1,
+          "kanji": "かむ（咀嚼）筋",
+          "etym": "mastication ← ギリシャ語 mastichan（歯ぎしりする）",
+          "note": "下顎骨（mandible）を動かしてかむ4つの筋（muscle）（咬筋（masseter）・側頭筋（temporalis）・内側翼突筋（medial pterygoid）・外側翼突筋（lateral pterygoid））の総称。すべて下顎神経（mandibular nerve）（三叉神経（trigeminal nerve）の第3枝（third division））が支配（innervation）する。口を閉じるのは咬筋・側頭筋・内側翼突筋で、開け始めにはたらくのは外側翼突筋。",
+          "origin": "側頭骨・頬骨・蝶形骨",
+          "insertion": "下顎骨（外側翼突筋は関節円板にも）",
+          "nerve": "下顎神経",
+          "action": "下顎を上げる・前へ出す・横へ動かす（外側翼突筋は口を開く）"
         }
       ]
     },

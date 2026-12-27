@@ -7,11 +7,12 @@ import { fullPlate } from "../src/organ-details";
 describe("細胞と組織（解剖学総論 I）", () => {
   const tissues = terms.filter((term) => term.system === "tissues");
 
-  it("細胞と組織の語はみな平面図の語で、臓器の図「細胞と組織」の教科書の図（Commons の自由なライセンスの図）の上にある", () => {
+  it("細胞と組織の語はみな平面図の語で、臓器の図「細胞と組織」（着床と胚葉は「体の発生」）の教科書の図（Commons の自由なライセンスの図）の上にある", () => {
     expect(tissues.length).toBeGreaterThanOrEqual(70);
+    const development = new Set(["tis-implantation", "tis-germ-layers"].flatMap((unit) => unitById.get(unit)!.terms.map((term) => term.id)));
     for (const term of tissues) {
       const found = plateOfTerm(term);
-      expect(found?.organ.id, term.id).toBe("tissues");
+      expect(found?.organ.id, term.id).toBe(development.has(term.id) ? "development" : "tissues");
       expect(fullPlate(found?.plate.id)?.art?.page, term.id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(fullPlate(found?.plate.id)?.art?.license, term.id).not.toBe("自作");
       expect(isDrawn(term)).toBe(true);

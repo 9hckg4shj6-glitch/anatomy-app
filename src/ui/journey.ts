@@ -22,6 +22,8 @@ import { bodyClock } from "../journey-real";
 
 /** 実際の形の出典 */
 const REAL_CREDIT: Record<Journey["id"], string> = {
+  light: "眼球・視神経・視交叉・視索・外側膝状体は、アプリの3Dの形（BodyParts3D・模式の形）の中心線。視放線は3Dの形が無いので、外側膝状体から側脳室の外側を回って鳥距溝へ行く道を推定で置いた。目の中の光は一瞬なので、見える速さに遅くしてある。網膜の中の約35ミリ秒と、線維の伝わる速さ（視神経から先 約10 m/秒）は目安。",
+  reflex: "大腿神経と腰神経叢・脊髄は、アプリの3D（Z-Anatomy・模式の形）の中心線。椎間孔から脊髄までの根は、馬尾の中を通る道を推定で置き、第4腰神経を代表に描いた。伝わる速さ（Ia群線維 約60 m/秒・α運動ニューロン 約50 m/秒）とシナプスの遅れ 約1ミリ秒は目安で、画面では実際の 1/200 の速さで見せる。",
   blood: "道はアプリの3Dの血管（BodyParts3D・Z-Anatomy）の中心線。動脈の中の速さは、openBF（INSIGNEO、Apache-2.0）の全身の動脈の1次元モデル ADAN56（56本の動脈）を計算した1拍の流速で、拍動につれて速くなり、大腿動脈などでは一瞬逆流する。心臓の中は心周期（ModularCirc）の弁の流れ、静脈は目安の速さ、毛細血管は通り抜ける時間の目安（肺 約0.75秒）。心臓と動脈の中は実際には一瞬で通り過ぎるので、区間ごとにスロー再生で見せる（帯に「スロー 1/○」。心臓の拍動も同じだけ遅くなる）。体の中の時間は実際の値。",
   food: "道はアプリの3Dの消化管（BodyParts3D・Z-Anatomy）の中心線。小腸は部品に分かれて詰まっていて本当のつながりが分からないため、空腸と回腸の部品を近い端から順にたどった近似の道（長さ 約4.9 m）。とどまる時間は目安（食道 約8秒・胃 約3時間・小腸 約4時間・大腸 約1日半）で、画面では早送りで見せる。",
   pain: "腕と脊髄の道はアプリの3Dの神経・伝導路（Z-Anatomy）の中心線。脳幹から大脳の中は、HCP1065 の線維束の平均の道（Yeh 2022、CC BY-SA 4.0。内側毛帯・上視床放線・下小脳脚）をアプリの脳に合わせて置いた（外側脊髄視床路は脳幹では内側毛帯の外側を並ぶとして少しずらした推定）。速さは伝導速度の目安（速い痛みの Aδ線維 約15 m/秒・触った感じの Aβ線維 約50 m/秒）とシナプスの遅れ 約1ミリ秒で、画面では実際の 1/200 の速さで見せる。",
@@ -29,6 +31,8 @@ const REAL_CREDIT: Record<Journey["id"], string> = {
 
 /** ふり返りの体の中の時間に添える一言 */
 const ELAPSED_NOTE: Record<Journey["id"], string> = {
+  light: "かかる時間のほとんどは、網膜の細胞が光を電気の信号に変えて伝える時間。",
+  reflex: "目を閉じていても起こる。自分で「足を上げよう」と思って動かすと、この何倍も時間がかかる。",
   blood: "安静時、血液が全身を1周するのにかかる時間は約1分（肺循環だけなら数秒）。",
   food: "食べてから便になるまでは、ふつう1〜3日。",
   pain: "速い痛みはAδ線維で、ゆっくりした鈍い痛みはC線維で、もっと遅れて届く。",
@@ -36,7 +40,7 @@ const ELAPSED_NOTE: Record<Journey["id"], string> = {
 
 /**
  * からだの旅（#/journey。src/journeys.ts・docs/普段使い.md「からだの旅」）。
- * "#/journey" は旅の一覧、"#/journey/<旅ID>[/<目当てID>]" は旅。旅をするもの（血液の1滴・食べ物・痛みの信号）が模型の中を進み、
+ * "#/journey" は旅の一覧、"#/journey/<旅ID>[/<目当てID>]" は旅。旅をするもの（血液の1滴・食べ物・痛みの信号・光・反射の信号）が模型の中を進み、
  * はじめは「見て進む」で、正しい道を自分で進む。「クイズで進む」では分かれ道で止まり、3Dの下の帯で次の名前を選ぶと、その道を進む（違う臓器へ行く道なら、着いてから分かれ道に戻る）。
  * 血液の1滴の旅は動きの図鑑「肺循環と体循環」の模型（心臓が拍動し、ほかの血液の粒も流れる）
  */
@@ -81,6 +85,8 @@ const dateOf = (iso: string) => {
 // ---------------------------------------------------------------- 一覧
 
 const ICON: Record<Journey["id"], string> = {
+  light: `<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>`,
+  reflex: `<path d="M6 3v7l5 3-2 8"/><path d="M20 5h-5v4h5z"/><path d="M15 7h-3"/>`,
   blood: `<path d="M12 3.5c3 4 5.5 7.2 5.5 10a5.5 5.5 0 0 1-11 0c0-2.8 2.5-6 5.5-10Z"/>`,
   food: `<path d="M8 3v7a3 3 0 0 0 3 3v8"/><path d="M5 3v4a3 3 0 0 0 3 3"/><path d="M11 3v4a3 3 0 0 1-3 3"/><path d="M17 21V3c2 1.5 3 4 3 7s-1 4-3 4"/>`,
   pain: `<path d="M13 2 5 13h6l-1 9 8-11h-6Z"/>`,
@@ -106,7 +112,7 @@ async function listScreen(ctx: AppContext): Promise<void> {
   if (ctx.signal.aborted) return;
   panel.replaceChildren(
     h("div", { class: "motion-head" }, h("h2", {}, "からだの旅")),
-    h("p", { class: "motion-lead" }, "血液の1滴・食べ物・痛みの信号になって、からだの中を進みます。はじめは自分で正しい道を進むのを見る形で、旅の画面の「クイズで進む」に切りかえると、分かれ道ごとに次の血管・器官・神経の名前を自分で選びます（まちがえると違う所に着いてしまいます）。"),
+    h("p", { class: "motion-lead" }, "血液の1滴・食べ物・痛みの信号・光・反射の信号になって、からだの中を進みます。はじめは自分で正しい道を進むのを見る形で、旅の画面の「クイズで進む」に切りかえると、分かれ道ごとに次の血管・器官・神経の名前を自分で選びます（まちがえると違う所に着いてしまいます）。"),
     ...JOURNEYS.map((journey, i) => {
       const done = journey.missions.filter((m) => records[i][m.id]);
       return h("section", { class: "journey-card", style: `--journey: ${journey.color}` },
@@ -119,7 +125,7 @@ async function listScreen(ctx: AppContext): Promise<void> {
           h("span", { class: "journey-go", "aria-hidden": "true" }, "›"),
         ),
         journey.missions.length > 1 ? h("div", { class: "journey-missions" },
-          h("span", { class: "muted" }, journey.id === "blood" ? "行き先:" : "信号:"),
+          h("span", { class: "muted" }, journey.goals),
           ...journey.missions.map((mission) => {
             const record = records[i][mission.id];
             return h("a", { class: `chip${record ? " done" : ""}`, href: `#/journey/${journey.id}/${mission.id}`, title: record ? `いちばん少ないまちがい ${record.best}（${dateOf(record.at)}）` : undefined },
@@ -131,7 +137,7 @@ async function listScreen(ctx: AppContext): Promise<void> {
           : "まだ旅していません。"),
       );
     }),
-    h("p", { class: "home-note" }, "はじめは「実際の形」で、本物の体の形の血管・消化管・神経の中を、本当の速さで進みます（血液は全身の動脈の流れの計算、食べ物は早送りで体の中の時間、信号はゆっくり再生で伝わる速さ）。旅の画面の「わかりやすい模型」に切りかえると、教科書の模式図の模型で進みます。"),
+    h("p", { class: "home-note" }, "はじめは「実際の形」で、本物の体の形の血管・消化管・神経の中を、本当の速さで進みます（血液は全身の動脈の流れの計算、食べ物は早送りで体の中の時間、信号はゆっくり再生で伝わる速さ）。血液・食べ物・痛みの旅は、旅の画面の「わかりやすい模型」に切りかえると、教科書の模式図の模型で進みます。"),
   );
 }
 
@@ -167,7 +173,7 @@ export interface World {
 }
 
 /** 所ごとに映す所（views の番号）。無い所は変えない */
-const STOP_VIEWS: Record<Journey["id"], Record<string, number>> = {
+const STOP_VIEWS: Partial<Record<Journey["id"], Record<string, number>>> = {
   blood: { ra: 1, rv: 1, pt: 1, "r-lung": 1, "l-lung": 1, la: 1, lv: 1, arch: 1, home: 1, abd: 0, iliac: 0, brain: 0, "r-arm": 0, "l-arm": 0, gut: 0, liver: 0, "r-kidney": 0, "l-kidney": 0, "r-leg": 0, "l-leg": 0 },
   food: { mouth: 1, pharynx: 1, nasal: 1, lungs: 0, esophagus: 0, stomach: 2, duodenum: 2, gallbladder: 2, pancreas: 2, jejunum: 2, ileum: 2, cecum: 2, appendix: 2, ascending: 2, transverse: 2, descending: 2, sigmoid: 2, rectum: 0, anus: 0 },
   pain: { finger: 0, median: 1, root: 1, horn: 1, reflex: 1, dc: 0, stt: 0, nucleus: 2, ml: 2, thalamus: 2, cerebellum: 2, cortex: 2, motor: 2 },
@@ -399,8 +405,8 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   ctx.signal.addEventListener("abort", () => player.stop(), { once: true });
   player.speed = remembered.speed;
   player.playing = true;
-  const real = remembered.real && !!REAL_SCENES[journey.id];
-  const model = journey.id === "blood" ? null : LINE_MODELS[journey.id];
+  const real = (remembered.real || !!journey.realOnly) && !!REAL_SCENES[journey.id];
+  const model = journey.id === "blood" ? null : LINE_MODELS[journey.id as keyof typeof LINE_MODELS];
   const world = real ? await realWorld(ctx, player, journey, mission.id, () => remembered.follow)
     : model ? lineWorld(ctx, player, model, journey, journey.id === "pain" ? 14 : 8) : await bloodWorld(ctx, player, journey);
   if (!world || ctx.signal.aborted) return;
@@ -437,7 +443,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   const follow = (target: JourneyStop) => {
     // 実際の形では、旅をするものに寄ってついていく（src/ui/journey-real.ts）
     if (!remembered.follow || real) return;
-    const v = STOP_VIEWS[journey.id][target.id];
+    const v = STOP_VIEWS[journey.id]?.[target.id];
     if (v === undefined || v === view || !world.views[v]) return;
     view = v;
     world.views[v][1]();
@@ -650,10 +656,10 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   panel.replaceChildren(
     h("div", { class: "motion-head" }, h("h2", {}, journey.title), h("a", { class: "muted", href: "#/journey" }, "からだの旅 ›")),
     journey.missions.length > 1 ? h("div", { class: "journey-missions" },
-      h("span", { class: "muted" }, journey.id === "blood" ? "行き先:" : "運ぶ信号:"),
+      h("span", { class: "muted" }, journey.goals),
       ...journey.missions.map((m) => h("button", { class: `chip${m.id === mission.id ? " on" : ""}`, type: "button", "aria-pressed": String(m.id === mission.id), onClick: () => restart(`#/journey/${journey.id}/${m.id}`) }, m.label)),
     ) : "",
-    REAL_SCENES[journey.id] ? h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("見せ方", [{ value: true, label: "実際の形" }, { value: false, label: "わかりやすい模型" }], real, (value) => {
+    REAL_SCENES[journey.id] && !journey.realOnly ? h("div", { class: "motion-switch motion-mode" }, segmented<boolean>("見せ方", [{ value: true, label: "実際の形" }, { value: false, label: "わかりやすい模型" }], real, (value) => {
       remembered.real = value;
       restart(`#/journey/${journey.id}/${mission.id}`);
     })) : "",
