@@ -36,6 +36,10 @@ const SETS = [
   // 長骨の中（大腿骨の緻密質・海綿質・骨髄腔・骨端線・骨膜。部品ごとのずれは parts.json に書く）。
   // 作り直し方: node scripts/bone-inside/export.mjs && python3 scripts/bone-inside/bone_inside.py
   { file: "data-raw/bone-inside/parts.json", error: 0.0001 },
+  // 口の軟らかい部分（MO_…、scripts/mouth/。docs/口の模型.md）: 歯肉・硬口蓋の粘膜・軟口蓋・口蓋垂・口蓋弓・口蓋扁桃・口唇・舌。
+  // BodyParts3D の舌・口唇・下の歯肉と、scripts/palate/ の硬口蓋・上の歯肉を同じ名前で置きかえる。NO_MOUTH=1 で置きかえない（元の形を書き出すとき）。
+  // 作り直し方: node scripts/mouth/export.mjs && python3 scripts/mouth/mouth.py
+  ...(process.env.NO_MOUTH ? [] : [{ file: "data-raw/mouth/parts.json", error: 0.00003 }]),
 ];
 /** GLB に書くときの形の減らし方（m）。眼の板と喉頭の粘膜は薄いので、系統の決まり（0.1mm）より細かくする。ほかは null */
 export function madeDetail(id) {
@@ -44,6 +48,8 @@ export function madeDetail(id) {
   if (id.startsWith("LX_")) return 0.00003;
   // 手の種子骨は直径 4mm ほどの楕円体なので、骨格の決まり（0.1mm）で減らすと角張る
   if (id.startsWith("SH_")) return 0.00002;
+  // 口: 歯肉の縁・口蓋のひだ・舌乳頭（高さ 0.3〜0.5mm）を残す
+  if (id.startsWith("MO_")) return 0.00004;
   // 爪の各部は厚さ 0.1〜0.6mm の層なので、系統の決まりで減らすと層が重なる
   if (/^XB_(nail|lunula|eponychium)/.test(id)) return 0.00001;
   return null;
@@ -61,7 +67,11 @@ function read() {
       console.warn(`${set.file} がありません（緻密なモデル その3）。scripts/made/index.mjs の作り直し方で作ります`);
       continue;
     }
-    for (const p of JSON.parse(fs.readFileSync(file, "utf8")).parts) parts.push({ ...p, error: p.id.startsWith("EY_optic_nerve") ? set.nerve : p.error ?? set.error });
+    const added = JSON.parse(fs.readFileSync(file, "utf8")).parts;
+    // あとの組に同じ名前の部品があれば、前の組の部品を置きかえる
+    const names = new Set(added.map((p) => p.name.toLowerCase()));
+    parts = parts.filter((p) => !names.has(p.name.toLowerCase()));
+    for (const p of added) parts.push({ ...p, error: p.id.startsWith("EY_optic_nerve") ? set.nerve : p.error ?? set.error });
   }
   return parts;
 }

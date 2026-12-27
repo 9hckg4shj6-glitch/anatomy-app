@@ -45,7 +45,7 @@ export const RULES = {
   "caudate-process": { part: "caudate lobe of liver", ext: "lat+inf", r: 0.006, one: true },
   // 舌（舌背は上の面、舌正中溝は正中の列）
   "dorsum-of-tongue": { ray: ["sup", 0.5, 0.45], r: 0.011, n: "sup", one: true },
-  "median-sulcus-of-tongue": { near: [[-0.0006, 1.4665, 0.162], [-0.0006, 1.4665, 0.152], [-0.0006, 1.466, 0.142], [-0.0006, 1.4645, 0.133]], r: 0.003, n: "sup", one: true },
+  "median-sulcus-of-tongue": { near: [[-0.0010, 1.4637, 0.1550], [-0.0010, 1.4651, 0.1480], [-0.0010, 1.4665, 0.1410], [-0.0010, 1.4661, 0.1340]], r: 0.003, n: "sup", one: true },
   // 膀胱体: 膀胱尖と膀胱底の間の横の壁（左右に折り返す）
   "body-of-bladder": { ext: "lat", box: { s: [0.3, 0.8] }, r: 0.014, n: "lat" },
   // 精巣上体（右から: 前が画像の右。頭が上で前へかぶさり、体と尾が後ろの縁を下る）

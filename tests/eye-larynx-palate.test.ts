@@ -12,7 +12,7 @@ describe("緻密なモデル その3", () => {
     const made: Record<string, string> = {
       pupil: "EY_", "posterior-chamber": "EY_", macula: "EY_", "fovea-centralis": "EY_", "optic-disc": "EY_",
       "vocal-fold": "LX_", glottis: "LX_", "vestibular-fold": "LX_", "laryngeal-ventricle": "LX_", "infraglottic-cavity": "LX_",
-      "nasal-septum": "PL_", "hard-palate": "PL_",
+      "nasal-septum": "PL_", "hard-palate": "MO_",
     };
     for (const [id, prefix] of Object.entries(made)) {
       expect(termById.get(id)?.plate, id).toBeUndefined();
@@ -29,9 +29,8 @@ describe("緻密なモデル その3", () => {
     expect(elements("rima-glottidis")).toEqual(["LX_rima_glottidis"]);
   });
 
-  it("上の歯肉は硬口蓋の粘膜を分けた形に、視神経は眼球の中で切りそろえた形に置きかわる", () => {
-    expect(elements("gingiva").filter((e) => e.startsWith("PL_"))).toEqual(["PL_gingiva_upper"]);
-    expect(elements("gingiva").some((e) => e === "FJ1252")).toBe(false);
+  it("歯肉は口の模型の形（硬口蓋の粘膜を分けたもの）に、視神経は眼球の中で切りそろえた形に置きかわる", () => {
+    expect(elements("gingiva")).toEqual(["MO_gingiva_lower", "MO_gingiva_upper"]);
     expect(elements("optic-nerve")).toEqual(["EY_optic_nerve_l", "EY_optic_nerve_r"]);
   });
 

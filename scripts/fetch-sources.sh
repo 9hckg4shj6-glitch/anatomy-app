@@ -44,6 +44,13 @@ if [ ! -d "$NS/labels" ]; then
 fi
 [ -s "$NS/P065.json" ] || python3 scripts/nasal/nasalseg.py "$NS" P065 "$NS/P065.json"
 
+# IE-Map（CC BY 4.0。https://zenodo.org/records/10625570）。63人の MRI から作った平均の内耳（右）。scripts/ear/ear.py が迷路の形に使う（約6MB）。
+IE="data-raw/ear/iemap"
+mkdir -p "$IE"
+for f in LICENSE.txt README.md segT2_th1.07_Otsu.vtk seg_coch_inner_{scala_tympani,scala_vestibuli,cupula}.vtk mesh_david_{cochlea,sacculus}.vtk ls_Hsapiens_{utricle,UCp,Sa,Aa,Sp,Ap,Sl,Al,SC,CCa,CCp}.vtk ls_Hsapiens_{Ant,Lat,Post}_Cup_{Wall,Duct,Ut}.vtk; do
+  [ -s "$IE/$f" ] || curl -fsSL "https://zenodo.org/api/records/10625570/files/$f/content" -o "$IE/$f"
+done
+
 # 4DMRI moving meshes（CC BY 4.0。https://zenodo.org/records/7052607）。自由呼吸の 4DMRI から取った肺と胸郭の動く点（約128MB）。
 # 動きの図鑑の「呼吸」に使う: node scripts/motions/export.mjs のあと python3 scripts/motions/breathing.py（docs/動きの図鑑.md）
 MM="data-raw/motions"

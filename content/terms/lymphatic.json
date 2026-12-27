@@ -12,7 +12,7 @@
       "terms": [
         {
           "id": "palatine-tonsil", "ja": "口蓋扁桃", "yomi": "こうがいへんとう", "en": "palatine tonsil", "la": "tonsilla palatina",
-          "parts": ["za:palatine tonsil in fossa"], "level": 1, "schematic": true,
+          "parts": ["palatine tonsil"], "level": 1, "schematic": true,
           "kanji": "口蓋のわきの扁桃（へんとう＝アーモンドの形）",
           "etym": "palatine「口蓋の」＋ tonsil ← ラテン語 tonsilla「アーモンド」",
           "note": "口を開けると見える、のど（throat）の奥の両わき（口蓋舌弓（palatoglossal arch）と口蓋咽頭弓（palatopharyngeal arch）の間）のリンパ組織（lymphoid tissue）。咽頭扁桃（pharyngeal tonsil）・舌扁桃（lingual tonsil）とともにのどの入口を輪のように守る（ワルダイエル（Waldeyer）の咽頭輪（pharyngeal ring））。いわゆる扁桃腺（tonsil）。3Dでは、口蓋舌弓と口蓋咽頭弓の間のくぼみ（扁桃窩）にはまり、咽頭（pharynx）の空所へ少しふくらむ形で示す（模式。表面の小さなくぼみは扁桃小窩）。"

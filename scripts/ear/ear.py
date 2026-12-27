@@ -1,26 +1,19 @@
 # 耳の中のつくり（骨迷路と膜迷路・鼓室・外耳道・耳管の骨部）の形を作る。
-# 元の形は scripts/ear/export.mjs が data-raw/ear/input.json に書く（骨に合わせた Z-Anatomy の蝸牛・前庭・耳小骨・鼓膜・耳管と、
-# BodyParts3D の側頭骨・外耳。m）。
-# 使い方: python3 scripts/ear/ear.py [--check]（numpy と scipy だけを使う。--check は確かめる絵を data-raw/ear/ に書く＝PIL を使う）
-# 出力: data-raw/ear/parts.json（部品ごとの形。m）。scripts/ear/index.mjs が Z-Anatomy の部品として読む
-# （Z-Anatomy の迷路の形をもとにするので CC BY-SA 4.0。Z-Anatomy の GLB に入る）。
+# 迷路の元は IE-Map（63人の MRI から作った平均の内耳、CC BY 4.0。scripts/ear/iemap.py が読んで体の位置に置く）。
+# 中耳と外耳の元は scripts/ear/export.mjs が data-raw/ear/input.json に書く（骨に合わせた Z-Anatomy の耳小骨・鼓膜・耳管と、BodyParts3D の側頭骨・外耳。m）。
+# 2026-12-27 まで迷路は Z-Anatomy の蝸牛・前庭（元は Dundee 大学の内耳、CC BY-NC-SA で商用に使えない）から作っていた。
+# 使い方: python3 scripts/ear/ear.py [--check]（numpy と scipy だけを使う。--check は確かめる絵を data-raw/ear/ に書く＝PIL を使う。約50秒）
+# 出力: data-raw/ear/parts.json（部品ごとの形。m）。scripts/ear/index.mjs が Z-Anatomy の部品として読む（Z-Anatomy の GLB に入る）。
 #
 # 考え方（左の耳は左右を反転して右と同じ手順で作り、できた形を反転して戻す）:
-# - 骨迷路: Z-Anatomy の「前庭」は前庭と3つの半規管が1つの形、「蝸牛」は蝸牛のらせんの管。2つは蝸牛の根もとの輪でつながっている。
-#   どちらも骨の中の空所（外リンパの入る所）の形なので、それを 0.1mm のボクセルにして分ける。
-#   - 前庭と半規管: 壁からの距離が CORE より大きい所（前庭の芯）から形の中を GROW だけ広げ、その外に残る管を半規管とする。
-#     管のかたまりは2つ（外側半規管と、総脚でつながった前・後半規管）。前・後は2つの平面に交互に当てはめて分け（上にある方が前）、
-#     両方の平面に近い所のうち上のかたまりを総脚とする。前庭の芯と管の間は、どちらに近いか（形の中の道のり）で分ける。
-#   - 膨大部: 半規管の両端のうち太い方の端。
-#   - 蝸牛: 前庭との境の輪からの道のり（形の中を通る距離）で中心線を引き、らせんの軸（中心線の平面の法線）を求める。
-#     管の断面の中で、軸の向き（頂の側）に LAMINA より上を前庭階、下を鼓室階とし（骨ラセン板と基底板の高さ）、
-#     前庭階のうち外側の壁に寄った三角形（前庭膜の線より下）を蝸牛管とする。頂の HELICO（蝸牛孔）には蝸牛管を作らない。
-# - 膜迷路（模式の形。実物では骨迷路より細い）:
-#   - 半規管の膜（半規管）: 骨の管の中心線を外のふち（円の外側）へ寄せた道に、骨の管の DUCT の太さの管。膨大部では太く（膜膨大部）、
-#     その内側の壁に横向きの高まり（膨大部稜）を作る。前・後半規管の膜は総脚の中を通って（膜の総脚）卵形嚢へ入る。
-#   - 卵形嚢: 前庭の後上の、半規管が開く所の近くの細長い袋。球形嚢: 前庭の前下の、蝸牛の入口に近い丸い袋。どちらも骨の壁から WALL 離す。
-# - 前庭窓: Z-Anatomy の前庭の、アブミ骨底のはまる穴（開いた輪）をふさぐ薄い板。蝸牛窓: 蝸牛の根もとの鼓室階の壁のうち、
-#   鼓室にいちばん近い所の丸い薄い板。
+# - 骨迷路: 素材の迷路の輪郭を INSET だけ内へ寄せ、0.1mm のボクセルにして分ける。
+#   - アブミ骨の底が前庭窓にはまるように、底の外の空所を除き、底と前庭のすき間を空所にする。
+#   - 蝸牛と前庭は、素材の2つの階と膜迷路のどちらに近いかで分ける。前庭・半規管・総脚は、中にある膜迷路の部品のいちばん近いもので分ける。
+#   - 蝸牛の中は、素材の前庭階と鼓室階のどちらに近いかで分ける（素材が2つを分けていない頂は、らせんの帯からの高さで分ける）。
+#     蝸牛管は素材に無い（らせんの帯だけある）ので、帯から内へ細くなる三角形を模式に作る。頂の HELICO（蝸牛孔）には作らない。
+# - 膜迷路（0.06mm のボクセル）: 膜半規管・膨大部・総脚・卵形嚢・球形嚢は素材の形のまま（骨の壁から WALL 離す）。
+#   膨大部稜は素材に無いので作る。素材の膨大部は、弧の外側の壁が鞍の形にくぼみ、その上にクプラがのる。くぼみ（凸包との差）を稜とする。
+# - 前庭窓: アブミ骨の底の輪をふさぐ薄い板。蝸牛窓: 根もとの鼓室階の壁のうち、鼓室にいちばん近い所の丸い薄い板。
 # - 鼓室（0.2mm のボクセル）: 鼓膜・耳小骨・前庭窓・蝸牛窓を包む凸包を CAV_PAD だけ広げ、鼓膜より内側・側頭骨の中・
 #   迷路の空所から CAV_WALL 以上離れた所（前庭窓と蝸牛窓のまわりは除く）。耳小骨の所はくりぬく。
 # - 外耳道: 鼓膜の外側から、側頭骨と外耳（耳介）の外の空いた所を、外へ x の断面ごとにたどる（前の断面の中心から MEATUS_R 以内）。
@@ -29,12 +22,13 @@
 import json
 import os
 import sys
+from concurrent.futures import ProcessPoolExecutor
 
 import numpy as np
 import scipy.sparse as sp
 from scipy import ndimage as ndi
 from scipy.sparse.csgraph import connected_components, dijkstra
-from scipy.spatial import Delaunay, cKDTree
+from scipy.spatial import ConvexHull, Delaunay, cKDTree
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "nasal"))
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "kidney"))
@@ -43,28 +37,26 @@ from nasalseg import surface_nets, taubin  # noqa: E402
 import kidney  # noqa: E402
 import heart  # noqa: E402
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import iemap  # noqa: E402
+
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 DIR = os.path.join(ROOT, "data-raw", "ear")
 H_IN = 0.1  # 迷路のボクセル（mm）
 H_MID = 0.2  # 鼓室・外耳道のボクセル（mm）
-CORE = 1.0  # 前庭の芯（壁からこの距離より深い所、mm）
-GROW = 2.0  # 前庭の芯から形の中を広げる距離（その外に残る管が半規管、mm）
-CRUS_D = 0.9  # 総脚（前・後半規管の2つの平面からともにこの距離以内、mm）
-DUCT = 0.36  # 半規管の膜の太さ（骨の管の半径に対する比）
-AMP = 0.62  # 膜膨大部の太さ（骨の膨大部の半径に対する比）
-AMP_LEN = 1.6  # 膨大部の長さ（管の端から、mm）
-CREST_T = 0.22  # 膨大部稜の厚さの半分（管の向き、mm）
-CREST_H = 0.6  # 膨大部稜の高さ（膜膨大部の半径に対する比）
-WALL = 0.12  # 膜迷路と骨の壁のすき間（mm）
-UTRICLE = (1.9, 0.95, 0.8)  # 卵形嚢の半径（長い向き・ほかの2つ、mm）
-SACCULE = 0.8  # 球形嚢の半径（mm）
-LAMINA = -0.1  # 骨ラセン板・基底板の高さ（管の中心から軸の向き、管の半径に対する比）
-REISSNER = (-0.15, 0.85)  # 前庭膜の線（内のはしの外向きの位置、傾き。半径に対する比）
-HELICO = 1.5  # 蝸牛孔（頂のこの長さには蝸牛管を作らない、mm）
-DUCT_BASE = 0.5  # 蝸牛管の始まり（根もとからの道のり、mm）
+H_MEM = 0.06  # 膜迷路のボクセル（mm）
+INSET = 0.04  # 素材の迷路の面を内へ寄せる距離（MRI の輪郭は CT の骨迷路より少し太いので、mm）
+CREST_L = 0.42  # 膨大部稜の厚さの半分（管の向き、mm）
+WALL = 0.28  # 膜迷路と骨の壁のすき間（mm）
+DUCT_W = 0.9  # 蝸牛管の三角形の幅（らせんの帯から内へ。蝸牛の管の半径に対する比）
+DUCT_H = 0.5  # 蝸牛管の三角形の高さ（帯の所。同じ）
+HELICO = 1.0  # 蝸牛孔（頂のこの長さには蝸牛管を作らない、mm）
+DUCT_BASE = 2.5  # 蝸牛管の始まり（帯の根もと＝前庭の中の端からの道のり、mm）
+MEMBRANE = ("utricle", "UCp", "sacculus", "Sa", "Aa", "Sp", "Ap", "Sl", "Al", "SC", "CCa", "CCp")  # 膜迷路の部品（iemap.py の名前）
 OW_T = 0.3  # 前庭窓の板の厚さ（mm）
 RW_R = 0.75  # 蝸牛窓の半径（mm）
 RW_T = 0.3  # 蝸牛窓の板の厚さ（mm）
+RW_REACH = 6.0  # 蝸牛窓をさがす範囲（らせんの帯の根もとからの道のり、mm）
 CAV_PAD = 1.0  # 鼓室（耳小骨などの凸包を広げる距離、mm）
 CAV_WALL = 0.4  # 鼓室と迷路の空所の間の骨の厚さ（mm）
 MEATUS_R = 5.5  # 外耳道を断面ごとにたどる広さ（前の中心からの半径、mm）
@@ -72,7 +64,7 @@ MEATUS_R0 = 3.5  # 外耳道の壁の無い所をつなぐ円の半径の始め�
 MEATUS_MAX = 30.0  # 外耳道をたどる長さの上限（鼓膜から、mm）
 TUBE_R = (1.4, 0.9)  # 耳管の骨部の半径（鼓室の口、峡部、mm）
 TUBE_CLEAR = 1.0  # 耳管の骨部を迷路から離す距離（管の半径に足す、mm）
-SNAP = 0.15  # 迷路の外の面を元の Z-Anatomy の面へ吸い付ける距離（mm）
+SNAP = 0.15  # 迷路の外の面を、内へ寄せた素材の面へ吸い付ける距離（mm）
 CHECK = "--check" in sys.argv
 
 # ラベル
@@ -99,6 +91,7 @@ PARTS = [
     (OW, "oval_window", "oval window", False),
     (RW, "round_window", "round window", False),
 ]
+MEM_LABELS = (UTR, SAC, ANT_D, POST_D, LAT_D, CRUS_D_L, ANT_C, POST_C, LAT_C)  # H_MEM の格子で作るもの
 COLORS = {VEST: (190, 150, 210), UTR: (60, 120, 220), SAC: (40, 170, 200), ANT: (230, 90, 90), POST: (240, 190, 60), LAT: (90, 190, 90),
           CRUS: (240, 140, 60), ANT_D: (130, 20, 20), POST_D: (140, 100, 0), LAT_D: (20, 100, 20), CRUS_D_L: (150, 70, 0),
           ANT_C: (255, 255, 255), POST_C: (255, 255, 255), LAT_C: (255, 255, 255), SV: (160, 120, 220), CD: (60, 200, 120), ST: (120, 160, 240),
@@ -238,172 +231,100 @@ def resample(P, step):
 
 
 # ---------------------------------------------------------------- 迷路
-def canals(grid, V, E):
-    """前庭の形 V（前庭と半規管）の中を、前庭・3つの半規管・総脚に分ける。返り値 (ラベル, 管ごとの情報)"""
+def frame_of(P, F, start_near, step=0.15):
+    """細い帯の形（蝸牛のらせんの帯）の中心線。start_near にいちばん近い端から、面の上の道のりで並べる"""
+    e = np.vstack([F[:, [0, 1]], F[:, [1, 2]], F[:, [2, 0]]])
+    w = np.linalg.norm(P[e[:, 0]] - P[e[:, 1]], axis=1) + 1e-9
+    G = sp.csr_matrix((np.r_[w, w], (np.r_[e[:, 0], e[:, 1]], np.r_[e[:, 1], e[:, 0]])), shape=(len(P), len(P)))
+    first = int(np.argmin(np.linalg.norm(P - start_near, axis=1)))
+    g = dijkstra(G, indices=[first])[0]
+    base = int(np.argmax(np.where(np.isfinite(g), g, -1)))  # 頂の端
+    g = dijkstra(G, indices=[base])[0]
+    g = np.where(np.isfinite(g), g, 0)
+    g = g.max() - g  # 根もとが 0
+    path = [P[(g >= t) & (g < t + 0.3)].mean(0) for t in np.arange(0, g.max(), 0.3) if ((g >= t) & (g < t + 0.3)).any()]
+    fine, s = resample(smooth_path(np.array(path), 2), step)
+    return fine, s
+
+
+def bony(grid, ie, V, C):
+    """前庭と半規管の空所 V を、中にある膜迷路のいちばん近い所で、前庭・3つの半規管・総脚に分ける"""
     h = grid.h
-    core = E > CORE
-    V0 = core.copy()
-    for _ in range(int(round(GROW / h))):
-        V0 = ndi.binary_dilation(V0) & V
-    R = V & ~V0
-    lab, k = ndi.label(R, structure=np.ones((3, 3, 3)))
-    sizes = np.bincount(lab.ravel())
-    order = [c for c in np.argsort(sizes[1:])[::-1] + 1 if sizes[c] > 0.15 * sizes[np.argmax(sizes[1:]) + 1]]
+    groups = {VEST: ("utricle", "UCp", "sacculus"), ANT: ("Sa", "Aa"), POST: ("Sp", "Ap"), LAT: ("Sl", "Al", "SC"), CRUS: ("CCa", "CCp")}
+    pts, idx = grid.points(V)
+    keys = list(groups)
+    d = np.stack([cKDTree(np.vstack([ie[k][0] for k in groups[g]])).query(pts)[0] for g in keys], 1)
+    d[:, 0] -= 0.25  # 前庭の壁ぎわは前庭に（膨大部の近くまで半規管にしない）
     labels = np.zeros(V.shape, dtype=np.int16)
-    labels[core] = VEST
-    labels[R & ~np.isin(lab, order)] = VEST  # 小さなかけら（前庭窓のまわりのふくらみなど）は前庭
-    comps = []
-    for c in order:
-        q, idx = grid.points(lab == c)
-        _, n, _, _, s = fit_plane(q)
-        comps.append({"q": q, "idx": idx, "n": n, "flat": s[2] / s[1]})
-    if len(comps) == 3:
-        # 3つの管が離れている: 法線がいちばん上下を向くものが外側、残りの上が前
-        comps.sort(key=lambda c: -abs(c["n"][1]))
-        lateral, rest = comps[0], sorted(comps[1:], key=lambda c: -c["q"][:, 1].mean())
-        labels[tuple(lateral["idx"].T)] = LAT
-        labels[tuple(rest[0]["idx"].T)] = ANT
-        labels[tuple(rest[1]["idx"].T)] = POST
-    elif len(comps) == 2:
-        comps.sort(key=lambda c: -c["flat"])  # 前・後半規管のかたまりは平らでない
-        pair, lateral = comps
-        labels[tuple(lateral["idx"].T)] = LAT
-        q, idx = pair["q"], pair["idx"]
-        a = (q[:, 1] > np.percentile(q[:, 1], 60)).astype(int)  # 1＝前（上）、0＝後ろ
-        N, D = np.zeros((2, 3)), np.zeros(2)
-        for _ in range(60):
-            for j in range(2):
-                c, n, _, _, _ = fit_plane(q[a == j])
-                N[j], D[j] = n, n @ c
-            d = np.abs(q @ N.T - D)
-            a2 = d.argmin(1)
-            if (a2 == a).all():
-                break
-            a = a2
-        lab_pair = np.where(a == 1, ANT, POST)
-        near = (d[:, 0] < CRUS_D) & (d[:, 1] < CRUS_D)
-        m = np.zeros(V.shape, dtype=bool)
-        m[tuple(idx[near].T)] = True
-        cl, ck = ndi.label(m, structure=np.ones((3, 3, 3)))
-        if ck:
-            best = max(range(1, ck + 1), key=lambda j: (grid.points(cl == j)[0][:, 1].mean() if (cl == j).sum() > 50 else -np.inf))
-            is_crus = cl[tuple(idx.T)] == best
-            lab_pair = np.where(is_crus, CRUS, lab_pair)
-        labels[tuple(idx.T)] = lab_pair
-        # 平面の交わる線は総脚のほか膨大部の近くも通るので、前・後・総脚はそれぞれいちばん大きなかたまりだけ残す（かけらは道のりで付け直す）
-        for key in (ANT, POST, CRUS):
-            cl, ck = ndi.label(labels == key, structure=np.ones((3, 3, 3)))
-            if ck > 1:
-                big = np.argmax(np.bincount(cl.ravel())[1:]) + 1
-                labels[(cl > 0) & (cl != big)] = 0
-        print(f"  前・後半規管の面の角度 {np.degrees(np.arccos(abs(N[0] @ N[1]))):.1f}°、総脚 {(lab_pair == CRUS).sum()} ボクセル")
-    else:
-        raise SystemExit(f"半規管のかたまりが {len(comps)} 個（2 か 3 のはず）")
+    labels[tuple(idx.T)] = np.array(keys)[d.argmin(1)]
+    for key in keys:  # それぞれいちばん大きなかたまりだけ残し、かけらは形の中の道のりで付け直す
+        cl, ck = ndi.label(labels == key, structure=np.ones((3, 3, 3)))
+        if ck > 1:
+            labels[(cl > 0) & (cl != np.argmax(np.bincount(cl.ravel())[1:]) + 1)] = 0
     labels = geodesic_labels(V, labels, h)
-    info = {}
-    for key in (ANT, POST, LAT):
-        q, _ = grid.points((labels == key) & R)  # 円は管のまわりだけで当てはめる
-        center, n, r, e1, e2 = fit_circle(q)
-        # 前・後半規管の弧は総脚を通って前庭へ入る（総脚をはさんで弧が飛ばないように、総脚も弧に入れる）
-        qa, idx = grid.points((labels == key) | ((labels == CRUS) & (key != LAT)))
-        rel = qa - center
-        th = np.arctan2(rel @ e2, rel @ e1)
-        # 管の切れ目（前庭の側）: 角度のいちばん大きな空き
-        bins = np.zeros(72, dtype=int)
-        np.add.at(bins, ((th + np.pi) / (2 * np.pi) * 72).astype(int) % 72, 1)
-        empty = bins < 3
-        best, start, run = (0, 0), None, 0
-        for j in range(144):
-            if empty[j % 72]:
-                if run == 0:
-                    start = j
-                run += 1
-                if run > best[0]:
-                    best = (run, start)
-            else:
-                run = 0
-        gap_start = best[1] % 72
-        t = ((th + np.pi) / (2 * np.pi) * 72 - (gap_start + best[0])) % 72  # 切れ目の終わりから 0
-        path, radius = [], []
-        for j in np.arange(0, 72 - best[0], 1.0):
-            m = (t >= j) & (t < j + 1)
-            if m.sum() < 5:
-                continue
-            path.append(qa[m].mean(0))
-            radius.append(E[tuple(idx[m].T)].max())
-        path, radius = smooth_path(np.array(path)), np.convolve(np.pad(radius, 1, mode="edge"), np.ones(3) / 3, "valid")
-        L = np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))]
-        k0 = L <= AMP_LEN
-        k1 = L >= L[-1] - AMP_LEN
-        if radius[k0].max() < radius[k1].max():  # 膨大部を始まりにそろえる
-            path, radius = path[::-1], radius[::-1]
-            L = L[-1] - L[::-1]
-        info[key] = {"center": center, "normal": n, "r": r, "path": path, "radius": radius, "L": L}
-        print(f"  半規管 {key}: 円の半径 {r:.2f}mm、管の長さ {L[-1]:.1f}mm、管の半径 {radius.min():.2f}〜{radius.max():.2f}mm")
-    q, _ = grid.points(labels == CRUS)
-    if len(q):
-        c, n, e1, _, _ = fit_plane(q)
-        x = (q - c) @ e1
-        top, bottom = c + e1 * x.max(), c + e1 * x.min()
-        if top[1] < bottom[1]:
-            top, bottom = bottom, top
-        info[CRUS] = {"top": top, "bottom": bottom, "radius": float(np.median(E[labels == CRUS]))}
-    return labels, info
+    E = grid.edt(V)
+    for key, name in ((ANT, "前"), (POST, "後"), (LAT, "外側")):
+        q, i = grid.points(labels == key)
+        _, _, r, _, _ = fit_circle(q)
+        path = np.vstack([ie[k][0] for k in groups[key][:1]])
+        near = cKDTree(path).query(q)[0] < 0.3
+        e = E[tuple(i[near].T)]
+        print(f"  {name}半規管: 円の半径 {r:.2f}mm、骨の管の半径 {np.percentile(e, 60):.2f}mm")
+    return labels
 
 
-def cochlea(grid, C, V, E):
-    """蝸牛の形 C の中を前庭階・蝸牛管・鼓室階に分ける。返り値 (ラベル, 情報)"""
-    h = grid.h
-    base = ndi.binary_dilation(V, iterations=2) & C
-    s = geodesic_from(C, base, h)
-    s[~np.isfinite(s)] = 0
-    q, idx = grid.points(C)
-    sv = s[tuple(idx.T)]
-    smax = sv.max()
-    path, radius = [], []
-    for b in np.arange(0, smax, 0.25):
-        m = (sv >= b) & (sv < b + 0.25)
-        if m.sum() < 5:
-            continue
-        path.append(q[m].mean(0))
-        radius.append(E[tuple(idx[m].T)].max())
-    path = smooth_path(np.array(path), 2)
-    radius = np.array(radius)
-    c0, axis, _, _, _ = fit_plane(path)
-    half = len(path) // 2
-    if (path[-1] - path[:half].mean(0)) @ axis < 0:
-        axis = -axis
-    center, _, _, e1, e2 = fit_circle(path[: max(4, int(len(path) * 0.7))])
-    fine, sfine = resample(path, 0.05)
-    rfine = np.interp(sfine, np.r_[0, np.cumsum(np.linalg.norm(np.diff(path, axis=0), axis=1))], radius)
-    T = unit(np.gradient(fine, axis=0))
-    tree = cKDTree(fine)
-    _, j = tree.query(q)
-    rel = q - fine[j]
-    t = T[j]
-    ax = unit(axis[None, :] - np.sum(t * axis, 1)[:, None] * t)
-    # 外向き＝らせんの曲がりの外（中心線をならして曲率の向きの反対）。曲がりの弱い所は円の中心から外へ
-    sm = ndi.gaussian_filter1d(fine, 12, axis=0, mode="nearest")
-    Ts = unit(np.gradient(sm, axis=0))
-    K = np.gradient(Ts, axis=0) / 0.05
-    K -= np.sum(K * axis, 1)[:, None] * axis
-    away = unit(fine - center)
-    curv = np.linalg.norm(K, axis=1)
-    outward = np.where((curv > 0.08)[:, None], -unit(K), away)
-    out = outward[j]
-    out = unit(out - np.sum(out * t, 1)[:, None] * t - np.sum(out * ax, 1)[:, None] * ax)
-    R = np.maximum(rfine[j], 0.3)
-    zeta = np.sum(rel * ax, 1) / R
-    rho = np.sum(rel * out, 1) / R
-    upper = zeta >= LAMINA
-    duct = upper & (zeta <= LAMINA + REISSNER[1] * (rho - REISSNER[0])) & (rho > REISSNER[0])
-    duct &= (sv >= DUCT_BASE) & (sv <= smax - HELICO)
-    lab = np.where(upper, SV, ST)
-    lab = np.where(duct, CD, lab)
+def cochlea(grid, ie, C):
+    """蝸牛の空所 C の中を前庭階・蝸牛管・鼓室階に分ける。前庭階と鼓室階は、素材の2つの階のどちらに近いか。
+    蝸牛管は、らせんの帯（素材の蝸牛管の印）から内へ DUCT_W・頂の側へ DUCT_H の三角形（前庭膜が斜めの辺）"""
+    path, s = frame_of(*ie["cochlea"], ie["UCp"][0].mean(0))
+    pts, idx = grid.points(C)
+    d_st = cKDTree(ie["scala_tympani"][0]).query(pts)[0]
+    d_sv = cKDTree(ie["scala_vestibuli"][0]).query(pts)[0]
+    d_cu = cKDTree(ie["cupula"][0]).query(pts)[0]
+    in_st, in_sv = (grid.voxelize(*ie[k])[tuple(idx.T)] for k in ("scala_tympani", "scala_vestibuli"))
+    d_st, d_sv = np.where(in_st, -d_st, d_st), np.where(in_sv, -d_sv, d_sv)
+    turn = path[s > 5]  # 根もとのまっすぐな所を除いた、らせんの所
+    c0 = turn.mean(0)
+    axis = fit_plane(turn)[1]
+    if (path[s > s[-1] * 0.8].mean(0) - path[(s > 5) & (s < s[-1] * 0.5)].mean(0)) @ axis < 0:
+        axis = -axis  # 頂の側へ
+    T = unit(np.gradient(ndi.gaussian_filter1d(path, 3, axis=0, mode="nearest"), axis=0))
+    j = cKDTree(path).query(pts)[1]
+    rel, t = pts - path[j], T[j]
+    ax = unit(axis - (t @ axis)[:, None] * t)
+    out = np.cross(t, ax)
+    away = path[j] - c0
+    out *= np.sign(np.sum(out * (away - (away @ axis)[:, None] * axis), 1))[:, None]
+    E = grid.edt(C)[tuple(idx.T)]
+    R = np.array([E[j == k].max() if (j == k).any() else np.nan for k in range(len(path))])
+    ok = np.isfinite(R)
+    R = ndi.gaussian_filter1d(np.interp(np.arange(len(path)), np.nonzero(ok)[0], R[ok]), 4, mode="nearest")
+    height = np.sum(rel * ax, 1)
+    apex = d_cu < np.minimum(d_st, d_sv)
+    inward = -np.sum(rel * out, 1)
+    r = R[j]
+    # 頂（素材が2つの階を分けていない所）は、帯より少し下から上を前庭階とし、蝸牛孔から先は前庭階だけにする
+    upper = np.where(apex, (height >= -0.5 * r) | (s[j] > s[-1] - HELICO), d_sv < d_st)
+    # 仕切り（基底板）からの高さ: 2つの階の間の面からの距離で測る（面は断面の中で傾いているので、帯の高さだけでは測らない）
+    rise = np.where(apex, height + 0.5 * r, (d_st - d_sv) / 2)
+    duct = upper & (inward < DUCT_W * r) & (rise <= DUCT_H * r * (1 - np.maximum(inward, 0) / (DUCT_W * r)))
+    duct &= (s[j] >= DUCT_BASE) & (s[j] <= s[-1] - HELICO)
+    lab = np.where(duct, CD, np.where(upper, SV, ST))
     labels = np.zeros(C.shape, dtype=np.int16)
     labels[tuple(idx.T)] = lab
-    print(f"  蝸牛: 中心線 {sfine[-1]:.1f}mm、管の半径 {radius.min():.2f}〜{radius.max():.2f}mm、前庭階 {(lab == SV).sum()} 蝸牛管 {(lab == CD).sum()} 鼓室階 {(lab == ST).sum()} ボクセル")
-    return labels, {"path": fine, "s": sfine, "axis": axis, "center": center, "geo": s}
+    # 塗り分けの境をならす（それぞれをぼかして、いちばん濃いもの）
+    soft = np.stack([ndi.gaussian_filter((labels == key).astype(np.float32), 1.5) for key in (SV, CD, ST)])
+    labels = np.where(C, np.array([SV, CD, ST])[soft.argmax(0)], 0).astype(np.int16)
+    for key in (SV, CD, ST):  # かけらを消す
+        cl, ck = ndi.label(labels == key, structure=np.ones((3, 3, 3)))
+        if ck > 1:
+            labels[(cl > 0) & (cl != np.argmax(np.bincount(cl.ravel())[1:]) + 1)] = 0
+    labels = geodesic_labels(C, labels, grid.h)
+    geo = np.full(C.shape, np.inf, dtype=np.float32)
+    geo[tuple(idx.T)] = s[j]
+    turns = np.degrees(np.abs(np.unwrap(np.arctan2(*((path - c0) @ np.stack([np.cross(axis, unit(np.cross(axis, [0, 1, 0]))), unit(np.cross(axis, [0, 1, 0]))]).T).T))[-1] - np.unwrap(np.arctan2(*((path - c0) @ np.stack([np.cross(axis, unit(np.cross(axis, [0, 1, 0]))), unit(np.cross(axis, [0, 1, 0]))]).T).T))[0])) / 360
+    print(f"  蝸牛: らせんの帯 {s[-1]:.1f}mm・{turns:.2f} 回転、管の半径 {R.min():.2f}〜{R.max():.2f}mm、前庭階 {(labels == SV).sum()} 蝸牛管 {(labels == CD).sum()} 鼓室階 {(labels == ST).sum()} ボクセル")
+    return labels, {"path": path, "s": s, "axis": axis, "geo": geo}
 
 
 def paint_tube(grid, mask_allowed, path, radius):
@@ -422,93 +343,81 @@ def paint_tube(grid, mask_allowed, path, radius):
     return out & mask_allowed
 
 
-def membranous(grid, labels, info, lumen, coch_info, V, C):
-    """膜迷路（半規管の膜・膜膨大部・膨大部稜・卵形嚢・球形嚢）をラベルに描く"""
-    h = grid.h
-    Ewall = grid.edt(lumen)
-    inner = Ewall >= WALL
-    vest = labels == VEST
-    # 卵形嚢と球形嚢の位置
-    core_c = grid.points(vest & (Ewall > CORE))[0].mean(0)
-    ends = []
-    for key in (ANT, POST, LAT):
-        ends.append(info[key]["path"][0])  # 膨大部の端
-    ends.append(info[LAT]["path"][-1])  # 外側半規管の膨大部でない端
-    ends.append(info[CRUS]["bottom"] if CRUS in info else (info[ANT]["path"][-1] + info[POST]["path"][-1]) / 2)
-    ends = np.array(ends)
-    u0 = core_c + 0.35 * (ends.mean(0) - core_c)
-    long_axis = unit(ends[3:].mean(0) - ends[:3].mean(0))  # 膨大部（前）から総脚（後ろ）へ
-    cochlea_mouth = grid.points(ndi.binary_dilation(C, iterations=2) & vest)[0].mean(0)
-    s0 = core_c + 0.5 * (cochlea_mouth - core_c)
-    pts, idx = grid.points(vest & inner)
-    rel = pts - u0
-    a = rel @ long_axis
-    b = rel - a[:, None] * long_axis
-    ell = (a / UTRICLE[0]) ** 2 + np.sum(b * b, 1) / (UTRICLE[1] * UTRICLE[2])
-    utr = ell <= 1
-    sac = (np.linalg.norm(pts - s0, axis=1) <= SACCULE) & ~utr
-    m_utr = np.zeros(grid.shape, dtype=bool)
-    m_utr[tuple(idx[utr].T)] = True
-    m_sac = np.zeros(grid.shape, dtype=bool)
-    m_sac[tuple(idx[sac].T)] = True
-    m_sac &= ~ndi.binary_dilation(m_utr, iterations=2)
-    # 球形嚢は1つのかたまりに
-    sl, sk = ndi.label(m_sac)
-    if sk > 1:
-        m_sac = sl == (np.argmax(np.bincount(sl.ravel())[1:]) + 1)
-    labels[m_utr] = UTR
-    labels[m_sac] = SAC
-    print(f"  卵形嚢 {m_utr.sum()} 球形嚢 {m_sac.sum()} ボクセル")
-    # 半規管の膜
-    duct_of = {ANT: ANT_D, POST: POST_D, LAT: LAT_D}
-    crest_of = {ANT: ANT_C, POST: POST_C, LAT: LAT_C}
-    for key in (ANT, POST, LAT):
-        c = info[key]
-        path, R, L = c["path"], c["radius"], c["L"]
-        outward = unit(path - c["center"])
-        outward = unit(outward - np.sum(outward * c["normal"], 1)[:, None] * c["normal"])
-        jp = int(np.argmax(R * (L <= AMP_LEN)))  # 膨大部のいちばん太い所
-        Rm = np.median(R)
-        # 膨大部の重み: 管の端から膨大部の太い所までは 1、その先 AMP_LEN の半分で 0 へ
-        w = np.clip(1 - (L - L[jp]) / (AMP_LEN * 0.5), 0, 1) ** 0.7
-        r = DUCT * Rm * (1 - w) + AMP * R[jp] * w
-        shift = np.maximum(R - r - WALL - 0.03, 0) * (1 - w)
-        center = path + outward * shift[:, None]
-        # 両端を卵形嚢までのばす（前・後半規管の膨大部でない端は総脚の下の端）
-        to_u = lambda p: [p + (u0 - p) * f for f in np.linspace(0, 1, 8)[1:]]
-        head, tail = to_u(center[0])[::-1], to_u(center[-1])
-        full = np.vstack([head, center, tail])
-        rfull = np.r_[np.full(len(head), r[0]), r, np.full(len(tail), r[-1])]
-        allowed = np.isin(labels, (key, VEST, CRUS, duct_of[key], CRUS_D_L)) & inner
-        m = paint_tube(grid, allowed, full, rfull)
-        # 膜の管はつながった1本に（細い所で切れたかけらは塗らない）
-        cl, ck = ndi.label(m, structure=np.ones((3, 3, 3)))
+def membranous(ie, lumen_at):
+    """膜迷路（卵形嚢・球形嚢・膜半規管・膜の総脚・膨大部稜）を H_MEM のボクセルに。どれも素材の形で、膨大部稜だけは作る:
+    素材の膨大部は、稜の高まる所（弧の外側の壁）が鞍の形にくぼんでいる。膨大部の凸包からその形を引いた残りのうち、クプラの下の所が稜。
+    lumen_at(点) は、骨の空所の中にあるか（骨の壁から出ないように）"""
+    all_p = np.vstack([P for k, (P, _) in ie.items() if k in MEMBRANE])
+    grid = Grid(all_p.min(0) - 0.6, all_p.max(0) + 0.6, H_MEM)
+    labels = np.zeros(grid.shape, dtype=np.int16)
+    inner = lumen_at(grid.all_points()).reshape(grid.shape)
+    for key, names in ((ANT_D, ("Sa", "Aa")), (LAT_D, ("Sl", "Al", "SC")), (POST_D, ("Sp", "Ap")), (CRUS_D_L, ("CCa", "CCp")), (UTR, ("utricle", "UCp")), (SAC, ("sacculus",))):
+        m = np.zeros(grid.shape, dtype=bool)
+        for n in names:
+            m |= grid.voxelize(*ie[n])
+        if len(names) > 1:
+            m = ndi.binary_closing(m, iterations=2)  # 素材の部品どうしの細いすき間を閉じる
+        labels[m & inner] = key
+    membrane = labels > 0
+    for key, amp, arc, cup in ((ANT_C, "Aa", "Sa", "Ant"), (LAT_C, "Al", "Sl", "Lat"), (POST_C, "Ap", "Sp", "Post")):
+        A = ie[amp][0]
+        c0 = ie[f"{cup}_Wall"][0].mean(0)
+        t = unit(ie[f"{cup}_Duct"][0].mean(0) - ie[f"{cup}_Ut"][0].mean(0))  # 管の向き
+        outw = c0 - ie[arc][0].mean(0)
+        outw = unit(outw - (outw @ t) * t)  # 弧の外へ
+        pts, idx = grid.points(~membrane & inner)
+        near = np.linalg.norm(pts - c0, axis=1) < 2.5
+        pts, idx = pts[near], idx[near]
+        hull = Delaunay(A).find_simplex(pts) >= 0
+        rel = pts - c0
+        floor = ((ie[f"{cup}_Wall"][0] - c0) @ outw).max()  # クプラの下の端
+        ridge = hull & (np.abs(rel @ t) <= CREST_L) & (rel @ outw > floor - 0.45)
+        m = np.zeros(grid.shape, dtype=bool)
+        m[tuple(idx[ridge].T)] = True
+        cl, ck = ndi.label(m)
         if ck > 1:
-            m = cl == (np.argmax(np.bincount(cl.ravel())[1:]) + 1)
-        labels[m & np.isin(labels, (key, VEST))] = duct_of[key]
-        labels[m & np.isin(labels, (CRUS, CRUS_D_L))] = CRUS_D_L
-        # 膨大部稜: 膨大部の太い所で、膜膨大部の内側（円の中心の側）の壁から横向きに高まる
-        T = unit(path[min(jp + 1, len(path) - 1)] - path[max(jp - 1, 0)])
-        p0, inward, rj = center[jp], -outward[jp], r[jp]
-        pts, idx = grid.points(labels == duct_of[key])
-        rel = pts - p0
-        crest = (np.abs(rel @ T) <= CREST_T) & (rel @ inward >= rj * (1 - CREST_H) - 0.05) & (np.linalg.norm(rel, axis=1) <= rj + 0.1)
-        labels[tuple(idx[crest].T)] = crest_of[key]
-        print(f"  半規管の膜 {key}: 膜の半径 {r.min():.2f}〜{r.max():.2f}mm、膨大部稜 {crest.sum()} ボクセル")
-    # 前・後半規管の膜のうち総脚より先（卵形嚢へ入る所）は、本体から離れているので膜の総脚に入れる
-    for key in (ANT_D, POST_D):
-        cl, ck = ndi.label(labels == key, structure=np.ones((3, 3, 3)))
-        if ck > 1:
-            big = np.argmax(np.bincount(cl.ravel())[1:]) + 1
-            labels[(cl > 0) & (cl != big)] = CRUS_D_L
-    # 球形嚢と蝸牛管をつなぐ結合管（細い管。蝸牛管に入れる）
-    cd_pts, _ = grid.points(labels == CD)
-    if len(cd_pts) and m_sac.any():
-        sac_c = grid.points(m_sac)[0].mean(0)
-        start = cd_pts[np.argmin(np.linalg.norm(cd_pts - sac_c, axis=1))]
-        m = paint_tube(grid, np.isin(labels, (VEST, SV, ST)) & inner, np.array([sac_c, start]), np.array([0.18, 0.18]))
-        labels[m] = CD
-    return labels, {"utricle": u0, "saccule": s0}
+            m = cl == np.argmax(np.bincount(cl.ravel())[1:]) + 1
+        labels[m] = key
+        print(f"  膨大部稜 {cup}: {m.sum() * H_MEM ** 3:.2f}mm³")
+    return grid, labels
+
+
+def seat(ie, stapes):
+    """アブミ骨の底の、前庭の側の面の輪と、前庭の中への向き"""
+    P = stapes
+    c = ie["utricle"][0].mean(0)
+    n = unit(c - P.mean(0))
+    for _ in range(8):
+        d = P @ n
+        q = P[d > d.max() - 0.45]
+        m = fit_plane(q)[1]
+        n2 = m if m @ n > 0 else -m
+        if n2 @ n > 0.9999:
+            break
+        n = unit(n + n2)
+    d = P @ n
+    q = P[d > d.max() - 0.45]
+    center = q.mean(0)
+    _, _, e1, e2, _ = fit_plane(q)
+    e1 = unit(e1 - (e1 @ n) * n)
+    e2 = np.cross(n, e1)
+    xy = np.c_[(q - center) @ e1, (q - center) @ e2]
+    hull = xy[ConvexHull(xy).vertices]
+    top = center + n * (d.max() - center @ n)
+    print(f"  アブミ骨の底 {np.ptp(xy[:, 0]):.2f}×{np.ptp(xy[:, 1]):.2f}mm")
+    return top + hull[:, :1] * e1 + hull[:, 1:] * e2, n
+
+
+def inset(P, F, d):
+    """面を法線の向きに d だけ内へ"""
+    A, B, C = P[F[:, 0]], P[F[:, 1]], P[F[:, 2]]
+    fn = np.cross(B - A, C - A)
+    N = np.zeros_like(P)
+    for k in range(3):
+        np.add.at(N, F[:, k], fn)
+    if np.einsum("ij,ij->i", A, np.cross(B, C)).sum() < 0:
+        N = -N
+    return P - unit(N) * d
 
 
 def inside_poly(points2, poly):
@@ -541,7 +450,7 @@ def make_windows(grid, labels, ow_loop, coch_info, target, C):
     geo = coch_info["geo"]
     st = labels == ST
     shell = st & ~ndi.binary_erosion(C, iterations=int(np.ceil(RW_T / grid.h)))
-    pts, idx = grid.points(shell & (geo >= 0.6) & (geo <= 3.5))
+    pts, idx = grid.points(shell & (geo <= RW_REACH))
     if not len(pts):
         raise SystemExit("蝸牛窓の場所が見つかりません")
     p = pts[np.argmin(np.linalg.norm(pts - target, axis=1))]
@@ -553,28 +462,67 @@ def make_windows(grid, labels, ow_loop, coch_info, target, C):
 
 
 def labyrinth(d):
-    Pc, Fc = d["cochlea"]
-    Pv, Fv = d["vestibule"]
-    lo = np.minimum(Pc.min(0), Pv.min(0)) - 1.0
-    hi = np.maximum(Pc.max(0), Pv.max(0)) + 1.0
-    grid = Grid(lo, hi, H_IN)
-    C = grid.voxelize(Pc, Fc)
-    V = grid.voxelize(Pv, Fv) & ~C
-    lumen = C | V
+    ie = iemap.place(d["ossicles"])
+    Po, Fo = ie["labyrinth"]
+    outer = (inset(Po, Fo, INSET), Fo)
+    grid = Grid(Po.min(0) - 1.0, Po.max(0) + 1.0, H_IN)
+    lumen = grid.voxelize(*outer)
+    # アブミ骨の底を前庭窓に合わせる: 底の外は空所から除き、底から前庭までのすき間は空所にする
+    ow_loop, n = seat(ie, d["stapes"][0])
+    c = ow_loop.mean(0)
+    _, _, e1, e2, _ = fit_plane(ow_loop)
+    poly = np.c_[(ow_loop - c) @ e1, (ow_loop - c) @ e2] * 1.05
+    pts = grid.all_points()
+    near = np.nonzero(np.linalg.norm(pts - c, axis=1) < 3.5)[0]
+    rel = pts[near] - c
+    depth = rel @ n
+    foot = inside_poly(np.c_[rel @ e1, rel @ e2], poly)
+    flat = lumen.reshape(-1)
+    plug, fill = near[foot & (depth < 0) & (depth > -2.0)], near[foot & (depth >= 0) & (depth < 0.8)]
+    print(f"  前庭窓のまわり: 底の外の空所 {flat[plug].sum()} ボクセルを除き、すき間 {(~flat[fill]).sum()} ボクセルを足す")
+    flat[plug] = False
+    flat[fill] = True
+    cl, _ = ndi.label(lumen)
+    lumen = cl == np.argmax(np.bincount(cl.ravel())[1:]) + 1
+    # 蝸牛と前庭: それぞれの中のつくりのどちらに近いか
+    pts, idx = grid.points(lumen)
+    dc = cKDTree(np.vstack([ie[k][0] for k in ("scala_tympani", "scala_vestibuli", "cupula")])).query(pts)[0]
+    dv = cKDTree(np.vstack([ie[k][0] for k in MEMBRANE])).query(pts)[0]
+    C = np.zeros(grid.shape, dtype=bool)
+    C[tuple(idx[dc < dv].T)] = True
+    cl, _ = ndi.label(C)
+    C = cl == np.argmax(np.bincount(cl.ravel())[1:]) + 1
+    V = lumen & ~C
     print(f"  迷路の格子 {grid.shape}、蝸牛 {C.sum() * H_IN ** 3:.0f}mm³、前庭と半規管 {V.sum() * H_IN ** 3:.0f}mm³")
-    labels, info = canals(grid, V, grid.edt(V))
-    clab, cinfo = cochlea(grid, C, V, grid.edt(C))
+    labels = bony(grid, ie, V, C)
+    clab, cinfo = cochlea(grid, ie, C)
     labels[C] = clab[C]
-    # 前庭窓の穴: 前庭の開いた輪のうち、蝸牛との境でないもの
-    loops = kidney.boundary_loops(Fv)
-    shared = set(map(tuple, np.round(Pc, 4)))
-    ow_loop = None
-    for loop in loops:
-        if not any(tuple(np.round(Pv[i], 4)) in shared for i in loop):
-            ow_loop = Pv[loop]
-    if ow_loop is None:
-        raise SystemExit("前庭窓の穴（前庭の開いた輪）がありません")
-    return grid, labels, info, cinfo, lumen, C, V, ow_loop
+    E = grid.edt(lumen)
+
+    def lumen_at(p):
+        i = np.floor((p - grid.lo) / grid.h).astype(int)
+        ok = ((i >= 0) & (i < grid.shape)).all(1)
+        out = np.zeros(len(p), dtype=bool)
+        out[ok] = E[tuple(i[ok].T)] >= WALL
+        return out
+
+    mgrid, mlab = membranous(ie, lumen_at)
+    # 骨迷路から膜迷路の所をくりぬく（断面で膜の管が見えるように）
+    mp, mi = mgrid.points(mlab > 0)
+    i = np.floor((mp - grid.lo) / grid.h).astype(int)
+    count = np.zeros(grid.shape, dtype=np.int32)
+    np.add.at(count, tuple(i.T), 1)
+    # （くりぬく所は膜より 0.1mm 広くして、断面で骨の面と膜の面が重ならないようにする。骨迷路の外の面からは 0.22mm 残す）
+    hollow = ndi.binary_dilation(count > 0.5 * (H_IN / H_MEM) ** 3)
+    labels[hollow & (E >= 0.22) & np.isin(labels, (VEST, ANT, POST, LAT, CRUS))] = 0
+    # 球形嚢と蝸牛管をつなぐ結合管（細い管。蝸牛管に入れる）
+    sac_c = ie["sacculus"][0].mean(0)
+    sac_v = ie["sacculus"][0]
+    cd_pts, _ = grid.points((labels == CD) & (cinfo["geo"] < 4.0))  # 蝸牛の根もと
+    start = cd_pts[np.argmin(np.linalg.norm(cd_pts - sac_c, axis=1))]
+    edge = sac_v[np.argmin(np.linalg.norm(sac_v - start, axis=1))]
+    labels[paint_tube(grid, np.isin(labels, (0, VEST, SV, ST)) & (E >= 0.22), np.array([edge, start]), np.array([0.24, 0.24]))] = CD
+    return grid, labels, mgrid, mlab, cinfo, lumen, C, ow_loop, outer
 
 
 # ---------------------------------------------------------------- 鼓室・外耳道・耳管
@@ -833,14 +781,13 @@ def build_side(side, data):
     d = {k: load(m, mirror) for k, m in data[side].items()}
     d["external ear"] = load(data["both"]["external ear"], mirror)
     print(f"{side}:")
-    grid, labels, info, cinfo, lumen, C, V, ow_loop = labyrinth(d)
-    labels, mem = membranous(grid, labels, info, lumen, cinfo, V, C)
+    d["ossicles"] = {k: (load(data["right"][k])[0], d[k][0]) for k in ("malleus", "incus", "stapes", "tympanic membrane")}
+    grid, labels, memgrid, memlab, cinfo, lumen, C, ow_loop, outer_lab = labyrinth(d)
     target = d["tympanic membrane"][0].mean(0)
     labels, win = make_windows(grid, labels, ow_loop, cinfo, target, C)
     mgrid, mid, tube = middle(d, grid, labels, win, lumen)
     if CHECK:
         check_images(side, grid, labels, (mgrid, mid))
-    outer_lab = merge(d["cochlea"], d["vestibule"])
     parts = []
 
     def add(slug, name, mesh):
@@ -855,8 +802,11 @@ def build_side(side, data):
 
     for lab, slug, name, snapped in PARTS:
         thin = lab in (ANT_C, POST_C, LAT_C, OW, RW)
+        if lab in MEM_LABELS:
+            add(slug, name, mask_surface(memgrid, memlab == lab, smooth=1.0, level=0.5, min_faces=20))
+            continue
         add(slug, name, mask_surface(grid, labels == lab, outer=outer_lab if snapped else None, smooth=0.6 if thin else 0.7,
-                                    level=0.45 if thin else 0.56, min_faces=10 if thin else 40))
+                                    level=0.45 if thin else 0.66 if lab in (SV, CD, ST) else 0.56, min_faces=10 if thin else 40))
     bone_mesh = merge(d["temporal bone"], d["external ear"])
     add("meatus", "external acoustic meatus", mask_surface(mgrid, mid["meatus"], outer=bone_mesh, smooth=1.0, snap=0.3))
     add("cavity", "tympanic cavity", mask_surface(mgrid, mid["cavity"], smooth=0.9))
@@ -868,9 +818,8 @@ def build_side(side, data):
 
 def main():
     data = json.load(open(os.path.join(DIR, "input.json")))
-    parts = []
-    for side in ("right", "left"):
-        parts += build_side(side, data)
+    with ProcessPoolExecutor(2) as pool:  # 左右を並べて
+        parts = sum(pool.map(build_side, ("right", "left"), (data, data)), [])
     with open(os.path.join(DIR, "parts.json"), "w") as f:
         json.dump({"parts": parts}, f)
     print(os.path.join(DIR, "parts.json"), len(parts), "部品")

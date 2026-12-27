@@ -1,5 +1,5 @@
-// 耳の中のつくりを作るための元の形を書き出す（scripts/ear/ear.py が読む）。
-// 骨に合わせて動かした Z-Anatomy の蝸牛・前庭・耳小骨・鼓膜・耳管・内耳神経と、BodyParts3D の側頭骨・外耳（3.0 の細かい形を重ねたもの）。
+// 耳の中のつくりを作るための元の形を書き出す（scripts/ear/ear.py が読む）。迷路（蝸牛・前庭・半規管）は IE-Map から作るので、ここには無い（scripts/ear/iemap.py）。
+// 骨に合わせて動かした Z-Anatomy の耳小骨・鼓膜・耳管・内耳神経と、BodyParts3D の側頭骨・外耳（3.0 の細かい形を重ねたもの）。
 // 座標はモデル座標（m・Y上・前が +z・本人の右が -x）。出力: data-raw/ear/input.json
 // 使い方: node scripts/ear/export.mjs（そのあと python3 scripts/ear/ear.py）
 import fs from "node:fs";
@@ -20,7 +20,7 @@ const find = (name, prefix) => {
   if (found.length !== 1) throw new Error(`「${name}」が ${found.length} 個あります`);
   return plain(found[0][0]);
 };
-const ZA = ["cochlea", "vestibule", "malleus", "incus", "stapes", "tympanic membrane", "auditory tube", "vestibular nerve", "vestibulocochlear nerve (viii)", "chorda tympani", "facial nerve (vii)"];
+const ZA = ["malleus", "incus", "stapes", "tympanic membrane", "auditory tube", "vestibular nerve", "vestibulocochlear nerve (viii)", "chorda tympani", "facial nerve (vii)"];
 const out = {};
 for (const side of ["right", "left"]) {
   out[side] = {};

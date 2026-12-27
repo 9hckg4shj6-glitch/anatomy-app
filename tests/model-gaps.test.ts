@@ -244,9 +244,9 @@ describe("模型とピンの欠けの台帳", () => {
     const want: Record<string, string[]> = {
       "oral-vestibule": ["ZO_oral_vestibule"],
       "oral-cavity-proper": ["ZO_oral_cavity_proper"],
-      "palatoglossal-arch": ["ZO_left_palatoglossal_arch", "ZO_right_palatoglossal_arch"],
-      "palatopharyngeal-arch": ["ZO_left_palatopharyngeal_arch", "ZO_right_palatopharyngeal_arch"],
-      "palatine-tonsil": ["ZO_left_palatine_tonsil_in_fossa", "ZO_right_palatine_tonsil_in_fossa"],
+      "palatoglossal-arch": ["MO_left_palatoglossal_arch", "MO_right_palatoglossal_arch"],
+      "palatopharyngeal-arch": ["MO_left_palatopharyngeal_arch", "MO_right_palatopharyngeal_arch"],
+      "palatine-tonsil": ["MO_left_palatine_tonsil", "MO_right_palatine_tonsil"],
       "pharyngeal-tonsil": ["ZO_pharyngeal_tonsil"],
       "lingual-tonsil": ["ZO_lingual_tonsil"],
     };

@@ -239,8 +239,8 @@ function readFemaleSkin() {
 const DETAIL = { skeletal: 0.00012, nervous: 0.00012, muscular: 0.0004 };
 
 // 表示の前に細分してなめらかにする部品（左右を外した名前 → 回数。surface.mjs の subdivide）。
-// BodyParts3D 4.0 の舌（524面）・唇・唾液腺、Z-Anatomy の瞼板は粗く、角張って見える（3.0 の細かい形も無い）
-const SMOOTH = { tongue: 2, lip: 2, "submandibular gland": 2, "sublingual gland": 2, "superior tarsus": 2, "inferior tarsus": 2 };
+// BodyParts3D 4.0 の唾液腺、Z-Anatomy の瞼板は粗く、角張って見える（3.0 の細かい形も無い）
+const SMOOTH = { "submandibular gland": 2, "sublingual gland": 2, "superior tarsus": 2, "inferior tarsus": 2 };
 
 // 筋系の中の滑液包の色（content/terms/muscular.json）。袋なので線維を描かない
 const BURSA = "#9fc2da";
@@ -464,7 +464,7 @@ async function main() {
   // めり込みを押し出すずらし（scripts/fit/。docs/模型の点検.md）は、位置・ピン・近さを決める形にも表示の形にも当てる
   const rawMesh = (id) => (za?.names.has(id) ? za.mesh(id) : bpMesh(id));
   const mesh = (id) => fitted(id, rawMesh(id));
-  // 3.0 の細かい形の無い筋（4.0 の粗い形のまま）は、三角形の角のでこぼこをならす。舌・唇などの粗い形は細分する（SMOOTH）
+  // 3.0 の細かい形の無い筋（4.0 の粗い形のまま）は、三角形の角のでこぼこをならす。唾液腺などの粗い形は細分する（SMOOTH）
   const shown = (id) => fitted(id, rawShown(id));
   const rawShown = (id) => {
     const levels = SMOOTH[baseName(elementNames.get(id) ?? "")];

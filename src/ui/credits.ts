@@ -6,6 +6,7 @@ const SOURCES: [string, string, string][] = [
   ["3Dモデル（広背筋・表情筋・末梢神経・脳神経・肺の葉・動脈の枝・靱帯・リンパ節など）", "Z-Anatomy（Lluís Vinent Juanico ほか, CC BY-SA 4.0）", "https://github.com/LluisV/Z-Anatomy"],
   ["3Dモデル（鼻腔・鼻甲介・鼻道・上顎洞）", "NasalSeg（Yichi Zhang ほか, Scientific Data 2024, CC BY 4.0）の CT の1例から作成", "https://zenodo.org/records/13893419"],
   ["3Dモデル（女性の体: 卵巣・卵管・子宮・腟・子宮広間膜と靱帯・子宮動静脈・乳房・S状結腸、腎臓の中の腎盤）", "HuBMAP Human Reference Atlas の3D参照臓器（Visible Human Project の女性・男性から作成。Kristen Browne ほか, CC BY 4.0）。BodyParts3D の体に合わせて変形・軽量化", "https://humanatlas.io/3d-reference-library"],
+  ["3Dモデル（内耳: 骨迷路・膜迷路）", "IE-Map（S.-A. Ahmadi ほか「IE-Map: a novel in-vivo atlas and template of the human inner ear」Scientific Reports 11:3293, 2021, CC BY 4.0。膜半規管などは R. David ほか, Scientific Reports 2016, CC BY 4.0 から）。体の位置に合わせて置き、部位ごとに分けて軽量化。蝸牛管・膨大部稜・前庭窓・蝸牛窓は模式の形", "https://zenodo.org/records/10625570"],
   ["動きの図鑑（呼吸の肺と胸郭の動き）", "4DMRI moving meshes（A. Duetschler, T. Jenny, D. C. Weber, A. J. Lomax, Y. Zhang, Zenodo 2022, CC BY 4.0）の自由呼吸の平均から作成", "https://zenodo.org/records/7052607"],
   ["動きの図鑑（心周期の圧・容積・弁の流れ）", "ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) のモデルの式と値（心房の受動的な硬さを変えて計算）", "https://github.com/alan-turing-institute/ModularCirc"],
   ["からだの旅（実際の形の血液の速さ）", "openBF（INSIGNEO Institute for in silico Medicine, Apache License 2.0）の1次元血流モデルと ADAN56（Blanco ら 2014・Boileau ら 2015 の56本の動脈網）の値を numpy に移して計算", "https://github.com/INSIGNEO/openBF"],

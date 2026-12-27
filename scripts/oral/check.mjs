@@ -45,15 +45,6 @@ const SCENES = [
     xrayOnly: true,
   },
   {
-    // 口蓋舌弓（赤）・口蓋咽頭弓（紫）・扁桃窩の口蓋扁桃（黄）・舌扁桃（青緑）
-    name: "arches",
-    views: [MED, POST, OPEN],
-    frame: [-0.035, 1.43, 0.085, 0.035, 1.49, 0.14],
-    context: () => [...mouth(right), ...term("palatopharyngeus", "#7a3d9a", right), ...term("superior-pharyngeal-constrictor", "#905050", right)],
-    made: () => [...byId(/^ZO_.*palatoglossal_arch$/, "#e01030", right), ...byId(/^ZO_.*palatopharyngeal_arch$/, "#8030d0", right),
-      ...byId(/^ZO_.*palatine_tonsil_in_fossa$/, "#f0b000", right), ...byId(/^ZO_lingual_tonsil$/, "#10b0b0", right)],
-  },
-  {
     // 咽頭扁桃（桃色）と耳管・軟口蓋
     name: "pharyngeal",
     views: [MED, { f: [0, -0.3, -1], u: [0, 1, 0] }, POST],

@@ -407,7 +407,7 @@
         },
         {
           "id": "vestibule", "ja": "前庭", "yomi": "ぜんてい", "en": "vestibule", "enAlt": ["vestibule of inner ear"], "la": "vestibulum",
-          "parts": ["za:vestibule proper"], "level": 2, "schematic": true,
+          "parts": ["za:vestibule proper"], "level": 2,
           "kanji": "内耳の玄関",
           "etym": "vestibule ← ラテン語 vestibulum「玄関・入口の間」",
           "note": "内耳（internal ear）の真ん中の部屋。中の卵形嚢（utricle）と球形嚢（saccule）が頭の傾きと直線の加速を感じる。前に蝸牛（cochlea）、後ろに半規管（semicircular canal）が続く。"
@@ -418,11 +418,11 @@
       "id": "sens-ear-plate",
       "title": "外耳道・鼓室と半規管",
       "group": "耳",
-      "intro": ["外耳道（external acoustic meatus）・鼓室（tympanic cavity）と、内耳（internal ear）の半規管（semicircular canal）・卵形嚢（utricle）・球形嚢（saccule）。内耳は骨（bone）の中のトンネル（骨迷路（bony labyrinth））の中に膜（membrane）の管と袋（膜迷路（membranous labyrinth））が入った二重のつくりで、骨迷路と膜迷路の間は外リンパ（perilymph）、膜迷路の中は内リンパ（endolymph）で満たされる。", "3Dの骨迷路は Z-Anatomy の前庭（vestibule）と蝸牛（cochlea）の形を分けたもの、膜迷路・鼓室・外耳道はそれをもとに作った模式の形（実物の膜迷路はもっと細い）。中にある形なので、示すときは周りを半透明にする。"],
+      "intro": ["外耳道（external acoustic meatus）・鼓室（tympanic cavity）と、内耳（internal ear）の半規管（semicircular canal）・卵形嚢（utricle）・球形嚢（saccule）。内耳は骨（bone）の中のトンネル（骨迷路（bony labyrinth））の中に膜（membrane）の管と袋（膜迷路（membranous labyrinth））が入った二重のつくりで、骨迷路と膜迷路の間は外リンパ（perilymph）、膜迷路の中は内リンパ（endolymph）で満たされる。", "3Dの骨迷路と、膜迷路の半規管・卵形嚢・球形嚢は、63人の MRI から作った平均の形。蝸牛管（cochlear duct）・膨大部稜（ampullary crest）・2つの窓・鼓室・外耳道は、それに合わせて作った模式の形。中にある形なので、示すときは周りを半透明にする。"],
       "terms": [
         {
           "id": "bony-labyrinth", "ja": "骨迷路", "yomi": "こつめいろ", "en": "bony labyrinth", "enAlt": ["osseous labyrinth"], "la": "labyrinthus osseus",
-          "parts": ["za:vestibule proper", "za:bony * semicircular canal", "za:common bony limb", "za:scala vestibuli", "za:scala tympani"], "level": 2, "schematic": true,
+          "parts": ["za:vestibule proper", "za:bony * semicircular canal", "za:common bony limb", "za:scala vestibuli", "za:scala tympani"], "level": 2,
           "kanji": "骨の中の迷路",
           "etym": "labyrinthus「迷路」（ギリシャ語 labyrinthos）＋ osseus「骨の」（ラテン語）",
           "note": "側頭骨（temporal bone）の錐体（petrous part）の中にある内耳（internal ear）のトンネル。前庭（vestibule）・3つの半規管（semicircular canal）・蝸牛（cochlea）からなり、外リンパ（perilymph）で満たされる。中に同じ形の膜迷路（membranous labyrinth）が浮かぶ。鼓室（tympanic cavity）とは前庭窓（oval window）と蝸牛窓（round window）で接する。"
@@ -447,25 +447,25 @@
           "note": "鼓膜（tympanic membrane）の内側（medial）の、空気の入った小さな部屋（中耳（middle ear）の本体）。耳小骨（auditory ossicles）（ツチ骨（malleus）・キヌタ骨（incus）・アブミ骨（stapes））が並び、鼓膜の振動（vibration）を前庭窓（oval window）へ伝える。前は耳管（auditory tube）で咽頭鼻部（nasopharynx）に、後ろは乳突洞（mastoid antrum）・乳突蜂巣（mastoid cells）に通じる。上の壁（鼓室蓋（tegmen tympani））の上は中頭蓋窩（middle cranial fossa）、内側の壁の向こうは内耳（internal ear）。"
         },
         {
-          "id": "semicircular-canals", "ja": "半規管", "yomi": "はんきかん", "en": "semicircular canals", "la": "canales semicirculares", "parts": ["za:bony * semicircular canal", "za:common bony limb", "za:* semicircular duct", "za:common membranous limb"], "level": 1, "schematic": true,
+          "id": "semicircular-canals", "ja": "半規管", "yomi": "はんきかん", "en": "semicircular canals", "la": "canales semicirculares", "parts": ["za:bony * semicircular canal", "za:common bony limb", "za:* semicircular duct", "za:common membranous limb"], "level": 1,
           "kanji": "半円（半分の規＝コンパスで描いた円）の管",
           "etym": "semi-「半分」＋ circulus「輪」（ラテン語）",
           "note": "前・後・外側（lateral）の3つの半円形の管で、互いにほぼ直角の面に並ぶ。中の膜半規管の内リンパ（endolymph）が頭の回転で流れ、根もとの膨大部稜（ampullary crest）の有毛細胞（hair cell）がそれを感じる（回転の加速度）。前庭神経（vestibular nerve）で脳（brain）へ伝える。"
         },
         {
-          "id": "anterior-semicircular-canal", "ja": "前半規管", "yomi": "ぜんはんきかん", "en": "anterior semicircular canal", "enAlt": ["superior semicircular canal"], "la": "canalis semicircularis anterior", "parts": ["za:bony anterior semicircular canal", "za:anterior semicircular duct", "za:ampullary crest of anterior semicircular duct", "za:common bony limb", "za:common membranous limb"], "level": 2, "schematic": true,
+          "id": "anterior-semicircular-canal", "ja": "前半規管", "yomi": "ぜんはんきかん", "en": "anterior semicircular canal", "enAlt": ["superior semicircular canal"], "la": "canalis semicircularis anterior", "parts": ["za:bony anterior semicircular canal", "za:anterior semicircular duct", "za:ampullary crest of anterior semicircular duct", "za:common bony limb", "za:common membranous limb"], "level": 2,
           "kanji": "前の半規管",
           "etym": "anterior「前の」（ラテン語）",
           "note": "上に縦に立つ半規管（semicircular canal）で、錐体（petrous part）の前の面の弓状隆起（arcuate eminence）をつくる。反対側（contralateral side）の耳（ear）の後半規管（posterior semicircular canal）とほぼ同じ面に並び、うなずく動きなどを感じる。"
         },
         {
-          "id": "posterior-semicircular-canal", "ja": "後半規管", "yomi": "こうはんきかん", "en": "posterior semicircular canal", "la": "canalis semicircularis posterior", "parts": ["za:bony posterior semicircular canal", "za:posterior semicircular duct", "za:ampullary crest of posterior semicircular duct", "za:common bony limb", "za:common membranous limb"], "level": 2, "schematic": true,
+          "id": "posterior-semicircular-canal", "ja": "後半規管", "yomi": "こうはんきかん", "en": "posterior semicircular canal", "la": "canalis semicircularis posterior", "parts": ["za:bony posterior semicircular canal", "za:posterior semicircular duct", "za:ampullary crest of posterior semicircular duct", "za:common bony limb", "za:common membranous limb"], "level": 2,
           "kanji": "後ろの半規管",
           "etym": "posterior「後ろの」（ラテン語）",
           "note": "後ろに縦に立つ半規管（semicircular canal）。卵形嚢（utricle）からはがれた耳石が入りこみやすく、頭を動かしたときのめまい（良性発作性頭位めまい症）の原因になる。"
         },
         {
-          "id": "lateral-semicircular-canal", "ja": "外側半規管", "yomi": "がいそくはんきかん", "en": "lateral semicircular canal", "enAlt": ["horizontal semicircular canal"], "la": "canalis semicircularis lateralis", "parts": ["za:bony lateral semicircular canal", "za:lateral semicircular duct", "za:ampullary crest of lateral semicircular duct"], "level": 2, "schematic": true,
+          "id": "lateral-semicircular-canal", "ja": "外側半規管", "yomi": "がいそくはんきかん", "en": "lateral semicircular canal", "enAlt": ["horizontal semicircular canal"], "la": "canalis semicircularis lateralis", "parts": ["za:bony lateral semicircular canal", "za:lateral semicircular duct", "za:ampullary crest of lateral semicircular duct"], "level": 2,
           "kanji": "外側の半規管",
           "etym": "lateralis「横の」（ラテン語）",
           "note": "水平に近い半規管（semicircular canal）（頭を約30度前に傾けると水平になる）。首（neck）を左右に振る回転を感じる。鼓室（tympanic cavity）の内側（medial）の壁にふくらみ（外側半規管隆起）をつくる。"
@@ -474,16 +474,16 @@
           "id": "ampullary-crest", "ja": "膨大部稜", "yomi": "ぼうだいぶりょう", "en": "ampullary crest", "la": "crista ampullaris", "parts": ["za:ampullary crest of *"], "level": 3, "schematic": true, "xray": true,
           "kanji": "（半規管の）膨大部の稜（高まり）",
           "etym": "crista「とさか」＋ ampulla「とっくり」（ラテン語）",
-          "note": "半規管（semicircular canal）の根もとのふくらみ（膨大部（ampulla））の中にある感覚（sensation）の高まり。有毛細胞（hair cell）の毛（hair）がゼラチンの帽子（クプラ）にささり、内リンパ（endolymph）の流れでクプラが傾くと興奮（excitation）する。"
+          "note": "半規管（semicircular canal）の根もとのふくらみ（膨大部（ampulla））の中にある感覚（sensation）の高まり。半規管の弧の外側（lateral）の壁から内へ盛り上がる。有毛細胞（hair cell）の毛（hair）がゼラチンの帽子（クプラ）にささり、内リンパ（endolymph）の流れでクプラが傾くと興奮（excitation）する。"
         },
         {
-          "id": "utricle", "ja": "卵形嚢", "yomi": "らんけいのう", "en": "utricle", "la": "utriculus", "parts": ["za:utricle"], "level": 2, "schematic": true, "xray": true,
+          "id": "utricle", "ja": "卵形嚢", "yomi": "らんけいのう", "en": "utricle", "la": "utriculus", "parts": ["za:utricle"], "level": 2, "xray": true,
           "kanji": "卵の形の嚢（ふくろ）",
           "etym": "utriculus「小さな革袋」（ラテン語）",
           "note": "前庭（vestibule）の中の膜迷路（membranous labyrinth）の袋で、3つの半規管（semicircular canal）がここにつながる。中の平衡斑（macula）（卵形嚢斑）はほぼ水平で、耳石（炭酸カルシウムの粒）の重みで水平方向の加速度と頭の傾きを感じる。"
         },
         {
-          "id": "saccule", "ja": "球形嚢", "yomi": "きゅうけいのう", "en": "saccule", "la": "sacculus", "parts": ["za:saccule"], "level": 2, "schematic": true, "xray": true,
+          "id": "saccule", "ja": "球形嚢", "yomi": "きゅうけいのう", "en": "saccule", "la": "sacculus", "parts": ["za:saccule"], "level": 2, "xray": true,
           "kanji": "球の形の嚢（ふくろ）",
           "etym": "sacculus「小さな袋」（ラテン語）",
           "note": "前庭（vestibule）の中の膜迷路（membranous labyrinth）の小さな袋で、卵形嚢（utricle）の前下（anteroinferior）にある。中の平衡斑（macula）（球形嚢斑）はほぼ縦に立ち、上下の加速度を感じる。結合管で蝸牛管（cochlear duct）とつながる。"
@@ -509,7 +509,7 @@
       "intro": ["蝸牛（cochlea）の断面（section）の図で、音を感じるしくみを見る。蝸牛の管は前庭階（scala vestibuli）・蝸牛管（cochlear duct）・鼓室階（scala tympani）の3階建てで、蝸牛管の底の基底板（basilar membrane）の上にラセン器（spiral organ）がのる。アブミ骨（stapes）の振動（vibration）は前庭階の外リンパ（perilymph）に伝わって基底板をゆらし、蝸牛の頂で鼓室階へ回って蝸牛窓（round window）へぬける。"],
       "terms": [
         {
-          "id": "scala-vestibuli", "ja": "前庭階", "yomi": "ぜんていかい", "en": "scala vestibuli", "la": "scala vestibuli", "parts": ["za:scala vestibuli"], "level": 2, "schematic": true,
+          "id": "scala-vestibuli", "ja": "前庭階", "yomi": "ぜんていかい", "en": "scala vestibuli", "la": "scala vestibuli", "parts": ["za:scala vestibuli"], "level": 2,
           "kanji": "前庭に続く階（階段）",
           "etym": "scala「はしご・階段」（ラテン語）",
           "note": "蝸牛（cochlea）の上の階。外リンパ（perilymph）で満ち、前庭窓（oval window）の前庭（vestibule）から始まって蝸牛の頂（蝸牛孔）で鼓室階（scala tympani）とつながる。"
@@ -521,7 +521,7 @@
           "note": "前庭階（scala vestibuli）と鼓室階（scala tympani）の間の、膜迷路（membranous labyrinth）の管（中央階（scala media））。断面（section）は三角形で、上を前庭膜（vestibular membrane）、下を基底板（basilar membrane）、外側（lateral）を血管条（stria vascularis）がかこむ。中はカリウムの多い内リンパ（endolymph）で満たされ、底にラセン器（spiral organ）がのる。"
         },
         {
-          "id": "scala-tympani", "ja": "鼓室階", "yomi": "こしつかい", "en": "scala tympani", "la": "scala tympani", "parts": ["za:scala tympani"], "level": 2, "schematic": true,
+          "id": "scala-tympani", "ja": "鼓室階", "yomi": "こしつかい", "en": "scala tympani", "la": "scala tympani", "parts": ["za:scala tympani"], "level": 2,
           "kanji": "鼓室に面する階（階段）",
           "etym": "scala「階段」＋ tympanum「太鼓」",
           "note": "蝸牛（cochlea）の下の階。外リンパ（perilymph）で満ち、蝸牛の頂で前庭階（scala vestibuli）から続き、蝸牛窓（round window）で鼓室（tympanic cavity）に面して終わる。"

@@ -1,4 +1,5 @@
-# 口腔前庭・固有口腔・口蓋舌弓・口蓋咽頭弓・咽頭扁桃・舌扁桃の形を作る（docs/模型とピンの欠け.md 段階3 その3）。
+# 口腔前庭・固有口腔・咽頭扁桃・舌扁桃の形を作る（docs/模型とピンの欠け.md 段階3 その3）。
+# 口蓋弓と口蓋扁桃は、歯肉・口蓋と一緒に scripts/mouth/ で作る（docs/口の模型.md）。舌・口蓋を作り直したら、これも作り直す。
 # 元の形は scripts/oral/export.mjs が data-raw/oral/input.json に書く（m）。
 # 使い方: python3 scripts/oral/oral.py [--check]（numpy と scipy。--check は断面の画像を data-raw/oral/ に書く＝PyMuPDF）
 # 出力: data-raw/oral/parts.json（部品の名前と、parts.bin の中の位置）と parts.bin（Float32 の点 m・Uint32 の三角形）。
@@ -32,15 +33,6 @@ VEST_MIN = 1.0  # 口腔前庭: 口唇・頬の筋と重なってもよい、歯
 VEST_BACK = 3.0  # 口腔前庭: 最後の大臼歯の後ろの面からこれだけ後ろまで（mm）
 ARCH_ELLIPSE = (MID_X, 125.0, 30.0, 57.0)  # 歯列を囲む楕円（中心 x, z と半径 x, z。mm）。歯列の外と内を分ける
 Y_OCCLUSAL = 1457.0
-ARCH_R = 1.7  # 口蓋舌弓・口蓋咽頭弓の太さ（半径 mm）
-ARCH_IN = 0.9  # 弓の中心線を、空所の面から空所の側へ寄せる距離（mm。半分ほどが壁に埋まり、ひだとしてふくらむ）
-PP_TOP, PP_BOTTOM = 1474.0, 1442.0  # 口蓋咽頭弓の上（軟口蓋の後ろの縁）と下の端の高さ（mm）
-PP_LUMEN_Z = 112.0  # 口蓋咽頭弓を寄せる向き（空所の中心の z、mm）
-TONSIL_Y = 1464.0  # 口蓋扁桃の中心の高さ（mm）
-TONSIL_DEPTH = 2.0  # 口蓋扁桃の中心を、空所の面からこれだけ外へ（mm）
-TONSIL_R = (9.0, 6.5, 5.0)  # 口蓋扁桃の楕円体の半径（上下・前後・左右、mm）
-TONSIL_BULGE = 1.5  # 口蓋扁桃が空所へふくらむ厚さ（mm）
-TONSIL_PITS, TONSIL_PIT_R = 8, 0.7  # 扁桃小窩の数と半径（mm）
 PT_X = (0.0, 11.0)  # 咽頭扁桃: 正中からの幅（mm）
 PT_Y, PT_Z = 1496.0, 114.0  # 咽頭扁桃: これより上・後ろの空所の面（mm）
 PT_CENTER = (MID_X, 1488.0, 122.0)  # 咽頭鼻部の空所の中の点（mm。空所の側を決める）
@@ -281,179 +273,7 @@ def oral_parts(V, g):
     return vest, prop
 
 
-# ---------------------------------------------------------------- 咽頭の壁・口蓋弓・扁桃
-
-def wall_x(V, g, y, z, side):
-    """(y, z) の列で、咽頭と口腔の空所の面（Z-Anatomy の咽頭の形）のうち、正中にいちばん近い side（-1 右・+1 左）の点の x（mm）。
-    空所の面が無い所は舌の外側の面。無ければ None"""
-    i = g.index([[0, y, z]])[0]
-    xs = g.axis(0)
-    shell = V["naso"][:, i[1], i[2]] | V["oro"][:, i[1], i[2]] | V["oral"][:, i[1], i[2]] | V["laryngo"][:, i[1], i[2]]
-    on = shell & (side * (xs - MID_X) > 4)
-    if on.any():
-        x = xs[on]
-        return float(x[np.argmin(np.abs(x - MID_X))])
-    t = V["tongue"][:, i[1], i[2]] & (side * (xs - MID_X) > 0)
-    if t.any():
-        x = xs[t]
-        return float(x[np.argmax(np.abs(x - MID_X))])
-    return None
-
-
-def smooth_curve(P, k=2, rounds=3):
-    P = np.asarray(P, float)
-    for _ in range(rounds):
-        Q = P.copy()
-        for i in range(1, len(P) - 1):
-            a, b = max(i - k, 0), min(i + k + 1, len(P))
-            Q[i] = P[a:b].mean(0)
-        P = Q
-    return P
-
-
-def resample(P, step):
-    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    t = np.arange(0, d[-1] + 1e-9, step)
-    if t[-1] < d[-1] - step * 0.3:
-        t = np.r_[t, d[-1]]
-    return np.stack([np.interp(t, d, P[:, k]) for k in range(3)], 1)
-
-
-def tube(P, radius, sides=14):
-    """中心線 P（mm）の管。radius は点ごとの半径（mm）。両端はふさぐ。返り値 (点, 三角形)"""
-    P = np.asarray(P, float)
-    n = len(P)
-    T = np.gradient(P, axis=0)
-    T /= np.linalg.norm(T, axis=1, keepdims=True)
-    # 平行移動の枠
-    ref = np.array([1.0, 0, 0]) if abs(T[0][0]) < 0.9 else np.array([0, 1.0, 0])
-    N = np.cross(T[0], ref)
-    N /= np.linalg.norm(N)
-    frames = []
-    for i in range(n):
-        N = N - T[i] * np.dot(N, T[i])
-        N /= np.linalg.norm(N)
-        frames.append((N, np.cross(T[i], N)))
-    ang = np.linspace(0, 2 * np.pi, sides, endpoint=False)
-    V = []
-    for i in range(n):
-        N, B = frames[i]
-        for a in ang:
-            V.append(P[i] + radius[i] * (np.cos(a) * N + np.sin(a) * B))
-    F = []
-    for i in range(n - 1):
-        for j in range(sides):
-            a, b = i * sides + j, i * sides + (j + 1) % sides
-            c, d = a + sides, b + sides
-            F += [(a, c, b), (b, c, d)]
-    V.append(P[0])
-    V.append(P[-1])
-    s0, s1 = len(V) - 2, len(V) - 1
-    for j in range(sides):
-        F.append((s0, (j + 1) % sides, j))
-        F.append((s1, (n - 1) * sides + j, (n - 1) * sides + (j + 1) % sides))
-    return np.array(V), np.array(F, np.int64)
-
-
-def palatoglossal(V, g, side):
-    """口蓋舌弓の中心線: 口峡の線（FAUCES）にそって、軟口蓋の下の縁から舌の外側縁の後ろまで、咽頭と口腔の空所の外側の壁の上"""
-    (y0, _), (y1, _) = FAUCES
-    pts = []
-    for y in np.linspace(y0 + 1.0, y1, 30):
-        z = float(fauces_z(y))
-        x = wall_x(V, g, y, z, side)
-        if x is not None:
-            pts.append((x - side * ARCH_IN, y, z))
-    P = smooth_curve(np.array(pts))
-    return resample(P, 0.6)
-
-
-def palatopharyngeal(V, g, side):
-    """口蓋咽頭弓の中心線: 軟口蓋の後ろの縁の横から、口蓋咽頭筋に沿って咽頭の側壁を下る。高さごとに口蓋咽頭筋のいちばん近い空所の面の点"""
-    xs, ys_, zs = g.axis(0), g.axis(1), g.axis(2)
-    shell = V["oro"] | V["laryngo"] | V["naso"]
-    pts = []
-    for y in np.arange(PP_TOP, PP_BOTTOM, -1.0):
-        j = g.index([[0, y, 0]])[0][1]
-        m = V["palatopharyngeus"][:, j, :]
-        q = np.argwhere(m)
-        q = q[side * (xs[q[:, 0]] - MID_X) > 0]
-        if not len(q):
-            continue
-        c = np.array([xs[q[:, 0]].mean(), zs[q[:, 1]].mean()])
-        sh = np.argwhere(shell[:, j, :])
-        sh = sh[side * (xs[sh[:, 0]] - MID_X) > 3]
-        if not len(sh):
-            continue
-        w = np.stack([xs[sh[:, 0]], zs[sh[:, 1]]], 1)
-        p = w[np.argmin(np.linalg.norm(w - c, axis=1))]
-        # 空所の側へ ARCH_IN 寄せる（空所の中心 = 正中の、PP_LUMEN_Z の所へ向かって）
-        d = np.array([MID_X, PP_LUMEN_Z]) - p
-        p = p + d / np.linalg.norm(d) * ARCH_IN
-        pts.append((p[0], y, p[1]))
-    P = smooth_curve(np.array(pts), k=3)
-    return resample(P, 0.6)
-
-
-def taper(P, r, top=3.0, bottom=6.0):
-    """管の半径を、上の端（軟口蓋に入る所）と下の端（壁に消えていく所）で細くする"""
-    d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(P, axis=0), axis=1))]
-    L = d[-1]
-    k = np.minimum(np.clip(d / top, 0, 1) * 0.4 + 0.6, np.clip((L - d) / bottom, 0, 1) * 0.75 + 0.25)
-    return r * k
-
-
-def palatine_tonsil(V, g, side, pg, pp):
-    """口蓋扁桃: 口蓋舌弓と口蓋咽頭弓の間のくぼみ（扁桃窩）で、空所の面から TONSIL_BULGE だけ空所へふくらみ、外は上咽頭収縮筋まで。
-    楕円体（TONSIL_R）の中に限る。表面に扁桃小窩（くぼみ）を開ける"""
-    X, Y, Z = g.coords()
-    # 2つの弓の、高さ TONSIL_Y での前後の位置の間
-    zf = np.interp(TONSIL_Y, pg[::-1, 1], pg[::-1, 2])
-    zb = np.interp(TONSIL_Y, pp[::-1, 1], pp[::-1, 2])
-    zc = (zf + zb) / 2
-    xw = wall_x(V, g, TONSIL_Y, zc, side)
-    c = np.array([xw + side * TONSIL_DEPTH, TONSIL_Y, zc])
-    ry, rz, rx = TONSIL_R
-    ell = ((X - c[0]) / rx) ** 2 + ((Y - c[1]) / ry) ** 2 + ((Z - c[2]) / rz) ** 2 <= 1
-    # 空所の面より TONSIL_BULGE 内（正中の側）には出さない: 列ごとの壁の x
-    lumen = np.zeros(g.shape, bool)
-    box = np.argwhere(ell)
-    lo, hi = box.min(0), box.max(0)
-    for j in range(lo[1], hi[1] + 1):
-        for k in range(lo[2], hi[2] + 1):
-            xw2 = wall_x(V, g, g.axis(1)[j], g.axis(2)[k], side)
-            if xw2 is None:
-                continue
-            lumen[:, j, k] = side * (g.axis(0) - (xw2 - side * TONSIL_BULGE)) < 0
-    T = ell & ~lumen & ~dilate(V["constrictor"], 0.5) & ~V["tongue"] & ~V["softPalate"] & ~V["palatopharyngeus"]
-    for arch in (pg, pp):
-        T &= ~tube_mask(g, arch, ARCH_R + 0.3, lo, hi)
-    T = largest(open_(T, 0.75))
-    # 扁桃小窩: 正中の側の面に、TONSIL_PITS 個の小さなくぼみ
-    surf = T & ~erode(T, H)
-    med = np.argwhere(surf & (side * (X - c[0]) < -0.3 * rx))
-    if len(med):
-        rng = np.random.default_rng(7 if side < 0 else 11)
-        pick = med[rng.choice(len(med), size=min(TONSIL_PITS, len(med)), replace=False)]
-        pits = np.zeros(g.shape, bool)
-        pits[tuple(pick.T)] = True
-        T &= ~dilate(pits, TONSIL_PIT_R)
-    log(f"  口蓋扁桃（{'右' if side < 0 else '左'}）: 中心 {np.round(c, 1)}、{T.sum() * H ** 3:.0f} mm³")
-    return T
-
-
-def tube_mask(g, P, r, lo, hi):
-    """中心線 P から r 以内のボクセル（lo〜hi の箱の中だけ）"""
-    m = np.zeros(g.shape, bool)
-    xs, ys_, zs = g.axis(0)[lo[0]:hi[0] + 1], g.axis(1)[lo[1]:hi[1] + 1], g.axis(2)[lo[2]:hi[2] + 1]
-    Xs, Ys, Zs = np.meshgrid(xs, ys_, zs, indexing="ij")
-    Q = np.stack([Xs, Ys, Zs], -1)
-    best = np.full(Xs.shape, np.inf)
-    for p in P:
-        best = np.minimum(best, np.linalg.norm(Q - p, axis=-1))
-    m[lo[0]:hi[0] + 1, lo[1]:hi[1] + 1, lo[2]:hi[2] + 1] = best <= r
-    return m
-
+# ---------------------------------------------------------------- 扁桃
 
 def pharyngeal_tonsil(V, g):
     """咽頭扁桃: 咽頭鼻部の天井から後ろの壁（空所の面の後ろ上の部分）の空所の側に、厚さ PT_T の板。前後に走るひだ（溝で分ける）"""
@@ -546,25 +366,18 @@ def uv_sphere(rings, segs):
 
 # ---------------------------------------------------------------- 面と書き出し
 
-ERROR = {"oral vestibule": 0.12, "oral cavity proper": 0.2, "palatoglossal arch": 0.03, "palatopharyngeal arch": 0.03,
-         "palatine tonsil in fossa": 0.08, "pharyngeal tonsil": 0.08, "lingual tonsil": 0.02}  # index.mjs が形を減らすときのずれ（mm）
-SIDE = {-1: "right", 1: "left"}
+ERROR = {"oral vestibule": 0.12, "oral cavity proper": 0.2, "pharyngeal tonsil": 0.08, "lingual tonsil": 0.02}  # index.mjs が形を減らすときのずれ（mm）
 
 
 def field(m, sigma=1.0):
     return ndi.gaussian_filter(signed(m), sigma)
 
 
-def meshes(g, vest, prop, arches, tons, pt, lt):
+def meshes(g, vest, prop, pt, lt):
     """部品の面。返り値 {名前: (点 mm, 三角形)}"""
     out = {}
     out["oral vestibule"] = keep_big(*mesh_field(field(vest), g), min_faces=50)
     out["oral cavity proper"] = keep_big(*mesh_field(field(prop), g))
-    for side in (-1, 1):
-        for key, name in (("pg", "palatoglossal arch"), ("pp", "palatopharyngeal arch")):
-            P = arches[(key, side)]
-            out[f"{SIDE[side]} {name}"] = tube(P, taper(P, np.full(len(P), ARCH_R)))
-        out[f"{SIDE[side]} palatine tonsil in fossa"] = keep_big(*mesh_field(field(tons[side], 0.8), g), min_faces=50)
     out["pharyngeal tonsil"] = keep_big(*mesh_field(field(pt, 0.7), g, iterations=6), min_faces=50)
     out["lingual tonsil"] = lt
     for name, (Vm, Fm) in out.items():
@@ -648,22 +461,13 @@ def main():
     log("ボクセル", g.shape)
     V = voxels(data, g)
     vest, prop = oral_parts(V, g)
-    arches = {}
-    for side in (-1, 1):
-        arches[("pg", side)] = palatoglossal(V, g, side)
-        arches[("pp", side)] = palatopharyngeal(V, g, side)
-    tons = {side: palatine_tonsil(V, g, side, arches[("pg", side)], arches[("pp", side)]) for side in (-1, 1)}
     pt = pharyngeal_tonsil(V, g)
     lt = lingual_tonsil(V, g, data["pins"])
     if CHECK:
-        lo, hi = np.zeros(3, int), np.array(g.shape) - 1
-        am = np.zeros(g.shape, bool)
-        for P in arches.values():
-            am |= tube_mask(g, P, ARCH_R, g.index(P.min(0) - 3), g.index(P.max(0) + 3))
         ltm = g.solid([{"positions": (lt[0] / 1000).ravel().tolist(), "indices": lt[1].ravel().tolist()}])
-        check(V, g, [(vest, (240, 120, 40)), (prop, (60, 170, 90)), (am, (20, 20, 220)), (tons[-1] | tons[1], (255, 150, 0)), (pt, (220, 0, 160)),
+        check(V, g, [(vest, (240, 120, 40)), (prop, (60, 170, 90)), (pt, (220, 0, 160)),
                      (ltm, (0, 200, 200))], "oral", CUTS)
-    write(meshes(g, vest, prop, arches, tons, pt, lt))
+    write(meshes(g, vest, prop, pt, lt))
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
 // 耳の中のつくり（骨迷路を前庭・半規管・総脚・前庭階・鼓室階に分けたものと、膜迷路・前庭窓・蝸牛窓・鼓室・外耳道・耳管の骨部）の形を、
 // Z-Anatomy の部品として使えるようにする（scripts/za/index.mjs の loadZa から使う。部品ID は ZE_…、名前は "right utricle" のように左右を前に書く）。
-// 形は scripts/ear/ear.py が data-raw/ear/parts.json に書く（Z-Anatomy の蝸牛・前庭の形をもとにするので CC BY-SA 4.0 として Z-Anatomy の GLB に入れる）。
+// 形は scripts/ear/ear.py が data-raw/ear/parts.json に書く（迷路は IE-Map〈CC BY 4.0〉、中耳は Z-Anatomy の耳小骨・鼓膜・耳管〈CC BY-SA 4.0〉をもとにするので、Z-Anatomy の GLB に入れる）。
 // 作り直し方:
 //   node scripts/ear/export.mjs && python3 scripts/ear/ear.py
 // 0.1mm のボクセルから作った面は点が多いので、読むときに 0.02mm のずれまで減らす（膜の管は太さ 0.4mm ほどなので、それより細かく）。

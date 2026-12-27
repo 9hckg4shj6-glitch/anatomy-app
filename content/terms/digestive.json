@@ -1539,7 +1539,7 @@
         },
         {
           "id": "tongue", "ja": "舌", "yomi": "した", "en": "tongue", "la": "lingua",
-          "parts": ["tongue"], "level": 1, "color": "#d27f78", "tissue": "tongue",
+          "parts": ["tongue"], "level": 1, "color": "#d27f78", "tissue": "tongue", "from": [0.25, 0.9, 0.45],
           "kanji": "した。熟語では「ぜつ」と読む（舌骨・舌下腺）",
           "etym": "tongue（英語の固有語）。ラテン語 lingua から lingual「舌の」、ギリシャ語 glossa から glossal",
           "note": "筋（muscle）でできた器官（organ）。前の3分の2の舌体（body of tongue）と後ろの3分の1の舌根（root of tongue）が、舌背（dorsum of tongue）のV字形の分界溝（terminal sulcus of tongue）で分かれる。舌背の前の部分には舌乳頭（lingual papillae）（糸状乳頭（filiform papillae）・茸状乳頭（fungiform papillae）・有郭乳頭（vallate papillae）・葉状乳頭（foliate papillae））が並び、糸状乳頭のほかには味蕾（taste bud）がある。舌の下面（inferior surface）の正中（median）は舌小帯（frenulum of tongue）で口腔底（floor of mouth）につく。味を感じ、食べ物を混ぜて飲み込み、ことばを話すのに働く。"
@@ -1577,7 +1577,7 @@
           "parts": ["gingiva of upper jaw", "gingiva of lower jaw"], "level": 2, "color": "#e2948e", "tissue": "mucosa",
           "kanji": "歯ぐき",
           "etym": "gingiva ← ラテン語「歯ぐき」",
-          "note": "歯（tooth）の根もとと歯槽骨（alveolar bone）をおおう、かたく角化（keratinization）した粘膜（mucosa）。歯頚（歯冠（crown of tooth）と歯根（root of tooth）の境のくびれ）を取り巻いて、歯との間に浅いみぞ（歯肉溝、深さ1〜2mm）をつくる。歯周病では炎症（inflammation）で腫れて出血し、みぞが深くなる（歯周ポケット）。"
+          "note": "歯（tooth）の根もとと歯槽骨（alveolar bone）をおおう、かたく角化（keratinization）した粘膜（mucosa）。歯頚（歯冠（crown of tooth）と歯根（root of tooth）の境のくびれ）を取り巻いて、歯との間に浅いみぞ（歯肉溝、深さ1〜2mm）をつくる。歯周病では炎症（inflammation）で腫れて出血し、みぞが深くなる（歯周ポケット）。3Dの歯肉は、その先の、口腔前庭（oral vestibule）の奥まで続く歯槽粘膜までふくむ。"
         },
         {
           "id": "parotid-gland", "ja": "耳下腺", "yomi": "じかせん", "en": "parotid gland", "la": "glandula parotidea",
@@ -1740,14 +1740,14 @@
         },
         {
           "id": "soft-palate", "ja": "軟口蓋", "yomi": "なんこうがい", "en": "soft palate", "la": "palatum molle",
-          "parts": ["za:soft palate"], "level": 1, "color": "#d98b86", "tissue": "mucosa", "xray": true, "veil": true,
+          "parts": ["soft palate"], "schematic": true, "level": 1, "color": "#d98b86", "tissue": "mucosa", "xray": true,
           "kanji": "やわらかい口蓋（口の天井）",
           "etym": "palate ← ラテン語 palatum「口蓋」。palatine「口蓋の」",
-          "note": "口蓋（palate）の後ろ約3分の1で、骨（bone）が無く筋（muscle）と粘膜（mucosa）でできた部分。飲み込むときに持ち上がって咽頭鼻部（nasopharynx）との境をふさぎ、食べ物が鼻（nose）に入るのを防ぐ。後ろの縁の中央から口蓋垂（uvula）が垂れる。"
+          "note": "口蓋（palate）の後ろ約3分の1で、骨（bone）が無く筋（muscle）と粘膜（mucosa）でできた部分。飲み込むときに持ち上がって咽頭鼻部（nasopharynx）との境をふさぎ、食べ物が鼻（nose）に入るのを防ぐ。後ろの縁の中央から口蓋垂（uvula）が垂れる。3Dでは、鼻で息をしているときの、後ろ下へ垂れた形で示す（模式）。"
         },
         {
           "id": "uvula", "ja": "口蓋垂", "yomi": "こうがいすい", "en": "uvula", "enAlt": ["palatine uvula"], "la": "uvula palatina",
-          "parts": ["za:uvula of palate"], "level": 1, "color": "#d98b86", "tissue": "mucosa", "xray": true, "veil": true,
+          "parts": ["uvula of palate"], "schematic": true, "level": 1, "color": "#d4807e", "tissue": "mucosa", "xray": true,
           "kanji": "口蓋から垂れ下がるもの",
           "etym": "uvula ← ラテン語「小さなぶどうの房」(uva ぶどう)",
           "note": "軟口蓋（soft palate）の後ろの縁の中央から垂れ下がる小さな突起（process）（いわゆる「のどちんこ」）。片側の迷走神経（vagus nerve）がまひすると、声を出したとき口蓋垂は健康な側へ引かれる。"
@@ -1821,22 +1821,22 @@
           "note": "歯列（dental arch）の内側（medial）の口腔（oral cavity）。上は口蓋（palate）、下は舌（tongue）と口腔底（floor of mouth）で、後ろは口峡（fauces）で咽頭口部（oropharynx）へ続く。口腔底の舌下小丘（sublingual caruncle）に顎下腺管（submandibular duct）と舌下腺管が開く。3Dでは、歯列の内側で、口蓋の下・舌と口腔底の上・口峡（口蓋舌弓（palatoglossal arch））より前の空所を示す（模式。この模型は舌と口蓋の間が少し開いている）。"
         },
         {
-          "id": "fauces", "ja": "口峡", "yomi": "こうきょう", "en": "fauces", "enAlt": ["oropharyngeal isthmus"], "la": "fauces", "of": "soft-palate", "parts": ["za:soft palate", "za:uvula of palate", "tongue"], "level": 1,
+          "id": "fauces", "ja": "口峡", "yomi": "こうきょう", "en": "fauces", "enAlt": ["oropharyngeal isthmus"], "la": "fauces", "of": "soft-palate", "parts": ["soft palate", "uvula of palate", "tongue"], "level": 1,
           "kanji": "口の奥のせまい所（峡）",
           "etym": "fauces「のど」（ラテン語）",
           "note": "口腔（oral cavity）と咽頭口部（oropharynx）の境のせまい通り道。上は軟口蓋（soft palate）と口蓋垂（uvula）、両わきは口蓋舌弓（palatoglossal arch）、下は舌根（root of tongue）で囲まれる。飲み込むとき（嚥下の咽頭期）は軟口蓋が上がって咽頭鼻部（nasopharynx）をふさぎ、食べ物が鼻（nose）へ逆流しない。3Dでは口蓋垂の先・軟口蓋の下の縁・舌（tongue）の外側縁（lateral border）の後ろ（口蓋舌弓の付く所）で囲む輪として示す。"
         },
         {
-          "id": "palatoglossal-arch", "ja": "口蓋舌弓", "yomi": "こうがいぜっきゅう", "en": "palatoglossal arch", "enAlt": ["anterior pillar of fauces"], "la": "arcus palatoglossus", "parts": ["za:palatoglossal arch"], "schematic": true, "color": "#c9636f", "tissue": "mucosa", "xray": true, "veil": true, "level": 1,
+          "id": "palatoglossal-arch", "ja": "口蓋舌弓", "yomi": "こうがいぜっきゅう", "en": "palatoglossal arch", "enAlt": ["anterior pillar of fauces"], "la": "arcus palatoglossus", "parts": ["palatoglossal arch"], "schematic": true, "color": "#cf7a78", "tissue": "mucosa", "xray": true, "level": 1,
           "kanji": "口蓋から舌へ下る弓",
           "etym": "palato-「口蓋」＋ glossal「舌の」（ギリシャ語 glossa）＋ arch「弓」",
-          "note": "軟口蓋（soft palate）から舌（tongue）の側面へ下る前のひだ（fold）（前口蓋弓）。中に口蓋舌筋がある。口峡（fauces）の前の境で、後ろの口蓋咽頭弓（palatopharyngeal arch）との間のくぼみ（扁桃窩）に口蓋扁桃（palatine tonsil）がある。3Dでは、軟口蓋の下の縁から、口腔（oral cavity）と咽頭（pharynx）の空所の外側（lateral）の壁にそって舌の外側縁（lateral border）の後ろへ下る、太さ約3.4mm のひだとして示す（模式）。"
+          "note": "軟口蓋（soft palate）から舌（tongue）の側面へ下る前のひだ（fold）（前口蓋弓）。中に口蓋舌筋がある。口峡（fauces）の前の境で、後ろの口蓋咽頭弓（palatopharyngeal arch）との間のくぼみ（扁桃窩）に口蓋扁桃（palatine tonsil）がある。3Dでは、軟口蓋の下の面から弓なりに外へふくらみ、舌の外側縁（lateral border）の後ろへ下る、前後に薄いひだとして示す（模式）。"
         },
         {
-          "id": "palatopharyngeal-arch", "ja": "口蓋咽頭弓", "yomi": "こうがいいんとうきゅう", "en": "palatopharyngeal arch", "enAlt": ["posterior pillar of fauces"], "la": "arcus palatopharyngeus", "parts": ["za:palatopharyngeal arch"], "schematic": true, "color": "#b5566a", "tissue": "mucosa", "xray": true, "veil": true, "level": 1,
+          "id": "palatopharyngeal-arch", "ja": "口蓋咽頭弓", "yomi": "こうがいいんとうきゅう", "en": "palatopharyngeal arch", "enAlt": ["posterior pillar of fauces"], "la": "arcus palatopharyngeus", "parts": ["palatopharyngeal arch"], "schematic": true, "color": "#c96f72", "tissue": "mucosa", "xray": true, "level": 1,
           "kanji": "口蓋から咽頭へ下る弓",
           "etym": "palato-「口蓋」＋ pharyngeal「咽頭の」＋ arch「弓」",
-          "note": "軟口蓋（soft palate）から咽頭（pharynx）の側壁（lateral wall）へ下る後ろのひだ（fold）（後口蓋弓）。中に口蓋咽頭筋（palatopharyngeus）がある。口を開けると、口蓋舌弓（palatoglossal arch）の奥に見える。3Dでは、口蓋垂（uvula）のわきの軟口蓋の後ろの縁から、口蓋咽頭筋の内側（medial）にそって咽頭の側壁を下るひだとして示す（模式）。"
+          "note": "軟口蓋（soft palate）から咽頭（pharynx）の側壁（lateral wall）へ下る後ろのひだ（fold）（後口蓋弓）。中に口蓋咽頭筋（palatopharyngeus）がある。口を開けると、口蓋舌弓（palatoglossal arch）の奥に見える。3Dでは、口蓋垂（uvula）のわきの軟口蓋の後ろの縁から、咽頭の側壁を下って消えていく、前後に薄いひだとして示す（模式）。"
         }
       ]
     },
