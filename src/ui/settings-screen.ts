@@ -284,6 +284,7 @@ function settingRows(render: () => void): (HTMLElement | string)[] {
             preferences.textSize, (value) => setPreference("textSize", value))),
         toggleRow("説明に英語を併記", "脊柱（vertebral column）のように（）で添えます", preferences.enNotes, (value) => setPreference("enNotes", value)),
         toggleRow("3Dの向きの目印", "右上の小さな人と「上・下・前・後・右・左」の字", preferences.compass, (value) => setPreference("compass", value)),
+        toggleRow("語を3つの向きから順に見せる", "レッスンで新しい語を、前・横・見やすい向きの順に。3Dに触れると止まります", preferences.angleTour, (value) => setPreference("angleTour", value)),
         row("3Dの体", "子宮・前立腺のように片方の体にしかない語を開くと、その間はその体になります",
           segmented("3Dの体", [{ value: "male" as const, label: "男性" }, { value: "female" as const, label: "女性" }], preferences.body, (value) => setPreference("body", value)), true),
         installHint,

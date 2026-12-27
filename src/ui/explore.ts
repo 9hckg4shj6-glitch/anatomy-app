@@ -12,6 +12,7 @@ import { motionPlayer, termAt, type AppContext } from "./context";
 import { termFigures } from "./figure-strip";
 import { plateOverlay } from "./plate-view";
 import { attachMarks } from "./quiz";
+import { angleChips } from "./angle-bar";
 import { termCard } from "./term-card";
 
 /** 神経から支配する筋を示すとき、神経に付ける色 */
@@ -406,6 +407,8 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
         }, organMode ? "体の中で見る" : `${organ.ja}だけを見る`),
         h("a", { class: "ghost-button", href: `#/organs/${organ.id}/3d/${term.id}` }, `${organ.ja}の図（色分け・切り口・平面図）`),
       ) : "",
+      // 見る向き（前から・横から・見やすい向き）。断面のときは切り口の向きを変えないように出さない
+      section ? "" : angleChips(ctx, term) ?? "",
       termCard(term, {
         open: select,
         // 筋の動きは骨格を表示に加えてから

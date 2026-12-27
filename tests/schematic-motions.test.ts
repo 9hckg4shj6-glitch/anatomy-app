@@ -5,11 +5,12 @@ import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal"
 import { buildSarcomere, sarcomereState } from "../src/motion-models/sarcomere";
 import type { SchematicModel } from "../src/motion-models/schematic";
 import { buildSwallow, SWALLOW_SPANS, SWALLOW_STEPS, swallowState, swallowWarp } from "../src/motion-models/swallow";
+import { buildVestibular, canalDrive, cupula, headSpeed, TURNS } from "../src/motion-models/vestibular";
 import { SCHEMATIC_MOTIONS, schematicQuestion } from "../src/schematic-motions";
 
 /** 動きの図鑑の新しい模型（骨格筋の収縮・胎児循環・嚥下。docs/動きの図鑑.md「動きを増やす」） */
 
-const BUILDERS: Record<string, () => SchematicModel> = { "muscle-contraction": buildSarcomere, "fetal-circulation": buildFetal, swallowing: buildSwallow };
+const BUILDERS: Record<string, () => SchematicModel> = { "muscle-contraction": buildSarcomere, "fetal-circulation": buildFetal, swallowing: buildSwallow, "head-turn": buildVestibular };
 
 /** 粒を書きこむ入れ物（viewer の setDots の代わり） */
 function dotsFor(model: SchematicModel) {
@@ -271,5 +272,30 @@ describe("嚥下: 守りの順番", () => {
     expect(swallowState(0.4).apnea).toBeGreaterThan(0.9);
     expect(look().alpha).toBeLessThan(0.01);
     expect(flow.visible).toBe(false);
+  });
+});
+
+describe("頭を回すと（半規管）", () => {
+  it("回した側の外側半規管が興奮し、反対側は同じだけ抑制される", () => {
+    expect(canalDrive(TURNS.left.axis, "left", "lateral")).toBeGreaterThan(0.8);
+    expect(canalDrive(TURNS.left.axis, "right", "lateral")).toBeCloseTo(-canalDrive(TURNS.left.axis, "left", "lateral"), 6);
+    expect(canalDrive(TURNS.right.axis, "right", "lateral")).toBeGreaterThan(0.8);
+  });
+  it("うなずく向きは左右の前半規管が興奮・後半規管が抑制、首を左へかしげる向きは左の前・後が興奮", () => {
+    for (const side of ["left", "right"] as const) {
+      expect(canalDrive(TURNS.forward.axis, side, "anterior")).toBeGreaterThan(0.5);
+      expect(canalDrive(TURNS.forward.axis, side, "posterior")).toBeLessThan(-0.5);
+    }
+    for (const canal of ["anterior", "posterior"] as const) {
+      expect(canalDrive(TURNS.tilt.axis, "left", canal)).toBeGreaterThan(0.5);
+      expect(canalDrive(TURNS.tilt.axis, "right", canal)).toBeLessThan(-0.5);
+    }
+  });
+  it("同じ速さで回り続けるとクプラは戻り、止まると反対へ曲がる", () => {
+    expect(cupula(0.2)).toBeGreaterThan(0.8);
+    expect(headSpeed(0.54)).toBe(1);
+    expect(cupula(0.54)).toBeLessThan(0.1);
+    expect(cupula(0.67)).toBeLessThan(-0.7);
+    expect(Math.abs(cupula(1))).toBeLessThan(0.08);
   });
 });

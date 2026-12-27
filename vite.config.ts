@@ -116,7 +116,7 @@ export default defineConfig({
       output: {
         manualChunks(id) {
           // three.js などの部品は、語や図を足しても変わらないので別のファイルに（内容を更新しても取り直さない）
-          if (/node_modules\/(three|dexie|ts-fsrs)\//.test(id)) return "vendor";
+          if (/node_modules\/(three|dexie|ts-fsrs|@open-spaced-repetition)\//.test(id)) return "vendor";
           // 臓器の図の残りの所（臓器の図と動きの図鑑の両方から読む）
           if (id.includes("virtual:organs-detail")) return "organ-details";
           return undefined;

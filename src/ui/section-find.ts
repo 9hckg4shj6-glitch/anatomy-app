@@ -67,12 +67,12 @@ export async function sectionFindScreen(ctx: AppContext, organ: Organ, spec: Pla
   const targetIndex = () => labels.findIndex((label) => label.term === target().term);
 
   // 3D: 局所解剖の切り口（境界は薄い黄、探す語はオレンジ、間違えて選んだ語は青）
-  const systems = [...new Set(["skeletal", ...regionSystems(region.region), ...targets.map((item) => termById.get(item.term)!.system)])];
+  const systems = [...new Set(["skeletal", ...regionSystems(region.region), ...(find.contents ?? []).flatMap((id) => termById.get(id)?.system ?? []), ...targets.map((item) => termById.get(item.term)!.system)])];
   await viewer.show({ systems, body: true });
   if (ctx.signal.aborted) return;
   const paint3d = () => {
     const wrong = picked !== null && picked !== targetIndex() ? labels[picked].term : undefined;
-    const contents: [string, string][] = region.region!.contents.map((id) => [id, CONTENT]);
+    const contents: [string, string][] = (find.contents ?? region.region!.contents).map((id) => [id, CONTENT]);
     const marks: [string, string][] = phase === "end" ? [] : [[target().term, TARGET], ...(wrong && termById.has(wrong) ? [[wrong, PICKED] as [string, string]] : [])];
     viewer.highlight([find.region], { color: BOUND, marks: [...contents, ...marks] });
     // 断面図で探している間は3Dの名前の札を出さない（図の上に重なり、答えが見える）
@@ -99,6 +99,7 @@ export async function sectionFindScreen(ctx: AppContext, organ: Organ, spec: Pla
     const shown = [targetIndex(), ...(picked !== null && picked !== targetIndex() ? [picked] : [])];
     drawPlate(layer, paper, {
       entry, spec, labels: shown.map((i) => labels[i]), labelMode: "both", check: null, chosen: 0, top: inset ? 8 : 44, view: find.view, numbersOnly: true,
+      url: entry.layers?.find((item) => item.id === find.answerLayer)?.url,
       choose: () => {},
     });
   };
@@ -187,7 +188,7 @@ export async function sectionFindScreen(ctx: AppContext, organ: Organ, spec: Pla
         count,
         h("p", { class: "prompt" }, "3Dのオレンジ色は ", h("b", {}, term.ja), "。まわりの骨・腱・神経との位置を見ておきましょう。"),
         h("p", { class: "sf-orient" }, find.orient),
-        h("p", { class: "sf-legend muted" }, h("span", { class: "swatch", style: `background:${TARGET}` }), "探す所　", h("span", { class: "swatch", style: `background:${BOUND}` }), `${region.ja}の壁と屋根`),
+        h("p", { class: "sf-legend muted" }, h("span", { class: "swatch", style: `background:${TARGET}` }), "探す所　", h("span", { class: "swatch", style: `background:${BOUND}` }), find.boundLabel ?? `${region.ja}の壁と屋根`),
         tapped ? h("p", { class: "sf-tapped" }, `タップした所：${tapped}`) : h("p", { class: "muted" }, "3Dの部位をタップすると名前が出ます。"),
         h("button", { class: "primary sf-go", type: "button", onClick: findIt }, "断面図で探す ›"),
       );

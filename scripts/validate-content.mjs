@@ -500,9 +500,12 @@ const PlateLabel = z.union([z.string(), z.strictObject({
 const PlateArt = z.strictObject({
   // file: リポジトリの中の図（content/diagrams/）。自作の模式図（*.svg、license は「自作」、src・page はリポジトリのそのファイル）か、
   // Commons の図から文字を消して切り出したもの（*.png、scripts/diagrams/tissue-art.py が作る。src・page・license は元の図）
-  src: z.string().url(), page: z.string().url(), author: z.string().min(1), license: z.string().regex(/^CC BY(-SA)? \d\.\d( DE| JP)?$|^Public domain$|^自作$/),
-  file: z.string().regex(/^content\/diagrams\/[a-z0-9-]+\.(svg|png)$/).optional(),
-  licenseUrl: z.string().url(), changes: z.string().min(1), background: z.enum(["dark", "red", "white"]), flip: z.literal("v").optional(),
+  src: z.string().url(), page: z.string().url(), author: z.string().min(1), license: z.string().regex(/^CC BY(-SA)? \d\.\d( DE| JP)?$|^Public domain$|^自作$|^NLM の利用条件$/),
+  // asis の図は content/sections/（scripts/thigh/section.py など）の絵をそのまま使う。layers は同じ所を写した、切り替える絵
+  file: z.string().regex(/^content\/(diagrams\/[a-z0-9-]+\.(svg|png)|sections\/[a-z0-9-]+\.webp)$/).optional(),
+  asis: z.literal(true).optional(), firstLayer: z.string().min(1).optional(),
+  layers: z.array(z.strictObject({ id: z.string().regex(/^[a-z0-9]+$/), ja: z.string().min(1), file: z.string().regex(/^content\/sections\/[a-z0-9-]+\.webp$/) })).optional(),
+  licenseUrl: z.string().url(), changes: z.string().min(1), background: z.enum(["dark", "red", "white"]).optional(), flip: z.literal("v").optional(),
   erase: z.array(z.union([z.tuple([z.number(), z.number(), z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()])])).optional(), eraseWidth: z.number().optional(), white: z.number().int().min(200).max(254).optional(), blur: z.number().min(0.3).max(10).optional(),
   eraseBoxes: z.array(z.union([z.tuple([z.number(), z.number(), z.number(), z.number()]), z.tuple([z.number(), z.number(), z.number(), z.number(), z.string().regex(/^#[0-9a-f]{6}$/)])])).optional(), crop: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
   drop: z.array(z.string().min(1)).optional(), dropGroups: z.array(z.string().min(1)).optional(), recolor: z.record(z.string(), z.string()).optional(),
@@ -518,6 +521,7 @@ const Plate = z.strictObject({
   box: z.tuple([vec, vec]).optional(), frame: z.tuple([z.number(), z.number(), z.number(), z.number()]).optional(),
   colors: z.record(z.string(), z.string()).optional(), terms: z.array(z.string()).optional(), labels: z.array(PlateLabel),
 }).refine((plate) => plate.diagram || plate.view || plate.art, "平面図には view（描く向き）か art（元の図）か diagram（模式図）が要る")
+  .refine((plate) => !plate.art || plate.art.asis || plate.art.background, "元の図（art）には background（背景の色）が要る")
   .refine((plate) => !plate.art || plate.labels.every((label) => typeof label !== "string" && label.px), "元の図（art）のラベルには px（元の図のピクセル）が要る");
 const Organ = z.strictObject({
   id: z.string().regex(/^[a-z0-9-]+$/), ja: z.string().min(1), yomi: z.string().regex(/^[ぁ-ゖー]+$/), en: word, about: z.string().min(10),
@@ -545,6 +549,7 @@ for (const organ of organsParsed.success ? organsParsed.data.organs : []) {
     const entry = plateIndex.plates[plate.id];
     if (!entry) errors.push(`平面図 ${plate.id} が作られていません。node scripts/plates.mjs を実行してください`);
     else if (!fs.existsSync(path.join(ROOT, "public", entry.url))) errors.push(`平面図 ${plate.id} の画像がありません: ${entry.url}`);
+    else if ((entry.layers ?? []).some((layer) => !fs.existsSync(path.join(ROOT, "public", layer.url)))) errors.push(`平面図 ${plate.id} の切り替える絵がありません`);
     else for (const label of entry.labels) if (label.term && !seen.has(label.term)) errors.push(`平面図 ${plate.id}: 語が無い: ${label.term}`);
   }
 }

@@ -7,6 +7,7 @@ import type { CycleSpan } from "./motions";
 import type { MotionQuestion, Rng } from "./motion-quiz";
 import { sarcomereState, SARCOMERE_SPANS } from "./motion-models/sarcomere";
 import { birthState, FETAL_SPANS } from "./motion-models/fetal";
+import { cupula, headSpeed, VESTIBULAR_SPANS } from "./motion-models/vestibular";
 import { swallowState, SWALLOW_SPANS, SWALLOW_STEPS } from "./motion-models/swallow";
 
 export interface SchematicSpanText {
@@ -299,7 +300,75 @@ const swallowing: SchematicMotionInfo = {
   credit: "断面の形は BodyParts3D（© ライフサイエンス統合データベースセンター、CC BY 4.0）と Z-Anatomy（CC BY-SA 4.0）の立体を正中で切ったもの（喉頭・口蓋の一部はこのアプリで作った形）。動きは断面をなめらかにずらして作った模型で、咽頭期の動きは、嚥下の図でよく使う ①鼻咽腔閉鎖 ②舌背挙上 ③喉頭挙上 ④声門閉鎖 ⑤咽頭収縮 ⑥食道入口部開大 の順に始まるようにし（実際は 0.5〜1 秒の間にほぼ重なって起こる）、時間は引き延ばしています。",
 };
 
-export const SCHEMATIC_MOTIONS: SchematicMotionInfo[] = [muscleContraction, fetalCirculation, swallowing];
+// ---------------------------------------------------------------- 頭を回すと（半規管）
+
+const headTurn: SchematicMotionInfo = {
+  id: "head-turn", ja: "頭を回すと（半規管）", en: "semicircular canals and head rotation",
+  setup: "回転いすで回るときの、左右の内耳の模型です（透かした頭の中に、内耳を約5倍に拡大）。カメラは頭といっしょに回るので、外の輪（まわりの景色）が反対へ回って見えます。右に、半規管の根もと（膨大部）を大きくしてあります。実際には、回り続けて感じなくなるまで20秒前後かかりますが、ここでは短く縮めています。「見る」で頭の回し方を変えると、働く管が変わります。",
+  period: 8, speed: 0.5, unit: "1回",
+  spans: VESTIBULAR_SPANS,
+  text: {
+    rest: {
+      ja: "止まっている", note: "クプラはまっすぐ。前庭神経は、止まっているときも左右同じ頻度で信号を送り続けている。",
+      look: "右の拡大図の神経を、黄色い粒（信号）が一定の間隔で流れる。", why: "ふだんから信号を送っているので、増える（興奮）と減る（抑制）の両方で、回る向きを伝えられる。", focus: ["nerve", "cupula"],
+    },
+    start: {
+      ja: "回り始める", note: "頭（管の壁）が先に動き、中の内リンパは慣性で取り残される。頭から見ると液が反対へ押す形になり、クプラが曲がる。左へ回るなら、左の外側半規管が興奮し、右は抑制される。",
+      look: "半規管の色。赤＝興奮、青＝抑制。左右の対になる管は、いつも反対の色。", why: "左右の管が鏡の形に向き合っているので、同じ回転でクプラの曲がる向きが逆になる。脳は左右の差から向きを知る。", focus: ["left-lateral", "right-lateral", "cupula"],
+    },
+    steady: {
+      ja: "同じ速さで回り続ける", note: "内リンパが頭に追いつき、クプラは自分の弾性でまっすぐに戻る。目を閉じていると、回っている感じが消えていく。",
+      look: "頭は回り続けているのに、管の色が元に戻っていく。グラフでは「回る速さ」は高いまま、「クプラ」は下がる。", why: "半規管が感じるのは回る速さそのものではなく、速さの変化（回転の加速度）。", focus: ["cupula", "room"],
+    },
+    stop: {
+      ja: "止まる", note: "頭は止まるが、内リンパは慣性で流れ続ける。クプラは回り始めと反対へ曲がり、興奮と抑制が左右で入れかわる。",
+      look: "赤と青が、回り始めと入れかわる。", why: "止まるときの加速度は、回り始めと反対の向き。だから、反対へ回っているように感じる（目が回る）。", focus: ["left-lateral", "right-lateral", "cupula"],
+    },
+    after: {
+      ja: "落ち着く", note: "内リンパも止まり、クプラがまっすぐに戻る。回っている感じと、眼のゆれ（回転後眼振）がおさまる。",
+      look: "神経の粒の間隔が、ふだんの間隔へ戻る。", why: "脳は前庭からの信号を少し長く保つので、感じる時間はクプラが戻る時間より長い。", focus: ["nerve", "cupula"],
+    },
+  },
+  goals: [
+    "半規管が感じるのは「回る速さの変化」で、同じ速さで回り続けると感じなくなることを説明できる",
+    "頭を左へ回し始めたとき、左と右の外側半規管のどちらが興奮するかを言える",
+    "うなずく・首をかしげる向きで、働く半規管が変わることが分かる",
+  ],
+  points: [
+    "半規管＝回転の加速度。卵形嚢・球形嚢（耳石器）＝直線の加速度と頭の傾き",
+    "外側半規管は、頭を回した側が興奮する（左へ回す → 左が興奮、右が抑制）",
+    "うなずく向き＝左右の前半規管が興奮し、後半規管が抑制される。上を向く向きはその反対",
+    "左の前半規管と右の後半規管（右の前と左の後ろも）は、ほぼ同じ面にある対",
+    "外側半規管は卵形嚢へ向かう流れで、前・後半規管は卵形嚢から離れる流れで興奮する",
+    "前庭動眼反射: 頭が動くと眼が反対へ動き、見ているものがぶれない",
+  ],
+  related: ["semicircular-canals", "lateral-semicircular-canal", "anterior-semicircular-canal", "posterior-semicircular-canal", "ampullary-crest", "utricle", "vestibular-nerve", "vestibular-nuclei"],
+  facts: [
+    ["クプラが戻る時間", "時定数 約4〜7秒"],
+    ["回っている感じが消えるまで", "時定数 約15〜20秒（脳が信号を長く保つ）"],
+  ],
+  marks: [
+    { color: "#ff4b26", label: "興奮している半規管（神経の信号がふえる）" },
+    { color: "#3f5fb8", label: "抑制されている半規管（信号がへる）" },
+    { color: "#7fdbff", label: "内リンパ（動きは大げさにしてある。実際のずれはごくわずか）" },
+    { color: "#ffd133", label: "前庭神経の信号。間隔が短いほど頻度が高い" },
+  ],
+  series: [
+    { label: "速さ", legend: "頭の回る速さ", color: "#8a6d1f", value: headSpeed, min: -0.1, max: 1.1 },
+    { label: "クプラ", legend: "クプラの曲がり（上＝回り始めの向き）", color: "#1f7f99", value: cupula, min: -1.1, max: 1.1 },
+  ],
+  questions: [
+    { span: "start", prompt: "頭を左へ回し始めたとき、興奮するのは？", choices: ["左の外側半規管", "右の外側半規管", "左の卵形嚢", "右の前半規管"], explain: "外側半規管は、頭を回した側が興奮する。反対側の外側半規管は抑制される。" },
+    { span: "steady", prompt: "同じ速さで回り続けると、回っている感じが消えるのはなぜ？", choices: ["内リンパが頭に追いつき、クプラがまっすぐに戻るから", "有毛細胞が疲れて壊れるから", "内リンパが無くなるから", "前庭神経が切れるから"], explain: "半規管は回る速さの変化を感じる。速さが変わらなければ、クプラは自分の弾性で戻る。" },
+    { span: "stop", prompt: "回転いすが急に止まったとき、感じるのは？", choices: ["反対へ回っている感じ", "同じ向きへもっと速く回る感じ", "まっすぐ落ちる感じ", "何も感じない"], explain: "内リンパが流れ続けてクプラを反対へ曲げるので、反対へ回っているように感じる。" },
+    { span: "rest", prompt: "回転の加速度を感じる、半規管の根もとの感覚器は？", choices: ["膨大部稜", "平衡斑", "コルチ器", "耳石"], explain: "膨大部稜の有毛細胞が、クプラの曲がりを感じる。平衡斑は卵形嚢・球形嚢にあり、直線の加速度と傾きを感じる。" },
+    { span: "start", prompt: "クプラを曲げる内リンパの流れは、なぜ起こる？", choices: ["頭が動いても、内リンパが慣性で取り残されるから", "有毛細胞が内リンパを吐き出すから", "血圧が上がるから", "鼓膜の振動が伝わるから"], explain: "管の壁は頭といっしょに動くが、中の液は慣性で遅れる。そのずれがクプラを押す。" },
+    { span: "after", prompt: "頭が動いても見ているものがぶれないよう、眼を反対へ動かす反射は？", choices: ["前庭動眼反射", "対光反射", "角膜反射", "伸張反射"], explain: "半規管の信号が前庭神経核から眼を動かす神経の核へ伝わり、眼が頭と反対へ動く。" },
+  ],
+  credit: "内耳の形は IE-Map（Ahmadi ほか、Scientific Reports 2021、CC BY 4.0。63人の MRI の平均）を軽くし、左右に置いたもの。半規管の面の向きは、文献の平均的な向き（Della Santina ほか、JARO 2005）におおよそ合わせて回してあります。どの管が働くかは、頭の回転の軸と管の軸から計算しています。頭・クプラの拡大図・時間は模式です。",
+};
+
+export const SCHEMATIC_MOTIONS: SchematicMotionInfo[] = [muscleContraction, fetalCirculation, swallowing, headTurn];
 export const schematicMotionById = new Map(SCHEMATIC_MOTIONS.map((m) => [m.id, m]));
 
 // ---------------------------------------------------------------- 確かめる

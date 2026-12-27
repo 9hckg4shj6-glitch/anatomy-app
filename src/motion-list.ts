@@ -51,4 +51,9 @@ export const MOTIONS: MotionItem[] = [
     lead: "サルコメアの中で、ミオシン頭部がアクチンをたぐり寄せて筋が縮む。Ca²⁺・トロポニン・ATP の役割と、A帯・I帯・H帯の変化。",
     icon: `<path d="M3 6v12M21 6v12"/><path d="M3 9h7M3 15h7M14 9h7M14 15h7"/><path d="M8 12h8"/>`,
   },
+  {
+    id: "head-turn", ja: "頭を回すと（半規管）", en: "semicircular canals and head rotation", color: "#3c8f8c",
+    lead: "回り始め・回り続ける・止まる、のどこで半規管が働くか。左へ回すと左が興奮し、止まると入れかわる「目が回る」しくみ。",
+    icon: `<path d="M9 13a4 4 0 1 1 4-4"/><path d="M13 9a4 4 0 1 1-1 5"/><circle cx="10" cy="15" r="2.4"/><path d="M4 19c4 3 12 3 16-1"/><path d="m20.5 21 0-3.5-3.5 0"/>`,
+  },
 ];

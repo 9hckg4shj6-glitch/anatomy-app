@@ -29,6 +29,7 @@ const SHOTS = [
   { id: "muscle-contraction", span: 4, crop: 0.95 },
   { id: "fetal-circulation", span: 2, crop: 0.95 },
   { id: "swallowing", span: 3, crop: 0.95 },
+  { id: "head-turn", span: 2, crop: 0.95 },
   // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
   ...["elbow-flex", "elbow-ext", "shoulder-abd", "shoulder-flex", "shoulder-ext", "shoulder-rot", "forearm-rot", "wrist-ext", "grip",
     "hip-flex", "hip-abd", "squat", "knee-ext", "knee-flex", "heel-raise", "ankle-df",

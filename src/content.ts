@@ -306,11 +306,14 @@ export interface PlateArt {
   license: string;
   licenseUrl: string;
   changes: string;
+  /** 絵を切り替えられる図（写真・CT・色分け）で、1枚目の絵の名前（ほかの絵は PlateIndex の layers） */
+  firstLayer?: string;
 }
 
 /** scripts/plates.mjs が書き出す public/plates/index.json。ラベルの at は画像の幅・高さに対する 0〜1 */
 export interface PlateIndex {
-  plates: Record<string, { url: string; w: number; h: number; labels: PlateLabel[] }>;
+  /** layers は同じ所を同じ大きさで写した、切り替える絵（大腿の横断の CT・色分け） */
+  plates: Record<string, { url: string; w: number; h: number; labels: PlateLabel[]; layers?: { id: string; ja: string; url: string }[] }>;
 }
 
 export interface PlateLabel {

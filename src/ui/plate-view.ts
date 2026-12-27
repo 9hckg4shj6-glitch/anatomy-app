@@ -79,6 +79,8 @@ export interface PlateDrawing {
    * （3Dで見た場所を断面図で探す。src/ui/section-find.ts）
    */
   view?: readonly [number, number, number, number];
+  /** 切り替えて見せる絵（entry.layers の url）。無ければ1枚目の絵 */
+  url?: string;
   /** 広い画面でも名前の列を作らず、図に番号だけを置く（図の上を指して答えるとき） */
   numbersOnly?: boolean;
 }
@@ -106,7 +108,7 @@ export function drawPlate(layer: HTMLElement, paper: HTMLElement, d: PlateDrawin
   const box = `left:${left}px;top:${imgTop}px;width:${imgW}px;height:${imgH}px${clip}`;
   // 平面図は開いたときに保存する（はじめに全部は保存しない。vite.config.ts）。まだ保存していない図をオフラインで開いたときは、そう伝える
   const img = h("img", {
-    class: "plate-image", src: `${import.meta.env.BASE_URL}${entry.url}`, alt: spec.title, style: box,
+    class: "plate-image", src: `${import.meta.env.BASE_URL}${d.url ?? entry.url}`, alt: spec.title, style: box,
     onError: () => img.replaceWith(h("div", { class: "plate-image plate-missing", style: box }, "図を読み込めませんでした。オフラインのときは、一度開いた図だけを見られます")),
   });
   const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");

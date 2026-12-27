@@ -10,6 +10,7 @@ import { motionPlayer, sceneFor, type AppContext } from "./context";
 import { lessonMinutes } from "./home";
 import { nextLesson } from "./lessons";
 import { plateOverlay } from "./plate-view";
+import { angleBar, clearAngles } from "./angle-bar";
 import { ask, showPanel } from "./quiz";
 import { termCard } from "./term-card";
 import { noteText } from "../en-notes";
@@ -46,8 +47,9 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
     const term = list[i];
     // 学ぶ語を強調し、まわりは半透明にする（基本の用語の図は骨格を手がかりに見るので、まわりも見せる）
     viewer.highlight([term.id], { isolate: !term.figure });
-    viewer.focus(term.id, 3.2);
     viewer.setLabel(term.id, term.ja);
+    // 前 → 横 → 見やすい向きの順に見せる（3Dに触れるか、向きのボタンを押すと止まる。src/ui/angle-bar.ts）
+    if (!angleBar(ctx, term, { tour: true })) viewer.focus(term.id, 3.2);
     if (term.plate || term.seePlate) void plates.show(term, { names: true, mark: true });
     else plates.hide();
     ctx.hint("");
@@ -65,6 +67,7 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
     );
     next.focus({ preventScroll: true });
     const step = await turnPage(signal, back, next, skip);
+    clearAngles();
     if (step === 0) break;
     i += step;
   }
@@ -83,6 +86,7 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   // 学習の記録を、端末の空きが減ったときなどにブラウザが消さないようにする（ホーム画面に追加した PWA は多くが自動で認められる）
   void navigator.storage?.persist?.().catch(() => false);
 
+  clearAngles();
   viewer.setLabel(null);
   viewer.highlight(unit.terms.map((term) => term.id), { isolate: !unit.terms.some((term) => term.figure) });
   viewer.overview();

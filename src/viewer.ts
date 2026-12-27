@@ -1,4 +1,5 @@
 import * as THREE from "three";
+import { orbitAngle, orbitBetween } from "./orbit-path";
 import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
@@ -864,7 +865,7 @@ export class AnatomyViewer {
   private frameGap = 0;
   private lastRender = 0;
   private showSeq = 0;
-  private tween: { from: [THREE.Vector3, THREE.Vector3]; to: [THREE.Vector3, THREE.Vector3]; start: number } | null = null;
+  private tween: { from: [THREE.Vector3, THREE.Vector3]; to: [THREE.Vector3, THREE.Vector3]; start: number; duration: number } | null = null;
   /** アプリが最後に決めた視点（注視点・カメラの位置）。回して迷ったら「視点を戻す」でここへ戻る */
   private homeView: [THREE.Vector3, THREE.Vector3] | null = null;
   /** 「視点を戻す」ボタン。自分で回したり拡大したりしたときだけ出す */
@@ -2379,10 +2380,13 @@ export class AnatomyViewer {
       this.dirty = true;
       return;
     }
+    const turn = orbitAngle(this.camera.position.clone().sub(this.controls.target).toArray(), position.clone().sub(target).toArray());
     this.tween = {
       from: [this.controls.target.clone(), this.camera.position.clone()],
       to: [target, position],
       start: performance.now(),
+      // 大きく回り込むときは、向きの変化を目で追えるように少しゆっくり（45度までは今までどおり 0.45秒、真後ろへは 0.9秒）
+      duration: 450 + 450 * Math.max(0, Math.min(1, (turn - Math.PI / 4) / (Math.PI * 0.75))),
     };
   }
 
@@ -4275,10 +4279,13 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private frame(): void {
     const now = performance.now();
     if (this.tween) {
-      const t = Math.min(1, (performance.now() - this.tween.start) / 450);
+      const t = Math.min(1, (performance.now() - this.tween.start) / this.tween.duration);
       const ease = 1 - (1 - t) ** 3;
-      this.controls.target.lerpVectors(this.tween.from[0], this.tween.to[0], ease);
-      this.camera.position.lerpVectors(this.tween.from[1], this.tween.to[1], ease);
+      const { from, to } = this.tween;
+      this.controls.target.lerpVectors(from[0], to[0], ease);
+      // 体のまわりを回り込んで移る（まっすぐ移ると、前から後ろへ行くときに体の中を通り抜ける。src/orbit-path.ts）
+      if (t === 1) this.camera.position.copy(to[1]);
+      else this.camera.position.fromArray(orbitBetween(from[1].clone().sub(from[0]).toArray(), to[1].clone().sub(to[0]).toArray(), ease)).add(this.controls.target);
       if (t === 1) this.tween = null;
       this.dirty = true;
     }

@@ -35,6 +35,7 @@ import { AnatomyViewer } from "./viewer";
 import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-version";
 import { hideSplash, watchTheme } from "./theme";
 import { startPhraseBreaks } from "./phrase";
+import { watchFigureLinks } from "./ui/figure-grow";
 
 // 画面の明るさ（設定の「画面の明るさ」。端末に合わせるときは端末の切りかえも追う）
 watchTheme();
@@ -55,8 +56,8 @@ const APP_NAME = "からだ見聞録";
 const PAGES: Record<string, [title: string, href: string]> = {
   study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["しくみを体験", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
-  exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
-  progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
+  exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], embryo: ["胚の育ち", "#/embryo"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
+  progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], trace: ["なぞって描く", "#/trace"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
 /** 下のタブ（今日・学ぶ・調べる・3D模型・記録）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
@@ -67,8 +68,8 @@ const TABS: Record<string, [label: string, href: string]> = {
   today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
 };
 const TAB_OF: Record<string, string> = {
-  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study",
-  play: "study", journey: "study", cut: "study", motions: "study",
+  study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study", trace: "study",
+  play: "study", journey: "study", cut: "study", motions: "study", embryo: "study",
   look: "look", explore: "look", ecg: "look", clinical: "look",
   model: "model",
   records: "records", progress: "records", specimen: "records",
@@ -217,6 +218,8 @@ startServiceWorker();
 void checkForUpdate();
 // 日本語の見出し・ボタンを文節で改行する（src/phrase.ts。BudouX は初めの表示のあとに読む）
 startPhraseBreaks();
+// 平面図の小さな絵を押すと、その絵が大きな図になって開く（src/ui/figure-grow.ts）
+watchFigureLinks(stage);
 // iOS の Safari は、どこかに touchstart が無いと押している間の :active が付かない（押した手ごたえ。src/polish.css）
 document.addEventListener("touchstart", () => {}, { passive: true });
 document.addEventListener("visibilitychange", () => {
@@ -339,7 +342,7 @@ async function boot(): Promise<void> {
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
     // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
     const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor|drill)/.test(arg));
-    layout.classList.toggle("is-motion", name === "motions" || ecg3d);
+    layout.classList.toggle("is-motion", name === "motions" || (name === "embryo" && arg !== "quiz") || ecg3d);
     viewer.hideCompass(!PAGES[name] || name === "start" || name === "specimen");
     showCrumbs(name);
     // 3Dを動かして見る画面（レッスン・図鑑・3D模型）を初めて開いたときに、右上の ⤢・?・向きの目印の説明を出す（src/ui/stage-tip.ts）。
@@ -372,11 +375,15 @@ async function boot(): Promise<void> {
       else if (name === "organs") await (await import("./ui/organs")).organScreen(ctx, arg);
       else if (name === "cut") await (await import("./ui/nerve-cut")).nerveCutScreen(ctx, arg);
       else if (name === "journey") await (await import("./ui/journey")).journeyScreen(ctx, arg);
+      // 胚の育ち（受精から4〜8週の本物の胚の3D。docs/使えそうな素材とUI.md の⑤）
+      else if (name === "embryo") await (await import("./ui/embryo")).embryoScreen(ctx, arg);
       else if (name === "exam") await (await loadExam()).ui.exam(ctx, arg);
       // 骨学の学習（学ぶの中。骨を回して形と名前を覚える。開いたときに読む別のファイル。骨学試験には頼らない。docs/骨学の学習.md）
       else if (name === "osteology") await (await import("./ui/osteology")).osteologyScreen(ctx, arg);
       else if (name === "progress") await progress(ctx);
       else if (name === "specimen") await specimenScreen(ctx);
+      // なぞって描く（手本をなぞる→うすい手本→手本なし→くらべる。docs/使えそうな素材とUI.md の⑦）
+      else if (name === "trace") await (await import("./ui/trace")).traceScreen(ctx, arg);
       else if (name === "print") await (await import("./ui/print")).printScreen(ctx, arg);
       else if (name === "settings") await settingsScreen(ctx, arg);
       else if (name === "guide") (await import("./ui/guide")).guide(ctx, arg);

@@ -1,0 +1,109 @@
+{
+ "_": "なぞって描く（#/trace、src/ui/trace.ts）の手本のうち、BodyParts3D から描くもの。node scripts/plates.mjs --trace で public/plates/trace-<ID>.<ハッシュ>.webp と content/trace-art.json を作る",
+ "drawings": [
+  {
+   "id": "skull-front",
+   "view": {
+    "f": [
+     0,
+     0,
+     -1
+    ],
+    "u": [
+     0,
+     1,
+     0
+    ]
+   },
+   "terms": [
+    "frontal-bone",
+    "parietal-bone",
+    "temporal-bone",
+    "occipital-bone",
+    "sphenoid-bone",
+    "ethmoid-bone",
+    "maxilla",
+    "zygomatic-bone",
+    "nasal-bone",
+    "lacrimal-bone",
+    "vomer",
+    "inferior-nasal-concha",
+    "palatine-bone",
+    "mandible",
+    "incisors",
+    "canines",
+    "premolars",
+    "molars"
+   ],
+   "colors": {
+    "frontal-bone": "#e9dcc0",
+    "parietal-bone": "#e9dcc0",
+    "temporal-bone": "#e9dcc0",
+    "occipital-bone": "#e9dcc0",
+    "sphenoid-bone": "#e9dcc0",
+    "ethmoid-bone": "#e9dcc0",
+    "maxilla": "#e9dcc0",
+    "zygomatic-bone": "#e9dcc0",
+    "nasal-bone": "#e9dcc0",
+    "lacrimal-bone": "#e9dcc0",
+    "vomer": "#e9dcc0",
+    "inferior-nasal-concha": "#e9dcc0",
+    "palatine-bone": "#e9dcc0",
+    "mandible": "#e9dcc0",
+    "incisors": "#fbf7ea",
+    "canines": "#fbf7ea",
+    "premolars": "#fbf7ea",
+    "molars": "#fbf7ea"
+   }
+  },
+  {
+   "id": "skull-side",
+   "view": {
+    "f": [
+     -1,
+     0,
+     0
+    ],
+    "u": [
+     0,
+     1,
+     0
+    ]
+   },
+   "terms": [
+    "frontal-bone",
+    "parietal-bone",
+    "temporal-bone",
+    "occipital-bone",
+    "sphenoid-bone",
+    "ethmoid-bone",
+    "maxilla",
+    "zygomatic-bone",
+    "nasal-bone",
+    "lacrimal-bone",
+    "mandible",
+    "incisors",
+    "canines",
+    "premolars",
+    "molars"
+   ],
+   "colors": {
+    "frontal-bone": "#e9dcc0",
+    "parietal-bone": "#e9dcc0",
+    "temporal-bone": "#e9dcc0",
+    "occipital-bone": "#e9dcc0",
+    "sphenoid-bone": "#e9dcc0",
+    "ethmoid-bone": "#e9dcc0",
+    "maxilla": "#e9dcc0",
+    "zygomatic-bone": "#e9dcc0",
+    "nasal-bone": "#e9dcc0",
+    "lacrimal-bone": "#e9dcc0",
+    "mandible": "#e9dcc0",
+    "incisors": "#fbf7ea",
+    "canines": "#fbf7ea",
+    "premolars": "#fbf7ea",
+    "molars": "#fbf7ea"
+   }
+  }
+ ]
+}

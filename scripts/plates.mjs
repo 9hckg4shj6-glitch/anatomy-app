@@ -3,6 +3,7 @@
 // なめらかな陰影・部品の境と輪郭の線・切り口の平らな塗りで描き、ラベルの指す点（語の見えている所の真ん中、骨・器官の部位はピン）を求める。
 // 出力: public/plates/<図ID>.<ハッシュ>.webp と public/plates/index.json（画像の大きさ・ラベルの点 0〜1）。
 // 使い方: node scripts/plates.mjs [図ID…]（無ければ全部）。--check を付けると、ラベルの点に印を付けた確認画像を data-raw/plate-check/ に書く。
+// --trace は、なぞって描く（#/trace）の手本だけを content/trace.json の向きと語から描く（ほかの平面図は作らない）
 // --audit を付けると、元の図から作る図の欠け（捨てた大きな塊・背景として抜けた薄い色・図の外を指すラベル）を data-raw/plate-audit/ に書く
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -21,6 +22,7 @@ const PAPER = [251, 248, 241];
 const args = process.argv.slice(2);
 const check = args.includes("--check");
 const audit = args.includes("--audit");
+const trace = args.includes("--trace");
 const only = new Set(args.filter((a) => !a.startsWith("--")));
 
 const organs = JSON.parse(fs.readFileSync(path.join(ROOT, "content/organs.json"), "utf8")).organs;
@@ -595,17 +597,62 @@ async function writeCheck(id, pixels, W, H, labels) {
   await sharp(pixels, { raw: { width: W, height: H, channels: 3 } }).composite([{ input: Buffer.from(svg) }]).png().toFile(path.join(CHECK, `${id}.png`));
 }
 
-async function writePlate(plate, { W, H, pixels, labels }, quality) {
+/**
+ * 出来上がった図をそのまま使う平面図（art.asis）。同じ所を同じ大きさで写した何枚か（art.layers: 写真・CT・色分け）を持ち、
+ * 画面で切り替える。1枚目が図の顔（一覧の小さい絵・印刷・レッスン）になる。ラベルの px はその図のピクセル
+ */
+async function asisPlate(plate) {
+  const art = plate.art;
+  const { width, height } = await sharp(path.join(ROOT, art.file)).metadata();
+  const scale = Math.min(1, ART_SIZE / Math.max(width, height));
+  const W = Math.round(width * scale), H = Math.round(height * scale);
+  const read = (file) => sharp(path.join(ROOT, file)).removeAlpha().resize(W, H).raw().toBuffer();
+  const labels = plate.labels.map(({ px, ...rest }) => ({ at: [+(px[0] / width).toFixed(4), +(px[1] / height).toFixed(4)], ...rest }));
+  const layers = [];
+  for (const layer of art.layers ?? []) {
+    const size = await sharp(path.join(ROOT, layer.file)).metadata();
+    if (size.width !== width || size.height !== height) throw new Error(`${plate.id}: ${layer.file} の大きさが ${art.file} と違います`);
+    layers.push({ id: layer.id, ja: layer.ja, pixels: await read(layer.file) });
+  }
+  return { W, H, pixels: await read(art.file), labels, layers };
+}
+
+async function writePlate(plate, { W, H, pixels, labels, layers }, quality) {
   const webp = await sharp(pixels, { raw: { width: W, height: H, channels: 3 } }).webp({ quality }).toBuffer();
   const hash = createHash("sha1").update(webp).digest("hex").slice(0, 10);
   for (const old of fs.readdirSync(OUT)) if (old.startsWith(`${plate.id}.`) && old.endsWith(".webp")) fs.rmSync(path.join(OUT, old));
   fs.writeFileSync(path.join(OUT, `${plate.id}.${hash}.webp`), webp);
   index.plates[plate.id] = { url: `plates/${plate.id}.${hash}.webp`, w: W, h: H, labels };
+  // 切り替える絵（<図ID>--<層のID>.<ハッシュ>.webp）
+  if (layers?.length) {
+    for (const old of fs.readdirSync(OUT)) if (old.startsWith(`${plate.id}--`) && old.endsWith(".webp")) fs.rmSync(path.join(OUT, old));
+    index.plates[plate.id].layers = [];
+    for (const layer of layers) {
+      const data = await sharp(layer.pixels, { raw: { width: W, height: H, channels: 3 } }).webp({ quality }).toBuffer();
+      const url = `plates/${plate.id}--${layer.id}.${createHash("sha1").update(data).digest("hex").slice(0, 10)}.webp`;
+      fs.writeFileSync(path.join(ROOT, "public", url), data);
+      index.plates[plate.id].layers.push({ id: layer.id, ja: layer.ja, url });
+    }
+  }
   console.log(`${plate.id}: ${W}×${H} ${(webp.length / 1024).toFixed(0)}KB ラベル${labels.length}`);
   if (check) await writeCheck(plate.id, pixels, W, H, labels);
 }
 
 fs.mkdirSync(OUT, { recursive: true });
+if (trace) {
+  const art = {};
+  for (const drawing of JSON.parse(fs.readFileSync(path.join(ROOT, "content/trace.json"), "utf8")).drawings) {
+    const { W, H, pixels } = render(drawing, drawList(drawing.terms, drawing), [[-9, -9, -9], [9, 9, 9]], new Set());
+    const webp = await sharp(pixels, { raw: { width: W, height: H, channels: 3 } }).webp({ quality: 86 }).toBuffer();
+    for (const old of fs.readdirSync(OUT)) if (old.startsWith(`trace-${drawing.id}.`)) fs.rmSync(path.join(OUT, old));
+    const url = `plates/trace-${drawing.id}.${createHash("sha1").update(webp).digest("hex").slice(0, 10)}.webp`;
+    fs.writeFileSync(path.join(ROOT, "public", url), webp);
+    art[drawing.id] = { url, w: W, h: H };
+    console.log(`${drawing.id}: ${W}×${H} ${(webp.length / 1024).toFixed(0)}KB`);
+  }
+  fs.writeFileSync(path.join(ROOT, "content/trace-art.json"), `${JSON.stringify(art, null, 1)}\n`);
+  process.exit(0);
+}
 const indexFile = path.join(OUT, "index.json");
 const index = fs.existsSync(indexFile) ? JSON.parse(fs.readFileSync(indexFile, "utf8")) : { plates: {} };
 for (const organ of organs) {
@@ -613,7 +660,7 @@ for (const organ of organs) {
   for (const plate of organ.plates ?? []) {
     if (only.size && !only.has(plate.id)) continue;
     if (plate.art) {
-      await writePlate(plate, await artPlate(plate), 84);
+      await writePlate(plate, plate.art.asis ? await asisPlate(plate) : await artPlate(plate), 84);
       continue;
     }
     if (!plate.view) continue; // 模式図（SVG を手で描いたもの）は描かない

@@ -20,6 +20,7 @@ import { schematicScene } from "./schematic-scene";
 import { buildSarcomere } from "../motion-models/sarcomere";
 import { buildFetal } from "../motion-models/fetal";
 import { buildSwallow } from "../motion-models/swallow";
+import { buildVestibular } from "../motion-models/vestibular";
 import type { SchematicModel } from "../motion-models/schematic";
 
 /** 新しい模型の動きの模型を作る関数（src/motion-models/） */
@@ -27,6 +28,7 @@ const SCHEMATIC_BUILDERS: Record<string, () => SchematicModel> = {
   "muscle-contraction": buildSarcomere,
   "fetal-circulation": buildFetal,
   swallowing: buildSwallow,
+  "head-turn": buildVestibular,
 };
 import { segmented } from "./settings-kit";
 import { itemRow } from "./study-hub";

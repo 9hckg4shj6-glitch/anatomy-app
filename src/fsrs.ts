@@ -1,48 +1,75 @@
-import { Rating, State, createEmptyCard, fsrs, type Card as FsrsCard, type Grade } from "ts-fsrs";
+import { dateChrono, defineScheduler, Rating, State, type Grade } from "ts-fsrs";
+import {
+  schedulerDesiredRetentionMiddleware, schedulerFuzzingMiddleware, schedulerLearningStepsMiddleware, schedulerMaximumIntervalMiddleware,
+  schedulerMonotonicIntervalMiddleware, schedulerScheduledDaysMiddleware, schedulerStatsMiddleware,
+} from "ts-fsrs/middlewares";
+import { FSRS6Model, migrateFSRS6Parameters } from "ts-fsrs/models/fsrs-6";
 import { db, nowIso, type Facet, type ReviewEvent, type StoredSchedule } from "./db";
 
-// 基礎医学演習アプリ（src/fsrs.ts）と同じ設定
-const scheduler = fsrs({
-  request_retention: 0.9,
-  maximum_interval: 36500,
-  enable_fuzz: true,
-  enable_short_term: true,
-  learning_steps: ["1m", "10m"],
-  relearning_steps: ["10m"],
-});
+/**
+ * 復習の間隔の計算。ts-fsrs は 6 に上げたが（2026-12-27）、計算の型は今までと同じ FSRS-6 のまま
+ * （6 の初めの設定の FSRS-7 は覚え具合の形が違い、今の記録をそのまま使えない。移すときは全部の復習の記録から計算し直す。
+ * docs/使えそうな素材とUI.md 4章）。値は基礎医学演習アプリ（src/fsrs.ts）と同じ。並べる順も移行の説明どおり（間隔の部品は順番で結果が変わる）
+ */
+const scheduler = defineScheduler({ model: FSRS6Model, chrono: dateChrono })
+  .use(schedulerDesiredRetentionMiddleware)
+  .use(schedulerFuzzingMiddleware)
+  .use(schedulerStatsMiddleware)
+  .use(schedulerScheduledDaysMiddleware)
+  .use(schedulerLearningStepsMiddleware)
+  .use(schedulerMaximumIntervalMiddleware)
+  .use(schedulerMonotonicIntervalMiddleware)
+  .create({
+    config: {
+      weights: migrateFSRS6Parameters(),
+      fractionalDays: false,
+      enableShortTerm: true,
+      numRelearningSteps: 1,
+      desiredRetention: 0.9,
+      learningSteps: ["1m", "10m"],
+      relearningSteps: ["10m"],
+      enableFuzz: true,
+      maximumInterval: 36500,
+      clearStatsOnForget: false,
+    },
+  });
 
 export { Rating, State };
 
+type FsrsCard = ReturnType<typeof scheduler.newCard>;
+
 export function storedToCard(card: StoredSchedule): FsrsCard {
   return {
-    due: new Date(card.due),
+    cardId: card.cardId,
+    dueAt: new Date(card.due),
+    lastReviewAt: card.lastReview ? new Date(card.lastReview) : null,
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsed_days: card.elapsedDays,
-    scheduled_days: card.scheduledDays,
-    learning_steps: card.learningSteps,
+    scheduledDays: card.scheduledDays,
+    learningStep: card.learningSteps,
     reps: card.reps,
     lapses: card.lapses,
-    state: card.state,
-    last_review: card.lastReview ? new Date(card.lastReview) : undefined,
+    state: card.state as State,
+    scheduleStatus: card.state === State.New ? "new" : card.state === State.Review ? "review" : "learning",
   };
 }
 
-export function cardToStored(termId: string, facet: Facet, card: FsrsCard): StoredSchedule {
+/** elapsedDays は前の復習から今回までの日数（計算には使わない。今までの記録・同期の形のまま残す） */
+export function cardToStored(termId: string, facet: Facet, card: FsrsCard, elapsedDays = 0): StoredSchedule {
   return {
     cardId: `${termId}:${facet}`,
     termId,
     facet,
-    due: card.due.toISOString(),
+    due: card.dueAt.toISOString(),
     stability: card.stability,
     difficulty: card.difficulty,
-    elapsedDays: card.elapsed_days,
-    scheduledDays: card.scheduled_days,
-    learningSteps: card.learning_steps,
+    elapsedDays,
+    scheduledDays: card.scheduledDays,
+    learningSteps: card.learningStep,
     reps: card.reps,
     lapses: card.lapses,
     state: card.state,
-    lastReview: card.last_review?.toISOString() ?? null,
+    lastReview: card.lastReviewAt?.toISOString() ?? null,
     updatedAt: nowIso(),
   };
 }
@@ -54,10 +81,11 @@ export function nextSchedule(
   rating: Grade,
   at = new Date(),
 ): StoredSchedule {
-  const card = previous ? storedToCard(previous) : createEmptyCard(at);
-  // 端末の時計ずれで最終復習が未来だと next() が例外を投げるので、その場合は今を最終復習とみなす
-  if (card.last_review && card.last_review.getTime() > at.getTime()) card.last_review = at;
-  return cardToStored(termId, facet, scheduler.next(card, at, rating).card);
+  const card = previous ? storedToCard(previous) : scheduler.newCard({ now: at, cardId: `${termId}:${facet}` });
+  // 端末の時計ずれで最終復習が未来だと計算できないので、その場合は今を最終復習とみなす
+  if (card.lastReviewAt && card.lastReviewAt.getTime() > at.getTime()) card.lastReviewAt = at;
+  const elapsed = card.lastReviewAt ? scheduler.chrono.difference(card.lastReviewAt, at) : 0;
+  return cardToStored(termId, facet, scheduler.review({ card, now: at, grade: rating }).card, elapsed);
 }
 
 /**
@@ -149,7 +177,9 @@ async function writeReview(
 /** 今この時点で思い出せる確率（0〜1）。一度も解いていなければ null。 */
 export function retrievability(schedule: StoredSchedule | undefined, at = new Date()): number | null {
   if (!schedule || schedule.state === State.New || !schedule.lastReview) return null;
-  return scheduler.get_retrievability(storedToCard(schedule), at, false) as number;
+  // 経った日数は24時間ごとに数える（日付の境目では数えない。1時間前に解いた語が、日付が変わっただけで「忘れそう」にならないように）
+  const days = Math.max(0, Math.floor((at.getTime() - new Date(schedule.lastReview).getTime()) / 86_400_000));
+  return scheduler.model.forgettingCurve(storedToCard(schedule), days);
 }
 
 /** 次の復習までを「10分後」「3日後」のように */

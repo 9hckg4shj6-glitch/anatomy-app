@@ -117,3 +117,69 @@
 }
 @keyframes result-in { from { opacity: 0; scale: 0.96; } }
 @keyframes result-shake { 20% { translate: -5px 0; } 45% { translate: 4px 0; } 70% { translate: -2px 0; } }
+
+/* ---------------------------------------------------------------- 画面のつなぎ */
+/* 押した平面図の小さな絵の写し（src/ui/figure-grow.ts）。大きな図の所まで動いて消える */
+.figure-grow {
+  position: fixed; z-index: 900; margin: 0; pointer-events: none; transform-origin: 0 0; object-fit: cover;
+  border-radius: 6px; background: #fbf8f0; will-change: transform, opacity;
+}
+
+/* ---------------------------------------------------------------- 見る向き（src/ui/angle-bar.ts） */
+.angle-bar { display: flex; flex-wrap: nowrap; gap: 6px; }
+.panel .angle-bar { flex-wrap: wrap; margin: 0 0 12px; }
+
+/* 平面図の絵の切り替え（写真・CT・色分け。src/ui/organs.ts） */
+.plate-views { display: inline-flex; gap: 2px; padding: 2px; border-radius: 999px; background: var(--surface); box-shadow: 0 1px 3px rgb(0 0 0 / 0.14); }
+.plate-views .chip { border-color: transparent; }
+.plate-views .chip:not(.on) { background: none; }
+
+/* 胚の育ち（#/embryo。src/ui/embryo.ts） */
+.embryo-slider { margin: 10px 0 14px; }
+.embryo-range { width: 100%; margin: 0; min-height: 32px; accent-color: var(--accent); }
+.embryo-ticks { display: flex; justify-content: space-between; gap: 2px; }
+.embryo-ticks button { flex: 1; min-width: 0; min-height: 36px; padding: 2px 0; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
+.embryo-ticks button.on { color: var(--ink); font-weight: 700; background: var(--surface); }
+.embryo-week { margin: 0; font-size: 20px; font-weight: 700; }
+.embryo-week small { font-size: 14px; font-weight: 500; color: var(--muted); }
+.embryo-size { margin: 2px 0 10px; font-variant-numeric: tabular-nums; }
+.embryo-size small { color: var(--muted); }
+.embryo-marks { margin: 0; }
+.embryo-marks dt { margin-top: 10px; font-weight: 700; }
+.embryo-marks dt .en { margin-left: 8px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.embryo-marks dd { margin: 2px 0 0; }
+.embryo-plates { margin: 0; padding: 0; list-style: none; }
+.embryo-plates a { display: block; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.embryo-link { margin: 8px 0; }
+
+/* なぞって描く（#/trace。src/ui/trace.ts） */
+.trace-paper { position: absolute; inset: 52px 8px 56px; width: calc(100% - 16px); height: calc(100% - 108px); touch-action: none; user-select: none; -webkit-user-select: none; cursor: crosshair; }
+.trace-paper image { pointer-events: none; transition: opacity 0.15s; }
+.trace-inks { position: absolute; left: calc(8px + var(--safe-left)); right: calc(8px + var(--safe-right)); bottom: 8px; display: flex; flex-wrap: nowrap; align-items: center; gap: 6px; }
+.trace-inks[hidden] { display: none; }
+.trace-inks .chip { min-height: 40px; flex: none; padding-inline: 11px; white-space: nowrap; }
+.trace-inks .trace-peek { margin-left: auto; }
+.trace-inks .chip:disabled, .trace-tools .chip:disabled { opacity: 0.45; }
+.trace-ink { flex: none; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 50%; background: radial-gradient(circle, var(--ink-color) 0 11px, transparent 11.5px); cursor: pointer; }
+.trace-ink.on { box-shadow: inset 0 0 0 2px var(--ink); }
+.trace-peek { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.layout:has(> .stage > .trace-layer) { --stage-default: 62svh; }
+.layout:has(> .stage > .trace-layer.is-compare) { --stage-default: 48svh; }
+.trace-layer.is-compare .trace-paper { inset: 52px 8px 12px; height: calc(100% - 64px); }
+.trace-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.trace-head h2 { margin: 0; }
+.trace-head .primary { flex: none; width: auto; min-height: 44px; margin: 0; padding-inline: 20px; }
+.trace-lead { margin-top: 10px; }
+.trace-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 12px 0; padding: 0; list-style: none; }
+.trace-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none; }
+.trace-card .fig-thumb { width: 100%; border-radius: 0; }
+.trace-card .fig-thumb img { width: 100%; height: 100%; object-fit: contain; }
+.trace-card-text { display: flex; flex-direction: column; gap: 2px; padding: 8px 10px 10px; }
+.trace-card small { color: var(--muted); font-size: 13px; line-height: 1.5; }
+.trace-steps { padding-left: 1.4em; }
+.trace-steps li { margin: 6px 0; }
+.trace-ghost { display: block; font-size: 14px; color: var(--muted); }
+.trace-checks { margin: 0; padding: 0; list-style: none; }
+.trace-checks label { display: flex; align-items: flex-start; gap: 10px; min-height: 44px; padding: 10px 0; border-bottom: 1px solid var(--line); cursor: pointer; }
+.trace-checks input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+.trace-count { font-weight: 700; }

@@ -15274,6 +15274,167 @@
      "term": "appendix"
     }
    ]
+  },
+  "thigh-midsection": {
+   "url": "plates/thigh-midsection.7eae3c11b1.webp",
+   "w": 1266,
+   "h": 1319,
+   "labels": [
+    {
+     "at": [
+      0.4518,
+      0.1221
+     ],
+     "term": "rectus-femoris"
+    },
+    {
+     "at": [
+      0.1201,
+      0.4139
+     ],
+     "term": "vastus-lateralis"
+    },
+    {
+     "at": [
+      0.2859,
+      0.3154
+     ],
+     "term": "vastus-intermedius"
+    },
+    {
+     "at": [
+      0.5861,
+      0.2851
+     ],
+     "term": "vastus-medialis"
+    },
+    {
+     "at": [
+      0.7401,
+      0.2926
+     ],
+     "term": "sartorius"
+    },
+    {
+     "at": [
+      0.3689,
+      0.4443
+     ],
+     "term": "femur"
+    },
+    {
+     "at": [
+      0.7046,
+      0.4291
+     ],
+     "term": "adductor-longus"
+    },
+    {
+     "at": [
+      0.6414,
+      0.6111
+     ],
+     "term": "adductor-magnus"
+    },
+    {
+     "at": [
+      0.8784,
+      0.5959
+     ],
+     "term": "gracilis"
+    },
+    {
+     "at": [
+      0.3689,
+      0.5959
+     ],
+     "term": "short-head-of-biceps-femoris"
+    },
+    {
+     "at": [
+      0.3175,
+      0.7854
+     ],
+     "term": "long-head-of-biceps-femoris"
+    },
+    {
+     "at": [
+      0.515,
+      0.8461
+     ],
+     "term": "semitendinosus"
+    },
+    {
+     "at": [
+      0.6809,
+      0.793
+     ],
+     "term": "semimembranosus"
+    },
+    {
+     "at": [
+      0.4376,
+      0.6914
+     ],
+     "term": "sciatic-nerve"
+    },
+    {
+     "at": [
+      0.6872,
+      0.3541
+     ],
+     "term": "femoral-artery"
+    },
+    {
+     "at": [
+      0.6556,
+      0.3707
+     ],
+     "term": "femoral-vein"
+    },
+    {
+     "at": [
+      0.4787,
+      0.5027
+     ],
+     "term": "deep-femoral-vein"
+    },
+    {
+     "at": [
+      0.8483,
+      0.3609
+     ],
+     "term": "great-saphenous-vein"
+    },
+    {
+     "at": [
+      0.0537,
+      0.4443
+     ],
+     "term": "fascia-lata"
+    },
+    {
+     "at": [
+      0.1501,
+      0.7809
+     ],
+     "ja": "皮下脂肪",
+     "en": "subcutaneous fat",
+     "note": "皮膚（skin）と大腿筋膜（fascia lata）の間の脂肪（fat）。CT では筋（muscle）より暗く写る。"
+    }
+   ],
+   "layers": [
+    {
+     "id": "ct",
+     "ja": "CT",
+     "url": "plates/thigh-midsection--ct.d2e2c5031c.webp"
+    },
+    {
+     "id": "map",
+     "ja": "色分け",
+     "url": "plates/thigh-midsection--map.0b24579015.webp"
+    }
+   ]
   }
  }
 }

@@ -12,6 +12,7 @@ import { preferences } from "../settings";
 import { INSERTION_COLOR, ORIGIN_COLOR } from "../viewer";
 import { motionPlayer, sceneFor, type AppContext } from "./context";
 import { plateOverlay } from "./plate-view";
+import { angleBar, clearAngles } from "./angle-bar";
 import { termCard } from "./term-card";
 import { noteText } from "../en-notes";
 import { hasMeasuredView, questionView } from "../point-views";
@@ -161,6 +162,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   await viewer.show(item.facet === "relation" && term.toward?.at ? relationScene(term) : sceneFor(term.system, term.unit));
   viewer.setLabel(null);
   viewer.highlight([]);
+  clearAngles();
 
   const choicesOf = (display: (id: string) => string, needs?: (other: Term) => boolean, byFigure = false) =>
     pickChoices(term.id, ...preferCourse(term.id, candidates(ctx, term, needs, byFigure)), display);
@@ -199,6 +201,8 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       viewer.focus(term.id, 3.4, true, undefined, measuredView(term));
       const question = term.figure ? figurePrompt(term.figure) : term.region ? regionPrompt(term.region) : onPlate ? "図のオレンジ色の番号の名前は？" : "オレンジ色の部位の名前は？";
       ctx.hint(question);
+      // オレンジの所を、前・横・見やすい向きから見比べられる（回すのが苦手な人も向きで迷わないように）
+      angleBar(ctx, term, { onTurn: () => viewer.highlight([term.id], { isolate: true }) });
       const picked = await choose(question, choicesOf((id) => termById.get(id)!.ja, undefined, true), (id) => termById.get(id)!.ja);
       outcome = picked === term.id ? "correct" : picked ? "wrong" : "skip";
       // 基本の用語の図・局所解剖は1つずつしか描かないので、選んだ語を青で示さない
@@ -345,6 +349,9 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   if (facet === "relation") viewer.focusPair(...relationPlaces(ctx, term), relationFrom(term));
   else viewer.focus(term.id, 3.4, true, tapped?.point);
   viewer.setLabel(term.id, term.ja);
+  // 答え合わせでも、同じ3つの向きから確かめられる（向きの問い方は、2つの部位の並びが見える向きに決めてあるので出さない）
+  if (facet !== "relation" && facet !== "attach") angleBar(ctx, term, { onTurn: () => viewer.reveal(term.id, wrongTerm, true, tapped) });
+  else clearAngles();
   ctx.hint("");
   if (facet === "ja2en" || facet === "en2ja") autoSpeak(term);
 
@@ -373,6 +380,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   showPanel(ctx, header, banner, review ?? "", relationNote ?? wrongNote ?? "", card,
     h("p", { class: "next-due" }, `次の出題: ${dueLabel(recorded.schedule)}`), retry ?? "", next);
   const again = await waitResult(ctx, next, retry, outcome === "correct", recorded);
+  clearAngles();
   if (!again) return outcome;
   await recorded.undo();
   return ask(ctx, item, source, progress);
