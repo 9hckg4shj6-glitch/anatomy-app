@@ -1,5 +1,5 @@
 import * as THREE from "three";
-import { organById, organOf, organOfUnit, organTerms, plateOfTerm } from "../src/content";
+import { organById, organOf, organOfUnit, organTerms, plateOfTerm, sceneOrganOf } from "../src/content";
 import { sceneFor } from "../src/ui/context";
 // @ts-expect-error 型定義の無いビルド用スクリプト
 import { partitionMesh } from "../scripts/split-mesh.mjs";
@@ -144,4 +144,11 @@ describe("近い目印の形で分ける", () => {
     expect(a.bounds[1][0]).toBeLessThan(0.003);
     expect(b.bounds[0][0]).toBeGreaterThan(-0.003);
   });
+});
+
+it("場面の箱からはみ出す語（正中神経など）は、図鑑で開くと初めから体の中で見せる", () => {
+  expect(sceneOrganOf("median-nerve")).toBeUndefined();
+  expect(organOf("median-nerve")?.id).toBe("brachial-plexus");
+  expect(sceneOrganOf("subscapularis")).toBeUndefined();
+  expect(sceneOrganOf("left-atrium")?.id).toBe("heart");
 });

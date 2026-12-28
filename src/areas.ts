@@ -1,4 +1,5 @@
 import areasJson from "../content/areas.json";
+import attachJson from "../content/attach-areas.json";
 import { pins, type Pin } from "./content";
 
 /**
@@ -29,8 +30,10 @@ interface AreaEntry {
   o: number;
 }
 
-export interface Area extends AreaEntry {
+export interface Area extends Omit<AreaEntry, "s"> {
   id: string;
+  /** 縁の線の太さ（m。無ければ広さから決める）。付着面を分けた格子の、つなぎ目で太さが変わらないように */
+  w?: number;
   /** 縁からの距離の格子（1点1バイト。(値 − 128) ÷ 127 × l。z がいちばん速く回る） */
   data: Uint8Array;
 }
@@ -46,10 +49,14 @@ interface LineEntry {
   p: number[];
   /** 2本目からの線の始まりの点の番号 */
   b?: number[];
+  /** 右の線の点の数。続きは左の骨の上でたどった線（右へ折り返してある）。無ければ左も右の線を折り返して使う */
+  n?: number;
+  /** すき間（脳溝）。面を塗ると切れ切れになるので、溝の口に沿った1本のひもで描く */
+  t?: 1;
 }
 
 /** 線のピン。points は4つずつ（x, y, z, 前の点とつながるなら 1） */
-export interface Line extends Pick<LineEntry, "c" | "r" | "v" | "m" | "w"> {
+export interface Line extends Pick<LineEntry, "c" | "r" | "v" | "m" | "w" | "n" | "t"> {
   id: string;
   points: Float32Array;
 }
@@ -108,29 +115,70 @@ export function registerAreas(system: string, bytes: Uint8Array): void {
   }
 }
 
+/**
+ * 筋の付着面（起始・停止。scripts/areas/attach.py）。面のピンと同じ格子で、長い範囲はいくつかの格子に分けてある。
+ * 起始・停止を示すときだけ読む（体の部分ごとの public/models/attach-<部分>.<ハッシュ>.bin）
+ */
+export interface Attachment {
+  /** 付く骨の語 */
+  bones: string[];
+  areas: Area[];
+}
+const attach = attachJson as unknown as { files: Record<string, { url: string; bytes: number }>; of: Record<string, [string, ...string[]]> };
+export const attachFiles = attach.files;
+export const attachKeys: readonly string[] = Object.keys(attach.of);
+const attached = new Map<string, Attachment>();
+
+/** key は "筋の語ID@origin" か "筋の語ID@insertion"。まだ読んでいなければ undefined */
+export const attachmentOf = (key: string): Attachment | undefined => attached.get(key);
+export const attachPart = (key: string): string | undefined => attach.of[key]?.[0];
+/** 付着面の中にあるので、いっしょに示さなくてよい骨の部位のピン */
+export const attachCovers = (key: string): string[] => attach.of[key]?.slice(1) ?? [];
+
+/** ほどいたファイル（[見出しの長さ][見出し][格子]）をしまう */
+export function registerAttachments(bytes: Uint8Array): void {
+  const length = new DataView(bytes.buffer, bytes.byteOffset).getUint32(0, true);
+  const head = JSON.parse(new TextDecoder().decode(bytes.subarray(4, 4 + length))) as Record<string, { b: string[]; t: Omit<Area, "id" | "data">[] }>;
+  const data = bytes.subarray(4 + length);
+  for (const [key, { b, t }] of Object.entries(head)) {
+    attached.set(key, { bones: b, areas: t.map((tile, i) => ({ ...tile, id: `${key}/${i}`, data: data.subarray(tile.o, tile.o + tile.d[0] * tile.d[1] * tile.d[2]) })) });
+  }
+}
+
+/** 付着面を読む（1度だけ）。読めなければ false（骨の上の丸い印の並びで示す） */
+export function loadAttachment(key: string): Promise<boolean> {
+  const part = attachPart(key);
+  if (!part) return Promise.resolve(false);
+  return loadOnce(`attach-${part}`, attach.files[part].url, registerAttachments);
+}
+
 const loading = new Map<string, Promise<boolean>>();
 
-/** 系統の格子を読む（1度だけ）。読めなければ false（丸い印のまま使う） */
-export function loadAreas(system: string): Promise<boolean> {
-  const file = files[system];
-  if (!file) return Promise.resolve(false);
-  let job = loading.get(system);
+/** 縮めたファイルを読んでほどく（1度だけ） */
+function loadOnce(name: string, url: string, register: (bytes: Uint8Array) => void): Promise<boolean> {
+  let job = loading.get(name);
   if (!job) {
     job = (async () => {
       if (typeof DecompressionStream === "undefined") return false;
-      const response = await fetch(`${import.meta.env.BASE_URL}${file.url}`);
-      if (!response.ok || !response.body) throw new Error(`${file.url}: ${response.status}`);
-      registerAreas(system, new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()));
+      const response = await fetch(`${import.meta.env.BASE_URL}${url}`);
+      if (!response.ok || !response.body) throw new Error(`${url}: ${response.status}`);
+      register(new Uint8Array(await new Response(response.body.pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()));
       return true;
     })().catch((error: unknown) => {
       // 通信が切れていたなど。次に開いたときにもう一度読む
       console.warn("面のピンを読めませんでした", error);
-      loading.delete(system);
+      loading.delete(name);
       return false;
     });
-    loading.set(system, job);
+    loading.set(name, job);
   }
   return job;
+}
+
+/** 系統の格子を読む（1度だけ）。読めなければ false（丸い印のまま使う） */
+export function loadAreas(system: string): Promise<boolean> {
+  const file = files[system];
+  return file ? loadOnce(system, file.url, (bytes) => registerAreas(system, bytes)) : Promise.resolve(false);
 }
 
 /**
@@ -151,10 +199,11 @@ export function areaDepth(area: Area, point: [number, number, number], mirror = 
   return value <= 2 ? -Infinity : ((value - 128) / 127) * area.l;
 }
 
-/** 点から折れ線までの距離（m） */
-export function lineDistance({ points }: Line, [x, y, z]: [number, number, number]): number {
+/** 点から折れ線までの距離（m）。left なら左の骨の上の線と比べる（点は右へ折り返してから渡す） */
+export function lineDistance({ points, n }: Line, [x, y, z]: [number, number, number], left = false): number {
   let best = Infinity;
-  for (let i = 0; i < points.length; i += 4) {
+  const [from, to] = !n ? [0, points.length] : left ? [n * 4, points.length] : [0, n * 4];
+  for (let i = from; i < to; i += 4) {
     const bx = points[i], by = points[i + 1], bz = points[i + 2];
     let dx = x - bx, dy = y - by, dz = z - bz;
     if (points[i + 3] > 0) {
@@ -169,6 +218,6 @@ export function lineDistance({ points }: Line, [x, y, z]: [number, number, numbe
 
 /** 点が範囲（面か線の帯）からどれだけ外にあるか（中なら 0 以下、面で遠ければ Infinity）。左右のある部位は、左側も折り返して比べる */
 export function shapeGap(shape: Area | Line, point: [number, number, number]): number {
-  const at = (mirror: boolean) => (isLine(shape) ? lineDistance(shape, mirror ? [-point[0], point[1], point[2]] : point) - shape.w : -areaDepth(shape, point, mirror));
+  const at = (mirror: boolean) => (isLine(shape) ? lineDistance(shape, mirror ? [-point[0], point[1], point[2]] : point, mirror) - shape.w : -areaDepth(shape, point, mirror));
   return shape.m ? Math.min(at(false), at(true)) : at(false);
 }

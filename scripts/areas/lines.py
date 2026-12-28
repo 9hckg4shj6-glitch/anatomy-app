@@ -142,15 +142,18 @@ def smooth(p, rounds, closed=False):
     return p
 
 
-def run(pid):
+def trace(pid, side=1):
+    """線の点。side = -1 なら左の骨の上でたどり、右へ折り返して返す（左右の骨は形が少し違うので、右の線を写すだけだと途切れる）"""
     rule = LINES[pid]
     pin = A.PINS[pid]
+    flip = np.array([side, 1, 1])
     pts = A.pin_points(pid)
     if rule.get("add"):
         pts = np.concatenate([pts, np.array(rule["add"], float)])
     for other in rule.get("to", []):
         # 端の目印（ブレグマ・ラムダなど）まで伸ばす
         pts = np.concatenate([pts, A.pin_points(other)[:1]])
+    pts = pts * flip
     r = pin["r"]
     w = rule.get("w", max(0.0018, min(0.0045, r * 0.5)))
     kind = rule.get("kind", "none")
@@ -175,7 +178,14 @@ def run(pid):
     facing = rule.get("face")
     if facing is not None:
         # 決めた側の面だけを通る（頭蓋の内面・肋骨の下面など）
-        good = good - 4 * np.clip(0.1 - s.n @ A.unit(facing), 0, 1)
+        good = good - 4 * np.clip(0.1 - s.n @ (A.unit(facing) * flip), 0, 1)
+    # 頭蓋の外の面だけ（away）・内の面だけ（toward）を通る。縫合は板の切り口の中へ潜りやすいので
+    outer = np.ones(len(s.v), bool)
+    if "away" in rule or "toward" in rule:
+        out_of = s.v - np.array(rule.get("away", rule.get("toward")), float) * flip
+        turn = (s.n * out_of).sum(1) / np.maximum(np.linalg.norm(out_of, axis=1), 1e-9) * (1 if "away" in rule else -1)
+        good = good - 4 * np.clip(0.35 - turn, 0, 1)
+        outer = turn > 0.5
     pull = rule.get("pull", 1.1)
     cost = s.l * np.exp(-pull * (good[s.e[:, 0]] + good[s.e[:, 1]]) / 2)
     n = len(s.v)
@@ -190,7 +200,9 @@ def run(pid):
     out, lost = [], 0
     normals = s.smooth(s.n, max(w, 0.002))
     normals /= np.maximum(np.linalg.norm(normals, axis=1, keepdims=True), 1e-9)
-    tree = cKDTree(s.v)
+    # 面へ戻すときに使う点（away・toward のときは、決めた側の面の点だけ）
+    skin, normals = s.v[outer], (normals if outer.all() else s.n)[outer]
+    tree = cKDTree(skin)
     for chain in chains(pairs):
         line = []
         for i, j in zip(chain, chain[1:]):
@@ -214,20 +226,39 @@ def run(pid):
         q = 1 / (d + 1e-4)
         normal = (normals[k] * q[..., None]).sum(1)
         normal /= np.maximum(np.linalg.norm(normal, axis=1, keepdims=True), 1e-9)
-        base = (s.v[k] * q[..., None]).sum(1) / q.sum(1)[:, None]
+        base = (skin[k] * q[..., None]).sum(1) / q.sum(1)[:, None]
         lift = ((base - line) * normal).sum(1)
         line = smooth(line + (lift + w * rule.get("lift", 0.5))[:, None] * normal, 8, closed)
         out.append(simplify(line, max(0.00025, w * 0.12)))
+    return [line * flip for line in out], lost, w
+
+
+def run(pid):
+    rule, pin = LINES[pid], A.PINS[pid]
+    out, lost, w = trace(pid)
+    mirror = bool(not pin.get("one") and not rule.get("mid") and max(p[:, 0].max() for p in out) < 0.004)
+    left = []
+    if mirror and rule.get("side") != "right":  # 大脳（side: right）は左右がちょうど鏡うつしなので、右の線だけでよい
+        left, miss, _ = trace(pid, -1)
+        # 左でうまくたどれないときは、右の線を折り返して使う
+        if miss > lost + rule.get("miss", 0) or abs(length(left) - length(out)) > 0.25 * length(out) + 0.004:
+            left = []
     os.makedirs(OUT, exist_ok=True)
     points = np.concatenate(out)
-    start = np.cumsum([0] + [len(p) for p in out])
+    n = len(points)
+    start = np.cumsum([0] + [len(p) for p in out + left])
     # 面から浮かせた分だけ、帯の太さを足す
     width = w * (1 + rule.get("lift", 0.5) ** 2) ** 0.5
     centre = (points.min(0) + points.max(0)) / 2
-    np.savez_compressed(os.path.join(OUT, pid + ".npz"), p=points, start=start, w=width, c=centre, r=np.linalg.norm(points - centre, axis=1).max() + width,
-                        mirror=bool(not pin.get("one") and points[:, 0].max() < 0.004))
-    length = sum(np.linalg.norm(np.diff(p, axis=0), axis=1).sum() for p in out)
-    return f"{pid}: {len(out)}本 {len(points)}点 {length * 1000:.0f}mm 幅±{w * 1000:.1f}{f'  ! つながらない {lost}' if lost else ''}"
+    every = np.concatenate(out + left)
+    # right: 右の線の点の数（続きは左の線。右へ折り返してある。左の線が無ければ 0）
+    np.savez_compressed(os.path.join(OUT, pid + ".npz"), p=every, start=start, w=width, c=centre, r=np.linalg.norm(every - centre, axis=1).max() + width,
+                        mirror=mirror, right=n if left else 0)
+    return f"{pid}: {len(out)}本 {n}点 {length(out) * 1000:.0f}mm 幅±{w * 1000:.1f}{' 左 %.0fmm' % (length(left) * 1000) if left else ' ※左は折り返し' if mirror else ''}{f'  ! つながらない {lost}' if lost else ''}"
+
+
+def length(lines):
+    return sum(np.linalg.norm(np.diff(p, axis=0), axis=1).sum() for p in lines)
 
 
 def job(pid):

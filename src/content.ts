@@ -392,6 +392,20 @@ export function organOf(termId: string): OrganCore | undefined {
   return organs.find((organ) => organ.box && ownTerms(organ).includes(termId));
 }
 
+/**
+ * 臓器の場面に添える語のうち、形の多くが場面の箱の外へ出る語（腕神経叢の場面の正中神経は1割しか入らない）。
+ * 図鑑でじかに開いたときは、切れ端だけが写らないように、初めから体の中で見せる（臓器の場面へは「〜だけを見る」で移れる）
+ */
+const BEYOND_SCENE = new Set(`brachiocephalic-trunk common-carotid-artery subclavian-artery thoracic-aorta inferior-vena-cava
+  long-thoracic-nerve lateral-pectoral-nerve thoracodorsal-nerve musculocutaneous-nerve axillary-nerve radial-nerve median-nerve ulnar-nerve
+  medial-brachial-cutaneous-nerve medial-antebrachial-cutaneous-nerve
+  supraspinatus infraspinatus subscapularis long-head-of-biceps-brachii`.split(/\s+/));
+
+/** 語を図鑑で開いたときに、初めから見せる臓器の場面（場面からはみ出す語では undefined） */
+export function sceneOrganOf(termId: string): OrganCore | undefined {
+  return BEYOND_SCENE.has(termId) ? undefined : organOf(termId);
+}
+
 /** レッスンが臓器の場面のものなら、その臓器 */
 export function organOfUnit(unitId: string | undefined): OrganCore | undefined {
   return unitId ? organs.find((organ) => organ.box && organ.units.includes(unitId)) : undefined;

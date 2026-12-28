@@ -191,7 +191,8 @@ class Surface:
             self.e = np.unique(np.concatenate([self.e, self.bridges(max(limit * 1.6, 0.0022))]), axis=0)
         self.l = np.maximum(np.linalg.norm(self.v[self.e[:, 0]] - self.v[self.e[:, 1]], axis=1), 1e-6)
         self.scale = scale
-        self.curve = self.curvature(scale)
+        if scale:  # 付着面（attach.py）は折れを使わないので計算しない
+            self.curve = self.curvature(scale)
 
     def bridges(self, reach, along=0.0):
         """別の部品どうし（肺の区域・肝臓の区域・脳の回）の、すぐ近くの点をつなぐ辺"""
@@ -378,6 +379,63 @@ def grid_of(s, value, face, thick=0):
     return dict(lo=lo, h=h, dims=dims, limit=limit, data=q.reshape(dims))
 
 
+_TWIN = {}
+
+
+def twin(element):
+    """左右の反対側の部品。正中の部品（左右で1つ）はそれ自身。見つからなければ None"""
+    if element not in _TWIN:
+        lo, hi = (np.array(x) for x in META["parts"][element]["bounds"])
+        if lo[0] < -0.004 and hi[0] > 0.004:
+            _TWIN[element] = element
+        else:
+            c, size, best, gap = (lo + hi) / 2 * [-1, 1, 1], hi - lo, None, 0.012
+            for e, p in META["parts"].items():
+                a, b = (np.array(x) for x in p["bounds"])
+                d = np.linalg.norm((a + b) / 2 - c) + np.abs((b - a) - size).max()
+                if e != element and d < gap:
+                    best, gap = e, d
+            _TWIN[element] = best
+    return _TWIN[element]
+
+
+def both_sides(s, value, elements, shell=False):
+    """右側の範囲を、左の部品の面にも写す。アプリは左側の点を折り返して同じ格子を読むが、左の形は右と 1〜数mm 違うので、
+    右の面だけで格子を書くと、左では範囲が欠けて点々になる。左の面（右へ折り返したもの）の点と値を足して返す"""
+    twins = [t for t in dict.fromkeys(twin(e) for e in elements) if t]
+    if not twins:
+        return s, value
+    inside = value > 0
+    c = (s.v[inside].min(0) + s.v[inside].max(0)) / 2
+    r = np.linalg.norm(s.v[inside] - c, axis=1).max()
+    t = Surface(twins, c * [-1, 1, 1], r + max(0.006, 6 * s.limit), s.limit, None, shell)
+    if len(t.v) < 4:
+        return s, value
+    v, n = t.v * [-1, 1, 1], t.n * [-1, 1, 1]
+    # 場所と面の向きの両方が近い点の値を写す
+    d, i = cKDTree(np.concatenate([s.v, s.n * 0.004], 1)).query(np.concatenate([v, n * 0.004], 1), k=4)
+    w = 1 / (d + 2e-4) ** 2
+    x = (value[i] * w).sum(1) / w.sum(1)
+    if (x > 0).any() and not (x > 0).all():
+        x = drop_bits(t, soften(t, x, s.limit * 1.5))
+    x = np.where(v[:, 0] < 0.0015, x, np.minimum(x, -1e-3))
+    m = type("Both", (), {})()
+    m.v, m.n, m.limit = np.concatenate([s.v, v]), np.concatenate([s.n, n]), s.limit
+    return m, np.concatenate([value, x])
+
+
+def drop_bits(s, value, least=0.06):
+    """離れた小さなかけら（いちばん大きいかたまりの6%より小さいもの）を外す"""
+    mask = value > 0
+    if not mask.any():
+        return value
+    sel = mask[s.e[:, 0]] & mask[s.e[:, 1]]
+    g = sp.coo_matrix((np.ones(sel.sum()), (s.e[sel, 0], s.e[sel, 1])), shape=(len(s.v),) * 2)
+    _, lab = sp.csgraph.connected_components(g, directed=False)
+    count = np.bincount(lab[mask], minlength=lab.max() + 1)
+    return np.where(mask & (count[lab] < count.max() * least), np.minimum(-value, -1e-3), value)
+
+
 def paint_all(s, value, pid, extra):
     os.makedirs(os.path.join(RAW, "paint"), exist_ok=True)
     np.savez_compressed(os.path.join(RAW, "paint", pid + ".npz"), v=s.v.astype(np.float32), f=s.f.astype(np.int32), x=value.astype(np.float32), **extra)
@@ -396,7 +454,8 @@ def save(s, value, pid, rule):
                 face = m / np.linalg.norm(m)
     elif face is not None:
         face = np.array(face, float) / np.linalg.norm(face)
-    g = grid_of(s, value, face, rule.get("thick", 0))
+    mirror = bool(not PINS[pid].get("one") and pid not in LEFT_ONLY and s.v[inside][:, 0].max() < 0.0015)
+    g = grid_of(*(both_sides(s, value, rule["elements"], rule.get("shell", False)) if mirror else (s, value)), face, rule.get("thick", 0))
     os.makedirs(os.path.join(RAW, "fields"), exist_ok=True)
     c = (s.v[inside].min(0) + s.v[inside].max(0)) / 2
     if pid in LEFT_ONLY:  # 左右がちょうど鏡うつしの形（大脳）の、左だけの部位
@@ -406,7 +465,7 @@ def save(s, value, pid, rule):
         face = None if face is None else face * [-1, 1, 1]
     r = np.linalg.norm(s.v[inside] * ([-1, 1, 1] if pid in LEFT_ONLY else [1, 1, 1]) - c, axis=1).max()
     np.savez_compressed(os.path.join(RAW, "fields", pid + ".npz"), c=c, r=r, face=np.zeros(3) if face is None else face,
-                        mirror=bool(not PINS[pid].get("one") and s.v[inside][:, 0].max() < 0.0015), **g)
+                        mirror=mirror, **g)
     paint_all(s, value, pid, dict(at=pin_points(pid), r=PINS[pid]["r"]))
     area = np.linalg.norm(np.cross(s.v[s.f[:, 1]] - s.v[s.f[:, 0]], s.v[s.f[:, 2]] - s.v[s.f[:, 0]]), axis=1) / 2
     a = area[(value[s.f] > 0).all(1)].sum() * 1e6
@@ -499,6 +558,13 @@ def where(s, spec, pid, factor=0.5, cache=None):
                 w = np.clip((s.v - a) @ (b - a) / ((b - a) @ (b - a)), 0, 1)
                 d = np.minimum(d, np.linalg.norm(s.v - a - w[:, None] * (b - a), axis=1))
             m &= d < spec["r"] if key == "along" else d > spec["r"]
+    if "part_t" in spec:  # 骨ごとに、長い軸の向き（toward の側が 1）に沿った 0〜1 の間（中手骨の底・頭など）
+        lo, hi = spec["part_t"]
+        key = ("axis", tuple(spec["toward"]))
+        if key not in cache:
+            cache[key] = along_bones(s, cache["hosts"], spec["toward"])
+        t = cache[key]
+        m &= (t > lo) & (t < hi)
     if "beyond_of" in spec:
         other, r = spec["beyond_of"]
         m &= np.linalg.norm(s.v - (np.array(other) if isinstance(other, tuple) else pin_points(other).mean(0)), axis=1) > r
@@ -518,6 +584,22 @@ def where(s, spec, pid, factor=0.5, cache=None):
             near = np.linalg.norm(s.v - p.mean(0), axis=1) < np.linalg.norm(p - p.mean(0), axis=1).max() + 0.02
             m &= (t < spec[key]) & near if key == "band" else (t > spec[key]) | ~near
     return m
+
+
+def along_bones(s, elements, toward):
+    """点ごとに、のっている骨の長い軸のどこか（0〜1。toward の側が 1）"""
+    best, t = np.full(len(s.v), np.inf), np.zeros(len(s.v))
+    for e in elements:
+        v, f = load(e)
+        v = np.concatenate([v, v[f].mean(1)])
+        axis = np.linalg.svd(v - v.mean(0), full_matrices=False)[2][0]
+        axis = axis * (1 if axis @ np.array(toward, float) > 0 else -1)
+        x = v @ axis
+        d = cKDTree(v).query(s.v)[0]
+        on = d < best
+        t[on] = ((s.v[on] @ axis) - x.min()) / (x.max() - x.min())
+        best = np.minimum(best, d)
+    return t
 
 
 def hosts(names, side="right"):
@@ -547,7 +629,7 @@ def run_auto(pid):
     seeds = np.full(len(s.v), -1)
     kind = rule.get("kind")
     if "in" in rule:
-        cache = {}
+        cache = {"hosts": es}
         m = np.zeros(len(s.v), bool)
         for spec in rule["in"]:
             m |= where(s, spec, pid, rule.get("seed", 0.8), cache)
@@ -577,7 +659,7 @@ def run_auto(pid):
     if rule.get("fill"):
         score = np.where(s.holes(score > 0), 1e-3, score)
     value = soften(s, s.border(score), size * rule.get("soft", 0.1))
-    return [save(s, value, pid, dict(face=None if rule.get("wrap") else rule.get("face", "pin"), thick=rule.get("thick", 0))) + f" {kind}"]
+    return [save(s, value, pid, dict(face=None if rule.get("wrap") else rule.get("face", "pin"), thick=rule.get("thick", 0), elements=es, shell=rule.get("shell", False))) + f" {kind}"]
 
 
 def run_group(name):
@@ -616,7 +698,7 @@ def run_group(name):
         value = soften(s, s.border(score), g.get("soft", limit * 1.2))
         # 分け合う器官は1周ぐるりと塗るのが基本。薄い板の骨・面の名前だけは、表の向きを使う
         flat = name in ("scapula-back", "kidney-faces", "heart", "liver", "right-lung")
-        out.append(save(s, value, pid, dict(face="pin" if flat else None, thick=g.get("thick", 0))) + f" 組 {name}")
+        out.append(save(s, value, pid, dict(face="pin" if flat else None, thick=g.get("thick", 0), elements=host, shell=shell)) + f" 組 {name}")
     return out
 
 

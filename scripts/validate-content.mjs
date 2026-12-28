@@ -210,6 +210,27 @@ for (const file of ["public/models/attachments-za.json", "content/attachments.js
   }
 }
 
+// 付着面の範囲（scripts/areas/attach.py・pack_attach.py が作る）: 上の付着のすべてに範囲があり、ファイルがそろっているか
+{
+  const areas = JSON.parse(fs.readFileSync(path.join(ROOT, "content/attach-areas.json"), "utf8"));
+  const wanted = new Set();
+  for (const file of ["public/models/attachments-za.json", "content/attachments.json"]) {
+    for (const [id, entry] of Object.entries(JSON.parse(fs.readFileSync(path.join(ROOT, file), "utf8")))) {
+      for (const kind of ["origin", "insertion"]) if (entry[kind]?.length) wanted.add(`${id}@${kind}`);
+    }
+  }
+  for (const key of wanted) if (!areas.of[key]) errors.push(`attach-areas.json: 「${key}」の範囲がありません（scripts/areas/attach.py・pack_attach.py を実行）`);
+  for (const [key, [part, ...hidden]] of Object.entries(areas.of)) {
+    if (!wanted.has(key)) errors.push(`attach-areas.json: 「${key}」の付着がありません`);
+    if (!areas.files[part]) errors.push(`attach-areas.json: 「${key}」のファイル「${part}」がありません`);
+    for (const id of hidden) if (!seen.get(id)?.of) errors.push(`attach-areas.json: ${key} の「${id}」は骨の部位の語ではありません`);
+  }
+  for (const { url, bytes } of Object.values(areas.files)) {
+    const file = path.join(ROOT, "public", url);
+    if (!fs.existsSync(file) || fs.statSync(file).size !== bytes) errors.push(`attach-areas.json: ${url} が無いか、大きさが違います`);
+  }
+}
+
 // 語根カード（content/roots.json）: ID の重複、match が正規表現として読めるか、例の語が1つ以上あるか
 const Root = z.strictObject({
   id: z.string().regex(/^[a-z]+$/), root: z.string().min(2), match: z.string().min(2), la: z.literal(true).optional(),

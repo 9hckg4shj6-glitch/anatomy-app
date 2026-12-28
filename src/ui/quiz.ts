@@ -1,3 +1,4 @@
+import { attachCovers } from "../areas";
 import type { Grade } from "ts-fsrs";
 import { checkEnglish, type EnglishResult } from "../answer";
 import { autoSpeak, speak } from "../audio";
@@ -47,9 +48,14 @@ const muscleQuestion: Partial<Record<Facet, string>> = {
 
 /** 筋の起始・停止の部位（骨の部位のピンと、Z-Anatomy から作った付着面）を、骨の上に色分けして示す */
 export function attachMarks(term: Term): [string, string][] {
+  // 付着面の中にある骨の部位のピンは重ねない（同じ所を2つの形で塗ると、縁が入りまじって汚く見える）
+  const pinsOf = (kind: "origin" | "insertion") => {
+    const covered = attachCovers(`${term.id}@${kind}`);
+    return (term[`${kind}At`] ?? []).filter((id) => !covered.includes(id));
+  };
   return [
-    ...(term.originAt ?? []).map((id) => [id, ORIGIN_COLOR] as [string, string]),
-    ...(term.insertionAt ?? []).map((id) => [id, INSERTION_COLOR] as [string, string]),
+    ...pinsOf("origin").map((id) => [id, ORIGIN_COLOR] as [string, string]),
+    ...pinsOf("insertion").map((id) => [id, INSERTION_COLOR] as [string, string]),
     [`${term.id}@origin`, ORIGIN_COLOR],
     [`${term.id}@insertion`, INSERTION_COLOR],
   ];

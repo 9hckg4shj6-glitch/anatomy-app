@@ -28,7 +28,8 @@ describe("線のピン（溝・稜・縁・縫合を1本の帯で示す）", () 
       const line = lineById(id)!;
       expect(line, id).toBeTruthy();
       expect(line.w, id).toBeLessThan(0.007);
-      expect(line.points.length / 4, id).toBeLessThanOrEqual(160); // シェーダーの繰り返しの上限（src/viewer.ts の areaEdge）
+      const count = line.points.length / 4;
+      expect(Math.max(line.n ?? count, count - (line.n ?? 0)), id).toBeLessThanOrEqual(160); // シェーダーの繰り返しの上限（src/viewer.ts の areaEdge。左右は別々に読む）
       for (const p of pins[id].at) expect(lineDistance(line, p), id).toBeLessThan(pins[id].r + 0.006);
     }
   });
@@ -38,8 +39,10 @@ describe("線のピン（溝・稜・縁・縫合を1本の帯で示す）", () 
     const line = lineById("anterior-border-of-tibia")!;
     for (let i = 0; i < line.points.length; i += 4) {
       const p: Vec3 = [line.points[i], line.points[i + 1], line.points[i + 2]];
-      expect(hitsPin(p, pin, 0)).toBe(true);
-      expect(hitsPin([-p[0], p[1], p[2]], pin, 0)).toBe(true);
+      // 後ろ半分は、左の骨の上の線を右へ折り返したもの
+      const own = !line.n || i / 4 < line.n;
+      if (own) expect(hitsPin(p, pin, 0)).toBe(true);
+      if (own !== !!line.n) expect(hitsPin([-p[0], p[1], p[2]], pin, 0)).toBe(true);
       expect(hitsPin([p[0] - 0.03, p[1], p[2]], pin)).toBe(false);
     }
   });

@@ -272,6 +272,24 @@ function cover(points, r) {
   }).filter(Boolean);
 }
 
+// --patches: 付着面の元の形（骨に合わせて動かした三角形）をそのまま data-raw/areas/attach-patches.json に書く。
+// scripts/areas/attach.py が、これを骨の面に写して、付着する範囲（縁のなめらかな1つの面）を作る
+if (process.argv.includes("--patches")) {
+  const out = {};
+  for (const [muscleId, table] of Object.entries(TABLE)) for (const kind of ["origin", "insertion"]) {
+    for (const patch of patches.filter((p) => table.za.includes(p.muscle) && !table.skip?.test(p.parent))) {
+      const host = table[kind].find((bone) => patch.bone.elements.every((id) => resolved.get(bone).includes(id)));
+      if (!host) continue;
+      const { positions, indices } = za.mesh(patch.id);
+      (out[`${muscleId}@${kind}`] ??= []).push({ name: patch.id, bone: host, elements: patch.bone.elements, positions: Array.from(positions, (v) => Math.round(v * 1e6) / 1e6), indices: Array.from(indices) });
+    }
+  }
+  const file = path.join(ROOT, "data-raw/areas/attach-patches.json");
+  fs.writeFileSync(file, JSON.stringify(out));
+  console.log(`${Object.keys(out).length} 件 → ${path.relative(ROOT, file)}`);
+  process.exit(0);
+}
+
 const result = {};
 const report = [];
 for (const [muscleId, table] of Object.entries(TABLE)) {

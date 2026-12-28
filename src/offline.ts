@@ -1,4 +1,4 @@
-import { areaFiles } from "./areas";
+import { areaFiles, attachFiles } from "./areas";
 import { loadAudioManifest } from "./audio";
 import type { ModelIndex } from "./content";
 
@@ -23,6 +23,8 @@ export async function offlineFiles(index: ModelIndex): Promise<OfflineFile[]> {
     { url: `${base}${system.url}`, bytes: system.bytes, group: id },
     ...(areaFiles[id] ? [{ url: `${base}${areaFiles[id].url}`, bytes: areaFiles[id].bytes, group: id }] : []),
     ...(system.za ? [{ url: `${base}${system.za.url}`, bytes: system.za.bytes, group: id }] : []),
+    // 筋の起始・停止の範囲（体の部分ごと）
+    ...(id === "muscular" ? Object.values(attachFiles).map((file) => ({ url: `${base}${file.url}`, bytes: file.bytes, group: id })) : []),
   ]);
   const audio = Object.values(await loadAudioManifest()).map((file) => ({ url: `${base}${file}`, bytes: AUDIO_BYTES, group: "audio" }));
   return [...models, ...audio];

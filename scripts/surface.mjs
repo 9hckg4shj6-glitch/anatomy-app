@@ -187,6 +187,96 @@ function weldByPosition(positions) {
 }
 
 /**
+ * 面の表裏をそろえる: 裏返しのかたまり（法線が中を向いている神経・動脈の管など）を表に返す。
+ * 裏返しのままだと、手前の面が描かれずに奥の内側の壁が見え、くぼみの暗さ（AO）も真っ暗になる（黒い神経・強調しても沈んだ色の動脈）。
+ * 体積の符号だけでは、口の開いた管（神経の枝）や、部品の中の空所の壁（心室の内面・網膜の内側。中を向いているのが正しい）を見分けられないので、
+ * 面のすぐ外（法線の側 20µm）の点が部品全体の形の「中」か「外」か（巻き数。Jacobson 2013）で決める。
+ * 表向きの面なら外側は 0、空所の壁なら 1−1＝0、裏返しなら −1 になる。平らな一枚の膜は −0.5 なので、さわらない
+ */
+export function outward(mesh, { samples = 16, limit = -0.62 } = {}) {
+  const { positions: p, indices } = mesh;
+  const triangles = indices.length / 3;
+  const { weld, count: points } = weldByPosition(p);
+  const parent = Int32Array.from({ length: points }, (_, i) => i);
+  const find = (a) => {
+    while (parent[a] !== a) a = parent[a] = parent[parent[a]];
+    return a;
+  };
+  for (let t = 0; t < triangles; t++) {
+    const a = find(weld[indices[t * 3]]);
+    parent[find(weld[indices[t * 3 + 1]])] = a;
+    parent[find(weld[indices[t * 3 + 2]])] = a;
+  }
+  const groups = new Map();
+  for (let t = 0; t < triangles; t++) {
+    const root = find(weld[indices[t * 3]]);
+    if (!groups.has(root)) groups.set(root, []);
+    groups.get(root).push(t);
+  }
+  // 三角形ごとの角の座標（9つずつ）
+  const c = new Float64Array(triangles * 9);
+  for (let i = 0; i < indices.length; i++) for (let k = 0; k < 3; k++) c[i * 3 + k] = p[indices[i] * 3 + k];
+  /** 点 (x, y, z) をかたまり list の形が何回り囲むか × 4π（三角形の立体角の和） */
+  const angle = (list, x, y, z) => {
+    let sum = 0;
+    for (const t of list) {
+      const o = t * 9;
+      const ax = c[o] - x, ay = c[o + 1] - y, az = c[o + 2] - z, bx = c[o + 3] - x, by = c[o + 4] - y, bz = c[o + 5] - z, cx = c[o + 6] - x, cy = c[o + 7] - y, cz = c[o + 8] - z;
+      const la = Math.sqrt(ax * ax + ay * ay + az * az), lb = Math.sqrt(bx * bx + by * by + bz * bz), lc = Math.sqrt(cx * cx + cy * cy + cz * cz);
+      const det = ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+      sum += 2 * Math.atan2(det, la * lb * lc + (ax * bx + ay * by + az * bz) * lc + (bx * cx + by * cy + bz * cz) * la + (cx * ax + cy * ay + cz * az) * lb);
+    }
+    return sum;
+  };
+  // かたまりごとの箱と、中心から見た体積（正なら表向き。ここで大半が終わる）
+  const lumps = [...groups.values()].map((list) => {
+    const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity], mid = [0, 0, 0];
+    for (const t of list) for (let i = 0; i < 9; i++) {
+      const v = c[t * 9 + i], k = i % 3;
+      if (v < lo[k]) lo[k] = v;
+      if (v > hi[k]) hi[k] = v;
+      mid[k] += v / (list.length * 3);
+    }
+    let volume = 0;
+    for (const t of list) {
+      const o = t * 9;
+      const ax = c[o] - mid[0], ay = c[o + 1] - mid[1], az = c[o + 2] - mid[2], bx = c[o + 3] - mid[0], by = c[o + 4] - mid[1], bz = c[o + 5] - mid[2], cx = c[o + 6] - mid[0], cy = c[o + 7] - mid[1], cz = c[o + 8] - mid[2];
+      volume += ax * (by * cz - bz * cy) + ay * (bz * cx - bx * cz) + az * (bx * cy - by * cx);
+    }
+    return { list, lo, hi, volume };
+  });
+  const flipped = [];
+  for (const lump of lumps) {
+    if (lump.volume >= 0) continue;
+    const { list } = lump;
+    const step = Math.max(1, Math.floor(list.length / samples));
+    let sum = 0, count = 0;
+    for (let i = 0; i < list.length && count < samples; i += step) {
+      const o = list[i] * 9;
+      const ux = c[o + 3] - c[o], uy = c[o + 4] - c[o + 1], uz = c[o + 5] - c[o + 2], vx = c[o + 6] - c[o], vy = c[o + 7] - c[o + 1], vz = c[o + 8] - c[o + 2];
+      const n = [uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx];
+      const length = Math.hypot(...n);
+      if (length < 1e-14) continue;
+      const q = [0, 1, 2].map((k) => (c[o + k] + c[o + 3 + k] + c[o + 6 + k]) / 3 + (n[k] / length) * 2e-5);
+      // ほかのかたまりは、この点が箱の中にあるものだけ（空所の壁を包む外側の壁）。箱の外の閉じた形は 0
+      for (const other of lumps) if (other === lump || q.every((v, k) => v > other.lo[k] && v < other.hi[k])) sum += angle(other.list, ...q);
+      count++;
+    }
+    if (count && sum / count / (4 * Math.PI) < limit) flipped.push(list);
+  }
+  if (!flipped.length) return mesh;
+  const out = new Uint32Array(indices);
+  const normals = new Float32Array(mesh.normals);
+  const turned = new Set();
+  for (const list of flipped) for (const t of list) {
+    [out[t * 3 + 1], out[t * 3 + 2]] = [out[t * 3 + 2], out[t * 3 + 1]];
+    for (let k = 0; k < 3; k++) turned.add(indices[t * 3 + k]);
+  }
+  for (const i of turned) for (let k = 0; k < 3; k++) normals[i * 3 + k] *= -1;
+  return { ...mesh, indices: out, normals, flipped: flipped.length };
+}
+
+/**
  * 本体から離れた小さなかけら（つながった三角形の集まり）を除く。BodyParts3D には、右の角膜・強膜・脈絡膜の中に
  * 左眼の位置の三角形が数枚入っているような部品がある。見た目には映らないが、語の中心と大きさ（カメラを寄せる先・ラベル・近さ）を狂わせる。
  * 除くのは、三角形が maxTriangles 以下・いちばん大きい集まりの2%未満で、その外接箱から gap（m）より離れたもの。

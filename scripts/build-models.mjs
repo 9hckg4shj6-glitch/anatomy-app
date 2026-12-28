@@ -24,7 +24,7 @@ import { loadHires } from "./hires.mjs";
 import { loadNasal, nasalNames } from "./nasal/index.mjs";
 import { heartNames, loadHeart, REPLACES as HEART_REPLACES } from "./heart/index.mjs";
 import { loadMade, madeDetail, madeNames } from "./made/index.mjs";
-import { bakeAo, coarseness, dropStrays, muscleFibers, nerveFibers, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
+import { bakeAo, coarseness, dropStrays, muscleFibers, nerveFibers, outward, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
 import { loadZa } from "./za/index.mjs";
 import { vertexNormals } from "./za/read.mjs";
 import { pathSystems } from "./paths/index.mjs";
@@ -172,7 +172,12 @@ export function sexElements(terms, resolved, elementNames) {
  * 女性の形は男性の形にさえぎらせない（逆も）。どちらの体にも出る形は、今までどおり男性の形にもさえぎらせる
  */
 async function writeGlb(stem, elements, { ratio, error, ao = null, fiberOf = () => null, occluders = [], extrasOf = () => null, clear = () => false, sexOf = () => null }) {
-  const meshes = new Map(elements.map(([id, mesh]) => [id, simplify(mesh, { ratio, error: typeof error === "function" ? error(id) : error })]));
+  // 裏返しの管（Z-Anatomy の神経・動脈など）は、表に返してから形を減らす
+  // （横隔胸膜は、ドームの形の一枚膜で表裏が決まらないので、左右とも元のまま）
+  const facing = elements.map(([id, mesh]) => [id, id.startsWith("ZP_diaphragmatic") ? mesh : outward(mesh)]);
+  const turned = facing.filter(([, mesh]) => mesh.flipped);
+  if (turned.length) console.log(`${stem}: 裏返しを直した部品 ${turned.length}`);
+  const meshes = new Map(facing.map(([id, mesh]) => [id, simplify(mesh, { ratio, error: typeof error === "function" ? error(id) : error })]));
   let shading = null;
   if (ao) {
     const list = [...meshes];

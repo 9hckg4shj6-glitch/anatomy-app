@@ -11,7 +11,7 @@ import glob, gzip, hashlib, json, os, sys
 import numpy as np
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from rules import VIEWS
+from rules import LINES, VIEWS
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 FIELDS = os.path.join(ROOT, "data-raw/areas/fields")
@@ -61,14 +61,18 @@ def main():
             out.write(packed)
         files[name] = {"url": f"models/{url}", "bytes": len(packed), "size": len(raw)}
         print(f"{name}: {sum(1 for i in ids if system[i] == name)}件 {len(raw) / 1e6:.2f}MB → {len(packed) / 1e6:.2f}MB")
-    # 線のピン（lines.py）: 折れ線の点をそのまま areas.json に入れる。0.1mm に丸める。b は2本目からの始まりの番号
+    # 線のピン（lines.py）: 折れ線の点をそのまま areas.json に入れる。0.1mm に丸める。b は2本目からの始まりの番号。n は右の線の点の数（続きは左の骨の上の線を右へ折り返したもの）
     lines = {}
     for file in sorted(glob.glob(os.path.join(ROOT, "data-raw/areas/lines/*.npz"))):
         i = os.path.basename(file)[:-4]
         g = np.load(file)
         one = {"c": [num(v) for v in g["c"]], "r": num(g["r"]), "w": num(g["w"]), "p": [int(round(v * 1e4)) for v in g["p"].ravel()]}
+        if int(g["right"]) > 0:
+            one["n"] = int(g["right"])
         if len(g["start"]) > 2:
             one["b"] = [int(v) for v in g["start"][1:-1]]
+        if LINES.get(i, {}).get("kind") == "cleft" or LINES.get(i, {}).get("cord"):
+            one["t"] = 1  # すき間（脳溝・縫合・肺の裂）は、面を塗る代わりに1本のひもで描く
         if i in views:
             one["v"] = views[i]
         if bool(g["mirror"]):

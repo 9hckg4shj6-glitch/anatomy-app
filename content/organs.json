@@ -788,7 +788,7 @@
       "units": ["resp-larynx", "resp-larynx-muscles", "resp-larynx-ligaments", "resp-larynx-more", "resp-glottis", "endo-thyroid-follicle", "resp-larynx-cavity"],
       "with": ["epiglottis", "thyroid-cartilage", "cricoid-cartilage", "arytenoid-cartilage", "thyroid-gland", "right-lobe-of-thyroid", "left-lobe-of-thyroid", "isthmus-of-thyroid", "pyramidal-lobe", "parathyroid-gland", "superior-parathyroid-gland", "inferior-parathyroid-gland"],
       "around": ["hyoid-bone", "trachea"],
-      "box": [[-0.032, 1.372, 0.078], [0.032, 1.446, 0.134]],
+      "box": [[-0.032, 1.356, 0.078], [0.032, 1.446, 0.134]],
       "colors": {"thyroid-cartilage": "#d8d3a8", "cricoid-cartilage": "#bfc98f", "arytenoid-cartilage": "#a7c4d8", "epiglottis": "#e8cf7a", "thyroid-gland": "#b8574c", "parathyroid-gland": "#e8a33a", "vocal-fold": "#f3ece0", "vestibular-fold": "#d9928c", "rima-glottidis": "#4f7fd6", "laryngeal-ventricle": "#7fb6e0", "infraglottic-cavity": "#a9d2ee"},
       "colorLabel": "軟骨と腺を色で分ける",
       "colorNote": "甲状軟骨は淡い黄、輪状軟骨は淡い緑、披裂軟骨は水色、喉頭蓋（epiglottis）は黄、甲状腺は赤茶、上皮小体は橙。喉頭の中は、声帯ひだが白、前庭ひだ（vestibular fold）が赤、声門裂（rima glottidis）が青、喉頭室（laryngeal ventricle）と声門下腔（infraglottic cavity）が水色（どれも模式の形。空所はふだん薄く透かしている）。筋と靱帯はふだんの色。",

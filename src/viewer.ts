@@ -6,7 +6,8 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
-import { areaById, areaEntries, extentOf, isLine, lineById, loadAreas, type Area, type Line } from "./areas";
+import { areaById, areaEntries, attachmentOf, attachPart, extentOf, isLine, lineById, loadAreas, loadAttachment, type Area, type Line } from "./areas";
+import { MARK_VERTEX, MarkOverlay, type MarkedPart } from "./mark-overlay";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
 import motionPathsJson from "../content/motion-paths.json";
@@ -210,6 +211,22 @@ export interface DrawingSpec {
   marks: DrawingMark[];
 }
 
+/** 表面の見せ方: 手前へのずらし lift（m）・画面の上のふくらみ thin（px）・くぼみの暗さを弱める割合 clear（src/mark-overlay.ts） */
+interface MarkLook {
+  lift: number;
+  thin: number;
+  clear: number;
+}
+const PLAIN: MarkLook = { lift: 0, thin: 0, clear: 0 };
+/** 細い管のある系統。遠くからでも線がつながって見えるよう、少しふくらませて描く */
+const TUBES = new Set(["nervous", "cardiovascular", "lymphatic"]);
+const TUBE: MarkLook = { lift: 0, thin: 0.45, clear: 0 };
+const TUBE_MARK: MarkLook = { lift: 0.0012, thin: 0.8, clear: 0.7 };
+/** 筋は、重なる筋どうしの面が 2mm ほど入りまじるので、骨などより大きくずらす */
+const MUSCLE_MARK: MarkLook = { lift: 0.0025, thin: 0, clear: 0.6 };
+const BODY_MARK: MarkLook = { lift: 0.0008, thin: 0, clear: 0.6 };
+const markLook = (system: string): MarkLook => (TUBES.has(system) ? TUBE_MARK : system === "muscular" ? MUSCLE_MARK : BODY_MARK);
+
 const HIGHLIGHT = "#ff7a1a";
 /** 局所解剖の境界の色（強調と同じ橙） */
 export const REGION_BOUND = HIGHLIGHT;
@@ -219,6 +236,8 @@ export const ORIGIN_COLOR = "#2f9e44";
 export const INSERTION_COLOR = "#7048e8";
 /** 1度に光らせられるスポット（骨の部位）の数。左右の折り返しも数える */
 const SPOT_MAX = 64;
+/** 小脳の上の端の高さ（m）。小脳の部位を示すときは、大脳と、これより上に真ん中のある部品を外す（脳幹は残る） */
+const CEREBELLUM_TOP = 1.545;
 /** 面のピン（src/areas.ts）の格子を並べる絵の横幅（点の番号を2つの座標に分ける。シェーダーの areaAt と同じ数） */
 const AREA_WIDTH = 2048;
 /** 基本の用語の図で、関節の動きの道すじを示す矢印の色 */
@@ -444,6 +463,9 @@ attribute vec3 surfaceFiber;
 varying float vSurfAo;
 varying vec3 vSurfFiber;
 varying vec3 vSurfPos;
+uniform float markPixel;
+uniform float markLift;
+uniform float markThin;
 #ifdef SURF_REST
 attribute vec3 surfaceRest;
 uniform float muscleLift;
@@ -464,6 +486,8 @@ uniform float surfGrain;
 uniform float surfMottle;
 uniform float surfDeepen;
 uniform float surfFiberScale;
+// 強調した部品は、くぼみの暗さを弱めて強調の色を保つ（0 なら弱めない）
+uniform float markClear;
 #ifdef SURF_REST
 // 働き方の光の縞（関節と筋の動きの筋の形）。flowDir 1＝縮みながら・-1＝伸ばされながら・0＝長さを変えずに
 uniform vec3 flowColor;
@@ -485,7 +509,7 @@ uniform int spotCount;
 uniform vec4 spots[${SPOT_MAX}];
 uniform vec3 spotColors[${SPOT_MAX}];
 uniform vec4 spotNormals[${SPOT_MAX}];
-// 面のピン（src/areas.ts）: 縁からの距離の格子をつなげて並べた絵と、面ごとの置き場所（3つずつ: 角と間隔・点の数と距離の上限・始まりと左右）
+// 面のピン（src/areas.ts）: 縁からの距離の格子をつなげて並べた絵と、面ごとの置き場所（3つずつ: 角と間隔・点の数と距離の上限・始まりと縁の線の太さ）
 uniform sampler2D areaData;
 uniform sampler2D areaInfo;
 // 線のピンの折れ線の点（xyz と、前の点とつながるなら w = 1）と、1画素の広さ（奥行き 1m のときの m）
@@ -493,16 +517,22 @@ uniform sampler2D linePoints;
 uniform float spotPixel;
 float areaAt(int i) { return texelFetch(areaData, ivec2(i & ${AREA_WIDTH - 1}, i / ${AREA_WIDTH}), 0).r; }
 // 範囲の縁までの距離（m。中が＋）。格子の外は遠い外。cell に格子の間隔を返す
-float areaEdge(int area, vec3 p, out float cell, out float limit) {
+float areaEdge(int area, vec3 p, bool left, out float cell, out float limit) {
   vec4 box = texelFetch(areaInfo, ivec2(0, area), 0);
   vec4 size = texelFetch(areaInfo, ivec2(1, area), 0);
   vec4 more = texelFetch(areaInfo, ivec2(2, area), 0);
   if (size.x < 0.5) {
     // 線のピン: 折れ線までの距離。遠くから見ても細くなりすぎないよう、画面で 2.5 画素ほどの幅は残す（もとの幅の2倍まで）
     float wide = clamp(spotPixel * length(vViewPosition) * 2.5, box.z, box.z * 2.0);
-    vec3 at = vec3(p.x * more.y, p.yz), last = vec3(0.0);
+    vec3 at = p, last = vec3(0.0);
     float best = 1.0;
     int start = int(box.x + 0.5), count = int(box.y + 0.5);
+    // 左右で別の線があるもの（box.w は右の線の点の数）
+    int right = int(box.w + 0.5);
+    if (right > 0) {
+      if (left) { start += right; count -= right; }
+      else count = right;
+    }
     for (int k = 0; k < 160; k++) {
       if (k >= count) break;
       vec4 b = texelFetch(linePoints, ivec2((start + k) & 255, (start + k) >> 8), 0);
@@ -520,7 +550,7 @@ float areaEdge(int area, vec3 p, out float cell, out float limit) {
   }
   cell = box.w;
   limit = size.w;
-  vec3 q = (vec3(p.x * more.y, p.yz) - box.xyz) / box.w;
+  vec3 q = (p - box.xyz) / box.w;
   if (any(lessThan(q, vec3(0.0))) || any(greaterThan(q, size.xyz - 1.0))) return -1.0;
   ivec3 d = ivec3(size.xyz + 0.5);
   ivec3 i = min(ivec3(q), d - 2);
@@ -585,6 +615,12 @@ vMuscleBell = muscleBell;
     // 形の座標は GLB の量子化で部品ごとに縮めてあるので、凹凸の大きさをそろえるため体の座標（m）で引く
     .replace("#include <project_vertex>", `#include <project_vertex>
 vSurfPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+#ifndef SURF_REST
+// 細い神経・血管が、遠くから見て点々に途切れないように、画面の上で markThin（px）だけふくらませる。
+// 強調した部品は、となりの形とほとんど同じ面で入りまじってまだらにならないように、markLift（m）だけ手前に描く
+if (markThin > 0.0 || markLift > 0.0) {${MARK_VERTEX}
+}
+#endif
 #ifdef SURF_REST
 // 曲げる筋の形（関節と筋の動き）: 凹凸と線維の模様を、動かす前の位置で引く（模様が筋に貼りついたまま伸び縮みする）
 vSurfPos = surfaceRest;
@@ -631,22 +667,31 @@ int spotSkip = 0;
 for (int i = 0; i < ${SPOT_MAX}; i++) {
   if (i >= spotCount) break;
   if (spotSkip > 0) { spotSkip--; continue; }
-  float d = distance(vSpotPosition, spots[i].xyz);
-  float r = spots[i].w;
   vec4 facing = spotNormals[i];
+  // 左右のある面のピンは、右側の範囲だけを持ち、左側の点は折り返して読む（w の端数が印）
+  vec3 spotAt = vSpotPosition, spotFace = vSpotNormal;
+  bool spotLeft = facing.w < -0.5 && fract(-facing.w) > 0.1 && spotAt.x > 0.0;
+  if (spotLeft) { spotAt.x = -spotAt.x; spotFace.x = -spotFace.x; }
+  float d = distance(spotAt, spots[i].xyz);
+  float r = spots[i].w;
   int cutCount = int(facing.w + 0.5);
   float inside, rim;
   float wide = 0.0;
+  // 向きのある範囲は、裏を向いた面（薄い骨の反対側）を塗らない。縁の陰も同じ
+  float faced = dot(facing.xyz, facing.xyz) > 0.0 ? smoothstep(-0.45, -0.2, dot(normalize(spotFace), facing.xyz)) : 1.0;
   if (facing.w < -0.5) {
     // 面のピン（w は −1 − 面の番号）: 囲む球の中だけ格子を読む。縁の線の太さは、範囲の広さに合わせる
     float cell = 0.0, limit = 0.0;
-    float edge = d <= r * 1.05 + 0.003 ? areaEdge(int(-facing.w - 0.5), vSpotPosition, cell, limit) : -1.0;
-    float line = min(clamp(r * 0.035, 0.0009, 0.0035), limit * 0.8);
+    int area = int(-facing.w - 0.5);
+    float edge = d <= r * 1.05 + 0.003 ? areaEdge(area, spotAt, spotLeft, cell, limit) : -1.0;
+    float own = texelFetch(areaInfo, ivec2(2, area), 0).z;
+    float line = own > 0.0 ? own : min(clamp(r * 0.035, 0.0009, 0.0035), limit * 0.8);
     float soft = max(0.00012, cell * 0.12);
     inside = smoothstep(-soft, soft, edge);
     rim = 1.0 - smoothstep(line * 0.35, line, edge);
-    spotHalo = max(spotHalo, 1.0 - smoothstep(0.0, line, -edge));
-    wide = min(r, 0.3) * step(0.00001, cell) + 0.0001;
+    spotHalo = max(spotHalo, faced * (1.0 - smoothstep(0.0, line, -edge)));
+    // 付着面（own > 0）は、同じ筋の付着どうしが重なる所に縁の線を出さないように、縁から遠い方で塗る
+    wide = own > 0.0 ? 0.0002 + 0.001 * rim : min(r, 0.3) * step(0.00001, cell) + 0.0001;
   } else if (cutCount == 0) {
     inside = 1.0 - smoothstep(r * 0.92, r, d);
     rim = smoothstep(r * 0.78, r * 0.92, d);
@@ -663,7 +708,7 @@ for (int i = 0; i < ${SPOT_MAX}; i++) {
     rim = 1.0 - smoothstep(0.0003, 0.0015, edge);
     spotHalo = max(spotHalo, within * (1.0 - smoothstep(0.0, 0.0016, -edge)) * step(edge, 0.0));
   }
-  if (dot(facing.xyz, facing.xyz) > 0.0) inside *= smoothstep(-0.45, -0.2, dot(normalize(vSpotNormal), facing.xyz));
+  inside *= faced;
   // 面が入れ子のとき（寛骨臼と月状面など）は、狭い方を上に塗る
   float score = inside - 0.5 * rim * step(wide, 0.0) - wide;
   if (inside > 0.0 && score > spotBest) {
@@ -702,7 +747,7 @@ diffuseColor.a = clamp(diffuseColor.a + dot(outgoingLight, vec3(0.3, 0.59, 0.11)
 #include <opaque_fragment>`)
     .replace("#include <aomap_fragment>", `#include <aomap_fragment>
 // くぼみ・すき間を暗くする。影は描かないので、直接の光も少し弱めて奥行きを出す
-float surfOcclusion = clamp(vSurfAo, 0.0, 1.0);
+float surfOcclusion = mix(clamp(vSurfAo, 0.0, 1.0), 1.0, markClear);
 reflectedLight.indirectDiffuse *= surfOcclusion * surfOcclusion;
 reflectedLight.indirectSpecular *= surfOcclusion * surfOcclusion;
 reflectedLight.directDiffuse *= mix(1.0, surfOcclusion, 0.85);
@@ -863,13 +908,17 @@ export class AnatomyViewer {
     spotColors: { value: Array.from({ length: SPOT_MAX }, () => new THREE.Color()) },
     // 部位の表面の向き。肩甲骨のような薄い骨で、裏側の面まで塗らないようにする（0 なら向きを問わない）。
     // w は区域を切る面の枚数（0 なら球のスポット）。面 [nx, ny, nz, w] はそのあとの spots に入れる。
-    // 面のピンは w が −1 − 面の番号（格子は areaData・areaInfo。placeAreas が並べる）
+    // 面のピンは w が −1 − 面の番号（左右のあるものは、さらに −0.25。格子は areaData・areaInfo。placeAreas が並べる）
     spotNormals: { value: Array.from({ length: SPOT_MAX }, () => new THREE.Vector4()) },
     areaData: { value: new THREE.DataTexture(new Uint8Array(1), 1, 1, THREE.RedFormat) as THREE.DataTexture },
     areaInfo: { value: new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType) as THREE.DataTexture },
     linePoints: { value: new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType) as THREE.DataTexture },
     spotPixel: { value: 0.002 },
   };
+  private readonly markOverlay = new MarkOverlay(this.spotUniforms.spotPixel);
+  /** 脳溝を示すひも（溝は脳回の間のすき間なので、面を塗ると切れ切れになる）。いまの場面のぶんだけを持つ */
+  private readonly cords = new THREE.Group();
+  private cordKey = "";
   /** いま絵に並べてある面のピン（同じ並びなら作り直さない） */
   private areaKey = "";
   private colors: Map<string, string> | null = null;
@@ -922,6 +971,8 @@ export class AnatomyViewer {
   private readonly regionGroup = new THREE.Group();
   private regionKey = "";
   private labelTerm: string | null = null;
+  /** 名札の幅と高さ（px）。字を変えたら測り直す */
+  private labelSize: [number, number] | null = null;
   /** 骨学試験の図（D）。見せる部品と左右、番号（点・面の向き・番号の札・引き出し線） */
   private drawing: {
     elements: Set<string>;
@@ -991,7 +1042,7 @@ export class AnatomyViewer {
   } | null = null;
 
   constructor(private readonly host: HTMLElement) {
-    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    this.renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, stencil: true });
     this.renderer.setPixelRatio(this.fullRatio);
     this.renderer.toneMapping = THREE.NeutralToneMapping;
     // 材質ごとの切る面（呼吸の立体の模型で、見る側の胸壁だけを切り取る）
@@ -1044,6 +1095,7 @@ export class AnatomyViewer {
     this.tapBall.renderOrder = 10;
     this.tapBall.visible = false;
     this.scene.add(this.tapBall);
+    this.scene.add(this.cords);
     this.scene.add(this.figureGroup, this.regionGroup);
 
     this.controls = new OrbitControls(this.camera, this.renderer.domElement);
@@ -1638,6 +1690,7 @@ export class AnatomyViewer {
     this.labelTerm = termId;
     this.labelElements = null;
     this.label.textContent = text;
+    this.labelSize = null;
     this.label.hidden = !termId;
     this.label.style.opacity = "1";
     this.dirty = true;
@@ -1703,9 +1756,9 @@ export class AnatomyViewer {
     // 見る向きを渡されればその向きから。前からは陰になる語（胸椎など）は、語に書いた向きから見る
     if (from) direction.set(...from).normalize();
     else if (drawn?.from) direction.set(...drawn.from).normalize();
-    const target = new THREE.Vector3(...term.center);
+    const { center: target, radius } = this.shownExtent(term);
     // 臓器の場面では臓器しか出ていないので、小さな語（弁など）にもっと寄れる
-    const distance = Math.max(this.organ ? 0.07 : 0.18, term.radius * zoom) / tan;
+    const distance = Math.max(this.organ ? 0.07 : 0.18, radius * zoom) / tan;
     this.moveTo(target, target.clone().add(direction.multiplyScalar(distance)), animate);
   }
 
@@ -2254,6 +2307,7 @@ export class AnatomyViewer {
   setPartLabel(elements: string[] | null, text = ""): void {
     this.labelTerm = null;
     this.labelElements = elements?.length ? elements : null;
+    this.labelSize = null;
     this.label.textContent = text;
     this.label.hidden = !this.labelElements;
     this.dirty = true;
@@ -2582,14 +2636,14 @@ export class AnatomyViewer {
   }
 
   /** 不透明の表面。spots にすると、スポット（球）の中に入る所を塗る（縁を少し濃くして範囲を分かりやすくする） */
-  private surface(color: string, tissue: string, spots = false): THREE.Material {
+  private surface(color: string, tissue: string, spots = false, mark: MarkLook = PLAIN): THREE.Material {
     // 臓器の場面では箱の端で血管を切るので、断面と同じく切り口を塗る
     const cut = !!this.cutting || !!this.organ;
-    return this.material(`${spots ? "spot" : "solid"}:${tissue}:${color}${cut ? ":cut" : ""}`, () => this.makeSurface(color, tissue, spots, cut));
+    return this.material(`${spots ? "spot" : "solid"}:${tissue}:${color}${cut ? ":cut" : ""}:${mark.lift}:${mark.thin}:${mark.clear}`, () => this.makeSurface(color, tissue, spots, cut, false, mark));
   }
 
   /** 表面の材質を作る（surface はこれを色ごとにしまって使い回す）。rest は曲げる筋の形（模様を動かす前の位置 surfaceRest で引く） */
-  private makeSurface(color: string, tissue: string, spots: boolean, cut: boolean, rest = false): THREE.MeshPhysicalMaterial {
+  private makeSurface(color: string, tissue: string, spots: boolean, cut: boolean, rest = false, mark: MarkLook = PLAIN): THREE.MeshPhysicalMaterial {
     {
       const kind = TISSUES[tissue];
       const material = new THREE.MeshPhysicalMaterial({
@@ -2620,6 +2674,10 @@ export class AnatomyViewer {
         surfMottle: { value: kind.mottle },
         surfDeepen: { value: NATURAL.has(color) ? kind.deepen : 0 },
         surfFiberScale: { value: kind.fiberScale ?? 1 },
+        markPixel: this.spotUniforms.spotPixel,
+        markLift: { value: mark.lift },
+        markThin: { value: mark.thin },
+        markClear: { value: mark.clear },
       };
       // 曲げる筋の形は、働き方の光の縞（muscleFlow）の値も持つ
       const flow = rest ? { flowColor: { value: new THREE.Color() }, flowLevel: { value: 0 }, flowDir: { value: 0 }, flowTime: { value: 0 }, flowShift: { value: 0 }, muscleLift: { value: 0 } } : {};
@@ -2638,7 +2696,12 @@ export class AnatomyViewer {
   private solid(color: string, mesh: THREE.Mesh): THREE.Material {
     // 軟骨は、骨格・関節の色のときだけ軟骨の色にする（強調・進捗の色はそのまま）
     if (mesh.userData.cartilage && [systemById.get("skeletal")?.color, systemById.get("joints")?.color].includes(color)) color = CARTILAGE;
-    return this.surface(color, this.tissue(mesh, color));
+    return this.surface(color, this.tissue(mesh, color), false, TUBES.has(mesh.userData.system as string) ? TUBE : PLAIN);
+  }
+
+  /** 強調した部品の表面 */
+  private marked(color: string, mesh: THREE.Mesh): THREE.Material {
+    return this.surface(color, this.tissue(mesh, color), false, markLook(mesh.userData.system as string));
   }
 
   /**
@@ -2663,16 +2726,68 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       new THREE.MeshStandardMaterial({ color, roughness: 0.8, transparent: true, opacity, depthWrite: false }));
   }
 
-  /** 面のピンの格子を1枚の絵につなげて並べ、シェーダーに渡す（flip は左側への折り返し。格子は右側と同じものを使う） */
-  private placeAreas(areas: [Area | Line, boolean][]): void {
-    const key = areas.map(([area, flip]) => `${area.id}${flip ? "'" : ""}`).join(" ");
+  /** 材質に、手前へのずらし lift（m）と画面の上のふくらみ thin（px）を足す（表面の材質と同じ動かし方） */
+  private nearer<T extends THREE.Material>(material: T, lift: number, thin: number): T {
+    material.onBeforeCompile = (shader) => {
+      Object.assign(shader.uniforms, { markPixel: this.spotUniforms.spotPixel, markLift: { value: lift }, markThin: { value: thin } });
+      shader.vertexShader = shader.vertexShader
+        .replace("#include <common>", "#include <common>\nuniform float markPixel;\nuniform float markLift;\nuniform float markThin;")
+        .replace("#include <project_vertex>", `#include <project_vertex>\n${MARK_VERTEX}`);
+    };
+    material.customProgramCacheKey = () => "nearer";
+    return material;
+  }
+
+  /** 脳溝のひもを作る。溝の口をまたぐ面の上の折れ線を、なめらかな曲線にして太さをつける。左右のあるものは左にも */
+  private placeCords(lines: { line: Line; color: string }[]): void {
+    const key = lines.map(({ line, color }) => `${line.id}:${color}`).join(" ");
+    if (key === this.cordKey) return;
+    this.cordKey = key;
+    for (const child of this.cords.children) (child as THREE.Mesh).geometry.dispose();
+    this.cords.clear();
+    for (const { line, color } of lines) {
+      const material = this.material(`cord:${color}`, () => this.nearer(new THREE.MeshStandardMaterial({ color, roughness: 0.55, emissive: color, emissiveIntensity: 0.18 }), 0.003, 0));
+      // ふち: ひとまわりふくらませた裏の面だけを、濃い色で描く
+      const edge = this.material(`cord-edge:${color}`, () => this.nearer(new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(0.35), side: THREE.BackSide }), 0.0024, 1.1));
+      // 左右を別にたどった線（n）は、右の線は右だけ、左の線（右へ折り返してある）は左だけに置く
+      const runs: { points: THREE.Vector3[]; sides: number[] }[] = [];
+      for (let i = 0; i < line.points.length; i += 4) {
+        if (line.points[i + 3] < 0.5) runs.push({ points: [], sides: !line.m ? [1] : !line.n ? [1, -1] : i / 4 < line.n ? [1] : [-1] });
+        runs[runs.length - 1].points.push(new THREE.Vector3(line.points[i], line.points[i + 1], line.points[i + 2]));
+      }
+      const radius = line.w * 0.5;
+      // 体の真ん中の線（上矢状洞溝など）は、ほかの骨に隠れた続きも薄く透かして、途切れて見えないようにする。
+      // 左右のある線では反対側の線まで透けて二重に見えるので、しない
+      const middle = !line.m && runs.every(({ points }) => points.every((p) => Math.abs(p.x) < 0.012));
+      const veil = this.material(`cord-veil:${color}`, () => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: 0.32, depthFunc: THREE.GreaterDepth, depthWrite: false }));
+      for (const { points: run, sides } of runs) for (const side of sides) {
+        if (run.length < 2) continue;
+        const curve = new THREE.CatmullRomCurve3(run.map((p) => new THREE.Vector3(p.x * side, p.y, p.z)), false, "centripetal");
+        const add = (geometry: THREE.BufferGeometry, at?: THREE.Vector3) => {
+          for (const look of middle ? [material, edge, veil] : [material, edge]) {
+            const mesh = new THREE.Mesh(geometry, look);
+            if (at) mesh.position.copy(at);
+            this.cords.add(mesh);
+          }
+        };
+        add(new THREE.TubeGeometry(curve, Math.min(240, Math.ceil(curve.getLength() / 0.0008)), radius, 10));
+        // 端は丸くする
+        for (const t of [0, 1]) add(new THREE.SphereGeometry(radius, 14, 10), curve.getPoint(t));
+      }
+    }
+    this.cords.updateMatrixWorld(true);
+  }
+
+  /** 面のピンの格子を1枚の絵につなげて並べ、シェーダーに渡す */
+  private placeAreas(areas: (Area | Line)[]): void {
+    const key = areas.map((area) => area.id).join(" ");
     if (key === this.areaKey) return;
     this.areaKey = key;
     if (!areas.length) return;
     // 面の格子は1バイトずつ areaData に、線の点は4つずつ linePoints に並べる
     const start = new Map<string, number>();
     let size = 0, dots = 0;
-    for (const [area] of areas) {
+    for (const area of areas) {
       if (start.has(area.id)) continue;
       start.set(area.id, isLine(area) ? dots : size);
       if (isLine(area)) dots += area.points.length / 4;
@@ -2682,14 +2797,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const data = new Uint8Array(AREA_WIDTH * height);
     const info = new Float32Array(areas.length * 12);
     const points = new Float32Array(256 * Math.max(1, Math.ceil(dots / 256)) * 4);
-    areas.forEach(([area, flip], i) => {
+    areas.forEach((area, i) => {
       const at = start.get(area.id)!;
       if (isLine(area)) {
         points.set(area.points, at * 4);
-        info.set([at, area.points.length / 4, area.w, 0, 0, 0, 0, 0, 0, flip ? -1 : 1, 0, 0], i * 12);
+        info.set([at, area.points.length / 4, area.w, area.n ?? 0, 0, 0, 0, 0, 0, 0, 0, 0], i * 12);
       } else {
         data.set(area.data, at);
-        info.set([...area.lo, area.h, ...area.d, area.l, at, flip ? -1 : 1, 0, 0], i * 12);
+        info.set([...area.lo, area.h, ...area.d, area.l, at, 0, area.w ?? 0, 0], i * 12);
       }
     });
     const { areaData, areaInfo, linePoints } = this.spotUniforms;
@@ -2738,10 +2853,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const thinElements = new Set<string>();
     const spotElements = new Set<string>();
     // cut があれば区域（骨の端や突起。pins の region）: 球は囲むだけで、面 [nx, ny, nz, w] の表側を塗る
-    // area があれば面のピン（src/areas.ts）: 格子の範囲を塗る。flip は左側への折り返し
-    type Spot = { at: Vec3; r: number; color: string; n?: Vec3; cut?: Cut[]; area?: Area | Line; flip?: boolean };
+    // area があれば面のピン・付着面（src/areas.ts）: 格子の範囲を塗る。左右のあるものは、シェーダーが左側を折り返して塗る
+    type Spot = { at: Vec3; r: number; color: string; n?: Vec3; cut?: Cut[]; area?: Area | Line };
     const spots: Spot[] = [];
     const mirrored: Spot[] = [];
+    const cords: { line: Line; color: string }[] = [];
     const spot = (at: Vec3, r: number, color: string, n?: Vec3, one = false, cut?: Cut[]) => {
       spots.push({ at, r, color, n, cut });
       // 左右がある骨は、左側にも折り返して示す（ピン・付着面は右側にある）。左右の無い器官の部位（one）は折り返さない
@@ -2752,6 +2868,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     for (const [termId, color] of shownTerms) {
       const [muscle, kind] = termId.split("@") as [string, "origin" | "insertion" | undefined];
       if (kind) {
+        const surface = attachmentOf(termId);
+        if (surface) {
+          for (const bone of surface.bones) for (const element of this.index.terms[bone]?.elements ?? []) spotElements.add(element);
+          if (color) for (const area of surface.areas) spots.push({ at: area.c, r: area.r, color, n: area.f, area });
+          continue;
+        }
+        // 付着面をまだ読んでいなければ、読んでから描き直す（それまでは球の並び）
+        if (color && attachPart(termId)) void loadAttachment(termId).then((ok) => ok && this.highlighted.has(termId) && this.refresh());
         for (const [on, x, y, z, r, ...n] of (color && this.attachments[muscle]?.[kind]) || []) {
           for (const element of this.index.terms[on]?.elements ?? []) spotElements.add(element);
           spot([x, y, z], r, color!, n.length ? (n as Vec3) : undefined);
@@ -2769,9 +2893,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       if (!pin || !color) continue;
       const area = areaById(termId) ?? lineById(termId);
       if (area) {
-        const face = isLine(area) ? undefined : area.f;
-        spots.push({ at: area.c, r: area.r, color, n: face, area });
-        if (area.m) mirrored.push({ at: [-area.c[0], area.c[1], area.c[2]], r: area.r, color, n: face && [-face[0], face[1], face[2]], area, flip: true });
+        if (isLine(area) && area.t) {
+          cords.push({ line: area, color });
+          continue;
+        }
+        spots.push({ at: area.c, r: area.r, color, n: isLine(area) ? undefined : area.f, area });
         continue;
       }
       // 面のピンをまだ読んでいなければ、読んでから描き直す（それまでは丸い印）
@@ -2781,7 +2907,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     // 筋の動きを見せるときは骨が動くので、骨の上のスポットは出さない
     if (this.actionTerm || this.kinetic) {
-      spots.length = mirrored.length = 0;
+      spots.length = mirrored.length = cords.length = 0;
       spotElements.clear();
     }
     // 塗れる数を超えるときは左側への折り返しをやめる（右側だけでも全部を示す）。区域は切る面の数だけ枠を多く使う
@@ -2795,7 +2921,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     this.tapBall.visible = !!this.tapMark;
     const { spots: spotData, spotColors, spotNormals } = this.spotUniforms;
     let used = 0;
-    const areas: [Area | Line, boolean][] = [];
+    const areas: (Area | Line)[] = [];
     for (const item of spots) {
       const cut = item.cut ?? [];
       if (used + 1 + cut.length > SPOT_MAX) break;
@@ -2803,17 +2929,33 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       spotColors.value[used].set(item.color);
       if (item.n) spotNormals.value[used].set(...item.n, 0).normalize();
       else spotNormals.value[used].set(0, 0, 0, 0);
-      spotNormals.value[used].w = item.area ? -1 - areas.length : cut.length;
-      if (item.area) areas.push([item.area, !!item.flip]);
+      spotNormals.value[used].w = item.area ? -1 - areas.length - (item.area.m ? 0.25 : 0) : cut.length;
+      if (item.area) areas.push(item.area);
       for (const [k, plane] of cut.entries()) spotData.value[used + 1 + k].set(...plane);
       used += 1 + cut.length;
     }
     this.spotUniforms.spotCount.value = used;
     this.placeAreas(areas);
+    this.placeCords(cords);
 
     this.sex = this.sceneSex(shownTerms.keys());
     this.ghosted.clear();
     const femurSpotted = !!this.index.terms.femur?.elements.some((element) => spotElements.has(element));
+    // 右の大脳半球の内側面・右肺の縦隔面のように、体の真ん中の側から見る部位だけを示すときは、手前になる左半分を外す（正中で切った図と
+    // 同じ見え方。残すと、左の脳回や左肺の透けた輪郭が何重にも重なって、示した範囲が読めない）
+    const colored = [...shownTerms].filter(([, color]) => color).map(([id]) => id);
+    const halved = colored.length > 0 && colored.every((id) => {
+      const pin = pins[id];
+      const view = pin?.one ? extentOf(id)?.v ?? pin.cam ?? pin.n ?? pin.v : undefined;
+      return !!view && view[0] > 0.85 * Math.hypot(...view) && pin.at.every(([x]) => x < 0.005 && x > -0.045);
+    });
+    // 小脳・脳幹の部位だけを示すときは、上にかぶさる大脳を外す（大脳を取って小脳を見せる図と同じ。透かすと何十もの脳回の輪郭が重なる）。
+    // 小脳の陰になる菱形窩では、小脳も外す
+    const uncapped = colored.length > 0 && colored.every((id) => /^(cerebellum|pons|medulla-oblongata)$/.test(termById.get(id)?.of ?? ""));
+    const cover = new Set(!uncapped ? [] : ["cerebrum", ...(colored.every((id) => id === "rhomboid-fossa") ? ["cerebellum"] : [])].flatMap((id) => this.index.terms[id]?.elements ?? []));
+    // 隠れた所の透かしと、範囲のふち（src/mark-overlay.ts）。断面では切り口の絵なので重ねない。動きの場面は自分の見せ方を持つ
+    const overlay = !this.cutting && !this.kinetic && !this.actionTerm && !this.motion && !this.stage && !this.model && !this.schematic && !this.cinemaOn;
+    const marks: MarkedPart[] = [];
     for (const [elementId, mesh] of this.meshes) {
       // もう片方の体の形（女性の体なら前立腺・男性の皮膚、男性の体なら子宮・女性の皮膚）は出さない
       const otherSex = (this.sexOfElement.get(elementId) ?? this.sex) !== this.sex;
@@ -2840,6 +2982,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       // 関節の動きを示すときは、動く骨を光らせ、動かない皮膚は消す。筋の動きでは骨だけを見せる。
       // 局所解剖では、境界と中を通る語のほかは隠す（骨格は添える）
       const bone = system === "skeletal" || system === "body";
+      const cutAway = halved && system !== "body" && this.sideOf(elementId) === 1 && !highlightedElements.has(elementId) && !spotElements.has(elementId);
+      const capped = uncapped && !bone && !spotElements.has(elementId) && !highlightedElements.has(elementId) && (cover.has(elementId) || this.restCenter(mesh).y > CEREBELLUM_TOP);
       const outside = regions.length > 0 && !bone && !highlightedElements.has(elementId) && !spotElements.has(elementId);
       // 断面では区画の外の筋だけをくすんだ色で描く（細い神経・血管は切り口をごちゃつかせるので隠す）
       const hiddenByRegion = outside && (!regionSection || system !== "muscular");
@@ -2851,7 +2995,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       // 長骨の中（切り口の部品 BI_…）は大腿骨と一緒に動かないので、骨を動かす間は出さない（元の位置にもう1本の大腿骨が残って見える）
       // 大腿骨の部位を示す間も出さない（緻密質の外の面が大腿骨の面とぴったり重なり、塗った所がちらついて欠ける）
       const boneInside = (!!this.motion || femurSpotted) && elementId.startsWith("BI_") && !highlightedElements.has(elementId);
-      mesh.visible = !otherSex && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
+      mesh.visible = !otherSex && !cutAway && !capped && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
         && (!this.visibleParts || this.visibleParts.has(elementId))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
@@ -2879,8 +3023,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         this.ghosted.add(elementId);
       } else if (highlightedElements.get(elementId)) {
         const thin = this.seeThrough || thinElements.has(elementId);
-        mesh.material = thin ? this.ghost(highlightedElements.get(elementId)!, this.seeThrough ? 0.45 : 0.32) : this.solid(highlightedElements.get(elementId)!, mesh);
+        const color = highlightedElements.get(elementId)!;
+        // 起始・停止を見せるときの筋は、面が重なった所だけ濃くならないよう、部品はごく薄いガラスにして、透かしとふちで形を見せる
+        mesh.material = !thin ? this.marked(color, mesh) : overlay ? this.glass(color, 0.35, 0.02) : this.ghost(color, this.seeThrough ? 0.45 : 0.32);
         if (thin) mesh.renderOrder = 1;
+        if (overlay && mesh.visible) {
+          const { lift, thin: wide } = markLook(system);
+          marks.push({ mesh, color, fill: thin ? (this.seeThrough ? 0.2 : 0.24) : 0.5, through: thin, lift, thin: wide });
+        }
       } else if (outside && regionSection) {
         mesh.material = this.solid(MUTED, mesh);
       } else if (regionSection && system === "skeletal" && !spotElements.has(elementId)) {
@@ -2909,13 +3059,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       } else if (highlightedElements.has(elementId)) {
         mesh.material = this.solid(own(), mesh);
       } else if (this.isolate || regions.length) {
-        mesh.material = this.organ ? this.glass(own(), 1.0) : this.ghost(base, 0.12);
+        mesh.material = this.organ ? this.glass(own(), 0.55, 0.035) : this.ghost(base, 0.12);
         mesh.renderOrder = 1;
         this.ghosted.add(elementId);
       } else {
         mesh.material = this.solid(own(), mesh);
       }
     }
+    this.markOverlay.set(marks);
     this.dirty = true;
   }
 
@@ -4446,7 +4597,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         this.cinema.setLevel(0);
         this.renderer.render(this.scene, this.camera);
       }
-    } else this.renderer.render(this.scene, this.camera);
+    } else {
+      this.renderer.render(this.scene, this.camera);
+      if (this.markOverlay.active) this.markOverlay.render(this.renderer, this.camera);
+    }
     this.placeLabel();
     this.placeMarks();
     this.placeTags();
@@ -4581,34 +4735,90 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
   }
 
-  private placeLabel(): void {
-    if (this.labelElements) {
-      // 3D模型: 部品の今の位置（動かした・分解した所）の、見えている部分の真ん中
+  /** 語の形の真ん中と大きさ。臓器の場面では、場面の箱に入っている所だけで測る（腕神経叢の場面の正中神経など、箱の外は描かれないので） */
+  private shownExtent(term: { center: Vec3; radius: number; elements: string[] }): { center: THREE.Vector3; radius: number } {
+    const whole = { center: new THREE.Vector3(...term.center), radius: term.radius };
+    if (!this.organ) return whole;
+    const box = new THREE.Box3();
+    let cut = false;
+    for (const id of term.elements) {
+      const mesh = this.meshes.get(id);
+      if (!mesh) continue;
+      if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+      const own = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
+      if (!this.organ.box.containsBox(own)) cut = true;
+      own.intersect(this.organ.box);
+      if (!own.isEmpty()) box.union(own);
+    }
+    return !cut || box.isEmpty() ? whole : { center: box.getCenter(new THREE.Vector3()), radius: box.getSize(new THREE.Vector3()).length() / 2 };
+  }
+
+  /** 名札を付ける形を囲む点（体の座標）。画面での上の端・下の端を測るのに使う */
+  private labelPoints(): THREE.Vector3[] | null {
+    const boxes = (ids: string[], visible: boolean) => {
       const box = new THREE.Box3();
-      for (const id of this.labelElements) {
+      for (const id of ids) {
         const mesh = this.meshes.get(id);
-        if (!mesh || !this.isVisible(mesh)) continue;
-        mesh.geometry.computeBoundingBox();
-        box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
+        if (!mesh || (visible && !this.isVisible(mesh))) continue;
+        if (!mesh.geometry.boundingBox) mesh.geometry.computeBoundingBox();
+        const own = mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld);
+        if (this.organ && !visible) own.intersect(this.organ.box);
+        if (!own.isEmpty()) box.union(own);
       }
-      if (box.isEmpty()) {
-        this.label.style.opacity = "0";
-        return;
-      }
-      const point = box.getCenter(new THREE.Vector3()).project(this.camera);
-      this.label.style.transform = `translate(${((point.x + 1) / 2) * this.host.clientWidth}px, ${((1 - point.y) / 2) * this.host.clientHeight}px)`;
-      this.label.style.opacity = point.z > 1 ? "0" : "1";
+      if (box.isEmpty()) return null;
+      const { min, max } = box;
+      return [box.getCenter(new THREE.Vector3()), ...[min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => new THREE.Vector3(x, y, z))))];
+    };
+    // 3D模型: 部品の今の位置（動かした・分解した所）の、見えている部分
+    if (this.labelElements) return boxes(this.labelElements, true);
+    if (!this.labelTerm || !this.index) return null;
+    const term = termById.get(this.labelTerm);
+    const single = this.labelTerm === this.figureTerm && this.figureAnchor ? this.figureAnchor.toArray() : term?.region?.view.target;
+    if (single) return [new THREE.Vector3(...single)];
+    const pin = pins[this.labelTerm];
+    if (pin) {
+      const extent = extentOf(this.labelTerm) ?? pin.region ?? { c: pinCenter(pin), r: pinSpread(pin) + pin.r };
+      const at = new THREE.Vector3(...extent.c);
+      const up = new THREE.Vector3(0, extent.r, 0).applyQuaternion(this.camera.quaternion);
+      return [at, at.clone().add(up), at.clone().sub(up)];
+    }
+    const entry = this.index.terms[this.labelTerm];
+    if (!entry) return null;
+    return [this.shownExtent(entry).center, ...(boxes(entry.elements, false)?.slice(1) ?? [])];
+  }
+
+  /** 名札は、指した形に重ねず、形の上（入らなければ下）に置く。形が画面いっぱいなら画面の上の方に置く */
+  private placeLabel(): void {
+    if (this.label.hidden) return;
+    const points = this.labelPoints();
+    if (!points) {
+      this.label.style.opacity = "0";
       return;
     }
-    if (!this.labelTerm || !this.index) return;
-    const pin = pins[this.labelTerm];
-    const figure = this.labelTerm === this.figureTerm ? this.figureAnchor?.toArray() : undefined;
-    const region = termById.get(this.labelTerm)?.region;
-    const center = figure ?? (pin ? pinCenter(pin) : region ? region.view.target : this.index.terms[this.labelTerm]?.center);
-    if (!center) return;
-    const point = new THREE.Vector3(...center).project(this.camera);
-    const behind = point.z > 1;
-    this.label.style.transform = `translate(${((point.x + 1) / 2) * this.host.clientWidth}px, ${((1 - point.y) / 2) * this.host.clientHeight}px)`;
-    this.label.style.opacity = behind ? "0" : "1";
+    const { clientWidth: width, clientHeight: height } = this.host;
+    if (!this.labelSize?.[0]) this.labelSize = [this.label.offsetWidth, this.label.offsetHeight];
+    const [w, h] = this.labelSize;
+    const [center, ...rest] = points.map((point) => point.project(this.camera));
+    const y = (point: THREE.Vector3) => ((1 - point.y) / 2) * height;
+    const ends = (rest.length ? rest : [center]).filter((point) => point.z <= 1).map(y);
+    const top = Math.min(...ends, y(center)), bottom = Math.max(...ends, y(center));
+    const { above, below } = labelSpot(top, bottom, h, height);
+    const x = THREE.MathUtils.clamp(((center.x + 1) / 2) * width, w / 2 + 6, Math.max(w / 2 + 6, width - w / 2 - 6));
+    this.label.style.transform = `translate(${x}px, ${above ?? below}px)`;
+    this.label.classList.toggle("below", above === undefined);
+    // 形が画面いっぱいで札が形に重なるときは、しっぽを出さない
+    this.label.classList.toggle("tail", above === undefined ? true : above <= top);
+    this.label.style.opacity = center.z > 1 ? "0" : "1";
   }
+}
+
+/** 名札と形のあいだ・画面の上のボタンの帯・下のボタンの帯の幅（px） */
+const LABEL_GAP = 9, LABEL_TOP = 50, LABEL_BOTTOM = 58;
+
+/** 名札の置き場所。above は札の下の端、below は札の上の端の高さ（px。どちらか1つ） */
+export function labelSpot(top: number, bottom: number, label: number, height: number): { above?: number; below?: number } {
+  const above = top - LABEL_GAP;
+  if (above - label >= LABEL_TOP) return { above: Math.min(above, height - LABEL_BOTTOM) };
+  if (bottom + LABEL_GAP + label <= height - LABEL_BOTTOM) return { below: Math.max(bottom + LABEL_GAP, LABEL_TOP) };
+  return { above: LABEL_TOP + label };
 }

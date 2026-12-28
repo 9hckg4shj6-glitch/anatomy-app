@@ -1,5 +1,5 @@
 import { autoSpeak } from "../audio";
-import { isDrawn, landmarksOf, loadAttachments, organOf, plateOfTerm, regionSystems, systems, termById, type Term, type Unit } from "../content";
+import { isDrawn, landmarksOf, loadAttachments, organById, organOf, plateOfTerm, regionSystems, sceneOrganOf, systems, termById, unitById, type Term, type Unit } from "../content";
 import { courseUnitOf, courseUnits, inCourse } from "../course";
 import { db, nowIso } from "../db";
 import { pushRecent } from "../marks";
@@ -8,6 +8,7 @@ import { relatedTerms } from "../related";
 import { normalize, searchTerms } from "../search";
 import type { Vec3 } from "../landmarks";
 import type { Section } from "../viewer";
+import { questionView } from "../point-views";
 import { motionPlayer, termAt, type AppContext } from "./context";
 import { termFigures } from "./figure-strip";
 import { plateOverlay } from "./plate-view";
@@ -73,7 +74,10 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   };
 
   const apply = async () => {
-    await viewer.show({ systems: [...shown], body: body && !organMode, organ: organMode ?? undefined });
+    // 臓器の場面では、その臓器の形も読み込む（内分泌系の甲状腺を開いたときに、喉頭と気管が無いと宙に浮いて見える）
+    const own = organMode ? organById.get(organMode)?.units[0] : undefined;
+    const main = own ? unitById.get(own)?.terms[0]?.system : undefined;
+    await viewer.show({ systems: [...new Set([...shown, ...(main ? [main] : [])])], body: body && !organMode, organ: organMode ?? undefined });
     paint();
     renderTools();
   };
@@ -248,10 +252,11 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     selected = term;
     // 臓器の語を選んだら、その臓器だけを見せる（3Dでタップしたときは今の見せ方のまま）。臓器の外の語を選んだらやめる
     const organ = term ? organOf(term.id) : undefined;
-    const nextOrgan = term && !tapped ? organ?.id ?? null : term && organMode && organ?.id !== organMode ? null : organMode;
+    const nextOrgan = term && !tapped ? sceneOrganOf(term.id)?.id ?? null : term && organMode && organ?.id !== organMode ? null : organMode;
+    let switched: Promise<void> | null = null;
     if (nextOrgan !== organMode) {
       organMode = nextOrgan;
-      void apply();
+      switched = apply();
     }
     if (!fromAddress) {
       const hash = term ? `#/explore/${term.id}` : "#/explore";
@@ -277,9 +282,14 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
       const needed = term.figure ? ["skeletal"] : term.region ? [term.system, "skeletal", ...regionSystems(term.region)] : [term.system, ...(index.terms[term.id]?.homes ?? [])];
       if (needed.some((system) => !shown.has(system))) {
         for (const system of needed) shown.add(system);
-        void apply();
+        const loaded = apply();
+        if (switched) switched = loaded; // 先の apply は途中でやめになるので、こちらが終わるのを待つ
       }
-      if (!section) viewer.focus(term.id, 3.2);
+      // 一覧・検索・アドレスから選んだ語は、その語がよく見える向きから映す（前の語の「上から」などの向きを残さない）。3Dでタップした語は、今見ている向きのまま
+      const close = () => viewer.focus(term.id, 3.2, true, undefined, tapped ? undefined : questionView(term));
+      if (!section) close();
+      // 臓器の場面に移ったら、場面が切り替わってからもう一度寄る（臓器の場面では小さな語にもっと寄れる）
+      if (!section && switched) void switched.then(() => selected === term && !section && close());
       autoSpeak(term);
       pushRecent(term.id);
     }
