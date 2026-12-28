@@ -55,23 +55,24 @@ const layout = document.querySelector<HTMLElement>(".layout")!;
 const APP_NAME = "からだ見聞録";
 
 const PAGES: Record<string, [title: string, href: string]> = {
-  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["しくみを体験", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
+  study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"], start: ["はじめに", "#/start"],
   lessons: ["レッスン", "#/lessons"], learn: ["レッスン", "#/lessons"], review: ["復習", "#/review"], drill: ["演習", "#/drill"],
   exam: ["骨学試験", "#/exam"], osteology: ["骨学の学習", "#/osteology"], explore: ["図鑑", "#/explore"], motions: ["動きの図鑑", "#/motions"], ecg: ["心電図", "#/ecg"], organs: ["臓器の図", "#/organs"], clinical: ["臨床知識", "#/clinical"], cut: ["神経を切る", "#/cut"], journey: ["からだの旅", "#/journey"], embryo: ["胚の育ち", "#/embryo"], pelvis: ["男女の骨盤", "#/pelvis"], roots: ["語根カード", "#/roots"], etym: ["語源で単語", "#/etym"],
   progress: ["進捗", "#/progress"], specimen: ["わたしの標本", "#/specimen"], print: ["印刷する", "#/print"], trace: ["なぞって描く", "#/trace"], guide: ["使い方", "#/guide"], credits: ["出典・クレジット", "#/credits"], admin: ["ピン", "#/admin"],
 };
 
-/** 下のタブ（今日・学ぶ・調べる・3D模型・記録）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
+/** 下のタブ（今日・学ぶ・調べる・遊ぶ・3D模型・記録）と、ページがどのタブの中にあるか。2026-11-20 に記録から設定を分け、3D模型を足した。
  * 2026-12-04 に遊ぶ（からだの旅・神経を切る・動きの図鑑）を学ぶ・調べるから分けた。
  * 2026-12-12 にタブを7つから5つに: 遊ぶは学ぶの「しくみを体験」（#/play はその一覧のページ）、設定は上の帯の歯車。
+ * 2026-12-28 に「遊ぶ」のタブを戻した（利用者の希望。タブは6つ。学ぶの「しくみを体験」の欄も残す）。
  * settings はタブではないが、出典・使い方などの「‹ 設定」の戻り先として残す */
 const TABS: Record<string, [label: string, href: string]> = {
-  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
+  today: ["今日", "#/"], study: ["学ぶ", "#/study"], look: ["調べる", "#/look"], play: ["遊ぶ", "#/play"], model: ["3D模型", "#/model"], records: ["記録", "#/records"], settings: ["設定", "#/settings"],
 };
 const TAB_OF: Record<string, string> = {
   study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study", trace: "study",
-  play: "study", journey: "study", cut: "study", motions: "study", embryo: "study", pelvis: "study",
   look: "look", explore: "look", ecg: "look", clinical: "look",
+  play: "play", journey: "play", cut: "play", motions: "play", embryo: "play", pelvis: "play",
   model: "model",
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
@@ -84,7 +85,7 @@ let guideTab = "settings";
 /** 設定（上の帯の歯車）は、開いたときのタブへ「‹」で戻る。アドレスから直に開いたときは今日 */
 let settingsTab = "today";
 /** タブの一番上の画面（上の帯は名前だけ） */
-const TAB_ROOTS = new Set(["", "study", "look", "model", "records", "start"]);
+const TAB_ROOTS = new Set(["", "study", "look", "play", "model", "records", "start"]);
 /** タブを隠す画面（解いている間・はじめに。上の帯の「‹」で戻る） */
 const NO_TABS = new Set(["learn", "review", "start"]);
 
@@ -360,7 +361,7 @@ async function boot(): Promise<void> {
       else if (name === "lessons") await lessons(ctx, arg);
       else if (name === "study") await studyHub(ctx);
       else if (name === "look") await look(ctx, arg);
-      // しくみを体験: からだの旅・神経を切る・動きの図鑑の一覧（学ぶの中。src/ui/play.ts）
+      // 遊ぶ: からだの旅・神経を切る・胚の育ち・男女の骨盤・動きの図鑑の入口（src/ui/play.ts）
       else if (name === "play") await playHub(ctx);
       // 臨床知識（調べるの中の1欄）: 臨床項目を系統ごとに全部（#/clinical/<系統ID>・#/clinical/find/<言葉>）
       else if (name === "clinical") await clinicalScreen(ctx, arg);

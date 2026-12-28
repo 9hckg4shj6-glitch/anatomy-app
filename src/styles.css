@@ -140,8 +140,8 @@ a.crumb::after { content: " ›"; color: var(--muted); font-weight: 400; }
 .topbar-settings[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 11%, var(--surface)); }
 body.no-tabs .topbar-settings { display: none; }
 
-/* 下のタブ（今日・学ぶ・調べる・3D模型・記録。src/main.ts の showCrumbs）。スマホは画面の下に、iPad・PC は左の細い帯に。
-   2026-12-12 に7つから5つに（遊ぶは学ぶの「しくみを体験」へ、設定は上の帯の歯車へ）。
+/* 下のタブ（今日・学ぶ・調べる・遊ぶ・3D模型・記録。src/main.ts の showCrumbs）。スマホは画面の下に、iPad・PC は左の細い帯に。
+   2026-12-12 に7つから5つに（遊ぶは学ぶの「しくみを体験」へ、設定は上の帯の歯車へ）、2026-12-28 に遊ぶを戻して6つに。
    レッスン・復習を解いている間とはじめに（body.no-tabs）は隠す */
 :root { --tabbar: 0px; --rail: 0px; }
 body:not(.no-tabs) { --tabbar: calc(64px + var(--safe-bottom)); }

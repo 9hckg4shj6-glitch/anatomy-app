@@ -75,7 +75,7 @@ export function lockedRow(icon: keyof typeof ICONS, color: string, title: string
     : h("div", { class: "home-item locked", "aria-disabled": "true" }, mark, text, lock));
 }
 
-/** しくみを体験の一覧（学ぶの「しくみを体験」の欄と、#/play の一覧で同じもの） */
+/** 遊ぶの一覧（遊ぶのタブ #/play と、学ぶの「しくみを体験」の欄で同じもの） */
 export function playRows(): HTMLElement[] {
   return [
     itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号・光・反射の信号になって、からだの中を進む。クイズで進むこともできる"),
@@ -169,7 +169,7 @@ export async function studyHub(ctx: AppContext): Promise<void> {
       h("span", { class: "ahead-mark", "aria-hidden": "true" }, String(i + 2)), h("span", {}, unit.title)))) : "",
     h("h3", { class: "list-title" }, "学び方"),
     h("ul", { class: "home-card home-list ways" }, ...ways),
-    // 2026-12-12 までは「遊ぶ」のタブ（src/ui/play.ts）
+    // 遊ぶのタブ（src/ui/play.ts）と同じもの
     h("h3", { class: "list-title" }, "しくみを体験"),
     h("ul", { class: "home-card home-list ways" }, ...playRows()),
   ));
