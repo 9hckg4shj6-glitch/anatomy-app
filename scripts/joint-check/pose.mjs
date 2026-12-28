@@ -28,15 +28,13 @@ export function chains(jointIds) {
   const out = new Map();
   for (const [jointId, joint] of Object.entries(joints)) {
     if (!set.has(jointId)) continue;
-    for (const termId of joint.moves) {
-      for (const element of resolved.get(termId) ?? []) {
-        if (joint.only && !joint.only.includes(element)) continue;
-        const x = center(element)[0];
-        if (!joint.mid && (joint.side === "left" ? x < 0 : x > 0)) continue;
-        const list = out.get(element) ?? [];
-        if (!list.includes(jointId)) list.push(jointId);
-        out.set(element, list);
-      }
+    const bones = joint.moves.flatMap((termId) => resolved.get(termId) ?? []).filter((element) => !joint.only || joint.only.includes(element));
+    for (const element of [...bones, ...(joint.discs ?? [])]) {
+      const x = center(element)[0];
+      if (!joint.mid && (joint.side === "left" ? x < 0 : x > 0)) continue;
+      const list = out.get(element) ?? [];
+      if (!list.includes(jointId)) list.push(jointId);
+      out.set(element, list);
     }
   }
   return out;

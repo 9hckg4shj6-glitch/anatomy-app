@@ -1,9 +1,4 @@
 {
- "anatomical-neck": [
-  0,
-  0.5,
-  1
- ],
  "anterior-border-of-lung": [
   0.5,
   -0.2,
@@ -29,20 +24,10 @@
   -0.55,
   0
  ],
- "coronal-suture": [
-  -0.87,
-  0.15,
-  0.5
- ],
  "coronary-sulcus": [
   -0.5,
   0.15,
   0.87
- ],
- "greater-sciatic-notch": [
-  0.5,
-  0.15,
-  -0.87
  ],
  "iliac-fossa": [
   0.87,
@@ -59,35 +44,15 @@
   -0.55,
   -0.5
  ],
- "interosseous-border-of-fibula": [
-  0.87,
-  0.15,
-  0.5
- ],
  "intraparietal-sulcus": [
   -0.87,
   0.5,
   0.5
  ],
- "jugular-notch": [
-  1,
-  0.8,
-  0
- ],
- "lateral-border-of-scapula": [
-  -1,
-  -0.55,
-  0
- ],
  "left-crus-of-diaphragm": [
   -0.5,
   0.15,
   -0.87
- ],
- "mandibular-notch": [
-  0,
-  0.8,
-  1
  ],
  "medial-arcuate-ligament": [
   0,
@@ -98,11 +63,6 @@
   0.87,
   0.15,
   0.5
- ],
- "medial-border-of-scapula": [
-  0.87,
-  -0.55,
-  -0.5
  ],
  "medial-malleolar-surface-of-talus": [
   0.87,
@@ -124,25 +84,15 @@
   0.8,
   1
  ],
- "superior-border-of-scapula": [
-  -0.87,
-  0.8,
-  0.5
- ],
  "superior-nasal-concha": [
   0.5,
   0.8,
   -0.87
  ],
  "superior-orbital-fissure": [
-  -1,
-  -0.2,
-  0
- ],
- "superior-pubic-ramus": [
-  -0.87,
-  -0.2,
-  0.5
+  -0.5,
+  0.15,
+  -0.87
  ],
  "supraglenoid-tubercle": [
   -1,

@@ -68,13 +68,17 @@ class Strip(A.Surface):
 def join(points, rule):
     """点のつなぎ方（番号の組）。近い点どうしの木にし、離れすぎた組（左右の器官など）は切る"""
     n = len(points)
-    if rule.get("order"):
+    if rule.get("pairs"):
+        return list(rule["pairs"])
+    if rule.get("order") or rule.get("points"):
         pairs = [(i, i + 1) for i in range(n - 1)]
     else:
         d = np.linalg.norm(points[:, None] - points[None], axis=2)
         t = minimum_spanning_tree(d).tocoo()
         pairs = list(zip(t.row.tolist(), t.col.tolist()))
-    if rule.get("loop"):
+    if rule.get("loop") and (rule.get("order") or rule.get("points")):
+        pairs.append((n - 1, 0))
+    elif rule.get("loop"):
         deg = np.bincount(np.array(pairs).ravel(), minlength=n)
         ends = np.flatnonzero(deg == 1)
         if len(ends) == 2:
@@ -142,12 +146,56 @@ def smooth(p, rounds, closed=False):
     return p
 
 
+def ring(elements, center, axis, reach, w):
+    """孔のふちを1周する輪。向き axis から見た孔のふち（角度ごとに中心からいちばん近い骨）のすぐ外を、見えている面にのせてたどる"""
+    v, f = A.merge(elements)
+    c, a = np.array(center, float), A.unit(axis)
+    keep = np.linalg.norm(v[f].mean(1) - c, axis=1) < reach * 2 + 0.012
+    v, f = A.compact(v, f[keep])
+    v, f = A.refine(v, f, 0.0007, lambda m, l: np.linalg.norm(m - c, axis=1) < reach * 2 + 0.004 + l)
+    u = A.unit(np.cross((0, 1, 0), a))
+    t = np.cross(a, u)
+    q = np.concatenate([v, v[f].mean(1)]) - c
+    d, r, ang = q @ a, np.hypot(q @ u, q @ t), np.arctan2(q @ t, q @ u)
+    n = 36  # 左右4つずつの孔（36点×4＋閉じる点）でも、線の点の上限160に収まる
+    step = 2 * np.pi / n
+    ease = lambda x, k: x if not k else ease((np.roll(x, 1) + 2 * x + np.roll(x, -1)) / 4, k - 1)
+    near = np.abs(d) < 0.006
+    rim = np.full(n, np.nan)
+    for i in range(n):
+        k = near & (np.abs((ang - i * step + np.pi) % (2 * np.pi) - np.pi) < step * 0.75) & (r < reach)
+        if k.any():
+            rim[i] = r[k].min()
+    rim = np.where(np.isnan(rim), np.nanmedian(rim), rim)
+    rim = ease(np.maximum(rim, 0.0012), 4) + w
+    th = np.arange(n) * step
+    x, y = rim * np.cos(th), rim * np.sin(th)
+    # 見えている面（axis の側）の高さ。まわりより飛び出した所は、となりに合わせる
+    tree = cKDTree(np.stack([q @ u, q @ t], 1))
+    high = np.array([max((d[j] for j in tree.query_ball_point(p, 0.0012) if abs(d[j]) < 0.012), default=np.nan) for p in np.stack([x, y], 1)])
+    high = np.where(np.isnan(high), np.nanmedian(high), high)
+    for _ in range(3):
+        high = np.median(np.stack([np.roll(high, k) for k in (-2, -1, 0, 1, 2)]), axis=0)
+    high = ease(high, 5)
+    line = c + x[:, None] * u + y[:, None] * t + high[:, None] * a
+    # 面から浮いた・もぐった所は、いちばん近い面へ寄せる
+    skin = cKDTree(q + c)
+    for _ in range(2):
+        line = skin.data[skin.query(line)[1]]
+        for _ in range(2):
+            line = (np.roll(line, 1, 0) + 2 * line + np.roll(line, -1, 0)) / 4
+    return np.concatenate([line, line[:1]])
+
+
 def trace(pid, side=1):
     """線の点。side = -1 なら左の骨の上でたどり、右へ折り返して返す（左右の骨は形が少し違うので、右の線を写すだけだと途切れる）"""
     rule = LINES[pid]
     pin = A.PINS[pid]
     flip = np.array([side, 1, 1])
-    pts = A.pin_points(pid)
+    if rule.get("rings"):
+        es = A.elements_of(pid, "all")
+        return [ring(es, np.array(c) * flip, np.array(a) * flip, r, rule["w"]) * flip for c, a, r in rule["rings"]], 0, rule["w"]
+    pts = np.array(rule["points"], float) if rule.get("points") else A.pin_points(pid)
     if rule.get("add"):
         pts = np.concatenate([pts, np.array(rule["add"], float)])
     for other in rule.get("to", []):

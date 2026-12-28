@@ -417,6 +417,13 @@ const TISSUE_OF: Record<string, string> = { skeletal: "bone", joints: "ligament"
 /** 筋系の中の筋膜・支帯・腱膜と滑液包の色（content/terms/muscular.json） */
 const SHEET = "#d6cdb8";
 const BURSA = "#9fc2da";
+/**
+ * 歯の GLB（scripts/build-models.mjs）。骨格か消化器を見せるときに一緒に出す。消化器を見せない場面では骨格の部品として扱う
+ * （頭蓋の歯が抜けて見えないように。語は消化器の切歯・犬歯・小臼歯・大臼歯）
+ */
+const TEETH = "teeth";
+/** 上の歯と下の歯の境の高さ（部品の箱の真ん中の y。下の歯は 1.458 まで、上の歯は 1.466 から） */
+export const BITE = 1.462;
 /** 骨格の中の軟骨（肋軟骨・椎間円板。GLB の部品に cartilage の印）の色 */
 const CARTILAGE = "#d5dfe0";
 /** 系統・語のもとの色。この色のときだけ組織の色の深め（deepen）をかける（強調の橙・青や進捗の色は変えない） */
@@ -828,6 +835,8 @@ function joinTendon(muscle: THREE.BufferGeometry, tendon: THREE.BufferGeometry):
 export class AnatomyViewer {
   readonly ready: Promise<void>;
   /** タップされた部品IDとその点・面の外向き（何も無い所なら null） */
+  /** 歯を押したときに、歯の生えている骨（上顎骨・下顎骨）を押したとみなす（骨を答える問題とレッスン。画面を移ると main.ts が戻す） */
+  teethAsJaw = false;
   onPick: ((elementId: string | null, point: Vec3 | null, normal: Vec3 | null) => void) | null = null;
   /** 部品ではなく、体の中の面（z＝前後の位置）のどこをタップしたかを受ける（はじめの体験の「心臓はどこ？」。部品のすき間でも当たる） */
   onAim: { z: number; at: (point: Vec3) => void } | null = null;
@@ -1244,7 +1253,18 @@ export class AnatomyViewer {
 
   /** 部品を含む語（細かい順）。表示中の系統に限る。 */
   termsOf(elementId: string): string[] {
-    return (this.elementTerms.get(elementId) ?? []).filter((id) => this.active.has(this.index.terms[id].system));
+    // 骨格と一緒に出している歯は、消化器を見せていなくても名前が分かるようにする
+    const tooth = this.meshes.get(elementId)?.userData.tooth && this.active.has("skeletal");
+    return (this.elementTerms.get(elementId) ?? []).filter((id) => tooth || this.active.has(this.index.terms[id].system));
+  }
+
+  /** 歯の生えている骨の部品（下の歯は下顎骨、上の歯は同じ側の上顎骨）。歯でなければ null */
+  private jawOf(elementId: string): string | null {
+    const tooth = this.meshes.get(elementId);
+    if (!tooth?.userData.tooth) return null;
+    const { x, y } = this.restCenter(tooth);
+    const jaws = this.index.terms[y < BITE ? "mandible" : "maxilla"]?.elements ?? [];
+    return jaws.find((id) => jaws.length === 1 || (this.sideOf(id) ?? 0) * x > 0) ?? null;
   }
 
   async show(spec: SceneSpec): Promise<void> {
@@ -1253,6 +1273,7 @@ export class AnatomyViewer {
     await this.ready;
     const context = [...(spec.context ?? []), ...(spec.body ? ["body"] : [])];
     const wanted = [...spec.systems, ...context].filter((id) => this.index.systems[id]);
+    if (this.index.systems[TEETH] && (wanted.includes("skeletal") || wanted.includes("digestive"))) wanted.push(TEETH);
     // 裏で読んでいた系統を見せるときは、残りの読み込みを札に出す
     for (const id of wanted) this.quiet.delete(id);
     if (this.loading.size) this.showLoading();
@@ -1260,6 +1281,8 @@ export class AnatomyViewer {
     if (seq !== this.showSeq) return;
     this.active = new Set(spec.systems);
     this.context = new Set(context);
+    const mouth = wanted.includes("digestive") ? "digestive" : "skeletal";
+    for (const mesh of this.meshes.values()) if (mesh.userData.tooth) mesh.userData.system = mouth;
     this.borrowed.clear();
     for (const [elementId, mesh] of this.meshes) {
       const own = this.termsOf(elementId)[0];
@@ -2548,7 +2571,8 @@ export class AnatomyViewer {
         root.userData.system = systemId;
         root.traverse((object) => {
           if (object instanceof THREE.Mesh) {
-            object.userData.system = systemId;
+            object.userData.system = systemId === TEETH ? "digestive" : systemId;
+            object.userData.tooth = systemId === TEETH;
             // GLB の頂点ごとの値（scripts/surface.mjs）: くぼみの暗さと、筋線維・神経の向き
             const geometry = object.geometry as THREE.BufferGeometry;
             for (const [from, to] of [["_ao", "surfaceAo"], ["_fiber", "surfaceFiber"]]) {
@@ -2585,7 +2609,7 @@ export class AnatomyViewer {
     const files = [...this.loading.values()].filter((file) => !this.quiet.has(file.system));
     let text = "";
     if (files.length) {
-      const names = [...new Set(files.map((file) => file.system))].map((id) => systemById.get(id)?.ja ?? "3D");
+      const names = [...new Set(files.map((file) => file.system))].map((id) => (id === TEETH ? "歯" : systemById.get(id)?.ja ?? "3D"));
       const mb = (value: number) => (value / 1e6).toFixed(1);
       const loaded = files.reduce((sum, file) => sum + file.loaded, 0);
       const total = files.reduce((sum, file) => sum + Math.max(file.total, file.loaded), 0);
@@ -2860,8 +2884,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const cords: { line: Line; color: string }[] = [];
     const spot = (at: Vec3, r: number, color: string, n?: Vec3, one = false, cut?: Cut[]) => {
       spots.push({ at, r, color, n, cut });
-      // 左右がある骨は、左側にも折り返して示す（ピン・付着面は右側にある）。左右の無い器官の部位（one）は折り返さない
-      if (!one && Math.abs(at[0]) > 0.01) {
+      // 左右がある骨は、左側にも折り返して示す（ピン・付着面は右側にある）。左右の無い器官の部位（one）は折り返さない。
+      // 正中から 2 mm までは真ん中の部位とみなす（頭頂孔・尾骨角・披裂軟骨の突起は、正中から 1 cm もない所に左右がある）
+      if (!one && Math.abs(at[0]) > 0.002) {
         mirrored.push({ at: [-at[0], at[1], at[2]], r, color, n: n && [-n[0], n[1], n[2]], cut: cut?.map(([x, y, z, w]) => [-x, y, z, w]) });
       }
     };
@@ -2995,9 +3020,12 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       // 長骨の中（切り口の部品 BI_…）は大腿骨と一緒に動かないので、骨を動かす間は出さない（元の位置にもう1本の大腿骨が残って見える）
       // 大腿骨の部位を示す間も出さない（緻密質の外の面が大腿骨の面とぴったり重なり、塗った所がちらついて欠ける）
       const boneInside = (!!this.motion || femurSpotted) && elementId.startsWith("BI_") && !highlightedElements.has(elementId);
-      mesh.visible = !otherSex && !cutAway && !capped && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
+      // 歯は骨と一緒に動かさないので、体を動かす場面では出さない
+      const stillTooth = mesh.userData.tooth && !!(this.motion || this.actionTerm || this.kinetic);
+      const jaw = mesh.userData.tooth ? this.jawOf(elementId) : null;
+      mesh.visible = !otherSex && !cutAway && !capped && !boneInside && !stillTooth && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
-        && (!this.visibleParts || this.visibleParts.has(elementId))
+        && (!this.visibleParts || this.visibleParts.has(elementId) || (!!jaw && this.visibleParts.has(jaw)))
         && !(this.tucked.has(elementId) && !highlightedElements.has(elementId))
         && (!this.drawing || (this.drawing.elements.has(elementId) && this.onDrawingSide(mesh)));
       if (this.motion?.meshes.has(mesh) && !this.kinetic) {
@@ -3056,7 +3084,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         mesh.material = this.organ ? this.glass(own(), 0.9, inner ? 0.35 : 0.05) : this.ghost(own(), 0.12);
         mesh.renderOrder = 1;
         this.ghosted.add(elementId);
-      } else if (highlightedElements.has(elementId)) {
+      } else if (highlightedElements.has(elementId) || (jaw && !regions.length && (highlightedElements.has(jaw) || spotElements.has(jaw)))) {
+        // 上顎骨・下顎骨を見せるときは、まわりを薄くしても歯は骨と一緒に見せる
         mesh.material = this.solid(own(), mesh);
       } else if (this.isolate || regions.length) {
         mesh.material = this.organ ? this.glass(own(), 0.55, 0.035) : this.ghost(base, 0.12);
@@ -4302,16 +4331,14 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const active = new Set(withFollowers(joints, [...Object.keys(motion.from), ...Object.keys(motion.to)]));
     for (const [jointId, joint] of Object.entries(joints)) {
       if (!active.has(jointId)) continue;
-      for (const termId of joint.moves) {
-        for (const element of this.index.terms[termId]?.elements ?? []) {
-          if (joint.only && !joint.only.includes(element)) continue;
-          const mesh = this.meshes.get(element);
-          // 右の関節は右の部品（x ≤ 0）、左の関節（side: "left"。scripts/joints.mjs で折り返したもの）は左の部品、正中の関節は全部
-          if (!mesh || (!joint.mid && (joint.side === "left" ? this.restCenter(mesh).x < 0 : this.restCenter(mesh).x > 0))) continue;
-          const list = motion.meshes.get(mesh) ?? [];
-          if (!list.includes(jointId)) list.push(jointId);
-          motion.meshes.set(mesh, list);
-        }
+      const bones = joint.moves.flatMap((termId) => this.index.terms[termId]?.elements ?? []).filter((element) => !joint.only || joint.only.includes(element));
+      for (const element of [...bones, ...(joint.discs ?? [])]) {
+        const mesh = this.meshes.get(element);
+        // 右の関節は右の部品（x ≤ 0）、左の関節（side: "left"。scripts/joints.mjs で折り返したもの）は左の部品、正中の関節は全部
+        if (!mesh || (!joint.mid && (joint.side === "left" ? this.restCenter(mesh).x < 0 : this.restCenter(mesh).x > 0))) continue;
+        const list = motion.meshes.get(mesh) ?? [];
+        if (!list.includes(jointId)) list.push(jointId);
+        motion.meshes.set(mesh, list);
       }
     }
     if (!motion.meshes.size) return; // まだ骨格を読み込んでいない
@@ -4476,7 +4503,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
           const normal = hit.face ? hit.face.normal.clone().transformDirection(hit.object.matrixWorld) : null;
           // 裏から当たった面（向きがそろっていない部品）は、見ている側へ向け直す
           if (normal && normal.dot(raycaster.ray.direction) > 0) normal.negate();
-          return { element: hit.object.name, point: hit.point.toArray() as Vec3, normal: (normal?.toArray() as Vec3) ?? null };
+          const jaw = this.teethAsJaw && !this.active.has("digestive") ? this.jawOf(hit.object.name) : null;
+          return { element: jaw ?? hit.object.name, point: hit.point.toArray() as Vec3, normal: (normal?.toArray() as Vec3) ?? null };
         }
       }
     }

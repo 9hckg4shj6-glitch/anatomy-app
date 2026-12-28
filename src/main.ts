@@ -300,6 +300,7 @@ async function boot(): Promise<void> {
     // 3D模型で動かした部品を元の位置へ戻す（ほかの画面は組み立てた体で）
     void viewer.setModel(null);
     viewer.onPick = null;
+    viewer.teethAsJaw = false;
     viewer.onHover = null;
     viewer.onViewMoved = null;
     viewer.setVisibleParts(null);

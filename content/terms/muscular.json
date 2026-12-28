@@ -1100,7 +1100,7 @@
           "insertion": "母指の末節骨底",
           "nerve": "橈骨神経",
           "action": "母指の指節間関節の伸展",
-          "motion": { "from": { "thumb-flex": 30 }, "to": { "thumb-flex": -15 }, "via": ["dorsal-tubercle-of-radius"] }
+          "motion": { "from": { "thumb-flex": 15, "thumb-ip": 60 }, "to": { "thumb-flex": -15, "thumb-ip": -10 }, "via": ["dorsal-tubercle-of-radius"] }
         },
         {
           "id": "extensor-indicis", "ja": "示指伸筋", "yomi": "じししんきん", "en": "extensor indicis", "la": "musculus extensor indicis",

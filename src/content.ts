@@ -190,6 +190,7 @@ export interface Region {
  * 左右のある骨は右側の部品だけを動かし、mid の関節（環軸関節）は全部を動かす。
  * 並びは体の中心から先へ（先の関節から順に回してから根元の関節で回す）。
  * only は動かす部品を絞る（足の指の骨のうち母趾だけ、など。部品ID）。
+ * discs は骨と一緒に動かす椎間円板（部品ID）。「頚椎」「胸椎」「腰椎」の語は骨だけなので、円板は別に書く。
  */
 export interface Joint {
   ja: string;
@@ -199,6 +200,7 @@ export interface Joint {
   mid?: boolean;
   slide?: boolean;
   only?: string[];
+  discs?: string[];
   plus: string;
   /** 左の手足の関節（<ID>-l。右の関節を正中面で折り返したもの。左の部品だけを動かす） */
   side?: "left";

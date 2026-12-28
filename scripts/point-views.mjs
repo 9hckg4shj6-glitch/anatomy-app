@@ -9,7 +9,7 @@
  * 名前→位置を出す語（xray・small・図の語・平面図の語を除く）ごとに、ふつうの向き（語は正面か語に書いた from、骨・器官の部位は
  * 正面やや右上）と VIEW_DIRECTIONS の10の向きから、出題と同じ場面・近さ（スマホ 390×844 の3D）で映し、その語のまわりに格子状に
  * アプリのタップ判定（viewer.pick）を当てて、正解になる面（画素²）を数える。いちばん広い向きが、ふつうの向きより
- * 1.5倍以上かつ 150 画素²以上広ければ、その向きを書く（ふつうの向きで 44×44 画素以上ある語は、押しやすいので書かない）。
+ * 1.5倍以上かつ 150 画素²以上広ければ（ふつうの向きでほとんど隠れている部位は 30 画素²以上見えれば）、その向きを書く（ふつうの向きで 44×44 画素以上ある語は、押しやすいので書かない）。
  * 3Dのモデル・ピン・場面（sceneFor）・語の from を変えたら測り直す。
  * 一部の系統のモデルだけを変えたときは POINT_SCENES=digestive,urogenital（その系統が出る場面の語）や POINT_IDS=kidney,ureter（その語）で
  * 測る語を絞れる。そのときは測った語だけを content/point-views.json に書き換える（ほかの語の向きは残す）。
@@ -34,10 +34,33 @@ const OUT = path.resolve(import.meta.dirname, "../content/point-views.json");
 /** ふつうの向きより何倍・何画素²広ければ向きを替えるか */
 const RATIO = 1.5;
 const MIN_GAIN = 150;
+/** ふつうの向きでこれだけしか見えない（ほとんど隠れている）小さな部位は、少しでも（HIDDEN_GAIN 画素²）見える向きにする */
+const HIDDEN = 60;
+const HIDDEN_GAIN = 30;
+/** 右の手足を真左から見ると、透かした体や左の手足が手前に重なって見にくいので、広さを割り引いて比べる */
+const ACROSS = 0.7;
 /** ふつうの向きでこれだけ（指で押しやすい目安の 44×44 画素）あれば、向きは替えない */
 const EASY = 44 * 44;
+/**
+ * 手で決めた向き。広く見えても解剖学の見方としておかしい語（膝蓋靱帯を後ろから、頭蓋を真横から）と、小さくて測っても差の出ない語
+ * （手首・足首の靱帯。背側の靱帯は手の甲の側から、底側の靱帯は足の裏から見る）。10方向から撮って見比べて決めた
+ */
+const BY_HAND = {
+  "incisive-fossa": "palate", "incisive-bone": "palate",
+  skull: "front", calvaria: "above", "hyoid-bone": "right",
+  "parietal-foramen": "above", "groove-for-superior-sagittal-sinus": "below",
+  "supraspinous-ligament": "back", "costotransverse-ligament": "back", "iliolumbar-ligament": "front", "obturator-membrane": "below",
+  "dorsal-radiocarpal-ligament": "back", "dorsal-intercarpal-ligaments": "back", "dorsal-carpometacarpal-ligaments": "back", "radial-collateral-ligament-of-wrist-joint": "frontRight",
+  "patellar-ligament": "front", "posterior-cruciate-ligament": "back", "arcuate-popliteal-ligament": "back", "lateral-meniscus": "right", "tibiofibular-joint": "frontRight",
+  "tarsal-bones": "right", talus: "frontLeft", calcaneus: "right", cuboid: "right", "fifth-metatarsal": "right",
+  "anterior-talofibular-ligament": "frontRight", "calcaneofibular-ligament": "back", "posterior-talofibular-ligament": "back", "posterior-tibiofibular-ligament": "back",
+  "plantar-calcaneocuboid-ligament": "below", "plantar-calcaneonavicular-ligament": "below", "talonavicular-ligament": "above", "bifurcate-ligament": "above",
+  "interosseous-talocalcaneal-ligament": "right", "lateral-talocalcaneal-ligament": "right", "medial-talocalcaneal-ligament": "frontLeft", "posterior-talocalcaneal-ligament": "back",
+};
 
-const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"] });
+// POINT_ANGLE=metal にすると GPU で描く（Mac では速い）
+const angle = process.env.POINT_ANGLE ?? "swiftshader";
+const browser = await chromium.launch({ args: ["--use-gl=angle", `--use-angle=${angle}`, ...(angle === "swiftshader" ? ["--enable-unsafe-swiftshader"] : [])] });
 
 /** 1つのページで、語の一覧のうち i 番目から workers ごとに測る */
 async function measure(part) {
@@ -53,7 +76,7 @@ async function measure(part) {
   await page.goto(`${base}#/credits`);
   await page.waitForFunction(() => !!window.viewer, null, { timeout: 120000 });
   await page.waitForTimeout(2000);
-  return page.evaluate(async ({ part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY }) => {
+  return page.evaluate(async ({ part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS }) => {
     const { terms, pins, isDrawn } = await import("/src/content.ts");
     const { facetsFor } = await import("/src/study.ts");
     const { sceneFor } = await import("/src/ui/context.ts");
@@ -97,8 +120,12 @@ async function measure(part) {
       // 面のピンの範囲は3Dのあとから読まれるので、読み終わるのを待つ（待たないと丸い印で数えてしまう）
       if (areaEntries[term.id] && !(await loadAreas(areaEntries[term.id].s))) throw new Error(`${term.id}: 面のピンを読めません`);
       accelerate();
-      const own = new Set(index.terms[term.id].elements);
-      const correct = (hit) => !!hit && own.has(hit.element) && (!landmark || hitsPin(hit.point, pins[term.id]));
+      // カメラは本人の右側に寄せるので（index の center は左右のある語では右側の中心）、数えるのも右側だけ。左右とも数えると、
+      // 左の方から見た向き（手前に反対の手足が大きく映る）が「いちばん広い」になり、右の骨が左の手足に隠れてしまう
+      const all = index.terms[term.id].elements;
+      const paired = index.terms[term.id].center[0] < -0.01 && all.some((element) => viewer.sideOf(element) === 1);
+      const own = new Set(paired ? all.filter((element) => viewer.sideOf(element) !== 1) : all);
+      const correct = (hit) => !!hit && own.has(hit.element) && (!landmark || (hitsPin(hit.point, pins[term.id]) && (pins[term.id].one || hit.point[0] < 0.004)));
       /** その向きから出題と同じに映して、正解になる面（画素²） */
       const score = async (from) => {
         if (landmark) {
@@ -142,24 +169,32 @@ async function measure(part) {
         for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) if (correct(viewer.pick(x, y, false))) hits++;
         return hits * step * step;
       };
-      const usual = await score(landmark ? LANDMARK_DEFAULT : term.from ?? TERM_DEFAULT);
+      // 骨・器官の部位は、その面が向いている側からだけ選ぶ。薄い骨では裏の面も判定のゆとり（6 mm）の中に入るので、
+      // 選ばせると外後頭隆起を頭の中から、矢状縫合を下から映してしまう
+      const pin = pins[term.id];
+      const faced = landmark && pin ? pin.cam ?? pin.n ?? pin.v ?? areaById(term.id)?.f : undefined;
+      const facing = (from) => !faced || new V(...from).normalize().dot(new V(...faced).normalize()) > 0.2;
+      const ordinary = landmark ? LANDMARK_DEFAULT : term.from ?? TERM_DEFAULT;
+      const usual = facing(ordinary) ? await score(ordinary) : 0;
       let best = { name: "", px: usual };
       for (const [name, from] of Object.entries(VIEW_DIRECTIONS)) {
-        const px = await score([...from]);
+        if (!facing(from)) continue;
+        const px = (await score([...from])) * (name === "left" && paired ? ACROSS : 1);
         if (px > best.px) best = { name, px };
       }
-      if (best.name && usual < EASY && best.px >= usual * RATIO && best.px - usual >= MIN_GAIN) views[term.id] = { name: best.name, usual, best: best.px };
+      if (best.name && usual < EASY && best.px >= usual * RATIO && best.px - usual >= (usual < HIDDEN ? HIDDEN_GAIN : MIN_GAIN)) views[term.id] = { name: best.name, usual, best: best.px };
       if ((n + 1) % 100 === 0) console.log(`${n + 1}/${mine.length}`);
     }
     return { total: mine.length, measured: mine.map((t) => t.id), views };
-  }, { part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY }).finally(() => context.close());
+  }, { part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS }).finally(() => context.close());
 }
 
 const started = Date.now();
 const results = await Promise.all(Array.from({ length: workers }, (_, part) => measure(part)));
 await browser.close();
 const measured = Object.assign({}, ...results.map((result) => result.views));
-let views = Object.fromEntries(Object.keys(measured).sort().map((id) => [id, measured[id].name]));
+const byHand = Object.fromEntries(results.flatMap((result) => result.measured).filter((id) => BY_HAND[id]).map((id) => [id, BY_HAND[id]]));
+let views = Object.fromEntries(Object.entries({ ...Object.fromEntries(Object.entries(measured).map(([id, view]) => [id, view.name])), ...byHand }).sort(([a], [b]) => (a < b ? -1 : 1)));
 if (partial) {
   // 測った語だけを書き換える（測った語で向きを替えなくなった語は消す）
   const again = new Set(results.flatMap((result) => result.measured));

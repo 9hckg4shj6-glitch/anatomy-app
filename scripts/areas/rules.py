@@ -72,6 +72,12 @@ _GB, _GB0 = (0.35, 0.64, -0.68), (-0.053, 1.054, 0.176)
 # 寛骨: 寛骨臼の中で3つの骨が合う線の高さ
 _ILIUM = ((0, 0.943, 0.333), (0, 0.8235, 0.0845))
 _NOT_ILIUM = ((0, -0.943, -0.333), (0, 0.8215, 0.0845))
+# 下顎骨: 体と枝の境。いちばん後ろの大臼歯のすぐ後ろ（枝の前の縁の下の端）から、下顎角の前のくぼみへ引いた面。
+# 前は斜めの向きが逆で、筋突起の先まで「下顎体」「歯槽部」に入っていた
+_RAMUS = ((0, 0.853, -0.522), (0, 1.4585, 0.1362))
+_NOT_RAMUS = ((0, -0.853, 0.522), (0, 1.4575, 0.1368))
+# 側頭骨: 鱗部と乳突部の境（頭頂切痕から外耳孔の後ろの縁へ、斜めに下りる線）
+_SQUAMA, _MASTOID = ((0, 0.625, 0.78), (0, 1.5280, 0.0625)), ((0, -0.625, -0.78), (0, 1.5272, 0.0615))
 # 舌: 分界溝（V字）
 _V1, _V2 = ((0.72, 0, -1), (0, 0, 0.1235)), ((-0.72, 0, -1), (0, 0, 0.1235))
 _V1_, _V2_ = ((-0.72, 0, 1), (0, 0, 0.1245)), ((0.72, 0, 1), (0, 0, 0.1245))
@@ -148,18 +154,19 @@ GROUPS = {
         "supraspinous-fossa": ["pin", {"face": (0, 0.55, -0.8), "cos": 0.6, "cut": [((0.35, 1, 0), (-0.09, 1.3225, 0)), leftof(-0.128), below(1.342)]}],
         "spine-of-scapula": ["pin", ((-0.066, 1.302, 0.008), 0.006), ((-0.083, 1.309, 0.004), 0.007), ((-0.1, 1.316, 0.003), 0.007), ((-0.12, 1.323, 0.008), 0.007), ((-0.132, 1.331, 0.024), 0.006)],
         "_acromion": [cuts(rightof(-0.142))],
+        "_coracoid": [cuts(ahead(0.0575), above(1.3185))],
         "_front": [{"face": (0.2, 0, 1), "cos": 0.45}]}},
     "hip-bones": {"on": ["hip-bone"], "seeds": {
         "ilium": [cuts(_ILIUM, behind(0.1015)), cuts(above(0.845))],
         "ischium": [cuts(_NOT_ILIUM, behind(0.0845))],
         "pubis": [cuts(_NOT_ILIUM, ahead(0.0855)), cuts(ahead(0.1035), below(0.843))]}},
     "temporal": {"on": ["temporal-bone"], "kind": "both", "beta": 10, "seeds": {
-        "squamous-part-of-temporal-bone": [cuts(above(1.519), rightof(-0.053)), {"face": RIGHT, "cos": 0.6, "cut": [above(1.513)]}],
-        "petrous-part-of-temporal-bone": [cuts(leftof(-0.0345), above(1.497)), {"face": (0.3, 1, 0), "cos": 0.6, "cut": [leftof(-0.05), behind(0.1)]}, {"face": (0.7, 0, -0.7), "cos": 0.7, "cut": [leftof(-0.047), above(1.5)]}],
+        "squamous-part-of-temporal-bone": [cuts(above(1.519), rightof(-0.053), _SQUAMA), {"face": RIGHT, "cos": 0.6, "cut": [above(1.513), _SQUAMA]}, cuts(ahead(0.1), leftof(-0.0545), above(1.5045))],
+        "petrous-part-of-temporal-bone": [cuts(leftof(-0.0345), above(1.497)), {"face": (0.3, 1, 0), "cos": 0.6, "cut": [leftof(-0.05), behind(0.1), ahead(0.0675)]}, {"face": (0.7, 0, -0.7), "cos": 0.7, "cut": [leftof(-0.047), above(1.5), ahead(0.0675)]}],
         "tympanic-part-of-temporal-bone": [((-0.0485, 1.4965, 0.0875), 0.005)],
-        "_mastoid": [cuts(behind(0.066), rightof(-0.05)), cuts(behind(0.0625)), cuts(below(1.493), behind(0.07))],
+        "_mastoid": [cuts(_MASTOID, rightof(-0.047)), cuts(behind(0.0625)), cuts(below(1.493), behind(0.07))],
         "_styloid": [cuts(below(1.4935), ahead(0.079), leftof(-0.0465), rightof(-0.034))],
-        "zygomatic-process-of-temporal-bone": [cuts(ahead(0.108))]}},
+        "zygomatic-process-of-temporal-bone": [cuts(ahead(0.108), rightof(-0.0565))]}},
     "occipital": {"on": ["occipital-bone"], "side": "all", "seeds": {
         "basilar-part-of-occipital-bone": [cuts(ahead(0.0795))],
         "lateral-part-of-occipital-bone": [cuts(behind(0.0785), ahead(0.0425), below(1.505))],
@@ -177,8 +184,8 @@ GROUPS = {
         "alveolar-process": [cuts(below(1.4725), rightof(-0.0165)), cuts(below(1.4725), ahead(0.168))],
         "body-of-maxilla": [cuts(above(1.4805), rightof(-0.0185), leftof(-0.0375))]}},
     "mandible": {"on": ["mandible"], "side": "all", "seeds": {
-        "ramus-of-mandible": [cuts(((0, 0.45, -1), (0, 1.455, 0.1195)))],
-        "body-of-mandible": [cuts(((0, -0.45, 1), (0, 1.455, 0.1205)))]}},
+        "ramus-of-mandible": [cuts(_RAMUS)],
+        "body-of-mandible": [cuts(_NOT_RAMUS)]}},
     "rib": {"on": ["body-of-rib"], "seeds": {
         "head-of-rib": [cuts(leftof(-0.0205))],
         "neck-of-rib": [cuts(rightof(-0.0215), leftof(-0.0325))],
@@ -314,7 +321,9 @@ RULES = {
     "bulb-of-penis": {**_TUBE, "in": [cuts(behind(0.0935))], "out": [cuts(ahead(0.0945))], "size": 0.012},
     # 舌・口蓋
     "dorsum-of-tongue": {"in": [{"face": UP, "cos": 0.62}], "out": [{"face": UP, "cos": -1, "max": 0.3}], "kind": "none", "size": 0.02},
-    "bony-palate": {"in": [{"face": DOWN, "cos": 0.72, "cut": [above(1.4655), below(1.487), behind(0.171)]}], "out": [{"face": UP, "cos": -0.1}, cuts(below(1.4635))], "kind": "down", "size": 0.016, "side": "all"},
+    # 口蓋突起（上顎骨）と水平板（口蓋骨）の下の面。口蓋骨の錐体突起の下の面は入れない
+    "bony-palate": {"in": [{"face": DOWN, "cos": 0.72, "cut": [above(1.4655), below(1.487), behind(0.171), ahead(0.1405)]}, {"face": DOWN, "cos": 0.6, "cut": [above(1.4715), below(1.487), behind(0.153), leftof(-0.0155), rightof(0.0155)]}],
+                    "out": [{"face": UP, "cos": -0.1}, cuts(below(1.4635)), cuts(rightof(-0.0170), behind(0.1385)), cuts(leftof(0.0170), behind(0.1385))], "kind": "down", "size": 0.016, "side": "all", "also": [(0.0063, 1.4775, 0.1550), (-0.0080, 1.4785, 0.1400), (0.0080, 1.4785, 0.1400)]},
     # 肩甲骨・鎖骨
     "subscapular-fossa": {"in": [{"face": (0.25, 0, 1), "cos": 0.8, "cut": [below(1.325), above(1.2), leftof(-0.128), rightof(-0.064)]}],
                           "out": [{"face": BACK, "cos": 0.1}, cuts(rightof(-0.137)), cuts(ahead(0.066)), cuts(above(1.345)), cuts(below(1.19))], "kind": "down", "beta": 16, "size": 0.034},
@@ -330,8 +339,7 @@ RULES = {
     "sacropelvic-surface": {"in": ["pin", {"near": ["sacrum"], "gap": "auto", "within": 0.04}], "out": [{"face": RIGHT, "cos": 0.1}, {"beyond_pin": 0.034}], "kind": "down", "size": 0.024},
     "auricular-surface-of-ilium": {**touch("sacrum", within=0.03), "size": 0.018},
     "auricular-surface-of-sacrum": {**touch("hip-bone", within=0.024), "size": 0.018},
-    "symphysial-surface": {**touch("ZA_Interpubic_disc", within=0.03), "size": 0.014},
-    "obturator-foramen": hole(0.031, cos=0.3, size=0.024),
+    "symphysial-surface": {**touch("ZA_Interpubic_disc", within=0.03), "size": 0.014, "soft": 0.28},
     # 消化管の曲がり・狭窄、大動脈洞、心耳、左肺小舌、横隔膜の脚
     "sacral-flexure-of-rectum": slab([above(0.8005), below(0.8415)], [below(0.7995), above(0.8425)], size=0.02),
     "pharyngoesophageal-constriction": slab([above(1.3785)], [below(1.3775)], size=0.01, on=["FJ2563"], side="all"),
@@ -366,13 +374,13 @@ RULES = {
     "lateral-mass-of-atlas": {**_TUBE, "in": [cuts(ahead(0.0575), behind(0.0875), rightof(-0.0135), leftof(-0.0265))], "out": [cuts(behind(0.0565)), cuts(leftof(-0.0125)), cuts(rightof(-0.0275))], "size": 0.012},
     "greater-horn-of-hyoid-bone": {**_TUBE, "in": [cuts(rightof(-0.0125))], "out": [cuts(leftof(-0.0115))], "size": 0.014},
     "costal-process": {**_TUBE, "in": [cuts(rightof(-0.0235))], "out": [cuts(leftof(-0.0225))], "size": 0.012},
-    "alveolar-part-of-mandible": {**_TUBE, "in": [cuts(above(1.4425), ((0, -0.45, 1), (0, 1.455, 0.1255)))], "out": [cuts(below(1.4415)), cuts(((0, 0.45, -1), (0, 1.455, 0.1245)))], "size": 0.026, "side": "all"},
+    "alveolar-part-of-mandible": {**_TUBE, "in": [cuts(above(1.4425), ahead(0.1350), _NOT_RAMUS)], "out": [cuts(below(1.4415)), cuts(behind(0.1340)), cuts(_RAMUS)], "size": 0.026, "side": "all"},
     "lamina-of-cricoid-cartilage": {**_TUBE, "in": [cuts(behind(0.1065))], "out": [cuts(ahead(0.1075))], "size": 0.011},
     "arch-of-cricoid-cartilage": {**_TUBE, "in": [cuts(ahead(0.1095))], "out": [cuts(behind(0.1085))], "size": 0.011},
     "frontal-process-of-zygomatic-bone": {**_TUBE, "in": [cuts(above(1.5105))], "out": [cuts(below(1.5095))], "size": 0.01},
     "temporal-process-of-zygomatic-bone": {**_TUBE, "in": [cuts(behind(0.1355))], "out": [cuts(ahead(0.1365))], "size": 0.01},
     "clivus": {"in": [{"face": (0, 0.75, -0.65), "cos": 0.6, "cut": [ahead(0.081)]}], "out": [{"face": (0, -0.75, 0.65), "cos": 0.0}, cuts(behind(0.077))], "kind": "down", "size": 0.011},
-    "superior-pubic-ramus": {**_TUBE, "in": [{"cut": [ahead(0.0935), above(0.8), below(0.834), rightof(-0.034)], "beyond_of": ("acetabulum", 0.031)}], "out": [cuts(behind(0.0915)), cuts(below(0.798)), cuts(leftof(-0.0325)), cuts(above(0.837)), ("acetabulum", 0.0295)], "size": 0.02},
+    "superior-pubic-ramus": {**_TUBE, "in": [{"cut": [ahead(0.0935), above(0.8), below(0.834), rightof(-0.034), leftof(-0.066)], "beyond_of": ("acetabulum", 0.031)}], "out": [cuts(behind(0.0915)), cuts(below(0.798)), cuts(leftof(-0.0325)), cuts(rightof(-0.069)), cuts(above(0.837)), ("acetabulum", 0.0295)], "size": 0.02},
     "inferior-pubic-ramus": {**_TUBE, "in": [cuts(ahead(0.0895), below(0.787))], "out": [cuts(behind(0.0885)), cuts(above(0.789))], "size": 0.018},
     "ramus-of-ischium": {**_TUBE, "in": [cuts(behind(0.0875), ahead(0.0635), below(0.7745))], "out": [cuts(ahead(0.0885)), cuts(behind(0.0615)), cuts(above(0.7765))], "size": 0.018},
     "articular-circumference-of-radius": {**_TUBE, "in": [{"band": 0.0032}], "out": [{"band_out": 0.0038}], "size": 0.01},
@@ -380,10 +388,13 @@ RULES = {
     "central-tendon-of-diaphragm": tube(0.027, size=0.03, soft=0.25), "bare-area-of-liver": tube(0.019, shell=True, size=0.02),
     "vertebral-foramen": hole(0.0175, cos=0.25, size=0.015),
     "promontory": tube(0.0058, size=0.007),
-    "base-of-sacrum": face(UP, 0.7, 0.05, cut=[above(0.885)], size=0.026, side="all"),
+    # 第1仙椎の椎体の上の面と、左右の仙骨翼の上の面（間の仙骨管の入り口・上関節突起・仙骨管の後ろの壁は入れない）
+    "base-of-sacrum": {"in": [{"face": (0, 1, 0.2), "cos": 0.5, "cut": [above(0.885), ahead(0.0505)]}, {"face": (0, 1, 0.2), "cos": 0.5, "cut": [above(0.885), ahead(0.0425), rightof(-0.031)]}, {"face": (0, 1, 0.2), "cos": 0.5, "cut": [above(0.885), ahead(0.0425), leftof(0.031)]}],
+                       "out": [{"face": (0, 1, 0.2), "cos": -1.1, "max": 0.2}, cuts(behind(0.0490), leftof(-0.0290), rightof(0.0290)), cuts(behind(0.0410)), cuts(below(0.880))], "kind": "down", "size": 0.026, "side": "all"},
     # 大腿骨・脛骨・腓骨
     "bone-diaphysis": {**_TUBE, "in": [cuts(above(0.4305), below(0.7295))], "out": [cuts(below(0.4295)), cuts(above(0.7305))], "size": 0.08},
-    "bone-epiphysis": {**_TUBE, "in": [cuts(below(0.4125)), cuts(above(0.7955), leftof(-0.0925)), cuts(above(0.8035), rightof(-0.122))], "out": [cuts(above(0.4135), below(0.79)), cuts(rightof(-0.0935), leftof(-0.12))], "size": 0.09, "parts_all": True},
+    "bone-epiphysis": {**_TUBE, "in": [cuts(below(0.4125)), cuts(((0.75, 0.66, 0), (-0.0950, 0.8045, 0)), above(0.78)), cuts(((-0.51, 0.86, 0), (-0.1180, 0.8030, 0)), rightof(-0.1165), above(0.7))],
+                      "out": [cuts(above(0.4135), below(0.778)), cuts(((-0.75, -0.66, 0), (-0.0956, 0.8038, 0)), leftof(-0.1155), above(0.6)), cuts(((0.51, -0.86, 0), (-0.1177, 0.8022, 0)), rightof(-0.1150), above(0.6))], "size": 0.09, "parts_all": True},
     "patellar-surface": {"in": [contact("XB_articular_cartilage_of_right_femur", gap=0.0012, cut=[ahead(0.0885), above(0.3835)])], "out": [{"far": ["XB_articular_cartilage_of_right_femur"], "beyond": 0.0016}, cuts(below(0.3825)), cuts(behind(0.0875))], "kind": "none", "size": 0.02},
     "popliteal-surface": {"in": [{"face": BACK, "cos": 0.8, "cut": [above(0.415), below(0.468)]}], "out": [{"face": BACK, "cos": -1, "max": 0.35}, cuts(below(0.408)), cuts(above(0.482))], "kind": "both", "size": 0.024},
     "intercondylar-fossa": {"size": 0.013, "kind": "down"},
@@ -406,6 +417,18 @@ RULES = {
     "trochlear-notch": {**touch("humerus", within=0.021, gap=("auto:0.003", "auto:0.0055")), "size": 0.013},
     "radial-notch": {**touch("radius", within=0.012), "size": 0.008},
     "ulnar-notch-of-radius": {**touch("ulna", within=0.012), "size": 0.008},
+    "occipital-condyle": {**touch("atlas", within=0.022), "size": 0.013, "soft": 0.2},
+    # 茎状突起は、つけ根から先まで。頚静脈孔の前の板（鼓室部の鞘状突起）は入れない
+    "styloid-process-of-temporal-bone": slab([below(1.4915), ahead(0.0775), leftof(-0.0480), ((0, -0.384, -0.923), (0, 1.4865, 0.0880))], [above(1.4922), behind(0.0768), rightof(-0.0488), ((0, 0.384, 0.923), (0, 1.4868, 0.0886))], size=0.009),
+    "base-of-patella": face(UP, 0.5, -0.2, cut=[above(0.3900)], size=0.016),
+    # 距骨頚: 滑車の前の縁と、距骨頭の関節面の後ろの縁の間を1周
+    "neck-of-talus": slab([((-0.316, 0, 0.949), (-0.068, 0, 0.0892)), ((0.233, 0, -0.972), (-0.070, 0, 0.0965))], [((0.316, 0, -0.949), (-0.068, 0, 0.0886)), ((-0.233, 0, 0.972), (-0.070, 0, 0.0971))], size=0.014),
+    # 顆間隆起: 内側・外側の顆間結節と、その間
+    "intercondylar-eminence": slab([above(0.3692), rightof(-0.0592), leftof(-0.0808), ahead(0.0710), behind(0.0868)], [below(0.3685), leftof(-0.0586), rightof(-0.0814), behind(0.0704), ahead(0.0874)], size=0.012, soft=0.3),
+    "tibial-tuberosity": strip([(-0.0872, 0.3470, 0.1140), (-0.0868, 0.3315, 0.1140)], 0.0092, size=0.013),
+    "iliac-tuberosity": strip([(-0.0365, 0.8975, 0.0125), (-0.0400, 0.9165, 0.0320)], 0.0088, size=0.013),
+    "lesser-trochanter": {"size": 0.0115, "kind": "up"},
+    "head-of-ulna": {**_TUBE, "in": [cuts(below(0.8165), rightof(-0.2405)), cuts(below(0.8165), ahead(0.1165))], "out": [cuts(above(0.8185)), cuts(leftof(-0.2390), behind(0.1148))], "size": 0.009},
     "surgical-neck": {**_TUBE, "in": [{"band": 0.006}], "out": [{"band_out": 0.0068}], "size": 0.016},
     "neck-of-fibula": {**_TUBE, "in": [{"band": 0.006}], "out": [{"band_out": 0.0068}], "size": 0.01},
     "neck-of-radius": {**_TUBE, "in": [{"band": 0.0055}], "out": [{"band_out": 0.0063}], "size": 0.01},
@@ -459,12 +482,17 @@ RULES = {
     "articular-circumference-of-ulna": {**touch("radius", within=0.011), "size": 0.007},
     # 椎弓板・後鼻孔
     "haustra-of-colon": {**_TUBE, "in": [{"within": 0.0175}], "out": [{"beyond_pin": 0.0195}], "size": 0.018, "side": "all", "parts_all": True},
-    "lamina-of-vertebral-arch": {"size": 0.011, "kind": "both", "seed": 0.7},
+    # 椎弓板: 上下の関節突起の間。下は下関節突起のつけ根まで
+    "lamina-of-vertebral-arch": {"in": [{"face": (-0.2, 0.1, -1), "cos": 0.35, "cut": [above(0.9815), below(0.9945), rightof(-0.0045), leftof(-0.0140)]}],
+                                 "out": [{"face": FRONT, "cos": 0.3}, cuts(below(0.9790)), cuts(above(0.9985)), cuts(leftof(-0.0025)), cuts(rightof(-0.0165))], "kind": "none", "size": 0.011},
     # 細長い粗面・窩: 折れ線に沿った帯
     "pronator-tuberosity": strip([(-0.2555, 0.9330, 0.0865), "pin", (-0.2560, 0.9080, 0.0870)], 0.0045, size=0.012),
     "submandibular-fossa": strip([(-0.0345, 1.4455, 0.1160), "pin", (-0.0240, 1.4430, 0.1370)], 0.0052, size=0.013),
     "sublingual-fossa": strip([(-0.0185, 1.4455, 0.1475), "pin", (-0.0090, 1.4440, 0.1585)], 0.0042, size=0.01),
-    "carpal-groove": strip([(-0.2570, 0.8060, 0.1240), "pin", (-0.2575, 0.7860, 0.1290)], 0.0065, size=0.012, on=["carpal-bones"], shell=True, parts_all=True),
+    # 手根溝: 舟状骨・大菱形骨の結節（外側の壁）と、豆状骨・有鈎骨鈎（内側の壁）の間の底
+    "carpal-groove": {"in": [{"face": FRONT, "cos": 0.4, "cut": [rightof(-0.2435), leftof(-0.2655), behind(0.1288), above(0.7840), below(0.8110)]}],
+                      "out": [{"face": FRONT, "cos": -1.1, "max": 0.15}, cuts(ahead(0.1305)), cuts(rightof(-0.2675)), cuts(leftof(-0.2415)), cuts(below(0.7825)), cuts(above(0.8125))],
+                      "kind": "none", "size": 0.012, "on": ["carpal-bones"], "shell": True, "parts_all": True},
     "pyramid-of-medulla-oblongata": strip([(-0.0038, 1.4850, 0.0760), "pin", (-0.0038, 1.5035, 0.0850)], 0.0036, size=0.012),
     "middle-nasal-concha": strip([(-0.0097, 1.5045, 0.1555), "pin", (-0.0099, 1.5050, 0.1330)], 0.0050, size=0.012, wrap=True),
     "superior-nasal-concha": strip([(-0.0110, 1.5160, 0.1385), "pin", (-0.0113, 1.5160, 0.1285)], 0.0035, size=0.008, wrap=True),
@@ -475,9 +503,9 @@ crista-galli cribriform-plate dorsum-sellae
 infra-orbital-foramen mental-foramen mental-protuberance carotid-canal
 laryngeal-prominence superior-horn-of-thyroid-cartilage inferior-horn-of-thyroid-cartilage
 superior-articular-process inferior-articular-process mammillary-process pedicle-of-vertebral-arch
-olive base-of-patella iliac-tuberosity infraglenoid-tubercle supraglenoid-tubercle
-conoid-tubercle neck-of-talus lateral-process-of-talus uncus-of-body carotid-tubercle
-apex-of-petrous-part external-acoustic-opening styloid-process-of-temporal-bone
+olive infraglenoid-tubercle supraglenoid-tubercle
+conoid-tubercle lateral-process-of-talus uncus-of-body carotid-tubercle
+apex-of-petrous-part external-acoustic-opening 
 anterior-clinoid-process posterior-clinoid-process pterygoid-fossa
 foliate-papillae body-of-hyoid-bone sacral-hiatus
 radial-tuberosity ulnar-tuberosity masseteric-tuberosity pterygoid-tuberosity tuberosity-for-serratus-anterior sacral-cornu lesser-horn-of-hyoid-bone
@@ -489,6 +517,8 @@ VIEWS = {"jugular-notch": [0, 0.45, 1], "superior-orbital-fissure": [-0.4, 0.05,
 # 線のピン（lines.py）。kind up=稜の頂 down=溝の底 none=点の間をまっすぐ／seam=(語, 語) 2つの骨の境／w 帯の半分の幅（m）
 #   shell 部品のすき間のある器官／loop 輪にする／cut これより離れた点はつながない／order 点の順につなぐ／add 足す点／face 通る面の向き
 #   cord 面を塗らずに1本のひもで描く（すき間の上は塗る面が無く、途切れるので）／mid 体の真ん中の線（左右に折り返さない）
+#   points この順の点だけを通る（pin・add の代わり。骨の縁・溝の底を形から測った点）
+#   pairs points のうち、つなぐ番号の組（枝分かれのある形）／rings 孔のふちを1周する輪: (中心, 向き, ふちを探す半径) を孔の数だけ
 #   away・toward 頭蓋の外の面だけ・内の面だけを通る（向きを測る頭の真ん中の点）／miss 左でつながらない所をこの数まで許す（まっすぐ結ぶ）
 _UP, _DOWN = {"kind": "up"}, {"kind": "down"}
 _SULCUS = {"kind": "cleft", "shell": "hull", "side": "right", "w": 0.0028, "pull": 1.0, "reach": 0.014, "lift": 0.0}
@@ -510,6 +540,16 @@ _MIDDLE = ["ZL_s4_r", "ZL_s5_r"]
 _UPPER = ["ZL_s1_r", "ZL_s2_r", "ZL_s3_r", "ZL_s1_2_l", "ZL_s3_l", "ZL_s4_l", "ZL_s5_l"]
 
 LINES = {
+    # 大きな孔は、ふちを1周する輪で示す（面で塗ると、上のふちが欠けたり、片側の切れ端だけになったりする）
+    # 仙骨孔は4対。前（骨盤の側）と後ろの口のふち
+    "anterior-sacral-foramina": {"w": 0.0014, "cord": True, "rings": [((-0.0228, 0.8872, 0.0405), (0, -0.5, 0.87), 0.007), ((-0.0175, 0.8738, 0.0243), (0, -0.5, 0.87), 0.008), ((-0.0168, 0.8570, 0.0112), (0, -0.3, 0.95), 0.009), ((-0.0158, 0.8383, 0.0108), (0, -0.4, 0.92), 0.005)]},
+    "posterior-sacral-foramina": {"w": 0.0014, "cord": True, "rings": [((-0.0226, 0.8905, 0.0340), (0, 0.5, -0.87), 0.007), ((-0.0172, 0.8772, 0.0182), (0, 0.45, -0.89), 0.008), ((-0.0162, 0.8583, 0.0083), (-0.15, 0.3, -0.94), 0.009), ((-0.0165, 0.8395, 0.0050), (-0.35, 0.45, -0.82), 0.0045)]},
+    "choanae": {"w": 0.0015, "loop": True, "cord": True, "snap": 0.25, "rounds": 10, "on": ["vomer", "sphenoid-bone", "palatine-bone"], "reach": 0.01, "shell": True, "points": [
+        (-0.0016, 1.4782, 0.1266), (-0.0010, 1.4844, 0.1233), (-0.0011, 1.4924, 0.1200), (-0.0013, 1.5005, 0.1142), (-0.0030, 1.5060, 0.1125), (-0.0065, 1.5085, 0.1120), (-0.0105, 1.5080, 0.1105), (-0.0138, 1.5050, 0.1085),
+        (-0.0160, 1.5010, 0.1105), (-0.0152, 1.4950, 0.1162), (-0.0147, 1.4900, 0.1184), (-0.0143, 1.4840, 0.1196), (-0.0146, 1.4780, 0.1255), (-0.0135, 1.4763, 0.1314), (-0.0105, 1.4766, 0.1317), (-0.0066, 1.4769, 0.1303), (-0.0035, 1.4775, 0.1275)]},
+    "obturator-foramen": {"w": 0.0019, "loop": True, "cord": True, "snap": 0.15, "rounds": 12, "points": [
+        (-0.0517, 0.7894, 0.0652), (-0.0479, 0.7806, 0.0602), (-0.0412, 0.7745, 0.0626), (-0.0377, 0.7737, 0.0728), (-0.0347, 0.7750, 0.0797), (-0.0326, 0.7758, 0.0821), (-0.0287, 0.7773, 0.0871), (-0.0262, 0.7805, 0.0945), (-0.0269, 0.7883, 0.1015),
+        (-0.0348, 0.7955, 0.1073), (-0.0427, 0.8003, 0.1071), (-0.0526, 0.8012, 0.1083), (-0.0575, 0.8019, 0.1032), (-0.0605, 0.8019, 0.0955), (-0.0560, 0.8000, 0.0840), (-0.0534, 0.7962, 0.0736)]},
     # 離れた丸いくつかで示していた細長い部位（2026-12-28 の第3弾）
     "oral-fissure": {"w": 0.0014, **{"kind": "down"}, "snap": 0.5},
     "bipartite-zygomatic-bone": {"w": 0.0013, "snap": 0.2},
@@ -553,12 +593,12 @@ LINES = {
     "sphenosquamous-suture": suture("sphenoid-bone", "temporal-bone", 0.0016),
     "transverse-palatine-suture": seam("maxilla", "palatine-bone", 0.0012), "median-palatine-suture": {"w": 0.0012, "shell": True},
     # 頭蓋の稜・溝・縁
-    "frontal-crest": {**_UP, "w": 0.002}, "supra-orbital-margin": {**_UP, "w": 0.0025}, "infra-orbital-margin": {**_UP, "w": 0.0025},
+    "frontal-crest": {**_UP, "w": 0.002}, "supra-orbital-margin": {**_UP, "w": 0.0025, "snap": 0.4, "points": [(-0.0165, 1.5388, 0.1712), (-0.0196, 1.5400, 0.1707), (-0.0277, 1.5438, 0.1697), (-0.0356, 1.5415, 0.1668), (-0.0405, 1.5400, 0.1642), (-0.0444, 1.5378, 0.1612), (-0.0484, 1.5345, 0.1573)]}, "infra-orbital-margin": {**_UP, "w": 0.0025},
     "infra-orbital-groove": {**_DOWN, "w": 0.0018}, "piriform-aperture": {**_UP, "w": 0.0018},
-    "base-of-mandible": {**_UP, "w": 0.003}, "mylohyoid-line": {**_UP, "w": 0.0018}, "mylohyoid-groove": {**_DOWN, "w": 0.0013},
+    "base-of-mandible": {"w": 0.003, "snap": 0.3, "rounds": 30, "points": [(-0.0002, 1.4220, 0.1660), (-0.0075, 1.4218, 0.1650), (-0.0115, 1.4225, 0.1598), (-0.0195, 1.4245, 0.1534), (-0.0276, 1.4283, 0.1447), (-0.0355, 1.4347, 0.1350), (-0.0395, 1.4411, 0.1231), (-0.0410, 1.4455, 0.1135)]}, "mylohyoid-line": {**_UP, "w": 0.0018}, "mylohyoid-groove": {**_DOWN, "w": 0.0013},
     "external-occipital-crest": {**_UP, "w": 0.002}, "highest-nuchal-line": {"w": 0.0018, "rounds": 40}, "superior-nuchal-line": {**_UP, "w": 0.0022, "snap": 0.3, "pull": 0.5, "rounds": 60}, "inferior-nuchal-line": {**_UP, "w": 0.0022},
     "groove-for-transverse-sinus": {**_DOWN, "w": 0.004, "snap": 0.4, "pull": 0.5}, "groove-for-sigmoid-sinus": {**_DOWN, "w": 0.0035},
-    "groove-for-superior-petrosal-sinus": {**_DOWN, "w": 0.0013, "snap": 0.4, "pull": 0.4}, "groove-for-inferior-petrosal-sinus": {**_DOWN, "w": 0.0015},
+    "groove-for-superior-petrosal-sinus": {"w": 0.0013, "snap": 0.25, "rounds": 40, "points": [(-0.0390, 1.5198, 0.0785), (-0.0338, 1.5172, 0.0808), (-0.0285, 1.5146, 0.0832), (-0.0235, 1.5130, 0.0860), (-0.0186, 1.5122, 0.0886)]}, "groove-for-inferior-petrosal-sinus": {**_DOWN, "w": 0.0015},
     "groove-for-superior-sagittal-sinus": {**_DOWN, "w": 0.0032, "pull": 0.6, "cord": True, "toward": _HEAD}, "grooves-for-arteries": {**_DOWN, "w": 0.0015},
     "inferior-temporal-line": {"w": 0.0018, "shell": True}, "superior-temporal-line": {"w": 0.0018, "shell": True},
     "superior-border-of-petrous-part": {**_UP, "w": 0.0018}, "prechiasmatic-sulcus": {**_DOWN, "w": 0.0014, "mid": True, "add": [(0.0058, 1.5312, 0.1148)]},
@@ -566,31 +606,38 @@ LINES = {
     "costal-groove": {**_DOWN, "w": 0.002}, "groove-for-subclavian-artery": {**_DOWN, "w": 0.0025}, "groove-for-subclavian-vein": {**_DOWN, "w": 0.0022},
     "median-sacral-crest": {**_UP, "w": 0.003, "mid": True}, "intermediate-sacral-crest": {**_UP, "w": 0.0022}, "lateral-sacral-crest": {"w": 0.0025, "snap": 0.4},
     "trapezoid-line": {"w": 0.0025, "snap": 0.4},
-    "lateral-border-of-scapula": {**_UP, "w": 0.0035}, "medial-border-of-scapula": {**_UP, "w": 0.0035}, "superior-border-of-scapula": {**_UP, "w": 0.0025},
-    "anatomical-neck": {**_DOWN, "w": 0.0025, "loop": True}, "crest-of-greater-tubercle": {**_UP, "w": 0.0028}, "crest-of-lesser-tubercle": {**_UP, "w": 0.0025},
-    "intertubercular-sulcus": {**_DOWN, "w": 0.0028}, "radial-groove": {**_DOWN, "w": 0.0035, "pull": 0.7},
+    # 肩甲骨の3つの縁は、後ろから見た輪郭の点を通る（上縁は棘上窩の中を通っていた）
+    "lateral-border-of-scapula": {**_UP, "w": 0.0032, "snap": 0.3, "pull": 0.6, "rounds": 40, "points": [(-0.1358, 1.275, 0.0499), (-0.1306, 1.265, 0.0419), (-0.1279, 1.255, 0.0344), (-0.1244, 1.245, 0.0271), (-0.1196, 1.235, 0.0233), (-0.1160, 1.225, 0.0198), (-0.1132, 1.215, 0.0174), (-0.1110, 1.205, 0.0163), (-0.1071, 1.195, 0.0128)]},
+    "medial-border-of-scapula": {**_UP, "w": 0.0032, "snap": 0.3, "pull": 0.6, "rounds": 40, "points": [(-0.0836, 1.195, -0.0012), (-0.0780, 1.205, -0.0024), (-0.0729, 1.215, -0.0028), (-0.0692, 1.225, -0.0020), (-0.0628, 1.245, 0.0018), (-0.0587, 1.265, 0.0066), (-0.0576, 1.285, 0.0082), (-0.0572, 1.305, 0.0122), (-0.0597, 1.315, 0.0151), (-0.0648, 1.325, 0.0220), (-0.0710, 1.335, 0.0256)]},
+    "superior-border-of-scapula": {**_UP, "w": 0.0025, "snap": 0.4, "pull": 0.6, "rounds": 30, "points": [(-0.0780, 1.3380, 0.0299), (-0.0840, 1.3337, 0.0368), (-0.0880, 1.3305, 0.0412), (-0.0920, 1.3282, 0.0442), (-0.0960, 1.3262, 0.0475), (-0.1000, 1.3244, 0.0508), (-0.1040, 1.3219, 0.0523)]},
+    "anatomical-neck": {**_DOWN, "w": 0.0025, "loop": True}, # 上腕骨を 5mm ごとに輪切りにして、いちばんへこむ所（溝）と、その両わきの角（大結節稜・小結節稜）を通す
+    "crest-of-greater-tubercle": {"w": 0.0026, "snap": 0.3, "rounds": 30, "points": [(-0.1810, 1.3030, 0.0886), (-0.1813, 1.2990, 0.0883), (-0.1854, 1.2900, 0.0873), (-0.1866, 1.2800, 0.0866), (-0.1867, 1.2700, 0.0868), (-0.1875, 1.2600, 0.0872)]},
+    "crest-of-lesser-tubercle": {"w": 0.0023, "snap": 0.3, "rounds": 30, "points": [(-0.1655, 1.3030, 0.0950), (-0.1668, 1.2980, 0.0920), (-0.1672, 1.2940, 0.0900), (-0.1683, 1.2890, 0.0885), (-0.1690, 1.2820, 0.0862), (-0.1703, 1.2740, 0.0847)]},
+    "intertubercular-sulcus": {"w": 0.0026, "snap": 0.3, "rounds": 30, "points": [(-0.1746, 1.3250, 0.0908), (-0.1741, 1.3150, 0.0912), (-0.1746, 1.3050, 0.0908), (-0.1744, 1.2950, 0.0887), (-0.1759, 1.2850, 0.0869), (-0.1785, 1.2750, 0.0862), (-0.1800, 1.2680, 0.0863)]}, "radial-groove": {**_DOWN, "w": 0.0035, "pull": 0.4, "rounds": 60},
     "lateral-supracondylar-ridge": {**_UP, "w": 0.0025}, "medial-supracondylar-ridge": {**_UP, "w": 0.0025},
     "interosseous-border-of-radius": {**_UP, "w": 0.002}, "interosseous-border-of-ulna": {**_UP, "w": 0.002}, "posterior-border-of-ulna": {**_UP, "w": 0.002},
     "supinator-crest": {**_UP, "w": 0.0018},
     # 切痕（縁のくぼみ）・横隔膜・肺間膜・眼窩など（2026-12-28 の第2弾）
-    "greater-sciatic-notch": {**_UP, "w": 0.003, "to": ["ischial-spine"], "add": [(-0.066, 0.875, 0.036)]},
+    "greater-sciatic-notch": {"w": 0.0028, "snap": 0.2, "rounds": 24, "points": [(-0.0478, 0.8652, 0.0300), (-0.0462, 0.8638, 0.0330), (-0.0459, 0.8629, 0.0365), (-0.0461, 0.8628, 0.0395), (-0.0470, 0.8637, 0.0440), (-0.0560, 0.8650, 0.0500), (-0.0670, 0.8620, 0.0525), (-0.0685, 0.8570, 0.0520), (-0.0660, 0.8520, 0.0497), (-0.0662, 0.8440, 0.0464), (-0.0609, 0.8360, 0.0434), (-0.0520, 0.8280, 0.0404), (-0.0476, 0.8215, 0.0346)]},
     "lesser-sciatic-notch": {**_UP, "w": 0.0028, "to": ["ischial-spine"], "add": [(-0.062, 0.776, 0.031)]},
     "mandibular-notch": {**_UP, "w": 0.002, "add": [(-0.0447, 1.4900, 0.1310), (-0.0450, 1.4950, 0.0985)]},
     "jugular-notch": {**_UP, "w": 0.0028, "add": [(-0.0105, 1.3240, 0.1385), (0.0140, 1.3240, 0.1385)]},
     "superciliary-arch": {**_UP, "w": 0.0035, "pull": 0.5},
     "cardiac-notch": {**_UP, "w": 0.0032, "cord": True, "shell": True, "pull": 0.6, "add": [(0.0337, 1.2194, 0.1891), (0.0422, 1.2035, 0.1904), (0.0395, 1.1779, 0.1918)]},
     "medial-arcuate-ligament": {"w": 0.0025}, "pulmonary-ligament": {"w": 0.0025, "shell": True}, "fissure-for-round-ligament": {**_DOWN, "w": 0.0022, "shell": True},
-    "transverse-ridges-of-sacrum": {**_UP, "w": 0.0016, "cut": 0.014, "pull": 0.6, "add": [(s * x, y, z) for x, y, z in ((0.012, 0.8764, 0.0432), (0.011, 0.8561, 0.0172), (0.010, 0.8346, 0.0123)) for s in (-1, 1)]},
-    "cruciform-eminence": {**_UP, "w": 0.0025, "to": ["internal-occipital-protuberance"], "add": [(0.0255, 1.5252, -0.005)], "face": (0, 0.1, 1), "pull": 0.7},
+    "transverse-ridges-of-sacrum": {**_UP, "w": 0.0016, "cut": 0.0145, "pull": 0.4, "snap": 0.35, "add": [(s * x, y, z) for x, y, z in ((0.0130, 0.8800, 0.0515), (0.0120, 0.8680, 0.0280), (0.0110, 0.8535, 0.0165), (0.0100, 0.8340, 0.0122)) for s in (-1, 1)]},
+    "cruciform-eminence": {"w": 0.0025, "points": [(-0.0003, 1.5555, -0.0107), (-0.0006, 1.5188, -0.0027), (-0.0001, 1.5103, 0.0073), (-0.0267, 1.5252, -0.0050), (0.0255, 1.5252, -0.0050)], "pairs": [(0, 1), (1, 2), (1, 3), (1, 4)], "face": (0, 0.1, 1), "pull": 0.1, "snap": 0.2},
     "superior-orbital-fissure": {"w": 0.0018},
     "groove-for-ulnar-nerve": {**_DOWN, "w": 0.0025, "add": [(-0.187, 1.056, 0.0635), (-0.187, 1.039, 0.063)]},
     # 下肢の骨
     "iliac-crest": {**_UP, "w": 0.0045}, "arcuate-line-of-ilium": {**_UP, "w": 0.0025, "pull": 0.4}, "pecten-pubis": {**_UP, "w": 0.0022},
     "anterior-gluteal-line": {"w": 0.002}, "inferior-gluteal-line": {"w": 0.002}, "posterior-gluteal-line": {"w": 0.002},
-    "intercondylar-line": {"w": 0.0018}, "intertrochanteric-crest": {**_UP, "w": 0.0035, "snap": 0.3, "pull": 0.6}, "intertrochanteric-line": {**_UP, "w": 0.0025},
+    "intercondylar-line": {"w": 0.0018}, "intertrochanteric-crest": {**_UP, "w": 0.0035, "snap": 0.2, "pull": 0.4, "rounds": 60}, "intertrochanteric-line": {**_UP, "w": 0.0025, "snap": 0.2, "pull": 0.4, "rounds": 60},
     "linea-aspera": {**_UP, "w": 0.0032}, "lateral-lip-of-linea-aspera": {"w": 0.0016}, "medial-lip-of-linea-aspera": {"w": 0.0016},
     "lateral-supracondylar-line": {**_UP, "w": 0.002}, "medial-supracondylar-line": {**_UP, "w": 0.002}, "pectineal-line-of-femur": {**_UP, "w": 0.002},
-    "anterior-border-of-tibia": {**_UP, "w": 0.0028}, "interosseous-border-of-tibia": {**_UP, "w": 0.002, "cut": 0.07}, "soleal-line": {**_UP, "w": 0.0022},
-    "anterior-border-of-fibula": {**_UP, "w": 0.0016}, "interosseous-border-of-fibula": {**_UP, "w": 0.0016},
-    "medial-crest-of-fibula": {**_UP, "w": 0.0016}, "posterior-border-of-fibula": {**_UP, "w": 0.0016, "cut": 0.09},
+    "anterior-border-of-tibia": {**_UP, "w": 0.0028, "pull": 0.6, "rounds": 60}, "interosseous-border-of-tibia": {**_UP, "w": 0.002, "cut": 0.07}, "soleal-line": {**_UP, "w": 0.0022},
+    "anterior-border-of-fibula": {**_UP, "w": 0.0016, "pull": 0.6, "rounds": 40}, 
+    # 骨間縁は、骨間膜の付く線（前縁のすぐ内側）。その後ろの、内側へ強く張り出す稜が内側稜
+    "interosseous-border-of-fibula": {"w": 0.0016, "snap": 0.3, "rounds": 40, "points": [(-0.1010, 0.2400, 0.0672), (-0.1002, 0.2100, 0.0663), (-0.0991, 0.1800, 0.0652), (-0.0976, 0.1500, 0.0641), (-0.0958, 0.1200, 0.0645), (-0.0941, 0.0900, 0.0646)]},
+    "medial-crest-of-fibula": {"w": 0.0016, "snap": 0.3, "rounds": 40, "points": [(-0.0991, 0.2400, 0.0565), (-0.0973, 0.2100, 0.0576), (-0.0955, 0.1800, 0.0594), (-0.0935, 0.1500, 0.0612), (-0.0929, 0.1200, 0.0614)]}, "posterior-border-of-fibula": {**_UP, "w": 0.0016, "cut": 0.09},
 }

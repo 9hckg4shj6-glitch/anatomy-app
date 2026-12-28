@@ -7,9 +7,9 @@ import { catalog, checkBone, checksOf, entryOf, isLessonId, isMainEntry, lessonB
 import { PAINT } from "../src/osteology/scene";
 import { boneWords, charOf } from "../src/osteology/words";
 import type { Lesson } from "../src/osteology/types";
-import { VIEW_DIRECTIONS } from "../src/point-views";
+import { EXTRA_VIEWS, VIEW_DIRECTIONS } from "../src/point-views";
 // @ts-expect-error 型の無い node のスクリプト
-import { audit, lessonProblems as scriptProblems, loadData, toTsv, VIEW_NAMES } from "../scripts/audit-osteology.mjs";
+import { audit, EXTRA_VIEW_NAMES, lessonProblems as scriptProblems, loadData, toTsv, VIEW_NAMES } from "../scripts/audit-osteology.mjs";
 
 const ROOT = path.resolve(__dirname, "..");
 const scapula = scapulaJson as unknown as Lesson;
@@ -319,6 +319,7 @@ describe("骨学の学習の教材", () => {
 
   it("build の検査の向きの名前は 3D の向きと同じ", () => {
     expect([...VIEW_NAMES].sort()).toEqual(Object.keys(VIEW_DIRECTIONS).sort());
+    expect(EXTRA_VIEW_NAMES).toEqual(Object.keys(EXTRA_VIEWS));
   });
 
   it("build の検査（--check）が通り、一覧は毎回同じ・560語を骨の数として数えない", () => {

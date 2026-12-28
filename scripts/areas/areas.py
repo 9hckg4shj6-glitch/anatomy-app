@@ -343,8 +343,9 @@ MOST = 16000  # 1つの面で解く点の数のめやす
 CELLS = 42000  # 1つの格子の点の数の上限（1点1バイト）
 
 
-def grid_of(s, value, face, thick=0):
-    """縁からの距離（value）を格子に書く。face があれば、その向きを向いた点だけから。thick: 面からこの距離までは塗る"""
+def grid_of(s, value, face, thick=0, flat=None):
+    """縁からの距離（value）を格子に書く。face があれば、その向きを向いた点だけから。thick: 面からこの距離までは塗る。
+    flat は境が平らな面のときの距離の式（straight）。格子の点でじかに計算すると、縁がまっすぐになる"""
     inside = value > 0
     if not inside.any():
         raise ValueError("範囲が空")
@@ -370,6 +371,10 @@ def grid_of(s, value, face, thick=0):
     dist, idx = tree.query(g, k=4, workers=1)
     w = 1 / (dist + h * 0.15) ** 2
     out = (val[near][idx] * w).sum(1) / w.sum(1)
+    if flat is not None:
+        # 式では中なのに範囲から外した所（つながっていないかたまり）は、点の値のまま（境から 1.5 mm までの小さなかけらは式に任せる）
+        cut = (flat(p[near]) > 0.0015) & (val[near] <= 0)
+        out = np.where(cut[idx[:, 0]], out, flat(g))
     # 格子の点が面から遠いほど外に寄せる（裏側や、となりの骨を塗らないように）
     far = dist[:, 0] - max(1.8 * h, s.limit * 1.1, thick)
     limit = max(4 * h, 0.0055)
@@ -455,7 +460,7 @@ def save(s, value, pid, rule):
     elif face is not None:
         face = np.array(face, float) / np.linalg.norm(face)
     mirror = bool(not PINS[pid].get("one") and pid not in LEFT_ONLY and s.v[inside][:, 0].max() < 0.0015)
-    g = grid_of(*(both_sides(s, value, rule["elements"], rule.get("shell", False)) if mirror else (s, value)), face, rule.get("thick", 0))
+    g = grid_of(*(both_sides(s, value, rule["elements"], rule.get("shell", False)) if mirror else (s, value)), face, rule.get("thick", 0), rule.get("flat"))
     os.makedirs(os.path.join(RAW, "fields"), exist_ok=True)
     c = (s.v[inside].min(0) + s.v[inside].max(0)) / 2
     if pid in LEFT_ONLY:  # 左右がちょうど鏡うつしの形（大脳）の、左だけの部位
@@ -602,6 +607,29 @@ def along_bones(s, elements, toward):
     return t
 
 
+def straight(rule, pid):
+    """面で切るだけの規則（slab など）・ピンの輪からの幅だけの規則（band）なら、境は平らな面なので、点から境までの距離の式を返す。
+    面の上の点から求めた境は、点の並びのぶんだけぎざぎざになる。当てはまらなければ None"""
+    if rule.get("kind") != "none" or "in" not in rule:
+        return None
+    if len(rule["in"]) == 1 and "band" in rule["in"][0] and set(rule["in"][0]) <= {"band", "cut"}:
+        spec, p = rule["in"][0], pin_points(pid)
+        c = p.mean(0)
+        axis = np.linalg.svd(p - c)[2][2]
+        far = np.linalg.norm(p - c, axis=1).max() + 0.02
+        return lambda v: np.min([spec["band"] + 0.0004 - np.abs((v - c) @ axis), far - np.linalg.norm(v - c, axis=1),
+                                 *[(v - np.array(w)) @ unit(n) + 0.0004 for n, w in spec.get("cut", [])]], axis=0)
+    if not all(isinstance(spec, dict) and set(spec) == {"cut"} for spec in [*rule["in"], *rule["out"]]):
+        return None
+    # 「中」の面のどれにも、向かい合う「外」の面（1つの面だけの条件）があるときだけ
+    outs = [spec["cut"][0] for spec in rule["out"] if len(spec["cut"]) == 1]
+    for spec in rule["in"]:
+        for n, w in spec["cut"]:
+            if not any(unit(n) @ unit(m) < -0.999 and abs((np.array(w, float) - np.array(q, float)) @ unit(n)) < 0.003 for m, q in outs):
+                return None
+    return lambda v: np.max([np.min([(v - np.array(w)) @ unit(n) for n, w in spec["cut"]], axis=0) for spec in rule["in"]], axis=0) + 0.0003
+
+
 def hosts(names, side="right"):
     return [e for t in names for e in ([t] if t in META["parts"] else elements_of(t, side))]
 
@@ -609,6 +637,8 @@ def hosts(names, side="right"):
 def run_auto(pid):
     rule = RULES.get(pid, {})
     pts = pin_points(pid)
+    # also: つながっていないかたまりのうち、ピンのほかに残す所の点（左右の口蓋突起と水平板など）
+    seen = np.concatenate([pts, np.array(rule["also"], float)]) if rule.get("also") else pts
     r = PINS[pid]["r"]
     size = rule.get("size", r)  # 範囲の半径の見込み
     side = rule.get("side", "all" if PINS[pid].get("one") else "right")
@@ -634,7 +664,7 @@ def run_auto(pid):
         for spec in rule["in"]:
             m |= where(s, spec, pid, rule.get("seed", 0.8), cache)
         if not rule.get("parts_all"):
-            m = s.part_of(m, pts)
+            m = s.part_of(m, seen)
         out = np.zeros(len(s.v), bool)
         for spec in rule["out"]:
             out |= where(s, spec, pid, 1, cache)
@@ -651,15 +681,18 @@ def run_auto(pid):
             kind = "down" if m.any() and s.curve[m].mean() > 0 else "up"
     if not (seeds == 1).any() or not (seeds == 0).any():
         raise ValueError(f"種が無い（中 {(seeds == 1).sum()}・外 {(seeds == 0).sum()}）")
-    x = s.walk(seeds, kind or "none", rule.get("beta", 14))
-    score = x[:, 1] - rule.get("level", 0.5)
+    flat = straight(dict(rule, kind=kind), pid)
+    score = flat(s.v) if flat is not None else s.walk(seeds, kind or "none", rule.get("beta", 14))[:, 1] - rule.get("level", 0.5)
     if not rule.get("parts_all"):
-        mask = s.part_of(score > 0, pts)
+        mask = s.part_of(score > 0, seen)
         score = np.where(mask, score, np.minimum(score, -1e-3))
     if rule.get("fill"):
         score = np.where(s.holes(score > 0), 1e-3, score)
-    value = soften(s, s.border(score), size * rule.get("soft", 0.1))
-    return [save(s, value, pid, dict(face=None if rule.get("wrap") else rule.get("face", "pin"), thick=rule.get("thick", 0), elements=es, shell=rule.get("shell", False))) + f" {kind}"]
+    # 平らな境は、頼まれたとき（soft）だけ角をならす
+    if "soft" in rule:
+        flat = None
+    value = soften(s, s.border(score), size * rule.get("soft", 0.1)) if flat is None else score
+    return [save(s, value, pid, dict(face=None if rule.get("wrap") else rule.get("face", "pin"), thick=rule.get("thick", 0), elements=es, shell=rule.get("shell", False), flat=flat)) + f" {kind}"]
 
 
 def run_group(name):

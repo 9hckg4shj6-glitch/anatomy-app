@@ -16,6 +16,8 @@ const args = new Set(process.argv.slice(2));
 
 // 出題・授業で使う向きの名前（src/point-views.ts の VIEW_DIRECTIONS と同じ。テストで一致を確かめる）
 export const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below"];
+// 出題の向き（content/point-views.json）だけに手で決めて使う向き（src/point-views.ts の EXTRA_VIEWS と同じ）
+export const EXTRA_VIEW_NAMES = ["palate"];
 
 /**
  * 原典や模型と照らして、データだけでは決められなかった所（docs/骨学の学習-整合.md に根拠を書く）。
@@ -580,7 +582,7 @@ export function audit(data = loadData()) {
     if (list.length > 1) findings.push(`同じ名前「${name}」: ${list.map((t) => `${t.id}（${t.of ?? "骨"}）`).join("・")}`);
   }
   // ピンのある語の向きの名前
-  for (const [id, view] of Object.entries(data.views)) if (!VIEW_NAMES.includes(view)) errors.push(`content/point-views.json: ${id} の向き「${view}」が無い`);
+  for (const [id, view] of Object.entries(data.views)) if (![...VIEW_NAMES, ...EXTRA_VIEW_NAMES].includes(view)) errors.push(`content/point-views.json: ${id} の向き「${view}」が無い`);
   const missing = gaps.unasked.filter((g) => !asked.has(g.id));
   // 構成する骨を問う: その語の3Dの部品が、その語より小さい（部品がみなその語に入る）問う語の部品でみな覆われる
   // （指骨（足）＝基節骨・中節骨・末節骨、楔状骨＝内側・中間・外側楔状骨）。大きな集まりに入っているだけ（尾骨と脊柱）は数えない

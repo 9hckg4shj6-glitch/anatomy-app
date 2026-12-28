@@ -15,6 +15,8 @@ const base = process.env.POINT_URL ?? "http://localhost:5173/";
 const { chromium } = createRequire(`${process.env.PLAYWRIGHT ?? process.cwd()}/`)("playwright");
 const OUT = path.resolve(import.meta.dirname, "views.json");
 const only = (process.argv[2] ?? "").split(",").filter(Boolean);
+/** ピンに手で書いた向き（cam）のままにする部位。1周する頚や左右の管のように、全部は見えなくても、その向きが分かりやすいもの */
+const KEEP = ["anatomical-neck", "optic-canal"];
 
 const browser = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=metal", "--enable-gpu"] });
 const page = await browser.newPage({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 1 });
@@ -26,7 +28,7 @@ await page.goto(`${base}#/credits`);
 await page.waitForFunction(() => !!window.viewer, null, { timeout: 60000 });
 await page.waitForTimeout(1500);
 
-const result = await page.evaluate(async ({ only }) => {
+const result = await page.evaluate(async ({ only, keep }) => {
   const { terms, pins } = await import("/src/content.ts");
   const { areaById, lineById, extentOf, shapeGap, loadAreas } = await import("/src/areas.ts");
   const bvh = await import("/node_modules/three-mesh-bvh/src/index.js");
@@ -35,7 +37,7 @@ const result = await page.evaluate(async ({ only }) => {
   await new Promise((resolve) => setTimeout(resolve, 200));
   const V = viewer.camera.position.constructor;
   let patched = false;
-  const list = terms.filter((t) => extentOf(t.id) && (!only.length || only.includes(t.id))).sort((a, b) => a.system.localeCompare(b.system));
+  const list = terms.filter((t) => extentOf(t.id) && !keep.includes(t.id) && (!only.length || only.includes(t.id))).sort((a, b) => a.system.localeCompare(b.system));
   const out = [];
   for (const term of list) {
     const entry = extentOf(term.id);
@@ -55,19 +57,22 @@ const result = await page.evaluate(async ({ only }) => {
       viewer.camera.updateMatrixWorld();
       const rect = viewer.renderer.domElement.getBoundingClientRect();
       if (area.points) {
-        // 線のピン: 線の上に 4mm おきに置いた点のうち、手前にさえぎる物が無い点の割合
+        // 線のピン: 線の上に 4mm おきに置いた点のうち、手前にさえぎる物が無い点の割合。
+        // 骨の縁や孔のふちの線では、光線が骨の脇を抜けて奥に当たる（何にも当たらない）こともあるので、当たった所が線より 3mm 以上手前かで見る
         let ok = 0, all = 0;
         for (let i = 4; i < area.points.length; i += 4) {
           if (!area.points[i + 3]) continue;
           const a = new V(...area.points.slice(i - 4, i - 1)), b = new V(...area.points.slice(i, i + 3));
           const n = Math.max(1, Math.round(a.distanceTo(b) / 0.004));
           for (let k = 0; k < n; k++) {
-            const s = a.clone().lerp(b, (k + 0.5) / n).project(viewer.camera);
+            const at = a.clone().lerp(b, (k + 0.5) / n);
+            const s = at.clone().project(viewer.camera);
             const x = rect.left + ((s.x + 1) / 2) * rect.width, y = rect.top + ((1 - s.y) / 2) * rect.height;
             all++;
             if (x < rect.left || y < rect.top || x > rect.right || y > rect.bottom) continue;
             const hit = viewer.pick(x, y, false);
-            if (hit && own.has(hit.element) && shapeGap(area, hit.point) <= 0.001) ok++;
+            const eye = viewer.camera.position;
+            if (!hit || eye.distanceTo(new V(...hit.point)) > eye.distanceTo(at) - 0.003) ok++;
           }
         }
         return [ok / Math.max(1, all), ok];
@@ -118,9 +123,10 @@ const result = await page.evaluate(async ({ only }) => {
     out.push(row);
   }
   return out;
-}, { only });
+}, { only, keep: KEEP });
 await browser.close();
 const views = only.length && existsSync(OUT) ? JSON.parse(readFileSync(OUT, "utf8")) : {};
+for (const id of KEEP) delete views[id];
 for (const { id, now, dots, best } of result) {
   delete views[id];
   if (!best) continue;

@@ -333,7 +333,8 @@ for (const term of terms) {
 
 // 出題で語を映す向き（content/point-views.json。scripts/point-views.mjs が書く。src/point-views.ts）: 語のIDと向きの名前。
 // 名前→位置を出さない語（xray・図の語・平面図の語）には書かない（測るのは名前→位置を出す語だけ）
-const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below"];
+// palate は手で決めて使う、ほぼ真下の向き（src/point-views.ts の EXTRA_VIEWS）
+const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below", "palate"];
 const pointViews = z.strictObject({ views: z.record(z.string(), z.enum(VIEW_NAMES)) })
   .safeParse(JSON.parse(fs.readFileSync(path.join(ROOT, "content/point-views.json"), "utf8")));
 if (!pointViews.success) errors.push(`point-views.json: ${pointViews.error.issues.map((issue) => `${issue.path.join(".")} ${issue.message}`).join(" / ")}`);
@@ -477,6 +478,8 @@ else {
   for (const [id, joint] of Object.entries(joints)) {
     const elements = new Set(joint.moves.flatMap((bone) => index.terms[bone]?.elements ?? []));
     for (const element of joint.only ?? []) if (!elements.has(element)) errors.push(`content/joints.json: ${id} の only の「${element}」は動かす骨の部品ではありません`);
+    // discs（一緒に動かす椎間円板）は「椎間円板」の語の部品
+    for (const element of joint.discs ?? []) if (!index.terms["intervertebral-disc"]?.elements.includes(element)) errors.push(`content/joints.json: ${id} の discs の「${element}」は椎間円板ではありません`);
   }
   // D の図: 見せる骨は部品のある語。点を書かない番号は、図の骨の上のピンか、図の骨の語（形の中心）
   for (const item of examParsed.success ? examParsed.data.drawings : []) {

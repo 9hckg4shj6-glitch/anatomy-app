@@ -28,7 +28,8 @@ function elementsOf(url: string): string[] {
 describe("語の部品はその語の場面に出る", () => {
   const fileOf = new Map<string, string>();
   for (const [system, entry] of Object.entries(index.systems)) {
-    for (const file of [entry.url, ...(entry.za ? [entry.za.url] : [])]) for (const element of elementsOf(file)) fileOf.set(element, system);
+    // 歯は teeth の GLB に分けてあり、消化器・骨格の3Dといつも一緒に読む（src/viewer.ts の TEETH）
+    for (const file of [entry.url, ...(entry.za ? [entry.za.url] : [])]) for (const element of elementsOf(file)) fileOf.set(element, system === "teeth" ? "digestive" : system);
   }
 
   it("どの語も、部品がその語の場面の系統の GLB にあり（添える系統の GLB なら、その場面の系統の語として）選べる", () => {

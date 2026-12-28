@@ -3,9 +3,10 @@
 // 表示する形は、使えるときは BodyParts3D 3.0 の細かい形を 4.0 に重ねたもの（scripts/hires.mjs）にし、
 // くぼみの暗さと筋線維・神経の向きを頂点ごとに入れる（scripts/surface.mjs、docs/設計.md の「3Dの見た目」）。
 // 出力: public/models/<系統>.<ハッシュ>.glb, <系統>-za.<ハッシュ>.glb（Z-Anatomy 由来の形だけ。CC BY-SA 4.0 なので別のファイルにする）,
-//       body.<ハッシュ>.glb（皮膚＝半透明の輪郭用）, index.json
+//       teeth.<ハッシュ>.glb（歯。骨格か消化器と一緒に出す）, body.<ハッシュ>.glb（皮膚＝半透明の輪郭用）, index.json
 // ファイル名に中身のハッシュを付けるので、PWA が GLB を CacheFirst で持っても古い形が残らない。
 // 使い方: npm run fetch:sources && npm run build:models
+//         一部の系統だけ作り直すとき: MODELS=skeletal,joints npm run build:models
 //
 // 座標: BodyParts3D は mm・Z軸が上。three.js に合わせて m・Y軸が上へ (x, z, -y) × 0.001 で変換する
 // （ashemag/human-atlas の scripts/convert-anatomy.py と同じ向き）。全系統で同じ変換なので重ねて表示できる。
@@ -108,7 +109,8 @@ export function loadTerms({ figures = false } = {}) {
 // 部品の指定: "FMA…" は概念ID（is-a / part-of の両方の表で部品に展開）、それ以外は部品名（* 可）。
 // 名前は左右を外して比べる（"humerus" で左右両方）。ただし指定に right / left が入っていれば左右込みで比べる
 // （"cavity of right atrium" と "cavity of left atrium" を区別するため）。
-// "!FJ…" はその部品を除く（元データで位置がずれている部品など）。
+// "!FJ…" はその部品を除く（元データで位置がずれている部品など）。"!名前"（* 可）は、その名前の部品を除く
+// （「* thoracic vertebra」に当たる「intervertebral disk of … thoracic vertebra」を骨の語から外すなど）。
 // "za:…" は Z-Anatomy の形の名前（zaNames。左右の扱いは同じ）。
 export function resolveParts(terms, elementNames, conceptElements, zaNames = new Map()) {
   const resolved = new Map();
@@ -116,6 +118,13 @@ export function resolveParts(terms, elementNames, conceptElements, zaNames = new
   for (const term of terms) {
     const ids = new Set();
     for (const spec of term.parts) {
+      if (spec.startsWith("!") && !elementNames.has(spec.slice(1)) && !zaNames.has(spec.slice(1))) {
+        const re = globToRegExp(spec.slice(1).toLowerCase());
+        const drop = [...ids].filter((id) => re.test(baseName(elementNames.get(id) ?? zaNames.get(id) ?? "")));
+        for (const id of drop) ids.delete(id);
+        if (!drop.length) errors.push(`${term.id}: 除く部品「${spec}」が含まれていません`);
+        continue;
+      }
       if (spec.startsWith("!")) {
         if (!ids.delete(spec.slice(1))) errors.push(`${term.id}: 除く部品「${spec}」が含まれていません`);
         continue;
@@ -225,6 +234,17 @@ async function writeGlb(stem, elements, { ratio, error, ao = null, fiberOf = () 
   fs.writeFileSync(path.join(OUT, name), bytes);
   return { url: `models/${name}`, bytes: bytes.byteLength, meshes };
 }
+
+// 歯（切歯・犬歯・小臼歯・大臼歯）は teeth.<ハッシュ>.glb に分け、アプリは骨格か消化器を見せるときに一緒に読む（src/viewer.ts の TEETH）。
+// 消化器の GLB に入れると、骨格だけの場面で頭蓋の歯が抜けて見える。暗さは上顎骨・下顎骨と歯どうしだけで求める
+// （歯肉・口唇・舌も入れると、口を閉じた形なので前歯が真っ黒になる）
+const TEETH = "teeth";
+const TOOTH = /\btooth$/i;
+const TEETH_AO = 0.006;
+
+// 部品の置き場を決めておくもの（部品の名前 → 系統）。椎間円板は骨格に入れる（関節の「椎間円板」の語が全部を指すので、
+// 部品の狭い語に寄せる決まりだと関節の GLB へ移り、骨格だけの場面で椎骨の間が空く）
+const HOME = [[/^intervertebral disk of /, "skeletal"], [TOOTH, TEETH]];
 
 /** 女性の体の皮膚（data-raw/female/skin.json、scripts/female/build.mjs）。無ければ null（男性の皮膚だけ） */
 function readFemaleSkin() {
@@ -384,6 +404,9 @@ export function readElements() {
   // 重複の2つを外し、後ろ上の FJ2823 を S7 にする（S8 は前上の FJ2824 だけ。docs/模型の点検.md）
   for (const id of LIVER_DUPLICATES) elementNames.delete(id);
   if (elementNames.has("FJ2823")) elementNames.set("FJ2823", "Hepatovenous segment VII");
+  // 第12胸椎と第1腰椎の間の椎間円板だけ、元データの名前に椎骨の番号が無い（高さ y = 1.062〜1.079 で、上は第11胸椎の、下は第1腰椎の円板）。
+  // 名前が付かないと脊柱にも椎間円板にも入らず、そこだけすき間が空いていた（docs/模型の点検.md の骨格の点検）
+  if (elementNames.get("FJ3211") === "Intervertebral disk") elementNames.set("FJ3211", "Intervertebral disk of twelfth thoracic vertebra");
   const conceptElements = new Map();
   for (const table of ["isa_element_parts.txt", "partof_element_parts.txt"]) {
     for (const [concept, , element] of readTable(table)) {
@@ -499,8 +522,12 @@ async function main() {
 
   // 古い GLB を消す（筋の付着面 attachments-za.json は scripts/za/attachments.mjs が作るので残す）。
   // 消すのはここで作る系統の GLB と body だけ。呼吸の模型（breathing-3d、scripts/breathing/glb3d.mjs）・心電図の心臓（ecg-heart、scripts/ecg/）は別の道具が作るので残す
+  // MODELS=skeletal,joints のように系統を書くと、その系統（と teeth・body）の GLB だけを作り直し、ほかは今の index.json のファイルを残す
   fs.mkdirSync(OUT, { recursive: true });
-  const ours = new RegExp(`^(${[...systems.map((s) => s.id), "body"].join("|")})(-za)?\\.[0-9a-f]+\\.glb$`);
+  const only = (process.env.MODELS ?? "").split(",").filter(Boolean);
+  const making = (id) => !only.length || only.includes(id);
+  const before = only.length ? JSON.parse(fs.readFileSync(path.join(OUT, "index.json"), "utf8")) : null;
+  const ours = new RegExp(`^(${[...systems.map((s) => s.id), TEETH, "body"].filter(making).join("|")})(-za)?\\.[0-9a-f]+\\.glb$`);
   for (const file of fs.readdirSync(OUT)) if (ours.test(file)) fs.rmSync(path.join(OUT, file));
 
   // 部品は最初に使った語の系統の GLB に入れる（同じ部品を2つのファイルに重複させない）。
@@ -521,6 +548,10 @@ async function main() {
       elementSystem.set(id, term.system);
     }
   }
+  for (const id of elementSystem.keys()) {
+    const home = HOME.find(([name]) => name.test(baseName(elementNames.get(id) ?? "")));
+    if (home) elementSystem.set(id, home[1]);
+  }
   // 局所解剖は系統の GLB を持たない（語は境界と中の語・ほかの系統の部品で示す）。局所解剖の語だけが使う道すじの管
   // （横隔神経・心膜横隔動脈・動脈管索。scripts/paths/）は、作り手が決めた系統（神経系・循環器系）の GLB に入れる
   // 鼡径三角・深鼡径輪・大腿輪・裂孔靱帯（scripts/more-shapes/）は筋系の GLB に入れる
@@ -532,8 +563,26 @@ async function main() {
   const sexes = sexElements(terms, resolved, elementNames);
   const sexOf = (id) => (sexes.female.has(id) ? "female" : sexes.male.has(id) ? "male" : null);
   const index = { version: 1, source: za ? "BodyParts3D 4.0, Z-Anatomy, HRA" : "BodyParts3D 4.0, HRA", systems: {}, terms: {}, neighbors: {}, bounds: null };
+  const idsOf = (home) => [...elementSystem].filter(([, s]) => s === home).map(([id]) => id).sort();
+  const teethIds = idsOf(TEETH);
+  let teeth = new Map();
+  if (making(TEETH) || making("digestive")) {
+    const jaws = [...elementNames].filter(([, name]) => /^(maxilla|mandible)$/.test(baseName(name))).map(([id]) => [id, shown(id)]);
+    const glb = await writeGlb(TEETH, teethIds.map((id) => [id, shown(id)]), { error: 0.0001, ao: TEETH_AO, occluders: jaws, sexOf });
+    teeth = glb.meshes;
+    index.systems[TEETH] = { url: glb.url, bytes: glb.bytes, elements: teethIds.length };
+    console.log(`${glb.url}: ${teethIds.length} 部品, ${(glb.bytes / 1024 / 1024).toFixed(2)} MB`);
+  } else index.systems[TEETH] = before.systems[TEETH];
   for (const system of systems) {
-    const ids = [...elementSystem].filter(([, s]) => s === system.id).map(([id]) => id).sort();
+    const ids = idsOf(system.id);
+    if (!making(system.id)) {
+      const kept = before.systems[system.id];
+      if (!kept) continue;
+      const count = kept.elements + (kept.za?.elements ?? 0);
+      if (count !== ids.length) throw new Error(`${system.id}: 部品が ${count} → ${ids.length} に変わっています。MODELS に ${system.id} も書いてください`);
+      index.systems[system.id] = kept;
+      continue;
+    }
     const bp = ids.filter((id) => !za?.names.has(id));
     const fromZa = ids.filter((id) => za?.names.has(id));
     if (!ids.length) continue;
@@ -546,7 +595,7 @@ async function main() {
     const shape = { error: (id) => (id.startsWith("ZE_") ? EAR_DETAIL : madeDetail(id) ?? (smoothed.has(id) ? TUBE_DETAIL : DETAIL[system.id] ?? 0.0001)), ao: AO_DISTANCE[system.id], fiberOf, extrasOf, sexOf, clear: (id) => veiled.has(id) || id.startsWith("ZK_") || id.startsWith("ZL_") || id.startsWith("ZE_") || id.startsWith("FM_breast_fat") };
     let meshes = new Map();
     if (bp.length) {
-      const glb = await writeGlb(system.id, bp.map((id) => [id, shown(id)]), shape);
+      const glb = await writeGlb(system.id, bp.map((id) => [id, shown(id)]), system.id === "digestive" ? { ...shape, occluders: [...teeth] } : shape);
       meshes = glb.meshes;
       index.systems[system.id] = { url: glb.url, bytes: glb.bytes, elements: bp.length };
       console.log(`${glb.url}: ${bp.length} 部品, ${(glb.bytes / 1024 / 1024).toFixed(2)} MB`);
@@ -563,14 +612,19 @@ async function main() {
       console.log(`${extra.url}: ${fromZa.length} 部品（Z-Anatomy）, ${(extra.bytes / 1024 / 1024).toFixed(2)} MB`);
     }
   }
+  const teethEntry = index.systems[TEETH];
+  delete index.systems[TEETH];
+  index.systems[TEETH] = teethEntry; // 系統のあとに並べる
   const body = mesh(BODY_ELEMENT);
   // 女性の体の皮膚（FM_skin、scripts/female/build.mjs）も同じ GLB に入れる。アプリは男性の体では FJ2810、女性の体では FM_skin を出す（index.sex）
   const femaleSkin = readFemaleSkin();
   const skins = [[BODY_ELEMENT, body], ...(femaleSkin ? [[femaleSkin.id, femaleSkin]] : [])];
-  const bodyGlb = await writeGlb("body", skins, { ratio: 0.15, error: 0.01 });
-  index.systems.body = { url: bodyGlb.url, bytes: bodyGlb.bytes, elements: skins.length };
+  if (making("body")) {
+    const bodyGlb = await writeGlb("body", skins, { ratio: 0.15, error: 0.01 });
+    index.systems.body = { url: bodyGlb.url, bytes: bodyGlb.bytes, elements: skins.length };
+    console.log(`${bodyGlb.url}: ${(bodyGlb.bytes / 1024 / 1024).toFixed(2)} MB`);
+  } else index.systems.body = before.systems.body;
   index.bounds = body.bounds;
-  console.log(`${bodyGlb.url}: ${(bodyGlb.bytes / 1024 / 1024).toFixed(2)} MB`);
 
   const sphere = (ids) => {
     let lo = null, hi = null;
@@ -592,7 +646,7 @@ async function main() {
     const focus = sphere(right.length && right.length < ids.length ? right : ids);
     // 部品がほかの系統の GLB に入っている語（神経系の大脳動脈輪＝循環器の動脈、局所解剖の心膜＝循環器の心膜など）は、
     // その系統を homes に書く。図鑑はその系統も読み込む（docs/模型とピンの欠け.md）
-    const homes = [...new Set(ids.map((id) => elementSystem.get(id)).filter((system) => system && system !== term.system))].sort();
+    const homes = [...new Set(ids.map((id) => elementSystem.get(id)).filter((system) => system && system !== term.system && system !== TEETH))].sort();
     index.terms[term.id] = { system: term.system, elements: ids, ...focus, ...(homes.length ? { homes } : {}) };
   }
   // 4択の選択肢に使う「3Dで近くにある同じ系統の語」。近い順に8つ。

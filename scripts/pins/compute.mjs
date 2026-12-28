@@ -10,6 +10,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { baseName } from "../build-models.mjs";
 import { loadTerms } from "../build-models.mjs";
+import { FIXED } from "./fixed.mjs";
 import { loadDb, usesZa, termMeshes, makeFrame, render, raycast, basis, dot, norm } from "./geometry.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "../..");
@@ -396,6 +397,7 @@ const only = args.includes("--only") ? args[args.indexOf("--only") + 1].split(",
 for (const [id, rule] of Object.entries(RULES)) {
   if (only && !only.includes(id)) continue;
   if (!termById.get(id)?.of) throw new Error(`${id} は骨の部位ではありません`);
+  if (pins[id] && FIXED.has(id)) continue; // 画面で見て手で直したもの（fixed.mjs）
   if (pins[id] && !force) continue; // 手で直したピンを残す（後の規則が参照するときもこの値を使う）
   try {
     // 骨の端や突起の区域（regions.mjs が作る region）は残す

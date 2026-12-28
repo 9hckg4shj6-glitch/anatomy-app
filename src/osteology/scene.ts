@@ -218,6 +218,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
 
   const apply = async (state: StageState, moveCamera = true): Promise<ApplyResult> => {
     const mine = ++generation;
+    viewer.teethAsJaw = true;
     await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
     if (mine !== generation || ctx.signal.aborted) return "stale";
     const main = state.bone ?? boneId;
@@ -260,6 +261,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       generation++;
       shown = null;
       viewer.onPick = null;
+      viewer.teethAsJaw = false;
       viewer.onViewMoved = null;
       viewer.select(null);
       viewer.setLabel(null);

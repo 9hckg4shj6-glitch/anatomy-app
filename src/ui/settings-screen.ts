@@ -133,7 +133,7 @@ function offlineSection(ctx: AppContext): HTMLElement {
     list.replaceChildren(...groups.map((group) => {
       const inGroup = files.filter((file) => file.group === group);
       const count = inGroup.filter((file) => saved.has(file.url)).length;
-      const name = group === "audio" ? "英語の音声" : group === "body" ? "皮膚" : systemById.get(group)?.ja ?? group;
+      const name = group === "audio" ? "英語の音声" : group === "body" ? "皮膚" : group === "teeth" ? "歯" : systemById.get(group)?.ja ?? group;
       return h("span", { class: count === inGroup.length ? "offline-item saved" : "offline-item" },
         group === "audio" ? `${name} ${count}/${inGroup.length}` : name);
     }));

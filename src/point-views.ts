@@ -24,12 +24,16 @@ export const VIEW_DIRECTIONS = {
 
 export type ViewName = keyof typeof VIEW_DIRECTIONS;
 
+/** 測る10の向きには入れず、手で決めて使う向き（scripts/point-views.mjs の BY_HAND）。palate はほぼ真下（前歯の陰になる骨口蓋の前の端） */
+export const EXTRA_VIEWS = { palate: [0, -0.97, 0.24] } as const satisfies Record<string, Readonly<Vec3>>;
+const DIRECTIONS: Record<string, Readonly<Vec3>> = { ...VIEW_DIRECTIONS, ...EXTRA_VIEWS };
+
 /** 名前→位置で、ふつう映す向き。語は正面から */
 export const TERM_DEFAULT: Vec3 = [0, 0, 1];
 /** 骨・器官の部位は、その骨・器官だけを見せて正面やや右上から（前の問題の向きが残ると見にくいので、いつも同じ向き） */
 export const LANDMARK_DEFAULT: Vec3 = [-0.35, 0.15, 1];
 
-const views = (viewsJson as { views: Record<string, ViewName> }).views;
+const views = (viewsJson as { views: Record<string, string> }).views;
 
 /** 測って向きを決めた語か（point-views.json にある語） */
 export function hasMeasuredView(termId: string): boolean {
@@ -39,7 +43,7 @@ export function hasMeasuredView(termId: string): boolean {
 /** 出題でその語を映す向き（point-views.json に無ければ、語に書いた from か、ふつうの向き） */
 export function questionView(term: Pick<Term, "id" | "of" | "from">): Vec3 {
   const name = views[term.id];
-  if (name) return [...VIEW_DIRECTIONS[name]];
+  if (name) return [...DIRECTIONS[name]];
   if (term.of) return [...LANDMARK_DEFAULT];
   return term.from ? [...term.from] : [...TERM_DEFAULT];
 }

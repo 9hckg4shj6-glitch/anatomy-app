@@ -33,7 +33,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168", "FJ3212", "FJ3214", "FJ3215", "FJ3216"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215", "FJ3216"]
  },
  "trunk-rot-l5-up": {
   "ja": "第5腰椎の下",
@@ -44,7 +45,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-side-l5": {
   "ja": "第5腰椎の下",
@@ -56,7 +58,8 @@
    "trunk-side": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168", "FJ3212", "FJ3214", "FJ3215", "FJ3216"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215", "FJ3216"]
  },
  "trunk-side-l5-up": {
   "ja": "第5腰椎の下",
@@ -67,7 +70,8 @@
   "follow": {
    "trunk-side": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-flex-l5": {
   "ja": "第5腰椎の下",
@@ -79,7 +83,8 @@
    "trunk-flex": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168", "FJ3212", "FJ3214", "FJ3215", "FJ3216"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3168"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215", "FJ3216"]
  },
  "trunk-flex-l5-up": {
   "ja": "第5腰椎の下",
@@ -90,7 +95,8 @@
   "follow": {
    "trunk-flex": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-rot-l4": {
   "ja": "第4腰椎の下",
@@ -102,7 +108,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3212", "FJ3214", "FJ3215"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215"]
  },
  "trunk-rot-l4-up": {
   "ja": "第4腰椎の下",
@@ -113,7 +120,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-side-l4": {
   "ja": "第4腰椎の下",
@@ -125,7 +133,8 @@
    "trunk-side": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3212", "FJ3214", "FJ3215"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215"]
  },
  "trunk-side-l4-up": {
   "ja": "第4腰椎の下",
@@ -136,7 +145,8 @@
   "follow": {
    "trunk-side": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-flex-l4": {
   "ja": "第4腰椎の下",
@@ -148,7 +158,8 @@
    "trunk-flex": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165", "FJ3212", "FJ3214", "FJ3215"]
+  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3165"],
+  "discs": ["FJ3212", "FJ3214", "FJ3215"]
  },
  "trunk-flex-l4-up": {
   "ja": "第4腰椎の下",
@@ -159,7 +170,8 @@
   "follow": {
    "trunk-flex": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-rot-l3": {
   "ja": "第3腰椎の下",
@@ -171,7 +183,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3212", "FJ3214"]
+  "only": ["FJ3157", "FJ3159", "FJ3162"],
+  "discs": ["FJ3212", "FJ3214"]
  },
  "trunk-rot-l3-up": {
   "ja": "第3腰椎の下",
@@ -182,7 +195,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-side-l3": {
   "ja": "第3腰椎の下",
@@ -194,7 +208,8 @@
    "trunk-side": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3212", "FJ3214"]
+  "only": ["FJ3157", "FJ3159", "FJ3162"],
+  "discs": ["FJ3212", "FJ3214"]
  },
  "trunk-side-l3-up": {
   "ja": "第3腰椎の下",
@@ -205,7 +220,8 @@
   "follow": {
    "trunk-side": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-flex-l3": {
   "ja": "第3腰椎の下",
@@ -217,7 +233,8 @@
    "trunk-flex": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3162", "FJ3212", "FJ3214"]
+  "only": ["FJ3157", "FJ3159", "FJ3162"],
+  "discs": ["FJ3212", "FJ3214"]
  },
  "trunk-flex-l3-up": {
   "ja": "第3腰椎の下",
@@ -228,7 +245,8 @@
   "follow": {
    "trunk-flex": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-rot-l2": {
   "ja": "第2腰椎の下",
@@ -240,7 +258,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3212"]
+  "only": ["FJ3157", "FJ3159"],
+  "discs": ["FJ3212"]
  },
  "trunk-rot-l2-up": {
   "ja": "第2腰椎の下",
@@ -251,7 +270,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-side-l2": {
   "ja": "第2腰椎の下",
@@ -263,7 +283,8 @@
    "trunk-side": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3212"]
+  "only": ["FJ3157", "FJ3159"],
+  "discs": ["FJ3212"]
  },
  "trunk-side-l2-up": {
   "ja": "第2腰椎の下",
@@ -274,7 +295,8 @@
   "follow": {
    "trunk-side": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-flex-l2": {
   "ja": "第2腰椎の下",
@@ -286,7 +308,8 @@
    "trunk-flex": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157", "FJ3159", "FJ3212"]
+  "only": ["FJ3157", "FJ3159"],
+  "discs": ["FJ3212"]
  },
  "trunk-flex-l2-up": {
   "ja": "第2腰椎の下",
@@ -297,7 +320,8 @@
   "follow": {
    "trunk-flex": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-rot-l1": {
   "ja": "第1腰椎の下",
@@ -309,7 +333,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157"]
+  "only": ["FJ3157"],
+  "discs": []
  },
  "trunk-rot-l1-up": {
   "ja": "第1腰椎の下",
@@ -320,7 +345,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-side-l1": {
   "ja": "第1腰椎の下",
@@ -332,7 +358,8 @@
    "trunk-side": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157"]
+  "only": ["FJ3157"],
+  "discs": []
  },
  "trunk-side-l1-up": {
   "ja": "第1腰椎の下",
@@ -343,7 +370,8 @@
   "follow": {
    "trunk-side": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-flex-l1": {
   "ja": "第1腰椎の下",
@@ -355,7 +383,8 @@
    "trunk-flex": [0, 0.2]
   },
   "moves": ["lumbar-vertebrae"],
-  "only": ["FJ3157"]
+  "only": ["FJ3157"],
+  "discs": []
  },
  "trunk-flex-l1-up": {
   "ja": "第1腰椎の下",
@@ -366,7 +395,8 @@
   "follow": {
    "trunk-flex": [0, 0.2]
   },
-  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["thoracic-vertebrae", "ribs", "costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221", "FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3211"]
  },
  "trunk-rot-t12": {
   "ja": "第12胸椎の下",
@@ -378,7 +408,8 @@
    "trunk-rot": [0, 0.05]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3154", "FJ3155", "FJ3156", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331", "FJ3227", "FJ3332"]
+  "only": ["FJ3154", "FJ3155", "FJ3156", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331", "FJ3227", "FJ3332"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3210"]
  },
  "trunk-rot-t12-up": {
   "ja": "第12胸椎の下",
@@ -389,7 +420,8 @@
   "follow": {
    "trunk-rot": [0, 0.05]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "trunk-rot-t11": {
   "ja": "第11胸椎の下",
@@ -401,7 +433,8 @@
    "trunk-rot": [0, 0.07]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3154", "FJ3155", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331"]
+  "only": ["FJ3154", "FJ3155", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330", "FJ3226", "FJ3331"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3209"]
  },
  "trunk-rot-t11-up": {
   "ja": "第11胸椎の下",
@@ -412,7 +445,8 @@
   "follow": {
    "trunk-rot": [0, 0.07]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "trunk-rot-t10": {
   "ja": "第10胸椎の下",
@@ -424,7 +458,8 @@
    "trunk-rot": [0, 0.13]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3154", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+  "only": ["FJ3154", "FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3208"]
  },
  "trunk-rot-t10-up": {
   "ja": "第10胸椎の下",
@@ -435,7 +470,8 @@
   "follow": {
    "trunk-rot": [0, 0.13]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "trunk-rot-t9": {
   "ja": "第9胸椎の下",
@@ -447,7 +483,8 @@
    "trunk-rot": [0, 0.16]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3175", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3207"]
  },
  "trunk-rot-t9-up": {
   "ja": "第9胸椎の下",
@@ -458,7 +495,8 @@
   "follow": {
    "trunk-rot": [0, 0.16]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "trunk-rot-t8": {
   "ja": "第8胸椎の下",
@@ -470,7 +508,8 @@
    "trunk-rot": [0, 0.17]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3203", "FJ3204", "FJ3205", "FJ3206", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3174", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205", "FJ3206"]
  },
  "trunk-rot-t8-up": {
   "ja": "第8胸椎の下",
@@ -481,7 +520,8 @@
   "follow": {
    "trunk-rot": [0, 0.17]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "trunk-rot-t7": {
   "ja": "第7胸椎の下",
@@ -493,7 +533,8 @@
    "trunk-rot": [0, 0.17]
   },
   "moves": ["thoracic-vertebrae", "ribs"],
-  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3203", "FJ3204", "FJ3205", "FJ3222", "FJ3223", "FJ3224", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"]
+  "only": ["FJ3158", "FJ3160", "FJ3163", "FJ3166", "FJ3169", "FJ3171", "FJ3173", "FJ3228", "FJ3334", "FJ3229", "FJ3336", "FJ3230", "FJ3338", "FJ3231", "FJ3340", "FJ3232", "FJ3342", "FJ3233", "FJ3344", "FJ3234", "FJ3346", "FJ3235", "FJ3347", "FJ3236", "FJ3348", "FJ3225", "FJ3330"],
+  "discs": ["FJ3222", "FJ3223", "FJ3224", "FJ3203", "FJ3204", "FJ3205"]
  },
  "trunk-rot-t7-up": {
   "ja": "第7胸椎の下",
@@ -504,7 +545,8 @@
   "follow": {
    "trunk-rot": [0, 0.17]
   },
-  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"]
+  "moves": ["costal-cartilages", "sternum", "hyoid-bone", "cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha", "clavicle", "scapula", "humerus", "radius", "ulna", "carpal-bones", "metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219", "FJ3220", "FJ3221"]
  },
  "girdle": {
   "ja": "胸鎖関節",
@@ -881,8 +923,8 @@
  "knee": {
   "ja": "膝関節",
   "moves": ["tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
-  "pivot": [-0.0715, 0.3925, 0.0776],
-  "axis": [0.993, 0.0761, -0.0908],
+  "pivot": [-0.0723, 0.3925, 0.0776],
+  "axis": [0.9993, 0.0149, -0.0348],
   "plus": "屈曲"
  },
  "patella-y": {
@@ -893,7 +935,7 @@
   "slide": true,
   "plus": "上へ（mm）",
   "follow": {
-   "knee": [0, -0.035752, 0.020649, -0.000952, -0.000455]
+   "knee": [0, -0.037324, 0.02201, -0.001178, -0.000462]
   }
  },
  "patella-z": {
@@ -904,14 +946,14 @@
   "slide": true,
   "plus": "前へ（mm）",
   "follow": {
-   "knee": [0, 0.001482, -0.055873, 0.030914, -0.005126]
+   "knee": [0, -0.000051, -0.054268, 0.03014, -0.004961]
   }
  },
  "patella": {
   "ja": "膝蓋大腿関節",
   "moves": ["patella"],
   "pivot": [-0.0829, 0.381, 0.1117],
-  "axis": [0.993, 0.0761, -0.0908],
+  "axis": [0.9993, 0.0149, -0.0348],
   "plus": "屈曲",
   "follow": {
    "knee": [0, -0.02476, 1.31647, -0.71634, 0.1383]
@@ -974,7 +1016,8 @@
  "neck-rot-c6": {
   "ja": "第6・第7頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3213", "FJ3218", "FJ3219", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219"],
   "pivot": [-0.0019, 1.3831, 0.0807],
   "axis": [0, 1, 0],
   "mid": true,
@@ -986,7 +1029,8 @@
  "neck-side-c6": {
   "ja": "第6・第7頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3213", "FJ3218", "FJ3219", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219"],
   "pivot": [-0.0019, 1.3831, 0.0807],
   "axis": [0, 0, 1],
   "mid": true,
@@ -998,7 +1042,8 @@
  "neck-flex-c6": {
   "ja": "第6・第7頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3213", "FJ3218", "FJ3219", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3170", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218", "FJ3219"],
   "pivot": [-0.0019, 1.3831, 0.0807],
   "axis": [1, 0, 0],
   "mid": true,
@@ -1010,7 +1055,8 @@
  "neck-rot-c5": {
   "ja": "第5・第6頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3213", "FJ3218", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218"],
   "pivot": [-0.0005, 1.3985, 0.0839],
   "axis": [0, 1, 0],
   "mid": true,
@@ -1022,7 +1068,8 @@
  "neck-side-c5": {
   "ja": "第5・第6頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3213", "FJ3218", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218"],
   "pivot": [-0.0005, 1.3985, 0.0839],
   "axis": [0, 0, 1],
   "mid": true,
@@ -1034,7 +1081,8 @@
  "neck-flex-c5": {
   "ja": "第5・第6頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3213", "FJ3218", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3167", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213", "FJ3218"],
   "pivot": [-0.0005, 1.3985, 0.0839],
   "axis": [1, 0, 0],
   "mid": true,
@@ -1046,7 +1094,8 @@
  "neck-rot-c4": {
   "ja": "第4・第5頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3213", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213"],
   "pivot": [-0.0008, 1.4152, 0.0825],
   "axis": [0, 1, 0],
   "mid": true,
@@ -1058,7 +1107,8 @@
  "neck-side-c4": {
   "ja": "第4・第5頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3213", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213"],
   "pivot": [-0.0008, 1.4152, 0.0825],
   "axis": [0, 0, 1],
   "mid": true,
@@ -1070,7 +1120,8 @@
  "neck-flex-c4": {
   "ja": "第4・第5頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
-  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3213", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3164", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202", "FJ3213"],
   "pivot": [-0.0008, 1.4152, 0.0825],
   "axis": [1, 0, 0],
   "mid": true,
@@ -1083,6 +1134,7 @@
   "ja": "第3・第4頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202"],
   "pivot": [-0.001, 1.4299, 0.0801],
   "axis": [0, 1, 0],
   "mid": true,
@@ -1095,6 +1147,7 @@
   "ja": "第3・第4頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202"],
   "pivot": [-0.001, 1.4299, 0.0801],
   "axis": [0, 0, 1],
   "mid": true,
@@ -1107,6 +1160,7 @@
   "ja": "第3・第4頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3161", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": ["FJ3202"],
   "pivot": [-0.001, 1.4299, 0.0801],
   "axis": [1, 0, 0],
   "mid": true,
@@ -1119,6 +1173,7 @@
   "ja": "第2・第3頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": [],
   "pivot": [-0.0015, 1.4476, 0.0809],
   "axis": [0, 1, 0],
   "mid": true,
@@ -1131,6 +1186,7 @@
   "ja": "第2・第3頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": [],
   "pivot": [-0.0015, 1.4476, 0.0809],
   "axis": [0, 0, 1],
   "mid": true,
@@ -1143,6 +1199,7 @@
   "ja": "第2・第3頚椎の間",
   "moves": ["cervical-vertebrae", "frontal-bone", "parietal-bone", "temporal-bone", "occipital-bone", "sphenoid-bone", "ethmoid-bone", "maxilla", "mandible", "zygomatic-bone", "nasal-bone", "lacrimal-bone", "palatine-bone", "vomer", "inferior-nasal-concha"],
   "only": ["FJ3176", "FJ3177", "FJ3200", "FJ3274", "FJ3380", "FJ3281", "FJ3386", "FJ3309", "FJ3394", "FJ3199", "FJ3269", "FJ3375", "FJ3289", "FJ3287", "FJ3392", "FJ3272", "FJ3378", "FJ3265", "FJ3371", "FJ3273", "FJ3379", "FJ3395", "FJ3263", "FJ3369"],
+  "discs": [],
   "pivot": [-0.0015, 1.4476, 0.0809],
   "axis": [1, 0, 0],
   "mid": true,
@@ -1523,8 +1580,8 @@
  "knee-l": {
   "ja": "膝関節",
   "moves": ["tibia", "fibula", "tarsal-bones", "metatarsals", "phalanges-foot", "sesamoid-bones-of-foot"],
-  "pivot": [0.0715, 0.3925, 0.0776],
-  "axis": [0.993, -0.0761, 0.0908],
+  "pivot": [0.0723, 0.3925, 0.0776],
+  "axis": [0.9993, -0.0149, 0.0348],
   "plus": "屈曲",
   "side": "left"
  },
@@ -1537,7 +1594,7 @@
   "plus": "上へ（mm）",
   "side": "left",
   "follow": {
-   "knee-l": [0, -0.035752, 0.020649, -0.000952, -0.000455]
+   "knee-l": [0, -0.037324, 0.02201, -0.001178, -0.000462]
   }
  },
  "patella-z-l": {
@@ -1549,14 +1606,14 @@
   "plus": "前へ（mm）",
   "side": "left",
   "follow": {
-   "knee-l": [0, 0.001482, -0.055873, 0.030914, -0.005126]
+   "knee-l": [0, -0.000051, -0.054268, 0.03014, -0.004961]
   }
  },
  "patella-l": {
   "ja": "膝蓋大腿関節",
   "moves": ["patella"],
   "pivot": [0.0829, 0.381, 0.1117],
-  "axis": [0.993, -0.0761, 0.0908],
+  "axis": [0.9993, -0.0149, 0.0348],
   "plus": "屈曲",
   "side": "left",
   "follow": {

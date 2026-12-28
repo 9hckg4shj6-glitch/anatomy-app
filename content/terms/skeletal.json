@@ -83,14 +83,14 @@
       "terms": [
         {
           "id": "vertebral-column", "ja": "脊柱", "jaAlt": ["背骨", "脊椎"], "yomi": "せきちゅう", "en": "vertebral column", "enAlt": ["spinal column", "spine", "backbone"], "la": "columna vertebralis",
-          "parts": ["atlas", "axis", "* cervical vertebra", "* thoracic vertebra", "* lumbar vertebra", "sacrum", "coccyx"], "level": 1, "from": [-0.4, 0.25, -1],
+          "parts": ["atlas", "axis", "* cervical vertebra", "* thoracic vertebra", "* lumbar vertebra", "sacrum", "coccyx", "intervertebral disk of axis"], "level": 1, "from": [-0.4, 0.25, -1],
           "kanji": "脊（せぼね）の柱",
           "etym": "vertebral ← ラテン語 vertebra「椎骨」（vertere「回す」）＋ column ← ラテン語 columna「柱」",
           "note": "体幹（trunk）の後ろの正中（median）を、頭蓋（skull）から骨盤（pelvis）まで縦に通る骨（bone）の柱。頚椎（cervical vertebrae）7・胸椎（thoracic vertebrae）12・腰椎（lumbar vertebrae）5の24個の椎骨（vertebra）と、仙骨（sacrum）・尾骨（coccyx）が、椎間円板（intervertebral disc）と靱帯（ligament）でつながってできる（3Dでは椎骨・仙骨・尾骨と椎間円板で示す）。頭と体幹を支え、椎孔（vertebral foramen）が上下に連なった脊柱管（vertebral canal）に脊髄（spinal cord）を入れて守る。横から見ると頚（neck）と腰（lower back）は前へ（前弯（lordosis））、胸（chest）と仙骨は後ろへ（後弯（kyphosis））ゆるく曲がり、この弯曲が歩くときの衝撃をやわらげる。"
         },
         {
           "id": "thoracic-cage", "ja": "胸郭", "yomi": "きょうかく", "en": "thoracic cage", "enAlt": ["thorax", "rib cage"], "la": "cavea thoracis",
-          "parts": ["* rib", "* costal cartilage", "za:costal cartilage of eighth rib", "za:costal cartilage of ninth rib", "za:costal cartilage of tenth rib", "manubrium", "body of sternum", "xiphoid process", "* thoracic vertebra"], "level": 1,
+          "parts": ["* rib", "* costal cartilage", "za:costal cartilage of eighth rib", "za:costal cartilage of ninth rib", "za:costal cartilage of tenth rib", "manubrium", "body of sternum", "xiphoid process", "* thoracic vertebra", "!intervertebral disk of twelfth thoracic vertebra"], "level": 1,
           "kanji": "胸の郭（かこい）",
           "etym": "thoracic ← ギリシャ語 thorax「胸当て、よろい」＋ cage「かご」",
           "note": "12個の胸椎（thoracic vertebrae）、12対の肋骨（ribs）と肋軟骨（costal cartilages）、1個の胸骨（sternum）でできる、かごの形の骨格（skeleton）。心臓（heart）・肺（lung）を守り、肋骨が上下に動いて呼吸（respiration）を助ける。上の狭い口（胸郭上口（superior thoracic aperture））は第1胸椎（first thoracic vertebra）・第1肋骨（first rib）・胸骨柄（manubrium of sternum）の上縁（superior border）で囲まれ、下の広い口（胸郭下口（inferior thoracic aperture））は横隔膜（diaphragm）でふさがれる。"
@@ -118,21 +118,21 @@
         },
         {
           "id": "cervical-vertebrae", "ja": "頚椎", "jaAlt": ["首の骨"], "yomi": "けいつい", "en": "cervical vertebrae", "enAlt": ["cervical vertebra"], "la": "vertebrae cervicales",
-          "parts": ["atlas", "axis", "* cervical vertebra"], "level": 1,
+          "parts": ["atlas", "axis", "* cervical vertebra", "!intervertebral disk of *"], "level": 1,
           "kanji": "頚＝くび",
           "etym": "cervical ← ラテン語 cervix「くび」、vertebra ← ラテン語 vertere「回す」",
           "note": "首（neck）の骨（bone）。7個。第1は環椎（atlas）、第2は軸椎（axis）、第7は隆椎（vertebra prominens）。横突起（transverse process）に横突孔（foramen transversarium）があるのが頚椎の目印で、第2〜第6頚椎では棘突起（spinous process）の先が2つに分かれる。椎体（vertebral body）は小さく横に長い。"
         },
         {
           "id": "thoracic-vertebrae", "ja": "胸椎", "yomi": "きょうつい", "en": "thoracic vertebrae", "enAlt": ["thoracic vertebra"], "la": "vertebrae thoracicae",
-          "parts": ["* thoracic vertebra"], "level": 1,
+          "parts": ["* thoracic vertebra", "!intervertebral disk of *"], "level": 1,
           "kanji": "胸の高さの椎骨",
           "etym": "thoracic ← ギリシャ語 thorax「胸・胸当て」",
           "note": "胸（chest）の背骨（backbone）。12個（T1〜T12）。椎体（vertebral body）の横（肋骨窩（costal facet））と横突起（transverse process）（横突肋骨窩（transverse costal facet））に肋骨（ribs）と関節（joint）する面があるのが目印。棘突起（spinous process）は長く下へ傾き、第5〜第8胸椎（fifth to eighth thoracic vertebrae）で最も急（瓦のように重なり、後ろへ反る動きを制限する）。"
         },
         {
           "id": "lumbar-vertebrae", "ja": "腰椎", "yomi": "ようつい", "en": "lumbar vertebrae", "enAlt": ["lumbar vertebra"], "la": "vertebrae lumbales",
-          "parts": ["* lumbar vertebra"], "level": 1,
+          "parts": ["* lumbar vertebra", "!intervertebral disk of *"], "level": 1,
           "kanji": "腰の椎骨",
           "etym": "lumbar ← ラテン語 lumbus「腰」",
           "note": "腰（lower back）の背骨（backbone）。5個（L1〜L5）。体重を支えるので椎体（vertebral body）が最も大きい。横に張り出す突起（process）は肋骨（ribs）にあたる肋骨突起（costal process）で、棘突起（spinous process）は短い板の形。第5腰椎（fifth lumbar vertebra）が仙骨（sacrum）に癒合（fusion）したり（約3%）、第1仙椎（first sacral vertebra）が離れて腰椎のようになったり（6〜7%）することがある。"
@@ -3040,14 +3040,16 @@
         },
         {
           "id": "bregma", "ja": "ブレグマ", "yomi": "ぶれぐま", "en": "bregma", "la": "bregma",
-          "of": "parietal-bone", "level": 2,
+          "of": "parietal-bone",
+          "parts": ["frontal bone", "parietal bone"], "level": 2,
           "kanji": "冠状縫合と矢状縫合が交わる点",
           "etym": "bregma ← ギリシャ語「頭のてっぺん（湿った所）」。赤ちゃんでは大泉門がここにある",
           "note": "冠状縫合（coronal suture）と矢状縫合（sagittal suture）の交わる点。頭蓋（skull）を測るときの基準点。赤ちゃんでは、ここが菱形の大泉門（anterior fontanelle）（生後1年半〜2年で閉じる）になっている。"
         },
         {
           "id": "lambda", "ja": "ラムダ", "yomi": "らむだ", "en": "lambda", "la": "lambda",
-          "of": "parietal-bone", "level": 2,
+          "of": "parietal-bone",
+          "parts": ["parietal bone", "occipital bone"], "level": 2,
           "kanji": "矢状縫合とラムダ縫合が交わる点",
           "etym": "lambda ← ギリシャ文字 λ（ラムダ縫合と矢状縫合がこの形に見える）",
           "note": "矢状縫合（sagittal suture）とラムダ縫合（lambdoid suture）の交わる点。頭蓋（skull）を測るときの基準点。赤ちゃんでは、ここが三角形の小泉門（posterior fontanelle）（生後3か月ごろまでに閉じる）になっている。"

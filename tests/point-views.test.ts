@@ -1,6 +1,6 @@
 import viewsJson from "../content/point-views.json";
 import { isDrawn, termById } from "../src/content";
-import { hasMeasuredView, LANDMARK_DEFAULT, questionView, TERM_DEFAULT, VIEW_DIRECTIONS } from "../src/point-views";
+import { EXTRA_VIEWS, hasMeasuredView, LANDMARK_DEFAULT, questionView, TERM_DEFAULT, VIEW_DIRECTIONS } from "../src/point-views";
 import { facetsFor } from "../src/study";
 
 /** docs/普段使い.md「押しにくさの見直し」: 出題で語を映す向き（content/point-views.json は scripts/point-views.mjs が測って書く） */
@@ -25,7 +25,7 @@ describe("出題で語を映す向き", () => {
 
   it("向きは決めた10の向きのどれかで、名前→位置を出す語だけに書く", () => {
     for (const [id, name] of Object.entries(views)) {
-      expect(Object.keys(VIEW_DIRECTIONS)).toContain(name);
+      expect(Object.keys({ ...VIEW_DIRECTIONS, ...EXTRA_VIEWS })).toContain(name);
       const term = termById.get(id)!;
       expect(term).toBeDefined();
       expect(facetsFor(term)).toContain("point");

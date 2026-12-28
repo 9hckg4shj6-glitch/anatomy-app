@@ -563,6 +563,7 @@ async function tapElement(ctx: AppContext, header: HTMLElement, term: Term): Pro
         return true;
       });
       confirm.addEventListener("click", answer);
+      ctx.viewer.teethAsJaw = true;
       ctx.viewer.onPick = (element, point) => {
         if (!element || !point) {
           status.textContent = term.of ? `${termById.get(term.of)?.ja ?? "骨"}の上をタップしてください` : "部位の上をタップしてください";
@@ -590,6 +591,7 @@ async function tapElement(ctx: AppContext, header: HTMLElement, term: Term): Pro
     });
   } finally {
     ctx.viewer.onPick = null;
+    ctx.viewer.teethAsJaw = false;
     stopKeys();
   }
 }

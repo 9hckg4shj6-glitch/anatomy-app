@@ -9,6 +9,7 @@
 //   face: 向き（その向きの面だけ。脛骨の内側面のような、縁で区切られる面）、part / only: 部品を絞る（compute.mjs と同じ）
 // 使い方: node scripts/pins/regions.mjs [--write] [--only id,id]
 //   data-raw/pin-check/region-<ID>-<向き>.png に、区域を塗った骨を描く（向き d の正面と横から）。合ったら --write
+import { FIXED } from "./fixed.mjs";
 import fs from "node:fs";
 import path from "node:path";
 import { baseName, loadTerms } from "../build-models.mjs";
@@ -144,6 +145,7 @@ function views(rule, region) {
 fs.mkdirSync(OUT, { recursive: true });
 let failed = false;
 for (const [id, rule] of Object.entries(REGIONS)) {
+  if (FIXED.has(id)) continue; // 画面で見て手で直したもの（fixed.mjs）
   if (only && !only.includes(id)) continue;
   if (!termById.get(id)?.of) throw new Error(`${id} は骨の部位ではありません`);
   let result;
