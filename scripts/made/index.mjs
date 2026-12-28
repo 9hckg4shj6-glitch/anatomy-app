@@ -9,6 +9,7 @@
 // - 長骨の中（BI_…、scripts/bone-inside/。骨学の学習「骨の形と内部構造」）: 左右の大腿骨の緻密質・海綿質・骨髄腔・骨端線・骨膜（模式）
 // - 女性の骨盤の器官・靱帯・血管・S状結腸と乳房（FM_…、scripts/female/。模型とピンの欠け 段階5）。HuBMAP の Human Reference Atlas（CC BY 4.0）の形を
 //   BodyParts3D の体に合わせたもの。アプリでは女性の体のときだけ出す（index.json の sex）
+// - 黒質（NG_…、scripts/midbrain/）: BodyParts3D の大脳脚底と被蓋の境から作った板
 // BodyParts3D の部品と同じ名前の部品（上の歯肉・眼球の中で切りそろえた視神経）は、その名前の BodyParts3D の部品をすべて置きかえる（readElements）。
 // 作り直し方: node scripts/<eye|larynx|palate>/export.mjs && python3 scripts/<eye|larynx|palate>/<eye|larynx|palate>.py、手の種子骨は node scripts/sesamoid/hand.mjs、
 // XB_ は node scripts/more-shapes/export.mjs && python3 scripts/more-shapes/more_shapes.py
@@ -36,6 +37,8 @@ const SETS = [
   // 長骨の中（大腿骨の緻密質・海綿質・骨髄腔・骨端線・骨膜。部品ごとのずれは parts.json に書く）。
   // 作り直し方: node scripts/bone-inside/export.mjs && python3 scripts/bone-inside/bone_inside.py
   { file: "data-raw/bone-inside/parts.json", error: 0.0001 },
+  // 黒質（NG_…、scripts/midbrain/）。作り直し方: node scripts/areas/export.mjs && python3 scripts/midbrain/nigra.py
+  { file: "data-raw/midbrain/parts.json", error: 0.00003 },
   // 口の軟らかい部分（MO_…、scripts/mouth/。docs/口の模型.md）: 歯肉・硬口蓋の粘膜・軟口蓋・口蓋垂・口蓋弓・口蓋扁桃・口唇・舌。
   // BodyParts3D の舌・口唇・下の歯肉と、scripts/palate/ の硬口蓋・上の歯肉を同じ名前で置きかえる。NO_MOUTH=1 で置きかえない（元の形を書き出すとき）。
   // 作り直し方: node scripts/mouth/export.mjs && python3 scripts/mouth/mouth.py
@@ -50,6 +53,7 @@ export function madeDetail(id) {
   if (id.startsWith("SH_")) return 0.00002;
   // 口: 歯肉の縁・口蓋のひだ・舌乳頭（高さ 0.3〜0.5mm）を残す
   if (id.startsWith("MO_")) return 0.00004;
+  if (id.startsWith("NG_")) return 0.00004;
   // 爪の各部は厚さ 0.1〜0.6mm の層なので、系統の決まりで減らすと層が重なる
   if (/^XB_(nail|lunula|eponychium)/.test(id)) return 0.00001;
   return null;

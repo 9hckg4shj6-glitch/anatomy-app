@@ -1,3 +1,4 @@
+import { isLine, shapeGap, shapeOfPin } from "./areas";
 import { pins, terms, type Pin, type Term } from "./content";
 
 export type Vec3 = [number, number, number];
@@ -43,6 +44,8 @@ export function regionGap(point: Vec3, pin: Pin): number {
 }
 
 export function hitsPin(point: Vec3, pin: Pin, tolerance = TAP_TOLERANCE): boolean {
+  const shape = shapeOfPin(pin);
+  if (shape) return shapeGap(shape, point) <= tolerance;
   if (pin.region) return regionGap(point, pin) <= tolerance;
   return distanceToPin(point, pin) <= pin.r + tolerance;
 }
@@ -56,8 +59,17 @@ export function landmarkAt(point: Vec3, candidates: Term[], tolerance = TAP_TOLE
     if (!pin) continue;
     // 範囲の半径に対する近さで比べる。広い部位（窩）の端より、狭い部位（結節・突起）の中心近くを選ぶ。
     // 区域（骨頭など）の中はどこでも 0.9（中にある小さな部位＝大腿骨頭窩の中心近くはそちらを選ぶ）
+    // 面のピンの中もどこでも同じで、入れ子なら狭い方（月状面と寛骨臼・幽門管と幽門部）を選ぶ。線の帯の上は、まわりの面より線
     let score: number;
-    if (pin.region) {
+    const shape = shapeOfPin(pin);
+    if (shape) {
+      const gap = shapeGap(shape, point);
+      if (gap > tolerance) continue;
+      const line = isLine(shape);
+      score = gap <= 0 ? (line ? 0.6 + 0.1 * (1 + gap / shape.w) : 0.7 + 0.2 * Math.min(1, shape.r / 0.1)) : 1 + gap / (line ? 0.008 : Math.min(shape.r, 0.02));
+      // 線は、もとの点のすぐ近くでは今までどおりの近さでも比べる（縫合の上に重ねた縫合骨などより、ふつうの部位を先に選ぶ）
+      if (line) score = Math.min(score, distanceToPin(point, pin) / pin.r);
+    } else if (pin.region) {
       const gap = regionGap(point, pin);
       if (gap > tolerance) continue;
       score = gap <= 0 ? 0.9 : 1 + gap / pin.r;

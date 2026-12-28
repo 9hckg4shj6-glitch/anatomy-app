@@ -1,3 +1,4 @@
+import { extentOf } from "../areas";
 import { pins, systemById } from "../content";
 import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
@@ -150,6 +151,8 @@ export function closeUpSphere(ids: string[]): { center: Vec3; radius: number } |
   const spheres = ids.flatMap((id) => {
     const pin = pins[id];
     if (!pin) return [];
+    const area = extentOf(id);
+    if (area) return [{ at: area.c, r: area.r }];
     return pin.region ? [{ at: pin.region.c, r: pin.region.r }] : pin.at.map((at) => ({ at, r: pin.r }));
   });
   if (!spheres.length) return null;

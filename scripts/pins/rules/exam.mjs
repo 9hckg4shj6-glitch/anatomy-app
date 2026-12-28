@@ -42,7 +42,7 @@ export const RULES = {
   "pterygoid-hamulus": { near: [-0.0141, 1.4789, 0.1212], r: 0.0035, n: "inf" },
   "pharyngeal-tubercle": { near: [0, 1.4905, 0.0880], r: 0.004, n: "inf", one: true },
   "infratemporal-fossa": { near: [[-0.0250, 1.4850, 0.1150], [-0.0350, 1.5000, 0.1100]], r: 0.01, n: "lat+inf", cam: "lat+0.6inf" },
-  "pterygopalatine-fossa": { near: [-0.0242, 1.5026, 0.1120], r: 0.006, n: "ant+lat", cam: "lat+0.2ant" },
+  "pterygopalatine-fossa": { near: [-0.0195, 1.4965, 0.1265], r: 0.006, n: "ant+0.3lat", cam: "lat+0.2ant" },
   "fossa-for-lacrimal-gland": { near: [-0.0448, 1.5378, 0.1472], r: 0.006, n: "inf", cam: "ant+0.5inf" },
   "base-of-mandible": { near: [[-0.011, 1.4224, 0.159], [-0.024, 1.4277, 0.144], [-0.037, 1.437, 0.129], [-0.041, 1.444, 0.114]], r: 0.005, n: "inf" },
   "mental-tubercle": { near: [-0.0120, 1.4250, 0.1660], r: 0.004, n: "ant" },

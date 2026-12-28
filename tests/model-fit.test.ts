@@ -45,5 +45,7 @@ describe("頚部の器官の高さ（3回目）", () => {
     const gland = terms["thyroid-gland"], cricoid = terms["cricoid-cartilage"], thyroidCartilage = terms["thyroid-cartilage"];
     expect(gland.center[1]).toBeLessThan(cricoid.center[1]);
     expect(gland.center[1]).toBeLessThan(thyroidCartilage.center[1] - 0.015);
+    // CT から作った形（scripts/thyroid/）を使い、Z-Anatomy の殻の形は使わない
+    expect(gland.elements).toEqual(["ZT_thyroid_gland"]);
   });
 });

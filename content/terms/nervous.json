@@ -370,47 +370,47 @@
       "terms": [
         {
           "id": "primary-motor-cortex", "ja": "一次運動野", "yomi": "いちじうんどうや", "en": "primary motor cortex",
-          "plate": "cortex-areas", "level": 1,
+          "of": "cerebrum", "level": 1,
           "kanji": "運動の一次の野（区域）",
           "etym": "primary（一次の）＋ motor（運動の）",
           "note": "中心溝（central sulcus）のすぐ前の中心前回（precentral gyrus）にある（ブロードマン4野）。反対側（contralateral side）の体の筋（muscle）へ指令を出し、皮質脊髄路（corticospinal tract）の主な出どころ。内側面（medial surface）が下肢（lower limb）、外側面（lateral surface）の上から上肢（upper limb）・手（hand）・顔（face）の順に並び、手と顔の区域（segment）が広い。"
         },
         {
           "id": "premotor-cortex", "ja": "運動前野", "yomi": "うんどうぜんや", "en": "premotor cortex",
-          "plate": "cortex-areas", "level": 3,
+          "of": "cerebrum", "level": 3,
           "kanji": "運動野の前の野",
           "etym": "pre-（前の）＋ motor（運動の）",
           "note": "一次運動野（primary motor cortex）のすぐ前（ブロードマン6野の外側部（lateral part））。目で見たことや音に合わせて動きを組み立て、動く準備をする。内側面（medial surface）の側は補足運動野。"
         },
         {
           "id": "primary-somatosensory-cortex", "ja": "一次体性感覚野", "yomi": "いちじたいせいかんかくや", "en": "primary somatosensory cortex",
-          "plate": "cortex-areas", "level": 1,
+          "of": "cerebrum", "level": 1,
           "kanji": "体の感覚の一次の野",
           "etym": "somato-（体）＋ sensory（感覚の）",
           "note": "中心溝（central sulcus）のすぐ後ろの中心後回（postcentral gyrus）にある（ブロードマン3・1・2野）。触った感じ・痛み・温度・体の位置の感覚（sensation）を、視床（thalamus）を通して反対側（contralateral side）の体から受け取る。体の部位（region）の並びは一次運動野（primary motor cortex）とほぼ同じで、くちびると指（finger）の区域（segment）が広い。"
         },
         {
           "id": "broca-area", "ja": "ブローカ野", "jaAlt": ["運動性言語中枢"], "yomi": "ぶろーかや", "en": "broca area", "enAlt": ["motor speech area"],
-          "plate": "cortex-areas", "level": 1,
+          "of": "cerebrum", "level": 1,
           "etym": "フランスの外科医 Broca の名",
           "note": "下前頭回（inferior frontal gyrus）の弁蓋部（opercular part）と三角部（triangular part）にある、話すための中枢（center）（ブロードマン44・45野）。多くの人で左の半球にある。傷つくと、言葉は分かるのに、なめらかに話せない運動性失語（motor aphasia）（ブローカ失語）になる。"
         },
         {
           "id": "wernicke-area", "ja": "ウェルニッケ野", "jaAlt": ["感覚性言語中枢"], "yomi": "うぇるにっけや", "en": "wernicke area", "enAlt": ["sensory speech area"],
-          "plate": "cortex-areas", "level": 1,
+          "of": "cerebrum", "level": 1,
           "etym": "ドイツの医師 Wernicke の名",
           "note": "上側頭回（superior temporal gyrus）の後部（posterior part）にある、聞いた言葉を理解する中枢（center）（ブロードマン22野の後部）。多くの人で左の半球にある。傷つくと、なめらかに話すのに内容が通じず、言葉の理解も悪い感覚性失語（ウェルニッケ失語）になる。"
         },
         {
           "id": "primary-auditory-cortex", "ja": "一次聴覚野", "yomi": "いちじちょうかくや", "en": "primary auditory cortex",
-          "plate": "cortex-areas", "level": 2,
+          "parts": ["* part of right superior temporal gyrus", "right middle temporal gyrus", "right inferior temporal gyrus", "right fusiform gyrus", "right parahippocampal gyrus"], "of": "cerebrum", "level": 2,
           "kanji": "聴覚の一次の野",
           "etym": "auditory（聴覚の）",
-          "note": "側頭葉（temporal lobe）の上面（superior surface）の横側頭回（transverse temporal gyri）にある（ブロードマン41・42野）。内側膝状体（medial geniculate body）からの信号を受ける。両方の耳（ear）の音が左右の両方にとどくので、片側だけ傷ついても聞こえなくはならない。"
+          "note": "側頭葉（temporal lobe）の上面（superior surface）の横側頭回（transverse temporal gyri）にある（ブロードマン41・42野）。内側膝状体（medial geniculate body）からの信号を受ける。両方の耳（ear）の音が左右の両方にとどくので、片側だけ傷ついても聞こえなくはならない。外からは見えないので、3Dでは側頭葉だけを見せて上から映す。"
         },
         {
           "id": "primary-visual-cortex", "ja": "一次視覚野", "jaAlt": ["有線野"], "yomi": "いちじしかくや", "en": "primary visual cortex", "enAlt": ["striate cortex"],
-          "plate": "cortex-areas", "level": 1,
+          "parts": ["right superior frontal gyrus", "right middle frontal gyrus", "right inferior frontal gyrus", "right precentral gyrus", "right postcentral gyrus", "* part of right superior temporal gyrus", "right middle temporal gyrus", "right inferior temporal gyrus", "right superior parietal lobule", "right supramarginal gyrus", "right angular gyrus", "right occipital lobe", "right insula", "right cingulate gyrus", "right parahippocampal gyrus", "right fusiform gyrus"], "of": "cerebrum", "level": 1,
           "kanji": "視覚の一次の野",
           "etym": "visual（視覚の）",
           "note": "後頭葉（occipital lobe）の内側面（medial surface）で、鳥距溝（calcarine sulcus）をはさむ上下の皮質（cortex）（ブロードマン17野）。外側膝状体（lateral geniculate body）から視放線（optic radiation）で信号を受ける。右の視野（visual field）は左の半球に、上の視野は鳥距溝の下に映る。中心窩（fovea centralis）からの信号を受ける区域（segment）が、後頭極（occipital pole）のあたりに広くある。"
@@ -748,7 +748,7 @@
         },
         {
           "id": "substantia-nigra", "ja": "黒質", "yomi": "こくしつ", "en": "substantia nigra",
-          "plate": "midbrain-section", "level": 1,
+          "parts": ["substantia nigra"], "level": 1, "xray": true,
           "kanji": "黒い物質",
           "etym": "ラテン語 substantia（物質）＋ nigra（黒い）",
           "note": "中脳（midbrain）の大脳脚底と被蓋（tegmentum）の間にある、メラニン色素で黒く見える神経核（nucleus）。ドーパミンを、大脳基底核（basal ganglia）の線条体へ送る。ここの細胞（cell）が減るとパーキンソン病になり、手（hand）のふるえ・筋（muscle）のこわばり・動きの少なさが出る。"

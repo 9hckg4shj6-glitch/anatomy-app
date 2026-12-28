@@ -49,7 +49,7 @@ export const RULES2 = {
   "anterior-gluteal-line": { rays: [["lat", 0.62, 0.15], ["lat", 0.52, 0.28], ["lat", 0.42, 0.4], ["lat", 0.35, 0.45]], r: 0.004, n: "lat" },
   "inferior-gluteal-line": { rays: [["lat", 0.72, 0.45], ["lat", 0.6, 0.5], ["lat", 0.48, 0.56]], r: 0.004, n: "lat" },
   "iliac-tuberosity": { near: [-0.0470, 0.9000, 0.0180], r: 0.009, n: "med" },
-  "obturator-groove": { near: [-0.0420, 0.8060, 0.0920], r: 0.005, n: "inf", cam: "inf+0.5ant+0.3lat" },
+  "obturator-groove": { near: [-0.0467, 0.8032, 0.1040], r: 0.005, n: "inf+post", cam: "inf+0.8post+0.4lat" },
   "medial-supracondylar-line": { ridge: { dir: "post+med", along: "s", from: 0.12, to: 0.28, k: 3 }, r: 0.004 },
   "lateral-supracondylar-line": { ridge: { dir: "post+lat", along: "s", from: 0.12, to: 0.28, k: 3 }, r: 0.004 },
   "anterior-intercondylar-area": { ray: ["sup", 0.5, 0.72], r: 0.006, n: "sup" },

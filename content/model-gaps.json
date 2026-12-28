@@ -65,7 +65,6 @@
     "tis-neuromuscular": "micro",
     "tis-implantation": "dev",
     "tis-germ-layers": "dev",
-    "nerv-cortex-areas": "concept",
     "joint-types": "concept",
     "tis-layers": "concept",
     "tis-burn": "concept"
@@ -92,7 +91,6 @@
     "renal-capsule": "inner",
     "dermatome": "concept",
     "optic-radiation": "path",
-    "medial-lemniscus": "path",
-    "substantia-nigra": "inner"
+    "medial-lemniscus": "path"
   }
 }

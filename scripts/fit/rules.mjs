@@ -179,10 +179,36 @@ for (const s of ["r", "l"]) {
 const smooth = (t) => (t <= 0 ? 0 : t >= 1 ? 1 : t * t * (3 - 2 * t));
 LATE.unshift({
   id: "neck-airway",
-  parts: ["FJ2541", "FJ2440", "re:^FJ(27[7-9][0-9]|280[0-9])$", "re:^LX_", "re:^ZA_Quadrangular_membrane[lr]$", "ZA_Thyroid_gland", "re:^ZA_(Superior|Inferior)_parathyroid_gland[lr]$", "FJ1577", "FJ1599", "FJ1574", "FJ1575", "FJ1596", "FJ1597"],
+  parts: ["FJ2541", "FJ2440", "re:^FJ(27[7-9][0-9]|280[0-9])$", "re:^LX_", "re:^ZA_Quadrangular_membrane[lr]$", "re:^ZA_(Superior|Inferior)_parathyroid_gland[lr]$", "FJ1577", "FJ1599", "FJ1574", "FJ1575", "FJ1596", "FJ1597"],
   obstacles: ["re:^esophagus$|^thoracic part of esophagus$"],
   sigma: 0.003, spacing: 0.003, cap: 0.008,
   shift: (x, y) => [0, 0, 0.008 * smooth((1.435 - y) / 0.035) * smooth((y - 1.285) / 0.05)],
+});
+// 頚部の総頚動脈: 気管の側面から 5mm しか離れておらず、甲状腺の葉（厚さ 15mm ほど。scripts/thyroid/）の入る所が無かった。総頚動脈は葉の後ろ外側・
+// 内頚静脈の後ろ内側を上るので（Netter 図33・76）、第6頚椎〜第1胸椎の高さで 4mm 外側・4.5mm 後ろへ。上（分岐部）と下（腕頭動脈・大動脈弓）は動かさない
+LATE.unshift({
+  id: "neck-carotid",
+  parts: ["FJ3483", "FJ3564", "re:^ZA_(Left|Right)_common_carotid_artery$"],
+  obstacles: ["FJ2541"],
+  sigma: 0.003, spacing: 0.003, cap: 0.007,
+  shift: (x, y) => { const a = smooth((y - 1.335) / 0.033) * smooth((1.407 - y) / 0.03); return [Math.sign(x) * 0.0042 * a, 0, -0.0045 * a]; },
+});
+// 頚部の迷走神経: 頚動脈鞘の外（気管と食道の間の外側 16mm）を通っていた。総頚動脈と内頚静脈の間の後ろへ 7mm 外側に寄せる
+LATE.unshift({
+  id: "neck-vagus",
+  parts: ["re:^ZA_Vagus_nerve_X_[lr]$"],
+  obstacles: ["FJ2541"],
+  sigma: 0.003, spacing: 0.003, cap: 0.008,
+  shift: (x, y) => [Math.sign(x) * 0.007 * smooth((y - 1.338) / 0.018) * smooth((1.403 - y) / 0.016) * smooth((Math.abs(x) - 0.008) / 0.006), 0, 0],
+});
+// 頚部の気管前リンパ節・気管傍リンパ節: 甲状腺の峡部と葉の下の端の高さ（第2〜第4気管軟骨）にあり、新しい甲状腺（scripts/thyroid/）の中に埋もれた。
+// 峡部より下の気管の前とわき（第5〜第9気管軟骨の高さ）へ、気管の傾きにそって 15mm 下げる
+LATE.unshift({
+  id: "neck-tracheal-nodes",
+  parts: ["re:^ZA_Pretracheal_nodes[lr]$", "re:^ZA_Paratracheal_cervical_nodes$"],
+  obstacles: ["FJ2541"],
+  sigma: 0.003, spacing: 0.003, cap: 0.016,
+  shift: () => [0, -0.015, -0.0026],
 });
 export const LATE_GROUPS = LATE;
 

@@ -58,6 +58,7 @@ async function measure(part) {
     const { facetsFor } = await import("/src/study.ts");
     const { sceneFor } = await import("/src/ui/context.ts");
     const { hitsPin } = await import("/src/landmarks.ts");
+    const { areaById, areaEntries, lineById, loadAreas } = await import("/src/areas.ts");
     const { VIEW_DIRECTIONS, TERM_DEFAULT, LANDMARK_DEFAULT } = await import("/src/point-views.ts");
     const viewer = window.viewer;
     const index = viewer.index;
@@ -93,6 +94,8 @@ async function measure(part) {
     for (const [n, term] of mine.entries()) {
       const landmark = !!term.of;
       await viewer.show(sceneFor(term.system, term.unit));
+      // 面のピンの範囲は3Dのあとから読まれるので、読み終わるのを待つ（待たないと丸い印で数えてしまう）
+      if (areaEntries[term.id] && !(await loadAreas(areaEntries[term.id].s))) throw new Error(`${term.id}: 面のピンを読めません`);
       accelerate();
       const own = new Set(index.terms[term.id].elements);
       const correct = (hit) => !!hit && own.has(hit.element) && (!landmark || hitsPin(hit.point, pins[term.id]));
@@ -108,12 +111,13 @@ async function measure(part) {
         viewer.controls.update();
         await frames();
         viewer.camera.updateMatrixWorld();
-        // 答えの画面の上の範囲（部品の箱の角、骨・器官の部位はピンの点と半径）
+        // 答えの画面の上の範囲（部品の箱の角、骨・器官の部位はピンの点と半径。面のピン・線のピンは塗る範囲）
         const corners = [];
         if (landmark) {
           const pin = pins[term.id];
-          const centers = pin.region ? [pin.region.c] : pin.at;
-          const r = pin.region ? pin.region.r : pin.r;
+          const shape = areaById(term.id) ?? lineById(term.id) ?? pin.region;
+          const centers = shape ? [shape.c] : pin.at;
+          const r = shape ? shape.r : pin.r;
           for (const c of centers) for (const dx of [-r, r]) for (const dy of [-r, r]) for (const dz of [-r, r]) corners.push(new V(c[0] + dx, c[1] + dy, c[2] + dz));
         } else {
           for (const element of own) {

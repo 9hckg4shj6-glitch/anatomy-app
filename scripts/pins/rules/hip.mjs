@@ -2,7 +2,7 @@
 export const RULES = {
   "iliac-crest": { ridge: { dir: "sup", along: "a", from: 0.12, to: 0.88, k: 6 }, box: { s: [0.55, 1] }, r: 0.007, n: "sup+0.3lat" },
   "anterior-superior-iliac-spine": { ext: "ant+0.5sup", box: { s: [0.6, 1] }, r: 0.008 },
-  "anterior-inferior-iliac-spine": { ext: "ant", box: { s: [0.45, 0.62] }, r: 0.007 },
+  "anterior-inferior-iliac-spine": { near: [-0.1038, 0.8515, 0.1136], r: 0.007, n: "ant" },
   "posterior-superior-iliac-spine": { ext: "post+0.3sup", box: { s: [0.5, 0.9] }, r: 0.008 },
   "posterior-inferior-iliac-spine": { ext: "post", box: { s: [0.45, 0.62] }, r: 0.007 },
   "iliac-fossa": { ray: ["med", 0.35, 0.3], r: 0.03 },

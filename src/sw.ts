@@ -80,10 +80,10 @@ registerRoute(new PrecacheRoute(precache));
 cleanupOutdatedCaches();
 registerRoute(new NavigationRoute(precache.createHandlerBoundToURL("index.html")));
 
-// GLB と音声・平面図は開いたときに保存する（どれもファイル名に中身のハッシュが入っている）
+// GLB と面のピンの格子（models/areas-*.bin。src/areas.ts）、音声・平面図は開いたときに保存する（どれもファイル名に中身のハッシュが入っている）
 registerRoute(
-  ({ url }) => url.pathname.includes("/models/") && url.pathname.endsWith(".glb"),
-  new CacheFirst({ cacheName: "anatomy-models-v1", plugins: [new ExpirationPlugin({ maxEntries: 40 }), new CacheableResponsePlugin({ statuses: [0, 200] })] }),
+  ({ url }) => url.pathname.includes("/models/") && /\.(glb|bin)$/.test(url.pathname),
+  new CacheFirst({ cacheName: "anatomy-models-v1", plugins: [new ExpirationPlugin({ maxEntries: 60 }), new CacheableResponsePlugin({ statuses: [0, 200] })] }),
 );
 registerRoute(
   ({ url }) => url.pathname.includes("/plates/") && url.pathname.endsWith(".webp"),

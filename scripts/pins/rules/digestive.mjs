@@ -2,7 +2,7 @@
 // どれも左右の無い器官なので one（左右に折り返さない）。前から見た画像（ant）は本人の右が画像の左。
 export const RULES = {
   // 胃（前から見て、食道の残りが左上、幽門が左下の先、大弯が右へふくらむ）
-  "cardia": { ray: ["ant", 0.4, 0.31], r: 0.012, one: true },
+  "cardia": { near: [0.0221, 1.121, 0.1292], r: 0.012, one: true },
   "fundus-of-stomach": { ray: ["ant", 0.56, 0.14], r: 0.02, n: "ant+sup", one: true },
   "body-of-stomach": { ray: ["ant", 0.62, 0.52], r: 0.024, one: true },
   "pyloric-part": { ray: ["ant", 0.27, 0.8], r: 0.016, one: true },

@@ -6,6 +6,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import { joints, loadAttachments, loadModelIndex, organById, organTerms, pins, systemById, systems, termById, terms, type Attachments, type FigurePlane, type ModelIndex, type Motion, type Term, type View } from "./content";
+import { areaById, areaEntries, extentOf, isLine, lineById, loadAreas, type Area, type Line } from "./areas";
 import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmarks";
 import { preferences } from "./settings";
 import motionPathsJson from "../content/motion-paths.json";
@@ -218,6 +219,8 @@ export const ORIGIN_COLOR = "#2f9e44";
 export const INSERTION_COLOR = "#7048e8";
 /** 1度に光らせられるスポット（骨の部位）の数。左右の折り返しも数える */
 const SPOT_MAX = 64;
+/** 面のピン（src/areas.ts）の格子を並べる絵の横幅（点の番号を2つの座標に分ける。シェーダーの areaAt と同じ数） */
+const AREA_WIDTH = 2048;
 /** 基本の用語の図で、関節の動きの道すじを示す矢印の色 */
 const PATH_COLOR = "#0c8599";
 /** 断面で見せる局所解剖で、区画の外の語を描く色 */
@@ -482,6 +485,54 @@ uniform int spotCount;
 uniform vec4 spots[${SPOT_MAX}];
 uniform vec3 spotColors[${SPOT_MAX}];
 uniform vec4 spotNormals[${SPOT_MAX}];
+// 面のピン（src/areas.ts）: 縁からの距離の格子をつなげて並べた絵と、面ごとの置き場所（3つずつ: 角と間隔・点の数と距離の上限・始まりと左右）
+uniform sampler2D areaData;
+uniform sampler2D areaInfo;
+// 線のピンの折れ線の点（xyz と、前の点とつながるなら w = 1）と、1画素の広さ（奥行き 1m のときの m）
+uniform sampler2D linePoints;
+uniform float spotPixel;
+float areaAt(int i) { return texelFetch(areaData, ivec2(i & ${AREA_WIDTH - 1}, i / ${AREA_WIDTH}), 0).r; }
+// 範囲の縁までの距離（m。中が＋）。格子の外は遠い外。cell に格子の間隔を返す
+float areaEdge(int area, vec3 p, out float cell, out float limit) {
+  vec4 box = texelFetch(areaInfo, ivec2(0, area), 0);
+  vec4 size = texelFetch(areaInfo, ivec2(1, area), 0);
+  vec4 more = texelFetch(areaInfo, ivec2(2, area), 0);
+  if (size.x < 0.5) {
+    // 線のピン: 折れ線までの距離。遠くから見ても細くなりすぎないよう、画面で 2.5 画素ほどの幅は残す（もとの幅の2倍まで）
+    float wide = clamp(spotPixel * length(vViewPosition) * 2.5, box.z, box.z * 2.0);
+    vec3 at = vec3(p.x * more.y, p.yz), last = vec3(0.0);
+    float best = 1.0;
+    int start = int(box.x + 0.5), count = int(box.y + 0.5);
+    for (int k = 0; k < 160; k++) {
+      if (k >= count) break;
+      vec4 b = texelFetch(linePoints, ivec2((start + k) & 255, (start + k) >> 8), 0);
+      vec3 to = at - b.xyz;
+      if (b.w > 0.5) {
+        vec3 e = last - b.xyz;
+        to -= e * clamp(dot(to, e) / max(dot(e, e), 1e-12), 0.0, 1.0);
+      }
+      best = min(best, dot(to, to));
+      last = b.xyz;
+    }
+    cell = 0.0;
+    limit = wide * 0.4;
+    return wide - sqrt(best);
+  }
+  cell = box.w;
+  limit = size.w;
+  vec3 q = (vec3(p.x * more.y, p.yz) - box.xyz) / box.w;
+  if (any(lessThan(q, vec3(0.0))) || any(greaterThan(q, size.xyz - 1.0))) return -1.0;
+  ivec3 d = ivec3(size.xyz + 0.5);
+  ivec3 i = min(ivec3(q), d - 2);
+  vec3 t = q - vec3(i);
+  int ny = d.z, nx = d.z * d.y;
+  int o = int(more.x + 0.5) + i.z + ny * i.y + nx * i.x;
+  vec4 lo = vec4(areaAt(o), areaAt(o + ny), areaAt(o + nx), areaAt(o + nx + ny));
+  vec4 hi = vec4(areaAt(o + 1), areaAt(o + ny + 1), areaAt(o + nx + 1), areaAt(o + nx + ny + 1));
+  vec4 z = mix(lo, hi, t.z);
+  vec2 y = mix(z.xz, z.yw, t.y);
+  return (mix(y.x, y.y, t.x) * 255.0 - 128.0) / 127.0 * limit;
+}
 #endif
 float surfNoiseAt(vec3 p, float tile) { return texture(surfNoise, p / tile).r - 0.5; }
 // 細かい凹凸の高さ（mm）。色むらと線維の濃淡で color も変える
@@ -585,7 +636,18 @@ for (int i = 0; i < ${SPOT_MAX}; i++) {
   vec4 facing = spotNormals[i];
   int cutCount = int(facing.w + 0.5);
   float inside, rim;
-  if (cutCount == 0) {
+  float wide = 0.0;
+  if (facing.w < -0.5) {
+    // 面のピン（w は −1 − 面の番号）: 囲む球の中だけ格子を読む。縁の線の太さは、範囲の広さに合わせる
+    float cell = 0.0, limit = 0.0;
+    float edge = d <= r * 1.05 + 0.003 ? areaEdge(int(-facing.w - 0.5), vSpotPosition, cell, limit) : -1.0;
+    float line = min(clamp(r * 0.035, 0.0009, 0.0035), limit * 0.8);
+    float soft = max(0.00012, cell * 0.12);
+    inside = smoothstep(-soft, soft, edge);
+    rim = 1.0 - smoothstep(line * 0.35, line, edge);
+    spotHalo = max(spotHalo, 1.0 - smoothstep(0.0, line, -edge));
+    wide = min(r, 0.3) * step(0.00001, cell) + 0.0001;
+  } else if (cutCount == 0) {
     inside = 1.0 - smoothstep(r * 0.92, r, d);
     rim = smoothstep(r * 0.78, r * 0.92, d);
   } else {
@@ -602,12 +664,13 @@ for (int i = 0; i < ${SPOT_MAX}; i++) {
     spotHalo = max(spotHalo, within * (1.0 - smoothstep(0.0, 0.0016, -edge)) * step(edge, 0.0));
   }
   if (dot(facing.xyz, facing.xyz) > 0.0) inside *= smoothstep(-0.45, -0.2, dot(normalize(vSpotNormal), facing.xyz));
-  float score = inside - 0.5 * rim;
+  // 面が入れ子のとき（寛骨臼と月状面など）は、狭い方を上に塗る
+  float score = inside - 0.5 * rim * step(wide, 0.0) - wide;
   if (inside > 0.0 && score > spotBest) {
     spotBest = score;
     spotInside = inside;
     spotRim = rim;
-    spotLine = cutCount == 0 ? 0.35 : 0.5;
+    spotLine = wide > 0.0 || cutCount > 0 ? 0.5 : 0.35;
     spotColor = spotColors[i];
   }
 }
@@ -799,9 +862,16 @@ export class AnatomyViewer {
     spots: { value: Array.from({ length: SPOT_MAX }, () => new THREE.Vector4()) },
     spotColors: { value: Array.from({ length: SPOT_MAX }, () => new THREE.Color()) },
     // 部位の表面の向き。肩甲骨のような薄い骨で、裏側の面まで塗らないようにする（0 なら向きを問わない）。
-    // w は区域を切る面の枚数（0 なら球のスポット）。面 [nx, ny, nz, w] はそのあとの spots に入れる
+    // w は区域を切る面の枚数（0 なら球のスポット）。面 [nx, ny, nz, w] はそのあとの spots に入れる。
+    // 面のピンは w が −1 − 面の番号（格子は areaData・areaInfo。placeAreas が並べる）
     spotNormals: { value: Array.from({ length: SPOT_MAX }, () => new THREE.Vector4()) },
+    areaData: { value: new THREE.DataTexture(new Uint8Array(1), 1, 1, THREE.RedFormat) as THREE.DataTexture },
+    areaInfo: { value: new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType) as THREE.DataTexture },
+    linePoints: { value: new THREE.DataTexture(new Float32Array(4), 1, 1, THREE.RGBAFormat, THREE.FloatType) as THREE.DataTexture },
+    spotPixel: { value: 0.002 },
   };
+  /** いま絵に並べてある面のピン（同じ並びなら作り直さない） */
+  private areaKey = "";
   private colors: Map<string, string> | null = null;
   /** 組織の凹凸・色むら・線維に使うノイズ（すべての表面の材質で共有） */
   private readonly noise = noiseTexture();
@@ -1597,16 +1667,18 @@ export class AnatomyViewer {
       // 骨の部位は、部位の表面を正面から見る向きで、骨の周りが少し入る近さに寄る。
       // 器官の部位は器官が大きいので、器官の形が分かるところまで引く
       // 区域（骨頭・顆など）は、区域を囲む球の中心に寄り、区域の全体が入る近さにする
-      const target = new THREE.Vector3(...(pin.region?.c ?? pinCenter(pin)));
+      // 面のピンも、範囲を囲む球の中心に寄って全体を映す
+      const area = extentOf(termId);
+      const target = new THREE.Vector3(...(area?.c ?? pin.region?.c ?? pinCenter(pin)));
       const reach = include ? target.distanceTo(new THREE.Vector3(...include)) * 1.3 : 0;
       const organ = term && termById.get(termId)?.system !== "skeletal" ? term.radius * 0.6 : 0;
-      const spread = pin.region ? pin.region.r * zoom * 0.7 : pinSpread(pin) * 1.4 + pin.r * zoom * 0.8;
+      const spread = area ? area.r * zoom * 0.6 : pin.region ? pin.region.r * zoom * 0.7 : pinSpread(pin) * 1.4 + pin.r * zoom * 0.8;
       const half = Math.max(0.055, spread, reach, organ);
-      const view = pin.cam ?? pin.n ?? pin.v;
+      const view = area?.v ?? pin.cam ?? pin.n ?? pin.v;
       if (view) {
         direction.set(...view).normalize();
         // 区域（骨頭・顆など）は真正面から見ると円盤に見えるので、前（前を向く部位なら外）へ傾けて丸みと付け根を見せる
-        if (pin.region && !pin.cam) {
+        if (pin.region && !area && !pin.cam) {
           const side = Math.abs(direction.z) > 0.8 ? new THREE.Vector3(-Math.sign(pin.region.c[0] || -1), 0, 0) : new THREE.Vector3(0, 0, 1);
           side.addScaledVector(direction, -side.dot(direction)).normalize();
           direction.addScaledVector(side, 0.9).normalize();
@@ -2399,6 +2471,8 @@ export class AnatomyViewer {
     let group = this.groups.get(systemId);
     if (!group) {
       const { url, bytes, za } = this.index.systems[systemId];
+      // 面のピンの格子も一緒に読む（待たない。読み終える前は丸い印で示す）
+      void loadAreas(systemId);
       const files = [{ url, bytes }, ...(za ? [za] : [])].map((file) => {
         this.loading.set(file.url, { system: systemId, loaded: 0, total: file.bytes });
         return this.loader.loadAsync(`${import.meta.env.BASE_URL}${file.url}`, (event) => {
@@ -2589,6 +2663,44 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       new THREE.MeshStandardMaterial({ color, roughness: 0.8, transparent: true, opacity, depthWrite: false }));
   }
 
+  /** 面のピンの格子を1枚の絵につなげて並べ、シェーダーに渡す（flip は左側への折り返し。格子は右側と同じものを使う） */
+  private placeAreas(areas: [Area | Line, boolean][]): void {
+    const key = areas.map(([area, flip]) => `${area.id}${flip ? "'" : ""}`).join(" ");
+    if (key === this.areaKey) return;
+    this.areaKey = key;
+    if (!areas.length) return;
+    // 面の格子は1バイトずつ areaData に、線の点は4つずつ linePoints に並べる
+    const start = new Map<string, number>();
+    let size = 0, dots = 0;
+    for (const [area] of areas) {
+      if (start.has(area.id)) continue;
+      start.set(area.id, isLine(area) ? dots : size);
+      if (isLine(area)) dots += area.points.length / 4;
+      else size += area.data.length;
+    }
+    const height = Math.max(1, Math.ceil(size / AREA_WIDTH));
+    const data = new Uint8Array(AREA_WIDTH * height);
+    const info = new Float32Array(areas.length * 12);
+    const points = new Float32Array(256 * Math.max(1, Math.ceil(dots / 256)) * 4);
+    areas.forEach(([area, flip], i) => {
+      const at = start.get(area.id)!;
+      if (isLine(area)) {
+        points.set(area.points, at * 4);
+        info.set([at, area.points.length / 4, area.w, 0, 0, 0, 0, 0, 0, flip ? -1 : 1, 0, 0], i * 12);
+      } else {
+        data.set(area.data, at);
+        info.set([...area.lo, area.h, ...area.d, area.l, at, flip ? -1 : 1, 0, 0], i * 12);
+      }
+    });
+    const { areaData, areaInfo, linePoints } = this.spotUniforms;
+    for (const texture of [areaData, areaInfo, linePoints]) texture.value.dispose();
+    linePoints.value = new THREE.DataTexture(points, 256, points.length / 1024, THREE.RGBAFormat, THREE.FloatType);
+    linePoints.value.needsUpdate = true;
+    areaData.value = new THREE.DataTexture(data, AREA_WIDTH, height, THREE.RedFormat);
+    areaInfo.value = new THREE.DataTexture(info, 3, areas.length, THREE.RGBAFormat, THREE.FloatType);
+    areaData.value.needsUpdate = areaInfo.value.needsUpdate = true;
+  }
+
   private refresh(): void {
     const figureId = [...this.highlighted.keys()].find((id) => termById.get(id)?.figure) ?? null;
     if (this.kinetic) {
@@ -2626,7 +2738,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const thinElements = new Set<string>();
     const spotElements = new Set<string>();
     // cut があれば区域（骨の端や突起。pins の region）: 球は囲むだけで、面 [nx, ny, nz, w] の表側を塗る
-    type Spot = { at: Vec3; r: number; color: string; n?: Vec3; cut?: Cut[] };
+    // area があれば面のピン（src/areas.ts）: 格子の範囲を塗る。flip は左側への折り返し
+    type Spot = { at: Vec3; r: number; color: string; n?: Vec3; cut?: Cut[]; area?: Area | Line; flip?: boolean };
     const spots: Spot[] = [];
     const mirrored: Spot[] = [];
     const spot = (at: Vec3, r: number, color: string, n?: Vec3, one = false, cut?: Cut[]) => {
@@ -2654,6 +2767,15 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         if (!pin && thinBounds.has(termId)) thinElements.add(element);
       }
       if (!pin || !color) continue;
+      const area = areaById(termId) ?? lineById(termId);
+      if (area) {
+        const face = isLine(area) ? undefined : area.f;
+        spots.push({ at: area.c, r: area.r, color, n: face, area });
+        if (area.m) mirrored.push({ at: [-area.c[0], area.c[1], area.c[2]], r: area.r, color, n: face && [-face[0], face[1], face[2]], area, flip: true });
+        continue;
+      }
+      // 面のピンをまだ読んでいなければ、読んでから描き直す（それまでは丸い印）
+      if (areaEntries[termId]) void loadAreas(areaEntries[termId].s).then((ok) => ok && areaById(termId) && this.index && this.refresh());
       if (pin.region) spot(pin.region.c, pin.region.r, color, pin.region.face, pin.one, pin.region.cut);
       else for (const at of pin.at) spot(at, pin.r, color, pin.n, pin.one);
     }
@@ -2673,6 +2795,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     this.tapBall.visible = !!this.tapMark;
     const { spots: spotData, spotColors, spotNormals } = this.spotUniforms;
     let used = 0;
+    const areas: [Area | Line, boolean][] = [];
     for (const item of spots) {
       const cut = item.cut ?? [];
       if (used + 1 + cut.length > SPOT_MAX) break;
@@ -2680,14 +2803,17 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       spotColors.value[used].set(item.color);
       if (item.n) spotNormals.value[used].set(...item.n, 0).normalize();
       else spotNormals.value[used].set(0, 0, 0, 0);
-      spotNormals.value[used].w = cut.length;
+      spotNormals.value[used].w = item.area ? -1 - areas.length : cut.length;
+      if (item.area) areas.push([item.area, !!item.flip]);
       for (const [k, plane] of cut.entries()) spotData.value[used + 1 + k].set(...plane);
       used += 1 + cut.length;
     }
     this.spotUniforms.spotCount.value = used;
+    this.placeAreas(areas);
 
     this.sex = this.sceneSex(shownTerms.keys());
     this.ghosted.clear();
+    const femurSpotted = !!this.index.terms.femur?.elements.some((element) => spotElements.has(element));
     for (const [elementId, mesh] of this.meshes) {
       // もう片方の体の形（女性の体なら前立腺・男性の皮膚、男性の体なら子宮・女性の皮膚）は出さない
       const otherSex = (this.sexOfElement.get(elementId) ?? this.sex) !== this.sex;
@@ -2723,7 +2849,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       // 臓器の場面では、臓器の語（と強調した語）のほかは出さない
       const outsideOrgan = !!this.organ && !this.organ.elements.has(elementId) && !highlightedElements.has(elementId) && !spotElements.has(elementId);
       // 長骨の中（切り口の部品 BI_…）は大腿骨と一緒に動かないので、骨を動かす間は出さない（元の位置にもう1本の大腿骨が残って見える）
-      const boneInside = !!this.motion && elementId.startsWith("BI_") && !highlightedElements.has(elementId);
+      // 大腿骨の部位を示す間も出さない（緻密質の外の面が大腿骨の面とぴったり重なり、塗った所がちらついて欠ける）
+      const boneInside = (!!this.motion || femurSpotted) && elementId.startsWith("BI_") && !highlightedElements.has(elementId);
       mesh.visible = !otherSex && !boneInside && !(this.motion && system === "body") && !((this.actionTerm || this.kinetic) && !bone && !this.kinetic?.extra.has(elementId)) && !this.kinetic?.hidden.has(elementId) && !hiddenByRegion && !leftSide && !outsideOrgan
         && !(peeled && this.peelHidden.has(elementId))
         && (!this.visibleParts || this.visibleParts.has(elementId))
@@ -4310,6 +4437,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     this.dirty = false;
     this.lastRender = now;
+    this.spotUniforms.spotPixel.value = (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / this.host.clientHeight;
     if (this.cinemaOn && this.cinema) {
       try {
         this.cinema.render();

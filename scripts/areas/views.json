@@ -1,0 +1,157 @@
+{
+ "anatomical-neck": [
+  0,
+  0.5,
+  1
+ ],
+ "anterior-border-of-lung": [
+  0.5,
+  -0.2,
+  0.87
+ ],
+ "arcuate-line-of-ilium": [
+  1,
+  0.5,
+  0
+ ],
+ "articular-facet-of-medial-malleolus": [
+  -0.87,
+  -0.55,
+  0.5
+ ],
+ "auricular-surface-of-ilium": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "bony-nasal-septum": [
+  1,
+  -0.55,
+  0
+ ],
+ "coronal-suture": [
+  -0.87,
+  0.15,
+  0.5
+ ],
+ "coronary-sulcus": [
+  -0.5,
+  0.15,
+  0.87
+ ],
+ "greater-sciatic-notch": [
+  0.5,
+  0.15,
+  -0.87
+ ],
+ "iliac-fossa": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "iliac-tuberosity": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "inferior-border-of-lung": [
+  -0.87,
+  -0.55,
+  -0.5
+ ],
+ "interosseous-border-of-fibula": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "intraparietal-sulcus": [
+  -0.87,
+  0.5,
+  0.5
+ ],
+ "jugular-notch": [
+  1,
+  0.8,
+  0
+ ],
+ "lateral-border-of-scapula": [
+  -1,
+  -0.55,
+  0
+ ],
+ "left-crus-of-diaphragm": [
+  -0.5,
+  0.15,
+  -0.87
+ ],
+ "mandibular-notch": [
+  0,
+  0.8,
+  1
+ ],
+ "medial-arcuate-ligament": [
+  0,
+  -0.55,
+  1
+ ],
+ "medial-border-of-kidney": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "medial-border-of-scapula": [
+  0.87,
+  -0.55,
+  -0.5
+ ],
+ "medial-malleolar-surface-of-talus": [
+  0.87,
+  0.5,
+  0.5
+ ],
+ "perpendicular-plate-of-ethmoid": [
+  -0.5,
+  -0.55,
+  0.87
+ ],
+ "sacropelvic-surface": [
+  0.87,
+  0.15,
+  0.5
+ ],
+ "spongy-urethra": [
+  0,
+  0.8,
+  1
+ ],
+ "superior-border-of-scapula": [
+  -0.87,
+  0.8,
+  0.5
+ ],
+ "superior-orbital-fissure": [
+  -1,
+  -0.2,
+  0
+ ],
+ "superior-pubic-ramus": [
+  -0.87,
+  -0.2,
+  0.5
+ ],
+ "supraglenoid-tubercle": [
+  -1,
+  0.5,
+  0
+ ],
+ "symphysial-surface": [
+  0.87,
+  -0.55,
+  0.5
+ ],
+ "vertebral-foramen": [
+  0,
+  0.8,
+  -1
+ ]
+}

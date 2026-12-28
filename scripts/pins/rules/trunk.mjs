@@ -10,7 +10,7 @@ export const RULES = {
   "intervertebral-foramen": { rays: [["lat", 0.52, 0.32], ["lat", 0.52, 0.52], ["lat", 0.46, 0.41], ["lat", 0.58, 0.41]], center: true, r: 0.009, n: "lat" },
   "foramen-transversarium": { rays: [["sup", 0.24, 0.7], ["sup", 0.165, 0.765], ["sup", 0.3, 0.765], ["sup", 0.19, 0.8]], center: true, r: 0.006, n: "sup" },
   "dens-of-axis": { ext: "sup", r: 0.007, n: "sup+ant" },
-  "promontory": { ext: "ant+sup", box: { m: [0.4, 0.6] }, r: 0.009 },
+  "promontory": { near: [[-0.0167, 0.8997, 0.0771], [-0.0085, 0.8974, 0.0801], [0, 0.8967, 0.081], [0.0085, 0.8984, 0.0791], [0.0165, 0.9, 0.076]], r: 0.006, n: "ant+sup" },
   "anterior-sacral-foramina": { centers: [[["ant", 0.385, 0.445], ["ant", 0.385, 0.525], ["ant", 0.34, 0.485], ["ant", 0.43, 0.485]], [["ant", 0.37, 0.6], ["ant", 0.415, 0.6], ["ant", 0.39, 0.575], ["ant", 0.39, 0.625]]], r: 0.008, n: "ant" },
   "posterior-sacral-foramina": { centers: [[["post", 0.62, 0.445], ["post", 0.62, 0.515], ["post", 0.58, 0.48], ["post", 0.665, 0.48]], [["post", 0.58, 0.6], ["post", 0.62, 0.6], ["post", 0.6, 0.58], ["post", 0.6, 0.62]]], r: 0.007, n: "post" },
   "median-sacral-crest": { ridge: { dir: "post", along: "s", from: 0.4, to: 0.75, k: 4 }, box: { m: [0.44, 0.56] }, r: 0.005 },

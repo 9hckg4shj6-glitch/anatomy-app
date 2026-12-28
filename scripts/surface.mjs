@@ -243,6 +243,32 @@ export function dropStrays(mesh, { maxTriangles = 40, gap = 0.01 } = {}) {
   return { ...mesh, positions, normals, indices: new Uint32Array(kept.map((i) => remap[i])), bounds: [lo, hi] };
 }
 
+/** 形の角ばり: 三角形の面を丸い面とみたときの、面と丸い面のずれの目安（m。辺の長さ × となりの面との角 ÷ 8 を、辺の長さで重みづけした平均） */
+export function coarseness(mesh) {
+  const { weld } = weldByPosition(mesh.positions);
+  const { positions: p, indices } = mesh;
+  const edges = new Map(); // "a,b" → [長さ, 法線]
+  let sum = 0, weight = 0;
+  for (let t = 0; t < indices.length; t += 3) {
+    const [a, b, c] = [indices[t] * 3, indices[t + 1] * 3, indices[t + 2] * 3];
+    const u = [p[b] - p[a], p[b + 1] - p[a + 1], p[b + 2] - p[a + 2]], v = [p[c] - p[a], p[c + 1] - p[a + 1], p[c + 2] - p[a + 2]];
+    const n = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+    const l = Math.hypot(...n);
+    if (l < 1e-15) continue;
+    for (let k = 0; k < 3; k++) n[k] /= l;
+    for (const [i, j] of [[0, 1], [1, 2], [2, 0]]) {
+      const q = indices[t + i], r = indices[t + j], key = weld[q] < weld[r] ? `${weld[q]},${weld[r]}` : `${weld[r]},${weld[q]}`;
+      const other = edges.get(key);
+      if (!other) { edges.set(key, [Math.hypot(p[q * 3] - p[r * 3], p[q * 3 + 1] - p[r * 3 + 1], p[q * 3 + 2] - p[r * 3 + 2]), n]); continue; }
+      const angle = Math.acos(Math.min(1, Math.max(-1, n[0] * other[1][0] + n[1] * other[1][1] + n[2] * other[1][2])));
+      if (angle > Math.PI / 3) continue; // もともとの角（切り口など）
+      sum += (angle * other[0] * other[0]) / 8;
+      weight += other[0];
+    }
+  }
+  return weight ? sum / weight : 0;
+}
+
 /**
  * 粗い形を細かく、なめらかにする（Loop の細分。1回で三角形が4倍）。BodyParts3D 4.0 の舌・唇・唾液腺のように、
  * 99%減らした版で角張った形の見た目に使う。辺の真ん中に点を足し、元の点はとなりとの平均へ寄せる。

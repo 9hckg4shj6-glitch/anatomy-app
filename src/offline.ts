@@ -1,3 +1,4 @@
+import { areaFiles } from "./areas";
 import { loadAudioManifest } from "./audio";
 import type { ModelIndex } from "./content";
 
@@ -20,6 +21,7 @@ export async function offlineFiles(index: ModelIndex): Promise<OfflineFile[]> {
   const base = import.meta.env.BASE_URL;
   const models = Object.entries(index.systems).flatMap(([id, system]) => [
     { url: `${base}${system.url}`, bytes: system.bytes, group: id },
+    ...(areaFiles[id] ? [{ url: `${base}${areaFiles[id].url}`, bytes: areaFiles[id].bytes, group: id }] : []),
     ...(system.za ? [{ url: `${base}${system.za.url}`, bytes: system.za.bytes, group: id }] : []),
   ]);
   const audio = Object.values(await loadAudioManifest()).map((file) => ({ url: `${base}${file}`, bytes: AUDIO_BYTES, group: "audio" }));

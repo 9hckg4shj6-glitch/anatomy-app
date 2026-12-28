@@ -15,7 +15,7 @@ export const RULES = {
   "lateral-border-of-scapula": { ridge: { dir: "lat+0.3post", from: 0.15, to: 0.55, k: 4 }, r: 0.007, n: "lat+post" },
   "supraglenoid-tubercle": { ray: ["lat", 0.63, 0.2], r: 0.006, n: "lat+sup" },
   "infraglenoid-tubercle": { ray: ["lat", 0.5, 0.5, [0.35, 0.15, 0.8, 0.6]], r: 0.007, n: "lat+inf" },
-  "suprascapular-notch": { ray: ["sup", 0.29, 0.43], r: 0.008 },
+  "suprascapular-notch": { near: [-0.1112, 1.3168, 0.0562], r: 0.006, n: "sup" },
 };
 const S = ["acromion", "coracoid-process", "glenoid-cavity", "spine-of-scapula", "supraspinous-fossa", "infraspinous-fossa", "subscapular-fossa", "superior-angle-of-scapula", "inferior-angle-of-scapula", "medial-border-of-scapula", "lateral-border-of-scapula", "supraglenoid-tubercle", "infraglenoid-tubercle", "suprascapular-notch"];
 export const CHECKS = [

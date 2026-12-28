@@ -13,7 +13,7 @@ export const RULES = {
   "styloid-process-of-temporal-bone": { ext: "inf+0.3ant+0.3med", r: 0.005 },
   "external-acoustic-opening": { ray: ["lat", 0.5, 0.58, TEMP], r: 0.008, inset: -0.005 },
   "zygomatic-arch": { ridge: { dir: "lat", along: "a", from: 0.55, to: 0.8, k: 4 }, box: { s: [0.3, 0.45] }, r: 0.006, n: "lat" },
-  "supra-orbital-foramen": { ray: ["ant", 0.32, 0.81], r: 0.005 },
+  "supra-orbital-foramen": { near: [-0.0238, 1.5408, 0.1699], r: 0.004, n: "ant+0.4inf" },
   "infra-orbital-foramen": { ray: ["ant", 0.42, 0.6], r: 0.005 },
   "orbit": { rays: [["ant", 0.31, 0.52], ["ant", 0.31, 0.76], ["ant", 0.16, 0.63], ["ant", 0.43, 0.63]], center: true, inset: 0.016, r: 0.022, n: "ant" },
   "alveolar-process": { ridge: { dir: "inf", along: "a", from: 0.15, to: 0.85, k: 4 }, r: 0.006, n: "inf+lat" },

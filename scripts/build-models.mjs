@@ -24,7 +24,7 @@ import { loadHires } from "./hires.mjs";
 import { loadNasal, nasalNames } from "./nasal/index.mjs";
 import { heartNames, loadHeart, REPLACES as HEART_REPLACES } from "./heart/index.mjs";
 import { loadMade, madeDetail, madeNames } from "./made/index.mjs";
-import { bakeAo, dropStrays, muscleFibers, nerveFibers, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
+import { bakeAo, coarseness, dropStrays, muscleFibers, nerveFibers, radialFibers, relax, simplify, subdivide } from "./surface.mjs";
 import { loadZa } from "./za/index.mjs";
 import { vertexNormals } from "./za/read.mjs";
 import { pathSystems } from "./paths/index.mjs";
@@ -240,7 +240,15 @@ const DETAIL = { skeletal: 0.00012, nervous: 0.00012, muscular: 0.0004 };
 
 // 表示の前に細分してなめらかにする部品（左右を外した名前 → 回数。surface.mjs の subdivide）。
 // BodyParts3D 4.0 の唾液腺、Z-Anatomy の瞼板は粗く、角張って見える（3.0 の細かい形も無い）
-const SMOOTH = { "submandibular gland": 2, "sublingual gland": 2, "superior tarsus": 2, "inferior tarsus": 2 };
+const SMOOTH = {
+  "submandibular gland": 2, "sublingual gland": 2, "superior tarsus": 2, "inferior tarsus": 2,
+  "synovial sheaths of digits of hand": 1, "tendon sheath of flexor pollicis longus": 1, "inguinal ligament": 1,
+};
+// 細い管（神経・血管・リンパ）のうち、元の形が粗くて折れ線に見えるもの（surface.mjs の coarseness が ANGULAR を超える部品。大腿動静脈・伏在神経・
+// 脊髄の伝導路など）も細分してなめらかにする。細分した部品は、減らすときのずれを TUBE_DETAIL まで小さくする（系統の決まりだと、また角ばる）
+const TUBES = new Set(["nervous", "cardiovascular", "lymphatic"]);
+const ANGULAR = 0.0003;
+const TUBE_DETAIL = 0.00007;
 
 // 筋系の中の滑液包の色（content/terms/muscular.json）。袋なので線維を描かない
 const BURSA = "#9fc2da";
@@ -466,9 +474,17 @@ async function main() {
   const mesh = (id) => fitted(id, rawMesh(id));
   // 3.0 の細かい形の無い筋（4.0 の粗い形のまま）は、三角形の角のでこぼこをならす。唾液腺などの粗い形は細分する（SMOOTH）
   const shown = (id) => fitted(id, rawShown(id));
+  const smoothed = new Set();
   const rawShown = (id) => {
     const levels = SMOOTH[baseName(elementNames.get(id) ?? "")];
     if (levels) return subdivide(rawMesh(id), levels);
+    if (TUBES.has(elementSystem.get(id))) {
+      const m = za?.names.has(id) ? za.mesh(id) : fine(id) ?? bpMesh(id);
+      const rough = coarseness(m);
+      if (rough <= ANGULAR) return m;
+      smoothed.add(id);
+      return subdivide(m, rough > 2 * ANGULAR ? 2 : 1);
+    }
     if (za?.names.has(id)) return za.mesh(id);
     return fine(id) ?? (elementSystem.get(id) === "muscular" ? relax(bpMesh(id)) : bpMesh(id));
   };
@@ -522,7 +538,7 @@ async function main() {
     // （入れると、中の面がとなりの形にふさがれて真っ暗になる。外から見えるのは腎皮質・肺の表面だけなので、ほかの形の暗さはほとんど変わらない）
     // 耳の中のつくり（ZE_…）と眼球・喉頭の中（EY_…・LX_…、scripts/made/）は小さいので細かく残す
     // 乳房の脂肪（FM_breast_fat_…）は中の乳腺葉・乳管を包むので、光をさえぎる形に入れない（透かしたとき中が真っ暗にならないように）
-    const shape = { error: (id) => (id.startsWith("ZE_") ? EAR_DETAIL : madeDetail(id) ?? DETAIL[system.id] ?? 0.0001), ao: AO_DISTANCE[system.id], fiberOf, extrasOf, sexOf, clear: (id) => veiled.has(id) || id.startsWith("ZK_") || id.startsWith("ZL_") || id.startsWith("ZE_") || id.startsWith("FM_breast_fat") };
+    const shape = { error: (id) => (id.startsWith("ZE_") ? EAR_DETAIL : madeDetail(id) ?? (smoothed.has(id) ? TUBE_DETAIL : DETAIL[system.id] ?? 0.0001)), ao: AO_DISTANCE[system.id], fiberOf, extrasOf, sexOf, clear: (id) => veiled.has(id) || id.startsWith("ZK_") || id.startsWith("ZL_") || id.startsWith("ZE_") || id.startsWith("FM_breast_fat") };
     let meshes = new Map();
     if (bp.length) {
       const glb = await writeGlb(system.id, bp.map((id) => [id, shown(id)]), shape);
