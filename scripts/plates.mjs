@@ -309,6 +309,125 @@ const BACKGROUND = {
 };
 
 /**
+ * 引き出し線の帯 [x1, y1, x2, y2, 半分の幅] を、まわりの縁の向きに沿って埋める（coherence transport。細い傷を直す方法、Bornemann & März 2007）。
+ * 帯の外に近い点から順に、まわりの埋まっている点の構造テンソルで縁の向きを出し、その向きにある点の色を重く見て平均する。
+ * 輪郭や血管が帯を斜めに横切っていても、その向きのまま両側から伸びてまん中でつながる。
+ * 線の位置は、書いた端の ±2.5px の範囲で、黒い芯と両わきの白いふちに最もよく合う所へ合わせ直す
+ */
+function bridgeLines(px, W, H, lines) {
+  const at = (x, y) => Math.min(H - 1, Math.max(0, Math.round(y))) * W + Math.min(W - 1, Math.max(0, Math.round(x)));
+  const dark = (x, y) => { const k = at(x, y) * 3; return 765 - px[k] - px[k + 1] - px[k + 2]; };
+  const hole = new Uint8Array(W * H);
+  const fits = lines.map(([x1, y1, x2, y2, half]) => {
+    const len = Math.hypot(x2 - x1, y2 - y1), nx = -(y2 - y1) / len, ny = (x2 - x1) / len, n = Math.max(20, Math.ceil(len / 2));
+    let best = -Infinity, fit;
+    // 端を線と直角の向きにだけ動かす。芯（まん中 ±1.5px）が暗く、両わき（ふちから 1px 内側）が明るい所
+    for (let a = -2.5; a <= 2.5; a += 0.5) for (let b = -2.5; b <= 2.5; b += 0.5) {
+      let sum = 0;
+      for (let i = 0; i <= n; i++) {
+        const t = i / n, d = a * (1 - t) + b * t, x = x1 + (x2 - x1) * t, y = y1 + (y2 - y1) * t;
+        for (const c of [-1.5, 0, 1.5]) sum += dark(x + nx * (d + c), y + ny * (d + c));
+        for (const c of [1 - half, half - 1]) sum -= dark(x + nx * (d + c), y + ny * (d + c));
+      }
+      if (sum > best) [best, fit] = [sum, [x1 + nx * a, y1 + ny * a, x2 + nx * b, y2 + ny * b, half]];
+    }
+    return fit;
+  });
+  for (const [x1, y1, x2, y2, half] of fits) {
+    const len = Math.hypot(x2 - x1, y2 - y1), tx = (x2 - x1) / len, ty = (y2 - y1) / len;
+    for (let s = -half; s <= len + half; s += 0.5) for (let d = -half; d <= half; d += 0.5) hole[at(x1 + tx * s - ty * d, y1 + ty * s + tx * d)] = 1;
+  }
+  // 帯の外までの距離（1 と √2 の歩みを2回なぞる）。近い順に埋める
+  const far = new Float32Array(W * H);
+  for (let k = 0; k < far.length; k++) far[k] = hole[k] ? 1e9 : 0;
+  const relax = (k, x, y, dx, dy, step) => { if (x + dx >= 0 && x + dx < W && y + dy >= 0 && y + dy < H) far[k] = Math.min(far[k], far[k + dy * W + dx] + step); };
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const k = y * W + x; if (far[k]) { relax(k, x, y, -1, 0, 1); relax(k, x, y, 0, -1, 1); relax(k, x, y, -1, -1, Math.SQRT2); relax(k, x, y, 1, -1, Math.SQRT2); } }
+  for (let y = H - 1; y >= 0; y--) for (let x = W - 1; x >= 0; x--) { const k = y * W + x; if (far[k]) { relax(k, x, y, 1, 0, 1); relax(k, x, y, 0, 1, 1); relax(k, x, y, 1, 1, Math.SQRT2); relax(k, x, y, -1, 1, Math.SQRT2); } }
+  const order = [];
+  for (let k = 0; k < hole.length; k++) if (hole[k]) order.push(k);
+  order.sort((a, b) => far[a] - far[b]);
+  // 少しぼかした図の傾きから、点ごとの構造テンソル [xx, xy, yy] を作る（ぼかさないと、細い線の向きが 45° へ偏る）
+  const KERNEL = [0.06, 0.24, 0.4, 0.24, 0.06];
+  const tensors = () => {
+    const across = new Float32Array(px.length), soft = new Float32Array(px.length);
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) for (let i = 0; i < 5; i++) {
+      const q = (y * W + Math.min(W - 1, Math.max(0, x + i - 2))) * 3, o = (y * W + x) * 3;
+      for (let ch = 0; ch < 3; ch++) across[o + ch] += KERNEL[i] * px[q + ch];
+    }
+    for (let y = 0; y < H; y++) for (let i = 0; i < 5; i++) {
+      const q = Math.min(H - 1, Math.max(0, y + i - 2)) * W * 3, o = y * W * 3;
+      for (let x = 0; x < W * 3; x++) soft[o + x] += KERNEL[i] * across[q + x];
+    }
+    const out = new Float32Array(px.length);
+    for (let y = 1; y < H - 1; y++) for (let x = 1; x < W - 1; x++) {
+      const q = (y * W + x) * 3;
+      for (let ch = 0; ch < 3; ch++) {
+        const gx = soft[q + 3 + ch] - soft[q - 3 + ch], gy = soft[q + W * 3 + ch] - soft[q - W * 3 + ch];
+        out[q] += gx * gx; out[q + 1] += gx * gy; out[q + 2] += gy * gy;
+      }
+    }
+    return out;
+  };
+  /** (x, y) のまわり（半径 r、重みの広がり spread）で、use(k) が真の点のテンソルを足し合わせる */
+  const around = (field, x, y, r, spread, use) => {
+    let xx = 0, xy = 0, yy = 0;
+    for (let v = -r; v <= r; v++) for (let u = -r; u <= r; u++) {
+      if (x + u < 0 || x + u >= W || y + v < 0 || y + v >= H || !use((y + v) * W + x + u)) continue;
+      const q = ((y + v) * W + x + u) * 3, w = Math.exp(-(u * u + v * v) / (2 * spread * spread));
+      xx += w * field[q]; xy += w * field[q + 1]; yy += w * field[q + 2];
+    }
+    return { xx, yy, gap: Math.hypot(xx - yy, 2 * xy), angle: 0.5 * Math.atan2(2 * xy, xx - yy) }; // angle は色が最も変わる向き
+  };
+  // 帯から 3px より離れた、元の絵だけの点（ぼかしに線の色が混ざらない所）
+  const clean = new Uint8Array(W * H).fill(1);
+  for (const k of order) {
+    const x = k % W, y = (k - x) / W;
+    for (let v = -3; v <= 3; v++) for (let u = -3; u <= 3; u++) if (x + u >= 0 && x + u < W && y + v >= 0 && y + v < H) clean[(y + v) * W + x + u] = 0;
+  }
+  const EPS = 5, KAPPA = 30;
+  const known = (x, y) => x >= 0 && x < W && y >= 0 && y < H && !hole[y * W + x];
+  const field = tensors();
+  for (const k of order) {
+    const x = k % W, y = (k - x) / W;
+    let edge = around(field, x, y, 11, 4, (q) => clean[q]);
+    if (edge.xx + edge.yy < 1) edge = around(field, x, y, 18, 7, (q) => clean[q]);
+    const nx = Math.cos(edge.angle), ny = Math.sin(edge.angle);
+    const mu = edge.gap > 1 ? 1 + KAPPA * Math.exp(-200 / edge.gap) * (edge.gap / (edge.xx + edge.yy)) ** 2 : 1;
+    let sum = 0, r = 0, g = 0, b = 0;
+    for (let v = -EPS; v <= EPS; v++) for (let u = -EPS; u <= EPS; u++) {
+      const d2 = u * u + v * v;
+      if (!d2 || d2 > EPS * EPS || !known(x + u, y + v)) continue;
+      const off = u * nx + v * ny, w = Math.exp(-(mu * mu * off * off) / (2 * EPS * EPS)) / Math.sqrt(d2);
+      const q = ((y + v) * W + x + u) * 3;
+      sum += w; r += w * px[q]; g += w * px[q + 1]; b += w * px[q + 2];
+    }
+    if (sum) { px[k * 3] = r / sum; px[k * 3 + 1] = g / sum; px[k * 3 + 2] = b / sum; }
+    hole[k] = 0;
+  }
+  // 仕上げ: 両側から伸びてきた輪郭がまん中で薄くなった所を、縁の向きに沿ってならしてつなぐ（埋めた点だけを書き直す。元からある点は動かさない）
+  for (let round = 0; round < 3; round++) {
+    const now = tensors();
+    const next = order.map((k) => {
+      const x = k % W, y = (k - x) / W;
+      if (x < 8 || y < 8 || x > W - 9 || y > H - 9) return null;
+      const edge = around(now, x, y, 7, 3, () => true);
+      if (edge.gap < 0.4 * (edge.xx + edge.yy) || edge.xx + edge.yy < 600) return null;
+      const cx = -Math.sin(edge.angle), cy = Math.cos(edge.angle);
+      const sums = [0, 0, 0];
+      let total = 0;
+      for (let t = -7; t <= 7; t++) {
+        const fx = x + cx * t, fy = y + cy * t, x0 = Math.floor(fx), y0 = Math.floor(fy), u = fx - x0, v = fy - y0, q = (y0 * W + x0) * 3;
+        const w = Math.exp(-(t * t) / 24) * (far[at(fx, fy)] ? 1 : 3);
+        total += w;
+        for (let ch = 0; ch < 3; ch++) sums[ch] += w * ((px[q + ch] * (1 - u) + px[q + 3 + ch] * u) * (1 - v) + (px[q + W * 3 + ch] * (1 - u) + px[q + W * 3 + 3 + ch] * u) * v);
+      }
+      return sums.map((v) => v / total);
+    });
+    order.forEach((k, i) => { if (next[i]) px.set(next[i], k * 3); });
+  }
+}
+
+/**
  * 元の図（イラスト）から平面図を作る。焼き込まれた引き出し線（art.erase の線分）を両脇の色で埋め、
  * 縁から続く背景を抜いて、いちばん大きい塊（図そのもの）だけを残す（焼き込まれた文字は離れた塊なので消える）。
  * 紙の色に重ね、図の範囲で切り詰め、art.flip が "v" なら上下を返す。ラベルの px は元の図のピクセル（SVG は SVG の座標）
@@ -352,7 +471,10 @@ async function artPlate(plate) {
   // 5つ目の数があれば、その半分の幅の太い帯として合わせ直さずに埋める（図の中に書き込まれた文字を、文字の並びにそった帯で消す）
   const erase = new Uint8Array(W0 * H0);
   let reach = 40;
+  // art.bridge があれば、幅を書いた線（5つ目の数）は縁の向きに沿って埋める（bridgeLines）
+  if (art.bridge) bridgeLines(px, W0, H0, art.erase.filter((line) => line[4] !== undefined).map((line) => line.map((v) => v * unit)));
   for (const line of art.erase ?? []) {
+    if (art.bridge && line[4] !== undefined) continue;
     const segment = line.slice(0, 4).map((v) => v * unit);
     const half = line[4] !== undefined ? line[4] * unit : width;
     let fit = segment;
@@ -508,6 +630,17 @@ async function artPlate(plate) {
         : PAPER[ch] * (1 - soft[k]) + c * soft[k]);
     }
   }
+  // art.squeeze [x0, x1] があれば、その縦の帯（文字を消して何も無くなった、2つの図の間）を抜いて、右側を左へ寄せる
+  const [sx0, sx1] = (art.squeeze ?? [0, 0]).map((v) => Math.round(v * unit));
+  const shift = (x) => (x >= sx1 ? x - (sx1 - sx0) : x);
+  if (sx1 > sx0) {
+    for (let y = 0; y < H0; y++) {
+      for (let x = sx0; x < sx1; x++) if (keep[y * W0 + x]) throw new Error(`${plate.id}: squeeze の帯に図があります（${x}, ${y}）`);
+      out.copyWithin((y * W0 + sx0) * 3, (y * W0 + sx1) * 3, (y * W0 + W0) * 3);
+      for (let x = W0 - (sx1 - sx0); x < W0; x++) out.set(PAPER, (y * W0 + x) * 3);
+    }
+    x1 = shift(x1);
+  }
   // 切り詰める範囲は図の塊の外枠（art.crop があればその四角。体の輪郭など広い背景から臓器の所だけを切り出す）
   const margin = Math.round(0.025 * Math.max(x1 - x0, y1 - y0));
   const crop = art.crop
@@ -523,7 +656,7 @@ async function artPlate(plate) {
   if (art.flip === "v") image = image.flip();
   const pixels = await image.resize(W, H).raw().toBuffer();
   const labels = plate.labels.map((spec) => {
-    let [u, v] = [(spec.px[0] * unit - crop.left) / crop.width, (spec.px[1] * unit - crop.top) / crop.height];
+    let [u, v] = [(shift(spec.px[0] * unit) - crop.left) / crop.width, (spec.px[1] * unit - crop.top) / crop.height];
     if (art.flip === "v") v = 1 - v;
     const entry = { at: [+u.toFixed(4), +v.toFixed(4)] };
     for (const key of ["term", "ja", "en", "note"]) if (spec[key]) entry[key] = spec[key];

@@ -15893,6 +15893,5418 @@
      "term": "plane-joint"
     }
    ]
+  },
+  "head-arteries": {
+   "url": "plates/head-arteries.65719f0d25.webp",
+   "w": 934,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.5316,
+      0.2915
+     ],
+     "term": "superficial-temporal-artery"
+    },
+    {
+     "at": [
+      0.6978,
+      0.3661
+     ],
+     "term": "maxillary-artery"
+    },
+    {
+     "at": [
+      0.2407,
+      0.3589
+     ],
+     "term": "occipital-artery"
+    },
+    {
+     "at": [
+      0.5008,
+      0.4909
+     ],
+     "term": "internal-carotid-artery"
+    },
+    {
+     "at": [
+      0.7239,
+      0.5197
+     ],
+     "term": "facial-artery"
+    },
+    {
+     "at": [
+      0.516,
+      0.61
+     ],
+     "ja": "頚動脈洞",
+     "en": "carotid sinus",
+     "note": "総頚動脈が分かれる所（内頚動脈の始まり）のふくらみ。壁に血圧を感じる受容器があり、舌咽神経が延髄へ伝える。"
+    },
+    {
+     "at": [
+      0.5967,
+      0.549
+     ],
+     "ja": "舌動脈",
+     "en": "lingual artery",
+     "note": "外頚動脈の前の枝。舌骨の大角の高さで出て、舌骨舌筋の深側を通って舌を養う。"
+    },
+    {
+     "at": [
+      0.4702,
+      0.6332
+     ],
+     "term": "vertebral-artery"
+    },
+    {
+     "at": [
+      0.5464,
+      0.5956
+     ],
+     "term": "external-carotid-artery"
+    },
+    {
+     "at": [
+      0.5103,
+      0.73
+     ],
+     "term": "common-carotid-artery"
+    },
+    {
+     "at": [
+      0.3857,
+      0.8184
+     ],
+     "term": "subclavian-artery"
+    },
+    {
+     "at": [
+      0.6438,
+      0.4922
+     ],
+     "term": "inferior-alveolar-artery"
+    },
+    {
+     "at": [
+      0.8547,
+      0.4139
+     ],
+     "term": "superior-labial-artery"
+    },
+    {
+     "at": [
+      0.8346,
+      0.507
+     ],
+     "term": "inferior-labial-artery"
+    }
+   ]
+  },
+  "head-veins": {
+   "url": "plates/head-veins.303a19d20d.webp",
+   "w": 935,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.2788,
+      0.1021
+     ],
+     "term": "superior-sagittal-sinus"
+    },
+    {
+     "at": [
+      0.3716,
+      0.1751
+     ],
+     "term": "inferior-sagittal-sinus"
+    },
+    {
+     "at": [
+      0.3106,
+      0.2847
+     ],
+     "term": "straight-sinus"
+    },
+    {
+     "at": [
+      0.185,
+      0.3348
+     ],
+     "term": "occipital-vein"
+    },
+    {
+     "at": [
+      0.569,
+      0.2535
+     ],
+     "term": "superficial-temporal-veins"
+    },
+    {
+     "at": [
+      0.5664,
+      0.3329
+     ],
+     "term": "cavernous-sinus"
+    },
+    {
+     "at": [
+      0.2891,
+      0.3408
+     ],
+     "term": "transverse-sinus"
+    },
+    {
+     "at": [
+      0.6328,
+      0.3958
+     ],
+     "ja": "顎静脈",
+     "en": "maxillary veins",
+     "note": "側頭下窩の翼突筋静脈叢から出て、浅側頭静脈と合わさって下顎後静脈になる。"
+    },
+    {
+     "at": [
+      0.2469,
+      0.3742
+     ],
+     "term": "occipital-sinus"
+    },
+    {
+     "at": [
+      0.7612,
+      0.454
+     ],
+     "term": "facial-vein"
+    },
+    {
+     "at": [
+      0.3487,
+      0.372
+     ],
+     "term": "sigmoid-sinus"
+    },
+    {
+     "at": [
+      0.4252,
+      0.4995
+     ],
+     "term": "external-jugular-vein"
+    },
+    {
+     "at": [
+      0.5569,
+      0.6055
+     ],
+     "term": "internal-jugular-vein"
+    },
+    {
+     "at": [
+      0.4672,
+      0.6245
+     ],
+     "term": "vertebral-vein"
+    },
+    {
+     "at": [
+      0.4578,
+      0.8116
+     ],
+     "term": "subclavian-vein"
+    },
+    {
+     "at": [
+      0.3477,
+      0.8886
+     ],
+     "term": "axillary-vein"
+    },
+    {
+     "at": [
+      0.5879,
+      0.8942
+     ],
+     "term": "superior-vena-cava"
+    },
+    {
+     "at": [
+      0.4205,
+      0.3408
+     ],
+     "term": "superior-petrosal-sinus"
+    },
+    {
+     "at": [
+      0.547,
+      0.478
+     ],
+     "term": "retromandibular-vein"
+    },
+    {
+     "at": [
+      0.7522,
+      0.2854
+     ],
+     "term": "superior-ophthalmic-vein"
+    }
+   ]
+  },
+  "trunk-arteries": {
+   "url": "plates/trunk-arteries.ad8c6be34e.webp",
+   "w": 1111,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.5362,
+      0.1934
+     ],
+     "term": "aortic-arch"
+    },
+    {
+     "at": [
+      0.4071,
+      0.2118
+     ],
+     "term": "internal-thoracic-artery"
+    },
+    {
+     "at": [
+      0.55,
+      0.2598
+     ],
+     "term": "bronchial-arteries"
+    },
+    {
+     "at": [
+      0.5303,
+      0.2939
+     ],
+     "term": "esophageal-arteries"
+    },
+    {
+     "at": [
+      0.6153,
+      0.3194
+     ],
+     "ja": "縦隔枝",
+     "en": "mediastinal branches",
+     "note": "胸大動脈から後縦隔のリンパ節や結合組織へ行く細い枝。"
+    },
+    {
+     "at": [
+      0.3583,
+      0.2895
+     ],
+     "term": "posterior-intercostal-arteries"
+    },
+    {
+     "at": [
+      0.5987,
+      0.336
+     ],
+     "ja": "心膜枝",
+     "en": "pericardial branches",
+     "note": "胸大動脈から心膜の後ろの面へ行く細い枝。"
+    },
+    {
+     "at": [
+      0.5006,
+      0.4158
+     ],
+     "term": "superior-phrenic-arteries"
+    },
+    {
+     "at": [
+      0.5613,
+      0.3749
+     ],
+     "term": "thoracic-aorta"
+    },
+    {
+     "at": [
+      0.5575,
+      0.4566
+     ],
+     "term": "aortic-hiatus"
+    },
+    {
+     "at": [
+      0.4244,
+      0.4493
+     ],
+     "term": "inferior-phrenic-artery"
+    },
+    {
+     "at": [
+      0.5466,
+      0.4836
+     ],
+     "term": "celiac-trunk"
+    },
+    {
+     "at": [
+      0.28,
+      0.4986
+     ],
+     "term": "diaphragm"
+    },
+    {
+     "at": [
+      0.5672,
+      0.5028
+     ],
+     "term": "left-gastric-artery"
+    },
+    {
+     "at": [
+      0.4806,
+      0.5331
+     ],
+     "term": "middle-suprarenal-artery"
+    },
+    {
+     "at": [
+      0.5644,
+      0.5241
+     ],
+     "term": "splenic-artery"
+    },
+    {
+     "at": [
+      0.5202,
+      0.5138
+     ],
+     "term": "common-hepatic-artery"
+    },
+    {
+     "at": [
+      0.4656,
+      0.5715
+     ],
+     "term": "renal-artery"
+    },
+    {
+     "at": [
+      0.4855,
+      0.6715
+     ],
+     "term": "testicular-artery"
+    },
+    {
+     "at": [
+      0.5582,
+      0.5716
+     ],
+     "term": "superior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.4758,
+      0.7389
+     ],
+     "term": "lumbar-arteries"
+    },
+    {
+     "at": [
+      0.5323,
+      0.6235
+     ],
+     "term": "abdominal-aorta"
+    },
+    {
+     "at": [
+      0.522,
+      0.7974
+     ],
+     "term": "median-sacral-artery"
+    },
+    {
+     "at": [
+      0.5582,
+      0.7255
+     ],
+     "term": "inferior-mesenteric-artery"
+    },
+    {
+     "at": [
+      0.4028,
+      0.837
+     ],
+     "term": "common-iliac-artery"
+    },
+    {
+     "at": [
+      0.4069,
+      0.8728
+     ],
+     "term": "internal-iliac-artery"
+    },
+    {
+     "at": [
+      0.6329,
+      0.8979
+     ],
+     "term": "external-iliac-artery"
+    },
+    {
+     "at": [
+      0.3805,
+      0.5626
+     ],
+     "term": "kidney"
+    },
+    {
+     "at": [
+      0.4055,
+      0.496
+     ],
+     "term": "adrenal-gland"
+    }
+   ]
+  },
+  "trunk-veins": {
+   "url": "plates/trunk-veins.746c4b7776.webp",
+   "w": 1051,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.5584,
+      0.0627
+     ],
+     "term": "vertebral-vein"
+    },
+    {
+     "at": [
+      0.5732,
+      0.0907
+     ],
+     "term": "internal-jugular-vein"
+    },
+    {
+     "at": [
+      0.6055,
+      0.1014
+     ],
+     "term": "external-jugular-vein"
+    },
+    {
+     "at": [
+      0.6531,
+      0.1332
+     ],
+     "term": "subclavian-vein"
+    },
+    {
+     "at": [
+      0.4736,
+      0.2243
+     ],
+     "term": "superior-vena-cava"
+    },
+    {
+     "at": [
+      0.4914,
+      0.2636
+     ],
+     "ja": "縦隔静脈",
+     "en": "mediastinal veins",
+     "note": "縦隔のリンパ節や結合組織からの細い静脈。奇静脈や腕頭静脈に注ぐ。"
+    },
+    {
+     "at": [
+      0.5369,
+      0.1636
+     ],
+     "term": "brachiocephalic-vein"
+    },
+    {
+     "at": [
+      0.7871,
+      0.2136
+     ],
+     "term": "axillary-vein"
+    },
+    {
+     "at": [
+      0.4938,
+      0.3042
+     ],
+     "ja": "食道静脈",
+     "en": "esophageal veins",
+     "note": "食道の血を奇静脈へ送る。下の方では左胃静脈（門脈の枝）とつながるので、門脈の圧が上がるとふくれて食道静脈瘤になる。"
+    },
+    {
+     "at": [
+      0.9118,
+      0.2607
+     ],
+     "term": "cephalic-vein"
+    },
+    {
+     "at": [
+      0.4232,
+      0.3345
+     ],
+     "term": "internal-thoracic-veins"
+    },
+    {
+     "at": [
+      0.5835,
+      0.4207
+     ],
+     "term": "hemiazygos-vein"
+    },
+    {
+     "at": [
+      0.5163,
+      0.3673
+     ],
+     "term": "azygos-vein"
+    },
+    {
+     "at": [
+      0.7257,
+      0.3953
+     ],
+     "ja": "肋間静脈",
+     "en": "posterior intercostal veins",
+     "note": "肋骨の下の縁を動脈・神経と一緒に走り、右は奇静脈、左は半奇静脈・副半奇静脈へ注ぐ。"
+    },
+    {
+     "at": [
+      0.5059,
+      0.4832
+     ],
+     "term": "hepatic-veins"
+    },
+    {
+     "at": [
+      0.4918,
+      0.4368
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.5527,
+      0.5852
+     ],
+     "term": "renal-vein"
+    },
+    {
+     "at": [
+      0.4661,
+      0.5171
+     ],
+     "term": "inferior-phrenic-vein"
+    },
+    {
+     "at": [
+      0.5738,
+      0.6285
+     ],
+     "term": "testicular-vein"
+    },
+    {
+     "at": [
+      0.4573,
+      0.5441
+     ],
+     "term": "suprarenal-vein"
+    },
+    {
+     "at": [
+      0.536,
+      0.6715
+     ],
+     "term": "lumbar-veins"
+    },
+    {
+     "at": [
+      0.4343,
+      0.7989
+     ],
+     "term": "common-iliac-vein"
+    },
+    {
+     "at": [
+      0.4275,
+      0.8587
+     ],
+     "term": "internal-iliac-vein"
+    },
+    {
+     "at": [
+      0.3673,
+      0.8984
+     ],
+     "term": "external-iliac-vein"
+    },
+    {
+     "at": [
+      0.5958,
+      0.2808
+     ],
+     "term": "accessory-hemiazygos-vein"
+    }
+   ]
+  },
+  "arm-arteries": {
+   "url": "plates/arm-arteries.347d936e8d.webp",
+   "w": 782,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.9451,
+      0.0742
+     ],
+     "term": "subclavian-artery"
+    },
+    {
+     "at": [
+      0.758,
+      0.1365
+     ],
+     "term": "axillary-artery"
+    },
+    {
+     "at": [
+      0.6365,
+      0.2464
+     ],
+     "term": "deep-brachial-artery"
+    },
+    {
+     "at": [
+      0.6087,
+      0.3445
+     ],
+     "term": "brachial-artery"
+    },
+    {
+     "at": [
+      0.6212,
+      0.3778
+     ],
+     "term": "superior-ulnar-collateral-artery"
+    },
+    {
+     "at": [
+      0.4539,
+      0.5455
+     ],
+     "term": "radial-artery"
+    },
+    {
+     "at": [
+      0.3969,
+      0.6463
+     ],
+     "term": "anterior-interosseous-artery"
+    },
+    {
+     "at": [
+      0.3953,
+      0.7031
+     ],
+     "term": "ulnar-artery"
+    },
+    {
+     "at": [
+      0.1853,
+      0.8846
+     ],
+     "term": "common-palmar-digital-arteries"
+    },
+    {
+     "at": [
+      0.6362,
+      0.1755
+     ],
+     "term": "anterior-circumflex-humeral-artery"
+    },
+    {
+     "at": [
+      0.6194,
+      0.2005
+     ],
+     "term": "posterior-circumflex-humeral-artery"
+    },
+    {
+     "at": [
+      0.5988,
+      0.4351
+     ],
+     "term": "inferior-ulnar-collateral-artery"
+    },
+    {
+     "at": [
+      0.5035,
+      0.4405
+     ],
+     "term": "radial-collateral-artery"
+    },
+    {
+     "at": [
+      0.2479,
+      0.8625
+     ],
+     "term": "deep-palmar-arch"
+    },
+    {
+     "at": [
+      0.2431,
+      0.878
+     ],
+     "term": "superficial-palmar-arch"
+    },
+    {
+     "at": [
+      0.2768,
+      0.944
+     ],
+     "term": "proper-palmar-digital-arteries"
+    }
+   ]
+  },
+  "arm-veins": {
+   "url": "plates/arm-veins.9d2403f64b.webp",
+   "w": 803,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.9251,
+      0.0628
+     ],
+     "term": "subclavian-vein"
+    },
+    {
+     "at": [
+      0.7406,
+      0.1265
+     ],
+     "term": "axillary-vein"
+    },
+    {
+     "at": [
+      0.6008,
+      0.1522
+     ],
+     "term": "cephalic-vein"
+    },
+    {
+     "at": [
+      0.7706,
+      0.1381
+     ],
+     "term": "subscapular-vein"
+    },
+    {
+     "at": [
+      0.5746,
+      0.3346
+     ],
+     "term": "brachial-veins"
+    },
+    {
+     "at": [
+      0.6352,
+      0.3711
+     ],
+     "term": "basilic-vein"
+    },
+    {
+     "at": [
+      0.5196,
+      0.4999
+     ],
+     "term": "median-cubital-vein"
+    },
+    {
+     "at": [
+      0.433,
+      0.5693
+     ],
+     "term": "radial-veins"
+    },
+    {
+     "at": [
+      0.4026,
+      0.6301
+     ],
+     "term": "median-antebrachial-vein"
+    },
+    {
+     "at": [
+      0.3403,
+      0.7483
+     ],
+     "term": "ulnar-veins"
+    },
+    {
+     "at": [
+      0.1983,
+      0.8787
+     ],
+     "term": "superficial-palmar-venous-arch"
+    },
+    {
+     "at": [
+      0.1591,
+      0.8903
+     ],
+     "ja": "掌側指静脈",
+     "en": "palmar digital veins",
+     "note": "指の掌側の血を浅掌静脈弓へ送る静脈。"
+    },
+    {
+     "at": [
+      0.2331,
+      0.8503
+     ],
+     "ja": "深掌静脈弓",
+     "en": "deep palmar venous arch",
+     "note": "深掌動脈弓に伴う深静脈。橈骨静脈・尺骨静脈へ続く。"
+    }
+   ]
+  },
+  "leg-arteries": {
+   "url": "plates/leg-arteries.2206c13fe8.webp",
+   "w": 690,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.3062,
+      0.0717
+     ],
+     "term": "common-iliac-artery"
+    },
+    {
+     "at": [
+      0.2705,
+      0.089
+     ],
+     "term": "external-iliac-artery"
+    },
+    {
+     "at": [
+      0.3327,
+      0.0905
+     ],
+     "term": "internal-iliac-artery"
+    },
+    {
+     "at": [
+      0.3614,
+      0.1276
+     ],
+     "ja": "外側仙骨動脈",
+     "en": "lateral sacral arteries",
+     "note": "内腸骨動脈の枝。仙骨の前を下り、前仙骨孔から仙骨管の中へ枝を送る。"
+    },
+    {
+     "at": [
+      0.2464,
+      0.1325
+     ],
+     "term": "inguinal-ligament"
+    },
+    {
+     "at": [
+      0.3201,
+      0.1282
+     ],
+     "term": "internal-pudendal-artery"
+    },
+    {
+     "at": [
+      0.1854,
+      0.215
+     ],
+     "term": "deep-femoral-artery"
+    },
+    {
+     "at": [
+      0.3236,
+      0.1389
+     ],
+     "term": "obturator-artery"
+    },
+    {
+     "at": [
+      0.1486,
+      0.245
+     ],
+     "term": "lateral-circumflex-femoral-artery"
+    },
+    {
+     "at": [
+      0.2333,
+      0.3561
+     ],
+     "term": "femoral-artery"
+    },
+    {
+     "at": [
+      0.2715,
+      0.4362
+     ],
+     "term": "descending-genicular-artery"
+    },
+    {
+     "at": [
+      0.2117,
+      0.6355
+     ],
+     "term": "anterior-tibial-artery"
+    },
+    {
+     "at": [
+      0.238,
+      0.8293
+     ],
+     "term": "dorsalis-pedis-artery"
+    },
+    {
+     "at": [
+      0.2652,
+      0.9008
+     ],
+     "term": "arcuate-artery"
+    },
+    {
+     "at": [
+      0.7751,
+      0.5067
+     ],
+     "term": "popliteal-artery"
+    },
+    {
+     "at": [
+      0.7919,
+      0.6436
+     ],
+     "term": "fibular-artery"
+    },
+    {
+     "at": [
+      0.7656,
+      0.721
+     ],
+     "term": "posterior-tibial-artery"
+    },
+    {
+     "at": [
+      0.7756,
+      0.8588
+     ],
+     "term": "lateral-plantar-artery"
+    },
+    {
+     "at": [
+      0.7572,
+      0.8741
+     ],
+     "term": "medial-plantar-artery"
+    },
+    {
+     "at": [
+      0.7955,
+      0.8842
+     ],
+     "term": "plantar-arch"
+    }
+   ]
+  },
+  "leg-veins": {
+   "url": "plates/leg-veins.fa3de3d3c2.webp",
+   "w": 699,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.3544,
+      0.0629
+     ],
+     "term": "common-iliac-vein"
+    },
+    {
+     "at": [
+      0.3485,
+      0.0918
+     ],
+     "term": "internal-iliac-vein"
+    },
+    {
+     "at": [
+      0.3094,
+      0.0952
+     ],
+     "term": "external-iliac-vein"
+    },
+    {
+     "at": [
+      0.3389,
+      0.1117
+     ],
+     "term": "inferior-gluteal-veins"
+    },
+    {
+     "at": [
+      0.3674,
+      0.1178
+     ],
+     "term": "lateral-sacral-veins"
+    },
+    {
+     "at": [
+      0.3399,
+      0.1252
+     ],
+     "term": "internal-pudendal-vein"
+    },
+    {
+     "at": [
+      0.3387,
+      0.1338
+     ],
+     "term": "obturator-veins"
+    },
+    {
+     "at": [
+      0.2516,
+      0.1812
+     ],
+     "term": "femoral-vein"
+    },
+    {
+     "at": [
+      0.1983,
+      0.2538
+     ],
+     "term": "deep-femoral-vein"
+    },
+    {
+     "at": [
+      0.1607,
+      0.2264
+     ],
+     "ja": "外側大腿回旋静脈",
+     "en": "lateral circumflex femoral veins",
+     "note": "外側大腿回旋動脈に伴う静脈。大腿深静脈か大腿静脈に注ぐ。"
+    },
+    {
+     "at": [
+      0.2987,
+      0.4171
+     ],
+     "term": "great-saphenous-vein"
+    },
+    {
+     "at": [
+      0.2115,
+      0.6187
+     ],
+     "term": "anterior-tibial-veins"
+    },
+    {
+     "at": [
+      0.2249,
+      0.8666
+     ],
+     "term": "dorsal-venous-arch-of-foot"
+    },
+    {
+     "at": [
+      0.2605,
+      0.931
+     ],
+     "ja": "背側趾静脈",
+     "en": "dorsal digital veins of foot",
+     "note": "足の指の背側の血を足背静脈弓へ送る静脈。"
+    },
+    {
+     "at": [
+      0.6852,
+      0.1084
+     ],
+     "term": "superior-gluteal-veins"
+    },
+    {
+     "at": [
+      0.767,
+      0.5132
+     ],
+     "term": "popliteal-vein"
+    },
+    {
+     "at": [
+      0.8483,
+      0.5764
+     ],
+     "term": "small-saphenous-vein"
+    },
+    {
+     "at": [
+      0.7611,
+      0.7053
+     ],
+     "term": "posterior-tibial-veins"
+    },
+    {
+     "at": [
+      0.8041,
+      0.7625
+     ],
+     "term": "fibular-veins"
+    },
+    {
+     "at": [
+      0.7811,
+      0.8541
+     ],
+     "ja": "外側足底静脈",
+     "en": "lateral plantar veins",
+     "note": "外側足底動脈に伴う静脈。足底静脈弓から後脛骨静脈へ続く。"
+    },
+    {
+     "at": [
+      0.7522,
+      0.8739
+     ],
+     "ja": "内側足底静脈",
+     "en": "medial plantar veins",
+     "note": "内側足底動脈に伴う静脈。後脛骨静脈へ続く。"
+    },
+    {
+     "at": [
+      0.8001,
+      0.886
+     ],
+     "term": "plantar-venous-arch"
+    }
+   ]
+  },
+  "orbit-nerves": {
+   "url": "plates/orbit-nerves.98275e2c8e.webp",
+   "w": 1400,
+   "h": 714,
+   "labels": [
+    {
+     "at": [
+      0.1656,
+      0.4416
+     ],
+     "term": "eyeball"
+    },
+    {
+     "at": [
+      0.3775,
+      0.1494
+     ],
+     "term": "superior-oblique"
+    },
+    {
+     "at": [
+      0.1887,
+      0.0844
+     ],
+     "term": "trochlea-of-superior-oblique"
+    },
+    {
+     "at": [
+      0.245,
+      0.1688
+     ],
+     "term": "levator-palpebrae-superioris"
+    },
+    {
+     "at": [
+      0.3377,
+      0.2403
+     ],
+     "term": "superior-rectus"
+    },
+    {
+     "at": [
+      0.2583,
+      0.5584
+     ],
+     "term": "lateral-rectus"
+    },
+    {
+     "at": [
+      0.4702,
+      0.5195
+     ],
+     "term": "medial-rectus"
+    },
+    {
+     "at": [
+      0.4702,
+      0.8273
+     ],
+     "term": "inferior-rectus"
+    },
+    {
+     "at": [
+      0.3046,
+      0.8182
+     ],
+     "term": "inferior-oblique"
+    },
+    {
+     "at": [
+      0.7285,
+      0.5065
+     ],
+     "term": "common-tendinous-ring"
+    },
+    {
+     "at": [
+      0.5894,
+      0.5974
+     ],
+     "term": "optic-nerve"
+    },
+    {
+     "at": [
+      0.904,
+      0.4844
+     ],
+     "term": "oculomotor-nerve"
+    },
+    {
+     "at": [
+      0.5695,
+      0.4727
+     ],
+     "term": "superior-branch-of-oculomotor-nerve"
+    },
+    {
+     "at": [
+      0.6026,
+      0.6727
+     ],
+     "term": "inferior-branch-of-oculomotor-nerve"
+    },
+    {
+     "at": [
+      0.5086,
+      0.6818
+     ],
+     "term": "ciliary-ganglion"
+    },
+    {
+     "at": [
+      0.4291,
+      0.6234
+     ],
+     "term": "short-ciliary-nerves"
+    }
+   ]
+  },
+  "face-superficial": {
+   "url": "plates/face-superficial.f5d8a6608e.webp",
+   "w": 1177,
+   "h": 1368,
+   "labels": [
+    {
+     "at": [
+      0.5387,
+      0.4496
+     ],
+     "term": "superficial-temporal-artery"
+    },
+    {
+     "at": [
+      0.3093,
+      0.6323
+     ],
+     "term": "facial-artery"
+    },
+    {
+     "at": [
+      0.1614,
+      0.4094
+     ],
+     "term": "angular-artery"
+    },
+    {
+     "at": [
+      0.9142,
+      0.3984
+     ],
+     "term": "occipital-artery"
+    },
+    {
+     "at": [
+      0.6797,
+      0.4518
+     ],
+     "ja": "後耳介動脈",
+     "en": "posterior auricular artery",
+     "note": "外頚動脈の枝。耳の後ろを上り、耳介と頭皮の後ろ側を養う。"
+    },
+    {
+     "at": [
+      0.5599,
+      0.4145
+     ],
+     "term": "superficial-temporal-veins"
+    },
+    {
+     "at": [
+      0.3364,
+      0.6652
+     ],
+     "term": "facial-vein"
+    },
+    {
+     "at": [
+      0.1699,
+      0.3801
+     ],
+     "ja": "眼角静脈",
+     "en": "angular vein",
+     "note": "内眼角を通る、顔面静脈の始まり。上眼静脈とつながる。"
+    },
+    {
+     "at": [
+      0.9006,
+      0.318
+     ],
+     "term": "occipital-vein"
+    },
+    {
+     "at": [
+      0.65,
+      0.5022
+     ],
+     "term": "posterior-auricular-vein"
+    },
+    {
+     "at": [
+      0.5565,
+      0.8297
+     ],
+     "term": "external-jugular-vein"
+    },
+    {
+     "at": [
+      0.3993,
+      0.8882
+     ],
+     "term": "anterior-jugular-vein"
+    },
+    {
+     "at": [
+      0.1937,
+      0.2339
+     ],
+     "term": "supra-orbital-nerve"
+    },
+    {
+     "at": [
+      0.2141,
+      0.4532
+     ],
+     "ja": "眼窩下神経",
+     "en": "infra-orbital nerve",
+     "note": "上顎神経の続き。眼窩下孔から顔に出て、下まぶた・鼻の横・上唇の皮膚の感覚を伝える。"
+    },
+    {
+     "at": [
+      0.5607,
+      0.2961
+     ],
+     "ja": "耳介側頭神経",
+     "en": "auriculotemporal nerve",
+     "note": "下顎神経の枝。耳の前を浅側頭動脈と並んで上り、側頭部の皮膚の感覚を伝える。"
+    },
+    {
+     "at": [
+      0.8768,
+      0.3107
+     ],
+     "ja": "大後頭神経",
+     "en": "greater occipital nerve",
+     "note": "第2頚神経の後枝。僧帽筋の付く所を貫いて出て、後頭部の皮膚の感覚を伝える。"
+    },
+    {
+     "at": [
+      0.6805,
+      0.625
+     ],
+     "term": "lesser-occipital-nerve"
+    },
+    {
+     "at": [
+      0.6083,
+      0.6579
+     ],
+     "term": "great-auricular-nerve"
+    },
+    {
+     "at": [
+      0.5268,
+      0.7902
+     ],
+     "term": "transverse-cervical-nerve"
+    },
+    {
+     "at": [
+      0.6253,
+      0.8443
+     ],
+     "term": "supraclavicular-nerves"
+    },
+    {
+     "at": [
+      0.7069,
+      0.742
+     ],
+     "term": "accessory-nerve"
+    },
+    {
+     "at": [
+      0.3653,
+      0.106
+     ],
+     "term": "frontalis"
+    },
+    {
+     "at": [
+      0.5692,
+      0.1243
+     ],
+     "term": "epicranial-aponeurosis"
+    },
+    {
+     "at": [
+      0.4418,
+      0.3692
+     ],
+     "term": "temporalis"
+    },
+    {
+     "at": [
+      0.2804,
+      0.4203
+     ],
+     "term": "orbicularis-oculi"
+    },
+    {
+     "at": [
+      0.4758,
+      0.5665
+     ],
+     "term": "parotid-gland"
+    },
+    {
+     "at": [
+      0.3823,
+      0.742
+     ],
+     "term": "submandibular-gland"
+    },
+    {
+     "at": [
+      0.4885,
+      0.8516
+     ],
+     "term": "sternocleidomastoid"
+    },
+    {
+     "at": [
+      0.8071,
+      0.8589
+     ],
+     "term": "trapezius"
+    }
+   ]
+  },
+  "facial-nerve-branches": {
+   "url": "plates/facial-nerve-branches.2628cb1f55.webp",
+   "w": 1161,
+   "h": 973,
+   "labels": [
+    {
+     "at": [
+      0.5788,
+      0.6012
+     ],
+     "term": "facial-nerve"
+    },
+    {
+     "at": [
+      0.6357,
+      0.594
+     ],
+     "ja": "後耳介神経",
+     "en": "posterior auricular nerve",
+     "note": "茎乳突孔を出てすぐに分かれる顔面神経の枝。耳の後ろを上り、後頭筋などを動かす。"
+    },
+    {
+     "at": [
+      0.5185,
+      0.6393
+     ],
+     "ja": "耳下腺神経叢",
+     "en": "parotid plexus of facial nerve",
+     "note": "顔面神経が耳下腺の中で枝分かれしてつくる網。ここから5群の枝が顔へ広がる。"
+    },
+    {
+     "at": [
+      0.4048,
+      0.3309
+     ],
+     "ja": "側頭枝",
+     "en": "temporal branches",
+     "note": "頬骨弓を越えて上り、前頭筋と眼輪筋の上の部分を動かす。"
+    },
+    {
+     "at": [
+      0.3721,
+      0.4522
+     ],
+     "ja": "頬骨枝",
+     "en": "zygomatic branches",
+     "note": "眼のほうへ向かい、眼輪筋を動かす。目を閉じる働き。"
+    },
+    {
+     "at": [
+      0.3032,
+      0.5817
+     ],
+     "ja": "頬筋枝",
+     "en": "buccal branches",
+     "note": "頬を前へ走り、頬筋・口輪筋・鼻のまわりの筋を動かす。"
+    },
+    {
+     "at": [
+      0.2842,
+      0.8592
+     ],
+     "ja": "下顎縁枝",
+     "en": "marginal mandibular branch",
+     "note": "下顎骨の下の縁に沿って前へ走り、下唇とオトガイの筋を動かす。"
+    },
+    {
+     "at": [
+      0.5306,
+      0.8068
+     ],
+     "ja": "頚枝",
+     "en": "cervical branch",
+     "note": "首へ下り、広頚筋を動かす。"
+    },
+    {
+     "at": [
+      0.2196,
+      0.185
+     ],
+     "term": "frontalis"
+    },
+    {
+     "at": [
+      0.5254,
+      0.1953
+     ],
+     "term": "temporalis"
+    },
+    {
+     "at": [
+      0.2498,
+      0.4522
+     ],
+     "term": "orbicularis-oculi"
+    },
+    {
+     "at": [
+      0.1723,
+      0.7451
+     ],
+     "term": "orbicularis-oris"
+    },
+    {
+     "at": [
+      0.3661,
+      0.7194
+     ],
+     "term": "masseter"
+    },
+    {
+     "at": [
+      0.2972,
+      0.7626
+     ],
+     "term": "buccinator"
+    },
+    {
+     "at": [
+      0.2429,
+      0.8119
+     ],
+     "term": "depressor-anguli-oris"
+    },
+    {
+     "at": [
+      0.4565,
+      0.7091
+     ],
+     "term": "parotid-gland"
+    },
+    {
+     "at": [
+      0.3704,
+      0.8818
+     ],
+     "term": "submandibular-gland"
+    },
+    {
+     "at": [
+      0.6546,
+      0.8119
+     ],
+     "term": "sternocleidomastoid"
+    }
+   ]
+  },
+  "trigeminal-branches": {
+   "url": "plates/trigeminal-branches.eeaec2d315.webp",
+   "w": 845,
+   "h": 700,
+   "labels": [
+    {
+     "at": [
+      0.2544,
+      0.1786
+     ],
+     "term": "trigeminal-nerve"
+    },
+    {
+     "at": [
+      0.3314,
+      0.1857
+     ],
+     "ja": "三叉神経節",
+     "en": "trigeminal ganglion",
+     "note": "三叉神経の感覚の細胞が集まる節。中頭蓋窩の三叉神経圧痕にのり、ここから3本の枝に分かれる。"
+    },
+    {
+     "at": [
+      0.4083,
+      0.15
+     ],
+     "term": "ophthalmic-nerve"
+    },
+    {
+     "at": [
+      0.4201,
+      0.1786
+     ],
+     "term": "maxillary-nerve"
+    },
+    {
+     "at": [
+      0.3432,
+      0.2714
+     ],
+     "term": "mandibular-nerve"
+    },
+    {
+     "at": [
+      0.4521,
+      0.2357
+     ],
+     "term": "pterygopalatine-ganglion"
+    },
+    {
+     "at": [
+      0.2367,
+      0.2257
+     ],
+     "ja": "大錐体神経",
+     "en": "greater petrosal nerve",
+     "note": "顔面神経の枝。涙腺や鼻腔の腺を働かせる副交感の線維を、翼口蓋神経節へ運ぶ。"
+    },
+    {
+     "at": [
+      0.2781,
+      0.3
+     ],
+     "term": "chorda-tympani"
+    },
+    {
+     "at": [
+      0.3408,
+      0.3643
+     ],
+     "term": "inferior-alveolar-nerve"
+    },
+    {
+     "at": [
+      0.3905,
+      0.5143
+     ],
+     "term": "lingual-nerve"
+    },
+    {
+     "at": [
+      0.4911,
+      0.7071
+     ],
+     "term": "submandibular-ganglion"
+    },
+    {
+     "at": [
+      0.4698,
+      0.3714
+     ],
+     "ja": "口蓋神経",
+     "en": "palatine nerves",
+     "note": "翼口蓋神経節から下り、口蓋の粘膜に分布する。硬口蓋へ行く大口蓋神経と、軟口蓋へ行く小口蓋神経。"
+    },
+    {
+     "at": [
+      0.1479,
+      0.2429
+     ],
+     "term": "facial-nerve"
+    }
+   ]
+  },
+  "vertebral-ligaments": {
+   "url": "plates/vertebral-ligaments.5557c8673b.webp",
+   "w": 490,
+   "h": 777,
+   "labels": [
+    {
+     "at": [
+      0.3265,
+      0.4746
+     ],
+     "term": "nuchal-ligament"
+    },
+    {
+     "at": [
+      0.2429,
+      0.3449
+     ],
+     "term": "external-occipital-protuberance"
+    },
+    {
+     "at": [
+      0.1327,
+      0.7529
+     ],
+     "term": "supraspinous-ligament"
+    },
+    {
+     "at": [
+      0.1776,
+      0.7503
+     ],
+     "term": "interspinous-ligament"
+    },
+    {
+     "at": [
+      0.4714,
+      0.6628
+     ],
+     "term": "anterior-longitudinal-ligament"
+    },
+    {
+     "at": [
+      0.2551,
+      0.6692
+     ],
+     "ja": "第1胸椎の棘突起",
+     "en": "spinous process of T1 vertebra",
+     "note": "首のつけ根でふれる骨の出っぱりのすぐ下。第7頚椎（隆椎）の棘突起とともに、椎骨の番号を数える目印になる。"
+    },
+    {
+     "at": [
+      0.4,
+      0.6885
+     ],
+     "term": "intervertebral-disc"
+    },
+    {
+     "at": [
+      0.4224,
+      0.601
+     ],
+     "term": "intervertebral-foramen"
+    },
+    {
+     "at": [
+      0.5,
+      0.4093
+     ],
+     "term": "atlas"
+    },
+    {
+     "at": [
+      0.4918,
+      0.453
+     ],
+     "term": "axis"
+    }
+   ]
+  },
+  "intervertebral-disc": {
+   "url": "plates/intervertebral-disc.5b93153f0b.webp",
+   "w": 830,
+   "h": 452,
+   "labels": [
+    {
+     "at": [
+      0.1386,
+      0.2531
+     ],
+     "term": "vertebral-body"
+    },
+    {
+     "at": [
+      0.2463,
+      0.3883
+     ],
+     "term": "intervertebral-foramen"
+    },
+    {
+     "at": [
+      0.1361,
+      0.4723
+     ],
+     "term": "intervertebral-disc"
+    },
+    {
+     "at": [
+      0.6834,
+      0.5704
+     ],
+     "ja": "線維輪",
+     "en": "anulus fibrosus",
+     "note": "椎間円板のまわりをつくる、線維軟骨の輪。何層もの線維が斜めに重なり、中の髄核を囲む。"
+    },
+    {
+     "at": [
+      0.7627,
+      0.652
+     ],
+     "term": "nucleus-pulposus"
+    },
+    {
+     "at": [
+      0.2928,
+      0.5376
+     ],
+     "term": "zygapophysial-joints"
+    },
+    {
+     "at": [
+      0.7639,
+      0.1549
+     ],
+     "term": "spinous-process"
+    },
+    {
+     "at": [
+      0.6024,
+      0.3319
+     ],
+     "term": "transverse-process"
+    },
+    {
+     "at": [
+      0.6892,
+      0.2987
+     ],
+     "term": "superior-articular-process"
+    },
+    {
+     "at": [
+      0.7711,
+      0.4159
+     ],
+     "term": "vertebral-foramen"
+    }
+   ]
+  },
+  "atlanto-axial": {
+   "url": "plates/atlanto-axial.51b0e00509.webp",
+   "w": 1011,
+   "h": 577,
+   "labels": [
+    {
+     "at": [
+      0.2572,
+      0.3414
+     ],
+     "term": "superior-articular-facet-of-atlas"
+    },
+    {
+     "at": [
+      0.4913,
+      0.4463
+     ],
+     "ja": "環椎横靱帯",
+     "en": "transverse ligament of atlas",
+     "note": "環椎の左右の外側塊の間に張り、歯突起を後ろから押さえる靱帯。上下にのびる線維と合わせて環椎十字靱帯という。"
+    },
+    {
+     "at": [
+      0.5045,
+      0.2808
+     ],
+     "term": "dens-of-axis"
+    },
+    {
+     "at": [
+      0.4797,
+      0.1889
+     ],
+     "term": "median-atlanto-axial-joint"
+    },
+    {
+     "at": [
+      0.5885,
+      0.1161
+     ],
+     "term": "anterior-arch-of-atlas"
+    },
+    {
+     "at": [
+      0.5687,
+      0.8267
+     ],
+     "term": "posterior-arch-of-atlas"
+    },
+    {
+     "at": [
+      0.0593,
+      0.4281
+     ],
+     "term": "transverse-process"
+    },
+    {
+     "at": [
+      0.18,
+      0.4367
+     ],
+     "term": "foramen-transversarium"
+    },
+    {
+     "at": [
+      0.4847,
+      0.6534
+     ],
+     "term": "vertebral-foramen"
+    }
+   ]
+  },
+  "pelvic-ligaments": {
+   "url": "plates/pelvic-ligaments.67b07a1fd5.webp",
+   "w": 691,
+   "h": 510,
+   "labels": [
+    {
+     "at": [
+      0.468,
+      0.2037
+     ],
+     "term": "sacrum"
+    },
+    {
+     "at": [
+      0.3693,
+      0.2322
+     ],
+     "term": "posterior-superior-iliac-spine"
+    },
+    {
+     "at": [
+      0.1852,
+      0.2971
+     ],
+     "term": "ilium"
+    },
+    {
+     "at": [
+      0.6599,
+      0.4029
+     ],
+     "term": "greater-sciatic-foramen"
+    },
+    {
+     "at": [
+      0.3705,
+      0.5445
+     ],
+     "term": "sacrospinous-ligament"
+    },
+    {
+     "at": [
+      0.2958,
+      0.5873
+     ],
+     "term": "ischial-spine"
+    },
+    {
+     "at": [
+      0.4313,
+      0.7129
+     ],
+     "term": "pubis"
+    },
+    {
+     "at": [
+      0.275,
+      0.782
+     ],
+     "term": "ischium"
+    },
+    {
+     "at": [
+      0.6247,
+      0.7731
+     ],
+     "term": "sacrotuberous-ligament"
+    },
+    {
+     "at": [
+      0.275,
+      0.8484
+     ],
+     "term": "ischial-tuberosity"
+    },
+    {
+     "at": [
+      0.3493,
+      0.7994
+     ],
+     "term": "obturator-foramen"
+    },
+    {
+     "at": [
+      0.5651,
+      0.8641
+     ],
+     "ja": "坐骨恥骨枝",
+     "en": "ischiopubic ramus",
+     "note": "坐骨枝と恥骨下枝がつながったもの。閉鎖孔の下の縁をつくる。"
+    },
+    {
+     "at": [
+      0.6093,
+      0.3235
+     ],
+     "term": "posterior-sacro-iliac-ligament"
+    },
+    {
+     "at": [
+      0.6454,
+      0.6765
+     ],
+     "term": "lesser-sciatic-foramen"
+    },
+    {
+     "at": [
+      0.4863,
+      0.8078
+     ],
+     "term": "subpubic-angle"
+    },
+    {
+     "at": [
+      0.4978,
+      0.6471
+     ],
+     "term": "coccyx"
+    }
+   ]
+  },
+  "tmj-section": {
+   "url": "plates/tmj-section.9ef674cd56.webp",
+   "w": 702,
+   "h": 688,
+   "labels": [
+    {
+     "at": [
+      0.4761,
+      0.2786
+     ],
+     "term": "mandibular-fossa"
+    },
+    {
+     "at": [
+      0.4179,
+      0.3366
+     ],
+     "ja": "上関節腔",
+     "en": "superior joint cavity",
+     "note": "関節円板と下顎窩の間のすき間。ここでは円板と下顎頭が前へすべる。"
+    },
+    {
+     "at": [
+      0.4544,
+      0.4531
+     ],
+     "ja": "下関節腔",
+     "en": "inferior joint cavity",
+     "note": "関節円板と下顎頭の間のすき間。ここでは下顎頭が回る。"
+    },
+    {
+     "at": [
+      0.507,
+      0.5621
+     ],
+     "term": "head-of-mandible"
+    },
+    {
+     "at": [
+      0.5285,
+      0.3852
+     ],
+     "term": "articular-disc-of-temporomandibular-joint"
+    },
+    {
+     "at": [
+      0.8134,
+      0.3808
+     ],
+     "term": "articular-tubercle"
+    },
+    {
+     "at": [
+      0.735,
+      0.5044
+     ],
+     "ja": "関節包",
+     "en": "articular capsule",
+     "note": "関節を包む袋。下顎窩と関節結節のまわりから、下顎頸まで張る。"
+    },
+    {
+     "at": [
+      0.735,
+      0.8314
+     ],
+     "term": "ramus-of-mandible"
+    },
+    {
+     "at": [
+      0.1652,
+      0.3808
+     ],
+     "term": "external-acoustic-meatus"
+    },
+    {
+     "at": [
+      0.3789,
+      0.032
+     ],
+     "term": "temporal-bone"
+    }
+   ]
+  },
+  "ankle-medial": {
+   "url": "plates/ankle-medial.a344d9d95e.webp",
+   "w": 1311,
+   "h": 632,
+   "labels": [
+    {
+     "at": [
+      0.7254,
+      0.097
+     ],
+     "term": "tibia"
+    },
+    {
+     "at": [
+      0.8085,
+      0.1051
+     ],
+     "term": "fibula"
+    },
+    {
+     "at": [
+      0.717,
+      0.2927
+     ],
+     "term": "medial-malleolus"
+    },
+    {
+     "at": [
+      0.7056,
+      0.5854
+     ],
+     "term": "deltoid-ligament"
+    },
+    {
+     "at": [
+      0.7513,
+      0.6408
+     ],
+     "term": "subtalar-joint"
+    },
+    {
+     "at": [
+      0.7933,
+      0.538
+     ],
+     "term": "talus"
+    },
+    {
+     "at": [
+      0.8924,
+      0.7595
+     ],
+     "term": "calcaneus"
+    },
+    {
+     "at": [
+      0.7513,
+      0.6962
+     ],
+     "term": "sustentaculum-tali"
+    },
+    {
+     "at": [
+      0.6712,
+      0.712
+     ],
+     "term": "plantar-calcaneonavicular-ligament"
+    },
+    {
+     "at": [
+      0.7094,
+      0.8307
+     ],
+     "term": "long-plantar-ligament"
+    },
+    {
+     "at": [
+      0.5873,
+      0.6962
+     ],
+     "term": "navicular"
+    },
+    {
+     "at": [
+      0.4958,
+      0.712
+     ],
+     "term": "medial-cuneiform"
+    },
+    {
+     "at": [
+      0.3814,
+      0.7199
+     ],
+     "term": "first-metatarsal"
+    },
+    {
+     "at": [
+      0.9458,
+      0.8544
+     ],
+     "term": "calcaneal-tuberosity"
+    }
+   ]
+  },
+  "ankle-lateral": {
+   "url": "plates/ankle-lateral.b5a58f5e42.webp",
+   "w": 1313,
+   "h": 673,
+   "labels": [
+    {
+     "at": [
+      0.2051,
+      0.1525
+     ],
+     "term": "fibula"
+    },
+    {
+     "at": [
+      0.2833,
+      0.2125
+     ],
+     "term": "tibia"
+    },
+    {
+     "at": [
+      0.1811,
+      0.4354
+     ],
+     "term": "posterior-tibiofibular-ligament"
+    },
+    {
+     "at": [
+      0.2506,
+      0.1704
+     ],
+     "term": "interosseous-membrane-of-leg"
+    },
+    {
+     "at": [
+      0.2977,
+      0.5248
+     ],
+     "term": "anterior-talofibular-ligament"
+    },
+    {
+     "at": [
+      0.2643,
+      0.4086
+     ],
+     "term": "anterior-tibiofibular-ligament"
+    },
+    {
+     "at": [
+      0.1957,
+      0.6761
+     ],
+     "term": "calcaneofibular-ligament"
+    },
+    {
+     "at": [
+      0.2681,
+      0.6285
+     ],
+     "term": "subtalar-joint"
+    },
+    {
+     "at": [
+      0.23,
+      0.5201
+     ],
+     "term": "lateral-malleolus"
+    },
+    {
+     "at": [
+      0.3138,
+      0.5721
+     ],
+     "term": "talus"
+    },
+    {
+     "at": [
+      0.1005,
+      0.7355
+     ],
+     "term": "calcaneus"
+    },
+    {
+     "at": [
+      0.3709,
+      0.7949
+     ],
+     "term": "cuboid"
+    },
+    {
+     "at": [
+      0.4395,
+      0.5349
+     ],
+     "term": "navicular"
+    },
+    {
+     "at": [
+      0.3404,
+      0.6464
+     ],
+     "term": "bifurcate-ligament"
+    },
+    {
+     "at": [
+      0.23,
+      0.8915
+     ],
+     "term": "long-plantar-ligament"
+    },
+    {
+     "at": [
+      0.5575,
+      0.8395
+     ],
+     "term": "fifth-metatarsal"
+    }
+   ]
+  },
+  "skull-lateral": {
+   "url": "plates/skull-lateral.83ed9c1e12.webp",
+   "w": 1386,
+   "h": 1301,
+   "labels": [
+    {
+     "at": [
+      0.6911,
+      0.1632
+     ],
+     "term": "frontal-bone"
+    },
+    {
+     "at": [
+      0.246,
+      0.2076
+     ],
+     "term": "parietal-bone"
+    },
+    {
+     "at": [
+      0.1068,
+      0.6523
+     ],
+     "term": "occipital-bone"
+    },
+    {
+     "at": [
+      0.392,
+      0.4301
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.6426,
+      0.4597
+     ],
+     "term": "sphenoid-bone"
+    },
+    {
+     "at": [
+      0.7608,
+      0.5263
+     ],
+     "term": "zygomatic-bone"
+    },
+    {
+     "at": [
+      0.8651,
+      0.6672
+     ],
+     "term": "maxilla"
+    },
+    {
+     "at": [
+      0.9069,
+      0.4895
+     ],
+     "term": "nasal-bone"
+    },
+    {
+     "at": [
+      0.7957,
+      0.4597
+     ],
+     "term": "ethmoid-bone"
+    },
+    {
+     "at": [
+      0.8254,
+      0.4834
+     ],
+     "term": "lacrimal-bone"
+    },
+    {
+     "at": [
+      0.7608,
+      0.8895
+     ],
+     "term": "mandible"
+    },
+    {
+     "at": [
+      0.5591,
+      0.193
+     ],
+     "term": "coronal-suture"
+    },
+    {
+     "at": [
+      0.3643,
+      0.3744
+     ],
+     "term": "squamous-suture"
+    },
+    {
+     "at": [
+      0.1034,
+      0.5783
+     ],
+     "term": "lambdoid-suture"
+    },
+    {
+     "at": [
+      0.6099,
+      0.3744
+     ],
+     "term": "pterion"
+    },
+    {
+     "at": [
+      0.6217,
+      0.5857
+     ],
+     "term": "zygomatic-arch"
+    },
+    {
+     "at": [
+      0.4443,
+      0.6338
+     ],
+     "term": "external-acoustic-opening"
+    },
+    {
+     "at": [
+      0.3851,
+      0.719
+     ],
+     "term": "mastoid-process"
+    },
+    {
+     "at": [
+      0.4965,
+      0.7339
+     ],
+     "term": "styloid-process-of-temporal-bone"
+    },
+    {
+     "at": [
+      0.5068,
+      0.6152
+     ],
+     "term": "mandibular-fossa"
+    },
+    {
+     "at": [
+      0.566,
+      0.6228
+     ],
+     "term": "articular-tubercle"
+    },
+    {
+     "at": [
+      0.6808,
+      0.6636
+     ],
+     "term": "coronoid-process-of-mandible"
+    },
+    {
+     "at": [
+      0.5937,
+      0.771
+     ],
+     "term": "ramus-of-mandible"
+    },
+    {
+     "at": [
+      0.6043,
+      0.8895
+     ],
+     "term": "angle-of-mandible"
+    },
+    {
+     "at": [
+      0.872,
+      0.9117
+     ],
+     "term": "mental-foramen"
+    },
+    {
+     "at": [
+      0.9417,
+      0.9266
+     ],
+     "term": "mental-protuberance"
+    },
+    {
+     "at": [
+      0.8443,
+      0.5004
+     ],
+     "term": "fossa-for-lacrimal-sac"
+    }
+   ]
+  },
+  "skull-sagittal": {
+   "url": "plates/skull-sagittal.84912ded9b.webp",
+   "w": 1400,
+   "h": 1380,
+   "labels": [
+    {
+     "at": [
+      0.5477,
+      0.4906
+     ],
+     "term": "hypophysial-fossa"
+    },
+    {
+     "at": [
+      0.7912,
+      0.4027
+     ],
+     "term": "crista-galli"
+    },
+    {
+     "at": [
+      0.2337,
+      0.2307
+     ],
+     "term": "parietal-bone"
+    },
+    {
+     "at": [
+      0.8655,
+      0.3442
+     ],
+     "term": "frontal-sinus"
+    },
+    {
+     "at": [
+      0.736,
+      0.4381
+     ],
+     "term": "cribriform-plate"
+    },
+    {
+     "at": [
+      0.792,
+      0.4512
+     ],
+     "term": "perpendicular-plate-of-ethmoid"
+    },
+    {
+     "at": [
+      0.89,
+      0.4425
+     ],
+     "term": "nasal-bone"
+    },
+    {
+     "at": [
+      0.3645,
+      0.566
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.6349,
+      0.4393
+     ],
+     "term": "sphenoid-bone"
+    },
+    {
+     "at": [
+      0.4323,
+      0.5454
+     ],
+     "term": "internal-acoustic-opening"
+    },
+    {
+     "at": [
+      0.5651,
+      0.5307
+     ],
+     "term": "sphenoidal-sinus"
+    },
+    {
+     "at": [
+      0.406,
+      0.6574
+     ],
+     "term": "hypoglossal-canal"
+    },
+    {
+     "at": [
+      0.8634,
+      0.5833
+     ],
+     "term": "inferior-nasal-concha"
+    },
+    {
+     "at": [
+      0.2541,
+      0.6532
+     ],
+     "term": "occipital-bone"
+    },
+    {
+     "at": [
+      0.7218,
+      0.6219
+     ],
+     "term": "vomer"
+    },
+    {
+     "at": [
+      0.4808,
+      0.684
+     ],
+     "term": "styloid-process-of-temporal-bone"
+    },
+    {
+     "at": [
+      0.905,
+      0.6749
+     ],
+     "term": "maxilla"
+    },
+    {
+     "at": [
+      0.7003,
+      0.6894
+     ],
+     "term": "palatine-bone"
+    },
+    {
+     "at": [
+      0.6529,
+      0.8353
+     ],
+     "term": "mylohyoid-line"
+    },
+    {
+     "at": [
+      0.5605,
+      0.7441
+     ],
+     "term": "mandibular-foramen"
+    },
+    {
+     "at": [
+      0.7927,
+      0.8815
+     ],
+     "term": "mandible"
+    },
+    {
+     "at": [
+      0.618,
+      0.9499
+     ],
+     "term": "hyoid-bone"
+    },
+    {
+     "at": [
+      0.7512,
+      0.2358
+     ],
+     "term": "frontal-bone"
+    },
+    {
+     "at": [
+      0.6378,
+      0.684
+     ],
+     "term": "pterygoid-process"
+    },
+    {
+     "at": [
+      0.5721,
+      0.7571
+     ],
+     "term": "lingula-of-mandible"
+    },
+    {
+     "at": [
+      0.514,
+      0.4658
+     ],
+     "term": "dorsum-sellae"
+    },
+    {
+     "at": [
+      0.443,
+      0.7223
+     ],
+     "term": "dens-of-axis"
+    }
+   ]
+  },
+  "skull-base-external": {
+   "url": "plates/skull-base-external.f80c9d38c3.webp",
+   "w": 949,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.4906,
+      0.3656
+     ],
+     "term": "vomer"
+    },
+    {
+     "at": [
+      0.5403,
+      0.1396
+     ],
+     "term": "palatine-process-of-maxilla"
+    },
+    {
+     "at": [
+      0.8756,
+      0.2272
+     ],
+     "term": "zygomatic-bone"
+    },
+    {
+     "at": [
+      0.5483,
+      0.2796
+     ],
+     "term": "horizontal-plate-of-palatine-bone"
+    },
+    {
+     "at": [
+      0.6035,
+      0.3893
+     ],
+     "term": "medial-plate-of-pterygoid-process"
+    },
+    {
+     "at": [
+      0.8809,
+      0.4213
+     ],
+     "term": "articular-tubercle"
+    },
+    {
+     "at": [
+      0.2412,
+      0.4114
+     ],
+     "term": "sphenoid-bone"
+    },
+    {
+     "at": [
+      0.6736,
+      0.4295
+     ],
+     "term": "foramen-ovale"
+    },
+    {
+     "at": [
+      0.2617,
+      0.4484
+     ],
+     "term": "foramen-spinosum"
+    },
+    {
+     "at": [
+      0.8174,
+      0.4671
+     ],
+     "term": "mandibular-fossa"
+    },
+    {
+     "at": [
+      0.4109,
+      0.4599
+     ],
+     "term": "foramen-lacerum"
+    },
+    {
+     "at": [
+      0.8793,
+      0.5212
+     ],
+     "term": "external-acoustic-opening"
+    },
+    {
+     "at": [
+      0.2736,
+      0.5509
+     ],
+     "term": "jugular-foramen"
+    },
+    {
+     "at": [
+      0.9333,
+      0.5867
+     ],
+     "term": "mastoid-process"
+    },
+    {
+     "at": [
+      0.3498,
+      0.5703
+     ],
+     "term": "occipital-condyle"
+    },
+    {
+     "at": [
+      0.7861,
+      0.5239
+     ],
+     "term": "styloid-process-of-temporal-bone"
+    },
+    {
+     "at": [
+      0.1066,
+      0.6527
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.8091,
+      0.5548
+     ],
+     "term": "stylomastoid-foramen"
+    },
+    {
+     "at": [
+      0.4925,
+      0.6318
+     ],
+     "term": "foramen-magnum"
+    },
+    {
+     "at": [
+      0.7025,
+      0.5002
+     ],
+     "term": "carotid-canal"
+    },
+    {
+     "at": [
+      0.3341,
+      0.7367
+     ],
+     "term": "occipital-bone"
+    },
+    {
+     "at": [
+      0.4995,
+      0.9061
+     ],
+     "term": "external-occipital-protuberance"
+    },
+    {
+     "at": [
+      0.6716,
+      0.352
+     ],
+     "term": "lateral-plate-of-pterygoid-process"
+    },
+    {
+     "at": [
+      0.0498,
+      0.3351
+     ],
+     "term": "zygomatic-arch"
+    },
+    {
+     "at": [
+      0.3632,
+      0.9029
+     ],
+     "term": "superior-nuchal-line"
+    },
+    {
+     "at": [
+      0.6199,
+      0.3163
+     ],
+     "term": "greater-palatine-foramen"
+    },
+    {
+     "at": [
+      0.4925,
+      0.497
+     ],
+     "term": "basilar-part-of-occipital-bone"
+    }
+   ]
+  },
+  "skull-base-internal": {
+   "url": "plates/skull-base-internal.d244fb94e8.webp",
+   "w": 1022,
+   "h": 1361,
+   "labels": [
+    {
+     "at": [
+      0.6135,
+      0.1338
+     ],
+     "term": "frontal-bone"
+    },
+    {
+     "at": [
+      0.5223,
+      0.1819
+     ],
+     "term": "crista-galli"
+    },
+    {
+     "at": [
+      0.521,
+      0.251
+     ],
+     "term": "cribriform-plate"
+    },
+    {
+     "at": [
+      0.376,
+      0.388
+     ],
+     "term": "superior-orbital-fissure"
+    },
+    {
+     "at": [
+      0.6404,
+      0.3483
+     ],
+     "term": "lesser-wing-of-sphenoid"
+    },
+    {
+     "at": [
+      0.5048,
+      0.425
+     ],
+     "term": "hypophysial-fossa"
+    },
+    {
+     "at": [
+      0.3738,
+      0.4182
+     ],
+     "term": "foramen-rotundum"
+    },
+    {
+     "at": [
+      0.6233,
+      0.4835
+     ],
+     "term": "foramen-lacerum"
+    },
+    {
+     "at": [
+      0.3403,
+      0.4706
+     ],
+     "term": "foramen-ovale"
+    },
+    {
+     "at": [
+      0.3114,
+      0.4908
+     ],
+     "term": "foramen-spinosum"
+    },
+    {
+     "at": [
+      0.3517,
+      0.5722
+     ],
+     "term": "internal-acoustic-opening"
+    },
+    {
+     "at": [
+      0.8568,
+      0.5816
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.419,
+      0.6283
+     ],
+     "term": "hypoglossal-canal"
+    },
+    {
+     "at": [
+      0.7058,
+      0.5566
+     ],
+     "term": "petrous-part-of-temporal-bone"
+    },
+    {
+     "at": [
+      0.5042,
+      0.673
+     ],
+     "term": "foramen-magnum"
+    },
+    {
+     "at": [
+      0.6573,
+      0.6252
+     ],
+     "term": "jugular-foramen"
+    },
+    {
+     "at": [
+      0.3777,
+      0.7893
+     ],
+     "term": "occipital-bone"
+    },
+    {
+     "at": [
+      0.8363,
+      0.7253
+     ],
+     "term": "parietal-bone"
+    },
+    {
+     "at": [
+      0.3386,
+      0.1866
+     ],
+     "term": "anterior-cranial-fossa"
+    },
+    {
+     "at": [
+      0.2114,
+      0.4805
+     ],
+     "term": "middle-cranial-fossa"
+    },
+    {
+     "at": [
+      0.6517,
+      0.7965
+     ],
+     "term": "posterior-cranial-fossa"
+    }
+   ]
+  },
+  "skull-newborn": {
+   "url": "plates/skull-newborn.71e95c8df1.webp",
+   "w": 1354,
+   "h": 717,
+   "labels": [
+    {
+     "at": [
+      0.2186,
+      0.0522
+     ],
+     "ja": "前頭縫合",
+     "en": "frontal suture",
+     "note": "左右の前頭骨の間の縫合。ふつう幼児のうちに閉じて、前頭骨が1つになる。"
+    },
+    {
+     "at": [
+      0.1064,
+      0.1473
+     ],
+     "term": "frontal-bone"
+    },
+    {
+     "at": [
+      0.2253,
+      0.2096
+     ],
+     "ja": "大泉門",
+     "en": "anterior fontanelle",
+     "note": "左右の前頭骨と頭頂骨に囲まれた、ひし形のすき間。いちばん大きな泉門で、生後1年半から2年ごろに閉じる。"
+    },
+    {
+     "at": [
+      0.0502,
+      0.5238
+     ],
+     "ja": "骨化中心",
+     "en": "ossification centre",
+     "note": "膜の中で骨ができ始めた所。ここから外へ向かって骨が広がる。"
+    },
+    {
+     "at": [
+      0.322,
+      0.6506
+     ],
+     "term": "parietal-bone"
+    },
+    {
+     "at": [
+      0.2208,
+      0.8335
+     ],
+     "ja": "小泉門",
+     "en": "posterior fontanelle",
+     "note": "左右の頭頂骨と後頭骨に囲まれた、三角のすき間。生後2〜3か月ごろに閉じる。"
+    },
+    {
+     "at": [
+      0.2371,
+      0.9096
+     ],
+     "term": "occipital-bone"
+    },
+    {
+     "at": [
+      0.8006,
+      0.5222
+     ],
+     "ja": "前側頭泉門",
+     "en": "sphenoidal fontanelle",
+     "note": "前頭骨・頭頂骨・蝶形骨・側頭骨の間のすき間。閉じた所がプテリオンになる。"
+    },
+    {
+     "at": [
+      0.5953,
+      0.6898
+     ],
+     "ja": "後側頭泉門",
+     "en": "mastoid fontanelle",
+     "note": "頭頂骨・後頭骨・側頭骨の間のすき間。閉じた所がアステリオンになる。"
+    },
+    {
+     "at": [
+      0.6824,
+      0.6276
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.1004,
+      0.2455
+     ],
+     "term": "coronal-suture"
+    },
+    {
+     "at": [
+      0.2245,
+      0.4603
+     ],
+     "term": "sagittal-suture"
+    },
+    {
+     "at": [
+      0.9114,
+      0.8089
+     ],
+     "term": "mandible"
+    }
+   ]
+  },
+  "heart-short-axis": {
+   "url": "plates/heart-short-axis.49a0606c20.webp",
+   "w": 1400,
+   "h": 1151,
+   "labels": [
+    {
+     "at": [
+      0.2489,
+      0.3346
+     ],
+     "term": "right-ventricle"
+    },
+    {
+     "at": [
+      0.6063,
+      0.4819
+     ],
+     "term": "left-ventricle"
+    },
+    {
+     "at": [
+      0.3701,
+      0.4598
+     ],
+     "term": "interventricular-septum"
+    },
+    {
+     "at": [
+      0.6911,
+      0.8357
+     ],
+     "term": "myocardium"
+    },
+    {
+     "at": [
+      0.6033,
+      0.2896
+     ],
+     "term": "endocardium"
+    },
+    {
+     "at": [
+      0.9382,
+      0.3935
+     ],
+     "term": "epicardium"
+    },
+    {
+     "at": [
+      0.7759,
+      0.4598
+     ],
+     "term": "papillary-muscles"
+    },
+    {
+     "at": [
+      0.4973,
+      0.6367
+     ],
+     "ja": "後乳頭筋",
+     "en": "posterior papillary muscle",
+     "note": "左心室の後ろ内側の壁から出る乳頭筋。右冠状動脈（後室間枝）だけで養われることが多く、心筋梗塞で切れやすい。"
+    },
+    {
+     "at": [
+      0.6402,
+      0.0766
+     ],
+     "term": "anterior-interventricular-branch"
+    },
+    {
+     "at": [
+      0.3555,
+      0.843
+     ],
+     "term": "posterior-interventricular-branch"
+    },
+    {
+     "at": [
+      0.3119,
+      0.8143
+     ],
+     "term": "middle-cardiac-vein"
+    }
+   ]
+  },
+  "orbit-superior": {
+   "url": "plates/orbit-superior.b94398afac.webp",
+   "w": 1057,
+   "h": 1400,
+   "labels": [
+    {
+     "at": [
+      0.4279,
+      0.1941
+     ],
+     "term": "eyeball"
+    },
+    {
+     "at": [
+      0.1668,
+      0.1382
+     ],
+     "term": "trochlea-of-superior-oblique"
+    },
+    {
+     "at": [
+      0.1668,
+      0.3294
+     ],
+     "term": "superior-oblique"
+    },
+    {
+     "at": [
+      0.4903,
+      0.5
+     ],
+     "term": "superior-rectus"
+    },
+    {
+     "at": [
+      0.6929,
+      0.5176
+     ],
+     "term": "lateral-rectus"
+    },
+    {
+     "at": [
+      0.2525,
+      0.2765
+     ],
+     "term": "medial-rectus"
+    },
+    {
+     "at": [
+      0.2486,
+      0.8059
+     ],
+     "term": "levator-palpebrae-superioris"
+    },
+    {
+     "at": [
+      0.1785,
+      0.8765
+     ],
+     "term": "common-tendinous-ring"
+    },
+    {
+     "at": [
+      0.0928,
+      0.9412
+     ],
+     "term": "optic-nerve"
+    },
+    {
+     "at": [
+      0.3227,
+      0.8529
+     ],
+     "term": "ophthalmic-nerve"
+    },
+    {
+     "at": [
+      0.3367,
+      0.6647
+     ],
+     "term": "frontal-nerve"
+    },
+    {
+     "at": [
+      0.3515,
+      0.3059
+     ],
+     "term": "supratrochlear-nerve"
+    },
+    {
+     "at": [
+      0.4279,
+      0.3588
+     ],
+     "term": "supra-orbital-nerve"
+    },
+    {
+     "at": [
+      0.3967,
+      0.6853
+     ],
+     "term": "lacrimal-nerve"
+    },
+    {
+     "at": [
+      0.2455,
+      0.4471
+     ],
+     "term": "nasociliary-nerve"
+    },
+    {
+     "at": [
+      0.1785,
+      0.6176
+     ],
+     "term": "trochlear-nerve"
+    },
+    {
+     "at": [
+      0.3266,
+      0.9706
+     ],
+     "ja": "三叉神経節",
+     "en": "trigeminal ganglion",
+     "note": "三叉神経の感覚の細胞が集まる節。中頭蓋窩の三叉神経圧痕にのり、ここから3本の枝に分かれる。"
+    },
+    {
+     "at": [
+      0.2315,
+      0.6647
+     ],
+     "term": "ophthalmic-artery"
+    },
+    {
+     "at": [
+      0.6461,
+      0.4059
+     ],
+     "term": "lacrimal-artery"
+    },
+    {
+     "at": [
+      0.0499,
+      0.6235
+     ],
+     "term": "ethmoidal-cells"
+    },
+    {
+     "at": [
+      0.3227,
+      0.5059
+     ],
+     "ja": "眼窩脂肪体",
+     "en": "orbital fat body",
+     "note": "眼球と筋・神経・血管の間を埋める脂肪。眼球を支え、動くときのクッションになる。"
+    }
+   ]
+  },
+  "face-muscles-anterior": {
+   "url": "plates/face-muscles-anterior.821756f32d.webp",
+   "w": 957,
+   "h": 1291,
+   "labels": [
+    {
+     "at": [
+      0.4932,
+      0.1123
+     ],
+     "term": "epicranial-aponeurosis"
+    },
+    {
+     "at": [
+      0.4096,
+      0.2208
+     ],
+     "term": "frontalis"
+    },
+    {
+     "at": [
+      0.5016,
+      0.3447
+     ],
+     "term": "procerus"
+    },
+    {
+     "at": [
+      0.2539,
+      0.4609
+     ],
+     "term": "orbicularis-oculi"
+    },
+    {
+     "at": [
+      0.5162,
+      0.4903
+     ],
+     "term": "nasalis"
+    },
+    {
+     "at": [
+      0.3981,
+      0.5445
+     ],
+     "term": "levator-labii-superioris"
+    },
+    {
+     "at": [
+      0.3166,
+      0.5314
+     ],
+     "term": "zygomaticus-minor"
+    },
+    {
+     "at": [
+      0.2612,
+      0.567
+     ],
+     "term": "zygomaticus-major"
+    },
+    {
+     "at": [
+      0.2173,
+      0.5314
+     ],
+     "term": "masseter"
+    },
+    {
+     "at": [
+      0.5319,
+      0.7026
+     ],
+     "term": "orbicularis-oris"
+    },
+    {
+     "at": [
+      0.3521,
+      0.7467
+     ],
+     "term": "depressor-anguli-oris"
+    },
+    {
+     "at": [
+      0.395,
+      0.732
+     ],
+     "term": "depressor-labii-inferioris"
+    },
+    {
+     "at": [
+      0.5235,
+      0.7514
+     ],
+     "term": "mentalis"
+    },
+    {
+     "at": [
+      0.4723,
+      0.5306
+     ],
+     "term": "major-alar-cartilage"
+    },
+    {
+     "at": [
+      0.2048,
+      0.5693
+     ],
+     "term": "parotid-gland"
+    },
+    {
+     "at": [
+      0.2884,
+      0.5259
+     ],
+     "ja": "頬脂肪体",
+     "en": "buccal fat pad",
+     "note": "頬筋と咬筋の間を埋める脂肪のかたまり。乳児では厚く、乳を吸うときに頬がへこむのを防ぐ。"
+    },
+    {
+     "at": [
+      0.3563,
+      0.9001
+     ],
+     "term": "sternocleidomastoid"
+    },
+    {
+     "at": [
+      0.4598,
+      0.9148
+     ],
+     "term": "sternohyoid"
+    },
+    {
+     "at": [
+      0.1735,
+      0.9442
+     ],
+     "term": "trapezius"
+    },
+    {
+     "at": [
+      0.7377,
+      0.2122
+     ],
+     "term": "superficial-temporal-artery"
+    },
+    {
+     "at": [
+      0.7847,
+      0.2649
+     ],
+     "term": "superficial-temporal-veins"
+    },
+    {
+     "at": [
+      0.6928,
+      0.5802
+     ],
+     "term": "facial-artery"
+    },
+    {
+     "at": [
+      0.7618,
+      0.6406
+     ],
+     "term": "facial-vein"
+    },
+    {
+     "at": [
+      0.5475,
+      0.4531
+     ],
+     "term": "angular-artery"
+    },
+    {
+     "at": [
+      0.5716,
+      0.591
+     ],
+     "term": "superior-labial-artery"
+    },
+    {
+     "at": [
+      0.627,
+      0.7599
+     ],
+     "term": "inferior-labial-artery"
+    },
+    {
+     "at": [
+      0.722,
+      0.8792
+     ],
+     "term": "external-jugular-vein"
+    },
+    {
+     "at": [
+      0.5831,
+      0.9163
+     ],
+     "term": "anterior-jugular-vein"
+    }
+   ]
+  },
+  "face-muscles-lateral": {
+   "url": "plates/face-muscles-lateral.a367984d78.webp",
+   "w": 1176,
+   "h": 1364,
+   "labels": [
+    {
+     "at": [
+      0.2806,
+      0.1276
+     ],
+     "term": "frontalis"
+    },
+    {
+     "at": [
+      0.9311,
+      0.3548
+     ],
+     "term": "occipitalis"
+    },
+    {
+     "at": [
+      0.6803,
+      0.0909
+     ],
+     "term": "epicranial-aponeurosis"
+    },
+    {
+     "at": [
+      0.5102,
+      0.2742
+     ],
+     "term": "temporalis"
+    },
+    {
+     "at": [
+      0.2509,
+      0.4707
+     ],
+     "term": "orbicularis-oculi"
+    },
+    {
+     "at": [
+      0.1369,
+      0.437
+     ],
+     "term": "levator-labii-superioris-alaeque-nasi"
+    },
+    {
+     "at": [
+      0.0901,
+      0.4435
+     ],
+     "term": "nasalis"
+    },
+    {
+     "at": [
+      0.176,
+      0.4956
+     ],
+     "term": "levator-labii-superioris"
+    },
+    {
+     "at": [
+      0.2423,
+      0.5601
+     ],
+     "term": "zygomaticus-minor"
+    },
+    {
+     "at": [
+      0.2917,
+      0.5601
+     ],
+     "term": "zygomaticus-major"
+    },
+    {
+     "at": [
+      0.1395,
+      0.654
+     ],
+     "term": "orbicularis-oris"
+    },
+    {
+     "at": [
+      0.3078,
+      0.6327
+     ],
+     "term": "buccinator"
+    },
+    {
+     "at": [
+      0.2423,
+      0.7031
+     ],
+     "term": "depressor-anguli-oris"
+    },
+    {
+     "at": [
+      0.1845,
+      0.7221
+     ],
+     "term": "depressor-labii-inferioris"
+    },
+    {
+     "at": [
+      0.148,
+      0.7023
+     ],
+     "term": "mentalis"
+    },
+    {
+     "at": [
+      0.3767,
+      0.6459
+     ],
+     "term": "masseter"
+    },
+    {
+     "at": [
+      0.4456,
+      0.5894
+     ],
+     "term": "parotid-gland"
+    },
+    {
+     "at": [
+      0.3571,
+      0.7493
+     ],
+     "term": "submandibular-gland"
+    },
+    {
+     "at": [
+      0.5714,
+      0.4611
+     ],
+     "term": "external-acoustic-opening"
+    },
+    {
+     "at": [
+      0.5527,
+      0.7727
+     ],
+     "term": "sternocleidomastoid"
+    },
+    {
+     "at": [
+      0.8163,
+      0.8607
+     ],
+     "term": "trapezius"
+    },
+    {
+     "at": [
+      0.7568,
+      0.6628
+     ],
+     "term": "splenius-capitis"
+    },
+    {
+     "at": [
+      0.6803,
+      0.7727
+     ],
+     "term": "levator-scapulae"
+    },
+    {
+     "at": [
+      0.608,
+      0.89
+     ],
+     "term": "middle-scalene"
+    }
+   ]
+  },
+  "skull-anterior": {
+   "url": "plates/skull-anterior.f52f20f2ce.webp",
+   "w": 746,
+   "h": 1050,
+   "labels": [
+    {
+     "at": [
+      0.4906,
+      0.2152
+     ],
+     "term": "frontal-bone"
+    },
+    {
+     "at": [
+      0.0643,
+      0.2686
+     ],
+     "term": "parietal-bone"
+    },
+    {
+     "at": [
+      0.1032,
+      0.2781
+     ],
+     "term": "coronal-suture"
+    },
+    {
+     "at": [
+      0.0858,
+      0.4781
+     ],
+     "term": "temporal-bone"
+    },
+    {
+     "at": [
+      0.4987,
+      0.4038
+     ],
+     "term": "glabella"
+    },
+    {
+     "at": [
+      0.4826,
+      0.4724
+     ],
+     "term": "nasal-bone"
+    },
+    {
+     "at": [
+      0.1488,
+      0.5819
+     ],
+     "term": "zygomatic-bone"
+    },
+    {
+     "at": [
+      0.0791,
+      0.5752
+     ],
+     "term": "zygomatic-arch"
+    },
+    {
+     "at": [
+      0.3432,
+      0.6724
+     ],
+     "term": "maxilla"
+    },
+    {
+     "at": [
+      0.2869,
+      0.4819
+     ],
+     "term": "sphenoid-bone"
+    },
+    {
+     "at": [
+      0.3432,
+      0.8638
+     ],
+     "term": "mandible"
+    },
+    {
+     "at": [
+      0.3391,
+      0.3876
+     ],
+     "term": "supra-orbital-foramen"
+    },
+    {
+     "at": [
+      0.3579,
+      0.4648
+     ],
+     "term": "superior-orbital-fissure"
+    },
+    {
+     "at": [
+      0.2761,
+      0.5267
+     ],
+     "term": "inferior-orbital-fissure"
+    },
+    {
+     "at": [
+      0.3284,
+      0.5819
+     ],
+     "term": "infra-orbital-foramen"
+    },
+    {
+     "at": [
+      0.5013,
+      0.52
+     ],
+     "term": "piriform-aperture"
+    },
+    {
+     "at": [
+      0.5,
+      0.6057
+     ],
+     "term": "bony-nasal-septum"
+    },
+    {
+     "at": [
+      0.4343,
+      0.6305
+     ],
+     "term": "inferior-nasal-concha"
+    },
+    {
+     "at": [
+      0.4987,
+      0.6724
+     ],
+     "term": "anterior-nasal-spine"
+    },
+    {
+     "at": [
+      0.4035,
+      0.7219
+     ],
+     "term": "alveolar-process"
+    },
+    {
+     "at": [
+      0.1997,
+      0.7448
+     ],
+     "term": "ramus-of-mandible"
+    },
+    {
+     "at": [
+      0.1997,
+      0.8495
+     ],
+     "term": "angle-of-mandible"
+    },
+    {
+     "at": [
+      0.37,
+      0.8933
+     ],
+     "term": "mental-foramen"
+    },
+    {
+     "at": [
+      0.4933,
+      0.9429
+     ],
+     "term": "mental-protuberance"
+    }
+   ]
+  },
+  "coronary-vessels-anterior": {
+   "url": "plates/coronary-vessels-anterior.b58ea7b055.webp",
+   "w": 824,
+   "h": 1014,
+   "labels": [
+    {
+     "at": [
+      0.3265,
+      0.144
+     ],
+     "term": "aortic-arch"
+    },
+    {
+     "at": [
+      0.3641,
+      0.4122
+     ],
+     "term": "ascending-aorta"
+    },
+    {
+     "at": [
+      0.1566,
+      0.3511
+     ],
+     "term": "superior-vena-cava"
+    },
+    {
+     "at": [
+      0.551,
+      0.4822
+     ],
+     "term": "pulmonary-trunk"
+    },
+    {
+     "at": [
+      0.1189,
+      0.4694
+     ],
+     "term": "right-atrium"
+    },
+    {
+     "at": [
+      0.5498,
+      0.6667
+     ],
+     "term": "right-ventricle"
+    },
+    {
+     "at": [
+      0.8422,
+      0.7456
+     ],
+     "term": "left-ventricle"
+    },
+    {
+     "at": [
+      0.483,
+      0.4359
+     ],
+     "term": "left-coronary-artery"
+    },
+    {
+     "at": [
+      0.71,
+      0.4507
+     ],
+     "term": "circumflex-branch"
+    },
+    {
+     "at": [
+      0.6699,
+      0.5592
+     ],
+     "term": "anterior-interventricular-branch"
+    },
+    {
+     "at": [
+      0.7379,
+      0.641
+     ],
+     "term": "great-cardiac-vein"
+    },
+    {
+     "at": [
+      0.3422,
+      0.5079
+     ],
+     "term": "right-coronary-artery"
+    },
+    {
+     "at": [
+      0.2646,
+      0.5533
+     ],
+     "ja": "心房枝",
+     "en": "atrial branches",
+     "note": "右冠状動脈から出て、右心房の壁を養う細い枝。洞房結節へ行く枝も、ここから出ることが多い。"
+    },
+    {
+     "at": [
+      0.3131,
+      0.6341
+     ],
+     "term": "anterior-cardiac-veins"
+    },
+    {
+     "at": [
+      0.1468,
+      0.788
+     ],
+     "term": "small-cardiac-vein"
+    },
+    {
+     "at": [
+      0.358,
+      0.9034
+     ],
+     "term": "right-marginal-branch"
+    }
+   ]
+  },
+  "coronary-vessels-posterior": {
+   "url": "plates/coronary-vessels-posterior.86adaffa67.webp",
+   "w": 930,
+   "h": 822,
+   "labels": [
+    {
+     "at": [
+      0.1699,
+      0.7944
+     ],
+     "term": "left-ventricle"
+    },
+    {
+     "at": [
+      0.6,
+      0.8674
+     ],
+     "term": "right-ventricle"
+    },
+    {
+     "at": [
+      0.557,
+      0.2226
+     ],
+     "ja": "左心房",
+     "en": "left atrium",
+     "note": "後ろから見ると正面にある部屋。4本の肺静脈が入る。"
+    },
+    {
+     "at": [
+      0.8903,
+      0.1983
+     ],
+     "term": "superior-vena-cava"
+    },
+    {
+     "at": [
+      0.6914,
+      0.5146
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.8903,
+      0.5146
+     ],
+     "term": "right-atrium"
+    },
+    {
+     "at": [
+      0.3957,
+      0.1375
+     ],
+     "term": "circumflex-branch"
+    },
+    {
+     "at": [
+      0.3828,
+      0.1825
+     ],
+     "term": "great-cardiac-vein"
+    },
+    {
+     "at": [
+      0.3828,
+      0.3285
+     ],
+     "ja": "左縁枝",
+     "en": "left marginal branch",
+     "note": "回旋枝から出て、左心室の左の縁を心尖のほうへ下る枝。"
+    },
+    {
+     "at": [
+      0.2118,
+      0.5706
+     ],
+     "term": "posterior-vein-of-left-ventricle"
+    },
+    {
+     "at": [
+      0.5871,
+      0.4234
+     ],
+     "term": "coronary-sinus"
+    },
+    {
+     "at": [
+      0.7903,
+      0.6849
+     ],
+     "term": "small-cardiac-vein"
+    },
+    {
+     "at": [
+      0.7613,
+      0.7117
+     ],
+     "term": "right-coronary-artery"
+    },
+    {
+     "at": [
+      0.6914,
+      0.8273
+     ],
+     "term": "right-marginal-branch"
+    },
+    {
+     "at": [
+      0.5161,
+      0.6436
+     ],
+     "term": "posterior-interventricular-branch"
+    },
+    {
+     "at": [
+      0.4344,
+      0.7384
+     ],
+     "term": "middle-cardiac-vein"
+    }
+   ]
+  },
+  "trachea-bronchi": {
+   "url": "plates/trachea-bronchi.e3cb0bc598.webp",
+   "w": 899,
+   "h": 1247,
+   "labels": [
+    {
+     "at": [
+      0.4449,
+      0.0529
+     ],
+     "term": "hyoid-bone"
+    },
+    {
+     "at": [
+      0.3838,
+      0.0738
+     ],
+     "term": "thyrohyoid-membrane"
+    },
+    {
+     "at": [
+      0.4394,
+      0.1267
+     ],
+     "term": "larynx"
+    },
+    {
+     "at": [
+      0.3938,
+      0.1596
+     ],
+     "term": "thyroid-cartilage"
+    },
+    {
+     "at": [
+      0.4438,
+      0.2117
+     ],
+     "term": "cricoid-cartilage"
+    },
+    {
+     "at": [
+      0.4449,
+      0.4491
+     ],
+     "term": "trachea"
+    },
+    {
+     "at": [
+      0.4449,
+      0.348
+     ],
+     "ja": "気管軟骨",
+     "en": "tracheal cartilages",
+     "note": "馬のひづめの形をした軟骨の輪。16〜20個が縦に並び、気管がつぶれるのを防ぐ。後ろは軟骨が無く、平滑筋の膜（膜性壁）。"
+    },
+    {
+     "at": [
+      0.4338,
+      0.5918
+     ],
+     "term": "tracheal-bifurcation"
+    },
+    {
+     "at": [
+      0.3749,
+      0.6135
+     ],
+     "term": "main-bronchus"
+    },
+    {
+     "at": [
+      0.2703,
+      0.6295
+     ],
+     "term": "right-superior-lobar-bronchus"
+    },
+    {
+     "at": [
+      0.2914,
+      0.7257
+     ],
+     "term": "right-inferior-lobar-bronchus"
+    },
+    {
+     "at": [
+      0.6585,
+      0.6455
+     ],
+     "term": "left-superior-lobar-bronchus"
+    },
+    {
+     "at": [
+      0.6841,
+      0.7698
+     ],
+     "term": "left-inferior-lobar-bronchus"
+    },
+    {
+     "at": [
+      0.0834,
+      0.8019
+     ],
+     "term": "right-lung"
+    },
+    {
+     "at": [
+      0.7675,
+      0.9062
+     ],
+     "term": "left-lung"
+    }
+   ]
+  },
+  "gallbladder-ducts": {
+   "url": "plates/gallbladder-ducts.bce75b97da.webp",
+   "w": 620,
+   "h": 641,
+   "labels": [
+    {
+     "at": [
+      0.7113,
+      0.2371
+     ],
+     "term": "left-hepatic-duct"
+    },
+    {
+     "at": [
+      0.6435,
+      0.2512
+     ],
+     "term": "right-hepatic-duct"
+    },
+    {
+     "at": [
+      0.771,
+      0.3869
+     ],
+     "term": "common-hepatic-duct"
+    },
+    {
+     "at": [
+      0.7435,
+      0.4524
+     ],
+     "term": "cystic-duct"
+    },
+    {
+     "at": [
+      0.6952,
+      0.3853
+     ],
+     "ja": "らせんひだ",
+     "en": "spiral fold",
+     "note": "胆嚢頚から胆嚢管にかけての粘膜のひだ。管が折れたりつぶれたりするのを防ぎ、胆汁が出入りできるようにする。"
+    },
+    {
+     "at": [
+      0.821,
+      0.624
+     ],
+     "term": "bile-duct"
+    },
+    {
+     "at": [
+      0.1952,
+      0.4758
+     ],
+     "term": "fundus-of-gallbladder"
+    },
+    {
+     "at": [
+      0.3758,
+      0.429
+     ],
+     "term": "body-of-gallbladder"
+    },
+    {
+     "at": [
+      0.6177,
+      0.4431
+     ],
+     "term": "neck-of-gallbladder"
+    },
+    {
+     "at": [
+      0.179,
+      0.9485
+     ],
+     "term": "liver"
+    }
+   ]
+  },
+  "csf-circulation": {
+   "url": "plates/csf-circulation.ec5e265d3b.webp",
+   "w": 721,
+   "h": 693,
+   "labels": [
+    {
+     "at": [
+      0.2178,
+      0.1133
+     ],
+     "term": "superior-sagittal-sinus"
+    },
+    {
+     "at": [
+      0.8017,
+      0.1851
+     ],
+     "term": "arachnoid-granulations"
+    },
+    {
+     "at": [
+      0.8211,
+      0.2532
+     ],
+     "term": "subarachnoid-space"
+    },
+    {
+     "at": [
+      0.9209,
+      0.3195
+     ],
+     "term": "dura-mater"
+    },
+    {
+     "at": [
+      0.3953,
+      0.4387
+     ],
+     "term": "choroid-plexus"
+    },
+    {
+     "at": [
+      0.6768,
+      0.4219
+     ],
+     "term": "lateral-ventricle"
+    },
+    {
+     "at": [
+      0.4262,
+      0.4948
+     ],
+     "term": "interventricular-foramen"
+    },
+    {
+     "at": [
+      0.4122,
+      0.4996
+     ],
+     "term": "third-ventricle"
+    },
+    {
+     "at": [
+      0.5817,
+      0.5535
+     ],
+     "term": "cerebral-aqueduct"
+    },
+    {
+     "at": [
+      0.6963,
+      0.7437
+     ],
+     "ja": "第四脳室正中口",
+     "en": "median aperture of fourth ventricle",
+     "note": "マジャンディ孔ともいう。第四脳室の下の端で、後ろのくも膜下腔（小脳延髄槽）へ開く。"
+    },
+    {
+     "at": [
+      0.6288,
+      0.6372
+     ],
+     "ja": "第四脳室外側口",
+     "en": "lateral aperture of fourth ventricle",
+     "note": "ルシュカ孔ともいう。第四脳室の左右の端で、くも膜下腔へ開く。"
+    },
+    {
+     "at": [
+      0.6376,
+      0.6635
+     ],
+     "term": "fourth-ventricle"
+    },
+    {
+     "at": [
+      0.699,
+      0.8838
+     ],
+     "term": "central-canal"
+    }
+   ]
+  },
+  "olfactory-system": {
+   "url": "plates/olfactory-system.23a51515e4.webp",
+   "w": 655,
+   "h": 1251,
+   "labels": [
+    {
+     "at": [
+      0.4595,
+      0.032
+     ],
+     "term": "olfactory-bulb"
+    },
+    {
+     "at": [
+      0.7435,
+      0.1111
+     ],
+     "term": "olfactory-tract"
+    },
+    {
+     "at": [
+      0.5115,
+      0.1759
+     ],
+     "ja": "僧帽細胞",
+     "en": "mitral cell",
+     "note": "嗅球の神経細胞。嗅細胞からの信号を受け、軸索を嗅索に送り出す。"
+    },
+    {
+     "at": [
+      0.5985,
+      0.2622
+     ],
+     "ja": "嗅糸球体",
+     "en": "olfactory glomerulus",
+     "note": "嗅神経の軸索と、僧帽細胞の樹状突起がからみ合ってシナプスをつくる丸いかたまり。同じ種類のにおいを感じる嗅細胞の軸索が、同じ所に集まる。"
+    },
+    {
+     "at": [
+      0.6443,
+      0.4037
+     ],
+     "term": "cribriform-plate"
+    },
+    {
+     "at": [
+      0.7679,
+      0.4365
+     ],
+     "term": "olfactory-nerve"
+    },
+    {
+     "at": [
+      0.171,
+      0.5532
+     ],
+     "term": "connective-tissue"
+    },
+    {
+     "at": [
+      0.6901,
+      0.6315
+     ],
+     "ja": "嗅腺",
+     "en": "olfactory gland",
+     "note": "ボウマン腺ともいう。さらさらした粘液を出し、においの物質を溶かして、古い物質を洗い流す。"
+    },
+    {
+     "at": [
+      0.3496,
+      0.7474
+     ],
+     "ja": "嗅細胞",
+     "en": "olfactory receptor cell",
+     "note": "においを感じる神経細胞。先の線毛でにおいの物質を受け取り、もう一方の軸索が嗅神経になる。約1〜2か月で入れかわる。"
+    },
+    {
+     "at": [
+      0.5939,
+      0.8313
+     ],
+     "ja": "支持細胞",
+     "en": "supporting cell",
+     "note": "嗅細胞の間を埋めて支える細胞。"
+    },
+    {
+     "at": [
+      0.7267,
+      0.8697
+     ],
+     "term": "dendrite"
+    },
+    {
+     "at": [
+      0.6229,
+      0.9137
+     ],
+     "ja": "嗅線毛",
+     "en": "olfactory cilia",
+     "note": "嗅細胞の樹状突起の先から出る細い毛。においの受容体が付いていて、粘液の中に広がる。"
+    },
+    {
+     "at": [
+      0.8382,
+      0.9169
+     ],
+     "ja": "粘液",
+     "en": "mucus",
+     "note": "嗅上皮の表面をおおう。においの物質は、これに溶けてから嗅線毛に届く。"
+    },
+    {
+     "at": [
+      0.4122,
+      0.9536
+     ],
+     "ja": "吸った空気",
+     "en": "inhaled air",
+     "note": "においの物質を運んで、嗅上皮の下を通る。"
+    }
+   ]
+  },
+  "hair-follicle": {
+   "url": "plates/hair-follicle.3a9a260548.webp",
+   "w": 470,
+   "h": 749,
+   "labels": [
+    {
+     "at": [
+      0.3255,
+      0.1589
+     ],
+     "term": "hair-shaft"
+    },
+    {
+     "at": [
+      0.617,
+      0.5741
+     ],
+     "term": "hair-root"
+    },
+    {
+     "at": [
+      0.5745,
+      0.4286
+     ],
+     "ja": "毛髄質",
+     "en": "medulla of hair",
+     "note": "毛のいちばん中の、すき間の多い芯。細い毛には無い。"
+    },
+    {
+     "at": [
+      0.5617,
+      0.3685
+     ],
+     "ja": "毛皮質",
+     "en": "cortex of hair",
+     "note": "毛の大部分を占める層。メラニンの量と種類で、髪の色が決まる。"
+    },
+    {
+     "at": [
+      0.5979,
+      0.4099
+     ],
+     "ja": "毛小皮",
+     "en": "cuticle of hair",
+     "note": "キューティクル。毛のいちばん外をうろこのようにおおい、中を守る。"
+    },
+    {
+     "at": [
+      0.7979,
+      0.5234
+     ],
+     "term": "sebaceous-gland"
+    },
+    {
+     "at": [
+      0.4021,
+      0.6315
+     ],
+     "term": "arrector-pili"
+    },
+    {
+     "at": [
+      0.6787,
+      0.7103
+     ],
+     "ja": "内毛根鞘",
+     "en": "inner root sheath",
+     "note": "毛をすぐ外から包む層。毛が伸びるときの型になり、皮膚の表面に出る前に消える。"
+    },
+    {
+     "at": [
+      0.7532,
+      0.7931
+     ],
+     "ja": "外毛根鞘",
+     "en": "outer root sheath",
+     "note": "内毛根鞘の外の層。表皮がそのまま下へ落ち込んだ続き。"
+    },
+    {
+     "at": [
+      0.5574,
+      0.8171
+     ],
+     "term": "hair-follicle"
+    },
+    {
+     "at": [
+      0.7298,
+      0.8585
+     ],
+     "ja": "毛母基",
+     "en": "hair matrix",
+     "note": "毛球の中の、さかんに分裂する細胞の集まり。ここの細胞が押し上げられて毛になる。"
+    },
+    {
+     "at": [
+      0.7128,
+      0.9266
+     ],
+     "ja": "毛乳頭",
+     "en": "dermal papilla",
+     "note": "毛球の底に入り込む結合組織。血管が豊かで、毛母基に栄養を送る。"
+    },
+    {
+     "at": [
+      0.5915,
+      0.9025
+     ],
+     "ja": "毛球",
+     "en": "hair bulb",
+     "note": "毛根の下の端の、ふくらんだ所。"
+    }
+   ]
+  },
+  "aorta-parts": {
+   "url": "plates/aorta-parts.1ae85e42cc.webp",
+   "w": 581,
+   "h": 1291,
+   "labels": [
+    {
+     "at": [
+      0.6991,
+      0.0693
+     ],
+     "term": "common-carotid-artery"
+    },
+    {
+     "at": [
+      0.3038,
+      0.0687
+     ],
+     "ja": "右総頚動脈",
+     "en": "right common carotid artery",
+     "note": "腕頭動脈から分かれる。左の総頚動脈は大動脈弓からじかに出る。"
+    },
+    {
+     "at": [
+      0.1435,
+      0.2081
+     ],
+     "ja": "右鎖骨下動脈",
+     "en": "right subclavian artery",
+     "note": "腕頭動脈から分かれる。左の鎖骨下動脈は大動脈弓からじかに出る。"
+    },
+    {
+     "at": [
+      0.8148,
+      0.1869
+     ],
+     "term": "subclavian-artery"
+    },
+    {
+     "at": [
+      0.436,
+      0.2579
+     ],
+     "term": "brachiocephalic-trunk"
+    },
+    {
+     "at": [
+      0.6127,
+      0.3706
+     ],
+     "term": "aortic-arch"
+    },
+    {
+     "at": [
+      0.7866,
+      0.4905
+     ],
+     "ja": "下行大動脈",
+     "en": "descending aorta",
+     "note": "大動脈弓の先から下の全体。横隔膜の大動脈裂孔を境に、胸大動脈と腹大動脈に分ける。"
+    },
+    {
+     "at": [
+      0.3855,
+      0.4986
+     ],
+     "term": "ascending-aorta"
+    },
+    {
+     "at": [
+      0.5869,
+      0.5889
+     ],
+     "term": "left-coronary-artery"
+    },
+    {
+     "at": [
+      0.2633,
+      0.6218
+     ],
+     "term": "right-coronary-artery"
+    },
+    {
+     "at": [
+      0.7659,
+      0.7525
+     ],
+     "term": "thoracic-aorta"
+    },
+    {
+     "at": [
+      0.4527,
+      0.5918
+     ],
+     "term": "aortic-sinus"
+    },
+    {
+     "at": [
+      0.5387,
+      0.6615
+     ],
+     "term": "aortic-valve"
+    }
+   ]
+  },
+  "endocrine-system": {
+   "url": "plates/endocrine-system.a47f19ef4d.webp",
+   "w": 718,
+   "h": 831,
+   "labels": [
+    {
+     "at": [
+      0.6866,
+      0.0975
+     ],
+     "term": "pineal-gland"
+    },
+    {
+     "at": [
+      0.7563,
+      0.1324
+     ],
+     "term": "pituitary-gland"
+    },
+    {
+     "at": [
+      0.8368,
+      0.323
+     ],
+     "term": "thyroid-cartilage"
+    },
+    {
+     "at": [
+      0.9081,
+      0.3555
+     ],
+     "term": "thyroid-gland"
+    },
+    {
+     "at": [
+      0.3733,
+      0.3943
+     ],
+     "term": "thymus"
+    },
+    {
+     "at": [
+      0.8384,
+      0.4901
+     ],
+     "term": "trachea"
+    },
+    {
+     "at": [
+      0.3552,
+      0.6646
+     ],
+     "term": "pancreas"
+    },
+    {
+     "at": [
+      0.3716,
+      0.7698
+     ],
+     "term": "uterus"
+    },
+    {
+     "at": [
+      0.7214,
+      0.0915
+     ],
+     "term": "thalamus"
+    },
+    {
+     "at": [
+      0.7772,
+      0.3755
+     ],
+     "term": "parathyroid-gland"
+    },
+    {
+     "at": [
+      0.3008,
+      0.5872
+     ],
+     "term": "adrenal-gland"
+    },
+    {
+     "at": [
+      0.2869,
+      0.6498
+     ],
+     "term": "kidney"
+    },
+    {
+     "at": [
+      0.3175,
+      0.8039
+     ],
+     "term": "ovary"
+    },
+    {
+     "at": [
+      0.3482,
+      0.9097
+     ],
+     "term": "testis"
+    }
+   ]
+  },
+  "olfactory-nerve-septum": {
+   "url": "plates/olfactory-nerve-septum.5e6d9e7e17.webp",
+   "w": 725,
+   "h": 825,
+   "labels": [
+    {
+     "at": [
+      0.4028,
+      0.2279
+     ],
+     "term": "olfactory-bulb"
+    },
+    {
+     "at": [
+      0.5793,
+      0.2582
+     ],
+     "term": "olfactory-tract"
+    },
+    {
+     "at": [
+      0.4621,
+      0.303
+     ],
+     "term": "olfactory-nerve"
+    },
+    {
+     "at": [
+      0.4855,
+      0.2691
+     ],
+     "term": "cribriform-plate"
+    },
+    {
+     "at": [
+      0.4,
+      0.4606
+     ],
+     "term": "nasal-septum"
+    },
+    {
+     "at": [
+      0.6621,
+      0.3212
+     ],
+     "term": "sphenoidal-sinus"
+    },
+    {
+     "at": [
+      0.6621,
+      0.4667
+     ],
+     "term": "choanae"
+    },
+    {
+     "at": [
+      0.4276,
+      0.5491
+     ],
+     "term": "hard-palate"
+    },
+    {
+     "at": [
+      0.6869,
+      0.5782
+     ],
+     "term": "soft-palate"
+    },
+    {
+     "at": [
+      0.7793,
+      0.6545
+     ],
+     "term": "uvula"
+    },
+    {
+     "at": [
+      0.469,
+      0.6024
+     ],
+     "term": "oral-cavity"
+    },
+    {
+     "at": [
+      0.4414,
+      0.7273
+     ],
+     "term": "genioglossus"
+    },
+    {
+     "at": [
+      0.4552,
+      0.8364
+     ],
+     "term": "geniohyoid"
+    },
+    {
+     "at": [
+      0.2855,
+      0.8485
+     ],
+     "term": "mandible"
+    },
+    {
+     "at": [
+      0.1862,
+      0.7273
+     ],
+     "term": "orbicularis-oris"
+    }
+   ]
+  },
+  "small-intestine-parts": {
+   "url": "plates/small-intestine-parts.d9b31ab649.webp",
+   "w": 724,
+   "h": 552,
+   "labels": [
+    {
+     "at": [
+      0.4185,
+      0.2536
+     ],
+     "term": "duodenum"
+    },
+    {
+     "at": [
+      0.3936,
+      0.3804
+     ],
+     "term": "jejunum"
+    },
+    {
+     "at": [
+      0.4489,
+      0.5435
+     ],
+     "term": "ileum"
+    },
+    {
+     "at": [
+      0.3108,
+      0.4348
+     ],
+     "term": "ascending-colon"
+    },
+    {
+     "at": [
+      0.7224,
+      0.5978
+     ],
+     "term": "descending-colon"
+    },
+    {
+     "at": [
+      0.5138,
+      0.8605
+     ],
+     "term": "rectum"
+    },
+    {
+     "at": [
+      0.3177,
+      0.6341
+     ],
+     "term": "large-intestine"
+    }
+   ]
+  },
+  "tactile-receptors": {
+   "url": "plates/tactile-receptors.80445a4193.webp",
+   "w": 1400,
+   "h": 1364,
+   "labels": [
+    {
+     "at": [
+      0.1091,
+      0.2234
+     ],
+     "term": "epidermis"
+    },
+    {
+     "at": [
+      0.5021,
+      0.4973
+     ],
+     "term": "dermis"
+    },
+    {
+     "at": [
+      0.6487,
+      0.702
+     ],
+     "term": "subcutaneous-tissue"
+    },
+    {
+     "at": [
+      0.149,
+      0.2926
+     ],
+     "ja": "自由神経終末",
+     "en": "free nerve endings",
+     "note": "表皮の下のほうまで枝を伸ばす、先に何も付いていない神経。痛み・温度・かゆみを伝える。"
+    },
+    {
+     "at": [
+      0.6604,
+      0.3739
+     ],
+     "term": "merkel-cell"
+    },
+    {
+     "at": [
+      0.5695,
+      0.3919
+     ],
+     "term": "tactile-corpuscle"
+    },
+    {
+     "at": [
+      0.1748,
+      0.4732
+     ],
+     "ja": "ルフィニ小体",
+     "en": "Ruffini corpuscle",
+     "note": "真皮の深い所にある、つむじの形の受容器。皮膚が引っぱられたことを感じる。"
+    },
+    {
+     "at": [
+      0.7062,
+      0.6267
+     ],
+     "term": "lamellar-corpuscle"
+    },
+    {
+     "at": [
+      0.3232,
+      0.6869
+     ],
+     "ja": "毛包神経叢",
+     "en": "root hair plexus",
+     "note": "毛根を取り巻く神経。毛が動いたことを感じる。"
+    },
+    {
+     "at": [
+      0.2669,
+      0.404
+     ],
+     "term": "sebaceous-gland"
+    },
+    {
+     "at": [
+      0.4023,
+      0.4582
+     ],
+     "term": "arrector-pili"
+    },
+    {
+     "at": [
+      0.7848,
+      0.5123
+     ],
+     "term": "sweat-gland"
+    }
+   ]
+  },
+  "nerve-structure": {
+   "url": "plates/nerve-structure.10454dfbee.webp",
+   "w": 758,
+   "h": 480,
+   "labels": [
+    {
+     "at": [
+      0.3377,
+      0.0938
+     ],
+     "term": "spinal-nerve"
+    },
+    {
+     "at": [
+      0.1557,
+      0.3125
+     ],
+     "term": "axon"
+    },
+    {
+     "at": [
+      0.5092,
+      0.5938
+     ],
+     "ja": "神経束",
+     "en": "nerve fascicle",
+     "note": "軸索が集まって1本の束になったもの。神経は、神経束が何本か集まってできる。"
+    },
+    {
+     "at": [
+      0.6201,
+      0.3583
+     ],
+     "ja": "神経上膜",
+     "en": "epineurium",
+     "note": "神経の全体を包む、いちばん外の丈夫な結合組織。神経束の間も埋める。"
+    },
+    {
+     "at": [
+      0.7005,
+      0.4146
+     ],
+     "ja": "神経周膜",
+     "en": "perineurium",
+     "note": "神経束を1つずつ包む膜。血液と神経の間の関所（血液神経関門）になる。"
+    },
+    {
+     "at": [
+      0.6412,
+      0.4708
+     ],
+     "ja": "神経内膜",
+     "en": "endoneurium",
+     "note": "神経束の中で、軸索を1本ずつ包む細い結合組織。"
+    },
+    {
+     "at": [
+      0.7256,
+      0.425
+     ],
+     "ja": "血管",
+     "en": "blood vessels",
+     "note": "神経に栄養を送る細い血管（神経の血管）。神経上膜の中を通る。"
+    }
+   ]
   }
  }
 }

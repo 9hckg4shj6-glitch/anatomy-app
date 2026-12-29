@@ -12,12 +12,13 @@ import { fold, lookup } from "./search";
  * color は見出しの印（content/systems.json の系統の色）
  */
 export const ORGAN_GROUPS: { title: string; color: string; organs: string[] }[] = [
-  { title: "心臓と血管・リンパ", color: "#c8323c", organs: ["heart", "vessels", "lymph"] },
+  { title: "心臓と血管・リンパ", color: "#c8323c", organs: ["heart", "vessels", "head-vessels", "trunk-limb-vessels", "lymph"] },
   { title: "呼吸器と胸の中", color: "#6fa8dc", organs: ["nose", "pharynx", "larynx", "lung", "lung-segments", "pleura", "mediastinum"] },
   { title: "消化器と腹膜", color: "#d9965b", organs: ["mouth", "stomach", "liver", "intestine", "peritoneum", "diaphragms"] },
   { title: "泌尿器と生殖器", color: "#d4a514", organs: ["kidney", "renal", "male", "female", "breast"] },
-  { title: "神経と感覚器", color: "#e9c46a", organs: ["brain", "brain-base", "spinal-cord", "brachial-plexus", "plexuses", "eye", "ear"] },
-  { title: "関節", color: "#b7c7cc", organs: ["joint-types", "shoulder", "elbow", "hip", "knee"] },
+  { title: "内分泌腺", color: "#9b8ac4", organs: ["endocrine"] },
+  { title: "神経と感覚器", color: "#e9c46a", organs: ["brain", "brain-base", "spinal-cord", "brachial-plexus", "plexuses", "face", "eye", "ear"] },
+  { title: "骨と関節", color: "#b7c7cc", organs: ["skull", "spine", "joint-types", "shoulder", "elbow", "hip", "knee", "foot"] },
   { title: "局所の通り道", color: "#8f9aa6", organs: ["passages"] },
   { title: "皮膚・組織・発生", color: "#c48bb4", organs: ["skin", "tissues", "development"] },
 ];
