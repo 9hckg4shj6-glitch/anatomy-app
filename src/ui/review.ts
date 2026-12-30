@@ -89,6 +89,41 @@ export async function todayCounts(now = new Date()): Promise<{ review: number; f
   return { review: queue.length - fresh, fresh, finish: finish.length };
 }
 
+/** 今日の分: left はあと何問か、done はもう終えたか */
+export interface DayPlan {
+  left: number;
+  done: boolean;
+  /** 今日の復習で解いた数 */
+  answered: number;
+}
+
+/**
+ * 今日の分（docs/整理-2026-12-30.md）。1回の数（設定の「復習の1回の区切り」size）を1日の分とし、そこまで解いたら終わりにする。
+ * 前は20問解いても同じ「今日の復習 20問」がまた出て、毎日レッスンを進める人には「終わり」の日が来なかった。
+ * size が 0（全部）なら、出す問題が無くなるまで
+ */
+export function dayPlan(due: number, answered: number, size: number): DayPlan {
+  const left = Math.min(due, size ? Math.max(0, size - answered) : due);
+  return { left, done: answered > 0 && left === 0, answered };
+}
+
+/** 今日の分（出題の数 due は todayCounts の復習と新しい問題の合計） */
+export async function todayPlan(due: number, now = new Date()): Promise<DayPlan> {
+  const startOfDay = new Date(now);
+  startOfDay.setHours(0, 0, 0, 0);
+  const [learned, events] = await Promise.all([
+    db.learned.toArray(),
+    db.reviewEvents.where("reviewedAt").aboveOrEqual(startOfDay.toISOString()).filter((event) => event.source === "review").toArray(),
+  ]);
+  const inMain = partFilter(learned, startOfDay, "main");
+  return dayPlan(due, events.filter((event) => inMain(event.termId)).length, reviewSize());
+}
+
+const reviewSize = (): number => (REVIEW_SIZE_OPTIONS.includes(preferences.reviewSize) ? preferences.reviewSize : 0);
+
+/** 期限の来た復習がこの回数分より多くたまっていたら、今日の復習では新しい問題を出さない（たまった分を先に減らす） */
+const BACKLOG = 2;
+
 /** 仕上げの行（今日学んだ語の問題。やらなくてよい）。今日の画面・レッスンの終わり・復習の終わりで使う */
 export function finishRow(count: number): HTMLElement {
   return h("a", { class: "home-row-card finish-row", href: "#/review/finish" },
@@ -145,9 +180,16 @@ export async function review(ctx: AppContext, arg = ""): Promise<void> {
     await nothingToday(ctx);
     return;
   }
-  const limit = REVIEW_SIZE_OPTIONS.includes(preferences.reviewSize) ? preferences.reviewSize : 0;
-  if (arg === "now" || part === "finish") {
-    await session(ctx, { keep: () => true, limit, pending: new Set(), part });
+  const size = reviewSize();
+  if (part === "finish") {
+    await session(ctx, { keep: () => true, limit: size, pending: new Set(), part });
+    return;
+  }
+  if (arg === "now") {
+    // 今日の分の残りだけ。終えたあと（「もう少し解く」）は、もう1回分
+    const plan = await todayPlan(today.length);
+    const backlog = !!size && today.filter((item) => !item.isNew).length > size * BACKLOG;
+    await session(ctx, { keep: (item) => !backlog || !item.isNew, limit: size && !plan.done ? plan.left : size, pending: new Set(), part });
     return;
   }
   await session(ctx, await chooseReview(ctx, today));
@@ -175,7 +217,7 @@ function chooseReview(ctx: AppContext, today: QueueItem[]): Promise<Setup> {
   const ranges = new Set(rangeKeys);
   const kinds = new Set(kindKeys);
   let fresh = true;
-  let limit = REVIEW_SIZE_OPTIONS.includes(preferences.reviewSize) ? preferences.reviewSize : 0;
+  let limit = reviewSize();
   const manySizes = today.length > smallestReviewSize();
   let moreOpen = false;
   let note = "";
@@ -256,13 +298,12 @@ function chooseReview(ctx: AppContext, today: QueueItem[]): Promise<Setup> {
 }
 
 /**
- * 選んだ範囲を解く。1問ごとに出題を作り直す。まちがえた問題は新しい語なら1分後・覚えた語なら10分後に期限が来るので、
- * 回の中でもう一度出る。ほかに出す問題が無くなったら、まちがえてまだ正解していない問題を、期限を待たずに（20分先までのものを）出す。
+ * 選んだ範囲を解く。1問ごとに出題を作り直す。まちがえた問題は、決めた数を解いたあとに（数に入れずに）もう一度出す。
+ * 期限を待たずに（20分先までのものを）1回だけ。それでもまちがえたら、次の復習で早めに出る。前は20問で区切ると、まちがえた問題が出ないまま終わっていた
  */
 async function session(ctx: AppContext, setup: Setup): Promise<void> {
   ctx.fold(false);
   const { limit, pending } = setup;
-  const nextQueue = () => remaining(setup);
   let answered = 0;
   let correct = 0;
   /** まちがえた語・語根・項目と、その問い方（終わりの画面で、図鑑や語根の一覧へ） */
@@ -279,19 +320,20 @@ async function session(ctx: AppContext, setup: Setup): Promise<void> {
   });
   const inner = { ...ctx, signal: stop.signal };
   try {
-    for (let next = await nextQueue(); next.queue.length && (!limit || answered < limit); next = await nextQueue()) {
-      const { queue, again } = next;
+    for (let queue = await remaining(setup); queue.length && (!limit || answered < limit); queue = await remaining(setup)) {
       const item = queue[0];
       const total = limit ? Math.min(limit, answered + queue.length) : answered + queue.length;
-      const outcome = await askItem(inner, item, "review", `${again ? "もう一度 " : ""}${answered + 1} / ${total}`);
+      const outcome = await askItem(inner, item, "review", `${answered + 1} / ${total}`);
       answered++;
-      if (outcome === "correct") {
-        correct++;
-        pending.delete(cardOf(item));
-      } else {
+      if (outcome === "correct") correct++;
+      else {
         pending.add(cardOf(item));
         missed.set(item.termId, (missed.get(item.termId) ?? new Set()).add(facetLabels[item.facet]));
       }
+    }
+    const again = pending.size ? await retryQueue(setup) : [];
+    for (const [i, item] of again.entries()) {
+      if ((await askItem(inner, item, "review", `もう一度 ${i + 1} / ${again.length}`)) === "correct") pending.delete(cardOf(item));
     }
   } catch (error) {
     if (stop.signal.reason !== "stop") throw error;
@@ -300,12 +342,14 @@ async function session(ctx: AppContext, setup: Setup): Promise<void> {
   await finish(ctx, setup, answered, correct, missed);
 }
 
-/** 次に出す問題。期限の来たものが無ければ、まちがえてまだ正解していない問題を期限の前に（again） */
-async function remaining(setup: Setup): Promise<{ queue: QueueItem[]; again: boolean }> {
-  const queue = await todayQueue(new Date(), setup.keep, undefined, setup.part);
-  if (queue.length || !setup.pending.size) return { queue, again: false };
-  const ahead = await todayQueue(new Date(), (item) => setup.keep(item) && setup.pending.has(cardOf(item)), new Date(Date.now() + AHEAD_MS), setup.part);
-  return { queue: ahead, again: true };
+/** 次に出す問題（この回でまちがえた問題は、回の終わりに出すので除く） */
+function remaining(setup: Setup): Promise<QueueItem[]> {
+  return todayQueue(new Date(), (item) => setup.keep(item) && !setup.pending.has(cardOf(item)), undefined, setup.part);
+}
+
+/** この回でまちがえて、まだ正解していない問題（期限の前でも） */
+function retryQueue(setup: Setup): Promise<QueueItem[]> {
+  return todayQueue(new Date(), (item) => setup.keep(item) && setup.pending.has(cardOf(item)), new Date(Date.now() + AHEAD_MS), setup.part);
 }
 
 /** 復習の回の終わり: 正解の数、まちがえた語、続き（同じ範囲）・ほかの範囲・次のレッスン */
@@ -317,7 +361,7 @@ async function finish(ctx: AppContext, setup: Setup, answered: number, correct: 
   ctx.viewer.overview();
   ctx.hint("");
   const finishing = setup.part === "finish";
-  const [{ queue: rest }, others, learned, counts] = await Promise.all([
+  const [rest, others, learned, counts] = await Promise.all([
     remaining(setup),
     todayQueue(new Date(), (item) => !setup.keep(item), undefined, setup.part),
     db.learned.toArray(),
@@ -326,12 +370,16 @@ async function finish(ctx: AppContext, setup: Setup, answered: number, correct: 
   const next = nextLesson(learned);
   // 仕上げを終えて今日の復習が残っていれば今日の復習へ、今日の復習を終えて仕上げが残っていれば仕上げの行を出す
   const mainLeft = counts.review + counts.fresh;
+  const plan = await todayPlan(mainLeft);
+  // 今日の分を終えたら、残っていても「終わり」にする（続きは小さく「もう少し解く」）
+  const dayDone = !finishing && plan.done;
   // 「続ける」: 同じ範囲・問い方・区切りで続きから
   const again = h("button", {
     class: "primary", type: "button", onClick: () => void session(ctx, setup).catch((error) => {
       if (!ctx.signal.aborted) throw error;
     }),
-  }, `続ける（残り ${rest.length}問）`);
+  }, dayDone ? "もう少し解く" : `続ける（残り ${rest.length}問）`);
+  if (dayDone) again.className = "text-button";
   // ほかの範囲: 始めの画面からやり直す（今と同じアドレスなので、画面を作り直す）
   const otherLink = (className: string) => h("a", {
     class: className, href: "#/review", onClick: (event: Event) => {
@@ -352,22 +400,27 @@ async function finish(ctx: AppContext, setup: Setup, answered: number, correct: 
   };
   const name = finishing ? "仕上げ" : "今日の復習";
   showPanel(ctx,
-    h("h2", {}, rest.length ? `ここまでの${finishing ? "仕上げ" : "復習"}` : answered ? `${name}おわり` : `${name}はありません`),
+    h("h2", {}, dayDone ? "✓ 今日の分は終わりました" : rest.length ? `ここまでの${finishing ? "仕上げ" : "復習"}` : answered ? `${name}おわり` : `${name}はありません`),
     answered ? h("p", { class: "today-count" }, `${correct} / ${answered} 正解`) : "",
     answered ? h("p", {}, finishing
       ? "今日学んだ語は、明日から今日の復習に出ます。正解した問題は日をあけて、まちがえた問題は早めに出ます。"
-      : "正解した問題は日をあけて出ます。まちがえた問題は、新しい語なら1分後・覚えた語なら10分後に期限が来て、その回の終わりにもう一度出ます。") : "",
+      : "正解した問題は日をあけて、まちがえた問題は早めに、また出ます。") : "",
     missed.size ? h("h3", {}, "まちがえた語（タップでその語へ）") : "",
     missed.size ? h("div", { class: "chip-list" }, ...[...missed].map(([id, facets]) => missedLink(id, facets))) : "",
-    rest.length && others.length ? h("p", {}, otherLink("text-button")) : "",
-    !rest.length && !finishing && counts.finish ? finishRow(counts.finish) : "",
+    rest.length && others.length && !dayDone ? h("p", {}, otherLink("text-button")) : "",
+    dayDone && rest.length ? h("p", {}, again) : "",
+    (dayDone || !rest.length) && !finishing && counts.finish ? finishRow(counts.finish) : "",
     h("div", { class: "nav-row" },
-      ...(rest.length
+      ...(dayDone && next
+        ? [home("ghost-button"), h("a", { class: "primary", href: `#/learn/${next.id}` }, "次のレッスンへ")]
+        : dayDone
+        ? [home("primary")]
+        : rest.length
         ? [home("ghost-button"), again]
         : others.length
           ? [home("ghost-button"), otherLink("primary")]
           : finishing && mainLeft
-            ? [home("ghost-button"), h("a", { class: "primary", href: "#/review/now" }, `今日の復習へ（${mainLeft}問）`)]
+            ? [home("ghost-button"), h("a", { class: "primary", href: "#/review/now" }, "今日の復習へ")]
             : next && learned.length
               ? [home("ghost-button"), h("a", { class: "primary", href: `#/learn/${next.id}` }, "次のレッスンへ")]
               : [home("primary")]),
@@ -407,7 +460,7 @@ async function nothingToday(ctx: AppContext): Promise<void> {
     learned.length && newToday >= preferences.newPerDay
       ? h("p", { class: "muted" }, `今日の新しい問題（${preferences.newPerDay}問）は解き終えました。もっと解くときは、設定で1日の数を増やすか、「学ぶ」の演習で解けます。`)
       : "",
-    counts.review + counts.fresh ? h("p", {}, h("a", { href: "#/review/now" }, `今日の復習（${counts.review + counts.fresh}問）`)) : "",
+    counts.review + counts.fresh ? h("p", {}, h("a", { href: "#/review/now" }, "今日の復習へ")) : "",
     counts.finish ? finishRow(counts.finish) : "",
     h("div", { class: "nav-row" },
       h("a", { class: next ? "ghost-button" : "primary", href: "#/" }, "今日へ"),

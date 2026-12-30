@@ -398,14 +398,14 @@ const TAB_SCREENS: Record<GuideTab, string> = {
     <div class="gd-sheet"><p class="gd-kicker">今日の一手</p><div class="gd-btn">今日の復習 <b>12問</b><span>→</span></div><p class="gd-note">続きから<span data-exam>・骨学試験まで○日</span></p></div>`,
   study: `<div class="gd-pad"><p class="gd-title">学ぶ</p>
     <div class="gd-next"><small>次のレッスン</small><b>下肢の骨</b><span class="gd-btn gd-btn-sm">始める<span>→</span></span></div>
-    <ul class="gd-rows"><li><i style="--c:#c4663f"></i>すべてのレッスン</li><li><i style="--c:#b0453b"></i>臓器の図</li><li><i style="--c:#1f6f78"></i>演習</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験</li><li><i style="--c:#3a6ea5"></i>語源で単語</li><li><i style="--c:#5b8a3a"></i>語根カード</li></ul>
-    <p class="gd-kicker">しくみを体験</p><ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
+    <p class="gd-kicker">覚える</p><ul class="gd-rows"><li><i style="--c:#c4663f"></i>レッスン</li><li><i style="--c:#a07a3a"></i>骨学の学習</li><li><i style="--c:#b0453b"></i>臓器の図</li></ul>
+    <p class="gd-kicker">確かめる・分かる</p><ul class="gd-rows"><li><i style="--c:#1f6f78"></i>演習</li><li data-exam><i style="--c:#6a5a9e"></i>骨学試験</li><li><i style="--c:#7a4fb5"></i>しくみを体験</li></ul></div>`,
   look: `<div class="gd-pad"><p class="gd-title">調べる</p>
     <div class="gd-search">${svg(TAB_ICON.look)}<span>だいたい</span></div>
     <ul class="gd-rows gd-hits"><li><b>大腿骨</b><small lang="en">femur</small></li><li><b>大腿動脈</b><small lang="en">femoral artery</small></li><li><b>大腿四頭筋</b><small lang="en">quadriceps femoris</small></li></ul>
-    <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語</li><li><i style="--c:#c4663f"></i>系統から探す</li><li><i style="--c:#1f6f78"></i>図鑑（3Dをタップ）</li><li><i style="--c:#c8323c"></i>心電図</li></ul></div>`,
+    <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語</li><li><i style="--c:#c4663f"></i>系統から探す</li><li><i style="--c:#1f6f78"></i>3Dで探す</li><li><i style="--c:#b0453b"></i>図で探す</li></ul></div>`,
   play: `<div class="gd-pad"><p class="gd-title">遊ぶ</p>
-    <ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#c77a55"></i>胚の育ち</li><li><i style="--c:#4f7f8f"></i>男女の骨盤をくらべる</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul></div>`,
+    <ul class="gd-rows"><li><i style="--c:#c2493a"></i>からだの旅</li><li><i style="--c:#b8862b"></i>神経を切る</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li><li><i style="--c:#c8323c"></i>心電図</li><li><i style="--c:#c77a55"></i>胚の育ち</li><li><i style="--c:#4f7f8f"></i>男女の骨盤をくらべる</li></ul></div>`,
   model: `<div class="gd-stage">${spinImg("gd-spin gd-spin-sm")}</div>
     <div class="gd-sheet"><p class="gd-kicker">3D模型</p><ul class="gd-rows"><li><i style="--c:#1f6f78"></i>見る：タップで図鑑の説明</li><li><i style="--c:#ff7a1a"></i>自由に操作：隠す・取り外す</li><li><i style="--c:#c75b4f"></i>系統の濃さ・分解・断面</li></ul></div>`,
   records: `<div class="gd-pad"><p class="gd-title">記録</p>
@@ -670,7 +670,7 @@ const LOOK_STEPS: DemoStep[] = [
   },
   {
     title: "探し方いろいろ",
-    text: "字を入れる前の画面には、最近見た語・★を付けた語・系統から探す（骨格系・筋系などをレッスンごとに一覧で）・3Dで調べる（図鑑・臓器の図・動きの図鑑）が並びます。",
+    text: "字を入れる前の画面には、最近見た語・★を付けた語・系統から探す（骨格系・筋系などをレッスンごとに一覧で）・ほかの探し方（3Dで探す・図で探す・病気から探す）が並びます。",
     screen: `${topBar()}
       <div class="gd-pad">
         <p class="gd-title">調べる</p>
@@ -680,8 +680,8 @@ const LOOK_STEPS: DemoStep[] = [
         <ul class="gd-rows"><li><i style="--c:#c08a12"></i>★を付けた語（8）</li></ul>
         <p class="gd-label">系統から探す</p>
         <div class="gd-systems"><span style="--c:#e9dfc9">骨格系</span><span style="--c:#c75b4f">筋系</span><span style="--c:#c8323c">循環器系</span><span style="--c:#6fa8dc">呼吸器系</span><span style="--c:#d9965b">消化器系</span><span style="--c:#e9c46a">神経系</span></div>
-        <p class="gd-label">3Dで調べる</p>
-        <ul class="gd-rows"><li><i style="--c:#1f6f78"></i>図鑑</li><li><i style="--c:#b0453b"></i>臓器の図</li><li><i style="--c:#7a4fb5"></i>動きの図鑑</li></ul>
+        <p class="gd-label">ほかの探し方</p>
+        <ul class="gd-rows"><li><i style="--c:#1f6f78"></i>3Dで探す</li><li><i style="--c:#b0453b"></i>図で探す</li><li><i style="--c:#3f8f6b"></i>病気から探す</li></ul>
       </div>`,
   },
 ];
@@ -775,7 +775,7 @@ export const modelDemo = (signal: AbortSignal): HTMLElement => stepDemo(MODEL_ST
 const ORGAN_STEPS: DemoStep[] = [
   {
     title: "臓器を選ぶ",
-    text: "臓器の図は「学ぶ」と「調べる › 3Dで調べる」から。心臓と血管・呼吸器・消化器・泌尿器と生殖器・神経と感覚器・関節・皮膚と組織と発生に分かれて並びます。見たい図がどの臓器にあるか分からなければ、上の欄で図や部位の名前を探すか「すべての図」から。",
+    text: "臓器の図は「学ぶ」と「調べる › 図で探す」から。心臓と血管・呼吸器・消化器・泌尿器と生殖器・神経と感覚器・関節・皮膚と組織と発生に分かれて並びます。見たい図がどの臓器にあるか分からなければ、上の欄で図や部位の名前を探すか「すべての図」から。",
     screen: `${topBar("学ぶ")}
       <div class="gd-pad">
         <p class="gd-title">臓器の図</p>
@@ -881,7 +881,7 @@ const motionCaption = (name: string, look: string, at: number, run = false, poin
 const MOTION_STEPS: DemoStep[] = [
   {
     title: "動きを選ぶ",
-    text: "動きの図鑑は「調べる › 3Dで調べる」から。臓器の図の心臓・肺などの「動きで見る」からも開けます。呼吸・心臓の拍動と心周期・刺激伝導系と心電図・肺循環と体循環の4つです。",
+    text: "動きの図鑑は「遊ぶ」から。臓器の図の心臓・肺などの「動きで見る」からも開けます。呼吸・心臓・循環・嚥下などの臓器の動きと、腕・脚・首などの関節と筋の動きがあります。",
     screen: `${topBar("調べる")}
       <div class="gd-pad">
         <p class="gd-title">動きの図鑑</p>

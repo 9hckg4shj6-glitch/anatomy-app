@@ -113,7 +113,7 @@ async function top(ctx: AppContext): Promise<void> {
   ));
 }
 
-/** ほかの学び方（レッスンとは別に、読むだけ・4択だけ）。2枚の札を横に並べる */
+/** ほかの学び方（読むだけ・4択だけ）と、骨の続き（骨の部位まで覚えるレッスン・覚えた骨が並ぶ標本）。2枚ずつの札で */
 function otherWays(): HTMLElement {
   const tile = (href: string, mark: string, title: string, sub: string) => h("a", { class: "ost-way", href },
     h("span", { class: "ost-way-mark", "aria-hidden": "true" }, mark),
@@ -121,7 +121,10 @@ function otherWays(): HTMLElement {
   return h("section", { class: "ost-ways", "aria-label": "ほかの学び方" },
     tile("#/osteology/bones", "説", "骨の説明", `${Object.keys(boneGuides).length}語を読む`),
     // 骨の名前の日本語と英語を結ぶ4択（骨の説明の一覧と同じ骨）
-    tile("#/osteology/english", "英", "日英クイズ", "骨の名前を4択で"));
+    tile("#/osteology/english", "英", "日英クイズ", "骨の名前を4択で"),
+    // 骨の部位（目印）まで覚える続きと、覚えた骨の進み具合
+    tile("#/lessons/skeletal", "部", "骨の部位まで", "骨格系のレッスン"),
+    tile("#/specimen", "標", "わたしの標本", "覚えた骨が並ぶ"));
 }
 
 /** 今やること（1つ）。題（太字）と、その下に何をするかと大きさ */

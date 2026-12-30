@@ -1,6 +1,6 @@
 import "./styles.css";
 import "./polish.css";
-import { isPlateUnit, loadModelIndex, organOfLesson, systemById } from "./content";
+import { isPlateUnit, loadModelIndex, organById, organOfLesson, systemById, termById } from "./content";
 import { courseLesson, isBeginner } from "./course";
 import { loadPreferences } from "./settings";
 import { canUseExam, loadProfile, profileOnLaunch } from "./profile";
@@ -16,7 +16,7 @@ import { home } from "./ui/home";
 import { lesson } from "./ui/lesson";
 import { lessons } from "./ui/lessons";
 import { modelScreen } from "./ui/model";
-import { look } from "./ui/look";
+import { look, typeOnOpen } from "./ui/look";
 import { clinicalScreen } from "./ui/clinical";
 import { records } from "./ui/records";
 import { playHub } from "./ui/play";
@@ -37,6 +37,9 @@ import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-versio
 import { hideSplash, watchTheme } from "./theme";
 import { startPhraseBreaks } from "./phrase";
 import { watchFigureLinks } from "./ui/figure-grow";
+import { visit, type Place } from "./trail";
+import { experienceTitle } from "./experiences";
+import { appendTermFooter } from "./ui/term-footer";
 
 // 画面の明るさ（設定の「画面の明るさ」。端末に合わせるときは端末の切りかえも追う）
 watchTheme();
@@ -71,21 +74,22 @@ const TABS: Record<string, [label: string, href: string]> = {
 };
 const TAB_OF: Record<string, string> = {
   study: "study", lessons: "study", learn: "study", drill: "study", exam: "study", osteology: "study", roots: "study", etym: "study", organs: "study", print: "study", trace: "study",
-  look: "look", explore: "look", ecg: "look", clinical: "look",
-  play: "play", journey: "play", cut: "play", motions: "play", embryo: "play", pelvis: "play",
+  look: "look", explore: "look", clinical: "look",
+  play: "play", ecg: "play", journey: "play", cut: "play", motions: "play", embryo: "play", pelvis: "play",
   model: "model",
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
 };
-/**
- * 使い方（#/guide）は、どのタブからも上の帯の「使い方」で開くので、開いたときのタブのまま（タブの印と「‹」の戻り先）。
- * アドレスから直に開いたときは設定（設定の下に「使い方」がある）
- */
-let guideTab = "settings";
-/** 設定（上の帯の歯車）は、開いたときのタブへ「‹」で戻る。アドレスから直に開いたときは今日 */
-let settingsTab = "today";
+/** 通ってきた道。「‹」は、決まったタブではなく来た画面へ戻る（src/trail.ts） */
+let trail: Place[] = [];
 /** タブの一番上の画面（上の帯は名前だけ） */
 const TAB_ROOTS = new Set(["", "study", "look", "play", "model", "records", "start"]);
+/** 3Dを使わない一覧・読む画面（iPad・PC で幅いっぱいに） */
+function isWide(name: string, arg: string): boolean {
+  if (name === "clinical" || name === "look" || name === "play") return true;
+  if (name === "organs") return !organById.has(arg.split("/")[0]);
+  return (name === "motions" || name === "journey") && !arg;
+}
 /** タブを隠す画面（解いている間・はじめに。上の帯の「‹」で戻る） */
 const NO_TABS = new Set(["learn", "review", "start"]);
 
@@ -94,20 +98,50 @@ const brandBack = brand.querySelector<HTMLElement>(".brand-back")!;
 const tabbar = document.getElementById("tabbar")!;
 const settingsLink = document.querySelector<HTMLAnchorElement>(".topbar-settings")!;
 
+/** 調べるの「系統から探す」（#/look/<系統ID>）の系統 */
+const lookSystemOf = (name: string, hash: string) => (name === "look" ? systemById.get(hash.split("/")[2] ?? "") : undefined);
+
+/** 戻るボタンに出す、その画面の名前（図鑑は語の名前、臓器の図は臓器の名前） */
+function placeLabel(name: string, hash: string): string {
+  const id = hash.split("/")[2] ?? "";
+  if (name === "explore" || name === "cut") return termById.get(id)?.ja ?? PAGES[name][0];
+  if (name === "organs" && organById.has(id)) return `${organById.get(id)!.ja}の図`;
+  if (name === "motions" || name === "journey") return experienceTitle(`${name[0]}:${id}`) ?? PAGES[name][0];
+  return lookSystemOf(name, hash)?.ja ?? PAGES[name]?.[0] ?? TABS.today[0];
+}
+
+/** 一覧と、その中の1つ（臓器・動きなど）が別の画面のもの。中の1つからの「‹」は一覧へ戻る */
+const isItem = (name: string, hash: string): boolean => {
+  const id = hash.split("/")[2] ?? "";
+  if (name === "organs") return organById.has(id);
+  return !!id && (name === "motions" || name === "journey" || name === "cut");
+};
+
+function placeOf(name: string, hash: string): Place {
+  return { key: lookSystemOf(name, hash) ? "look:system" : !PAGES[name] ? "" : isItem(name, hash) ? `${name}:item` : name, hash: hash || "#/", label: placeLabel(name, hash) };
+}
+
+const isRoot = (name: string, hash: string) => !PAGES[name] || (TAB_ROOTS.has(name) && !lookSystemOf(name, hash));
+
 /**
- * 上の帯と下のタブ: タブの一番上の画面では名前だけ、ほかのページでは「‹ タブの名前」とページの名前
- * （一覧より奥にいれば、名前を押すと一覧へ戻る）。今いるタブに印を付ける
+ * 上の帯と下のタブ: タブの一番上の画面では名前だけ、ほかのページでは「‹ 来た画面の名前」とページの名前
+ * （一覧より奥にいれば、名前を押すと一覧へ戻る）。来たタブに印を付ける
  */
 function showCrumbs(name: string): void {
   const page = PAGES[name];
-  // 設定そのものは「‹ 開いたときのタブ」と「設定」。出典・使い方（設定から）は「‹ 設定」
-  const tab = name === "guide" ? guideTab : name === "settings" ? settingsTab : TAB_OF[name] ?? "today";
-  const inSettings = name === "settings" || tab === "settings";
+  // 来た画面（アドレスから直に開いたときは、その画面のあるタブ。設定そのものは今日）
+  const from = trail.at(-2);
+  const home = TAB_OF[name] ?? "today";
+  const [tabLabel, tabHref] = from ? [from.label, from.hash] : TABS[name === "settings" ? "today" : home];
+  // 印を付けるタブは、道の始まりのタブ（今日から開いた図鑑は今日のまま）
+  const start = trail[0] ? trail[0].key.split(":")[0] : name;
+  const tab = TAB_OF[start] ?? "today";
+  const inSettings = home === "settings" && (name === "settings" || trail.length < 2 || trail.some((item) => item.key === "settings"));
   if (inSettings) settingsLink.setAttribute("aria-current", "page");
   else settingsLink.removeAttribute("aria-current");
-  // 調べるの「系統から探す」（#/look/<系統ID>）は、上の帯を「‹ 調べる」と系統の名前に
-  const lookSystem = name === "look" ? systemById.get(location.hash.split("/")[2] ?? "") : undefined;
-  const root = (TAB_ROOTS.has(name) && !lookSystem) || !page;
+  // 調べるの「系統から探す」（#/look/<系統ID>）は、上の帯を系統の名前に
+  const lookSystem = lookSystemOf(name, location.hash);
+  const root = isRoot(name, location.hash);
   document.body.classList.toggle("at-home", root);
   // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）。
   // 日英クイズ（#/osteology/english）は解いている間だけ画面の側で隠す（src/ui/osteology-english.ts）
@@ -116,7 +150,6 @@ function showCrumbs(name: string): void {
     if (link.dataset.tab === tab && !inSettings) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
-  const [tabLabel, tabHref] = TABS[tab];
   brand.href = tabHref;
   brandBack.textContent = tabLabel;
   brand.setAttribute("aria-label", `${tabLabel}へ`);
@@ -132,8 +165,10 @@ function showCrumbs(name: string): void {
   }
   const [title, href] = plateLesson(name) ?? page;
   const atIndex = location.hash === href || location.hash === `${href}/`;
-  crumbs.replaceChildren(atIndex
-    ? h("span", { class: "crumb", "aria-current": "page" }, title)
+  // 一覧から開いた1つなら「‹ 臓器の図」と並ぶので、ページの名前にはその1つの名前を
+  const single = from?.hash === href && isItem(name, location.hash);
+  crumbs.replaceChildren(atIndex || single
+    ? h("span", { class: "crumb", "aria-current": "page" }, single ? placeLabel(name, location.hash) : title)
     : h("a", { class: "crumb", href }, title));
   document.title = `${title} - ${APP_NAME}`;
 }
@@ -196,6 +231,22 @@ document.addEventListener("keydown", (event) => {
     if (search) search.focus();
     else location.hash = "#/look";
   }
+});
+
+// 虫めがね: 押した人は打つつもりなので、調べるを開いてすぐ打てるように。iPhone は押したその場で欄を選ばないと
+// キーボードが出ないので、見えない欄を先に選んでおき、画面ができたら検索欄へ移す（src/ui/look.ts）
+document.querySelector<HTMLAnchorElement>(".topbar-search")!.addEventListener("click", (event) => {
+  const search = document.querySelector<HTMLInputElement>("#panel .look > .search");
+  if (search) {
+    event.preventDefault();
+    search.focus();
+    return;
+  }
+  const holder = h("input", { class: "visually-hidden", type: "text", "aria-hidden": "true", tabindex: "-1" });
+  document.body.append(holder);
+  holder.focus({ preventScroll: true });
+  setTimeout(() => holder.remove(), 1500);
+  typeOnOpen();
 });
 
 // 新しい版が届いたら（Service Worker が入れかわったら）、見るだけの画面（ホーム・臓器の図・図鑑・レッスン一覧など）にいるときか、
@@ -261,12 +312,17 @@ async function boot(): Promise<void> {
   let controller = new AbortController();
   /** 今の画面のアドレスと、離れるときに確かめる文（レッスンの途中） */
   let currentHash = location.hash;
+  /** 離れる画面のアドレス。画面の中で変わったもの（図鑑で選び直した語など）は currentHash に入らないので、hashchange から受け取る */
+  let leftHash = "";
   let leaveWarning: string | null = null;
   /** 同じ画面の中の移動（図鑑で語を選んだあと「戻る」など）を、画面を作り直さずに受ける */
   let stayHandler: ((arg: string) => boolean) | null = null;
   let currentName = "";
-  /** 1回でも画面を開いたか（使い方を直に開いたときと、今日から開いたときを分ける） */
-  let routed = false;
+  /** 下のタブを押して移ったか（そのときは、前の続きではなく画面の頭から） */
+  let viaTab = false;
+  tabbar.addEventListener("click", () => (viaTab = true));
+  // スクロールの位置は自分で戻す（ブラウザに任せると、画面を作る前に動いてしまう）
+  history.scrollRestoration = "manual";
   /** "#/exam/a/list" → ["exam", "a/list"]（2段目からは arg にまとめる） */
   const parseHash = (): [string, string] => {
     const [, name = "", ...rest] = location.hash.split("/");
@@ -278,9 +334,13 @@ async function boot(): Promise<void> {
       location.reload();
       return;
     }
+    // 離れる画面のアドレス（図鑑で語を選び直したときなど、画面の中で変わったもの）とスクロールの位置を覚えておく
+    const left = trail.at(-1);
+    if (left) Object.assign(left, placeOf(currentName, leftHash || currentHash), { scroll: Math.max(window.scrollY, panel.scrollTop) });
     controller.abort("navigate");
     controller = new AbortController();
     currentHash = location.hash;
+    leftHash = "";
     leaveWarning = null;
     stayHandler = null;
     const ctx: AppContext = {
@@ -330,22 +390,19 @@ async function boot(): Promise<void> {
     // 読めなくても（オフラインでまだ保存していないなど）ほかの画面は開く
     if (canUseExam()) await loadExam().catch((error: unknown) => console.warn("骨学試験を読めませんでした", error));
     if (ctx.signal.aborted) return;
-    // 使い方は、開いたときのタブのまま（同じ使い方の中で章を移るときは変えない。アドレスから直に開いたときは設定）
-    if (name === "guide" && (currentName !== "guide" || !routed)) guideTab = routed ? TAB_OF[currentName] ?? "today" : "settings";
-    // 設定は、設定の中（出典・設定から開いた使い方）から戻ってきたときは戻り先を変えない
-    if (name === "settings" && currentName !== "settings") {
-      const from = !routed ? "today" : currentName === "guide" ? guideTab : TAB_OF[currentName] ?? "today";
-      if (from !== "settings") settingsTab = from;
-    }
-    routed = true;
+    const before = trail;
+    trail = visit(trail, placeOf(name, location.hash), isRoot(name, location.hash));
+    // 前にいた画面へ戻ったなら、離れたときの所まで送る
+    const scroll = !viaTab && before.length > trail.length ? trail.at(-1)?.scroll ?? 0 : 0;
+    viaTab = false;
     currentName = name;
     // 今日（ホーム）は3Dの人体を大きく、境目のつまみは出さない。回る人体が主役なので向きの目印も出さない。
     // はじめに（名前・所属など）も3Dは飾りなので、向きの目印と「3Dを大きく」は出さない
     layout.classList.toggle("is-home", !PAGES[name]);
     layout.classList.toggle("is-start", name === "start");
     layout.classList.toggle("is-model", name === "model");
-    // 臨床知識は3Dを使わない読む画面なので、iPad・PC でも3Dを隠して広く使う（styles.css の .layout.is-reading）
-    layout.classList.toggle("is-reading", name === "clinical");
+    // 3Dを使わない読む画面・選ぶ画面（臨床知識・調べる・遊ぶ・臓器の図などの一覧）は、iPad・PC でも3Dを隠して広く使う（styles.css の .layout.is-reading）
+    layout.classList.toggle("is-reading", isWide(name, arg));
     // 動きの図鑑は3Dの中に字幕・札・向きの目印があるので、スマホでは3Dを高めに（styles.css の .layout.is-motion）
     // 心電図はモニター（#/ecg・#/ecg/monitor）・電気の向き・電極の貼り方が3Dの画面
     const ecg3d = name === "ecg" && (arg === "" || /^(vector|electrodes|monitor|drill)/.test(arg));
@@ -401,6 +458,12 @@ async function boot(): Promise<void> {
       // 公開を止めている画面（npm run dev:held のときだけ。src/held.ts）
       else if (held?.screens[name]) await held.screens[name](ctx, arg);
       else await home(ctx);
+      if (ctx.signal.aborted) return;
+      appendTermFooter(ctx, name, arg);
+      if (scroll) {
+        panel.scrollTop = scroll;
+        window.scrollTo(0, scroll);
+      }
     } catch (error) {
       if (ctx.signal.aborted) return; // 途中で別の画面へ移った
       console.error(error);
@@ -422,7 +485,7 @@ async function boot(): Promise<void> {
     if ((["", "study", "records", "progress", "specimen"].includes(currentName) || /^#\/osteology\/?$/.test(location.hash)) && !leaveWarning) void route();
   });
 
-  window.addEventListener("hashchange", () => {
+  window.addEventListener("hashchange", (event) => {
     // やめないときは、アドレスだけ元に戻して今の画面を続ける（replaceState では hashchange は起きない）
     const [name, arg] = parseHash();
     if (name === currentName && stayHandler?.(arg)) {
@@ -434,6 +497,7 @@ async function boot(): Promise<void> {
       history.replaceState(null, "", currentHash || "#/");
       return;
     }
+    leftHash = event.oldURL.includes("#") ? event.oldURL.slice(event.oldURL.indexOf("#")) : "";
     void route();
   });
   // 起動画面は最初の画面を描き終えたら消す。3Dの読み込みを待つ画面（レッスンなど）は、欄の「読み込み中…」を見せた方が待っていると分かるので、長くても 1.2秒で

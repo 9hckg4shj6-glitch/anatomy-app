@@ -152,7 +152,7 @@ export async function specimenScreen(ctx: AppContext): Promise<void> {
       h("p", { class: "home-note" }, state.bones
         ? "レッスンで覚えた骨だけが標本台に並びます。日がたって忘れかけた骨は色があせるので、手入れ（その骨の復習）をしましょう。骨を押すと名前が出ます。"
         : "まだ骨がありません。骨のレッスンで覚えた骨から、1本ずつ標本台に立っていきます。"),
-      state.reachable < SPECIMEN_TOTAL ? h("p", { class: "home-note" }, `今のコースで並べられるのは ${state.reachable}本です（詳細コースで ${SPECIMEN_TOTAL}本すべて）。コースに無い骨は、まとめた語（頚椎・手根骨など）を覚えると並びます。`) : "",
+      state.reachable < SPECIMEN_TOTAL ? h("p", { class: "home-note" }, `今のコースで並べられるのは ${state.reachable}本です（コース「すべての語」で ${SPECIMEN_TOTAL}本すべて）。コースに無い骨は、まとめた語（頚椎・手根骨など）を覚えると並びます。`) : "",
     ),
     completedAt ? completeCard(completedAt, state.reachable, justCompleted) : "",
     !state.bones ? firstStep() : "",
@@ -233,7 +233,7 @@ function completeCard(at: string, total: number, now: boolean): HTMLElement {
     h("span", {}, `${date.getFullYear()}年${date.getMonth() + 1}月${date.getDate()}日`),
     h("span", { class: "home-note" }, total >= SPECIMEN_TOTAL
       ? "全身の骨格が組み上がりました。今日は記念日です。あとは色をあせさせないよう、ときどき手入れを。"
-      : isDetail() ? "" : "今のコースの骨がそろいました。詳細コースにすると、残りの骨も並べられます。"),
+      : isDetail() ? "" : "今のコースの骨がそろいました。コースを「すべての語」にすると、残りの骨も並べられます。"),
   );
 }
 

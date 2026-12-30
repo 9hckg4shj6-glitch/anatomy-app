@@ -1100,7 +1100,7 @@
       ],
       "terms": [
         {
-          "id": "carpal-bones", "ja": "手根骨", "yomi": "しゅこんこつ", "en": "carpal bones", "enAlt": ["carpals", "carpus"], "la": "ossa carpi",
+          "id": "carpal-bones", "ja": "手根骨", "jaAlt": ["手首の骨"], "yomi": "しゅこんこつ", "en": "carpal bones", "enAlt": ["carpals", "carpus"], "la": "ossa carpi",
           "parts": ["scaphoid", "lunate", "triquetral", "pisiform", "trapezium", "trapezoid", "capitate", "hamate"], "level": 1,
           "kanji": "手根＝手首（手の根もと）",
           "etym": "carpal ← ギリシャ語 karpos「手首」",

@@ -117,11 +117,15 @@ export async function lessons(ctx: AppContext, systemId = ""): Promise<void> {
       ));
     }));
     const groups = [...new Set(list.map((unit) => unit.group))];
+    // 骨は、骨学の学習（骨そのものを大きい順に）と、ここ（骨の部位まで）の2つがあるので、どちらからかを書く
+    const bones = id === "skeletal"
+      ? h("a", { class: "home-row-card lessons-first", href: "#/osteology" }, h("span", { class: "home-row-label" }, "はじめてなら"), h("span", { class: "home-row-title" }, "骨学の学習から"))
+      : h("span", { hidden: true });
     const plates = plateCount(id);
     const plateNote = h("p", { class: "muted lessons-note", hidden: !plates },
       `平面図で覚える${plates}レッスン（組織・発生・臓器の中など）は `, h("a", { href: "#/organs" }, "臓器の図"), " の中で学びます。");
-    if (!groups[0]) return [card, path(list), plateNote];
-    return [card, ...groups.map((group) => {
+    if (!groups[0]) return [card, bones, path(list), plateNote];
+    return [card, bones, ...groups.map((group) => {
       const inGroup = list.filter((unit) => unit.group === group);
       const key = `${id}/${group}`;
       const finished = inGroup.filter((unit) => doneOf(unit) === unit.terms.length).length;

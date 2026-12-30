@@ -300,7 +300,7 @@ body { padding-bottom: var(--tabbar); }
 .panel { padding: 16px calc(16px + var(--safe-right)) calc(48px + var(--safe-bottom)) calc(16px + var(--safe-left)); background: var(--bg); }
 /* 説明の文字の大きさ（設定。src/settings.ts の applyTextSize）。3Dはそのまま */
 .panel > * { zoom: var(--panel-zoom, 1); }
-.panel h2 { font-size: 18px; margin: 18px 0 10px; display: flex; align-items: center; gap: 8px; }
+.panel h2 { font-size: 22px; margin: 14px 0 10px; display: flex; align-items: center; gap: 8px; }
 .panel h3 { font-size: 16px; margin: 18px 0 8px; }
 .muted { color: var(--muted); font-size: 14px; }
 
@@ -2658,18 +2658,7 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
 .cut-score-count b { font-size: 40px; font-weight: 800; }
 .cut-score-count span { color: var(--muted); font-size: 16px; font-weight: 700; }
 .cut-score + .set-group, .cut-score ~ .nav-row { margin-top: 4px; }
-/* 語のカードの入口 */
-.term-cut-link {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin-top: 12px; padding: 10px 12px; border: 1px solid var(--warm-line); border-radius: 12px;
-  background: var(--warm-tint); color: var(--ink); font-size: 14px; font-weight: 600; text-decoration: none;
-}
-.term-cut-link small { margin-left: auto; color: var(--muted); font-size: 12px; font-weight: 500; }
-/* 語が出てくる体験（動きの図鑑・からだの旅・心電図・骨学の学習・胚の育ち）への道。語のカードでは1枚にまとめて行で、調べるでは結果の行で */
-.term-exp { margin-top: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
-.term-exp-link { display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 7px 12px; color: var(--ink); font-size: 14px; text-decoration: none; }
-.term-exp-link + .term-exp-link { border-top: 1px solid var(--line); }
-.term-exp-title { flex: 1 1 auto; min-width: 0; font-weight: 600; line-height: 1.4; }
-.term-exp-link small { flex: none; color: var(--muted); font-size: 12px; }
+/* 調べるの結果の、体験の印 */
 .term-exp-mark {
   flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; font-size: 13px; line-height: 1;
   color: var(--ink); background: color-mix(in srgb, var(--item, #888) 22%, var(--surface));
@@ -2749,7 +2738,7 @@ button.look-more-row { width: 100%; border: 0; background: none; font-family: in
 .stage-tag.goal { outline: 2px solid #9fe0b0; outline-offset: 1px; }
 /* スマホ: 旅の間は3Dの欄を高く（帯の下でも模型が見えるように）。帯と選択肢は小さめに */
 @media (max-width: 767px) {
-  .layout:has(.journey-bar) { --stage-default: 68svh; }
+  .layout:has(.journey-bar) { --stage-default: 58svh; }
   .journey-bar { padding: 7px 9px 8px; }
   .journey-bar-head b { font-size: 14px; }
   .journey-why { font-size: 12.5px; -webkit-line-clamp: 2; }
@@ -3657,3 +3646,86 @@ body.motion-names-none .stage-tag { display: none; }
 @media (hover: hover) { .showcase-card:hover b { color: var(--accent); } }
 .showcase-card:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 12px; }
 @media (pointer: fine) { .showcase-list { scrollbar-width: thin; } .showcase-list::-webkit-scrollbar { display: block; height: 8px; } }
+
+/* ===== 整理（2026-12-30。docs/整理-2026-12-30.md）: つながり・学ぶの分け方・一覧の広さ・戻る ===== */
+/* つながり: 語から行ける所を、同じ形の行（左に種類・右に題・›）で。部位・支配神経などの開く行（details）も同じ見た目 */
+.term-links { margin-top: 16px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); overflow: hidden; }
+.term-links-title { margin: 0; padding: 10px 14px 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.06em; color: var(--muted); }
+.term-links .link-row { border-top: 1px solid var(--line); }
+.term-links .link-label { width: 6.4em; max-width: none; line-height: 1.35; }
+.term-links .link-text { flex: 1; font-weight: 600; }
+.link-go { display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 7px 14px; color: var(--ink); text-decoration: none; }
+.link-go::after { content: "›"; margin-left: auto; font-size: 18px; color: var(--chev); }
+.link-title { flex: 1; min-width: 0; font-size: 14px; font-weight: 600; line-height: 1.45; }
+.link-go:active { background: color-mix(in srgb, var(--ink) 5%, transparent); }
+@media (hover: hover) { .link-go:hover .link-title { color: var(--accent); } }
+.term-outside { font-size: 13px; }
+
+.lessons-first { grid-template-columns: auto minmax(0, 1fr) auto; margin-top: 8px; }
+@media (max-width: 767px) { .look-system-count small { display: none; } } /* 狭い画面では系統の名前を切らない */
+
+/* 図鑑の語の画面: ときどき使うもの（3Dの見せ方・系統からの一覧）はたたむ */
+.explore-more { margin-top: 12px; }
+.explore-more > summary {
+  display: flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); font-size: 14px; font-weight: 700; cursor: pointer; list-style: none;
+}
+.explore-more > summary::-webkit-details-marker { display: none; }
+.explore-more > summary::after { content: "›"; margin-left: auto; font-size: 18px; font-weight: 400; color: var(--chev); rotate: 90deg; }
+.explore-more[open] > summary::after { rotate: -90deg; }
+.explore-more > summary .muted { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
+.explore-looks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.explore-looks > * { flex: 1 1 40%; }
+.explore-all { margin-top: 22px; }
+.explore-all.is-only { margin-top: 0; }
+.explore-all.is-only > summary { display: none; }
+.explore-all > .explore-list { margin-top: 10px; }
+.nav-row > .practice-term, .nav-row:has(> .practice-term) > .ghost-button { flex: 1 1 0; width: auto; margin-top: 0; padding-inline: 8px; }
+
+/* 学ぶ: ときどき使う学び方は、小さな札で2列に */
+.way-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.way-tiles > li { display: grid; }
+.way-tile {
+  display: grid; grid-template-columns: 30px minmax(0, 1fr); align-content: center; align-items: center; column-gap: 10px; min-height: 64px; padding: 10px 12px;
+  border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.way-tile .home-item-icon { grid-row: 1 / 3; width: 30px; height: 30px; border-radius: 9px; }
+.way-tile .home-item-icon svg { width: 18px; height: 18px; }
+.way-tile-title { font-size: 14px; font-weight: 700; }
+.way-tile-sub { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.way-tile.locked .home-item-icon { filter: grayscale(1); opacity: 0.6; }
+.way-tile.locked .way-tile-title { color: var(--muted); }
+.way-tile:active { background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
+@media (hover: hover) { .way-tile:hover { border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); } }
+
+/* しくみの画面の終わりの「ここに出てくる語」 */
+.term-footer { margin-top: 18px; padding: 16px; }
+.panel .term-footer h3 { margin: 0 0 10px; font-size: 15px; }
+.term-footer .chip { display: inline-flex; align-items: center; gap: 4px; text-decoration: none; color: var(--ink); }
+.term-footer-done { color: var(--ok); font-weight: 800; }
+.term-footer > .ghost-button { display: flex; align-items: center; justify-content: center; margin-top: 12px; text-decoration: none; }
+/* .home（まん中に寄せた幅）の画面では、それに幅を合わせる */
+.home + .term-footer { max-width: 520px; margin-inline: auto; }
+
+/* 文の中の行き先のリンクも、指で押せる高さに */
+.text-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+@media (pointer: coarse) { .footer-link a, .pelvis-links a, .journey-link a, .embryo-plates a { display: inline-flex; align-items: center; flex-wrap: wrap; min-height: 44px; } }
+
+/* 戻るボタンの名前（来た画面の名前。長い語は省く） */
+body:not(.at-home) .brand { min-width: 0; max-width: 11.5em; flex: 0 1 auto; }
+.brand-back { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* 上の帯は1行のまま（文節の改行の印 src/phrase.ts は使わない） */
+.topbar wbr { display: none; }
+@media (max-width: 767px) {
+  body:not(.at-home) .brand { max-width: 9.5em; }
+  body:not(.at-home) .brand-mark { display: none; } /* 戻る先と今の画面の名前を、どちらも切らずに出す */
+  .panel { padding-bottom: calc(16px + var(--safe-bottom)); } /* 下の帯の上に何も無い余白を残さない */
+}
+
+/* iPad・PC: 3Dを使わない一覧（調べる・遊ぶ・臓器の図・動きの図鑑・からだの旅）は画面を広く使う */
+@media (min-width: 768px), (orientation: landscape) and (max-height: 540px) {
+  .layout.is-reading .home { max-width: 960px; }
+  .layout.is-reading .look-systems { grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); }
+  .layout.is-reading .organ-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
+  .layout.is-reading .journey-card { max-width: 760px; }
+}

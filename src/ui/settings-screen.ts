@@ -258,7 +258,7 @@ function settingRows(render: () => void): (HTMLElement | string)[] {
     group("学ぶ問い方", {},
       card(...kindRows),
       studyNote,
-      foot(`レッスンと復習で出す問題の種類です。初めの3つで十分で、慣れたら足します。外した問い方は出なくなりますが、記録は残ります（戻せば続きから）。${beginner ? "初心者モードでは、筋の起始・停止・神経・作用と孔・溝を通るものは出しません。" : ""}${beginner ? "語根カード" : extras}の問題は、ここでは変わりません。`),
+      foot(`レッスンと復習で出す問題の種類です。初めの3つで十分で、慣れたら足します。外した問い方は出なくなりますが、記録は残ります（戻せば続きから）。${beginner ? "「はじめての解剖」では、筋の起始・停止・神経・作用と孔・溝を通るものは出しません。" : ""}${beginner ? "語根カード" : extras}の問題は、ここでは変わりません。`),
     ),
     group("学び方", {},
       card(
@@ -267,8 +267,8 @@ function settingRows(render: () => void): (HTMLElement | string)[] {
             await setPreference("newPerDay", value);
             reviewed();
           }), true),
-        row("復習の1回の区切り", "復習を始めるときにも選べます",
-          segmented("復習の1回の区切り", REVIEW_SIZE_OPTIONS.map((n) => ({ value: n, label: n ? `${n}問` : "全部" })), preferences.reviewSize,
+        row("今日の復習の数", "ここまで解いたら、今日の分は終わり",
+          segmented("今日の復習の数", REVIEW_SIZE_OPTIONS.map((n) => ({ value: n, label: n ? `${n}問` : "全部" })), preferences.reviewSize,
             (value) => setPreference("reviewSize", value)), true),
         toggleRow("正解したら自動で次の問題へ", "1.5秒で進みます。まちがえたときは止まります", preferences.autoNext, (value) => setPreference("autoNext", value)),
         toggleRow("英語の発音を自動で鳴らす", "切っていても 🔊 を押せば聞けます", preferences.autoSpeak, (value) => setPreference("autoSpeak", value)),

@@ -67,5 +67,13 @@ export function findExperiences(query: string): { item: Experience; strong: bool
   return hits.sort((a, b) => b.score - a.score).map(({ item, score }) => ({ item, strong: score === 3 }));
 }
 
+/** その体験（"m:gait"・"j:blood"・"e:" など）に出てくる語。からだの旅は目当て（"j:blood/gut"）も合わせる。all なら頭が同じもの全部 */
+export function termsOfExperience(id: string, all = false): string[] {
+  return Object.entries(terms).filter(([, list]) => list.some((item) => item === id || item.startsWith(`${id}/`) || (all && item.startsWith(id)))).map(([term]) => term);
+}
+
+/** 体験の題（"m:gait" → 「歩く」） */
+export const experienceTitle = (id: string): string | undefined => items[id]?.[0];
+
 /** 体験へつながる語（確かめ用） */
 export const experienceTerms = (): [string, string[]][] => Object.entries(terms);

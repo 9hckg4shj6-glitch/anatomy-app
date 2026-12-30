@@ -132,6 +132,7 @@ async function lookModel(ctx: AppContext, head: Head): Promise<void> {
       detail.replaceChildren(h("div", { class: "model-empty" },
         h("p", {}, h("b", {}, "部位をタップすると、図鑑の説明が出ます")),
         h("p", { class: "muted" }, "3Dは1本指で回す・2本指でつまんで拡大。3Dの下のボタンで、筋・心臓・内臓・神経などに切り替えます。隠す・取り外す・透かす・切るは「自由に操作」で。"),
+        h("p", {}, h("a", { class: "text-link", href: "#/explore" }, "系統を重ねて見る・保存した見え方（図鑑） ›")),
       ));
       return;
     }
@@ -158,7 +159,10 @@ async function lookModel(ctx: AppContext, head: Head): Promise<void> {
   const reveal = () => {
     const rect = detail.getBoundingClientRect();
     const bottom = document.getElementById("tabbar")?.getBoundingClientRect().top || innerHeight;
-    const need = rect.top + Math.min(rect.height, 260) - bottom;
+    // 3Dの下の空きが説明より小さい画面では、名前（説明の頭）が3Dの後ろへ隠れない所まで
+    const stage = document.getElementById("stage")!.getBoundingClientRect();
+    const beside = stage.bottom >= bottom || stage.right <= rect.left;
+    const need = Math.min(rect.top + Math.min(rect.height, 260) - bottom, beside ? Infinity : rect.top - stage.bottom - 8);
     if (need <= 0) return;
     const scroller = panel.scrollHeight > panel.clientHeight && getComputedStyle(panel).overflowY !== "visible" ? panel : window;
     scroller.scrollBy({ top: need, behavior: "smooth" });

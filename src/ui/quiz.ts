@@ -3,12 +3,12 @@ import type { Grade } from "ts-fsrs";
 import { checkEnglish, type EnglishResult } from "../answer";
 import { autoSpeak, speak } from "../audio";
 import { BODY_DIRECTIONS, DIRECTIONS, figurePrompt, isDrawn, pins, regionPrompt, termById, terms, type Term } from "../content";
-import { inCourse, isDetail } from "../course";
+import { courseUnitOf, inCourse, isDetail } from "../course";
 import { db, type Facet, type ReviewEvent } from "../db";
 import { h, onKeys, until } from "../dom";
 import { dueLabel, Rating, recordReview, type RecordedReview } from "../fsrs";
 import { hitsPin, landmarkAt, nearbyLandmarks, nestedLandmarks, type Vec3 } from "../landmarks";
-import { facetLabels, pickChoices, typesEnglish, type QueueItem } from "../study";
+import { facetLabels, pickChoices, shuffle, typesEnglish, type QueueItem } from "../study";
 import { preferences } from "../settings";
 import { INSERTION_COLOR, ORIGIN_COLOR } from "../viewer";
 import { motionPlayer, sceneFor, type AppContext } from "./context";
@@ -107,6 +107,16 @@ function preferCourse(answerId: string, [near, pool]: [string[], string[]]): [st
   return own.length >= 3 ? [near.filter(inCourse), own] : [near, pool];
 }
 
+/**
+ * レッスンの確認テストでは、まちがいの選択肢を同じレッスンの語から先に取る（習っていない語が並ぶと、3Dを見なくても当たってしまう）。
+ * 3つそろわなければ、3Dで近い語で埋める
+ */
+export function preferLesson(mates: string[], [near, pool]: [string[], string[]]): [string[], string[]] {
+  const own = mates.filter((id) => pool.includes(id) || near.includes(id));
+  if (own.length >= 3) return [shuffle(own), pool];
+  return [[...own, ...near.filter((id) => !own.includes(id)).slice(0, 4 - own.length)], pool];
+}
+
 /** 語の位置（骨の部位はピンの中心、ほかは部品の中心）。右側（x < 0）にそろえる */
 function placeOf(ctx: AppContext, id: string): Vec3 {
   const pin = pins[id];
@@ -167,8 +177,11 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   viewer.highlight([]);
   clearAngles();
 
+  // 図から答える基本の用語は、図に当てはまらない語（foils）だけを出すので、そのまま
+  const lessonFirst = (lists: [string[], string[]]) => source === "lesson" && !isDrawn(term)
+    ? preferLesson((courseUnitOf(term.id)?.terms ?? []).map((other) => other.id).filter((id) => id !== term.id), lists) : lists;
   const choicesOf = (display: (id: string) => string, needs?: (other: Term) => boolean, byFigure = false) =>
-    pickChoices(term.id, ...preferCourse(term.id, candidates(ctx, term, needs, byFigure)), display);
+    pickChoices(term.id, ...lessonFirst(preferCourse(term.id, candidates(ctx, term, needs, byFigure))), display);
   // 隠れた部位は周りを半透明にして見せる。タップでは答えられないので「名前→位置」は位置当てに替える（基本の用語の図も同じ）。
   // 骨・器官の部位も、骨・器官をはっきり見せるため周りを半透明にする。
   const landmark = !!term.of;

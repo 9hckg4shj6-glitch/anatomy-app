@@ -2,7 +2,7 @@ import { autoSpeak } from "../audio";
 import { isPlateUnit, organOfLesson, systemById, type Term, type Unit } from "../content";
 import { courseLesson, isBeginner, organLessons, studyFacets } from "../course";
 import { db, markLearned, type Facet } from "../db";
-import { finishRow, todayCounts } from "./review";
+import { finishRow, todayCounts, todayPlan } from "./review";
 import { h, onKeys, until } from "../dom";
 import { preferences, setPreference } from "../settings";
 import { BASIC_FACETS, facetLabels, facetsFor, lessonFacet, shuffle, type QueueItem } from "../study";
@@ -77,20 +77,38 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   const chosen = testFacets();
   const items: QueueItem[] = shuffle(list).map((term, i) => ({ termId: term.id, facet: lessonFacet(facetsFor(term, false, studyFacets()), chosen, i), isNew: true }));
   let correct = 0;
+  let missed: QueueItem[] = [];
   for (const [i, item] of items.entries()) {
     const outcome = await ask(ctx, item, "lesson", `確認 ${i + 1} / ${items.length}`);
     if (outcome === "correct") correct++;
+    else missed.push(item);
     // 答えた語から「学んだ」に入れる（途中でやめても、答えた語は復習に出る。前に学んだ語は初めに学んだ日時のまま）
     await markLearned([{ termId: item.termId, unitId: unit.id }]);
   }
   // 学習の記録を、端末の空きが減ったときなどにブラウザが消さないようにする（ホーム画面に追加した PWA は多くが自動で認められる）
   void navigator.storage?.persist?.().catch(() => false);
 
+  // 終わりの画面。まちがえた問題があれば、解き直すのをいちばん大きなボタンに（前は 2 / 9 でも「次のレッスン」だけだった）。
+  // 解き直しても、残っていればもう一度すすめる
+  for (let round = 0; ; round++) {
+    const retry = await endScreen(ctx, unit, plates.hide, round ? `解き直し ${items.length - missed.length} / ${items.length}` : `確認テスト ${correct} / ${items.length}`, missed.length);
+    if (!retry) return;
+    const again = missed;
+    missed = [];
+    for (const [i, item] of again.entries()) {
+      if ((await ask(ctx, { ...item, isNew: false }, "practice", `もう一度 ${i + 1} / ${again.length}`)) !== "correct") missed.push(item);
+    }
+  }
+}
+
+/** レッスンの終わり。まちがえた問題を解き直すなら true で終わる（ほかはリンクで離れる） */
+async function endScreen(ctx: AppContext, unit: Unit, hidePlate: () => void, score: string, missed: number): Promise<boolean> {
+  const { viewer, signal } = ctx;
   clearAngles();
   viewer.setLabel(null);
   viewer.highlight(unit.terms.map((term) => term.id), { isolate: !unit.terms.some((term) => term.figure) });
   viewer.overview();
-  plates.hide();
+  hidePlate();
   ctx.hint("");
   const learnedNow = await db.learned.toArray();
   // 図のレッスンのあとは、同じ臓器の図のまだ終えていないレッスンへ（無ければ臓器の図へ戻る）。
@@ -102,24 +120,29 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
     : nextLesson(learnedNow);
   // 今日学んだ語は明日から今日の復習に出る。今日のうちに解き直すなら仕上げ（やらなくてよい。src/ui/review.ts）
   const counts = await todayCounts();
-  if (signal.aborted) return;
-  const mainLeft = counts.review + counts.fresh;
-  showPanel(ctx,
-    h("h2", {}, `「${unit.title}」おわり`),
-    h("p", { class: "today-count" }, `確認テスト ${correct} / ${items.length}`),
-    h("p", {}, "学んだ語は、明日から「今日」の復習に出ます。復習では ", reviewKinds(unit), " が出ます。"),
-    unit.terms.some((term) => term.nerve) && studies("attach") ? h("p", {}, "筋の起始・停止・支配神経・作用は、場所を覚えたころに復習で出ます。") : "",
-    unit.terms.some((term) => term.passes) && studies("passage") ? h("p", {}, "孔・溝を通るもの（入るもの）は、場所を覚えたころに復習で出ます。") : "",
-    unit.terms.some((term) => term.toward) && studies("relation") ? h("p", {}, "部位どうしの向き（前後・左右・上下）は、場所を覚えたころに復習で出ます。") : "",
-    mainLeft ? h("p", {}, h("a", { href: "#/review/now" }, `今日の復習へ（${mainLeft}問）`)) : "",
-    counts.finish ? finishRow(counts.finish) : "",
-    h("div", { class: "nav-row" },
-      organ
-        ? h("a", { class: next ? "ghost-button" : "primary", href: `#/organs/${organ.id}` }, `${organ.ja}の図へ`)
-        : h("a", { class: next ? "ghost-button" : "primary", href: "#/study" }, "学ぶへ"),
-      next ? h("a", { class: "primary", href: `#/learn/${next.id}` }, `次のレッスン「${next.title}」`) : "",
-    ),
-  );
+  const plan = await todayPlan(counts.review + counts.fresh);
+  if (signal.aborted) return false;
+  const back = organ ? h("a", { class: next || missed ? "ghost-button" : "primary", href: `#/organs/${organ.id}` }, `${organ.ja}の図へ`)
+    : h("a", { class: next || missed ? "ghost-button" : "primary", href: "#/study" }, "学ぶへ");
+  const later = [
+    unit.terms.some((term) => term.nerve) && studies("attach") ? "筋の起始・停止・支配神経・作用" : "",
+    unit.terms.some((term) => term.passes) && studies("passage") ? "孔・溝を通るもの" : "",
+    unit.terms.some((term) => term.toward) && studies("relation") ? "部位どうしの向き" : "",
+  ].filter(Boolean);
+  return until<boolean>(signal, (resolve) => {
+    const retry = h("button", { class: "primary", type: "button", onClick: () => resolve(true) }, `まちがえた${missed}問を解き直す`);
+    showPanel(ctx,
+      h("h2", {}, `「${unit.title}」おわり`),
+      h("p", { class: "today-count" }, score),
+      h("p", {}, "学んだ語は、明日から「今日」の復習に出ます。復習では ", reviewKinds(unit), " が出ます。",
+        later.length ? `${later.join("と、")}は、場所を覚えたころに出ます。` : ""),
+      missed && next ? h("p", {}, h("a", { class: "text-link", href: `#/learn/${next.id}` }, `次のレッスン「${next.title}」へ ›`)) : "",
+      plan.left ? h("p", {}, h("a", { class: "text-link", href: "#/review/now" }, `今日の復習へ（${plan.left}問） ›`)) : "",
+      counts.finish && !missed ? finishRow(counts.finish) : "",
+      h("div", { class: "nav-row" }, back,
+        missed ? retry : next ? h("a", { class: "primary", href: `#/learn/${next.id}` }, `次のレッスン「${next.title}」`) : ""),
+    );
+  });
 }
 
 /** 確認テストで出す問い方（レッスンの始めに選んだもの）。設定の「学ぶ問い方」で外したものは除く */

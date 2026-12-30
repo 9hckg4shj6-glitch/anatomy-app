@@ -16,6 +16,15 @@ import { tabIntro } from "./tab-intro";
 /** 一度に出す結果の数（「さらに表示」で全部） */
 const FIRST_RESULTS = 40;
 
+/** 初めに出す★の語の数（多いと「系統から探す」が下へ押し出されるので） */
+const FIRST_STARS = 5;
+
+/** 上の帯の虫めがねから来たか（すぐ打てるように、検索欄を選んで開く。src/main.ts） */
+let wantsTyping = false;
+export function typeOnOpen(): void {
+  wantsTyping = true;
+}
+
 /** 最後に打った言葉。図鑑で語を見て「‹ 調べる」で戻ったとき、同じ結果から続けられるように（アプリを開いている間だけ） */
 let lastQuery = "";
 
@@ -23,7 +32,7 @@ let lastQuery = "";
  * 調べる（#/look）: どこからでもすぐ1語を引く（実習・講義の間に。docs/普段使い.md「調べるの見直し」）。
  * 日本語・読み・英語・ラテン語・ローマ字の読み・自分のメモで探し、当たり方のよい順に、語の「覚えること」を添えて並べる。
  * コースの外の語も引ける（コースの語の後に「コースの外」の札を付けて）。見つからなければ「もしかして」。
- * 何も打っていないときは、最近見た語・★を付けた語・系統から探す（#/look/<系統ID>）・臨床知識（#/clinical）・図鑑と臓器の図。
+ * 何も打っていないときは、最近見た語・★を付けた語・系統から探す（#/look/<系統ID>）・3D模型・臓器の図・臨床知識（#/clinical）。
  * 語を選ぶと図鑑のその語を3Dで開く。上の帯の虫めがねと / キーからもここへ来る
  */
 export async function look(ctx: AppContext, systemId = ""): Promise<void> {
@@ -121,14 +130,16 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     show();
   }
   // キーボードのある端末では、すぐ打てるように検索欄へ（スマホでは画面のキーボードが急に出ないよう、押してから）
-  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+  // 上の帯の虫めがねを押した人は打つつもりなので、スマホでもすぐ検索欄へ
+  if (wantsTyping || matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    wantsTyping = false;
     search.focus({ preventScroll: true });
     search.select();
     if (lastQuery) setActive(0);
   }
 }
 
-/** 何も打っていないときの欄: 最近見た語・★を付けた語・系統から探す・臨床知識・3Dで調べる */
+/** 何も打っていないときの欄: 最近見た語・★を付けた語・系統から探す・ほかの探し方 */
 function restSections(): (HTMLElement | "")[] {
   const recent = recentTerms().flatMap((id) => termById.get(id) ?? []);
   const starred = starredIds().flatMap((id) => termById.get(id) ?? []).sort((a, b) => a.yomi.localeCompare(b.yomi, "ja"));
@@ -147,23 +158,28 @@ function restSections(): (HTMLElement | "")[] {
     recent.length ? h("h3", { class: "list-title" }, "最近見た語") : "",
     recent.length ? h("div", { class: "chip-list look-recent" }, ...recent.map((term) => h("a", { class: "chip", href: `#/explore/${term.id}` }, term.ja))) : "",
     starred.length ? h("h3", { class: "list-title" }, `★を付けた語（${starred.length}）`) : "",
-    starred.length ? h("ul", { class: "home-card look-list" }, ...starred.map((term) => lookRow(hitOf(term), []))) : "",
+    starred.length ? starList(starred) : "",
     // 初心者モードで、コースの外の語に★を付けていたら知らせる
     starred.some((term) => !inCourse(term.id)) ? h("p", { class: "home-note" }, "★の中には、今のコースに入っていない語もあります。") : "",
     h("h3", { class: "list-title" }, "系統から探す"),
     h("div", { class: "look-systems" }, ...tiles),
-    h("h3", { class: "list-title" }, "臨床知識"),
-    h("ul", { class: "home-card home-list" },
-      itemRow("#/clinical", "clinical", "#2e8b6e", "臨床知識", "国家試験によく出る病気・症状・検査を、語ごとに1文で。系統からも病気の種類からも読める", `${clinicalCount}項目`),
-    ),
-    h("h3", { class: "list-title" }, "3Dで調べる"),
-    h("ul", { class: "home-card home-list" },
-      itemRow("#/explore", "explore", "#2f78b0", "図鑑", "人体を回して、タップした所の名前を見る"),
-      itemRow("#/organs", "organ", "#c0504d", "臓器の図", "心臓・肺・脳などを、色分けの立体と平面図で"),
-      itemRow("#/ecg", "ecg", "#c8323c", "心電図", "動く心電図モニターと心臓・電気の向き・実際の 12誘導の読み方"),
+    h("h3", { class: "list-title" }, "ほかの探し方"),
+    h("ul", { class: "home-card home-list ways" },
+      itemRow("#/model/look", "model", "#2f78b0", "3Dで探す", "人体を回して、押した所の名前を見る"),
+      itemRow("#/organs", "organ", "#c0504d", "図で探す", "臓器の立体と平面図から"),
+      itemRow("#/clinical", "clinical", "#2e8b6e", "病気から探す", "国家試験によく出る病気・症状・検査", `${clinicalCount}項目`),
     ),
     starred.length ? "" : h("p", { class: "home-note" }, "語のカードの ☆ を押すと、「★を付けた語」としてここに集まります。先生が「ここは出す」と言った語などに。"),
   ];
+}
+
+/** ★を付けた語の一覧（多ければはじめの数だけ） */
+function starList(starred: Term[]): HTMLElement {
+  const list = h("ul", { class: "home-card look-list" });
+  const fill = (count: number) => list.replaceChildren(...starred.slice(0, count).map((term) => lookRow(hitOf(term), [])),
+    starred.length > count ? h("li", {}, h("button", { class: "look-row look-more-row", type: "button", onClick: () => fill(starred.length) }, `ほかの ${starred.length - count}語も見る`)) : "");
+  fill(FIRST_STARS);
+  return list;
 }
 
 /** 系統から探す（#/look/<系統ID>）: その系統のコースの語を、レッスン（まとまり）ごとに「覚えること」と一緒に並べる。3Dは読まない */

@@ -75,20 +75,32 @@ export function lockedRow(icon: keyof typeof ICONS, color: string, title: string
     : h("div", { class: "home-item locked", "aria-disabled": "true" }, mark, text, lock));
 }
 
-/** 遊ぶの一覧（遊ぶのタブ #/play と、学ぶの「しくみを体験」の欄で同じもの） */
+/** 学び方の小さな札（絵・題・短い説明）。ときどき使う学び方を、行より小さく2列に。lock なら鍵を付け、押すと使えるようにする所へ */
+function wayTile(href: string, icon: keyof typeof ICONS, color: string, title: string, sub: string, lock = false): HTMLElement {
+  const mark = h("span", { class: "home-item-icon", style: `--item:${color}`, "aria-hidden": "true" });
+  mark.innerHTML = `<svg viewBox="0 0 24 24">${lock ? LOCK : ICONS[icon]}</svg>`;
+  return h("li", {}, h("a", { class: lock ? "way-tile locked" : "way-tile", href }, mark,
+    h("span", { class: "way-tile-title" }, title, lock ? h("span", { class: "visually-hidden" }, "（まだ使えません）") : ""),
+    h("span", { class: "way-tile-sub" }, sub)));
+}
+
+/** 遊ぶの一覧（遊ぶのタブ #/play。学ぶからは「しくみを体験」の1行で開く） */
 export function playRows(): HTMLElement[] {
   return [
-    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・痛みの信号・光・反射の信号になって、からだの中を進む。クイズで進むこともできる"),
-    itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、止まる筋が灰色に。下垂手・猿手などの形と、症状から神経を当てる問い"),
-    itemRow("#/embryo", "embryo", "#c77a55", "胚の育ち", "受精から4〜8週の本物の胚の3D。手足の芽が指になるまでを、つまみで順に"),
-    itemRow("#/pelvis", "pelvis", "#4f7f8f", "男女の骨盤をくらべる", "男性と女性の本物の骨盤を並べて、角度や入口の形の違いを見る。骨だけで男女を当てる問いも"),
-    itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・循環・胎児循環・嚥下・筋の収縮・関節と筋の動き（歩行も）を、模型を動かして"),
+    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・光などになって、からだの中を進む"),
+    itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、どの筋が止まるか。症状から当てる問いも"),
+    itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・嚥下・歩行など。模型を動かして1つずつ"),
+    itemRow("#/ecg", "ecg", "#c8323c", "心電図", "流れる波形と、心臓の光る所を合わせて見る"),
+    itemRow("#/embryo", "embryo", "#c77a55", "胚の育ち", "受精から4〜8週の本物の胚。手足の芽が指になるまで"),
+    itemRow("#/pelvis", "pelvis", "#4f7f8f", "男女の骨盤をくらべる", "本物の骨盤を並べて、形の違いを見る"),
   ];
 }
 
 /**
  * 学ぶ（#/study）: いちばん上にコースの次の1つ（続きから／次のレッスン）。はじめての人には「このあと」の3つ。
- * その下に学び方（レッスン・臓器の図・演習・骨学試験・語源で単語・語根カード・神経を切る・印刷する）を、いつも全部と「こんなときに」の一言で（何があるかが分かるように）。
+ * その下に学び方を、することごとに分けて（docs/整理-2026-12-30.md）: 覚える（レッスン・骨学の学習・臓器の図）→ 確かめる（演習・骨学試験）→
+ * 分かる（しくみを体験。遊ぶのタブと同じ一覧へ）は行で、ときどき使うほかの学び方（語源で単語・語根カード・なぞって描く・印刷する）は小さな札で。
+ * 前は13行が同じ大きさで並び、どれを選べばよいか分からなかった。どれも隠さずに出す。
  * まだ使えないもの（何も学んでいないときの演習、はじめての解剖の骨学試験・語源で単語）は鍵を付け、どうすれば使えるかを書く。
  * 語根カードは、はじめての解剖でも使える（部品の意味が分かると、初めて見る英語名も読める）
  * （docs/普段使い.md「はじめての人への案内」）。全部で何語・何レッスンといった大きな数は出さない
@@ -137,26 +149,31 @@ export async function studyHub(ctx: AppContext): Promise<void> {
   // はじめての人には、このあとのレッスンを3つ（何を学ぶかの見通し。全部の一覧は「すべてのレッスン」）
   const ahead = fresh && next ? units.slice(units.indexOf(next) + 1, units.indexOf(next) + 4) : [];
   const plates = organs.reduce((sum, organ) => sum + organ.plates.length, 0);
-  const ways = [
-    itemRow("#/lessons", "lessons", "#a8572f", fresh ? "すべてのレッスン" : "レッスン", "新しい語を3Dで1語ずつ覚える。系統ごとに選ぶ"),
+  const learn = [
+    itemRow("#/lessons", "lessons", "#a8572f", fresh ? "すべてのレッスン" : "レッスン", "新しい語を3Dで1語ずつ。系統から選ぶ"),
     // 骨学の学習（docs/骨学の学習.md）: どのコースでも出す。骨学試験（名前で使える人を絞る）とは別
-    itemRow("#/osteology", "bone", "#8a6d3b", "骨学の学習", "骨を回して、形と名前を覚えよう"),
-    itemRow("#/organs", "organ", "#c2493a", "臓器の図", `心臓・肺・脳などを立体と平面図（${plates}枚）で。細胞と組織・発生も`),
+    itemRow("#/osteology", "bone", "#8a6d3b", "骨学の学習", "骨だけをゼロから。骨を覚えるならここから"),
+    itemRow("#/organs", "organ", "#c2493a", "臓器の図", `心臓・肺・脳など。立体と平面図 ${plates}枚`),
+  ];
+  const check = [
     fresh
-      ? lockedRow("drill", "#6b5fb5", "演習", "レッスンを1つ学ぶと使えます。終えた範囲を試験の前に解き直す")
-      : itemRow("#/drill", "drill", "#6b5fb5", "演習", "終えたレッスンを試験の前に解き直す。範囲→問い方→数の3段階で選ぶ"),
+      ? lockedRow("drill", "#6b5fb5", "演習", "レッスンを1つ学ぶと使えます")
+      : itemRow("#/drill", "drill", "#6b5fb5", "演習", "学んだ範囲を選んで、試験の前に解き直す"),
     // 骨学試験は一旦、名前に「シマエナガ」を含む人だけ（src/profile.ts）
     !canUseExam() ? null : beginner
       ? lockedRow("exam", "#b07d10", "骨学試験", "コースを「標準」にすると使えます", COURSE_SETTING)
-      : itemRow("#/exam", "exam", "#b07d10", "骨学試験", "骨学実習の試験の前に。A〜D の形式と、整理して覚える"),
+      : itemRow("#/exam", "exam", "#b07d10", "骨学試験", "骨学実習の試験の前に。A〜D の形式で"),
+  ];
+  const others = [
     // 語源で単語は名前ごと（胸鎖乳突筋＝sterno＋cleido＋mastoid）、語根カードは部品ごと（brachi-＝腕）に覚える
     beginner
-      ? lockedRow("etym", "#3a6ea5", "語源で単語", "コースを「標準」にすると使えます", COURSE_SETTING)
-      : itemRow("#/etym", "etym", "#3a6ea5", "語源で単語", "名前を部品に分け、日本語名の字と対応させて覚える。筋・骨・臓器の名前"),
-    itemRow("#/roots", "roots", "#2f8f55", "語根カード", "部品（語根）を1つずつ覚える。brachi-＝腕 など。知らない英語名も意味が分かる"),
-    itemRow("#/trace", "trace", "#b0567a", "なぞって描く", "頭蓋・心臓・腕神経叢などを、手本をなぞる→うすい手本→手本なしの3段階で描く"),
-    itemRow("#/print", "print", "#4f6d8f", "印刷する", "平面図の書き込みプリントと語のテストを、紙や PDF に。答えも付く"),
+      ? wayTile(COURSE_SETTING[0], "etym", "#3a6ea5", "語源で単語", "コースを「標準」にすると使えます", true)
+      : wayTile("#/etym", "etym", "#3a6ea5", "語源で単語", "英語名を部品に分けて読む"),
+    wayTile("#/roots", "roots", "#2f8f55", "語根カード", "部品の意味。brachi-＝腕"),
+    wayTile("#/trace", "trace", "#b0567a", "なぞって描く", "図を手で描いて覚える"),
+    wayTile("#/print", "print", "#4f6d8f", "印刷する", "書き込みプリントとテスト"),
   ];
+  const section = (title: string, rows: (HTMLElement | null)[]) => [h("h3", { class: "list-title" }, title), h("ul", { class: "home-card home-list ways" }, ...rows)];
 
   ctx.panel.replaceChildren(h("div", { class: "home" },
     h("div", { class: "tab-head" },
@@ -167,10 +184,11 @@ export async function studyHub(ctx: AppContext): Promise<void> {
     ahead.length ? h("h3", { class: "list-title" }, "このあと") : "",
     ahead.length ? h("ol", { class: "home-card home-list ahead-list" }, ...ahead.map((unit, i) => h("li", {},
       h("span", { class: "ahead-mark", "aria-hidden": "true" }, String(i + 2)), h("span", {}, unit.title)))) : "",
-    h("h3", { class: "list-title" }, "学び方"),
-    h("ul", { class: "home-card home-list ways" }, ...ways),
-    // 遊ぶのタブ（src/ui/play.ts）と同じもの
-    h("h3", { class: "list-title" }, "しくみを体験"),
-    h("ul", { class: "home-card home-list ways" }, ...playRows()),
+    ...section("覚える", learn),
+    ...section("確かめる", check),
+    // 遊ぶのタブ（src/ui/play.ts）と同じ一覧へ
+    ...section("分かる", [itemRow("#/play", "play", "#7a4fb5", "しくみを体験", "からだの旅・神経を切る・動き・心電図など6つ")]),
+    h("h3", { class: "list-title" }, "ほかの学び方"),
+    h("ul", { class: "way-tiles" }, ...others),
   ));
 }

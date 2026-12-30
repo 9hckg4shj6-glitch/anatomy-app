@@ -9,7 +9,7 @@ import { daysUntilExam, preferences } from "../settings";
 import { loadProfile, needsStart, START_TRIAL_KEY } from "../profile";
 import { account } from "../account";
 import { nextLesson } from "./lessons";
-import { finishRow, todayCounts } from "./review";
+import { finishRow, todayCounts, todayPlan, type DayPlan } from "./review";
 import { sceneFor, termAt, type AppContext } from "./context";
 import { showcase, SHOWCASE_KEY, showsShowcase } from "./showcase";
 import { currentSpecimen } from "./specimen";
@@ -43,7 +43,7 @@ export async function home(ctx: AppContext): Promise<void> {
     location.replace("#/start");
     return;
   }
-  const intro = await tabIntro("today");
+  const [intro, plan] = await Promise.all([tabIntro("today"), todayPlan(counts.review + counts.fresh)]);
   if (signal.aborted) return;
   const learnedIds = new Set(learned.map((item) => item.termId));
   const answeredToday = recentEvents.filter((event) => event.reviewedAt >= startOfDay.toISOString());
@@ -91,13 +91,13 @@ export async function home(ctx: AppContext): Promise<void> {
 
   const nextUnit = nextLesson(learned);
   const rows = [
-    counts.review + counts.fresh && nextUnit ? continueRow(nextUnit, learnedIds) : "",
+    plan.left && nextUnit ? continueRow(nextUnit, learnedIds) : "",
     isBeginner() ? "" : examRow(learnedIds, schedules),
     specimenRow(learnedIds, schedules),
   ];
   // タブの1行の説明は今日の札の下に（小さい画面でも、今日の一手のボタンが初めの画面に入るように）
   ctx.panel.replaceChildren(h("div", { class: "home" },
-    today(counts, nextUnit, learnedIds, weekDays(recentEvents), answeredToday.length, !learned.length),
+    today(plan, plan.done && counts.review + counts.fresh > 0, nextUnit, learnedIds, weekDays(recentEvents), answeredToday.length, !learned.length),
     // 仕上げ（今日学んだ語。やらなくてよい）は今日の復習とは別の行に
     counts.finish ? finishRow(counts.finish) : "",
     showsShowcase(learned.length, sightsClosed?.value) ? showcase() : "",
@@ -121,10 +121,9 @@ function bigButton(href: string, title: string, sub: string, solid = true): HTML
 }
 
 /** 今日の札: 日付と今週の日、今日の一手（今日の復習／次のレッスン）。はじめての人には最初のレッスン */
-function today(counts: { review: number; fresh: number }, nextUnit: Unit | undefined, learnedIds: Set<string>, week: number, answered: number, first: boolean): HTMLElement {
+function today(plan: DayPlan, more: boolean, nextUnit: Unit | undefined, learnedIds: Set<string>, week: number, answered: number, first: boolean): HTMLElement {
   const now = new Date();
   const weekday = ["日", "月", "火", "水", "木", "金", "土"][now.getDay()];
-  const due = counts.review + counts.fresh;
   const kicker = h("p", { class: "home-kicker" },
     h("span", {}, first ? "はじめに" : `${now.getMonth() + 1}月${now.getDate()}日（${weekday}）`),
     first ? "" : weekDots(week));
@@ -140,12 +139,12 @@ function today(counts: { review: number; fresh: number }, nextUnit: Unit | undef
       h("p", { class: "home-note" }, "レッスンで覚えた語が、毎日の復習に入ります。3Dは1本指で回し、2本指でつまんで拡大。部位をタップすると図鑑で開きます。筋・心臓・内臓・神経なども、3Dの下のボタンで切り替えて見られます。"),
     );
   }
-  if (due) {
-    const size = preferences.reviewSize ? Math.min(preferences.reviewSize, due) : due;
+  if (plan.left) {
     return h("section", { class: "home-card home-today" }, kicker,
-      bigButton("#/review/now", `今日の復習 ${size}問`, `約${Math.max(1, Math.ceil((size * SECONDS_PER_ITEM) / 60))}分・押すとすぐ1問目`),
+      bigButton("#/review/now", plan.answered ? `今日の復習 あと${plan.left}問` : `今日の復習 ${plan.left}問`, `約${Math.max(1, Math.ceil((plan.left * SECONDS_PER_ITEM) / 60))}分・押すとすぐ1問目`),
+      // たまっている全部の数は出さない（責めない。docs/普段使い.md の方針3）
       h("p", { class: "home-split" },
-        h("span", {}, `復習 ${counts.review}・新しい ${counts.fresh}${size < due ? `（今日は全部で ${due}問）` : ""}`),
+        h("span", {}, "これを解けば、今日の分は終わり"),
         h("a", { class: "home-split-link no-phrase", href: "#/review" }, "範囲を選ぶ ›")),
     );
   }
@@ -156,7 +155,9 @@ function today(counts: { review: number; fresh: number }, nextUnit: Unit | undef
         h("div", {}, h("b", {}, "今日の分は終わりました"), h("span", {}, `今日 ${answered}問`)))
       : h("h2", { class: "home-title" }, "今日の復習はありません"),
     lessonButton(!answered),
-    h("p", { class: "home-note" }, "次の復習は、日をあけて出ます。"),
+    more
+      ? h("p", { class: "home-split" }, h("span", {}, "続きは明日で大丈夫です"), h("a", { class: "home-split-link no-phrase", href: "#/review/now" }, "もう少し解く ›"))
+      : h("p", { class: "home-note" }, "次の復習は、日をあけて出ます。"),
   );
 }
 

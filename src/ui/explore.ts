@@ -14,7 +14,7 @@ import { termFigures } from "./figure-strip";
 import { plateOverlay } from "./plate-view";
 import { attachMarks } from "./quiz";
 import { angleChips } from "./angle-bar";
-import { termCard } from "./term-card";
+import { placeRow, termCard } from "./term-card";
 
 /** 神経から支配する筋を示すとき、神経に付ける色 */
 const NERVE_MARK = "#ffd43b";
@@ -215,6 +215,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     openIds.add(VIEWS);
     void db.settings.put({ key: OPEN_FOLDERS, value: [...openIds], updatedAt: nowIso() });
     if (!search.value.trim()) renderList();
+    listBox.open = true;
     ctx.hint(`「${name}」を保存した。一覧の「保存した見え方」から開ける`);
   };
   const openView = async (view: SavedView) => {
@@ -309,6 +310,15 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
 
   const search = h("input", { class: "search", type: "search", placeholder: "語を探す（日本語・読み・英語・ラテン語）", "aria-label": "語を探す" });
   const list = h("div", { class: "explore-list" });
+  /** 系統からの一覧。語を選んでいるときはたたむ（語の説明の下に全部の系統が続いて、どこまでがその語か分からなかった） */
+  const listBox = h("details", { class: "explore-more explore-all" }, h("summary", {}, "ほかの語を系統から選ぶ"), list);
+  const openList = () => {
+    const only = !!search.value.trim() || !selected;
+    listBox.classList.toggle("is-only", only);
+    listBox.open = only;
+  };
+  /** 「3Dの見せ方」を開いているか（語を選び直しても開いたまま） */
+  let looksOpen = false;
   const detail = h("div", { class: "detail" });
   /** 一覧の行（選んだ語の行を強調するため） */
   const rows = new Map<string, HTMLElement>();
@@ -343,6 +353,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   const renderList = () => {
     const query = normalize(search.value.trim());
     rows.clear();
+    openList();
     detail.hidden = !!query;
     sectionBox.hidden = !!query || !section;
     if (query) {
@@ -383,6 +394,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
 
   const render = () => {
     for (const [id, row] of rows) row.classList.toggle("on", id === selected?.id);
+    openList();
     if (!selected) {
       detail.replaceChildren(h("p", { class: "muted" }, section ? "切り口や3Dの部位をタップするか、下の系統のフォルダーや検索から選んでください。" : "3Dの部位をタップするか、下の系統のフォルダーや検索から選んでください。"));
       return;
@@ -402,45 +414,58 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     const whose = parent ? `${parent.ja}を` : "";
     const organ = organOf(term.id);
     const onPlate = plateOfTerm(term);
+    const at = organ ?? onPlate?.organ;
+    // つながりの欄のはじめに並べる行（押すと開いて語を選べる行と、臓器の図への行）
+    const relations = [
+      parent ? linkRow("どこの部位", [parent]) : "",
+      parts.length ? linkRow("部位", parts) : "",
+      ...related.map((relation) => linkRow(shortRelation(relation.title), relation.list,
+        relation.group ? h("button", {
+          class: group.length ? "ghost-button on" : "ghost-button", type: "button",
+          onClick: () => (group.length ? select(term) : showGroup(relation.list)),
+        }, group.length ? "神経だけを見る" : "支配する筋をまとめて3Dで見る（神経は黄）") : null)),
+      at ? placeRow("臓器の図", `${at.ja}の図`, organ ? `#/organs/${organ.id}/3d/${term.id}` : `#/organs/${at.id}/${onPlate!.plate.id}`) : "",
+    ].filter((row): row is HTMLElement => typeof row !== "string");
+    /** 3Dの見せ方を変えるボタン（起始・停止のほかは、押すまでたたんでおく） */
+    const looks = ([
+      organ ? h("button", {
+        class: organMode ? "ghost-button on" : "ghost-button", type: "button",
+        onClick: () => {
+          organMode = organMode ? null : organ.id;
+          void apply().then(() => viewer.focus(term.id, 3.2));
+          render();
+        },
+      }, organMode ? "体の中で見る" : `${organ.ja}だけを見る`) : "",
+      !parent && !attachable && !isDrawn(term) ? h("button", {
+        class: "ghost-button", type: "button",
+        onClick: () => {
+          isolate = !isolate;
+          paint();
+          render();
+        },
+      }, isolate ? "まわりも表示" : "この部位だけ表示") : "",
+      ...(!peelable ? [] : peeledNow
+        ? [h("button", { class: "ghost-button", type: "button", onClick: () => unpeel(peelTarget.id) }, `${whose}もとに戻す`)]
+        : [
+          h("button", { class: "ghost-button", type: "button", onClick: () => peel(peelTarget, false) }, `${whose}隠す`),
+          h("button", { class: "ghost-button", type: "button", onClick: () => peel(peelTarget, true) }, `${whose}薄くする`),
+        ]),
+      h("button", { class: "ghost-button", type: "button", onClick: () => { select(null); if (section) viewer.viewSection(); else viewer.overview(); } }, "選択をやめる"),
+    ] as (HTMLElement | string)[]).filter((item) => item !== "");
+    // 上から: 見る向き → 語のカード（終わりに「つながり」）→ 覚える・3Dの見せ方 → 載っている図
     detail.replaceChildren(h("div", {},
-      // 平面図の語は、その図の臓器の図（平面図）へ
-      onPlate ? h("div", { class: "organ-switch" },
-        h("a", { class: "ghost-button", href: `#/organs/${onPlate.organ.id}/${onPlate.plate.id}` }, `${onPlate.organ.ja}の図（${onPlate.plate.title}）`)) : "",
-      organ ? h("div", { class: "organ-switch" },
-        h("button", {
-          class: organMode ? "ghost-button on" : "ghost-button", type: "button",
-          onClick: () => {
-            organMode = organMode ? null : organ.id;
-            void apply().then(() => viewer.focus(term.id, 3.2));
-            render();
-          },
-        }, organMode ? "体の中で見る" : `${organ.ja}だけを見る`),
-        h("a", { class: "ghost-button", href: `#/organs/${organ.id}/3d/${term.id}` }, `${organ.ja}の図（色分け・切り口・平面図）`),
-      ) : "",
       // 見る向き（前から・横から・見やすい向き）。断面のときは切り口の向きを変えないように出さない
       section ? "" : angleChips(ctx, term) ?? "",
       termCard(term, {
         open: select,
+        relations,
         // 筋の動きは骨格を表示に加えてから
         motion: motionPlayer(ctx, term, shown.has("skeletal") ? undefined : async () => {
           shown.add("skeletal");
           await apply();
         }),
       }),
-      // この語が載っている平面図（押すとその図を、この語の名前を選んで開く。docs/普段使い.md「平面図の探しやすさの見直し」）
-      termFigures(term.id, { prefer: organ?.id ?? onPlate?.organ.id }),
-      // 部位と関係する語は1行ずつの一覧に（押すと開いて、語を選べる）
-      parts.length || related.length ? h("div", { class: "home-card link-list" },
-        parts.length ? linkRow("部位", parts) : "",
-        ...related.map((relation) => linkRow(relation.title, relation.list,
-          relation.group ? h("button", {
-            class: group.length ? "ghost-button on" : "ghost-button", type: "button",
-            onClick: () => (group.length ? select(term) : showGroup(relation.list)),
-          }, group.length ? "神経だけを見る" : "支配する筋をまとめて3Dで見る（神経は黄）") : null)),
-      ) : "",
-      h("a", { class: "primary practice-term", href: `#/drill/term/${term.id}` }, "この語を演習"),
       h("div", { class: "nav-row" },
-        parent ? h("button", { class: "ghost-button", type: "button", onClick: () => select(parent) }, `${parent.ja}を見る`) : null,
         attachable ? h("button", {
           class: attach ? "ghost-button on" : "ghost-button", type: "button",
           onClick: () => {
@@ -449,22 +474,13 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
             render();
           },
         }, attach ? "起始・停止を隠す" : "起始・停止を骨で見る") : null,
-        !parent && !attachable && !isDrawn(term) ? h("button", {
-          class: "ghost-button", type: "button",
-          onClick: () => {
-            isolate = !isolate;
-            paint();
-            render();
-          },
-        }, isolate ? "まわりも表示" : "この部位だけ表示") : null,
-        h("button", { class: "ghost-button", type: "button", onClick: () => { select(null); if (section) viewer.viewSection(); else viewer.overview(); } }, "選択をやめる"),
+        h("a", { class: "primary practice-term", href: `#/drill/term/${term.id}` }, "この語を演習"),
       ),
-      peelable ? h("div", { class: "nav-row peel-row" }, ...(peeledNow
-        ? [h("button", { class: "ghost-button", type: "button", onClick: () => unpeel(peelTarget.id) }, `${whose}もとに戻す`)]
-        : [
-          h("button", { class: "ghost-button", type: "button", onClick: () => peel(peelTarget, false) }, `${whose}隠す`),
-          h("button", { class: "ghost-button", type: "button", onClick: () => peel(peelTarget, true) }, `${whose}薄くする`),
-        ])) : "",
+      h("details", { class: "explore-more", open: looksOpen, ontoggle: (event: Event) => (looksOpen = (event.currentTarget as HTMLDetailsElement).open) },
+        h("summary", {}, "3Dの見せ方", h("span", { class: "muted" }, "隠す・薄くする・これだけ見る")),
+        h("div", { class: "explore-looks" }, ...looks)),
+      // この語が載っている平面図（押すとその図を、この語の名前を選んで開く。docs/普段使い.md「平面図の探しやすさの見直し」）
+      termFigures(term.id, { prefer: at?.id }),
     ));
   };
   search.addEventListener("input", renderList);
@@ -472,7 +488,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   viewer.onPick = (elementId, point) => select(termAt(ctx, elementId, point), false, true);
   viewer.onHover = (elementId, point) => termAt(ctx, elementId, point)?.ja ?? null;
   ctx.hint("タップで名前を表示");
-  panel.replaceChildren(search, sectionBox, peelBox, detail, list);
+  panel.replaceChildren(search, sectionBox, peelBox, detail, listBox);
   renderList();
   render();
   // ブラウザの「戻る」「進む」で図鑑の中のアドレスが変わったら、画面を作り直さずにその語を選ぶ
@@ -487,6 +503,11 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   if (opened) select(opened, true);
   // レッスンや問題から来たときのカメラが残らないよう、全身から始める
   else viewer.overview();
+}
+
+/** つながりの行の短い名前（「この骨から起こる筋」→「起こる筋」） */
+function shortRelation(title: string): string {
+  return title.replace(/^.+が(支配する筋)$/, "$1").replace(/^(?:この骨|ここ)(?:から|に)(.+)$/, "$1").replace("この語が出てくる局所", "出てくる局所");
 }
 
 /** 検索の結果に添える、語のある所（系統・レッスン。骨の部位なら骨） */
