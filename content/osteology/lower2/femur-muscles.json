@@ -1,0 +1,555 @@
+{
+  "id": "femur-muscles",
+  "revision": 1,
+  "boneId": "femur",
+  "title": "大腿骨で、筋と靱帯が付く所",
+  "minutes": 7,
+  "summary": "殿筋粗面・恥骨筋線・内転筋結節・転子窩",
+  "goal": "大腿骨の線や高まりが、どの筋や靱帯の付く所かが分かる",
+  "targetIds": [
+    "gluteal-tuberosity",
+    "pectineal-line-of-femur",
+    "adductor-tubercle",
+    "trochanteric-fossa",
+    "intertrochanteric-line"
+  ],
+  "contextIds": [
+    "greater-trochanter",
+    "lesser-trochanter",
+    "intertrochanteric-crest",
+    "linea-aspera",
+    "lateral-lip-of-linea-aspera",
+    "medial-lip-of-linea-aspera",
+    "medial-epicondyle-of-femur",
+    "lateral-epicondyle-of-femur"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内側唇",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-lip-of-linea-aspera",
+          "label": "外側唇"
+        },
+        {
+          "id": "medial-lip-of-linea-aspera",
+          "label": "内側唇"
+        },
+        {
+          "id": "linea-aspera",
+          "label": "粗線"
+        }
+      ],
+      "answer": "medial-lip-of-linea-aspera",
+      "why": "粗線の内側のふちが、内側唇です。",
+      "wrong": "粗線は、骨幹の後ろの、縦の粗い稜です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "medial-lip-of-linea-aspera"
+      ]
+    },
+    {
+      "id": "gluteal-tuberosity",
+      "kind": "landmark",
+      "targetId": "gluteal-tuberosity",
+      "title": "目印1　殿筋粗面",
+      "cue": "粗線の外側のふちを上へたどると、粗い「殿筋粗面」になります。大殿筋が付きます。",
+      "memo": "お尻（殿）の筋が付く粗面です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "glow": [
+        "gluteal-tuberosity"
+      ]
+    },
+    {
+      "id": "pectineal-line-of-femur",
+      "kind": "landmark",
+      "targetId": "pectineal-line-of-femur",
+      "title": "目印2　恥骨筋線",
+      "cue": "小転子の下から粗線へ下る線が「恥骨筋線」です。恥骨筋が付きます。",
+      "memo": "恥骨から来る筋が付く線です。",
+      "more": [
+        "寛骨の恥骨櫛は恥骨筋の始まる所、恥骨筋線は終わる所です。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "glow": [
+        "pectineal-line-of-femur"
+      ]
+    },
+    {
+      "id": "q-gluteal-tuberosity",
+      "kind": "question",
+      "label": "殿筋粗面",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "gluteal-tuberosity",
+          "label": "殿筋粗面"
+        },
+        {
+          "id": "pectineal-line-of-femur",
+          "label": "恥骨筋線"
+        }
+      ],
+      "answer": "gluteal-tuberosity",
+      "why": "粗線の外側のふちの、上の続きが、殿筋粗面です。",
+      "wrong": "恥骨筋線は、小転子から粗線へ下る線です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "glow": [
+        "gluteal-tuberosity"
+      ]
+    },
+    {
+      "id": "q-pectineal-line-of-femur",
+      "kind": "question",
+      "label": "恥骨筋線",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pectineal-line-of-femur",
+          "label": "恥骨筋線"
+        },
+        {
+          "id": "gluteal-tuberosity",
+          "label": "殿筋粗面"
+        }
+      ],
+      "answer": "pectineal-line-of-femur",
+      "why": "小転子から粗線へ下る線が、恥骨筋線です。",
+      "wrong": "殿筋粗面は、粗線の外側のふちの、上の続きです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "glow": [
+        "pectineal-line-of-femur"
+      ]
+    },
+    {
+      "id": "adductor-tubercle",
+      "kind": "landmark",
+      "targetId": "adductor-tubercle",
+      "title": "目印3　内転筋結節",
+      "cue": "内側上顆のすぐ上の、小さな突起が「内転筋結節」です。大内転筋の腱が付きます。",
+      "memo": "内転筋が付く結節です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "adductor-tubercle"
+      ],
+      "glow": [
+        "adductor-tubercle"
+      ],
+      "alt": [
+        {
+          "id": "medial",
+          "label": "内側上顆を見る",
+          "glow": [
+            "medial-epicondyle-of-femur"
+          ],
+          "cue": "すぐ下の大きな出っ張りです。膝の内側の靱帯が付きます。",
+          "termId": "medial-epicondyle-of-femur"
+        },
+        {
+          "id": "lateral",
+          "label": "外側上顆を見る",
+          "view": "right",
+          "glow": [
+            "lateral-epicondyle-of-femur"
+          ],
+          "cue": "反対の外側にもあります。膝の外側の靱帯が付きます。",
+          "termId": "lateral-epicondyle-of-femur"
+        }
+      ]
+    },
+    {
+      "id": "trochanteric-fossa",
+      "kind": "landmark",
+      "targetId": "trochanteric-fossa",
+      "title": "目印4　転子窩",
+      "cue": "大転子の内側の、深いくぼみが「転子窩」です。ももを外へ回す筋が付きます。",
+      "memo": "転子のかげの窩です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "trochanteric-fossa"
+      ],
+      "glow": [
+        "trochanteric-fossa"
+      ]
+    },
+    {
+      "id": "q-adductor-tubercle",
+      "kind": "question",
+      "label": "内転筋結節",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        },
+        {
+          "id": "adductor-tubercle",
+          "label": "内転筋結節"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        }
+      ],
+      "answer": "adductor-tubercle",
+      "why": "内側上顆のすぐ上の小さな突起が、内転筋結節です。",
+      "wrong": "小転子は、上の端の内側の小さな高まりです。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "adductor-tubercle"
+      ],
+      "glow": [
+        "adductor-tubercle"
+      ]
+    },
+    {
+      "id": "q-trochanteric-fossa",
+      "kind": "question",
+      "label": "転子窩",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intertrochanteric-crest",
+          "label": "転子間稜"
+        },
+        {
+          "id": "trochanteric-fossa",
+          "label": "転子窩"
+        },
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        }
+      ],
+      "answer": "trochanteric-fossa",
+      "why": "大転子の内側の深いくぼみが、転子窩です。",
+      "wrong": "小転子は、上の端の内側の小さな高まりです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "trochanteric-fossa"
+      ],
+      "glow": [
+        "trochanteric-fossa"
+      ]
+    },
+    {
+      "id": "intertrochanteric-line",
+      "kind": "landmark",
+      "targetId": "intertrochanteric-line",
+      "title": "目印5　転子間線",
+      "cue": "前の面で、大転子から内側の下へ走る線が「転子間線」です。股関節の丈夫な靱帯が付きます。",
+      "memo": "前は線、後ろは稜（転子間稜）です。",
+      "more": [
+        "腸骨大腿靱帯が付きます。立っているときに、体が後ろへ倒れるのを防ぐ、とても強い靱帯です。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "intertrochanteric-line"
+      ],
+      "glow": [
+        "intertrochanteric-line"
+      ]
+    },
+    {
+      "id": "q-intertrochanteric-line",
+      "kind": "question",
+      "label": "転子間線",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-epicondyle-of-femur",
+          "label": "外側上顆"
+        },
+        {
+          "id": "intertrochanteric-line",
+          "label": "転子間線"
+        },
+        {
+          "id": "trochanteric-fossa",
+          "label": "転子窩"
+        }
+      ],
+      "answer": "intertrochanteric-line",
+      "why": "前の面で、2つの転子を結ぶ線が、転子間線です。",
+      "wrong": "転子窩は、大転子の内側の深いくぼみです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "intertrochanteric-line"
+      ],
+      "glow": [
+        "intertrochanteric-line"
+      ]
+    },
+    {
+      "id": "f-gluteus",
+      "kind": "question",
+      "label": "殿筋粗面の筋",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、後ろから見ています。",
+      "question": "殿筋粗面に付く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大内転筋"
+        },
+        {
+          "id": "b",
+          "label": "恥骨筋"
+        },
+        {
+          "id": "c",
+          "label": "大殿筋"
+        }
+      ],
+      "answer": "c",
+      "why": "大殿筋です。立ち上がるときや、階段を上るときに働きます。",
+      "wrong": "恥骨筋は、内側の恥骨筋線に付きます。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "glow": [
+        "gluteal-tuberosity"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-gluteal-tuberosity",
+        "find-pectineal-line-of-femur",
+        "find-adductor-tubercle",
+        "name-trochanteric-fossa",
+        "find-intertrochanteric-line"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "殿筋粗面に大殿筋、恥骨筋線に恥骨筋、内転筋結節に大内転筋。前の転子間線には、股関節の強い靱帯が付く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur",
+        "adductor-tubercle",
+        "trochanteric-fossa",
+        "intertrochanteric-line"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-gluteal-tuberosity",
+      "kind": "locate",
+      "targetId": "gluteal-tuberosity",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、粗線の外側のふちの、上の続きです。",
+      "feedback": "粗線の外側のふちの、上の続きが、殿筋粗面です。",
+      "choices": [
+        "pectineal-line-of-femur",
+        "adductor-tubercle",
+        "gluteal-tuberosity"
+      ],
+      "confusions": {
+        "pectineal-line-of-femur": "恥骨筋線は、小転子から粗線へ下る線です。光っているのは、粗線の外側のふちの、上の続きです。",
+        "adductor-tubercle": "内転筋結節は、内側上顆のすぐ上の小さな突起です。光っているのは、粗線の外側のふちの、上の続きです。"
+      },
+      "generic": "殿筋粗面は、粗線の外側のふちの、上の続きです。"
+    },
+    {
+      "id": "find-pectineal-line-of-femur",
+      "kind": "point",
+      "targetId": "pectineal-line-of-femur",
+      "view": "backLeft",
+      "practiceViews": [
+        "back",
+        "left"
+      ],
+      "closeUp": [
+        "greater-trochanter",
+        "lesser-trochanter",
+        "gluteal-tuberosity",
+        "pectineal-line-of-femur"
+      ],
+      "hint": "さがすのは、小転子から粗線へ下る線です。",
+      "feedback": "小転子から粗線へ下る線が、恥骨筋線です。",
+      "confusions": {
+        "gluteal-tuberosity": "そこは殿筋粗面です。恥骨筋線は、小転子から粗線へ下る線です。",
+        "adductor-tubercle": "そこは内転筋結節です。恥骨筋線は、小転子から粗線へ下る線です。"
+      },
+      "generic": "恥骨筋線は、小転子から粗線へ下る線です。"
+    },
+    {
+      "id": "find-adductor-tubercle",
+      "kind": "point",
+      "targetId": "adductor-tubercle",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "adductor-tubercle"
+      ],
+      "hint": "さがすのは、内側上顆のすぐ上の小さな突起です。",
+      "feedback": "内側上顆のすぐ上の小さな突起が、内転筋結節です。",
+      "confusions": {
+        "pectineal-line-of-femur": "そこは恥骨筋線です。内転筋結節は、内側上顆のすぐ上の小さな突起です。",
+        "trochanteric-fossa": "そこは転子窩です。内転筋結節は、内側上顆のすぐ上の小さな突起です。"
+      },
+      "generic": "内転筋結節は、内側上顆のすぐ上の小さな突起です。"
+    },
+    {
+      "id": "name-trochanteric-fossa",
+      "kind": "locate",
+      "targetId": "trochanteric-fossa",
+      "view": "above",
+      "practiceViews": [
+        "back"
+      ],
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "trochanteric-fossa"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、大転子の内側の深いくぼみです。",
+      "feedback": "大転子の内側の深いくぼみが、転子窩です。",
+      "choices": [
+        "trochanteric-fossa",
+        "intertrochanteric-line",
+        "adductor-tubercle"
+      ],
+      "confusions": {
+        "adductor-tubercle": "内転筋結節は、内側上顆のすぐ上の小さな突起です。光っているのは、大転子の内側の深いくぼみです。",
+        "intertrochanteric-line": "転子間線は、前の面で、2つの転子を結ぶ線です。光っているのは、大転子の内側の深いくぼみです。"
+      },
+      "generic": "転子窩は、大転子の内側の深いくぼみです。"
+    },
+    {
+      "id": "find-intertrochanteric-line",
+      "kind": "point",
+      "targetId": "intertrochanteric-line",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "below"
+      ],
+      "closeUp": [
+        "head-of-femur",
+        "greater-trochanter",
+        "lesser-trochanter",
+        "intertrochanteric-line"
+      ],
+      "hint": "さがすのは、前の面で、2つの転子を結ぶ線です。",
+      "feedback": "前の面で、2つの転子を結ぶ線が、転子間線です。",
+      "confusions": {
+        "trochanteric-fossa": "そこは転子窩です。転子間線は、前の面で、2つの転子を結ぶ線です。",
+        "adductor-tubercle": "そこは内転筋結節です。転子間線は、前の面で、2つの転子を結ぶ線です。"
+      },
+      "generic": "転子間線は、前の面で、2つの転子を結ぶ線です。"
+    }
+  ]
+}

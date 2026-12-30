@@ -1,0 +1,493 @@
+{
+  "id": "scapula-lateral",
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩甲骨の外側と、腕の筋の始まり",
+  "minutes": 6,
+  "summary": "外側角・肩甲頚・関節上結節・関節下結節",
+  "goal": "関節窩のまわりの名前と、上腕の2つの筋の長い頭が始まる所が分かる",
+  "targetIds": [
+    "lateral-angle-of-scapula",
+    "neck-of-scapula",
+    "supraglenoid-tubercle",
+    "infraglenoid-tubercle"
+  ],
+  "contextIds": [
+    "glenoid-cavity",
+    "coracoid-process",
+    "suprascapular-notch"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：菱形靱帯線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costoclavicular-ligament-impression",
+          "label": "肋鎖靱帯圧痕"
+        },
+        {
+          "id": "conoid-tubercle",
+          "label": "円錐靱帯結節"
+        },
+        {
+          "id": "trapezoid-line",
+          "label": "菱形靱帯線"
+        }
+      ],
+      "answer": "trapezoid-line",
+      "why": "円錐靱帯結節から前の外へ走る線が、菱形靱帯線です。",
+      "wrong": "円錐靱帯結節は、外側の下の面の、後ろ寄りの高まりです。",
+      "scope": "single",
+      "view": "below",
+      "bone": "clavicle",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "trapezoid-line"
+      ]
+    },
+    {
+      "id": "lateral-angle-of-scapula",
+      "kind": "landmark",
+      "targetId": "lateral-angle-of-scapula",
+      "title": "目印1　外側角",
+      "cue": "上縁と外側縁が会う厚い角が「外側角」です。先の面が、肩の関節の関節窩です。",
+      "memo": "3つの角のうち、関節のある角です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-angle-of-scapula"
+      ]
+    },
+    {
+      "id": "neck-of-scapula",
+      "kind": "landmark",
+      "targetId": "neck-of-scapula",
+      "title": "目印2　肩甲頚",
+      "cue": "関節窩のすぐ内側の、くびれた所が「肩甲頚」です。",
+      "memo": "関節窩を頭と見ると、その下は頚です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "neck-of-scapula"
+      ]
+    },
+    {
+      "id": "q-lateral-angle-of-scapula",
+      "kind": "question",
+      "label": "外側角",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "glenoid-cavity",
+          "label": "関節窩"
+        },
+        {
+          "id": "coracoid-process",
+          "label": "烏口突起"
+        },
+        {
+          "id": "lateral-angle-of-scapula",
+          "label": "外側角"
+        }
+      ],
+      "answer": "lateral-angle-of-scapula",
+      "why": "上縁と外側縁が会う、厚い角が、外側角です。",
+      "wrong": "関節窩は、上腕骨頭を受ける浅いくぼみです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lateral-angle-of-scapula"
+      ]
+    },
+    {
+      "id": "q-neck-of-scapula",
+      "kind": "question",
+      "label": "肩甲頚",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-angle-of-scapula",
+          "label": "外側角"
+        },
+        {
+          "id": "neck-of-scapula",
+          "label": "肩甲頚"
+        }
+      ],
+      "answer": "neck-of-scapula",
+      "why": "関節窩のすぐ内側のくびれが、肩甲頚です。",
+      "wrong": "外側角は、上縁と外側縁が会う、厚い角です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "neck-of-scapula"
+      ]
+    },
+    {
+      "id": "supraglenoid-tubercle",
+      "kind": "landmark",
+      "targetId": "supraglenoid-tubercle",
+      "title": "目印3　関節上結節",
+      "cue": "関節窩のすぐ上の、小さな高まりが「関節上結節」です。上腕二頭筋の長頭が始まります。",
+      "memo": "上には二頭筋、と覚えます。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "supraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "infraglenoid-tubercle",
+      "kind": "landmark",
+      "targetId": "infraglenoid-tubercle",
+      "title": "目印4　関節下結節",
+      "cue": "関節窩のすぐ下の高まりが「関節下結節」です。上腕三頭筋の長頭が始まります。",
+      "memo": "下には三頭筋。2は上、3は下です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "infraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "q-supraglenoid-tubercle",
+      "kind": "question",
+      "label": "関節上結節",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "neck-of-scapula",
+          "label": "肩甲頚"
+        },
+        {
+          "id": "supraglenoid-tubercle",
+          "label": "関節上結節"
+        },
+        {
+          "id": "infraglenoid-tubercle",
+          "label": "関節下結節"
+        }
+      ],
+      "answer": "supraglenoid-tubercle",
+      "why": "関節窩のすぐ上の高まりが、関節上結節です。",
+      "wrong": "関節下結節は、関節窩のすぐ下の高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "supraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "q-infraglenoid-tubercle",
+      "kind": "question",
+      "label": "関節下結節",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supraglenoid-tubercle",
+          "label": "関節上結節"
+        },
+        {
+          "id": "infraglenoid-tubercle",
+          "label": "関節下結節"
+        },
+        {
+          "id": "neck-of-scapula",
+          "label": "肩甲頚"
+        }
+      ],
+      "answer": "infraglenoid-tubercle",
+      "why": "関節窩のすぐ下の高まりが、関節下結節です。",
+      "wrong": "関節上結節は、関節窩のすぐ上の高まりです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "infraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "f-biceps",
+      "kind": "question",
+      "label": "上腕二頭筋の長頭",
+      "title": "考えてみよう",
+      "cue": "肩甲骨を、右から見ています。",
+      "question": "関節上結節から始まる筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上腕二頭筋"
+        },
+        {
+          "id": "b",
+          "label": "三角筋"
+        },
+        {
+          "id": "c",
+          "label": "上腕三頭筋"
+        }
+      ],
+      "answer": "a",
+      "why": "上腕二頭筋の長頭です。短頭は烏口突起から始まります。",
+      "wrong": "上腕三頭筋の長頭は、関節下結節から始まります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "supraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "know-notch",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "上縁の切れこみ「肩甲切痕」には、肩甲上神経が通ります。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "suprascapular-notch",
+        "coracoid-process"
+      ],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "f-notch",
+      "kind": "question",
+      "label": "肩甲切痕",
+      "title": "考えてみよう",
+      "cue": "肩甲骨を、前の上から見ています。",
+      "question": "肩甲切痕を通る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "b",
+          "label": "肩甲上神経"
+        },
+        {
+          "id": "c",
+          "label": "腋窩神経"
+        }
+      ],
+      "answer": "b",
+      "why": "肩甲上神経が通り、棘上筋と棘下筋へ行きます。",
+      "wrong": "腋窩神経は、上腕骨の外科頚の近くを回ります。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "suprascapular-notch",
+        "coracoid-process"
+      ],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [],
+      "checks": [
+        "name-lateral-angle-of-scapula",
+        "find-neck-of-scapula",
+        "find-supraglenoid-tubercle",
+        "name-infraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外側角の先が関節窩、そのくびれが肩甲頚。上の関節上結節に二頭筋、下の関節下結節に三頭筋の長頭。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "lateral-angle-of-scapula",
+        "neck-of-scapula",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-lateral-angle-of-scapula",
+      "kind": "locate",
+      "targetId": "lateral-angle-of-scapula",
+      "view": "back",
+      "practiceViews": [
+        "front",
+        "backRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上縁と外側縁が会う、厚い角です。",
+      "feedback": "上縁と外側縁が会う、厚い角が、外側角です。",
+      "choices": [
+        "lateral-angle-of-scapula",
+        "supraglenoid-tubercle",
+        "neck-of-scapula"
+      ],
+      "confusions": {
+        "neck-of-scapula": "肩甲頚は、関節窩のすぐ内側のくびれです。光っているのは、上縁と外側縁が会う、厚い角です。",
+        "supraglenoid-tubercle": "関節上結節は、関節窩のすぐ上の高まりです。光っているのは、上縁と外側縁が会う、厚い角です。"
+      },
+      "generic": "外側角は、上縁と外側縁が会う、厚い角です。"
+    },
+    {
+      "id": "find-neck-of-scapula",
+      "kind": "point",
+      "targetId": "neck-of-scapula",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "hint": "さがすのは、関節窩のすぐ内側のくびれです。",
+      "feedback": "関節窩のすぐ内側のくびれが、肩甲頚です。",
+      "confusions": {
+        "lateral-angle-of-scapula": "そこは外側角です。肩甲頚は、関節窩のすぐ内側のくびれです。",
+        "supraglenoid-tubercle": "そこは関節上結節です。肩甲頚は、関節窩のすぐ内側のくびれです。"
+      },
+      "generic": "肩甲頚は、関節窩のすぐ内側のくびれです。"
+    },
+    {
+      "id": "find-supraglenoid-tubercle",
+      "kind": "point",
+      "targetId": "supraglenoid-tubercle",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "hint": "さがすのは、関節窩のすぐ上の高まりです。",
+      "feedback": "関節窩のすぐ上の高まりが、関節上結節です。",
+      "confusions": {
+        "neck-of-scapula": "そこは肩甲頚です。関節上結節は、関節窩のすぐ上の高まりです。",
+        "infraglenoid-tubercle": "そこは関節下結節です。関節上結節は、関節窩のすぐ上の高まりです。"
+      },
+      "generic": "関節上結節は、関節窩のすぐ上の高まりです。"
+    },
+    {
+      "id": "name-infraglenoid-tubercle",
+      "kind": "locate",
+      "targetId": "infraglenoid-tubercle",
+      "view": "backRight",
+      "practiceViews": [
+        "below",
+        "right"
+      ],
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、関節窩のすぐ下の高まりです。",
+      "feedback": "関節窩のすぐ下の高まりが、関節下結節です。",
+      "choices": [
+        "neck-of-scapula",
+        "infraglenoid-tubercle",
+        "supraglenoid-tubercle"
+      ],
+      "confusions": {
+        "supraglenoid-tubercle": "関節上結節は、関節窩のすぐ上の高まりです。光っているのは、関節窩のすぐ下の高まりです。",
+        "neck-of-scapula": "肩甲頚は、関節窩のすぐ内側のくびれです。光っているのは、関節窩のすぐ下の高まりです。"
+      },
+      "generic": "関節下結節は、関節窩のすぐ下の高まりです。"
+    }
+  ]
+}

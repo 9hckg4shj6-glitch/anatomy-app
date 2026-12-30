@@ -1,0 +1,522 @@
+{
+  "id": "hip-socket",
+  "bones": [
+    "femur"
+  ],
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "股関節の受け皿",
+  "minutes": 6,
+  "summary": "月状面・寛骨臼窩・寛骨臼切痕",
+  "goal": "寛骨臼の中で骨が触れ合う所と、大腿骨頭を養う血管の通り道が分かる",
+  "targetIds": [
+    "lunate-surface",
+    "acetabular-fossa",
+    "acetabular-notch",
+    "fovea-of-head-of-femur"
+  ],
+  "contextIds": [
+    "acetabulum",
+    "head-of-femur",
+    "neck-of-femur"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：恥骨櫛",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "symphysial-surface",
+          "label": "恥骨結合面"
+        },
+        {
+          "id": "pubic-tubercle",
+          "label": "恥骨結節"
+        },
+        {
+          "id": "pecten-pubis",
+          "label": "恥骨櫛"
+        }
+      ],
+      "answer": "pecten-pubis",
+      "why": "恥骨上枝の上の、鋭いふちが、恥骨櫛です。",
+      "wrong": "恥骨結合面は、左右が向き合う、恥骨の内側の面です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "pecten-pubis"
+      ]
+    },
+    {
+      "id": "lunate-surface",
+      "kind": "landmark",
+      "targetId": "lunate-surface",
+      "title": "目印1　月状面",
+      "cue": "寛骨臼の中で、大腿骨頭と触れ合うのは「月状面」だけです。三日月の形で、軟骨におおわれます。",
+      "memo": "三日月の形だから、月状面。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "lunate-surface"
+      ]
+    },
+    {
+      "id": "acetabular-fossa",
+      "kind": "landmark",
+      "targetId": "acetabular-fossa",
+      "title": "目印2　寛骨臼窩",
+      "cue": "まん中のざらざらしたくぼみが「寛骨臼窩」です。ここは骨頭に触れず、脂肪が入ります。",
+      "memo": "寛骨臼の中の、もう1つの窩です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabular-fossa"
+      ]
+    },
+    {
+      "id": "acetabular-notch",
+      "kind": "landmark",
+      "targetId": "acetabular-notch",
+      "title": "目印3　寛骨臼切痕",
+      "cue": "月状面が下でとぎれた所が「寛骨臼切痕」です。靱帯が橋をかけ、下を血管が通ります。",
+      "memo": "三日月の、開いた口の所です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabular-notch"
+      ]
+    },
+    {
+      "id": "q-lunate-surface",
+      "kind": "question",
+      "label": "月状面",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-fossa",
+          "label": "寛骨臼窩"
+        },
+        {
+          "id": "lunate-surface",
+          "label": "月状面"
+        },
+        {
+          "id": "acetabular-notch",
+          "label": "寛骨臼切痕"
+        }
+      ],
+      "answer": "lunate-surface",
+      "why": "寛骨臼の中の、三日月の形の関節面が、月状面です。",
+      "wrong": "寛骨臼切痕は、寛骨臼の下の切れ目です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "lunate-surface"
+      ]
+    },
+    {
+      "id": "q-acetabular-fossa",
+      "kind": "question",
+      "label": "寛骨臼窩",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-notch",
+          "label": "寛骨臼切痕"
+        },
+        {
+          "id": "lunate-surface",
+          "label": "月状面"
+        },
+        {
+          "id": "acetabular-fossa",
+          "label": "寛骨臼窩"
+        }
+      ],
+      "answer": "acetabular-fossa",
+      "why": "寛骨臼の底の、ざらざらしたくぼみが、寛骨臼窩です。",
+      "wrong": "寛骨臼切痕は、寛骨臼の下の切れ目です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabular-fossa"
+      ]
+    },
+    {
+      "id": "q-acetabular-notch",
+      "kind": "question",
+      "label": "寛骨臼切痕",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-fossa",
+          "label": "寛骨臼窩"
+        },
+        {
+          "id": "acetabular-notch",
+          "label": "寛骨臼切痕"
+        },
+        {
+          "id": "lunate-surface",
+          "label": "月状面"
+        }
+      ],
+      "answer": "acetabular-notch",
+      "why": "寛骨臼の下の切れ目が、寛骨臼切痕です。",
+      "wrong": "寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabular-notch"
+      ]
+    },
+    {
+      "id": "fovea-of-head-of-femur",
+      "kind": "landmark",
+      "targetId": "fovea-of-head-of-femur",
+      "title": "目印4　大腿骨頭窩",
+      "cue": "大腿骨頭の小さなくぼみが「大腿骨頭窩」です。寛骨臼から来る、大腿骨頭靱帯が付きます。",
+      "memo": "骨頭にある、小さな窩です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": [
+        "fovea-of-head-of-femur"
+      ]
+    },
+    {
+      "id": "q-fovea-of-head-of-femur",
+      "kind": "question",
+      "label": "大腿骨頭窩",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "neck-of-femur",
+          "label": "大腿骨頚"
+        },
+        {
+          "id": "fovea-of-head-of-femur",
+          "label": "大腿骨頭窩"
+        },
+        {
+          "id": "head-of-femur",
+          "label": "大腿骨頭"
+        }
+      ],
+      "answer": "fovea-of-head-of-femur",
+      "why": "大腿骨頭の内側の小さなくぼみが、大腿骨頭窩です。",
+      "wrong": "大腿骨頭は、寛骨臼に入る丸い頭です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": [
+        "fovea-of-head-of-femur"
+      ]
+    },
+    {
+      "id": "know-blood",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "骨頭を養う血管は、おもに大腿骨頚にそって上ります。頚の骨折では、骨頭へ血が届かなくなることがあります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": [
+        "neck-of-femur"
+      ]
+    },
+    {
+      "id": "f-blood",
+      "kind": "question",
+      "label": "骨頭を養う血管",
+      "title": "考えてみよう",
+      "cue": "大腿骨の上の端を見ています。",
+      "question": "折れると骨頭が弱りやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大腿骨頚"
+        },
+        {
+          "id": "b",
+          "label": "骨幹"
+        },
+        {
+          "id": "c",
+          "label": "大転子"
+        }
+      ],
+      "answer": "a",
+      "why": "骨頭の血管は、頚にそって上ります。頚が折れると切れやすくなります。",
+      "wrong": "大転子や骨幹の骨折では、骨頭の血管は保たれやすくなります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": [
+        "neck-of-femur"
+      ]
+    },
+    {
+      "id": "f-three",
+      "kind": "question",
+      "label": "寛骨臼の3つの骨",
+      "title": "考えてみよう",
+      "cue": "寛骨を、右から見ています。",
+      "question": "寛骨臼で出会う骨は、腸骨・坐骨と？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大腿骨"
+        },
+        {
+          "id": "b",
+          "label": "恥骨"
+        },
+        {
+          "id": "c",
+          "label": "仙骨"
+        }
+      ],
+      "answer": "b",
+      "why": "腸骨・坐骨・恥骨の3つが、寛骨臼で1つになります。",
+      "wrong": "仙骨とは、後ろの仙腸関節でつながります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabulum"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [],
+      "checks": [
+        "name-lunate-surface",
+        "find-acetabular-fossa",
+        "find-acetabular-notch",
+        "name-fovea-of-head-of-femur"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "骨頭と触れるのは月状面だけ。まん中が寛骨臼窩、下の切れ目が寛骨臼切痕。骨頭の血管は、頚にそって来る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch",
+        "fovea-of-head-of-femur"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-lunate-surface",
+      "kind": "locate",
+      "targetId": "lunate-surface",
+      "view": "right",
+      "practiceViews": [
+        "below",
+        "frontRight"
+      ],
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、寛骨臼の中の、三日月の形の関節面です。",
+      "feedback": "寛骨臼の中の、三日月の形の関節面が、月状面です。",
+      "choices": [
+        "acetabular-fossa",
+        "acetabular-notch",
+        "lunate-surface"
+      ],
+      "confusions": {
+        "acetabular-fossa": "寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。光っているのは、寛骨臼の中の、三日月の形の関節面です。",
+        "acetabular-notch": "寛骨臼切痕は、寛骨臼の下の切れ目です。光っているのは、寛骨臼の中の、三日月の形の関節面です。"
+      },
+      "generic": "月状面は、寛骨臼の中の、三日月の形の関節面です。"
+    },
+    {
+      "id": "find-acetabular-fossa",
+      "kind": "point",
+      "targetId": "acetabular-fossa",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "hint": "さがすのは、寛骨臼の底の、ざらざらしたくぼみです。",
+      "feedback": "寛骨臼の底の、ざらざらしたくぼみが、寛骨臼窩です。",
+      "confusions": {
+        "lunate-surface": "そこは月状面です。寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。",
+        "acetabular-notch": "そこは寛骨臼切痕です。寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。"
+      },
+      "generic": "寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。"
+    },
+    {
+      "id": "find-acetabular-notch",
+      "kind": "point",
+      "targetId": "acetabular-notch",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "right"
+      ],
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "hint": "さがすのは、寛骨臼の下の切れ目です。",
+      "feedback": "寛骨臼の下の切れ目が、寛骨臼切痕です。",
+      "confusions": {
+        "acetabular-fossa": "そこは寛骨臼窩です。寛骨臼切痕は、寛骨臼の下の切れ目です。",
+        "fovea-of-head-of-femur": "そこは大腿骨頭窩です。寛骨臼切痕は、寛骨臼の下の切れ目です。"
+      },
+      "generic": "寛骨臼切痕は、寛骨臼の下の切れ目です。"
+    },
+    {
+      "id": "name-fovea-of-head-of-femur",
+      "kind": "locate",
+      "targetId": "fovea-of-head-of-femur",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、大腿骨頭の内側の小さなくぼみです。",
+      "feedback": "大腿骨頭の内側の小さなくぼみが、大腿骨頭窩です。",
+      "choices": [
+        "acetabular-notch",
+        "acetabular-fossa",
+        "fovea-of-head-of-femur"
+      ],
+      "confusions": {
+        "acetabular-notch": "寛骨臼切痕は、寛骨臼の下の切れ目です。光っているのは、大腿骨頭の内側の小さなくぼみです。",
+        "acetabular-fossa": "寛骨臼窩は、寛骨臼の底の、ざらざらしたくぼみです。光っているのは、大腿骨頭の内側の小さなくぼみです。"
+      },
+      "generic": "大腿骨頭窩は、大腿骨頭の内側の小さなくぼみです。"
+    }
+  ]
+}

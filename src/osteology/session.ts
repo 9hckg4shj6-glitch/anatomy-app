@@ -1,6 +1,5 @@
-import type { ViewName } from "../point-views";
 import { checksOf, stepTargets } from "./catalog";
-import type { Check, Lesson, PracticeBank, QuestionStep, Step } from "./types";
+import type { Check, Lesson, PracticeBank, QuestionStep, Step, StepView } from "./types";
 
 /**
  * 骨学の学習の進み具合（1つの授業ごと。端末の db.settings に osteology.progress.v1.<授業ID> で保存。src/osteology/progress.ts）。
@@ -14,7 +13,7 @@ export interface Attempt {
   assisted: boolean;
   /** まちがえて選んだ（タップした）所の語ID（決められなかったら null） */
   picked?: string | null;
-  view?: ViewName;
+  view?: StepView;
   at: string;
   /** 答え合わせの直後に「自分で指し直す」で答えたもの（元の誤答・ヒントありの答えの指し直し。講座の中だけ） */
   retry?: boolean;
@@ -426,19 +425,19 @@ export function pickNow<T extends { progress: Progress | null }>(list: T[], main
 }
 
 /**
- * 入口の「今やること」を段（はじめの一歩 → 全身をめぐる → 理解を深める）で選ぶ。
+ * 入口の「今やること」を段（はじめの一歩 → 全身をめぐる → 理解を深める → 医学へ進む）で選ぶ。
  * 全身をめぐるレッスンを1つでも始めている人（はじめの一歩ができる前からの人・とばした人）には、まだの「はじめの一歩」を勧めない（途中にしているものは残す）。
  * はじめの一歩は、前のレッスンの骨だけを使って進むので、目次の順に初めのまだのレッスンから（後ろの「向きの言葉」だけを先に終えていても、1本目から）。
  * whole は、骨に出会うレッスン（meet）の骨をまとめて見るレッスン。それをもう始めている人には、まだの「骨に出会う」レッスンを勧めない（一覧からは開ける）。
  * 区切りのまとめ（checkpoint）は、すぐ次のレッスンを同じように使う
  */
-export function pickToday<T extends { progress: Progress | null }>(all: T[], shelf: (item: T) => "start" | "main" | "deepen", whole?: (item: T) => T | undefined): { item: T; state: LessonState } | null {
+export function pickToday<T extends { progress: Progress | null }>(all: T[], shelf: (item: T) => "start" | "main" | "deepen" | "medical", whole?: (item: T) => T | undefined): { item: T; state: LessonState } | null {
   const state = (item: T) => lessonState(item.progress);
   const list = all.filter((item) => {
     const later = whole?.(item);
     return !later || state(item) !== "new" || state(later) === "new";
   });
-  const main = (item: T) => shelf(item) !== "deepen";
+  const main = (item: T) => shelf(item) === "start" || shelf(item) === "main";
   const starters = list.filter((item) => shelf(item) === "start");
   if (list.some((item) => shelf(item) === "main" && state(item) !== "new")) {
     return pickNow(list.filter((item) => shelf(item) !== "start" || state(item) !== "new"), main);

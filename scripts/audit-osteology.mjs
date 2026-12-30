@@ -18,6 +18,8 @@ const args = new Set(process.argv.slice(2));
 export const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below"];
 // 出題の向き（content/point-views.json）だけに手で決めて使う向き（src/point-views.ts の EXTRA_VIEWS と同じ）
 export const EXTRA_VIEW_NAMES = ["palate", "top"];
+/** 骨学の学習の見る節で使える向き（src/osteology/types.ts の STEP_VIEWS） */
+const STEP_VIEW_NAMES = ["top", "palate", "topBack", "underBack"];
 
 /**
  * 原典や模型と照らして、データだけでは決められなかった所（docs/骨学の学習-整合.md に根拠を書く）。
@@ -208,8 +210,8 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     const sides = step.kind === "compare" ? step.pair : [];
     const forms = step.kind === "word" ? Object.values(step.forms) : [];
     const stepViews = [step.view, ...(step.kind === "orient" ? [step.askView, ...step.options.map((o) => o.view)] : []), ...[...alts, ...sides, ...forms].map((a) => a.view).filter(Boolean)];
-    // 見る節・切りかえは真上から（top。src/osteology/types.ts の STEP_VIEWS）も使える。問題の向きは VIEW_NAMES だけ
-    for (const view of stepViews) if (!views.has(view) && view !== "top") out.push(`${step.id}: 向きの名前が無い: ${view}`);
+    // 見る節・切りかえは真上・真下から（src/osteology/types.ts の STEP_VIEWS）も使える。問題の向きは VIEW_NAMES だけ（look のあるレッスンは STEP_VIEWS も）
+    for (const view of stepViews) if (!views.has(view) && !STEP_VIEW_NAMES.includes(view)) out.push(`${step.id}: 向きの名前が無い: ${view}`);
     for (const frame of [step.frame, ...alts.map((a) => a.frame)]) if (frame && !["body", "upper", "arms"].includes(frame)) out.push(`${step.id}: 映す広さの名前が無い: ${frame}`);
     for (const id of [...(step.focus ?? []), ...alts.flatMap((a) => a.focus ?? [])]) if (!known(id) || !drawn(id)) out.push(`${step.id}: 寄せる語が無い（3Dの部品が無い）: ${id}`);
     if (step.names) {
@@ -287,6 +289,14 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (step.kind === "orient" && !step.options.some((o) => o.id === step.answer)) out.push(`${step.id}: 答えが選択肢に無い`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((c) => c.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
+  // じゃまな所を外して見せる（頭蓋冠・下顎骨。src/osteology/catalog.ts の lookProblems と同じ）
+  for (const [where, look] of [["look", lesson.look], ...lesson.steps.map((s) => [s.id, s.look])]) {
+    if (!look) continue;
+    if (!look.cut && !look.hide?.length) out.push(`${where}: 外す所（cut・hide）が無い`);
+    if (look.cut && Math.abs(Math.hypot(...look.cut.normal) - 1) > 0.01) out.push(`${where}: 切る面の向きの長さが 1 でない`);
+    for (const id of [look.bone, ...(look.hide ?? [])]) if (!known(id) || byId.get(id).of || !drawn(id)) out.push(`${where}: 骨の語が無い（3Dの部品が無い）: ${id}`);
+  }
+  if (lesson.look && !bones.includes(lesson.look.bone)) out.push(`look: 見せる骨が授業の骨に無い: ${lesson.look.bone}`);
   if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
   // はじめの一歩: 全身をめぐるレッスンの形。さわること・覚え方は、書くなら空にしない（docs/骨学の教え方.md）
   if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
@@ -308,7 +318,7 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (checks.has(check.id)) out.push(`問題の ID が重複: ${check.id}`);
     checks.add(check.id);
     if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
-    for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+    for (const view of [check.view, ...(check.practiceViews ?? [])]) if (!views.has(view) && !(lesson.look && STEP_VIEW_NAMES.includes(view))) out.push(`${check.id}: 向きの名前が無い: ${view}`);
     if (!check.practiceViews?.length) out.push(`${check.id}: 別の角度（practiceViews）が無い`);
     for (const id of check.closeUp ?? []) if (!pins[id]) out.push(`${check.id}: 寄せる語にピンが無い: ${id}`);
     if (check.facing && !pins[check.targetId]?.n) out.push(`${check.id}: 面の向きで判定するが、ピンに向きが無い`);

@@ -1,0 +1,389 @@
+{
+  "id": "skull-in-sinus",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る⑤　脳から帰る血の道",
+  "minutes": 6,
+  "summary": "内後頭隆起・横洞溝・S状洞溝",
+  "goal": "脳の血が、骨の溝にそって頚静脈孔まで流れる道が分かる",
+  "targetIds": [
+    "internal-occipital-protuberance",
+    "groove-for-transverse-sinus",
+    "groove-for-sigmoid-sinus"
+  ],
+  "contextIds": [
+    "jugular-foramen",
+    "occipital-bone",
+    "foramen-magnum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内耳孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "petrous-part-of-temporal-bone",
+          "label": "錐体"
+        }
+      ],
+      "answer": "internal-acoustic-opening",
+      "why": "錐体の後ろの面の孔が、内耳孔です。",
+      "wrong": "錐体は、ななめに突き出す、三角の柱です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "sinus",
+      "kind": "intro",
+      "title": "静脈の川が、骨に溝をつくる",
+      "cue": "脳の血は、硬膜の中の太い静脈に集まります。骨の内側に、その跡の溝が残ります。",
+      "more": [
+        "この静脈を、硬膜静脈洞といいます。",
+        "ここでは、前の上から見ています。画面の下が顔の側です。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "glow": [
+        "groove-for-transverse-sinus",
+        "groove-for-sigmoid-sinus"
+      ]
+    },
+    {
+      "id": "internal-occipital-protuberance",
+      "kind": "landmark",
+      "targetId": "internal-occipital-protuberance",
+      "title": "目印1　内後頭隆起",
+      "cue": "後頭骨の内側の、中央の高まりが「内後頭隆起」です。静脈の流れが、ここで合わさります。",
+      "memo": "外後頭隆起の、ちょうど裏です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "internal-occipital-protuberance",
+        "groove-for-transverse-sinus"
+      ],
+      "glow": [
+        "internal-occipital-protuberance"
+      ]
+    },
+    {
+      "id": "groove-for-transverse-sinus",
+      "kind": "landmark",
+      "targetId": "groove-for-transverse-sinus",
+      "title": "目印2　横洞溝",
+      "cue": "そこから左右へ、横に走る溝が「横洞溝」です。",
+      "memo": "横へ流れる静脈洞の溝です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-transverse-sinus"
+      ]
+    },
+    {
+      "id": "q-internal-occipital-protuberance",
+      "kind": "question",
+      "label": "内後頭隆起",
+      "title": "すぐに思い出す",
+      "cue": "真上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-magnum",
+          "label": "大後頭孔"
+        },
+        {
+          "id": "internal-occipital-protuberance",
+          "label": "内後頭隆起"
+        }
+      ],
+      "answer": "internal-occipital-protuberance",
+      "why": "後頭骨の内側の、中央の高まりが、内後頭隆起です。",
+      "wrong": "大後頭孔は、頭の底の、いちばん大きな孔です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "internal-occipital-protuberance",
+        "groove-for-transverse-sinus"
+      ],
+      "glow": [
+        "internal-occipital-protuberance"
+      ]
+    },
+    {
+      "id": "q-groove-for-transverse-sinus",
+      "kind": "question",
+      "label": "横洞溝",
+      "title": "もう1つ思い出す",
+      "cue": "真上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "internal-occipital-protuberance",
+          "label": "内後頭隆起"
+        },
+        {
+          "id": "groove-for-transverse-sinus",
+          "label": "横洞溝"
+        }
+      ],
+      "answer": "groove-for-transverse-sinus",
+      "why": "内後頭隆起から横へ走る溝が、横洞溝です。",
+      "wrong": "内後頭隆起は、後頭骨の内側の、中央の高まりです。",
+      "scope": "single",
+      "view": "top",
+      "glow": [
+        "groove-for-transverse-sinus"
+      ]
+    },
+    {
+      "id": "groove-for-sigmoid-sinus",
+      "kind": "landmark",
+      "targetId": "groove-for-sigmoid-sinus",
+      "title": "目印3　S状洞溝",
+      "cue": "横洞溝の続きが、S字に曲がって下る「S状洞溝」です。頚静脈孔へ入ります。",
+      "memo": "S の字の溝です。",
+      "more": [
+        "耳の後ろの乳様突起の、すぐ内側にあります。中耳炎がひどくなると、ここまで広がることがあります。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "groove-for-sigmoid-sinus",
+        "jugular-foramen"
+      ],
+      "glow": [
+        "groove-for-sigmoid-sinus"
+      ]
+    },
+    {
+      "id": "q-groove-for-sigmoid-sinus",
+      "kind": "question",
+      "label": "S状洞溝",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-transverse-sinus",
+          "label": "横洞溝"
+        },
+        {
+          "id": "groove-for-sigmoid-sinus",
+          "label": "S状洞溝"
+        },
+        {
+          "id": "internal-occipital-protuberance",
+          "label": "内後頭隆起"
+        }
+      ],
+      "answer": "groove-for-sigmoid-sinus",
+      "why": "頚静脈孔へ、S字に下る溝が、S状洞溝です。",
+      "wrong": "横洞溝は、内後頭隆起から横へ走る溝です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "groove-for-sigmoid-sinus",
+        "jugular-foramen"
+      ],
+      "glow": [
+        "groove-for-sigmoid-sinus"
+      ]
+    },
+    {
+      "id": "f-exit",
+      "kind": "question",
+      "label": "静脈の出口",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "S状洞溝は、どこへ続く？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大後頭孔"
+        },
+        {
+          "id": "b",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "c",
+          "label": "内耳孔"
+        }
+      ],
+      "answer": "b",
+      "why": "頚静脈孔から出て、内頚静脈になります。",
+      "wrong": "大後頭孔は、延髄と椎骨動脈の通り道です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "groove-for-sigmoid-sinus",
+        "jugular-foramen"
+      ],
+      "glow": [
+        "groove-for-sigmoid-sinus"
+      ]
+    },
+    {
+      "id": "f-order",
+      "kind": "question",
+      "label": "静脈の順",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "内後頭隆起から、次に流れる溝は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "横洞溝"
+        },
+        {
+          "id": "b",
+          "label": "S状洞溝"
+        }
+      ],
+      "answer": "a",
+      "why": "横洞溝・S状洞溝・頚静脈孔の順に流れます。",
+      "wrong": "S状洞溝は、横洞溝の続きです。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "internal-occipital-protuberance",
+        "groove-for-transverse-sinus"
+      ],
+      "glow": [
+        "internal-occipital-protuberance"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "glow": [],
+      "checks": [
+        "name-internal-occipital-protuberance",
+        "find-groove-for-transverse-sinus",
+        "find-groove-for-sigmoid-sinus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内後頭隆起から横洞溝、S状洞溝、頚静脈孔へ。骨の溝をたどると、脳の血の帰り道になる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "glow": [
+        "internal-occipital-protuberance",
+        "groove-for-transverse-sinus",
+        "groove-for-sigmoid-sinus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-internal-occipital-protuberance",
+      "kind": "locate",
+      "targetId": "internal-occipital-protuberance",
+      "bone": "neurocranium",
+      "view": "above",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "internal-occipital-protuberance",
+        "groove-for-transverse-sinus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、後頭骨の内側の、中央の高まりです。",
+      "feedback": "後頭骨の内側の、中央の高まりが、内後頭隆起です。",
+      "choices": [
+        "internal-occipital-protuberance",
+        "groove-for-sigmoid-sinus",
+        "groove-for-transverse-sinus"
+      ],
+      "confusions": {
+        "groove-for-transverse-sinus": "横洞溝は、内後頭隆起から横へ走る溝です。光っているのは、後頭骨の内側の、中央の高まりです。",
+        "groove-for-sigmoid-sinus": "S状洞溝は、頚静脈孔へ、S字に下る溝です。光っているのは、後頭骨の内側の、中央の高まりです。"
+      },
+      "generic": "内後頭隆起は、後頭骨の内側の、中央の高まりです。"
+    },
+    {
+      "id": "find-groove-for-transverse-sinus",
+      "kind": "point",
+      "targetId": "groove-for-transverse-sinus",
+      "bone": "neurocranium",
+      "view": "above",
+      "practiceViews": [
+        "top"
+      ],
+      "facing": true,
+      "hint": "さがすのは、内後頭隆起から横へ走る溝です。",
+      "feedback": "内後頭隆起から横へ走る溝が、横洞溝です。",
+      "confusions": {
+        "internal-occipital-protuberance": "そこは内後頭隆起です。横洞溝は、内後頭隆起から横へ走る溝です。",
+        "groove-for-sigmoid-sinus": "そこはS状洞溝です。横洞溝は、内後頭隆起から横へ走る溝です。"
+      },
+      "generic": "横洞溝は、内後頭隆起から横へ走る溝です。"
+    },
+    {
+      "id": "find-groove-for-sigmoid-sinus",
+      "kind": "point",
+      "targetId": "groove-for-sigmoid-sinus",
+      "bone": "neurocranium",
+      "view": "top",
+      "practiceViews": [
+        "above"
+      ],
+      "closeUp": [
+        "groove-for-sigmoid-sinus",
+        "jugular-foramen"
+      ],
+      "facing": true,
+      "hint": "さがすのは、頚静脈孔へ、S字に下る溝です。",
+      "feedback": "頚静脈孔へ、S字に下る溝が、S状洞溝です。",
+      "confusions": {
+        "groove-for-transverse-sinus": "そこは横洞溝です。S状洞溝は、頚静脈孔へ、S字に下る溝です。",
+        "internal-occipital-protuberance": "そこは内後頭隆起です。S状洞溝は、頚静脈孔へ、S字に下る溝です。"
+      },
+      "generic": "S状洞溝は、頚静脈孔へ、S字に下る溝です。"
+    }
+  ]
+}

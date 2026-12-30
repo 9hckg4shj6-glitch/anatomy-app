@@ -1,0 +1,406 @@
+{
+  "id": "spine-lumbar",
+  "bones": [
+    "lumbar-vertebrae"
+  ],
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "title": "腰椎の3つの突起と、腰の高さ",
+  "minutes": 6,
+  "summary": "肋骨突起・副突起・乳頭突起",
+  "goal": "腰椎の横の突起が肋骨にあたることと、腰椎を数える目安が分かる",
+  "targetIds": [
+    "costal-process",
+    "accessory-process",
+    "mammillary-process"
+  ],
+  "contextIds": [
+    "superior-articular-process",
+    "spinous-process",
+    "transverse-process",
+    "supracristal-line",
+    "fourth-lumbar-vertebra",
+    "hip-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肋骨溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "angle-of-rib",
+          "label": "肋骨角"
+        },
+        {
+          "id": "costal-groove",
+          "label": "肋骨溝"
+        },
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        }
+      ],
+      "answer": "costal-groove",
+      "why": "内側の面の、下の縁にそう溝が、肋骨溝です。",
+      "wrong": "肋骨角は、背中で前へ急に曲がる所です。",
+      "scope": "single",
+      "view": "below",
+      "bone": "sixth-rib",
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "costal-process",
+      "kind": "landmark",
+      "targetId": "costal-process",
+      "title": "目印1　肋骨突起",
+      "cue": "腰椎の横へ平たく張り出すのが「肋骨突起」です。横突起に見えますが、肋骨にあたる部分です。",
+      "memo": "腰に残った、小さな肋骨です。",
+      "more": [
+        "英語では transverse process と呼ぶことが多い突起です。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "costal-process"
+      ]
+    },
+    {
+      "id": "q-costal-process",
+      "kind": "question",
+      "label": "肋骨突起",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "spinous-process",
+          "label": "棘突起"
+        },
+        {
+          "id": "superior-articular-process",
+          "label": "上関節突起"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        }
+      ],
+      "answer": "costal-process",
+      "why": "腰椎の横へ、平たく張り出す突起が、肋骨突起です。",
+      "wrong": "棘突起は、後ろへ出る1本の突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "costal-process"
+      ]
+    },
+    {
+      "id": "accessory-process",
+      "kind": "landmark",
+      "targetId": "accessory-process",
+      "title": "目印2　副突起",
+      "cue": "肋骨突起の根もとの後ろにある、小さなとげが「副突起」です。これが、本来の横突起の名残りです。",
+      "memo": "主役でない、副の突起です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "glow": [
+        "accessory-process"
+      ]
+    },
+    {
+      "id": "mammillary-process",
+      "kind": "landmark",
+      "targetId": "mammillary-process",
+      "title": "目印3　乳頭突起",
+      "cue": "上関節突起の後ろの縁の、丸い高まりが「乳頭突起」です。背中の筋が付きます。",
+      "memo": "丸く盛り上がる形を、乳頭に見立てた名前です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "glow": [
+        "mammillary-process"
+      ]
+    },
+    {
+      "id": "q-accessory-process",
+      "kind": "question",
+      "label": "副突起",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mammillary-process",
+          "label": "乳頭突起"
+        },
+        {
+          "id": "accessory-process",
+          "label": "副突起"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        }
+      ],
+      "answer": "accessory-process",
+      "why": "肋骨突起の根もとの後ろの、小さなとげが、副突起です。",
+      "wrong": "乳頭突起は、上関節突起の後ろの縁の高まりです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "glow": [
+        "accessory-process"
+      ]
+    },
+    {
+      "id": "q-mammillary-process",
+      "kind": "question",
+      "label": "乳頭突起",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mammillary-process",
+          "label": "乳頭突起"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        },
+        {
+          "id": "accessory-process",
+          "label": "副突起"
+        }
+      ],
+      "answer": "mammillary-process",
+      "why": "上関節突起の後ろの縁の高まりが、乳頭突起です。",
+      "wrong": "副突起は、肋骨突起の根もとの後ろの、小さなとげです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "glow": [
+        "mammillary-process"
+      ]
+    },
+    {
+      "id": "f-rib-part",
+      "kind": "question",
+      "label": "肋骨にあたる突起",
+      "title": "考えてみよう",
+      "cue": "第3腰椎を、後ろから見ています。",
+      "question": "腰椎で、肋骨にあたるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋骨突起"
+        },
+        {
+          "id": "b",
+          "label": "棘突起"
+        },
+        {
+          "id": "c",
+          "label": "副突起"
+        }
+      ],
+      "answer": "a",
+      "why": "肋骨突起は、肋骨にあたる部分がくっついたものです。",
+      "wrong": "副突起は、本来の横突起の名残りです。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "title": "腰椎を数える線",
+      "cue": "左右の腸骨稜のいちばん高い所を結ぶ線を「ヤコビー線」といいます。第4腰椎の棘突起の高さを通ります。",
+      "memo": "腰に手を当てた高さが、第4腰椎です。",
+      "touch": "腰に両手を当て、腸骨稜の高い所を背骨まで結びましょう。",
+      "more": [
+        "腰椎穿刺では、この線を目安に、脊髄の無い高さを選びます。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "words": [
+        "supracristal-line"
+      ],
+      "glow": [
+        "iliac-crest",
+        "fourth-lumbar-vertebra"
+      ],
+      "alt": [
+        {
+          "id": "l5",
+          "label": "第5腰椎を見る",
+          "glow": [
+            "fifth-lumbar-vertebra"
+          ],
+          "cue": "いちばん大きく、仙骨の上にのる腰椎です。",
+          "termId": "fifth-lumbar-vertebra"
+        }
+      ]
+    },
+    {
+      "id": "f-line",
+      "kind": "question",
+      "label": "ヤコビー線の高さ",
+      "title": "考えてみよう",
+      "cue": "背中の側から見ています。",
+      "question": "ヤコビー線が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第1腰椎"
+        },
+        {
+          "id": "b",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "c",
+          "label": "第4腰椎"
+        }
+      ],
+      "answer": "c",
+      "why": "第4腰椎の棘突起の高さです。",
+      "wrong": "第1腰椎の高さには、まだ脊髄があります。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "glow": [
+        "iliac-crest"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "checks": [
+        "name-costal-process",
+        "find-accessory-process",
+        "find-mammillary-process"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腰椎の横は肋骨突起。その根もとに副突起、上関節突起の後ろに乳頭突起。ヤコビー線は第4腰椎の高さ。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "costal-process",
+        "accessory-process",
+        "mammillary-process"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-costal-process",
+      "kind": "locate",
+      "targetId": "costal-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": [
+        "frontRight",
+        "right"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、腰椎の横へ、平たく張り出す突起です。",
+      "feedback": "腰椎の横へ、平たく張り出す突起が、肋骨突起です。",
+      "choices": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "confusions": {
+        "accessory-process": "副突起は、肋骨突起の根もとの後ろの、小さなとげです。光っているのは、腰椎の横へ、平たく張り出す突起です。",
+        "mammillary-process": "乳頭突起は、上関節突起の後ろの縁の高まりです。光っているのは、腰椎の横へ、平たく張り出す突起です。"
+      },
+      "generic": "肋骨突起は、腰椎の横へ、平たく張り出す突起です。"
+    },
+    {
+      "id": "find-accessory-process",
+      "kind": "point",
+      "targetId": "accessory-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "left"
+      ],
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "hint": "さがすのは、肋骨突起の根もとの後ろの、小さなとげです。",
+      "feedback": "肋骨突起の根もとの後ろの、小さなとげが、副突起です。",
+      "confusions": {
+        "costal-process": "そこは肋骨突起です。副突起は、肋骨突起の根もとの後ろの、小さなとげです。",
+        "mammillary-process": "そこは乳頭突起です。副突起は、肋骨突起の根もとの後ろの、小さなとげです。"
+      },
+      "generic": "副突起は、肋骨突起の根もとの後ろの、小さなとげです。"
+    },
+    {
+      "id": "find-mammillary-process",
+      "kind": "point",
+      "targetId": "mammillary-process",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": [
+        "backLeft",
+        "left"
+      ],
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "hint": "さがすのは、上関節突起の後ろの縁の高まりです。",
+      "feedback": "上関節突起の後ろの縁の高まりが、乳頭突起です。",
+      "confusions": {
+        "accessory-process": "そこは副突起です。乳頭突起は、上関節突起の後ろの縁の高まりです。",
+        "costal-process": "そこは肋骨突起です。乳頭突起は、上関節突起の後ろの縁の高まりです。"
+      },
+      "generic": "乳頭突起は、上関節突起の後ろの縁の高まりです。"
+    }
+  ]
+}

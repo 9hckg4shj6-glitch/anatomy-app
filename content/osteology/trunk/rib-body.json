@@ -1,0 +1,407 @@
+{
+  "id": "rib-body",
+  "bones": [
+    "first-rib"
+  ],
+  "revision": 1,
+  "boneId": "sixth-rib",
+  "title": "肋骨の溝と、第1肋骨",
+  "minutes": 6,
+  "summary": "肋骨角・肋骨溝・前斜角筋結節",
+  "goal": "肋骨の下の縁を通る血管と神経、第1肋骨の上を通る血管が分かる",
+  "targetIds": [
+    "angle-of-rib",
+    "costal-groove",
+    "scalene-tubercle"
+  ],
+  "contextIds": [
+    "tubercle-of-rib",
+    "first-rib",
+    "sixth-rib",
+    "ribs",
+    "groove-for-subclavian-artery",
+    "groove-for-subclavian-vein"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肋骨結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "neck-of-rib",
+          "label": "肋骨頚"
+        },
+        {
+          "id": "head-of-rib",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "tubercle-of-rib",
+          "label": "肋骨結節"
+        }
+      ],
+      "answer": "tubercle-of-rib",
+      "why": "肋骨頚の外側の、後ろへの高まりが、肋骨結節です。",
+      "wrong": "肋骨頭は、肋骨の後ろの端のふくらみです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "tubercle-of-rib"
+      ]
+    },
+    {
+      "id": "angle-of-rib",
+      "kind": "landmark",
+      "targetId": "angle-of-rib",
+      "title": "目印1　肋骨角",
+      "cue": "背中で、肋骨が前へ急に曲がる所が「肋骨角」です。",
+      "memo": "角（かど）のように曲がる所です。",
+      "more": [
+        "強い力がかかると、このあたりで折れやすい所です。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "angle-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "angle-of-rib"
+      ],
+      "words": [
+        "sixth-rib"
+      ]
+    },
+    {
+      "id": "costal-groove",
+      "kind": "landmark",
+      "targetId": "costal-groove",
+      "title": "目印2　肋骨溝",
+      "cue": "内側の面の、下の縁にそう溝が「肋骨溝」です。血管と神経が、ここに守られて通ります。",
+      "memo": "肋骨の下にかくれる溝、と覚えます。",
+      "more": [
+        "上から、静脈・動脈・神経の順に並びます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "q-angle-of-rib",
+      "kind": "question",
+      "label": "肋骨角",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costal-groove",
+          "label": "肋骨溝"
+        },
+        {
+          "id": "angle-of-rib",
+          "label": "肋骨角"
+        }
+      ],
+      "answer": "angle-of-rib",
+      "why": "背中で前へ急に曲がる所が、肋骨角です。",
+      "wrong": "肋骨溝は、内側の面の、下の縁にそう溝です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "angle-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "angle-of-rib"
+      ]
+    },
+    {
+      "id": "q-costal-groove",
+      "kind": "question",
+      "label": "肋骨溝",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "angle-of-rib",
+          "label": "肋骨角"
+        },
+        {
+          "id": "costal-groove",
+          "label": "肋骨溝"
+        }
+      ],
+      "answer": "costal-groove",
+      "why": "内側の面の、下の縁にそう溝が、肋骨溝です。",
+      "wrong": "肋骨角は、背中で前へ急に曲がる所です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "f-passes",
+      "kind": "question",
+      "label": "肋間の血管と神経",
+      "title": "考えてみよう",
+      "cue": "第6肋骨を、下から見ています。",
+      "question": "肋骨溝を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎骨動脈"
+        },
+        {
+          "id": "b",
+          "label": "肋間神経"
+        },
+        {
+          "id": "c",
+          "label": "横隔神経"
+        }
+      ],
+      "answer": "b",
+      "why": "肋間神経と、肋間の動脈・静脈が通ります。",
+      "wrong": "横隔神経は、胸の中を下って横隔膜へ行きます。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "f-needle",
+      "kind": "question",
+      "label": "針を刺す所",
+      "title": "考えてみよう",
+      "cue": "第6肋骨を、下から見ています。",
+      "question": "胸に針を刺すとき、安全なのは肋骨の？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上の縁"
+        },
+        {
+          "id": "b",
+          "label": "下の縁"
+        }
+      ],
+      "answer": "a",
+      "why": "血管と神経は下の縁にあるので、上の縁にそって刺します。",
+      "wrong": "下の縁には、肋骨溝の血管と神経があります。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "scalene-tubercle",
+      "kind": "landmark",
+      "targetId": "scalene-tubercle",
+      "title": "目印3　前斜角筋結節",
+      "cue": "第1肋骨の上の面にある小さな高まりが「前斜角筋結節」です。首の前斜角筋が付きます。",
+      "memo": "前斜角筋が付く結節、と名前どおりです。",
+      "scope": "single",
+      "view": "above",
+      "bone": "first-rib",
+      "glow": [
+        "scalene-tubercle"
+      ],
+      "words": [
+        "first-rib"
+      ],
+      "alt": [
+        {
+          "id": "artery",
+          "label": "後ろの溝を見る",
+          "glow": [
+            "groove-for-subclavian-artery"
+          ],
+          "cue": "結節の後ろの溝には、腕へ行く鎖骨下動脈がのります。",
+          "termId": "groove-for-subclavian-artery"
+        },
+        {
+          "id": "vein",
+          "label": "前の溝を見る",
+          "glow": [
+            "groove-for-subclavian-vein"
+          ],
+          "cue": "結節の前の溝には、鎖骨下静脈がのります。",
+          "termId": "groove-for-subclavian-vein"
+        }
+      ]
+    },
+    {
+      "id": "q-scalene-tubercle",
+      "kind": "question",
+      "label": "前斜角筋結節",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        },
+        {
+          "id": "groove-for-subclavian-artery",
+          "label": "鎖骨下動脈溝"
+        }
+      ],
+      "answer": "scalene-tubercle",
+      "why": "第1肋骨の上の面の、内側の高まりが、前斜角筋結節です。",
+      "wrong": "鎖骨下動脈溝は、前斜角筋結節の後ろの浅い溝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "first-rib",
+      "glow": [
+        "scalene-tubercle"
+      ]
+    },
+    {
+      "id": "f-artery",
+      "kind": "question",
+      "label": "結節の後ろ",
+      "title": "考えてみよう",
+      "cue": "第1肋骨を、上から見ています。",
+      "question": "結節の後ろの溝にのるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "鎖骨下動脈"
+        },
+        {
+          "id": "b",
+          "label": "総頚動脈"
+        },
+        {
+          "id": "c",
+          "label": "鎖骨下静脈"
+        }
+      ],
+      "answer": "a",
+      "why": "後ろの溝には動脈、前の溝には静脈がのります。",
+      "wrong": "鎖骨下静脈は、結節の前の溝にのります。",
+      "scope": "single",
+      "view": "above",
+      "bone": "first-rib",
+      "glow": [
+        "groove-for-subclavian-artery"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "name-angle-of-rib",
+        "find-costal-groove",
+        "find-scalene-tubercle"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肋骨溝は下の縁の内側で、血管と神経が通る。だから針は上の縁から。第1肋骨では、前斜角筋結節の前に静脈、後ろに動脈。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "angle-of-rib",
+        "costal-groove",
+        "scalene-tubercle"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-angle-of-rib",
+      "kind": "locate",
+      "targetId": "angle-of-rib",
+      "bone": "sixth-rib",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "right"
+      ],
+      "closeUp": [
+        "angle-of-rib",
+        "tubercle-of-rib"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、背中で前へ急に曲がる所です。",
+      "feedback": "背中で前へ急に曲がる所が、肋骨角です。",
+      "choices": [
+        "scalene-tubercle",
+        "angle-of-rib",
+        "costal-groove"
+      ],
+      "confusions": {
+        "costal-groove": "肋骨溝は、内側の面の、下の縁にそう溝です。光っているのは、背中で前へ急に曲がる所です。",
+        "scalene-tubercle": "前斜角筋結節は、第1肋骨の上の面の、内側の高まりです。光っているのは、背中で前へ急に曲がる所です。"
+      },
+      "generic": "肋骨角は、背中で前へ急に曲がる所です。"
+    },
+    {
+      "id": "find-costal-groove",
+      "kind": "point",
+      "targetId": "costal-groove",
+      "bone": "sixth-rib",
+      "view": "left",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、内側の面の、下の縁にそう溝です。",
+      "feedback": "内側の面の、下の縁にそう溝が、肋骨溝です。",
+      "confusions": {
+        "angle-of-rib": "そこは肋骨角です。肋骨溝は、内側の面の、下の縁にそう溝です。",
+        "scalene-tubercle": "そこは前斜角筋結節です。肋骨溝は、内側の面の、下の縁にそう溝です。"
+      },
+      "generic": "肋骨溝は、内側の面の、下の縁にそう溝です。"
+    },
+    {
+      "id": "find-scalene-tubercle",
+      "kind": "point",
+      "targetId": "scalene-tubercle",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、第1肋骨の上の面の、内側の高まりです。",
+      "feedback": "第1肋骨の上の面の、内側の高まりが、前斜角筋結節です。",
+      "confusions": {
+        "costal-groove": "そこは肋骨溝です。前斜角筋結節は、第1肋骨の上の面の、内側の高まりです。",
+        "angle-of-rib": "そこは肋骨角です。前斜角筋結節は、第1肋骨の上の面の、内側の高まりです。"
+      },
+      "generic": "前斜角筋結節は、第1肋骨の上の面の、内側の高まりです。"
+    }
+  ]
+}

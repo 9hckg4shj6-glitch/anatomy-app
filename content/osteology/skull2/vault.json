@@ -1,0 +1,414 @@
+{
+  "id": "skull-vault",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭のてっぺんの点と、赤ちゃんの泉門",
+  "minutes": 7,
+  "summary": "ブレグマ・ラムダ・プテリオン",
+  "goal": "頭蓋の骨の数と、縫合が会う点、赤ちゃんの泉門が分かる",
+  "targetIds": [
+    "bregma",
+    "lambda",
+    "pterion"
+  ],
+  "contextIds": [
+    "coronal-suture",
+    "sagittal-suture",
+    "lambdoid-suture",
+    "frontal-bone",
+    "parietal-bone",
+    "occipital-bone",
+    "sphenoid-bone",
+    "ethmoid-bone",
+    "mandible",
+    "vomer",
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：距骨頚",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        }
+      ],
+      "answer": "neck-of-talus",
+      "why": "距骨頭のすぐ後ろのくびれが、距骨頚です。",
+      "wrong": "距骨頭は、距骨の前の、丸い部分です。",
+      "scope": "single",
+      "view": "above",
+      "bone": "talus",
+      "glow": [
+        "neck-of-talus"
+      ]
+    },
+    {
+      "id": "count",
+      "kind": "shape",
+      "title": "頭蓋は、15種類で23個",
+      "cue": "1つだけの骨は7種類です。前頭骨・後頭骨・蝶形骨・篩骨・下顎骨・鋤骨・舌骨です。",
+      "memo": "残りの8種類は、左右に1つずつあります。",
+      "more": [
+        "7＋8×2で、23個です。左右にあるのは、頭頂骨・側頭骨・上顎骨・頬骨・鼻骨・涙骨・口蓋骨・下鼻甲介です。",
+        "舌骨を数えない22個とする本や、耳の中の耳小骨6個を加える数え方もあります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "frontal-bone",
+        "occipital-bone",
+        "sphenoid-bone",
+        "ethmoid-bone",
+        "mandible",
+        "vomer",
+        "hyoid-bone"
+      ]
+    },
+    {
+      "id": "f-pair",
+      "kind": "question",
+      "label": "左右に1つずつの骨",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、前から見ています。",
+      "question": "左右に1つずつあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "頭頂骨"
+        },
+        {
+          "id": "b",
+          "label": "後頭骨"
+        },
+        {
+          "id": "c",
+          "label": "前頭骨"
+        }
+      ],
+      "answer": "a",
+      "why": "頭頂骨は、左右に1つずつあります。",
+      "wrong": "前頭骨と後頭骨は、1つだけの骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "bregma",
+      "kind": "landmark",
+      "targetId": "bregma",
+      "title": "目印1　ブレグマ",
+      "cue": "冠状縫合と矢状縫合が会う点が「ブレグマ」です。",
+      "memo": "前の交わりが、ブレグマ。",
+      "touch": "額の生えぎわから少し後ろ、頭の上のまん中です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "bregma",
+        "coronal-suture"
+      ],
+      "glow": [
+        "bregma"
+      ]
+    },
+    {
+      "id": "lambda",
+      "kind": "landmark",
+      "targetId": "lambda",
+      "title": "目印2　ラムダ",
+      "cue": "矢状縫合とラムダ縫合が会う点が「ラムダ」です。",
+      "memo": "ギリシャ文字のラムダの頂点です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lambda",
+        "lambdoid-suture"
+      ],
+      "glow": [
+        "lambda"
+      ]
+    },
+    {
+      "id": "q-bregma",
+      "kind": "question",
+      "label": "ブレグマ",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "bregma",
+          "label": "ブレグマ"
+        }
+      ],
+      "answer": "bregma",
+      "why": "冠状縫合と矢状縫合が会う点が、ブレグマです。",
+      "wrong": "ラムダは、矢状縫合とラムダ縫合が会う点です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "bregma",
+        "coronal-suture"
+      ],
+      "glow": [
+        "bregma"
+      ]
+    },
+    {
+      "id": "q-lambda",
+      "kind": "question",
+      "label": "ラムダ",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "bregma",
+          "label": "ブレグマ"
+        }
+      ],
+      "answer": "lambda",
+      "why": "矢状縫合とラムダ縫合が会う点が、ラムダです。",
+      "wrong": "ブレグマは、冠状縫合と矢状縫合が会う点です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "lambda",
+        "lambdoid-suture"
+      ],
+      "glow": [
+        "lambda"
+      ]
+    },
+    {
+      "id": "fontanelle",
+      "kind": "shape",
+      "title": "赤ちゃんの、やわらかい所",
+      "cue": "生まれたとき、ブレグマの所はまだ膜で、ひし形の「大泉門」です。1歳半から2歳ごろに閉じます。",
+      "memo": "ラムダの所は、三角の小泉門です。",
+      "more": [
+        "お産のとき、頭の骨は少し重なって産道を通ります。泉門があると、生まれたあとも脳が大きくなれます。",
+        "小泉門は、生後まもなくから3か月ごろまでに閉じます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "coronal-suture",
+        "sagittal-suture"
+      ]
+    },
+    {
+      "id": "f-fontanelle",
+      "kind": "question",
+      "label": "大泉門",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、前の上から見ています。",
+      "question": "大泉門があった所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "プテリオン"
+        },
+        {
+          "id": "b",
+          "label": "ラムダ"
+        },
+        {
+          "id": "c",
+          "label": "ブレグマ"
+        }
+      ],
+      "answer": "c",
+      "why": "前頭骨と左右の頭頂骨の間、ブレグマの所です。",
+      "wrong": "ラムダの所は、小泉門です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "coronal-suture",
+        "sagittal-suture"
+      ]
+    },
+    {
+      "id": "pterion",
+      "kind": "landmark",
+      "targetId": "pterion",
+      "title": "目印3　プテリオン",
+      "cue": "こめかみで、前頭骨・頭頂骨・側頭骨・蝶形骨が集まる所が「プテリオン」です。",
+      "memo": "4つの骨が出会う所です。",
+      "touch": "目じりの指2本ほど後ろの、こめかみです。",
+      "more": [
+        "骨がうすく、すぐ内側を中硬膜動脈が走ります。強く打つと動脈が切れ、頭の中に血がたまることがあります（急性硬膜外血腫）。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "q-pterion",
+      "kind": "question",
+      "label": "プテリオン",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bregma",
+          "label": "ブレグマ"
+        },
+        {
+          "id": "pterion",
+          "label": "プテリオン"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        }
+      ],
+      "answer": "pterion",
+      "why": "こめかみの、4つの骨が集まる所が、プテリオンです。",
+      "wrong": "ラムダは、矢状縫合とラムダ縫合が会う点です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-bregma",
+        "find-lambda",
+        "find-pterion"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "1つだけの骨が7種類、左右の骨が8種類で23個。前の点がブレグマ、後ろの点がラムダ、こめかみがプテリオン。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "bregma",
+        "lambda",
+        "pterion"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-bregma",
+      "kind": "locate",
+      "targetId": "bregma",
+      "bone": "skull",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "bregma",
+        "coronal-suture"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、冠状縫合と矢状縫合が会う点です。",
+      "feedback": "冠状縫合と矢状縫合が会う点が、ブレグマです。",
+      "choices": [
+        "pterion",
+        "lambda",
+        "bregma"
+      ],
+      "confusions": {
+        "lambda": "ラムダは、矢状縫合とラムダ縫合が会う点です。光っているのは、冠状縫合と矢状縫合が会う点です。",
+        "pterion": "プテリオンは、こめかみの、4つの骨が集まる所です。光っているのは、冠状縫合と矢状縫合が会う点です。"
+      },
+      "generic": "ブレグマは、冠状縫合と矢状縫合が会う点です。"
+    },
+    {
+      "id": "find-lambda",
+      "kind": "point",
+      "targetId": "lambda",
+      "bone": "skull",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "lambda",
+        "lambdoid-suture"
+      ],
+      "hint": "さがすのは、矢状縫合とラムダ縫合が会う点です。",
+      "feedback": "矢状縫合とラムダ縫合が会う点が、ラムダです。",
+      "confusions": {
+        "bregma": "そこはブレグマです。ラムダは、矢状縫合とラムダ縫合が会う点です。",
+        "pterion": "そこはプテリオンです。ラムダは、矢状縫合とラムダ縫合が会う点です。"
+      },
+      "generic": "ラムダは、矢状縫合とラムダ縫合が会う点です。"
+    },
+    {
+      "id": "find-pterion",
+      "kind": "point",
+      "targetId": "pterion",
+      "bone": "skull",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "front"
+      ],
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "hint": "さがすのは、こめかみの、4つの骨が集まる所です。",
+      "feedback": "こめかみの、4つの骨が集まる所が、プテリオンです。",
+      "confusions": {
+        "lambda": "そこはラムダです。プテリオンは、こめかみの、4つの骨が集まる所です。",
+        "bregma": "そこはブレグマです。プテリオンは、こめかみの、4つの骨が集まる所です。"
+      },
+      "generic": "プテリオンは、こめかみの、4つの骨が集まる所です。"
+    }
+  ]
+}

@@ -1,0 +1,403 @@
+{
+  "id": "sacrum-back",
+  "revision": 1,
+  "boneId": "sacrum",
+  "title": "仙骨の後ろの3本のすじ",
+  "minutes": 6,
+  "summary": "正中・中間・外側仙骨稜と仙骨角",
+  "goal": "仙骨の後ろのすじが、椎骨のどの突起の名残りかが分かる",
+  "targetIds": [
+    "median-sacral-crest",
+    "intermediate-sacral-crest",
+    "lateral-sacral-crest",
+    "sacral-cornu"
+  ],
+  "contextIds": [
+    "posterior-sacral-foramina",
+    "sacral-hiatus",
+    "sacrum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：前仙骨孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "promontory",
+          "label": "岬角"
+        },
+        {
+          "id": "base-of-sacrum",
+          "label": "仙骨底"
+        },
+        {
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
+        }
+      ],
+      "answer": "anterior-sacral-foramina",
+      "why": "前の面に4対並ぶ孔が、前仙骨孔です。",
+      "wrong": "仙骨底は、第5腰椎をのせる上の面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "anterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "fused",
+      "kind": "intro",
+      "title": "くっついた跡を読む",
+      "cue": "仙骨は、5個の椎骨がくっついた骨です。後ろには、突起がつながった縦のすじが残ります。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "median-sacral-crest",
+      "kind": "landmark",
+      "targetId": "median-sacral-crest",
+      "title": "目印1　正中仙骨稜",
+      "cue": "まん中のすじが「正中仙骨稜」です。棘突起がつながったものです。",
+      "memo": "まん中は、背骨のとげの名残りです。",
+      "touch": "お尻の割れ目の少し上で、まん中のでこぼこにさわりましょう。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "median-sacral-crest"
+      ]
+    },
+    {
+      "id": "intermediate-sacral-crest",
+      "kind": "landmark",
+      "targetId": "intermediate-sacral-crest",
+      "title": "目印2　中間仙骨稜",
+      "cue": "そのすぐ外側の低いすじが「中間仙骨稜」です。関節突起がつながったものです。",
+      "memo": "孔のすぐ内側、と場所で覚えます。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "intermediate-sacral-crest"
+      ]
+    },
+    {
+      "id": "lateral-sacral-crest",
+      "kind": "landmark",
+      "targetId": "lateral-sacral-crest",
+      "title": "目印3　外側仙骨稜",
+      "cue": "後仙骨孔より外側のすじが「外側仙骨稜」です。横突起がつながったものです。",
+      "memo": "外側は、横へ出る突起の名残りです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-sacral-crest"
+      ],
+      "alt": [
+        {
+          "id": "foramina",
+          "label": "後仙骨孔を見る",
+          "glow": [
+            "posterior-sacral-foramina"
+          ],
+          "cue": "中間と外側の稜の間に、4対の孔が並びます。脊髄神経の後ろの枝が出ます。",
+          "termId": "posterior-sacral-foramina"
+        }
+      ]
+    },
+    {
+      "id": "q-median-sacral-crest",
+      "kind": "question",
+      "label": "正中仙骨稜",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "median-sacral-crest",
+          "label": "正中仙骨稜"
+        },
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        }
+      ],
+      "answer": "median-sacral-crest",
+      "why": "後ろの面の、まん中の縦の高まりが、正中仙骨稜です。",
+      "wrong": "後仙骨孔は、後ろの面に4対並ぶ孔です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "median-sacral-crest"
+      ]
+    },
+    {
+      "id": "q-intermediate-sacral-crest",
+      "kind": "question",
+      "label": "中間仙骨稜",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "intermediate-sacral-crest",
+          "label": "中間仙骨稜"
+        }
+      ],
+      "answer": "intermediate-sacral-crest",
+      "why": "後仙骨孔のすぐ内側の低い高まりが、中間仙骨稜です。",
+      "wrong": "後仙骨孔は、後ろの面に4対並ぶ孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "intermediate-sacral-crest"
+      ]
+    },
+    {
+      "id": "q-lateral-sacral-crest",
+      "kind": "question",
+      "label": "外側仙骨稜",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "intermediate-sacral-crest",
+          "label": "中間仙骨稜"
+        }
+      ],
+      "answer": "lateral-sacral-crest",
+      "why": "後仙骨孔より外側の縦の高まりが、外側仙骨稜です。",
+      "wrong": "後仙骨孔は、後ろの面に4対並ぶ孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "lateral-sacral-crest"
+      ]
+    },
+    {
+      "id": "f-origin",
+      "kind": "question",
+      "label": "外側仙骨稜のもと",
+      "title": "考えてみよう",
+      "cue": "仙骨を、後ろから見ています。",
+      "question": "外側仙骨稜は、何がつながったもの？",
+      "options": [
+        {
+          "id": "a",
+          "label": "横突起"
+        },
+        {
+          "id": "b",
+          "label": "関節突起"
+        },
+        {
+          "id": "c",
+          "label": "棘突起"
+        }
+      ],
+      "answer": "a",
+      "why": "横へ出る横突起が、縦につながったものです。",
+      "wrong": "棘突起は正中、関節突起は中間仙骨稜になります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-sacral-crest"
+      ]
+    },
+    {
+      "id": "sacral-cornu",
+      "kind": "landmark",
+      "targetId": "sacral-cornu",
+      "title": "目印4　仙骨角",
+      "cue": "下の仙骨裂孔の両わきの、小さな高まりが「仙骨角」です。",
+      "memo": "角は、つの、の意味です。",
+      "more": [
+        "仙骨裂孔から麻酔をするとき、皮膚の上からさわって目印にします。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "sacral-cornu",
+        "sacral-hiatus"
+      ],
+      "glow": [
+        "sacral-cornu"
+      ]
+    },
+    {
+      "id": "q-sacral-cornu",
+      "kind": "question",
+      "label": "仙骨角",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacral-hiatus",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "sacral-cornu",
+          "label": "仙骨角"
+        }
+      ],
+      "answer": "sacral-cornu",
+      "why": "仙骨裂孔の両わきの小さな高まりが、仙骨角です。",
+      "wrong": "仙骨裂孔は、仙骨管の下の出口です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "sacral-cornu",
+        "sacral-hiatus"
+      ],
+      "glow": [
+        "sacral-cornu"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-median-sacral-crest",
+        "find-intermediate-sacral-crest",
+        "find-lateral-sacral-crest",
+        "name-sacral-cornu"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "まん中は棘突起、中間は関節突起、外側は横突起の名残り。仙骨裂孔の両わきが仙骨角。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "median-sacral-crest",
+        "intermediate-sacral-crest",
+        "lateral-sacral-crest",
+        "sacral-cornu"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-median-sacral-crest",
+      "kind": "locate",
+      "targetId": "median-sacral-crest",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、後ろの面の、まん中の縦の高まりです。",
+      "feedback": "後ろの面の、まん中の縦の高まりが、正中仙骨稜です。",
+      "choices": [
+        "lateral-sacral-crest",
+        "intermediate-sacral-crest",
+        "median-sacral-crest"
+      ],
+      "confusions": {
+        "intermediate-sacral-crest": "中間仙骨稜は、後仙骨孔のすぐ内側の低い高まりです。光っているのは、後ろの面の、まん中の縦の高まりです。",
+        "lateral-sacral-crest": "外側仙骨稜は、後仙骨孔より外側の縦の高まりです。光っているのは、後ろの面の、まん中の縦の高まりです。"
+      },
+      "generic": "正中仙骨稜は、後ろの面の、まん中の縦の高まりです。"
+    },
+    {
+      "id": "find-intermediate-sacral-crest",
+      "kind": "point",
+      "targetId": "intermediate-sacral-crest",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "hint": "さがすのは、後仙骨孔のすぐ内側の低い高まりです。",
+      "feedback": "後仙骨孔のすぐ内側の低い高まりが、中間仙骨稜です。",
+      "confusions": {
+        "median-sacral-crest": "そこは正中仙骨稜です。中間仙骨稜は、後仙骨孔のすぐ内側の低い高まりです。",
+        "lateral-sacral-crest": "そこは外側仙骨稜です。中間仙骨稜は、後仙骨孔のすぐ内側の低い高まりです。"
+      },
+      "generic": "中間仙骨稜は、後仙骨孔のすぐ内側の低い高まりです。"
+    },
+    {
+      "id": "find-lateral-sacral-crest",
+      "kind": "point",
+      "targetId": "lateral-sacral-crest",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "hint": "さがすのは、後仙骨孔より外側の縦の高まりです。",
+      "feedback": "後仙骨孔より外側の縦の高まりが、外側仙骨稜です。",
+      "confusions": {
+        "intermediate-sacral-crest": "そこは中間仙骨稜です。外側仙骨稜は、後仙骨孔より外側の縦の高まりです。",
+        "sacral-cornu": "そこは仙骨角です。外側仙骨稜は、後仙骨孔より外側の縦の高まりです。"
+      },
+      "generic": "外側仙骨稜は、後仙骨孔より外側の縦の高まりです。"
+    },
+    {
+      "id": "name-sacral-cornu",
+      "kind": "locate",
+      "targetId": "sacral-cornu",
+      "view": "backRight",
+      "practiceViews": [
+        "backLeft",
+        "back"
+      ],
+      "closeUp": [
+        "sacral-cornu",
+        "sacral-hiatus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、仙骨裂孔の両わきの小さな高まりです。",
+      "feedback": "仙骨裂孔の両わきの小さな高まりが、仙骨角です。",
+      "choices": [
+        "lateral-sacral-crest",
+        "intermediate-sacral-crest",
+        "sacral-cornu"
+      ],
+      "confusions": {
+        "lateral-sacral-crest": "外側仙骨稜は、後仙骨孔より外側の縦の高まりです。光っているのは、仙骨裂孔の両わきの小さな高まりです。",
+        "intermediate-sacral-crest": "中間仙骨稜は、後仙骨孔のすぐ内側の低い高まりです。光っているのは、仙骨裂孔の両わきの小さな高まりです。"
+      },
+      "generic": "仙骨角は、仙骨裂孔の両わきの小さな高まりです。"
+    }
+  ]
+}

@@ -1,0 +1,459 @@
+{
+  "id": "jaw-outer",
+  "revision": 1,
+  "boneId": "mandible",
+  "title": "下顎骨を、外から見る",
+  "minutes": 7,
+  "summary": "下顎体・下顎枝・下顎底・咬筋粗面",
+  "goal": "下顎骨の2つの部分と、あご先、かむ筋の付く所が分かる",
+  "targetIds": [
+    "body-of-mandible",
+    "ramus-of-mandible",
+    "base-of-mandible",
+    "mental-tubercle",
+    "masseteric-tuberosity"
+  ],
+  "contextIds": [
+    "mental-protuberance",
+    "angle-of-mandible",
+    "mental-foramen"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：側頭下窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infratemporal-fossa",
+          "label": "側頭下窩"
+        },
+        {
+          "id": "pterygoid-hamulus",
+          "label": "翼突鈎"
+        },
+        {
+          "id": "pterygoid-process",
+          "label": "翼状突起"
+        }
+      ],
+      "answer": "infratemporal-fossa",
+      "why": "頬骨弓の内側の、深い空間が、側頭下窩です。",
+      "wrong": "翼状突起は、蝶形骨から下へのびる板の突起です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "skull",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "infratemporal-fossa"
+      ],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone",
+          "zygomatic-bone",
+          "temporal-bone"
+        ]
+      }
+    },
+    {
+      "id": "body-of-mandible",
+      "kind": "landmark",
+      "targetId": "body-of-mandible",
+      "title": "目印1　下顎体",
+      "cue": "歯が並ぶ、前の弓の形の部分が「下顎体」です。",
+      "memo": "下顎の、本体です。",
+      "more": [
+        "歯が抜けると、歯を支えていた上の部分の骨がやせて低くなります。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "body-of-mandible"
+      ]
+    },
+    {
+      "id": "ramus-of-mandible",
+      "kind": "landmark",
+      "targetId": "ramus-of-mandible",
+      "title": "目印2　下顎枝",
+      "cue": "後ろで上へのびる板が「下顎枝」です。",
+      "memo": "体から上へのびる枝です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "ramus-of-mandible"
+      ]
+    },
+    {
+      "id": "q-body-of-mandible",
+      "kind": "question",
+      "label": "下顎体",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ramus-of-mandible",
+          "label": "下顎枝"
+        },
+        {
+          "id": "body-of-mandible",
+          "label": "下顎体"
+        }
+      ],
+      "answer": "body-of-mandible",
+      "why": "歯が並ぶ、前の弓の形の部分が、下顎体です。",
+      "wrong": "下顎枝は、後ろで上へのびる板です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "body-of-mandible"
+      ]
+    },
+    {
+      "id": "q-ramus-of-mandible",
+      "kind": "question",
+      "label": "下顎枝",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-mandible",
+          "label": "下顎体"
+        },
+        {
+          "id": "ramus-of-mandible",
+          "label": "下顎枝"
+        }
+      ],
+      "answer": "ramus-of-mandible",
+      "why": "後ろで上へのびる板が、下顎枝です。",
+      "wrong": "下顎体は、歯が並ぶ、前の弓の形の部分です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "ramus-of-mandible"
+      ]
+    },
+    {
+      "id": "base-of-mandible",
+      "kind": "landmark",
+      "targetId": "base-of-mandible",
+      "title": "目印3　下顎底",
+      "cue": "下顎体の下の、厚いふちが「下顎底」です。後ろの端が下顎角（えら）です。",
+      "memo": "下顎の底です。",
+      "touch": "あごの下のふちを、先からえらまでたどりましょう。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "base-of-mandible"
+      ]
+    },
+    {
+      "id": "mental-tubercle",
+      "kind": "landmark",
+      "targetId": "mental-tubercle",
+      "title": "目印4　オトガイ結節",
+      "cue": "あご先の両わきの、小さな高まりが「オトガイ結節」です。",
+      "memo": "オトガイは、あご先のことです。",
+      "more": [
+        "あご先が前へ出るのは、人の下顎骨だけの形です。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "mental-tubercle"
+      ]
+    },
+    {
+      "id": "q-base-of-mandible",
+      "kind": "question",
+      "label": "下顎底",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mental-tubercle",
+          "label": "オトガイ結節"
+        },
+        {
+          "id": "ramus-of-mandible",
+          "label": "下顎枝"
+        },
+        {
+          "id": "base-of-mandible",
+          "label": "下顎底"
+        }
+      ],
+      "answer": "base-of-mandible",
+      "why": "下顎体の下の、厚いふちが、下顎底です。",
+      "wrong": "オトガイ結節は、あご先の両わきの、小さな高まりです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "base-of-mandible"
+      ]
+    },
+    {
+      "id": "q-mental-tubercle",
+      "kind": "question",
+      "label": "オトガイ結節",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mental-tubercle",
+          "label": "オトガイ結節"
+        },
+        {
+          "id": "ramus-of-mandible",
+          "label": "下顎枝"
+        },
+        {
+          "id": "base-of-mandible",
+          "label": "下顎底"
+        }
+      ],
+      "answer": "mental-tubercle",
+      "why": "あご先の両わきの、小さな高まりが、オトガイ結節です。",
+      "wrong": "下顎底は、下顎体の下の、厚いふちです。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "mental-tubercle"
+      ]
+    },
+    {
+      "id": "masseteric-tuberosity",
+      "kind": "landmark",
+      "targetId": "masseteric-tuberosity",
+      "title": "目印5　咬筋粗面",
+      "cue": "下顎角の外の、粗い面が「咬筋粗面」です。かむ筋の、咬筋が付きます。",
+      "memo": "咬は、かむの字です。",
+      "touch": "えらに指を当て、奥歯をかみしめましょう。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "masseteric-tuberosity"
+      ]
+    },
+    {
+      "id": "q-masseteric-tuberosity",
+      "kind": "question",
+      "label": "咬筋粗面",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "base-of-mandible",
+          "label": "下顎底"
+        },
+        {
+          "id": "masseteric-tuberosity",
+          "label": "咬筋粗面"
+        },
+        {
+          "id": "mental-tubercle",
+          "label": "オトガイ結節"
+        }
+      ],
+      "answer": "masseteric-tuberosity",
+      "why": "下顎角の外の、粗い面が、咬筋粗面です。",
+      "wrong": "オトガイ結節は、あご先の両わきの、小さな高まりです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "masseteric-tuberosity"
+      ]
+    },
+    {
+      "id": "know-mental",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "下顎体の前の外にある「オトガイ孔」からは、下唇とあごの感覚の神経が出ます。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "mental-foramen"
+      ]
+    },
+    {
+      "id": "f-mental",
+      "kind": "question",
+      "label": "オトガイ孔",
+      "title": "考えてみよう",
+      "cue": "下顎骨を、斜め前から見ています。",
+      "question": "オトガイ孔から出る神経の役目は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "表情を動かす"
+        },
+        {
+          "id": "b",
+          "label": "舌を動かす"
+        },
+        {
+          "id": "c",
+          "label": "下唇の感覚"
+        }
+      ],
+      "answer": "c",
+      "why": "下唇とあごの皮膚の感覚を伝えます。",
+      "wrong": "表情を動かすのは、顔面神経です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "mental-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-body-of-mandible",
+        "find-ramus-of-mandible",
+        "find-base-of-mandible",
+        "name-mental-tubercle",
+        "find-masseteric-tuberosity"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前が下顎体、後ろが下顎枝。下のふちが下顎底、えらの外が咬筋粗面、あご先の両わきがオトガイ結節。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "body-of-mandible",
+        "ramus-of-mandible",
+        "base-of-mandible",
+        "mental-tubercle",
+        "masseteric-tuberosity"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-body-of-mandible",
+      "kind": "locate",
+      "targetId": "body-of-mandible",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "frontLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、歯が並ぶ、前の弓の形の部分です。",
+      "feedback": "歯が並ぶ、前の弓の形の部分が、下顎体です。",
+      "choices": [
+        "body-of-mandible",
+        "base-of-mandible",
+        "ramus-of-mandible"
+      ],
+      "confusions": {
+        "ramus-of-mandible": "下顎枝は、後ろで上へのびる板です。光っているのは、歯が並ぶ、前の弓の形の部分です。",
+        "base-of-mandible": "下顎底は、下顎体の下の、厚いふちです。光っているのは、歯が並ぶ、前の弓の形の部分です。"
+      },
+      "generic": "下顎体は、歯が並ぶ、前の弓の形の部分です。"
+    },
+    {
+      "id": "find-ramus-of-mandible",
+      "kind": "point",
+      "targetId": "ramus-of-mandible",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、後ろで上へのびる板です。",
+      "feedback": "後ろで上へのびる板が、下顎枝です。",
+      "confusions": {
+        "body-of-mandible": "そこは下顎体です。下顎枝は、後ろで上へのびる板です。",
+        "base-of-mandible": "そこは下顎底です。下顎枝は、後ろで上へのびる板です。"
+      },
+      "generic": "下顎枝は、後ろで上へのびる板です。"
+    },
+    {
+      "id": "find-base-of-mandible",
+      "kind": "point",
+      "targetId": "base-of-mandible",
+      "view": "below",
+      "practiceViews": [
+        "backLeft",
+        "right"
+      ],
+      "hint": "さがすのは、下顎体の下の、厚いふちです。",
+      "feedback": "下顎体の下の、厚いふちが、下顎底です。",
+      "confusions": {
+        "ramus-of-mandible": "そこは下顎枝です。下顎底は、下顎体の下の、厚いふちです。",
+        "mental-tubercle": "そこはオトガイ結節です。下顎底は、下顎体の下の、厚いふちです。"
+      },
+      "generic": "下顎底は、下顎体の下の、厚いふちです。"
+    },
+    {
+      "id": "name-mental-tubercle",
+      "kind": "locate",
+      "targetId": "mental-tubercle",
+      "view": "frontRight",
+      "practiceViews": [
+        "below"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、あご先の両わきの、小さな高まりです。",
+      "feedback": "あご先の両わきの、小さな高まりが、オトガイ結節です。",
+      "choices": [
+        "masseteric-tuberosity",
+        "base-of-mandible",
+        "mental-tubercle"
+      ],
+      "confusions": {
+        "base-of-mandible": "下顎底は、下顎体の下の、厚いふちです。光っているのは、あご先の両わきの、小さな高まりです。",
+        "masseteric-tuberosity": "咬筋粗面は、下顎角の外の、粗い面です。光っているのは、あご先の両わきの、小さな高まりです。"
+      },
+      "generic": "オトガイ結節は、あご先の両わきの、小さな高まりです。"
+    },
+    {
+      "id": "find-masseteric-tuberosity",
+      "kind": "point",
+      "targetId": "masseteric-tuberosity",
+      "view": "right",
+      "practiceViews": [
+        "backRight"
+      ],
+      "hint": "さがすのは、下顎角の外の、粗い面です。",
+      "feedback": "下顎角の外の、粗い面が、咬筋粗面です。",
+      "confusions": {
+        "mental-tubercle": "そこはオトガイ結節です。咬筋粗面は、下顎角の外の、粗い面です。",
+        "base-of-mandible": "そこは下顎底です。咬筋粗面は、下顎角の外の、粗い面です。"
+      },
+      "generic": "咬筋粗面は、下顎角の外の、粗い面です。"
+    }
+  ]
+}

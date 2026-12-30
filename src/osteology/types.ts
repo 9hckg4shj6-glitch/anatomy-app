@@ -1,11 +1,15 @@
 import type { ViewName } from "../point-views";
 
 /**
- * 見る節・切りかえで使える向き（問題の向きは ViewName だけ）。top＝真上から（少し前から。体の前が画面の下）。
- * 椎骨の椎孔のように、前上（above）からでは椎体に隠れる所を見せる。共有の VIEW_DIRECTIONS には足さない（通常の問題の向き選びを変えないため）
+ * 見る節・切りかえで使える向き。top＝真上から（少し前から。体の前が画面の下）、palate＝真下から（少し前から。体の前が画面の上）、
+ * topBack＝後ろの上から（頭蓋の底を、体の前を画面の上にして見る）、underBack＝後ろの下から（頭蓋冠の内側の、額の側を見る）。
+ * 椎骨の椎孔のように、前上（above）からでは椎体に隠れる所を見せる。共有の VIEW_DIRECTIONS には足さない（通常の問題の向き選びを変えないため）。
+ * 問題の向きは ViewName だけで、じゃまな所を外して見せるレッスン（look。頭蓋の中・頭の底）だけは STEP_VIEWS も使える
+ * （頭蓋の中は上から、頭の底は下からしか見えないので、別の向きをここから選ぶ）
  */
-export type StepView = ViewName | "top";
-export const STEP_VIEWS: Record<"top", readonly [number, number, number]> = { top: [0, 0.97, 0.25] };
+export type StepView = ViewName | "top" | "palate" | "topBack" | "underBack";
+export const STEP_VIEWS: Record<Exclude<StepView, ViewName>, readonly [number, number, number]> = { top: [0, 0.97, 0.25], palate: [0, -0.97, 0.24], topBack: [0, 0.85, -0.53], underBack: [0, -0.6, -0.8] };
+export const isStepOnlyView = (view: StepView): view is keyof typeof STEP_VIEWS => view in STEP_VIEWS;
 
 /**
  * 骨学の学習（#/osteology。docs/骨学の学習.md）の教材の形。教材は content/osteology/ の JSON。
@@ -28,6 +32,17 @@ export interface BoneCut {
   normal: [number, number, number];
   at: number;
   show: string[];
+}
+
+/**
+ * 骨の集まりを、じゃまな所を外して見せる（医学へ進むの頭蓋のレッスン）。bone を「この骨だけ」で見せるときにだけ効く。
+ * cut は平らな面で切って手前を外す（頭蓋冠を外して頭蓋の底を上から見る。normal·p ≥ at の側を残す）、hide は外す骨（下顎骨を外して頭の底を見る）。
+ * レッスンの look は、節・問題・練習・まとめのすべてに同じように効く（問題のときだけ見え方が変わらないように）
+ */
+export interface BoneLook {
+  bone: string;
+  cut?: { normal: [number, number, number]; at: number };
+  hide?: string[];
 }
 
 /** 節の中で切りかえて見る別の向き・範囲（「斜めから見る」「全体を見る」） */
@@ -95,6 +110,8 @@ interface StepBase {
   zoom?: number;
   /** 骨を切って中を見せる（この骨だけの範囲で。長骨の中） */
   cut?: BoneCut;
+  /** 前回の1問で、前のレッスンの外し方（look）で見せる（null なら外さない。書かなければこのレッスンの look） */
+  look?: BoneLook | null;
 }
 
 /** 見る節（導入・形・目印） */
@@ -246,8 +263,8 @@ export interface Check {
   id: string;
   kind: "point" | "locate" | "ja2en" | "en2ja";
   targetId: string;
-  view: ViewName;
-  practiceViews: ViewName[];
+  view: StepView;
+  practiceViews: StepView[];
   /** 寄せて映す語（節の closeUp と同じ。答えが分からないよう、授業の目印をまとめて入れる） */
   closeUp?: string[];
   /**
@@ -345,6 +362,8 @@ export interface Lesson {
    * （目次ではそのすぐ前に並べる）。くわしい説明は、まとめて見るレッスンで出す
    */
   meet?: string;
+  /** 骨の集まりから、じゃまな所を外して見せる（頭蓋冠を外す・下顎骨を外す） */
+  look?: BoneLook;
   /** 正解や学習目標を変えたら上げる（文言の直しでは上げない） */
   revision: number;
   boneId: string;

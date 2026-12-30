@@ -1,0 +1,459 @@
+{
+  "id": "jaw-joint",
+  "revision": 1,
+  "boneId": "mandible",
+  "title": "下顎骨の上の、2つの突起",
+  "minutes": 6,
+  "summary": "関節突起・下顎頚・下顎切痕・翼突筋窩",
+  "goal": "顎関節をつくる突起と、折れやすい所、口を開ける筋の付く所が分かる",
+  "targetIds": [
+    "condylar-process",
+    "mandibular-notch",
+    "neck-of-mandible",
+    "pterygoid-fovea"
+  ],
+  "contextIds": [
+    "coronoid-process-of-mandible",
+    "head-of-mandible"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下顎底",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ramus-of-mandible",
+          "label": "下顎枝"
+        },
+        {
+          "id": "body-of-mandible",
+          "label": "下顎体"
+        },
+        {
+          "id": "base-of-mandible",
+          "label": "下顎底"
+        }
+      ],
+      "answer": "base-of-mandible",
+      "why": "下顎体の下の、厚いふちが、下顎底です。",
+      "wrong": "下顎体は、歯が並ぶ、前の弓の形の部分です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "base-of-mandible"
+      ]
+    },
+    {
+      "id": "condylar-process",
+      "kind": "landmark",
+      "targetId": "condylar-process",
+      "title": "目印1　関節突起",
+      "cue": "下顎枝の上の、後ろの突起が「関節突起」です。先が下顎頭で、顎関節になります。",
+      "memo": "関節をつくる突起です。",
+      "more": [
+        "前のとがった突起は筋突起で、かむ筋の側頭筋が付きます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "condylar-process"
+      ]
+    },
+    {
+      "id": "mandibular-notch",
+      "kind": "landmark",
+      "targetId": "mandibular-notch",
+      "title": "目印2　下顎切痕",
+      "cue": "関節突起と筋突起の間の、深い切れこみが「下顎切痕」です。",
+      "memo": "2つの山の間の、谷です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "mandibular-notch"
+      ]
+    },
+    {
+      "id": "q-condylar-process",
+      "kind": "question",
+      "label": "関節突起",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-process",
+          "label": "関節突起"
+        },
+        {
+          "id": "coronoid-process-of-mandible",
+          "label": "筋突起"
+        }
+      ],
+      "answer": "condylar-process",
+      "why": "下顎枝の上の、後ろの突起が、関節突起です。",
+      "wrong": "筋突起は、下顎枝の上の、前のとがった突起です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "condylar-process"
+      ]
+    },
+    {
+      "id": "q-mandibular-notch",
+      "kind": "question",
+      "label": "下顎切痕",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-process",
+          "label": "関節突起"
+        },
+        {
+          "id": "mandibular-notch",
+          "label": "下顎切痕"
+        }
+      ],
+      "answer": "mandibular-notch",
+      "why": "2つの突起の間の切れこみが、下顎切痕です。",
+      "wrong": "関節突起は、下顎枝の上の、後ろの突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "mandibular-notch"
+      ]
+    },
+    {
+      "id": "neck-of-mandible",
+      "kind": "landmark",
+      "targetId": "neck-of-mandible",
+      "title": "目印3　下顎頚",
+      "cue": "下顎頭のすぐ下の、くびれが「下顎頚」です。",
+      "memo": "頭の下は、頚です。",
+      "more": [
+        "あご先を強く打つと、力がここへ伝わって折れることがあります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "neck-of-mandible"
+      ]
+    },
+    {
+      "id": "pterygoid-fovea",
+      "kind": "landmark",
+      "targetId": "pterygoid-fovea",
+      "title": "目印4　翼突筋窩",
+      "cue": "下顎頚の前の内側の、浅いくぼみが「翼突筋窩」です。口を開ける、外側翼突筋が付きます。",
+      "memo": "翼突筋が付く小さな窩です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "pterygoid-fovea"
+      ]
+    },
+    {
+      "id": "q-neck-of-mandible",
+      "kind": "question",
+      "label": "下顎頚",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-fovea",
+          "label": "翼突筋窩"
+        },
+        {
+          "id": "mandibular-notch",
+          "label": "下顎切痕"
+        },
+        {
+          "id": "neck-of-mandible",
+          "label": "下顎頚"
+        }
+      ],
+      "answer": "neck-of-mandible",
+      "why": "下顎頭のすぐ下のくびれが、下顎頚です。",
+      "wrong": "翼突筋窩は、下顎頚の前の内側の、浅いくぼみです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "neck-of-mandible"
+      ]
+    },
+    {
+      "id": "q-pterygoid-fovea",
+      "kind": "question",
+      "label": "翼突筋窩",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-fovea",
+          "label": "翼突筋窩"
+        },
+        {
+          "id": "mandibular-notch",
+          "label": "下顎切痕"
+        },
+        {
+          "id": "neck-of-mandible",
+          "label": "下顎頚"
+        }
+      ],
+      "answer": "pterygoid-fovea",
+      "why": "下顎頚の前の内側の、浅いくぼみが、翼突筋窩です。",
+      "wrong": "下顎頚は、下顎頭のすぐ下のくびれです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "pterygoid-fovea"
+      ]
+    },
+    {
+      "id": "f-open",
+      "kind": "question",
+      "label": "口を開ける筋",
+      "title": "考えてみよう",
+      "cue": "下顎骨を、斜め前から見ています。",
+      "question": "翼突筋窩に付く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "咬筋"
+        },
+        {
+          "id": "b",
+          "label": "側頭筋"
+        },
+        {
+          "id": "c",
+          "label": "外側翼突筋"
+        }
+      ],
+      "answer": "c",
+      "why": "外側翼突筋が下顎頭を前へ引き、口を開けます。",
+      "wrong": "咬筋と側頭筋は、口を閉じる筋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "pterygoid-fovea"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [],
+      "checks": [
+        "name-condylar-process",
+        "find-mandibular-notch",
+        "find-neck-of-mandible",
+        "name-pterygoid-fovea"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "後ろが関節突起、前が筋突起、間が下顎切痕。下顎頭の下が下顎頚で、前の内側に翼突筋窩。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "condylar-process",
+        "mandibular-notch",
+        "neck-of-mandible",
+        "pterygoid-fovea"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-condylar-process",
+      "kind": "locate",
+      "targetId": "condylar-process",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "back"
+      ],
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下顎枝の上の、後ろの突起です。",
+      "feedback": "下顎枝の上の、後ろの突起が、関節突起です。",
+      "choices": [
+        "mandibular-notch",
+        "condylar-process",
+        "neck-of-mandible"
+      ],
+      "confusions": {
+        "mandibular-notch": "下顎切痕は、2つの突起の間の切れこみです。光っているのは、下顎枝の上の、後ろの突起です。",
+        "neck-of-mandible": "下顎頚は、下顎頭のすぐ下のくびれです。光っているのは、下顎枝の上の、後ろの突起です。"
+      },
+      "generic": "関節突起は、下顎枝の上の、後ろの突起です。"
+    },
+    {
+      "id": "find-mandibular-notch",
+      "kind": "point",
+      "targetId": "mandibular-notch",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "facing": true,
+      "hint": "さがすのは、2つの突起の間の切れこみです。",
+      "feedback": "2つの突起の間の切れこみが、下顎切痕です。",
+      "confusions": {
+        "condylar-process": "そこは関節突起です。下顎切痕は、2つの突起の間の切れこみです。",
+        "neck-of-mandible": "そこは下顎頚です。下顎切痕は、2つの突起の間の切れこみです。"
+      },
+      "generic": "下顎切痕は、2つの突起の間の切れこみです。"
+    },
+    {
+      "id": "find-neck-of-mandible",
+      "kind": "point",
+      "targetId": "neck-of-mandible",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "hint": "さがすのは、下顎頭のすぐ下のくびれです。",
+      "feedback": "下顎頭のすぐ下のくびれが、下顎頚です。",
+      "confusions": {
+        "mandibular-notch": "そこは下顎切痕です。下顎頚は、下顎頭のすぐ下のくびれです。",
+        "pterygoid-fovea": "そこは翼突筋窩です。下顎頚は、下顎頭のすぐ下のくびれです。"
+      },
+      "generic": "下顎頚は、下顎頭のすぐ下のくびれです。"
+    },
+    {
+      "id": "name-pterygoid-fovea",
+      "kind": "locate",
+      "targetId": "pterygoid-fovea",
+      "view": "frontLeft",
+      "practiceViews": [
+        "above",
+        "backLeft"
+      ],
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下顎頚の前の内側の、浅いくぼみです。",
+      "feedback": "下顎頚の前の内側の、浅いくぼみが、翼突筋窩です。",
+      "choices": [
+        "mandibular-notch",
+        "pterygoid-fovea",
+        "neck-of-mandible"
+      ],
+      "confusions": {
+        "neck-of-mandible": "下顎頚は、下顎頭のすぐ下のくびれです。光っているのは、下顎頚の前の内側の、浅いくぼみです。",
+        "mandibular-notch": "下顎切痕は、2つの突起の間の切れこみです。光っているのは、下顎頚の前の内側の、浅いくぼみです。"
+      },
+      "generic": "翼突筋窩は、下顎頚の前の内側の、浅いくぼみです。"
+    }
+  ]
+}

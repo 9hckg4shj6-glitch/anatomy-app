@@ -1,0 +1,412 @@
+{
+  "id": "ankle-mortise",
+  "bones": [
+    "tibia"
+  ],
+  "revision": 1,
+  "boneId": "fibula",
+  "title": "足首をはさむ関節面と、腓骨頚",
+  "minutes": 6,
+  "summary": "腓骨頚・外果関節面・内果関節面",
+  "goal": "2つのくるぶしが距骨をはさむしくみと、腓骨頚を回る神経が分かる",
+  "targetIds": [
+    "neck-of-fibula",
+    "articular-facet-of-lateral-malleolus",
+    "articular-facet-of-medial-malleolus"
+  ],
+  "contextIds": [
+    "lateral-malleolus",
+    "medial-malleolus",
+    "head-of-fibula",
+    "talus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：骨間縁",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-facet-of-head-of-fibula",
+          "label": "腓骨頭関節面"
+        },
+        {
+          "id": "fibular-articular-facet",
+          "label": "腓骨関節面"
+        },
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        }
+      ],
+      "answer": "interosseous-border-of-fibula",
+      "why": "腓骨の、脛骨に向くふちが、骨間縁です。",
+      "wrong": "腓骨頭関節面は、腓骨頭の上の内側の関節面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "interosseous-border-of-fibula"
+      ]
+    },
+    {
+      "id": "neck-of-fibula",
+      "kind": "landmark",
+      "targetId": "neck-of-fibula",
+      "title": "目印1　腓骨頚",
+      "cue": "腓骨頭のすぐ下の、細い所が「腓骨頚」です。総腓骨神経が、巻きつくように回ります。",
+      "memo": "頭の下だから、頚。",
+      "more": [
+        "ギプスや足組みで押されると、足首を反らせなくなります（下垂足）。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "glow": [
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "q-neck-of-fibula",
+      "kind": "question",
+      "label": "腓骨頚",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "head-of-fibula",
+          "label": "腓骨頭"
+        },
+        {
+          "id": "neck-of-fibula",
+          "label": "腓骨頚"
+        }
+      ],
+      "answer": "neck-of-fibula",
+      "why": "腓骨頭のすぐ下の、細い所が、腓骨頚です。",
+      "wrong": "腓骨頭は、腓骨の上の端のふくらみです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "glow": [
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "f-nerve",
+      "kind": "question",
+      "label": "腓骨頚の神経",
+      "title": "考えてみよう",
+      "cue": "腓骨の上の端が見えています。",
+      "question": "腓骨頚を回る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "脛骨神経"
+        },
+        {
+          "id": "b",
+          "label": "総腓骨神経"
+        },
+        {
+          "id": "c",
+          "label": "大腿神経"
+        }
+      ],
+      "answer": "b",
+      "why": "総腓骨神経です。押されると、足首を反らせなくなります。",
+      "wrong": "脛骨神経は、膝の裏を下ります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "glow": [
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "articular-facet-of-lateral-malleolus",
+      "kind": "landmark",
+      "targetId": "articular-facet-of-lateral-malleolus",
+      "title": "目印2　外果関節面",
+      "cue": "外果の内側の、三角の面が「外果関節面」です。距骨の外側の面と向き合います。",
+      "memo": "外果にある関節面です。",
+      "more": [
+        "外果は内果より1cmほど低く、後ろにあります。足首が外へ反りにくく、内へひねりやすいのはこのためです。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "lateral-malleolus",
+        "articular-facet-of-lateral-malleolus"
+      ],
+      "glow": [
+        "articular-facet-of-lateral-malleolus"
+      ]
+    },
+    {
+      "id": "articular-facet-of-medial-malleolus",
+      "kind": "landmark",
+      "targetId": "articular-facet-of-medial-malleolus",
+      "title": "目印3　内果関節面",
+      "cue": "内果の外側の面が「内果関節面」です。脛骨の下の面と、ひと続きです。",
+      "memo": "内果にある関節面です。",
+      "scope": "single",
+      "view": "below",
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "glow": [
+        "articular-facet-of-medial-malleolus"
+      ]
+    },
+    {
+      "id": "q-articular-facet-of-lateral-malleolus",
+      "kind": "question",
+      "label": "外果関節面",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "articular-facet-of-lateral-malleolus",
+          "label": "外果関節面"
+        },
+        {
+          "id": "neck-of-fibula",
+          "label": "腓骨頚"
+        }
+      ],
+      "answer": "articular-facet-of-lateral-malleolus",
+      "why": "外果の内側の、距骨に向く面が、外果関節面です。",
+      "wrong": "外果は、外くるぶしです。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "lateral-malleolus",
+        "articular-facet-of-lateral-malleolus"
+      ],
+      "glow": [
+        "articular-facet-of-lateral-malleolus"
+      ]
+    },
+    {
+      "id": "q-articular-facet-of-medial-malleolus",
+      "kind": "question",
+      "label": "内果関節面",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-notch",
+          "label": "腓骨切痕"
+        },
+        {
+          "id": "articular-facet-of-medial-malleolus",
+          "label": "内果関節面"
+        },
+        {
+          "id": "medial-malleolus",
+          "label": "内果"
+        }
+      ],
+      "answer": "articular-facet-of-medial-malleolus",
+      "why": "内果の外側の、距骨に向く面が、内果関節面です。",
+      "wrong": "内果は、内くるぶしです。",
+      "scope": "single",
+      "view": "right",
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "glow": [
+        "articular-facet-of-medial-malleolus"
+      ]
+    },
+    {
+      "id": "mortise",
+      "kind": "shape",
+      "title": "2つのくるぶしで、はさむ",
+      "cue": "内果と外果が、距骨を左右からはさみます。だから足首は、おもに前後に動きます。",
+      "memo": "木を組む、ほぞの形です。",
+      "touch": "足首を反らす・伸ばす・横に倒す。動きやすさをくらべましょう。",
+      "more": [
+        "距骨の上の面は前ほど広いので、足首を反らすと、しっかりはまって安定します。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "talus"
+      ],
+      "bone": "tibia",
+      "glow": [
+        "talus"
+      ]
+    },
+    {
+      "id": "f-mortise",
+      "kind": "question",
+      "label": "はさまれる骨",
+      "title": "考えてみよう",
+      "cue": "右の足首を、前から見ています。",
+      "question": "内果と外果にはさまれる骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "立方骨"
+        },
+        {
+          "id": "b",
+          "label": "踵骨"
+        },
+        {
+          "id": "c",
+          "label": "距骨"
+        }
+      ],
+      "answer": "c",
+      "why": "距骨です。足首の関節（距腿関節）をつくります。",
+      "wrong": "踵骨は、距骨の下にあります。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "talus"
+      ],
+      "glow": [
+        "talus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-neck-of-fibula",
+        "find-articular-facet-of-lateral-malleolus",
+        "find-articular-facet-of-medial-malleolus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腓骨頚を総腓骨神経が回る。内果関節面と外果関節面が、距骨を左右からはさむ。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "neck-of-fibula",
+        "articular-facet-of-lateral-malleolus",
+        "articular-facet-of-medial-malleolus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-neck-of-fibula",
+      "kind": "locate",
+      "targetId": "neck-of-fibula",
+      "view": "below",
+      "practiceViews": [
+        "back",
+        "left"
+      ],
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、腓骨頭のすぐ下の、細い所です。",
+      "feedback": "腓骨頭のすぐ下の、細い所が、腓骨頚です。",
+      "choices": [
+        "articular-facet-of-lateral-malleolus",
+        "neck-of-fibula",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "confusions": {
+        "articular-facet-of-lateral-malleolus": "外果関節面は、外果の内側の、距骨に向く面です。光っているのは、腓骨頭のすぐ下の、細い所です。",
+        "articular-facet-of-medial-malleolus": "内果関節面は、内果の外側の、距骨に向く面です。光っているのは、腓骨頭のすぐ下の、細い所です。"
+      },
+      "generic": "腓骨頚は、腓骨頭のすぐ下の、細い所です。"
+    },
+    {
+      "id": "find-articular-facet-of-lateral-malleolus",
+      "kind": "point",
+      "targetId": "articular-facet-of-lateral-malleolus",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "lateral-malleolus",
+        "articular-facet-of-lateral-malleolus"
+      ],
+      "facing": true,
+      "hint": "さがすのは、外果の内側の、距骨に向く面です。",
+      "feedback": "外果の内側の、距骨に向く面が、外果関節面です。",
+      "confusions": {
+        "neck-of-fibula": "そこは腓骨頚です。外果関節面は、外果の内側の、距骨に向く面です。",
+        "articular-facet-of-medial-malleolus": "そこは内果関節面です。外果関節面は、外果の内側の、距骨に向く面です。"
+      },
+      "generic": "外果関節面は、外果の内側の、距骨に向く面です。"
+    },
+    {
+      "id": "find-articular-facet-of-medial-malleolus",
+      "kind": "point",
+      "targetId": "articular-facet-of-medial-malleolus",
+      "view": "below",
+      "practiceViews": [
+        "right",
+        "frontRight"
+      ],
+      "closeUp": [
+        "medial-malleolus",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "hint": "さがすのは、内果の外側の、距骨に向く面です。",
+      "feedback": "内果の外側の、距骨に向く面が、内果関節面です。",
+      "confusions": {
+        "articular-facet-of-lateral-malleolus": "そこは外果関節面です。内果関節面は、内果の外側の、距骨に向く面です。",
+        "neck-of-fibula": "そこは腓骨頚です。内果関節面は、内果の外側の、距骨に向く面です。"
+      },
+      "generic": "内果関節面は、内果の外側の、距骨に向く面です。"
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "id": "carpal-tunnel",
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手根骨の並びと、手根管",
+  "minutes": 7,
+  "summary": "手根溝をつくる4つの出っ張り",
+  "goal": "手根骨の並びと、正中神経の通る手根管のかべが分かる",
+  "targetIds": [
+    "tubercle-of-scaphoid",
+    "tubercle-of-trapezium",
+    "hook-of-hamate",
+    "carpal-groove"
+  ],
+  "contextIds": [
+    "scaphoid",
+    "lunate",
+    "triquetrum",
+    "pisiform",
+    "trapezium",
+    "trapezoid",
+    "capitate",
+    "hamate",
+    "first-metacarpal",
+    "third-metacarpal",
+    "metacarpals"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：茎状突起",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-border-of-ulna",
+          "label": "後縁"
+        },
+        {
+          "id": "interosseous-border-of-radius",
+          "label": "骨間縁"
+        },
+        {
+          "id": "ulnar-styloid-process",
+          "label": "茎状突起"
+        }
+      ],
+      "answer": "ulnar-styloid-process",
+      "why": "尺骨頭の後ろから出る、小さなとげが、茎状突起です。",
+      "wrong": "後縁は、肘頭から手首へ下る、後ろのふちです。",
+      "scope": "single",
+      "view": "below",
+      "bone": "ulna",
+      "closeUp": [
+        "ulnar-styloid-process",
+        "head-of-ulna"
+      ],
+      "glow": [
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "row1",
+      "kind": "shape",
+      "title": "近い列は、4つ",
+      "cue": "前腕に近い列は、親指の側から舟状骨・月状骨・三角骨・豆状骨です。",
+      "memo": "舟・月・三角・豆、と唱えます。",
+      "more": [
+        "豆状骨は、手首を曲げる筋の腱の中にできた種子骨です。",
+        "舟状骨は、手をついて転んだときに最も折れやすい手根骨です。血の通いが悪く、治りにくい骨です。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "scaphoid",
+        "lunate",
+        "triquetrum",
+        "pisiform"
+      ],
+      "alt": [
+        {
+          "id": "row2",
+          "label": "遠い列を光らせる",
+          "glow": [
+            "trapezium",
+            "trapezoid",
+            "capitate",
+            "hamate"
+          ],
+          "cue": "指に近い列は、親指の側から大菱形骨・小菱形骨・有頭骨・有鈎骨です。"
+        }
+      ]
+    },
+    {
+      "id": "f-row",
+      "kind": "question",
+      "label": "近い列の2番目",
+      "title": "考えてみよう",
+      "cue": "右手を、手のひら側から見ています。",
+      "question": "舟状骨の、小指側のとなりは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "月状骨"
+        },
+        {
+          "id": "b",
+          "label": "有頭骨"
+        },
+        {
+          "id": "c",
+          "label": "三角骨"
+        }
+      ],
+      "answer": "a",
+      "why": "舟・月・三角・豆の順です。",
+      "wrong": "有頭骨は、指に近い列の骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "scaphoid"
+      ]
+    },
+    {
+      "id": "tubercle-of-scaphoid",
+      "kind": "landmark",
+      "targetId": "tubercle-of-scaphoid",
+      "title": "目印1　舟状骨結節",
+      "cue": "親指の側の、手首に近い高まりが「舟状骨結節」です。",
+      "memo": "舟状骨の結節です。",
+      "touch": "手首のしわの、親指側の小さな出っ張りにさわりましょう。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tubercle-of-scaphoid"
+      ]
+    },
+    {
+      "id": "tubercle-of-trapezium",
+      "kind": "landmark",
+      "targetId": "tubercle-of-trapezium",
+      "title": "目印2　大菱形骨結節",
+      "cue": "そのすぐ先、親指の付け根の高まりが「大菱形骨結節」です。",
+      "memo": "舟状骨結節の、次の高まりです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tubercle-of-trapezium"
+      ]
+    },
+    {
+      "id": "q-tubercle-of-scaphoid",
+      "kind": "question",
+      "label": "舟状骨結節",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tubercle-of-scaphoid",
+          "label": "舟状骨結節"
+        },
+        {
+          "id": "tubercle-of-trapezium",
+          "label": "大菱形骨結節"
+        }
+      ],
+      "answer": "tubercle-of-scaphoid",
+      "why": "親指の側の、手首に近い高まりが、舟状骨結節です。",
+      "wrong": "大菱形骨結節は、親指の付け根の高まりです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "tubercle-of-scaphoid"
+      ]
+    },
+    {
+      "id": "q-tubercle-of-trapezium",
+      "kind": "question",
+      "label": "大菱形骨結節",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tubercle-of-trapezium",
+          "label": "大菱形骨結節"
+        },
+        {
+          "id": "tubercle-of-scaphoid",
+          "label": "舟状骨結節"
+        }
+      ],
+      "answer": "tubercle-of-trapezium",
+      "why": "親指の付け根の高まりが、大菱形骨結節です。",
+      "wrong": "舟状骨結節は、親指の側の、手首に近い高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tubercle-of-trapezium"
+      ]
+    },
+    {
+      "id": "hook-of-hamate",
+      "kind": "landmark",
+      "targetId": "hook-of-hamate",
+      "title": "目印3　有鈎骨鈎",
+      "cue": "小指の側では、豆状骨と「有鈎骨鈎」が出っ張ります。",
+      "memo": "鈎の有る骨の、鈎です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "hook-of-hamate"
+      ]
+    },
+    {
+      "id": "carpal-groove",
+      "kind": "landmark",
+      "targetId": "carpal-groove",
+      "title": "目印4　手根溝",
+      "cue": "両側の出っ張りの間の、深い溝が「手根溝」です。靱帯がふたをして、手根管というトンネルになります。",
+      "memo": "手根骨の溝です。",
+      "more": [
+        "ふたになる靱帯は、屈筋支帯といいます。指を曲げる腱と正中神経が、中を通ります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "carpal-groove"
+      ]
+    },
+    {
+      "id": "q-hook-of-hamate",
+      "kind": "question",
+      "label": "有鈎骨鈎",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carpal-groove",
+          "label": "手根溝"
+        },
+        {
+          "id": "hook-of-hamate",
+          "label": "有鈎骨鈎"
+        },
+        {
+          "id": "tubercle-of-trapezium",
+          "label": "大菱形骨結節"
+        }
+      ],
+      "answer": "hook-of-hamate",
+      "why": "小指の側の、鈎の形の突起が、有鈎骨鈎です。",
+      "wrong": "手根溝は、手根骨が手のひら側につくる溝です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "hook-of-hamate"
+      ]
+    },
+    {
+      "id": "q-carpal-groove",
+      "kind": "question",
+      "label": "手根溝",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carpal-groove",
+          "label": "手根溝"
+        },
+        {
+          "id": "tubercle-of-trapezium",
+          "label": "大菱形骨結節"
+        },
+        {
+          "id": "hook-of-hamate",
+          "label": "有鈎骨鈎"
+        }
+      ],
+      "answer": "carpal-groove",
+      "why": "手根骨が手のひら側につくる溝が、手根溝です。",
+      "wrong": "有鈎骨鈎は、小指の側の、鈎の形の突起です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "carpal-groove"
+      ]
+    },
+    {
+      "id": "know-median",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "手根管には、正中神経と、指を曲げる腱が通ります。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "carpal-groove"
+      ]
+    },
+    {
+      "id": "f-median",
+      "kind": "question",
+      "label": "手根管の神経",
+      "title": "考えてみよう",
+      "cue": "右手を、手のひら側から見ています。",
+      "question": "手根管を通る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "b",
+          "label": "正中神経"
+        },
+        {
+          "id": "c",
+          "label": "橈骨神経"
+        }
+      ],
+      "answer": "b",
+      "why": "正中神経です。押されると、親指から薬指がしびれます。",
+      "wrong": "尺骨神経は、手根管の外を通ります。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "carpal-groove"
+      ]
+    },
+    {
+      "id": "thumb",
+      "kind": "shape",
+      "title": "親指が、向かい合うわけ",
+      "cue": "親指の第1中手骨は、大菱形骨と馬の鞍のような関節をつくります。だから、ほかの指と向かい合えます。",
+      "memo": "鞍の上で、前後にも左右にも動きます。",
+      "touch": "親指の先を、小指の先に付けてみましょう。",
+      "more": [
+        "この動きを対立といいます。中指の第3中手骨は、有頭骨と関節します。"
+      ],
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "first-metacarpal",
+        "trapezium"
+      ]
+    },
+    {
+      "id": "f-saddle",
+      "kind": "question",
+      "label": "鞍関節の相手",
+      "title": "考えてみよう",
+      "cue": "右手を、手のひら側から見ています。",
+      "question": "第1中手骨と関節する手根骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "有頭骨"
+        },
+        {
+          "id": "b",
+          "label": "大菱形骨"
+        },
+        {
+          "id": "c",
+          "label": "舟状骨"
+        }
+      ],
+      "answer": "b",
+      "why": "大菱形骨との鞍関節で、親指が向かい合います。",
+      "wrong": "有頭骨は、第3中手骨と関節します。",
+      "scope": "whole",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "first-metacarpal"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-tubercle-of-scaphoid",
+        "find-tubercle-of-trapezium",
+        "find-hook-of-hamate",
+        "name-carpal-groove"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指側は舟状骨結節と大菱形骨結節、小指側は豆状骨と有鈎骨鈎。間の手根溝が手根管になり、正中神経が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tubercle-of-scaphoid",
+        "tubercle-of-trapezium",
+        "hook-of-hamate",
+        "carpal-groove"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-tubercle-of-scaphoid",
+      "kind": "locate",
+      "targetId": "tubercle-of-scaphoid",
+      "bone": "carpal-bones",
+      "view": "front",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、親指の側の、手首に近い高まりです。",
+      "feedback": "親指の側の、手首に近い高まりが、舟状骨結節です。",
+      "choices": [
+        "tubercle-of-trapezium",
+        "hook-of-hamate",
+        "tubercle-of-scaphoid"
+      ],
+      "confusions": {
+        "tubercle-of-trapezium": "大菱形骨結節は、親指の付け根の高まりです。光っているのは、親指の側の、手首に近い高まりです。",
+        "hook-of-hamate": "有鈎骨鈎は、小指の側の、鈎の形の突起です。光っているのは、親指の側の、手首に近い高まりです。"
+      },
+      "generic": "舟状骨結節は、親指の側の、手首に近い高まりです。"
+    },
+    {
+      "id": "find-tubercle-of-trapezium",
+      "kind": "point",
+      "targetId": "tubercle-of-trapezium",
+      "bone": "carpal-bones",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "hint": "さがすのは、親指の付け根の高まりです。",
+      "feedback": "親指の付け根の高まりが、大菱形骨結節です。",
+      "confusions": {
+        "tubercle-of-scaphoid": "そこは舟状骨結節です。大菱形骨結節は、親指の付け根の高まりです。",
+        "hook-of-hamate": "そこは有鈎骨鈎です。大菱形骨結節は、親指の付け根の高まりです。"
+      },
+      "generic": "大菱形骨結節は、親指の付け根の高まりです。"
+    },
+    {
+      "id": "find-hook-of-hamate",
+      "kind": "point",
+      "targetId": "hook-of-hamate",
+      "bone": "carpal-bones",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "hint": "さがすのは、小指の側の、鈎の形の突起です。",
+      "feedback": "小指の側の、鈎の形の突起が、有鈎骨鈎です。",
+      "confusions": {
+        "tubercle-of-trapezium": "そこは大菱形骨結節です。有鈎骨鈎は、小指の側の、鈎の形の突起です。",
+        "carpal-groove": "そこは手根溝です。有鈎骨鈎は、小指の側の、鈎の形の突起です。"
+      },
+      "generic": "有鈎骨鈎は、小指の側の、鈎の形の突起です。"
+    },
+    {
+      "id": "name-carpal-groove",
+      "kind": "locate",
+      "targetId": "carpal-groove",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "above"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、手根骨が手のひら側につくる溝です。",
+      "feedback": "手根骨が手のひら側につくる溝が、手根溝です。",
+      "choices": [
+        "hook-of-hamate",
+        "carpal-groove",
+        "tubercle-of-trapezium"
+      ],
+      "confusions": {
+        "hook-of-hamate": "有鈎骨鈎は、小指の側の、鈎の形の突起です。光っているのは、手根骨が手のひら側につくる溝です。",
+        "tubercle-of-trapezium": "大菱形骨結節は、親指の付け根の高まりです。光っているのは、手根骨が手のひら側につくる溝です。"
+      },
+      "generic": "手根溝は、手根骨が手のひら側につくる溝です。"
+    }
+  ]
+}

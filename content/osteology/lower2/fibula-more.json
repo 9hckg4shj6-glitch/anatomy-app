@@ -1,0 +1,507 @@
+{
+  "id": "fibula-more",
+  "bones": [
+    "tibia"
+  ],
+  "revision": 1,
+  "boneId": "fibula",
+  "title": "腓骨の関節面と、くるぶしの後ろ",
+  "minutes": 6,
+  "summary": "腓骨頭関節面・骨間縁・外果窩・果溝",
+  "goal": "腓骨が脛骨とつながる所と、外くるぶしの後ろを通る腱が分かる",
+  "targetIds": [
+    "articular-facet-of-head-of-fibula",
+    "fibular-articular-facet",
+    "interosseous-border-of-fibula",
+    "malleolar-groove-of-fibula",
+    "malleolar-fossa"
+  ],
+  "contextIds": [
+    "head-of-fibula",
+    "lateral-malleolus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：骨間縁",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-border-of-tibia",
+          "label": "前縁"
+        },
+        {
+          "id": "interosseous-border-of-tibia",
+          "label": "骨間縁"
+        },
+        {
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
+        }
+      ],
+      "answer": "interosseous-border-of-tibia",
+      "why": "脛骨の、腓骨に向くふちが、骨間縁です。",
+      "wrong": "前縁は、脛骨の前の、鋭いふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "tibia",
+      "glow": [
+        "interosseous-border-of-tibia"
+      ]
+    },
+    {
+      "id": "articular-facet-of-head-of-fibula",
+      "kind": "landmark",
+      "targetId": "articular-facet-of-head-of-fibula",
+      "title": "目印1　腓骨頭関節面",
+      "cue": "腓骨頭の上の内側に「腓骨頭関節面」があります。脛骨と関節します。",
+      "memo": "腓骨頭にある関節面です。",
+      "more": [
+        "腓骨は、膝の関節には加わりません。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "head-of-fibula",
+        "articular-facet-of-head-of-fibula"
+      ],
+      "glow": [
+        "articular-facet-of-head-of-fibula"
+      ]
+    },
+    {
+      "id": "fibular-articular-facet",
+      "kind": "landmark",
+      "targetId": "fibular-articular-facet",
+      "title": "目印2　腓骨関節面",
+      "cue": "向き合う脛骨の面が「腓骨関節面」です。外側顆の後ろの下にあります。",
+      "memo": "腓骨のための関節面です。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "tibia",
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "fibular-articular-facet"
+      ],
+      "glow": [
+        "fibular-articular-facet"
+      ]
+    },
+    {
+      "id": "q-articular-facet-of-head-of-fibula",
+      "kind": "question",
+      "label": "腓骨頭関節面",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "articular-facet-of-head-of-fibula",
+          "label": "腓骨頭関節面"
+        },
+        {
+          "id": "head-of-fibula",
+          "label": "腓骨頭"
+        }
+      ],
+      "answer": "articular-facet-of-head-of-fibula",
+      "why": "腓骨頭の上の内側の関節面が、腓骨頭関節面です。",
+      "wrong": "腓骨頭は、腓骨の上の端のふくらみです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "head-of-fibula",
+        "articular-facet-of-head-of-fibula"
+      ],
+      "glow": [
+        "articular-facet-of-head-of-fibula"
+      ]
+    },
+    {
+      "id": "q-fibular-articular-facet",
+      "kind": "question",
+      "label": "腓骨関節面",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-articular-facet",
+          "label": "腓骨関節面"
+        },
+        {
+          "id": "fibular-notch",
+          "label": "腓骨切痕"
+        },
+        {
+          "id": "lateral-condyle-of-tibia",
+          "label": "外側顆"
+        }
+      ],
+      "answer": "fibular-articular-facet",
+      "why": "脛骨の外側顆の、後ろ下の関節面が、腓骨関節面です。",
+      "wrong": "外側顆は、脛骨の上の端の、外側の広がりです。",
+      "scope": "single",
+      "view": "back",
+      "bone": "tibia",
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "fibular-articular-facet"
+      ],
+      "glow": [
+        "fibular-articular-facet"
+      ]
+    },
+    {
+      "id": "interosseous-border-of-fibula",
+      "kind": "landmark",
+      "targetId": "interosseous-border-of-fibula",
+      "title": "目印3　骨間縁",
+      "cue": "脛骨に向くふちが「骨間縁」です。骨間膜が張り、前と後ろの筋を分けます。",
+      "memo": "脛骨の骨間縁と、向かい合います。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "interosseous-border-of-fibula"
+      ]
+    },
+    {
+      "id": "malleolar-groove-of-fibula",
+      "kind": "landmark",
+      "targetId": "malleolar-groove-of-fibula",
+      "title": "目印4　果溝",
+      "cue": "外果の後ろの溝が「果溝」です。足を外へ反らす、2本の腓骨筋の腱が通ります。",
+      "memo": "くるぶし（果）の溝です。",
+      "more": [
+        "靱帯のおさえが切れると、腱がくるぶしの前へ外れることがあります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "glow": [
+        "malleolar-groove-of-fibula"
+      ]
+    },
+    {
+      "id": "q-interosseous-border-of-fibula",
+      "kind": "question",
+      "label": "骨間縁",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "head-of-fibula",
+          "label": "腓骨頭"
+        },
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        }
+      ],
+      "answer": "interosseous-border-of-fibula",
+      "why": "腓骨の、脛骨に向くふちが、骨間縁です。",
+      "wrong": "腓骨頭は、腓骨の上の端のふくらみです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "interosseous-border-of-fibula"
+      ]
+    },
+    {
+      "id": "q-malleolar-groove-of-fibula",
+      "kind": "question",
+      "label": "果溝",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "articular-facet-of-head-of-fibula",
+          "label": "腓骨頭関節面"
+        },
+        {
+          "id": "malleolar-groove-of-fibula",
+          "label": "果溝"
+        }
+      ],
+      "answer": "malleolar-groove-of-fibula",
+      "why": "外果の後ろの面の溝が、果溝です。",
+      "wrong": "腓骨頭関節面は、腓骨頭の上の内側の関節面です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "glow": [
+        "malleolar-groove-of-fibula"
+      ]
+    },
+    {
+      "id": "malleolar-fossa",
+      "kind": "landmark",
+      "targetId": "malleolar-fossa",
+      "title": "目印5　外果窩",
+      "cue": "外果の内側の、後ろのくぼみが「外果窩」です。距骨と結ぶ靱帯が付きます。",
+      "memo": "外果にある窩です。",
+      "more": [
+        "後距腓靱帯が付きます。足首のねんざで傷つきやすいのは、その前にある前距腓靱帯です。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "glow": [
+        "malleolar-fossa"
+      ]
+    },
+    {
+      "id": "q-malleolar-fossa",
+      "kind": "question",
+      "label": "外果窩",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "malleolar-fossa",
+          "label": "外果窩"
+        },
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        },
+        {
+          "id": "malleolar-groove-of-fibula",
+          "label": "果溝"
+        }
+      ],
+      "answer": "malleolar-fossa",
+      "why": "外果の内側の後ろの、深いくぼみが、外果窩です。",
+      "wrong": "果溝は、外果の後ろの面の溝です。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "glow": [
+        "malleolar-fossa"
+      ]
+    },
+    {
+      "id": "f-tendon",
+      "kind": "question",
+      "label": "果溝を通る腱",
+      "title": "考えてみよう",
+      "cue": "右の腓骨を、後ろから見ています。",
+      "question": "外果の後ろを通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腓骨筋の腱"
+        },
+        {
+          "id": "b",
+          "label": "前脛骨筋の腱"
+        },
+        {
+          "id": "c",
+          "label": "アキレス腱"
+        }
+      ],
+      "answer": "a",
+      "why": "長腓骨筋と短腓骨筋の腱が、外果の後ろを回ります。",
+      "wrong": "アキレス腱は、かかとの後ろに付きます。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "glow": [
+        "malleolar-groove-of-fibula"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [],
+      "checks": [
+        "name-articular-facet-of-head-of-fibula",
+        "find-fibular-articular-facet",
+        "find-interosseous-border-of-fibula",
+        "name-malleolar-groove-of-fibula",
+        "find-malleolar-fossa"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上は腓骨頭関節面で脛骨と、間は骨間縁で骨間膜と、下は外果で足首の外側の壁に。外果の後ろの果溝を腱が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "articular-facet-of-head-of-fibula",
+        "fibular-articular-facet",
+        "interosseous-border-of-fibula",
+        "malleolar-groove-of-fibula",
+        "malleolar-fossa"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-articular-facet-of-head-of-fibula",
+      "kind": "locate",
+      "targetId": "articular-facet-of-head-of-fibula",
+      "view": "above",
+      "practiceViews": [
+        "frontLeft",
+        "front"
+      ],
+      "closeUp": [
+        "head-of-fibula",
+        "articular-facet-of-head-of-fibula"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、腓骨頭の上の内側の関節面です。",
+      "feedback": "腓骨頭の上の内側の関節面が、腓骨頭関節面です。",
+      "choices": [
+        "interosseous-border-of-fibula",
+        "fibular-articular-facet",
+        "articular-facet-of-head-of-fibula"
+      ],
+      "confusions": {
+        "fibular-articular-facet": "腓骨関節面は、脛骨の外側顆の、後ろ下の関節面です。光っているのは、腓骨頭の上の内側の関節面です。",
+        "interosseous-border-of-fibula": "骨間縁は、腓骨の、脛骨に向くふちです。光っているのは、腓骨頭の上の内側の関節面です。"
+      },
+      "generic": "腓骨頭関節面は、腓骨頭の上の内側の関節面です。"
+    },
+    {
+      "id": "find-fibular-articular-facet",
+      "kind": "point",
+      "targetId": "fibular-articular-facet",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "fibular-articular-facet"
+      ],
+      "hint": "さがすのは、脛骨の外側顆の、後ろ下の関節面です。",
+      "feedback": "脛骨の外側顆の、後ろ下の関節面が、腓骨関節面です。",
+      "confusions": {
+        "articular-facet-of-head-of-fibula": "そこは腓骨頭関節面です。腓骨関節面は、脛骨の外側顆の、後ろ下の関節面です。",
+        "interosseous-border-of-fibula": "そこは骨間縁です。腓骨関節面は、脛骨の外側顆の、後ろ下の関節面です。"
+      },
+      "generic": "腓骨関節面は、脛骨の外側顆の、後ろ下の関節面です。"
+    },
+    {
+      "id": "find-interosseous-border-of-fibula",
+      "kind": "point",
+      "targetId": "interosseous-border-of-fibula",
+      "view": "frontLeft",
+      "practiceViews": [
+        "front",
+        "left"
+      ],
+      "hint": "さがすのは、腓骨の、脛骨に向くふちです。",
+      "feedback": "腓骨の、脛骨に向くふちが、骨間縁です。",
+      "confusions": {
+        "fibular-articular-facet": "そこは腓骨関節面です。骨間縁は、腓骨の、脛骨に向くふちです。",
+        "malleolar-groove-of-fibula": "そこは果溝です。骨間縁は、腓骨の、脛骨に向くふちです。"
+      },
+      "generic": "骨間縁は、腓骨の、脛骨に向くふちです。"
+    },
+    {
+      "id": "name-malleolar-groove-of-fibula",
+      "kind": "locate",
+      "targetId": "malleolar-groove-of-fibula",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外果の後ろの面の溝です。",
+      "feedback": "外果の後ろの面の溝が、果溝です。",
+      "choices": [
+        "malleolar-fossa",
+        "interosseous-border-of-fibula",
+        "malleolar-groove-of-fibula"
+      ],
+      "confusions": {
+        "interosseous-border-of-fibula": "骨間縁は、腓骨の、脛骨に向くふちです。光っているのは、外果の後ろの面の溝です。",
+        "malleolar-fossa": "外果窩は、外果の内側の後ろの、深いくぼみです。光っているのは、外果の後ろの面の溝です。"
+      },
+      "generic": "果溝は、外果の後ろの面の溝です。"
+    },
+    {
+      "id": "find-malleolar-fossa",
+      "kind": "point",
+      "targetId": "malleolar-fossa",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "lateral-malleolus",
+        "malleolar-fossa",
+        "malleolar-groove-of-fibula"
+      ],
+      "hint": "さがすのは、外果の内側の後ろの、深いくぼみです。",
+      "feedback": "外果の内側の後ろの、深いくぼみが、外果窩です。",
+      "confusions": {
+        "malleolar-groove-of-fibula": "そこは果溝です。外果窩は、外果の内側の後ろの、深いくぼみです。",
+        "interosseous-border-of-fibula": "そこは骨間縁です。外果窩は、外果の内側の後ろの、深いくぼみです。"
+      },
+      "generic": "外果窩は、外果の内側の後ろの、深いくぼみです。"
+    }
+  ]
+}

@@ -1,0 +1,498 @@
+{
+  "id": "skull-in-front",
+  "bones": [
+    "skull"
+  ],
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る①　においと視神経",
+  "minutes": 7,
+  "summary": "鶏冠・篩板・視神経交叉溝・前床突起",
+  "goal": "頭蓋の底の3つの段と、前の段の目印が分かる",
+  "targetIds": [
+    "crista-galli",
+    "cribriform-plate",
+    "prechiasmatic-sulcus",
+    "anterior-clinoid-process"
+  ],
+  "contextIds": [
+    "frontal-bone",
+    "ethmoid-bone",
+    "sphenoid-bone",
+    "anterior-cranial-fossa",
+    "olfactory-nerve",
+    "optic-canal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頚静脈孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carotid-canal",
+          "label": "頚動脈管"
+        },
+        {
+          "id": "foramen-lacerum",
+          "label": "破裂孔"
+        },
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        }
+      ],
+      "answer": "jugular-foramen",
+      "why": "側頭骨と後頭骨の間の、大きなすきまが、頚静脈孔です。",
+      "wrong": "頚動脈管は、頚静脈孔のすぐ前の、丸い入り口です。",
+      "scope": "single",
+      "view": "below",
+      "bone": "skull",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      }
+    },
+    {
+      "id": "three",
+      "kind": "intro",
+      "title": "ふたを外して、上から見る",
+      "cue": "頭蓋の上半分を外しました。底は3段で、前から前頭蓋窩・中頭蓋窩・後頭蓋窩です。画面の上が顔の側です。",
+      "more": [
+        "前の段に前頭葉、中の段に側頭葉、後ろの段に小脳と脳幹がのります。後ろほど深くなります。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "words": [
+        "anterior-cranial-fossa"
+      ],
+      "glow": []
+    },
+    {
+      "id": "crista-galli",
+      "kind": "landmark",
+      "targetId": "crista-galli",
+      "title": "目印1　鶏冠",
+      "cue": "前の段のまん中に立つ板が「鶏冠」です。左右の脳を分ける膜（大脳鎌）が付きます。",
+      "memo": "にわとりの、とさかです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "glow": [
+        "crista-galli"
+      ]
+    },
+    {
+      "id": "cribriform-plate",
+      "kind": "landmark",
+      "targetId": "cribriform-plate",
+      "title": "目印2　篩板",
+      "cue": "鶏冠の両わきの、小さな孔がたくさんある板が「篩板」です。においの嗅神経が通ります。",
+      "memo": "篩は、ふるいのことです。",
+      "more": [
+        "頭を強く打って篩板が折れると、においが分からなくなったり、鼻から脳脊髄液がもれたりします。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "glow": [
+        "cribriform-plate"
+      ]
+    },
+    {
+      "id": "q-crista-galli",
+      "kind": "question",
+      "label": "鶏冠",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        },
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        }
+      ],
+      "answer": "crista-galli",
+      "why": "まん中に立つ、とさかの形の板が、鶏冠です。",
+      "wrong": "篩板は、小さな孔がたくさんある、うすい板です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "glow": [
+        "crista-galli"
+      ]
+    },
+    {
+      "id": "q-cribriform-plate",
+      "kind": "question",
+      "label": "篩板",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        }
+      ],
+      "answer": "cribriform-plate",
+      "why": "小さな孔がたくさんある、うすい板が、篩板です。",
+      "wrong": "鶏冠は、まん中に立つ、とさかの形の板です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "glow": [
+        "cribriform-plate"
+      ]
+    },
+    {
+      "id": "f-smell",
+      "kind": "question",
+      "label": "篩板の神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "篩板の孔を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顔面神経"
+        },
+        {
+          "id": "b",
+          "label": "視神経"
+        },
+        {
+          "id": "c",
+          "label": "嗅神経"
+        }
+      ],
+      "answer": "c",
+      "why": "第1の脳神経、嗅神経です。鼻のにおいを脳へ伝えます。",
+      "wrong": "視神経は、視神経管を通ります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "cribriform-plate"
+      ]
+    },
+    {
+      "id": "prechiasmatic-sulcus",
+      "kind": "landmark",
+      "targetId": "prechiasmatic-sulcus",
+      "title": "目印3　視神経交叉溝",
+      "cue": "左右の視神経管を結ぶ、横の溝が「視神経交叉溝」です。",
+      "memo": "視神経が交わる所の、手前の溝です。",
+      "more": [
+        "左右の視神経が実際に交わるのは、この溝の少し後ろの上です。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "prechiasmatic-sulcus"
+      ]
+    },
+    {
+      "id": "anterior-clinoid-process",
+      "kind": "landmark",
+      "targetId": "anterior-clinoid-process",
+      "title": "目印4　前床突起",
+      "cue": "前の段の後ろのふちの、内側のとがった端が「前床突起」です。",
+      "memo": "トルコ鞍を、寝床に見立てた名前です。",
+      "more": [
+        "すぐ内側を、視神経と内頚動脈が通ります。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "anterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "q-prechiasmatic-sulcus",
+      "kind": "question",
+      "label": "視神経交叉溝",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        },
+        {
+          "id": "prechiasmatic-sulcus",
+          "label": "視神経交叉溝"
+        },
+        {
+          "id": "anterior-clinoid-process",
+          "label": "前床突起"
+        }
+      ],
+      "answer": "prechiasmatic-sulcus",
+      "why": "左右の視神経管を結ぶ、横の溝が、視神経交叉溝です。",
+      "wrong": "前床突起は、トルコ鞍の前の、両わきの突起です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "prechiasmatic-sulcus"
+      ]
+    },
+    {
+      "id": "q-anterior-clinoid-process",
+      "kind": "question",
+      "label": "前床突起",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        },
+        {
+          "id": "prechiasmatic-sulcus",
+          "label": "視神経交叉溝"
+        },
+        {
+          "id": "anterior-clinoid-process",
+          "label": "前床突起"
+        }
+      ],
+      "answer": "anterior-clinoid-process",
+      "why": "トルコ鞍の前の、両わきの突起が、前床突起です。",
+      "wrong": "視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "anterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [],
+      "checks": [
+        "name-crista-galli",
+        "find-cribriform-plate",
+        "find-prechiasmatic-sulcus",
+        "name-anterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前の段のまん中に鶏冠、両わきに篩板（嗅神経）。その後ろに視神経交叉溝、両わきに前床突起。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-crista-galli",
+      "kind": "locate",
+      "targetId": "crista-galli",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、まん中に立つ、とさかの形の板です。",
+      "feedback": "まん中に立つ、とさかの形の板が、鶏冠です。",
+      "choices": [
+        "prechiasmatic-sulcus",
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "confusions": {
+        "cribriform-plate": "篩板は、小さな孔がたくさんある、うすい板です。光っているのは、まん中に立つ、とさかの形の板です。",
+        "prechiasmatic-sulcus": "視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。光っているのは、まん中に立つ、とさかの形の板です。"
+      },
+      "generic": "鶏冠は、まん中に立つ、とさかの形の板です。"
+    },
+    {
+      "id": "find-cribriform-plate",
+      "kind": "point",
+      "targetId": "cribriform-plate",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "hint": "さがすのは、小さな孔がたくさんある、うすい板です。",
+      "feedback": "小さな孔がたくさんある、うすい板が、篩板です。",
+      "confusions": {
+        "crista-galli": "そこは鶏冠です。篩板は、小さな孔がたくさんある、うすい板です。",
+        "prechiasmatic-sulcus": "そこは視神経交叉溝です。篩板は、小さな孔がたくさんある、うすい板です。"
+      },
+      "generic": "篩板は、小さな孔がたくさんある、うすい板です。"
+    },
+    {
+      "id": "find-prechiasmatic-sulcus",
+      "kind": "point",
+      "targetId": "prechiasmatic-sulcus",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "hint": "さがすのは、左右の視神経管を結ぶ、横の溝です。",
+      "feedback": "左右の視神経管を結ぶ、横の溝が、視神経交叉溝です。",
+      "confusions": {
+        "cribriform-plate": "そこは篩板です。視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。",
+        "anterior-clinoid-process": "そこは前床突起です。視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。"
+      },
+      "generic": "視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。"
+    },
+    {
+      "id": "name-anterior-clinoid-process",
+      "kind": "locate",
+      "targetId": "anterior-clinoid-process",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、トルコ鞍の前の、両わきの突起です。",
+      "feedback": "トルコ鞍の前の、両わきの突起が、前床突起です。",
+      "choices": [
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "confusions": {
+        "prechiasmatic-sulcus": "視神経交叉溝は、左右の視神経管を結ぶ、横の溝です。光っているのは、トルコ鞍の前の、両わきの突起です。",
+        "cribriform-plate": "篩板は、小さな孔がたくさんある、うすい板です。光っているのは、トルコ鞍の前の、両わきの突起です。"
+      },
+      "generic": "前床突起は、トルコ鞍の前の、両わきの突起です。"
+    }
+  ]
+}

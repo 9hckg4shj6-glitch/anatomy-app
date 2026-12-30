@@ -1,0 +1,542 @@
+{
+  "id": "skull-orbit",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "眼のくぼみのつくり",
+  "minutes": 7,
+  "summary": "7つの骨・涙の2つのくぼみ・奥の孔",
+  "goal": "眼窩をつくる骨と、涙の道、奥の孔を通る神経が分かる",
+  "targetIds": [
+    "supra-orbital-margin",
+    "fossa-for-lacrimal-gland",
+    "fossa-for-lacrimal-sac"
+  ],
+  "contextIds": [
+    "frontal-bone",
+    "sphenoid-bone",
+    "zygomatic-bone",
+    "maxilla",
+    "ethmoid-bone",
+    "lacrimal-bone",
+    "palatine-bone",
+    "optic-canal",
+    "superior-orbital-fissure",
+    "inferior-orbital-fissure",
+    "infra-orbital-margin",
+    "orbit",
+    "nasolacrimal-duct"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：眼窩下縁",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infra-orbital-foramen",
+          "label": "眼窩下孔"
+        },
+        {
+          "id": "infra-orbital-margin",
+          "label": "眼窩下縁"
+        },
+        {
+          "id": "supra-orbital-foramen",
+          "label": "眼窩上孔"
+        }
+      ],
+      "answer": "infra-orbital-margin",
+      "why": "眼窩の入り口の、下のふちが、眼窩下縁です。",
+      "wrong": "眼窩上孔は、眼窩の上のふちの、内側寄りの孔です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-margin"
+      ]
+    },
+    {
+      "id": "seven",
+      "kind": "intro",
+      "title": "7種類の骨が集まる",
+      "cue": "天井は前頭骨、床は上顎骨、外側は頬骨と蝶形骨、内側は篩骨と涙骨です。奥に口蓋骨が少し出ます。",
+      "more": [
+        "内側の壁と床は、紙のようにうすい骨です。眼を強く打つと、床が抜けるように折れることがあります（眼窩底骨折）。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "orbit"
+      ],
+      "alt": [
+        {
+          "id": "roof",
+          "label": "天井の骨を見る",
+          "glow": [
+            "frontal-bone"
+          ],
+          "cue": "天井は、前頭骨です。"
+        },
+        {
+          "id": "floor",
+          "label": "床の骨を見る",
+          "glow": [
+            "maxilla"
+          ],
+          "cue": "床は、おもに上顎骨です。"
+        },
+        {
+          "id": "side",
+          "label": "外側の骨を見る",
+          "glow": [
+            "zygomatic-bone",
+            "sphenoid-bone"
+          ],
+          "cue": "手前が頬骨、奥が蝶形骨です。"
+        },
+        {
+          "id": "inner",
+          "label": "内側の骨を見る",
+          "view": "frontRight",
+          "glow": [
+            "ethmoid-bone",
+            "lacrimal-bone"
+          ],
+          "cue": "手前の小さいのが涙骨、奥が篩骨です。"
+        }
+      ]
+    },
+    {
+      "id": "f-roof",
+      "kind": "question",
+      "label": "眼窩の天井",
+      "title": "考えてみよう",
+      "cue": "眼窩を、前から見ています。",
+      "question": "眼窩の天井をつくる、おもな骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前頭骨"
+        },
+        {
+          "id": "b",
+          "label": "頬骨"
+        },
+        {
+          "id": "c",
+          "label": "上顎骨"
+        }
+      ],
+      "answer": "a",
+      "why": "前頭骨です。その上に、脳がのっています。",
+      "wrong": "上顎骨は、おもに床をつくります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": []
+    },
+    {
+      "id": "supra-orbital-margin",
+      "kind": "landmark",
+      "targetId": "supra-orbital-margin",
+      "title": "目印1　眼窩上縁",
+      "cue": "入り口の上のふちが「眼窩上縁」です。全部が前頭骨です。",
+      "memo": "眼窩の、上の縁です。",
+      "touch": "まゆの下の、骨のふちを指でなぞりましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "supra-orbital-margin"
+      ]
+    },
+    {
+      "id": "fossa-for-lacrimal-gland",
+      "kind": "landmark",
+      "targetId": "fossa-for-lacrimal-gland",
+      "title": "目印2　涙腺窩",
+      "cue": "天井の外側の、浅いくぼみが「涙腺窩」です。涙をつくる涙腺が入ります。",
+      "memo": "涙は、上の外でつくられます。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "fossa-for-lacrimal-gland"
+      ]
+    },
+    {
+      "id": "fossa-for-lacrimal-sac",
+      "kind": "landmark",
+      "targetId": "fossa-for-lacrimal-sac",
+      "title": "目印3　涙嚢窩",
+      "cue": "内側の壁の前の、縦のくぼみが「涙嚢窩」です。涙が集まり、鼻涙管を通って鼻へ流れます。",
+      "memo": "涙は、下の内へ流れます。",
+      "more": [
+        "泣くと鼻水が出るのは、涙がここを通って鼻へ流れるからです。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "fossa-for-lacrimal-sac"
+      ],
+      "words": [
+        "nasolacrimal-duct"
+      ]
+    },
+    {
+      "id": "q-supra-orbital-margin",
+      "kind": "question",
+      "label": "眼窩上縁",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fossa-for-lacrimal-gland",
+          "label": "涙腺窩"
+        },
+        {
+          "id": "fossa-for-lacrimal-sac",
+          "label": "涙嚢窩"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        }
+      ],
+      "answer": "supra-orbital-margin",
+      "why": "眼窩の入り口の、上のふちが、眼窩上縁です。",
+      "wrong": "涙嚢窩は、眼窩の内側の、前の縦のくぼみです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "supra-orbital-margin"
+      ]
+    },
+    {
+      "id": "q-fossa-for-lacrimal-gland",
+      "kind": "question",
+      "label": "涙腺窩",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "fossa-for-lacrimal-gland",
+          "label": "涙腺窩"
+        },
+        {
+          "id": "fossa-for-lacrimal-sac",
+          "label": "涙嚢窩"
+        }
+      ],
+      "answer": "fossa-for-lacrimal-gland",
+      "why": "眼窩の天井の、外側のくぼみが、涙腺窩です。",
+      "wrong": "涙嚢窩は、眼窩の内側の、前の縦のくぼみです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "fossa-for-lacrimal-gland"
+      ]
+    },
+    {
+      "id": "q-fossa-for-lacrimal-sac",
+      "kind": "question",
+      "label": "涙嚢窩",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fossa-for-lacrimal-gland",
+          "label": "涙腺窩"
+        },
+        {
+          "id": "fossa-for-lacrimal-sac",
+          "label": "涙嚢窩"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        }
+      ],
+      "answer": "fossa-for-lacrimal-sac",
+      "why": "眼窩の内側の、前の縦のくぼみが、涙嚢窩です。",
+      "wrong": "涙腺窩は、眼窩の天井の、外側のくぼみです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "fossa-for-lacrimal-sac"
+      ]
+    },
+    {
+      "id": "back",
+      "kind": "shape",
+      "title": "奥の3つの出入り口",
+      "cue": "いちばん奥が視神経管、その外側が上眼窩裂、床との間が下眼窩裂です。",
+      "memo": "視神経管は見る神経、上眼窩裂は動かす神経です。",
+      "more": [
+        "上眼窩裂は、向こうの光が見える、細長いすきまです。",
+        "視神経管は、視神経と眼動脈が通ります。上眼窩裂は、眼を動かす動眼・滑車・外転神経と、ひたいの感覚の眼神経が通ります。下眼窩裂は、頬の感覚の眼窩下神経が通ります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ],
+      "glow": [
+        "optic-canal",
+        "superior-orbital-fissure",
+        "inferior-orbital-fissure"
+      ]
+    },
+    {
+      "id": "f-optic",
+      "kind": "question",
+      "label": "視神経管",
+      "title": "考えてみよう",
+      "cue": "眼窩を、前から見ています。",
+      "question": "視神経管を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "眼窩下神経"
+        },
+        {
+          "id": "b",
+          "label": "視神経"
+        },
+        {
+          "id": "c",
+          "label": "動眼神経"
+        }
+      ],
+      "answer": "b",
+      "why": "視神経と眼動脈が通ります。",
+      "wrong": "動眼神経は、上眼窩裂を通ります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ],
+      "glow": [
+        "optic-canal"
+      ]
+    },
+    {
+      "id": "f-move",
+      "kind": "question",
+      "label": "上眼窩裂",
+      "title": "考えてみよう",
+      "cue": "眼窩を、前から見ています。",
+      "question": "眼を動かす神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "視神経管"
+        },
+        {
+          "id": "b",
+          "label": "上眼窩裂"
+        },
+        {
+          "id": "c",
+          "label": "涙嚢窩"
+        }
+      ],
+      "answer": "b",
+      "why": "動眼・滑車・外転神経が、上眼窩裂を通ります。",
+      "wrong": "視神経管を通るのは、見る神経です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ],
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [],
+      "checks": [
+        "name-supra-orbital-margin",
+        "find-fossa-for-lacrimal-gland",
+        "find-fossa-for-lacrimal-sac"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "7種類の骨が囲む。涙は上の外の涙腺窩から、内側の涙嚢窩を通って鼻へ。奥には視神経管と上眼窩裂。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-supra-orbital-margin",
+      "kind": "locate",
+      "targetId": "supra-orbital-margin",
+      "bone": "skull",
+      "view": "frontRight",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、眼窩の入り口の、上のふちです。",
+      "feedback": "眼窩の入り口の、上のふちが、眼窩上縁です。",
+      "choices": [
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "supra-orbital-margin"
+      ],
+      "confusions": {
+        "fossa-for-lacrimal-gland": "涙腺窩は、眼窩の天井の、外側のくぼみです。光っているのは、眼窩の入り口の、上のふちです。",
+        "fossa-for-lacrimal-sac": "涙嚢窩は、眼窩の内側の、前の縦のくぼみです。光っているのは、眼窩の入り口の、上のふちです。"
+      },
+      "generic": "眼窩上縁は、眼窩の入り口の、上のふちです。"
+    },
+    {
+      "id": "find-fossa-for-lacrimal-gland",
+      "kind": "point",
+      "targetId": "fossa-for-lacrimal-gland",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "hint": "さがすのは、眼窩の天井の、外側のくぼみです。",
+      "feedback": "眼窩の天井の、外側のくぼみが、涙腺窩です。",
+      "confusions": {
+        "supra-orbital-margin": "そこは眼窩上縁です。涙腺窩は、眼窩の天井の、外側のくぼみです。",
+        "fossa-for-lacrimal-sac": "そこは涙嚢窩です。涙腺窩は、眼窩の天井の、外側のくぼみです。"
+      },
+      "generic": "涙腺窩は、眼窩の天井の、外側のくぼみです。"
+    },
+    {
+      "id": "find-fossa-for-lacrimal-sac",
+      "kind": "point",
+      "targetId": "fossa-for-lacrimal-sac",
+      "bone": "skull",
+      "view": "frontRight",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "hint": "さがすのは、眼窩の内側の、前の縦のくぼみです。",
+      "feedback": "眼窩の内側の、前の縦のくぼみが、涙嚢窩です。",
+      "confusions": {
+        "fossa-for-lacrimal-gland": "そこは涙腺窩です。涙嚢窩は、眼窩の内側の、前の縦のくぼみです。",
+        "supra-orbital-margin": "そこは眼窩上縁です。涙嚢窩は、眼窩の内側の、前の縦のくぼみです。"
+      },
+      "generic": "涙嚢窩は、眼窩の内側の、前の縦のくぼみです。"
+    }
+  ]
+}

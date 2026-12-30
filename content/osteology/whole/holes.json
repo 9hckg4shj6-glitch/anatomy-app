@@ -1,0 +1,362 @@
+{
+  "id": "whole-holes",
+  "primer": true,
+  "bones": [
+    "skull"
+  ],
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "脳神経の12本と、出口の孔",
+  "minutes": 7,
+  "summary": "第1から第12まで、前から後ろへ",
+  "goal": "12対の脳神経が、頭蓋のどの孔を通るかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "cribriform-plate",
+    "optic-canal",
+    "superior-orbital-fissure",
+    "foramen-rotundum",
+    "foramen-ovale",
+    "internal-acoustic-opening",
+    "jugular-foramen",
+    "hypoglossal-canal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：オトガイ棘",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "digastric-fossa",
+          "label": "二腹筋窩"
+        },
+        {
+          "id": "mental-spine",
+          "label": "オトガイ棘"
+        },
+        {
+          "id": "mylohyoid-line",
+          "label": "顎舌骨筋線"
+        }
+      ],
+      "answer": "mental-spine",
+      "why": "あごの内側のまん中の、小さなとげが、オトガイ棘です。",
+      "wrong": "顎舌骨筋線は、下顎体の内側を、ななめに走る線です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "mandible",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "mental-spine"
+      ]
+    },
+    {
+      "id": "n12",
+      "kind": "shape",
+      "title": "1番と2番",
+      "cue": "においの嗅神経は篩板、見る視神経は視神経管を通ります。番号は、前から後ろへほぼ並びます。",
+      "memo": "1はにおい、2は見る。",
+      "scope": "single",
+      "view": "topBack",
+      "targetId": "optic-canal",
+      "words": [
+        "olfactory-nerve"
+      ],
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "cribriform-plate",
+        "optic-canal"
+      ]
+    },
+    {
+      "id": "f-n2",
+      "kind": "question",
+      "label": "第2脳神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "視神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "篩板"
+        },
+        {
+          "id": "b",
+          "label": "視神経管"
+        },
+        {
+          "id": "c",
+          "label": "上眼窩裂"
+        }
+      ],
+      "answer": "b",
+      "why": "視神経管を通って、眼へ行きます。",
+      "wrong": "篩板を通るのは、嗅神経です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "n346",
+      "kind": "shape",
+      "title": "3番・4番・6番",
+      "cue": "眼を動かす動眼・滑車・外転神経は、そろって上眼窩裂を通ります。向こうが明るく見えるすきまです。",
+      "memo": "眼を動かす3本は、同じすきまです。",
+      "scope": "single",
+      "view": "front",
+      "bone": "skull",
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ],
+      "glow": [
+        "superior-orbital-fissure"
+      ]
+    },
+    {
+      "id": "n5",
+      "kind": "shape",
+      "title": "5番の3本の枝",
+      "cue": "三叉神経は、眼神経が上眼窩裂、上顎神経が正円孔、下顎神経が卵円孔を通ります。",
+      "memo": "前から順に、裂・正円・卵円。",
+      "more": [
+        "上眼窩裂は、小翼のかげにかくれています。光っているのは、正円孔と卵円孔です。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "superior-orbital-fissure",
+        "foramen-rotundum",
+        "foramen-ovale"
+      ]
+    },
+    {
+      "id": "f-n346",
+      "kind": "question",
+      "label": "第3・4・6脳神経",
+      "title": "考えてみよう",
+      "cue": "眼窩を、前から見ています。",
+      "question": "眼を動かす神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上眼窩裂"
+        },
+        {
+          "id": "b",
+          "label": "内耳孔"
+        },
+        {
+          "id": "c",
+          "label": "正円孔"
+        }
+      ],
+      "answer": "a",
+      "why": "動眼・滑車・外転神経は、上眼窩裂を通ります。",
+      "wrong": "正円孔は、上顎神経の通り道です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "skull",
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ],
+      "glow": []
+    },
+    {
+      "id": "f-n5",
+      "kind": "question",
+      "label": "上顎神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "上顎神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "卵円孔"
+        },
+        {
+          "id": "b",
+          "label": "正円孔"
+        },
+        {
+          "id": "c",
+          "label": "棘孔"
+        }
+      ],
+      "answer": "b",
+      "why": "正円孔です。下顎神経は、次の卵円孔です。",
+      "wrong": "棘孔を通るのは、中硬膜動脈です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "n78",
+      "kind": "shape",
+      "title": "7番と8番",
+      "cue": "顔面神経と内耳神経は、一緒に内耳孔へ入ります。顔面神経だけが、茎乳突孔から外へ出ます。",
+      "memo": "7と8は、同じ入り口です。",
+      "scope": "single",
+      "view": "topBack",
+      "targetId": "internal-acoustic-opening",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "n9",
+      "kind": "shape",
+      "title": "9番から12番",
+      "cue": "舌咽・迷走・副神経は頚静脈孔、舌下神経は舌下神経管を通ります。",
+      "memo": "9・10・11は同じ孔、12だけ別の管です。",
+      "scope": "single",
+      "view": "topBack",
+      "targetId": "jugular-foramen",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ]
+    },
+    {
+      "id": "f-n7",
+      "kind": "question",
+      "label": "顔面神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "顔面神経が、骨へ入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下神経管"
+        },
+        {
+          "id": "b",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "c",
+          "label": "内耳孔"
+        }
+      ],
+      "answer": "c",
+      "why": "内耳神経と一緒に、内耳孔へ入ります。",
+      "wrong": "頚静脈孔は、9・10・11番の出口です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "f-n10",
+      "kind": "question",
+      "label": "迷走神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "迷走神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下神経管"
+        },
+        {
+          "id": "b",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "c",
+          "label": "大後頭孔"
+        }
+      ],
+      "answer": "b",
+      "why": "舌咽・迷走・副神経の3本は、頚静脈孔です。",
+      "wrong": "舌下神経管は、12番の舌下神経です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "1は篩板、2は視神経管、3・4・6は上眼窩裂。5は上眼窩裂・正円孔・卵円孔に分かれる。7・8は内耳孔、9〜11は頚静脈孔、12は舌下神経管。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "cribriform-plate",
+        "optic-canal",
+        "superior-orbital-fissure",
+        "foramen-rotundum",
+        "foramen-ovale",
+        "internal-acoustic-opening",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ]
+    }
+  ],
+  "checks": []
+}

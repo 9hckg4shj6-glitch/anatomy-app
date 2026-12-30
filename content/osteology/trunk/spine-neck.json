@@ -1,0 +1,506 @@
+{
+  "id": "spine-neck",
+  "bones": [
+    "fifth-cervical-vertebra",
+    "cervical-vertebrae",
+    "axis"
+  ],
+  "revision": 1,
+  "boneId": "atlas",
+  "title": "首の椎骨と、脳へ行く動脈",
+  "minutes": 7,
+  "summary": "横突孔・椎骨動脈溝・環椎の関節面",
+  "goal": "頚椎の横突孔と椎骨動脈の道すじ、うなずく関節と首を回す関節が分かる",
+  "targetIds": [
+    "foramen-transversarium",
+    "groove-for-vertebral-artery",
+    "lateral-mass-of-atlas",
+    "superior-articular-facet-of-atlas",
+    "facet-for-dens"
+  ],
+  "contextIds": [
+    "anterior-arch-of-atlas",
+    "posterior-arch-of-atlas",
+    "dens-of-axis",
+    "vertebra-prominens",
+    "vertebral-artery",
+    "axis",
+    "fifth-cervical-vertebra"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下椎切痕",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pedicle-of-vertebral-arch",
+          "label": "椎弓根"
+        },
+        {
+          "id": "inferior-vertebral-notch",
+          "label": "下椎切痕"
+        },
+        {
+          "id": "lamina-of-vertebral-arch",
+          "label": "椎弓板"
+        }
+      ],
+      "answer": "inferior-vertebral-notch",
+      "why": "椎弓根の下の、深いくぼみが、下椎切痕です。",
+      "wrong": "椎弓根は、椎弓のうち、椎体につながる太い根もとです。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "third-lumbar-vertebra",
+      "glow": [
+        "inferior-vertebral-notch"
+      ]
+    },
+    {
+      "id": "foramen-transversarium",
+      "kind": "landmark",
+      "targetId": "foramen-transversarium",
+      "title": "目印1　横突孔（第5頚椎）",
+      "cue": "頚椎の横突起には「横突孔」という孔があります。胸椎と腰椎には無く、頚椎の目印です。",
+      "memo": "横突起の孔だから、横突孔。",
+      "more": [
+        "脳へ行く椎骨動脈が、ふつう第6頚椎から上の横突孔を順に通ります。第7頚椎の孔は小さく、ふつうこの動脈は通りません。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "bone": "fifth-cervical-vertebra",
+      "glow": [
+        "foramen-transversarium"
+      ],
+      "words": [
+        "vertebral-artery"
+      ]
+    },
+    {
+      "id": "f-passes",
+      "kind": "question",
+      "label": "椎骨動脈",
+      "title": "考えてみよう",
+      "cue": "第5頚椎を、前の上から見ています。",
+      "question": "横突孔を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "脊髄"
+        },
+        {
+          "id": "b",
+          "label": "総頚動脈"
+        },
+        {
+          "id": "c",
+          "label": "椎骨動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "椎骨動脈が、横突孔を順に上って脳へ行きます。",
+      "wrong": "脊髄が通るのは、まん中の椎孔です。",
+      "scope": "single",
+      "view": "above",
+      "bone": "fifth-cervical-vertebra",
+      "glow": [
+        "foramen-transversarium"
+      ]
+    },
+    {
+      "id": "groove-for-vertebral-artery",
+      "kind": "landmark",
+      "targetId": "groove-for-vertebral-artery",
+      "title": "目印2　椎骨動脈溝",
+      "cue": "環椎まで上った椎骨動脈は、後弓の上の「椎骨動脈溝」を回って、大後頭孔へ入ります。",
+      "memo": "椎骨動脈がのる溝です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "groove-for-vertebral-artery"
+      ]
+    },
+    {
+      "id": "q-foramen-transversarium",
+      "kind": "question",
+      "label": "横突孔",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "vertebral-foramen",
+          "label": "椎孔"
+        },
+        {
+          "id": "transverse-process",
+          "label": "横突起"
+        },
+        {
+          "id": "foramen-transversarium",
+          "label": "横突孔"
+        }
+      ],
+      "answer": "foramen-transversarium",
+      "why": "頚椎の横突起に開く孔が、横突孔です。",
+      "wrong": "椎孔は、椎体と椎弓が囲む孔です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "fifth-cervical-vertebra",
+      "glow": [
+        "foramen-transversarium"
+      ]
+    },
+    {
+      "id": "q-groove-for-vertebral-artery",
+      "kind": "question",
+      "label": "椎骨動脈溝",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-vertebral-artery",
+          "label": "椎骨動脈溝"
+        },
+        {
+          "id": "anterior-arch-of-atlas",
+          "label": "前弓"
+        },
+        {
+          "id": "posterior-arch-of-atlas",
+          "label": "後弓"
+        }
+      ],
+      "answer": "groove-for-vertebral-artery",
+      "why": "後弓の上の面を横切る溝が、椎骨動脈溝です。",
+      "wrong": "後弓は、輪の後ろの長い弓です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "groove-for-vertebral-artery"
+      ]
+    },
+    {
+      "id": "lateral-mass-of-atlas",
+      "kind": "landmark",
+      "targetId": "lateral-mass-of-atlas",
+      "title": "目印3　外側塊",
+      "cue": "環椎には椎体がありません。代わりに左右の「外側塊」が、頭の重さを受けます。",
+      "memo": "外側のかたまりだから、外側塊。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "lateral-mass-of-atlas"
+      ]
+    },
+    {
+      "id": "superior-articular-facet-of-atlas",
+      "kind": "landmark",
+      "targetId": "superior-articular-facet-of-atlas",
+      "title": "目印4　上関節窩",
+      "cue": "外側塊の上には、細長くくぼんだ「上関節窩」があります。後頭骨の後頭顆がのり、うなずく関節になります。",
+      "memo": "上の骨と関節する、くぼみです。",
+      "touch": "小さくうなずいてみましょう。動くのは、この関節です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "superior-articular-facet-of-atlas"
+      ]
+    },
+    {
+      "id": "q-lateral-mass-of-atlas",
+      "kind": "question",
+      "label": "外側塊",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-vertebral-artery",
+          "label": "椎骨動脈溝"
+        },
+        {
+          "id": "lateral-mass-of-atlas",
+          "label": "外側塊"
+        },
+        {
+          "id": "superior-articular-facet-of-atlas",
+          "label": "上関節窩"
+        }
+      ],
+      "answer": "lateral-mass-of-atlas",
+      "why": "環椎の左右の、厚いかたまりが、外側塊です。",
+      "wrong": "上関節窩は、外側塊の上の、くぼんだ関節面です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "lateral-mass-of-atlas"
+      ]
+    },
+    {
+      "id": "facet-for-dens",
+      "kind": "landmark",
+      "targetId": "facet-for-dens",
+      "title": "目印5　歯突起窩",
+      "cue": "前弓の後ろの面の、丸い関節面が「歯突起窩」です。軸椎の歯突起が、ここに向き合います。",
+      "memo": "歯突起のためのくぼみです。",
+      "touch": "首を左右に回しましょう。環椎が歯突起のまわりを回ります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "facet-for-dens"
+      ]
+    },
+    {
+      "id": "q-superior-articular-facet-of-atlas",
+      "kind": "question",
+      "label": "上関節窩",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "facet-for-dens",
+          "label": "歯突起窩"
+        },
+        {
+          "id": "lateral-mass-of-atlas",
+          "label": "外側塊"
+        },
+        {
+          "id": "superior-articular-facet-of-atlas",
+          "label": "上関節窩"
+        }
+      ],
+      "answer": "superior-articular-facet-of-atlas",
+      "why": "外側塊の上の、くぼんだ関節面が、上関節窩です。",
+      "wrong": "歯突起窩は、前弓の後ろの面の、丸い関節面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "superior-articular-facet-of-atlas"
+      ]
+    },
+    {
+      "id": "q-facet-for-dens",
+      "kind": "question",
+      "label": "歯突起窩",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-articular-facet-of-atlas",
+          "label": "上関節窩"
+        },
+        {
+          "id": "facet-for-dens",
+          "label": "歯突起窩"
+        },
+        {
+          "id": "lateral-mass-of-atlas",
+          "label": "外側塊"
+        }
+      ],
+      "answer": "facet-for-dens",
+      "why": "前弓の後ろの面の、丸い関節面が、歯突起窩です。",
+      "wrong": "上関節窩は、外側塊の上の、くぼんだ関節面です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "facet-for-dens"
+      ]
+    },
+    {
+      "id": "f-motion",
+      "kind": "question",
+      "label": "首を回す関節",
+      "title": "考えてみよう",
+      "cue": "環椎を、後ろから見ています。",
+      "question": "首を左右に回すとき、軸になるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "棘突起"
+        },
+        {
+          "id": "b",
+          "label": "後頭顆"
+        },
+        {
+          "id": "c",
+          "label": "歯突起"
+        }
+      ],
+      "answer": "c",
+      "why": "軸椎の歯突起を軸に、環椎と頭が回ります。",
+      "wrong": "後頭顆と環椎の関節は、うなずく関節です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "facet-for-dens"
+      ]
+    },
+    {
+      "id": "counting",
+      "kind": "shape",
+      "title": "骨を数える目印",
+      "cue": "第7頚椎は棘突起が長く、うなじの下でさわれます。「隆椎」といい、椎骨を数える始まりにします。",
+      "memo": "隆は、盛り上がるの字です。",
+      "more": [
+        "第1胸椎の方が出っぱる人もいます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "bone": "cervical-vertebrae",
+      "glow": [
+        "vertebra-prominens"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "name-foramen-transversarium",
+        "find-groove-for-vertebral-artery",
+        "find-lateral-mass-of-atlas",
+        "name-superior-articular-facet-of-atlas",
+        "name-facet-for-dens"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "椎骨動脈は横突孔を上り、環椎の椎骨動脈溝を回って頭に入る。上関節窩でうなずき、歯突起で首を回す。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "foramen-transversarium",
+        "groove-for-vertebral-artery",
+        "lateral-mass-of-atlas",
+        "superior-articular-facet-of-atlas",
+        "facet-for-dens"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-foramen-transversarium",
+      "kind": "locate",
+      "targetId": "foramen-transversarium",
+      "bone": "fifth-cervical-vertebra",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "right"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頚椎の横突起に開く孔です。",
+      "feedback": "頚椎の横突起に開く孔が、横突孔です。",
+      "choices": [
+        "groove-for-vertebral-artery",
+        "lateral-mass-of-atlas",
+        "foramen-transversarium"
+      ],
+      "confusions": {
+        "groove-for-vertebral-artery": "椎骨動脈溝は、後弓の上の面を横切る溝です。光っているのは、頚椎の横突起に開く孔です。",
+        "lateral-mass-of-atlas": "外側塊は、環椎の左右の、厚いかたまりです。光っているのは、頚椎の横突起に開く孔です。"
+      },
+      "generic": "横突孔は、頚椎の横突起に開く孔です。"
+    },
+    {
+      "id": "find-groove-for-vertebral-artery",
+      "kind": "point",
+      "targetId": "groove-for-vertebral-artery",
+      "view": "backRight",
+      "practiceViews": [
+        "back"
+      ],
+      "hint": "さがすのは、後弓の上の面を横切る溝です。",
+      "feedback": "後弓の上の面を横切る溝が、椎骨動脈溝です。",
+      "confusions": {
+        "foramen-transversarium": "そこは横突孔です。椎骨動脈溝は、後弓の上の面を横切る溝です。",
+        "lateral-mass-of-atlas": "そこは外側塊です。椎骨動脈溝は、後弓の上の面を横切る溝です。"
+      },
+      "generic": "椎骨動脈溝は、後弓の上の面を横切る溝です。"
+    },
+    {
+      "id": "find-lateral-mass-of-atlas",
+      "kind": "point",
+      "targetId": "lateral-mass-of-atlas",
+      "view": "frontRight",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "hint": "さがすのは、環椎の左右の、厚いかたまりです。",
+      "feedback": "環椎の左右の、厚いかたまりが、外側塊です。",
+      "confusions": {
+        "groove-for-vertebral-artery": "そこは椎骨動脈溝です。外側塊は、環椎の左右の、厚いかたまりです。",
+        "superior-articular-facet-of-atlas": "そこは上関節窩です。外側塊は、環椎の左右の、厚いかたまりです。"
+      },
+      "generic": "外側塊は、環椎の左右の、厚いかたまりです。"
+    },
+    {
+      "id": "name-superior-articular-facet-of-atlas",
+      "kind": "locate",
+      "targetId": "superior-articular-facet-of-atlas",
+      "view": "above",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外側塊の上の、くぼんだ関節面です。",
+      "feedback": "外側塊の上の、くぼんだ関節面が、上関節窩です。",
+      "choices": [
+        "superior-articular-facet-of-atlas",
+        "facet-for-dens",
+        "lateral-mass-of-atlas"
+      ],
+      "confusions": {
+        "lateral-mass-of-atlas": "外側塊は、環椎の左右の、厚いかたまりです。光っているのは、外側塊の上の、くぼんだ関節面です。",
+        "facet-for-dens": "歯突起窩は、前弓の後ろの面の、丸い関節面です。光っているのは、外側塊の上の、くぼんだ関節面です。"
+      },
+      "generic": "上関節窩は、外側塊の上の、くぼんだ関節面です。"
+    },
+    {
+      "id": "name-facet-for-dens",
+      "kind": "locate",
+      "targetId": "facet-for-dens",
+      "view": "back",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、前弓の後ろの面の、丸い関節面です。",
+      "feedback": "前弓の後ろの面の、丸い関節面が、歯突起窩です。",
+      "choices": [
+        "lateral-mass-of-atlas",
+        "superior-articular-facet-of-atlas",
+        "facet-for-dens"
+      ],
+      "confusions": {
+        "superior-articular-facet-of-atlas": "上関節窩は、外側塊の上の、くぼんだ関節面です。光っているのは、前弓の後ろの面の、丸い関節面です。",
+        "lateral-mass-of-atlas": "外側塊は、環椎の左右の、厚いかたまりです。光っているのは、前弓の後ろの面の、丸い関節面です。"
+      },
+      "generic": "歯突起窩は、前弓の後ろの面の、丸い関節面です。"
+    }
+  ]
+}

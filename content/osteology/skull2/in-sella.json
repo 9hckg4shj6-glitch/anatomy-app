@@ -1,0 +1,548 @@
+{
+  "id": "skull-in-sella",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る②　トルコ鞍",
+  "minutes": 7,
+  "summary": "下垂体窩・鞍背・頚動脈溝・斜台",
+  "goal": "下垂体が入る所のつくりと、まわりの血管と脳幹の場所が分かる",
+  "targetIds": [
+    "hypophysial-fossa",
+    "dorsum-sellae",
+    "carotid-sulcus",
+    "clivus"
+  ],
+  "contextIds": [
+    "sella-turcica",
+    "sphenoid-bone",
+    "anterior-clinoid-process",
+    "foramen-magnum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：視神経交叉溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "prechiasmatic-sulcus",
+          "label": "視神経交叉溝"
+        },
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        }
+      ],
+      "answer": "prechiasmatic-sulcus",
+      "why": "左右の視神経管を結ぶ、横の溝が、視神経交叉溝です。",
+      "wrong": "鶏冠は、まん中に立つ、とさかの形の板です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate",
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process"
+      ],
+      "glow": [
+        "prechiasmatic-sulcus"
+      ]
+    },
+    {
+      "id": "sella-turcica",
+      "kind": "landmark",
+      "targetId": "sella-turcica",
+      "title": "トルコ鞍",
+      "cue": "頭蓋の底のまん中の、馬の鞍に似た所が「トルコ鞍」です。蝶形骨の上の面です。",
+      "memo": "前と後ろが高い、鞍の形です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "sella-turcica"
+      ]
+    },
+    {
+      "id": "hypophysial-fossa",
+      "kind": "landmark",
+      "targetId": "hypophysial-fossa",
+      "title": "目印1　下垂体窩",
+      "cue": "鞍の座る所のくぼみが「下垂体窩」です。ホルモンの司令塔、下垂体が入ります。",
+      "memo": "下垂体が入る窩です。",
+      "more": [
+        "すぐ下は、蝶形骨の空洞（蝶形骨洞）です。だから下垂体の手術は、鼻から道をつくって行えます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "hypophysial-fossa"
+      ]
+    },
+    {
+      "id": "dorsum-sellae",
+      "kind": "landmark",
+      "targetId": "dorsum-sellae",
+      "title": "目印2　鞍背",
+      "cue": "鞍の後ろの、背もたれのような板が「鞍背」です。",
+      "memo": "鞍の、背もたれです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "dorsum-sellae"
+      ]
+    },
+    {
+      "id": "q-sella-turcica",
+      "kind": "question",
+      "label": "トルコ鞍",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "sella-turcica",
+          "label": "トルコ鞍"
+        },
+        {
+          "id": "foramen-magnum",
+          "label": "大後頭孔"
+        }
+      ],
+      "answer": "sella-turcica",
+      "why": "蝶形骨の上の、鞍の形の所が、トルコ鞍です。",
+      "wrong": "大後頭孔は、頭の底の、いちばん大きな孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "sella-turcica"
+      ]
+    },
+    {
+      "id": "q-hypophysial-fossa",
+      "kind": "question",
+      "label": "下垂体窩",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "sella-turcica",
+          "label": "トルコ鞍"
+        },
+        {
+          "id": "hypophysial-fossa",
+          "label": "下垂体窩"
+        }
+      ],
+      "answer": "hypophysial-fossa",
+      "why": "トルコ鞍の、中央のくぼみが、下垂体窩です。",
+      "wrong": "鞍背は、トルコ鞍の後ろの、背もたれの板です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "hypophysial-fossa"
+      ]
+    },
+    {
+      "id": "q-dorsum-sellae",
+      "kind": "question",
+      "label": "鞍背",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "hypophysial-fossa",
+          "label": "下垂体窩"
+        },
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "sella-turcica",
+          "label": "トルコ鞍"
+        }
+      ],
+      "answer": "dorsum-sellae",
+      "why": "トルコ鞍の後ろの、背もたれの板が、鞍背です。",
+      "wrong": "下垂体窩は、トルコ鞍の、中央のくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "dorsum-sellae"
+      ]
+    },
+    {
+      "id": "f-pituitary",
+      "kind": "question",
+      "label": "下垂体窩",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "ここに入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "小脳"
+        },
+        {
+          "id": "b",
+          "label": "下垂体"
+        },
+        {
+          "id": "c",
+          "label": "松果体"
+        }
+      ],
+      "answer": "b",
+      "why": "下垂体です。体のホルモンに指令を出します。",
+      "wrong": "小脳は、後ろの段に入ります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "hypophysial-fossa"
+      ]
+    },
+    {
+      "id": "carotid-sulcus",
+      "kind": "landmark",
+      "targetId": "carotid-sulcus",
+      "title": "目印3　頚動脈溝",
+      "cue": "トルコ鞍の両わきの、前後の浅い溝が「頚動脈溝」です。内頚動脈がそって走ります。",
+      "memo": "頚動脈の溝です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "carotid-sulcus"
+      ]
+    },
+    {
+      "id": "clivus",
+      "kind": "landmark",
+      "targetId": "clivus",
+      "title": "目印4　斜台",
+      "cue": "鞍背から大後頭孔へ下る斜面が「斜台」です。上に脳幹がのります。",
+      "memo": "斜めの台です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "dorsum-sellae",
+        "clivus"
+      ],
+      "glow": [
+        "clivus"
+      ]
+    },
+    {
+      "id": "q-carotid-sulcus",
+      "kind": "question",
+      "label": "頚動脈溝",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "carotid-sulcus",
+          "label": "頚動脈溝"
+        },
+        {
+          "id": "clivus",
+          "label": "斜台"
+        }
+      ],
+      "answer": "carotid-sulcus",
+      "why": "トルコ鞍の横を、前後に走る溝が、頚動脈溝です。",
+      "wrong": "斜台は、鞍背から大後頭孔へ下る斜面です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "carotid-sulcus"
+      ]
+    },
+    {
+      "id": "q-clivus",
+      "kind": "question",
+      "label": "斜台",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carotid-sulcus",
+          "label": "頚動脈溝"
+        },
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "clivus",
+          "label": "斜台"
+        }
+      ],
+      "answer": "clivus",
+      "why": "鞍背から大後頭孔へ下る斜面が、斜台です。",
+      "wrong": "頚動脈溝は、トルコ鞍の横を、前後に走る溝です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "dorsum-sellae",
+        "clivus"
+      ],
+      "glow": [
+        "clivus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [],
+      "checks": [
+        "name-hypophysial-fossa",
+        "find-dorsum-sellae",
+        "find-carotid-sulcus",
+        "name-clivus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "トルコ鞍のくぼみが下垂体窩、後ろの板が鞍背。両わきを内頚動脈が走り、鞍背から斜台が大後頭孔へ下る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "carotid-sulcus",
+        "clivus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-hypophysial-fossa",
+      "kind": "locate",
+      "targetId": "hypophysial-fossa",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、トルコ鞍の、中央のくぼみです。",
+      "feedback": "トルコ鞍の、中央のくぼみが、下垂体窩です。",
+      "choices": [
+        "dorsum-sellae",
+        "carotid-sulcus",
+        "hypophysial-fossa"
+      ],
+      "confusions": {
+        "dorsum-sellae": "鞍背は、トルコ鞍の後ろの、背もたれの板です。光っているのは、トルコ鞍の、中央のくぼみです。",
+        "carotid-sulcus": "頚動脈溝は、トルコ鞍の横を、前後に走る溝です。光っているのは、トルコ鞍の、中央のくぼみです。"
+      },
+      "generic": "下垂体窩は、トルコ鞍の、中央のくぼみです。"
+    },
+    {
+      "id": "find-dorsum-sellae",
+      "kind": "point",
+      "targetId": "dorsum-sellae",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "hint": "さがすのは、トルコ鞍の後ろの、背もたれの板です。",
+      "feedback": "トルコ鞍の後ろの、背もたれの板が、鞍背です。",
+      "confusions": {
+        "hypophysial-fossa": "そこは下垂体窩です。鞍背は、トルコ鞍の後ろの、背もたれの板です。",
+        "carotid-sulcus": "そこは頚動脈溝です。鞍背は、トルコ鞍の後ろの、背もたれの板です。"
+      },
+      "generic": "鞍背は、トルコ鞍の後ろの、背もたれの板です。"
+    },
+    {
+      "id": "find-carotid-sulcus",
+      "kind": "point",
+      "targetId": "carotid-sulcus",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "hint": "さがすのは、トルコ鞍の横を、前後に走る溝です。",
+      "feedback": "トルコ鞍の横を、前後に走る溝が、頚動脈溝です。",
+      "confusions": {
+        "dorsum-sellae": "そこは鞍背です。頚動脈溝は、トルコ鞍の横を、前後に走る溝です。",
+        "clivus": "そこは斜台です。頚動脈溝は、トルコ鞍の横を、前後に走る溝です。"
+      },
+      "generic": "頚動脈溝は、トルコ鞍の横を、前後に走る溝です。"
+    },
+    {
+      "id": "name-clivus",
+      "kind": "locate",
+      "targetId": "clivus",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "dorsum-sellae",
+        "clivus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、鞍背から大後頭孔へ下る斜面です。",
+      "feedback": "鞍背から大後頭孔へ下る斜面が、斜台です。",
+      "choices": [
+        "dorsum-sellae",
+        "carotid-sulcus",
+        "clivus"
+      ],
+      "confusions": {
+        "carotid-sulcus": "頚動脈溝は、トルコ鞍の横を、前後に走る溝です。光っているのは、鞍背から大後頭孔へ下る斜面です。",
+        "dorsum-sellae": "鞍背は、トルコ鞍の後ろの、背もたれの板です。光っているのは、鞍背から大後頭孔へ下る斜面です。"
+      },
+      "generic": "斜台は、鞍背から大後頭孔へ下る斜面です。"
+    }
+  ]
+}

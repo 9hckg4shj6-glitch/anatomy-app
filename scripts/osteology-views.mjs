@@ -75,8 +75,8 @@ await page.evaluate(async () => {
   const ctx = { viewer, index: viewer.index, signal: new AbortController().signal, panel: document.createElement("div"), tools: document.createElement("div"), hint: noop, fold: noop, expand: noop, guard: noop, stay: noop };
   const V = viewer.camera.position.constructor;
   /** その骨を授業と同じに映して、targetId の押せる面（画素²。授業と同じ judgeTap で正解になる所） */
-  window.__ostScore = async (boneId, targetId, view, closeUp = null, facing = false) => {
-    const stage = osteologyStage(ctx, boneId, []);
+  window.__ostScore = async (boneId, targetId, view, closeUp = null, facing = false, look = null) => {
+    const stage = osteologyStage(ctx, boneId, [], look);
     // 問題の間は見る範囲のボタンが無い（3Dの下を覆わない）
     viewer.setFrameInset(0);
     await stage.apply({ scope: "single", view, glow: [], closeUp }, true);
@@ -107,8 +107,8 @@ await page.evaluate(async () => {
     return { px: hits * step * step, size: [Math.round(rect.width), Math.round(rect.height)] };
   };
   /** 授業の画面と同じに映す。tools なら見る範囲のボタンが下を覆う（授業の見る節。src/ui/osteology-lesson.ts の scopeTools） */
-  window.__ostShow = async (boneId, state, neighbors = [], tools = false) => {
-    const stage = osteologyStage(ctx, boneId, neighbors);
+  window.__ostShow = async (boneId, state, neighbors = [], tools = false, look = null) => {
+    const stage = osteologyStage(ctx, boneId, neighbors, look);
     const box = document.getElementById("stage").getBoundingClientRect();
     const chips = document.getElementById("stage-tools").getBoundingClientRect();
     viewer.setFrameInset(tools && chips.height > 0 ? box.bottom - chips.top : 0);
@@ -209,7 +209,7 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       continue;
     }
     for (const [kind, view] of [["授業", check.view], ...check.practiceViews.map((v) => ["練習", v])]) {
-      const { px } = await page.evaluate(([b, t, v, n, f]) => window.__ostScore(b, t, v, n, f), [bone, check.targetId, view, check.closeUp ?? null, !!check.facing]);
+      const { px } = await page.evaluate(([b, t, v, n, f, l]) => window.__ostScore(b, t, v, n, f, l), [bone, check.targetId, view, check.closeUp ?? null, !!check.facing, lesson.look ?? null]);
       const ok = px >= MIN;
       if (!ok && check.kind === "point") bad++;
       console.log(`${check.id.padEnd(22)} ${kind} ${view.padEnd(11)} ${String(px).padStart(6)} 画素²  ${ok ? "○" : check.kind === "point" ? "× 狭い" : "△ 狭い（位置→名前なので光る所が見えればよい）"}`);
@@ -223,7 +223,7 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       return ids.filter((id) => !termById.get(id)?.of && id !== boneId);
     }, [lesson.contextIds, lesson.boneId]);
     for (const [i, step] of lesson.steps.entries()) {
-      const base = { bone: step.bone ?? lesson.boneId, scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], overlay: null, closeUp: step.closeUp ?? null };
+      const base = { bone: step.bone ?? lesson.boneId, scope: step.scope, frame: step.frame, view: step.view, side: step.side ?? null, glow: step.glow ?? [], overlay: null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}) };
       // 節の初めの映し方と、切りかえる先（別の向き・実例・入れかえた名前・見くらべる2つ）
       const states = [["", base]];
       for (const alt of step.alt ?? []) states.push([`-${alt.id}`, { ...base, bone: alt.bone ?? base.bone, scope: alt.scope ?? base.scope, frame: alt.frame ?? base.frame, view: alt.view ?? base.view, glow: alt.glow ?? base.glow, closeUp: alt.closeUp !== undefined ? alt.closeUp : base.closeUp }]);
@@ -234,14 +234,14 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       }
       const observe = !["orient", "recall", "question", "word", "compare"].includes(step.kind);
       for (const [suffix, state] of states) {
-        await page.evaluate(([b, s, n, t]) => window.__ostShow(b, s, n, t), [lesson.boneId, state, neighbors, observe]);
+        await page.evaluate(([b, s, n, t, l]) => window.__ostShow(b, s, n, t, l), [lesson.boneId, state, neighbors, observe, lesson.look ?? null]);
         await page.locator("#stage").screenshot({ path: path.join(shots, `${lesson.id}-${String(i + 1).padStart(2, "0")}-${step.id}${suffix}.png`) });
       }
     }
     for (const check of lesson.checks) {
       const bone = check.bone ?? (await page.evaluate((id) => window.__ostBoneOf(id), check.targetId)).bone;
       for (const view of [check.view, ...check.practiceViews]) {
-        await page.evaluate(([b, s]) => window.__ostShow(b, s), [bone, { scope: "single", view, glow: [check.targetId], closeUp: check.closeUp ?? null }]);
+        await page.evaluate(([b, s, l]) => window.__ostShow(b, s, [], false, l), [bone, { scope: "single", view, glow: [check.targetId], closeUp: check.closeUp ?? null }, lesson.look ?? null]);
         await page.locator("#stage").screenshot({ path: path.join(shots, `${lesson.id}-check-${check.id}-${view}.png`) });
       }
     }

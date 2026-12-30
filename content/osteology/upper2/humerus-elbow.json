@@ -1,0 +1,606 @@
+{
+  "id": "humerus-elbow",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上腕骨の下の端の、くぼみと稜",
+  "minutes": 6,
+  "summary": "上腕骨顆・橈骨窩・鈎突窩・顆上稜",
+  "goal": "肘を曲げ伸ばしするときに、前腕の骨が入るくぼみが分かる",
+  "targetIds": [
+    "condyle-of-humerus",
+    "coronoid-fossa",
+    "radial-fossa",
+    "lateral-supracondylar-ridge",
+    "medial-supracondylar-ridge"
+  ],
+  "contextIds": [
+    "capitulum-of-humerus",
+    "trochlea-of-humerus",
+    "olecranon-fossa",
+    "lateral-epicondyle-of-humerus",
+    "medial-epicondyle-of-humerus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内側上顆",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-groove",
+          "label": "橈骨神経溝"
+        },
+        {
+          "id": "deltoid-tuberosity",
+          "label": "三角筋粗面"
+        },
+        {
+          "id": "medial-epicondyle-of-humerus",
+          "label": "内側上顆"
+        }
+      ],
+      "answer": "medial-epicondyle-of-humerus",
+      "why": "下の端の、内側の出っ張りが、内側上顆です。",
+      "wrong": "三角筋粗面は、骨幹の外側の中ほどの、粗い高まりです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "glow": [
+        "medial-epicondyle-of-humerus"
+      ]
+    },
+    {
+      "id": "condyle-of-humerus",
+      "kind": "landmark",
+      "targetId": "condyle-of-humerus",
+      "title": "目印1　上腕骨顆",
+      "cue": "両側の上顆にはさまれた、関節の部分を「上腕骨顆」といいます。小頭と滑車を合わせた名前です。",
+      "memo": "関節をつくる端の丸みが、顆です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "condyle-of-humerus"
+      ]
+    },
+    {
+      "id": "q-condyle-of-humerus",
+      "kind": "question",
+      "label": "上腕骨顆",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-epicondyle-of-humerus",
+          "label": "内側上顆"
+        },
+        {
+          "id": "lateral-epicondyle-of-humerus",
+          "label": "外側上顆"
+        },
+        {
+          "id": "condyle-of-humerus",
+          "label": "上腕骨顆"
+        }
+      ],
+      "answer": "condyle-of-humerus",
+      "why": "両側の上顆の間の、関節の部分が、上腕骨顆です。",
+      "wrong": "内側上顆は、下の端の、内側の出っ張りです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "condyle-of-humerus"
+      ]
+    },
+    {
+      "id": "coronoid-fossa",
+      "kind": "landmark",
+      "targetId": "coronoid-fossa",
+      "title": "目印2　鈎突窩",
+      "cue": "前の面の、滑車の上のくぼみが「鈎突窩」です。肘を曲げると、尺骨の鈎状突起が入ります。",
+      "memo": "鈎状突起が入る窩です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "coronoid-fossa"
+      ]
+    },
+    {
+      "id": "radial-fossa",
+      "kind": "landmark",
+      "targetId": "radial-fossa",
+      "title": "目印3　橈骨窩",
+      "cue": "そのとなり、小頭の上の浅いくぼみが「橈骨窩」です。肘を深く曲げると、橈骨頭が入ります。",
+      "memo": "橈骨が入る窩です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "radial-fossa"
+      ]
+    },
+    {
+      "id": "q-coronoid-fossa",
+      "kind": "question",
+      "label": "鈎突窩",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        },
+        {
+          "id": "coronoid-fossa",
+          "label": "鈎突窩"
+        },
+        {
+          "id": "condyle-of-humerus",
+          "label": "上腕骨顆"
+        }
+      ],
+      "answer": "coronoid-fossa",
+      "why": "前の面の、滑車の上のくぼみが、鈎突窩です。",
+      "wrong": "橈骨窩は、前の面の、小頭の上のくぼみです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "coronoid-fossa"
+      ]
+    },
+    {
+      "id": "q-radial-fossa",
+      "kind": "question",
+      "label": "橈骨窩",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        },
+        {
+          "id": "condyle-of-humerus",
+          "label": "上腕骨顆"
+        },
+        {
+          "id": "coronoid-fossa",
+          "label": "鈎突窩"
+        }
+      ],
+      "answer": "radial-fossa",
+      "why": "前の面の、小頭の上のくぼみが、橈骨窩です。",
+      "wrong": "鈎突窩は、前の面の、滑車の上のくぼみです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "radial-fossa"
+      ]
+    },
+    {
+      "id": "f-fossa",
+      "kind": "question",
+      "label": "肘を伸ばしたとき",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "肘を伸ばすと、ここに入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨頭"
+        },
+        {
+          "id": "b",
+          "label": "鈎状突起"
+        },
+        {
+          "id": "c",
+          "label": "肘頭"
+        }
+      ],
+      "answer": "c",
+      "why": "後ろの肘頭窩には、尺骨の肘頭が入ります。",
+      "wrong": "鈎状突起と橈骨頭は、曲げたときに前の窩に入ります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "olecranon-fossa"
+      ]
+    },
+    {
+      "id": "lateral-supracondylar-ridge",
+      "kind": "landmark",
+      "targetId": "lateral-supracondylar-ridge",
+      "title": "目印4　外側顆上稜",
+      "cue": "外側上顆から上へ続く縁が「外側顆上稜」です。",
+      "memo": "顆の上の稜です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "lateral-supracondylar-ridge"
+      ]
+    },
+    {
+      "id": "medial-supracondylar-ridge",
+      "kind": "landmark",
+      "targetId": "medial-supracondylar-ridge",
+      "title": "目印5　内側顆上稜",
+      "cue": "内側上顆から上へ続く縁が「内側顆上稜」です。",
+      "memo": "内側と外側で、1本ずつあります。",
+      "more": [
+        "子どもが転んで手をつくと、この高さで折れることが多くあります（顆上骨折）。すぐ前を上腕動脈と正中神経が通るので、急いで調べます。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "medial-supracondylar-ridge"
+      ]
+    },
+    {
+      "id": "q-lateral-supracondylar-ridge",
+      "kind": "question",
+      "label": "外側顆上稜",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-supracondylar-ridge",
+          "label": "内側顆上稜"
+        },
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        },
+        {
+          "id": "lateral-supracondylar-ridge",
+          "label": "外側顆上稜"
+        }
+      ],
+      "answer": "lateral-supracondylar-ridge",
+      "why": "外側上顆へ続く外側の縁が、外側顆上稜です。",
+      "wrong": "内側顆上稜は、内側上顆へ続く内側の縁です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "lateral-supracondylar-ridge"
+      ]
+    },
+    {
+      "id": "q-medial-supracondylar-ridge",
+      "kind": "question",
+      "label": "内側顆上稜",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-supracondylar-ridge",
+          "label": "外側顆上稜"
+        },
+        {
+          "id": "medial-supracondylar-ridge",
+          "label": "内側顆上稜"
+        },
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        }
+      ],
+      "answer": "medial-supracondylar-ridge",
+      "why": "内側上顆へ続く内側の縁が、内側顆上稜です。",
+      "wrong": "外側顆上稜は、外側上顆へ続く外側の縁です。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "medial-supracondylar-ridge"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [],
+      "checks": [
+        "name-condyle-of-humerus",
+        "find-coronoid-fossa",
+        "find-radial-fossa",
+        "name-lateral-supracondylar-ridge",
+        "find-medial-supracondylar-ridge"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前には鈎突窩と橈骨窩、後ろには肘頭窩。上顆から上へのびる縁が、内側と外側の顆上稜。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "condyle-of-humerus",
+        "coronoid-fossa",
+        "radial-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-condyle-of-humerus",
+      "kind": "locate",
+      "targetId": "condyle-of-humerus",
+      "view": "front",
+      "practiceViews": [
+        "back",
+        "frontRight"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、両側の上顆の間の、関節の部分です。",
+      "feedback": "両側の上顆の間の、関節の部分が、上腕骨顆です。",
+      "choices": [
+        "condyle-of-humerus",
+        "radial-fossa",
+        "coronoid-fossa"
+      ],
+      "confusions": {
+        "coronoid-fossa": "鈎突窩は、前の面の、滑車の上のくぼみです。光っているのは、両側の上顆の間の、関節の部分です。",
+        "radial-fossa": "橈骨窩は、前の面の、小頭の上のくぼみです。光っているのは、両側の上顆の間の、関節の部分です。"
+      },
+      "generic": "上腕骨顆は、両側の上顆の間の、関節の部分です。"
+    },
+    {
+      "id": "find-coronoid-fossa",
+      "kind": "point",
+      "targetId": "coronoid-fossa",
+      "view": "front",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "hint": "さがすのは、前の面の、滑車の上のくぼみです。",
+      "feedback": "前の面の、滑車の上のくぼみが、鈎突窩です。",
+      "confusions": {
+        "condyle-of-humerus": "そこは上腕骨顆です。鈎突窩は、前の面の、滑車の上のくぼみです。",
+        "radial-fossa": "そこは橈骨窩です。鈎突窩は、前の面の、滑車の上のくぼみです。"
+      },
+      "generic": "鈎突窩は、前の面の、滑車の上のくぼみです。"
+    },
+    {
+      "id": "find-radial-fossa",
+      "kind": "point",
+      "targetId": "radial-fossa",
+      "view": "front",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "hint": "さがすのは、前の面の、小頭の上のくぼみです。",
+      "feedback": "前の面の、小頭の上のくぼみが、橈骨窩です。",
+      "confusions": {
+        "coronoid-fossa": "そこは鈎突窩です。橈骨窩は、前の面の、小頭の上のくぼみです。",
+        "lateral-supracondylar-ridge": "そこは外側顆上稜です。橈骨窩は、前の面の、小頭の上のくぼみです。"
+      },
+      "generic": "橈骨窩は、前の面の、小頭の上のくぼみです。"
+    },
+    {
+      "id": "name-lateral-supracondylar-ridge",
+      "kind": "locate",
+      "targetId": "lateral-supracondylar-ridge",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "frontRight"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外側上顆へ続く外側の縁です。",
+      "feedback": "外側上顆へ続く外側の縁が、外側顆上稜です。",
+      "choices": [
+        "radial-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "confusions": {
+        "radial-fossa": "橈骨窩は、前の面の、小頭の上のくぼみです。光っているのは、外側上顆へ続く外側の縁です。",
+        "medial-supracondylar-ridge": "内側顆上稜は、内側上顆へ続く内側の縁です。光っているのは、外側上顆へ続く外側の縁です。"
+      },
+      "generic": "外側顆上稜は、外側上顆へ続く外側の縁です。"
+    },
+    {
+      "id": "find-medial-supracondylar-ridge",
+      "kind": "point",
+      "targetId": "medial-supracondylar-ridge",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "hint": "さがすのは、内側上顆へ続く内側の縁です。",
+      "feedback": "内側上顆へ続く内側の縁が、内側顆上稜です。",
+      "confusions": {
+        "lateral-supracondylar-ridge": "そこは外側顆上稜です。内側顆上稜は、内側上顆へ続く内側の縁です。",
+        "radial-fossa": "そこは橈骨窩です。内側顆上稜は、内側上顆へ続く内側の縁です。"
+      },
+      "generic": "内側顆上稜は、内側上顆へ続く内側の縁です。"
+    }
+  ]
+}

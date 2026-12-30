@@ -1,0 +1,427 @@
+{
+  "id": "wrist-ends",
+  "bones": [
+    "ulna"
+  ],
+  "revision": 1,
+  "boneId": "radius",
+  "title": "前腕のふちと、手首の出っ張り",
+  "minutes": 6,
+  "summary": "後縁・骨間縁・茎状突起・背側結節",
+  "goal": "前腕の2本の骨のふちと、手首でさわれる出っ張り、手をついたときの骨折が分かる",
+  "targetIds": [
+    "posterior-border-of-ulna",
+    "interosseous-border-of-radius",
+    "ulnar-styloid-process",
+    "dorsal-tubercle-of-radius"
+  ],
+  "contextIds": [
+    "radial-styloid-process",
+    "head-of-ulna",
+    "olecranon"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：尺骨切痕",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-notch",
+          "label": "橈骨切痕"
+        },
+        {
+          "id": "ulnar-notch-of-radius",
+          "label": "尺骨切痕"
+        },
+        {
+          "id": "articular-circumference-of-radius",
+          "label": "関節環状面"
+        }
+      ],
+      "answer": "ulnar-notch-of-radius",
+      "why": "橈骨の下の端の、内側のくぼみが、尺骨切痕です。",
+      "wrong": "橈骨切痕は、尺骨の上の端の、外側の切れこみです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "radial-styloid-process",
+        "ulnar-notch-of-radius"
+      ],
+      "glow": [
+        "ulnar-notch-of-radius"
+      ]
+    },
+    {
+      "id": "posterior-border-of-ulna",
+      "kind": "landmark",
+      "targetId": "posterior-border-of-ulna",
+      "title": "目印1　後縁",
+      "cue": "尺骨の後ろのふちが「後縁」です。肘頭から手首まで、皮膚のすぐ下にあります。",
+      "memo": "後ろの縁だから、後縁。",
+      "touch": "肘頭から小指の側へ、腕の後ろのかたい線をたどりましょう。",
+      "more": [
+        "かばおうとして腕で物を受けると、ここが折れることがあります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "ulna",
+      "glow": [
+        "posterior-border-of-ulna"
+      ]
+    },
+    {
+      "id": "interosseous-border-of-radius",
+      "kind": "landmark",
+      "targetId": "interosseous-border-of-radius",
+      "title": "目印2　骨間縁",
+      "cue": "橈骨の、尺骨に向く鋭いふちが「骨間縁」です。2本の間に、前腕骨間膜が張ります。",
+      "memo": "骨と骨の間に向く縁です。",
+      "more": [
+        "手をついた力は、橈骨から骨間膜を通って尺骨へも伝わり、肘へ向かいます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "interosseous-border-of-radius"
+      ]
+    },
+    {
+      "id": "q-posterior-border-of-ulna",
+      "kind": "question",
+      "label": "後縁",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "olecranon",
+          "label": "肘頭"
+        },
+        {
+          "id": "head-of-ulna",
+          "label": "尺骨頭"
+        },
+        {
+          "id": "posterior-border-of-ulna",
+          "label": "後縁"
+        }
+      ],
+      "answer": "posterior-border-of-ulna",
+      "why": "肘頭から手首へ下る、後ろのふちが、後縁です。",
+      "wrong": "肘頭は、肘の後ろの出っ張りです。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "ulna",
+      "glow": [
+        "posterior-border-of-ulna"
+      ]
+    },
+    {
+      "id": "q-interosseous-border-of-radius",
+      "kind": "question",
+      "label": "骨間縁",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-border-of-radius",
+          "label": "骨間縁"
+        },
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "radial-styloid-process",
+          "label": "茎状突起"
+        }
+      ],
+      "answer": "interosseous-border-of-radius",
+      "why": "橈骨の、尺骨に向く鋭いふちが、骨間縁です。",
+      "wrong": "茎状突起は、橈骨の下の端の、とがった先です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "interosseous-border-of-radius"
+      ]
+    },
+    {
+      "id": "ulnar-styloid-process",
+      "kind": "landmark",
+      "targetId": "ulnar-styloid-process",
+      "title": "目印3　茎状突起",
+      "cue": "尺骨頭の後ろから下へ出る、小さなとげが「茎状突起」です。橈骨にも、親指の側にあります。",
+      "memo": "2本とも、手首の側の端に茎状突起があります。",
+      "more": [
+        "親指の側（橈骨）の方が、1cmほど下まで届きます。橈骨の端が折れてずれると、この差が無くなります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "bone": "ulna",
+      "closeUp": [
+        "ulnar-styloid-process",
+        "head-of-ulna"
+      ],
+      "glow": [
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "dorsal-tubercle-of-radius",
+      "kind": "landmark",
+      "targetId": "dorsal-tubercle-of-radius",
+      "title": "目印4　背側結節",
+      "cue": "橈骨の下の端の、後ろの高まりが「背側結節」です。親指を反らす腱が、ここで向きを変えます。",
+      "memo": "手の背の側の結節です。",
+      "touch": "手首の甲の側のまん中で、小さな高まりをさがしましょう。",
+      "more": [
+        "リスター結節ともいいます。腱（長母指伸筋腱）の滑車としてはたらきます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "radial-styloid-process",
+        "dorsal-tubercle-of-radius"
+      ],
+      "glow": [
+        "dorsal-tubercle-of-radius"
+      ]
+    },
+    {
+      "id": "q-ulnar-styloid-process",
+      "kind": "question",
+      "label": "茎状突起",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-ulna",
+          "label": "尺骨頭"
+        },
+        {
+          "id": "ulnar-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "olecranon",
+          "label": "肘頭"
+        }
+      ],
+      "answer": "ulnar-styloid-process",
+      "why": "尺骨頭の後ろから出る、小さなとげが、茎状突起です。",
+      "wrong": "肘頭は、肘の後ろの出っ張りです。",
+      "scope": "single",
+      "view": "left",
+      "bone": "ulna",
+      "closeUp": [
+        "ulnar-styloid-process",
+        "head-of-ulna"
+      ],
+      "glow": [
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "q-dorsal-tubercle-of-radius",
+      "kind": "question",
+      "label": "背側結節",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "dorsal-tubercle-of-radius",
+          "label": "背側結節"
+        },
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        }
+      ],
+      "answer": "dorsal-tubercle-of-radius",
+      "why": "橈骨の下の端の、後ろの高まりが、背側結節です。",
+      "wrong": "茎状突起は、橈骨の下の端の、とがった先です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "radial-styloid-process",
+        "dorsal-tubercle-of-radius"
+      ],
+      "glow": [
+        "dorsal-tubercle-of-radius"
+      ]
+    },
+    {
+      "id": "know-colles",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "手のひらをついて転ぶと、橈骨の下の端が折れやすく、手の甲の側へずれます（コーレス骨折）。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "f-colles",
+      "kind": "question",
+      "label": "手をついたときの骨折",
+      "title": "考えてみよう",
+      "cue": "橈骨を、後ろから見ています。",
+      "question": "手をついて転び、手首が折れた。多いのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨の下の端"
+        },
+        {
+          "id": "b",
+          "label": "橈骨頭"
+        },
+        {
+          "id": "c",
+          "label": "尺骨の上の端"
+        }
+      ],
+      "answer": "a",
+      "why": "橈骨の下の端です。お年寄りにとても多い骨折です。",
+      "wrong": "力はまず、手首で広い橈骨の下の端にかかります。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-posterior-border-of-ulna",
+        "find-interosseous-border-of-radius",
+        "find-ulnar-styloid-process",
+        "name-dorsal-tubercle-of-radius"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "尺骨の後縁は、全長をさわれる。橈骨の骨間縁に骨間膜。手首には2つの茎状突起と、後ろに背側結節。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-border-of-ulna",
+        "interosseous-border-of-radius",
+        "ulnar-styloid-process",
+        "dorsal-tubercle-of-radius"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-posterior-border-of-ulna",
+      "kind": "locate",
+      "targetId": "posterior-border-of-ulna",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、肘頭から手首へ下る、後ろのふちです。",
+      "feedback": "肘頭から手首へ下る、後ろのふちが、後縁です。",
+      "choices": [
+        "ulnar-styloid-process",
+        "interosseous-border-of-radius",
+        "posterior-border-of-ulna"
+      ],
+      "confusions": {
+        "interosseous-border-of-radius": "骨間縁は、橈骨の、尺骨に向く鋭いふちです。光っているのは、肘頭から手首へ下る、後ろのふちです。",
+        "ulnar-styloid-process": "茎状突起は、尺骨頭の後ろから出る、小さなとげです。光っているのは、肘頭から手首へ下る、後ろのふちです。"
+      },
+      "generic": "後縁は、肘頭から手首へ下る、後ろのふちです。"
+    },
+    {
+      "id": "find-interosseous-border-of-radius",
+      "kind": "point",
+      "targetId": "interosseous-border-of-radius",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "frontLeft"
+      ],
+      "hint": "さがすのは、橈骨の、尺骨に向く鋭いふちです。",
+      "feedback": "橈骨の、尺骨に向く鋭いふちが、骨間縁です。",
+      "confusions": {
+        "posterior-border-of-ulna": "そこは後縁です。骨間縁は、橈骨の、尺骨に向く鋭いふちです。",
+        "ulnar-styloid-process": "そこは茎状突起です。骨間縁は、橈骨の、尺骨に向く鋭いふちです。"
+      },
+      "generic": "骨間縁は、橈骨の、尺骨に向く鋭いふちです。"
+    },
+    {
+      "id": "find-ulnar-styloid-process",
+      "kind": "point",
+      "targetId": "ulnar-styloid-process",
+      "view": "below",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "ulnar-styloid-process",
+        "head-of-ulna"
+      ],
+      "hint": "さがすのは、尺骨頭の後ろから出る、小さなとげです。",
+      "feedback": "尺骨頭の後ろから出る、小さなとげが、茎状突起です。",
+      "confusions": {
+        "interosseous-border-of-radius": "そこは骨間縁です。茎状突起は、尺骨頭の後ろから出る、小さなとげです。",
+        "dorsal-tubercle-of-radius": "そこは背側結節です。茎状突起は、尺骨頭の後ろから出る、小さなとげです。"
+      },
+      "generic": "茎状突起は、尺骨頭の後ろから出る、小さなとげです。"
+    },
+    {
+      "id": "name-dorsal-tubercle-of-radius",
+      "kind": "locate",
+      "targetId": "dorsal-tubercle-of-radius",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "backLeft"
+      ],
+      "closeUp": [
+        "radial-styloid-process",
+        "dorsal-tubercle-of-radius"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、橈骨の下の端の、後ろの高まりです。",
+      "feedback": "橈骨の下の端の、後ろの高まりが、背側結節です。",
+      "choices": [
+        "ulnar-styloid-process",
+        "interosseous-border-of-radius",
+        "dorsal-tubercle-of-radius"
+      ],
+      "confusions": {
+        "ulnar-styloid-process": "茎状突起は、尺骨頭の後ろから出る、小さなとげです。光っているのは、橈骨の下の端の、後ろの高まりです。",
+        "interosseous-border-of-radius": "骨間縁は、橈骨の、尺骨に向く鋭いふちです。光っているのは、橈骨の下の端の、後ろの高まりです。"
+      },
+      "generic": "背側結節は、橈骨の下の端の、後ろの高まりです。"
+    }
+  ]
+}

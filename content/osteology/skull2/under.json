@@ -1,0 +1,376 @@
+{
+  "id": "skull-under",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "うなじの線と、のどが付く所",
+  "minutes": 5,
+  "summary": "上項線・下項線・咽頭結節",
+  "goal": "首の筋が付く線と、のどが吊り下がる所が分かる",
+  "targetIds": [
+    "superior-nuchal-line",
+    "inferior-nuchal-line",
+    "pharyngeal-tubercle"
+  ],
+  "contextIds": [
+    "external-occipital-protuberance",
+    "foramen-magnum",
+    "occipital-condyle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下顎窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-fossa",
+          "label": "下顎窩"
+        },
+        {
+          "id": "zygomatic-process-of-temporal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "temporal-process-of-zygomatic-bone",
+          "label": "側頭突起"
+        }
+      ],
+      "answer": "mandibular-fossa",
+      "why": "外耳孔のすぐ前の、横長のくぼみが、下顎窩です。",
+      "wrong": "側頭突起は、頬骨から後ろへのびる突起です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "superior-nuchal-line",
+      "kind": "landmark",
+      "targetId": "superior-nuchal-line",
+      "title": "目印1　上項線",
+      "cue": "外後頭隆起から左右へ、弓の形にのびる線が「上項線」です。首と背中の筋が付きます。",
+      "memo": "項は、うなじのことです。",
+      "touch": "後頭部の出っ張りから、横へ指をすべらせましょう。",
+      "more": [
+        "僧帽筋と胸鎖乳突筋が付きます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "superior-nuchal-line"
+      ]
+    },
+    {
+      "id": "inferior-nuchal-line",
+      "kind": "landmark",
+      "targetId": "inferior-nuchal-line",
+      "title": "目印2　下項線",
+      "cue": "その下を平行に走る、うすい線が「下項線」です。",
+      "memo": "上項線の下だから、下項線。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "inferior-nuchal-line"
+      ]
+    },
+    {
+      "id": "q-superior-nuchal-line",
+      "kind": "question",
+      "label": "上項線",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-nuchal-line",
+          "label": "下項線"
+        },
+        {
+          "id": "superior-nuchal-line",
+          "label": "上項線"
+        }
+      ],
+      "answer": "superior-nuchal-line",
+      "why": "外後頭隆起から左右へのびる線が、上項線です。",
+      "wrong": "下項線は、上項線の下を平行に走る線です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "superior-nuchal-line"
+      ]
+    },
+    {
+      "id": "q-inferior-nuchal-line",
+      "kind": "question",
+      "label": "下項線",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-nuchal-line",
+          "label": "下項線"
+        },
+        {
+          "id": "superior-nuchal-line",
+          "label": "上項線"
+        }
+      ],
+      "answer": "inferior-nuchal-line",
+      "why": "上項線の下を平行に走る線が、下項線です。",
+      "wrong": "上項線は、外後頭隆起から左右へのびる線です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "inferior-nuchal-line"
+      ]
+    },
+    {
+      "id": "pharyngeal-tubercle",
+      "kind": "landmark",
+      "targetId": "pharyngeal-tubercle",
+      "title": "目印3　咽頭結節",
+      "cue": "大後頭孔の前の、小さな高まりが「咽頭結節」です。のど（咽頭）が、ここから吊り下がります。",
+      "memo": "咽頭が付く結節です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "foramen-magnum",
+        "pharyngeal-tubercle",
+        "occipital-condyle"
+      ],
+      "glow": [
+        "pharyngeal-tubercle"
+      ]
+    },
+    {
+      "id": "q-pharyngeal-tubercle",
+      "kind": "question",
+      "label": "咽頭結節",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "occipital-condyle",
+          "label": "後頭顆"
+        },
+        {
+          "id": "pharyngeal-tubercle",
+          "label": "咽頭結節"
+        }
+      ],
+      "answer": "pharyngeal-tubercle",
+      "why": "大後頭孔の前の、小さな高まりが、咽頭結節です。",
+      "wrong": "後頭顆は、大後頭孔の両わきの関節面です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "foramen-magnum",
+        "pharyngeal-tubercle",
+        "occipital-condyle"
+      ],
+      "glow": [
+        "pharyngeal-tubercle"
+      ]
+    },
+    {
+      "id": "know-neck",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "上項線には、背中の僧帽筋と、首の横の胸鎖乳突筋が付きます。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "superior-nuchal-line"
+      ]
+    },
+    {
+      "id": "f-neck",
+      "kind": "question",
+      "label": "上項線の筋",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、後ろから見ています。",
+      "question": "上項線に付く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "側頭筋"
+        },
+        {
+          "id": "b",
+          "label": "僧帽筋"
+        },
+        {
+          "id": "c",
+          "label": "咬筋"
+        }
+      ],
+      "answer": "b",
+      "why": "僧帽筋と胸鎖乳突筋が付き、首と肩を支えます。",
+      "wrong": "咬筋と側頭筋は、かむ筋です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "superior-nuchal-line"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-superior-nuchal-line",
+        "find-inferior-nuchal-line",
+        "find-pharyngeal-tubercle"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "後ろは上項線と下項線、上は僧帽筋、大後頭孔の前の咽頭結節にはのどが付く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "pharyngeal-tubercle"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-superior-nuchal-line",
+      "kind": "locate",
+      "targetId": "superior-nuchal-line",
+      "bone": "skull",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外後頭隆起から左右へのびる線です。",
+      "feedback": "外後頭隆起から左右へのびる線が、上項線です。",
+      "choices": [
+        "inferior-nuchal-line",
+        "pharyngeal-tubercle",
+        "superior-nuchal-line"
+      ],
+      "confusions": {
+        "inferior-nuchal-line": "下項線は、上項線の下を平行に走る線です。光っているのは、外後頭隆起から左右へのびる線です。",
+        "pharyngeal-tubercle": "咽頭結節は、大後頭孔の前の、小さな高まりです。光っているのは、外後頭隆起から左右へのびる線です。"
+      },
+      "generic": "上項線は、外後頭隆起から左右へのびる線です。"
+    },
+    {
+      "id": "find-inferior-nuchal-line",
+      "kind": "point",
+      "targetId": "inferior-nuchal-line",
+      "bone": "skull",
+      "view": "back",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "facing": true,
+      "hint": "さがすのは、上項線の下を平行に走る線です。",
+      "feedback": "上項線の下を平行に走る線が、下項線です。",
+      "confusions": {
+        "superior-nuchal-line": "そこは上項線です。下項線は、上項線の下を平行に走る線です。",
+        "pharyngeal-tubercle": "そこは咽頭結節です。下項線は、上項線の下を平行に走る線です。"
+      },
+      "generic": "下項線は、上項線の下を平行に走る線です。"
+    },
+    {
+      "id": "find-pharyngeal-tubercle",
+      "kind": "point",
+      "targetId": "pharyngeal-tubercle",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "front"
+      ],
+      "closeUp": [
+        "foramen-magnum",
+        "pharyngeal-tubercle",
+        "occipital-condyle"
+      ],
+      "facing": true,
+      "hint": "さがすのは、大後頭孔の前の、小さな高まりです。",
+      "feedback": "大後頭孔の前の、小さな高まりが、咽頭結節です。",
+      "confusions": {
+        "inferior-nuchal-line": "そこは下項線です。咽頭結節は、大後頭孔の前の、小さな高まりです。",
+        "superior-nuchal-line": "そこは上項線です。咽頭結節は、大後頭孔の前の、小さな高まりです。"
+      },
+      "generic": "咽頭結節は、大後頭孔の前の、小さな高まりです。"
+    }
+  ]
+}

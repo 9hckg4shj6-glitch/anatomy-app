@@ -1,0 +1,428 @@
+{
+  "id": "femur-line",
+  "revision": 1,
+  "boneId": "femur",
+  "title": "大腿骨の後ろの、長い線",
+  "minutes": 6,
+  "summary": "粗線・内側唇・外側唇・膝窩面",
+  "goal": "粗線の2本のふちと、上と下で分かれていく先が分かる",
+  "targetIds": [
+    "linea-aspera",
+    "lateral-lip-of-linea-aspera",
+    "medial-lip-of-linea-aspera",
+    "popliteal-surface"
+  ],
+  "contextIds": [
+    "gluteal-tuberosity",
+    "adductor-tubercle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：寛骨臼切痕",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lunate-surface",
+          "label": "月状面"
+        },
+        {
+          "id": "acetabular-notch",
+          "label": "寛骨臼切痕"
+        },
+        {
+          "id": "acetabular-fossa",
+          "label": "寛骨臼窩"
+        }
+      ],
+      "answer": "acetabular-notch",
+      "why": "寛骨臼の下の切れ目が、寛骨臼切痕です。",
+      "wrong": "月状面は、寛骨臼の中の、三日月の形の関節面です。",
+      "scope": "single",
+      "view": "below",
+      "bone": "hip-bone",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "glow": [
+        "acetabular-notch"
+      ]
+    },
+    {
+      "id": "linea-aspera",
+      "kind": "landmark",
+      "targetId": "linea-aspera",
+      "title": "目印1　粗線",
+      "cue": "骨幹の後ろを縦に走る、粗い稜が「粗線」です。ももの筋がたくさん付きます。",
+      "memo": "粗い線だから、粗線。",
+      "more": [
+        "立って歩くための筋が付くので、人でよく発達しています。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "linea-aspera"
+      ]
+    },
+    {
+      "id": "lateral-lip-of-linea-aspera",
+      "kind": "landmark",
+      "targetId": "lateral-lip-of-linea-aspera",
+      "title": "目印2　外側唇",
+      "cue": "粗線は2本のふちからできます。外側のふちが「外側唇」です。",
+      "memo": "くちびるのような、2本のふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "lateral-lip-of-linea-aspera"
+      ]
+    },
+    {
+      "id": "medial-lip-of-linea-aspera",
+      "kind": "landmark",
+      "targetId": "medial-lip-of-linea-aspera",
+      "title": "目印3　内側唇",
+      "cue": "内側のふちが「内側唇」です。内側広筋が始まります。",
+      "memo": "内と外で、1組のくちびるです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "medial-lip-of-linea-aspera"
+      ]
+    },
+    {
+      "id": "q-linea-aspera",
+      "kind": "question",
+      "label": "粗線",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "linea-aspera",
+          "label": "粗線"
+        },
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        }
+      ],
+      "answer": "linea-aspera",
+      "why": "骨幹の後ろの、縦の粗い稜が、粗線です。",
+      "wrong": "大転子は、上の端の外側の大きな高まりです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "linea-aspera"
+      ]
+    },
+    {
+      "id": "q-lateral-lip-of-linea-aspera",
+      "kind": "question",
+      "label": "外側唇",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-lip-of-linea-aspera",
+          "label": "外側唇"
+        },
+        {
+          "id": "linea-aspera",
+          "label": "粗線"
+        },
+        {
+          "id": "medial-lip-of-linea-aspera",
+          "label": "内側唇"
+        }
+      ],
+      "answer": "lateral-lip-of-linea-aspera",
+      "why": "粗線の外側のふちが、外側唇です。",
+      "wrong": "内側唇は、粗線の内側のふちです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "lateral-lip-of-linea-aspera"
+      ]
+    },
+    {
+      "id": "q-medial-lip-of-linea-aspera",
+      "kind": "question",
+      "label": "内側唇",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-lip-of-linea-aspera",
+          "label": "外側唇"
+        },
+        {
+          "id": "medial-lip-of-linea-aspera",
+          "label": "内側唇"
+        },
+        {
+          "id": "linea-aspera",
+          "label": "粗線"
+        }
+      ],
+      "answer": "medial-lip-of-linea-aspera",
+      "why": "粗線の内側のふちが、内側唇です。",
+      "wrong": "外側唇は、粗線の外側のふちです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "glow": [
+        "medial-lip-of-linea-aspera"
+      ]
+    },
+    {
+      "id": "popliteal-surface",
+      "kind": "landmark",
+      "targetId": "popliteal-surface",
+      "title": "目印4　膝窩面",
+      "cue": "下で2本のふちが開くと、間に三角の平らな面ができます。「膝窩面」です。",
+      "memo": "膝の裏のくぼみ（膝窩）の床です。",
+      "more": [
+        "すぐ後ろを膝窩動脈が通ります。膝のすぐ上の骨折では、この動脈に注意します。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "popliteal-surface"
+      ]
+    },
+    {
+      "id": "q-popliteal-surface",
+      "kind": "question",
+      "label": "膝窩面",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-lip-of-linea-aspera",
+          "label": "内側唇"
+        },
+        {
+          "id": "lateral-lip-of-linea-aspera",
+          "label": "外側唇"
+        },
+        {
+          "id": "popliteal-surface",
+          "label": "膝窩面"
+        }
+      ],
+      "answer": "popliteal-surface",
+      "why": "下の端の後ろの、三角の平らな面が、膝窩面です。",
+      "wrong": "内側唇は、粗線の内側のふちです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "popliteal-surface"
+      ]
+    },
+    {
+      "id": "f-artery",
+      "kind": "question",
+      "label": "膝窩動脈",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、後ろから見ています。",
+      "question": "膝窩面のすぐ後ろを通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "閉鎖神経"
+        },
+        {
+          "id": "b",
+          "label": "大腿神経"
+        },
+        {
+          "id": "c",
+          "label": "膝窩動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "膝窩動脈が、骨のすぐ後ろを通ります。",
+      "wrong": "大腿神経は、ももの前の筋へ行きます。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "popliteal-surface"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-linea-aspera",
+        "find-lateral-lip-of-linea-aspera",
+        "find-medial-lip-of-linea-aspera",
+        "name-popliteal-surface"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "粗線は、外側唇と内側唇の2本のふち。下で開いて、三角の膝窩面を囲む。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera",
+        "popliteal-surface"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-linea-aspera",
+      "kind": "locate",
+      "targetId": "linea-aspera",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "backLeft"
+      ],
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、骨幹の後ろの、縦の粗い稜です。",
+      "feedback": "骨幹の後ろの、縦の粗い稜が、粗線です。",
+      "choices": [
+        "medial-lip-of-linea-aspera",
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera"
+      ],
+      "confusions": {
+        "lateral-lip-of-linea-aspera": "外側唇は、粗線の外側のふちです。光っているのは、骨幹の後ろの、縦の粗い稜です。",
+        "medial-lip-of-linea-aspera": "内側唇は、粗線の内側のふちです。光っているのは、骨幹の後ろの、縦の粗い稜です。"
+      },
+      "generic": "粗線は、骨幹の後ろの、縦の粗い稜です。"
+    },
+    {
+      "id": "find-lateral-lip-of-linea-aspera",
+      "kind": "point",
+      "targetId": "lateral-lip-of-linea-aspera",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "hint": "さがすのは、粗線の外側のふちです。",
+      "feedback": "粗線の外側のふちが、外側唇です。",
+      "confusions": {
+        "linea-aspera": "そこは粗線です。外側唇は、粗線の外側のふちです。",
+        "medial-lip-of-linea-aspera": "そこは内側唇です。外側唇は、粗線の外側のふちです。"
+      },
+      "generic": "外側唇は、粗線の外側のふちです。"
+    },
+    {
+      "id": "find-medial-lip-of-linea-aspera",
+      "kind": "point",
+      "targetId": "medial-lip-of-linea-aspera",
+      "view": "backLeft",
+      "practiceViews": [
+        "back",
+        "left"
+      ],
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "hint": "さがすのは、粗線の内側のふちです。",
+      "feedback": "粗線の内側のふちが、内側唇です。",
+      "confusions": {
+        "lateral-lip-of-linea-aspera": "そこは外側唇です。内側唇は、粗線の内側のふちです。",
+        "popliteal-surface": "そこは膝窩面です。内側唇は、粗線の内側のふちです。"
+      },
+      "generic": "内側唇は、粗線の内側のふちです。"
+    },
+    {
+      "id": "name-popliteal-surface",
+      "kind": "locate",
+      "targetId": "popliteal-surface",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下の端の後ろの、三角の平らな面です。",
+      "feedback": "下の端の後ろの、三角の平らな面が、膝窩面です。",
+      "choices": [
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera",
+        "popliteal-surface"
+      ],
+      "confusions": {
+        "medial-lip-of-linea-aspera": "内側唇は、粗線の内側のふちです。光っているのは、下の端の後ろの、三角の平らな面です。",
+        "lateral-lip-of-linea-aspera": "外側唇は、粗線の外側のふちです。光っているのは、下の端の後ろの、三角の平らな面です。"
+      },
+      "generic": "膝窩面は、下の端の後ろの、三角の平らな面です。"
+    }
+  ]
+}

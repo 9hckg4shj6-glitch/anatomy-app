@@ -1,0 +1,389 @@
+{
+  "id": "jaw-inner",
+  "revision": 1,
+  "boneId": "mandible",
+  "title": "下顎骨を、内側から見る",
+  "minutes": 7,
+  "summary": "下顎孔・下顎小舌・翼突筋粗面",
+  "goal": "下の歯の神経が入る孔と、口を閉じる筋の付く所が分かる",
+  "targetIds": [
+    "mandibular-foramen",
+    "lingula-of-mandible",
+    "pterygoid-tuberosity"
+  ],
+  "contextIds": [
+    "mental-foramen",
+    "angle-of-mandible"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下顎頚",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-process",
+          "label": "関節突起"
+        },
+        {
+          "id": "neck-of-mandible",
+          "label": "下顎頚"
+        },
+        {
+          "id": "mandibular-notch",
+          "label": "下顎切痕"
+        }
+      ],
+      "answer": "neck-of-mandible",
+      "why": "下顎頭のすぐ下のくびれが、下顎頚です。",
+      "wrong": "関節突起は、下顎枝の上の、後ろの突起です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "glow": [
+        "neck-of-mandible"
+      ]
+    },
+    {
+      "id": "mandibular-foramen",
+      "kind": "landmark",
+      "targetId": "mandibular-foramen",
+      "title": "目印1　下顎孔",
+      "cue": "下顎枝の内側の、中ほどの孔が「下顎孔」です。下の歯の感覚の神経と血管が入ります。",
+      "memo": "下顎の中へ入る孔です。",
+      "more": [
+        "中は下顎管で、歯の根の下を通ってオトガイ孔から外へ出ます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "mandibular-foramen"
+      ]
+    },
+    {
+      "id": "lingula-of-mandible",
+      "kind": "landmark",
+      "targetId": "lingula-of-mandible",
+      "title": "目印2　下顎小舌",
+      "cue": "下顎孔の前の、小さな板が「下顎小舌」です。歯の麻酔で、針を進める目印です。",
+      "memo": "小さな舌の形です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "lingula-of-mandible"
+      ]
+    },
+    {
+      "id": "q-mandibular-foramen",
+      "kind": "question",
+      "label": "下顎孔",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lingula-of-mandible",
+          "label": "下顎小舌"
+        },
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        }
+      ],
+      "answer": "mandibular-foramen",
+      "why": "下顎枝の内側の、中ほどの孔が、下顎孔です。",
+      "wrong": "下顎小舌は、下顎孔の前の、舌の形の板です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "mandibular-foramen"
+      ]
+    },
+    {
+      "id": "q-lingula-of-mandible",
+      "kind": "question",
+      "label": "下顎小舌",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        },
+        {
+          "id": "lingula-of-mandible",
+          "label": "下顎小舌"
+        }
+      ],
+      "answer": "lingula-of-mandible",
+      "why": "下顎孔の前の、舌の形の板が、下顎小舌です。",
+      "wrong": "下顎孔は、下顎枝の内側の、中ほどの孔です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "lingula-of-mandible"
+      ]
+    },
+    {
+      "id": "f-tooth",
+      "kind": "question",
+      "label": "下顎孔の神経",
+      "title": "考えてみよう",
+      "cue": "下顎骨の内側を見ています。",
+      "question": "ここに入る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顔面神経"
+        },
+        {
+          "id": "b",
+          "label": "下歯槽神経"
+        },
+        {
+          "id": "c",
+          "label": "舌神経"
+        }
+      ],
+      "answer": "b",
+      "why": "下歯槽神経です。下の歯とあごの感覚を伝えます。",
+      "wrong": "舌神経は骨に入らず、舌へ行きます。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "mandibular-foramen"
+      ]
+    },
+    {
+      "id": "pterygoid-tuberosity",
+      "kind": "landmark",
+      "targetId": "pterygoid-tuberosity",
+      "title": "目印3　翼突筋粗面",
+      "cue": "下顎角の内側の、粗い面が「翼突筋粗面」です。口を閉じる、内側翼突筋が付きます。",
+      "memo": "外は咬筋粗面、内は翼突筋粗面。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "pterygoid-tuberosity"
+      ]
+    },
+    {
+      "id": "q-pterygoid-tuberosity",
+      "kind": "question",
+      "label": "翼突筋粗面",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        },
+        {
+          "id": "pterygoid-tuberosity",
+          "label": "翼突筋粗面"
+        },
+        {
+          "id": "lingula-of-mandible",
+          "label": "下顎小舌"
+        }
+      ],
+      "answer": "pterygoid-tuberosity",
+      "why": "下顎角の内側の、粗い面が、翼突筋粗面です。",
+      "wrong": "下顎小舌は、下顎孔の前の、舌の形の板です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "pterygoid-tuberosity"
+      ]
+    },
+    {
+      "id": "f-block",
+      "kind": "question",
+      "label": "下顎孔の麻酔",
+      "title": "考えてみよう",
+      "cue": "下顎骨の内側を見ています。",
+      "question": "下顎孔の近くの麻酔で、しびれるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌の動き"
+        },
+        {
+          "id": "b",
+          "label": "下の歯と唇"
+        },
+        {
+          "id": "c",
+          "label": "上の歯"
+        }
+      ],
+      "answer": "b",
+      "why": "下の歯と、下唇の感覚が、まとめて止まります。",
+      "wrong": "上の歯は、上顎神経の枝が伝えます。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "lingula-of-mandible"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [],
+      "checks": [
+        "name-mandibular-foramen",
+        "find-lingula-of-mandible",
+        "find-pterygoid-tuberosity"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "下顎孔に歯の神経が入り、下顎小舌がその目印。下顎角の内側の翼突筋粗面には、内側翼突筋が付く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-mandibular-foramen",
+      "kind": "locate",
+      "targetId": "mandibular-foramen",
+      "view": "backLeft",
+      "practiceViews": [
+        "frontLeft",
+        "above"
+      ],
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下顎枝の内側の、中ほどの孔です。",
+      "feedback": "下顎枝の内側の、中ほどの孔が、下顎孔です。",
+      "choices": [
+        "pterygoid-tuberosity",
+        "lingula-of-mandible",
+        "mandibular-foramen"
+      ],
+      "confusions": {
+        "lingula-of-mandible": "下顎小舌は、下顎孔の前の、舌の形の板です。光っているのは、下顎枝の内側の、中ほどの孔です。",
+        "pterygoid-tuberosity": "翼突筋粗面は、下顎角の内側の、粗い面です。光っているのは、下顎枝の内側の、中ほどの孔です。"
+      },
+      "generic": "下顎孔は、下顎枝の内側の、中ほどの孔です。"
+    },
+    {
+      "id": "find-lingula-of-mandible",
+      "kind": "point",
+      "targetId": "lingula-of-mandible",
+      "view": "backLeft",
+      "practiceViews": [
+        "frontLeft",
+        "above"
+      ],
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "facing": true,
+      "hint": "さがすのは、下顎孔の前の、舌の形の板です。",
+      "feedback": "下顎孔の前の、舌の形の板が、下顎小舌です。",
+      "confusions": {
+        "mandibular-foramen": "そこは下顎孔です。下顎小舌は、下顎孔の前の、舌の形の板です。",
+        "pterygoid-tuberosity": "そこは翼突筋粗面です。下顎小舌は、下顎孔の前の、舌の形の板です。"
+      },
+      "generic": "下顎小舌は、下顎孔の前の、舌の形の板です。"
+    },
+    {
+      "id": "find-pterygoid-tuberosity",
+      "kind": "point",
+      "targetId": "pterygoid-tuberosity",
+      "view": "backLeft",
+      "practiceViews": [
+        "frontLeft",
+        "back"
+      ],
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "facing": true,
+      "hint": "さがすのは、下顎角の内側の、粗い面です。",
+      "feedback": "下顎角の内側の、粗い面が、翼突筋粗面です。",
+      "confusions": {
+        "lingula-of-mandible": "そこは下顎小舌です。翼突筋粗面は、下顎角の内側の、粗い面です。",
+        "mandibular-foramen": "そこは下顎孔です。翼突筋粗面は、下顎角の内側の、粗い面です。"
+      },
+      "generic": "翼突筋粗面は、下顎角の内側の、粗い面です。"
+    }
+  ]
+}

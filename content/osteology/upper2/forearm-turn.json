@@ -1,0 +1,598 @@
+{
+  "id": "forearm-turn",
+  "bones": [
+    "radius"
+  ],
+  "revision": 1,
+  "boneId": "ulna",
+  "title": "前腕を回す2つの関節",
+  "minutes": 7,
+  "summary": "橈骨切痕・尺骨切痕と、筋の付く所",
+  "goal": "手のひらを返す動きをつくる、上と下の橈尺関節の面が分かる",
+  "targetIds": [
+    "radial-notch",
+    "articular-circumference-of-radius",
+    "ulnar-notch-of-radius",
+    "ulnar-tuberosity",
+    "supinator-crest"
+  ],
+  "contextIds": [
+    "olecranon",
+    "coronoid-process-of-ulna",
+    "head-of-radius",
+    "head-of-ulna",
+    "trochlear-notch",
+    "radial-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condyle-of-humerus",
+          "label": "上腕骨顆"
+        },
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        },
+        {
+          "id": "coronoid-fossa",
+          "label": "鈎突窩"
+        }
+      ],
+      "answer": "radial-fossa",
+      "why": "前の面の、小頭の上のくぼみが、橈骨窩です。",
+      "wrong": "上腕骨顆は、両側の上顆の間の、関節の部分です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "humerus",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "glow": [
+        "radial-fossa"
+      ]
+    },
+    {
+      "id": "turn",
+      "kind": "intro",
+      "title": "手のひらを返す",
+      "cue": "手のひらを下に向けると、橈骨が尺骨のまわりを回ります。動くのは、上と下の2つの関節です。",
+      "touch": "肘を曲げ、手のひらを上と下に返してみましょう。",
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "side": "right",
+      "links": [],
+      "glow": [
+        "radius",
+        "ulna"
+      ]
+    },
+    {
+      "id": "radial-notch",
+      "kind": "landmark",
+      "targetId": "radial-notch",
+      "title": "目印1　橈骨切痕",
+      "cue": "尺骨の上の端の、外側の切れこみが「橈骨切痕」です。橈骨頭がはまります。",
+      "memo": "相手の骨の名前が付きます。尺骨にあって橈骨切痕。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "glow": [
+        "radial-notch"
+      ]
+    },
+    {
+      "id": "articular-circumference-of-radius",
+      "kind": "landmark",
+      "targetId": "articular-circumference-of-radius",
+      "title": "目印2　関節環状面",
+      "cue": "橈骨頭の横をぐるりと囲む面が「関節環状面」です。橈骨切痕の中で、くるくる回ります。",
+      "memo": "環の形の関節面です。",
+      "more": [
+        "幼い子の手を急に引くと、橈骨頭が輪の形の靱帯から抜けかけることがあります（肘内障）。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "radius",
+      "closeUp": [
+        "head-of-radius",
+        "articular-circumference-of-radius"
+      ],
+      "glow": [
+        "articular-circumference-of-radius"
+      ]
+    },
+    {
+      "id": "q-radial-notch",
+      "kind": "question",
+      "label": "橈骨切痕",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-notch",
+          "label": "橈骨切痕"
+        },
+        {
+          "id": "coronoid-process-of-ulna",
+          "label": "鈎状突起"
+        },
+        {
+          "id": "olecranon",
+          "label": "肘頭"
+        }
+      ],
+      "answer": "radial-notch",
+      "why": "尺骨の上の端の、外側の切れこみが、橈骨切痕です。",
+      "wrong": "肘頭は、肘の後ろの出っ張りです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "glow": [
+        "radial-notch"
+      ]
+    },
+    {
+      "id": "q-articular-circumference-of-radius",
+      "kind": "question",
+      "label": "関節環状面",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "articular-circumference-of-radius",
+          "label": "関節環状面"
+        }
+      ],
+      "answer": "articular-circumference-of-radius",
+      "why": "橈骨頭の横をぐるりと囲む面が、関節環状面です。",
+      "wrong": "橈骨粗面は、橈骨頚の下の、内側の高まりです。",
+      "scope": "single",
+      "view": "above",
+      "bone": "radius",
+      "closeUp": [
+        "head-of-radius",
+        "articular-circumference-of-radius"
+      ],
+      "glow": [
+        "articular-circumference-of-radius"
+      ]
+    },
+    {
+      "id": "ulnar-notch-of-radius",
+      "kind": "landmark",
+      "targetId": "ulnar-notch-of-radius",
+      "title": "目印3　尺骨切痕",
+      "cue": "橈骨の下の端の、内側のくぼみが「尺骨切痕」です。尺骨頭がはまります。",
+      "memo": "橈骨にあって、尺骨切痕です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "radius",
+      "closeUp": [
+        "radial-styloid-process",
+        "ulnar-notch-of-radius"
+      ],
+      "glow": [
+        "ulnar-notch-of-radius"
+      ]
+    },
+    {
+      "id": "q-ulnar-notch-of-radius",
+      "kind": "question",
+      "label": "尺骨切痕",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "radial-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "ulnar-notch-of-radius",
+          "label": "尺骨切痕"
+        }
+      ],
+      "answer": "ulnar-notch-of-radius",
+      "why": "橈骨の下の端の、内側のくぼみが、尺骨切痕です。",
+      "wrong": "茎状突起は、橈骨の下の端の、とがった先です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "radius",
+      "closeUp": [
+        "radial-styloid-process",
+        "ulnar-notch-of-radius"
+      ],
+      "glow": [
+        "ulnar-notch-of-radius"
+      ]
+    },
+    {
+      "id": "f-names",
+      "kind": "question",
+      "label": "切痕の名前",
+      "title": "考えてみよう",
+      "cue": "橈骨の下の端が光っています。",
+      "question": "尺骨切痕にはまるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨頭"
+        },
+        {
+          "id": "b",
+          "label": "肘頭"
+        },
+        {
+          "id": "c",
+          "label": "尺骨頭"
+        }
+      ],
+      "answer": "c",
+      "why": "名前は、はまる相手の骨です。尺骨頭がはまります。",
+      "wrong": "橈骨頭がはまるのは、尺骨にある橈骨切痕です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "radius",
+      "closeUp": [
+        "radial-styloid-process",
+        "ulnar-notch-of-radius"
+      ],
+      "glow": [
+        "ulnar-notch-of-radius"
+      ]
+    },
+    {
+      "id": "ulnar-tuberosity",
+      "kind": "landmark",
+      "targetId": "ulnar-tuberosity",
+      "title": "目印4　尺骨粗面",
+      "cue": "鈎状突起のすぐ下の、粗い高まりが「尺骨粗面」です。肘を曲げる上腕筋が付きます。",
+      "memo": "上腕二頭筋は橈骨、上腕筋は尺骨の粗面です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "glow": [
+        "ulnar-tuberosity"
+      ]
+    },
+    {
+      "id": "supinator-crest",
+      "kind": "landmark",
+      "targetId": "supinator-crest",
+      "title": "目印5　回外筋稜",
+      "cue": "橈骨切痕の下から下る稜が「回外筋稜」です。手のひらを上へ返す、回外筋が始まります。",
+      "memo": "回外筋のための稜です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity",
+        "supinator-crest"
+      ],
+      "glow": [
+        "supinator-crest"
+      ]
+    },
+    {
+      "id": "q-ulnar-tuberosity",
+      "kind": "question",
+      "label": "尺骨粗面",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ulnar-notch-of-radius",
+          "label": "尺骨切痕"
+        },
+        {
+          "id": "ulnar-tuberosity",
+          "label": "尺骨粗面"
+        },
+        {
+          "id": "supinator-crest",
+          "label": "回外筋稜"
+        }
+      ],
+      "answer": "ulnar-tuberosity",
+      "why": "鈎状突起のすぐ下の、粗い高まりが、尺骨粗面です。",
+      "wrong": "回外筋稜は、橈骨切痕の下から下る稜です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "glow": [
+        "ulnar-tuberosity"
+      ]
+    },
+    {
+      "id": "q-supinator-crest",
+      "kind": "question",
+      "label": "回外筋稜",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supinator-crest",
+          "label": "回外筋稜"
+        },
+        {
+          "id": "ulnar-notch-of-radius",
+          "label": "尺骨切痕"
+        },
+        {
+          "id": "ulnar-tuberosity",
+          "label": "尺骨粗面"
+        }
+      ],
+      "answer": "supinator-crest",
+      "why": "橈骨切痕の下から下る稜が、回外筋稜です。",
+      "wrong": "尺骨粗面は、鈎状突起のすぐ下の、粗い高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity",
+        "supinator-crest"
+      ],
+      "glow": [
+        "supinator-crest"
+      ]
+    },
+    {
+      "id": "know-biceps",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "橈骨の橈骨粗面には、上腕二頭筋が付きます。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "radius",
+      "glow": [
+        "radial-tuberosity"
+      ]
+    },
+    {
+      "id": "f-biceps",
+      "kind": "question",
+      "label": "橈骨粗面",
+      "title": "考えてみよう",
+      "cue": "橈骨を、前から見ています。",
+      "question": "橈骨粗面に付く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上腕三頭筋"
+        },
+        {
+          "id": "b",
+          "label": "上腕筋"
+        },
+        {
+          "id": "c",
+          "label": "上腕二頭筋"
+        }
+      ],
+      "answer": "c",
+      "why": "上腕二頭筋です。肘を曲げ、手のひらを上へ返します。",
+      "wrong": "上腕筋は、尺骨粗面に付きます。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "radius",
+      "glow": [
+        "radial-tuberosity"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-radial-notch",
+        "find-articular-circumference-of-radius",
+        "find-ulnar-notch-of-radius",
+        "name-ulnar-tuberosity",
+        "find-supinator-crest"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上は尺骨の橈骨切痕で橈骨頭が回り、下は橈骨の尺骨切痕が尺骨頭のまわりを回る。切痕の名前は、相手の骨。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "radial-notch",
+        "articular-circumference-of-radius",
+        "ulnar-notch-of-radius",
+        "ulnar-tuberosity",
+        "supinator-crest"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-radial-notch",
+      "kind": "locate",
+      "targetId": "radial-notch",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、尺骨の上の端の、外側の切れこみです。",
+      "feedback": "尺骨の上の端の、外側の切れこみが、橈骨切痕です。",
+      "choices": [
+        "articular-circumference-of-radius",
+        "radial-notch",
+        "ulnar-notch-of-radius"
+      ],
+      "confusions": {
+        "articular-circumference-of-radius": "関節環状面は、橈骨頭の横をぐるりと囲む面です。光っているのは、尺骨の上の端の、外側の切れこみです。",
+        "ulnar-notch-of-radius": "尺骨切痕は、橈骨の下の端の、内側のくぼみです。光っているのは、尺骨の上の端の、外側の切れこみです。"
+      },
+      "generic": "橈骨切痕は、尺骨の上の端の、外側の切れこみです。"
+    },
+    {
+      "id": "find-articular-circumference-of-radius",
+      "kind": "point",
+      "targetId": "articular-circumference-of-radius",
+      "view": "frontLeft",
+      "practiceViews": [
+        "above",
+        "front"
+      ],
+      "closeUp": [
+        "head-of-radius",
+        "articular-circumference-of-radius"
+      ],
+      "hint": "さがすのは、橈骨頭の横をぐるりと囲む面です。",
+      "feedback": "橈骨頭の横をぐるりと囲む面が、関節環状面です。",
+      "confusions": {
+        "radial-notch": "そこは橈骨切痕です。関節環状面は、橈骨頭の横をぐるりと囲む面です。",
+        "ulnar-notch-of-radius": "そこは尺骨切痕です。関節環状面は、橈骨頭の横をぐるりと囲む面です。"
+      },
+      "generic": "関節環状面は、橈骨頭の横をぐるりと囲む面です。"
+    },
+    {
+      "id": "find-ulnar-notch-of-radius",
+      "kind": "point",
+      "targetId": "ulnar-notch-of-radius",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "radial-styloid-process",
+        "ulnar-notch-of-radius"
+      ],
+      "hint": "さがすのは、橈骨の下の端の、内側のくぼみです。",
+      "feedback": "橈骨の下の端の、内側のくぼみが、尺骨切痕です。",
+      "confusions": {
+        "articular-circumference-of-radius": "そこは関節環状面です。尺骨切痕は、橈骨の下の端の、内側のくぼみです。",
+        "ulnar-tuberosity": "そこは尺骨粗面です。尺骨切痕は、橈骨の下の端の、内側のくぼみです。"
+      },
+      "generic": "尺骨切痕は、橈骨の下の端の、内側のくぼみです。"
+    },
+    {
+      "id": "name-ulnar-tuberosity",
+      "kind": "locate",
+      "targetId": "ulnar-tuberosity",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、鈎状突起のすぐ下の、粗い高まりです。",
+      "feedback": "鈎状突起のすぐ下の、粗い高まりが、尺骨粗面です。",
+      "choices": [
+        "ulnar-notch-of-radius",
+        "supinator-crest",
+        "ulnar-tuberosity"
+      ],
+      "confusions": {
+        "ulnar-notch-of-radius": "尺骨切痕は、橈骨の下の端の、内側のくぼみです。光っているのは、鈎状突起のすぐ下の、粗い高まりです。",
+        "supinator-crest": "回外筋稜は、橈骨切痕の下から下る稜です。光っているのは、鈎状突起のすぐ下の、粗い高まりです。"
+      },
+      "generic": "尺骨粗面は、鈎状突起のすぐ下の、粗い高まりです。"
+    },
+    {
+      "id": "find-supinator-crest",
+      "kind": "point",
+      "targetId": "supinator-crest",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity",
+        "supinator-crest"
+      ],
+      "hint": "さがすのは、橈骨切痕の下から下る稜です。",
+      "feedback": "橈骨切痕の下から下る稜が、回外筋稜です。",
+      "confusions": {
+        "ulnar-tuberosity": "そこは尺骨粗面です。回外筋稜は、橈骨切痕の下から下る稜です。",
+        "ulnar-notch-of-radius": "そこは尺骨切痕です。回外筋稜は、橈骨切痕の下から下る稜です。"
+      },
+      "generic": "回外筋稜は、橈骨切痕の下から下る稜です。"
+    }
+  ]
+}

@@ -1,0 +1,311 @@
+{
+  "id": "bone-forming",
+  "primer": true,
+  "bones": [
+    "skull",
+    "hip-bone",
+    "sacrum",
+    "humerus"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "骨のでき方と、人によるちがい",
+  "minutes": 6,
+  "summary": "2つのでき方・骨の数・治り方・個人差",
+  "goal": "骨ができる2つの道すじと、骨折の治り方、人によって骨の数や形がちがうことが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "femur",
+    "skull",
+    "hip-bone",
+    "sacrum",
+    "humerus",
+    "olecranon-fossa"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：栄養孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-femur",
+          "label": "大腿骨頭"
+        },
+        {
+          "id": "neck-of-femur",
+          "label": "大腿骨頚"
+        },
+        {
+          "id": "bone-nutrient-foramen",
+          "label": "栄養孔"
+        }
+      ],
+      "answer": "bone-nutrient-foramen",
+      "why": "血管が骨の中へ入る小さな孔が、栄養孔です。",
+      "wrong": "大腿骨頭は、寛骨臼に入る丸い頭です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "bone-nutrient-foramen"
+      ]
+    },
+    {
+      "id": "cartilage-model",
+      "kind": "shape",
+      "title": "軟骨が、骨に置きかわる",
+      "cue": "腕や脚の骨は、はじめ軟骨でできています。それが少しずつ骨に置きかわります。",
+      "memo": "軟骨の型を、骨に作りかえるでき方です。",
+      "more": [
+        "このでき方を軟骨内骨化といいます。大腿骨も椎骨も、このでき方です。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "membrane",
+      "kind": "shape",
+      "title": "膜の中に、じかに骨ができる",
+      "cue": "頭のてっぺんの骨は、軟骨にならず、膜の中にじかに骨ができます。",
+      "memo": "膜から骨へ、近道のでき方です。",
+      "more": [
+        "このでき方を膜性骨化といいます。頭頂骨・前頭骨・顔の多くの骨と、鎖骨の大部分がこのでき方です。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "skull",
+      "glow": [
+        "parietal-bone",
+        "frontal-bone"
+      ]
+    },
+    {
+      "id": "f-ossify",
+      "kind": "question",
+      "label": "頭頂骨のでき方",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、右から見ています。",
+      "question": "頭頂骨は、何からできる？",
+      "options": [
+        {
+          "id": "a",
+          "label": "軟骨"
+        },
+        {
+          "id": "b",
+          "label": "膜"
+        }
+      ],
+      "answer": "b",
+      "why": "頭頂骨は、膜の中にじかに骨ができます。",
+      "wrong": "軟骨からできるのは、腕や脚の骨です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "skull",
+      "glow": [
+        "parietal-bone"
+      ]
+    },
+    {
+      "id": "merge",
+      "kind": "shape",
+      "title": "くっついて、1つの骨になる",
+      "cue": "生まれたとき、骨は300個ほどあります。育つ間にくっつき、大人では206個ほどになります。",
+      "memo": "寛骨は3つ、仙骨は5つがくっついた骨です。",
+      "more": [
+        "寛骨は、腸骨・坐骨・恥骨が寛骨臼の所で1つになります。10代の半ばごろのことです。",
+        "数え始めのちがいで、生まれたときの数は270個ほどとする本もあります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "hip-bone",
+      "glow": [
+        "ilium",
+        "ischium",
+        "pubis"
+      ]
+    },
+    {
+      "id": "f-merge",
+      "kind": "question",
+      "label": "仙骨",
+      "title": "考えてみよう",
+      "cue": "仙骨を、前から見ています。",
+      "question": "仙骨は、何個の椎骨がくっついた骨？",
+      "options": [
+        {
+          "id": "a",
+          "label": "5個"
+        },
+        {
+          "id": "b",
+          "label": "7個"
+        },
+        {
+          "id": "c",
+          "label": "3個"
+        }
+      ],
+      "answer": "a",
+      "why": "5個の仙椎がくっついて、1つの仙骨になります。",
+      "wrong": "3つがくっつくのは、寛骨です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sacrum",
+      "glow": []
+    },
+    {
+      "id": "healing",
+      "kind": "shape",
+      "title": "折れた骨が、つながるまで",
+      "cue": "折れた所には血がたまり、軟骨のまじった「仮骨」が橋をかけます。やがて、かたい骨に変わります。",
+      "memo": "仮の骨で留めてから、本物に作りかえます。",
+      "more": [
+        "骨膜の細胞が、仮骨づくりの中心です。さらに何か月もかけて、もとに近い形へ作り変えられます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "f-callus",
+      "kind": "question",
+      "label": "仮骨",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、前から見ています。",
+      "question": "折れた所に、先に橋をかけるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "仮骨"
+        },
+        {
+          "id": "b",
+          "label": "骨髄"
+        },
+        {
+          "id": "c",
+          "label": "関節軟骨"
+        }
+      ],
+      "answer": "a",
+      "why": "仮骨が仮に留め、あとでかたい骨に変わります。",
+      "wrong": "関節軟骨は、関節の面をおおう軟骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "vary-spine",
+      "kind": "shape",
+      "title": "腰の骨の数のちがい",
+      "cue": "いちばん上の仙椎が離れたままで、腰椎が6個に見える人がいます。「腰椎化」といいます。",
+      "memo": "反対に第5腰椎がくっつくのは、仙椎化です。",
+      "more": [
+        "痛みなどが無く、X線写真で初めて気づくことの多い個人差です。数えまちがいのもとになるので、手術の前には必ず確かめます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "bone": "sacrum",
+      "glow": [
+        "base-of-sacrum"
+      ]
+    },
+    {
+      "id": "f-lumbarization",
+      "kind": "question",
+      "label": "腰椎化",
+      "title": "考えてみよう",
+      "cue": "仙骨を、前から見ています。",
+      "question": "第1仙椎が離れたままなのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腰椎化"
+        },
+        {
+          "id": "b",
+          "label": "仙椎化"
+        }
+      ],
+      "answer": "a",
+      "why": "仙椎が、腰椎のようになるので腰椎化です。",
+      "wrong": "仙椎化は、第5腰椎が仙骨にくっつくことです。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sacrum",
+      "glow": [
+        "base-of-sacrum"
+      ]
+    },
+    {
+      "id": "vary-shape",
+      "kind": "shape",
+      "title": "形のちがい",
+      "cue": "上腕骨の下の端のうすい所に、孔が開いている人がいます。「滑車上孔」といいます。",
+      "memo": "滑車の上の孔だから、滑車上孔。",
+      "more": [
+        "病気ではなく、あってもなくても腕のはたらきは変わりません。",
+        "大腿骨では、殿筋粗面が大きく盛り上がった「第3転子」のある人がいます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "humerus",
+      "targetId": "olecranon-fossa",
+      "closeUp": [
+        "olecranon-fossa",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus"
+      ],
+      "glow": [
+        "olecranon-fossa"
+      ]
+    },
+    {
+      "id": "f-supratrochlear",
+      "kind": "question",
+      "label": "滑車上孔",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "ここに孔のある人は、病気？",
+      "options": [
+        {
+          "id": "a",
+          "label": "病気"
+        },
+        {
+          "id": "b",
+          "label": "骨折"
+        },
+        {
+          "id": "c",
+          "label": "個人差"
+        }
+      ],
+      "answer": "c",
+      "why": "人による形のちがいで、病気ではありません。",
+      "wrong": "骨には、数や形の個人差がたくさんあります。",
+      "scope": "single",
+      "view": "back",
+      "bone": "humerus",
+      "glow": [
+        "olecranon-fossa"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腕や脚の骨は軟骨から、頭のてっぺんの骨は膜からできる。骨はくっついて数が減り、折れると仮骨で治る。数と形には個人差がある。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

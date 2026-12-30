@@ -1,0 +1,556 @@
+{
+  "id": "rib-joints",
+  "bones": [
+    "sixth-rib"
+  ],
+  "revision": 1,
+  "boneId": "sixth-thoracic-vertebra",
+  "title": "胸椎と肋骨のつなぎ目",
+  "minutes": 7,
+  "summary": "肋骨の3つの部分と、胸椎の関節面",
+  "goal": "肋骨が胸椎と2か所でつながることと、向き合う面の名前が分かる",
+  "targetIds": [
+    "head-of-rib",
+    "neck-of-rib",
+    "tubercle-of-rib",
+    "superior-costal-facet",
+    "transverse-costal-facet"
+  ],
+  "contextIds": [
+    "transverse-process",
+    "vertebral-body",
+    "sixth-thoracic-vertebra",
+    "sixth-rib",
+    "ribs",
+    "inferior-costal-facet"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側塊",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-vertebral-artery",
+          "label": "椎骨動脈溝"
+        },
+        {
+          "id": "foramen-transversarium",
+          "label": "横突孔"
+        },
+        {
+          "id": "lateral-mass-of-atlas",
+          "label": "外側塊"
+        }
+      ],
+      "answer": "lateral-mass-of-atlas",
+      "why": "環椎の左右の、厚いかたまりが、外側塊です。",
+      "wrong": "横突孔は、頚椎の横突起に開く孔です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "atlas",
+      "glow": [
+        "lateral-mass-of-atlas"
+      ]
+    },
+    {
+      "id": "two",
+      "kind": "intro",
+      "title": "肋骨は、2か所でつながる",
+      "cue": "肋骨は後ろで、椎体の横と横突起の先の2か所で胸椎と関節します。息をするたびに動く関節です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "overlay": {
+        "termId": "sixth-rib",
+        "label": "第6肋骨を重ねて見る",
+        "cue": "肋骨の端が椎体に、その外側が横突起に付いています。"
+      }
+    },
+    {
+      "id": "head-of-rib",
+      "kind": "landmark",
+      "targetId": "head-of-rib",
+      "title": "目印1　肋骨頭",
+      "cue": "肋骨の後ろの端のふくらみが「肋骨頭」です。椎体の横にはまります。",
+      "memo": "端の丸い所は頭、という決まりどおりです。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "head-of-rib"
+      ]
+    },
+    {
+      "id": "neck-of-rib",
+      "kind": "landmark",
+      "targetId": "neck-of-rib",
+      "title": "目印2　肋骨頚",
+      "cue": "肋骨頭のすぐ外側の細い所が「肋骨頚」です。",
+      "memo": "頭の次は頚、と続きます。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "neck-of-rib"
+      ]
+    },
+    {
+      "id": "tubercle-of-rib",
+      "kind": "landmark",
+      "targetId": "tubercle-of-rib",
+      "title": "目印3　肋骨結節",
+      "cue": "肋骨頚の外側の、後ろへの小さな高まりが「肋骨結節」です。横突起の先と関節します。",
+      "memo": "頭・頚・結節の順に、外へ並びます。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "tubercle-of-rib"
+      ]
+    },
+    {
+      "id": "q-head-of-rib",
+      "kind": "question",
+      "label": "肋骨頭",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-rib",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "neck-of-rib",
+          "label": "肋骨頚"
+        },
+        {
+          "id": "tubercle-of-rib",
+          "label": "肋骨結節"
+        }
+      ],
+      "answer": "head-of-rib",
+      "why": "肋骨の後ろの端のふくらみが、肋骨頭です。",
+      "wrong": "肋骨結節は、肋骨頚の外側の、後ろへの高まりです。",
+      "scope": "single",
+      "view": "left",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "head-of-rib"
+      ]
+    },
+    {
+      "id": "q-neck-of-rib",
+      "kind": "question",
+      "label": "肋骨頚",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-rib",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "neck-of-rib",
+          "label": "肋骨頚"
+        },
+        {
+          "id": "tubercle-of-rib",
+          "label": "肋骨結節"
+        }
+      ],
+      "answer": "neck-of-rib",
+      "why": "肋骨頭のすぐ外側の細い所が、肋骨頚です。",
+      "wrong": "肋骨結節は、肋骨頚の外側の、後ろへの高まりです。",
+      "scope": "single",
+      "view": "left",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "neck-of-rib"
+      ]
+    },
+    {
+      "id": "q-tubercle-of-rib",
+      "kind": "question",
+      "label": "肋骨結節",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-rib",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "tubercle-of-rib",
+          "label": "肋骨結節"
+        },
+        {
+          "id": "neck-of-rib",
+          "label": "肋骨頚"
+        }
+      ],
+      "answer": "tubercle-of-rib",
+      "why": "肋骨頚の外側の、後ろへの高まりが、肋骨結節です。",
+      "wrong": "肋骨頚は、肋骨頭のすぐ外側の細い所です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sixth-rib",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "glow": [
+        "tubercle-of-rib"
+      ]
+    },
+    {
+      "id": "superior-costal-facet",
+      "kind": "landmark",
+      "targetId": "superior-costal-facet",
+      "title": "目印4　上肋骨窩",
+      "cue": "椎体の横の上の縁の関節面が「上肋骨窩」です。同じ番号の肋骨頭がのります。",
+      "memo": "肋骨のためのくぼみだから、肋骨窩。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "superior-costal-facet"
+      ],
+      "alt": [
+        {
+          "id": "low",
+          "label": "下肋骨窩を見る",
+          "glow": [
+            "inferior-costal-facet"
+          ],
+          "cue": "下の縁の関節面には、1つ下の番号の肋骨頭がのります。",
+          "termId": "inferior-costal-facet"
+        }
+      ]
+    },
+    {
+      "id": "transverse-costal-facet",
+      "kind": "landmark",
+      "targetId": "transverse-costal-facet",
+      "title": "目印5　横突肋骨窩",
+      "cue": "横突起の先の前にある丸い面が「横突肋骨窩」です。肋骨結節と向き合います。",
+      "memo": "横突起にある、肋骨のためのくぼみです。",
+      "more": [
+        "第11・第12胸椎には、この面がありません。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "transverse-costal-facet"
+      ]
+    },
+    {
+      "id": "q-superior-costal-facet",
+      "kind": "question",
+      "label": "上肋骨窩",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-costal-facet",
+          "label": "下肋骨窩"
+        },
+        {
+          "id": "superior-costal-facet",
+          "label": "上肋骨窩"
+        },
+        {
+          "id": "transverse-costal-facet",
+          "label": "横突肋骨窩"
+        }
+      ],
+      "answer": "superior-costal-facet",
+      "why": "椎体の横の、上の縁の関節面が、上肋骨窩です。",
+      "wrong": "横突肋骨窩は、横突起の先の前の関節面です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "superior-costal-facet"
+      ]
+    },
+    {
+      "id": "q-transverse-costal-facet",
+      "kind": "question",
+      "label": "横突肋骨窩",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-costal-facet",
+          "label": "上肋骨窩"
+        },
+        {
+          "id": "inferior-costal-facet",
+          "label": "下肋骨窩"
+        },
+        {
+          "id": "transverse-costal-facet",
+          "label": "横突肋骨窩"
+        }
+      ],
+      "answer": "transverse-costal-facet",
+      "why": "横突起の先の前の関節面が、横突肋骨窩です。",
+      "wrong": "下肋骨窩は、椎体の横の、下の縁の関節面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "transverse-costal-facet"
+      ]
+    },
+    {
+      "id": "f-pair",
+      "kind": "question",
+      "label": "肋骨結節の相手",
+      "title": "考えてみよう",
+      "cue": "第6胸椎を見ています。",
+      "question": "横突肋骨窩と向き合うのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋骨頚"
+        },
+        {
+          "id": "b",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "c",
+          "label": "肋骨結節"
+        }
+      ],
+      "answer": "c",
+      "why": "横突起の先の面は、肋骨結節と関節します。",
+      "wrong": "肋骨頭は、椎体の横の肋骨窩にはまります。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "transverse-costal-facet"
+      ]
+    },
+    {
+      "id": "f-number",
+      "kind": "question",
+      "label": "第6肋骨の相手",
+      "title": "考えてみよう",
+      "cue": "第6胸椎を、右から見ています。",
+      "question": "第6肋骨の頭がつくのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第6と第7胸椎"
+        },
+        {
+          "id": "b",
+          "label": "第6胸椎だけ"
+        },
+        {
+          "id": "c",
+          "label": "第5と第6胸椎"
+        }
+      ],
+      "answer": "c",
+      "why": "第6肋骨頭は、第5胸椎の下と第6胸椎の上にまたがります。",
+      "wrong": "1つ上の番号の胸椎と、同じ番号の胸椎につきます。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "superior-costal-facet"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-head-of-rib",
+        "find-neck-of-rib",
+        "find-tubercle-of-rib",
+        "name-superior-costal-facet",
+        "find-transverse-costal-facet"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肋骨は頭・頚・結節の順。肋骨頭は椎体の肋骨窩に、肋骨結節は横突起の横突肋骨窩にはまる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib",
+        "superior-costal-facet",
+        "transverse-costal-facet"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-head-of-rib",
+      "kind": "locate",
+      "targetId": "head-of-rib",
+      "bone": "sixth-rib",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、肋骨の後ろの端のふくらみです。",
+      "feedback": "肋骨の後ろの端のふくらみが、肋骨頭です。",
+      "choices": [
+        "tubercle-of-rib",
+        "head-of-rib",
+        "neck-of-rib"
+      ],
+      "confusions": {
+        "neck-of-rib": "肋骨頚は、肋骨頭のすぐ外側の細い所です。光っているのは、肋骨の後ろの端のふくらみです。",
+        "tubercle-of-rib": "肋骨結節は、肋骨頚の外側の、後ろへの高まりです。光っているのは、肋骨の後ろの端のふくらみです。"
+      },
+      "generic": "肋骨頭は、肋骨の後ろの端のふくらみです。"
+    },
+    {
+      "id": "find-neck-of-rib",
+      "kind": "point",
+      "targetId": "neck-of-rib",
+      "bone": "sixth-rib",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "back"
+      ],
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "hint": "さがすのは、肋骨頭のすぐ外側の細い所です。",
+      "feedback": "肋骨頭のすぐ外側の細い所が、肋骨頚です。",
+      "confusions": {
+        "head-of-rib": "そこは肋骨頭です。肋骨頚は、肋骨頭のすぐ外側の細い所です。",
+        "tubercle-of-rib": "そこは肋骨結節です。肋骨頚は、肋骨頭のすぐ外側の細い所です。"
+      },
+      "generic": "肋骨頚は、肋骨頭のすぐ外側の細い所です。"
+    },
+    {
+      "id": "find-tubercle-of-rib",
+      "kind": "point",
+      "targetId": "tubercle-of-rib",
+      "bone": "sixth-rib",
+      "view": "backLeft",
+      "practiceViews": [
+        "back",
+        "backRight"
+      ],
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "facing": true,
+      "hint": "さがすのは、肋骨頚の外側の、後ろへの高まりです。",
+      "feedback": "肋骨頚の外側の、後ろへの高まりが、肋骨結節です。",
+      "confusions": {
+        "neck-of-rib": "そこは肋骨頚です。肋骨結節は、肋骨頚の外側の、後ろへの高まりです。",
+        "superior-costal-facet": "そこは上肋骨窩です。肋骨結節は、肋骨頚の外側の、後ろへの高まりです。"
+      },
+      "generic": "肋骨結節は、肋骨頚の外側の、後ろへの高まりです。"
+    },
+    {
+      "id": "name-superior-costal-facet",
+      "kind": "locate",
+      "targetId": "superior-costal-facet",
+      "bone": "sixth-thoracic-vertebra",
+      "view": "right",
+      "practiceViews": [
+        "left",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、椎体の横の、上の縁の関節面です。",
+      "feedback": "椎体の横の、上の縁の関節面が、上肋骨窩です。",
+      "choices": [
+        "transverse-costal-facet",
+        "tubercle-of-rib",
+        "superior-costal-facet"
+      ],
+      "confusions": {
+        "tubercle-of-rib": "肋骨結節は、肋骨頚の外側の、後ろへの高まりです。光っているのは、椎体の横の、上の縁の関節面です。",
+        "transverse-costal-facet": "横突肋骨窩は、横突起の先の前の関節面です。光っているのは、椎体の横の、上の縁の関節面です。"
+      },
+      "generic": "上肋骨窩は、椎体の横の、上の縁の関節面です。"
+    },
+    {
+      "id": "find-transverse-costal-facet",
+      "kind": "point",
+      "targetId": "transverse-costal-facet",
+      "bone": "sixth-thoracic-vertebra",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "left"
+      ],
+      "hint": "さがすのは、横突起の先の前の関節面です。",
+      "feedback": "横突起の先の前の関節面が、横突肋骨窩です。",
+      "confusions": {
+        "superior-costal-facet": "そこは上肋骨窩です。横突肋骨窩は、横突起の先の前の関節面です。",
+        "tubercle-of-rib": "そこは肋骨結節です。横突肋骨窩は、横突起の先の前の関節面です。"
+      },
+      "generic": "横突肋骨窩は、横突起の先の前の関節面です。"
+    }
+  ]
+}

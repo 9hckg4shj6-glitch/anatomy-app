@@ -1,0 +1,514 @@
+{
+  "id": "hip-rami",
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "閉鎖孔を囲む3本の枝",
+  "minutes": 6,
+  "summary": "恥骨上枝・恥骨下枝・坐骨枝・小坐骨切痕",
+  "goal": "閉鎖孔を囲む枝の名前と、骨折しやすい所、孔を通る神経が分かる",
+  "targetIds": [
+    "superior-pubic-ramus",
+    "inferior-pubic-ramus",
+    "ramus-of-ischium",
+    "lesser-sciatic-notch"
+  ],
+  "contextIds": [
+    "obturator-foramen",
+    "ischial-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：弓状線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ala-of-ilium",
+          "label": "腸骨翼"
+        },
+        {
+          "id": "iliac-fossa",
+          "label": "腸骨窩"
+        },
+        {
+          "id": "arcuate-line-of-ilium",
+          "label": "弓状線"
+        }
+      ],
+      "answer": "arcuate-line-of-ilium",
+      "why": "腸骨の内側をななめに走る線が、弓状線です。",
+      "wrong": "腸骨翼は、寛骨臼より上の、扇の形の部分です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "arcuate-line-of-ilium"
+      ]
+    },
+    {
+      "id": "ring",
+      "kind": "intro",
+      "title": "大きな孔を、枝が囲む",
+      "cue": "寛骨の下の大きな孔は、閉鎖孔です。3本の枝が、額ぶちのように囲みます。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "superior-pubic-ramus",
+      "kind": "landmark",
+      "targetId": "superior-pubic-ramus",
+      "title": "目印1　恥骨上枝",
+      "cue": "孔の上を囲むのが「恥骨上枝」です。",
+      "memo": "恥骨の、上の枝です。",
+      "more": [
+        "お年寄りが転んで骨盤を折るとき、最も多い所の1つです。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "superior-pubic-ramus"
+      ]
+    },
+    {
+      "id": "inferior-pubic-ramus",
+      "kind": "landmark",
+      "targetId": "inferior-pubic-ramus",
+      "title": "目印2　恥骨下枝",
+      "cue": "孔の前の下を囲むのが「恥骨下枝」です。",
+      "memo": "恥骨の、下の枝です。",
+      "more": [
+        "左右の下枝がつくる角が恥骨下角で、女性の方が大きく開きます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "inferior-pubic-ramus"
+      ]
+    },
+    {
+      "id": "ramus-of-ischium",
+      "kind": "landmark",
+      "targetId": "ramus-of-ischium",
+      "title": "目印3　坐骨枝",
+      "cue": "坐骨から前へのびて恥骨下枝につながるのが「坐骨枝」です。",
+      "memo": "坐骨から出る枝です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "ramus-of-ischium"
+      ]
+    },
+    {
+      "id": "q-superior-pubic-ramus",
+      "kind": "question",
+      "label": "恥骨上枝",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-pubic-ramus",
+          "label": "恥骨下枝"
+        },
+        {
+          "id": "ramus-of-ischium",
+          "label": "坐骨枝"
+        },
+        {
+          "id": "superior-pubic-ramus",
+          "label": "恥骨上枝"
+        }
+      ],
+      "answer": "superior-pubic-ramus",
+      "why": "閉鎖孔の上を囲む枝が、恥骨上枝です。",
+      "wrong": "坐骨枝は、坐骨から前へのびる枝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "superior-pubic-ramus"
+      ]
+    },
+    {
+      "id": "q-inferior-pubic-ramus",
+      "kind": "question",
+      "label": "恥骨下枝",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-pubic-ramus",
+          "label": "恥骨下枝"
+        },
+        {
+          "id": "superior-pubic-ramus",
+          "label": "恥骨上枝"
+        },
+        {
+          "id": "ramus-of-ischium",
+          "label": "坐骨枝"
+        }
+      ],
+      "answer": "inferior-pubic-ramus",
+      "why": "閉鎖孔の前の下を囲む枝が、恥骨下枝です。",
+      "wrong": "坐骨枝は、坐骨から前へのびる枝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "inferior-pubic-ramus"
+      ]
+    },
+    {
+      "id": "q-ramus-of-ischium",
+      "kind": "question",
+      "label": "坐骨枝",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-pubic-ramus",
+          "label": "恥骨下枝"
+        },
+        {
+          "id": "ramus-of-ischium",
+          "label": "坐骨枝"
+        },
+        {
+          "id": "superior-pubic-ramus",
+          "label": "恥骨上枝"
+        }
+      ],
+      "answer": "ramus-of-ischium",
+      "why": "坐骨から前へのびる枝が、坐骨枝です。",
+      "wrong": "恥骨下枝は、閉鎖孔の前の下を囲む枝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "ramus-of-ischium"
+      ]
+    },
+    {
+      "id": "lesser-sciatic-notch",
+      "kind": "landmark",
+      "targetId": "lesser-sciatic-notch",
+      "title": "目印4　小坐骨切痕",
+      "cue": "坐骨の後ろの、坐骨棘の下の小さな切れこみが「小坐骨切痕」です。",
+      "memo": "上の大きい方が大坐骨切痕、下の小さい方が小坐骨切痕。",
+      "more": [
+        "靱帯が張ると、小坐骨孔になります。陰部神経が、ここから会陰へ入ります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "ischial-spine",
+        "ischial-tuberosity",
+        "lesser-sciatic-notch"
+      ],
+      "glow": [
+        "lesser-sciatic-notch"
+      ]
+    },
+    {
+      "id": "q-lesser-sciatic-notch",
+      "kind": "question",
+      "label": "小坐骨切痕",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "lesser-sciatic-notch",
+          "label": "小坐骨切痕"
+        },
+        {
+          "id": "obturator-foramen",
+          "label": "閉鎖孔"
+        }
+      ],
+      "answer": "lesser-sciatic-notch",
+      "why": "坐骨棘と坐骨結節の間の、小さな切れこみが、小坐骨切痕です。",
+      "wrong": "閉鎖孔は、寛骨の下の大きな孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "ischial-spine",
+        "ischial-tuberosity",
+        "lesser-sciatic-notch"
+      ],
+      "glow": [
+        "lesser-sciatic-notch"
+      ]
+    },
+    {
+      "id": "know-obturator",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "閉鎖孔はほとんど膜でふさがれ、上のすきまを閉鎖神経と血管が通ります。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "f-obturator",
+      "kind": "question",
+      "label": "閉鎖孔を通る神経",
+      "title": "考えてみよう",
+      "cue": "寛骨を、斜め前から見ています。",
+      "question": "閉鎖孔の上のすきまを通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "坐骨神経"
+        },
+        {
+          "id": "b",
+          "label": "閉鎖神経"
+        },
+        {
+          "id": "c",
+          "label": "大腿神経"
+        }
+      ],
+      "answer": "b",
+      "why": "閉鎖神経です。ももを閉じる筋（内転筋）へ行きます。",
+      "wrong": "坐骨神経は、大坐骨切痕を通って後ろへ出ます。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [],
+      "checks": [
+        "name-superior-pubic-ramus",
+        "find-inferior-pubic-ramus",
+        "find-ramus-of-ischium",
+        "name-lesser-sciatic-notch"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "閉鎖孔の上が恥骨上枝、前の下が恥骨下枝、後ろの下が坐骨枝。坐骨棘の下が小坐骨切痕。上のすきまを閉鎖神経が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "lesser-sciatic-notch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-superior-pubic-ramus",
+      "kind": "locate",
+      "targetId": "superior-pubic-ramus",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、閉鎖孔の上を囲む枝です。",
+      "feedback": "閉鎖孔の上を囲む枝が、恥骨上枝です。",
+      "choices": [
+        "inferior-pubic-ramus",
+        "superior-pubic-ramus",
+        "ramus-of-ischium"
+      ],
+      "confusions": {
+        "inferior-pubic-ramus": "恥骨下枝は、閉鎖孔の前の下を囲む枝です。光っているのは、閉鎖孔の上を囲む枝です。",
+        "ramus-of-ischium": "坐骨枝は、坐骨から前へのびる枝です。光っているのは、閉鎖孔の上を囲む枝です。"
+      },
+      "generic": "恥骨上枝は、閉鎖孔の上を囲む枝です。"
+    },
+    {
+      "id": "find-inferior-pubic-ramus",
+      "kind": "point",
+      "targetId": "inferior-pubic-ramus",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "left"
+      ],
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "hint": "さがすのは、閉鎖孔の前の下を囲む枝です。",
+      "feedback": "閉鎖孔の前の下を囲む枝が、恥骨下枝です。",
+      "confusions": {
+        "superior-pubic-ramus": "そこは恥骨上枝です。恥骨下枝は、閉鎖孔の前の下を囲む枝です。",
+        "ramus-of-ischium": "そこは坐骨枝です。恥骨下枝は、閉鎖孔の前の下を囲む枝です。"
+      },
+      "generic": "恥骨下枝は、閉鎖孔の前の下を囲む枝です。"
+    },
+    {
+      "id": "find-ramus-of-ischium",
+      "kind": "point",
+      "targetId": "ramus-of-ischium",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "hint": "さがすのは、坐骨から前へのびる枝です。",
+      "feedback": "坐骨から前へのびる枝が、坐骨枝です。",
+      "confusions": {
+        "inferior-pubic-ramus": "そこは恥骨下枝です。坐骨枝は、坐骨から前へのびる枝です。",
+        "lesser-sciatic-notch": "そこは小坐骨切痕です。坐骨枝は、坐骨から前へのびる枝です。"
+      },
+      "generic": "坐骨枝は、坐骨から前へのびる枝です。"
+    },
+    {
+      "id": "name-lesser-sciatic-notch",
+      "kind": "locate",
+      "targetId": "lesser-sciatic-notch",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "ischial-spine",
+        "ischial-tuberosity",
+        "lesser-sciatic-notch"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、坐骨棘と坐骨結節の間の、小さな切れこみです。",
+      "feedback": "坐骨棘と坐骨結節の間の、小さな切れこみが、小坐骨切痕です。",
+      "choices": [
+        "ramus-of-ischium",
+        "inferior-pubic-ramus",
+        "lesser-sciatic-notch"
+      ],
+      "confusions": {
+        "ramus-of-ischium": "坐骨枝は、坐骨から前へのびる枝です。光っているのは、坐骨棘と坐骨結節の間の、小さな切れこみです。",
+        "inferior-pubic-ramus": "恥骨下枝は、閉鎖孔の前の下を囲む枝です。光っているのは、坐骨棘と坐骨結節の間の、小さな切れこみです。"
+      },
+      "generic": "小坐骨切痕は、坐骨棘と坐骨結節の間の、小さな切れこみです。"
+    }
+  ]
+}

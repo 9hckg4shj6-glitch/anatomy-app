@@ -1,0 +1,274 @@
+{
+  "id": "whole-injury",
+  "primer": true,
+  "bones": [
+    "femur",
+    "skull"
+  ],
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "折れやすい所と、その理由",
+  "minutes": 7,
+  "summary": "骨の形から、けがを考える",
+  "goal": "よく折れる所と、そばの血管や神経が傷つくとどうなるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "humerus",
+    "femur",
+    "scaphoid",
+    "skull",
+    "radius",
+    "clavicle",
+    "carpal-bones"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：胸骨角",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "xiphoid-process",
+          "label": "剣状突起"
+        },
+        {
+          "id": "jugular-notch",
+          "label": "頚切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        }
+      ],
+      "answer": "sternal-angle",
+      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "wrong": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sternum",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "fall",
+      "kind": "shape",
+      "title": "手をついて転ぶ",
+      "cue": "手をつくと、力は手首から肩へ伝わります。橈骨の下の端・舟状骨・鎖骨・上腕骨の外科頚が折れやすい所です。",
+      "memo": "力の通り道の、細い所が折れます。",
+      "more": [
+        "子どもは、上腕骨の下の端（顆上骨折）や鎖骨が多くなります。お年寄りは、橈骨の下の端や外科頚が多くなります。"
+      ],
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": [
+        "radius",
+        "clavicle",
+        "scaphoid"
+      ]
+    },
+    {
+      "id": "f-wrist",
+      "kind": "question",
+      "label": "折れやすい手根骨",
+      "title": "考えてみよう",
+      "cue": "両腕を、前から見ています。",
+      "question": "手根骨で、最も折れやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "豆状骨"
+        },
+        {
+          "id": "b",
+          "label": "有鈎骨"
+        },
+        {
+          "id": "c",
+          "label": "舟状骨"
+        }
+      ],
+      "answer": "c",
+      "why": "舟状骨です。血の通いが悪く、治りにくい骨です。",
+      "wrong": "豆状骨は、腱の中の小さな骨です。",
+      "scope": "whole",
+      "frame": "arms",
+      "view": "front",
+      "glow": [
+        "carpal-bones"
+      ]
+    },
+    {
+      "id": "arm",
+      "kind": "shape",
+      "title": "上腕骨は、場所で神経が決まる",
+      "cue": "外科頚は腋窩神経、骨幹は橈骨神経、内側上顆は尺骨神経が、骨のそばを走ります。",
+      "memo": "上から、腋窩・橈骨・尺骨。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "surgical-neck",
+        "radial-groove",
+        "medial-epicondyle-of-humerus"
+      ]
+    },
+    {
+      "id": "f-shaft",
+      "kind": "question",
+      "label": "上腕骨の骨幹",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "骨幹が折れ、手首が反らせない。傷ついた神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "b",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "c",
+          "label": "腋窩神経"
+        }
+      ],
+      "answer": "b",
+      "why": "橈骨神経です。手首と指を反らす筋へ行きます。",
+      "wrong": "腋窩神経なら、腕を横に上げにくくなります。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "radial-groove"
+      ]
+    },
+    {
+      "id": "hip",
+      "kind": "shape",
+      "title": "お年寄りの、足の付け根",
+      "cue": "骨がもろくなると、転んだだけで大腿骨頚が折れます。骨頭への血が切れると、治りにくくなります。",
+      "memo": "細い所に、体重がななめにかかります。",
+      "more": [
+        "大転子と小転子のあたりが折れる骨折は、血の通いがよく、つながりやすい骨折です。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": [
+        "neck-of-femur"
+      ]
+    },
+    {
+      "id": "f-hip",
+      "kind": "question",
+      "label": "骨頭への血",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、前から見ています。",
+      "question": "骨頭への血が切れやすいのは、どこの骨折？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大転子"
+        },
+        {
+          "id": "b",
+          "label": "骨幹"
+        },
+        {
+          "id": "c",
+          "label": "大腿骨頚"
+        }
+      ],
+      "answer": "c",
+      "why": "血管が頚にそって上るので、頚が折れると切れやすくなります。",
+      "wrong": "大転子のあたりは、血の通いがよい所です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "femur",
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur",
+        "greater-trochanter"
+      ],
+      "glow": []
+    },
+    {
+      "id": "head",
+      "kind": "shape",
+      "title": "こめかみは、うすい骨",
+      "cue": "プテリオンの内側には、中硬膜動脈が走ります。打ったあとに元気でも、時間をおいて悪くなることがあります。",
+      "memo": "うすい骨の裏に、動脈があります。",
+      "more": [
+        "頭を強く打ったあとに、頭痛が強くなる・吐く・ぼんやりするときは、すぐに病院へ。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "skull",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "f-head",
+      "kind": "question",
+      "label": "こめかみの動脈",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、右から見ています。",
+      "question": "こめかみの骨の、内側を走るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎骨動脈"
+        },
+        {
+          "id": "b",
+          "label": "内頚動脈"
+        },
+        {
+          "id": "c",
+          "label": "中硬膜動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "棘孔から入った、中硬膜動脈です。",
+      "wrong": "内頚動脈は、頚動脈管からトルコ鞍の横へ行きます。",
+      "scope": "single",
+      "view": "right",
+      "bone": "skull",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "力の通り道の細い所と、うすい所が折れやすい。そばの神経と血管が分かると、けがのあとに何が起こるかを考えられる。",
+      "scope": "whole",
+      "view": "front",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

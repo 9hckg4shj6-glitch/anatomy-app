@@ -1,0 +1,418 @@
+{
+  "id": "skull-in-roof",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        1,
+        0
+      ],
+      "at": 1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る⑥　天井の内側",
+  "minutes": 6,
+  "summary": "上矢状洞溝・くも膜顆粒小窩・前頭稜・動脈溝",
+  "goal": "頭蓋冠の内側に残る、静脈と動脈の跡が分かる",
+  "targetIds": [
+    "groove-for-superior-sagittal-sinus",
+    "frontal-crest",
+    "granular-foveolae",
+    "grooves-for-arteries"
+  ],
+  "contextIds": [
+    "parietal-bone",
+    "frontal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：横洞溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "internal-occipital-protuberance",
+          "label": "内後頭隆起"
+        },
+        {
+          "id": "groove-for-sigmoid-sinus",
+          "label": "S状洞溝"
+        },
+        {
+          "id": "groove-for-transverse-sinus",
+          "label": "横洞溝"
+        }
+      ],
+      "answer": "groove-for-transverse-sinus",
+      "why": "内後頭隆起から横へ走る溝が、横洞溝です。",
+      "wrong": "内後頭隆起は、後頭骨の内側の、中央の高まりです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-transverse-sinus"
+      ],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      }
+    },
+    {
+      "id": "roof",
+      "kind": "intro",
+      "title": "外したふたを、下からのぞく",
+      "cue": "こんどは、外した上半分を下から見上げます。骨の内側に、血管の跡があります。",
+      "scope": "single",
+      "view": "below",
+      "glow": []
+    },
+    {
+      "id": "groove-for-superior-sagittal-sinus",
+      "kind": "landmark",
+      "targetId": "groove-for-superior-sagittal-sinus",
+      "title": "目印1　上矢状洞溝",
+      "cue": "まん中を前後に走る、浅い溝が「上矢状洞溝」です。脳のてっぺんの静脈の跡です。",
+      "memo": "矢状縫合の、ちょうど裏です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-superior-sagittal-sinus"
+      ]
+    },
+    {
+      "id": "frontal-crest",
+      "kind": "landmark",
+      "targetId": "frontal-crest",
+      "title": "目印2　前頭稜",
+      "cue": "溝を前へたどると、鋭い稜の「前頭稜」になります。大脳鎌が付きます。",
+      "memo": "前頭骨の稜です。",
+      "scope": "single",
+      "view": "underBack",
+      "closeUp": [
+        "frontal-crest",
+        "groove-for-superior-sagittal-sinus"
+      ],
+      "glow": [
+        "frontal-crest"
+      ]
+    },
+    {
+      "id": "q-groove-for-superior-sagittal-sinus",
+      "kind": "question",
+      "label": "上矢状洞溝",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-crest",
+          "label": "前頭稜"
+        },
+        {
+          "id": "groove-for-superior-sagittal-sinus",
+          "label": "上矢状洞溝"
+        }
+      ],
+      "answer": "groove-for-superior-sagittal-sinus",
+      "why": "頭の天井の、まん中の浅い溝が、上矢状洞溝です。",
+      "wrong": "前頭稜は、前頭骨の内側の、まん中の稜です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-superior-sagittal-sinus"
+      ]
+    },
+    {
+      "id": "q-frontal-crest",
+      "kind": "question",
+      "label": "前頭稜",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-superior-sagittal-sinus",
+          "label": "上矢状洞溝"
+        },
+        {
+          "id": "frontal-crest",
+          "label": "前頭稜"
+        }
+      ],
+      "answer": "frontal-crest",
+      "why": "前頭骨の内側の、まん中の稜が、前頭稜です。",
+      "wrong": "上矢状洞溝は、頭の天井の、まん中の浅い溝です。",
+      "scope": "single",
+      "view": "underBack",
+      "closeUp": [
+        "frontal-crest",
+        "groove-for-superior-sagittal-sinus"
+      ],
+      "glow": [
+        "frontal-crest"
+      ]
+    },
+    {
+      "id": "granular-foveolae",
+      "kind": "landmark",
+      "targetId": "granular-foveolae",
+      "title": "目印3　くも膜顆粒小窩",
+      "cue": "溝の両わきの、丸い小さなくぼみが「くも膜顆粒小窩」です。脳脊髄液を静脈へ返す粒が入ります。",
+      "memo": "くも膜の粒の、小さな窩です。",
+      "more": [
+        "年をとるほど、数がふえて深くなります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "granular-foveolae"
+      ]
+    },
+    {
+      "id": "grooves-for-arteries",
+      "kind": "landmark",
+      "targetId": "grooves-for-arteries",
+      "title": "目印4　動脈溝",
+      "cue": "枝分かれした細い溝が「動脈溝」です。中硬膜動脈の跡で、下へたどると棘孔に行き着きます。",
+      "memo": "木の枝のような、動脈の溝です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "grooves-for-arteries"
+      ]
+    },
+    {
+      "id": "q-granular-foveolae",
+      "kind": "question",
+      "label": "くも膜顆粒小窩",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-crest",
+          "label": "前頭稜"
+        },
+        {
+          "id": "granular-foveolae",
+          "label": "くも膜顆粒小窩"
+        },
+        {
+          "id": "grooves-for-arteries",
+          "label": "動脈溝"
+        }
+      ],
+      "answer": "granular-foveolae",
+      "why": "溝の両わきの、丸い小さなくぼみが、くも膜顆粒小窩です。",
+      "wrong": "動脈溝は、木の枝のように分かれる細い溝です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "granular-foveolae"
+      ]
+    },
+    {
+      "id": "q-grooves-for-arteries",
+      "kind": "question",
+      "label": "動脈溝",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-crest",
+          "label": "前頭稜"
+        },
+        {
+          "id": "grooves-for-arteries",
+          "label": "動脈溝"
+        },
+        {
+          "id": "granular-foveolae",
+          "label": "くも膜顆粒小窩"
+        }
+      ],
+      "answer": "grooves-for-arteries",
+      "why": "木の枝のように分かれる細い溝が、動脈溝です。",
+      "wrong": "くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "grooves-for-arteries"
+      ]
+    },
+    {
+      "id": "f-csf",
+      "kind": "question",
+      "label": "くも膜顆粒",
+      "title": "考えてみよう",
+      "cue": "頭蓋冠を、下から見上げています。",
+      "question": "ここの粒が、静脈へ返すのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "涙"
+        },
+        {
+          "id": "b",
+          "label": "脳脊髄液"
+        },
+        {
+          "id": "c",
+          "label": "ホルモン"
+        }
+      ],
+      "answer": "b",
+      "why": "脳と脊髄のまわりの、脳脊髄液です。",
+      "wrong": "ホルモンは、下垂体などから血へ出ます。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "granular-foveolae"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "name-groove-for-superior-sagittal-sinus",
+        "name-frontal-crest",
+        "find-granular-foveolae",
+        "name-grooves-for-arteries"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "まん中の上矢状洞溝は静脈、枝分かれした動脈溝は中硬膜動脈の跡。前の稜が前頭稜。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-superior-sagittal-sinus",
+        "frontal-crest",
+        "granular-foveolae",
+        "grooves-for-arteries"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-groove-for-superior-sagittal-sinus",
+      "kind": "locate",
+      "targetId": "groove-for-superior-sagittal-sinus",
+      "bone": "neurocranium",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "underBack"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頭の天井の、まん中の浅い溝です。",
+      "feedback": "頭の天井の、まん中の浅い溝が、上矢状洞溝です。",
+      "choices": [
+        "groove-for-superior-sagittal-sinus",
+        "granular-foveolae",
+        "frontal-crest"
+      ],
+      "confusions": {
+        "frontal-crest": "前頭稜は、前頭骨の内側の、まん中の稜です。光っているのは、頭の天井の、まん中の浅い溝です。",
+        "granular-foveolae": "くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。光っているのは、頭の天井の、まん中の浅い溝です。"
+      },
+      "generic": "上矢状洞溝は、頭の天井の、まん中の浅い溝です。"
+    },
+    {
+      "id": "name-frontal-crest",
+      "kind": "locate",
+      "targetId": "frontal-crest",
+      "bone": "neurocranium",
+      "view": "underBack",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "frontal-crest",
+        "groove-for-superior-sagittal-sinus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、前頭骨の内側の、まん中の稜です。",
+      "feedback": "前頭骨の内側の、まん中の稜が、前頭稜です。",
+      "choices": [
+        "granular-foveolae",
+        "groove-for-superior-sagittal-sinus",
+        "frontal-crest"
+      ],
+      "confusions": {
+        "groove-for-superior-sagittal-sinus": "上矢状洞溝は、頭の天井の、まん中の浅い溝です。光っているのは、前頭骨の内側の、まん中の稜です。",
+        "granular-foveolae": "くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。光っているのは、前頭骨の内側の、まん中の稜です。"
+      },
+      "generic": "前頭稜は、前頭骨の内側の、まん中の稜です。"
+    },
+    {
+      "id": "find-granular-foveolae",
+      "kind": "point",
+      "targetId": "granular-foveolae",
+      "bone": "neurocranium",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "underBack"
+      ],
+      "facing": true,
+      "hint": "さがすのは、溝の両わきの、丸い小さなくぼみです。",
+      "feedback": "溝の両わきの、丸い小さなくぼみが、くも膜顆粒小窩です。",
+      "confusions": {
+        "frontal-crest": "そこは前頭稜です。くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。",
+        "grooves-for-arteries": "そこは動脈溝です。くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。"
+      },
+      "generic": "くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。"
+    },
+    {
+      "id": "name-grooves-for-arteries",
+      "kind": "locate",
+      "targetId": "grooves-for-arteries",
+      "bone": "neurocranium",
+      "view": "underBack",
+      "practiceViews": [
+        "palate",
+        "below"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、木の枝のように分かれる細い溝です。",
+      "feedback": "木の枝のように分かれる細い溝が、動脈溝です。",
+      "choices": [
+        "granular-foveolae",
+        "grooves-for-arteries",
+        "frontal-crest"
+      ],
+      "confusions": {
+        "granular-foveolae": "くも膜顆粒小窩は、溝の両わきの、丸い小さなくぼみです。光っているのは、木の枝のように分かれる細い溝です。",
+        "frontal-crest": "前頭稜は、前頭骨の内側の、まん中の稜です。光っているのは、木の枝のように分かれる細い溝です。"
+      },
+      "generic": "動脈溝は、木の枝のように分かれる細い溝です。"
+    }
+  ]
+}

@@ -1,0 +1,312 @@
+{
+  "id": "whole-levels",
+  "primer": true,
+  "bones": [
+    "scapula",
+    "sternum"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "からだの高さを、骨で読む",
+  "minutes": 7,
+  "summary": "さわれる骨と、背骨の番号",
+  "goal": "体の外からさわれる骨が、背骨の何番目の高さかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "scapula",
+    "sternum",
+    "vertebra-prominens",
+    "hyoid-bone",
+    "second-thoracic-vertebra",
+    "third-thoracic-vertebra",
+    "seventh-thoracic-vertebra",
+    "ninth-thoracic-vertebra",
+    "fourth-lumbar-vertebra",
+    "third-cervical-vertebra",
+    "fourth-thoracic-vertebra",
+    "fifth-thoracic-vertebra",
+    "third-lumbar-vertebra",
+    "tenth-rib",
+    "fifth-lumbar-vertebra",
+    "twelfth-rib",
+    "sternal-angle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：真肋",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "twelfth-rib",
+          "label": "第12肋骨"
+        },
+        {
+          "id": "true-ribs",
+          "label": "真肋"
+        }
+      ],
+      "answer": "true-ribs",
+      "why": "自分の軟骨で胸骨につく、上の7対が、真肋です。",
+      "wrong": "第12肋骨は、前の端が離れている、短い肋骨です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "ribs",
+      "glow": [
+        "true-ribs"
+      ]
+    },
+    {
+      "id": "back",
+      "kind": "shape",
+      "title": "背中は、隆椎から数える",
+      "cue": "首を前に曲げて、付け根で出っ張る骨が第7頚椎です。ここから下へ、胸椎を数えます。",
+      "memo": "背中の数え始めは、隆椎です。",
+      "touch": "首を前に曲げ、うなじの下の出っ張りにさわりましょう。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "glow": [
+        "vertebra-prominens"
+      ]
+    },
+    {
+      "id": "scapula",
+      "kind": "shape",
+      "title": "肩甲骨は、3つの高さを示す",
+      "cue": "腕を下ろすと、上角は第2、肩甲棘の内側の端は第3、下角は第7胸椎の高さです。",
+      "memo": "上から、2・3・7。",
+      "more": [
+        "どれも棘突起の高さです。姿勢や体格で、少しずれます。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "words": [
+        "second-thoracic-vertebra",
+        "third-thoracic-vertebra",
+        "seventh-thoracic-vertebra"
+      ],
+      "glow": [
+        "scapula",
+        "second-thoracic-vertebra",
+        "third-thoracic-vertebra",
+        "seventh-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "f-inferior",
+      "kind": "question",
+      "label": "下角の高さ",
+      "title": "考えてみよう",
+      "cue": "背中の側から見ています。",
+      "question": "肩甲骨の下角の高さは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第3胸椎"
+        },
+        {
+          "id": "b",
+          "label": "第7胸椎"
+        },
+        {
+          "id": "c",
+          "label": "第12胸椎"
+        }
+      ],
+      "answer": "b",
+      "why": "腕を下ろした姿勢で、第7胸椎の棘突起の高さです。",
+      "wrong": "第3胸椎は、肩甲棘の内側の端の高さです。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "glow": [
+        "scapula"
+      ]
+    },
+    {
+      "id": "chest",
+      "kind": "shape",
+      "title": "胸は、胸骨角から数える",
+      "cue": "胸骨角の横が第2肋骨で、後ろでは第4・第5胸椎の間です。気管が分かれる高さです。",
+      "memo": "前は2番の肋骨、後ろは4と5の間。",
+      "more": [
+        "胸骨の上の頚切痕は、第2と第3胸椎の間の高さです。のどの舌骨は、第3頚椎の高さです。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "targetId": "sternal-angle",
+      "words": [
+        "second-rib",
+        "fourth-thoracic-vertebra",
+        "fifth-thoracic-vertebra",
+        "third-cervical-vertebra"
+      ],
+      "glow": [
+        "sternal-angle",
+        "second-rib"
+      ],
+      "alt": [
+        {
+          "id": "behind",
+          "label": "後ろの高さを見る",
+          "view": "right",
+          "glow": [
+            "fourth-thoracic-vertebra",
+            "fifth-thoracic-vertebra"
+          ],
+          "cue": "第4と第5胸椎です。胸骨角は、この間の高さにあります。"
+        }
+      ]
+    },
+    {
+      "id": "f-angle",
+      "kind": "question",
+      "label": "胸骨角の高さ",
+      "title": "考えてみよう",
+      "cue": "体を、前から見ています。",
+      "question": "胸骨角の高さで、分かれるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "気管"
+        },
+        {
+          "id": "b",
+          "label": "食道"
+        },
+        {
+          "id": "c",
+          "label": "大動脈"
+        }
+      ],
+      "answer": "a",
+      "why": "気管が、左右の気管支に分かれます。",
+      "wrong": "大動脈が左右に分かれるのは、第4腰椎の高さです。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "pit",
+      "kind": "shape",
+      "title": "みぞおちと、肋骨の下のふち",
+      "cue": "胸骨の下の端は第9胸椎、肋骨のいちばん低い所は第3腰椎の高さです。",
+      "memo": "みぞおちは9番です。",
+      "more": [
+        "前で肋骨のいちばん低い所になるのは、第10肋骨の続きの軟骨です。第12肋骨の先は、腰の横で終わります。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "words": [
+        "ninth-thoracic-vertebra",
+        "tenth-rib"
+      ],
+      "glow": [
+        "xiphoid-process",
+        "tenth-rib"
+      ]
+    },
+    {
+      "id": "f-pit",
+      "kind": "question",
+      "label": "肋骨の下のふち",
+      "title": "考えてみよう",
+      "cue": "体を、前から見ています。",
+      "question": "肋骨の、いちばん低い所の高さは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第5腰椎"
+        },
+        {
+          "id": "b",
+          "label": "第3腰椎"
+        },
+        {
+          "id": "c",
+          "label": "第9胸椎"
+        }
+      ],
+      "answer": "b",
+      "why": "左右の下のふちを結ぶと、第3腰椎を通ります。",
+      "wrong": "第9胸椎は、みぞおちの高さです。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [
+        "tenth-rib"
+      ]
+    },
+    {
+      "id": "waist",
+      "kind": "shape",
+      "title": "腰は、腸骨稜とえくぼ",
+      "cue": "腸骨稜の高い所は第4腰椎、腰のえくぼ（上後腸骨棘）は第2仙椎の高さです。",
+      "memo": "腰に手を当てて4番、えくぼで仙骨の2番。",
+      "touch": "腰に手を当て、高い所の間の背骨にさわりましょう。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "words": [
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "iliac-crest",
+        "fourth-lumbar-vertebra",
+        "posterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "f-dimple",
+      "kind": "question",
+      "label": "腰のえくぼ",
+      "title": "考えてみよう",
+      "cue": "背中の側から見ています。",
+      "question": "腰のえくぼの下にある骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上後腸骨棘"
+        },
+        {
+          "id": "b",
+          "label": "大転子"
+        },
+        {
+          "id": "c",
+          "label": "坐骨結節"
+        }
+      ],
+      "answer": "a",
+      "why": "上後腸骨棘です。第2仙椎の高さにあります。",
+      "wrong": "坐骨結節は、座ると当たる骨です。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "glow": [
+        "posterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "背中は隆椎から数え、上角2・肩甲棘3・下角7。前は胸骨角の横が第2肋骨。腸骨稜は第4腰椎、えくぼは第2仙椎。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "back",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,454 @@
+{
+  "id": "sternum-marks",
+  "revision": 1,
+  "boneId": "sternum",
+  "title": "胸骨のくぼみと、数える目印",
+  "minutes": 6,
+  "summary": "頚切痕・鎖骨切痕・胸骨角",
+  "goal": "胸骨のくぼみと角を見分け、胸骨角から肋骨を数えられる",
+  "targetIds": [
+    "jugular-notch",
+    "clavicular-notch",
+    "sternal-angle",
+    "costal-notches"
+  ],
+  "contextIds": [
+    "manubrium",
+    "body-of-sternum",
+    "xiphoid-process",
+    "second-rib",
+    "infrasternal-angle",
+    "costal-arch"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：副突起",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "accessory-process",
+          "label": "副突起"
+        },
+        {
+          "id": "mammillary-process",
+          "label": "乳頭突起"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        }
+      ],
+      "answer": "accessory-process",
+      "why": "肋骨突起の根もとの後ろの、小さなとげが、副突起です。",
+      "wrong": "肋骨突起は、腰椎の横へ、平たく張り出す突起です。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "third-lumbar-vertebra",
+      "closeUp": [
+        "mammillary-process",
+        "accessory-process",
+        "costal-process"
+      ],
+      "glow": [
+        "accessory-process"
+      ]
+    },
+    {
+      "id": "jugular-notch",
+      "kind": "landmark",
+      "targetId": "jugular-notch",
+      "title": "目印1　頚切痕",
+      "cue": "胸骨柄の上の縁の、まん中のくぼみが「頚切痕」です。",
+      "memo": "首の側の切れこみだから、頚切痕。",
+      "touch": "のどの下のくぼみに、指を当てましょう。",
+      "more": [
+        "背中の側では、第2胸椎と第3胸椎の間の高さです。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "jugular-notch",
+        "clavicular-notch",
+        "sternal-angle"
+      ],
+      "glow": [
+        "jugular-notch"
+      ]
+    },
+    {
+      "id": "clavicular-notch",
+      "kind": "landmark",
+      "targetId": "clavicular-notch",
+      "title": "目印2　鎖骨切痕",
+      "cue": "そのすぐ外側の切れこみが「鎖骨切痕」です。鎖骨がはまり、胸鎖関節になります。",
+      "memo": "鎖骨のための切れこみです。",
+      "more": [
+        "腕の骨が胴の骨と関節するのは、ここだけです。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "clavicular-notch"
+      ]
+    },
+    {
+      "id": "q-jugular-notch",
+      "kind": "question",
+      "label": "頚切痕",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "jugular-notch",
+          "label": "頚切痕"
+        },
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        }
+      ],
+      "answer": "jugular-notch",
+      "why": "胸骨柄の上の縁の、中央のくぼみが、頚切痕です。",
+      "wrong": "鎖骨切痕は、胸骨柄の上の角の切れこみです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "jugular-notch",
+        "clavicular-notch",
+        "sternal-angle"
+      ],
+      "glow": [
+        "jugular-notch"
+      ]
+    },
+    {
+      "id": "q-clavicular-notch",
+      "kind": "question",
+      "label": "鎖骨切痕",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "jugular-notch",
+          "label": "頚切痕"
+        },
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        }
+      ],
+      "answer": "clavicular-notch",
+      "why": "胸骨柄の上の角の切れこみが、鎖骨切痕です。",
+      "wrong": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "clavicular-notch"
+      ]
+    },
+    {
+      "id": "sternal-angle",
+      "kind": "landmark",
+      "targetId": "sternal-angle",
+      "title": "目印3　胸骨角",
+      "cue": "胸骨柄と胸骨体のつなぎ目が、前へ角ばった所が「胸骨角」です。横に第2肋骨が付きます。",
+      "memo": "胸骨の角の横は2番、と覚えます。",
+      "touch": "頚切痕から指をすべらせ、横に走る段にさわりましょう。",
+      "more": [
+        "気管が左右に分かれる高さで、背中の側では第4・第5胸椎の間です。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "costal-notches",
+      "kind": "landmark",
+      "targetId": "costal-notches",
+      "title": "目印4　肋骨切痕",
+      "cue": "横の縁に並ぶ7つの切れこみが「肋骨切痕」です。第1〜第7肋軟骨がはまります。",
+      "memo": "肋骨のための切れこみです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "costal-notches"
+      ]
+    },
+    {
+      "id": "q-sternal-angle",
+      "kind": "question",
+      "label": "胸骨角",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costal-notches",
+          "label": "肋骨切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        },
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        }
+      ],
+      "answer": "sternal-angle",
+      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "wrong": "肋骨切痕は、胸骨の横の縁に並ぶ切れこみです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "q-costal-notches",
+      "kind": "question",
+      "label": "肋骨切痕",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        },
+        {
+          "id": "costal-notches",
+          "label": "肋骨切痕"
+        }
+      ],
+      "answer": "costal-notches",
+      "why": "胸骨の横の縁に並ぶ切れこみが、肋骨切痕です。",
+      "wrong": "胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "costal-notches"
+      ]
+    },
+    {
+      "id": "f-second",
+      "kind": "question",
+      "label": "胸骨角の横",
+      "title": "考えてみよう",
+      "cue": "胸骨を、前から見ています。",
+      "question": "胸骨角の横に付くのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第1肋骨"
+        },
+        {
+          "id": "b",
+          "label": "第4肋骨"
+        },
+        {
+          "id": "c",
+          "label": "第2肋骨"
+        }
+      ],
+      "answer": "c",
+      "why": "胸骨角の横が第2肋骨です。ここから下へ数えます。",
+      "wrong": "第1肋骨は鎖骨の下にかくれ、さわりにくい骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "angle",
+      "kind": "shape",
+      "title": "みぞおちの角",
+      "cue": "胸骨の下の端で、左右の肋骨弓がつくる角を「胸骨下角」といいます。",
+      "memo": "胸骨の下の角だから、胸骨下角。",
+      "touch": "みぞおちから、左右の肋骨のふちを下へたどりましょう。",
+      "more": [
+        "角の大きさは、おおよそ70〜90度で、体格によってちがいます。肋骨弓は、第7〜第10肋軟骨がつながったものです。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "words": [
+        "infrasternal-angle"
+      ],
+      "glow": [
+        "costal-arch",
+        "xiphoid-process"
+      ]
+    },
+    {
+      "id": "f-arch",
+      "kind": "question",
+      "label": "胸骨下角",
+      "title": "考えてみよう",
+      "cue": "胸を、前から見ています。",
+      "question": "胸骨下角をつくるのは、左右の？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋骨弓"
+        },
+        {
+          "id": "b",
+          "label": "浮遊肋"
+        },
+        {
+          "id": "c",
+          "label": "鎖骨"
+        }
+      ],
+      "answer": "a",
+      "why": "左右の肋骨弓が、剣状突起の所でつくる角です。",
+      "wrong": "浮遊肋の先は、前まで届きません。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [
+        "costal-arch"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-jugular-notch",
+        "name-clavicular-notch",
+        "find-sternal-angle",
+        "name-costal-notches"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の縁のまん中が頚切痕、その横が鎖骨切痕。胸骨角の横は第2肋骨で、肋骨を数える始まりになる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "jugular-notch",
+        "clavicular-notch",
+        "sternal-angle",
+        "costal-notches"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-jugular-notch",
+      "kind": "locate",
+      "targetId": "jugular-notch",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "jugular-notch",
+        "clavicular-notch",
+        "sternal-angle"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、胸骨柄の上の縁の、中央のくぼみです。",
+      "feedback": "胸骨柄の上の縁の、中央のくぼみが、頚切痕です。",
+      "choices": [
+        "clavicular-notch",
+        "jugular-notch",
+        "sternal-angle"
+      ],
+      "confusions": {
+        "clavicular-notch": "鎖骨切痕は、胸骨柄の上の角の切れこみです。光っているのは、胸骨柄の上の縁の、中央のくぼみです。",
+        "sternal-angle": "胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。光っているのは、胸骨柄の上の縁の、中央のくぼみです。"
+      },
+      "generic": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。"
+    },
+    {
+      "id": "name-clavicular-notch",
+      "kind": "locate",
+      "targetId": "clavicular-notch",
+      "view": "backRight",
+      "practiceViews": [
+        "right"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、胸骨柄の上の角の切れこみです。",
+      "feedback": "胸骨柄の上の角の切れこみが、鎖骨切痕です。",
+      "choices": [
+        "sternal-angle",
+        "clavicular-notch",
+        "jugular-notch"
+      ],
+      "confusions": {
+        "jugular-notch": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。光っているのは、胸骨柄の上の角の切れこみです。",
+        "sternal-angle": "胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。光っているのは、胸骨柄の上の角の切れこみです。"
+      },
+      "generic": "鎖骨切痕は、胸骨柄の上の角の切れこみです。"
+    },
+    {
+      "id": "find-sternal-angle",
+      "kind": "point",
+      "targetId": "sternal-angle",
+      "view": "above",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "hint": "さがすのは、胸骨柄と胸骨体のつなぎ目の角です。",
+      "feedback": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "confusions": {
+        "clavicular-notch": "そこは鎖骨切痕です。胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。",
+        "costal-notches": "そこは肋骨切痕です。胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。"
+      },
+      "generic": "胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。"
+    },
+    {
+      "id": "name-costal-notches",
+      "kind": "locate",
+      "targetId": "costal-notches",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、胸骨の横の縁に並ぶ切れこみです。",
+      "feedback": "胸骨の横の縁に並ぶ切れこみが、肋骨切痕です。",
+      "choices": [
+        "clavicular-notch",
+        "costal-notches",
+        "sternal-angle"
+      ],
+      "confusions": {
+        "sternal-angle": "胸骨角は、胸骨柄と胸骨体のつなぎ目の角です。光っているのは、胸骨の横の縁に並ぶ切れこみです。",
+        "clavicular-notch": "鎖骨切痕は、胸骨柄の上の角の切れこみです。光っているのは、胸骨の横の縁に並ぶ切れこみです。"
+      },
+      "generic": "肋骨切痕は、胸骨の横の縁に並ぶ切れこみです。"
+    }
+  ]
+}

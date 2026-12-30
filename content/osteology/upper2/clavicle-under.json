@@ -1,0 +1,380 @@
+{
+  "id": "clavicle-under",
+  "revision": 1,
+  "boneId": "clavicle",
+  "title": "鎖骨の下の面と、支える靱帯",
+  "minutes": 5,
+  "summary": "円錐靱帯結節・菱形靱帯線・肋鎖靱帯圧痕",
+  "goal": "鎖骨の下の面にある、靱帯の付く3つの所が分かる",
+  "targetIds": [
+    "conoid-tubercle",
+    "trapezoid-line",
+    "costoclavicular-ligament-impression"
+  ],
+  "contextIds": [
+    "sternal-end-of-clavicle",
+    "acromial-end-of-clavicle",
+    "coracoid-process"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側仙骨稜",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "median-sacral-crest",
+          "label": "正中仙骨稜"
+        },
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "intermediate-sacral-crest",
+          "label": "中間仙骨稜"
+        }
+      ],
+      "answer": "lateral-sacral-crest",
+      "why": "後仙骨孔より外側の縦の高まりが、外側仙骨稜です。",
+      "wrong": "正中仙骨稜は、後ろの面の、まん中の縦の高まりです。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sacrum",
+      "glow": [
+        "lateral-sacral-crest"
+      ]
+    },
+    {
+      "id": "under",
+      "kind": "intro",
+      "title": "上はなめらか、下はざらざら",
+      "cue": "鎖骨の上の面はなめらかです。下の面には靱帯が付くので、ざらざらしています。",
+      "scope": "single",
+      "view": "below",
+      "glow": []
+    },
+    {
+      "id": "conoid-tubercle",
+      "kind": "landmark",
+      "targetId": "conoid-tubercle",
+      "title": "目印1　円錐靱帯結節",
+      "cue": "肩に近い下の面の、後ろ寄りの高まりが「円錐靱帯結節」です。",
+      "memo": "円錐の形の靱帯が付く結節です。",
+      "more": [
+        "円錐靱帯は、肩甲骨の烏口突起とつながります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "conoid-tubercle"
+      ]
+    },
+    {
+      "id": "trapezoid-line",
+      "kind": "landmark",
+      "targetId": "trapezoid-line",
+      "title": "目印2　菱形靱帯線",
+      "cue": "そこから前の外へ走る線が「菱形靱帯線」です。",
+      "memo": "四角い菱形靱帯が付く線です。",
+      "more": [
+        "円錐靱帯と菱形靱帯を合わせて、烏口鎖骨靱帯といいます。切れると、鎖骨の外の端が上へはね上がります（肩鎖関節脱臼）。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "trapezoid-line"
+      ]
+    },
+    {
+      "id": "q-conoid-tubercle",
+      "kind": "question",
+      "label": "円錐靱帯結節",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trapezoid-line",
+          "label": "菱形靱帯線"
+        },
+        {
+          "id": "conoid-tubercle",
+          "label": "円錐靱帯結節"
+        }
+      ],
+      "answer": "conoid-tubercle",
+      "why": "外側の下の面の、後ろ寄りの高まりが、円錐靱帯結節です。",
+      "wrong": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "conoid-tubercle"
+      ]
+    },
+    {
+      "id": "q-trapezoid-line",
+      "kind": "question",
+      "label": "菱形靱帯線",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trapezoid-line",
+          "label": "菱形靱帯線"
+        },
+        {
+          "id": "conoid-tubercle",
+          "label": "円錐靱帯結節"
+        }
+      ],
+      "answer": "trapezoid-line",
+      "why": "円錐靱帯結節から前の外へ走る線が、菱形靱帯線です。",
+      "wrong": "円錐靱帯結節は、外側の下の面の、後ろ寄りの高まりです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "trapezoid-line"
+      ]
+    },
+    {
+      "id": "costoclavicular-ligament-impression",
+      "kind": "landmark",
+      "targetId": "costoclavicular-ligament-impression",
+      "title": "目印3　肋鎖靱帯圧痕",
+      "cue": "胸骨に近い下の面の、粗い所が「肋鎖靱帯圧痕」です。第1肋骨と結ぶ靱帯が付きます。",
+      "memo": "肋骨と鎖骨を結ぶ靱帯の跡です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "costoclavicular-ligament-impression"
+      ]
+    },
+    {
+      "id": "q-costoclavicular-ligament-impression",
+      "kind": "question",
+      "label": "肋鎖靱帯圧痕",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trapezoid-line",
+          "label": "菱形靱帯線"
+        },
+        {
+          "id": "conoid-tubercle",
+          "label": "円錐靱帯結節"
+        },
+        {
+          "id": "costoclavicular-ligament-impression",
+          "label": "肋鎖靱帯圧痕"
+        }
+      ],
+      "answer": "costoclavicular-ligament-impression",
+      "why": "胸骨端の近くの下の面の、粗い所が、肋鎖靱帯圧痕です。",
+      "wrong": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "costoclavicular-ligament-impression"
+      ]
+    },
+    {
+      "id": "f-partner",
+      "kind": "question",
+      "label": "円錐靱帯の相手",
+      "title": "考えてみよう",
+      "cue": "鎖骨を、下から見ています。",
+      "question": "円錐靱帯がつなぐ、肩甲骨の突起は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肩甲棘"
+        },
+        {
+          "id": "b",
+          "label": "肩峰"
+        },
+        {
+          "id": "c",
+          "label": "烏口突起"
+        }
+      ],
+      "answer": "c",
+      "why": "烏口突起と鎖骨を結び、肩甲骨を吊っています。",
+      "wrong": "肩峰は、鎖骨の肩峰端と関節をつくります。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "glow": [
+        "conoid-tubercle"
+      ]
+    },
+    {
+      "id": "know-fracture",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "転んで手や肩をつくと、鎖骨は細いまん中で折れやすい骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "f-fracture",
+      "kind": "question",
+      "label": "鎖骨の骨折",
+      "title": "考えてみよう",
+      "cue": "鎖骨を、前から見ています。",
+      "question": "鎖骨が折れやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "まん中の1/3"
+        },
+        {
+          "id": "b",
+          "label": "肩峰端"
+        },
+        {
+          "id": "c",
+          "label": "胸骨端"
+        }
+      ],
+      "answer": "a",
+      "why": "細くて曲がりの変わる、まん中の1/3で多く折れます。",
+      "wrong": "両端は、靱帯で強く留められています。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "name-conoid-tubercle",
+        "find-trapezoid-line",
+        "name-costoclavicular-ligament-impression"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩の側に円錐靱帯結節と菱形靱帯線、胸の側に肋鎖靱帯圧痕。どれも下の面にある。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "conoid-tubercle",
+        "trapezoid-line",
+        "costoclavicular-ligament-impression"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-conoid-tubercle",
+      "kind": "locate",
+      "targetId": "conoid-tubercle",
+      "view": "back",
+      "practiceViews": [
+        "below",
+        "backLeft"
+      ],
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外側の下の面の、後ろ寄りの高まりです。",
+      "feedback": "外側の下の面の、後ろ寄りの高まりが、円錐靱帯結節です。",
+      "choices": [
+        "trapezoid-line",
+        "costoclavicular-ligament-impression",
+        "conoid-tubercle"
+      ],
+      "confusions": {
+        "trapezoid-line": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。光っているのは、外側の下の面の、後ろ寄りの高まりです。",
+        "costoclavicular-ligament-impression": "肋鎖靱帯圧痕は、胸骨端の近くの下の面の、粗い所です。光っているのは、外側の下の面の、後ろ寄りの高まりです。"
+      },
+      "generic": "円錐靱帯結節は、外側の下の面の、後ろ寄りの高まりです。"
+    },
+    {
+      "id": "find-trapezoid-line",
+      "kind": "point",
+      "targetId": "trapezoid-line",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "hint": "さがすのは、円錐靱帯結節から前の外へ走る線です。",
+      "feedback": "円錐靱帯結節から前の外へ走る線が、菱形靱帯線です。",
+      "confusions": {
+        "conoid-tubercle": "そこは円錐靱帯結節です。菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。",
+        "costoclavicular-ligament-impression": "そこは肋鎖靱帯圧痕です。菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。"
+      },
+      "generic": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。"
+    },
+    {
+      "id": "name-costoclavicular-ligament-impression",
+      "kind": "locate",
+      "targetId": "costoclavicular-ligament-impression",
+      "view": "below",
+      "practiceViews": [
+        "back"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、胸骨端の近くの下の面の、粗い所です。",
+      "feedback": "胸骨端の近くの下の面の、粗い所が、肋鎖靱帯圧痕です。",
+      "choices": [
+        "trapezoid-line",
+        "conoid-tubercle",
+        "costoclavicular-ligament-impression"
+      ],
+      "confusions": {
+        "trapezoid-line": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。光っているのは、胸骨端の近くの下の面の、粗い所です。",
+        "conoid-tubercle": "円錐靱帯結節は、外側の下の面の、後ろ寄りの高まりです。光っているのは、胸骨端の近くの下の面の、粗い所です。"
+      },
+      "generic": "肋鎖靱帯圧痕は、胸骨端の近くの下の面の、粗い所です。"
+    }
+  ]
+}

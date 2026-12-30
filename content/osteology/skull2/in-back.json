@@ -1,0 +1,607 @@
+{
+  "id": "skull-in-back",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る④　耳の骨の山",
+  "minutes": 7,
+  "summary": "錐体・弓状隆起・内耳孔・弓下窩・舌下神経管",
+  "goal": "側頭骨の錐体と、その中の耳、内耳孔を通る神経が分かる",
+  "targetIds": [
+    "petrous-part-of-temporal-bone",
+    "arcuate-eminence",
+    "internal-acoustic-opening",
+    "subarcuate-fossa",
+    "hypoglossal-canal"
+  ],
+  "contextIds": [
+    "temporal-bone",
+    "jugular-foramen",
+    "foramen-magnum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：卵円孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-rotundum",
+          "label": "正円孔"
+        },
+        {
+          "id": "greater-wing-of-sphenoid",
+          "label": "大翼"
+        },
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        }
+      ],
+      "answer": "foramen-ovale",
+      "why": "正円孔の後ろの外側の、楕円の孔が、卵円孔です。",
+      "wrong": "大翼は、中頭蓋窩の床をつくる、大きな翼です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-ovale"
+      ]
+    },
+    {
+      "id": "petrous-part-of-temporal-bone",
+      "kind": "landmark",
+      "targetId": "petrous-part-of-temporal-bone",
+      "title": "目印1　錐体",
+      "cue": "中の段と後ろの段を分ける、ななめの山が「錐体」です。中に、内耳と中耳が入っています。",
+      "memo": "きり（錐）のように、先のとがった形です。",
+      "more": [
+        "体の中で、いちばんかたい骨といわれます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "petrous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "arcuate-eminence",
+      "kind": "landmark",
+      "targetId": "arcuate-eminence",
+      "title": "目印2　弓状隆起",
+      "cue": "錐体の前の面の、中ほどの高まりが「弓状隆起」です。",
+      "memo": "中の半規管が、弓の形に盛り上げています。",
+      "more": [
+        "半規管は、頭の回転を感じる器官です。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "arcuate-eminence"
+      ]
+    },
+    {
+      "id": "q-petrous-part-of-temporal-bone",
+      "kind": "question",
+      "label": "錐体",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        },
+        {
+          "id": "petrous-part-of-temporal-bone",
+          "label": "錐体"
+        },
+        {
+          "id": "trigeminal-impression",
+          "label": "三叉神経圧痕"
+        }
+      ],
+      "answer": "petrous-part-of-temporal-bone",
+      "why": "ななめに突き出す、三角の柱が、錐体です。",
+      "wrong": "三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "petrous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "q-arcuate-eminence",
+      "kind": "question",
+      "label": "弓状隆起",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trigeminal-impression",
+          "label": "三叉神経圧痕"
+        },
+        {
+          "id": "petrous-part-of-temporal-bone",
+          "label": "錐体"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        }
+      ],
+      "answer": "arcuate-eminence",
+      "why": "錐体の前の面の、中ほどの高まりが、弓状隆起です。",
+      "wrong": "三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "arcuate-eminence"
+      ]
+    },
+    {
+      "id": "internal-acoustic-opening",
+      "kind": "landmark",
+      "targetId": "internal-acoustic-opening",
+      "title": "目印3　内耳孔",
+      "cue": "錐体の後ろの面の孔が「内耳孔」です。聞こえと平衡の内耳神経と、顔面神経が入ります。",
+      "memo": "外が外耳孔、中が内耳孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "subarcuate-fossa",
+      "kind": "landmark",
+      "targetId": "subarcuate-fossa",
+      "title": "目印4　弓下窩",
+      "cue": "内耳孔の上の外側の、浅いくぼみが「弓下窩」です。",
+      "memo": "半規管の弓の、下の窩です。",
+      "more": [
+        "子どもでは深く、大人では目立たなくなります。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "glow": [
+        "subarcuate-fossa"
+      ]
+    },
+    {
+      "id": "q-internal-acoustic-opening",
+      "kind": "question",
+      "label": "内耳孔",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subarcuate-fossa",
+          "label": "弓下窩"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        }
+      ],
+      "answer": "internal-acoustic-opening",
+      "why": "錐体の後ろの面の孔が、内耳孔です。",
+      "wrong": "弓下窩は、内耳孔の上の外側の、浅いくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "q-subarcuate-fossa",
+      "kind": "question",
+      "label": "弓下窩",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        },
+        {
+          "id": "subarcuate-fossa",
+          "label": "弓下窩"
+        }
+      ],
+      "answer": "subarcuate-fossa",
+      "why": "内耳孔の上の外側の、浅いくぼみが、弓下窩です。",
+      "wrong": "内耳孔は、錐体の後ろの面の孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "glow": [
+        "subarcuate-fossa"
+      ]
+    },
+    {
+      "id": "f-nerves",
+      "kind": "question",
+      "label": "内耳孔の神経",
+      "title": "考えてみよう",
+      "cue": "錐体の後ろの面を見ています。",
+      "question": "内耳神経と一緒に入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顔面神経"
+        },
+        {
+          "id": "b",
+          "label": "迷走神経"
+        },
+        {
+          "id": "c",
+          "label": "三叉神経"
+        }
+      ],
+      "answer": "a",
+      "why": "顔面神経です。錐体の中を通り、茎乳突孔から出ます。",
+      "wrong": "迷走神経は、頚静脈孔から出ます。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "f-sleep",
+      "kind": "question",
+      "label": "錐体の中",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "錐体の中にあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "副鼻腔"
+        },
+        {
+          "id": "b",
+          "label": "下垂体"
+        },
+        {
+          "id": "c",
+          "label": "内耳"
+        }
+      ],
+      "answer": "c",
+      "why": "聞こえと平衡の内耳が、かたい骨に守られています。",
+      "wrong": "下垂体は、トルコ鞍に入ります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "petrous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "hypoglossal-canal",
+      "kind": "landmark",
+      "targetId": "hypoglossal-canal",
+      "title": "目印5　舌下神経管",
+      "cue": "大後頭孔のふちの、すぐ外側の孔が「舌下神経管」です。舌を動かす、舌下神経が通ります。",
+      "memo": "舌の下の神経の管です。",
+      "more": [
+        "外から見ると、後頭顆の付け根にかくれています。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypoglossal-canal",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "glow": [
+        "hypoglossal-canal"
+      ]
+    },
+    {
+      "id": "q-hypoglossal-canal",
+      "kind": "question",
+      "label": "舌下神経管",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subarcuate-fossa",
+          "label": "弓下窩"
+        },
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        },
+        {
+          "id": "hypoglossal-canal",
+          "label": "舌下神経管"
+        }
+      ],
+      "answer": "hypoglossal-canal",
+      "why": "大後頭孔のふちの、すぐ外側の孔が、舌下神経管です。",
+      "wrong": "弓下窩は、内耳孔の上の外側の、浅いくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypoglossal-canal",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "glow": [
+        "hypoglossal-canal"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [],
+      "checks": [
+        "name-petrous-part-of-temporal-bone",
+        "find-arcuate-eminence",
+        "find-internal-acoustic-opening",
+        "name-subarcuate-fossa",
+        "name-hypoglossal-canal"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "ななめの山が錐体で、中に耳がある。前の面に弓状隆起、後ろの面に内耳孔と弓下窩。大後頭孔のわきに舌下神経管。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "subarcuate-fossa",
+        "hypoglossal-canal"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-petrous-part-of-temporal-bone",
+      "kind": "locate",
+      "targetId": "petrous-part-of-temporal-bone",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、ななめに突き出す、三角の柱です。",
+      "feedback": "ななめに突き出す、三角の柱が、錐体です。",
+      "choices": [
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "petrous-part-of-temporal-bone"
+      ],
+      "confusions": {
+        "arcuate-eminence": "弓状隆起は、錐体の前の面の、中ほどの高まりです。光っているのは、ななめに突き出す、三角の柱です。",
+        "internal-acoustic-opening": "内耳孔は、錐体の後ろの面の孔です。光っているのは、ななめに突き出す、三角の柱です。"
+      },
+      "generic": "錐体は、ななめに突き出す、三角の柱です。"
+    },
+    {
+      "id": "find-arcuate-eminence",
+      "kind": "point",
+      "targetId": "arcuate-eminence",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "hint": "さがすのは、錐体の前の面の、中ほどの高まりです。",
+      "feedback": "錐体の前の面の、中ほどの高まりが、弓状隆起です。",
+      "confusions": {
+        "petrous-part-of-temporal-bone": "そこは錐体です。弓状隆起は、錐体の前の面の、中ほどの高まりです。",
+        "internal-acoustic-opening": "そこは内耳孔です。弓状隆起は、錐体の前の面の、中ほどの高まりです。"
+      },
+      "generic": "弓状隆起は、錐体の前の面の、中ほどの高まりです。"
+    },
+    {
+      "id": "find-internal-acoustic-opening",
+      "kind": "point",
+      "targetId": "internal-acoustic-opening",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "hint": "さがすのは、錐体の後ろの面の孔です。",
+      "feedback": "錐体の後ろの面の孔が、内耳孔です。",
+      "confusions": {
+        "arcuate-eminence": "そこは弓状隆起です。内耳孔は、錐体の後ろの面の孔です。",
+        "subarcuate-fossa": "そこは弓下窩です。内耳孔は、錐体の後ろの面の孔です。"
+      },
+      "generic": "内耳孔は、錐体の後ろの面の孔です。"
+    },
+    {
+      "id": "name-subarcuate-fossa",
+      "kind": "locate",
+      "targetId": "subarcuate-fossa",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、内耳孔の上の外側の、浅いくぼみです。",
+      "feedback": "内耳孔の上の外側の、浅いくぼみが、弓下窩です。",
+      "choices": [
+        "hypoglossal-canal",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "confusions": {
+        "internal-acoustic-opening": "内耳孔は、錐体の後ろの面の孔です。光っているのは、内耳孔の上の外側の、浅いくぼみです。",
+        "hypoglossal-canal": "舌下神経管は、大後頭孔のふちの、すぐ外側の孔です。光っているのは、内耳孔の上の外側の、浅いくぼみです。"
+      },
+      "generic": "弓下窩は、内耳孔の上の外側の、浅いくぼみです。"
+    },
+    {
+      "id": "name-hypoglossal-canal",
+      "kind": "locate",
+      "targetId": "hypoglossal-canal",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "hypoglossal-canal",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、大後頭孔のふちの、すぐ外側の孔です。",
+      "feedback": "大後頭孔のふちの、すぐ外側の孔が、舌下神経管です。",
+      "choices": [
+        "subarcuate-fossa",
+        "hypoglossal-canal",
+        "internal-acoustic-opening"
+      ],
+      "confusions": {
+        "subarcuate-fossa": "弓下窩は、内耳孔の上の外側の、浅いくぼみです。光っているのは、大後頭孔のふちの、すぐ外側の孔です。",
+        "internal-acoustic-opening": "内耳孔は、錐体の後ろの面の孔です。光っているのは、大後頭孔のふちの、すぐ外側の孔です。"
+      },
+      "generic": "舌下神経管は、大後頭孔のふちの、すぐ外側の孔です。"
+    }
+  ]
+}

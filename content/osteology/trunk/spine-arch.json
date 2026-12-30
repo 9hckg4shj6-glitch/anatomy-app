@@ -1,0 +1,380 @@
+{
+  "id": "spine-arch",
+  "bones": [
+    "lumbar-vertebrae"
+  ],
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "title": "椎弓根と椎弓板、神経の出口",
+  "minutes": 6,
+  "summary": "椎弓の2つの部分と椎間孔",
+  "goal": "椎弓を椎弓根と椎弓板に分けて見られ、脊髄神経が出る椎間孔のでき方が分かる",
+  "targetIds": [
+    "pedicle-of-vertebral-arch",
+    "lamina-of-vertebral-arch",
+    "inferior-vertebral-notch",
+    "intervertebral-foramen"
+  ],
+  "contextIds": [
+    "vertebral-foramen",
+    "vertebral-body",
+    "vertebral-arch",
+    "intervertebral-disc",
+    "superior-vertebral-notch"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：椎孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "vertebral-arch",
+          "label": "椎弓"
+        },
+        {
+          "id": "vertebral-foramen",
+          "label": "椎孔"
+        },
+        {
+          "id": "vertebral-body",
+          "label": "椎体"
+        }
+      ],
+      "answer": "vertebral-foramen",
+      "why": "椎体と椎弓が囲む孔が、椎孔です。",
+      "wrong": "椎体は、前にある、円柱の形の部分です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "vertebral-foramen"
+      ]
+    },
+    {
+      "id": "where",
+      "kind": "intro",
+      "title": "椎弓を、2つに分ける",
+      "cue": "椎体の後ろの椎弓は、根もとと板の2つに分けて呼びます。第3腰椎で見ます。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "vertebral-arch"
+      ]
+    },
+    {
+      "id": "pedicle-of-vertebral-arch",
+      "kind": "landmark",
+      "targetId": "pedicle-of-vertebral-arch",
+      "title": "目印1　椎弓根",
+      "cue": "椎体につながる、太い根もとが「椎弓根」です。左右に1本ずつあります。",
+      "memo": "弓の根もとだから、椎弓根。",
+      "more": [
+        "背骨の手術で、骨を留めるねじを入れる所です。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "pedicle-of-vertebral-arch"
+      ]
+    },
+    {
+      "id": "lamina-of-vertebral-arch",
+      "kind": "landmark",
+      "targetId": "lamina-of-vertebral-arch",
+      "title": "目印2　椎弓板",
+      "cue": "椎弓根から後ろへ続く、平たい板が「椎弓板」です。左右が合わさり、棘突起になります。",
+      "memo": "弓の板の部分だから、椎弓板。",
+      "more": [
+        "脊柱管を広げる手術では、ここを切り取ります。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "lamina-of-vertebral-arch"
+      ]
+    },
+    {
+      "id": "q-pedicle-of-vertebral-arch",
+      "kind": "question",
+      "label": "椎弓根",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pedicle-of-vertebral-arch",
+          "label": "椎弓根"
+        },
+        {
+          "id": "lamina-of-vertebral-arch",
+          "label": "椎弓板"
+        }
+      ],
+      "answer": "pedicle-of-vertebral-arch",
+      "why": "椎弓のうち、椎体につながる太い根もとが、椎弓根です。",
+      "wrong": "椎弓板は、椎弓のうち、後ろの板の部分です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "pedicle-of-vertebral-arch"
+      ]
+    },
+    {
+      "id": "q-lamina-of-vertebral-arch",
+      "kind": "question",
+      "label": "椎弓板",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lamina-of-vertebral-arch",
+          "label": "椎弓板"
+        },
+        {
+          "id": "pedicle-of-vertebral-arch",
+          "label": "椎弓根"
+        }
+      ],
+      "answer": "lamina-of-vertebral-arch",
+      "why": "椎弓のうち、後ろの板の部分が、椎弓板です。",
+      "wrong": "椎弓根は、椎弓のうち、椎体につながる太い根もとです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lamina-of-vertebral-arch"
+      ]
+    },
+    {
+      "id": "inferior-vertebral-notch",
+      "kind": "landmark",
+      "targetId": "inferior-vertebral-notch",
+      "title": "目印3　下椎切痕",
+      "cue": "椎弓根の下の深いくぼみが「下椎切痕」です。上にも浅い「上椎切痕」があります。",
+      "memo": "椎弓根の上と下がえぐれている、と見ます。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "inferior-vertebral-notch"
+      ],
+      "alt": [
+        {
+          "id": "up",
+          "label": "上椎切痕を見る",
+          "view": "right",
+          "glow": [
+            "superior-vertebral-notch"
+          ],
+          "cue": "椎弓根の上のくぼみは、浅めです。",
+          "termId": "superior-vertebral-notch"
+        }
+      ]
+    },
+    {
+      "id": "intervertebral-foramen",
+      "kind": "landmark",
+      "targetId": "intervertebral-foramen",
+      "title": "目印4　椎間孔",
+      "cue": "上の骨の下椎切痕と、下の骨の上椎切痕が合わさると「椎間孔」になります。脊髄神経の出口です。",
+      "memo": "椎骨と椎骨の間の孔だから、椎間孔。",
+      "more": [
+        "前には椎間円板があります。椎間円板の中身がはみ出すと、ここを通る神経を押して、足のしびれや痛みが出ます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "lumbar-vertebrae",
+      "closeUp": [
+        "intervertebral-foramen"
+      ],
+      "glow": [
+        "intervertebral-foramen"
+      ]
+    },
+    {
+      "id": "q-inferior-vertebral-notch",
+      "kind": "question",
+      "label": "下椎切痕",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intervertebral-foramen",
+          "label": "椎間孔"
+        },
+        {
+          "id": "superior-vertebral-notch",
+          "label": "上椎切痕"
+        },
+        {
+          "id": "inferior-vertebral-notch",
+          "label": "下椎切痕"
+        }
+      ],
+      "answer": "inferior-vertebral-notch",
+      "why": "椎弓根の下の、深いくぼみが、下椎切痕です。",
+      "wrong": "椎間孔は、上下の椎骨の間に、横へ開く孔です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "inferior-vertebral-notch"
+      ]
+    },
+    {
+      "id": "f-nerve-exit",
+      "kind": "question",
+      "label": "脊髄神経",
+      "title": "考えてみよう",
+      "cue": "腰椎を、横から見ています。",
+      "question": "椎間孔から出ていくのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎骨動脈"
+        },
+        {
+          "id": "b",
+          "label": "脊髄神経"
+        },
+        {
+          "id": "c",
+          "label": "脊髄"
+        }
+      ],
+      "answer": "b",
+      "why": "脊髄から分かれた脊髄神経が出ます。",
+      "wrong": "脊髄は、脊柱管の中を通ります。",
+      "scope": "single",
+      "view": "right",
+      "bone": "lumbar-vertebrae",
+      "closeUp": [
+        "intervertebral-foramen"
+      ],
+      "glow": [
+        "intervertebral-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "checks": [
+        "name-pedicle-of-vertebral-arch",
+        "find-lamina-of-vertebral-arch",
+        "find-inferior-vertebral-notch",
+        "name-intervertebral-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "椎弓は、椎弓根（根もと）と椎弓板（板）。上下の切痕が合わさった椎間孔から、脊髄神経が出る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "pedicle-of-vertebral-arch",
+        "lamina-of-vertebral-arch",
+        "inferior-vertebral-notch",
+        "intervertebral-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-pedicle-of-vertebral-arch",
+      "kind": "locate",
+      "targetId": "pedicle-of-vertebral-arch",
+      "bone": "third-lumbar-vertebra",
+      "view": "above",
+      "practiceViews": [
+        "left",
+        "right"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、椎弓のうち、椎体につながる太い根もとです。",
+      "feedback": "椎弓のうち、椎体につながる太い根もとが、椎弓根です。",
+      "choices": [
+        "inferior-vertebral-notch",
+        "lamina-of-vertebral-arch",
+        "pedicle-of-vertebral-arch"
+      ],
+      "confusions": {
+        "lamina-of-vertebral-arch": "椎弓板は、椎弓のうち、後ろの板の部分です。光っているのは、椎弓のうち、椎体につながる太い根もとです。",
+        "inferior-vertebral-notch": "下椎切痕は、椎弓根の下の、深いくぼみです。光っているのは、椎弓のうち、椎体につながる太い根もとです。"
+      },
+      "generic": "椎弓根は、椎弓のうち、椎体につながる太い根もとです。"
+    },
+    {
+      "id": "find-lamina-of-vertebral-arch",
+      "kind": "point",
+      "targetId": "lamina-of-vertebral-arch",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "backLeft"
+      ],
+      "hint": "さがすのは、椎弓のうち、後ろの板の部分です。",
+      "feedback": "椎弓のうち、後ろの板の部分が、椎弓板です。",
+      "confusions": {
+        "pedicle-of-vertebral-arch": "そこは椎弓根です。椎弓板は、椎弓のうち、後ろの板の部分です。",
+        "inferior-vertebral-notch": "そこは下椎切痕です。椎弓板は、椎弓のうち、後ろの板の部分です。"
+      },
+      "generic": "椎弓板は、椎弓のうち、後ろの板の部分です。"
+    },
+    {
+      "id": "find-inferior-vertebral-notch",
+      "kind": "point",
+      "targetId": "inferior-vertebral-notch",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "practiceViews": [
+        "left",
+        "right"
+      ],
+      "hint": "さがすのは、椎弓根の下の、深いくぼみです。",
+      "feedback": "椎弓根の下の、深いくぼみが、下椎切痕です。",
+      "confusions": {
+        "lamina-of-vertebral-arch": "そこは椎弓板です。下椎切痕は、椎弓根の下の、深いくぼみです。",
+        "intervertebral-foramen": "そこは椎間孔です。下椎切痕は、椎弓根の下の、深いくぼみです。"
+      },
+      "generic": "下椎切痕は、椎弓根の下の、深いくぼみです。"
+    },
+    {
+      "id": "name-intervertebral-foramen",
+      "kind": "locate",
+      "targetId": "intervertebral-foramen",
+      "view": "right",
+      "practiceViews": [
+        "backRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上下の椎骨の間に、横へ開く孔です。",
+      "feedback": "上下の椎骨の間に、横へ開く孔が、椎間孔です。",
+      "choices": [
+        "inferior-vertebral-notch",
+        "lamina-of-vertebral-arch",
+        "intervertebral-foramen"
+      ],
+      "confusions": {
+        "inferior-vertebral-notch": "下椎切痕は、椎弓根の下の、深いくぼみです。光っているのは、上下の椎骨の間に、横へ開く孔です。",
+        "lamina-of-vertebral-arch": "椎弓板は、椎弓のうち、後ろの板の部分です。光っているのは、上下の椎骨の間に、横へ開く孔です。"
+      },
+      "generic": "椎間孔は、上下の椎骨の間に、横へ開く孔です。"
+    }
+  ]
+}

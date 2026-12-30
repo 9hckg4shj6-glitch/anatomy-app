@@ -1,0 +1,427 @@
+{
+  "id": "skull-face-holes",
+  "revision": 1,
+  "boneId": "skull",
+  "title": "顔に開く3つの孔と、三叉神経",
+  "minutes": 5,
+  "summary": "眼窩上孔・眼窩下孔・眼窩下縁",
+  "goal": "顔の感覚を伝える三叉神経の、3つの出口が分かる",
+  "targetIds": [
+    "supra-orbital-foramen",
+    "infra-orbital-margin",
+    "infra-orbital-foramen"
+  ],
+  "contextIds": [
+    "mental-foramen",
+    "orbit"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下項線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pharyngeal-tubercle",
+          "label": "咽頭結節"
+        },
+        {
+          "id": "inferior-nuchal-line",
+          "label": "下項線"
+        },
+        {
+          "id": "superior-nuchal-line",
+          "label": "上項線"
+        }
+      ],
+      "answer": "inferior-nuchal-line",
+      "why": "上項線の下を平行に走る線が、下項線です。",
+      "wrong": "上項線は、外後頭隆起から左右へのびる線です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "inferior-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "inferior-nuchal-line"
+      ],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      }
+    },
+    {
+      "id": "supra-orbital-foramen",
+      "kind": "landmark",
+      "targetId": "supra-orbital-foramen",
+      "title": "目印1　眼窩上孔",
+      "cue": "眼窩の上のふちの、内側寄りの孔が「眼窩上孔」です。ひたいの感覚の神経が出ます。",
+      "memo": "眼窩の上の孔です。",
+      "touch": "まゆの内側寄りで、ふちの小さなくぼみをさがしましょう。",
+      "more": [
+        "孔にならず、切れこみ（眼窩上切痕）の人も多くいます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "supra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "infra-orbital-margin",
+      "kind": "landmark",
+      "targetId": "infra-orbital-margin",
+      "title": "目印2　眼窩下縁",
+      "cue": "眼窩の入り口の、下のふちが「眼窩下縁」です。外側は頬骨、内側は上顎骨です。",
+      "memo": "眼窩の、下の縁です。",
+      "touch": "目の下の、骨のふちを指でなぞりましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-margin"
+      ]
+    },
+    {
+      "id": "infra-orbital-foramen",
+      "kind": "landmark",
+      "targetId": "infra-orbital-foramen",
+      "title": "目印3　眼窩下孔",
+      "cue": "そのすぐ下の孔が「眼窩下孔」です。頬・鼻の横・上唇の感覚の神経が出ます。",
+      "memo": "眼窩の下の孔です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "q-supra-orbital-foramen",
+      "kind": "question",
+      "label": "眼窩上孔",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infra-orbital-margin",
+          "label": "眼窩下縁"
+        },
+        {
+          "id": "infra-orbital-foramen",
+          "label": "眼窩下孔"
+        },
+        {
+          "id": "supra-orbital-foramen",
+          "label": "眼窩上孔"
+        }
+      ],
+      "answer": "supra-orbital-foramen",
+      "why": "眼窩の上のふちの、内側寄りの孔が、眼窩上孔です。",
+      "wrong": "眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "supra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "q-infra-orbital-margin",
+      "kind": "question",
+      "label": "眼窩下縁",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infra-orbital-foramen",
+          "label": "眼窩下孔"
+        },
+        {
+          "id": "supra-orbital-foramen",
+          "label": "眼窩上孔"
+        },
+        {
+          "id": "infra-orbital-margin",
+          "label": "眼窩下縁"
+        }
+      ],
+      "answer": "infra-orbital-margin",
+      "why": "眼窩の入り口の、下のふちが、眼窩下縁です。",
+      "wrong": "眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-margin"
+      ]
+    },
+    {
+      "id": "q-infra-orbital-foramen",
+      "kind": "question",
+      "label": "眼窩下孔",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infra-orbital-foramen",
+          "label": "眼窩下孔"
+        },
+        {
+          "id": "supra-orbital-foramen",
+          "label": "眼窩上孔"
+        },
+        {
+          "id": "infra-orbital-margin",
+          "label": "眼窩下縁"
+        }
+      ],
+      "answer": "infra-orbital-foramen",
+      "why": "眼窩の下のふちの、すぐ下の孔が、眼窩下孔です。",
+      "wrong": "眼窩下縁は、眼窩の入り口の、下のふちです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "line",
+      "kind": "shape",
+      "title": "3つの孔は、縦に並ぶ",
+      "cue": "眼窩上孔・眼窩下孔・オトガイ孔は、ほぼ縦の1列です。三叉神経の3本の枝が、1つずつ出ます。",
+      "memo": "上から、ひたい・頬・あご。",
+      "more": [
+        "上から第1の眼神経、第2の上顎神経、第3の下顎神経の枝です。医師は、ここを軽く押して痛みを調べます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "mental-foramen"
+      ],
+      "glow": [
+        "supra-orbital-foramen",
+        "infra-orbital-foramen",
+        "mental-foramen"
+      ]
+    },
+    {
+      "id": "f-v2",
+      "kind": "question",
+      "label": "眼窩下孔の神経",
+      "title": "考えてみよう",
+      "cue": "顔の骨を、前から見ています。",
+      "question": "ここの神経が伝える感覚は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "下唇とあご"
+        },
+        {
+          "id": "b",
+          "label": "頬と上唇"
+        },
+        {
+          "id": "c",
+          "label": "ひたい"
+        }
+      ],
+      "answer": "b",
+      "why": "眼窩下神経が、頬・鼻の横・上唇の感覚を伝えます。",
+      "wrong": "ひたいは眼窩上孔、下唇とあごはオトガイ孔です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "mental-foramen"
+      ],
+      "glow": [
+        "infra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "f-v",
+      "kind": "question",
+      "label": "顔の感覚の神経",
+      "title": "考えてみよう",
+      "cue": "顔の骨を、前から見ています。",
+      "question": "顔の感覚を伝える神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下神経"
+        },
+        {
+          "id": "b",
+          "label": "顔面神経"
+        },
+        {
+          "id": "c",
+          "label": "三叉神経"
+        }
+      ],
+      "answer": "c",
+      "why": "三叉神経です。3本の枝が、顔を3段に分けて受け持ちます。",
+      "wrong": "顔面神経は、表情の筋を動かす神経です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "mental-foramen"
+      ],
+      "glow": [
+        "supra-orbital-foramen",
+        "infra-orbital-foramen",
+        "mental-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-supra-orbital-foramen",
+        "find-infra-orbital-margin",
+        "find-infra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "眼窩上孔・眼窩下孔・オトガイ孔が縦に並び、三叉神経の3本の枝が出る。眼窩下縁は、頬骨と上顎骨がつくる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-supra-orbital-foramen",
+      "kind": "locate",
+      "targetId": "supra-orbital-foramen",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、眼窩の上のふちの、内側寄りの孔です。",
+      "feedback": "眼窩の上のふちの、内側寄りの孔が、眼窩上孔です。",
+      "choices": [
+        "infra-orbital-margin",
+        "supra-orbital-foramen",
+        "infra-orbital-foramen"
+      ],
+      "confusions": {
+        "infra-orbital-margin": "眼窩下縁は、眼窩の入り口の、下のふちです。光っているのは、眼窩の上のふちの、内側寄りの孔です。",
+        "infra-orbital-foramen": "眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。光っているのは、眼窩の上のふちの、内側寄りの孔です。"
+      },
+      "generic": "眼窩上孔は、眼窩の上のふちの、内側寄りの孔です。"
+    },
+    {
+      "id": "find-infra-orbital-margin",
+      "kind": "point",
+      "targetId": "infra-orbital-margin",
+      "bone": "skull",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "above"
+      ],
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "hint": "さがすのは、眼窩の入り口の、下のふちです。",
+      "feedback": "眼窩の入り口の、下のふちが、眼窩下縁です。",
+      "confusions": {
+        "supra-orbital-foramen": "そこは眼窩上孔です。眼窩下縁は、眼窩の入り口の、下のふちです。",
+        "infra-orbital-foramen": "そこは眼窩下孔です。眼窩下縁は、眼窩の入り口の、下のふちです。"
+      },
+      "generic": "眼窩下縁は、眼窩の入り口の、下のふちです。"
+    },
+    {
+      "id": "find-infra-orbital-foramen",
+      "kind": "point",
+      "targetId": "infra-orbital-foramen",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "hint": "さがすのは、眼窩の下のふちの、すぐ下の孔です。",
+      "feedback": "眼窩の下のふちの、すぐ下の孔が、眼窩下孔です。",
+      "confusions": {
+        "infra-orbital-margin": "そこは眼窩下縁です。眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。",
+        "supra-orbital-foramen": "そこは眼窩上孔です。眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。"
+      },
+      "generic": "眼窩下孔は、眼窩の下のふちの、すぐ下の孔です。"
+    }
+  ]
+}

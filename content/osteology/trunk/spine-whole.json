@@ -1,0 +1,348 @@
+{
+  "id": "spine-whole",
+  "primer": true,
+  "bones": [
+    "third-lumbar-vertebra",
+    "skull",
+    "sacrum"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "脊柱の数と曲がりと、中の通り道",
+  "minutes": 6,
+  "summary": "7・12・5個、S字の弯曲、脊柱管",
+  "goal": "椎骨の数と脊柱の曲がり、脊髄の通り道と終わる高さが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "vertebral-column",
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae",
+    "sacrum",
+    "coccyx",
+    "third-lumbar-vertebra",
+    "skull",
+    "vertebral-canal",
+    "spinal-cord",
+    "vertebral-foramen",
+    "sacral-hiatus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肘頭窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "olecranon-fossa",
+          "label": "肘頭窩"
+        },
+        {
+          "id": "head-of-humerus",
+          "label": "上腕骨頭"
+        }
+      ],
+      "answer": "olecranon-fossa",
+      "why": "後ろの面の深いくぼみが、肘頭窩です。",
+      "wrong": "上腕骨頭は、上の端の丸い頭です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "humerus",
+      "closeUp": [
+        "olecranon-fossa",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus"
+      ],
+      "glow": [
+        "olecranon-fossa"
+      ]
+    },
+    {
+      "id": "count",
+      "kind": "shape",
+      "title": "椎骨の数",
+      "cue": "首の頚椎は7個、胸の胸椎は12個、腰の腰椎は5個です。合わせて24個が、別々の骨です。",
+      "memo": "朝7時・昼12時・夕方5時の食事、と覚えます。",
+      "more": [
+        "その下に、5個がくっついた仙骨と、3〜5個がくっついた尾骨が続きます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "thoracic-vertebrae"
+      ],
+      "alt": [
+        {
+          "id": "c",
+          "label": "頚椎を光らせる",
+          "glow": [
+            "cervical-vertebrae"
+          ],
+          "cue": "首の7個です。",
+          "termId": "cervical-vertebrae"
+        },
+        {
+          "id": "l",
+          "label": "腰椎を光らせる",
+          "glow": [
+            "lumbar-vertebrae"
+          ],
+          "cue": "腰の5個です。下ほど大きくなります。",
+          "termId": "lumbar-vertebrae"
+        }
+      ]
+    },
+    {
+      "id": "f-count-t",
+      "kind": "question",
+      "label": "胸椎の数",
+      "title": "考えてみよう",
+      "cue": "光っているのは胸椎です。",
+      "question": "胸椎は、何個？",
+      "options": [
+        {
+          "id": "a",
+          "label": "5個"
+        },
+        {
+          "id": "b",
+          "label": "12個"
+        },
+        {
+          "id": "c",
+          "label": "7個"
+        }
+      ],
+      "answer": "b",
+      "why": "胸椎は12個で、12対の肋骨が付きます。",
+      "wrong": "7個は頚椎、5個は腰椎です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "thoracic-vertebrae"
+      ]
+    },
+    {
+      "id": "curve",
+      "kind": "shape",
+      "title": "S字の曲がり",
+      "cue": "横から見ると、首と腰は前へ、胸と仙骨は後ろへふくらみます。このS字が、歩くときのゆれをやわらげます。",
+      "memo": "前へふくらむのは、首と腰の2か所です。",
+      "more": [
+        "前へのふくらみを前弯、後ろへのふくらみを後弯といいます。赤ちゃんの脊柱は後弯だけで、首がすわると首の前弯が、立って歩くと腰の前弯ができます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "cervical-vertebrae",
+        "lumbar-vertebrae"
+      ]
+    },
+    {
+      "id": "f-curve",
+      "kind": "question",
+      "label": "腰の曲がり",
+      "title": "考えてみよう",
+      "cue": "脊柱を、右から見ています。",
+      "question": "腰は、どちらへふくらむ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろ"
+        },
+        {
+          "id": "b",
+          "label": "前"
+        }
+      ],
+      "answer": "b",
+      "why": "首と腰は前へふくらみます（前弯）。",
+      "wrong": "後ろへふくらむのは、胸と仙骨です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lumbar-vertebrae"
+      ]
+    },
+    {
+      "id": "canal",
+      "kind": "shape",
+      "title": "孔がつながって、管になる",
+      "cue": "椎骨の「椎孔」が上下につながると、1本の「脊柱管」になります。中を脊髄が通ります。",
+      "memo": "1個の孔が椎孔、つながった管が脊柱管。",
+      "more": [
+        "前を椎体、後ろを椎弓が囲み、脊髄を守ります。管が狭くなって神経が押されるのが、脊柱管狭窄症です。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "bone": "third-lumbar-vertebra",
+      "targetId": "vertebral-foramen",
+      "words": [
+        "vertebral-canal"
+      ],
+      "glow": [
+        "vertebral-foramen"
+      ]
+    },
+    {
+      "id": "f-canal",
+      "kind": "question",
+      "label": "脊柱管",
+      "title": "考えてみよう",
+      "cue": "椎骨を、前の上から見ています。",
+      "question": "椎孔が上下につながった管は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨髄腔"
+        },
+        {
+          "id": "b",
+          "label": "仙骨管"
+        },
+        {
+          "id": "c",
+          "label": "脊柱管"
+        }
+      ],
+      "answer": "c",
+      "why": "椎孔がつながって、脊柱管になります。",
+      "wrong": "骨髄腔は、長い骨の中の空洞です。",
+      "scope": "single",
+      "view": "above",
+      "bone": "third-lumbar-vertebra",
+      "glow": [
+        "vertebral-foramen"
+      ]
+    },
+    {
+      "id": "top-end",
+      "kind": "shape",
+      "title": "上の入り口は、頭の底",
+      "cue": "脊柱管の上は、頭の底の大後頭孔につながります。脳と脊髄が、ここで続いています。",
+      "memo": "大きな後頭骨の孔だから、大後頭孔。",
+      "scope": "single",
+      "view": "below",
+      "bone": "skull",
+      "glow": [
+        "foramen-magnum"
+      ],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      }
+    },
+    {
+      "id": "bottom-end",
+      "kind": "shape",
+      "title": "下の出口は、仙骨の後ろ",
+      "cue": "下は仙骨の中の仙骨管へ続き、仙骨裂孔で外に開きます。",
+      "memo": "裂けたように開くので、裂孔。",
+      "more": [
+        "ここから麻酔の薬を入れる方法を、仙骨硬膜外麻酔といいます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "sacrum",
+      "targetId": "sacral-hiatus",
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "f-bottom",
+      "kind": "question",
+      "label": "仙骨裂孔",
+      "title": "考えてみよう",
+      "cue": "仙骨を、後ろから見ています。",
+      "question": "脊柱管の、下の出口は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎間孔"
+        },
+        {
+          "id": "b",
+          "label": "大後頭孔"
+        },
+        {
+          "id": "c",
+          "label": "仙骨裂孔"
+        }
+      ],
+      "answer": "c",
+      "why": "仙骨裂孔が、下の出口です。",
+      "wrong": "大後頭孔は、上の入り口です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sacrum",
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "cord-end",
+      "kind": "shape",
+      "title": "脊髄は、腰の上で終わる",
+      "cue": "大人の脊髄は、第1〜第2腰椎の高さで終わります。その下は、神経の束の「馬尾」です。",
+      "memo": "馬のしっぽに似るので、馬尾。",
+      "more": [
+        "腰から針を刺す腰椎穿刺は、脊髄の無い第3・第4腰椎の間か、第4・第5腰椎の間で行います。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "words": [
+        "spinal-cord"
+      ],
+      "glow": [
+        "first-lumbar-vertebra",
+        "second-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "f-cord-end",
+      "kind": "question",
+      "label": "脊髄の下の端",
+      "title": "考えてみよう",
+      "cue": "脊柱を、右から見ています。",
+      "question": "大人の脊髄は、どの高さで終わる？",
+      "options": [
+        {
+          "id": "a",
+          "label": "仙骨の下"
+        },
+        {
+          "id": "b",
+          "label": "腰椎の上"
+        },
+        {
+          "id": "c",
+          "label": "腰椎の下"
+        }
+      ],
+      "answer": "b",
+      "why": "第1〜第2腰椎の高さで終わります。",
+      "wrong": "それより下は、馬尾という神経の束です。",
+      "scope": "single",
+      "view": "right",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頚椎7・胸椎12・腰椎5。首と腰は前へふくらむ。脊柱管は大後頭孔から仙骨裂孔まで続き、脊髄は第1〜第2腰椎で終わる。",
+      "scope": "single",
+      "view": "right",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

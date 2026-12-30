@@ -1,0 +1,457 @@
+{
+  "id": "bone-living",
+  "primer": true,
+  "bones": [
+    "skull"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "骨は生きている",
+  "minutes": 7,
+  "summary": "骨膜・骨髄・関節軟骨と、伸びるしくみ",
+  "goal": "骨膜・骨髄・関節軟骨・骨端軟骨の役目と、骨が作り変えられるしくみが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "femur",
+    "skull",
+    "compact-substance",
+    "spongy-substance",
+    "medullary-cavity",
+    "epiphyseal-line",
+    "bone-periosteum",
+    "bone-nutrient-foramen",
+    "joint-articular-cartilage",
+    "lymph-bone-marrow"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "radius",
+      "why": "前腕の親指の側の骨が、橈骨です。",
+      "wrong": "尺骨は、前腕の小指の側の骨です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "radius",
+      "glow": [
+        "radius"
+      ]
+    },
+    {
+      "id": "alive",
+      "kind": "shape",
+      "title": "骨は、生きている器官",
+      "cue": "骨は体を支える柱です。でも中には血管と神経が通り、毎日少しずつ作り変えられています。",
+      "memo": "かたいのに、血が通っています。",
+      "more": [
+        "支える・脳や内臓を守る・筋に引かれて動く・カルシウムをたくわえる・血球をつくる。骨にはこの5つのはたらきがあります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "periosteum",
+      "kind": "shape",
+      "title": "表面をおおう「骨膜」",
+      "cue": "骨の表面は「骨膜」という膜がおおいます。神経が多いので、すねをぶつけると痛みます。",
+      "memo": "骨をおおう膜だから、骨膜。",
+      "more": [
+        "骨膜の内側には骨をつくる細胞があり、骨を太くし、折れた骨を治します。関節面には骨膜がありません。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "names": [
+        "bone-periosteum",
+        "compact-substance"
+      ],
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "f-bone-pain",
+      "kind": "question",
+      "label": "骨膜",
+      "title": "考えてみよう",
+      "cue": "大腿骨の切り口を見ています。",
+      "question": "ぶつけると痛い、神経の多い所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨髄腔"
+        },
+        {
+          "id": "b",
+          "label": "骨膜"
+        },
+        {
+          "id": "c",
+          "label": "緻密質"
+        }
+      ],
+      "answer": "b",
+      "why": "骨膜には、血管と神経が多く通っています。",
+      "wrong": "緻密質はかたい層、骨髄腔は中の空洞です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "marrow",
+      "kind": "shape",
+      "title": "すきまをうめる「骨髄」",
+      "cue": "骨髄腔と海綿質のすきまには「骨髄」が入ります。赤い骨髄は血球をつくり、黄色い骨髄は脂肪です。",
+      "memo": "赤は血、黄は脂肪、と色で覚えます。",
+      "more": [
+        "子どもの骨は、ほとんどが赤い骨髄です。大人では椎骨・胸骨・肋骨・寛骨などに残り、腕や脚の骨幹は黄色い骨髄に変わります。",
+        "血液の病気を調べる骨髄検査は、寛骨の後ろ（腸骨）から採ることが多い検査です。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "names": [
+        "medullary-cavity",
+        "spongy-substance"
+      ],
+      "words": [
+        "lymph-bone-marrow"
+      ],
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "f-blood",
+      "kind": "question",
+      "label": "赤い骨髄",
+      "title": "考えてみよう",
+      "cue": "大腿骨の切り口を見ています。",
+      "question": "血球をつくるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "黄色い骨髄"
+        },
+        {
+          "id": "b",
+          "label": "赤い骨髄"
+        },
+        {
+          "id": "c",
+          "label": "骨膜"
+        }
+      ],
+      "answer": "b",
+      "why": "赤い骨髄が、赤血球・白血球・血小板をつくります。",
+      "wrong": "黄色い骨髄は、ほとんどが脂肪です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "cartilage",
+      "kind": "shape",
+      "title": "端をおおう「関節軟骨」",
+      "cue": "関節になる面は、骨膜ではなく「関節軟骨」がおおいます。血管が無いので、傷つくと治りにくい所です。",
+      "memo": "つるつるの軟骨が、骨どうしのすれ合いをやわらげます。",
+      "more": [
+        "年をとって関節軟骨がすり減り、痛みや変形が出るのが変形性関節症です。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "words": [
+        "joint-articular-cartilage"
+      ],
+      "closeUp": [
+        "head-of-femur",
+        "neck-of-femur"
+      ],
+      "glow": [
+        "head-of-femur"
+      ]
+    },
+    {
+      "id": "growth",
+      "kind": "shape",
+      "title": "骨が伸びる所",
+      "cue": "子どもの長い骨には、端の近くに「骨端軟骨」の板があります。軟骨が増えて骨に変わり、骨が伸びます。",
+      "memo": "伸び終わると、骨端線という跡になります。",
+      "more": [
+        "骨端軟骨は成長板ともいいます。多くの骨では10代の後半に閉じ、女性の方が少し早く閉じます。",
+        "骨が太くなるのは、骨膜の内側で新しい骨が足されるからです。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "names": [
+        "epiphyseal-line",
+        "spongy-substance"
+      ],
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "f-growth-plate",
+      "kind": "question",
+      "label": "骨端軟骨",
+      "title": "考えてみよう",
+      "cue": "大腿骨の切り口を見ています。",
+      "question": "骨が長くなるのは、どこのはたらき？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨膜"
+        },
+        {
+          "id": "b",
+          "label": "骨髄腔"
+        },
+        {
+          "id": "c",
+          "label": "骨端軟骨"
+        }
+      ],
+      "answer": "c",
+      "why": "骨端軟骨で軟骨が増え、骨に変わって長くなります。",
+      "wrong": "骨膜は、骨を太くする所です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "cut": {
+        "normal": [
+          0.00649,
+          -0.05472,
+          -0.99848
+        ],
+        "at": -0.12501,
+        "show": [
+          "compact-substance",
+          "spongy-substance",
+          "medullary-cavity",
+          "epiphyseal-line",
+          "bone-periosteum"
+        ]
+      }
+    },
+    {
+      "id": "bone-nutrient-foramen",
+      "kind": "shape",
+      "targetId": "bone-nutrient-foramen",
+      "title": "血管の入り口　栄養孔",
+      "cue": "骨幹にある小さな「栄養孔」から、血管が骨の中へ入ります。骨も血液で養われています。",
+      "memo": "栄養を運ぶ血管の孔だから、栄養孔。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "bone-nutrient-foramen"
+      ]
+    },
+    {
+      "id": "f-nutrient",
+      "kind": "question",
+      "label": "栄養孔",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、後ろから見ています。",
+      "question": "栄養孔を通って骨に入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "血管"
+        },
+        {
+          "id": "b",
+          "label": "軟骨"
+        },
+        {
+          "id": "c",
+          "label": "腱"
+        }
+      ],
+      "answer": "a",
+      "why": "栄養動脈という血管が、ここから骨の中へ入ります。",
+      "wrong": "腱は、骨の表面に付きます。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "bone-nutrient-foramen"
+      ]
+    },
+    {
+      "id": "remodel",
+      "kind": "shape",
+      "title": "毎日の作り変え",
+      "cue": "「破骨細胞」が古い骨をこわし、「骨芽細胞」が新しい骨をつくります。この2つが、いつも同時に働きます。",
+      "memo": "破る細胞と、芽を出す細胞です。",
+      "more": [
+        "大人の骨は、1年に1割ほどが入れかわるといわれます。よく使う骨は丈夫になり、使わない骨は弱くなります。",
+        "こわす方がつくる方を上回り続けると、骨がすかすかになる骨粗鬆症になります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "f-osteoblast",
+      "kind": "question",
+      "label": "骨芽細胞",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、前から見ています。",
+      "question": "新しい骨をつくる細胞は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "破骨細胞"
+        },
+        {
+          "id": "b",
+          "label": "骨芽細胞"
+        }
+      ],
+      "answer": "b",
+      "why": "骨芽細胞が、骨のもとを出して新しい骨をつくります。",
+      "wrong": "破骨細胞は、古い骨をこわす細胞です。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "air",
+      "kind": "shape",
+      "title": "空気の入る骨",
+      "cue": "顔のまわりには、中に空気の入る骨があります。「含気骨」といい、上顎骨や前頭骨がその例です。",
+      "memo": "空気を含む骨だから、含気骨。",
+      "more": [
+        "前頭骨・上顎骨・蝶形骨・篩骨の空洞が副鼻腔です。側頭骨にも、耳とつながる小さな空洞がたくさんあります。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "skull",
+      "glow": [
+        "maxilla",
+        "frontal-bone"
+      ]
+    },
+    {
+      "id": "f-pneumatic",
+      "kind": "question",
+      "label": "含気骨",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、前から見ています。",
+      "question": "含気骨は、どれ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "下顎骨"
+        },
+        {
+          "id": "b",
+          "label": "大腿骨"
+        },
+        {
+          "id": "c",
+          "label": "上顎骨"
+        }
+      ],
+      "answer": "c",
+      "why": "上顎骨には、上顎洞という大きな空洞があります。",
+      "wrong": "下顎骨と大腿骨には、空気の入る空洞がありません。",
+      "scope": "single",
+      "view": "front",
+      "bone": "skull",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "骨膜は養って治す膜、骨髄は血球をつくる所、関節軟骨はすれ合う面。骨端軟骨で伸び、骨は一生作り変えられる。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

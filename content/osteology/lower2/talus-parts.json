@@ -1,0 +1,404 @@
+{
+  "id": "talus-parts",
+  "bones": [
+    "tarsal-bones"
+  ],
+  "revision": 1,
+  "boneId": "talus",
+  "title": "距骨と、足の動く関節",
+  "minutes": 7,
+  "summary": "距骨頭・距骨頚・距骨後突起と足の並び",
+  "goal": "距骨の3つの部分と、足首の関節、足の骨の並びが分かる",
+  "targetIds": [
+    "head-of-talus",
+    "neck-of-talus",
+    "posterior-process-of-talus"
+  ],
+  "contextIds": [
+    "trochlea-of-talus",
+    "talus",
+    "calcaneus",
+    "navicular",
+    "cuboid",
+    "cuneiforms",
+    "tarsal-bones",
+    "transverse-tarsal-joint"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外果関節面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-facet-of-medial-malleolus",
+          "label": "内果関節面"
+        },
+        {
+          "id": "articular-facet-of-lateral-malleolus",
+          "label": "外果関節面"
+        },
+        {
+          "id": "neck-of-fibula",
+          "label": "腓骨頚"
+        }
+      ],
+      "answer": "articular-facet-of-lateral-malleolus",
+      "why": "外果の内側の、距骨に向く面が、外果関節面です。",
+      "wrong": "腓骨頚は、腓骨頭のすぐ下の、細い所です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "bone": "fibula",
+      "closeUp": [
+        "lateral-malleolus",
+        "articular-facet-of-lateral-malleolus"
+      ],
+      "glow": [
+        "articular-facet-of-lateral-malleolus"
+      ]
+    },
+    {
+      "id": "ankle",
+      "kind": "intro",
+      "title": "足首の関節",
+      "cue": "距骨の上の滑車を、脛骨と腓骨の下の端が両側からはさみます。「距腿関節」で、足首を曲げ伸ばしします。",
+      "touch": "足首を上下に動かしましょう。動くのは、この関節です。",
+      "more": [
+        "距骨には、筋が1つも付きません。まわりの骨にはさまれて動きます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "trochlea-of-talus"
+      ]
+    },
+    {
+      "id": "head-of-talus",
+      "kind": "landmark",
+      "targetId": "head-of-talus",
+      "title": "目印1　距骨頭",
+      "cue": "前の丸い部分が「距骨頭」です。舟状骨と関節します。",
+      "memo": "前を向いた頭です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "head-of-talus"
+      ]
+    },
+    {
+      "id": "neck-of-talus",
+      "kind": "landmark",
+      "targetId": "neck-of-talus",
+      "title": "目印2　距骨頚",
+      "cue": "頭のすぐ後ろのくびれが「距骨頚」です。",
+      "memo": "頭の次は、頚です。",
+      "more": [
+        "高い所から落ちたときなどに折れます。血の通いが切れて、距骨体が弱ることがあります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "neck-of-talus"
+      ]
+    },
+    {
+      "id": "posterior-process-of-talus",
+      "kind": "landmark",
+      "targetId": "posterior-process-of-talus",
+      "title": "目印3　距骨後突起",
+      "cue": "後ろへ出るのが「距骨後突起」です。足の親指を曲げる腱が、ここの溝を通ります。",
+      "memo": "後ろの突起です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-process-of-talus"
+      ]
+    },
+    {
+      "id": "q-head-of-talus",
+      "kind": "question",
+      "label": "距骨頭",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        }
+      ],
+      "answer": "head-of-talus",
+      "why": "距骨の前の、丸い部分が、距骨頭です。",
+      "wrong": "距骨後突起は、距骨の後ろへ出る突起です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "head-of-talus"
+      ]
+    },
+    {
+      "id": "q-neck-of-talus",
+      "kind": "question",
+      "label": "距骨頚",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        }
+      ],
+      "answer": "neck-of-talus",
+      "why": "距骨頭のすぐ後ろのくびれが、距骨頚です。",
+      "wrong": "距骨後突起は、距骨の後ろへ出る突起です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "neck-of-talus"
+      ]
+    },
+    {
+      "id": "q-posterior-process-of-talus",
+      "kind": "question",
+      "label": "距骨後突起",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        }
+      ],
+      "answer": "posterior-process-of-talus",
+      "why": "距骨の後ろへ出る突起が、距骨後突起です。",
+      "wrong": "距骨頚は、距骨頭のすぐ後ろのくびれです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "posterior-process-of-talus"
+      ]
+    },
+    {
+      "id": "row",
+      "kind": "shape",
+      "title": "足根骨の並び",
+      "cue": "足根骨は7個です。近くに距骨と踵骨、その前に舟状骨、先に3つの楔状骨と立方骨が並びます。",
+      "memo": "中足骨と関節するのは、光っている4個です。",
+      "more": [
+        "手の舟状骨（scaphoid）と足の舟状骨（navicular）は、別の骨です。",
+        "足の指の骨は、親指が2個、ほかが3個ずつで、片足に14個です。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "bone": "tarsal-bones",
+      "glow": [
+        "cuneiforms",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "f-meta",
+      "kind": "question",
+      "label": "中足骨の相手",
+      "title": "考えてみよう",
+      "cue": "足根骨を、前の上から見ています。",
+      "question": "中足骨と関節するのは、楔状骨と？",
+      "options": [
+        {
+          "id": "a",
+          "label": "立方骨"
+        },
+        {
+          "id": "b",
+          "label": "距骨"
+        },
+        {
+          "id": "c",
+          "label": "舟状骨"
+        }
+      ],
+      "answer": "a",
+      "why": "3つの楔状骨と立方骨が、5本の中足骨と関節します。",
+      "wrong": "舟状骨は、距骨と楔状骨の間にあります。",
+      "scope": "single",
+      "view": "above",
+      "bone": "tarsal-bones",
+      "glow": [
+        "cuneiforms"
+      ]
+    },
+    {
+      "id": "chopart",
+      "kind": "shape",
+      "title": "足を横切る関節",
+      "cue": "距骨と舟状骨、踵骨と立方骨の間は、横に1列に並びます。「横足根関節」といいます。",
+      "memo": "足根を、横に切る関節です。",
+      "more": [
+        "ショパール関節ともいいます。足の裏を内や外へ向ける動きに加わります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "bone": "tarsal-bones",
+      "words": [
+        "transverse-tarsal-joint"
+      ],
+      "glow": [
+        "navicular",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "f-chopart",
+      "kind": "question",
+      "label": "横足根関節",
+      "title": "考えてみよう",
+      "cue": "足根骨を、前の上から見ています。",
+      "question": "横足根関節で、舟状骨の相手は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "立方骨"
+        },
+        {
+          "id": "b",
+          "label": "踵骨"
+        },
+        {
+          "id": "c",
+          "label": "距骨"
+        }
+      ],
+      "answer": "c",
+      "why": "距骨と舟状骨、踵骨と立方骨が組です。",
+      "wrong": "踵骨の相手は、立方骨です。",
+      "scope": "single",
+      "view": "above",
+      "bone": "tarsal-bones",
+      "glow": [
+        "navicular"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "name-head-of-talus",
+        "find-neck-of-talus",
+        "find-posterior-process-of-talus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "距骨は頭・頚・滑車のある体と、後ろの突起。足首は距腿関節、足の中ほどは横足根関節で動く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "head-of-talus",
+        "neck-of-talus",
+        "posterior-process-of-talus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-head-of-talus",
+      "kind": "locate",
+      "targetId": "head-of-talus",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "below"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、距骨の前の、丸い部分です。",
+      "feedback": "距骨の前の、丸い部分が、距骨頭です。",
+      "choices": [
+        "posterior-process-of-talus",
+        "neck-of-talus",
+        "head-of-talus"
+      ],
+      "confusions": {
+        "neck-of-talus": "距骨頚は、距骨頭のすぐ後ろのくびれです。光っているのは、距骨の前の、丸い部分です。",
+        "posterior-process-of-talus": "距骨後突起は、距骨の後ろへ出る突起です。光っているのは、距骨の前の、丸い部分です。"
+      },
+      "generic": "距骨頭は、距骨の前の、丸い部分です。"
+    },
+    {
+      "id": "find-neck-of-talus",
+      "kind": "point",
+      "targetId": "neck-of-talus",
+      "view": "above",
+      "practiceViews": [
+        "frontLeft",
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、距骨頭のすぐ後ろのくびれです。",
+      "feedback": "距骨頭のすぐ後ろのくびれが、距骨頚です。",
+      "confusions": {
+        "head-of-talus": "そこは距骨頭です。距骨頚は、距骨頭のすぐ後ろのくびれです。",
+        "posterior-process-of-talus": "そこは距骨後突起です。距骨頚は、距骨頭のすぐ後ろのくびれです。"
+      },
+      "generic": "距骨頚は、距骨頭のすぐ後ろのくびれです。"
+    },
+    {
+      "id": "find-posterior-process-of-talus",
+      "kind": "point",
+      "targetId": "posterior-process-of-talus",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "hint": "さがすのは、距骨の後ろへ出る突起です。",
+      "feedback": "距骨の後ろへ出る突起が、距骨後突起です。",
+      "confusions": {
+        "neck-of-talus": "そこは距骨頚です。距骨後突起は、距骨の後ろへ出る突起です。",
+        "head-of-talus": "そこは距骨頭です。距骨後突起は、距骨の後ろへ出る突起です。"
+      },
+      "generic": "距骨後突起は、距骨の後ろへ出る突起です。"
+    }
+  ]
+}

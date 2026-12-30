@@ -16,7 +16,6 @@ import type { Check, CompareSide, StepView, CompareStep, Lesson, ObserveStep, Or
 import { charOf, wordByChar, type BoneWord } from "../osteology/words";
 import { GUIDE_LABELS, guideOf } from "../osteology/guide";
 import { SCOPES } from "../osteology/types";
-import type { ViewName } from "../point-views";
 import type { AppContext } from "./context";
 
 /**
@@ -82,7 +81,7 @@ class Runner {
 
   constructor(readonly ctx: AppContext, readonly lesson: Lesson, public progress: Progress) {
     const bones = lesson.contextIds.filter((id) => !termById.get(id)?.of && id !== lesson.boneId);
-    this.stage = osteologyStage(ctx, lesson.boneId, bones);
+    this.stage = osteologyStage(ctx, lesson.boneId, bones, lesson.look ?? null);
     ctx.signal.addEventListener("abort", () => {
       stopSpeaking();
       this.stage.clear();
@@ -351,6 +350,7 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   let state: StageState = {
     bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null,
     label: term ? labelOf(term) : null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null,
+    ...(step.look !== undefined ? { look: step.look } : {}),
   };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   // 名前の行（実例へ切りかえたら、その語の名前に替える）
@@ -724,7 +724,7 @@ async function orientStep(runner: Runner, step: OrientStep): Promise<Nav> {
   }
   const correct = runner.progress.orient!.correct;
   const answer = step.options.find((option) => option.id === step.answer)!;
-  let view: ViewName = answer.view;
+  let view: StepView = answer.view;
   const show = () => void runner.show({ bone: stepBone(lesson, step), scope: "single", view, glow: step.glow ?? [], closeUp: step.closeUp ?? null, label: null });
   show();
   const compare = step.options.map((option) => h("button", { class: "ghost-button", type: "button", onClick: () => { view = option.view; show(); } }, `${option.label.replace(/（.*）/, "")}から見る`));
@@ -759,7 +759,7 @@ function wordHeads(ids: string[] | undefined): HTMLElement | string {
 async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   const tapTerm = step.tap ? termById.get(step.tap.termId) : undefined;
-  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, hideCompass: true, cut: step.cut ?? null };
+  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, hideCompass: true, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}) };
   let tapped: { element: string; point: Vec3 } | null = null;
   // どちら側でもよいタップの問い（side が無い）。again は「もう一度さがす」の答え（初めの答えは書きかえず、ここで見せるだけ）
   const anySide = !!step.tap && !step.tap.side;
@@ -957,7 +957,7 @@ type AskMode = "recall" | "practice" | "assist" | "bank";
  * retry は答え合わせの直後の指し直し（答えに retry の印を付ける）、skippable なら「やめて説明に戻る」で null を返す
  */
 async function askCheck(
-  runner: Runner, check: Check, view: ViewName, header: HTMLElement, mode: AskMode,
+  runner: Runner, check: Check, view: StepView, header: HTMLElement, mode: AskMode,
   { retry = false, skippable = false }: { retry?: boolean; skippable?: boolean } = {},
 ): Promise<Answered | null> {
   const { ctx, lesson } = runner;

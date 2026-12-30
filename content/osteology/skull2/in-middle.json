@@ -1,0 +1,584 @@
+{
+  "id": "skull-in-middle",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る③　中の段の孔",
+  "minutes": 7,
+  "summary": "大翼・正円孔・卵円孔・棘孔・三叉神経圧痕",
+  "goal": "中頭蓋窩の孔の並びと、三叉神経の3本の枝の出口が分かる",
+  "targetIds": [
+    "greater-wing-of-sphenoid",
+    "foramen-rotundum",
+    "foramen-ovale",
+    "foramen-spinosum",
+    "trigeminal-impression"
+  ],
+  "contextIds": [
+    "superior-orbital-fissure",
+    "sphenoid-bone",
+    "temporal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頚動脈溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "hypophysial-fossa",
+          "label": "下垂体窩"
+        },
+        {
+          "id": "carotid-sulcus",
+          "label": "頚動脈溝"
+        }
+      ],
+      "answer": "carotid-sulcus",
+      "why": "トルコ鞍の横を、前後に走る溝が、頚動脈溝です。",
+      "wrong": "下垂体窩は、トルコ鞍の、中央のくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "glow": [
+        "carotid-sulcus"
+      ]
+    },
+    {
+      "id": "greater-wing-of-sphenoid",
+      "kind": "landmark",
+      "targetId": "greater-wing-of-sphenoid",
+      "title": "目印1　大翼",
+      "cue": "中の段の床は、蝶形骨の「大翼」です。ここに孔が並びます。画面の上が顔の側です。",
+      "memo": "蝶の、大きい方の翼です。",
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "greater-wing-of-sphenoid"
+      ]
+    },
+    {
+      "id": "foramen-rotundum",
+      "kind": "landmark",
+      "targetId": "foramen-rotundum",
+      "title": "目印2　正円孔",
+      "cue": "上眼窩裂のすぐ後ろの、丸い孔が「正円孔」です。頬の感覚の、上顎神経が通ります。",
+      "memo": "正しい円の孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-rotundum"
+      ]
+    },
+    {
+      "id": "foramen-ovale",
+      "kind": "landmark",
+      "targetId": "foramen-ovale",
+      "title": "目印3　卵円孔",
+      "cue": "その後ろの外側の、楕円の孔が「卵円孔」です。あごへ行く、下顎神経が通ります。",
+      "memo": "卵の形の孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-ovale"
+      ]
+    },
+    {
+      "id": "q-greater-wing-of-sphenoid",
+      "kind": "question",
+      "label": "大翼",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-rotundum",
+          "label": "正円孔"
+        },
+        {
+          "id": "greater-wing-of-sphenoid",
+          "label": "大翼"
+        },
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        }
+      ],
+      "answer": "greater-wing-of-sphenoid",
+      "why": "中頭蓋窩の床をつくる、大きな翼が、大翼です。",
+      "wrong": "正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "greater-wing-of-sphenoid"
+      ]
+    },
+    {
+      "id": "q-foramen-rotundum",
+      "kind": "question",
+      "label": "正円孔",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        },
+        {
+          "id": "foramen-rotundum",
+          "label": "正円孔"
+        },
+        {
+          "id": "greater-wing-of-sphenoid",
+          "label": "大翼"
+        }
+      ],
+      "answer": "foramen-rotundum",
+      "why": "上眼窩裂のすぐ後ろの、丸い孔が、正円孔です。",
+      "wrong": "卵円孔は、正円孔の後ろの外側の、楕円の孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-rotundum"
+      ]
+    },
+    {
+      "id": "q-foramen-ovale",
+      "kind": "question",
+      "label": "卵円孔",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-rotundum",
+          "label": "正円孔"
+        },
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        },
+        {
+          "id": "greater-wing-of-sphenoid",
+          "label": "大翼"
+        }
+      ],
+      "answer": "foramen-ovale",
+      "why": "正円孔の後ろの外側の、楕円の孔が、卵円孔です。",
+      "wrong": "正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-ovale"
+      ]
+    },
+    {
+      "id": "foramen-spinosum",
+      "kind": "landmark",
+      "targetId": "foramen-spinosum",
+      "title": "目印4　棘孔",
+      "cue": "卵円孔のすぐ後ろの外側の、小さな孔が「棘孔」です。中硬膜動脈が、外から入ります。",
+      "memo": "とげ（棘）のそばの孔です。",
+      "more": [
+        "この3Dの形では、孔が開いていません。場所を示しています。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-spinosum"
+      ]
+    },
+    {
+      "id": "trigeminal-impression",
+      "kind": "landmark",
+      "targetId": "trigeminal-impression",
+      "title": "目印5　三叉神経圧痕",
+      "cue": "錐体の先の、浅いくぼみが「三叉神経圧痕」です。三叉神経の根もとの、神経節がのります。",
+      "memo": "三叉神経に押された痕です。",
+      "more": [
+        "ここから枝が3本に分かれ、上眼窩裂・正円孔・卵円孔へ向かいます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "trigeminal-impression"
+      ]
+    },
+    {
+      "id": "q-foramen-spinosum",
+      "kind": "question",
+      "label": "棘孔",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        },
+        {
+          "id": "trigeminal-impression",
+          "label": "三叉神経圧痕"
+        },
+        {
+          "id": "foramen-spinosum",
+          "label": "棘孔"
+        }
+      ],
+      "answer": "foramen-spinosum",
+      "why": "卵円孔のすぐ後ろの外側の、小さな孔が、棘孔です。",
+      "wrong": "三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-spinosum"
+      ]
+    },
+    {
+      "id": "q-trigeminal-impression",
+      "kind": "question",
+      "label": "三叉神経圧痕",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trigeminal-impression",
+          "label": "三叉神経圧痕"
+        },
+        {
+          "id": "foramen-ovale",
+          "label": "卵円孔"
+        },
+        {
+          "id": "foramen-spinosum",
+          "label": "棘孔"
+        }
+      ],
+      "answer": "trigeminal-impression",
+      "why": "錐体の先の、前の面の浅いくぼみが、三叉神経圧痕です。",
+      "wrong": "棘孔は、卵円孔のすぐ後ろの外側の、小さな孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "trigeminal-impression"
+      ]
+    },
+    {
+      "id": "f-v3",
+      "kind": "question",
+      "label": "卵円孔の神経",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "卵円孔を通る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上顎神経"
+        },
+        {
+          "id": "b",
+          "label": "下顎神経"
+        },
+        {
+          "id": "c",
+          "label": "眼神経"
+        }
+      ],
+      "answer": "b",
+      "why": "三叉神経の第3の枝、下顎神経です。",
+      "wrong": "上顎神経は正円孔、眼神経は上眼窩裂です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-ovale"
+      ]
+    },
+    {
+      "id": "f-mma",
+      "kind": "question",
+      "label": "棘孔の血管",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から見ています。",
+      "question": "棘孔から入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内頚動脈"
+        },
+        {
+          "id": "b",
+          "label": "椎骨動脈"
+        },
+        {
+          "id": "c",
+          "label": "中硬膜動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "中硬膜動脈です。こめかみの骨の内側を走ります。",
+      "wrong": "内頚動脈は、頚動脈管から入ります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "foramen-spinosum"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [],
+      "checks": [
+        "name-greater-wing-of-sphenoid",
+        "find-foramen-rotundum",
+        "find-foramen-ovale",
+        "name-foramen-spinosum",
+        "find-trigeminal-impression"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前の内側から後ろの外側へ、上眼窩裂・正円孔・卵円孔・棘孔。三叉神経の3本の枝が、前から順に出る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "greater-wing-of-sphenoid",
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-greater-wing-of-sphenoid",
+      "kind": "locate",
+      "targetId": "greater-wing-of-sphenoid",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、中頭蓋窩の床をつくる、大きな翼です。",
+      "feedback": "中頭蓋窩の床をつくる、大きな翼が、大翼です。",
+      "choices": [
+        "foramen-ovale",
+        "greater-wing-of-sphenoid",
+        "foramen-rotundum"
+      ],
+      "confusions": {
+        "foramen-rotundum": "正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。光っているのは、中頭蓋窩の床をつくる、大きな翼です。",
+        "foramen-ovale": "卵円孔は、正円孔の後ろの外側の、楕円の孔です。光っているのは、中頭蓋窩の床をつくる、大きな翼です。"
+      },
+      "generic": "大翼は、中頭蓋窩の床をつくる、大きな翼です。"
+    },
+    {
+      "id": "find-foramen-rotundum",
+      "kind": "point",
+      "targetId": "foramen-rotundum",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "hint": "さがすのは、上眼窩裂のすぐ後ろの、丸い孔です。",
+      "feedback": "上眼窩裂のすぐ後ろの、丸い孔が、正円孔です。",
+      "confusions": {
+        "greater-wing-of-sphenoid": "そこは大翼です。正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。",
+        "foramen-ovale": "そこは卵円孔です。正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。"
+      },
+      "generic": "正円孔は、上眼窩裂のすぐ後ろの、丸い孔です。"
+    },
+    {
+      "id": "find-foramen-ovale",
+      "kind": "point",
+      "targetId": "foramen-ovale",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "hint": "さがすのは、正円孔の後ろの外側の、楕円の孔です。",
+      "feedback": "正円孔の後ろの外側の、楕円の孔が、卵円孔です。",
+      "confusions": {
+        "foramen-rotundum": "そこは正円孔です。卵円孔は、正円孔の後ろの外側の、楕円の孔です。",
+        "foramen-spinosum": "そこは棘孔です。卵円孔は、正円孔の後ろの外側の、楕円の孔です。"
+      },
+      "generic": "卵円孔は、正円孔の後ろの外側の、楕円の孔です。"
+    },
+    {
+      "id": "name-foramen-spinosum",
+      "kind": "locate",
+      "targetId": "foramen-spinosum",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、卵円孔のすぐ後ろの外側の、小さな孔です。",
+      "feedback": "卵円孔のすぐ後ろの外側の、小さな孔が、棘孔です。",
+      "choices": [
+        "foramen-ovale",
+        "trigeminal-impression",
+        "foramen-spinosum"
+      ],
+      "confusions": {
+        "foramen-ovale": "卵円孔は、正円孔の後ろの外側の、楕円の孔です。光っているのは、卵円孔のすぐ後ろの外側の、小さな孔です。",
+        "trigeminal-impression": "三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。光っているのは、卵円孔のすぐ後ろの外側の、小さな孔です。"
+      },
+      "generic": "棘孔は、卵円孔のすぐ後ろの外側の、小さな孔です。"
+    },
+    {
+      "id": "find-trigeminal-impression",
+      "kind": "point",
+      "targetId": "trigeminal-impression",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "hint": "さがすのは、錐体の先の、前の面の浅いくぼみです。",
+      "feedback": "錐体の先の、前の面の浅いくぼみが、三叉神経圧痕です。",
+      "confusions": {
+        "foramen-spinosum": "そこは棘孔です。三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。",
+        "foramen-ovale": "そこは卵円孔です。三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。"
+      },
+      "generic": "三叉神経圧痕は、錐体の先の、前の面の浅いくぼみです。"
+    }
+  ]
+}

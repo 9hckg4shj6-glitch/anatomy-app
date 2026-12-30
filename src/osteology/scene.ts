@@ -1,10 +1,10 @@
 import { extentOf } from "../areas";
 import { pins, systemById } from "../content";
 import type { Vec3 } from "../landmarks";
-import { VIEW_DIRECTIONS, type ViewName } from "../point-views";
+import { VIEW_DIRECTIONS } from "../point-views";
 import type { AppContext } from "../ui/context";
 import { checkBone } from "./catalog";
-import { STEP_VIEWS, type AltView, type BoneCut, type Check, type Frame, type Scope, type StepView } from "./types";
+import { STEP_VIEWS, isStepOnlyView, type AltView, type BoneCut, type BoneLook, type Check, type Frame, type Scope, type StepView } from "./types";
 
 /**
  * 骨学の学習の3D（今ある1つの viewer に表示を頼むだけ。描画の仕組み・模型の複製は作らない）。
@@ -49,6 +49,8 @@ export interface StageState {
   isolate?: boolean;
   /** 骨を切って中を見せる（この骨だけの範囲で。切り口に cut.show の語の部品を見せる） */
   cut?: BoneCut | null;
+  /** 骨の集まりから外す所（書かなければレッスンの look。null なら外さない） */
+  look?: BoneLook | null;
 }
 
 /**
@@ -56,7 +58,7 @@ export interface StageState {
  * specimen なら、その骨1本だけを光らせずに見せる（種類を選ぶ問題）。seeThrough なら光らせた骨のほかを薄くする。
  * 授業の画面と scripts/osteology-views.mjs（押せる広さを測る）で同じものを使う
  */
-export function checkState(check: Check, view: ViewName, glow: string[]): StageState {
+export function checkState(check: Check, view: StepView, glow: string[]): StageState {
   if (check.specimen) return { bone: check.specimen, scope: "single", view, glow: [], label: null };
   return {
     bone: checkBone(check), scope: check.scope ?? "single", frame: check.frame, view, glow, side: check.side ?? null,
@@ -174,14 +176,17 @@ export interface OsteologyStage {
   clear: () => void;
 }
 
-/** boneId の骨を見せる3D（state.bone で節ごとに替えられる）。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨） */
-export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[]): OsteologyStage {
+/**
+ * boneId の骨を見せる3D（state.bone で節ごとに替えられる）。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨）。
+ * look はレッスンの「じゃまな所を外す」見せ方（頭蓋冠・下顎骨）。その骨を「この骨だけ」で見せる間、いつも同じように外す
+ */
+export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[], lessonLook: BoneLook | null = null): OsteologyStage {
   const { viewer } = ctx;
   let generation = 0;
   let shown: StageState | null = null;
 
   const camera = (state: StageState, parts: string[]) => {
-    const from = [...(state.view === "top" ? STEP_VIEWS.top : VIEW_DIRECTIONS[state.view])] as Vec3;
+    const from = [...(isStepOnlyView(state.view) ? STEP_VIEWS[state.view] : VIEW_DIRECTIONS[state.view])] as Vec3;
     const animate = animateCamera();
     const term = ctx.index.terms[state.bone ?? boneId];
     const center = viewer.partCenter(parts) ?? term.center;
@@ -222,11 +227,14 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
     if (mine !== generation || ctx.signal.aborted) return "stale";
     const main = state.bone ?? boneId;
-    const bone = shownParts(ctx, main);
+    const wanted = state.look !== undefined ? state.look : lessonLook;
+    const look = wanted && state.scope === "single" && wanted.bone === main ? wanted : null;
+    const removed = new Set((look?.hide ?? []).flatMap((id) => ctx.index.terms[id]?.elements ?? []));
+    const bone = shownParts(ctx, main).filter((element) => !removed.has(element));
     if (!bone.length) return "missing";
     const overlay = state.overlay ? rightParts(ctx, state.overlay) : [];
     // 切って中を見せるのは、この骨だけの範囲で（全身で切ると、ほかの骨の切り口も出る）
-    const cut = state.scope === "single" ? state.cut ?? null : null;
+    const cut = state.scope === "single" ? state.cut ?? (look?.cut ? { ...look.cut, show: [] } : null) : null;
     const inside = cut ? cut.show.flatMap((id) => rightParts(ctx, id)) : [];
     viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay, ...inside] : null);
     viewer.setSection(cut ? { axis: "z", at: cut.at, keep: 1, normal: cut.normal } : null);

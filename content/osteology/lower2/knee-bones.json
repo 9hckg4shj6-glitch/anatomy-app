@@ -1,0 +1,371 @@
+{
+  "id": "knee-bones",
+  "bones": [
+    "patella"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "膝の関節をつくる骨",
+  "minutes": 6,
+  "summary": "顆間隆起と、膝蓋骨の底と尖",
+  "goal": "膝蓋骨の上下と、十字靱帯の付く所が分かる",
+  "targetIds": [
+    "base-of-patella",
+    "apex-of-patella",
+    "intercondylar-eminence"
+  ],
+  "contextIds": [
+    "medial-condyle-of-tibia",
+    "lateral-condyle-of-tibia",
+    "tibial-tuberosity",
+    "patella"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内転筋結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pectineal-line-of-femur",
+          "label": "恥骨筋線"
+        },
+        {
+          "id": "gluteal-tuberosity",
+          "label": "殿筋粗面"
+        },
+        {
+          "id": "adductor-tubercle",
+          "label": "内転筋結節"
+        }
+      ],
+      "answer": "adductor-tubercle",
+      "why": "内側上顆のすぐ上の小さな突起が、内転筋結節です。",
+      "wrong": "殿筋粗面は、粗線の外側のふちの、上の続きです。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "femur",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "adductor-tubercle"
+      ],
+      "glow": [
+        "adductor-tubercle"
+      ]
+    },
+    {
+      "id": "base-of-patella",
+      "kind": "landmark",
+      "targetId": "base-of-patella",
+      "title": "目印1　膝蓋骨底",
+      "cue": "膝蓋骨は、逆さにした丸い三角形です。上の広いふちが「膝蓋骨底」です。",
+      "memo": "上でも、広い方が底です。",
+      "more": [
+        "太ももの大きな筋（大腿四頭筋）の腱が付きます。膝蓋骨は、この腱の中にできた、体で最も大きい種子骨です。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "bone": "patella",
+      "glow": [
+        "base-of-patella"
+      ]
+    },
+    {
+      "id": "apex-of-patella",
+      "kind": "landmark",
+      "targetId": "apex-of-patella",
+      "title": "目印2　膝蓋骨尖",
+      "cue": "下のとがった端が「膝蓋骨尖」です。膝蓋靱帯が始まり、脛骨粗面に付きます。",
+      "memo": "とがった先だから、尖。",
+      "touch": "膝をのばし、お皿の下のとがった端にさわりましょう。",
+      "scope": "single",
+      "view": "below",
+      "bone": "patella",
+      "glow": [
+        "apex-of-patella"
+      ]
+    },
+    {
+      "id": "q-base-of-patella",
+      "kind": "question",
+      "label": "膝蓋骨底",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "apex-of-patella",
+          "label": "膝蓋骨尖"
+        },
+        {
+          "id": "base-of-patella",
+          "label": "膝蓋骨底"
+        }
+      ],
+      "answer": "base-of-patella",
+      "why": "膝蓋骨の、上の広いふちが、膝蓋骨底です。",
+      "wrong": "膝蓋骨尖は、膝蓋骨の、下のとがった端です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "patella",
+      "glow": [
+        "base-of-patella"
+      ]
+    },
+    {
+      "id": "q-apex-of-patella",
+      "kind": "question",
+      "label": "膝蓋骨尖",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "base-of-patella",
+          "label": "膝蓋骨底"
+        },
+        {
+          "id": "apex-of-patella",
+          "label": "膝蓋骨尖"
+        }
+      ],
+      "answer": "apex-of-patella",
+      "why": "膝蓋骨の、下のとがった端が、膝蓋骨尖です。",
+      "wrong": "膝蓋骨底は、膝蓋骨の、上の広いふちです。",
+      "scope": "single",
+      "view": "front",
+      "bone": "patella",
+      "glow": [
+        "apex-of-patella"
+      ]
+    },
+    {
+      "id": "know-sesamoid",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "膝蓋骨は、太ももの筋の腱の中にできた「種子骨」です。腱がすれるのを防ぎ、筋の力を強く伝えます。",
+      "scope": "single",
+      "view": "front",
+      "bone": "patella",
+      "glow": []
+    },
+    {
+      "id": "f-sesamoid",
+      "kind": "question",
+      "label": "膝蓋骨の種類",
+      "title": "考えてみよう",
+      "cue": "右の膝蓋骨を、前から見ています。",
+      "question": "膝蓋骨は、どんな骨？",
+      "options": [
+        {
+          "id": "a",
+          "label": "長骨"
+        },
+        {
+          "id": "b",
+          "label": "含気骨"
+        },
+        {
+          "id": "c",
+          "label": "種子骨"
+        }
+      ],
+      "answer": "c",
+      "why": "腱の中にできた種子骨です。",
+      "wrong": "長骨は、大腿骨のような管の形の骨です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "patella",
+      "glow": []
+    },
+    {
+      "id": "intercondylar-eminence",
+      "kind": "landmark",
+      "targetId": "intercondylar-eminence",
+      "title": "目印3　顆間隆起",
+      "cue": "脛骨の上の面の、中央の高まりが「顆間隆起」です。前後に十字靱帯が付きます。",
+      "memo": "2つの顆の間の、盛り上がりです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "intercondylar-eminence",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "glow": [
+        "intercondylar-eminence"
+      ]
+    },
+    {
+      "id": "q-intercondylar-eminence",
+      "kind": "question",
+      "label": "顆間隆起",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-condyle-of-tibia",
+          "label": "外側顆"
+        },
+        {
+          "id": "intercondylar-eminence",
+          "label": "顆間隆起"
+        },
+        {
+          "id": "medial-condyle-of-tibia",
+          "label": "内側顆"
+        }
+      ],
+      "answer": "intercondylar-eminence",
+      "why": "脛骨の上の面の、中央の高まりが、顆間隆起です。",
+      "wrong": "内側顆は、脛骨の上の端の、内側の広がりです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "intercondylar-eminence",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "glow": [
+        "intercondylar-eminence"
+      ]
+    },
+    {
+      "id": "f-cruciate",
+      "kind": "question",
+      "label": "顆間隆起のまわり",
+      "title": "考えてみよう",
+      "cue": "脛骨を、前の上から見ています。",
+      "question": "顆間隆起の前と後ろに付くのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "アキレス腱"
+        },
+        {
+          "id": "b",
+          "label": "十字靱帯"
+        },
+        {
+          "id": "c",
+          "label": "膝蓋靱帯"
+        }
+      ],
+      "answer": "b",
+      "why": "前十字靱帯と後十字靱帯が、膝のぐらつきを防ぎます。",
+      "wrong": "膝蓋靱帯は、前の脛骨粗面に付きます。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "intercondylar-eminence",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "glow": [
+        "intercondylar-eminence"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "name-base-of-patella",
+        "find-apex-of-patella",
+        "find-intercondylar-eminence"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "膝蓋骨は上が底、下が尖。脛骨の上のまん中が顆間隆起で、その前後に十字靱帯が付く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "base-of-patella",
+        "apex-of-patella",
+        "intercondylar-eminence"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-base-of-patella",
+      "kind": "locate",
+      "targetId": "base-of-patella",
+      "view": "above",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、膝蓋骨の、上の広いふちです。",
+      "feedback": "膝蓋骨の、上の広いふちが、膝蓋骨底です。",
+      "choices": [
+        "base-of-patella",
+        "intercondylar-eminence",
+        "apex-of-patella"
+      ],
+      "confusions": {
+        "apex-of-patella": "膝蓋骨尖は、膝蓋骨の、下のとがった端です。光っているのは、膝蓋骨の、上の広いふちです。",
+        "intercondylar-eminence": "顆間隆起は、脛骨の上の面の、中央の高まりです。光っているのは、膝蓋骨の、上の広いふちです。"
+      },
+      "generic": "膝蓋骨底は、膝蓋骨の、上の広いふちです。"
+    },
+    {
+      "id": "find-apex-of-patella",
+      "kind": "point",
+      "targetId": "apex-of-patella",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、膝蓋骨の、下のとがった端です。",
+      "feedback": "膝蓋骨の、下のとがった端が、膝蓋骨尖です。",
+      "confusions": {
+        "base-of-patella": "そこは膝蓋骨底です。膝蓋骨尖は、膝蓋骨の、下のとがった端です。",
+        "intercondylar-eminence": "そこは顆間隆起です。膝蓋骨尖は、膝蓋骨の、下のとがった端です。"
+      },
+      "generic": "膝蓋骨尖は、膝蓋骨の、下のとがった端です。"
+    },
+    {
+      "id": "find-intercondylar-eminence",
+      "kind": "point",
+      "targetId": "intercondylar-eminence",
+      "view": "above",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "closeUp": [
+        "intercondylar-eminence",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "hint": "さがすのは、脛骨の上の面の、中央の高まりです。",
+      "feedback": "脛骨の上の面の、中央の高まりが、顆間隆起です。",
+      "confusions": {
+        "apex-of-patella": "そこは膝蓋骨尖です。顆間隆起は、脛骨の上の面の、中央の高まりです。",
+        "base-of-patella": "そこは膝蓋骨底です。顆間隆起は、脛骨の上の面の、中央の高まりです。"
+      },
+      "generic": "顆間隆起は、脛骨の上の面の、中央の高まりです。"
+    }
+  ]
+}

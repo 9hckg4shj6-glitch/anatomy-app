@@ -65,7 +65,7 @@ async function statuses(): Promise<Status[]> {
 
 /**
  * 入口。①今やること（はじめる／つづきから／次のレッスン／もう一度探す。全身の骨をめぐるレッスンを先に）②前回迷ったところ（記録があるときだけ1件）
- * ③ほかの学び方（骨の説明を読む・日英クイズの2枚の札）④レッスンを選ぶ（切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」の1つだけを出す。
+ * ③ほかの学び方（骨の説明を読む・日英クイズの2枚の札）④レッスンを選ぶ（切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」「医学へ進む」の1つだけを出す。
  * 探すと両方から絞る）。2026-12-21 の見直し（docs/骨学の学習.md「入口の見せ方」）: 28本を1列に並べていたのを、帯で半分に分けた
  */
 async function top(ctx: AppContext): Promise<void> {
@@ -104,7 +104,7 @@ async function top(ctx: AppContext): Promise<void> {
   const started = list.some((item) => item.progress?.visitedStepIds.length);
   ctx.panel.replaceChildren(h("div", { class: "home ost-top" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨学の学習")),
-    h("p", { class: "muted ost-lead" }, "骨の名前を、ゼロから1つずつ。大きな骨から始めて、全身の骨を日本語と英語で言えるまで。1レッスン3〜6分。"),
+    h("p", { class: "muted ost-lead" }, "骨の名前を、ゼロから1つずつ。大きな骨から始めて、全身の骨を日本語と英語で。その先は、医学で学ぶ細かい所まで進めます。1レッスン3〜8分。"),
     nowCard(now.status, now.state, started),
     again,
     otherWays(),
@@ -241,11 +241,12 @@ function lessonRow(entry: CatalogEntry, state: LessonState, order: number | null
 }
 
 const SHELF_KEY = "osteology.shelf";
-const SHELVES: { value: Shelf; label: string }[] = [{ value: "start", label: "はじめの一歩" }, { value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }];
+const SHELVES: { value: Shelf; label: string }[] = [{ value: "start", label: "はじめの一歩" }, { value: "main", label: "全身をめぐる" }, { value: "deepen", label: "理解を深める" }, { value: "medical", label: "医学へ進む" }];
 const SHELF_NOTES: Record<Shelf, string> = {
   start: "骨の名前を1つも知らない人は、ここから。1回に3〜4つずつ、自分のからだでさわりながら大きな骨22語を覚えます。",
   main: "全身の骨を、頭から足まで日本語と英語で。新しい骨に3〜4つずつ出会ってから、まとめて見ます。部位の区切りごとに、前の骨を思い出します。",
   deepen: "骨のつくり、名前の字の意味、1つの骨の目印、まちがえやすい2つの見分け方。全身をひととおりめぐったあとに。",
+  medical: "骨の部位の名前、孔を通る神経と血管、筋や靱帯が付く所、折れやすい所まで。医学の教科書を読める所まで進みます。興味のある骨からで大丈夫です。",
 };
 
 /** 前に選んだ帯（このタブを開いている間だけ覚える。無ければ今やることのある側） */
@@ -259,7 +260,7 @@ function rememberedShelf(fallback: Shelf): Shelf {
 }
 
 /**
- * レッスンを選ぶ。切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」（regions の section が start・無し・deepen）の1つを出す。
+ * レッスンを選ぶ。切り替えの帯で「はじめの一歩」「全身をめぐる」「理解を深める」（regions の section が start・無し・deepen・medical）の1つを出す。
  * はじめの一歩（骨を1つも知らない人の段）は section が start。見出しの右にその見出しの終えた数。名前で探すと帯をはずして両方から絞る（見出しの下に当たる授業が無ければ見出しごと隠す）。授業が1つなら出さない
  */
 function lessonPicker(list: Status[], fallback: Shelf): HTMLElement[] {

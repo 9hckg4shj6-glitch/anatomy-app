@@ -1,0 +1,374 @@
+{
+  "id": "sacrum-front",
+  "revision": 1,
+  "boneId": "sacrum",
+  "title": "仙骨を、上と前から見る",
+  "minutes": 6,
+  "summary": "岬角・仙骨底・耳状面・前仙骨孔",
+  "goal": "仙骨の上の面と前の面の目印、骨盤の入り口の後ろになる所が分かる",
+  "targetIds": [
+    "base-of-sacrum",
+    "promontory",
+    "anterior-sacral-foramina",
+    "auricular-surface-of-sacrum"
+  ],
+  "contextIds": [
+    "sacral-canal",
+    "coccyx",
+    "hip-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：胸骨角",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        },
+        {
+          "id": "jugular-notch",
+          "label": "頚切痕"
+        }
+      ],
+      "answer": "sternal-angle",
+      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "wrong": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。",
+      "scope": "single",
+      "view": "above",
+      "bone": "sternum",
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "base-of-sacrum",
+      "kind": "landmark",
+      "targetId": "base-of-sacrum",
+      "title": "目印1　仙骨底",
+      "cue": "仙骨は逆三角形です。広い上の面が「仙骨底」で、第5腰椎をのせます。",
+      "memo": "上にあっても、広い方を底と呼びます。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "base-of-sacrum"
+      ]
+    },
+    {
+      "id": "promontory",
+      "kind": "landmark",
+      "targetId": "promontory",
+      "title": "目印2　岬角",
+      "cue": "仙骨底の前の縁が、前へ張り出した所が「岬角」です。",
+      "memo": "海へ突き出す岬に似た形です。",
+      "more": [
+        "骨盤の入り口の、いちばん後ろの目印です。産科では、ここから恥骨結合までの長さを、産道の広さの目安にします。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "promontory"
+      ]
+    },
+    {
+      "id": "q-base-of-sacrum",
+      "kind": "question",
+      "label": "仙骨底",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "promontory",
+          "label": "岬角"
+        },
+        {
+          "id": "base-of-sacrum",
+          "label": "仙骨底"
+        }
+      ],
+      "answer": "base-of-sacrum",
+      "why": "第5腰椎をのせる上の面が、仙骨底です。",
+      "wrong": "岬角は、仙骨の上の端の、前へ張り出した縁です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "base-of-sacrum"
+      ]
+    },
+    {
+      "id": "q-promontory",
+      "kind": "question",
+      "label": "岬角",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "promontory",
+          "label": "岬角"
+        },
+        {
+          "id": "base-of-sacrum",
+          "label": "仙骨底"
+        }
+      ],
+      "answer": "promontory",
+      "why": "仙骨の上の端の、前へ張り出した縁が、岬角です。",
+      "wrong": "仙骨底は、第5腰椎をのせる上の面です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "promontory"
+      ]
+    },
+    {
+      "id": "anterior-sacral-foramina",
+      "kind": "landmark",
+      "targetId": "anterior-sacral-foramina",
+      "title": "目印3　前仙骨孔",
+      "cue": "前の面には、4対の「前仙骨孔」が並びます。仙骨神経の前の枝が出て、脚や骨盤へ行きます。",
+      "memo": "5個の椎骨の間だから、孔は4対です。",
+      "more": [
+        "孔の間に横に走る4本の線は、椎体がくっついた跡です。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "anterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "auricular-surface-of-sacrum",
+      "kind": "landmark",
+      "targetId": "auricular-surface-of-sacrum",
+      "title": "目印4　耳状面",
+      "cue": "横の面の上半分にある、耳の形の面が「耳状面」です。腸骨とかみ合い、仙腸関節になります。",
+      "memo": "耳の形の面だから、耳状面。",
+      "more": [
+        "体重を脚へ伝える関節で、靱帯が強く、ほとんど動きません。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "auricular-surface-of-sacrum"
+      ]
+    },
+    {
+      "id": "q-anterior-sacral-foramina",
+      "kind": "question",
+      "label": "前仙骨孔",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "promontory",
+          "label": "岬角"
+        },
+        {
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
+        },
+        {
+          "id": "auricular-surface-of-sacrum",
+          "label": "耳状面"
+        }
+      ],
+      "answer": "anterior-sacral-foramina",
+      "why": "前の面に4対並ぶ孔が、前仙骨孔です。",
+      "wrong": "耳状面は、横の面の上半分の、耳の形の関節面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "anterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "q-auricular-surface-of-sacrum",
+      "kind": "question",
+      "label": "耳状面",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "promontory",
+          "label": "岬角"
+        },
+        {
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
+        },
+        {
+          "id": "auricular-surface-of-sacrum",
+          "label": "耳状面"
+        }
+      ],
+      "answer": "auricular-surface-of-sacrum",
+      "why": "横の面の上半分の、耳の形の関節面が、耳状面です。",
+      "wrong": "前仙骨孔は、前の面に4対並ぶ孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "auricular-surface-of-sacrum"
+      ]
+    },
+    {
+      "id": "f-si",
+      "kind": "question",
+      "label": "仙腸関節の相手",
+      "title": "考えてみよう",
+      "cue": "仙骨を、右から見ています。",
+      "question": "耳状面と関節する骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "坐骨"
+        },
+        {
+          "id": "b",
+          "label": "第5腰椎"
+        },
+        {
+          "id": "c",
+          "label": "腸骨"
+        }
+      ],
+      "answer": "c",
+      "why": "寛骨のうちの腸骨と、仙腸関節をつくります。",
+      "wrong": "第5腰椎は、上の仙骨底にのります。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "auricular-surface-of-sacrum"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-base-of-sacrum",
+        "find-promontory",
+        "find-anterior-sacral-foramina",
+        "name-auricular-surface-of-sacrum"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上の面が仙骨底、その前の縁が岬角。前には4対の前仙骨孔、横には腸骨とかみ合う耳状面。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "base-of-sacrum",
+        "promontory",
+        "anterior-sacral-foramina",
+        "auricular-surface-of-sacrum"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-base-of-sacrum",
+      "kind": "locate",
+      "targetId": "base-of-sacrum",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、第5腰椎をのせる上の面です。",
+      "feedback": "第5腰椎をのせる上の面が、仙骨底です。",
+      "choices": [
+        "promontory",
+        "base-of-sacrum",
+        "anterior-sacral-foramina"
+      ],
+      "confusions": {
+        "promontory": "岬角は、仙骨の上の端の、前へ張り出した縁です。光っているのは、第5腰椎をのせる上の面です。",
+        "anterior-sacral-foramina": "前仙骨孔は、前の面に4対並ぶ孔です。光っているのは、第5腰椎をのせる上の面です。"
+      },
+      "generic": "仙骨底は、第5腰椎をのせる上の面です。"
+    },
+    {
+      "id": "find-promontory",
+      "kind": "point",
+      "targetId": "promontory",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、仙骨の上の端の、前へ張り出した縁です。",
+      "feedback": "仙骨の上の端の、前へ張り出した縁が、岬角です。",
+      "confusions": {
+        "base-of-sacrum": "そこは仙骨底です。岬角は、仙骨の上の端の、前へ張り出した縁です。",
+        "anterior-sacral-foramina": "そこは前仙骨孔です。岬角は、仙骨の上の端の、前へ張り出した縁です。"
+      },
+      "generic": "岬角は、仙骨の上の端の、前へ張り出した縁です。"
+    },
+    {
+      "id": "find-anterior-sacral-foramina",
+      "kind": "point",
+      "targetId": "anterior-sacral-foramina",
+      "view": "frontLeft",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "facing": true,
+      "hint": "さがすのは、前の面に4対並ぶ孔です。",
+      "feedback": "前の面に4対並ぶ孔が、前仙骨孔です。",
+      "confusions": {
+        "promontory": "そこは岬角です。前仙骨孔は、前の面に4対並ぶ孔です。",
+        "auricular-surface-of-sacrum": "そこは耳状面です。前仙骨孔は、前の面に4対並ぶ孔です。"
+      },
+      "generic": "前仙骨孔は、前の面に4対並ぶ孔です。"
+    },
+    {
+      "id": "name-auricular-surface-of-sacrum",
+      "kind": "locate",
+      "targetId": "auricular-surface-of-sacrum",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、横の面の上半分の、耳の形の関節面です。",
+      "feedback": "横の面の上半分の、耳の形の関節面が、耳状面です。",
+      "choices": [
+        "anterior-sacral-foramina",
+        "auricular-surface-of-sacrum",
+        "promontory"
+      ],
+      "confusions": {
+        "anterior-sacral-foramina": "前仙骨孔は、前の面に4対並ぶ孔です。光っているのは、横の面の上半分の、耳の形の関節面です。",
+        "promontory": "岬角は、仙骨の上の端の、前へ張り出した縁です。光っているのは、横の面の上半分の、耳の形の関節面です。"
+      },
+      "generic": "耳状面は、横の面の上半分の、耳の形の関節面です。"
+    }
+  ]
+}

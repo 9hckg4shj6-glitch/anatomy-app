@@ -1,0 +1,524 @@
+{
+  "id": "skull-infratemporal",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone",
+      "zygomatic-bone",
+      "temporal-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頬の奥の、神経の交差点",
+  "minutes": 7,
+  "summary": "翼状突起・翼突鈎・側頭下窩・翼口蓋窩",
+  "goal": "翼状突起と、頬骨弓の内側の2つの空間、そこを通る神経が分かる",
+  "targetIds": [
+    "pterygoid-process",
+    "pterygoid-hamulus",
+    "infratemporal-fossa",
+    "pterygopalatine-fossa"
+  ],
+  "contextIds": [
+    "maxilla",
+    "sphenoid-bone",
+    "foramen-rotundum",
+    "orbit"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：くも膜顆粒小窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-crest",
+          "label": "前頭稜"
+        },
+        {
+          "id": "granular-foveolae",
+          "label": "くも膜顆粒小窩"
+        },
+        {
+          "id": "groove-for-superior-sagittal-sinus",
+          "label": "上矢状洞溝"
+        }
+      ],
+      "answer": "granular-foveolae",
+      "why": "溝の両わきの、丸い小さなくぼみが、くも膜顆粒小窩です。",
+      "wrong": "上矢状洞溝は、頭の天井の、まん中の浅い溝です。",
+      "scope": "single",
+      "view": "below",
+      "bone": "neurocranium",
+      "glow": [
+        "granular-foveolae"
+      ],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            1,
+            0
+          ],
+          "at": 1.56
+        }
+      }
+    },
+    {
+      "id": "open",
+      "kind": "intro",
+      "title": "頬の骨を外して、奥を見る",
+      "cue": "下顎骨・頬骨・側頭骨を外しました。上顎骨の後ろに、深いすきまがあります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygoid-process"
+      ]
+    },
+    {
+      "id": "pterygoid-process",
+      "kind": "landmark",
+      "targetId": "pterygoid-process",
+      "title": "目印1　翼状突起",
+      "cue": "鼻の奥の両わきで、下へのびる板が「翼状突起」です。蝶形骨の一部で、あごを動かす筋が付きます。",
+      "memo": "蝶の、下へのびた足のような所です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "glow": [
+        "pterygoid-process"
+      ]
+    },
+    {
+      "id": "pterygoid-hamulus",
+      "kind": "landmark",
+      "targetId": "pterygoid-hamulus",
+      "title": "目印2　翼突鈎",
+      "cue": "その内側の板の先の、小さな鈎が「翼突鈎」です。軟口蓋を張る筋の腱が、ここで曲がります。",
+      "memo": "腱を掛ける、フックです。",
+      "touch": "舌で、上の奥歯のすぐ内側の後ろに、小さなとげをさがしましょう。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "glow": [
+        "pterygoid-hamulus"
+      ]
+    },
+    {
+      "id": "q-pterygoid-process",
+      "kind": "question",
+      "label": "翼状突起",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-process",
+          "label": "翼状突起"
+        },
+        {
+          "id": "pharyngeal-tubercle",
+          "label": "咽頭結節"
+        }
+      ],
+      "answer": "pterygoid-process",
+      "why": "蝶形骨から下へのびる板の突起が、翼状突起です。",
+      "wrong": "咽頭結節は、大後頭孔の前の、小さな高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "glow": [
+        "pterygoid-process"
+      ]
+    },
+    {
+      "id": "q-pterygoid-hamulus",
+      "kind": "question",
+      "label": "翼突鈎",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-process",
+          "label": "翼状突起"
+        },
+        {
+          "id": "pterygoid-hamulus",
+          "label": "翼突鈎"
+        }
+      ],
+      "answer": "pterygoid-hamulus",
+      "why": "翼状突起の先の、小さな鈎が、翼突鈎です。",
+      "wrong": "翼状突起は、蝶形骨から下へのびる板の突起です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "glow": [
+        "pterygoid-hamulus"
+      ]
+    },
+    {
+      "id": "f-bone",
+      "kind": "question",
+      "label": "翼状突起の骨",
+      "title": "考えてみよう",
+      "cue": "頬の骨を外して、右から見ています。",
+      "question": "翼状突起は、どの骨の一部？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上顎骨"
+        },
+        {
+          "id": "b",
+          "label": "側頭骨"
+        },
+        {
+          "id": "c",
+          "label": "蝶形骨"
+        }
+      ],
+      "answer": "c",
+      "why": "蝶形骨の一部です。大翼と小翼も、蝶形骨です。",
+      "wrong": "上顎骨は、すぐ前にあります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygoid-process"
+      ]
+    },
+    {
+      "id": "infratemporal-fossa",
+      "kind": "landmark",
+      "targetId": "infratemporal-fossa",
+      "title": "目印3　側頭下窩",
+      "cue": "頬骨弓の内側の、広い空間が「側頭下窩」です。あごを動かす筋と、下顎神経が入ります。",
+      "memo": "側頭窩の、下の窩です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "infratemporal-fossa"
+      ]
+    },
+    {
+      "id": "pterygopalatine-fossa",
+      "kind": "landmark",
+      "targetId": "pterygopalatine-fossa",
+      "title": "目印4　翼口蓋窩",
+      "cue": "その奥の、上顎骨と翼状突起の間の狭いすきまが「翼口蓋窩」です。",
+      "memo": "翼状突起と口蓋骨の間の窩です。",
+      "more": [
+        "上顎神経、神経の中継所（翼口蓋神経節）、顎動脈の枝が入ります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygopalatine-fossa"
+      ]
+    },
+    {
+      "id": "q-infratemporal-fossa",
+      "kind": "question",
+      "label": "側頭下窩",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infratemporal-fossa",
+          "label": "側頭下窩"
+        },
+        {
+          "id": "pterygoid-process",
+          "label": "翼状突起"
+        }
+      ],
+      "answer": "infratemporal-fossa",
+      "why": "頬骨弓の内側の、深い空間が、側頭下窩です。",
+      "wrong": "翼状突起は、蝶形骨から下へのびる板の突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "infratemporal-fossa"
+      ]
+    },
+    {
+      "id": "q-pterygopalatine-fossa",
+      "kind": "question",
+      "label": "翼口蓋窩",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-process",
+          "label": "翼状突起"
+        },
+        {
+          "id": "pterygopalatine-fossa",
+          "label": "翼口蓋窩"
+        }
+      ],
+      "answer": "pterygopalatine-fossa",
+      "why": "上顎骨の後ろの、狭いすきまが、翼口蓋窩です。",
+      "wrong": "翼状突起は、蝶形骨から下へのびる板の突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygopalatine-fossa"
+      ]
+    },
+    {
+      "id": "cross",
+      "kind": "shape",
+      "title": "四方へ道が通じる",
+      "cue": "翼口蓋窩は、正円孔で頭の中、下眼窩裂で眼窩、蝶口蓋孔で鼻、大口蓋孔で口へ通じます。",
+      "memo": "頭・眼・鼻・口を結ぶ、交差点です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygopalatine-fossa"
+      ]
+    },
+    {
+      "id": "f-v2",
+      "kind": "question",
+      "label": "翼口蓋窩の神経",
+      "title": "考えてみよう",
+      "cue": "頬の骨を外して、右から見ています。",
+      "question": "正円孔から、ここへ来る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顔面神経"
+        },
+        {
+          "id": "b",
+          "label": "下顎神経"
+        },
+        {
+          "id": "c",
+          "label": "上顎神経"
+        }
+      ],
+      "answer": "c",
+      "why": "上顎神経です。頬・上の歯・鼻の感覚を伝えます。",
+      "wrong": "下顎神経は、卵円孔から側頭下窩へ出ます。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygopalatine-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [],
+      "checks": [
+        "name-pterygoid-process",
+        "name-pterygoid-hamulus",
+        "find-infratemporal-fossa",
+        "name-pterygopalatine-fossa"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "広い側頭下窩の奥に、狭い翼口蓋窩。頭・眼窩・鼻・口をつなぎ、上顎神経が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "glow": [
+        "pterygoid-process",
+        "pterygoid-hamulus",
+        "infratemporal-fossa",
+        "pterygopalatine-fossa"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-pterygoid-process",
+      "kind": "locate",
+      "targetId": "pterygoid-process",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、蝶形骨から下へのびる板の突起です。",
+      "feedback": "蝶形骨から下へのびる板の突起が、翼状突起です。",
+      "choices": [
+        "infratemporal-fossa",
+        "pterygoid-hamulus",
+        "pterygoid-process"
+      ],
+      "confusions": {
+        "pterygoid-hamulus": "翼突鈎は、翼状突起の先の、小さな鈎です。光っているのは、蝶形骨から下へのびる板の突起です。",
+        "infratemporal-fossa": "側頭下窩は、頬骨弓の内側の、深い空間です。光っているのは、蝶形骨から下へのびる板の突起です。"
+      },
+      "generic": "翼状突起は、蝶形骨から下へのびる板の突起です。"
+    },
+    {
+      "id": "name-pterygoid-hamulus",
+      "kind": "locate",
+      "targetId": "pterygoid-hamulus",
+      "bone": "skull",
+      "view": "palate",
+      "practiceViews": [
+        "backRight"
+      ],
+      "closeUp": [
+        "pterygoid-process",
+        "pterygoid-hamulus"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、翼状突起の先の、小さな鈎です。",
+      "feedback": "翼状突起の先の、小さな鈎が、翼突鈎です。",
+      "choices": [
+        "pterygoid-process",
+        "infratemporal-fossa",
+        "pterygoid-hamulus"
+      ],
+      "confusions": {
+        "pterygoid-process": "翼状突起は、蝶形骨から下へのびる板の突起です。光っているのは、翼状突起の先の、小さな鈎です。",
+        "infratemporal-fossa": "側頭下窩は、頬骨弓の内側の、深い空間です。光っているのは、翼状突起の先の、小さな鈎です。"
+      },
+      "generic": "翼突鈎は、翼状突起の先の、小さな鈎です。"
+    },
+    {
+      "id": "find-infratemporal-fossa",
+      "kind": "point",
+      "targetId": "infratemporal-fossa",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "hint": "さがすのは、頬骨弓の内側の、深い空間です。",
+      "feedback": "頬骨弓の内側の、深い空間が、側頭下窩です。",
+      "confusions": {
+        "pterygoid-hamulus": "そこは翼突鈎です。側頭下窩は、頬骨弓の内側の、深い空間です。",
+        "pterygopalatine-fossa": "そこは翼口蓋窩です。側頭下窩は、頬骨弓の内側の、深い空間です。"
+      },
+      "generic": "側頭下窩は、頬骨弓の内側の、深い空間です。"
+    },
+    {
+      "id": "name-pterygopalatine-fossa",
+      "kind": "locate",
+      "targetId": "pterygopalatine-fossa",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "closeUp": [
+        "pterygopalatine-fossa",
+        "infratemporal-fossa",
+        "pterygoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上顎骨の後ろの、狭いすきまです。",
+      "feedback": "上顎骨の後ろの、狭いすきまが、翼口蓋窩です。",
+      "choices": [
+        "pterygoid-hamulus",
+        "pterygopalatine-fossa",
+        "infratemporal-fossa"
+      ],
+      "confusions": {
+        "infratemporal-fossa": "側頭下窩は、頬骨弓の内側の、深い空間です。光っているのは、上顎骨の後ろの、狭いすきまです。",
+        "pterygoid-hamulus": "翼突鈎は、翼状突起の先の、小さな鈎です。光っているのは、上顎骨の後ろの、狭いすきまです。"
+      },
+      "generic": "翼口蓋窩は、上顎骨の後ろの、狭いすきまです。"
+    }
+  ]
+}

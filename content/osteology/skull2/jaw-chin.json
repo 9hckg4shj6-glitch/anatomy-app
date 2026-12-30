@@ -1,0 +1,381 @@
+{
+  "id": "jaw-chin",
+  "revision": 1,
+  "boneId": "mandible",
+  "title": "口の底と、舌の筋が付く所",
+  "minutes": 6,
+  "summary": "顎舌骨筋線・オトガイ棘・二腹筋窩",
+  "goal": "下顎体の内側で、口の底をつくる筋と舌の筋が付く所が分かる",
+  "targetIds": [
+    "mylohyoid-line",
+    "mental-spine",
+    "digastric-fossa"
+  ],
+  "contextIds": [
+    "mental-protuberance",
+    "body-of-mandible"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下顎小舌",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        },
+        {
+          "id": "lingula-of-mandible",
+          "label": "下顎小舌"
+        },
+        {
+          "id": "pterygoid-tuberosity",
+          "label": "翼突筋粗面"
+        }
+      ],
+      "answer": "lingula-of-mandible",
+      "why": "下顎孔の前の、舌の形の板が、下顎小舌です。",
+      "wrong": "下顎孔は、下顎枝の内側の、中ほどの孔です。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "glow": [
+        "lingula-of-mandible"
+      ]
+    },
+    {
+      "id": "mylohyoid-line",
+      "kind": "landmark",
+      "targetId": "mylohyoid-line",
+      "title": "目印1　顎舌骨筋線",
+      "cue": "下顎体の内側を、ななめに走る線が「顎舌骨筋線」です。口の底をつくる筋が始まります。",
+      "memo": "顎と舌骨を結ぶ筋の線です。",
+      "more": [
+        "この線より上は口の中の側、下は首の側です。奥歯の根の炎症が、線の下へ広がると首がはれることがあります。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "mylohyoid-line"
+      ]
+    },
+    {
+      "id": "q-mylohyoid-line",
+      "kind": "question",
+      "label": "顎舌骨筋線",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-tuberosity",
+          "label": "翼突筋粗面"
+        },
+        {
+          "id": "mylohyoid-line",
+          "label": "顎舌骨筋線"
+        },
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        }
+      ],
+      "answer": "mylohyoid-line",
+      "why": "下顎体の内側を、ななめに走る線が、顎舌骨筋線です。",
+      "wrong": "下顎孔は、下顎枝の内側の、中ほどの孔です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "mylohyoid-line"
+      ]
+    },
+    {
+      "id": "mental-spine",
+      "kind": "landmark",
+      "targetId": "mental-spine",
+      "title": "目印2　オトガイ棘",
+      "cue": "あごの内側のまん中の、小さなとげが「オトガイ棘」です。舌を前へ出す筋が付きます。",
+      "memo": "オトガイの棘です。",
+      "more": [
+        "オトガイ舌筋が付きます。眠るとこの筋がゆるみ、舌が奥へ落ちて、いびきのもとになります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "mental-spine"
+      ]
+    },
+    {
+      "id": "digastric-fossa",
+      "kind": "landmark",
+      "targetId": "digastric-fossa",
+      "title": "目印3　二腹筋窩",
+      "cue": "その下の外側の、浅いくぼみが「二腹筋窩」です。顎二腹筋の前の腹が付きます。",
+      "memo": "二腹筋が付く窩です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "digastric-fossa"
+      ]
+    },
+    {
+      "id": "q-mental-spine",
+      "kind": "question",
+      "label": "オトガイ棘",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mylohyoid-line",
+          "label": "顎舌骨筋線"
+        },
+        {
+          "id": "mental-spine",
+          "label": "オトガイ棘"
+        },
+        {
+          "id": "digastric-fossa",
+          "label": "二腹筋窩"
+        }
+      ],
+      "answer": "mental-spine",
+      "why": "あごの内側のまん中の、小さなとげが、オトガイ棘です。",
+      "wrong": "二腹筋窩は、オトガイ棘の下の、浅いくぼみです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "mental-spine"
+      ]
+    },
+    {
+      "id": "q-digastric-fossa",
+      "kind": "question",
+      "label": "二腹筋窩",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mylohyoid-line",
+          "label": "顎舌骨筋線"
+        },
+        {
+          "id": "digastric-fossa",
+          "label": "二腹筋窩"
+        },
+        {
+          "id": "mental-spine",
+          "label": "オトガイ棘"
+        }
+      ],
+      "answer": "digastric-fossa",
+      "why": "オトガイ棘の下の、浅いくぼみが、二腹筋窩です。",
+      "wrong": "オトガイ棘は、あごの内側のまん中の、小さなとげです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "digastric-fossa"
+      ]
+    },
+    {
+      "id": "f-tongue",
+      "kind": "question",
+      "label": "オトガイ棘の筋",
+      "title": "考えてみよう",
+      "cue": "下顎骨を、後ろから見ています。",
+      "question": "オトガイ棘に付く筋の役目は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌を前へ出す"
+        },
+        {
+          "id": "b",
+          "label": "まゆを上げる"
+        },
+        {
+          "id": "c",
+          "label": "口を閉じる"
+        }
+      ],
+      "answer": "a",
+      "why": "オトガイ舌筋が、舌を前へ引き出します。",
+      "wrong": "口を閉じるのは、咬筋や側頭筋です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "mental-spine"
+      ]
+    },
+    {
+      "id": "f-open",
+      "kind": "question",
+      "label": "口の底の筋",
+      "title": "考えてみよう",
+      "cue": "下顎骨を、下から見ています。",
+      "question": "二腹筋窩に付く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顎二腹筋"
+        },
+        {
+          "id": "b",
+          "label": "外側翼突筋"
+        },
+        {
+          "id": "c",
+          "label": "咬筋"
+        }
+      ],
+      "answer": "a",
+      "why": "顎二腹筋です。口を開けるのを助けます。",
+      "wrong": "咬筋は、下顎角の外の面に付きます。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "digastric-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-mylohyoid-line",
+        "find-mental-spine",
+        "find-digastric-fossa"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側をななめに走るのが顎舌骨筋線。まん中にオトガイ棘、その下の外側に二腹筋窩。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "mylohyoid-line",
+        "mental-spine",
+        "digastric-fossa"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-mylohyoid-line",
+      "kind": "locate",
+      "targetId": "mylohyoid-line",
+      "view": "backLeft",
+      "practiceViews": [
+        "back"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下顎体の内側を、ななめに走る線です。",
+      "feedback": "下顎体の内側を、ななめに走る線が、顎舌骨筋線です。",
+      "choices": [
+        "digastric-fossa",
+        "mylohyoid-line",
+        "mental-spine"
+      ],
+      "confusions": {
+        "mental-spine": "オトガイ棘は、あごの内側のまん中の、小さなとげです。光っているのは、下顎体の内側を、ななめに走る線です。",
+        "digastric-fossa": "二腹筋窩は、オトガイ棘の下の、浅いくぼみです。光っているのは、下顎体の内側を、ななめに走る線です。"
+      },
+      "generic": "顎舌骨筋線は、下顎体の内側を、ななめに走る線です。"
+    },
+    {
+      "id": "find-mental-spine",
+      "kind": "point",
+      "targetId": "mental-spine",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "facing": true,
+      "hint": "さがすのは、あごの内側のまん中の、小さなとげです。",
+      "feedback": "あごの内側のまん中の、小さなとげが、オトガイ棘です。",
+      "confusions": {
+        "mylohyoid-line": "そこは顎舌骨筋線です。オトガイ棘は、あごの内側のまん中の、小さなとげです。",
+        "digastric-fossa": "そこは二腹筋窩です。オトガイ棘は、あごの内側のまん中の、小さなとげです。"
+      },
+      "generic": "オトガイ棘は、あごの内側のまん中の、小さなとげです。"
+    },
+    {
+      "id": "find-digastric-fossa",
+      "kind": "point",
+      "targetId": "digastric-fossa",
+      "view": "below",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "hint": "さがすのは、オトガイ棘の下の、浅いくぼみです。",
+      "feedback": "オトガイ棘の下の、浅いくぼみが、二腹筋窩です。",
+      "confusions": {
+        "mental-spine": "そこはオトガイ棘です。二腹筋窩は、オトガイ棘の下の、浅いくぼみです。",
+        "mylohyoid-line": "そこは顎舌骨筋線です。二腹筋窩は、オトガイ棘の下の、浅いくぼみです。"
+      },
+      "generic": "二腹筋窩は、オトガイ棘の下の、浅いくぼみです。"
+    }
+  ]
+}

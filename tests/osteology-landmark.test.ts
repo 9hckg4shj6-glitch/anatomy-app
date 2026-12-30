@@ -3,12 +3,12 @@ import { describe, expect, it } from "vitest";
 import { audit, loadData, orderProblems } from "../scripts/audit-osteology.mjs";
 import { pins, termById } from "../src/content";
 import { hitsPin, type Vec3 } from "../src/landmarks";
-import { catalog, checkBone, lessonProblems, loadLesson, targetBone } from "../src/osteology/catalog";
+import { catalog, checkBone, lessonProblems, loadLesson, shelfOf, targetBone } from "../src/osteology/catalog";
 import type { Lesson } from "../src/osteology/types";
 
-/** 骨ごとの目印のレッスン26本（理解を深めるの「肩と腕」「骨盤と脚」「背骨」「頭」の骨の目印。書き方の決まりは docs/骨学の教え方.md） */
+/** 骨ごとの目印のレッスン26本（理解を深めるの「肩と腕」「骨盤と脚」「背骨」「頭」の骨の目印。書き方の決まりは docs/骨学の教え方.md。医学へ進むの段は osteology-medical.test.ts） */
 const lessons: Lesson[] = [];
-for (const entry of catalog.filter((other) => !other.kind && !other.primer)) lessons.push((await loadLesson(entry.id)).lesson!);
+for (const entry of catalog.filter((other) => !other.kind && !other.primer && shelfOf(other) === "deepen")) lessons.push((await loadLesson(entry.id)).lesson!);
 const byLesson = (id: string) => lessons.find((lesson) => lesson.id === id)!;
 
 /** 前からある節の順（途中の問いを足しても、消さない・入れかえない・ID を変えない。学ぶ人の記録が節の ID で残っているため） */

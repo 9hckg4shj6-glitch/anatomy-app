@@ -2,7 +2,7 @@ import indexJson from "../../content/osteology/index.json";
 import { pins, termById } from "../content";
 import { fold, normalize, romajiToKana } from "../search";
 import { VIEW_DIRECTIONS } from "../point-views";
-import { STEP_VIEWS, type AltView, type CatalogEntry, type Check, type CompareStep, type Frame, type Lesson, type QuestionStep, type Step, type WordStep } from "./types";
+import { STEP_VIEWS, type AltView, type BoneLook, type CatalogEntry, type Check, type CompareStep, type Frame, type Lesson, type QuestionStep, type Step, type WordStep } from "./types";
 import { wordByChar } from "./words";
 
 const FRAMES: Frame[] = ["body", "upper", "arms"];
@@ -19,21 +19,21 @@ export const catalog: CatalogEntry[] = (indexJson as { lessons: CatalogEntry[] }
 
 /**
  * 一覧の見出し（並びもこの順）。section が start の見出しは「はじめの一歩」、deepen の見出し（骨のことば・骨を見分ける）は「理解を深める」に、
- * ほかは「全身をめぐる」に出す
+ * medical の見出しは「医学へ進む」に、ほかは「全身をめぐる」に出す
  */
 export interface Region {
   id: string;
   title: string;
-  section?: "start" | "deepen";
+  section?: "start" | "deepen" | "medical";
 }
 export const regions: Region[] = (indexJson as { regions: Region[] }).regions;
 
-/** 段（はじめの一歩 → 全身をめぐる → 理解を深める）。入口の切り替えの帯と同じ */
-export type Shelf = "start" | "main" | "deepen";
+/** 段（はじめの一歩 → 全身をめぐる → 理解を深める → 医学へ進む）。入口の切り替えの帯と同じ */
+export type Shelf = "start" | "main" | "deepen" | "medical";
 export const shelfOf = (entry: Pick<CatalogEntry, "region">): Shelf => regions.find((region) => region.id === entry.region)?.section ?? "main";
 
-/** 主の道すじ（はじめの一歩・全身の骨をめぐる）のレッスンか。理解を深める（目印・ことば・見分ける）は false */
-export const isMainEntry = (entry: CatalogEntry): boolean => regions.find((region) => region.id === entry.region)?.section !== "deepen";
+/** 主の道すじ（はじめの一歩・全身の骨をめぐる）のレッスンか。理解を深める（目印・ことば・見分ける）と医学へ進むは false */
+export const isMainEntry = (entry: CatalogEntry): boolean => ["start", "main"].includes(shelfOf(entry));
 
 /** 授業を探す言葉（授業の名前と、骨・目印の名前・読み・別名・英語。表記ゆれをそろえた形） */
 const searchTexts = new Map<string, string>();
@@ -175,13 +175,15 @@ export function lessonProblems(lesson: Lesson): string[] {
       for (const id of step.names) if (![...lesson.targetIds, ...lesson.contextIds].includes(id)) out.push(`${step.id}: 色分けの語が目印・手がかりの語に無い: ${id}`);
     }
     if ("char" in step && step.char && !wordByChar(step.char)) out.push(`${step.id}: ことばの字が無い: ${step.char}`);
-    out.push(...cutProblems(step));
+    out.push(...cutProblems(step), ...lookProblems(step.look, step.id));
     if (step.kind === "question") out.push(...questionProblems(step));
     if (step.kind === "word") out.push(...wordProblems(step));
     if (step.kind === "compare") out.push(...compareProblems(lesson, step));
     for (const id of closeUpsOf(step)) if (!pins[id]) out.push(`${step.id}: 寄せる語にピンが無い: ${id}`);
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
+  out.push(...lookProblems(lesson.look, "look"));
+  if (lesson.look && !bones.includes(lesson.look.bone)) out.push(`look: 見せる骨が授業の骨に無い: ${lesson.look.bone}`);
   if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
   if (lesson.meet && !tour) out.push("骨に出会うレッスンは全身をめぐるレッスンの形（kind: tour）で書く");
   if (lesson.primer && (lesson.targetIds.length || lesson.checks.length)) out.push("初めての骨学に目印・確認の問題がある");
@@ -215,6 +217,16 @@ function cutProblems(step: Step): string[] {
       else if (term.of || !term.parts?.length) out.push(`${step.id}: 切り口に見せる語は部品を持つ語だけ: ${id}`);
     }
   }
+  return out;
+}
+
+/** 外して見せる（look）: 骨の集まりから、切って外す所か、外す骨のどちらかがある。外す骨は骨の語 */
+function lookProblems(look: BoneLook | null | undefined, where: string): string[] {
+  if (!look) return [];
+  const out: string[] = [];
+  if (!look.cut && !look.hide?.length) out.push(`${where}: 外す所（cut・hide）が無い`);
+  if (look.cut && Math.abs(Math.hypot(...look.cut.normal) - 1) > 0.01) out.push(`${where}: 切る面の向きの長さが 1 でない`);
+  for (const id of [look.bone, ...(look.hide ?? [])]) if (!termById.has(id) || termById.get(id)?.of) out.push(`${where}: 骨の語が無い: ${id}`);
   return out;
 }
 
@@ -387,7 +399,7 @@ function checkProblems(lesson: Lesson, check: Check): string[] {
   out.push(...showProblems(check));
   if (!lesson.targetIds.includes(check.targetId)) out.push(`${check.id}: 対象が授業の目印に無い: ${check.targetId}`);
   const bone = checkBone(check);
-  for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
+  for (const view of [check.view, ...check.practiceViews]) if (!(view in VIEW_DIRECTIONS) && !(lesson.look && view in STEP_VIEWS)) out.push(`${check.id}: 向きの名前が無い: ${view}`);
   for (const id of check.closeUp ?? []) if (!pins[id]) out.push(`${check.id}: 寄せる語にピンが無い: ${id}`);
   // 見せる骨は授業の骨（目印の骨と部品が重なることは scripts/audit-osteology.mjs が模型の索引で確かめる）
   if (check.bone && (lesson.kind === "tour" || !lessonBones(lesson).includes(check.bone))) out.push(`${check.id}: 見せる骨が授業の骨に無い: ${check.bone}`);

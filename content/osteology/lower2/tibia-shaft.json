@@ -1,0 +1,452 @@
+{
+  "id": "tibia-shaft",
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "すねの骨の、ふちと面",
+  "minutes": 6,
+  "summary": "前縁・内側面・骨間縁・ヒラメ筋線・腓骨切痕",
+  "goal": "脛骨の骨幹のふちと面、後ろの線、腓骨がはまる所が分かる",
+  "targetIds": [
+    "anterior-border-of-tibia",
+    "medial-surface-of-tibia",
+    "interosseous-border-of-tibia",
+    "soleal-line",
+    "fibular-notch"
+  ],
+  "contextIds": [
+    "tibial-tuberosity",
+    "medial-malleolus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：膝蓋骨尖",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "apex-of-patella",
+          "label": "膝蓋骨尖"
+        },
+        {
+          "id": "intercondylar-eminence",
+          "label": "顆間隆起"
+        },
+        {
+          "id": "base-of-patella",
+          "label": "膝蓋骨底"
+        }
+      ],
+      "answer": "apex-of-patella",
+      "why": "膝蓋骨の、下のとがった端が、膝蓋骨尖です。",
+      "wrong": "膝蓋骨底は、膝蓋骨の、上の広いふちです。",
+      "scope": "single",
+      "view": "below",
+      "bone": "patella",
+      "glow": [
+        "apex-of-patella"
+      ]
+    },
+    {
+      "id": "anterior-border-of-tibia",
+      "kind": "landmark",
+      "targetId": "anterior-border-of-tibia",
+      "title": "目印1　前縁",
+      "cue": "すねの前の、鋭いふちが「前縁」です。皮膚のすぐ下にあります。",
+      "memo": "ぶつけて痛い、弁慶の泣き所です。",
+      "touch": "すねの前の、とがったふちを上から下へたどりましょう。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-border-of-tibia"
+      ]
+    },
+    {
+      "id": "medial-surface-of-tibia",
+      "kind": "landmark",
+      "targetId": "medial-surface-of-tibia",
+      "title": "目印2　内側面",
+      "cue": "前縁の内側の、平らな面が「内側面」です。筋におおわれていません。",
+      "memo": "すねの、内側のつるりとした面です。",
+      "touch": "前縁から内側へ、指をすべらせましょう。",
+      "more": [
+        "皮膚が破れて骨が外に出る開放骨折が、起こりやすい所です。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "medial-surface-of-tibia"
+      ]
+    },
+    {
+      "id": "q-anterior-border-of-tibia",
+      "kind": "question",
+      "label": "前縁",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
+        },
+        {
+          "id": "anterior-border-of-tibia",
+          "label": "前縁"
+        }
+      ],
+      "answer": "anterior-border-of-tibia",
+      "why": "脛骨の前の、鋭いふちが、前縁です。",
+      "wrong": "内側面は、脛骨の内側の、平らな面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "anterior-border-of-tibia"
+      ]
+    },
+    {
+      "id": "q-medial-surface-of-tibia",
+      "kind": "question",
+      "label": "内側面",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-border-of-tibia",
+          "label": "前縁"
+        },
+        {
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
+        }
+      ],
+      "answer": "medial-surface-of-tibia",
+      "why": "脛骨の内側の、平らな面が、内側面です。",
+      "wrong": "前縁は、脛骨の前の、鋭いふちです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "medial-surface-of-tibia"
+      ]
+    },
+    {
+      "id": "interosseous-border-of-tibia",
+      "kind": "landmark",
+      "targetId": "interosseous-border-of-tibia",
+      "title": "目印3　骨間縁",
+      "cue": "腓骨に向くふちが「骨間縁」です。腓骨との間に、骨間膜が張ります。",
+      "memo": "骨と骨の間に向くふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "interosseous-border-of-tibia"
+      ]
+    },
+    {
+      "id": "soleal-line",
+      "kind": "landmark",
+      "targetId": "soleal-line",
+      "title": "目印4　ヒラメ筋線",
+      "cue": "後ろの上を、ななめに走る線が「ヒラメ筋線」です。ふくらはぎのヒラメ筋が始まります。",
+      "memo": "ヒラメ筋が始まる線です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "medial-condyle-of-tibia",
+        "soleal-line"
+      ],
+      "glow": [
+        "soleal-line"
+      ]
+    },
+    {
+      "id": "q-interosseous-border-of-tibia",
+      "kind": "question",
+      "label": "骨間縁",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "soleal-line",
+          "label": "ヒラメ筋線"
+        },
+        {
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
+        },
+        {
+          "id": "interosseous-border-of-tibia",
+          "label": "骨間縁"
+        }
+      ],
+      "answer": "interosseous-border-of-tibia",
+      "why": "脛骨の、腓骨に向くふちが、骨間縁です。",
+      "wrong": "ヒラメ筋線は、脛骨の後ろの上を、ななめに走る線です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "interosseous-border-of-tibia"
+      ]
+    },
+    {
+      "id": "q-soleal-line",
+      "kind": "question",
+      "label": "ヒラメ筋線",
+      "title": "もう1つ思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-border-of-tibia",
+          "label": "骨間縁"
+        },
+        {
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
+        },
+        {
+          "id": "soleal-line",
+          "label": "ヒラメ筋線"
+        }
+      ],
+      "answer": "soleal-line",
+      "why": "脛骨の後ろの上を、ななめに走る線が、ヒラメ筋線です。",
+      "wrong": "骨間縁は、脛骨の、腓骨に向くふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "medial-condyle-of-tibia",
+        "soleal-line"
+      ],
+      "glow": [
+        "soleal-line"
+      ]
+    },
+    {
+      "id": "fibular-notch",
+      "kind": "landmark",
+      "targetId": "fibular-notch",
+      "title": "目印5　腓骨切痕",
+      "cue": "下の端の、外側のくぼみが「腓骨切痕」です。腓骨の下の端がはまります。",
+      "memo": "相手は腓骨。橈骨の尺骨切痕と同じ決まりです。",
+      "more": [
+        "靱帯で強く結ばれます。足首を強くひねると、この靱帯が切れて、くるぶしの間が開くことがあります。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "medial-malleolus",
+        "fibular-notch"
+      ],
+      "glow": [
+        "fibular-notch"
+      ]
+    },
+    {
+      "id": "q-fibular-notch",
+      "kind": "question",
+      "label": "腓骨切痕",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-malleolus",
+          "label": "内果"
+        },
+        {
+          "id": "fibular-notch",
+          "label": "腓骨切痕"
+        }
+      ],
+      "answer": "fibular-notch",
+      "why": "脛骨の下の端の、外側のくぼみが、腓骨切痕です。",
+      "wrong": "内果は、内くるぶしです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "medial-malleolus",
+        "fibular-notch"
+      ],
+      "glow": [
+        "fibular-notch"
+      ]
+    },
+    {
+      "id": "f-weight",
+      "kind": "question",
+      "label": "体重を受ける骨",
+      "title": "考えてみよう",
+      "cue": "脛骨を、前から見ています。",
+      "question": "下腿で、体重のほとんどを受けるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "脛骨"
+        },
+        {
+          "id": "b",
+          "label": "腓骨"
+        }
+      ],
+      "answer": "a",
+      "why": "太い脛骨が、体重のほとんどを足へ伝えます。",
+      "wrong": "腓骨は細く、筋の付く所と足首の外側の壁になります。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-anterior-border-of-tibia",
+        "find-medial-surface-of-tibia",
+        "find-interosseous-border-of-tibia",
+        "name-soleal-line",
+        "find-fibular-notch"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前縁と内側面は、皮膚のすぐ下。腓骨に向くのが骨間縁、後ろにヒラメ筋線、下の外側に腓骨切痕。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-border-of-tibia",
+        "medial-surface-of-tibia",
+        "interosseous-border-of-tibia",
+        "soleal-line",
+        "fibular-notch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-anterior-border-of-tibia",
+      "kind": "locate",
+      "targetId": "anterior-border-of-tibia",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "frontLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、脛骨の前の、鋭いふちです。",
+      "feedback": "脛骨の前の、鋭いふちが、前縁です。",
+      "choices": [
+        "interosseous-border-of-tibia",
+        "anterior-border-of-tibia",
+        "medial-surface-of-tibia"
+      ],
+      "confusions": {
+        "medial-surface-of-tibia": "内側面は、脛骨の内側の、平らな面です。光っているのは、脛骨の前の、鋭いふちです。",
+        "interosseous-border-of-tibia": "骨間縁は、脛骨の、腓骨に向くふちです。光っているのは、脛骨の前の、鋭いふちです。"
+      },
+      "generic": "前縁は、脛骨の前の、鋭いふちです。"
+    },
+    {
+      "id": "find-medial-surface-of-tibia",
+      "kind": "point",
+      "targetId": "medial-surface-of-tibia",
+      "view": "frontLeft",
+      "practiceViews": [
+        "front",
+        "left"
+      ],
+      "facing": true,
+      "hint": "さがすのは、脛骨の内側の、平らな面です。",
+      "feedback": "脛骨の内側の、平らな面が、内側面です。",
+      "confusions": {
+        "anterior-border-of-tibia": "そこは前縁です。内側面は、脛骨の内側の、平らな面です。",
+        "interosseous-border-of-tibia": "そこは骨間縁です。内側面は、脛骨の内側の、平らな面です。"
+      },
+      "generic": "内側面は、脛骨の内側の、平らな面です。"
+    },
+    {
+      "id": "find-interosseous-border-of-tibia",
+      "kind": "point",
+      "targetId": "interosseous-border-of-tibia",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "backRight"
+      ],
+      "hint": "さがすのは、脛骨の、腓骨に向くふちです。",
+      "feedback": "脛骨の、腓骨に向くふちが、骨間縁です。",
+      "confusions": {
+        "medial-surface-of-tibia": "そこは内側面です。骨間縁は、脛骨の、腓骨に向くふちです。",
+        "soleal-line": "そこはヒラメ筋線です。骨間縁は、脛骨の、腓骨に向くふちです。"
+      },
+      "generic": "骨間縁は、脛骨の、腓骨に向くふちです。"
+    },
+    {
+      "id": "name-soleal-line",
+      "kind": "locate",
+      "targetId": "soleal-line",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "lateral-condyle-of-tibia",
+        "medial-condyle-of-tibia",
+        "soleal-line"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、脛骨の後ろの上を、ななめに走る線です。",
+      "feedback": "脛骨の後ろの上を、ななめに走る線が、ヒラメ筋線です。",
+      "choices": [
+        "soleal-line",
+        "fibular-notch",
+        "interosseous-border-of-tibia"
+      ],
+      "confusions": {
+        "interosseous-border-of-tibia": "骨間縁は、脛骨の、腓骨に向くふちです。光っているのは、脛骨の後ろの上を、ななめに走る線です。",
+        "fibular-notch": "腓骨切痕は、脛骨の下の端の、外側のくぼみです。光っているのは、脛骨の後ろの上を、ななめに走る線です。"
+      },
+      "generic": "ヒラメ筋線は、脛骨の後ろの上を、ななめに走る線です。"
+    },
+    {
+      "id": "find-fibular-notch",
+      "kind": "point",
+      "targetId": "fibular-notch",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "closeUp": [
+        "medial-malleolus",
+        "fibular-notch"
+      ],
+      "hint": "さがすのは、脛骨の下の端の、外側のくぼみです。",
+      "feedback": "脛骨の下の端の、外側のくぼみが、腓骨切痕です。",
+      "confusions": {
+        "soleal-line": "そこはヒラメ筋線です。腓骨切痕は、脛骨の下の端の、外側のくぼみです。",
+        "interosseous-border-of-tibia": "そこは骨間縁です。腓骨切痕は、脛骨の下の端の、外側のくぼみです。"
+      },
+      "generic": "腓骨切痕は、脛骨の下の端の、外側のくぼみです。"
+    }
+  ]
+}

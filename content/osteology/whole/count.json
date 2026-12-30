@@ -1,0 +1,458 @@
+{
+  "id": "whole-count",
+  "primer": true,
+  "bones": [
+    "first-rib"
+  ],
+  "revision": 1,
+  "boneId": "ribs",
+  "title": "数で覚える、全身の骨",
+  "minutes": 7,
+  "summary": "肋骨12対・手足の指骨14個・種子骨・全部で206個",
+  "goal": "全身の骨の数を、まとまりごとに数えられる",
+  "targetIds": [],
+  "contextIds": [
+    "ribs",
+    "true-ribs",
+    "twelfth-rib",
+    "fifth-rib",
+    "carpal-bones",
+    "tarsal-bones",
+    "phalanges-hand",
+    "phalanges-foot",
+    "sesamoid-bones-of-foot",
+    "first-metacarpal",
+    "third-metacarpal",
+    "patella"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頚静脈孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "hypoglossal-canal",
+          "label": "舌下神経管"
+        },
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        }
+      ],
+      "answer": "jugular-foramen",
+      "why": "側頭骨と後頭骨の間の、大きなすきまが、頚静脈孔です。",
+      "wrong": "舌下神経管は、大後頭孔のふちの、すぐ外側の孔です。",
+      "scope": "single",
+      "view": "topBack",
+      "bone": "neurocranium",
+      "closeUp": [
+        "cribriform-plate",
+        "jugular-foramen",
+        "hypoglossal-canal"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      }
+    },
+    {
+      "id": "ribs",
+      "kind": "shape",
+      "title": "肋骨は、12対",
+      "cue": "上の7対は、自分の軟骨で胸骨につく「真肋」です。下の5対は「仮肋」です。",
+      "memo": "真肋は7、頚椎の数と同じです。",
+      "more": [
+        "仮肋は、第8から第12肋骨までです。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "frontRight",
+      "targetId": "true-ribs",
+      "words": [
+        "seventh-rib"
+      ],
+      "glow": [
+        "true-ribs"
+      ]
+    },
+    {
+      "id": "f-true",
+      "kind": "question",
+      "label": "真肋の数",
+      "title": "考えてみよう",
+      "cue": "胸を、斜め前から見ています。",
+      "question": "真肋は、何対？",
+      "options": [
+        {
+          "id": "a",
+          "label": "5対"
+        },
+        {
+          "id": "b",
+          "label": "12対"
+        },
+        {
+          "id": "c",
+          "label": "7対"
+        }
+      ],
+      "answer": "c",
+      "why": "第1から第7肋骨までの、7対です。",
+      "wrong": "仮肋は5対、合わせて12対です。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "frontRight",
+      "glow": [
+        "true-ribs"
+      ]
+    },
+    {
+      "id": "false",
+      "kind": "shape",
+      "title": "仮肋の、前の端",
+      "cue": "第8〜第10肋骨の軟骨は、上の肋軟骨につながります。第11・第12肋骨の前の端は、離れたままです。",
+      "memo": "離れた2対は、浮いているので浮遊肋。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "frontRight",
+      "words": [
+        "eighth-rib",
+        "ninth-rib",
+        "eleventh-rib"
+      ],
+      "glow": [
+        "false-ribs"
+      ],
+      "alt": [
+        {
+          "id": "last",
+          "label": "第12肋骨を見る",
+          "view": "backRight",
+          "glow": [
+            "twelfth-rib"
+          ],
+          "cue": "前の端が、どこにもつかない短い肋骨です。",
+          "termId": "twelfth-rib"
+        }
+      ]
+    },
+    {
+      "id": "space",
+      "kind": "shape",
+      "title": "肋骨の間も、番号で呼ぶ",
+      "cue": "上の肋骨の番号で「第5肋間」のように呼びます。心臓の先は、左の第5肋間にさわれます。",
+      "memo": "第5肋骨のすぐ下が、第5肋間です。",
+      "more": [
+        "聴診器を当てる所や、心電図の電極を貼る所も、肋間の番号で決めます。"
+      ],
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "words": [
+        "third-rib",
+        "fourth-rib",
+        "fifth-rib"
+      ],
+      "glow": [
+        "fourth-rib",
+        "fifth-rib"
+      ]
+    },
+    {
+      "id": "f-space",
+      "kind": "question",
+      "label": "肋間の番号",
+      "title": "考えてみよう",
+      "cue": "胸を、前から見ています。",
+      "question": "第4と第5肋骨の間は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第5肋間"
+        },
+        {
+          "id": "b",
+          "label": "第3肋間"
+        },
+        {
+          "id": "c",
+          "label": "第4肋間"
+        }
+      ],
+      "answer": "c",
+      "why": "上の肋骨の番号で呼ぶので、第4肋間です。",
+      "wrong": "第5肋間は、第5肋骨の下です。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": [
+        "fourth-rib",
+        "fifth-rib"
+      ]
+    },
+    {
+      "id": "hand",
+      "kind": "shape",
+      "title": "手は、片方で27個",
+      "cue": "手根骨8・中手骨5・指骨14です。親指だけ中節骨が無いので、指骨は3×5より1つ少なくなります。",
+      "memo": "8・5・14で、27です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones",
+        "phalanges-hand"
+      ],
+      "glow": [
+        "phalanges-hand"
+      ],
+      "alt": [
+        {
+          "id": "m1",
+          "label": "第1中手骨を見る",
+          "glow": [
+            "first-metacarpal"
+          ],
+          "cue": "親指の中手骨です。太く短く、よく動きます。",
+          "termId": "first-metacarpal"
+        },
+        {
+          "id": "m3",
+          "label": "第3中手骨を見る",
+          "glow": [
+            "third-metacarpal"
+          ],
+          "cue": "手のまん中の軸になる中手骨です。",
+          "termId": "third-metacarpal"
+        }
+      ]
+    },
+    {
+      "id": "f-hand",
+      "kind": "question",
+      "label": "指骨の数",
+      "title": "考えてみよう",
+      "cue": "右の手を、前から見ています。",
+      "question": "片手の指骨は、何個？",
+      "options": [
+        {
+          "id": "a",
+          "label": "12個"
+        },
+        {
+          "id": "b",
+          "label": "14個"
+        },
+        {
+          "id": "c",
+          "label": "15個"
+        }
+      ],
+      "answer": "b",
+      "why": "親指が2個、ほかの4本が3個ずつで14個です。",
+      "wrong": "親指には、中節骨がありません。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "side": "right",
+      "focus": [
+        "carpal-bones",
+        "phalanges-hand"
+      ],
+      "glow": [
+        "phalanges-hand"
+      ]
+    },
+    {
+      "id": "foot",
+      "kind": "shape",
+      "title": "足は、片方で26個",
+      "cue": "足根骨7・中足骨5・指骨14です。指骨の数は、手と同じです。",
+      "memo": "足根骨が1つ少ないので、手より1つ少ない26です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "above",
+      "side": "right",
+      "focus": [
+        "tarsal-bones",
+        "phalanges-foot"
+      ],
+      "glow": [
+        "phalanges-foot"
+      ]
+    },
+    {
+      "id": "f-foot",
+      "kind": "question",
+      "label": "足根骨の数",
+      "title": "考えてみよう",
+      "cue": "右の足を、上から見ています。",
+      "question": "足根骨は、何個？",
+      "options": [
+        {
+          "id": "a",
+          "label": "5個"
+        },
+        {
+          "id": "b",
+          "label": "8個"
+        },
+        {
+          "id": "c",
+          "label": "7個"
+        }
+      ],
+      "answer": "c",
+      "why": "足根骨は7個、手根骨は8個です。",
+      "wrong": "8個は手根骨、5個は中足骨です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "above",
+      "side": "right",
+      "focus": [
+        "tarsal-bones",
+        "phalanges-foot"
+      ],
+      "glow": [
+        "tarsal-bones"
+      ]
+    },
+    {
+      "id": "sesamoid",
+      "kind": "shape",
+      "title": "腱の中の、小さな骨",
+      "cue": "腱の中にできる丸い骨が「種子骨」です。第1中足骨の下には、ふつう2個あります。",
+      "memo": "植物の種（ゴマ）の形から付いた名前です。",
+      "more": [
+        "膝蓋骨と、手の豆状骨も種子骨です。足の種子骨は、ふつう206個には数えません。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "below",
+      "side": "right",
+      "focus": [
+        "tarsal-bones",
+        "phalanges-foot"
+      ],
+      "words": [
+        "sesamoid-bones-of-foot"
+      ],
+      "glow": [
+        "sesamoid-bones-of-foot"
+      ]
+    },
+    {
+      "id": "f-sesamoid",
+      "kind": "question",
+      "label": "最も大きい種子骨",
+      "title": "考えてみよう",
+      "cue": "右の足を、下から見ています。",
+      "question": "体で最も大きい種子骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "豆状骨"
+        },
+        {
+          "id": "b",
+          "label": "膝蓋骨"
+        },
+        {
+          "id": "c",
+          "label": "踵骨"
+        }
+      ],
+      "answer": "b",
+      "why": "太ももの筋の腱の中にできた、膝蓋骨です。",
+      "wrong": "豆状骨も種子骨ですが、小さな骨です。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "below",
+      "side": "right",
+      "focus": [
+        "tarsal-bones",
+        "phalanges-foot"
+      ],
+      "glow": [
+        "sesamoid-bones-of-foot"
+      ]
+    },
+    {
+      "id": "total",
+      "kind": "shape",
+      "title": "全部で、206個ほど",
+      "cue": "頭と体幹が80個、腕と脚が126個です。人によって、数は少しちがいます。",
+      "memo": "80と126で、206です。",
+      "more": [
+        "頭は、耳の中の耳小骨6個と舌骨を入れて29個。脊柱は仙骨と尾骨を1個ずつと数えて26個。胸骨と肋骨で25個です。",
+        "腕は、肩甲骨と鎖骨を入れて片方32個。脚は、寛骨を入れて片方31個です。"
+      ],
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "words": [
+        "trunk"
+      ],
+      "glow": []
+    },
+    {
+      "id": "f-total",
+      "kind": "question",
+      "label": "全身の骨の数",
+      "title": "考えてみよう",
+      "cue": "全身を、前から見ています。",
+      "question": "大人の骨は、およそ何個？",
+      "options": [
+        {
+          "id": "a",
+          "label": "126個"
+        },
+        {
+          "id": "b",
+          "label": "300個"
+        },
+        {
+          "id": "c",
+          "label": "206個"
+        }
+      ],
+      "answer": "c",
+      "why": "およそ206個です。",
+      "wrong": "生まれたときは、300個ほどあります。",
+      "scope": "whole",
+      "frame": "body",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肋骨は12対で、真肋は7対。手は27個、足は26個。種子骨は腱の中の骨で、膝蓋骨が最大。全部で206個ほど。",
+      "scope": "whole",
+      "frame": "upper",
+      "view": "front",
+      "glow": []
+    }
+  ],
+  "checks": []
+}

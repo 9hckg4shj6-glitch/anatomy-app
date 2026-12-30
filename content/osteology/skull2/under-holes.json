@@ -1,0 +1,437 @@
+{
+  "id": "skull-under-holes",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭の底の、血管と神経の孔",
+  "minutes": 7,
+  "summary": "頚動脈管・頚静脈孔・破裂孔",
+  "goal": "脳へ行く動脈の入り口と、脳から帰る静脈の出口が分かる",
+  "targetIds": [
+    "carotid-canal",
+    "jugular-foramen",
+    "foramen-lacerum"
+  ],
+  "contextIds": [
+    "foramen-magnum",
+    "occipital-condyle",
+    "stylomastoid-foramen"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後鼻孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "choanae",
+          "label": "後鼻孔"
+        },
+        {
+          "id": "bony-palate",
+          "label": "骨口蓋"
+        },
+        {
+          "id": "bony-nasal-septum",
+          "label": "骨鼻中隔"
+        }
+      ],
+      "answer": "choanae",
+      "why": "骨の鼻の、後ろの出口が、後鼻孔です。",
+      "wrong": "骨鼻中隔は、鼻の中を左右に分ける、まん中の板です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "choanae"
+      ]
+    },
+    {
+      "id": "carotid-canal",
+      "kind": "landmark",
+      "targetId": "carotid-canal",
+      "title": "目印1　頚動脈管",
+      "cue": "錐体の下の、丸い入り口が「頚動脈管」です。脳へ行く内頚動脈が入ります。",
+      "memo": "頚動脈の管です。",
+      "more": [
+        "中で前の内側へ曲がり、錐体の先から頭の中へ出ます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "carotid-canal"
+      ]
+    },
+    {
+      "id": "jugular-foramen",
+      "kind": "landmark",
+      "targetId": "jugular-foramen",
+      "title": "目印2　頚静脈孔",
+      "cue": "そのすぐ後ろの、大きなすきまが「頚静脈孔」です。脳の血が、内頚静脈になって出ます。",
+      "memo": "動脈が前、静脈が後ろです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ]
+    },
+    {
+      "id": "q-carotid-canal",
+      "kind": "question",
+      "label": "頚動脈管",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carotid-canal",
+          "label": "頚動脈管"
+        },
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        }
+      ],
+      "answer": "carotid-canal",
+      "why": "頚静脈孔のすぐ前の、丸い入り口が、頚動脈管です。",
+      "wrong": "頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "carotid-canal"
+      ]
+    },
+    {
+      "id": "q-jugular-foramen",
+      "kind": "question",
+      "label": "頚静脈孔",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "carotid-canal",
+          "label": "頚動脈管"
+        }
+      ],
+      "answer": "jugular-foramen",
+      "why": "側頭骨と後頭骨の間の、大きなすきまが、頚静脈孔です。",
+      "wrong": "頚動脈管は、頚静脈孔のすぐ前の、丸い入り口です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ]
+    },
+    {
+      "id": "know-nerves",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "頚静脈孔は、脳神経も3本通ります。第9の舌咽神経、第10の迷走神経、第11の副神経です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ]
+    },
+    {
+      "id": "f-nerves",
+      "kind": "question",
+      "label": "頚静脈孔の神経",
+      "title": "考えてみよう",
+      "cue": "頭の底を、下から見ています。",
+      "question": "頚静脈孔を通る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下神経"
+        },
+        {
+          "id": "b",
+          "label": "迷走神経"
+        },
+        {
+          "id": "c",
+          "label": "顔面神経"
+        }
+      ],
+      "answer": "b",
+      "why": "舌咽・迷走・副神経の3本が、静脈と一緒に通ります。",
+      "wrong": "舌下神経は、となりの別の管を通ります。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "jugular-foramen"
+      ]
+    },
+    {
+      "id": "foramen-lacerum",
+      "kind": "landmark",
+      "targetId": "foramen-lacerum",
+      "title": "目印3　破裂孔",
+      "cue": "錐体の先の、ぎざぎざのすきまが「破裂孔」です。生きている人では、軟骨でふさがっています。",
+      "memo": "破れたような形の孔です。",
+      "more": [
+        "ここを貫いて通るものはありません。内頚動脈は、この上を横切ります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "foramen-lacerum",
+        "carotid-canal",
+        "jugular-foramen"
+      ],
+      "glow": [
+        "foramen-lacerum"
+      ]
+    },
+    {
+      "id": "q-foramen-lacerum",
+      "kind": "question",
+      "label": "破裂孔",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carotid-canal",
+          "label": "頚動脈管"
+        },
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        },
+        {
+          "id": "foramen-lacerum",
+          "label": "破裂孔"
+        }
+      ],
+      "answer": "foramen-lacerum",
+      "why": "錐体の先の、ぎざぎざのすきまが、破裂孔です。",
+      "wrong": "頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "foramen-lacerum",
+        "carotid-canal",
+        "jugular-foramen"
+      ],
+      "glow": [
+        "foramen-lacerum"
+      ]
+    },
+    {
+      "id": "f-artery",
+      "kind": "question",
+      "label": "脳へ行く動脈",
+      "title": "考えてみよう",
+      "cue": "頭の底を、下から見ています。",
+      "question": "頚動脈管を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "中硬膜動脈"
+        },
+        {
+          "id": "b",
+          "label": "内頚動脈"
+        },
+        {
+          "id": "c",
+          "label": "椎骨動脈"
+        }
+      ],
+      "answer": "b",
+      "why": "内頚動脈が、錐体の中を通って脳へ行きます。",
+      "wrong": "椎骨動脈は、大後頭孔から入ります。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "carotid-canal"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [],
+      "checks": [
+        "name-carotid-canal",
+        "find-jugular-foramen",
+        "find-foramen-lacerum"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頚動脈管から血が入り、頚静脈孔から出る。頚静脈孔には、第9・10・11の脳神経も通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "glow": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-carotid-canal",
+      "kind": "locate",
+      "targetId": "carotid-canal",
+      "bone": "skull",
+      "view": "palate",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頚静脈孔のすぐ前の、丸い入り口です。",
+      "feedback": "頚静脈孔のすぐ前の、丸い入り口が、頚動脈管です。",
+      "choices": [
+        "jugular-foramen",
+        "carotid-canal",
+        "foramen-lacerum"
+      ],
+      "confusions": {
+        "jugular-foramen": "頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。光っているのは、頚静脈孔のすぐ前の、丸い入り口です。",
+        "foramen-lacerum": "破裂孔は、錐体の先の、ぎざぎざのすきまです。光っているのは、頚静脈孔のすぐ前の、丸い入り口です。"
+      },
+      "generic": "頚動脈管は、頚静脈孔のすぐ前の、丸い入り口です。"
+    },
+    {
+      "id": "find-jugular-foramen",
+      "kind": "point",
+      "targetId": "jugular-foramen",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "frontRight"
+      ],
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "hint": "さがすのは、側頭骨と後頭骨の間の、大きなすきまです。",
+      "feedback": "側頭骨と後頭骨の間の、大きなすきまが、頚静脈孔です。",
+      "confusions": {
+        "carotid-canal": "そこは頚動脈管です。頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。",
+        "foramen-lacerum": "そこは破裂孔です。頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。"
+      },
+      "generic": "頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。"
+    },
+    {
+      "id": "find-foramen-lacerum",
+      "kind": "point",
+      "targetId": "foramen-lacerum",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "foramen-lacerum",
+        "carotid-canal",
+        "jugular-foramen"
+      ],
+      "hint": "さがすのは、錐体の先の、ぎざぎざのすきまです。",
+      "feedback": "錐体の先の、ぎざぎざのすきまが、破裂孔です。",
+      "confusions": {
+        "jugular-foramen": "そこは頚静脈孔です。破裂孔は、錐体の先の、ぎざぎざのすきまです。",
+        "carotid-canal": "そこは頚動脈管です。破裂孔は、錐体の先の、ぎざぎざのすきまです。"
+      },
+      "generic": "破裂孔は、錐体の先の、ぎざぎざのすきまです。"
+    }
+  ]
+}

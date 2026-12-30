@@ -1,0 +1,587 @@
+{
+  "id": "skull-nose-mouth",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "鼻の中と、口の天井",
+  "minutes": 7,
+  "summary": "骨鼻中隔・後鼻孔・骨口蓋と3つの孔",
+  "goal": "鼻の仕切りと前後の口、口の天井の骨と孔が分かる",
+  "targetIds": [
+    "bony-nasal-septum",
+    "bony-palate",
+    "choanae",
+    "incisive-fossa",
+    "greater-palatine-foramen"
+  ],
+  "contextIds": [
+    "piriform-aperture",
+    "vomer",
+    "ethmoid-bone",
+    "maxilla",
+    "palatine-bone",
+    "lesser-palatine-foramina"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：涙腺窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "fossa-for-lacrimal-sac",
+          "label": "涙嚢窩"
+        },
+        {
+          "id": "fossa-for-lacrimal-gland",
+          "label": "涙腺窩"
+        }
+      ],
+      "answer": "fossa-for-lacrimal-gland",
+      "why": "眼窩の天井の、外側のくぼみが、涙腺窩です。",
+      "wrong": "眼窩上縁は、眼窩の入り口の、上のふちです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "fossa-for-lacrimal-gland"
+      ],
+      "look": null
+    },
+    {
+      "id": "bony-nasal-septum",
+      "kind": "landmark",
+      "targetId": "bony-nasal-septum",
+      "title": "目印1　骨鼻中隔",
+      "cue": "鼻の中を左右に分ける板が「骨鼻中隔」です。上は篩骨、下は鋤骨でできます。",
+      "memo": "鼻の中を隔てる骨です。",
+      "more": [
+        "まん中からずれて曲がっている人は多くいます（鼻中隔弯曲）。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "piriform-aperture",
+        "bony-nasal-septum"
+      ],
+      "glow": [
+        "bony-nasal-septum"
+      ]
+    },
+    {
+      "id": "q-bony-nasal-septum",
+      "kind": "question",
+      "label": "骨鼻中隔",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bony-nasal-septum",
+          "label": "骨鼻中隔"
+        },
+        {
+          "id": "piriform-aperture",
+          "label": "梨状口"
+        }
+      ],
+      "answer": "bony-nasal-septum",
+      "why": "鼻の中を左右に分ける、まん中の板が、骨鼻中隔です。",
+      "wrong": "梨状口は、骨の鼻の、前の入り口です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "piriform-aperture",
+        "bony-nasal-septum"
+      ],
+      "glow": [
+        "bony-nasal-septum"
+      ]
+    },
+    {
+      "id": "bony-palate",
+      "kind": "landmark",
+      "targetId": "bony-palate",
+      "title": "目印2　骨口蓋",
+      "cue": "口の天井の骨の板が「骨口蓋」です。鼻の床でもあります。",
+      "memo": "口の、ふた（蓋）になる骨です。",
+      "touch": "舌で、上のかたい天井をなぞりましょう。",
+      "more": [
+        "前の3分の2ほどが上顎骨、後ろが口蓋骨です。左右がうまくつながらずに生まれるのが、口蓋裂です。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "bony-palate"
+      ]
+    },
+    {
+      "id": "choanae",
+      "kind": "landmark",
+      "targetId": "choanae",
+      "title": "目印3　後鼻孔",
+      "cue": "骨口蓋の後ろの上に開く、左右の出口が「後鼻孔」です。鼻の空気は、ここからのどへ行きます。",
+      "memo": "前の入り口が梨状口、後ろの出口が後鼻孔。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "choanae"
+      ]
+    },
+    {
+      "id": "q-bony-palate",
+      "kind": "question",
+      "label": "骨口蓋",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bony-nasal-septum",
+          "label": "骨鼻中隔"
+        },
+        {
+          "id": "bony-palate",
+          "label": "骨口蓋"
+        },
+        {
+          "id": "choanae",
+          "label": "後鼻孔"
+        }
+      ],
+      "answer": "bony-palate",
+      "why": "口の天井の骨の板が、骨口蓋です。",
+      "wrong": "後鼻孔は、骨の鼻の、後ろの出口です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "bony-palate"
+      ]
+    },
+    {
+      "id": "q-choanae",
+      "kind": "question",
+      "label": "後鼻孔",
+      "title": "すぐに思い出す",
+      "cue": "斜め後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bony-nasal-septum",
+          "label": "骨鼻中隔"
+        },
+        {
+          "id": "choanae",
+          "label": "後鼻孔"
+        },
+        {
+          "id": "bony-palate",
+          "label": "骨口蓋"
+        }
+      ],
+      "answer": "choanae",
+      "why": "骨の鼻の、後ろの出口が、後鼻孔です。",
+      "wrong": "骨口蓋は、口の天井の骨の板です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "choanae"
+      ]
+    },
+    {
+      "id": "incisive-fossa",
+      "kind": "landmark",
+      "targetId": "incisive-fossa",
+      "title": "目印4　切歯窩",
+      "cue": "前歯のすぐ後ろの、まん中のくぼみが「切歯窩」です。",
+      "memo": "切歯（前歯）の後ろの窩です。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "incisive-fossa"
+      ]
+    },
+    {
+      "id": "greater-palatine-foramen",
+      "kind": "landmark",
+      "targetId": "greater-palatine-foramen",
+      "title": "目印5　大口蓋孔",
+      "cue": "奥歯の内側の、大きい方の孔が「大口蓋孔」です。口の天井の感覚の神経が出ます。",
+      "memo": "口蓋の、大きい孔です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "greater-palatine-foramen"
+      ],
+      "alt": [
+        {
+          "id": "small",
+          "label": "小口蓋孔を見る",
+          "glow": [
+            "lesser-palatine-foramina"
+          ],
+          "cue": "すぐ後ろの小さい孔からは、軟口蓋へ行く神経が出ます。",
+          "termId": "lesser-palatine-foramina"
+        }
+      ]
+    },
+    {
+      "id": "q-incisive-fossa",
+      "kind": "question",
+      "label": "切歯窩",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-palatine-foramina",
+          "label": "小口蓋孔"
+        },
+        {
+          "id": "greater-palatine-foramen",
+          "label": "大口蓋孔"
+        },
+        {
+          "id": "incisive-fossa",
+          "label": "切歯窩"
+        }
+      ],
+      "answer": "incisive-fossa",
+      "why": "前歯のすぐ後ろの、まん中のくぼみが、切歯窩です。",
+      "wrong": "小口蓋孔は、大口蓋孔のすぐ後ろの、小さい孔です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "incisive-fossa"
+      ]
+    },
+    {
+      "id": "q-greater-palatine-foramen",
+      "kind": "question",
+      "label": "大口蓋孔",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "choanae",
+          "label": "後鼻孔"
+        },
+        {
+          "id": "greater-palatine-foramen",
+          "label": "大口蓋孔"
+        },
+        {
+          "id": "incisive-fossa",
+          "label": "切歯窩"
+        }
+      ],
+      "answer": "greater-palatine-foramen",
+      "why": "口の天井の、後ろの外側の大きい孔が、大口蓋孔です。",
+      "wrong": "切歯窩は、前歯のすぐ後ろの、まん中のくぼみです。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "greater-palatine-foramen"
+      ]
+    },
+    {
+      "id": "f-two",
+      "kind": "question",
+      "label": "骨口蓋の骨",
+      "title": "考えてみよう",
+      "cue": "頭の底を、下から見ています。",
+      "question": "骨口蓋は、上顎骨と何でできる？",
+      "options": [
+        {
+          "id": "a",
+          "label": "鋤骨"
+        },
+        {
+          "id": "b",
+          "label": "蝶形骨"
+        },
+        {
+          "id": "c",
+          "label": "口蓋骨"
+        }
+      ],
+      "answer": "c",
+      "why": "前が上顎骨、後ろが口蓋骨です。",
+      "wrong": "鋤骨は、鼻の仕切りの下の部分です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "bony-palate"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [],
+      "checks": [
+        "name-bony-nasal-septum",
+        "find-bony-palate",
+        "find-choanae",
+        "name-incisive-fossa",
+        "find-greater-palatine-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "鼻は骨鼻中隔で左右に分かれ、後鼻孔でのどへ。口の天井は骨口蓋で、前に切歯窩、後ろに大口蓋孔と小口蓋孔。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "bony-nasal-septum",
+        "bony-palate",
+        "choanae",
+        "incisive-fossa",
+        "greater-palatine-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-bony-nasal-septum",
+      "kind": "locate",
+      "targetId": "bony-nasal-septum",
+      "bone": "skull",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "palate"
+      ],
+      "closeUp": [
+        "piriform-aperture",
+        "bony-nasal-septum"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、鼻の中を左右に分ける、まん中の板です。",
+      "feedback": "鼻の中を左右に分ける、まん中の板が、骨鼻中隔です。",
+      "choices": [
+        "bony-nasal-septum",
+        "choanae",
+        "bony-palate"
+      ],
+      "confusions": {
+        "bony-palate": "骨口蓋は、口の天井の骨の板です。光っているのは、鼻の中を左右に分ける、まん中の板です。",
+        "choanae": "後鼻孔は、骨の鼻の、後ろの出口です。光っているのは、鼻の中を左右に分ける、まん中の板です。"
+      },
+      "generic": "骨鼻中隔は、鼻の中を左右に分ける、まん中の板です。"
+    },
+    {
+      "id": "find-bony-palate",
+      "kind": "point",
+      "targetId": "bony-palate",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "back"
+      ],
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井の骨の板です。",
+      "feedback": "口の天井の骨の板が、骨口蓋です。",
+      "confusions": {
+        "bony-nasal-septum": "そこは骨鼻中隔です。骨口蓋は、口の天井の骨の板です。",
+        "choanae": "そこは後鼻孔です。骨口蓋は、口の天井の骨の板です。"
+      },
+      "generic": "骨口蓋は、口の天井の骨の板です。"
+    },
+    {
+      "id": "find-choanae",
+      "kind": "point",
+      "targetId": "choanae",
+      "bone": "skull",
+      "view": "palate",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "hint": "さがすのは、骨の鼻の、後ろの出口です。",
+      "feedback": "骨の鼻の、後ろの出口が、後鼻孔です。",
+      "confusions": {
+        "bony-palate": "そこは骨口蓋です。後鼻孔は、骨の鼻の、後ろの出口です。",
+        "incisive-fossa": "そこは切歯窩です。後鼻孔は、骨の鼻の、後ろの出口です。"
+      },
+      "generic": "後鼻孔は、骨の鼻の、後ろの出口です。"
+    },
+    {
+      "id": "name-incisive-fossa",
+      "kind": "locate",
+      "targetId": "incisive-fossa",
+      "bone": "skull",
+      "view": "palate",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、前歯のすぐ後ろの、まん中のくぼみです。",
+      "feedback": "前歯のすぐ後ろの、まん中のくぼみが、切歯窩です。",
+      "choices": [
+        "choanae",
+        "greater-palatine-foramen",
+        "incisive-fossa"
+      ],
+      "confusions": {
+        "choanae": "後鼻孔は、骨の鼻の、後ろの出口です。光っているのは、前歯のすぐ後ろの、まん中のくぼみです。",
+        "greater-palatine-foramen": "大口蓋孔は、口の天井の、後ろの外側の大きい孔です。光っているのは、前歯のすぐ後ろの、まん中のくぼみです。"
+      },
+      "generic": "切歯窩は、前歯のすぐ後ろの、まん中のくぼみです。"
+    },
+    {
+      "id": "find-greater-palatine-foramen",
+      "kind": "point",
+      "targetId": "greater-palatine-foramen",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井の、後ろの外側の大きい孔です。",
+      "feedback": "口の天井の、後ろの外側の大きい孔が、大口蓋孔です。",
+      "confusions": {
+        "incisive-fossa": "そこは切歯窩です。大口蓋孔は、口の天井の、後ろの外側の大きい孔です。",
+        "choanae": "そこは後鼻孔です。大口蓋孔は、口の天井の、後ろの外側の大きい孔です。"
+      },
+      "generic": "大口蓋孔は、口の天井の、後ろの外側の大きい孔です。"
+    }
+  ]
+}

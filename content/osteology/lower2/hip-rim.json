@@ -1,0 +1,513 @@
+{
+  "id": "hip-rim",
+  "bones": [
+    "pelvis"
+  ],
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "恥骨の縁と、骨盤の入り口",
+  "minutes": 7,
+  "summary": "恥骨結節・恥骨櫛・腸恥隆起と分界線",
+  "goal": "恥骨の縁の目印と、大骨盤と小骨盤を分ける線のたどり方が分かる",
+  "targetIds": [
+    "symphysial-surface",
+    "pubic-tubercle",
+    "pecten-pubis",
+    "iliopubic-eminence"
+  ],
+  "contextIds": [
+    "arcuate-line-of-ilium",
+    "promontory",
+    "linea-terminalis",
+    "pubic-symphysis",
+    "pelvis"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：坐骨枝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-pubic-ramus",
+          "label": "恥骨上枝"
+        },
+        {
+          "id": "ramus-of-ischium",
+          "label": "坐骨枝"
+        },
+        {
+          "id": "inferior-pubic-ramus",
+          "label": "恥骨下枝"
+        }
+      ],
+      "answer": "ramus-of-ischium",
+      "why": "坐骨から前へのびる枝が、坐骨枝です。",
+      "wrong": "恥骨上枝は、閉鎖孔の上を囲む枝です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "obturator-foramen",
+        "superior-pubic-ramus",
+        "inferior-pubic-ramus",
+        "ramus-of-ischium",
+        "ischial-tuberosity"
+      ],
+      "glow": [
+        "ramus-of-ischium"
+      ]
+    },
+    {
+      "id": "symphysial-surface",
+      "kind": "landmark",
+      "targetId": "symphysial-surface",
+      "title": "目印1　恥骨結合面",
+      "cue": "左右の恥骨が向き合う、内側の面が「恥骨結合面」です。間に軟骨がはさまり、恥骨結合になります。",
+      "memo": "結合する面です。",
+      "more": [
+        "面の様子が年齢とともに変わるので、骨から年齢を推し量る手がかりになります。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "symphysial-surface"
+      ],
+      "words": [
+        "pubic-symphysis"
+      ]
+    },
+    {
+      "id": "pubic-tubercle",
+      "kind": "landmark",
+      "targetId": "pubic-tubercle",
+      "title": "目印2　恥骨結節",
+      "cue": "恥骨の上の、前の端にある小さな高まりが「恥骨結節」です。鼡径靱帯が付きます。",
+      "memo": "足の付け根のすじの、内側の端です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "pubic-tubercle"
+      ]
+    },
+    {
+      "id": "q-symphysial-surface",
+      "kind": "question",
+      "label": "恥骨結合面",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "symphysial-surface",
+          "label": "恥骨結合面"
+        },
+        {
+          "id": "obturator-foramen",
+          "label": "閉鎖孔"
+        }
+      ],
+      "answer": "symphysial-surface",
+      "why": "左右が向き合う、恥骨の内側の面が、恥骨結合面です。",
+      "wrong": "閉鎖孔は、寛骨の下の大きな孔です。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "symphysial-surface"
+      ]
+    },
+    {
+      "id": "q-pubic-tubercle",
+      "kind": "question",
+      "label": "恥骨結節",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "symphysial-surface",
+          "label": "恥骨結合面"
+        },
+        {
+          "id": "pubic-tubercle",
+          "label": "恥骨結節"
+        }
+      ],
+      "answer": "pubic-tubercle",
+      "why": "恥骨の上の、前の端の小さな高まりが、恥骨結節です。",
+      "wrong": "恥骨結合面は、左右が向き合う、恥骨の内側の面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "pubic-tubercle"
+      ]
+    },
+    {
+      "id": "pecten-pubis",
+      "kind": "landmark",
+      "targetId": "pecten-pubis",
+      "title": "目印3　恥骨櫛",
+      "cue": "恥骨結節から後ろへ続く、鋭いふちが「恥骨櫛」です。恥骨筋が始まります。",
+      "memo": "櫛は、くしのこと。薄いふちです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "pecten-pubis"
+      ]
+    },
+    {
+      "id": "iliopubic-eminence",
+      "kind": "landmark",
+      "targetId": "iliopubic-eminence",
+      "title": "目印4　腸恥隆起",
+      "cue": "恥骨櫛の後ろの端、腸骨と恥骨の境の高まりが「腸恥隆起」です。",
+      "memo": "腸骨と恥骨の、頭の字を並べた名前です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "iliopubic-eminence"
+      ]
+    },
+    {
+      "id": "q-pecten-pubis",
+      "kind": "question",
+      "label": "恥骨櫛",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pubic-tubercle",
+          "label": "恥骨結節"
+        },
+        {
+          "id": "iliopubic-eminence",
+          "label": "腸恥隆起"
+        },
+        {
+          "id": "pecten-pubis",
+          "label": "恥骨櫛"
+        }
+      ],
+      "answer": "pecten-pubis",
+      "why": "恥骨上枝の上の、鋭いふちが、恥骨櫛です。",
+      "wrong": "腸恥隆起は、腸骨と恥骨の境の、低い高まりです。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "pecten-pubis"
+      ]
+    },
+    {
+      "id": "q-iliopubic-eminence",
+      "kind": "question",
+      "label": "腸恥隆起",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pecten-pubis",
+          "label": "恥骨櫛"
+        },
+        {
+          "id": "iliopubic-eminence",
+          "label": "腸恥隆起"
+        },
+        {
+          "id": "pubic-tubercle",
+          "label": "恥骨結節"
+        }
+      ],
+      "answer": "iliopubic-eminence",
+      "why": "腸骨と恥骨の境の、低い高まりが、腸恥隆起です。",
+      "wrong": "恥骨櫛は、恥骨上枝の上の、鋭いふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "iliopubic-eminence"
+      ]
+    },
+    {
+      "id": "rim",
+      "kind": "shape",
+      "title": "骨盤の入り口を、1周たどる",
+      "cue": "岬角から弓状線、恥骨櫛、恥骨結合の上へと続く線が「分界線」です。上が大骨盤、下が小骨盤です。",
+      "memo": "骨盤を上と下に分ける、境の線です。",
+      "more": [
+        "小骨盤の中に、膀胱・子宮・直腸が入ります。お産のとき、赤ちゃんはこの線の輪を通ります。女性の輪は丸く広く、男性の輪はハートの形に近くなります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "bone": "pelvis",
+      "words": [
+        "linea-terminalis"
+      ],
+      "glow": [
+        "promontory",
+        "arcuate-line-of-ilium",
+        "pecten-pubis",
+        "pubic-tubercle"
+      ]
+    },
+    {
+      "id": "f-route",
+      "kind": "question",
+      "label": "分界線の次",
+      "title": "考えてみよう",
+      "cue": "骨盤を、前の上から見ています。",
+      "question": "弓状線の、前の続きは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "坐骨棘"
+        },
+        {
+          "id": "b",
+          "label": "岬角"
+        },
+        {
+          "id": "c",
+          "label": "恥骨櫛"
+        }
+      ],
+      "answer": "c",
+      "why": "岬角・弓状線・恥骨櫛・恥骨結合の順です。",
+      "wrong": "岬角は、後ろの始まりです。",
+      "scope": "single",
+      "view": "above",
+      "bone": "pelvis",
+      "glow": [
+        "arcuate-line-of-ilium"
+      ]
+    },
+    {
+      "id": "f-lesser",
+      "kind": "question",
+      "label": "小骨盤",
+      "title": "考えてみよう",
+      "cue": "骨盤を、前の上から見ています。",
+      "question": "膀胱や直腸が入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "小骨盤"
+        },
+        {
+          "id": "b",
+          "label": "大骨盤"
+        }
+      ],
+      "answer": "a",
+      "why": "分界線より下の、小骨盤です。",
+      "wrong": "大骨盤には、腸などのおなかの内臓がのります。",
+      "scope": "single",
+      "view": "above",
+      "bone": "pelvis",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [],
+      "checks": [
+        "name-symphysial-surface",
+        "find-pubic-tubercle",
+        "find-pecten-pubis",
+        "name-iliopubic-eminence"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前から恥骨結節・恥骨櫛・腸恥隆起。岬角・弓状線・恥骨櫛・恥骨結合を結ぶ分界線の下が、小骨盤。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "glow": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-symphysial-surface",
+      "kind": "locate",
+      "targetId": "symphysial-surface",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "below"
+      ],
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、左右が向き合う、恥骨の内側の面です。",
+      "feedback": "左右が向き合う、恥骨の内側の面が、恥骨結合面です。",
+      "choices": [
+        "pubic-tubercle",
+        "pecten-pubis",
+        "symphysial-surface"
+      ],
+      "confusions": {
+        "pubic-tubercle": "恥骨結節は、恥骨の上の、前の端の小さな高まりです。光っているのは、左右が向き合う、恥骨の内側の面です。",
+        "pecten-pubis": "恥骨櫛は、恥骨上枝の上の、鋭いふちです。光っているのは、左右が向き合う、恥骨の内側の面です。"
+      },
+      "generic": "恥骨結合面は、左右が向き合う、恥骨の内側の面です。"
+    },
+    {
+      "id": "find-pubic-tubercle",
+      "kind": "point",
+      "targetId": "pubic-tubercle",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "above"
+      ],
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "hint": "さがすのは、恥骨の上の、前の端の小さな高まりです。",
+      "feedback": "恥骨の上の、前の端の小さな高まりが、恥骨結節です。",
+      "confusions": {
+        "symphysial-surface": "そこは恥骨結合面です。恥骨結節は、恥骨の上の、前の端の小さな高まりです。",
+        "pecten-pubis": "そこは恥骨櫛です。恥骨結節は、恥骨の上の、前の端の小さな高まりです。"
+      },
+      "generic": "恥骨結節は、恥骨の上の、前の端の小さな高まりです。"
+    },
+    {
+      "id": "find-pecten-pubis",
+      "kind": "point",
+      "targetId": "pecten-pubis",
+      "view": "above",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "hint": "さがすのは、恥骨上枝の上の、鋭いふちです。",
+      "feedback": "恥骨上枝の上の、鋭いふちが、恥骨櫛です。",
+      "confusions": {
+        "pubic-tubercle": "そこは恥骨結節です。恥骨櫛は、恥骨上枝の上の、鋭いふちです。",
+        "iliopubic-eminence": "そこは腸恥隆起です。恥骨櫛は、恥骨上枝の上の、鋭いふちです。"
+      },
+      "generic": "恥骨櫛は、恥骨上枝の上の、鋭いふちです。"
+    },
+    {
+      "id": "name-iliopubic-eminence",
+      "kind": "locate",
+      "targetId": "iliopubic-eminence",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、腸骨と恥骨の境の、低い高まりです。",
+      "feedback": "腸骨と恥骨の境の、低い高まりが、腸恥隆起です。",
+      "choices": [
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "confusions": {
+        "pecten-pubis": "恥骨櫛は、恥骨上枝の上の、鋭いふちです。光っているのは、腸骨と恥骨の境の、低い高まりです。",
+        "pubic-tubercle": "恥骨結節は、恥骨の上の、前の端の小さな高まりです。光っているのは、腸骨と恥骨の境の、低い高まりです。"
+      },
+      "generic": "腸恥隆起は、腸骨と恥骨の境の、低い高まりです。"
+    }
+  ]
+}

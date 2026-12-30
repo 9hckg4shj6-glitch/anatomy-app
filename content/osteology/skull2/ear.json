@@ -1,0 +1,549 @@
+{
+  "id": "skull-ear",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "耳のまわりと、あごの関節",
+  "minutes": 7,
+  "summary": "頬骨弓の2つの突起・下顎窩・茎乳突孔",
+  "goal": "頬骨弓のつくり、あごの関節のくぼみ、顔面神経の出口が分かる",
+  "targetIds": [
+    "temporal-process-of-zygomatic-bone",
+    "zygomatic-process-of-temporal-bone",
+    "mandibular-fossa",
+    "styloid-process-of-temporal-bone",
+    "stylomastoid-foramen"
+  ],
+  "contextIds": [
+    "zygomatic-arch",
+    "external-acoustic-opening",
+    "mastoid-process"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：ラムダ",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bregma",
+          "label": "ブレグマ"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "pterion",
+          "label": "プテリオン"
+        }
+      ],
+      "answer": "lambda",
+      "why": "矢状縫合とラムダ縫合が会う点が、ラムダです。",
+      "wrong": "ブレグマは、冠状縫合と矢状縫合が会う点です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lambda",
+        "lambdoid-suture"
+      ],
+      "glow": [
+        "lambda"
+      ],
+      "look": null
+    },
+    {
+      "id": "off",
+      "kind": "intro",
+      "title": "下顎骨を外して見る",
+      "cue": "頭の底が見えるように、下顎骨を外しています。耳のまわりを、横と下から見ます。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "external-acoustic-opening"
+      ]
+    },
+    {
+      "id": "temporal-process-of-zygomatic-bone",
+      "kind": "landmark",
+      "targetId": "temporal-process-of-zygomatic-bone",
+      "title": "目印1　側頭突起",
+      "cue": "頬骨から後ろへのびる突起が「側頭突起」です。",
+      "memo": "側頭骨へ向かうので、側頭突起。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "temporal-process-of-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "zygomatic-process-of-temporal-bone",
+      "kind": "landmark",
+      "targetId": "zygomatic-process-of-temporal-bone",
+      "title": "目印2　頬骨突起",
+      "cue": "側頭骨から前へのびる突起が「頬骨突起」です。2つがつながって、頬骨弓になります。",
+      "memo": "相手の名前が付きます。側頭骨にあって頬骨突起。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "zygomatic-process-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "q-temporal-process-of-zygomatic-bone",
+      "kind": "question",
+      "label": "側頭突起",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        },
+        {
+          "id": "temporal-process-of-zygomatic-bone",
+          "label": "側頭突起"
+        }
+      ],
+      "answer": "temporal-process-of-zygomatic-bone",
+      "why": "頬骨から後ろへのびる突起が、側頭突起です。",
+      "wrong": "乳様突起は、耳の後ろの、大きな出っ張りです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "temporal-process-of-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "q-zygomatic-process-of-temporal-bone",
+      "kind": "question",
+      "label": "頬骨突起",
+      "title": "もう1つ思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-temporal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "temporal-process-of-zygomatic-bone",
+          "label": "側頭突起"
+        }
+      ],
+      "answer": "zygomatic-process-of-temporal-bone",
+      "why": "側頭骨から前へのびる、細い突起が、頬骨突起です。",
+      "wrong": "側頭突起は、頬骨から後ろへのびる突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "zygomatic-process-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "mandibular-fossa",
+      "kind": "landmark",
+      "targetId": "mandibular-fossa",
+      "title": "目印3　下顎窩",
+      "cue": "外耳孔のすぐ前の、横長のくぼみが「下顎窩」です。下顎頭がはまり、顎関節になります。",
+      "memo": "下顎のための窩です。",
+      "touch": "耳の孔の前に指を当て、口を開け閉めしましょう。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "styloid-process-of-temporal-bone",
+      "kind": "landmark",
+      "targetId": "styloid-process-of-temporal-bone",
+      "title": "目印4　茎状突起",
+      "cue": "耳の下から出る、細長いとげが「茎状突起」です。舌やのどへ行く筋が始まります。",
+      "memo": "草の茎のように細い突起です。",
+      "more": [
+        "折れやすく、実物の骨では欠けていることがあります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "styloid-process-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "q-mandibular-fossa",
+      "kind": "question",
+      "label": "下顎窩",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-temporal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "styloid-process-of-temporal-bone",
+          "label": "茎状突起"
+        },
+        {
+          "id": "mandibular-fossa",
+          "label": "下顎窩"
+        }
+      ],
+      "answer": "mandibular-fossa",
+      "why": "外耳孔のすぐ前の、横長のくぼみが、下顎窩です。",
+      "wrong": "茎状突起は、耳の下から出る、細長いとげです。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "q-styloid-process-of-temporal-bone",
+      "kind": "question",
+      "label": "茎状突起",
+      "title": "もう1つ思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "styloid-process-of-temporal-bone",
+          "label": "茎状突起"
+        },
+        {
+          "id": "zygomatic-process-of-temporal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "mandibular-fossa",
+          "label": "下顎窩"
+        }
+      ],
+      "answer": "styloid-process-of-temporal-bone",
+      "why": "耳の下から出る、細長いとげが、茎状突起です。",
+      "wrong": "下顎窩は、外耳孔のすぐ前の、横長のくぼみです。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "styloid-process-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "stylomastoid-foramen",
+      "kind": "landmark",
+      "targetId": "stylomastoid-foramen",
+      "title": "目印5　茎乳突孔",
+      "cue": "茎状突起と乳様突起の間の孔が「茎乳突孔」です。顔面神経が、ここから外へ出ます。",
+      "memo": "茎状と乳様から、1字ずつとった名前です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "q-stylomastoid-foramen",
+      "kind": "question",
+      "label": "茎乳突孔",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-fossa",
+          "label": "下顎窩"
+        },
+        {
+          "id": "styloid-process-of-temporal-bone",
+          "label": "茎状突起"
+        },
+        {
+          "id": "stylomastoid-foramen",
+          "label": "茎乳突孔"
+        }
+      ],
+      "answer": "stylomastoid-foramen",
+      "why": "茎状突起と乳様突起の間の孔が、茎乳突孔です。",
+      "wrong": "茎状突起は、耳の下から出る、細長いとげです。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "f-facial",
+      "kind": "question",
+      "label": "茎乳突孔の神経",
+      "title": "考えてみよう",
+      "cue": "頭の底を、下から見ています。",
+      "question": "茎乳突孔から出る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "三叉神経"
+        },
+        {
+          "id": "b",
+          "label": "顔面神経"
+        },
+        {
+          "id": "c",
+          "label": "舌下神経"
+        }
+      ],
+      "answer": "b",
+      "why": "顔面神経です。表情をつくる筋へ行きます。",
+      "wrong": "三叉神経は、顔の感覚を伝える神経です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "glow": [
+        "stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "name-temporal-process-of-zygomatic-bone",
+        "find-zygomatic-process-of-temporal-bone",
+        "find-mandibular-fossa",
+        "name-styloid-process-of-temporal-bone",
+        "find-stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頬骨弓は、頬骨の側頭突起と側頭骨の頬骨突起。下顎窩が顎関節。茎乳突孔から顔面神経が出る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "stylomastoid-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-temporal-process-of-zygomatic-bone",
+      "kind": "locate",
+      "targetId": "temporal-process-of-zygomatic-bone",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頬骨から後ろへのびる突起です。",
+      "feedback": "頬骨から後ろへのびる突起が、側頭突起です。",
+      "choices": [
+        "mandibular-fossa",
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone"
+      ],
+      "confusions": {
+        "zygomatic-process-of-temporal-bone": "頬骨突起は、側頭骨から前へのびる、細い突起です。光っているのは、頬骨から後ろへのびる突起です。",
+        "mandibular-fossa": "下顎窩は、外耳孔のすぐ前の、横長のくぼみです。光っているのは、頬骨から後ろへのびる突起です。"
+      },
+      "generic": "側頭突起は、頬骨から後ろへのびる突起です。"
+    },
+    {
+      "id": "find-zygomatic-process-of-temporal-bone",
+      "kind": "point",
+      "targetId": "zygomatic-process-of-temporal-bone",
+      "bone": "skull",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "temporal-process-of-zygomatic-bone",
+        "zygomatic-process-of-temporal-bone",
+        "external-acoustic-opening"
+      ],
+      "hint": "さがすのは、側頭骨から前へのびる、細い突起です。",
+      "feedback": "側頭骨から前へのびる、細い突起が、頬骨突起です。",
+      "confusions": {
+        "temporal-process-of-zygomatic-bone": "そこは側頭突起です。頬骨突起は、側頭骨から前へのびる、細い突起です。",
+        "mandibular-fossa": "そこは下顎窩です。頬骨突起は、側頭骨から前へのびる、細い突起です。"
+      },
+      "generic": "頬骨突起は、側頭骨から前へのびる、細い突起です。"
+    },
+    {
+      "id": "find-mandibular-fossa",
+      "kind": "point",
+      "targetId": "mandibular-fossa",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate",
+        "right"
+      ],
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "hint": "さがすのは、外耳孔のすぐ前の、横長のくぼみです。",
+      "feedback": "外耳孔のすぐ前の、横長のくぼみが、下顎窩です。",
+      "confusions": {
+        "zygomatic-process-of-temporal-bone": "そこは頬骨突起です。下顎窩は、外耳孔のすぐ前の、横長のくぼみです。",
+        "styloid-process-of-temporal-bone": "そこは茎状突起です。下顎窩は、外耳孔のすぐ前の、横長のくぼみです。"
+      },
+      "generic": "下顎窩は、外耳孔のすぐ前の、横長のくぼみです。"
+    },
+    {
+      "id": "name-styloid-process-of-temporal-bone",
+      "kind": "locate",
+      "targetId": "styloid-process-of-temporal-bone",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、耳の下から出る、細長いとげです。",
+      "feedback": "耳の下から出る、細長いとげが、茎状突起です。",
+      "choices": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "stylomastoid-foramen"
+      ],
+      "confusions": {
+        "mandibular-fossa": "下顎窩は、外耳孔のすぐ前の、横長のくぼみです。光っているのは、耳の下から出る、細長いとげです。",
+        "stylomastoid-foramen": "茎乳突孔は、茎状突起と乳様突起の間の孔です。光っているのは、耳の下から出る、細長いとげです。"
+      },
+      "generic": "茎状突起は、耳の下から出る、細長いとげです。"
+    },
+    {
+      "id": "find-stylomastoid-foramen",
+      "kind": "point",
+      "targetId": "stylomastoid-foramen",
+      "bone": "skull",
+      "view": "below",
+      "practiceViews": [
+        "palate"
+      ],
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "hint": "さがすのは、茎状突起と乳様突起の間の孔です。",
+      "feedback": "茎状突起と乳様突起の間の孔が、茎乳突孔です。",
+      "confusions": {
+        "styloid-process-of-temporal-bone": "そこは茎状突起です。茎乳突孔は、茎状突起と乳様突起の間の孔です。",
+        "mandibular-fossa": "そこは下顎窩です。茎乳突孔は、茎状突起と乳様突起の間の孔です。"
+      },
+      "generic": "茎乳突孔は、茎状突起と乳様突起の間の孔です。"
+    }
+  ]
+}

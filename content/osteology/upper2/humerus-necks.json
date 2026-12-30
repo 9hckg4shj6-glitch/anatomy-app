@@ -1,0 +1,637 @@
+{
+  "id": "humerus-necks",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上腕骨の2つの頚と、2本の稜",
+  "minutes": 7,
+  "summary": "解剖頚・外科頚・大結節稜・小結節稜",
+  "goal": "解剖頚と外科頚を分け、折れやすい方と、そばを通る神経が分かる",
+  "targetIds": [
+    "anatomical-neck",
+    "surgical-neck",
+    "intertubercular-sulcus",
+    "crest-of-greater-tubercle",
+    "crest-of-lesser-tubercle"
+  ],
+  "contextIds": [
+    "head-of-humerus",
+    "greater-tubercle",
+    "lesser-tubercle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：関節上結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-angle-of-scapula",
+          "label": "外側角"
+        },
+        {
+          "id": "supraglenoid-tubercle",
+          "label": "関節上結節"
+        },
+        {
+          "id": "neck-of-scapula",
+          "label": "肩甲頚"
+        }
+      ],
+      "answer": "supraglenoid-tubercle",
+      "why": "関節窩のすぐ上の高まりが、関節上結節です。",
+      "wrong": "外側角は、上縁と外側縁が会う、厚い角です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "scapula",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "glow": [
+        "supraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "anatomical-neck",
+      "kind": "landmark",
+      "targetId": "anatomical-neck",
+      "title": "目印1　解剖頚",
+      "cue": "丸い上腕骨頭のふちの、浅いくびれが「解剖頚」です。関節の袋が付きます。",
+      "memo": "骨の形のうえでの頚です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "anatomical-neck"
+      ]
+    },
+    {
+      "id": "surgical-neck",
+      "kind": "landmark",
+      "targetId": "surgical-neck",
+      "title": "目印2　外科頚",
+      "cue": "2つの結節のすぐ下の、細くなる所が「外科頚」です。骨折が多い所です。",
+      "memo": "外科のお世話になる頚、と覚えます。",
+      "more": [
+        "お年寄りが転んで手をついたときに、よく折れます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "q-anatomical-neck",
+      "kind": "question",
+      "label": "解剖頚",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "surgical-neck",
+          "label": "外科頚"
+        },
+        {
+          "id": "anatomical-neck",
+          "label": "解剖頚"
+        }
+      ],
+      "answer": "anatomical-neck",
+      "why": "上腕骨頭のふちの浅いくびれが、解剖頚です。",
+      "wrong": "外科頚は、大結節と小結節のすぐ下の、細くなる所です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "anatomical-neck"
+      ]
+    },
+    {
+      "id": "q-surgical-neck",
+      "kind": "question",
+      "label": "外科頚",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "surgical-neck",
+          "label": "外科頚"
+        },
+        {
+          "id": "anatomical-neck",
+          "label": "解剖頚"
+        }
+      ],
+      "answer": "surgical-neck",
+      "why": "大結節と小結節のすぐ下の、細くなる所が、外科頚です。",
+      "wrong": "解剖頚は、上腕骨頭のふちの浅いくびれです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "know-axillary",
+      "kind": "shape",
+      "title": "知っておきたいこと",
+      "cue": "外科頚の後ろを、三角筋へ行く腋窩神経が回ります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "f-axillary",
+      "kind": "question",
+      "label": "外科頚の神経",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、前から見ています。",
+      "question": "外科頚のそばを回る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "b",
+          "label": "正中神経"
+        },
+        {
+          "id": "c",
+          "label": "腋窩神経"
+        }
+      ],
+      "answer": "c",
+      "why": "腋窩神経が回ります。傷つくと、腕を横に上げにくくなります。",
+      "wrong": "尺骨神経は、肘の内側上顆の後ろを通ります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "intertubercular-sulcus",
+      "kind": "landmark",
+      "targetId": "intertubercular-sulcus",
+      "title": "目印3　結節間溝",
+      "cue": "大結節と小結節の間の縦の溝が「結節間溝」です。上腕二頭筋の長頭の腱が通ります。",
+      "memo": "結節の間の溝です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "intertubercular-sulcus"
+      ]
+    },
+    {
+      "id": "crest-of-greater-tubercle",
+      "kind": "landmark",
+      "targetId": "crest-of-greater-tubercle",
+      "title": "目印4　大結節稜",
+      "cue": "溝の外側のふちを下る稜が「大結節稜」です。大胸筋が付きます。",
+      "memo": "大結節から下るので、大結節稜。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "crest-of-greater-tubercle"
+      ]
+    },
+    {
+      "id": "q-intertubercular-sulcus",
+      "kind": "question",
+      "label": "結節間溝",
+      "title": "すぐに思い出す",
+      "cue": "斜め前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "surgical-neck",
+          "label": "外科頚"
+        },
+        {
+          "id": "crest-of-greater-tubercle",
+          "label": "大結節稜"
+        },
+        {
+          "id": "intertubercular-sulcus",
+          "label": "結節間溝"
+        }
+      ],
+      "answer": "intertubercular-sulcus",
+      "why": "大結節と小結節の間の溝が、結節間溝です。",
+      "wrong": "大結節稜は、大結節から下へのびる稜です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "intertubercular-sulcus"
+      ]
+    },
+    {
+      "id": "crest-of-lesser-tubercle",
+      "kind": "landmark",
+      "targetId": "crest-of-lesser-tubercle",
+      "title": "目印5　小結節稜",
+      "cue": "溝の内側のふちを下る稜が「小結節稜」です。広背筋と大円筋が付きます。",
+      "memo": "小結節から下るので、小結節稜。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "crest-of-lesser-tubercle"
+      ]
+    },
+    {
+      "id": "q-crest-of-greater-tubercle",
+      "kind": "question",
+      "label": "大結節稜",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crest-of-lesser-tubercle",
+          "label": "小結節稜"
+        },
+        {
+          "id": "intertubercular-sulcus",
+          "label": "結節間溝"
+        },
+        {
+          "id": "crest-of-greater-tubercle",
+          "label": "大結節稜"
+        }
+      ],
+      "answer": "crest-of-greater-tubercle",
+      "why": "大結節から下へのびる稜が、大結節稜です。",
+      "wrong": "小結節稜は、小結節から下へのびる稜です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "crest-of-greater-tubercle"
+      ]
+    },
+    {
+      "id": "q-crest-of-lesser-tubercle",
+      "kind": "question",
+      "label": "小結節稜",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crest-of-lesser-tubercle",
+          "label": "小結節稜"
+        },
+        {
+          "id": "intertubercular-sulcus",
+          "label": "結節間溝"
+        },
+        {
+          "id": "crest-of-greater-tubercle",
+          "label": "大結節稜"
+        }
+      ],
+      "answer": "crest-of-lesser-tubercle",
+      "why": "小結節から下へのびる稜が、小結節稜です。",
+      "wrong": "大結節稜は、大結節から下へのびる稜です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "crest-of-lesser-tubercle"
+      ]
+    },
+    {
+      "id": "f-tendon",
+      "kind": "question",
+      "label": "結節間溝の腱",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、前から見ています。",
+      "question": "結節間溝を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "二頭筋の腱"
+        },
+        {
+          "id": "b",
+          "label": "腋窩神経"
+        },
+        {
+          "id": "c",
+          "label": "三頭筋の腱"
+        }
+      ],
+      "answer": "a",
+      "why": "上腕二頭筋の長頭の腱が、関節窩の上から下りてきます。",
+      "wrong": "腋窩神経は、外科頚の後ろを回ります。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "intertubercular-sulcus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [],
+      "checks": [
+        "name-anatomical-neck",
+        "find-surgical-neck",
+        "find-intertubercular-sulcus",
+        "name-crest-of-greater-tubercle",
+        "find-crest-of-lesser-tubercle"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭のふちが解剖頚、結節の下が外科頚。折れやすいのは外科頚で、腋窩神経が近い。結節間溝の両わきが2本の稜。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "anatomical-neck",
+        "surgical-neck",
+        "intertubercular-sulcus",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-anatomical-neck",
+      "kind": "locate",
+      "targetId": "anatomical-neck",
+      "view": "above",
+      "practiceViews": [
+        "frontLeft",
+        "front"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上腕骨頭のふちの浅いくびれです。",
+      "feedback": "上腕骨頭のふちの浅いくびれが、解剖頚です。",
+      "choices": [
+        "intertubercular-sulcus",
+        "anatomical-neck",
+        "surgical-neck"
+      ],
+      "confusions": {
+        "surgical-neck": "外科頚は、大結節と小結節のすぐ下の、細くなる所です。光っているのは、上腕骨頭のふちの浅いくびれです。",
+        "intertubercular-sulcus": "結節間溝は、大結節と小結節の間の溝です。光っているのは、上腕骨頭のふちの浅いくびれです。"
+      },
+      "generic": "解剖頚は、上腕骨頭のふちの浅いくびれです。"
+    },
+    {
+      "id": "find-surgical-neck",
+      "kind": "point",
+      "targetId": "surgical-neck",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "below"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "hint": "さがすのは、大結節と小結節のすぐ下の、細くなる所です。",
+      "feedback": "大結節と小結節のすぐ下の、細くなる所が、外科頚です。",
+      "confusions": {
+        "anatomical-neck": "そこは解剖頚です。外科頚は、大結節と小結節のすぐ下の、細くなる所です。",
+        "intertubercular-sulcus": "そこは結節間溝です。外科頚は、大結節と小結節のすぐ下の、細くなる所です。"
+      },
+      "generic": "外科頚は、大結節と小結節のすぐ下の、細くなる所です。"
+    },
+    {
+      "id": "find-intertubercular-sulcus",
+      "kind": "point",
+      "targetId": "intertubercular-sulcus",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "hint": "さがすのは、大結節と小結節の間の溝です。",
+      "feedback": "大結節と小結節の間の溝が、結節間溝です。",
+      "confusions": {
+        "surgical-neck": "そこは外科頚です。結節間溝は、大結節と小結節の間の溝です。",
+        "crest-of-greater-tubercle": "そこは大結節稜です。結節間溝は、大結節と小結節の間の溝です。"
+      },
+      "generic": "結節間溝は、大結節と小結節の間の溝です。"
+    },
+    {
+      "id": "name-crest-of-greater-tubercle",
+      "kind": "locate",
+      "targetId": "crest-of-greater-tubercle",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "below"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、大結節から下へのびる稜です。",
+      "feedback": "大結節から下へのびる稜が、大結節稜です。",
+      "choices": [
+        "crest-of-lesser-tubercle",
+        "intertubercular-sulcus",
+        "crest-of-greater-tubercle"
+      ],
+      "confusions": {
+        "intertubercular-sulcus": "結節間溝は、大結節と小結節の間の溝です。光っているのは、大結節から下へのびる稜です。",
+        "crest-of-lesser-tubercle": "小結節稜は、小結節から下へのびる稜です。光っているのは、大結節から下へのびる稜です。"
+      },
+      "generic": "大結節稜は、大結節から下へのびる稜です。"
+    },
+    {
+      "id": "find-crest-of-lesser-tubercle",
+      "kind": "point",
+      "targetId": "crest-of-lesser-tubercle",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "hint": "さがすのは、小結節から下へのびる稜です。",
+      "feedback": "小結節から下へのびる稜が、小結節稜です。",
+      "confusions": {
+        "crest-of-greater-tubercle": "そこは大結節稜です。小結節稜は、小結節から下へのびる稜です。",
+        "intertubercular-sulcus": "そこは結節間溝です。小結節稜は、小結節から下へのびる稜です。"
+      },
+      "generic": "小結節稜は、小結節から下へのびる稜です。"
+    }
+  ]
+}

@@ -1,0 +1,470 @@
+{
+  "id": "humerus-nerves",
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "上腕骨にふれて走る神経",
+  "minutes": 6,
+  "summary": "三角筋粗面・橈骨神経溝・尺骨神経溝",
+  "goal": "上腕骨のすぐそばを通る3本の神経と、骨折で傷つきやすい所が分かる",
+  "targetIds": [
+    "deltoid-tuberosity",
+    "radial-groove",
+    "medial-epicondyle-of-humerus",
+    "groove-for-ulnar-nerve"
+  ],
+  "contextIds": [
+    "surgical-neck",
+    "lateral-epicondyle-of-humerus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：結節間溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anatomical-neck",
+          "label": "解剖頚"
+        },
+        {
+          "id": "surgical-neck",
+          "label": "外科頚"
+        },
+        {
+          "id": "intertubercular-sulcus",
+          "label": "結節間溝"
+        }
+      ],
+      "answer": "intertubercular-sulcus",
+      "why": "大結節と小結節の間の溝が、結節間溝です。",
+      "wrong": "解剖頚は、上腕骨頭のふちの浅いくびれです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "glow": [
+        "intertubercular-sulcus"
+      ]
+    },
+    {
+      "id": "deltoid-tuberosity",
+      "kind": "landmark",
+      "targetId": "deltoid-tuberosity",
+      "title": "目印1　三角筋粗面",
+      "cue": "骨幹の外側の中ほどの、粗い高まりが「三角筋粗面」です。肩をおおう三角筋が付きます。",
+      "memo": "三角筋が付くざらざらです。",
+      "touch": "腕の外側で、三角筋がとがって終わる所にさわりましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "deltoid-tuberosity"
+      ]
+    },
+    {
+      "id": "radial-groove",
+      "kind": "landmark",
+      "targetId": "radial-groove",
+      "title": "目印2　橈骨神経溝",
+      "cue": "骨幹の後ろを、内側の上から外側の下へ回る浅い溝が「橈骨神経溝」です。",
+      "memo": "橈骨神経がそう溝です。",
+      "more": [
+        "骨幹の中ほどが折れると、橈骨神経が傷つき、手首を反らせなくなることがあります（下垂手）。腕まくらでしびれるのも、ここの圧迫です。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "radial-groove"
+      ]
+    },
+    {
+      "id": "q-deltoid-tuberosity",
+      "kind": "question",
+      "label": "三角筋粗面",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-groove",
+          "label": "橈骨神経溝"
+        },
+        {
+          "id": "deltoid-tuberosity",
+          "label": "三角筋粗面"
+        }
+      ],
+      "answer": "deltoid-tuberosity",
+      "why": "骨幹の外側の中ほどの、粗い高まりが、三角筋粗面です。",
+      "wrong": "橈骨神経溝は、骨幹の後ろをななめに下る溝です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "deltoid-tuberosity"
+      ]
+    },
+    {
+      "id": "q-radial-groove",
+      "kind": "question",
+      "label": "橈骨神経溝",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "deltoid-tuberosity",
+          "label": "三角筋粗面"
+        },
+        {
+          "id": "radial-groove",
+          "label": "橈骨神経溝"
+        }
+      ],
+      "answer": "radial-groove",
+      "why": "骨幹の後ろをななめに下る溝が、橈骨神経溝です。",
+      "wrong": "三角筋粗面は、骨幹の外側の中ほどの、粗い高まりです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "radial-groove"
+      ]
+    },
+    {
+      "id": "f-drop",
+      "kind": "question",
+      "label": "橈骨神経",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "骨幹が折れたとき、傷つきやすい神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "b",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "c",
+          "label": "腋窩神経"
+        }
+      ],
+      "answer": "b",
+      "why": "橈骨神経が、骨幹のすぐ後ろに接して走ります。",
+      "wrong": "腋窩神経は、上の外科頚の近くです。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "glow": [
+        "radial-groove"
+      ]
+    },
+    {
+      "id": "medial-epicondyle-of-humerus",
+      "kind": "landmark",
+      "targetId": "medial-epicondyle-of-humerus",
+      "title": "目印3　内側上顆",
+      "cue": "肘の内側の大きな出っ張りが「内側上顆」です。手首を曲げる筋が付きます。",
+      "memo": "小指の側が、内側です。",
+      "touch": "肘を曲げ、内側のとがった骨にさわりましょう。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "glow": [
+        "medial-epicondyle-of-humerus"
+      ],
+      "alt": [
+        {
+          "id": "lateral",
+          "label": "外側上顆を見る",
+          "glow": [
+            "lateral-epicondyle-of-humerus"
+          ],
+          "cue": "外側の出っ張りです。手首を反らす筋が付きます。",
+          "termId": "lateral-epicondyle-of-humerus"
+        }
+      ]
+    },
+    {
+      "id": "groove-for-ulnar-nerve",
+      "kind": "landmark",
+      "targetId": "groove-for-ulnar-nerve",
+      "title": "目印4　尺骨神経溝",
+      "cue": "内側上顆の後ろの溝が「尺骨神経溝」です。尺骨神経が、皮膚のすぐ下を通ります。",
+      "memo": "ぶつけると、小指までしびれる所です。",
+      "touch": "内側上顆の後ろを、そっと押してみましょう。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "glow": [
+        "groove-for-ulnar-nerve"
+      ]
+    },
+    {
+      "id": "q-medial-epicondyle-of-humerus",
+      "kind": "question",
+      "label": "内側上顆",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-epicondyle-of-humerus",
+          "label": "内側上顆"
+        },
+        {
+          "id": "lateral-epicondyle-of-humerus",
+          "label": "外側上顆"
+        }
+      ],
+      "answer": "medial-epicondyle-of-humerus",
+      "why": "下の端の、内側の出っ張りが、内側上顆です。",
+      "wrong": "外側上顆は、下の端の、外側の出っ張りです。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "glow": [
+        "medial-epicondyle-of-humerus"
+      ]
+    },
+    {
+      "id": "q-groove-for-ulnar-nerve",
+      "kind": "question",
+      "label": "尺骨神経溝",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-epicondyle-of-humerus",
+          "label": "外側上顆"
+        },
+        {
+          "id": "medial-epicondyle-of-humerus",
+          "label": "内側上顆"
+        },
+        {
+          "id": "groove-for-ulnar-nerve",
+          "label": "尺骨神経溝"
+        }
+      ],
+      "answer": "groove-for-ulnar-nerve",
+      "why": "内側上顆の後ろの溝が、尺骨神経溝です。",
+      "wrong": "外側上顆は、下の端の、外側の出っ張りです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "glow": [
+        "groove-for-ulnar-nerve"
+      ]
+    },
+    {
+      "id": "f-order",
+      "kind": "question",
+      "label": "3本の神経の高さ",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、後ろから見ています。",
+      "question": "肘の内側の後ろを通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "b",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "c",
+          "label": "腋窩神経"
+        }
+      ],
+      "answer": "b",
+      "why": "上から腋窩・橈骨・尺骨神経の順に、骨にふれて走ります。",
+      "wrong": "橈骨神経は、骨幹の中ほどの後ろです。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-deltoid-tuberosity",
+        "find-radial-groove",
+        "find-medial-epicondyle-of-humerus",
+        "name-groove-for-ulnar-nerve"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外科頚に腋窩神経、骨幹の後ろに橈骨神経、内側上顆の後ろに尺骨神経。骨折の場所で、傷つく神経が分かる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "deltoid-tuberosity",
+        "radial-groove",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-deltoid-tuberosity",
+      "kind": "locate",
+      "targetId": "deltoid-tuberosity",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "backRight"
+      ],
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、骨幹の外側の中ほどの、粗い高まりです。",
+      "feedback": "骨幹の外側の中ほどの、粗い高まりが、三角筋粗面です。",
+      "choices": [
+        "medial-epicondyle-of-humerus",
+        "radial-groove",
+        "deltoid-tuberosity"
+      ],
+      "confusions": {
+        "radial-groove": "橈骨神経溝は、骨幹の後ろをななめに下る溝です。光っているのは、骨幹の外側の中ほどの、粗い高まりです。",
+        "medial-epicondyle-of-humerus": "内側上顆は、下の端の、内側の出っ張りです。光っているのは、骨幹の外側の中ほどの、粗い高まりです。"
+      },
+      "generic": "三角筋粗面は、骨幹の外側の中ほどの、粗い高まりです。"
+    },
+    {
+      "id": "find-radial-groove",
+      "kind": "point",
+      "targetId": "radial-groove",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "backLeft"
+      ],
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "hint": "さがすのは、骨幹の後ろをななめに下る溝です。",
+      "feedback": "骨幹の後ろをななめに下る溝が、橈骨神経溝です。",
+      "confusions": {
+        "deltoid-tuberosity": "そこは三角筋粗面です。橈骨神経溝は、骨幹の後ろをななめに下る溝です。",
+        "medial-epicondyle-of-humerus": "そこは内側上顆です。橈骨神経溝は、骨幹の後ろをななめに下る溝です。"
+      },
+      "generic": "橈骨神経溝は、骨幹の後ろをななめに下る溝です。"
+    },
+    {
+      "id": "find-medial-epicondyle-of-humerus",
+      "kind": "point",
+      "targetId": "medial-epicondyle-of-humerus",
+      "view": "frontLeft",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "facing": true,
+      "hint": "さがすのは、下の端の、内側の出っ張りです。",
+      "feedback": "下の端の、内側の出っ張りが、内側上顆です。",
+      "confusions": {
+        "radial-groove": "そこは橈骨神経溝です。内側上顆は、下の端の、内側の出っ張りです。",
+        "groove-for-ulnar-nerve": "そこは尺骨神経溝です。内側上顆は、下の端の、内側の出っ張りです。"
+      },
+      "generic": "内側上顆は、下の端の、内側の出っ張りです。"
+    },
+    {
+      "id": "name-groove-for-ulnar-nerve",
+      "kind": "locate",
+      "targetId": "groove-for-ulnar-nerve",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、内側上顆の後ろの溝です。",
+      "feedback": "内側上顆の後ろの溝が、尺骨神経溝です。",
+      "choices": [
+        "radial-groove",
+        "groove-for-ulnar-nerve",
+        "medial-epicondyle-of-humerus"
+      ],
+      "confusions": {
+        "medial-epicondyle-of-humerus": "内側上顆は、下の端の、内側の出っ張りです。光っているのは、内側上顆の後ろの溝です。",
+        "radial-groove": "橈骨神経溝は、骨幹の後ろをななめに下る溝です。光っているのは、内側上顆の後ろの溝です。"
+      },
+      "generic": "尺骨神経溝は、内側上顆の後ろの溝です。"
+    }
+  ]
+}
