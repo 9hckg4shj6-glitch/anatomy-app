@@ -386,6 +386,34 @@ function cutBetween(mesh, cut, half, lower) {
 }
 
 const LIVER_DUPLICATES = ["FJ2409", "FJ1858"];
+/**
+ * 元データの名前の誤り（docs/模型の点検.md「2026-12-30 筋・神経・血管の表示先の点検」）。
+ * - 左右の部品の右側（FJ…、左は FJ…M）17個は名前が空で、そのままでは使われず、外肋間筋・棘筋などが左だけになっていた。左の名前を写す。
+ *   外肛門括約筋・肛門挙筋腱弓は、同じ形の名前の付いた部品（FJ2548・FJ2553）が別にあるので写さない
+ * - 左右の名前が逆の組は入れかえる（右の部品だけでカメラを寄せる先を決めるので、逆だと両手の真ん中＝全身が映っていた）
+ * - 「Right fibular vein」FJ2190 は左の太ももの貫通静脈（右の FJ2192 を折り返した形）
+ */
+const NAMELESS_DUPLICATES = ["FJ1450", "FJ1465"];
+const SIDE_SWAPS = [["FJ1469", "FJ1469M"], ["FJ2742", "FJ2754"], ["FJ3493", "FJ3589"]];
+const RENAMES = { FJ2190: "Set of perforating veins" };
+/** 元データに片側しか無く、反対側もほぼ同じ形の部品。正中面で折り返して反対側を足す（部品ID → 足す部品の名前） */
+const MIRRORS = {
+  FJ1557: "Inferior oblique part of right longus colli",
+  FJ1600: "Superior oblique part of right longus colli",
+  FJ1601: "Vertical intermediate part of right longus colli",
+  FJ1843: "Tentorium cerebelli",
+  FJ1993: "Left internal thoracic vein",
+  FJ2205: "Set of plantar digital arteries proper",
+};
+const MIRRORED = /^(FJ\d+)-mirror$/;
+/** 正中面（x = 0）で折り返した形。面の向きもそろえる */
+function mirrorMesh(mesh, name) {
+  const positions = Float32Array.from(mesh.positions), normals = Float32Array.from(mesh.normals), indices = mesh.indices.slice();
+  for (let i = 0; i < positions.length; i += 3) { positions[i] = -positions[i]; normals[i] = -normals[i]; }
+  for (let i = 0; i < indices.length; i += 3) [indices[i + 1], indices[i + 2]] = [indices[i + 2], indices[i + 1]];
+  const [lo, hi] = mesh.bounds;
+  return { ...mesh, name, positions, normals, indices, bounds: [[-hi[0], lo[1], lo[2]], [-lo[0], hi[1], hi[2]]] };
+}
 export function readElements() {
   const objDir = path.join(RAW, "obj");
   if (!fs.existsSync(objDir)) throw new Error("data-raw/bp3d/obj がありません。先に npm run fetch:sources を実行してください");
@@ -402,6 +430,14 @@ export function readElements() {
   // 肝区域（hepatovenous segment）の形には重複がある: 「VII」FJ2409 は「VI」FJ2822 とほぼ同じ所（右葉の後ろ下）の形、
   // 「IX」FJ1858 は「VIII」の名の1つ FJ2823（右葉の後ろ上）とほぼ同じ形で、重ねると面がちらつき、S7 が S6 の場所に出ていた。
   // 重複の2つを外し、後ろ上の FJ2823 を S7 にする（S8 は前上の FJ2824 だけ。docs/模型の点検.md）
+  for (const [id, name] of elementNames) if (!name && elementNames.get(`${id}M`) && !NAMELESS_DUPLICATES.includes(id)) elementNames.set(id, elementNames.get(`${id}M`));
+  for (const [a, b] of SIDE_SWAPS) {
+    const [nameA, nameB] = [elementNames.get(a), elementNames.get(b)];
+    elementNames.set(a, nameB);
+    elementNames.set(b, nameA);
+  }
+  for (const [id, name] of Object.entries(RENAMES)) elementNames.set(id, name);
+  for (const [id, name] of Object.entries(MIRRORS)) elementNames.set(`${id}-mirror`, name);
   for (const id of LIVER_DUPLICATES) elementNames.delete(id);
   if (elementNames.has("FJ2823")) elementNames.set("FJ2823", "Hepatovenous segment VII");
   // 第12胸椎と第1腰椎の間の椎間円板だけ、元データの名前に椎骨の番号が無い（高さ y = 1.062〜1.079 で、上は第11胸椎の、下は第1腰椎の円板）。
@@ -467,6 +503,8 @@ export function readElements() {
     if (id.startsWith("NS_")) return nasal(id);
     if (id.startsWith("HT_")) return heart(id);
     if (made.has(id)) return madeMesh(id);
+    const mirrored = id.match(MIRRORED)?.[1];
+    if (mirrored) return mirrorMesh(readMesh(mirrored), elementNames.get(id));
     if (!cache.has(id)) {
       const [cut, half, source, lower] = cutOf.get(id) ?? [];
       const [guides, i, whole, bias] = pieceOf.get(id) ?? [];
@@ -499,9 +537,19 @@ async function main() {
   };
   // めり込みを押し出すずらし（scripts/fit/。docs/模型の点検.md）は、位置・ピン・近さを決める形にも表示の形にも当てる
   const rawMesh = (id) => (za?.names.has(id) ? za.mesh(id) : bpMesh(id));
-  const mesh = (id) => fitted(id, rawMesh(id));
+  // 折り返した部品は、ずらしたあとの元の部品を折り返す
+  const mirrors = new Map();
+  const placedMesh = (id, raw, kind) => {
+    const source = id.match(MIRRORED)?.[1];
+    if (!source) return fitted(id, raw(id));
+    const key = `${kind}:${id}`;
+    if (!mirrors.has(key)) mirrors.set(key, mirrorMesh(fitted(source, raw(source)), elementNames.get(id)));
+    if (smoothed.has(source)) smoothed.add(id);
+    return mirrors.get(key);
+  };
+  const mesh = (id) => placedMesh(id, rawMesh, "mesh");
   // 3.0 の細かい形の無い筋（4.0 の粗い形のまま）は、三角形の角のでこぼこをならす。唾液腺などの粗い形は細分する（SMOOTH）
-  const shown = (id) => fitted(id, rawShown(id));
+  const shown = (id) => placedMesh(id, rawShown, "shown");
   const smoothed = new Set();
   const rawShown = (id) => {
     const levels = SMOOTH[baseName(elementNames.get(id) ?? "")];

@@ -15,6 +15,7 @@ import { spawnSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
 import { z } from "zod";
+import { SIDES } from "./point-sides.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const errors = [];
@@ -332,9 +333,9 @@ for (const term of terms) {
 }
 
 // 出題で語を映す向き（content/point-views.json。scripts/point-views.mjs が書く。src/point-views.ts）: 語のIDと向きの名前。
-// 名前→位置を出さない語（xray・図の語・平面図の語）には書かない（測るのは名前→位置を出す語だけ）
-// palate は手で決めて使う、ほぼ真下の向き（src/point-views.ts の EXTRA_VIEWS）
-const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below", "palate"];
+// 図の語・平面図の語には書かない。隠れた語（xray）は、映す側の表（scripts/point-sides.mjs）にある語だけ、表の先頭の向きを書く
+// palate はほぼ真下、top はほぼ真上の、手で決めて使う向き（src/point-views.ts の EXTRA_VIEWS）
+const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below", "palate", "top"];
 const pointViews = z.strictObject({ views: z.record(z.string(), z.enum(VIEW_NAMES)) })
   .safeParse(JSON.parse(fs.readFileSync(path.join(ROOT, "content/point-views.json"), "utf8")));
 if (!pointViews.success) errors.push(`point-views.json: ${pointViews.error.issues.map((issue) => `${issue.path.join(".")} ${issue.message}`).join(" / ")}`);
@@ -342,7 +343,8 @@ else {
   for (const id of Object.keys(pointViews.data.views)) {
     const term = seen.get(id);
     if (!term) errors.push(`point-views.json: 「${id}」は語のIDではありません`);
-    else if (term.xray || term.figure || term.region || term.plate) errors.push(`point-views.json: 「${id}」は名前→位置を出さない語です（測り直す: scripts/point-views.mjs）`);
+    else if (term.figure || term.region || term.plate || (term.xray && !SIDES.has(id))) errors.push(`point-views.json: 「${id}」は名前→位置を出さない語です（測り直す: scripts/point-views.mjs）`);
+    else if (SIDES.has(id) && !SIDES.get(id).includes(pointViews.data.views[id])) errors.push(`point-views.json: 「${id}」の向きが、映す側の表（scripts/point-sides.mjs）にありません`);
   }
 }
 

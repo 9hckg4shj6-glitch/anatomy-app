@@ -7,6 +7,9 @@ import type { Vec3 } from "./landmarks";
  * からだと隠れたり小さかったりする語は、scripts/point-views.mjs で10の向きから出題と同じ近さで映して、タップで正解になる面が
  * いちばん広い向きを測り、content/point-views.json に書いておく。位置→名前（オレンジに光らせた語）も同じ向きから映す。
  *
+ * 筋・神経・血管は、いちばん広い向きだと手のひらの筋が手の甲の側から映ることなどがあるので、習う側（scripts/point-sides.mjs。前腕の伸筋は後ろ、
+ * 足の裏の筋は下など）を語ごとに決め、その中から選ぶ。隠れた語（xray。まわりを半透明にして見せる）も、同じ表の向きを書いておく。
+ *
  * 向きはカメラを置く側（体の右は x がマイナス、前は z がプラス）。上下は真上・真下だと回しにくいので前へ傾ける
  */
 export const VIEW_DIRECTIONS = {
@@ -24,8 +27,9 @@ export const VIEW_DIRECTIONS = {
 
 export type ViewName = keyof typeof VIEW_DIRECTIONS;
 
-/** 測る10の向きには入れず、手で決めて使う向き（scripts/point-views.mjs の BY_HAND）。palate はほぼ真下（前歯の陰になる骨口蓋の前の端） */
-export const EXTRA_VIEWS = { palate: [0, -0.97, 0.24] } as const satisfies Record<string, Readonly<Vec3>>;
+/** 測る10の向きには入れず、手で決めて使う向き（scripts/point-views.mjs の BY_HAND と scripts/point-sides.mjs）。palate はほぼ真下（前歯の陰になる骨口蓋の前の端）、
+ *  top はほぼ真上（脊髄の切り口。前角と後角、伝導路の並びを横断面で見る） */
+export const EXTRA_VIEWS = { palate: [0, -0.97, 0.24], top: [0, 0.97, 0.24] } as const satisfies Record<string, Readonly<Vec3>>;
 const DIRECTIONS: Record<string, Readonly<Vec3>> = { ...VIEW_DIRECTIONS, ...EXTRA_VIEWS };
 
 /** 名前→位置で、ふつう映す向き。語は正面から */

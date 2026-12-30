@@ -2,6 +2,7 @@
 # 刺激伝導系・線維輪・心膜・心内膜）。
 # 元の形は scripts/heart/export.mjs が data-raw/heart/input.json に書く（BodyParts3D の心臓の壁・内腔・弁・乳頭筋と大血管。m）。
 # 使い方: python3 scripts/heart/heart.py [--check]（numpy と scipy だけを使う。--check は確かめる断面の画像を data-raw/heart/ に書く＝PIL を使う）
+# --shells を付けると、心膜・心外膜・心内膜の膜だけを作り直して parts.json の中を差し替える（ほかの部品はそのまま）
 # 出力: data-raw/heart/parts.json（部品ごとの形。m）。scripts/heart/index.mjs が BodyParts3D の部品として読む
 # （BodyParts3D の形だけから作るので CC BY 4.0 のまま。build-models の BodyParts3D の GLB に入る）。
 #
@@ -711,18 +712,21 @@ def shells(grid, data, seg):
         mm = grid.lo + (v - 1 + 0.5) * H
         return compact_big(mm / 1000.0, faces)
 
+    # 薄い膜（心外膜・漿膜性心膜の壁側板・心内膜）は、ボクセル（0.5mm）より薄い殻にすると面が穴だらけのレースになり、強調したときに
+    # ざらざらした点々に見える。隣の層（心筋・心膜腔）の側へ少し入れて 0.9mm の厚さにする（強調したときだけ描くので、重なっても見えない。
+    # 中のつまった形にすると、切ったときに心室まで塗りつぶされる）
     dh = ndi.gaussian_filter(grid.dist(heart) - grid.dist(~heart), 1.0)
     below = np.broadcast_to(cut - y, grid.shape).astype(np.float32)
-    out["epicardium"] = shell(dh, 0.15, 0.5, clip=np.broadcast_to(la_top + 4 - y, grid.shape).astype(np.float32), sigma=0.6)
+    out["epicardium"] = shell(dh, -0.5, 0.4, clip=np.broadcast_to(la_top + 4 - y, grid.shape).astype(np.float32), sigma=0.6)
     # 心膜の袋は溝やくぼみに入りこまないので、閉じて（SAC_CLOSE）大きくならす（ボクセルの段が輪の模様に出ないように）
     sac = ndi.binary_closing(heart | roots, structure=kidney.ball(SAC_CLOSE))
     ds = ndi.gaussian_filter(grid.dist(sac) - grid.dist(~sac), 2.0)
     out["pericardial_cavity"] = shell(ds, 0.5, 1.6, clip=below, sigma=0.8)
-    out["serous_parietal"] = shell(ds, 1.6, 2.0, clip=below, sigma=0.8)
+    out["serous_parietal"] = shell(ds, 1.1, 2.0, clip=below, sigma=0.8)
     out["fibrous_pericardium"] = shell(ds, 2.0, 3.2, clip=below, sigma=0.8)
     lumen = (cav["cavLV"] | cav["cavRV"] | cav["cavRA"] | cav["cavLA"]) & ~myo
-    dm = grid.dist(myo)
-    out["endocardium"] = shell(np.where(lumen, dm, -1.0).astype(np.float32), 0.1, 0.4, sigma=0.5)
+    dm = (grid.dist(myo) - grid.dist(~myo)).astype(np.float32)
+    out["endocardium"] = shell(dm, -0.5, 0.4, clip=(1.2 - grid.dist(lumen)).astype(np.float32), sigma=0.6)
     for k, (P, F) in out.items():
         print(f"  {k}: {len(P)} 点 {len(F)} 三角形")
     return out
@@ -775,6 +779,15 @@ def main():
     geo = interior(grid, data, seg)
     if CHECK:
         check_images(grid, seg["labels"], seg["cav"], "walls")
+    if "--shells" in sys.argv:
+        path = os.path.join(DIR, "parts.json")
+        made = json.load(open(path))
+        for pid, (P, F) in shells(grid, data, seg).items():
+            part = next(p for p in made["parts"] if p["id"] == f"HT_{pid}")
+            part["positions"] = np.round(P, 6).ravel().tolist()
+            part["indices"] = np.asarray(F).ravel().tolist()
+        json.dump(made, open(path, "w"))
+        return
     labels = seg["labels"]
     walls = merge(*[load(data[k]) for k in ("wallLV", "wallRV", "wallRA", "wallLA")])
     parts = []

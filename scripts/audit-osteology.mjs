@@ -17,7 +17,7 @@ const args = new Set(process.argv.slice(2));
 // 出題・授業で使う向きの名前（src/point-views.ts の VIEW_DIRECTIONS と同じ。テストで一致を確かめる）
 export const VIEW_NAMES = ["front", "back", "right", "left", "frontRight", "frontLeft", "backRight", "backLeft", "above", "below"];
 // 出題の向き（content/point-views.json）だけに手で決めて使う向き（src/point-views.ts の EXTRA_VIEWS と同じ）
-export const EXTRA_VIEW_NAMES = ["palate"];
+export const EXTRA_VIEW_NAMES = ["palate", "top"];
 
 /**
  * 原典や模型と照らして、データだけでは決められなかった所（docs/骨学の学習-整合.md に根拠を書く）。

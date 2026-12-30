@@ -14,6 +14,7 @@ import {
 } from "../exam";
 import { itemHref } from "../exam-keys";
 import { landmarkAt, type Vec3 } from "../landmarks";
+import { questionView } from "../point-views";
 import { ORIGIN_COLOR } from "../viewer";
 import { dueLabel, Rating, recordReview, retrievability, type RecordedReview } from "../fsrs";
 import { facetLabels, pickChoices, practiceQueue, shuffle, termMastery, typesEnglish, type PracticeCandidate, type QueueItem } from "../study";
@@ -290,7 +291,7 @@ async function showTerms(ctx: AppContext, ids: string[], focus?: string): Promis
     await viewer.show({ systems, body: true });
     viewer.highlight([target.id], { isolate: true });
   }
-  viewer.focus(target.id, 3.4);
+  viewer.focus(target.id, 3.4, true, undefined, questionView(target));
   viewer.setLabel(target.id, target.ja);
 }
 

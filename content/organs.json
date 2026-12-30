@@ -588,7 +588,7 @@
       "units": ["nerv-cord-inner", "nerv-cord-white", "nerv-cord-tracts-more", "nerv-cord-gray-more"],
       "with": [],
       "around": ["spinal-cord", "spinal-dura-mater"],
-      "box": [[-0.024, 1.37, 0.05], [0.024, 1.41, 0.085]],
+      "box": [[-0.024, 1.345, 0.045], [0.024, 1.41, 0.085]],
       "colors": {"lateral-corticospinal-tract": "#e0303a", "anterior-corticospinal-tract": "#f07a6a", "rubrospinal-tract": "#f0a8a0", "gracile-fasciculus": "#2f7fd0", "cuneate-fasciculus": "#6fb0ec", "posterior-spinocerebellar-tract": "#3a56b8", "anterior-spinocerebellar-tract": "#8fb8f0", "lateral-spinothalamic-tract": "#4a6fd8", "anterior-spinothalamic-tract": "#a8c8f4", "anterior-horn": "#8a8a8a", "posterior-horn": "#a8a8a8", "anterior-root": "#e02020", "posterior-root": "#2040e0", "spinal-ganglion": "#2040e0"},
       "colorLabel": "伝導路を上行と下行で分ける",
       "colorNote": "下行する運動の伝導路は赤、上行する感覚の伝導路は青、灰白質（前角・後角）は灰。前根は赤、後根と脊髄神経節は青（平面図と同じ）。伝導路は白質の中にあるので、切り口か「白質を外す」で見る。",

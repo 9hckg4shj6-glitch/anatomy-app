@@ -16,12 +16,9 @@ import { plateOverlay } from "./plate-view";
 import { angleBar, clearAngles } from "./angle-bar";
 import { termCard } from "./term-card";
 import { noteText } from "../en-notes";
-import { hasMeasuredView, questionView } from "../point-views";
+import { questionView } from "../point-views";
 
 export type Outcome = EnglishResult | "skip";
-
-/** 光らせた語を映す向き。正面などから隠れると測った語だけ、見える向き（ほかは今までどおり今の向きのまま） */
-const measuredView = (term: Term): Vec3 | undefined => (hasMeasuredView(term.id) ? questionView(term) : undefined);
 
 const ratingOf: Record<Outcome, Grade> = {
   correct: Rating.Good,
@@ -203,8 +200,9 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   switch (facet) {
     case "locate": {
       viewer.highlight([term.id], { isolate });
-      // 正面からだとオレンジの所がほかの部品に隠れる語は、見える向きから（src/point-views.ts）
-      viewer.focus(term.id, 3.4, true, undefined, measuredView(term));
+      // いつも決めた向きから（ふつうは正面。正面から隠れる語は見える向き。src/point-views.ts）。向きを決めずに寄ると、
+      // 前の問題の向きが残って、大胸筋が背中の側から映ったりする
+      viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       const question = term.figure ? figurePrompt(term.figure) : term.region ? regionPrompt(term.region) : onPlate ? "図のオレンジ色の番号の名前は？" : "オレンジ色の部位の名前は？";
       ctx.hint(question);
       // オレンジの所を、前・横・見やすい向きから見比べられる（回すのが苦手な人も向きで迷わないように）
@@ -249,7 +247,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
     }
     case "ja2en": {
       viewer.highlight([term.id], { isolate });
-      viewer.focus(term.id, 3.4, true, undefined, measuredView(term));
+      viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       ctx.hint("");
       const prompt = h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi));
       if (typesEnglish(await db.schedules.get(`${term.id}:ja2en`))) {
@@ -281,7 +279,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
     case "action": {
       // 筋を光らせて、名前と一緒に問う。選択肢は近くの筋の起始・停止（支配神経・作用）
       viewer.highlight([term.id], { isolate });
-      viewer.focus(term.id, 3.4, true, undefined, measuredView(term));
+      viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       ctx.hint("");
       const text = muscleText[facet]!;
       const prompt = h("div", {},
@@ -295,7 +293,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
     case "passage": {
       // 孔・溝を光らせて、名前と一緒に問う。選択肢は近くの孔・溝を通るもの
       viewer.highlight([term.id], { isolate });
-      viewer.focus(term.id, 3.4, true, undefined, measuredView(term));
+      viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       ctx.hint("");
       const prompt = h("div", {},
         h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi)),

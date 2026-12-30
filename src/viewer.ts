@@ -1779,9 +1779,28 @@ export class AnatomyViewer {
     // 見る向きを渡されればその向きから。前からは陰になる語（胸椎など）は、語に書いた向きから見る
     if (from) direction.set(...from).normalize();
     else if (drawn?.from) direction.set(...drawn.from).normalize();
-    const { center: target, radius } = this.shownExtent(term);
-    // 臓器の場面では臓器しか出ていないので、小さな語（弁など）にもっと寄れる
-    const distance = Math.max(this.organ ? 0.07 : 0.18, radius * zoom) / tan;
+    const { center: target, radius, box } = this.shownExtent(term);
+    // 臓器の場面でほぼ真上から見る語（脊髄の前角・後角・伝導路）は、上の切り口＝横断面を見せる。縦に長いので、全体を入れる近さだと切り口が小さい
+    if (this.organ && box && direction.y > 0.9) {
+      // 脊柱は弓なりに曲がっているので、箱の真ん中ではなく、上の切り口の所の真ん中を見る
+      const top = new THREE.Box3(), v = new THREE.Vector3();
+      for (const id of term.elements) {
+        const mesh = this.meshes.get(id);
+        const position = mesh?.geometry.getAttribute("position");
+        for (let i = 0; mesh && position && i < position.count; i++) {
+          v.fromBufferAttribute(position, i).applyMatrix4(mesh.matrixWorld);
+          if (Math.abs(v.y - box.max.y) < 0.006) top.expandByPoint(v);
+        }
+      }
+      if (!top.isEmpty()) top.getCenter(target);
+      target.y = box.max.y;
+      this.moveTo(target, target.clone().add(direction.multiplyScalar(0.024 / tan)), animate);
+      return;
+    }
+    // 臓器の場面では臓器しか出ていないので、小さな語（弁など）にもっと寄れる。体の場面でも、とても小さな語（膝状体・自律神経の節など）は、
+    // 点にしか見えないので少し寄る（名前→位置で答えを探すときは、答えが分かりすぎないように寄らない）
+    const nearest = this.organ ? 0.07 : zoom > 5 ? 0.18 : THREE.MathUtils.clamp(radius * 10, 0.09, 0.18);
+    const distance = Math.max(nearest, radius * zoom) / tan;
     this.moveTo(target, target.clone().add(direction.multiplyScalar(distance)), animate);
   }
 
@@ -2967,12 +2986,12 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     this.ghosted.clear();
     const femurSpotted = !!this.index.terms.femur?.elements.some((element) => spotElements.has(element));
     // 右の大脳半球の内側面・右肺の縦隔面のように、体の真ん中の側から見る部位だけを示すときは、手前になる左半分を外す（正中で切った図と
-    // 同じ見え方。残すと、左の脳回や左肺の透けた輪郭が何重にも重なって、示した範囲が読めない）
+    // 同じ見え方。残すと、左の脳回や左肺の透けた輪郭が何重にも重なって、示した範囲が読めない）。舌状回のように、内側の斜め下を向く部位も同じ
     const colored = [...shownTerms].filter(([, color]) => color).map(([id]) => id);
     const halved = colored.length > 0 && colored.every((id) => {
       const pin = pins[id];
       const view = pin?.one ? extentOf(id)?.v ?? pin.cam ?? pin.n ?? pin.v : undefined;
-      return !!view && view[0] > 0.85 * Math.hypot(...view) && pin.at.every(([x]) => x < 0.005 && x > -0.045);
+      return !!view && view[0] > 0.7 * Math.hypot(...view) && pin.at.every(([x]) => x < 0.005 && x > -0.045);
     });
     // 小脳・脳幹の部位だけを示すときは、上にかぶさる大脳を外す（大脳を取って小脳を見せる図と同じ。透かすと何十もの脳回の輪郭が重なる）。
     // 小脳の陰になる菱形窩では、小脳も外す
@@ -4764,8 +4783,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   }
 
   /** 語の形の真ん中と大きさ。臓器の場面では、場面の箱に入っている所だけで測る（腕神経叢の場面の正中神経など、箱の外は描かれないので） */
-  private shownExtent(term: { center: Vec3; radius: number; elements: string[] }): { center: THREE.Vector3; radius: number } {
-    const whole = { center: new THREE.Vector3(...term.center), radius: term.radius };
+  private shownExtent(term: { center: Vec3; radius: number; elements: string[] }): { center: THREE.Vector3; radius: number; box?: THREE.Box3 } {
+    const whole: { center: THREE.Vector3; radius: number; box?: THREE.Box3 } = { center: new THREE.Vector3(...term.center), radius: term.radius };
     if (!this.organ) return whole;
     const box = new THREE.Box3();
     let cut = false;
@@ -4778,7 +4797,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       own.intersect(this.organ.box);
       if (!own.isEmpty()) box.union(own);
     }
-    return !cut || box.isEmpty() ? whole : { center: box.getCenter(new THREE.Vector3()), radius: box.getSize(new THREE.Vector3()).length() / 2 };
+    if (box.isEmpty()) return whole;
+    return cut ? { center: box.getCenter(new THREE.Vector3()), radius: box.getSize(new THREE.Vector3()).length() / 2, box } : { ...whole, box };
   }
 
   /** 名札を付ける形を囲む点（体の座標）。画面での上の端・下の端を測るのに使う */

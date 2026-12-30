@@ -1274,7 +1274,7 @@
         },
         {
           "id": "great-cardiac-vein", "ja": "大心静脈", "yomi": "だいしんじょうみゃく", "en": "great cardiac vein", "la": "vena cardiaca magna",
-          "parts": ["great cardiac vein"], "level": 2, "color": "#3b64b8",
+          "parts": ["great cardiac vein"], "level": 2, "xray": true, "color": "#3b64b8",
           "kanji": "心臓の最も大きな静脈",
           "etym": "cardiac ← ギリシャ語 kardia「心臓」",
           "note": "前室間枝（anterior interventricular branch）と並んで前室間溝（anterior interventricular sulcus）を上り、冠状溝（coronary sulcus）を左へ回って冠状静脈洞（coronary sinus）に続く。"
@@ -2741,7 +2741,7 @@
         },
         {
           "id": "perforating-veins", "ja": "貫通静脈", "yomi": "かんつうじょうみゃく", "en": "perforating veins", "la": "venae perforantes",
-          "parts": ["set of perforating veins"], "level": 3, "color": "#3b64b8",
+          "parts": ["set of perforating veins", "!FJ2100", "!FJ2119", "!FJ2138", "!FJ2174"], "level": 3, "color": "#3b64b8",
           "kanji": "筋を貫いて通る静脈",
           "etym": "perforating「貫く」＋ vein「静脈」",
           "note": "貫通動脈（perforating arteries）に寄りそい、大腿（thigh）の後ろから大腿深静脈（deep femoral vein）へ注ぐ静脈（vein）。皮下（subcutaneous）の静脈と深部静脈（deep vein）をつなぐ「穿通枝（perforating branch）」とは別のもの。"

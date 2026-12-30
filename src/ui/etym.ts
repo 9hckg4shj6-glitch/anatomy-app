@@ -7,6 +7,7 @@ import {
   relatedWords, wordSegments, type EtymLesson, type EtymWord,
 } from "../etym";
 import { dueLabel, Rating, recordReview } from "../fsrs";
+import { questionView } from "../point-views";
 import { facetLabels, shuffle, type QueueItem } from "../study";
 import { LEAVE_LESSON, sceneFor, type AppContext } from "./context";
 import { turnPage } from "./lesson";
@@ -112,7 +113,8 @@ async function showWord(ctx: AppContext, term: Term, reveal = true): Promise<voi
     return;
   }
   ctx.viewer.highlight([term.id], { isolate: !term.figure });
-  ctx.viewer.focus(term.id, 3.2);
+  // 前の語の向きを残さず、その語の見やすい向きから（src/point-views.ts）
+  ctx.viewer.focus(term.id, 3.2, true, undefined, questionView(term));
   ctx.viewer.setLabel(term.id, term.ja);
   if (term.plate || term.seePlate) void plates.show(term, { names: true, mark: true });
   else plates.hide();

@@ -59,7 +59,7 @@
         },
         {
           "id": "external-intercostal", "ja": "外肋間筋", "yomi": "がいろっかんきん", "en": "external intercostal muscles", "enAlt": ["external intercostal", "external intercostals"], "la": "musculi intercostales externi",
-          "parts": ["external intercostal muscle"], "level": 2,
+          "parts": ["external intercostal muscle"], "level": 2, "xray": true,
           "kanji": "肋骨の間の外側の筋",
           "etym": "inter-「間」＋ costa「肋骨」",
           "note": "肋骨（ribs）と肋骨の間の外層（outer layer）の筋（muscle）。肋骨を引き上げて息を吸う（吸気（inspiration））。",
@@ -81,7 +81,7 @@
         },
         {
           "id": "diaphragm", "ja": "横隔膜", "yomi": "おうかくまく", "en": "diaphragm", "la": "diaphragma",
-          "parts": ["diaphragm"], "level": 1,
+          "parts": ["diaphragm"], "level": 1, "xray": true,
           "kanji": "胸と腹を横に隔てる膜（実際は筋）",
           "etym": "diaphragm ← ギリシャ語 dia-「横切って」＋ phragma「仕切り」",
           "note": "胸腔（thoracic cavity）と腹腔（abdominal cavity）を仕切るドーム状の筋（muscle）。縮むと下がって息を吸う。最も重要な呼吸筋（respiratory muscles）。",
@@ -157,7 +157,7 @@
         },
         {
           "id": "erector-spinae", "ja": "脊柱起立筋", "yomi": "せきちゅうきりつきん", "en": "erector spinae", "la": "musculus erector spinae",
-          "parts": ["iliocostalis *", "longissimus *", "spinalis*"], "level": 1,
+          "parts": ["iliocostalis *", "longissimus *", "spinalis*"], "level": 1, "xray": true,
           "kanji": "脊柱を起こして立たせる筋",
           "etym": "erector「立たせるもの」＋ spinae「脊柱の」",
           "note": "背骨（backbone）の両側（bilateral）を縦に走る筋群（muscle group）（腸肋筋（iliocostalis）・最長筋（longissimus）・棘筋（spinalis））。背中（back）をそらし、姿勢を保つ。",
@@ -300,7 +300,7 @@
         },
         {
           "id": "pyramidalis", "ja": "錐体筋", "yomi": "すいたいきん", "en": "pyramidalis", "la": "musculus pyramidalis",
-          "parts": ["za:pyramidalis muscle"], "level": 3,
+          "parts": ["za:pyramidalis muscle"], "level": 3, "xray": true,
           "kanji": "ピラミッド形の筋",
           "etym": "pyramidalis「ピラミッド形の」",
           "note": "腹直筋（rectus abdominis）の下端（inferior end）の前にある小さな三角形の筋（muscle）。無い人もいる。",
@@ -334,7 +334,7 @@
         },
         {
           "id": "longissimus", "ja": "最長筋", "yomi": "さいちょうきん", "en": "longissimus", "la": "musculus longissimus",
-          "parts": ["longissimus *"], "level": 2,
+          "parts": ["longissimus *"], "level": 2, "xray": true,
           "kanji": "最も長い筋",
           "etym": "longissimus「最も長い」（ラテン語 longus の最上級）",
           "note": "脊柱起立筋（erector spinae）の真ん中の列で、最も長く太い。胸（chest）・頚（neck）・頭の3部に分かれ、頭最長筋（longissimus capitis）は乳様突起（mastoid process）まで届く。",
@@ -346,7 +346,7 @@
         },
         {
           "id": "spinalis", "ja": "棘筋", "yomi": "きょくきん", "en": "spinalis", "la": "musculus spinalis",
-          "parts": ["spinalis*"], "level": 2,
+          "parts": ["spinalis*"], "level": 2, "xray": true,
           "kanji": "棘突起の間の筋",
           "etym": "spinalis「棘突起の」",
           "note": "脊柱起立筋（erector spinae）のいちばん内側（medial）の列。棘突起（spinous process）どうしをつなぐ。胸部（thorax）でよく発達する。",
@@ -506,7 +506,7 @@
         },
         {
           "id": "longissimus-thoracis", "ja": "胸最長筋", "yomi": "きょうさいちょうきん", "en": "longissimus thoracis", "la": "musculus longissimus thoracis",
-          "parts": ["longissimus thoracis"], "level": 3,
+          "parts": ["longissimus thoracis"], "level": 3, "xray": true,
           "kanji": "最長筋の、胸の部",
           "etym": "longissimus「最も長い」＋ thoracis「胸の」",
           "note": "脊柱起立筋（erector spinae）の中で最も大きい部。仙骨（sacrum）から胸（chest）の上まで、腸肋筋（iliocostalis）の内側（medial）を上る。腰（lower back）では棘突起（spinous process）のわきの太いふくらみをつくる。",
@@ -846,7 +846,7 @@
         },
         {
           "id": "coracobrachialis", "ja": "烏口腕筋", "yomi": "うこうわんきん", "en": "coracobrachialis", "la": "musculus coracobrachialis",
-          "parts": ["coracobrachialis"], "level": 2,
+          "parts": ["coracobrachialis"], "level": 2, "xray": true,
           "kanji": "烏口突起（カラスのくちばし）から腕へ行く筋",
           "etym": "coraco-「カラスの」（烏口突起）＋ brachialis「腕の」",
           "note": "肩甲骨（scapula）の烏口突起（coracoid process）から上腕骨（humerus）へ。腕（arm）を前へ上げ、内側（medial）へ寄せる。",
@@ -1165,7 +1165,7 @@
       "terms": [
         {
           "id": "abductor-pollicis-brevis", "ja": "短母指外転筋", "yomi": "たんぼしがいてんきん", "en": "abductor pollicis brevis", "la": "musculus abductor pollicis brevis",
-          "parts": ["abductor pollicis brevis"], "level": 2,
+          "parts": ["abductor pollicis brevis"], "level": 2, "xray": true,
           "kanji": "母指を外転する短い筋",
           "etym": "abductor「外へ引くもの」＋ pollicis「母指の」（ラテン語 pollex）＋ brevis「短い」",
           "note": "母指球（thenar eminence）のいちばん表面の筋（muscle）。親指（thumb）を手のひら（palm）から垂直に立てる（外転（abduction））。手根管症候群（carpal tunnel syndrome）で最初にやせる。",
@@ -1178,7 +1178,7 @@
         },
         {
           "id": "flexor-pollicis-brevis", "ja": "短母指屈筋", "yomi": "たんぼしくっきん", "en": "flexor pollicis brevis", "la": "musculus flexor pollicis brevis",
-          "parts": ["*flexor pollicis brevis"], "level": 2,
+          "parts": ["*flexor pollicis brevis"], "level": 2, "xray": true,
           "kanji": "母指を曲げる短い筋",
           "etym": "flexor「曲げるもの」＋ pollicis「母指の」＋ brevis「短い」",
           "note": "母指球（thenar eminence）の筋（muscle）で、短母指外転筋（abductor pollicis brevis）の内側（medial）にある。浅頭（superficial head）と深頭（deep head）の2つの頭をもつ。支配神経（innervating nerve）を正中神経（median nerve）だけとする説もある。",
@@ -1203,7 +1203,7 @@
         },
         {
           "id": "adductor-pollicis", "ja": "母指内転筋", "yomi": "ぼしないてんきん", "en": "adductor pollicis", "la": "musculus adductor pollicis",
-          "parts": ["*head of adductor pollicis"], "level": 2,
+          "parts": ["*head of adductor pollicis"], "level": 2, "xray": true,
           "kanji": "母指を内転する筋",
           "etym": "adductor「内へ引き寄せるもの」＋ pollicis「母指の」",
           "note": "母指（thumb）と示指（index finger）の間の水かきの深くにある扇形の筋（muscle）（斜頭（oblique head）と横頭（transverse head））。親指（thumb）を手のひら（palm）へ寄せ、ものを強くはさむ。尺骨神経（ulnar nerve）が麻痺（paralysis）すると紙を親指ではさめない（フロマン徴候（Froment sign））。横頭の起始（origin）を第2・第3中手骨（second and third metacarpals）の底とする説もある。",
@@ -1215,7 +1215,7 @@
         },
         {
           "id": "abductor-digiti-minimi-of-hand", "ja": "小指外転筋", "yomi": "しょうしがいてんきん", "en": "abductor digiti minimi of hand", "la": "musculus abductor digiti minimi manus",
-          "parts": ["abductor digiti minimi of hand"], "level": 2,
+          "parts": ["abductor digiti minimi of hand"], "level": 2, "xray": true,
           "kanji": "小指を外転する筋",
           "etym": "abductor「外へ引くもの」＋ digiti minimi「最も小さい指の」",
           "note": "小指球（hypothenar eminence）のいちばん内側（medial）（尺側（ulnar））の筋（muscle）。小指（little finger）をほかの指から離す。",
@@ -1226,7 +1226,7 @@
         },
         {
           "id": "flexor-digiti-minimi-brevis-of-hand", "ja": "短小指屈筋", "yomi": "たんしょうしくっきん", "en": "flexor digiti minimi brevis of hand", "la": "musculus flexor digiti minimi brevis manus",
-          "parts": ["flexor digiti minimi brevis of hand"], "level": 3,
+          "parts": ["flexor digiti minimi brevis of hand"], "level": 3, "xray": true,
           "kanji": "小指を曲げる短い筋",
           "etym": "flexor「曲げるもの」＋ digiti minimi「小指の」＋ brevis「短い」",
           "note": "小指球（hypothenar eminence）の筋（muscle）で、小指外転筋（abductor digiti minimi of hand）の橈側（radial）にある。",
@@ -1261,7 +1261,7 @@
         },
         {
           "id": "palmar-interossei", "ja": "掌側骨間筋", "yomi": "しょうそくこっかんきん", "en": "palmar interossei", "la": "musculi interossei palmares",
-          "parts": ["set of palmar interossei of hand"], "level": 2,
+          "parts": ["set of palmar interossei of hand"], "level": 2, "xray": true,
           "kanji": "手のひら側の、骨の間の筋",
           "etym": "palmar「手のひらの」＋ interosseous「骨の間の」",
           "note": "中手骨（metacarpals）の間の手のひら（palm）側にある3本の筋（muscle）。指（finger）を中指（middle finger）へ寄せる（内転（adduction））。覚え方は PAD（Palmar ADduct）。",
@@ -1559,7 +1559,7 @@
         },
         {
           "id": "transverse-head-of-adductor-pollicis", "ja": "母指内転筋横頭", "yomi": "ぼしないてんきんおうとう", "en": "transverse head of adductor pollicis", "la": "caput transversum musculi adductoris pollicis",
-          "parts": ["transverse head of adductor pollicis"], "level": 3,
+          "parts": ["transverse head of adductor pollicis"], "level": 3, "xray": true,
           "kanji": "母指内転筋の、横に走る頭",
           "etym": "transverse「横の」＋ adductor pollicis「母指を寄せる筋」",
           "note": "母指内転筋（adductor pollicis）の指（finger）の側の、扇形の頭。第3中手骨（third metacarpal）の手のひら（palm）側の稜から横に母指（thumb）へ向かう。紙を母指と示指（index finger）の横ではさむ力を出す（フロマン徴候（Froment sign）は尺骨神経まひ（ulnar nerve palsy）でこれが弱るため）。",
@@ -1591,7 +1591,7 @@
         },
         {
           "id": "thenar-muscles", "ja": "母指球筋", "yomi": "ぼしきゅうきん", "en": "thenar muscles", "enAlt": ["muscles of thenar eminence"],
-          "parts": ["abductor pollicis brevis", "*flexor pollicis brevis", "opponens pollicis", "*head of adductor pollicis"], "level": 2,
+          "parts": ["abductor pollicis brevis", "*flexor pollicis brevis", "opponens pollicis", "*head of adductor pollicis"], "level": 2, "xray": true,
           "kanji": "母指の付け根のふくらみ（母指球）をつくる筋",
           "etym": "thenar ← ギリシャ語 thenar「手のひら」",
           "note": "母指（thumb）の付け根のふくらみ（母指球（thenar eminence））の筋（muscle）のまとまり。短母指外転筋（abductor pollicis brevis）・短母指屈筋（flexor pollicis brevis）・母指対立筋（opponens pollicis）と、深くの母指内転筋（adductor pollicis）。おもに正中神経（median nerve）が支配（innervation）し、手根管症候群（carpal tunnel syndrome）でやせる（母指内転筋と短母指屈筋の深頭（deep head）は尺骨神経（ulnar nerve））。",
@@ -1602,7 +1602,7 @@
         },
         {
           "id": "hypothenar-muscles", "ja": "小指球筋", "yomi": "しょうしきゅうきん", "en": "hypothenar muscles", "enAlt": ["muscles of hypothenar eminence"],
-          "parts": ["abductor digiti minimi of hand", "flexor digiti minimi brevis of hand", "opponens digiti minimi of hand"], "level": 2,
+          "parts": ["abductor digiti minimi of hand", "flexor digiti minimi brevis of hand", "opponens digiti minimi of hand"], "level": 2, "xray": true,
           "kanji": "小指の付け根のふくらみ（小指球）をつくる筋",
           "etym": "hypo-「下の・次の」＋ thenar「手のひら（母指球）」",
           "note": "小指（little finger）の付け根のふくらみ（小指球（hypothenar eminence））の筋（muscle）のまとまり。小指外転筋（abductor digiti minimi of hand）・短小指屈筋（flexor digiti minimi brevis of hand）・小指対立筋（opponens digiti minimi of hand）（と皮膚（skin）の中の短掌筋（palmaris brevis））。すべて尺骨神経（ulnar nerve）が支配（innervation）する。",
@@ -1613,7 +1613,7 @@
         },
         {
           "id": "medial-intermuscular-septum-of-arm", "ja": "内側上腕筋間中隔", "yomi": "ないそくじょうわんきんかんちゅうかく", "en": "medial intermuscular septum of arm", "la": "septum intermusculare brachii mediale",
-          "parts": ["za:medial intermuscular septum of arm"], "level": 3, "color": "#d6cdb8",
+          "parts": ["za:medial intermuscular septum of arm"], "level": 3, "xray": true, "color": "#d6cdb8",
           "kanji": "上腕の内側で筋の間を仕切る膜",
           "etym": "medial「内側の」＋ intermuscular「筋の間の」＋ septum「仕切り」",
           "note": "上腕筋膜（brachial fascia）から上腕骨（humerus）の内側縁（medial border）（内側顆上稜（medial supracondylar ridge））へ張る仕切り。前区画（anterior compartment）（上腕筋（brachialis））と後区画（posterior compartment）（上腕三頭筋（triceps brachii））を分ける。尺骨神経（ulnar nerve）と上尺側側副動脈（superior ulnar collateral artery）が上腕（arm）の中ほどでこれを貫いて後ろへ移る。"
@@ -1658,7 +1658,7 @@
       "terms": [
         {
           "id": "synovial-sheaths-of-digits-of-hand", "ja": "指の滑液鞘（手）", "yomi": "ゆびのかつえきしょう", "en": "synovial sheaths of digits of hand", "enAlt": ["digital synovial sheaths of hand", "digital tendon sheaths"], "la": "vaginae synoviales digitorum manus",
-          "parts": ["za:synovial sheaths of digits of hand"], "level": 2, "color": "#9fc2da",
+          "parts": ["za:synovial sheaths of digits of hand"], "level": 2, "xray": true, "color": "#9fc2da",
           "kanji": "指の腱を包む、滑液の入ったさや",
           "etym": "synovial「滑液の」（syn-「一緒に」＋ ovum「卵」＝卵白のような液）＋ sheath「さや」",
           "note": "指（finger）の屈筋（flexor）の腱（tendon）（浅指屈筋（flexor digitorum superficialis）・深指屈筋（flexor digitorum profundus））を包む滑液（synovial fluid）のさや。第2〜4指（second to fourth digits）では指の中だけにあり、小指（little finger）と母指（thumb）では手のひら（palm）の総指屈筋腱鞘（common flexor sheath）・長母指屈筋腱鞘（tendinous sheath of flexor pollicis longus）に続く。腱が太くなって引っかかるとばね指になる。"
@@ -2364,7 +2364,7 @@
         },
         {
           "id": "quadratus-plantae", "ja": "足底方形筋", "yomi": "そくていほうけいきん", "en": "quadratus plantae", "la": "musculus quadratus plantae",
-          "parts": ["za:quadratus plantae muscle"], "level": 3,
+          "parts": ["za:quadratus plantae muscle"], "level": 3, "xray": true,
           "kanji": "足の裏の四角い筋",
           "etym": "quadratus「四角い」＋ plantae「足の裏の」",
           "note": "足の裏（sole）の2層目の筋（muscle）。斜めに引く長趾屈筋（flexor digitorum longus）の腱（tendon）を後ろへ引いて、指（toe）をまっすぐ曲げられるようにする。",
@@ -2581,7 +2581,7 @@
         },
         {
           "id": "oblique-head-of-adductor-hallucis", "ja": "母趾内転筋斜頭", "yomi": "ぼしないてんきんしゃとう", "en": "oblique head of adductor hallucis", "la": "caput obliquum musculi adductoris hallucis",
-          "parts": ["oblique head of adductor hallucis"], "level": 3,
+          "parts": ["oblique head of adductor hallucis"], "level": 3, "xray": true,
           "kanji": "母趾内転筋の、斜めに走る頭",
           "etym": "oblique「斜めの」＋ adductor hallucis「母趾を寄せる筋」",
           "note": "母趾内転筋（adductor hallucis）の大きい方の頭。足底（sole）の深い所を、第2〜第4中足骨（second to fourth metatarsals）の底から斜め前内側（anteromedial）へ母趾（great toe）に向かう。",
@@ -3086,7 +3086,7 @@
         },
         {
           "id": "mylohyoid", "ja": "顎舌骨筋", "yomi": "がくぜっこつきん", "en": "mylohyoid", "la": "musculus mylohyoideus",
-          "parts": ["mylohyoid"], "level": 3,
+          "parts": ["mylohyoid"], "level": 3, "xray": true,
           "kanji": "下顎骨から舌骨へ行く筋",
           "etym": "mylo-「臼（奥歯）」＋ hyoid「舌骨」",
           "note": "口の底（口腔底（floor of mouth））をつくる筋（muscle）。舌骨（hyoid bone）と口の底を持ち上げる。",
@@ -3109,7 +3109,7 @@
         },
         {
           "id": "omohyoid", "ja": "肩甲舌骨筋", "yomi": "けんこうぜっこつきん", "en": "omohyoid", "la": "musculus omohyoideus",
-          "parts": ["omohyoid"], "level": 3,
+          "parts": ["omohyoid"], "level": 3, "xray": true,
           "kanji": "肩甲骨から舌骨へ行く筋",
           "etym": "omo-「肩」＋ hyoid「舌骨」",
           "note": "上腹と下腹が中間腱（intermediate tendon）でつながる細長い筋（muscle）（舌骨下筋（infrahyoid muscles））。舌骨（hyoid bone）を引き下げる。",
@@ -3121,7 +3121,7 @@
         },
         {
           "id": "anterior-scalene", "ja": "前斜角筋", "yomi": "ぜんしゃかくきん", "en": "anterior scalene", "enAlt": ["scalenus anterior"], "la": "musculus scalenus anterior",
-          "parts": ["scalenus anterior"], "level": 2,
+          "parts": ["scalenus anterior"], "level": 2, "xray": true,
           "kanji": "斜めに走る、不等辺三角形の筋の前のもの",
           "etym": "scalene ← ギリシャ語 skalenos「不等辺の」",
           "note": "頚椎（cervical vertebrae）から第1肋骨（first rib）へ。中斜角筋（middle scalene）との間（斜角筋隙（scalene hiatus））を腕神経叢（brachial plexus）と鎖骨下動脈（subclavian artery）が通る。",
@@ -3268,7 +3268,7 @@
         },
         {
           "id": "longus-colli", "ja": "頚長筋", "yomi": "けいちょうきん", "en": "longus colli", "la": "musculus longus colli",
-          "parts": ["*part of longus colli"], "level": 3,
+          "parts": ["*part of longus colli"], "level": 3, "xray": true,
           "kanji": "頚の長い筋",
           "etym": "longus「長い」＋ colli「頚の」",
           "note": "頚椎（cervical vertebrae）の前面（anterior surface）にはりつく椎前筋（prevertebral muscles）。頚（neck）の前弯（lordosis）を支える。むち打ちで傷む。",
@@ -3352,7 +3352,7 @@
         },
         {
           "id": "superior-head-of-lateral-pterygoid", "ja": "外側翼突筋上頭", "yomi": "がいそくよくとつきんじょうとう", "en": "superior head of lateral pterygoid", "la": "caput superius musculi pterygoidei lateralis",
-          "parts": ["za:superior head of lateral pterygoid muscle"], "level": 3,
+          "parts": ["za:superior head of lateral pterygoid muscle"], "level": 3, "xray": true,
           "kanji": "外側翼突筋の上の頭",
           "etym": "superior「上の」＋ head「頭」＋ lateral pterygoid「外側翼突筋」",
           "note": "蝶形骨（sphenoid bone）の大翼（greater wing）の下面（inferior surface）（側頭下面（infratemporal surface））から後ろへ水平に走り、顎関節（temporomandibular joint）の関節円板（articular disc）と関節包（joint capsule）に付く。口を閉じるとき関節円板を前へ引いて安定させる。",

@@ -10,6 +10,9 @@
  * 正面やや右上）と VIEW_DIRECTIONS の10の向きから、出題と同じ場面・近さ（スマホ 390×844 の3D）で映し、その語のまわりに格子状に
  * アプリのタップ判定（viewer.pick）を当てて、正解になる面（画素²）を数える。いちばん広い向きが、ふつうの向きより
  * 1.5倍以上かつ 150 画素²以上広ければ（ふつうの向きでほとんど隠れている部位は 30 画素²以上見えれば）、その向きを書く（ふつうの向きで 44×44 画素以上ある語は、押しやすいので書かない）。
+ * 筋・神経・血管の語は、習う側（scripts/point-sides.mjs）の中からだけ選ぶ。先に書いた向きほど習う見方に近いので、その向きで十分（ENOUGH 画素²）に
+ * 見えるか、いちばん広い向きと 1.5倍も違わなければ、先の向きにする。隠れた語（xray。位置→名前などで映す）は測らずに先頭の向きを書く。
+ * どの向きからもほとんど見えない語（輪郭の BURIED % 未満）は最後に並べて出すので、まわりを半透明にして見せる語（xray）にするかを決める。
  * 3Dのモデル・ピン・場面（sceneFor）・語の from を変えたら測り直す。
  * 一部の系統のモデルだけを変えたときは POINT_SCENES=digestive,urogenital（その系統が出る場面の語）や POINT_IDS=kidney,ureter（その語）で
  * 測る語を絞れる。そのときは測った語だけを content/point-views.json に書き換える（ほかの語の向きは残す）。
@@ -17,6 +20,7 @@
 import { createRequire } from "node:module";
 import { readFileSync, writeFileSync } from "node:fs";
 import path from "node:path";
+import { SIDES } from "./point-sides.mjs";
 
 const base = process.env.POINT_URL ?? "http://localhost:5173/";
 const require = createRequire(`${process.env.PLAYWRIGHT ?? process.cwd()}/`);
@@ -37,6 +41,10 @@ const MIN_GAIN = 150;
 /** ふつうの向きでこれだけしか見えない（ほとんど隠れている）小さな部位は、少しでも（HIDDEN_GAIN 画素²）見える向きにする */
 const HIDDEN = 60;
 const HIDDEN_GAIN = 30;
+/** 習う側の先の向きから、これだけ見えれば十分（20×20 画素） */
+const ENOUGH = 400;
+/** 輪郭のうち、手前のものに隠れずに見えるのがこの割合（%）に足りない語は、隠れた語として並べて出す */
+const BURIED = 15;
 /** 右の手足を真左から見ると、透かした体や左の手足が手前に重なって見にくいので、広さを割り引いて比べる */
 const ACROSS = 0.7;
 /** ふつうの向きでこれだけ（指で押しやすい目安の 44×44 画素）あれば、向きは替えない */
@@ -76,7 +84,7 @@ async function measure(part) {
   await page.goto(`${base}#/credits`);
   await page.waitForFunction(() => !!window.viewer, null, { timeout: 120000 });
   await page.waitForTimeout(2000);
-  return page.evaluate(async ({ part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS }) => {
+  return page.evaluate(async ({ part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS, ENOUGH, BURIED, sides }) => {
     const { terms, pins, isDrawn } = await import("/src/content.ts");
     const { facetsFor } = await import("/src/study.ts");
     const { sceneFor } = await import("/src/ui/context.ts");
@@ -103,6 +111,8 @@ async function measure(part) {
     await new Promise((resolve) => setTimeout(resolve, 300));
     const rect = viewer.renderer.domElement.getBoundingClientRect();
     const V = viewer.camera.position.constructor;
+    const { Raycaster } = await import("/node_modules/.vite/deps/three.js");
+    const ray = new Raycaster();
     const frames = () => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)));
     // 出題で名前→位置を出す語（quiz.ts: xray・small・図の語は位置当てに替わる）
     const list = terms.filter((t) => facetsFor(t).includes("point") && !t.xray && !t.small && !isDrawn(t) && index.terms[t.id] && (!t.of || pins[t.id]));
@@ -114,6 +124,8 @@ async function measure(part) {
     if (part === 0) console.log(`[0] 測る語 ${chosen.length}`);
     const mine = (limit ? chosen.slice(0, limit) : chosen).filter((_, i) => i % workers === part);
     const views = {};
+    /** どの向きからもほとんど見えない語 */
+    const buried = [];
     for (const [n, term] of mine.entries()) {
       const landmark = !!term.of;
       await viewer.show(sceneFor(term.system, term.unit));
@@ -126,6 +138,8 @@ async function measure(part) {
       const paired = index.terms[term.id].center[0] < -0.01 && all.some((element) => viewer.sideOf(element) === 1);
       const own = new Set(paired ? all.filter((element) => viewer.sideOf(element) !== 1) : all);
       const correct = (hit) => !!hit && own.has(hit.element) && (!landmark || (hitsPin(hit.point, pins[term.id]) && (pins[term.id].one || hit.point[0] < 0.004)));
+      const shapes = [...own].map((element) => viewer.meshes.get(element)).filter(Boolean);
+      let outline = 0, cell = 1;
       /** その向きから出題と同じに映して、正解になる面（画素²） */
       const score = async (from) => {
         if (landmark) {
@@ -164,9 +178,19 @@ async function measure(part) {
         }
         x0 = Math.max(rect.left, x0); y0 = Math.max(rect.top, y0); x1 = Math.min(rect.right, x1); y1 = Math.min(rect.bottom, y1);
         if (!(x1 > x0 && y1 > y0)) return 0;
-        const step = Math.max(2, Math.ceil(Math.sqrt(((x1 - x0) * (y1 - y0)) / 200)));
+        const step = Math.max(2, Math.ceil(Math.sqrt(((x1 - x0) * (y1 - y0)) / (sides[term.id] ? 600 : 200))));
         let hits = 0;
-        for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) if (correct(viewer.pick(x, y, false))) hits++;
+        outline = 0;
+        cell = step * step;
+        for (let y = y0 + step / 2; y < y1; y += step) for (let x = x0 + step / 2; x < x1; x += step) {
+          // 習う側で選ぶ語は、手前に何も無いときの輪郭の広さも数える（見える割合で、隠れた語かを決める）
+          if (sides[term.id]) {
+            ray.setFromCamera({ x: ((x - rect.left) / rect.width) * 2 - 1, y: 1 - ((y - rect.top) / rect.height) * 2 }, viewer.camera);
+            if (!ray.intersectObjects(shapes, false).length) continue;
+            outline++;
+          }
+          if (correct(viewer.pick(x, y, false))) hits++;
+        }
         return hits * step * step;
       };
       // 骨・器官の部位は、その面が向いている側からだけ選ぶ。薄い骨では裏の面も判定のゆとり（6 mm）の中に入るので、
@@ -174,6 +198,19 @@ async function measure(part) {
       const pin = pins[term.id];
       const faced = landmark && pin ? pin.cam ?? pin.n ?? pin.v ?? areaById(term.id)?.f : undefined;
       const facing = (from) => !faced || new V(...from).normalize().dot(new V(...faced).normalize()) > 0.2;
+      if (sides[term.id]) {
+        const seen = [];
+        for (const name of sides[term.id]) {
+          const px = await score([...VIEW_DIRECTIONS[name]]);
+          seen.push({ name, px, share: outline ? Math.round((px / outline / cell) * 100) : 0 });
+        }
+        const most = Math.max(...seen.map((view) => view.px));
+        const { name, px } = seen.find((view) => view.px >= Math.min(ENOUGH, most / RATIO));
+        views[term.id] = { name, best: px, seen };
+        const share = Math.max(...seen.map((view) => view.share));
+        if (share < BURIED) buried.push(`${term.id}:${share}`);
+        continue;
+      }
       const ordinary = landmark ? LANDMARK_DEFAULT : term.from ?? TERM_DEFAULT;
       const usual = facing(ordinary) ? await score(ordinary) : 0;
       let best = { name: "", px: usual };
@@ -185,8 +222,8 @@ async function measure(part) {
       if (best.name && usual < EASY && best.px >= usual * RATIO && best.px - usual >= (usual < HIDDEN ? HIDDEN_GAIN : MIN_GAIN)) views[term.id] = { name: best.name, usual, best: best.px };
       if ((n + 1) % 100 === 0) console.log(`${n + 1}/${mine.length}`);
     }
-    return { total: mine.length, measured: mine.map((t) => t.id), views };
-  }, { part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS }).finally(() => context.close());
+    return { total: mine.length, measured: mine.map((t) => t.id), buried, views, unseen: terms.filter((t) => t.xray && index.terms[t.id]).map((t) => t.id), plain: terms.filter((t) => !t.of && !t.from).map((t) => t.id) };
+  }, { part, workers, limit, only, scenes, ids, RATIO, MIN_GAIN, EASY, HIDDEN, HIDDEN_GAIN, ACROSS, ENOUGH, BURIED, sides: Object.fromEntries(SIDES) }).finally(() => context.close());
 }
 
 const started = Date.now();
@@ -194,10 +231,13 @@ const results = await Promise.all(Array.from({ length: workers }, (_, part) => m
 await browser.close();
 const measured = Object.assign({}, ...results.map((result) => result.views));
 const byHand = Object.fromEntries(results.flatMap((result) => result.measured).filter((id) => BY_HAND[id]).map((id) => [id, BY_HAND[id]]));
-let views = Object.fromEntries(Object.entries({ ...Object.fromEntries(Object.entries(measured).map(([id, view]) => [id, view.name])), ...byHand }).sort(([a], [b]) => (a < b ? -1 : 1)));
+// 隠れた語は、習う側の先頭の向き。正面がふつうの向きの語は、正面なら書かない
+const hidden = Object.fromEntries(results[0].unseen.filter((id) => SIDES.has(id)).map((id) => [id, SIDES.get(id)[0]]));
+const plain = new Set(results[0].plain);
+let views = Object.fromEntries(Object.entries({ ...Object.fromEntries(Object.entries(measured).map(([id, view]) => [id, view.name])), ...byHand, ...hidden }).filter(([id, name]) => name !== "front" || !plain.has(id)).sort(([a], [b]) => (a < b ? -1 : 1)));
 if (partial) {
   // 測った語だけを書き換える（測った語で向きを替えなくなった語は消す）
-  const again = new Set(results.flatMap((result) => result.measured));
+  const again = new Set([...results.flatMap((result) => result.measured), ...Object.keys(hidden)]);
   const before = JSON.parse(readFileSync(OUT, "utf8")).views;
   const kept = Object.entries(before).filter(([id]) => !again.has(id));
   const changed = [...again].filter((id) => before[id] !== views[id]).map((id) => `${id}: ${before[id] ?? "ふつう"} → ${views[id] ?? "ふつう"}`);
@@ -206,6 +246,8 @@ if (partial) {
   views = Object.fromEntries(Object.keys(merged).sort().map((id) => [id, merged[id]]));
 }
 if (!limit && !only) writeFileSync(OUT, `${JSON.stringify({ views }, null, 2)}\n`);
+const buried = results.flatMap((result) => result.buried);
+if (buried.length) console.log(`どの向きからもほとんど見えない語 ${buried.length}\n  ${buried.join(" ")}`);
 const total = results.reduce((sum, result) => sum + result.total, 0);
 const counts = {};
 for (const name of Object.values(views)) counts[name] = (counts[name] ?? 0) + 1;
