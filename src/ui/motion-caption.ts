@@ -82,6 +82,10 @@ export class MotionCaption {
     show();
     ctx.tools.append(this.element);
     if (player.guided) go(0);
+    // 語を見に行って戻ったときは、見ていた時期から（docs/元の項目へ戻る.md）
+    const kept = ctx.kept as { step: number } | undefined;
+    ctx.keep(() => ({ step: this.current }));
+    if (kept && kept.step > 0 && kept.step < spans.length) ctx.after(() => go(kept.step));
     // 模型は字幕の上の所に入るように映す
     ctx.viewer.setFrameInset(this.element.offsetHeight + 12);
   }

@@ -37,7 +37,9 @@ import { checkForUpdate, clearFreshMark, startServiceWorker } from "./app-versio
 import { hideSplash, watchTheme } from "./theme";
 import { startPhraseBreaks } from "./phrase";
 import { watchFigureLinks } from "./ui/figure-grow";
-import { visit, type Place } from "./trail";
+import { reviveTrail, settledHash, storeTrail, visit, type Move, type Place } from "./trail";
+import { pressedIn, restorePlace, takeSnap, type Pressed } from "./ui/place-memory";
+import { closeTrail, onBackClick, openTrail, returnRow } from "./ui/trail-bar";
 import { experienceTitle } from "./experiences";
 import { appendTermFooter } from "./ui/term-footer";
 
@@ -80,8 +82,21 @@ const TAB_OF: Record<string, string> = {
   records: "records", progress: "records", specimen: "records",
   settings: "settings", guide: "settings", credits: "settings", admin: "settings",
 };
-/** 通ってきた道。「‹」は、決まったタブではなく来た画面へ戻る（src/trail.ts） */
+/**
+ * 通ってきた道。「‹」は、決まったタブではなく来た画面へ戻る（src/trail.ts・docs/元の項目へ戻る.md）。
+ * アプリを読み直しても（新しい版への切りかえなど）消えないよう、開いている間だけの場所（sessionStorage）にも置く
+ */
+const TRAIL_KEY = "anatomy-trail";
 let trail: Place[] = [];
+try {
+  trail = reviveTrail(sessionStorage.getItem(TRAIL_KEY));
+} catch { /* 使えない設定のブラウザでは、読み直すと道は始めから */ }
+function setTrail(next: Place[]): void {
+  trail = next;
+  try {
+    sessionStorage.setItem(TRAIL_KEY, storeTrail(trail));
+  } catch { /* 同上 */ }
+}
 /** タブの一番上の画面（上の帯は名前だけ） */
 const TAB_ROOTS = new Set(["", "study", "look", "play", "model", "records", "start"]);
 /** 3Dを使わない一覧・読む画面（iPad・PC で幅いっぱいに） */
@@ -95,16 +110,25 @@ const NO_TABS = new Set(["learn", "review", "start"]);
 
 const brand = document.querySelector<HTMLAnchorElement>(".brand")!;
 const brandBack = brand.querySelector<HTMLElement>(".brand-back")!;
+const trailButton = document.querySelector<HTMLButtonElement>(".trail-button")!;
 const tabbar = document.getElementById("tabbar")!;
 const settingsLink = document.querySelector<HTMLAnchorElement>(".topbar-settings")!;
 
 /** 調べるの「系統から探す」（#/look/<系統ID>）の系統 */
 const lookSystemOf = (name: string, hash: string) => (name === "look" ? systemById.get(hash.split("/")[2] ?? "") : undefined);
 
+/** 心電図・骨学の学習の中の画面の名前 */
+const ECG_PARTS: Record<string, string> = { vector: "電気の向き", electrodes: "電極の貼り方", examples: "12誘導の見本", quiz: "心電図を読む練習", drill: "名前を当てる練習" };
+const OSTEOLOGY_PARTS: Record<string, string> = { lesson: "骨学のレッスン", practice: "骨学の練習", bones: "骨の一覧", english: "日英クイズ" };
+
 /** 戻るボタンに出す、その画面の名前（図鑑は語の名前、臓器の図は臓器の名前） */
 function placeLabel(name: string, hash: string): string {
   const id = hash.split("/")[2] ?? "";
+  if (name === "cut" && id === "quiz") return "神経を当てる";
   if (name === "explore" || name === "cut") return termById.get(id)?.ja ?? PAGES[name][0];
+  if (name === "learn") return courseLesson(id)?.title ?? PAGES[name][0];
+  if (name === "ecg") return ECG_PARTS[id] ?? (id && id !== "monitor" ? experienceTitle(`e:${id}`) : undefined) ?? PAGES[name][0];
+  if (name === "osteology") return OSTEOLOGY_PARTS[id] ?? PAGES[name][0];
   if (name === "organs" && organById.has(id)) return `${organById.get(id)!.ja}の図`;
   if (name === "motions" || name === "journey") return experienceTitle(`${name[0]}:${id}`) ?? PAGES[name][0];
   return lookSystemOf(name, hash)?.ja ?? PAGES[name]?.[0] ?? TABS.today[0];
@@ -114,14 +138,37 @@ function placeLabel(name: string, hash: string): string {
 const isItem = (name: string, hash: string): boolean => {
   const id = hash.split("/")[2] ?? "";
   if (name === "organs") return organById.has(id);
+  if (name === "ecg") return !!id && id !== "monitor";
+  if (name === "osteology") return id in OSTEOLOGY_PARTS;
   return !!id && (name === "motions" || name === "journey" || name === "cut");
 };
 
+/** 当てる問い（神経・心電図など）と、その行き先（切ったあとの3D・見本）も別の画面。結果から見に行って戻れるように */
+const isQuiz = (hash: string): boolean => /^#\/(cut|ecg|embryo|pelvis)\/(quiz|drill)(\/|$)/.test(hash);
+
+function keyOf(name: string, hash: string): string {
+  if (lookSystemOf(name, hash)) return "look:system";
+  if (!PAGES[name]) return "";
+  return isQuiz(hash) ? `${name}:quiz` : isItem(name, hash) ? `${name}:item` : name;
+}
+
 function placeOf(name: string, hash: string): Place {
-  return { key: lookSystemOf(name, hash) ? "look:system" : !PAGES[name] ? "" : isItem(name, hash) ? `${name}:item` : name, hash: hash || "#/", label: placeLabel(name, hash) };
+  const at = hash || "#/";
+  const place: Place = { key: keyOf(name, hash), hash: at, label: placeLabel(name, hash), kind: PAGES[name]?.[0] };
+  const entry = settledHash(at);
+  return entry === at ? place : { ...place, entry: { key: keyOf(name, entry), hash: entry, label: placeLabel(name, entry) } };
 }
 
 const isRoot = (name: string, hash: string) => !PAGES[name] || (TAB_ROOTS.has(name) && !lookSystemOf(name, hash));
+const isRootPlace = (place: Place) => isRoot(place.hash.split("/")[1] ?? "", place.hash);
+
+/** ページの終わりの「‹ ○○に戻る」。解いている間（NO_TABS）は出さない */
+function showReturnRow(): void {
+  for (const row of panel.querySelectorAll(".return-row")) row.remove();
+  if (document.body.classList.contains("no-tabs")) return;
+  const row = returnRow(trail, isRootPlace);
+  if (row) panel.append(row);
+}
 
 /**
  * 上の帯と下のタブ: タブの一番上の画面では名前だけ、ほかのページでは「‹ 来た画面の名前」とページの名前
@@ -133,15 +180,17 @@ function showCrumbs(name: string): void {
   const from = trail.at(-2);
   const home = TAB_OF[name] ?? "today";
   const [tabLabel, tabHref] = from ? [from.label, from.hash] : TABS[name === "settings" ? "today" : home];
+  // 調べるの「系統から探す」（#/look/<系統ID>）は、上の帯を系統の名前に
+  const lookSystem = lookSystemOf(name, location.hash);
+  // 虫めがねで項目から寄り道したときは、タブの一番上の画面でも「‹」を出す
+  const top = isRoot(name, location.hash);
+  const root = top && trail.length < 2;
   // 印を付けるタブは、道の始まりのタブ（今日から開いた図鑑は今日のまま）
-  const start = trail[0] ? trail[0].key.split(":")[0] : name;
+  const start = trail[0] && !top ? trail[0].key.split(":")[0] : name;
   const tab = TAB_OF[start] ?? "today";
   const inSettings = home === "settings" && (name === "settings" || trail.length < 2 || trail.some((item) => item.key === "settings"));
   if (inSettings) settingsLink.setAttribute("aria-current", "page");
   else settingsLink.removeAttribute("aria-current");
-  // 調べるの「系統から探す」（#/look/<系統ID>）は、上の帯を系統の名前に
-  const lookSystem = lookSystemOf(name, location.hash);
-  const root = isRoot(name, location.hash);
   document.body.classList.toggle("at-home", root);
   // 骨学の学習の授業・練習（#/osteology/lesson/…）も、解いている間なのでタブを隠す（入口 #/osteology は出す）。
   // 日英クイズ（#/osteology/english）は解いている間だけ画面の側で隠す（src/ui/osteology-english.ts）
@@ -152,7 +201,9 @@ function showCrumbs(name: string): void {
   }
   brand.href = tabHref;
   brandBack.textContent = tabLabel;
-  brand.setAttribute("aria-label", `${tabLabel}へ`);
+  brand.setAttribute("aria-label", from ? `${tabLabel}に戻る` : `${tabLabel}へ`);
+  trailButton.hidden = trail.length < 3;
+  document.body.classList.toggle("has-trail", trail.length > 2);
   if (root) {
     crumbs.replaceChildren();
     document.title = page ? `${page[0]} - ${APP_NAME}` : APP_NAME;
@@ -164,7 +215,7 @@ function showCrumbs(name: string): void {
     return;
   }
   const [title, href] = plateLesson(name) ?? page;
-  const atIndex = location.hash === href || location.hash === `${href}/`;
+  const atIndex = top || location.hash === href || location.hash === `${href}/`;
   // 一覧から開いた1つなら「‹ 臓器の図」と並ぶので、ページの名前にはその1つの名前を
   const single = from?.hash === href && isItem(name, location.hash);
   crumbs.replaceChildren(atIndex || single
@@ -180,6 +231,10 @@ function plateLesson(name: string): [string, string] | undefined {
   const organ = unit && isPlateUnit(unit) ? organOfLesson(unit) : undefined;
   return organ ? [`${organ.ja}の図`, `#/organs/${organ.id}`] : undefined;
 }
+
+// 「‹」は来た画面へ。その右のボタンは通ってきた道の一覧（src/ui/trail-bar.ts）
+brand.addEventListener("click", onBackClick);
+trailButton.addEventListener("click", () => openTrail(trail));
 
 // Google から戻ってきたときのアドレス（?code=…）を受け取り、ログインに出る前の画面に戻す（画面を作る前に。src/account.ts）
 takeAuthReturn();
@@ -229,9 +284,15 @@ document.addEventListener("keydown", (event) => {
     const search = document.querySelector<HTMLInputElement>("#panel .search");
     event.preventDefault();
     if (search) search.focus();
-    else location.hash = "#/look";
+    else {
+      detour = true;
+      location.hash = "#/look";
+    }
   }
 });
+
+/** 虫めがね（と / キー）で調べるへ移ったか。そのときは今の項目を道に残し、「‹」で戻れるようにする */
+let detour = false;
 
 // 虫めがね: 押した人は打つつもりなので、調べるを開いてすぐ打てるように。iPhone は押したその場で欄を選ばないと
 // キーボードが出ないので、見えない欄を先に選んでおき、画面ができたら検索欄へ移す（src/ui/look.ts）
@@ -247,6 +308,7 @@ document.querySelector<HTMLAnchorElement>(".topbar-search")!.addEventListener("c
   holder.focus({ preventScroll: true });
   setTimeout(() => holder.remove(), 1500);
   typeOnOpen();
+  detour = true;
 });
 
 // 新しい版が届いたら（Service Worker が入れかわったら）、見るだけの画面（ホーム・臓器の図・図鑑・レッスン一覧など）にいるときか、
@@ -318,9 +380,26 @@ async function boot(): Promise<void> {
   /** 同じ画面の中の移動（図鑑で語を選んだあと「戻る」など）を、画面を作り直さずに受ける */
   let stayHandler: ((arg: string) => boolean) | null = null;
   let currentName = "";
+  /** 画面を描く前の「読み込み中…」。まだ出ているうちに離れたときは、前に覚えた見え方を上書きしない */
+  const loading = h("p", { class: "muted" }, "読み込み中…");
   /** 下のタブを押して移ったか（そのときは、前の続きではなく画面の頭から） */
   let viaTab = false;
   tabbar.addEventListener("click", () => (viaTab = true));
+  /** 離れるときの途中の様子を渡す関数（画面が ctx.keep で決める） */
+  let keeper: (() => unknown) | null = null;
+  /** 欄の中で最後に押した所。戻ったときに印を付ける（画面の側の動きより先に受け取る） */
+  let pressed: Pressed | undefined;
+  document.addEventListener("click", (event) => (pressed = pressedIn(panel, event.target)), { capture: true });
+  /** 離れる項目を、戻ったときに元どおりにできる形で道に書きとめる */
+  const leave = (hash: string) => {
+    const left = trail.at(-1);
+    if (left) Object.assign(left, { entry: undefined }, placeOf(currentName, hash), { scroll: Math.max(window.scrollY, panel.scrollTop), snap: takeSnap(panel, pressed), state: keeper?.() });
+  };
+  /** 戻った項目を、離れたときの見え方に */
+  const restore = () => {
+    const top = trail.at(-1);
+    if (top && (top.snap || top.scroll)) restorePlace(panel, { scroll: top.scroll, snap: top.snap }, controller.signal);
+  };
   // スクロールの位置は自分で戻す（ブラウザに任せると、画面を作る前に動いてしまう）
   history.scrollRestoration = "manual";
   /** "#/exam/a/list" → ["exam", "a/list"]（2段目からは arg にまとめる） */
@@ -335,8 +414,9 @@ async function boot(): Promise<void> {
       return;
     }
     // 離れる画面のアドレス（図鑑で語を選び直したときなど、画面の中で変わったもの）とスクロールの位置を覚えておく
-    const left = trail.at(-1);
-    if (left) Object.assign(left, placeOf(currentName, leftHash || currentHash), { scroll: Math.max(window.scrollY, panel.scrollTop) });
+    if (currentHash && !loading.isConnected) leave(leftHash || currentHash);
+    closeTrail();
+    keeper = null;
     controller.abort("navigate");
     controller = new AbortController();
     currentHash = location.hash;
@@ -356,7 +436,19 @@ async function boot(): Promise<void> {
       },
       guard: (message) => (leaveWarning = message),
       stay: (handler) => (stayHandler = handler),
+      keep: (state) => (keeper = state),
+      after: (run) => afters.push(run),
+      step: (change) => {
+        const before = location.hash;
+        leave(before);
+        change();
+        if (location.hash === before) return;
+        setTrail(visit(trail, placeOf(currentName, location.hash), false, "follow"));
+        showCrumbs(currentName);
+        showReturnRow();
+      },
     };
+    const afters: (() => void)[] = [];
     // 3D模型で動かした部品を元の位置へ戻す（ほかの画面は組み立てた体で）
     void viewer.setModel(null);
     viewer.onPick = null;
@@ -375,7 +467,7 @@ async function boot(): Promise<void> {
     // 前の画面の左上の一言（復習の問題文など）を残さない
     ctx.hint("");
     // 3Dの読み込みを待つ画面（レッスンなど）でも、欄が空のままにならないように
-    panel.replaceChildren(h("p", { class: "muted" }, "読み込み中…"));
+    panel.replaceChildren(loading);
     panel.scrollTop = 0;
     splitter.restore();
 
@@ -391,10 +483,15 @@ async function boot(): Promise<void> {
     if (canUseExam()) await loadExam().catch((error: unknown) => console.warn("骨学試験を読めませんでした", error));
     if (ctx.signal.aborted) return;
     const before = trail;
-    trail = visit(trail, placeOf(name, location.hash), isRoot(name, location.hash));
-    // 前にいた画面へ戻ったなら、離れたときの所まで送る
-    const scroll = !viaTab && before.length > trail.length ? trail.at(-1)?.scroll ?? 0 : 0;
+    const move: Move = detour ? "detour" : "auto";
+    // タブを押したら道は始めから。ほかの道でタブの一番上へ来たときも、通ってきた画面でなければ始めから
+    const fresh = isRoot(name, location.hash) && (viaTab || (!detour && !trail.some((place) => place.hash === (location.hash || "#/"))));
+    setTrail(visit(trail, placeOf(name, location.hash), fresh, move));
+    // 前にいた画面へ戻ったなら、離れたときの様子から続ける
+    const returned = !viaTab && before.length > trail.length && before.includes(trail.at(-1)!);
+    ctx.kept = returned ? trail.at(-1)!.state : undefined;
     viaTab = false;
+    detour = false;
     currentName = name;
     // 今日（ホーム）は3Dの人体を大きく、境目のつまみは出さない。回る人体が主役なので向きの目印も出さない。
     // はじめに（名前・所属など）も3Dは飾りなので、向きの目印と「3Dを大きく」は出さない
@@ -460,10 +557,9 @@ async function boot(): Promise<void> {
       else await home(ctx);
       if (ctx.signal.aborted) return;
       appendTermFooter(ctx, name, arg);
-      if (scroll) {
-        panel.scrollTop = scroll;
-        window.scrollTo(0, scroll);
-      }
+      showReturnRow();
+      for (const run of afters) run();
+      if (returned) restore();
     } catch (error) {
       if (ctx.signal.aborted) return; // 途中で別の画面へ移った
       console.error(error);
@@ -490,11 +586,17 @@ async function boot(): Promise<void> {
     const [name, arg] = parseHash();
     if (name === currentName && stayHandler?.(arg)) {
       currentHash = location.hash;
+      closeTrail();
+      const before = trail;
+      setTrail(visit(trail, placeOf(name, location.hash), false));
       showCrumbs(name);
+      showReturnRow();
+      if (before.length > trail.length) restore();
       return;
     }
     if (leaveWarning && !confirm(leaveWarning)) {
       history.replaceState(null, "", currentHash || "#/");
+      viaTab = detour = false;
       return;
     }
     leftHash = event.oldURL.includes("#") ? event.oldURL.slice(event.oldURL.indexOf("#")) : "";

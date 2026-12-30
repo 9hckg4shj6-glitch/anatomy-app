@@ -27,6 +27,17 @@ export interface AppContext {
    * 画面を移ると消える
    */
   stay: (handler: ((arg: string) => boolean) | null) => void;
+  /**
+   * 画面を離れるときに覚えておく途中の様子（何問目か・旅のどこかなど）を渡す関数。戻ったときに kept で受け取る。
+   * アプリを開いている間だけ残る（docs/元の項目へ戻る.md）
+   */
+  keep: (state: () => unknown) => void;
+  /** 「‹」などでこの画面へ戻ってきたとき、離れたときに keep で渡したもの。はじめて開いたときは undefined */
+  kept?: unknown;
+  /** 画面を描き終えてから呼ぶ関数（戻ったときの時期・位置合わせなど） */
+  after: (run: () => void) => void;
+  /** 同じ画面の中で、項目から別の項目へ飛ぶ（図鑑の「つながり」の語など）。元の項目を道に残し、「‹」で戻れるようにする */
+  step: (change: () => void) => void;
 }
 
 /** レッスンの途中で画面を離れるときの確認 */

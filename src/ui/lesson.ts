@@ -16,6 +16,15 @@ import { termCard } from "./term-card";
 import { noteText } from "../en-notes";
 
 /**
+ * レッスンの途中の様子。虫めがねで別の語を調べて「‹」で戻ったときに、同じ所から続ける（docs/元の項目へ戻る.md）。
+ * 始めの画面（start）・1語ずつ見る（browse の i 語目）・確認テストと解き直し（test の asked の i 問目。i が asked の数なら終わりの画面）
+ */
+type LessonKept =
+  | { unit: string; phase: "start" }
+  | { unit: string; phase: "browse"; list: Term[]; i: number }
+  | { unit: string; phase: "test"; list: Term[]; items: QueueItem[]; i: number; missed: QueueItem[]; round: number; asked: QueueItem[] };
+
+/**
  * レッスン：①始めの画面で確認テストの問い方を選ぶ → ②3Dで1語ずつ見る → ③確認テスト（選んだ問い方を順に。初めはタップと名前当てを交互に） → ④復習に入る。
  * 確認テストで答えた語から1つずつ「学んだ」に入れるので、途中でやめても答えた語は復習に入り、次に開くと残りの語から続ける。
  */
@@ -41,9 +50,14 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   const plates = plateOverlay(ctx);
   const firstOnPlate = unit.terms.find((term) => term.plate || term.seePlate);
   if (firstOnPlate) void plates.show(firstOnPlate, { names: true, mark: false });
-  const { list, browse } = await startScreen(ctx, unit, partial ? rest : null);
+  let now: LessonKept = { unit: unit.id, phase: "start" };
+  ctx.keep(() => now);
+  const kept = ctx.kept as LessonKept | undefined;
+  const resume = kept?.unit === unit.id && kept.phase !== "start" ? kept : null;
+  const { list, browse } = resume ? { list: resume.list, browse: resume.phase === "browse" } : await startScreen(ctx, unit, partial ? rest : null);
 
-  for (let i = 0; browse && i < list.length; ) {
+  for (let i = resume?.phase === "browse" ? resume.i : 0; browse && i < list.length; ) {
+    now = { unit: unit.id, phase: "browse", list, i };
     const term = list[i];
     // 学ぶ語を強調し、まわりは半透明にする（基本の用語の図は骨格を手がかりに見るので、まわりも見せる）
     viewer.highlight([term.id], { isolate: !term.figure });
@@ -75,29 +89,35 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   viewer.setLabel(null);
   // 確認テストは、選んだ問い方を語ごとに順に回す（初めは位置→名前と名前→位置を交互に）
   const chosen = testFacets();
-  const items: QueueItem[] = shuffle(list).map((term, i) => ({ termId: term.id, facet: lessonFacet(facetsFor(term, false, studyFacets()), chosen, i), isNew: true }));
-  let correct = 0;
-  let missed: QueueItem[] = [];
-  for (const [i, item] of items.entries()) {
-    const outcome = await ask(ctx, item, "lesson", `確認 ${i + 1} / ${items.length}`);
-    if (outcome === "correct") correct++;
-    else missed.push(item);
-    // 答えた語から「学んだ」に入れる（途中でやめても、答えた語は復習に出る。前に学んだ語は初めに学んだ日時のまま）
-    await markLearned([{ termId: item.termId, unitId: unit.id }]);
-  }
-  // 学習の記録を、端末の空きが減ったときなどにブラウザが消さないようにする（ホーム画面に追加した PWA は多くが自動で認められる）
-  void navigator.storage?.persist?.().catch(() => false);
-
-  // 終わりの画面。まちがえた問題があれば、解き直すのをいちばん大きなボタンに（前は 2 / 9 でも「次のレッスン」だけだった）。
-  // 解き直しても、残っていればもう一度すすめる
-  for (let round = 0; ; round++) {
-    const retry = await endScreen(ctx, unit, plates.hide, round ? `解き直し ${items.length - missed.length} / ${items.length}` : `確認テスト ${correct} / ${items.length}`, missed.length);
-    if (!retry) return;
-    const again = missed;
-    missed = [];
-    for (const [i, item] of again.entries()) {
-      if ((await ask(ctx, { ...item, isNew: false }, "practice", `もう一度 ${i + 1} / ${again.length}`)) !== "correct") missed.push(item);
+  const back = resume?.phase === "test" ? resume : null;
+  const items: QueueItem[] = back?.items ?? shuffle(list).map((term, i) => ({ termId: term.id, facet: lessonFacet(facetsFor(term, false, studyFacets()), chosen, i), isNew: true }));
+  let missed: QueueItem[] = back ? [...back.missed] : [];
+  /** 0 は確認テスト、1 からはまちがえた問題の解き直し */
+  let round = back?.round ?? 0;
+  let asked = back?.asked ?? items;
+  let i = back?.i ?? 0;
+  const mark = () => (now = { unit: unit.id, phase: "test", list, items, i, missed: [...missed], round, asked });
+  for (;;) {
+    for (; i < asked.length; i++, mark()) {
+      mark();
+      const item = asked[i];
+      const outcome = round
+        ? await ask(ctx, { ...item, isNew: false }, "practice", `もう一度 ${i + 1} / ${asked.length}`)
+        : await ask(ctx, item, "lesson", `確認 ${i + 1} / ${asked.length}`);
+      if (outcome !== "correct") missed.push(item);
+      // 答えた語から「学んだ」に入れる（途中でやめても、答えた語は復習に出る。前に学んだ語は初めに学んだ日時のまま）
+      if (!round) await markLearned([{ termId: item.termId, unitId: unit.id }]);
     }
+    mark();
+    // 学習の記録を、端末の空きが減ったときなどにブラウザが消さないようにする（ホーム画面に追加した PWA は多くが自動で認められる）
+    if (!round) void navigator.storage?.persist?.().catch(() => false);
+    // 終わりの画面。まちがえた問題があれば、解き直すのをいちばん大きなボタンに（前は 2 / 9 でも「次のレッスン」だけだった）。
+    // 解き直しても、残っていればもう一度すすめる
+    if (!await endScreen(ctx, unit, plates.hide, `${round ? "解き直し" : "確認テスト"} ${items.length - missed.length} / ${items.length}`, missed.length)) return;
+    asked = missed;
+    missed = [];
+    i = 0;
+    round++;
   }
 }
 

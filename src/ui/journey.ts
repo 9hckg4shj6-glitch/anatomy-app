@@ -396,6 +396,20 @@ interface LogEntry {
   result: "right" | "dest" | "blocked";
 }
 
+/** 旅の途中の様子。「図鑑で見る」で語を見に行って「‹」で戻ったとき、同じ所から続ける（docs/元の項目へ戻る.md） */
+interface TravelKept {
+  mission: string;
+  stop: JourneyStop;
+  checkpoint: number;
+  mistakes: number;
+  detour: JourneyStop | null;
+  tried: Map<string, Set<string>>;
+  log: LogEntry[];
+  passed: JourneyStop[];
+  moving: boolean;
+  finished: boolean;
+}
+
 async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission): Promise<void> {
   const { panel, viewer } = ctx;
   ctx.fold(false);
@@ -414,20 +428,23 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   if (ctx.signal.aborted) return;
 
   // 旅の様子
-  let stop = stopOf(journey, journey.start);
-  let checkpoint = 0;
-  let mistakes = 0;
+  const keptAll = ctx.kept as TravelKept | undefined;
+  const kept = keptAll?.mission === mission.id ? keptAll : undefined;
+  let stop = kept?.stop ?? stopOf(journey, journey.start);
+  let checkpoint = kept?.checkpoint ?? 0;
+  let mistakes = kept?.mistakes ?? 0;
   /** 違う道へ外れた分かれ道（着いたら戻る所） */
-  let detour: JourneyStop | null = null;
+  let detour: JourneyStop | null = kept?.detour ?? null;
   /** この分かれ道で選んで違った選択肢（もう一度来たら印を残す） */
-  const tried = new Map<string, Set<string>>();
+  const tried = kept?.tried ?? new Map<string, Set<string>>();
   const log: LogEntry[] = [];
-  const passed: JourneyStop[] = [stop];
+  const passed: JourneyStop[] = kept?.passed ?? [stop];
   let moving = false;
   let finished = false;
   let message: HTMLElement | null = null;
   let shuffled = new Map<string, JourneyOption[]>();
   let view = -1;
+  ctx.keep((): TravelKept => ({ mission: mission.id, stop, checkpoint, mistakes, detour, tried, log, passed, moving, finished }));
 
   // 3Dの上の帯（今いる所・分かれ道の問い・選択肢）
   const bar = h("div", { class: "journey-bar", "aria-live": "polite" });
@@ -608,7 +625,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     showFork();
   };
 
-  const finish = async () => {
+  const finish = async (again = false) => {
     finished = true;
     showNow();
     bar.className = "journey-bar goal";
@@ -618,16 +635,18 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     );
     inset();
     // 見て進んだ旅は、まちがいの記録に入れない
-    const saved = remembered.auto ? null : await saveRecord(journey, mission, mistakes);
+    // 戻ってきて結果を出し直すときは、もう記録してある
+    const saved = remembered.auto || again ? null : await saveRecord(journey, mission, mistakes);
     if (ctx.signal.aborted) return;
     const others = journey.missions.filter((m) => m.id !== mission.id);
     result.replaceChildren(
       h("h3", { class: "list-title" }, "ふり返り"),
       saved ? h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"),
         saved.before ? h("span", { class: "muted" }, ` 前回 ${saved.before.last} 回（${dateOf(saved.before.at)}）・いちばん少ない ${saved.record.best} 回`) : "")
+        : again && !remembered.auto ? h("p", { class: "journey-score" }, h("b", {}, mistakes ? `まちがい ${mistakes} 回` : "★ まちがえずにゴール"))
         : h("p", { class: "journey-score" }, h("b", {}, "ゴール"), h("span", { class: "muted" }, " 見て進んだ旅（「クイズで進む」で分かれ道の名前を自分で選ぶと、まちがいの数が記録に残ります）")),
       h("p", { class: "motion-now-note" }, mission.done),
-      world.elapsed ? h("p", { class: "motion-now-note" }, `体の中でかかった時間: 約 ${bodyClock(world.elapsed())}（まちがえて寄り道した分も入る）。${ELAPSED_NOTE[journey.id]}`) : "",
+      world.elapsed && !again ? h("p", { class: "motion-now-note" }, `体の中でかかった時間: 約 ${bodyClock(world.elapsed())}（まちがえて寄り道した分も入る）。${ELAPSED_NOTE[journey.id]}`) : "",
       h("h3", { class: "list-title" }, "通った道"),
       h("ol", { class: "journey-route" }, ...passed.map((s) => h("li", {}, termById.get(s.term ?? "") ? h("a", { href: `#/explore/${s.term}` }, s.title) : s.title))),
       h("div", { class: "journey-actions" },
@@ -698,8 +717,15 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   world.showNames(remembered.names);
 
   // 出発（帯の高さを決めてから映す）
+  for (const entry of kept?.log ?? []) addLog(entry);
   showNow();
-  if (journey.id === "blood" && !world.travelsFirst) {
+  if (kept) {
+    // 戻ってきた: 着いた所（進んでいる途中だったら、その行き先）から続ける
+    world.put(stop.at);
+    if (kept.finished) void finish(true);
+    else if (kept.moving && passed.at(-1) !== stop) arrive();
+    else showFork();
+  } else if (journey.id === "blood" && !world.travelsFirst) {
     world.put(stop.at);
     showFork();
   } else {

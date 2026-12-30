@@ -27,6 +27,8 @@ const NAMES: { value: NamesMode; label: string }[] = [
 ];
 
 type Tab = "see" | "learn" | "more";
+/** 最後に開いていた欄 */
+let lastTab: Tab = "see";
 const TABS: { value: Tab; label: string }[] = [
   { value: "see", label: "見る" },
   { value: "learn", label: "覚える" },
@@ -135,9 +137,10 @@ export function organPanel(ctx: AppContext, caption: MotionCaption, spec: OrganP
   spec.check.addEventListener("click", () => requestAnimationFrame(() => {
     if (!quizBefore && document.body.classList.contains("motion-quiz")) spec.check.scrollIntoView({ block: "start", behavior: "smooth" });
   }));
-  let tab: Tab = "see";
+  // 語を見に行って戻ったときは、開いていた欄のまま
+  let tab: Tab = ctx.kept ? lastTab : "see";
   const show = (value: Tab) => {
-    tab = value;
+    tab = lastTab = value;
     for (const [key, pane] of Object.entries(panes)) pane.hidden = key !== tab;
   };
   show(tab);

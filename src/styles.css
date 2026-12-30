@@ -3729,3 +3729,48 @@ body:not(.at-home) .brand { min-width: 0; max-width: 11.5em; flex: 0 1 auto; }
   .layout.is-reading .organ-grid { grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); }
   .layout.is-reading .journey-card { max-width: 760px; }
 }
+
+/* 元の項目へ戻る（docs/元の項目へ戻る.md。src/ui/trail-bar.ts） */
+.trail-button {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; margin-left: -8px; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: var(--accent); cursor: pointer;
+}
+.trail-button svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .trail-button:hover { background: var(--bg); } }
+/* 狭い画面では、道のボタンの分だけ「使い方」をしまう（設定からも開ける） */
+@media (max-width: 767px) { body.has-trail .topbar-help { display: none; } }
+
+.trail-list { width: min(420px, calc(100vw - 32px)); max-height: min(80vh, 640px); overflow-y: auto; }
+.trail-list ol { margin: 0 0 14px; padding: 0; list-style: none; }
+.trail-list li { position: relative; padding-left: 26px; }
+/* 道の点と、点をつなぐ線 */
+.trail-list li::before { content: ""; position: absolute; z-index: 1; left: 4px; top: 50%; width: 11px; height: 11px; margin-top: -6px; border: 2px solid var(--accent); border-radius: 50%; background: var(--surface); box-sizing: border-box; }
+.trail-list li:last-child::before { background: var(--accent); }
+.trail-list li::after { content: ""; position: absolute; left: 9px; top: 0; bottom: 0; width: 1px; background: var(--line); }
+.trail-list li:first-child::after { top: 50%; }
+.trail-list li:last-child::after { bottom: 50%; }
+.trail-row { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 10px; border-radius: 10px; color: var(--ink); text-decoration: none; }
+a.trail-row b { color: var(--accent); }
+.trail-row b { min-width: 0; font-size: 16px; }
+.trail-row small { flex: none; color: var(--muted); font-size: 13px; }
+.trail-here { flex: none; margin-left: auto; color: var(--muted); font-size: 13px; }
+@media (hover: hover) { a.trail-row:hover { background: var(--bg); } }
+.trail-list .ghost-button { width: 100%; }
+
+.return-row { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+.return-main {
+  display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 48px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); text-decoration: none;
+}
+.return-main b { min-width: 0; color: var(--accent); }
+.return-main span { flex: none; }
+.return-arrow { color: var(--muted); font-size: 20px; line-height: 1; }
+.return-origin { display: flex; align-items: center; justify-content: center; min-height: 44px; font-size: 14px; text-align: center; }
+.home + .return-row, .home + .term-footer + .return-row { max-width: 520px; margin-inline: auto; }
+
+/* 戻ったとき、さっき押した所に少しの間だけ付ける印 */
+.came-from { animation: came-from 2.4s ease-out; border-radius: 10px; scroll-margin-bottom: calc(var(--tabbar) + 60px); }
+@keyframes came-from {
+  0%, 55% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); background-color: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
+  100% { box-shadow: 0 0 0 3px transparent; }
+}

@@ -36,7 +36,7 @@ const LIMB_GROUPS: Record<"upper" | "lower", string[]> = { upper: ["上肢"], lo
 
 export async function nerveCutScreen(ctx: AppContext, arg: string): Promise<void> {
   const [first = "", second = ""] = arg.split("/");
-  if (first === "quiz") return quiz(ctx, CUT_REGIONS.some((region) => region.id === second) ? (second as CutRegion) : undefined);
+  if (first === "quiz") return quiz(ctx, CUT_REGIONS.some((region) => region.id === second) ? (second as CutRegion) : undefined, ctx.kept as QuizKept | undefined);
   const cut = cutById.get(first);
   if (!cut) return list(ctx);
   return nerveScreen(ctx, cut, cut.sites.find((site) => site.id === second) ?? cut.sites[0]);
@@ -512,13 +512,24 @@ async function nerveScreen(ctx: AppContext, cut: NerveCut, first: CutSite): Prom
 
 // ---------------------------------------------------------------- 当てる問い
 
-async function quiz(ctx: AppContext, region?: CutRegion): Promise<void> {
+/** 問いの途中の様子。「くわしく見る」でその神経を見て「‹」で戻ったとき、続きの問い（終わりならその結果）を出す（docs/元の項目へ戻る.md） */
+interface QuizKept {
+  questions: CutQuestion[];
+  wrong: CutQuestion[];
+  index: number;
+  score: number;
+}
+
+async function quiz(ctx: AppContext, region?: CutRegion, kept?: QuizKept): Promise<void> {
   const { viewer, signal } = ctx;
   cleanup(ctx);
-  const questions = cutQuestions(QUIZ_COUNT, Math.random, region);
-  const wrong: CutQuestion[] = [];
-  let index = 0;
-  let score = 0;
+  const questions = kept?.questions ?? cutQuestions(QUIZ_COUNT, Math.random, region);
+  const wrong: CutQuestion[] = kept?.wrong ?? [];
+  let index = kept?.index ?? 0;
+  let score = kept?.score ?? 0;
+  /** 今の問いに答えたか（答えたあとで離れたら、戻ったときは次の問いから） */
+  let answered = false;
+  ctx.keep((): QuizKept => ({ questions, wrong, index: index + (answered ? 1 : 0), score }));
   /** 3Dの場面の頼んだ順（あとから頼んだ場面だけを置く） */
   let stageSeq = 0;
   const latest = () => {
@@ -540,6 +551,7 @@ async function quiz(ctx: AppContext, region?: CutRegion): Promise<void> {
     }, ja(choice.id), h("small", { class: "cut-choice-roots" }, `　${choice.roots}`)));
     const answer = async (choice: NerveCut) => {
       const right = choice === question.cut;
+      answered = true;
       if (right) score++;
       else wrong.push(question);
       for (const [k, button] of buttons.entries()) {
@@ -560,6 +572,7 @@ async function quiz(ctx: AppContext, region?: CutRegion): Promise<void> {
           h("a", { class: "ghost-button", href: `#/cut/${question.cut.id}${site === question.cut.sites[0] ? "" : `/${site.id}`}` }, "くわしく見る"),
           h("button", { class: "primary", type: "button", onClick: () => {
             index++;
+            answered = false;
             if (last) finish();
             else ask();
           } }, last ? "結果を見る" : "次へ"))));
@@ -600,5 +613,6 @@ async function quiz(ctx: AppContext, region?: CutRegion): Promise<void> {
     );
     ctx.panel.scrollTop = 0;
   };
-  ask();
+  if (index < questions.length) ask();
+  else finish();
 }

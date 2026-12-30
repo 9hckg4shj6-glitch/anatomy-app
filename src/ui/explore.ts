@@ -66,6 +66,8 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   let views = Array.isArray(viewsSetting?.value) ? (viewsSetting.value as SavedView[]) : [];
   /** 臓器の場面（心臓など）で見ているとき、その臓器のID。臓器の語を一覧・検索・アドレスから選ぶと、その臓器だけを見せる */
   let organMode: string | null = null;
+  /** 戻ってきて開き直している間は、発音を鳴らさない */
+  let quiet = false;
 
   const paint = () => {
     if (selected && group.length) viewer.highlight(group.map((term) => term.id), { isolate: true, marks: [[selected.id, NERVE_MARK]] });
@@ -207,10 +209,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     const first = termById.get(peeled[0]?.id ?? "");
     const name = window.prompt("この見え方の名前", selected?.ja ?? (first ? `${first.ja}をはがした所` : `見え方 ${views.length + 1}`))?.trim();
     if (!name) return;
-    views = [{
-      id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name,
-      systems: [...shown], body, peeled, selected: selected?.id ?? null, section, camera: viewer.view, savedAt: nowIso(),
-    }, ...views];
+    views = [viewNow(`${Date.now().toString(36)}${Math.random().toString(36).slice(2, 6)}`, name), ...views];
     void storeViews();
     openIds.add(VIEWS);
     void db.settings.put({ key: OPEN_FOLDERS, value: [...openIds], updatedAt: nowIso() });
@@ -218,6 +217,10 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     listBox.open = true;
     ctx.hint(`「${name}」を保存した。一覧の「保存した見え方」から開ける`);
   };
+  /** 今の3Dの見え方（保存した見え方と、ほかの画面から戻ったときに使う） */
+  const viewNow = (id: string, name: string): SavedView => ({
+    id, name, systems: [...shown], body, peeled, selected: selected?.id ?? null, section, camera: viewer.view, savedAt: nowIso(),
+  });
   const openView = async (view: SavedView) => {
     shown.clear();
     for (const id of view.systems) if (available.some((system) => system.id === id)) shown.add(id);
@@ -231,7 +234,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     await apply();
     select(termById.get(view.selected ?? "") ?? null);
     viewer.setView(view.camera);
-    ctx.hint(`「${view.name}」を開いた`);
+    if (view.name) ctx.hint(`「${view.name}」を開いた`);
   };
   const removeView = (view: SavedView) => {
     if (!window.confirm(`「${view.name}」を消しますか？`)) return;
@@ -291,7 +294,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
       if (!section) close();
       // 臓器の場面に移ったら、場面が切り替わってからもう一度寄る（臓器の場面では小さな語にもっと寄れる）
       if (!section && switched) void switched.then(() => selected === term && !section && close());
-      autoSpeak(term);
+      if (!quiet) autoSpeak(term);
       pushRecent(term.id);
     }
     render();
@@ -299,6 +302,9 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     panel.scrollTop = 0;
     window.scrollTo({ top: 0 });
   };
+
+  /** 語のカードの「つながり」・説明の中の語から別の語へ飛ぶ。元の語を道に残す（3Dでのタップと一覧は選び直しなので残さない） */
+  const jump = (term: Term) => ctx.step(() => select(term));
 
   const showGroup = (list: Term[]) => {
     group = list;
@@ -384,7 +390,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
   };
 
   const chips = (items: Term[]) => h("div", { class: "chip-list" },
-    ...items.map((item) => h("button", { class: "chip", type: "button", onClick: () => select(item) }, item.ja)));
+    ...items.map((item) => h("button", { class: "chip", type: "button", onClick: () => jump(item) }, item.ja)));
   /** 一覧の1行: 名前（部位・付く筋など）と、はじめの語をいくつか。開くと語のボタン */
   const linkRow = (label: string, items: Term[], extra: HTMLElement | null = null) => h("details", { class: "link-row" },
     h("summary", {},
@@ -457,7 +463,7 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
       // 見る向き（前から・横から・見やすい向き）。断面のときは切り口の向きを変えないように出さない
       section ? "" : angleChips(ctx, term) ?? "",
       termCard(term, {
-        open: select,
+        open: jump,
         relations,
         // 筋の動きは骨格を表示に加えてから
         motion: motionPlayer(ctx, term, shown.has("skeletal") ? undefined : async () => {
@@ -499,6 +505,15 @@ export async function explore(ctx: AppContext, termId = ""): Promise<void> {
     if (!term) section ? viewer.viewSection() : viewer.overview();
     return true;
   });
+  const kept = ctx.kept as SavedView | undefined;
+  ctx.keep(() => viewNow("", ""));
+  // ほかの画面から戻ったときは、離れたときの系統・隠した部位・断面・向きのまま
+  if (kept && kept.selected === (opened?.id ?? null)) {
+    quiet = true;
+    await openView(kept);
+    quiet = false;
+    return;
+  }
   await apply();
   if (opened) select(opened, true);
   // レッスンや問題から来たときのカメラが残らないよう、全身から始める

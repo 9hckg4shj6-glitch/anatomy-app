@@ -979,7 +979,13 @@ async function quizScreen(ctx: AppContext): Promise<void> {
     h("p", { class: "muted" }, `見本の実際の 12誘導を出すので、名前を4択で答えます（${QUIZ_COUNT}問）。答えると、どこを見ればよかったかの印と読み方が出ます。`),
     h("button", { class: "primary", type: "button", onClick: () => void ask(0, 0, new Set()) }, `${QUIZ_COUNT}問に挑戦`),
   );
+  // 見本を開いて「‹」で戻ったときは、続きの問いから（docs/元の項目へ戻る.md）
+  type Kept = { index: number; right: number; seen: Set<string> };
+  let now: Kept | undefined;
+  ctx.keep(() => now);
+  const kept = ctx.kept as Kept | undefined;
   const ask = async (index: number, right: number, seen: Set<string>) => {
+    now = { index, right, seen: new Set(seen) };
     const { example, question } = exampleQuestion(rng, seen);
     seen.add(example.id);
     box.replaceChildren(h("p", { class: "muted" }, "読み込み中…"));
@@ -999,6 +1005,7 @@ async function quizScreen(ctx: AppContext): Promise<void> {
         view.setMarks(true);
         const score = right + (ok ? 1 : 0);
         const done = index + 1 >= QUIZ_COUNT;
+        now = { index: index + 1, right: score, seen: new Set(seen) };
         feedback.replaceChildren(
           h("p", { class: ok ? "motion-check-ok" : "motion-check-ng" }, ok ? "✓ 正解" : `✕ 正解は「${example.ja}」`),
           h("ul", { class: "motion-points" }, ...example.look.map((line) => h("li", {}, fillMeasures(line, record.measures as unknown as Record<string, number | null>)))),
@@ -1026,5 +1033,13 @@ async function quizScreen(ctx: AppContext): Promise<void> {
     h("div", { class: "nav-row" }, h("a", { class: "ghost-button", href: "#/ecg/examples" }, "見本の一覧 ›"), h("a", { class: "ghost-button", href: "#/ecg" }, "心電図モニター ›")),
     credit(),
   );
-  intro();
+  if (!kept) intro();
+  else if (kept.index < QUIZ_COUNT) void ask(kept.index, kept.right, kept.seen);
+  else {
+    now = kept;
+    box.replaceChildren(h("div", { class: "motion-check-end" },
+      h("p", {}, h("b", {}, `${QUIZ_COUNT}問中 ${kept.right}問 正解`)),
+      h("button", { class: "ghost-button", type: "button", onClick: () => void ask(0, 0, new Set()) }, "もう一度"),
+      h("button", { class: "ghost-button", type: "button", onClick: () => { now = undefined; intro(); } }, "終える")));
+  }
 }

@@ -166,6 +166,15 @@ interface Setup {
   part: Part;
 }
 
+/** 復習の途中の様子。語を見に行って「‹」で戻ったとき、続きから（終わりの画面ならその結果を）出す（docs/元の項目へ戻る.md） */
+interface ReviewKept {
+  setup: Setup;
+  answered: number;
+  correct: number;
+  missed: Map<string, Set<string>>;
+  ended: boolean;
+}
+
 const cardOf = (item: QueueItem) => `${item.termId}:${item.facet}`;
 
 /**
@@ -175,6 +184,13 @@ const cardOf = (item: QueueItem) => `${item.termId}:${item.facet}`;
  */
 export async function review(ctx: AppContext, arg = ""): Promise<void> {
   const part: Part = arg === "finish" ? "finish" : "main";
+  const kept = ctx.kept as ReviewKept | undefined;
+  if (kept) {
+    if (!kept.ended) return session(ctx, kept.setup, kept);
+    ctx.fold(false);
+    ctx.keep(() => kept);
+    return finish(ctx, kept.setup, kept.answered, kept.correct, kept.missed);
+  }
   const today = await todayQueue(new Date(), undefined, undefined, part);
   if (!today.length) {
     await nothingToday(ctx);
@@ -301,13 +317,15 @@ function chooseReview(ctx: AppContext, today: QueueItem[]): Promise<Setup> {
  * 選んだ範囲を解く。1問ごとに出題を作り直す。まちがえた問題は、決めた数を解いたあとに（数に入れずに）もう一度出す。
  * 期限を待たずに（20分先までのものを）1回だけ。それでもまちがえたら、次の復習で早めに出る。前は20問で区切ると、まちがえた問題が出ないまま終わっていた
  */
-async function session(ctx: AppContext, setup: Setup): Promise<void> {
+async function session(ctx: AppContext, setup: Setup, from?: ReviewKept): Promise<void> {
   ctx.fold(false);
   const { limit, pending } = setup;
-  let answered = 0;
-  let correct = 0;
+  let answered = from?.answered ?? 0;
+  let correct = from?.correct ?? 0;
+  let ended = false;
   /** まちがえた語・語根・項目と、その問い方（終わりの画面で、図鑑や語根の一覧へ） */
-  const missed = new Map<string, Set<string>>();
+  const missed = from?.missed ?? new Map<string, Set<string>>();
+  ctx.keep((): ReviewKept => ({ setup, answered, correct, missed, ended }));
   // 「ここでやめる」（と Esc）: 今の問題をやめて、そこまでのまとめを出す
   const stop = new AbortController();
   ctx.signal.addEventListener("abort", () => stop.abort(ctx.signal.reason), { once: true });
@@ -339,6 +357,7 @@ async function session(ctx: AppContext, setup: Setup): Promise<void> {
     if (stop.signal.reason !== "stop") throw error;
   }
   stop.abort("done");
+  ended = true;
   await finish(ctx, setup, answered, correct, missed);
 }
 

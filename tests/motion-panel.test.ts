@@ -69,7 +69,7 @@ describe("臓器の模型の欄", () => {
       setSpeed(speed: number) { this.speed = speed; listeners.forEach((l) => l()); },
     };
     const tools = h("div", {});
-    const ctx = { tools, viewer: { setFrameInset: () => {} } } as unknown as AppContext;
+    const ctx = { tools, viewer: { setFrameInset: () => {} }, keep: () => {}, after: () => {} } as unknown as AppContext;
     const caption = new MotionCaption(ctx, player as unknown as Player, () => {}, [{ label: "a", width: 1 }], () => 1);
     caption.addModes(() => 1, "1拍");
     const modes = caption.element.querySelector(".motion-caption-modes")!;

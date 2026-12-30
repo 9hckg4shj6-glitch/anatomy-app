@@ -64,6 +64,17 @@ const STEPS = [
   { title: "数と出し方", question: "何問・どの順で？" },
 ];
 
+/** 演習の途中の様子。語を見に行って「‹」で戻ったとき、続きから（終わりの画面ならその結果を）出す（docs/元の項目へ戻る.md） */
+interface DrillKept {
+  queue: QueueItem[];
+  cond: DrillCondition;
+  label: string;
+  results: { item: QueueItem; correct: boolean }[];
+  /** 終わりの画面まで来た（stopped は「ここでやめる」で終えた） */
+  ended: boolean;
+  stopped: boolean;
+}
+
 /** 選んだ条件（アプリを開いている間は、段階を移っても入口に戻っても残す） */
 let draft: (DrillCondition & { view: "learned" | "all" }) | null = null;
 
@@ -216,9 +227,10 @@ export async function drill(ctx: AppContext, mode: string): Promise<void> {
 
   // ---- 解く・終わりの画面 ----
 
-  const run = async (queue: QueueItem[], c: DrillCondition, label = "演習"): Promise<void> => {
+  const run = async (queue: QueueItem[], c: DrillCondition, label = "演習", results: DrillKept["results"] = []): Promise<void> => {
     ctx.fold(false);
-    const results: { item: QueueItem; correct: boolean }[] = [];
+    const now: DrillKept = { queue, cond: c, label, results, ended: false, stopped: false };
+    ctx.keep(() => now);
     // 「ここでやめる」（と Esc）: 今の問題をやめて、そこまでのまとめを出す（復習と同じ）
     const stop = new AbortController();
     ctx.signal.addEventListener("abort", () => stop.abort(ctx.signal.reason), { once: true });
@@ -230,8 +242,9 @@ export async function drill(ctx: AppContext, mode: string): Promise<void> {
     });
     const inner = { ...ctx, signal: stop.signal };
     try {
-      for (const [i, item] of queue.entries()) {
-        const outcome = await ask(inner, item, "practice", `${label} ${i + 1} / ${queue.length}`);
+      while (results.length < queue.length) {
+        const item = queue[results.length];
+        const outcome = await ask(inner, item, "practice", `${label} ${results.length + 1} / ${queue.length}`);
         results.push({ item, correct: outcome === "correct" });
       }
     } catch (error) {
@@ -240,6 +253,7 @@ export async function drill(ctx: AppContext, mode: string): Promise<void> {
     const stopped = stop.signal.reason === "stop";
     stop.abort("done");
     ctx.tools.replaceChildren();
+    Object.assign(now, { ended: true, stopped });
     finish(results, c, stopped);
   };
 
@@ -314,6 +328,18 @@ export async function drill(ctx: AppContext, mode: string): Promise<void> {
   const weak = (): DrillCondition => ({ ids: new Set(idsOf(learnedTerms)), kinds: defaultKinds(), count: 20, order: "weak" });
   const stars = (): DrillCondition => ({ ids: new Set(starredIds().filter((id) => termIds.has(id))), kinds: defaultKinds(), count: 20, order: "mix" });
 
+  const kept = ctx.kept as DrillKept | undefined;
+  if (kept?.ended) {
+    ctx.fold(false);
+    ctx.keep(() => kept);
+    return finish(kept.results, kept.cond, kept.stopped);
+  }
+  if (kept) {
+    void run(kept.queue, kept.cond, kept.label, kept.results).catch((error) => {
+      if (!ctx.signal.aborted) throw error;
+    });
+    return;
+  }
   if (kind === "custom") {
     // "custom/1/<系統ID>/<レッスンID>" は①範囲の中の系統・レッスンのページ
     const [stepArg, ...path] = arg.split("/");
