@@ -16,7 +16,7 @@ import { segmented } from "./settings-kit";
  * 骨学の学習（#/osteology。学ぶの中。docs/骨学の学習.md）。
  * "#/osteology" は入口（今やること・前回迷ったところ）、"#/osteology/lesson/<授業ID>" は授業、
  * "#/osteology/practice/<授業ID>/<all|missed|recheck|try|bank|range>" はもう一度探す練習（range は総まとめの全範囲から復習）。
- * "#/osteology/bones" は骨の説明の一覧、"#/osteology/english" は骨の名前の日英クイズ。
+ * "#/osteology/bones" は骨の説明の一覧、"#/osteology/english" は日英クイズ。
  * 骨学試験（src/exam*.ts・content/exam.json）には頼らない（読み込みも、名前による公開の条件も使わない）
  */
 export async function osteologyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -24,8 +24,8 @@ export async function osteologyScreen(ctx: AppContext, arg: string): Promise<voi
   if (!kind) return top(ctx);
   // 骨の説明の一覧（読むだけ。開いたときに読む）。"bones/<語ID>" はその骨を開いて出す（説明の無い語・形の違う ID は開かない）
   if (kind === "bones") return (await import("./osteology-bones")).bonesScreen(ctx, isLessonId(lessonId) ? lessonId : "");
-  // 骨の名前の日英クイズ（結果はクイズの中だけ。開いたときに読む）
-  if (kind === "english" && !lessonId) return (await import("./osteology-english")).englishScreen(ctx);
+  // 日英クイズ（結果はクイズの中だけ。開いたときに読む）。"english/<単語帳>" はその単語帳（形の違う ID は入口を出す）
+  if (kind === "english") return (await import("./osteology-english")).englishScreen(ctx, isLessonId(lessonId) ? lessonId : "");
   if ((kind !== "lesson" && kind !== "practice") || !isLessonId(lessonId) || (kind === "practice" && !isPractice(mode))) return unavailable(ctx);
   const { lesson } = await loadLesson(lessonId);
   if (ctx.signal.aborted) return;
@@ -113,15 +113,15 @@ async function top(ctx: AppContext): Promise<void> {
   ));
 }
 
-/** ほかの学び方（読むだけ・4択だけ）と、骨の続き（骨の部位まで覚えるレッスン・覚えた骨が並ぶ標本）。2枚ずつの札で */
+/** ほかの学び方（骨の説明を読む・日英クイズ）と、骨の続き（骨の部位まで覚えるレッスン・覚えた骨が並ぶ標本）。2枚ずつの札で */
 function otherWays(): HTMLElement {
   const tile = (href: string, mark: string, title: string, sub: string) => h("a", { class: "ost-way", href },
     h("span", { class: "ost-way-mark", "aria-hidden": "true" }, mark),
     h("span", { class: "ost-way-text" }, h("span", { class: "ost-way-title" }, title), h("span", { class: "ost-way-sub" }, sub)));
   return h("section", { class: "ost-ways", "aria-label": "ほかの学び方" },
     tile("#/osteology/bones", "説", "骨の説明", `${Object.keys(boneGuides).length}語を読む`),
-    // 骨の名前の日本語と英語を結ぶ4択（骨の説明の一覧と同じ骨）
-    tile("#/osteology/english", "英", "日英クイズ", "骨の名前を4択で"),
+    // 骨の名前・部位・関節を、日本語と英語で結んで覚える
+    tile("#/osteology/english", "英", "日英クイズ", "骨と部位を英語で"),
     // 骨の部位（目印）まで覚える続きと、覚えた骨の進み具合
     tile("#/lessons/skeletal", "部", "骨の部位まで", "骨格系のレッスン"),
     tile("#/specimen", "標", "わたしの標本", "覚えた骨が並ぶ"));

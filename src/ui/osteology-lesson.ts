@@ -4,6 +4,7 @@ import { h, onKeys, until } from "../dom";
 import { noteText } from "../en-notes";
 import type { Vec3 } from "../landmarks";
 import { choiceOrder, hintSteps, japaneseCheck, judgeTap, nameable, wrongText } from "../osteology/answer";
+import { lessonDeckId, lessonTerms } from "../osteology/english";
 import { boneOfTerm, catalog, checkBone, checksOf, loadLesson, nextEntry, stepBone, targetBone, wordName } from "../osteology/catalog";
 import { commitAnswer, commitBankAnswer, dueInReview, loadOrCreate, loadProgress, saveProgress } from "../osteology/progress";
 import { judgeBoneTap } from "../osteology/answer";
@@ -69,6 +70,12 @@ export function guideBox(term: Term, only?: "look" | "where"): HTMLElement | str
   const rows = GUIDE_LABELS.filter(([key]) => !only || key === only);
   return h("dl", { class: "ost-guide", "aria-label": `${term.ja}の説明` },
     ...rows.flatMap(([key, label]) => [h("dt", {}, label), h("dd", {}, guide[key])]));
+}
+
+/** そのレッスンで出た語の日英クイズへの入口（英語を問わないはじめの一歩・単語帳に語の無いレッスンでは出さない） */
+function englishLink(lesson: Lesson): HTMLElement | string {
+  const count = lesson.starter ? 0 : lessonTerms(lesson.id).length;
+  return count ? h("a", { class: "ghost-button", href: `#/osteology/english/${lessonDeckId(lesson.id)}` }, `日英クイズで覚える（${count}語）`) : "";
 }
 
 /** 骨学の学習の画面に共通の道具（3D・保存・向きの言葉） */
@@ -182,7 +189,7 @@ class Runner {
 /**
  * 名前にふりがなを付ける。「外側顆（大腿骨）」のような区別の括弧は読みに入っていないので、ふりがなは括弧の前だけに付け、括弧は後ろに添える
  */
-export function rubyName(term: Term, className: string): HTMLElement {
+export function rubyName(term: Pick<Term, "ja" | "yomi">, className: string): HTMLElement {
   const [, base, qualifier] = /^(.*?)(（[^）]*）)?$/.exec(term.ja) ?? [term.ja, term.ja, ""];
   return h("span", { class: className }, h("ruby", {}, base, h("rt", {}, term.yomi)), qualifier ? h("span", { class: "ost-qualifier" }, qualifier) : "");
 }
@@ -1319,6 +1326,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     lesson.practiceBank ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/bank` }, practiceTitle(lesson, "bank")) : "",
     lesson.range ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/range` }, `${practiceTitle(lesson, "range")}（学び終えたレッスンから）`) : "",
     checksOf(lesson).length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/all` }, practiceTitle(lesson, "all")) : "",
+    englishLink(lesson),
   ].filter(Boolean);
   // 記録の決まり（数え方・通常の復習に入れた語）は、閉じた「記録について」に
   const record = [
@@ -1395,6 +1403,7 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
       h("p", { class: "muted" }, "言葉を押すと、その説明に戻れます。"),
       h("div", { class: "ost-chips", role: "group", "aria-label": "言葉をもう一度見る" },
         ...words.map((other) => h("button", { class: "chip", type: "button", onClick: () => resolve({ to: "step", id: other.id }) }, other.title))),
+      englishLink(lesson),
       following ? h("a", { class: "text-button ost-exit", href: "#/osteology" }, "ここで終えて一覧へ戻る") : "",
       h("div", { class: "nav-row" }, back, done),
     );

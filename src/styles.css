@@ -3457,11 +3457,13 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-bone-say { margin: 4px 0 10px; min-height: 40px; }
 .ost-bone-lessons-title { margin: 4px 0 4px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .ost-bone-lessons .home-list { padding: 0; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
-/* 骨の名前の日英クイズ（#/osteology/english。src/ui/osteology-english.ts）。入口のリンクは一覧と縦に並べる */
-.ost-en-known { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; padding: 10px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; color: var(--muted); }
-.ost-en-known > span:first-child { flex-basis: 100%; font-size: 13px; font-weight: 700; }
-.ost-en-known-item { color: var(--ink); font-variant-numeric: tabular-nums; }
-.ost-en-known-item b { font-size: 20px; }
+/* 日英クイズ（#/osteology/english。src/ui/osteology-english.ts） */
+.ost-en-total { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 0 0 10px; padding: 10px 14px 12px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); font-size: 14px; font-variant-numeric: tabular-nums; }
+.ost-en-total b { font-size: 20px; }
+.ost-en-total .ost-en-bar { flex-basis: 100%; }
+.ost-en-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--muted) 22%, transparent); }
+.ost-en-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--ok); }
+.ost-en-deck .ost-en-bar { height: 4px; margin-top: 6px; }
 .ost-en-field { margin: 0 0 10px; }
 .ost-en-label { margin: 0 4px 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
 .ost-en-field .chip { min-height: 40px; }
@@ -3489,8 +3491,48 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-en-row { flex: 1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 10px; min-height: 48px; padding: 8px 4px 8px 14px; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
 .ost-en-row .ost-en-ja { font-size: 16px; }
 .ost-en-row .ost-en-en { color: var(--muted); font-size: 14px; }
-.ost-en-dir { margin-left: auto; color: var(--muted); font-size: 12px; }
-.ost-en-list li.is-missed .ost-en-dir { color: var(--ng-ink, var(--ng)); font-weight: 700; }
+.ost-en-list li.is-missed .ost-en-ja { color: var(--ng-ink, var(--ng)); }
+.ost-en-stage { margin-left: auto; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+.ost-en-stage.is-known { border-color: var(--ok); color: var(--ink); }
+.ost-en-stage.is-new { border-style: dashed; }
+/* 隠して覚える: 隠した言葉の所は灰色の札。行を押すと出る */
+.ost-en-list[data-cover="ja"] .ost-en-row:not(.is-open) .ost-en-ja, .ost-en-list[data-cover="en"] .ost-en-row:not(.is-open) .ost-en-en { border-radius: 6px; background: var(--line); color: transparent; user-select: none; }
+.ost-en-list[data-cover="ja"] .ost-en-row:not(.is-open) .ost-en-ja :is(rt, .ost-qualifier) { color: transparent; }
+.ost-en-head .ost-en-where { flex: none; }
+.ost-en-head .ost-en-bar { flex: 1; }
+.ost-en-meaning { margin: 0 0 8px; font-size: 16px; }
+.ost-en-gloss { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ost-en-gloss li { display: flex; flex-direction: column; padding: 4px 10px 5px; border-radius: 10px; background: var(--warm-tint); border: 1px solid var(--warm-line); font-size: 13px; line-height: 1.35; }
+.ost-en-gloss li > :first-child { font-size: 15px; font-weight: 700; }
+.ost-en-examples { margin: 0 0 8px; padding: 0 0 0 18px; font-size: 14px; }
+.ost-en-choices { position: relative; }
+.ost-en-choices .is-waiting { visibility: hidden; }
+.ost-en-cover { position: absolute; inset: 0 0 12px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; border: 1px dashed var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); font: inherit; cursor: pointer; }
+.ost-en-cover span { color: var(--muted); font-size: 13px; }
+.ost-en-side { display: flex; justify-content: space-between; gap: 12px; }
+.ost-en-side .text-button { min-height: 40px; margin: 0; }
+.ost-en-listen { min-height: 56px; margin: 6px 0 0; font-size: 17px; }
+.ost-en-slots { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 60px; margin: 0 0 12px; padding: 8px 10px; border: 1px dashed var(--line); border-radius: 12px; background: var(--surface); }
+.ost-en-tiles { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+.ost-en-tile { min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; font-size: 17px; cursor: pointer; }
+.ost-en-slots .ost-en-tile { border-color: var(--ink); }
+.ost-en-tiles .ost-en-tile:disabled { opacity: 0.25; cursor: default; }
+.ost-en-board { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ost-en-column { display: grid; gap: 8px; grid-auto-rows: 1fr; }
+.ost-en-card { min-height: 52px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; font-size: 15px; line-height: 1.3; cursor: pointer; overflow-wrap: anywhere; }
+.ost-en-card[aria-pressed="true"] { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.ost-en-card.is-bad { border-color: var(--ng); background: color-mix(in srgb, var(--ng) 10%, var(--surface)); }
+.ost-en-card.is-done { border-color: var(--ok); background: color-mix(in srgb, var(--ok) 12%, var(--surface)); color: var(--ink); opacity: 0.55; }
+.ost-en-free, .ost-en-how { margin: 0 0 10px; }
+.ost-en-free > summary, .ost-en-how > summary { min-height: 44px; display: flex; align-items: center; padding: 0 4px; font-size: 14px; font-weight: 700; cursor: pointer; }
+.ost-en :is(.ost-en-free, .ost-en-how, .ost-en-all) > summary { list-style: none; }
+.ost-en :is(.ost-en-free, .ost-en-how, .ost-en-all) > summary::-webkit-details-marker { display: none; }
+.ost-en :is(.ost-en-free, .ost-en-how, .ost-en-all) > summary::after { content: "›"; margin-left: 8px; font-size: 18px; color: var(--chev); transition: rotate 0.15s; }
+.ost-en :is(.ost-en-free, .ost-en-how, .ost-en-all)[open] > summary::after { rotate: 90deg; }
+.ost-en-how p { margin: 0 4px 8px; font-size: 14px; }
+.ost-en-wait { display: flex; align-items: center; gap: 8px; min-height: 44px; margin: 0 4px 8px; font-size: 14px; }
+.ost-en-wait input { width: 20px; height: 20px; flex: none; }
+.ost-en-gain { margin: 0 0 8px; }
 .ost-en-all { margin: 4px 0 8px; }
 .ost-en-all > summary { min-height: 44px; display: flex; align-items: center; padding: 0 4px; color: var(--muted); font-size: 14px; cursor: pointer; }
 .ost-chip-en { margin-left: 6px; color: var(--muted); font-size: 12px; }

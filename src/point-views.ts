@@ -44,6 +44,9 @@ export function hasMeasuredView(termId: string): boolean {
   return Object.hasOwn(views, termId);
 }
 
+/** 測った向きの名前（無ければ undefined。骨学の日英クイズが、レッスンに出てこない部位を映すとき） */
+export const measuredViewName = (termId: string): string | undefined => (hasMeasuredView(termId) ? views[termId] : undefined);
+
 /** 出題でその語を映す向き（point-views.json に無ければ、語に書いた from か、ふつうの向き） */
 export function questionView(term: Pick<Term, "id" | "of" | "from">): Vec3 {
   const name = views[term.id];

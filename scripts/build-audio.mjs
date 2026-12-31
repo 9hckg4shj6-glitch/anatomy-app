@@ -19,7 +19,9 @@ const VOICE = "af_heart";
 const SPEED = 0.9;
 
 const { words } = JSON.parse(fs.readFileSync(path.join(ROOT, "content/pronunciation.json"), "utf8"));
-const { terms } = loadTerms({ figures: true });
+// 骨学の日英クイズの「名前の部品」（process＝突起 など。content/osteology/english.json の part:）も、語と同じ声で作る
+const { parts } = JSON.parse(fs.readFileSync(path.join(ROOT, "content/osteology/english.json"), "utf8"));
+const terms = [...loadTerms({ figures: true }).terms, ...Object.entries(parts).filter(([id]) => id.startsWith("part:")).map(([id, { en }]) => ({ id, en }))];
 
 // kokoro-js の phonemize と同じ後処理（r→ɹ など）をして、Kokoro の発音記号の語彙に合わせる
 async function phonemesOf(text) {
@@ -51,7 +53,7 @@ for (const [i, term] of terms.entries()) {
     if (made % 20 === 0) console.log(`${i + 1} / ${terms.length}`);
   }
   const bytes = fs.readFileSync(cached);
-  manifest[term.id] = `audio/${term.id}.${createHash("sha1").update(bytes).digest("hex").slice(0, 10)}.m4a`;
+  manifest[term.id] = `audio/${term.id.replace(":", "-")}.${createHash("sha1").update(bytes).digest("hex").slice(0, 10)}.m4a`;
 }
 
 fs.rmSync(OUT, { recursive: true, force: true });
