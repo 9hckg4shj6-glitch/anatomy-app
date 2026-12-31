@@ -621,6 +621,8 @@ a.term-row { color: var(--ink); text-decoration: none; }
 /* 向きの問い方: 上・下／前・後／内側・外側を対にして2列に並べる */
 .choices:has(.choice.direction) { grid-template-columns: 1fr 1fr; }
 .choice.direction { justify-content: center; }
+/* 2列で8文字以上の名前（掌側手根中手靱帯）。1字だけ次の行に落ちて、小さい画面で3つめがはみ出すのを防ぐ */
+@media (max-width: 480px) { .choice.direction.tight { font-size: 16px; padding-left: 6px; padding-right: 6px; } }
 /* 向きの答え。この語は橙、比べた語は青（答え合わせの3Dと同じ色） */
 .relation-answer { margin: 0 0 12px; }
 .relation-answer p { margin: 0 0 4px; }

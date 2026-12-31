@@ -22,11 +22,11 @@ const spoken = (step: Step): string[] => [step.cue, ...("memo" in step ? [step.m
   ...("alt" in step ? (step.alt ?? []).map((alt) => alt.cue) : []), ...(step.kind === "question" ? [step.question, step.why, step.wrong] : [])].filter((text): text is string => !!text);
 
 describe("医学へ進む: 段と並び", () => {
-  it("4つめの段で、理解を深めるの後ろに並ぶ。見出しは7つ、どれもレッスンがある", () => {
-    expect(entries.length).toBe(93);
+  it("4つめの段で、理解を深めるの後ろに並ぶ。見出しは9つ、どれもレッスンがある", () => {
+    expect(entries.length).toBe(137);
     expect(catalog.slice(-entries.length)).toEqual(entries);
     const shelf = regions.filter((region) => region.section === "medical");
-    expect(shelf.map((region) => region.id)).toEqual(["med-basic", "med-trunk", "med-upper", "med-lower", "med-skull", "med-joints", "med-all"]);
+    expect(shelf.map((region) => region.id)).toEqual(["med-basic", "med-trunk", "med-upper", "med-lower", "med-skull", "med-skull-more", "med-joints", "med-joints-more", "med-all"]);
     for (const region of shelf) expect(entries.some((entry) => entry.region === region.id), region.id).toBe(true);
     // 理解を深めるの最後（骨を見分ける）から、骨のつくりへ続く
     expect(nextEntry("compare-vertebrae")?.id).toBe("bone-living");
@@ -93,9 +93,9 @@ describe("医学へ進む: 頭蓋の中を、じゃまな所を外して見せ�
     expect(lessonProblems({ ...orbit, checks: [check, ...orbit.checks.slice(1)] }).join()).toContain("向きの名前が無い: top");
   });
 
-  it("頭蓋の中の6本は頭蓋冠を外して上から、天井の1本は下から見る。底と奥は、骨を外して見る", () => {
+  it("頭蓋の中の8本は頭蓋冠を外して上から、天井の1本は下から見る。底と奥は、骨を外して見る", () => {
     const cuts = lessons.filter((lesson) => lesson.look?.cut);
-    expect(cuts.filter((lesson) => lesson.look!.cut!.normal[1] === -1).map((lesson) => lesson.id)).toEqual(["skull-in-front", "skull-in-sella", "skull-in-middle", "skull-in-back", "skull-in-sinus", "whole-holes"]);
+    expect(cuts.filter((lesson) => lesson.look!.cut!.normal[1] === -1).map((lesson) => lesson.id)).toEqual(["skull-in-front", "skull-in-sella", "skull-in-middle", "skull-in-back", "skull-in-sinus", "skull-in-petrous", "skull-in-midline", "whole-holes"]);
     expect(cuts.filter((lesson) => lesson.look!.cut!.normal[1] === 1).map((lesson) => lesson.id)).toEqual(["skull-in-roof"]);
     for (const lesson of lessons.filter((other) => other.look?.hide)) expect(lesson.look!.hide, lesson.id).toContain("mandible");
   });

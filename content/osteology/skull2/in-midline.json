@@ -1,0 +1,459 @@
+{
+  "id": "skull-in-midline",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "bones": [
+    "frontal-bone",
+    "sphenoid-bone",
+    "ethmoid-bone"
+  ],
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る⑧　正中の小さな目印",
+  "minutes": 6,
+  "summary": "盲孔・鞍結節・後床突起",
+  "goal": "鶏冠からトルコ鞍までの、まん中の細かい目印が分かる",
+  "targetIds": [
+    "foramen-caecum-of-frontal-bone",
+    "tuberculum-sellae",
+    "posterior-clinoid-process"
+  ],
+  "contextIds": [
+    "crista-galli",
+    "anterior-clinoid-process",
+    "prechiasmatic-sulcus",
+    "groove-for-inferior-petrosal-sinus",
+    "groove-for-superior-petrosal-sinus",
+    "arcuate-eminence",
+    "hypophysial-fossa"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下錐体洞溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-inferior-petrosal-sinus",
+          "label": "下錐体洞溝"
+        },
+        {
+          "id": "groove-for-superior-petrosal-sinus",
+          "label": "上錐体洞溝"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        }
+      ],
+      "answer": "groove-for-inferior-petrosal-sinus",
+      "why": "錐体と斜台の境を走る溝が、下錐体洞溝です。",
+      "wrong": "上錐体洞溝は、錐体上縁にそって走る、浅い溝です。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "top",
+      "closeUp": [
+        "groove-for-inferior-petrosal-sinus",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "groove-for-inferior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "foramen-caecum-of-frontal-bone",
+      "kind": "landmark",
+      "targetId": "foramen-caecum-of-frontal-bone",
+      "title": "目印1　盲孔",
+      "cue": "鶏冠のすぐ前の、小さな孔が「盲孔」です。ふつうは、行き止まりです。",
+      "memo": "盲は、先がふさがるという意味です。",
+      "more": [
+        "舌にも、同じ名前の盲孔があります。別のものです。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "frontal-bone",
+      "closeUp": [
+        "foramen-caecum-of-frontal-bone",
+        "supra-orbital-foramen",
+        "frontal-crest"
+      ],
+      "glow": [
+        "foramen-caecum-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "tuberculum-sellae",
+      "kind": "landmark",
+      "targetId": "tuberculum-sellae",
+      "title": "目印2　鞍結節",
+      "cue": "下垂体窩のすぐ前の、横の高まりが「鞍結節」です。",
+      "memo": "トルコ鞍の、前のへりです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "tuberculum-sellae"
+      ]
+    },
+    {
+      "id": "q-foramen-caecum-of-frontal-bone",
+      "kind": "question",
+      "label": "盲孔",
+      "title": "すぐに思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tuberculum-sellae",
+          "label": "鞍結節"
+        },
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "foramen-caecum-of-frontal-bone",
+          "label": "盲孔"
+        }
+      ],
+      "answer": "foramen-caecum-of-frontal-bone",
+      "why": "鶏冠のすぐ前の、小さな孔が、盲孔です。",
+      "wrong": "鞍結節は、下垂体窩のすぐ前の、横の高まりです。",
+      "scope": "single",
+      "view": "underBack",
+      "bone": "frontal-bone",
+      "closeUp": [
+        "foramen-caecum-of-frontal-bone",
+        "supra-orbital-foramen",
+        "frontal-crest"
+      ],
+      "glow": [
+        "foramen-caecum-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "q-tuberculum-sellae",
+      "kind": "question",
+      "label": "鞍結節",
+      "title": "もう1つ思い出す",
+      "cue": "真上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "foramen-caecum-of-frontal-bone",
+          "label": "盲孔"
+        },
+        {
+          "id": "tuberculum-sellae",
+          "label": "鞍結節"
+        }
+      ],
+      "answer": "tuberculum-sellae",
+      "why": "下垂体窩のすぐ前の、横の高まりが、鞍結節です。",
+      "wrong": "盲孔は、鶏冠のすぐ前の、小さな孔です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "tuberculum-sellae"
+      ]
+    },
+    {
+      "id": "f-gland",
+      "kind": "question",
+      "label": "鞍結節の後ろ",
+      "title": "考えてみよう",
+      "cue": "後ろの上から見ています。",
+      "question": "鞍結節と鞍背の、間に入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "下垂体"
+        },
+        {
+          "id": "b",
+          "label": "視床"
+        },
+        {
+          "id": "c",
+          "label": "松果体"
+        }
+      ],
+      "answer": "a",
+      "why": "間のくぼみが下垂体窩で、下垂体が入ります。",
+      "wrong": "視床と松果体は、脳のもっと奥にあります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "tuberculum-sellae"
+      ]
+    },
+    {
+      "id": "posterior-clinoid-process",
+      "kind": "landmark",
+      "targetId": "posterior-clinoid-process",
+      "title": "目印3　後床突起",
+      "cue": "鞍背の上の、左右の角が「後床突起」です。",
+      "memo": "前床突起と、前後で向き合います。",
+      "more": [
+        "前床突起とともに、小脳テントの前の端が付きます。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "posterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "q-posterior-clinoid-process",
+      "kind": "question",
+      "label": "後床突起",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "posterior-clinoid-process",
+          "label": "後床突起"
+        },
+        {
+          "id": "tuberculum-sellae",
+          "label": "鞍結節"
+        }
+      ],
+      "answer": "posterior-clinoid-process",
+      "why": "鞍背の上の角の、小さな突起が、後床突起です。",
+      "wrong": "鞍結節は、下垂体窩のすぐ前の、横の高まりです。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "posterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "f-sinus",
+      "kind": "question",
+      "label": "トルコ鞍の下",
+      "title": "考えてみよう",
+      "cue": "真上から見ています。",
+      "question": "トルコ鞍の、すぐ下にある空所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "蝶形骨洞"
+        },
+        {
+          "id": "b",
+          "label": "前頭洞"
+        },
+        {
+          "id": "c",
+          "label": "上顎洞"
+        }
+      ],
+      "answer": "a",
+      "why": "蝶形骨洞です。鼻からここを通り、下垂体に届きます。",
+      "wrong": "上顎洞は、頬の奥の空所です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "hypophysial-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [],
+      "checks": [
+        "name-foramen-caecum-of-frontal-bone",
+        "name-tuberculum-sellae",
+        "find-posterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "鶏冠の前に盲孔。トルコ鞍は、前のへりが鞍結節、後ろの上の角が後床突起。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "glow": [
+        "tuberculum-sellae",
+        "posterior-clinoid-process"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-foramen-caecum-of-frontal-bone",
+      "kind": "locate",
+      "targetId": "foramen-caecum-of-frontal-bone",
+      "view": "back",
+      "practiceViews": [
+        "underBack"
+      ],
+      "closeUp": [
+        "foramen-caecum-of-frontal-bone",
+        "supra-orbital-foramen",
+        "frontal-crest"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、鶏冠のすぐ前の、小さな孔です。",
+      "feedback": "鶏冠のすぐ前の、小さな孔が、盲孔です。",
+      "choices": [
+        "foramen-caecum-of-frontal-bone",
+        "anterior-clinoid-process",
+        "crista-galli"
+      ],
+      "confusions": {
+        "crista-galli": "鶏冠は、篩板のまん中の、とさかの形の突起です。光っているのは、鶏冠のすぐ前の、小さな孔です。",
+        "anterior-clinoid-process": "前床突起は、小翼の後ろの、とがった突起です。光っているのは、鶏冠のすぐ前の、小さな孔です。"
+      },
+      "generic": "盲孔は、鶏冠のすぐ前の、小さな孔です。"
+    },
+    {
+      "id": "name-tuberculum-sellae",
+      "kind": "locate",
+      "targetId": "tuberculum-sellae",
+      "view": "topBack",
+      "practiceViews": [
+        "top",
+        "above"
+      ],
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "bone": "neurocranium",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、下垂体窩のすぐ前の、横の高まりです。",
+      "feedback": "下垂体窩のすぐ前の、横の高まりが、鞍結節です。",
+      "choices": [
+        "crista-galli",
+        "tuberculum-sellae",
+        "posterior-clinoid-process"
+      ],
+      "confusions": {
+        "posterior-clinoid-process": "後床突起は、鞍背の上の角の、小さな突起です。光っているのは、下垂体窩のすぐ前の、横の高まりです。",
+        "crista-galli": "鶏冠は、篩板のまん中の、とさかの形の突起です。光っているのは、下垂体窩のすぐ前の、横の高まりです。"
+      },
+      "generic": "鞍結節は、下垂体窩のすぐ前の、横の高まりです。"
+    },
+    {
+      "id": "find-posterior-clinoid-process",
+      "kind": "point",
+      "targetId": "posterior-clinoid-process",
+      "view": "top",
+      "practiceViews": [
+        "topBack",
+        "back"
+      ],
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "bone": "neurocranium",
+      "hint": "さがすのは、鞍背の上の角の、小さな突起です。",
+      "feedback": "鞍背の上の角の、小さな突起が、後床突起です。",
+      "confusions": {
+        "tuberculum-sellae": "そこは鞍結節です。後床突起は、鞍背の上の角の、小さな突起です。",
+        "anterior-clinoid-process": "そこは前床突起です。後床突起は、鞍背の上の角の、小さな突起です。"
+      },
+      "generic": "後床突起は、鞍背の上の角の、小さな突起です。"
+    }
+  ]
+}

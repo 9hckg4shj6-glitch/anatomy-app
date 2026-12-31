@@ -25,32 +25,33 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：胸骨角",
+      "label": "前回：二分頬骨",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "xiphoid-process",
-          "label": "剣状突起"
+          "id": "zygomaticofacial-foramen",
+          "label": "頬骨顔面孔"
         },
         {
-          "id": "jugular-notch",
-          "label": "頚切痕"
+          "id": "bipartite-zygomatic-bone",
+          "label": "二分頬骨"
         },
         {
-          "id": "sternal-angle",
-          "label": "胸骨角"
+          "id": "lumbar-rib",
+          "label": "腰肋"
         }
       ],
-      "answer": "sternal-angle",
-      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
-      "wrong": "頚切痕は、胸骨柄の上の縁の、中央のくぼみです。",
+      "answer": "bipartite-zygomatic-bone",
+      "why": "上下2つに分かれた頬骨が、二分頬骨です。",
+      "wrong": "腰肋は、第1腰椎に付く、小さな肋骨です。",
       "scope": "single",
-      "view": "front",
-      "bone": "sternum",
+      "bone": "zygomatic-bone",
+      "view": "right",
+      "together": [],
       "glow": [
-        "sternal-angle"
+        "bipartite-zygomatic-bone"
       ]
     },
     {

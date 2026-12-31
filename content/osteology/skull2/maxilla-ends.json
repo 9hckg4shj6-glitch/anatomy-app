@@ -1,0 +1,410 @@
+{
+  "id": "maxilla-ends",
+  "bones": [
+    "skull",
+    "palatine-bone"
+  ],
+  "revision": 1,
+  "boneId": "maxilla",
+  "title": "上顎骨の前と後ろの端、口蓋骨の縦の板",
+  "minutes": 7,
+  "summary": "前鼻棘・切歯骨・上顎結節・垂直板",
+  "goal": "上顎骨の前と後ろの端の目印と、L字の口蓋骨の形が分かる",
+  "targetIds": [
+    "anterior-nasal-spine",
+    "incisive-bone",
+    "perpendicular-plate-of-palatine-bone"
+  ],
+  "contextIds": [
+    "alveolar-process",
+    "canine-fossa",
+    "horizontal-plate-of-palatine-bone",
+    "zygomaticofacial-foramen",
+    "optic-canal",
+    "infra-orbital-groove",
+    "maxillary-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頬骨顔面孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        },
+        {
+          "id": "zygomaticofacial-foramen",
+          "label": "頬骨顔面孔"
+        },
+        {
+          "id": "infra-orbital-groove",
+          "label": "眼窩下溝"
+        }
+      ],
+      "answer": "zygomaticofacial-foramen",
+      "why": "頬骨の外の面の、小さな孔が、頬骨顔面孔です。",
+      "wrong": "眼窩下溝は、眼窩の床を、前へ走る溝です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "front",
+      "closeUp": [
+        "zygomaticofacial-foramen",
+        "infra-orbital-foramen",
+        "frontal-process-of-zygomatic-bone"
+      ],
+      "together": [],
+      "glow": [
+        "zygomaticofacial-foramen"
+      ]
+    },
+    {
+      "id": "anterior-nasal-spine",
+      "kind": "landmark",
+      "targetId": "anterior-nasal-spine",
+      "title": "目印1　前鼻棘",
+      "cue": "鼻の入り口の下の、とがった突起が「前鼻棘」です。鼻の軟骨が付きます。",
+      "memo": "前が前鼻棘、口の天井の奥が後鼻棘です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "anterior-nasal-spine",
+        "canine-fossa",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "anterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "incisive-bone",
+      "kind": "landmark",
+      "targetId": "incisive-bone",
+      "title": "目印2　切歯骨",
+      "cue": "上の前歯4本を植える部分が「切歯骨」です。生まれる前は、別の骨です。",
+      "memo": "切歯を植えるから、切歯骨です。",
+      "more": [
+        "大人では上顎骨と1つになり、境目はほとんど見えません。3Dでは、その場所を光らせています。",
+        "ほかの多くの動物では、大人でも別の骨のままです。"
+      ],
+      "scope": "single",
+      "view": "underBack",
+      "closeUp": [
+        "incisive-bone",
+        "canine-fossa"
+      ],
+      "glow": [
+        "incisive-bone"
+      ]
+    },
+    {
+      "id": "q-anterior-nasal-spine",
+      "kind": "question",
+      "label": "前鼻棘",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "incisive-bone",
+          "label": "切歯骨"
+        },
+        {
+          "id": "alveolar-process",
+          "label": "歯槽突起"
+        },
+        {
+          "id": "anterior-nasal-spine",
+          "label": "前鼻棘"
+        }
+      ],
+      "answer": "anterior-nasal-spine",
+      "why": "鼻の入り口の下の、とがった突起が、前鼻棘です。",
+      "wrong": "切歯骨は、上の前歯4本を植える部分です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-nasal-spine",
+        "canine-fossa",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "anterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-incisive-bone",
+      "kind": "question",
+      "label": "切歯骨",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-nasal-spine",
+          "label": "前鼻棘"
+        },
+        {
+          "id": "alveolar-process",
+          "label": "歯槽突起"
+        },
+        {
+          "id": "incisive-bone",
+          "label": "切歯骨"
+        }
+      ],
+      "answer": "incisive-bone",
+      "why": "上の前歯4本を植える部分が、切歯骨です。",
+      "wrong": "前鼻棘は、鼻の入り口の下の、とがった突起です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "incisive-bone",
+        "canine-fossa"
+      ],
+      "glow": [
+        "incisive-bone"
+      ]
+    },
+    {
+      "id": "f-cleft",
+      "kind": "question",
+      "label": "あごの裂け目",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "生まれつきの、あごの裂け目が多い所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "切歯骨の境"
+        },
+        {
+          "id": "b",
+          "label": "奥歯の後ろ"
+        },
+        {
+          "id": "c",
+          "label": "頬骨の下"
+        }
+      ],
+      "answer": "a",
+      "why": "切歯骨と上顎骨が、つながらずに残ることがあります。",
+      "wrong": "生まれる前に、2つの骨がつながる境です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "incisive-bone",
+        "canine-fossa"
+      ],
+      "glow": [
+        "incisive-bone"
+      ]
+    },
+    {
+      "id": "s-tuberosity",
+      "kind": "shape",
+      "title": "後ろの端の「上顎結節」",
+      "cue": "いちばん奥の歯の後ろの、丸い高まりを「上顎結節」といいます。奥歯へ行く神経と血管が入ります。",
+      "more": [
+        "3Dでは、奥の歯の根のかげに、半分かくれて見えます。"
+      ],
+      "words": [
+        "maxillary-tuberosity"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "maxillary-tuberosity"
+      ],
+      "glow": [
+        "maxillary-tuberosity"
+      ]
+    },
+    {
+      "id": "perpendicular-plate-of-palatine-bone",
+      "kind": "landmark",
+      "targetId": "perpendicular-plate-of-palatine-bone",
+      "title": "目印3　垂直板",
+      "cue": "口蓋骨の、縦の板が「垂直板」です。鼻の奥の、外側の壁です。",
+      "memo": "水平板と垂直板で、L字の形です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "palatine-bone",
+      "glow": [
+        "perpendicular-plate-of-palatine-bone"
+      ]
+    },
+    {
+      "id": "q-perpendicular-plate-of-palatine-bone",
+      "kind": "question",
+      "label": "垂直板",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "perpendicular-plate-of-palatine-bone",
+          "label": "垂直板"
+        },
+        {
+          "id": "incisive-bone",
+          "label": "切歯骨"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        }
+      ],
+      "answer": "perpendicular-plate-of-palatine-bone",
+      "why": "口蓋骨の、縦の板が、垂直板です。",
+      "wrong": "切歯骨は、上の前歯4本を植える部分です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "palatine-bone",
+      "glow": [
+        "perpendicular-plate-of-palatine-bone"
+      ]
+    },
+    {
+      "id": "f-l",
+      "kind": "question",
+      "label": "L字の骨",
+      "title": "考えてみよう",
+      "cue": "左から見ています。",
+      "question": "水平板と垂直板をもつ、L字の骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "鋤骨"
+        },
+        {
+          "id": "b",
+          "label": "口蓋骨"
+        },
+        {
+          "id": "c",
+          "label": "涙骨"
+        }
+      ],
+      "answer": "b",
+      "why": "口蓋骨です。口の天井の後ろと、鼻の壁をつくります。",
+      "wrong": "鋤骨は、鼻のまん中の仕切りの骨です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "palatine-bone",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "anterior-nasal-spine",
+        "canine-fossa",
+        "infra-orbital-foramen"
+      ],
+      "glow": [],
+      "checks": [
+        "find-anterior-nasal-spine",
+        "name-incisive-bone",
+        "find-perpendicular-plate-of-palatine-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上顎骨の前の端に前鼻棘と切歯骨、後ろの端に上顎結節。口蓋骨は、水平板と垂直板のL字。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "anterior-nasal-spine",
+        "canine-fossa",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "anterior-nasal-spine",
+        "incisive-bone"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-nasal-spine",
+      "kind": "point",
+      "targetId": "anterior-nasal-spine",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "left"
+      ],
+      "closeUp": [
+        "anterior-nasal-spine",
+        "canine-fossa",
+        "infra-orbital-foramen"
+      ],
+      "hint": "さがすのは、鼻の入り口の下の、とがった突起です。",
+      "feedback": "鼻の入り口の下の、とがった突起が、前鼻棘です。",
+      "confusions": {
+        "incisive-bone": "そこは切歯骨です。前鼻棘は、鼻の入り口の下の、とがった突起です。",
+        "alveolar-process": "そこは歯槽突起です。前鼻棘は、鼻の入り口の下の、とがった突起です。"
+      },
+      "generic": "前鼻棘は、鼻の入り口の下の、とがった突起です。"
+    },
+    {
+      "id": "name-incisive-bone",
+      "kind": "locate",
+      "targetId": "incisive-bone",
+      "view": "back",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "incisive-bone",
+        "canine-fossa"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上の前歯4本を植える部分です。",
+      "feedback": "上の前歯4本を植える部分が、切歯骨です。",
+      "choices": [
+        "anterior-nasal-spine",
+        "incisive-bone",
+        "alveolar-process"
+      ],
+      "confusions": {
+        "anterior-nasal-spine": "前鼻棘は、鼻の入り口の下の、とがった突起です。光っているのは、上の前歯4本を植える部分です。",
+        "alveolar-process": "歯槽突起は、歯を植える、下のふちです。光っているのは、上の前歯4本を植える部分です。"
+      },
+      "generic": "切歯骨は、上の前歯4本を植える部分です。"
+    },
+    {
+      "id": "find-perpendicular-plate-of-palatine-bone",
+      "kind": "point",
+      "targetId": "perpendicular-plate-of-palatine-bone",
+      "view": "left",
+      "practiceViews": [
+        "right",
+        "frontRight"
+      ],
+      "hint": "さがすのは、口蓋骨の、縦の板です。",
+      "feedback": "口蓋骨の、縦の板が、垂直板です。",
+      "confusions": {
+        "horizontal-plate-of-palatine-bone": "そこは水平板です。垂直板は、口蓋骨の、縦の板です。"
+      },
+      "generic": "垂直板は、口蓋骨の、縦の板です。"
+    }
+  ]
+}

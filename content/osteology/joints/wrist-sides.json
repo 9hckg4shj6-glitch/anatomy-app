@@ -1,0 +1,355 @@
+{
+  "id": "joint-wrist-sides",
+  "primer": true,
+  "bones": [
+    "sternum"
+  ],
+  "together": [
+    "radius",
+    "ulna",
+    "metacarpals",
+    "radial-collateral-ligament-of-wrist-joint",
+    "ulnar-collateral-ligament-of-wrist-joint",
+    "dorsal-radiocarpal-ligament",
+    "radiate-carpal-ligament"
+  ],
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手首を囲む、4つの靱帯",
+  "minutes": 7,
+  "summary": "橈側手根側副靱帯・尺側手根側副靱帯・背側橈骨手根靱帯・放線状手根靱帯",
+  "goal": "手首の親指側・小指側・甲の側・手のひらの側の靱帯が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "carpal-bones",
+    "radius",
+    "ulna",
+    "metacarpals",
+    "radial-collateral-ligament-of-wrist-joint",
+    "ulnar-collateral-ligament-of-wrist-joint",
+    "dorsal-radiocarpal-ligament",
+    "radiate-carpal-ligament",
+    "interclavicular-ligament",
+    "acromioclavicular-ligament",
+    "coracoacromial-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：鎖骨間靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acromioclavicular-ligament",
+          "label": "肩鎖靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "interclavicular-ligament",
+          "label": "鎖骨間靱帯"
+        }
+      ],
+      "answer": "interclavicular-ligament",
+      "why": "左右の鎖骨をつなぐ靱帯が、鎖骨間靱帯です。",
+      "wrong": "肩鎖靱帯は、肩峰と鎖骨の間の靱帯です。",
+      "scope": "single",
+      "bone": "sternum",
+      "view": "above",
+      "focus": [
+        "sternoclavicular-joint",
+        "interclavicular-ligament"
+      ],
+      "zoom": 1.5,
+      "together": [
+        "clavicle",
+        "interclavicular-ligament"
+      ],
+      "glow": [
+        "interclavicular-ligament"
+      ]
+    },
+    {
+      "id": "radial-collateral-ligament-of-wrist-joint",
+      "kind": "landmark",
+      "targetId": "radial-collateral-ligament-of-wrist-joint",
+      "title": "橈側手根側副靱帯",
+      "cue": "橈骨から、舟状骨へ張るのが「橈側手根側副靱帯」です。親指の側です。",
+      "memo": "橈骨の側だから、橈側です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "radial-collateral-ligament-of-wrist-joint"
+      ]
+    },
+    {
+      "id": "ulnar-collateral-ligament-of-wrist-joint",
+      "kind": "landmark",
+      "targetId": "ulnar-collateral-ligament-of-wrist-joint",
+      "title": "尺側手根側副靱帯",
+      "cue": "尺骨から、三角骨へ張るのが「尺側手根側副靱帯」です。小指の側です。",
+      "memo": "尺骨の側だから、尺側です。",
+      "scope": "single",
+      "view": "left",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "ulnar-collateral-ligament-of-wrist-joint"
+      ]
+    },
+    {
+      "id": "q-radial-collateral-ligament-of-wrist-joint",
+      "kind": "question",
+      "label": "橈側手根側副靱帯",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ulnar-collateral-ligament-of-wrist-joint",
+          "label": "尺側手根側副靱帯"
+        },
+        {
+          "id": "radial-collateral-ligament-of-wrist-joint",
+          "label": "橈側手根側副靱帯"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "radial-collateral-ligament-of-wrist-joint",
+      "why": "親指の側の、手首の靱帯が、橈側手根側副靱帯です。",
+      "wrong": "尺側手根側副靱帯は、小指の側の、手首の靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "radial-collateral-ligament-of-wrist-joint"
+      ]
+    },
+    {
+      "id": "q-ulnar-collateral-ligament-of-wrist-joint",
+      "kind": "question",
+      "label": "尺側手根側副靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ulnar-collateral-ligament-of-wrist-joint",
+          "label": "尺側手根側副靱帯"
+        },
+        {
+          "id": "radial-collateral-ligament-of-wrist-joint",
+          "label": "橈側手根側副靱帯"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "ulnar-collateral-ligament-of-wrist-joint",
+      "why": "小指の側の、手首の靱帯が、尺側手根側副靱帯です。",
+      "wrong": "橈側手根側副靱帯は、親指の側の、手首の靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "ulnar-collateral-ligament-of-wrist-joint"
+      ]
+    },
+    {
+      "id": "f-bend",
+      "kind": "question",
+      "label": "手首を曲げる側",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "小指の側へ曲げると、張る靱帯は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "どちらも"
+        },
+        {
+          "id": "b",
+          "label": "親指の側"
+        },
+        {
+          "id": "c",
+          "label": "小指の側"
+        }
+      ],
+      "answer": "b",
+      "why": "反対の、親指の側の靱帯が張って止めます。",
+      "wrong": "曲げた側の靱帯は、ゆるみます。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": []
+    },
+    {
+      "id": "dorsal-radiocarpal-ligament",
+      "kind": "landmark",
+      "targetId": "dorsal-radiocarpal-ligament",
+      "title": "背側橈骨手根靱帯",
+      "cue": "甲の側で、橈骨から斜めに張るのが「背側橈骨手根靱帯」です。",
+      "memo": "背側は、手の甲の側です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-radiocarpal-ligament"
+      ]
+    },
+    {
+      "id": "radiate-carpal-ligament",
+      "kind": "landmark",
+      "targetId": "radiate-carpal-ligament",
+      "title": "放線状手根靱帯",
+      "cue": "手のひらの側で、有頭骨から広がるのが「放線状手根靱帯」です。",
+      "memo": "有頭骨が、まん中です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "radiate-carpal-ligament"
+      ]
+    },
+    {
+      "id": "q-dorsal-radiocarpal-ligament",
+      "kind": "question",
+      "label": "背側橈骨手根靱帯",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "dorsal-radiocarpal-ligament",
+          "label": "背側橈骨手根靱帯"
+        },
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        }
+      ],
+      "answer": "dorsal-radiocarpal-ligament",
+      "why": "甲の側の、橈骨からの靱帯が、背側橈骨手根靱帯です。",
+      "wrong": "放線状手根靱帯は、有頭骨から、まわりへ広がる靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-radiocarpal-ligament"
+      ]
+    },
+    {
+      "id": "q-radiate-carpal-ligament",
+      "kind": "question",
+      "label": "放線状手根靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-radiocarpal-ligament",
+          "label": "背側橈骨手根靱帯"
+        },
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "radiate-carpal-ligament",
+      "why": "有頭骨から、まわりへ広がる靱帯が、放線状手根靱帯です。",
+      "wrong": "背側橈骨手根靱帯は、甲の側の、橈骨からの靱帯です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "radiate-carpal-ligament"
+      ]
+    },
+    {
+      "id": "f-turn",
+      "kind": "question",
+      "label": "手がついていく骨",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "前腕を回すと、手がついていく骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上腕骨"
+        },
+        {
+          "id": "b",
+          "label": "尺骨"
+        },
+        {
+          "id": "c",
+          "label": "橈骨"
+        }
+      ],
+      "answer": "c",
+      "why": "靱帯が橈骨と手根骨を結ぶので、一緒に回ります。",
+      "wrong": "尺骨は、前腕を回してもあまり動きません。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指の側が橈側、小指の側が尺側の側副靱帯。甲の側は橈骨から斜め、手のひらの側は有頭骨から放線状。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "radial-collateral-ligament-of-wrist-joint",
+        "ulnar-collateral-ligament-of-wrist-joint",
+        "dorsal-radiocarpal-ligament",
+        "radiate-carpal-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

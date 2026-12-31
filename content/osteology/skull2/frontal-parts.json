@@ -1,0 +1,559 @@
+{
+  "id": "frontal-parts",
+  "bones": [
+    "frontal-bone",
+    "zygomatic-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "前頭骨の部分と、眼の外側の柱",
+  "minutes": 8,
+  "summary": "前頭鱗・眼窩部・頬骨突起・前頭突起・前頭切痕",
+  "goal": "前頭骨がひたいと眼窩の天井をつくり、眼の外側で頬骨とつながることが分かる",
+  "targetIds": [
+    "squamous-part-of-frontal-bone",
+    "orbital-part-of-frontal-bone",
+    "zygomatic-process-of-frontal-bone",
+    "frontal-process-of-zygomatic-bone",
+    "frontal-notch"
+  ],
+  "contextIds": [
+    "supra-orbital-margin",
+    "supra-orbital-foramen",
+    "highest-nuchal-line",
+    "condylar-canal",
+    "mastoid-process"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：最上項線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-canal",
+          "label": "顆管"
+        },
+        {
+          "id": "highest-nuchal-line",
+          "label": "最上項線"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        }
+      ],
+      "answer": "highest-nuchal-line",
+      "why": "上項線の上の、かすかな線が、最上項線です。",
+      "wrong": "顆管は、後頭顆の、すぐ後ろの管です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "backRight",
+      "closeUp": [
+        "superior-nuchal-line",
+        "highest-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "together": [],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      },
+      "glow": [
+        "highest-nuchal-line"
+      ]
+    },
+    {
+      "id": "squamous-part-of-frontal-bone",
+      "kind": "landmark",
+      "targetId": "squamous-part-of-frontal-bone",
+      "title": "目印1　前頭鱗",
+      "cue": "ひたいをつくる、大きな板が「前頭鱗」です。",
+      "memo": "うろこ（鱗）のような、平たい板です。",
+      "touch": "ひたい全体に、手のひらを当ててみましょう。",
+      "more": [
+        "下のほうの中に、空気の入る前頭洞があります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "squamous-part-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "orbital-part-of-frontal-bone",
+      "kind": "landmark",
+      "targetId": "orbital-part-of-frontal-bone",
+      "title": "目印2　眼窩部",
+      "cue": "眼窩の天井の、うすい板が「眼窩部」です。上には、脳がのります。",
+      "memo": "眼窩の、屋根の部分です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "orbital-part-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "q-squamous-part-of-frontal-bone",
+      "kind": "question",
+      "label": "前頭鱗",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-frontal-bone",
+          "label": "前頭鱗"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "orbital-part-of-frontal-bone",
+          "label": "眼窩部"
+        }
+      ],
+      "answer": "squamous-part-of-frontal-bone",
+      "why": "ひたいをつくる、大きな板が、前頭鱗です。",
+      "wrong": "眼窩部は、眼窩の天井をつくる、うすい板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "squamous-part-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "q-orbital-part-of-frontal-bone",
+      "kind": "question",
+      "label": "眼窩部",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-frontal-bone",
+          "label": "前頭鱗"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "orbital-part-of-frontal-bone",
+          "label": "眼窩部"
+        }
+      ],
+      "answer": "orbital-part-of-frontal-bone",
+      "why": "眼窩の天井をつくる、うすい板が、眼窩部です。",
+      "wrong": "前頭鱗は、ひたいをつくる、大きな板です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "orbital-part-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "f-lobe",
+      "kind": "question",
+      "label": "眼窩部の上",
+      "title": "考えてみよう",
+      "cue": "下から見ています。",
+      "question": "眼窩部の上に、のっているのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前頭葉"
+        },
+        {
+          "id": "b",
+          "label": "側頭葉"
+        },
+        {
+          "id": "c",
+          "label": "小脳"
+        }
+      ],
+      "answer": "a",
+      "why": "前頭葉です。眼窩部は、前頭蓋窩の床になります。",
+      "wrong": "側頭葉は、中頭蓋窩にのります。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "orbital-part-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "zygomatic-process-of-frontal-bone",
+      "kind": "landmark",
+      "targetId": "zygomatic-process-of-frontal-bone",
+      "title": "目印3　頬骨突起",
+      "cue": "前頭骨から、眼の外側へ下りるのが「頬骨突起」です。",
+      "memo": "頬骨へ向かうから、頬骨突起です。",
+      "touch": "まゆの外の端の、骨の角をさわりましょう。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "zygomatic-process-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "frontal-process-of-zygomatic-bone",
+      "kind": "landmark",
+      "targetId": "frontal-process-of-zygomatic-bone",
+      "title": "目印4　前頭突起",
+      "cue": "頬骨から、上へのびるのが「前頭突起」です。2つで、眼窩の外のふちをつくります。",
+      "memo": "前頭骨へ向かうから、前頭突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "frontal-process-of-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "q-zygomatic-process-of-frontal-bone",
+      "kind": "question",
+      "label": "頬骨突起",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-frontal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "frontal-process-of-zygomatic-bone",
+          "label": "前頭突起"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        }
+      ],
+      "answer": "zygomatic-process-of-frontal-bone",
+      "why": "前頭骨から、眼の外側へ下りる突起が、頬骨突起です。",
+      "wrong": "前頭突起は、頬骨から、眼の外側へ上がる突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "zygomatic-process-of-frontal-bone"
+      ]
+    },
+    {
+      "id": "q-frontal-process-of-zygomatic-bone",
+      "kind": "question",
+      "label": "前頭突起",
+      "title": "もう1つ思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-frontal-bone",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "frontal-process-of-zygomatic-bone",
+          "label": "前頭突起"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        }
+      ],
+      "answer": "frontal-process-of-zygomatic-bone",
+      "why": "頬骨から、眼の外側へ上がる突起が、前頭突起です。",
+      "wrong": "頬骨突起は、前頭骨から、眼の外側へ下りる突起です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "frontal-process-of-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "f-side",
+      "kind": "question",
+      "label": "外のふちの位置",
+      "title": "考えてみよう",
+      "cue": "右前から見ています。",
+      "question": "眼窩の外のふちは、内のふちより？",
+      "options": [
+        {
+          "id": "a",
+          "label": "同じ位置"
+        },
+        {
+          "id": "b",
+          "label": "前にある"
+        },
+        {
+          "id": "c",
+          "label": "後ろにある"
+        }
+      ],
+      "answer": "c",
+      "why": "約2cm後ろにあるので、横がよく見えます。",
+      "wrong": "前にあると、横が見えにくくなります。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "glow": []
+    },
+    {
+      "id": "frontal-notch",
+      "kind": "landmark",
+      "targetId": "frontal-notch",
+      "title": "目印5　前頭切痕",
+      "cue": "眼窩上孔のすぐ内側の、小さな切れこみが「前頭切痕」です。",
+      "memo": "ひたいへ上がる神経の、切れこみです。",
+      "more": [
+        "滑車上神経と動脈が通ります。孔になっている人もいます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "frontal-notch",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "frontal-notch"
+      ]
+    },
+    {
+      "id": "q-frontal-notch",
+      "kind": "question",
+      "label": "前頭切痕",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-process-of-zygomatic-bone",
+          "label": "前頭突起"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "frontal-notch",
+          "label": "前頭切痕"
+        }
+      ],
+      "answer": "frontal-notch",
+      "why": "眼窩上孔のすぐ内側の、切れこみが、前頭切痕です。",
+      "wrong": "前頭突起は、頬骨から、眼の外側へ上がる突起です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "frontal-notch",
+        "supra-orbital-margin"
+      ],
+      "glow": [
+        "frontal-notch"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-squamous-part-of-frontal-bone",
+        "find-orbital-part-of-frontal-bone",
+        "find-zygomatic-process-of-frontal-bone",
+        "name-frontal-process-of-zygomatic-bone",
+        "find-frontal-notch"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前頭骨は、ひたいの前頭鱗と、眼窩の屋根の眼窩部。眼の外側で、頬骨突起と前頭突起がつながる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "squamous-part-of-frontal-bone",
+        "orbital-part-of-frontal-bone",
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "frontal-notch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-squamous-part-of-frontal-bone",
+      "kind": "point",
+      "targetId": "squamous-part-of-frontal-bone",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "above"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、ひたいをつくる、大きな板です。",
+      "feedback": "ひたいをつくる、大きな板が、前頭鱗です。",
+      "confusions": {
+        "orbital-part-of-frontal-bone": "そこは眼窩部です。前頭鱗は、ひたいをつくる、大きな板です。",
+        "zygomatic-process-of-frontal-bone": "そこは頬骨突起です。前頭鱗は、ひたいをつくる、大きな板です。"
+      },
+      "generic": "前頭鱗は、ひたいをつくる、大きな板です。"
+    },
+    {
+      "id": "find-orbital-part-of-frontal-bone",
+      "kind": "point",
+      "targetId": "orbital-part-of-frontal-bone",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "infra-orbital-margin"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、眼窩の天井をつくる、うすい板です。",
+      "feedback": "眼窩の天井をつくる、うすい板が、眼窩部です。",
+      "confusions": {
+        "squamous-part-of-frontal-bone": "そこは前頭鱗です。眼窩部は、眼窩の天井をつくる、うすい板です。",
+        "zygomatic-process-of-frontal-bone": "そこは頬骨突起です。眼窩部は、眼窩の天井をつくる、うすい板です。"
+      },
+      "generic": "眼窩部は、眼窩の天井をつくる、うすい板です。"
+    },
+    {
+      "id": "find-zygomatic-process-of-frontal-bone",
+      "kind": "point",
+      "targetId": "zygomatic-process-of-frontal-bone",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、前頭骨から、眼の外側へ下りる突起です。",
+      "feedback": "前頭骨から、眼の外側へ下りる突起が、頬骨突起です。",
+      "confusions": {
+        "squamous-part-of-frontal-bone": "そこは前頭鱗です。頬骨突起は、前頭骨から、眼の外側へ下りる突起です。",
+        "orbital-part-of-frontal-bone": "そこは眼窩部です。頬骨突起は、前頭骨から、眼の外側へ下りる突起です。"
+      },
+      "generic": "頬骨突起は、前頭骨から、眼の外側へ下りる突起です。"
+    },
+    {
+      "id": "name-frontal-process-of-zygomatic-bone",
+      "kind": "locate",
+      "targetId": "frontal-process-of-zygomatic-bone",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "front"
+      ],
+      "closeUp": [
+        "zygomatic-process-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone",
+        "supra-orbital-margin"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頬骨から、眼の外側へ上がる突起です。",
+      "feedback": "頬骨から、眼の外側へ上がる突起が、前頭突起です。",
+      "choices": [
+        "orbital-part-of-frontal-bone",
+        "squamous-part-of-frontal-bone",
+        "frontal-process-of-zygomatic-bone"
+      ],
+      "confusions": {
+        "squamous-part-of-frontal-bone": "前頭鱗は、ひたいをつくる、大きな板です。光っているのは、頬骨から、眼の外側へ上がる突起です。",
+        "orbital-part-of-frontal-bone": "眼窩部は、眼窩の天井をつくる、うすい板です。光っているのは、頬骨から、眼の外側へ上がる突起です。"
+      },
+      "generic": "前頭突起は、頬骨から、眼の外側へ上がる突起です。"
+    },
+    {
+      "id": "find-frontal-notch",
+      "kind": "point",
+      "targetId": "frontal-notch",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "closeUp": [
+        "supra-orbital-foramen",
+        "frontal-notch",
+        "supra-orbital-margin"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、眼窩上孔のすぐ内側の、切れこみです。",
+      "feedback": "眼窩上孔のすぐ内側の、切れこみが、前頭切痕です。",
+      "confusions": {
+        "squamous-part-of-frontal-bone": "そこは前頭鱗です。前頭切痕は、眼窩上孔のすぐ内側の、切れこみです。",
+        "orbital-part-of-frontal-bone": "そこは眼窩部です。前頭切痕は、眼窩上孔のすぐ内側の、切れこみです。"
+      },
+      "generic": "前頭切痕は、眼窩上孔のすぐ内側の、切れこみです。"
+    }
+  ]
+}

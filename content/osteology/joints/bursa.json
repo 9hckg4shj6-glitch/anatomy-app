@@ -1,0 +1,363 @@
+{
+  "id": "joint-bursa",
+  "primer": true,
+  "bones": [
+    "metacarpals",
+    "tibia"
+  ],
+  "together": [
+    "humerus",
+    "radius",
+    "subcutaneous-olecranon-bursa",
+    "subtendinous-bursa-of-triceps-brachii"
+  ],
+  "revision": 1,
+  "boneId": "ulna",
+  "title": "皮膚や腱と、骨の間の袋",
+  "minutes": 7,
+  "summary": "肘頭皮下包・上腕三頭筋腱下包・膝蓋下皮下包",
+  "goal": "滑液包が何のためにあり、なぜはれるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "annular-ligament-of-radius",
+    "patellar-ligament",
+    "ulna",
+    "humerus",
+    "radius",
+    "subcutaneous-olecranon-bursa",
+    "subtendinous-bursa-of-triceps-brachii",
+    "sesamoid-bones-of-hand",
+    "metacarpophalangeal-joints",
+    "deep-transverse-metacarpal-ligament",
+    "subcutaneous-infrapatellar-bursa"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：種子骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "sesamoid-bones-of-hand",
+          "label": "種子骨"
+        },
+        {
+          "id": "deep-transverse-metacarpal-ligament",
+          "label": "深横中手靱帯"
+        }
+      ],
+      "answer": "sesamoid-bones-of-hand",
+      "why": "親指の付け根の、2つの小さな骨が、種子骨です。",
+      "wrong": "深横中手靱帯は、中手骨の頭を、横につなぐ靱帯です。",
+      "scope": "single",
+      "bone": "metacarpals",
+      "view": "frontRight",
+      "focus": [
+        "first-metacarpal"
+      ],
+      "together": [
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand",
+        "collateral-ligaments-of-metacarpophalangeal-joints",
+        "deep-transverse-metacarpal-ligament",
+        "sesamoid-bones-of-hand"
+      ],
+      "glow": [
+        "sesamoid-bones-of-hand"
+      ]
+    },
+    {
+      "id": "s-what",
+      "kind": "shape",
+      "title": "滑液包とは",
+      "cue": "皮膚や腱が、骨の上ですべる所に、うすい袋があります。「滑液包」といい、中に少しの液が入ります。",
+      "more": [
+        "3Dでは、見やすい厚さで示しています。ふだんは、つぶれた平たい袋です。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subcutaneous-olecranon-bursa"
+      ]
+    },
+    {
+      "id": "subcutaneous-olecranon-bursa",
+      "kind": "landmark",
+      "targetId": "subcutaneous-olecranon-bursa",
+      "title": "肘頭皮下包",
+      "cue": "肘頭と、皮膚の間の袋が「肘頭皮下包」です。",
+      "memo": "皮膚の下だから、皮下包です。",
+      "touch": "肘の先の皮膚をつまみ、すべるのを確かめましょう。",
+      "more": [
+        "肘をよくつく人で、はれることがあります（滑液包炎）。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subcutaneous-olecranon-bursa"
+      ]
+    },
+    {
+      "id": "subtendinous-bursa-of-triceps-brachii",
+      "kind": "landmark",
+      "targetId": "subtendinous-bursa-of-triceps-brachii",
+      "title": "上腕三頭筋腱下包",
+      "cue": "上腕三頭筋の腱と、骨の間の袋が「上腕三頭筋腱下包」です。",
+      "memo": "腱の下だから、腱下包です。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "humerus",
+        "radius",
+        "subtendinous-bursa-of-triceps-brachii"
+      ],
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subtendinous-bursa-of-triceps-brachii"
+      ]
+    },
+    {
+      "id": "q-subcutaneous-olecranon-bursa",
+      "kind": "question",
+      "label": "肘頭皮下包",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subtendinous-bursa-of-triceps-brachii",
+          "label": "上腕三頭筋腱下包"
+        },
+        {
+          "id": "subcutaneous-olecranon-bursa",
+          "label": "肘頭皮下包"
+        },
+        {
+          "id": "annular-ligament-of-radius",
+          "label": "橈骨輪状靱帯"
+        }
+      ],
+      "answer": "subcutaneous-olecranon-bursa",
+      "why": "肘頭と皮膚の間の袋が、肘頭皮下包です。",
+      "wrong": "上腕三頭筋腱下包は、三頭筋の腱と、骨の間の袋です。",
+      "scope": "single",
+      "view": "left",
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subcutaneous-olecranon-bursa"
+      ]
+    },
+    {
+      "id": "q-subtendinous-bursa-of-triceps-brachii",
+      "kind": "question",
+      "label": "上腕三頭筋腱下包",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subcutaneous-olecranon-bursa",
+          "label": "肘頭皮下包"
+        },
+        {
+          "id": "annular-ligament-of-radius",
+          "label": "橈骨輪状靱帯"
+        },
+        {
+          "id": "subtendinous-bursa-of-triceps-brachii",
+          "label": "上腕三頭筋腱下包"
+        }
+      ],
+      "answer": "subtendinous-bursa-of-triceps-brachii",
+      "why": "三頭筋の腱と、骨の間の袋が、上腕三頭筋腱下包です。",
+      "wrong": "肘頭皮下包は、肘頭と皮膚の間の袋です。",
+      "scope": "single",
+      "view": "backLeft",
+      "together": [
+        "humerus",
+        "radius",
+        "subtendinous-bursa-of-triceps-brachii"
+      ],
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subtendinous-bursa-of-triceps-brachii"
+      ]
+    },
+    {
+      "id": "f-role",
+      "kind": "question",
+      "label": "滑液包の役目",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "滑液包の、おもな役目は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨をつくる"
+        },
+        {
+          "id": "b",
+          "label": "すべりを助ける"
+        },
+        {
+          "id": "c",
+          "label": "血をためる"
+        }
+      ],
+      "answer": "b",
+      "why": "皮膚や腱が、骨とこすれるのを防ぎます。",
+      "wrong": "中に入るのは、少しの液だけです。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subcutaneous-olecranon-bursa"
+      ]
+    },
+    {
+      "id": "subcutaneous-infrapatellar-bursa",
+      "kind": "landmark",
+      "targetId": "subcutaneous-infrapatellar-bursa",
+      "title": "膝蓋下皮下包",
+      "cue": "脛骨粗面と、皮膚の間の袋が「膝蓋下皮下包」です。",
+      "memo": "膝蓋骨の下の、皮膚の下です。",
+      "more": [
+        "ひざまずく仕事で、はれることがあります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "bone": "tibia",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "patellar-ligament",
+        "subcutaneous-infrapatellar-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "subcutaneous-infrapatellar-bursa"
+      ]
+    },
+    {
+      "id": "q-subcutaneous-infrapatellar-bursa",
+      "kind": "question",
+      "label": "膝蓋下皮下包",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subtendinous-bursa-of-triceps-brachii",
+          "label": "上腕三頭筋腱下包"
+        },
+        {
+          "id": "patellar-ligament",
+          "label": "膝蓋靱帯"
+        },
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        }
+      ],
+      "answer": "subcutaneous-infrapatellar-bursa",
+      "why": "脛骨粗面と皮膚の間の袋が、膝蓋下皮下包です。",
+      "wrong": "上腕三頭筋腱下包は、三頭筋の腱と、骨の間の袋です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "tibia",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "patellar-ligament",
+        "subcutaneous-infrapatellar-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "subcutaneous-infrapatellar-bursa"
+      ]
+    },
+    {
+      "id": "f-kneel",
+      "kind": "question",
+      "label": "ひざまずくと",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "ひざまずくと、床に当たるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "脛骨粗面"
+        },
+        {
+          "id": "b",
+          "label": "膝の裏"
+        },
+        {
+          "id": "c",
+          "label": "大転子"
+        }
+      ],
+      "answer": "a",
+      "why": "脛骨粗面と、膝蓋骨の前で床を受けます。",
+      "wrong": "膝の前の、皮膚のすぐ下の骨です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "tibia",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "patellar-ligament",
+        "subcutaneous-infrapatellar-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "滑液包は、こすれるのを防ぐ袋。皮膚の下なら皮下包、腱の下なら腱下包。よく押す所ほど、はれやすい。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "elbow-joint"
+      ],
+      "glow": [
+        "subcutaneous-olecranon-bursa",
+        "subtendinous-bursa-of-triceps-brachii"
+      ]
+    }
+  ],
+  "checks": []
+}

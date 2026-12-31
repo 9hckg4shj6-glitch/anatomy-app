@@ -1,0 +1,509 @@
+{
+  "id": "skull-seams-back",
+  "bones": [
+    "temporal-bone",
+    "occipital-bone",
+    "parietal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "耳の後ろの縫合と、静脈の通る小さな孔",
+  "minutes": 7,
+  "summary": "頭頂乳突縫合・後頭乳突縫合・乳突孔・頭頂孔",
+  "goal": "アステリオンに集まる縫合と、頭の内と外をつなぐ静脈の孔が分かる",
+  "targetIds": [
+    "parietomastoid-suture",
+    "occipitomastoid-suture",
+    "mastoid-foramen",
+    "parietal-foramen"
+  ],
+  "contextIds": [
+    "asterion",
+    "mastoid-process",
+    "sphenosquamous-suture",
+    "sphenofrontal-suture",
+    "squamous-suture"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：蝶鱗縫合",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sphenofrontal-suture",
+          "label": "蝶前頭縫合"
+        },
+        {
+          "id": "sphenosquamous-suture",
+          "label": "蝶鱗縫合"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "sphenosquamous-suture",
+      "why": "蝶形骨と側頭骨の鱗部の間の縫合が、蝶鱗縫合です。",
+      "wrong": "蝶前頭縫合は、蝶形骨と前頭骨の間の縫合です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "together": [],
+      "glow": [
+        "sphenosquamous-suture"
+      ]
+    },
+    {
+      "id": "parietomastoid-suture",
+      "kind": "landmark",
+      "targetId": "parietomastoid-suture",
+      "title": "目印1　頭頂乳突縫合",
+      "cue": "頭頂骨と、側頭骨の乳突部の間が「頭頂乳突縫合」です。",
+      "memo": "鱗状縫合の、後ろの続きです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "parietomastoid-suture"
+      ]
+    },
+    {
+      "id": "occipitomastoid-suture",
+      "kind": "landmark",
+      "targetId": "occipitomastoid-suture",
+      "title": "目印2　後頭乳突縫合",
+      "cue": "後頭骨と、側頭骨の乳突部の間が「後頭乳突縫合」です。",
+      "memo": "ラムダ縫合の、下の続きです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "occipitomastoid-suture"
+      ]
+    },
+    {
+      "id": "q-parietomastoid-suture",
+      "kind": "question",
+      "label": "頭頂乳突縫合",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "occipitomastoid-suture",
+          "label": "後頭乳突縫合"
+        },
+        {
+          "id": "parietomastoid-suture",
+          "label": "頭頂乳突縫合"
+        }
+      ],
+      "answer": "parietomastoid-suture",
+      "why": "頭頂骨と乳突部の間の、短い縫合が、頭頂乳突縫合です。",
+      "wrong": "後頭乳突縫合は、後頭骨と乳突部の間の縫合です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "parietomastoid-suture"
+      ]
+    },
+    {
+      "id": "q-occipitomastoid-suture",
+      "kind": "question",
+      "label": "後頭乳突縫合",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "parietomastoid-suture",
+          "label": "頭頂乳突縫合"
+        },
+        {
+          "id": "occipitomastoid-suture",
+          "label": "後頭乳突縫合"
+        }
+      ],
+      "answer": "occipitomastoid-suture",
+      "why": "後頭骨と乳突部の間の縫合が、後頭乳突縫合です。",
+      "wrong": "頭頂乳突縫合は、頭頂骨と乳突部の間の、短い縫合です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "occipitomastoid-suture"
+      ]
+    },
+    {
+      "id": "f-point",
+      "kind": "question",
+      "label": "3本が会う点",
+      "title": "考えてみよう",
+      "cue": "右後ろから見ています。",
+      "question": "この2本とラムダ縫合が、会う点は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "アステリオン"
+        },
+        {
+          "id": "b",
+          "label": "ブレグマ"
+        },
+        {
+          "id": "c",
+          "label": "プテリオン"
+        }
+      ],
+      "answer": "a",
+      "why": "耳の後ろの、アステリオンです。",
+      "wrong": "プテリオンは、こめかみの点です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "occipitomastoid-suture"
+      ]
+    },
+    {
+      "id": "mastoid-foramen",
+      "kind": "landmark",
+      "targetId": "mastoid-foramen",
+      "title": "目印3　乳突孔",
+      "cue": "乳様突起の後ろの、小さな孔が「乳突孔」です。静脈が通ります。",
+      "memo": "乳突部にあくから、乳突孔です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-foramen",
+        "mastoid-process",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "mastoid-foramen"
+      ]
+    },
+    {
+      "id": "parietal-foramen",
+      "kind": "landmark",
+      "targetId": "parietal-foramen",
+      "title": "目印4　頭頂孔",
+      "cue": "矢状縫合の後ろのほうの、すぐわきの孔が「頭頂孔」です。静脈が通ります。",
+      "memo": "頭頂骨にあくから、頭頂孔です。",
+      "more": [
+        "無い人も多い孔です。日本人では、約半数にありません。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "parietal-foramen",
+        "lambda"
+      ],
+      "glow": [
+        "parietal-foramen"
+      ]
+    },
+    {
+      "id": "q-mastoid-foramen",
+      "kind": "question",
+      "label": "乳突孔",
+      "title": "すぐに思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mastoid-foramen",
+          "label": "乳突孔"
+        },
+        {
+          "id": "parietal-foramen",
+          "label": "頭頂孔"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        }
+      ],
+      "answer": "mastoid-foramen",
+      "why": "乳様突起の後ろの、小さな孔が、乳突孔です。",
+      "wrong": "頭頂孔は、矢状縫合のわきの、小さな孔です。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-foramen",
+        "mastoid-process",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "mastoid-foramen"
+      ]
+    },
+    {
+      "id": "q-parietal-foramen",
+      "kind": "question",
+      "label": "頭頂孔",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "parietal-foramen",
+          "label": "頭頂孔"
+        },
+        {
+          "id": "mastoid-foramen",
+          "label": "乳突孔"
+        }
+      ],
+      "answer": "parietal-foramen",
+      "why": "矢状縫合のわきの、小さな孔が、頭頂孔です。",
+      "wrong": "乳突孔は、乳様突起の後ろの、小さな孔です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "parietal-foramen",
+        "lambda"
+      ],
+      "glow": [
+        "parietal-foramen"
+      ]
+    },
+    {
+      "id": "f-vein",
+      "kind": "question",
+      "label": "孔の静脈の役目",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "2つの孔の静脈が、つなぐのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "右と左の耳"
+        },
+        {
+          "id": "b",
+          "label": "頭の中と外"
+        },
+        {
+          "id": "c",
+          "label": "脳と心臓"
+        }
+      ],
+      "answer": "b",
+      "why": "頭の中の静脈洞と、外の静脈をつなぎます（導出静脈）。",
+      "wrong": "骨の孔なので、頭の内側と外側の間です。",
+      "more": [
+        "頭の皮のばい菌が、この道で中へ広がることがあります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-foramen",
+        "mastoid-process",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "mastoid-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [],
+      "checks": [
+        "find-parietomastoid-suture",
+        "name-occipitomastoid-suture",
+        "find-mastoid-foramen",
+        "name-parietal-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頭頂乳突・後頭乳突・ラムダの3本が、アステリオンで会う。乳突孔と頭頂孔は、静脈の通り道。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "glow": [
+        "parietomastoid-suture",
+        "occipitomastoid-suture",
+        "parietal-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-parietomastoid-suture",
+      "kind": "point",
+      "targetId": "parietomastoid-suture",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、頭頂骨と乳突部の間の、短い縫合です。",
+      "feedback": "頭頂骨と乳突部の間の、短い縫合が、頭頂乳突縫合です。",
+      "confusions": {
+        "parietal-foramen": "そこは頭頂孔です。頭頂乳突縫合は、頭頂骨と乳突部の間の、短い縫合です。"
+      },
+      "generic": "頭頂乳突縫合は、頭頂骨と乳突部の間の、短い縫合です。"
+    },
+    {
+      "id": "name-occipitomastoid-suture",
+      "kind": "locate",
+      "targetId": "occipitomastoid-suture",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "closeUp": [
+        "asterion",
+        "mastoid-foramen",
+        "occipitomastoid-suture",
+        "parietomastoid-suture"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、後頭骨と乳突部の間の縫合です。",
+      "feedback": "後頭骨と乳突部の間の縫合が、後頭乳突縫合です。",
+      "choices": [
+        "parietal-foramen",
+        "parietomastoid-suture",
+        "occipitomastoid-suture"
+      ],
+      "confusions": {
+        "parietomastoid-suture": "頭頂乳突縫合は、頭頂骨と乳突部の間の、短い縫合です。光っているのは、後頭骨と乳突部の間の縫合です。",
+        "parietal-foramen": "頭頂孔は、矢状縫合のわきの、小さな孔です。光っているのは、後頭骨と乳突部の間の縫合です。"
+      },
+      "generic": "後頭乳突縫合は、後頭骨と乳突部の間の縫合です。"
+    },
+    {
+      "id": "find-mastoid-foramen",
+      "kind": "point",
+      "targetId": "mastoid-foramen",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "mastoid-foramen",
+        "mastoid-process",
+        "external-acoustic-opening"
+      ],
+      "hint": "さがすのは、乳様突起の後ろの、小さな孔です。",
+      "feedback": "乳様突起の後ろの、小さな孔が、乳突孔です。",
+      "confusions": {
+        "mastoid-process": "そこは乳様突起です。乳突孔は、乳様突起の後ろの、小さな孔です。"
+      },
+      "generic": "乳突孔は、乳様突起の後ろの、小さな孔です。"
+    },
+    {
+      "id": "name-parietal-foramen",
+      "kind": "locate",
+      "targetId": "parietal-foramen",
+      "view": "above",
+      "practiceViews": [
+        "back"
+      ],
+      "closeUp": [
+        "parietal-foramen",
+        "lambda"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、矢状縫合のわきの、小さな孔です。",
+      "feedback": "矢状縫合のわきの、小さな孔が、頭頂孔です。",
+      "choices": [
+        "parietomastoid-suture",
+        "parietal-foramen",
+        "occipitomastoid-suture"
+      ],
+      "confusions": {
+        "parietomastoid-suture": "頭頂乳突縫合は、頭頂骨と乳突部の間の、短い縫合です。光っているのは、矢状縫合のわきの、小さな孔です。",
+        "occipitomastoid-suture": "後頭乳突縫合は、後頭骨と乳突部の間の縫合です。光っているのは、矢状縫合のわきの、小さな孔です。"
+      },
+      "generic": "頭頂孔は、矢状縫合のわきの、小さな孔です。"
+    }
+  ]
+}

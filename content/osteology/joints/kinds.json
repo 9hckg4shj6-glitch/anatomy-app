@@ -22,29 +22,34 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：舌下腺窩",
+      "label": "前回：インカ骨",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "alveolar-part-of-mandible",
-          "label": "歯槽部"
+          "id": "interparietal-bone",
+          "label": "頭頂間骨"
         },
         {
-          "id": "sublingual-fossa",
-          "label": "舌下腺窩"
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "inca-bone",
+          "label": "インカ骨"
         }
       ],
-      "answer": "sublingual-fossa",
-      "why": "内側の、前の浅いくぼみが、舌下腺窩です。",
-      "wrong": "歯槽部は、下の歯の根がうまる、上のふちです。",
+      "answer": "inca-bone",
+      "why": "後頭鱗の上の、三角の大きな骨が、インカ骨です。",
+      "wrong": "頭頂間骨は、ラムダのすぐ下の、小さな骨です。",
       "scope": "single",
+      "bone": "skull",
       "view": "backRight",
+      "together": [],
       "glow": [
-        "sublingual-fossa"
-      ],
-      "bone": "mandible"
+        "inca-bone"
+      ]
     },
     {
       "id": "what",

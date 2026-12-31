@@ -1,0 +1,417 @@
+{
+  "id": "skull-seams",
+  "bones": [
+    "mandible",
+    "sphenoid-bone",
+    "temporal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "プテリオンに集まる、蝶形骨の縫合",
+  "minutes": 7,
+  "summary": "蝶頭頂縫合・蝶前頭縫合・蝶鱗縫合",
+  "goal": "こめかみで会う4つの骨と、その間の縫合の名前が分かる",
+  "targetIds": [
+    "sphenoparietal-suture",
+    "sphenofrontal-suture",
+    "sphenosquamous-suture"
+  ],
+  "contextIds": [
+    "squamous-suture",
+    "pterion",
+    "pterygoid-tuberosity",
+    "mandibular-foramen",
+    "lingula-of-mandible"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：翼突筋粗面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-foramen",
+          "label": "下顎孔"
+        },
+        {
+          "id": "pterygoid-tuberosity",
+          "label": "翼突筋粗面"
+        },
+        {
+          "id": "lingula-of-mandible",
+          "label": "下顎小舌"
+        }
+      ],
+      "answer": "pterygoid-tuberosity",
+      "why": "下顎角の内側の、粗い面が、翼突筋粗面です。",
+      "wrong": "下顎小舌は、下顎孔の前の、舌の形の板です。",
+      "scope": "single",
+      "bone": "mandible",
+      "view": "frontLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "together": [],
+      "glow": [
+        "pterygoid-tuberosity"
+      ]
+    },
+    {
+      "id": "sphenoparietal-suture",
+      "kind": "landmark",
+      "targetId": "sphenoparietal-suture",
+      "title": "目印1　蝶頭頂縫合",
+      "cue": "蝶形骨と頭頂骨の間の、短い縫合が「蝶頭頂縫合」です。",
+      "memo": "プテリオンのHの字の、横棒です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenoparietal-suture"
+      ]
+    },
+    {
+      "id": "sphenofrontal-suture",
+      "kind": "landmark",
+      "targetId": "sphenofrontal-suture",
+      "title": "目印2　蝶前頭縫合",
+      "cue": "蝶形骨と前頭骨の間の縫合が「蝶前頭縫合」です。",
+      "memo": "つなぐ骨の名前を、そのまま並べます。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenofrontal-suture"
+      ]
+    },
+    {
+      "id": "q-sphenoparietal-suture",
+      "kind": "question",
+      "label": "蝶頭頂縫合",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sphenofrontal-suture",
+          "label": "蝶前頭縫合"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        },
+        {
+          "id": "sphenoparietal-suture",
+          "label": "蝶頭頂縫合"
+        }
+      ],
+      "answer": "sphenoparietal-suture",
+      "why": "蝶形骨と頭頂骨の間の、短い縫合が、蝶頭頂縫合です。",
+      "wrong": "蝶前頭縫合は、蝶形骨と前頭骨の間の縫合です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenoparietal-suture"
+      ]
+    },
+    {
+      "id": "q-sphenofrontal-suture",
+      "kind": "question",
+      "label": "蝶前頭縫合",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sphenoparietal-suture",
+          "label": "蝶頭頂縫合"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        },
+        {
+          "id": "sphenofrontal-suture",
+          "label": "蝶前頭縫合"
+        }
+      ],
+      "answer": "sphenofrontal-suture",
+      "why": "蝶形骨と前頭骨の間の縫合が、蝶前頭縫合です。",
+      "wrong": "蝶頭頂縫合は、蝶形骨と頭頂骨の間の、短い縫合です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenofrontal-suture"
+      ]
+    },
+    {
+      "id": "f-four",
+      "kind": "question",
+      "label": "プテリオンの骨",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "プテリオンに、集まらない骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後頭骨"
+        },
+        {
+          "id": "b",
+          "label": "頭頂骨"
+        },
+        {
+          "id": "c",
+          "label": "側頭骨"
+        }
+      ],
+      "answer": "a",
+      "why": "集まるのは、前頭・頭頂・側頭・蝶形の4つです。",
+      "wrong": "後ろの後頭骨だけは、ここに届きません。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "sphenosquamous-suture",
+      "kind": "landmark",
+      "targetId": "sphenosquamous-suture",
+      "title": "目印3　蝶鱗縫合",
+      "cue": "蝶形骨と、側頭骨の鱗部の間が「蝶鱗縫合」です。",
+      "memo": "蝶形骨の蝶と、鱗部の鱗です。",
+      "more": [
+        "骨のふちが斜めにそがれて、重なり合います。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenosquamous-suture"
+      ]
+    },
+    {
+      "id": "q-sphenosquamous-suture",
+      "kind": "question",
+      "label": "蝶鱗縫合",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sphenofrontal-suture",
+          "label": "蝶前頭縫合"
+        },
+        {
+          "id": "sphenosquamous-suture",
+          "label": "蝶鱗縫合"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "sphenosquamous-suture",
+      "why": "蝶形骨と側頭骨の鱗部の間の縫合が、蝶鱗縫合です。",
+      "wrong": "蝶前頭縫合は、蝶形骨と前頭骨の間の縫合です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenosquamous-suture"
+      ]
+    },
+    {
+      "id": "f-inside",
+      "kind": "question",
+      "label": "縫合の内側",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "蝶頭頂縫合の、すぐ内側を走る血管は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "浅側頭動脈"
+        },
+        {
+          "id": "b",
+          "label": "中硬膜動脈"
+        },
+        {
+          "id": "c",
+          "label": "上矢状静脈洞"
+        }
+      ],
+      "answer": "b",
+      "why": "中硬膜動脈の、前の枝が走ります。",
+      "wrong": "浅側頭動脈は、骨の外を走ります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenoparietal-suture"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [],
+      "checks": [
+        "find-sphenoparietal-suture",
+        "name-sphenofrontal-suture",
+        "find-sphenosquamous-suture"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "蝶形骨は、上で頭頂骨、前で前頭骨、後ろで側頭骨とつながる。縫合の名前は、骨の名前の組み合わせ。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "glow": [
+        "sphenoparietal-suture",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-sphenoparietal-suture",
+      "kind": "point",
+      "targetId": "sphenoparietal-suture",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、蝶形骨と頭頂骨の間の、短い縫合です。",
+      "feedback": "蝶形骨と頭頂骨の間の、短い縫合が、蝶頭頂縫合です。",
+      "confusions": {
+        "sphenofrontal-suture": "そこは蝶前頭縫合です。蝶頭頂縫合は、蝶形骨と頭頂骨の間の、短い縫合です。",
+        "sphenosquamous-suture": "そこは蝶鱗縫合です。蝶頭頂縫合は、蝶形骨と頭頂骨の間の、短い縫合です。"
+      },
+      "generic": "蝶頭頂縫合は、蝶形骨と頭頂骨の間の、短い縫合です。"
+    },
+    {
+      "id": "name-sphenofrontal-suture",
+      "kind": "locate",
+      "targetId": "sphenofrontal-suture",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、蝶形骨と前頭骨の間の縫合です。",
+      "feedback": "蝶形骨と前頭骨の間の縫合が、蝶前頭縫合です。",
+      "choices": [
+        "sphenofrontal-suture",
+        "sphenoparietal-suture",
+        "sphenosquamous-suture"
+      ],
+      "confusions": {
+        "sphenoparietal-suture": "蝶頭頂縫合は、蝶形骨と頭頂骨の間の、短い縫合です。光っているのは、蝶形骨と前頭骨の間の縫合です。",
+        "sphenosquamous-suture": "蝶鱗縫合は、蝶形骨と側頭骨の鱗部の間の縫合です。光っているのは、蝶形骨と前頭骨の間の縫合です。"
+      },
+      "generic": "蝶前頭縫合は、蝶形骨と前頭骨の間の縫合です。"
+    },
+    {
+      "id": "find-sphenosquamous-suture",
+      "kind": "point",
+      "targetId": "sphenosquamous-suture",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "pterion",
+        "sphenofrontal-suture",
+        "sphenosquamous-suture"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、蝶形骨と側頭骨の鱗部の間の縫合です。",
+      "feedback": "蝶形骨と側頭骨の鱗部の間の縫合が、蝶鱗縫合です。",
+      "confusions": {
+        "sphenoparietal-suture": "そこは蝶頭頂縫合です。蝶鱗縫合は、蝶形骨と側頭骨の鱗部の間の縫合です。",
+        "sphenofrontal-suture": "そこは蝶前頭縫合です。蝶鱗縫合は、蝶形骨と側頭骨の鱗部の間の縫合です。"
+      },
+      "generic": "蝶鱗縫合は、蝶形骨と側頭骨の鱗部の間の縫合です。"
+    }
+  ]
+}

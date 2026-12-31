@@ -1,0 +1,367 @@
+{
+  "id": "whole-variants",
+  "bones": [
+    "sternum",
+    "first-lumbar-vertebra",
+    "zygomatic-bone"
+  ],
+  "revision": 1,
+  "boneId": "vertebra-prominens",
+  "title": "人によってある、骨のちがい",
+  "minutes": 7,
+  "summary": "頚肋・腰肋・二分頬骨",
+  "goal": "骨の数や形は人によってちがい、それが体に影響することもあると分かる",
+  "targetIds": [
+    "cervical-rib",
+    "lumbar-rib",
+    "bipartite-zygomatic-bone"
+  ],
+  "contextIds": [
+    "costal-process",
+    "zygomaticofacial-foramen",
+    "sutural-bones",
+    "sternal-angle",
+    "costal-notches",
+    "clavicular-notch"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：胸骨角",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costal-notches",
+          "label": "肋骨切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        },
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        }
+      ],
+      "answer": "sternal-angle",
+      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "wrong": "肋骨切痕は、胸骨の横の縁に並ぶ切れこみです。",
+      "scope": "single",
+      "bone": "sternum",
+      "view": "front",
+      "together": [],
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "s-people",
+      "kind": "shape",
+      "title": "教科書どおりの人は、少ない",
+      "cue": "骨の数や形は、人によって少しずつちがいます。3Dの骨には無いので、できる場所を光らせます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cervical-rib"
+      ]
+    },
+    {
+      "id": "cervical-rib",
+      "kind": "landmark",
+      "targetId": "cervical-rib",
+      "title": "目印1　頚肋",
+      "cue": "第7頚椎に、小さな肋骨が残ったものが「頚肋」です。1000人に1人ほどです。",
+      "memo": "頚椎の肋骨だから、頚肋です。",
+      "more": [
+        "腕へ行く神経や血管を、下から押すことがあります（胸郭出口症候群）。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cervical-rib"
+      ]
+    },
+    {
+      "id": "q-cervical-rib",
+      "kind": "question",
+      "label": "頚肋",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        },
+        {
+          "id": "cervical-rib",
+          "label": "頚肋"
+        },
+        {
+          "id": "sutural-bones",
+          "label": "縫合骨"
+        }
+      ],
+      "answer": "cervical-rib",
+      "why": "第7頚椎に付く、小さな肋骨が、頚肋です。",
+      "wrong": "肋骨突起は、腰椎の横の、長い突起です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "cervical-rib"
+      ]
+    },
+    {
+      "id": "f-numb",
+      "kind": "question",
+      "label": "頚肋で起こること",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "頚肋があると、しびれやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腕と手"
+        },
+        {
+          "id": "b",
+          "label": "顔"
+        },
+        {
+          "id": "c",
+          "label": "足"
+        }
+      ],
+      "answer": "a",
+      "why": "腕へ行く神経の束が、下から押されます。",
+      "wrong": "足へ行く神経は、腰から出ます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cervical-rib"
+      ]
+    },
+    {
+      "id": "lumbar-rib",
+      "kind": "landmark",
+      "targetId": "lumbar-rib",
+      "title": "目印2　腰肋",
+      "cue": "第1腰椎の肋骨突起が、離れたものが「腰肋」です。",
+      "memo": "腰椎の肋骨だから、腰肋です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "first-lumbar-vertebra",
+      "glow": [
+        "lumbar-rib"
+      ]
+    },
+    {
+      "id": "bipartite-zygomatic-bone",
+      "kind": "landmark",
+      "targetId": "bipartite-zygomatic-bone",
+      "title": "目印3　二分頬骨",
+      "cue": "頬骨が、上と下に分かれたものが「二分頬骨」です。日本人に多い形です。",
+      "memo": "2つに分かれるから、二分です。",
+      "more": [
+        "完全に2つに分かれた人は、日本人の2〜5%です。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "zygomatic-bone",
+      "glow": [
+        "bipartite-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "q-lumbar-rib",
+      "kind": "question",
+      "label": "腰肋",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bipartite-zygomatic-bone",
+          "label": "二分頬骨"
+        },
+        {
+          "id": "lumbar-rib",
+          "label": "腰肋"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        }
+      ],
+      "answer": "lumbar-rib",
+      "why": "第1腰椎に付く、小さな肋骨が、腰肋です。",
+      "wrong": "二分頬骨は、上下2つに分かれた頬骨です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "first-lumbar-vertebra",
+      "glow": [
+        "lumbar-rib"
+      ]
+    },
+    {
+      "id": "q-bipartite-zygomatic-bone",
+      "kind": "question",
+      "label": "二分頬骨",
+      "title": "もう1つ思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomaticofacial-foramen",
+          "label": "頬骨顔面孔"
+        },
+        {
+          "id": "bipartite-zygomatic-bone",
+          "label": "二分頬骨"
+        },
+        {
+          "id": "lumbar-rib",
+          "label": "腰肋"
+        }
+      ],
+      "answer": "bipartite-zygomatic-bone",
+      "why": "上下2つに分かれた頬骨が、二分頬骨です。",
+      "wrong": "腰肋は、第1腰椎に付く、小さな肋骨です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "zygomatic-bone",
+      "glow": [
+        "bipartite-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "f-count",
+      "kind": "question",
+      "label": "腰肋の見まちがい",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "腰肋があると、まちがえやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "左右の足"
+        },
+        {
+          "id": "b",
+          "label": "椎骨の番号"
+        },
+        {
+          "id": "c",
+          "label": "歯の数"
+        }
+      ],
+      "answer": "b",
+      "why": "肋骨が付く骨を数えると、番号がずれます。",
+      "wrong": "肋骨を数えて番号を決めるときに、困ります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "first-lumbar-vertebra",
+      "glow": [
+        "lumbar-rib"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-cervical-rib",
+        "name-lumbar-rib",
+        "find-bipartite-zygomatic-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "頚肋と腰肋は、椎骨に残った小さな肋骨。二分頬骨は、分かれた頬骨。ちがいを知ると、見まちがえない。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cervical-rib"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-cervical-rib",
+      "kind": "locate",
+      "targetId": "cervical-rib",
+      "view": "front",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、第7頚椎に付く、小さな肋骨です。",
+      "feedback": "第7頚椎に付く、小さな肋骨が、頚肋です。",
+      "choices": [
+        "cervical-rib",
+        "costal-process",
+        "sutural-bones"
+      ],
+      "confusions": {
+        "costal-process": "肋骨突起は、腰椎の横の、長い突起です。光っているのは、第7頚椎に付く、小さな肋骨です。",
+        "sutural-bones": "縫合骨は、縫合の線の中の、小さな骨です。光っているのは、第7頚椎に付く、小さな肋骨です。"
+      },
+      "generic": "頚肋は、第7頚椎に付く、小さな肋骨です。"
+    },
+    {
+      "id": "name-lumbar-rib",
+      "kind": "locate",
+      "targetId": "lumbar-rib",
+      "view": "front",
+      "practiceViews": [
+        "back",
+        "above"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、第1腰椎に付く、小さな肋骨です。",
+      "feedback": "第1腰椎に付く、小さな肋骨が、腰肋です。",
+      "choices": [
+        "lumbar-rib",
+        "costal-process",
+        "cervical-rib"
+      ],
+      "confusions": {
+        "costal-process": "肋骨突起は、腰椎の横の、長い突起です。光っているのは、第1腰椎に付く、小さな肋骨です。",
+        "cervical-rib": "頚肋は、第7頚椎に付く、小さな肋骨です。光っているのは、第1腰椎に付く、小さな肋骨です。"
+      },
+      "generic": "腰肋は、第1腰椎に付く、小さな肋骨です。"
+    },
+    {
+      "id": "find-bipartite-zygomatic-bone",
+      "kind": "point",
+      "targetId": "bipartite-zygomatic-bone",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "front"
+      ],
+      "hint": "さがすのは、上下2つに分かれた頬骨です。",
+      "feedback": "上下2つに分かれた頬骨が、二分頬骨です。",
+      "confusions": {
+        "zygomaticofacial-foramen": "そこは頬骨顔面孔です。二分頬骨は、上下2つに分かれた頬骨です。"
+      },
+      "generic": "二分頬骨は、上下2つに分かれた頬骨です。"
+    }
+  ]
+}

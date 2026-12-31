@@ -1,0 +1,315 @@
+{
+  "id": "joint-fingers",
+  "primer": true,
+  "together": [
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "collateral-ligaments-of-metacarpophalangeal-joints",
+    "deep-transverse-metacarpal-ligament",
+    "sesamoid-bones-of-hand"
+  ],
+  "revision": 1,
+  "boneId": "metacarpals",
+  "title": "指の付け根の靱帯と、親指の小さな骨",
+  "minutes": 6,
+  "summary": "側副靱帯・深横中手靱帯・種子骨",
+  "goal": "指が、のばすと開き、曲げると開かないわけが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "metacarpophalangeal-joints",
+    "metacarpals",
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "collateral-ligaments-of-metacarpophalangeal-joints",
+    "deep-transverse-metacarpal-ligament",
+    "sesamoid-bones-of-hand",
+    "dorsal-intercarpal-ligaments",
+    "radiate-carpal-ligament",
+    "palmar-carpometacarpal-ligaments"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：背側手根間靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-intercarpal-ligaments",
+          "label": "背側手根間靱帯"
+        },
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "palmar-carpometacarpal-ligaments",
+          "label": "掌側手根中手靱帯"
+        }
+      ],
+      "answer": "dorsal-intercarpal-ligaments",
+      "why": "手根骨どうしを、甲の側で結ぶ靱帯が、背側手根間靱帯です。",
+      "wrong": "掌側手根中手靱帯は、手のひらの側の、根もとの靱帯です。",
+      "scope": "single",
+      "bone": "metacarpals",
+      "view": "backLeft",
+      "focus": [
+        "carpal-bones"
+      ],
+      "together": [
+        "carpal-bones",
+        "dorsal-carpometacarpal-ligaments",
+        "palmar-carpometacarpal-ligaments",
+        "dorsal-intercarpal-ligaments"
+      ],
+      "glow": [
+        "dorsal-intercarpal-ligaments"
+      ]
+    },
+    {
+      "id": "collateral-ligaments-of-metacarpophalangeal-joints",
+      "kind": "landmark",
+      "targetId": "collateral-ligaments-of-metacarpophalangeal-joints",
+      "title": "側副靱帯",
+      "cue": "指の付け根の関節の、両わきが「側副靱帯」です。",
+      "memo": "両わきを支えるのが、側副です。",
+      "touch": "指をのばすと横に開き、曲げると開きません。試しましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "collateral-ligaments-of-metacarpophalangeal-joints"
+      ]
+    },
+    {
+      "id": "deep-transverse-metacarpal-ligament",
+      "kind": "landmark",
+      "targetId": "deep-transverse-metacarpal-ligament",
+      "title": "深横中手靱帯",
+      "cue": "第2から第5中手骨の頭を、横につなぐのが「深横中手靱帯」です。",
+      "memo": "横につなぐから、横の字が入ります。",
+      "more": [
+        "手のひらが、横に広がりすぎないようにします。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "deep-transverse-metacarpal-ligament"
+      ]
+    },
+    {
+      "id": "q-collateral-ligaments-of-metacarpophalangeal-joints",
+      "kind": "question",
+      "label": "側副靱帯",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "collateral-ligaments-of-metacarpophalangeal-joints",
+          "label": "側副靱帯"
+        },
+        {
+          "id": "deep-transverse-metacarpal-ligament",
+          "label": "深横中手靱帯"
+        }
+      ],
+      "answer": "collateral-ligaments-of-metacarpophalangeal-joints",
+      "why": "指の付け根の、両わきの靱帯が、側副靱帯です。",
+      "wrong": "深横中手靱帯は、中手骨の頭を、横につなぐ靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "collateral-ligaments-of-metacarpophalangeal-joints"
+      ]
+    },
+    {
+      "id": "q-deep-transverse-metacarpal-ligament",
+      "kind": "question",
+      "label": "深横中手靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "deep-transverse-metacarpal-ligament",
+          "label": "深横中手靱帯"
+        },
+        {
+          "id": "collateral-ligaments-of-metacarpophalangeal-joints",
+          "label": "側副靱帯"
+        },
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        }
+      ],
+      "answer": "deep-transverse-metacarpal-ligament",
+      "why": "中手骨の頭を、横につなぐ靱帯が、深横中手靱帯です。",
+      "wrong": "側副靱帯は、指の付け根の、両わきの靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "deep-transverse-metacarpal-ligament"
+      ]
+    },
+    {
+      "id": "f-spread",
+      "kind": "question",
+      "label": "指が開くとき",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "指が、横に開きやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "曲げたとき"
+        },
+        {
+          "id": "b",
+          "label": "どちらも同じ"
+        },
+        {
+          "id": "c",
+          "label": "のばしたとき"
+        }
+      ],
+      "answer": "c",
+      "why": "のばすと側副靱帯がゆるみ、横に動けます。",
+      "wrong": "曲げると靱帯が張り、横に開きません。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "collateral-ligaments-of-metacarpophalangeal-joints"
+      ]
+    },
+    {
+      "id": "sesamoid-bones-of-hand",
+      "kind": "landmark",
+      "targetId": "sesamoid-bones-of-hand",
+      "title": "種子骨",
+      "cue": "親指の付け根の、手のひらの側の2つが「種子骨」です。腱の中にあります。",
+      "memo": "種のように小さいから、種子骨です。",
+      "more": [
+        "腱と骨がこすれるのを防ぎ、腱の向きを変えます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "first-metacarpal"
+      ],
+      "glow": [
+        "sesamoid-bones-of-hand"
+      ]
+    },
+    {
+      "id": "q-sesamoid-bones-of-hand",
+      "kind": "question",
+      "label": "種子骨",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "sesamoid-bones-of-hand",
+          "label": "種子骨"
+        },
+        {
+          "id": "deep-transverse-metacarpal-ligament",
+          "label": "深横中手靱帯"
+        }
+      ],
+      "answer": "sesamoid-bones-of-hand",
+      "why": "親指の付け根の、2つの小さな骨が、種子骨です。",
+      "wrong": "深横中手靱帯は、中手骨の頭を、横につなぐ靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "first-metacarpal"
+      ],
+      "glow": [
+        "sesamoid-bones-of-hand"
+      ]
+    },
+    {
+      "id": "f-largest",
+      "kind": "question",
+      "label": "最も大きい種子骨",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "からだで、いちばん大きい種子骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "膝蓋骨"
+        },
+        {
+          "id": "b",
+          "label": "踵骨"
+        },
+        {
+          "id": "c",
+          "label": "豆状骨"
+        }
+      ],
+      "answer": "a",
+      "why": "膝蓋骨です。太ももの筋の、腱の中にあります。",
+      "wrong": "豆状骨も、腱の中の骨ですが小さい骨です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "first-metacarpal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "両わきの側副靱帯は、曲げると張る。中手骨の頭は、深横中手靱帯が横につなぐ。親指の付け根に種子骨。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "proximal-phalanges-of-hand",
+        "deep-transverse-metacarpal-ligament"
+      ],
+      "glow": [
+        "collateral-ligaments-of-metacarpophalangeal-joints",
+        "deep-transverse-metacarpal-ligament",
+        "sesamoid-bones-of-hand"
+      ]
+    }
+  ],
+  "checks": []
+}

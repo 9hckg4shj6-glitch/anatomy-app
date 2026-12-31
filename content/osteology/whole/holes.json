@@ -36,40 +36,44 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：長足底靱帯",
+      "label": "前回：趾節間関節",
       "title": "前回の目印",
       "cue": "前回の関節を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "long-plantar-ligament",
-          "label": "長足底靱帯"
+          "id": "dorsal-tarsometatarsal-ligaments",
+          "label": "背側足根中足靱帯"
         },
         {
-          "id": "plantar-calcaneonavicular-ligament",
-          "label": "底側踵舟靱帯"
+          "id": "head-of-metatarsal",
+          "label": "中足骨頭"
+        },
+        {
+          "id": "interphalangeal-joints-of-foot",
+          "label": "趾節間関節"
         }
       ],
-      "answer": "long-plantar-ligament",
-      "why": "足の裏を長く走るので、長足底靱帯です。",
-      "wrong": "底側踵舟靱帯は、内側の短い靱帯です。",
-      "view": "below",
-      "glow": [
-        "long-plantar-ligament"
-      ],
+      "answer": "interphalangeal-joints-of-foot",
+      "why": "足の指の骨の間の関節が、趾節間関節です。",
+      "wrong": "背側足根中足靱帯は、足の甲の側の、根もとの靱帯です。",
       "scope": "single",
+      "bone": "metatarsals",
+      "view": "front",
       "focus": [
-        "tarsal-bones",
-        "metatarsals"
-      ],
-      "bone": "tarsal-bones",
-      "together": [
         "metatarsals",
+        "cuboid"
+      ],
+      "together": [
+        "tarsal-bones",
         "proximal-phalanges-of-foot",
-        "long-plantar-ligament",
-        "plantar-calcaneonavicular-ligament",
-        "metatarsophalangeal-joints",
-        "deep-transverse-metatarsal-ligament"
+        "middle-phalanges-of-foot",
+        "distal-phalanges-of-foot",
+        "dorsal-tarsometatarsal-ligaments",
+        "interphalangeal-joints-of-foot"
+      ],
+      "glow": [
+        "interphalangeal-joints-of-foot"
       ],
       "look": null
     },

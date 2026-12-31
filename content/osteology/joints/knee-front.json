@@ -1,0 +1,299 @@
+{
+  "id": "joint-knee-front",
+  "primer": true,
+  "together": [
+    "fibula",
+    "medial-meniscus",
+    "lateral-meniscus",
+    "transverse-ligament-of-knee"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "半月を止める靱帯と、膝のクッション",
+  "minutes": 6,
+  "summary": "膝横靱帯・膝蓋下脂肪体・半月脛骨靱帯",
+  "goal": "半月がどう止まり、なぜ内側半月が傷みやすいかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "anterior-cruciate-ligament",
+    "patellar-ligament",
+    "tibia",
+    "fibula",
+    "medial-meniscus",
+    "lateral-meniscus",
+    "transverse-ligament-of-knee",
+    "popliteofibular-ligament",
+    "arcuate-popliteal-ligament",
+    "posterior-cruciate-ligament",
+    "meniscotibial-ligaments",
+    "infrapatellar-fat-pad"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：膝窩腓骨靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "popliteofibular-ligament",
+          "label": "膝窩腓骨靱帯"
+        },
+        {
+          "id": "arcuate-popliteal-ligament",
+          "label": "弓状膝窩靱帯"
+        },
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        }
+      ],
+      "answer": "popliteofibular-ligament",
+      "why": "膝窩筋の腱から、腓骨頭への靱帯が、膝窩腓骨靱帯です。",
+      "wrong": "弓状膝窩靱帯は、膝の後ろの外側の、弓の形の靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "femur",
+        "fibula",
+        "oblique-popliteal-ligament",
+        "arcuate-popliteal-ligament",
+        "popliteofibular-ligament"
+      ],
+      "glow": [
+        "popliteofibular-ligament"
+      ]
+    },
+    {
+      "id": "transverse-ligament-of-knee",
+      "kind": "landmark",
+      "targetId": "transverse-ligament-of-knee",
+      "title": "膝横靱帯",
+      "cue": "内側と外側の半月の、前をつなぐのが「膝横靱帯」です。",
+      "memo": "横に渡るから、膝横です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": [
+        "transverse-ligament-of-knee"
+      ]
+    },
+    {
+      "id": "q-transverse-ligament-of-knee",
+      "kind": "question",
+      "label": "膝横靱帯",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-cruciate-ligament",
+          "label": "前十字靱帯"
+        },
+        {
+          "id": "transverse-ligament-of-knee",
+          "label": "膝横靱帯"
+        },
+        {
+          "id": "patellar-ligament",
+          "label": "膝蓋靱帯"
+        }
+      ],
+      "answer": "transverse-ligament-of-knee",
+      "why": "2つの半月の、前をつなぐ靱帯が、膝横靱帯です。",
+      "wrong": "前十字靱帯は、脛骨の前から、大腿骨へ上がる靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": [
+        "transverse-ligament-of-knee"
+      ]
+    },
+    {
+      "id": "s-rim",
+      "kind": "shape",
+      "title": "半月のふちを止める靱帯",
+      "cue": "半月の外のふちは、短い「半月脛骨靱帯」で脛骨に止まります。外側半月では、付き方がゆるめです。",
+      "more": [
+        "光っているのは、2つの半月です。靱帯は、その外のふちをぐるりと脛骨につなぎます。"
+      ],
+      "words": [
+        "meniscotibial-ligaments"
+      ],
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ]
+    },
+    {
+      "id": "f-medial",
+      "kind": "question",
+      "label": "傷めやすい半月",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "動きにくく、傷めやすい半月は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外側半月"
+        },
+        {
+          "id": "b",
+          "label": "どちらも同じ"
+        },
+        {
+          "id": "c",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "c",
+      "why": "しっかり止まっているので、力を逃がせません。",
+      "wrong": "外側半月は、よく動いて力を逃がします。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": []
+    },
+    {
+      "id": "infrapatellar-fat-pad",
+      "kind": "landmark",
+      "targetId": "infrapatellar-fat-pad",
+      "title": "膝蓋下脂肪体",
+      "cue": "膝蓋靱帯の後ろの脂肪が「膝蓋下脂肪体」です。動きのクッションです。",
+      "memo": "膝蓋骨の下の、脂肪の体です。",
+      "touch": "膝をのばし、お皿の下の両わきを押しましょう。やわらかい所です。",
+      "more": [
+        "手前の膝蓋靱帯を外して見せています。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "infrapatellar-fat-pad"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "infrapatellar-fat-pad"
+      ]
+    },
+    {
+      "id": "q-infrapatellar-fat-pad",
+      "kind": "question",
+      "label": "膝蓋下脂肪体",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "transverse-ligament-of-knee",
+          "label": "膝横靱帯"
+        },
+        {
+          "id": "anterior-cruciate-ligament",
+          "label": "前十字靱帯"
+        },
+        {
+          "id": "infrapatellar-fat-pad",
+          "label": "膝蓋下脂肪体"
+        }
+      ],
+      "answer": "infrapatellar-fat-pad",
+      "why": "膝蓋靱帯の後ろの、脂肪が、膝蓋下脂肪体です。",
+      "wrong": "膝横靱帯は、2つの半月の、前をつなぐ靱帯です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "infrapatellar-fat-pad"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "infrapatellar-fat-pad"
+      ]
+    },
+    {
+      "id": "f-behind",
+      "kind": "question",
+      "label": "脂肪体の場所",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "膝蓋下脂肪体の、すぐ前にあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腓骨頭"
+        },
+        {
+          "id": "b",
+          "label": "後十字靱帯"
+        },
+        {
+          "id": "c",
+          "label": "膝蓋靱帯"
+        }
+      ],
+      "answer": "c",
+      "why": "膝蓋靱帯と、関節の中の間をうめています。",
+      "wrong": "後十字靱帯は、膝の奥にあります。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "infrapatellar-fat-pad"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "infrapatellar-fat-pad"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "半月は、前を膝横靱帯、ふちを半月脛骨靱帯が止める。膝蓋靱帯の後ろは、膝蓋下脂肪体。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": [
+        "transverse-ligament-of-knee"
+      ]
+    }
+  ],
+  "checks": []
+}

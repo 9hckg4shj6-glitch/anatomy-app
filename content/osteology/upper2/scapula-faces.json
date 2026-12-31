@@ -1,0 +1,454 @@
+{
+  "id": "scapula-faces",
+  "bones": [
+    "radius"
+  ],
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩甲骨の2つの面と、上の縁",
+  "minutes": 6,
+  "summary": "後面・肋骨面・上縁・肩甲切痕",
+  "goal": "肩甲骨の表と裏の面、上の縁の切れこみを通る神経が分かる",
+  "targetIds": [
+    "posterior-surface-of-scapula",
+    "costal-surface-of-scapula",
+    "superior-border-of-scapula",
+    "suprascapular-notch"
+  ],
+  "contextIds": [
+    "spine-of-scapula",
+    "coracoid-process",
+    "neck-of-radius",
+    "head-of-radius",
+    "radial-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨頚",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-radius",
+          "label": "橈骨頭"
+        },
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "neck-of-radius",
+          "label": "橈骨頚"
+        }
+      ],
+      "answer": "neck-of-radius",
+      "why": "橈骨頭のすぐ下の、細い所が、橈骨頚です。",
+      "wrong": "橈骨頭は、いちばん上の、円い皿の形の所です。",
+      "scope": "single",
+      "bone": "radius",
+      "view": "back",
+      "closeUp": [
+        "head-of-radius",
+        "neck-of-radius",
+        "radial-tuberosity"
+      ],
+      "together": [],
+      "glow": [
+        "neck-of-radius"
+      ]
+    },
+    {
+      "id": "posterior-surface-of-scapula",
+      "kind": "landmark",
+      "targetId": "posterior-surface-of-scapula",
+      "title": "目印1　後面",
+      "cue": "肩甲棘のある、背中の側の面が「後面」です。棘上窩と棘下窩に分かれます。",
+      "memo": "背中の側だから、後面です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-surface-of-scapula"
+      ]
+    },
+    {
+      "id": "costal-surface-of-scapula",
+      "kind": "landmark",
+      "targetId": "costal-surface-of-scapula",
+      "title": "目印2　肋骨面",
+      "cue": "肋骨に向く、前の面が「肋骨面」です。浅くくぼんで、肩甲下窩になります。",
+      "memo": "肋骨に向くから、肋骨面です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "costal-surface-of-scapula"
+      ]
+    },
+    {
+      "id": "q-posterior-surface-of-scapula",
+      "kind": "question",
+      "label": "後面",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-surface-of-scapula",
+          "label": "後面"
+        },
+        {
+          "id": "spine-of-scapula",
+          "label": "肩甲棘"
+        },
+        {
+          "id": "costal-surface-of-scapula",
+          "label": "肋骨面"
+        }
+      ],
+      "answer": "posterior-surface-of-scapula",
+      "why": "肩甲棘のある、背中の側の面が、後面です。",
+      "wrong": "肋骨面は、肋骨に向く、前の面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "posterior-surface-of-scapula"
+      ]
+    },
+    {
+      "id": "q-costal-surface-of-scapula",
+      "kind": "question",
+      "label": "肋骨面",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "spine-of-scapula",
+          "label": "肩甲棘"
+        },
+        {
+          "id": "costal-surface-of-scapula",
+          "label": "肋骨面"
+        },
+        {
+          "id": "posterior-surface-of-scapula",
+          "label": "後面"
+        }
+      ],
+      "answer": "costal-surface-of-scapula",
+      "why": "肋骨に向く、前の面が、肋骨面です。",
+      "wrong": "後面は、肩甲棘のある、背中の側の面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "costal-surface-of-scapula"
+      ]
+    },
+    {
+      "id": "f-glide",
+      "kind": "question",
+      "label": "肋骨との間",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "肩甲骨と、肋骨の間にあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "関節"
+        },
+        {
+          "id": "b",
+          "label": "靱帯"
+        },
+        {
+          "id": "c",
+          "label": "筋"
+        }
+      ],
+      "answer": "c",
+      "why": "肩甲下筋と前鋸筋をはさんで、すべります。",
+      "wrong": "骨どうしの関節は、肋骨との間にありません。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "costal-surface-of-scapula"
+      ]
+    },
+    {
+      "id": "superior-border-of-scapula",
+      "kind": "landmark",
+      "targetId": "superior-border-of-scapula",
+      "title": "目印3　上縁",
+      "cue": "上角から外側へ走る、短くうすい縁が「上縁」です。",
+      "memo": "3つの縁で、いちばん短い縁です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "superior-angle-of-scapula",
+        "coracoid-process"
+      ],
+      "glow": [
+        "superior-border-of-scapula"
+      ]
+    },
+    {
+      "id": "suprascapular-notch",
+      "kind": "landmark",
+      "targetId": "suprascapular-notch",
+      "title": "目印4　肩甲切痕",
+      "cue": "上縁の外側の端の、切れこみが「肩甲切痕」です。肩甲上神経が通ります。",
+      "memo": "烏口突起の、根もとの切れこみです。",
+      "more": [
+        "切れこみの上に、靱帯が橋をかけます。神経は靱帯の下、動脈は上を通ります。",
+        "靱帯が骨になり、孔になっている人もいます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "coracoid-process"
+      ],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "q-superior-border-of-scapula",
+      "kind": "question",
+      "label": "上縁",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-border-of-scapula",
+          "label": "上縁"
+        },
+        {
+          "id": "suprascapular-notch",
+          "label": "肩甲切痕"
+        },
+        {
+          "id": "spine-of-scapula",
+          "label": "肩甲棘"
+        }
+      ],
+      "answer": "superior-border-of-scapula",
+      "why": "上角から肩甲切痕までの、短い縁が、上縁です。",
+      "wrong": "肩甲切痕は、上縁の外側の端の、切れこみです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "superior-angle-of-scapula",
+        "coracoid-process"
+      ],
+      "glow": [
+        "superior-border-of-scapula"
+      ]
+    },
+    {
+      "id": "q-suprascapular-notch",
+      "kind": "question",
+      "label": "肩甲切痕",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-border-of-scapula",
+          "label": "上縁"
+        },
+        {
+          "id": "spine-of-scapula",
+          "label": "肩甲棘"
+        },
+        {
+          "id": "suprascapular-notch",
+          "label": "肩甲切痕"
+        }
+      ],
+      "answer": "suprascapular-notch",
+      "why": "上縁の外側の端の、切れこみが、肩甲切痕です。",
+      "wrong": "上縁は、上角から肩甲切痕までの、短い縁です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "coracoid-process"
+      ],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "f-nerve",
+      "kind": "question",
+      "label": "肩甲上神経",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "肩甲切痕の神経が、動かす筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "棘上筋"
+        },
+        {
+          "id": "b",
+          "label": "前鋸筋"
+        },
+        {
+          "id": "c",
+          "label": "三角筋"
+        }
+      ],
+      "answer": "a",
+      "why": "肩甲上神経は、棘上筋と棘下筋を動かします。",
+      "wrong": "三角筋を動かすのは、腋窩神経です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "coracoid-process"
+      ],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "find-posterior-surface-of-scapula",
+        "find-costal-surface-of-scapula",
+        "name-superior-border-of-scapula",
+        "name-suprascapular-notch"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "背中の側が後面、肋骨の側が肋骨面。上縁の外側の端に、肩甲上神経が通る肩甲切痕。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-surface-of-scapula",
+        "costal-surface-of-scapula",
+        "superior-border-of-scapula",
+        "suprascapular-notch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-posterior-surface-of-scapula",
+      "kind": "point",
+      "targetId": "posterior-surface-of-scapula",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "right"
+      ],
+      "hint": "さがすのは、肩甲棘のある、背中の側の面です。",
+      "feedback": "肩甲棘のある、背中の側の面が、後面です。",
+      "confusions": {
+        "costal-surface-of-scapula": "そこは肋骨面です。後面は、肩甲棘のある、背中の側の面です。",
+        "superior-border-of-scapula": "そこは上縁です。後面は、肩甲棘のある、背中の側の面です。"
+      },
+      "generic": "後面は、肩甲棘のある、背中の側の面です。"
+    },
+    {
+      "id": "find-costal-surface-of-scapula",
+      "kind": "point",
+      "targetId": "costal-surface-of-scapula",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "left"
+      ],
+      "hint": "さがすのは、肋骨に向く、前の面です。",
+      "feedback": "肋骨に向く、前の面が、肋骨面です。",
+      "confusions": {
+        "posterior-surface-of-scapula": "そこは後面です。肋骨面は、肋骨に向く、前の面です。",
+        "superior-border-of-scapula": "そこは上縁です。肋骨面は、肋骨に向く、前の面です。"
+      },
+      "generic": "肋骨面は、肋骨に向く、前の面です。"
+    },
+    {
+      "id": "name-superior-border-of-scapula",
+      "kind": "locate",
+      "targetId": "superior-border-of-scapula",
+      "view": "front",
+      "practiceViews": [
+        "backRight",
+        "above"
+      ],
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "superior-angle-of-scapula",
+        "coracoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上角から肩甲切痕までの、短い縁です。",
+      "feedback": "上角から肩甲切痕までの、短い縁が、上縁です。",
+      "choices": [
+        "superior-border-of-scapula",
+        "costal-surface-of-scapula",
+        "posterior-surface-of-scapula"
+      ],
+      "confusions": {
+        "posterior-surface-of-scapula": "後面は、肩甲棘のある、背中の側の面です。光っているのは、上角から肩甲切痕までの、短い縁です。",
+        "costal-surface-of-scapula": "肋骨面は、肋骨に向く、前の面です。光っているのは、上角から肩甲切痕までの、短い縁です。"
+      },
+      "generic": "上縁は、上角から肩甲切痕までの、短い縁です。"
+    },
+    {
+      "id": "name-suprascapular-notch",
+      "kind": "locate",
+      "targetId": "suprascapular-notch",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "coracoid-process"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、上縁の外側の端の、切れこみです。",
+      "feedback": "上縁の外側の端の、切れこみが、肩甲切痕です。",
+      "choices": [
+        "posterior-surface-of-scapula",
+        "suprascapular-notch",
+        "costal-surface-of-scapula"
+      ],
+      "confusions": {
+        "posterior-surface-of-scapula": "後面は、肩甲棘のある、背中の側の面です。光っているのは、上縁の外側の端の、切れこみです。",
+        "costal-surface-of-scapula": "肋骨面は、肋骨に向く、前の面です。光っているのは、上縁の外側の端の、切れこみです。"
+      },
+      "generic": "肩甲切痕は、上縁の外側の端の、切れこみです。"
+    }
+  ]
+}

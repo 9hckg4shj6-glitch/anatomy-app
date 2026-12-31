@@ -1,0 +1,432 @@
+{
+  "id": "first-ribs",
+  "bones": [
+    "sacrum",
+    "sixth-rib",
+    "second-rib",
+    "ribs"
+  ],
+  "revision": 1,
+  "boneId": "first-rib",
+  "title": "第1肋骨にのる血管と、第2肋骨の目印",
+  "minutes": 7,
+  "summary": "鎖骨下静脈溝・鎖骨下動脈溝・肋骨体・前鋸筋粗面",
+  "goal": "腕へ行く血管が、第1肋骨のどこを越えるかが分かる",
+  "targetIds": [
+    "groove-for-subclavian-vein",
+    "groove-for-subclavian-artery",
+    "body-of-rib",
+    "tuberosity-for-serratus-anterior"
+  ],
+  "contextIds": [
+    "scalene-tubercle",
+    "costal-groove",
+    "sacral-hiatus",
+    "posterior-sacral-foramina",
+    "sacral-canal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：仙骨裂孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "sacral-hiatus",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
+        }
+      ],
+      "answer": "sacral-hiatus",
+      "why": "仙骨管の、下の出口が、仙骨裂孔です。",
+      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "scope": "single",
+      "bone": "sacrum",
+      "view": "backRight",
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
+      "together": [],
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "groove-for-subclavian-vein",
+      "kind": "landmark",
+      "targetId": "groove-for-subclavian-vein",
+      "title": "目印1　鎖骨下静脈溝",
+      "cue": "前斜角筋結節の前の、浅い溝が「鎖骨下静脈溝」です。腕から帰る静脈がのります。",
+      "memo": "静脈は、前斜角筋の前を通ります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-subclavian-vein"
+      ]
+    },
+    {
+      "id": "groove-for-subclavian-artery",
+      "kind": "landmark",
+      "targetId": "groove-for-subclavian-artery",
+      "title": "目印2　鎖骨下動脈溝",
+      "cue": "結節の後ろの、浅い溝が「鎖骨下動脈溝」です。腕へ行く動脈がのります。",
+      "memo": "前から、静脈・筋・動脈の順に並びます。",
+      "more": [
+        "前斜角筋と中斜角筋のすきま（斜角筋隙）を、動脈と、腕へ行く神経の束が通ります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-subclavian-artery"
+      ]
+    },
+    {
+      "id": "q-groove-for-subclavian-vein",
+      "kind": "question",
+      "label": "鎖骨下静脈溝",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        },
+        {
+          "id": "groove-for-subclavian-vein",
+          "label": "鎖骨下静脈溝"
+        },
+        {
+          "id": "groove-for-subclavian-artery",
+          "label": "鎖骨下動脈溝"
+        }
+      ],
+      "answer": "groove-for-subclavian-vein",
+      "why": "前斜角筋結節の前の、浅い溝が、鎖骨下静脈溝です。",
+      "wrong": "鎖骨下動脈溝は、前斜角筋結節の後ろの、浅い溝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "groove-for-subclavian-vein"
+      ]
+    },
+    {
+      "id": "q-groove-for-subclavian-artery",
+      "kind": "question",
+      "label": "鎖骨下動脈溝",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-subclavian-vein",
+          "label": "鎖骨下静脈溝"
+        },
+        {
+          "id": "groove-for-subclavian-artery",
+          "label": "鎖骨下動脈溝"
+        },
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        }
+      ],
+      "answer": "groove-for-subclavian-artery",
+      "why": "前斜角筋結節の後ろの、浅い溝が、鎖骨下動脈溝です。",
+      "wrong": "鎖骨下静脈溝は、前斜角筋結節の前の、浅い溝です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "groove-for-subclavian-artery"
+      ]
+    },
+    {
+      "id": "f-gap",
+      "kind": "question",
+      "label": "動脈の前の筋",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "鎖骨下動脈の、すぐ前にある筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "中斜角筋"
+        },
+        {
+          "id": "b",
+          "label": "前斜角筋"
+        },
+        {
+          "id": "c",
+          "label": "前鋸筋"
+        }
+      ],
+      "answer": "b",
+      "why": "前斜角筋が、前の静脈と後ろの動脈を分けます。",
+      "wrong": "中斜角筋は、動脈の後ろにあります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-subclavian-artery"
+      ]
+    },
+    {
+      "id": "body-of-rib",
+      "kind": "landmark",
+      "targetId": "body-of-rib",
+      "title": "目印3　肋骨体",
+      "cue": "肋骨結節から前の、長くて平たい部分が「肋骨体」です。肋骨の大部分です。",
+      "memo": "頭・頚・体と続く、体の部分です。",
+      "more": [
+        "上のふちは丸く、下のふちは刃のように鋭い形です。下のふちの内側に、肋骨溝があります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "sixth-rib",
+      "glow": [
+        "body-of-rib"
+      ]
+    },
+    {
+      "id": "tuberosity-for-serratus-anterior",
+      "kind": "landmark",
+      "targetId": "tuberosity-for-serratus-anterior",
+      "title": "目印4　前鋸筋粗面",
+      "cue": "第2肋骨の外の面の、ざらざらした高まりが「前鋸筋粗面」です。前鋸筋が付きます。",
+      "memo": "前鋸筋の付く、粗い面です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "second-rib",
+      "glow": [
+        "tuberosity-for-serratus-anterior"
+      ]
+    },
+    {
+      "id": "q-body-of-rib",
+      "kind": "question",
+      "label": "肋骨体",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        },
+        {
+          "id": "body-of-rib",
+          "label": "肋骨体"
+        },
+        {
+          "id": "tuberosity-for-serratus-anterior",
+          "label": "前鋸筋粗面"
+        }
+      ],
+      "answer": "body-of-rib",
+      "why": "肋骨結節より前の、長い部分が、肋骨体です。",
+      "wrong": "前鋸筋粗面は、第2肋骨の外の面の、ざらざらした高まりです。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sixth-rib",
+      "glow": [
+        "body-of-rib"
+      ]
+    },
+    {
+      "id": "q-tuberosity-for-serratus-anterior",
+      "kind": "question",
+      "label": "前鋸筋粗面",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        },
+        {
+          "id": "tuberosity-for-serratus-anterior",
+          "label": "前鋸筋粗面"
+        },
+        {
+          "id": "body-of-rib",
+          "label": "肋骨体"
+        }
+      ],
+      "answer": "tuberosity-for-serratus-anterior",
+      "why": "第2肋骨の外の面の、ざらざらした高まりが、前鋸筋粗面です。",
+      "wrong": "肋骨体は、肋骨結節より前の、長い部分です。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "second-rib",
+      "glow": [
+        "tuberosity-for-serratus-anterior"
+      ]
+    },
+    {
+      "id": "f-serratus",
+      "kind": "question",
+      "label": "前鋸筋の働き",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "前鋸筋が働くと、肩甲骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろへ寄る"
+        },
+        {
+          "id": "b",
+          "label": "動かない"
+        },
+        {
+          "id": "c",
+          "label": "前へ出る"
+        }
+      ],
+      "answer": "c",
+      "why": "肩甲骨を、胸の壁にそって前へ引きます。",
+      "wrong": "後ろへ寄せるのは、菱形筋です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "second-rib",
+      "glow": [
+        "tuberosity-for-serratus-anterior"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "find-groove-for-subclavian-vein",
+        "name-groove-for-subclavian-artery",
+        "name-body-of-rib",
+        "name-tuberosity-for-serratus-anterior"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "第1肋骨の溝は、前が静脈、後ろが動脈。長い本体が肋骨体。第2肋骨の外の面に、前鋸筋粗面。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-subclavian-vein",
+        "groove-for-subclavian-artery"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-groove-for-subclavian-vein",
+      "kind": "point",
+      "targetId": "groove-for-subclavian-vein",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "hint": "さがすのは、前斜角筋結節の前の、浅い溝です。",
+      "feedback": "前斜角筋結節の前の、浅い溝が、鎖骨下静脈溝です。",
+      "confusions": {
+        "groove-for-subclavian-artery": "そこは鎖骨下動脈溝です。鎖骨下静脈溝は、前斜角筋結節の前の、浅い溝です。",
+        "scalene-tubercle": "そこは前斜角筋結節です。鎖骨下静脈溝は、前斜角筋結節の前の、浅い溝です。"
+      },
+      "generic": "鎖骨下静脈溝は、前斜角筋結節の前の、浅い溝です。"
+    },
+    {
+      "id": "name-groove-for-subclavian-artery",
+      "kind": "locate",
+      "targetId": "groove-for-subclavian-artery",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、前斜角筋結節の後ろの、浅い溝です。",
+      "feedback": "前斜角筋結節の後ろの、浅い溝が、鎖骨下動脈溝です。",
+      "choices": [
+        "scalene-tubercle",
+        "groove-for-subclavian-artery",
+        "groove-for-subclavian-vein"
+      ],
+      "confusions": {
+        "groove-for-subclavian-vein": "鎖骨下静脈溝は、前斜角筋結節の前の、浅い溝です。光っているのは、前斜角筋結節の後ろの、浅い溝です。",
+        "scalene-tubercle": "前斜角筋結節は、第1肋骨の上の面の、小さな出っ張りです。光っているのは、前斜角筋結節の後ろの、浅い溝です。"
+      },
+      "generic": "鎖骨下動脈溝は、前斜角筋結節の後ろの、浅い溝です。"
+    },
+    {
+      "id": "name-body-of-rib",
+      "kind": "locate",
+      "targetId": "body-of-rib",
+      "view": "right",
+      "practiceViews": [
+        "back",
+        "frontRight"
+      ],
+      "bone": "sixth-rib",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、肋骨結節より前の、長い部分です。",
+      "feedback": "肋骨結節より前の、長い部分が、肋骨体です。",
+      "choices": [
+        "costal-groove",
+        "scalene-tubercle",
+        "body-of-rib"
+      ],
+      "confusions": {
+        "scalene-tubercle": "前斜角筋結節は、第1肋骨の上の面の、小さな出っ張りです。光っているのは、肋骨結節より前の、長い部分です。",
+        "costal-groove": "肋骨溝は、肋骨の内側の、下のふちの溝です。光っているのは、肋骨結節より前の、長い部分です。"
+      },
+      "generic": "肋骨体は、肋骨結節より前の、長い部分です。"
+    },
+    {
+      "id": "name-tuberosity-for-serratus-anterior",
+      "kind": "locate",
+      "targetId": "tuberosity-for-serratus-anterior",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、第2肋骨の外の面の、ざらざらした高まりです。",
+      "feedback": "第2肋骨の外の面の、ざらざらした高まりが、前鋸筋粗面です。",
+      "choices": [
+        "scalene-tubercle",
+        "costal-groove",
+        "tuberosity-for-serratus-anterior"
+      ],
+      "confusions": {
+        "scalene-tubercle": "前斜角筋結節は、第1肋骨の上の面の、小さな出っ張りです。光っているのは、第2肋骨の外の面の、ざらざらした高まりです。",
+        "costal-groove": "肋骨溝は、肋骨の内側の、下のふちの溝です。光っているのは、第2肋骨の外の面の、ざらざらした高まりです。"
+      },
+      "generic": "前鋸筋粗面は、第2肋骨の外の面の、ざらざらした高まりです。"
+    }
+  ]
+}

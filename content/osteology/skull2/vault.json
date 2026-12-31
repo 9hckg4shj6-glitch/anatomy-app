@@ -28,37 +28,38 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：果溝",
+      "label": "前回：ヒラメ筋線",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "medial-crest-of-fibula",
-          "label": "内側稜"
+          "id": "interosseous-border-of-tibia",
+          "label": "骨間縁"
         },
         {
-          "id": "articular-facet-of-medial-malleolus",
-          "label": "内果関節面"
+          "id": "medial-surface-of-tibia",
+          "label": "内側面"
         },
         {
-          "id": "malleolar-groove-of-tibia",
-          "label": "果溝"
+          "id": "soleal-line",
+          "label": "ヒラメ筋線"
         }
       ],
-      "answer": "malleolar-groove-of-tibia",
-      "why": "内くるぶしの後ろの、浅いみぞが、果溝です。",
-      "wrong": "内側稜は、腓骨の後ろの面を、縦に走る稜です。",
+      "answer": "soleal-line",
+      "why": "脛骨の後ろの上を、ななめに走る線が、ヒラメ筋線です。",
+      "wrong": "骨間縁は、脛骨の、腓骨に向くふちです。",
       "scope": "single",
-      "view": "back",
       "bone": "tibia",
+      "view": "backRight",
       "closeUp": [
-        "medial-malleolus",
-        "malleolar-groove-of-tibia",
-        "articular-facet-of-medial-malleolus"
+        "lateral-condyle-of-tibia",
+        "medial-condyle-of-tibia",
+        "soleal-line"
       ],
+      "together": [],
       "glow": [
-        "malleolar-groove-of-tibia"
+        "soleal-line"
       ]
     },
     {

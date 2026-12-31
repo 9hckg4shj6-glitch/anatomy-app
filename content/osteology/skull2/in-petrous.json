@@ -1,0 +1,603 @@
+{
+  "id": "skull-in-petrous",
+  "look": {
+    "bone": "neurocranium",
+    "cut": {
+      "normal": [
+        0,
+        -1,
+        0
+      ],
+      "at": -1.56
+    }
+  },
+  "bones": [
+    "palatine-bone",
+    "temporal-bone",
+    "occipital-bone"
+  ],
+  "revision": 1,
+  "boneId": "neurocranium",
+  "title": "頭の中を見る⑦　錐体のふちと溝",
+  "minutes": 8,
+  "summary": "錐体尖・錐体上縁・鼓室蓋・上錐体洞溝・下錐体洞溝",
+  "goal": "錐体のふちを走る静脈の溝と、中耳の天井が分かる",
+  "targetIds": [
+    "apex-of-petrous-part",
+    "superior-border-of-petrous-part",
+    "tegmen-tympani",
+    "groove-for-superior-petrosal-sinus",
+    "groove-for-inferior-petrosal-sinus"
+  ],
+  "contextIds": [
+    "arcuate-eminence",
+    "internal-acoustic-opening",
+    "sphenopalatine-foramen",
+    "lateral-plate-of-pterygoid-process",
+    "pterygoid-canal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：蝶口蓋孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "sphenopalatine-foramen",
+          "label": "蝶口蓋孔"
+        },
+        {
+          "id": "pterygoid-canal",
+          "label": "翼突管"
+        }
+      ],
+      "answer": "sphenopalatine-foramen",
+      "why": "翼口蓋窩から、鼻の奥への孔が、蝶口蓋孔です。",
+      "wrong": "翼突管は、翼状突起の根もとを、貫く管です。",
+      "scope": "single",
+      "bone": "palatine-bone",
+      "view": "backLeft",
+      "together": [],
+      "glow": [
+        "sphenopalatine-foramen"
+      ],
+      "look": null
+    },
+    {
+      "id": "apex-of-petrous-part",
+      "kind": "landmark",
+      "targetId": "apex-of-petrous-part",
+      "title": "目印1　錐体尖",
+      "cue": "錐体の、内側のとがった先が「錐体尖」です。",
+      "memo": "錐（きり）の、先です。",
+      "more": [
+        "すぐそばに、破裂孔と、頚動脈管の内側の口があります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "apex-of-petrous-part"
+      ]
+    },
+    {
+      "id": "superior-border-of-petrous-part",
+      "kind": "landmark",
+      "targetId": "superior-border-of-petrous-part",
+      "title": "目印2　錐体上縁",
+      "cue": "錐体の頂上の、長い稜が「錐体上縁」です。中頭蓋窩と後頭蓋窩の境です。",
+      "memo": "錐体の山の、尾根（おね）です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "superior-border-of-petrous-part"
+      ]
+    },
+    {
+      "id": "q-apex-of-petrous-part",
+      "kind": "question",
+      "label": "錐体尖",
+      "title": "すぐに思い出す",
+      "cue": "真上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "apex-of-petrous-part",
+          "label": "錐体尖"
+        },
+        {
+          "id": "superior-border-of-petrous-part",
+          "label": "錐体上縁"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        }
+      ],
+      "answer": "apex-of-petrous-part",
+      "why": "錐体の、内側のとがった先が、錐体尖です。",
+      "wrong": "錐体上縁は、錐体の頂上の、長い稜です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "apex-of-petrous-part"
+      ]
+    },
+    {
+      "id": "q-superior-border-of-petrous-part",
+      "kind": "question",
+      "label": "錐体上縁",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "apex-of-petrous-part",
+          "label": "錐体尖"
+        },
+        {
+          "id": "superior-border-of-petrous-part",
+          "label": "錐体上縁"
+        }
+      ],
+      "answer": "superior-border-of-petrous-part",
+      "why": "錐体の頂上の、長い稜が、錐体上縁です。",
+      "wrong": "錐体尖は、錐体の、内側のとがった先です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "superior-border-of-petrous-part"
+      ]
+    },
+    {
+      "id": "f-tent",
+      "kind": "question",
+      "label": "尾根に付く膜",
+      "title": "考えてみよう",
+      "cue": "真上から見ています。",
+      "question": "錐体上縁に付く、膜の名前は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大脳鎌"
+        },
+        {
+          "id": "b",
+          "label": "骨膜"
+        },
+        {
+          "id": "c",
+          "label": "小脳テント"
+        }
+      ],
+      "answer": "c",
+      "why": "小脳テントが付き、大脳と小脳を分けます。",
+      "wrong": "大脳鎌は、左右の大脳の間の膜です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "superior-border-of-petrous-part"
+      ]
+    },
+    {
+      "id": "tegmen-tympani",
+      "kind": "landmark",
+      "targetId": "tegmen-tympani",
+      "title": "目印3　鼓室蓋",
+      "cue": "錐体の前の面の、外側のうすい板が「鼓室蓋」です。すぐ下が、中耳です。",
+      "memo": "鼓室（中耳）の、蓋（ふた）です。",
+      "more": [
+        "中耳の炎症が、ここから脳の側へ広がることがあります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "tegmen-tympani"
+      ]
+    },
+    {
+      "id": "groove-for-superior-petrosal-sinus",
+      "kind": "landmark",
+      "targetId": "groove-for-superior-petrosal-sinus",
+      "title": "目印4　上錐体洞溝",
+      "cue": "錐体上縁にそう、浅い溝が「上錐体洞溝」です。",
+      "memo": "錐体の、上のふちの静脈の溝です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "groove-for-superior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "q-tegmen-tympani",
+      "kind": "question",
+      "label": "鼓室蓋",
+      "title": "すぐに思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-superior-petrosal-sinus",
+          "label": "上錐体洞溝"
+        },
+        {
+          "id": "tegmen-tympani",
+          "label": "鼓室蓋"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        }
+      ],
+      "answer": "tegmen-tympani",
+      "why": "中耳の天井の、うすい板が、鼓室蓋です。",
+      "wrong": "上錐体洞溝は、錐体上縁にそって走る、浅い溝です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "tegmen-tympani"
+      ]
+    },
+    {
+      "id": "q-groove-for-superior-petrosal-sinus",
+      "kind": "question",
+      "label": "上錐体洞溝",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tegmen-tympani",
+          "label": "鼓室蓋"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "groove-for-superior-petrosal-sinus",
+          "label": "上錐体洞溝"
+        }
+      ],
+      "answer": "groove-for-superior-petrosal-sinus",
+      "why": "錐体上縁にそって走る、浅い溝が、上錐体洞溝です。",
+      "wrong": "鼓室蓋は、中耳の天井の、うすい板です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "groove-for-superior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "groove-for-inferior-petrosal-sinus",
+      "kind": "landmark",
+      "targetId": "groove-for-inferior-petrosal-sinus",
+      "title": "目印5　下錐体洞溝",
+      "cue": "錐体と斜台の境の溝が「下錐体洞溝」です。頚静脈孔へ向かいます。",
+      "memo": "錐体の、下のふちの静脈の溝です。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "groove-for-inferior-petrosal-sinus",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "glow": [
+        "groove-for-inferior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "q-groove-for-inferior-petrosal-sinus",
+      "kind": "question",
+      "label": "下錐体洞溝",
+      "title": "すぐに思い出す",
+      "cue": "真上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-inferior-petrosal-sinus",
+          "label": "下錐体洞溝"
+        },
+        {
+          "id": "groove-for-superior-petrosal-sinus",
+          "label": "上錐体洞溝"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        }
+      ],
+      "answer": "groove-for-inferior-petrosal-sinus",
+      "why": "錐体と斜台の境を走る溝が、下錐体洞溝です。",
+      "wrong": "上錐体洞溝は、錐体上縁にそって走る、浅い溝です。",
+      "scope": "single",
+      "view": "top",
+      "closeUp": [
+        "groove-for-inferior-petrosal-sinus",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "glow": [
+        "groove-for-inferior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "f-cavernous",
+      "kind": "question",
+      "label": "2つの静脈の始まり",
+      "title": "考えてみよう",
+      "cue": "後ろの上から見ています。",
+      "question": "2つの溝の静脈は、どこから血を運ぶ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上矢状静脈洞"
+        },
+        {
+          "id": "b",
+          "label": "頚の静脈"
+        },
+        {
+          "id": "c",
+          "label": "海綿静脈洞"
+        }
+      ],
+      "answer": "c",
+      "why": "トルコ鞍のわきの、海綿静脈洞から流れます。",
+      "wrong": "上矢状静脈洞は、頭のてっぺんを走ります。",
+      "scope": "single",
+      "view": "topBack",
+      "closeUp": [
+        "groove-for-inferior-petrosal-sinus",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [],
+      "checks": [
+        "name-apex-of-petrous-part",
+        "find-superior-border-of-petrous-part",
+        "find-tegmen-tympani",
+        "find-groove-for-superior-petrosal-sinus",
+        "name-groove-for-inferior-petrosal-sinus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "とがった先が錐体尖、尾根が錐体上縁、外側のうすい板が鼓室蓋。上と下のふちに、静脈の溝。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "glow": [
+        "apex-of-petrous-part",
+        "superior-border-of-petrous-part",
+        "tegmen-tympani",
+        "groove-for-superior-petrosal-sinus",
+        "groove-for-inferior-petrosal-sinus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-apex-of-petrous-part",
+      "kind": "locate",
+      "targetId": "apex-of-petrous-part",
+      "view": "above",
+      "practiceViews": [
+        "top",
+        "topBack"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "bone": "neurocranium",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、錐体の、内側のとがった先です。",
+      "feedback": "錐体の、内側のとがった先が、錐体尖です。",
+      "choices": [
+        "apex-of-petrous-part",
+        "tegmen-tympani",
+        "superior-border-of-petrous-part"
+      ],
+      "confusions": {
+        "superior-border-of-petrous-part": "錐体上縁は、錐体の頂上の、長い稜です。光っているのは、錐体の、内側のとがった先です。",
+        "tegmen-tympani": "鼓室蓋は、中耳の天井の、うすい板です。光っているのは、錐体の、内側のとがった先です。"
+      },
+      "generic": "錐体尖は、錐体の、内側のとがった先です。"
+    },
+    {
+      "id": "find-superior-border-of-petrous-part",
+      "kind": "point",
+      "targetId": "superior-border-of-petrous-part",
+      "view": "top",
+      "practiceViews": [
+        "topBack",
+        "above"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "bone": "neurocranium",
+      "hint": "さがすのは、錐体の頂上の、長い稜です。",
+      "feedback": "錐体の頂上の、長い稜が、錐体上縁です。",
+      "confusions": {
+        "apex-of-petrous-part": "そこは錐体尖です。錐体上縁は、錐体の頂上の、長い稜です。",
+        "tegmen-tympani": "そこは鼓室蓋です。錐体上縁は、錐体の頂上の、長い稜です。"
+      },
+      "generic": "錐体上縁は、錐体の頂上の、長い稜です。"
+    },
+    {
+      "id": "find-tegmen-tympani",
+      "kind": "point",
+      "targetId": "tegmen-tympani",
+      "view": "above",
+      "practiceViews": [
+        "topBack",
+        "top"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "bone": "neurocranium",
+      "hint": "さがすのは、中耳の天井の、うすい板です。",
+      "feedback": "中耳の天井の、うすい板が、鼓室蓋です。",
+      "confusions": {
+        "apex-of-petrous-part": "そこは錐体尖です。鼓室蓋は、中耳の天井の、うすい板です。",
+        "superior-border-of-petrous-part": "そこは錐体上縁です。鼓室蓋は、中耳の天井の、うすい板です。"
+      },
+      "generic": "鼓室蓋は、中耳の天井の、うすい板です。"
+    },
+    {
+      "id": "find-groove-for-superior-petrosal-sinus",
+      "kind": "point",
+      "targetId": "groove-for-superior-petrosal-sinus",
+      "view": "top",
+      "practiceViews": [
+        "topBack",
+        "above"
+      ],
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "arcuate-eminence",
+        "internal-acoustic-opening",
+        "trigeminal-impression"
+      ],
+      "bone": "neurocranium",
+      "hint": "さがすのは、錐体上縁にそって走る、浅い溝です。",
+      "feedback": "錐体上縁にそって走る、浅い溝が、上錐体洞溝です。",
+      "confusions": {
+        "apex-of-petrous-part": "そこは錐体尖です。上錐体洞溝は、錐体上縁にそって走る、浅い溝です。",
+        "superior-border-of-petrous-part": "そこは錐体上縁です。上錐体洞溝は、錐体上縁にそって走る、浅い溝です。"
+      },
+      "generic": "上錐体洞溝は、錐体上縁にそって走る、浅い溝です。"
+    },
+    {
+      "id": "name-groove-for-inferior-petrosal-sinus",
+      "kind": "locate",
+      "targetId": "groove-for-inferior-petrosal-sinus",
+      "view": "topBack",
+      "practiceViews": [
+        "top"
+      ],
+      "closeUp": [
+        "groove-for-inferior-petrosal-sinus",
+        "internal-acoustic-opening",
+        "clivus"
+      ],
+      "bone": "neurocranium",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、錐体と斜台の境を走る溝です。",
+      "feedback": "錐体と斜台の境を走る溝が、下錐体洞溝です。",
+      "choices": [
+        "groove-for-inferior-petrosal-sinus",
+        "apex-of-petrous-part",
+        "superior-border-of-petrous-part"
+      ],
+      "confusions": {
+        "apex-of-petrous-part": "錐体尖は、錐体の、内側のとがった先です。光っているのは、錐体と斜台の境を走る溝です。",
+        "superior-border-of-petrous-part": "錐体上縁は、錐体の頂上の、長い稜です。光っているのは、錐体と斜台の境を走る溝です。"
+      },
+      "generic": "下錐体洞溝は、錐体と斜台の境を走る溝です。"
+    }
+  ]
+}

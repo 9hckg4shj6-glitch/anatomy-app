@@ -1,0 +1,369 @@
+{
+  "id": "skull-split-bones",
+  "bones": [
+    "occipital-bone",
+    "parietal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "泉門のあとの骨と、分かれた後頭骨",
+  "minutes": 6,
+  "summary": "泉門骨・頭頂間骨・インカ骨",
+  "goal": "泉門や後頭骨のでき方から、分かれて残る骨のわけが分かる",
+  "targetIds": [
+    "fontanelle-bones",
+    "interparietal-bone",
+    "inca-bone"
+  ],
+  "contextIds": [
+    "lambda",
+    "sutural-bones",
+    "parietal-notch-bone",
+    "epipteric-bone",
+    "lambdoid-suture"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頭頂切痕骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "parietal-notch-bone",
+          "label": "頭頂切痕骨"
+        },
+        {
+          "id": "epipteric-bone",
+          "label": "翼上骨"
+        },
+        {
+          "id": "lambdoid-suture",
+          "label": "ラムダ縫合"
+        }
+      ],
+      "answer": "parietal-notch-bone",
+      "why": "頭頂骨の後ろ下の角の、小さな骨が、頭頂切痕骨です。",
+      "wrong": "翼上骨は、プテリオンにできる縫合骨です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "backRight",
+      "closeUp": [
+        "asterion",
+        "parietal-notch-bone",
+        "external-acoustic-opening"
+      ],
+      "together": [],
+      "glow": [
+        "parietal-notch-bone"
+      ]
+    },
+    {
+      "id": "fontanelle-bones",
+      "kind": "landmark",
+      "targetId": "fontanelle-bones",
+      "title": "目印1　泉門骨",
+      "cue": "泉門の所に残った骨が「泉門骨」です。縫合骨の仲間です。",
+      "memo": "赤ちゃんの泉門の、あとの骨です。",
+      "more": [
+        "3Dの骨には無いので、大泉門と小泉門のあった所を光らせています。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "fontanelle-bones"
+      ]
+    },
+    {
+      "id": "interparietal-bone",
+      "kind": "landmark",
+      "targetId": "interparietal-bone",
+      "title": "目印2　頭頂間骨",
+      "cue": "そのうち、ラムダのすぐ下の骨が「頭頂間骨」です。",
+      "memo": "左右の頭頂骨の、間の骨です。",
+      "more": [
+        "ネズミなどの動物では、ふつうにある骨です。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "lambda",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "interparietal-bone"
+      ]
+    },
+    {
+      "id": "q-fontanelle-bones",
+      "kind": "question",
+      "label": "泉門骨",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fontanelle-bones",
+          "label": "泉門骨"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "interparietal-bone",
+          "label": "頭頂間骨"
+        }
+      ],
+      "answer": "fontanelle-bones",
+      "why": "泉門の所に残った骨が、泉門骨です。",
+      "wrong": "頭頂間骨は、ラムダのすぐ下の、小さな骨です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "fontanelle-bones"
+      ]
+    },
+    {
+      "id": "q-interparietal-bone",
+      "kind": "question",
+      "label": "頭頂間骨",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fontanelle-bones",
+          "label": "泉門骨"
+        },
+        {
+          "id": "interparietal-bone",
+          "label": "頭頂間骨"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        }
+      ],
+      "answer": "interparietal-bone",
+      "why": "ラムダのすぐ下の、小さな骨が、頭頂間骨です。",
+      "wrong": "泉門骨は、泉門の所に残った骨です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "lambda",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "interparietal-bone"
+      ]
+    },
+    {
+      "id": "f-last",
+      "kind": "question",
+      "label": "泉門が閉じる順",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "あとまで開いているのは、どの泉門？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大泉門"
+        },
+        {
+          "id": "b",
+          "label": "どちらも同じ"
+        },
+        {
+          "id": "c",
+          "label": "小泉門"
+        }
+      ],
+      "answer": "a",
+      "why": "大泉門は、1歳半から2歳ごろに閉じます。",
+      "wrong": "後ろの小泉門が、先に閉じます。",
+      "scope": "single",
+      "view": "above",
+      "glow": []
+    },
+    {
+      "id": "inca-bone",
+      "kind": "landmark",
+      "targetId": "inca-bone",
+      "title": "目印3　インカ骨",
+      "cue": "後頭鱗の上の部分が、大きく分かれたものが「インカ骨」です。",
+      "memo": "インカの人々の頭に、よく見られた骨です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "inca-bone"
+      ]
+    },
+    {
+      "id": "q-inca-bone",
+      "kind": "question",
+      "label": "インカ骨",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interparietal-bone",
+          "label": "頭頂間骨"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        },
+        {
+          "id": "inca-bone",
+          "label": "インカ骨"
+        }
+      ],
+      "answer": "inca-bone",
+      "why": "後頭鱗の上の、三角の大きな骨が、インカ骨です。",
+      "wrong": "頭頂間骨は、ラムダのすぐ下の、小さな骨です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "inca-bone"
+      ]
+    },
+    {
+      "id": "f-why",
+      "kind": "question",
+      "label": "インカ骨のわけ",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "後頭鱗の上が、分かれて残るわけは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "歯が押すから"
+        },
+        {
+          "id": "b",
+          "label": "でき始めが複数"
+        },
+        {
+          "id": "c",
+          "label": "骨折したから"
+        }
+      ],
+      "answer": "b",
+      "why": "いくつかの所からでき始め、つながって1つになります。",
+      "wrong": "生まれる前の、骨のでき方のちがいです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "inca-bone"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "name-fontanelle-bones",
+        "name-interparietal-bone",
+        "find-inca-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "泉門のあとが泉門骨、ラムダの下が頭頂間骨、後頭鱗の上が大きく分かれるとインカ骨。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "fontanelle-bones",
+        "interparietal-bone",
+        "inca-bone"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-fontanelle-bones",
+      "kind": "locate",
+      "targetId": "fontanelle-bones",
+      "view": "above",
+      "practiceViews": [
+        "back"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、泉門の所に残った骨です。",
+      "feedback": "泉門の所に残った骨が、泉門骨です。",
+      "choices": [
+        "interparietal-bone",
+        "fontanelle-bones",
+        "inca-bone"
+      ],
+      "confusions": {
+        "interparietal-bone": "頭頂間骨は、ラムダのすぐ下の、小さな骨です。光っているのは、泉門の所に残った骨です。",
+        "inca-bone": "インカ骨は、後頭鱗の上の、三角の大きな骨です。光っているのは、泉門の所に残った骨です。"
+      },
+      "generic": "泉門骨は、泉門の所に残った骨です。"
+    },
+    {
+      "id": "name-interparietal-bone",
+      "kind": "locate",
+      "targetId": "interparietal-bone",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "lambda",
+        "external-occipital-protuberance"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、ラムダのすぐ下の、小さな骨です。",
+      "feedback": "ラムダのすぐ下の、小さな骨が、頭頂間骨です。",
+      "choices": [
+        "inca-bone",
+        "fontanelle-bones",
+        "interparietal-bone"
+      ],
+      "confusions": {
+        "fontanelle-bones": "泉門骨は、泉門の所に残った骨です。光っているのは、ラムダのすぐ下の、小さな骨です。",
+        "inca-bone": "インカ骨は、後頭鱗の上の、三角の大きな骨です。光っているのは、ラムダのすぐ下の、小さな骨です。"
+      },
+      "generic": "頭頂間骨は、ラムダのすぐ下の、小さな骨です。"
+    },
+    {
+      "id": "find-inca-bone",
+      "kind": "point",
+      "targetId": "inca-bone",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、後頭鱗の上の、三角の大きな骨です。",
+      "feedback": "後頭鱗の上の、三角の大きな骨が、インカ骨です。",
+      "confusions": {
+        "interparietal-bone": "そこは頭頂間骨です。インカ骨は、後頭鱗の上の、三角の大きな骨です。",
+        "sutural-bones": "そこは縫合骨です。インカ骨は、後頭鱗の上の、三角の大きな骨です。"
+      },
+      "generic": "インカ骨は、後頭鱗の上の、三角の大きな骨です。"
+    }
+  ]
+}

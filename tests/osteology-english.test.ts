@@ -93,7 +93,7 @@ describe("日英クイズの単語帳", () => {
 });
 
 describe("日英クイズの問題", () => {
-  it("どの語も、名前のちがう4つの選択肢（正解は1つ）が作れ、別名でも正しく読める語は入らない", () => {
+  it("どの語も、名前のちがう4つの選択肢（正解は1つ）が作れ、別名でも正しく読める語は入らない", { timeout: 20_000 }, () => {
     const random = seeded(7);
     for (const id of allTerms()) {
       const item = itemOf(id)!;

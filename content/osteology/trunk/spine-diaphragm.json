@@ -1,0 +1,306 @@
+{
+  "id": "spine-diaphragm",
+  "primer": true,
+  "together": [
+    "intervertebral-disc"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "横隔膜の3つの孔と、脊髄の終わり",
+  "minutes": 6,
+  "summary": "第8胸椎・第10胸椎・第1腰椎",
+  "goal": "横隔膜の孔と、脊髄の下の端の高さを、椎骨の番号で言える",
+  "targetIds": [],
+  "contextIds": [
+    "twelfth-thoracic-vertebra",
+    "first-thoracic-vertebra",
+    "fifth-lumbar-vertebra",
+    "vertebral-column",
+    "intervertebral-disc",
+    "vertebra-prominens",
+    "eighth-thoracic-vertebra",
+    "tenth-thoracic-vertebra",
+    "first-lumbar-vertebra"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：第5腰椎",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        },
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "fifth-lumbar-vertebra",
+          "label": "第5腰椎"
+        }
+      ],
+      "answer": "fifth-lumbar-vertebra",
+      "why": "仙骨にのる、いちばん下の腰椎が、第5腰椎です。",
+      "wrong": "第12胸椎は、第12肋骨だけが付く、最後の胸椎です。",
+      "scope": "single",
+      "bone": "vertebral-column",
+      "view": "front",
+      "focus": [
+        "third-lumbar-vertebra",
+        "sacrum"
+      ],
+      "together": [
+        "intervertebral-disc"
+      ],
+      "glow": [
+        "fifth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "eighth-thoracic-vertebra",
+      "kind": "landmark",
+      "targetId": "eighth-thoracic-vertebra",
+      "title": "第8胸椎",
+      "cue": "「第8胸椎」は、横隔膜の大静脈孔の高さです。下大静脈が通ります。",
+      "memo": "上から8・10・12と、2つずつ増えます。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "eighth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "tenth-thoracic-vertebra",
+      "kind": "landmark",
+      "targetId": "tenth-thoracic-vertebra",
+      "title": "第10胸椎",
+      "cue": "「第10胸椎」は、食道裂孔の高さです。食道と、迷走神経が通ります。",
+      "memo": "まん中の10が、食道です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "tenth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "q-eighth-thoracic-vertebra",
+      "kind": "question",
+      "label": "第8胸椎",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "eighth-thoracic-vertebra",
+          "label": "第8胸椎"
+        },
+        {
+          "id": "tenth-thoracic-vertebra",
+          "label": "第10胸椎"
+        }
+      ],
+      "answer": "eighth-thoracic-vertebra",
+      "why": "大静脈孔の高さの胸椎が、第8胸椎です。",
+      "wrong": "第10胸椎は、食道裂孔の高さの胸椎です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "eighth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "q-tenth-thoracic-vertebra",
+      "kind": "question",
+      "label": "第10胸椎",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tenth-thoracic-vertebra",
+          "label": "第10胸椎"
+        },
+        {
+          "id": "eighth-thoracic-vertebra",
+          "label": "第8胸椎"
+        },
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        }
+      ],
+      "answer": "tenth-thoracic-vertebra",
+      "why": "食道裂孔の高さの胸椎が、第10胸椎です。",
+      "wrong": "第8胸椎は、大静脈孔の高さの胸椎です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "tenth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "f-aorta",
+      "kind": "question",
+      "label": "大動脈裂孔",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "大動脈が横隔膜を抜ける、高さは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第10胸椎"
+        },
+        {
+          "id": "b",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "c",
+          "label": "第8胸椎"
+        }
+      ],
+      "answer": "b",
+      "why": "第12胸椎の前の、大動脈裂孔を通ります。",
+      "wrong": "第8は下大静脈、第10は食道の高さです。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": []
+    },
+    {
+      "id": "first-lumbar-vertebra",
+      "kind": "landmark",
+      "targetId": "first-lumbar-vertebra",
+      "title": "第1腰椎",
+      "cue": "「第1腰椎」のあたりで、大人の脊髄は終わります。その下は、神経の束です。",
+      "memo": "脊髄は、脊柱より短いのです。",
+      "more": [
+        "終わる高さは人によって少しちがい、第1と第2腰椎の間あたりが多いとされます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "third-lumbar-vertebra"
+      ],
+      "glow": [
+        "first-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-first-lumbar-vertebra",
+      "kind": "question",
+      "label": "第1腰椎",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "tenth-thoracic-vertebra",
+          "label": "第10胸椎"
+        },
+        {
+          "id": "first-lumbar-vertebra",
+          "label": "第1腰椎"
+        }
+      ],
+      "answer": "first-lumbar-vertebra",
+      "why": "脊髄の下の端の高さの腰椎が、第1腰椎です。",
+      "wrong": "第10胸椎は、食道裂孔の高さの胸椎です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "third-lumbar-vertebra"
+      ],
+      "glow": [
+        "first-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "f-needle",
+      "kind": "question",
+      "label": "腰の針の高さ",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "脊髄にふれずに、針を入れる腰椎の間は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第1の上"
+        },
+        {
+          "id": "b",
+          "label": "第1と第2"
+        },
+        {
+          "id": "c",
+          "label": "第3と第4"
+        }
+      ],
+      "answer": "c",
+      "why": "第3と第4腰椎の間には、もう脊髄がありません。",
+      "wrong": "第1腰椎のあたりまでは、脊髄があります。",
+      "more": [
+        "左右の腸骨稜を結ぶヤコビー線で、第4腰椎の高さを見つけます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "third-lumbar-vertebra"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "大静脈孔は第8、食道裂孔は第10、大動脈裂孔は第12胸椎。脊髄は、第1腰椎のあたりで終わる。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "eighth-thoracic-vertebra",
+        "tenth-thoracic-vertebra",
+        "first-lumbar-vertebra"
+      ]
+    }
+  ],
+  "checks": []
+}

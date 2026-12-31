@@ -1,0 +1,491 @@
+{
+  "id": "pterygoid-holes",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "bones": [
+    "palatine-bone",
+    "sphenoid-bone",
+    "temporal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "翼状突起のまわりの、孔と管",
+  "minutes": 8,
+  "summary": "翼突窩・筋耳管管・翼突管・蝶口蓋孔",
+  "goal": "耳とのどをつなぐ管と、鼻の奥へ血を送る孔が分かる",
+  "targetIds": [
+    "pterygoid-fossa",
+    "musculotubal-canal",
+    "pterygoid-canal",
+    "sphenopalatine-foramen"
+  ],
+  "contextIds": [
+    "lateral-plate-of-pterygoid-process",
+    "foramen-ovale",
+    "medial-plate-of-pterygoid-process",
+    "perpendicular-plate-of-palatine-bone",
+    "incisive-bone",
+    "horizontal-plate-of-palatine-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：垂直板",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "perpendicular-plate-of-palatine-bone",
+          "label": "垂直板"
+        },
+        {
+          "id": "incisive-bone",
+          "label": "切歯骨"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        }
+      ],
+      "answer": "perpendicular-plate-of-palatine-bone",
+      "why": "口蓋骨の、縦の板が、垂直板です。",
+      "wrong": "切歯骨は、上の前歯4本を植える部分です。",
+      "scope": "single",
+      "bone": "palatine-bone",
+      "view": "right",
+      "together": [],
+      "glow": [
+        "perpendicular-plate-of-palatine-bone"
+      ],
+      "look": null
+    },
+    {
+      "id": "pterygoid-fossa",
+      "kind": "landmark",
+      "targetId": "pterygoid-fossa",
+      "title": "目印1　翼突窩",
+      "cue": "外側板と内側板の間のくぼみが「翼突窩」です。内側翼突筋が付きます。",
+      "memo": "翼状突起の、後ろのくぼみです。",
+      "scope": "single",
+      "view": "underBack",
+      "bone": "sphenoid-bone",
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "glow": [
+        "pterygoid-fossa"
+      ]
+    },
+    {
+      "id": "musculotubal-canal",
+      "kind": "landmark",
+      "targetId": "musculotubal-canal",
+      "title": "目印2　筋耳管管",
+      "cue": "錐体の前から、中耳へ続くのが「筋耳管管」です。耳管と、小さな筋が通ります。",
+      "memo": "筋と耳管の管で、筋耳管管です。",
+      "more": [
+        "上の段を鼓膜張筋、下の段を耳管が通ります。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "glow": [
+        "musculotubal-canal"
+      ]
+    },
+    {
+      "id": "q-pterygoid-fossa",
+      "kind": "question",
+      "label": "翼突窩",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pterygoid-fossa",
+          "label": "翼突窩"
+        },
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "musculotubal-canal",
+          "label": "筋耳管管"
+        }
+      ],
+      "answer": "pterygoid-fossa",
+      "why": "外側板と内側板の間のくぼみが、翼突窩です。",
+      "wrong": "筋耳管管は、錐体の前の、中耳へ続く管です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sphenoid-bone",
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "glow": [
+        "pterygoid-fossa"
+      ]
+    },
+    {
+      "id": "q-musculotubal-canal",
+      "kind": "question",
+      "label": "筋耳管管",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "musculotubal-canal",
+          "label": "筋耳管管"
+        },
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "pterygoid-fossa",
+          "label": "翼突窩"
+        }
+      ],
+      "answer": "musculotubal-canal",
+      "why": "錐体の前の、中耳へ続く管が、筋耳管管です。",
+      "wrong": "翼突窩は、外側板と内側板の間のくぼみです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "glow": [
+        "musculotubal-canal"
+      ]
+    },
+    {
+      "id": "f-tube",
+      "kind": "question",
+      "label": "耳管の行き先",
+      "title": "考えてみよう",
+      "cue": "真下から見ています。",
+      "question": "耳管がつなぐのは、中耳と？",
+      "options": [
+        {
+          "id": "a",
+          "label": "口の中"
+        },
+        {
+          "id": "b",
+          "label": "鼻の奥ののど"
+        },
+        {
+          "id": "c",
+          "label": "眼窩"
+        }
+      ],
+      "answer": "b",
+      "why": "中耳の空気の圧を、のどの側と合わせる管です。",
+      "wrong": "つばを飲むと、耳がぬけるのを思い出しましょう。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "glow": [
+        "musculotubal-canal"
+      ]
+    },
+    {
+      "id": "pterygoid-canal",
+      "kind": "landmark",
+      "targetId": "pterygoid-canal",
+      "title": "目印3　翼突管",
+      "cue": "翼状突起の根もとを、前後に貫く管が「翼突管」です。涙や鼻の腺への神経が通ります。",
+      "memo": "後ろは頭の底、前は翼口蓋窩です。",
+      "scope": "single",
+      "view": "underBack",
+      "bone": "sphenoid-bone",
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "glow": [
+        "pterygoid-canal"
+      ]
+    },
+    {
+      "id": "sphenopalatine-foramen",
+      "kind": "landmark",
+      "targetId": "sphenopalatine-foramen",
+      "title": "目印4　蝶口蓋孔",
+      "cue": "翼口蓋窩から、鼻の奥へあく孔が「蝶口蓋孔」です。鼻へ行く動脈が通ります。",
+      "memo": "蝶形骨と口蓋骨の間の孔です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "palatine-bone",
+      "glow": [
+        "sphenopalatine-foramen"
+      ]
+    },
+    {
+      "id": "q-pterygoid-canal",
+      "kind": "question",
+      "label": "翼突管",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sphenopalatine-foramen",
+          "label": "蝶口蓋孔"
+        },
+        {
+          "id": "pterygoid-canal",
+          "label": "翼突管"
+        },
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        }
+      ],
+      "answer": "pterygoid-canal",
+      "why": "翼状突起の根もとを、貫く管が、翼突管です。",
+      "wrong": "蝶口蓋孔は、翼口蓋窩から、鼻の奥への孔です。",
+      "scope": "single",
+      "view": "palate",
+      "bone": "sphenoid-bone",
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "glow": [
+        "pterygoid-canal"
+      ]
+    },
+    {
+      "id": "q-sphenopalatine-foramen",
+      "kind": "question",
+      "label": "蝶口蓋孔",
+      "title": "もう1つ思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "sphenopalatine-foramen",
+          "label": "蝶口蓋孔"
+        },
+        {
+          "id": "pterygoid-canal",
+          "label": "翼突管"
+        }
+      ],
+      "answer": "sphenopalatine-foramen",
+      "why": "翼口蓋窩から、鼻の奥への孔が、蝶口蓋孔です。",
+      "wrong": "翼突管は、翼状突起の根もとを、貫く管です。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "palatine-bone",
+      "glow": [
+        "sphenopalatine-foramen"
+      ]
+    },
+    {
+      "id": "f-bleed",
+      "kind": "question",
+      "label": "鼻の奥の出血",
+      "title": "考えてみよう",
+      "cue": "左から見ています。",
+      "question": "鼻の奥からの、多い鼻血のもとは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "眼動脈"
+        },
+        {
+          "id": "b",
+          "label": "顔面動脈"
+        },
+        {
+          "id": "c",
+          "label": "蝶口蓋動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "蝶口蓋動脈が、蝶口蓋孔から鼻へ入ります。",
+      "wrong": "顔面動脈は、顔の表を走ります。",
+      "scope": "single",
+      "view": "left",
+      "bone": "palatine-bone",
+      "glow": [
+        "sphenopalatine-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "glow": [],
+      "checks": [
+        "name-pterygoid-fossa",
+        "name-musculotubal-canal",
+        "find-pterygoid-canal",
+        "name-sphenopalatine-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "2枚の板の間が翼突窩、根もとの管が翼突管。筋耳管管は中耳へ、蝶口蓋孔は鼻の奥へ。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "glow": [
+        "musculotubal-canal"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-pterygoid-fossa",
+      "kind": "locate",
+      "targetId": "pterygoid-fossa",
+      "view": "underBack",
+      "practiceViews": [
+        "back",
+        "backLeft"
+      ],
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、外側板と内側板の間のくぼみです。",
+      "feedback": "外側板と内側板の間のくぼみが、翼突窩です。",
+      "choices": [
+        "pterygoid-canal",
+        "lateral-plate-of-pterygoid-process",
+        "pterygoid-fossa"
+      ],
+      "confusions": {
+        "pterygoid-canal": "翼突管は、翼状突起の根もとを、貫く管です。光っているのは、外側板と内側板の間のくぼみです。",
+        "lateral-plate-of-pterygoid-process": "外側板は、翼状突起の、外側の板です。光っているのは、外側板と内側板の間のくぼみです。"
+      },
+      "generic": "翼突窩は、外側板と内側板の間のくぼみです。"
+    },
+    {
+      "id": "name-musculotubal-canal",
+      "kind": "locate",
+      "targetId": "musculotubal-canal",
+      "view": "palate",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "pterygoid-fossa",
+        "musculotubal-canal",
+        "foramen-lacerum"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、錐体の前の、中耳へ続く管です。",
+      "feedback": "錐体の前の、中耳へ続く管が、筋耳管管です。",
+      "choices": [
+        "lateral-plate-of-pterygoid-process",
+        "foramen-ovale",
+        "musculotubal-canal"
+      ],
+      "confusions": {
+        "lateral-plate-of-pterygoid-process": "外側板は、翼状突起の、外側の板です。光っているのは、錐体の前の、中耳へ続く管です。",
+        "foramen-ovale": "卵円孔は、正円孔の後ろの、楕円の孔です。光っているのは、錐体の前の、中耳へ続く管です。"
+      },
+      "generic": "筋耳管管は、錐体の前の、中耳へ続く管です。"
+    },
+    {
+      "id": "find-pterygoid-canal",
+      "kind": "point",
+      "targetId": "pterygoid-canal",
+      "view": "underBack",
+      "practiceViews": [
+        "palate",
+        "below"
+      ],
+      "closeUp": [
+        "pterygoid-fossa",
+        "foramen-ovale",
+        "pterygoid-canal"
+      ],
+      "hint": "さがすのは、翼状突起の根もとを、貫く管です。",
+      "feedback": "翼状突起の根もとを、貫く管が、翼突管です。",
+      "confusions": {
+        "pterygoid-fossa": "そこは翼突窩です。翼突管は、翼状突起の根もとを、貫く管です。",
+        "lateral-plate-of-pterygoid-process": "そこは外側板です。翼突管は、翼状突起の根もとを、貫く管です。"
+      },
+      "generic": "翼突管は、翼状突起の根もとを、貫く管です。"
+    },
+    {
+      "id": "name-sphenopalatine-foramen",
+      "kind": "locate",
+      "targetId": "sphenopalatine-foramen",
+      "view": "left",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、翼口蓋窩から、鼻の奥への孔です。",
+      "feedback": "翼口蓋窩から、鼻の奥への孔が、蝶口蓋孔です。",
+      "choices": [
+        "sphenopalatine-foramen",
+        "lateral-plate-of-pterygoid-process",
+        "foramen-ovale"
+      ],
+      "confusions": {
+        "lateral-plate-of-pterygoid-process": "外側板は、翼状突起の、外側の板です。光っているのは、翼口蓋窩から、鼻の奥への孔です。",
+        "foramen-ovale": "卵円孔は、正円孔の後ろの、楕円の孔です。光っているのは、翼口蓋窩から、鼻の奥への孔です。"
+      },
+      "generic": "蝶口蓋孔は、翼口蓋窩から、鼻の奥への孔です。"
+    }
+  ]
+}

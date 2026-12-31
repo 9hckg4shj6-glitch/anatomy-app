@@ -1,0 +1,394 @@
+{
+  "id": "joint-wrist-disc",
+  "primer": true,
+  "bones": [
+    "radius"
+  ],
+  "together": [
+    "radius",
+    "ulna",
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "palmar-radio-ulnar-ligament",
+    "ulnolunate-ligament",
+    "ulnotriquetral-ligament"
+  ],
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手首の小指側を、支えるしくみ",
+  "minutes": 7,
+  "summary": "下橈尺関節・掌側橈尺靱帯・尺骨月状骨靱帯・尺骨三角骨靱帯",
+  "goal": "前腕を回す下の関節と、手首の小指側の円板のまわりが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "carpal-bones",
+    "radius",
+    "ulna",
+    "palmar-radio-ulnar-ligament",
+    "ulnolunate-ligament",
+    "ulnotriquetral-ligament",
+    "radiate-carpal-ligament",
+    "dorsal-radiocarpal-ligament",
+    "ulnar-notch-of-radius",
+    "articular-circumference-of-ulna",
+    "distal-radio-ulnar-joint"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：放線状手根靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-radiocarpal-ligament",
+          "label": "背側橈骨手根靱帯"
+        },
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "radiate-carpal-ligament",
+      "why": "有頭骨から、まわりへ広がる靱帯が、放線状手根靱帯です。",
+      "wrong": "背側橈骨手根靱帯は、甲の側の、橈骨からの靱帯です。",
+      "scope": "single",
+      "bone": "carpal-bones",
+      "view": "frontLeft",
+      "focus": [
+        "carpal-bones"
+      ],
+      "together": [
+        "radius",
+        "ulna",
+        "metacarpals",
+        "radial-collateral-ligament-of-wrist-joint",
+        "ulnar-collateral-ligament-of-wrist-joint",
+        "dorsal-radiocarpal-ligament",
+        "radiate-carpal-ligament"
+      ],
+      "glow": [
+        "radiate-carpal-ligament"
+      ]
+    },
+    {
+      "id": "distal-radio-ulnar-joint",
+      "kind": "landmark",
+      "targetId": "distal-radio-ulnar-joint",
+      "title": "下橈尺関節",
+      "cue": "橈骨と尺骨の、下の端の関節が「下橈尺関節」です。前腕を回します。",
+      "memo": "上と下の橈尺関節が、一緒に回ります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "radius",
+      "together": [
+        "ulna"
+      ],
+      "focus": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "ulnar-notch-of-radius",
+        "articular-circumference-of-ulna"
+      ]
+    },
+    {
+      "id": "palmar-radio-ulnar-ligament",
+      "kind": "landmark",
+      "targetId": "palmar-radio-ulnar-ligament",
+      "title": "掌側橈尺靱帯",
+      "cue": "その前を支えるのが「掌側橈尺靱帯」です。",
+      "memo": "掌側は、手のひらの側です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "palmar-radio-ulnar-ligament"
+      ]
+    },
+    {
+      "id": "q-distal-radio-ulnar-joint",
+      "kind": "question",
+      "label": "下橈尺関節",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "distal-radio-ulnar-joint",
+          "label": "下橈尺関節"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "palmar-radio-ulnar-ligament",
+          "label": "掌側橈尺靱帯"
+        }
+      ],
+      "answer": "distal-radio-ulnar-joint",
+      "why": "橈骨と尺骨の、下の端の関節が、下橈尺関節です。",
+      "wrong": "掌側橈尺靱帯は、下橈尺関節の、前の靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "radius",
+      "together": [
+        "ulna"
+      ],
+      "focus": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "ulnar-notch-of-radius",
+        "articular-circumference-of-ulna"
+      ]
+    },
+    {
+      "id": "q-palmar-radio-ulnar-ligament",
+      "kind": "question",
+      "label": "掌側橈尺靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "distal-radio-ulnar-joint",
+          "label": "下橈尺関節"
+        },
+        {
+          "id": "palmar-radio-ulnar-ligament",
+          "label": "掌側橈尺靱帯"
+        }
+      ],
+      "answer": "palmar-radio-ulnar-ligament",
+      "why": "下橈尺関節の、前の靱帯が、掌側橈尺靱帯です。",
+      "wrong": "下橈尺関節は、橈骨と尺骨の、下の端の関節です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "palmar-radio-ulnar-ligament"
+      ]
+    },
+    {
+      "id": "f-pivot",
+      "kind": "question",
+      "label": "関節の形",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "下橈尺関節は、どの形の関節？",
+      "options": [
+        {
+          "id": "a",
+          "label": "鞍関節"
+        },
+        {
+          "id": "b",
+          "label": "車軸関節"
+        },
+        {
+          "id": "c",
+          "label": "球関節"
+        }
+      ],
+      "answer": "b",
+      "why": "橈骨が、尺骨頭のまわりを回ります。",
+      "wrong": "鞍関節は、親指の付け根です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "radius",
+      "together": [
+        "ulna"
+      ],
+      "focus": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "ulnar-notch-of-radius",
+        "articular-circumference-of-ulna"
+      ]
+    },
+    {
+      "id": "ulnolunate-ligament",
+      "kind": "landmark",
+      "targetId": "ulnolunate-ligament",
+      "title": "尺骨月状骨靱帯",
+      "cue": "関節円板のふちから、月状骨へ張るのが「尺骨月状骨靱帯」です。",
+      "memo": "尺骨の側と、月状骨を結びます。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "ulnolunate-ligament"
+      ]
+    },
+    {
+      "id": "ulnotriquetral-ligament",
+      "kind": "landmark",
+      "targetId": "ulnotriquetral-ligament",
+      "title": "尺骨三角骨靱帯",
+      "cue": "そのすぐ小指の側が「尺骨三角骨靱帯」です。三角骨へ張ります。",
+      "memo": "月状骨の隣が、三角骨です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "ulnotriquetral-ligament"
+      ]
+    },
+    {
+      "id": "q-ulnolunate-ligament",
+      "kind": "question",
+      "label": "尺骨月状骨靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ulnotriquetral-ligament",
+          "label": "尺骨三角骨靱帯"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "ulnolunate-ligament",
+          "label": "尺骨月状骨靱帯"
+        }
+      ],
+      "answer": "ulnolunate-ligament",
+      "why": "円板から、月状骨への靱帯が、尺骨月状骨靱帯です。",
+      "wrong": "尺骨三角骨靱帯は、円板から、三角骨への靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "ulnolunate-ligament"
+      ]
+    },
+    {
+      "id": "q-ulnotriquetral-ligament",
+      "kind": "question",
+      "label": "尺骨三角骨靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "ulnotriquetral-ligament",
+          "label": "尺骨三角骨靱帯"
+        },
+        {
+          "id": "ulnolunate-ligament",
+          "label": "尺骨月状骨靱帯"
+        }
+      ],
+      "answer": "ulnotriquetral-ligament",
+      "why": "円板から、三角骨への靱帯が、尺骨三角骨靱帯です。",
+      "wrong": "尺骨月状骨靱帯は、円板から、月状骨への靱帯です。",
+      "scope": "single",
+      "view": "left",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "ulnotriquetral-ligament"
+      ]
+    },
+    {
+      "id": "f-fall",
+      "kind": "question",
+      "label": "手をついて転ぶと",
+      "title": "考えてみよう",
+      "cue": "内側の前から見ています。",
+      "question": "手をついて、小指の側で傷みやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "有頭骨"
+        },
+        {
+          "id": "b",
+          "label": "母指の関節"
+        },
+        {
+          "id": "c",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "c",
+      "why": "円板と靱帯を合わせて、三角線維軟骨複合体といいます。",
+      "wrong": "有頭骨は、手首のまん中の骨です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "下橈尺関節は、前腕を回す車軸関節。円板から、月状骨と三角骨へ靱帯がのび、小指の側を支える。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "glow": [
+        "palmar-radio-ulnar-ligament",
+        "ulnolunate-ligament",
+        "ulnotriquetral-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,322 @@
+{
+  "id": "joint-rib-back",
+  "primer": true,
+  "bones": [
+    "vertebral-column",
+    "thoracic-vertebrae"
+  ],
+  "together": [
+    "radiate-ligament-of-head-of-rib",
+    "costotransverse-ligament"
+  ],
+  "revision": 1,
+  "boneId": "thoracic-cage",
+  "title": "肋骨の後ろの端を、止める靱帯",
+  "minutes": 6,
+  "summary": "放線状肋骨頭靱帯・関節内肋骨頭靱帯・肋横突靱帯",
+  "goal": "肋骨の後ろの端が、3つの靱帯でしっかり止まることが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "supraspinous-ligament",
+    "thoracic-cage",
+    "radiate-ligament-of-head-of-rib",
+    "costotransverse-ligament",
+    "intertransverse-ligaments",
+    "ligamenta-flava",
+    "interspinous-ligament",
+    "intra-articular-ligament-of-head-of-rib"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：横突間靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intertransverse-ligaments",
+          "label": "横突間靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "interspinous-ligament",
+          "label": "棘間靱帯"
+        }
+      ],
+      "answer": "intertransverse-ligaments",
+      "why": "横突起の間の靱帯が、横突間靱帯です。",
+      "wrong": "棘間靱帯は、棘突起の間の、うすい靱帯です。",
+      "scope": "single",
+      "bone": "vertebral-column",
+      "view": "front",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "together": [
+        "intervertebral-disc",
+        "interspinous-ligament",
+        "intertransverse-ligaments"
+      ],
+      "glow": [
+        "intertransverse-ligaments"
+      ]
+    },
+    {
+      "id": "radiate-ligament-of-head-of-rib",
+      "kind": "landmark",
+      "targetId": "radiate-ligament-of-head-of-rib",
+      "title": "放線状肋骨頭靱帯",
+      "cue": "肋骨頭から、椎体と円板へ扇に広がるのが「放線状肋骨頭靱帯」です。",
+      "memo": "放線状は、扇のように広がる形です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "radiate-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "costotransverse-ligament",
+      "kind": "landmark",
+      "targetId": "costotransverse-ligament",
+      "title": "肋横突靱帯",
+      "cue": "肋骨頚と、横突起を結ぶのが「肋横突靱帯」です。",
+      "memo": "肋骨と横突起で、肋横突です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "costotransverse-ligament"
+      ]
+    },
+    {
+      "id": "q-radiate-ligament-of-head-of-rib",
+      "kind": "question",
+      "label": "放線状肋骨頭靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costotransverse-ligament",
+          "label": "肋横突靱帯"
+        },
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        },
+        {
+          "id": "radiate-ligament-of-head-of-rib",
+          "label": "放線状肋骨頭靱帯"
+        }
+      ],
+      "answer": "radiate-ligament-of-head-of-rib",
+      "why": "肋骨頭から、扇に広がる靱帯が、放線状肋骨頭靱帯です。",
+      "wrong": "肋横突靱帯は、肋骨頚と横突起を結ぶ靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "radiate-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "q-costotransverse-ligament",
+      "kind": "question",
+      "label": "肋横突靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radiate-ligament-of-head-of-rib",
+          "label": "放線状肋骨頭靱帯"
+        },
+        {
+          "id": "costotransverse-ligament",
+          "label": "肋横突靱帯"
+        },
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        }
+      ],
+      "answer": "costotransverse-ligament",
+      "why": "肋骨頚と横突起を結ぶ靱帯が、肋横突靱帯です。",
+      "wrong": "放線状肋骨頭靱帯は、肋骨頭から、扇に広がる靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "costotransverse-ligament"
+      ]
+    },
+    {
+      "id": "f-firm",
+      "kind": "question",
+      "label": "肋骨の後ろの端",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "肋骨の後ろの端の、動き方は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大きくずれる"
+        },
+        {
+          "id": "b",
+          "label": "小さく回る"
+        },
+        {
+          "id": "c",
+          "label": "動かない"
+        }
+      ],
+      "answer": "b",
+      "why": "軸になって小さく回り、前の端が大きく動きます。",
+      "wrong": "靱帯で止まっていますが、少しだけ回ります。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "radiate-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "intra-articular-ligament-of-head-of-rib",
+      "kind": "landmark",
+      "targetId": "intra-articular-ligament-of-head-of-rib",
+      "title": "関節内肋骨頭靱帯",
+      "cue": "関節の中で、肋骨頭と円板を結ぶのが「関節内肋骨頭靱帯」です。",
+      "memo": "関節の中にあるから、関節内です。",
+      "more": [
+        "肋骨を外して見せています。この靱帯が、関節を上下2つの部屋に分けます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "bone": "thoracic-vertebrae",
+      "together": [
+        "intra-articular-ligament-of-head-of-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 0.8,
+      "glow": [
+        "intra-articular-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "q-intra-articular-ligament-of-head-of-rib",
+      "kind": "question",
+      "label": "関節内肋骨頭靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        },
+        {
+          "id": "intra-articular-ligament-of-head-of-rib",
+          "label": "関節内肋骨頭靱帯"
+        },
+        {
+          "id": "costotransverse-ligament",
+          "label": "肋横突靱帯"
+        }
+      ],
+      "answer": "intra-articular-ligament-of-head-of-rib",
+      "why": "関節の中で、円板につながる靱帯が、関節内肋骨頭靱帯です。",
+      "wrong": "肋横突靱帯は、肋骨頚と横突起を結ぶ靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "thoracic-vertebrae",
+      "together": [
+        "intra-articular-ligament-of-head-of-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 0.8,
+      "glow": [
+        "intra-articular-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "f-none",
+      "kind": "question",
+      "label": "この靱帯の無い肋骨",
+      "title": "考えてみよう",
+      "cue": "右後ろから見ています。",
+      "question": "関節内肋骨頭靱帯が、無い肋骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第1肋骨"
+        },
+        {
+          "id": "b",
+          "label": "第5肋骨"
+        },
+        {
+          "id": "c",
+          "label": "第7肋骨"
+        }
+      ],
+      "answer": "a",
+      "why": "1つの椎体とだけ関節する肋骨には、ありません。",
+      "wrong": "第11・第12肋骨にも、ありません。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "thoracic-vertebrae",
+      "together": [
+        "intra-articular-ligament-of-head-of-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 0.8,
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肋骨頭は、扇の放線状肋骨頭靱帯と、中の関節内肋骨頭靱帯で。頚は、肋横突靱帯で止まる。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "radiate-ligament-of-head-of-rib",
+        "costotransverse-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

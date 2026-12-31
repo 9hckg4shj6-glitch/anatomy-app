@@ -1,0 +1,386 @@
+{
+  "id": "joint-pelvis-more",
+  "primer": true,
+  "bones": [
+    "thoracic-cage",
+    "sacrum"
+  ],
+  "together": [
+    "fourth-lumbar-vertebra",
+    "fifth-lumbar-vertebra",
+    "iliolumbar-ligament",
+    "anterior-sacro-iliac-ligament"
+  ],
+  "revision": 1,
+  "boneId": "pelvis",
+  "title": "骨盤の、奥の靱帯",
+  "minutes": 7,
+  "summary": "腸腰靱帯・前仙腸靱帯・骨間仙腸靱帯・仙尾連結",
+  "goal": "腰椎と骨盤、仙骨と腸骨を固くつなぐ靱帯が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "sacrospinous-ligament",
+    "sacrotuberous-ligament",
+    "pelvis",
+    "fourth-lumbar-vertebra",
+    "fifth-lumbar-vertebra",
+    "iliolumbar-ligament",
+    "anterior-sacro-iliac-ligament",
+    "internal-intercostal-membrane",
+    "external-intercostal-membrane",
+    "sternoclavicular-joint",
+    "interosseous-sacro-iliac-ligament",
+    "sacrococcygeal-joint",
+    "coccyx"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内肋間膜",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "external-intercostal-membrane",
+          "label": "外肋間膜"
+        },
+        {
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
+        },
+        {
+          "id": "internal-intercostal-membrane",
+          "label": "内肋間膜"
+        }
+      ],
+      "answer": "internal-intercostal-membrane",
+      "why": "肋骨の間の、背骨の側の膜が、内肋間膜です。",
+      "wrong": "外肋間膜は、肋軟骨の間に張る、前の膜です。",
+      "scope": "single",
+      "bone": "thoracic-cage",
+      "view": "backLeft",
+      "focus": [
+        "ribs"
+      ],
+      "together": [
+        "internal-intercostal-membrane"
+      ],
+      "glow": [
+        "internal-intercostal-membrane"
+      ]
+    },
+    {
+      "id": "iliolumbar-ligament",
+      "kind": "landmark",
+      "targetId": "iliolumbar-ligament",
+      "title": "腸腰靱帯",
+      "cue": "第5腰椎から、腸骨稜へ張るのが「腸腰靱帯」です。",
+      "memo": "腸骨と腰椎で、腸腰です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": [
+        "iliolumbar-ligament"
+      ]
+    },
+    {
+      "id": "anterior-sacro-iliac-ligament",
+      "kind": "landmark",
+      "targetId": "anterior-sacro-iliac-ligament",
+      "title": "前仙腸靱帯",
+      "cue": "仙腸関節の、前をおおうのが「前仙腸靱帯」です。うすい靱帯です。",
+      "memo": "前はうすく、後ろは厚い靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": [
+        "anterior-sacro-iliac-ligament"
+      ]
+    },
+    {
+      "id": "q-iliolumbar-ligament",
+      "kind": "question",
+      "label": "腸腰靱帯",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        },
+        {
+          "id": "anterior-sacro-iliac-ligament",
+          "label": "前仙腸靱帯"
+        },
+        {
+          "id": "iliolumbar-ligament",
+          "label": "腸腰靱帯"
+        }
+      ],
+      "answer": "iliolumbar-ligament",
+      "why": "第5腰椎から、腸骨稜への靱帯が、腸腰靱帯です。",
+      "wrong": "前仙腸靱帯は、仙腸関節の前の、うすい靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": [
+        "iliolumbar-ligament"
+      ]
+    },
+    {
+      "id": "q-anterior-sacro-iliac-ligament",
+      "kind": "question",
+      "label": "前仙腸靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "iliolumbar-ligament",
+          "label": "腸腰靱帯"
+        },
+        {
+          "id": "anterior-sacro-iliac-ligament",
+          "label": "前仙腸靱帯"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "anterior-sacro-iliac-ligament",
+      "why": "仙腸関節の前の、うすい靱帯が、前仙腸靱帯です。",
+      "wrong": "腸腰靱帯は、第5腰椎から、腸骨稜への靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": [
+        "anterior-sacro-iliac-ligament"
+      ]
+    },
+    {
+      "id": "f-slip",
+      "kind": "question",
+      "label": "腰椎のずれ",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "第5腰椎が前へずれるのを、防ぐのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "閉鎖膜"
+        },
+        {
+          "id": "b",
+          "label": "腸腰靱帯"
+        },
+        {
+          "id": "c",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "b",
+      "why": "腸腰靱帯が、第5腰椎を腸骨に止めます。",
+      "wrong": "仙棘靱帯は、仙骨と坐骨棘を結びます。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": []
+    },
+    {
+      "id": "interosseous-sacro-iliac-ligament",
+      "kind": "landmark",
+      "targetId": "interosseous-sacro-iliac-ligament",
+      "title": "骨間仙腸靱帯",
+      "cue": "仙骨と腸骨の、すきまをうめるのが「骨間仙腸靱帯」です。とても強い靱帯です。",
+      "memo": "骨の間にあるから、骨間です。",
+      "more": [
+        "寛骨を外して、仙骨の側に残る靱帯を見せています。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "bone": "sacrum",
+      "together": [
+        "interosseous-sacro-iliac-ligament"
+      ],
+      "focus": [
+        "sacrum"
+      ],
+      "glow": [
+        "interosseous-sacro-iliac-ligament"
+      ]
+    },
+    {
+      "id": "sacrococcygeal-joint",
+      "kind": "landmark",
+      "targetId": "sacrococcygeal-joint",
+      "title": "仙尾連結",
+      "cue": "仙骨と尾骨の、つなぎ目が「仙尾連結」です。少しだけ動きます。",
+      "memo": "仙骨と尾骨で、仙尾です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sacrum",
+      "together": [
+        "coccyx",
+        "sacrococcygeal-joint"
+      ],
+      "focus": [
+        "coccyx"
+      ],
+      "zoom": 1.4,
+      "glow": [
+        "sacrococcygeal-joint"
+      ]
+    },
+    {
+      "id": "q-interosseous-sacro-iliac-ligament",
+      "kind": "question",
+      "label": "骨間仙腸靱帯",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-sacro-iliac-ligament",
+          "label": "骨間仙腸靱帯"
+        },
+        {
+          "id": "sacrococcygeal-joint",
+          "label": "仙尾連結"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "interosseous-sacro-iliac-ligament",
+      "why": "仙骨と腸骨の間を、うめる靱帯が、骨間仙腸靱帯です。",
+      "wrong": "仙尾連結は、仙骨と尾骨のつなぎ目です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "sacrum",
+      "together": [
+        "interosseous-sacro-iliac-ligament"
+      ],
+      "focus": [
+        "sacrum"
+      ],
+      "glow": [
+        "interosseous-sacro-iliac-ligament"
+      ]
+    },
+    {
+      "id": "q-sacrococcygeal-joint",
+      "kind": "question",
+      "label": "仙尾連結",
+      "title": "もう1つ思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrococcygeal-joint",
+          "label": "仙尾連結"
+        },
+        {
+          "id": "interosseous-sacro-iliac-ligament",
+          "label": "骨間仙腸靱帯"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "sacrococcygeal-joint",
+      "why": "仙骨と尾骨のつなぎ目が、仙尾連結です。",
+      "wrong": "骨間仙腸靱帯は、仙骨と腸骨の間を、うめる靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "sacrum",
+      "together": [
+        "coccyx",
+        "sacrococcygeal-joint"
+      ],
+      "focus": [
+        "coccyx"
+      ],
+      "zoom": 1.4,
+      "glow": [
+        "sacrococcygeal-joint"
+      ]
+    },
+    {
+      "id": "f-birth",
+      "kind": "question",
+      "label": "出産のとき",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "出産のとき、尾骨が動く向きは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "横"
+        },
+        {
+          "id": "b",
+          "label": "後ろ"
+        },
+        {
+          "id": "c",
+          "label": "前"
+        }
+      ],
+      "answer": "b",
+      "why": "後ろへ動いて、赤ちゃんの通り道が広がります。",
+      "wrong": "前へ動くと、通り道がせまくなります。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sacrum",
+      "together": [
+        "coccyx",
+        "sacrococcygeal-joint"
+      ],
+      "focus": [
+        "coccyx"
+      ],
+      "zoom": 1.4,
+      "glow": [
+        "coccyx"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "腸腰靱帯が腰椎を、前と骨間の仙腸靱帯が仙骨を、腸骨に止める。尾骨は、仙尾連結で少し動く。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sacrum",
+        "iliolumbar-ligament"
+      ],
+      "glow": [
+        "iliolumbar-ligament",
+        "anterior-sacro-iliac-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

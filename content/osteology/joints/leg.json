@@ -1,0 +1,381 @@
+{
+  "id": "joint-leg",
+  "primer": true,
+  "together": [
+    "fibula",
+    "tibiofibular-joint",
+    "anterior-ligament-of-fibular-head",
+    "posterior-ligament-of-fibular-head"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "脛骨と腓骨の、上のつなぎ目",
+  "minutes": 7,
+  "summary": "脛腓関節・下腿骨間膜・前腓骨頭靱帯・後腓骨頭靱帯",
+  "goal": "すねの2本の骨が、関節と膜でつながることが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "fibular-collateral-ligament",
+    "patellar-ligament",
+    "tibia",
+    "fibula",
+    "tibiofibular-joint",
+    "anterior-ligament-of-fibular-head",
+    "posterior-ligament-of-fibular-head",
+    "infrapatellar-fat-pad",
+    "transverse-ligament-of-knee",
+    "anterior-cruciate-ligament",
+    "interosseous-membrane-of-leg"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：膝蓋下脂肪体",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "transverse-ligament-of-knee",
+          "label": "膝横靱帯"
+        },
+        {
+          "id": "anterior-cruciate-ligament",
+          "label": "前十字靱帯"
+        },
+        {
+          "id": "infrapatellar-fat-pad",
+          "label": "膝蓋下脂肪体"
+        }
+      ],
+      "answer": "infrapatellar-fat-pad",
+      "why": "膝蓋靱帯の後ろの、脂肪が、膝蓋下脂肪体です。",
+      "wrong": "膝横靱帯は、2つの半月の、前をつなぐ靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "frontLeft",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "infrapatellar-fat-pad"
+      ],
+      "glow": [
+        "infrapatellar-fat-pad"
+      ]
+    },
+    {
+      "id": "tibiofibular-joint",
+      "kind": "landmark",
+      "targetId": "tibiofibular-joint",
+      "title": "脛腓関節",
+      "cue": "脛骨と、腓骨頭の間の関節が「脛腓関節」です。わずかにすべります。",
+      "memo": "脛骨と腓骨で、脛腓です。",
+      "touch": "膝の外側の下の、腓骨頭をつまんでみましょう。",
+      "scope": "single",
+      "view": "backRight",
+      "together": [
+        "fibula",
+        "tibiofibular-joint"
+      ],
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "tibiofibular-joint"
+      ]
+    },
+    {
+      "id": "interosseous-membrane-of-leg",
+      "kind": "landmark",
+      "targetId": "interosseous-membrane-of-leg",
+      "title": "下腿骨間膜",
+      "cue": "2本の骨の間に、張る膜が「下腿骨間膜」です。筋が、前と後ろに分かれます。",
+      "memo": "前腕の骨間膜と、同じしくみです。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "fibula",
+        "interosseous-membrane-of-leg"
+      ],
+      "focus": [
+        "tibia"
+      ],
+      "glow": [
+        "interosseous-membrane-of-leg"
+      ]
+    },
+    {
+      "id": "q-tibiofibular-joint",
+      "kind": "question",
+      "label": "脛腓関節",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-membrane-of-leg",
+          "label": "下腿骨間膜"
+        },
+        {
+          "id": "tibiofibular-joint",
+          "label": "脛腓関節"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        }
+      ],
+      "answer": "tibiofibular-joint",
+      "why": "脛骨と腓骨頭の間の関節が、脛腓関節です。",
+      "wrong": "下腿骨間膜は、脛骨と腓骨の間に、張る膜です。",
+      "scope": "single",
+      "view": "right",
+      "together": [
+        "fibula",
+        "tibiofibular-joint"
+      ],
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "tibiofibular-joint"
+      ]
+    },
+    {
+      "id": "q-interosseous-membrane-of-leg",
+      "kind": "question",
+      "label": "下腿骨間膜",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tibiofibular-joint",
+          "label": "脛腓関節"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "interosseous-membrane-of-leg",
+          "label": "下腿骨間膜"
+        }
+      ],
+      "answer": "interosseous-membrane-of-leg",
+      "why": "脛骨と腓骨の間に、張る膜が、下腿骨間膜です。",
+      "wrong": "脛腓関節は、脛骨と腓骨頭の間の関節です。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "fibula",
+        "interosseous-membrane-of-leg"
+      ],
+      "focus": [
+        "tibia"
+      ],
+      "glow": [
+        "interosseous-membrane-of-leg"
+      ]
+    },
+    {
+      "id": "f-front",
+      "kind": "question",
+      "label": "膜の前の筋",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "下腿骨間膜の、前にある筋の働きは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "足首を上げる"
+        },
+        {
+          "id": "b",
+          "label": "足首を下げる"
+        },
+        {
+          "id": "c",
+          "label": "膝をのばす"
+        }
+      ],
+      "answer": "a",
+      "why": "前の筋は足首を上げ、後ろの筋は下げます。",
+      "wrong": "足首を下げるのは、ふくらはぎの筋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "fibula",
+        "interosseous-membrane-of-leg"
+      ],
+      "focus": [
+        "tibia"
+      ],
+      "glow": []
+    },
+    {
+      "id": "anterior-ligament-of-fibular-head",
+      "kind": "landmark",
+      "targetId": "anterior-ligament-of-fibular-head",
+      "title": "前腓骨頭靱帯",
+      "cue": "脛腓関節の、前を支えるのが「前腓骨頭靱帯」です。",
+      "memo": "腓骨頭の、前の靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "anterior-ligament-of-fibular-head"
+      ]
+    },
+    {
+      "id": "posterior-ligament-of-fibular-head",
+      "kind": "landmark",
+      "targetId": "posterior-ligament-of-fibular-head",
+      "title": "後腓骨頭靱帯",
+      "cue": "後ろを支えるのが「後腓骨頭靱帯」です。",
+      "memo": "前と後ろで、はさんで止めます。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "posterior-ligament-of-fibular-head"
+      ]
+    },
+    {
+      "id": "q-anterior-ligament-of-fibular-head",
+      "kind": "question",
+      "label": "前腓骨頭靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-ligament-of-fibular-head",
+          "label": "前腓骨頭靱帯"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "posterior-ligament-of-fibular-head",
+          "label": "後腓骨頭靱帯"
+        }
+      ],
+      "answer": "anterior-ligament-of-fibular-head",
+      "why": "腓骨頭の、前の靱帯が、前腓骨頭靱帯です。",
+      "wrong": "後腓骨頭靱帯は、腓骨頭の、後ろの靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "anterior-ligament-of-fibular-head"
+      ]
+    },
+    {
+      "id": "q-posterior-ligament-of-fibular-head",
+      "kind": "question",
+      "label": "後腓骨頭靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-ligament-of-fibular-head",
+          "label": "前腓骨頭靱帯"
+        },
+        {
+          "id": "posterior-ligament-of-fibular-head",
+          "label": "後腓骨頭靱帯"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        }
+      ],
+      "answer": "posterior-ligament-of-fibular-head",
+      "why": "腓骨頭の、後ろの靱帯が、後腓骨頭靱帯です。",
+      "wrong": "前腓骨頭靱帯は、腓骨頭の、前の靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "posterior-ligament-of-fibular-head"
+      ]
+    },
+    {
+      "id": "f-weight",
+      "kind": "question",
+      "label": "体重を受ける骨",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "立つとき、体重をおもに受けるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腓骨"
+        },
+        {
+          "id": "b",
+          "label": "同じずつ"
+        },
+        {
+          "id": "c",
+          "label": "脛骨"
+        }
+      ],
+      "answer": "c",
+      "why": "脛骨です。腓骨は、足首と筋を支えます。",
+      "wrong": "腓骨は細く、受ける重さはわずかです。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "fibula",
+        "interosseous-membrane-of-leg"
+      ],
+      "focus": [
+        "tibia"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上は脛腓関節、間は下腿骨間膜。腓骨頭は、前と後ろの腓骨頭靱帯がはさんで止める。",
+      "scope": "single",
+      "view": "backRight",
+      "together": [
+        "fibula",
+        "tibiofibular-joint"
+      ],
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "glow": [
+        "tibiofibular-joint"
+      ]
+    }
+  ],
+  "checks": []
+}

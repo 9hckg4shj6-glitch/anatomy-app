@@ -1,0 +1,308 @@
+{
+  "id": "joint-knee-back",
+  "primer": true,
+  "bones": [
+    "hip-bone"
+  ],
+  "together": [
+    "femur",
+    "fibula",
+    "oblique-popliteal-ligament",
+    "arcuate-popliteal-ligament",
+    "popliteofibular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "膝の後ろを支える靱帯",
+  "minutes": 6,
+  "summary": "斜膝窩靱帯・弓状膝窩靱帯・膝窩腓骨靱帯",
+  "goal": "膝が反りすぎず、ねじれすぎないしくみが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "posterior-cruciate-ligament",
+    "fibular-collateral-ligament",
+    "tibia",
+    "femur",
+    "fibula",
+    "oblique-popliteal-ligament",
+    "arcuate-popliteal-ligament",
+    "popliteofibular-ligament",
+    "triradiate-cartilage",
+    "acetabular-labrum",
+    "transverse-acetabular-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：Y軟骨",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "transverse-acetabular-ligament",
+          "label": "寛骨臼横靱帯"
+        },
+        {
+          "id": "triradiate-cartilage",
+          "label": "Y軟骨"
+        }
+      ],
+      "answer": "triradiate-cartilage",
+      "why": "3つの骨をつなぐ、Y字の軟骨が、Y軟骨です。",
+      "wrong": "寛骨臼横靱帯は、寛骨臼の切れ目を、渡る靱帯です。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "left",
+      "focus": [
+        "hip-joint"
+      ],
+      "together": [
+        "triradiate-cartilage"
+      ],
+      "glow": [
+        "triradiate-cartilage"
+      ]
+    },
+    {
+      "id": "oblique-popliteal-ligament",
+      "kind": "landmark",
+      "targetId": "oblique-popliteal-ligament",
+      "title": "斜膝窩靱帯",
+      "cue": "膝の後ろを、内側の下から斜めに上がるのが「斜膝窩靱帯」です。",
+      "memo": "膝窩（膝の裏）を、斜めに走ります。",
+      "more": [
+        "半膜様筋の腱の、続きです。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "oblique-popliteal-ligament"
+      ]
+    },
+    {
+      "id": "arcuate-popliteal-ligament",
+      "kind": "landmark",
+      "targetId": "arcuate-popliteal-ligament",
+      "title": "弓状膝窩靱帯",
+      "cue": "腓骨頭から、弓のように張るのが「弓状膝窩靱帯」です。",
+      "memo": "弓の形だから、弓状です。",
+      "more": [
+        "下を、膝窩筋の腱が通ります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "arcuate-popliteal-ligament"
+      ]
+    },
+    {
+      "id": "q-oblique-popliteal-ligament",
+      "kind": "question",
+      "label": "斜膝窩靱帯",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "arcuate-popliteal-ligament",
+          "label": "弓状膝窩靱帯"
+        },
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        },
+        {
+          "id": "oblique-popliteal-ligament",
+          "label": "斜膝窩靱帯"
+        }
+      ],
+      "answer": "oblique-popliteal-ligament",
+      "why": "膝の後ろを、斜めに上がる靱帯が、斜膝窩靱帯です。",
+      "wrong": "弓状膝窩靱帯は、膝の後ろの外側の、弓の形の靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "oblique-popliteal-ligament"
+      ]
+    },
+    {
+      "id": "q-arcuate-popliteal-ligament",
+      "kind": "question",
+      "label": "弓状膝窩靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        },
+        {
+          "id": "arcuate-popliteal-ligament",
+          "label": "弓状膝窩靱帯"
+        },
+        {
+          "id": "oblique-popliteal-ligament",
+          "label": "斜膝窩靱帯"
+        }
+      ],
+      "answer": "arcuate-popliteal-ligament",
+      "why": "膝の後ろの外側の、弓の形の靱帯が、弓状膝窩靱帯です。",
+      "wrong": "斜膝窩靱帯は、膝の後ろを、斜めに上がる靱帯です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "arcuate-popliteal-ligament"
+      ]
+    },
+    {
+      "id": "f-over",
+      "kind": "question",
+      "label": "反りすぎを止める",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "膝が反りすぎると、張るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "膝蓋靱帯"
+        },
+        {
+          "id": "b",
+          "label": "どれも張らない"
+        },
+        {
+          "id": "c",
+          "label": "後ろの靱帯"
+        }
+      ],
+      "answer": "c",
+      "why": "後ろの靱帯と関節包が、張って止めます。",
+      "wrong": "膝蓋靱帯は前にあり、膝をのばす力を伝えます。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": []
+    },
+    {
+      "id": "popliteofibular-ligament",
+      "kind": "landmark",
+      "targetId": "popliteofibular-ligament",
+      "title": "膝窩腓骨靱帯",
+      "cue": "膝窩筋の腱から、腓骨頭へ張るのが「膝窩腓骨靱帯」です。",
+      "memo": "膝窩筋と腓骨で、膝窩腓骨です。",
+      "more": [
+        "すねが、外へねじれすぎるのを防ぎます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "popliteofibular-ligament"
+      ]
+    },
+    {
+      "id": "q-popliteofibular-ligament",
+      "kind": "question",
+      "label": "膝窩腓骨靱帯",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "popliteofibular-ligament",
+          "label": "膝窩腓骨靱帯"
+        },
+        {
+          "id": "arcuate-popliteal-ligament",
+          "label": "弓状膝窩靱帯"
+        },
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        }
+      ],
+      "answer": "popliteofibular-ligament",
+      "why": "膝窩筋の腱から、腓骨頭への靱帯が、膝窩腓骨靱帯です。",
+      "wrong": "弓状膝窩靱帯は、膝の後ろの外側の、弓の形の靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "popliteofibular-ligament"
+      ]
+    },
+    {
+      "id": "f-unlock",
+      "kind": "question",
+      "label": "膝窩筋の働き",
+      "title": "考えてみよう",
+      "cue": "外側の後ろから見ています。",
+      "question": "膝窩筋が働くと、膝は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "曲がり始める"
+        },
+        {
+          "id": "b",
+          "label": "横に動く"
+        },
+        {
+          "id": "c",
+          "label": "のびきる"
+        }
+      ],
+      "answer": "a",
+      "why": "のびきった膝のねじれを、ほどく筋です。",
+      "wrong": "膝をのばすのは、大腿四頭筋です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "膝の後ろに、斜めの斜膝窩靱帯と、弓の弓状膝窩靱帯。外側の後ろを、膝窩腓骨靱帯が支える。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "oblique-popliteal-ligament",
+        "arcuate-popliteal-ligament",
+        "popliteofibular-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

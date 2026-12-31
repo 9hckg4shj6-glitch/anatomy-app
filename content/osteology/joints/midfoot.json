@@ -1,0 +1,450 @@
+{
+  "id": "joint-midfoot",
+  "primer": true,
+  "bones": [
+    "calcaneus"
+  ],
+  "together": [
+    "bifurcate-ligament",
+    "talonavicular-ligament",
+    "plantar-calcaneocuboid-ligament"
+  ],
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足のまん中の、関節と靱帯",
+  "minutes": 8,
+  "summary": "距踵舟関節・踵立方関節・二分靱帯・距舟靱帯・底側踵立方靱帯",
+  "goal": "足のアーチのまん中をつなぐ、関節と靱帯が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "subtalar-joint",
+    "long-plantar-ligament",
+    "tarsal-bones",
+    "bifurcate-ligament",
+    "talonavicular-ligament",
+    "plantar-calcaneocuboid-ligament",
+    "posterior-talocalcaneal-ligament",
+    "medial-talocalcaneal-ligament",
+    "calcaneofibular-ligament",
+    "head-of-talus",
+    "navicular",
+    "calcaneus",
+    "cuboid",
+    "talocalcaneonavicular-joint",
+    "calcaneocuboid-joint"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後距踵靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-talocalcaneal-ligament",
+          "label": "内側距踵靱帯"
+        },
+        {
+          "id": "posterior-talocalcaneal-ligament",
+          "label": "後距踵靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "posterior-talocalcaneal-ligament",
+      "why": "後ろで、距骨と踵骨を結ぶ靱帯が、後距踵靱帯です。",
+      "wrong": "内側距踵靱帯は、内側で、距骨と踵骨を結ぶ靱帯です。",
+      "scope": "single",
+      "bone": "calcaneus",
+      "view": "left",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "together": [
+        "talus",
+        "interosseous-talocalcaneal-ligament",
+        "lateral-talocalcaneal-ligament",
+        "medial-talocalcaneal-ligament",
+        "posterior-talocalcaneal-ligament"
+      ],
+      "glow": [
+        "posterior-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "talocalcaneonavicular-joint",
+      "kind": "landmark",
+      "targetId": "talocalcaneonavicular-joint",
+      "title": "距踵舟関節",
+      "cue": "距骨の頭を、舟状骨と踵骨で受けるのが「距踵舟関節」です。",
+      "memo": "距骨・踵骨・舟状骨で、距踵舟です。",
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "head-of-talus",
+        "navicular"
+      ]
+    },
+    {
+      "id": "calcaneocuboid-joint",
+      "kind": "landmark",
+      "targetId": "calcaneocuboid-joint",
+      "title": "踵立方関節",
+      "cue": "踵骨と立方骨の間が「踵立方関節」です。",
+      "memo": "足の外側の、かかとの前の関節です。",
+      "scope": "single",
+      "view": "right",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "calcaneus",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "q-talocalcaneonavicular-joint",
+      "kind": "question",
+      "label": "距踵舟関節",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所がつくる関節は？",
+      "options": [
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "talocalcaneonavicular-joint",
+          "label": "距踵舟関節"
+        },
+        {
+          "id": "calcaneocuboid-joint",
+          "label": "踵立方関節"
+        }
+      ],
+      "answer": "talocalcaneonavicular-joint",
+      "why": "距骨頭を受ける関節が、距踵舟関節です。",
+      "wrong": "踵立方関節は、踵骨と立方骨の間の関節です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "head-of-talus",
+        "navicular"
+      ]
+    },
+    {
+      "id": "q-calcaneocuboid-joint",
+      "kind": "question",
+      "label": "踵立方関節",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている2つの骨の間の関節は？",
+      "options": [
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "calcaneocuboid-joint",
+          "label": "踵立方関節"
+        },
+        {
+          "id": "talocalcaneonavicular-joint",
+          "label": "距踵舟関節"
+        }
+      ],
+      "answer": "calcaneocuboid-joint",
+      "why": "踵骨と立方骨の間の関節が、踵立方関節です。",
+      "wrong": "距踵舟関節は、距骨頭を受ける関節です。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "calcaneus",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "f-line",
+      "kind": "question",
+      "label": "横一列の関節",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "距踵舟と踵立方の、2つでつくるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "横足根関節"
+        },
+        {
+          "id": "b",
+          "label": "距腿関節"
+        },
+        {
+          "id": "c",
+          "label": "膝関節"
+        }
+      ],
+      "answer": "a",
+      "why": "足の後ろと前を分ける、横足根関節です。",
+      "wrong": "距腿関節は、足首の関節です。",
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "head-of-talus",
+        "navicular",
+        "calcaneus",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "bifurcate-ligament",
+      "kind": "landmark",
+      "targetId": "bifurcate-ligament",
+      "title": "二分靱帯",
+      "cue": "踵骨から、舟状骨と立方骨へ分かれるのが「二分靱帯」です。",
+      "memo": "Yの字に、2つに分かれます。",
+      "more": [
+        "足首を内へひねったとき、一緒に傷むことがあります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "bifurcate-ligament"
+      ]
+    },
+    {
+      "id": "talonavicular-ligament",
+      "kind": "landmark",
+      "targetId": "talonavicular-ligament",
+      "title": "距舟靱帯",
+      "cue": "距骨と舟状骨を、上で結ぶのが「距舟靱帯」です。",
+      "memo": "距骨と舟状骨で、距舟です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "talonavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-bifurcate-ligament",
+      "kind": "question",
+      "label": "二分靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "talonavicular-ligament",
+          "label": "距舟靱帯"
+        },
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "bifurcate-ligament",
+          "label": "二分靱帯"
+        }
+      ],
+      "answer": "bifurcate-ligament",
+      "why": "踵骨から、2つに分かれる靱帯が、二分靱帯です。",
+      "wrong": "距舟靱帯は、距骨と舟状骨を、上で結ぶ靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "bifurcate-ligament"
+      ]
+    },
+    {
+      "id": "q-talonavicular-ligament",
+      "kind": "question",
+      "label": "距舟靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "talonavicular-ligament",
+          "label": "距舟靱帯"
+        },
+        {
+          "id": "bifurcate-ligament",
+          "label": "二分靱帯"
+        },
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        }
+      ],
+      "answer": "talonavicular-ligament",
+      "why": "距骨と舟状骨を、上で結ぶ靱帯が、距舟靱帯です。",
+      "wrong": "二分靱帯は、踵骨から、2つに分かれる靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "talonavicular-ligament"
+      ]
+    },
+    {
+      "id": "plantar-calcaneocuboid-ligament",
+      "kind": "landmark",
+      "targetId": "plantar-calcaneocuboid-ligament",
+      "title": "底側踵立方靱帯",
+      "cue": "足の裏で、踵骨と立方骨を結ぶのが「底側踵立方靱帯」です。",
+      "memo": "足底の側だから、底側です。",
+      "more": [
+        "短くて強く、短足底靱帯ともいいます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "plantar-calcaneocuboid-ligament"
+      ]
+    },
+    {
+      "id": "q-plantar-calcaneocuboid-ligament",
+      "kind": "question",
+      "label": "底側踵立方靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "plantar-calcaneocuboid-ligament",
+          "label": "底側踵立方靱帯"
+        },
+        {
+          "id": "talonavicular-ligament",
+          "label": "距舟靱帯"
+        }
+      ],
+      "answer": "plantar-calcaneocuboid-ligament",
+      "why": "踵骨と立方骨を、裏で結ぶ靱帯が、底側踵立方靱帯です。",
+      "wrong": "距舟靱帯は、距骨と舟状骨を、上で結ぶ靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "plantar-calcaneocuboid-ligament"
+      ]
+    },
+    {
+      "id": "f-arch",
+      "kind": "question",
+      "label": "支えるアーチ",
+      "title": "考えてみよう",
+      "cue": "下から見ています。",
+      "question": "底側踵立方靱帯が、支えるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内側のアーチ"
+        },
+        {
+          "id": "b",
+          "label": "足首の内側"
+        },
+        {
+          "id": "c",
+          "label": "外側のアーチ"
+        }
+      ],
+      "answer": "c",
+      "why": "踵骨から立方骨へ続く、外側のアーチです。",
+      "wrong": "内側のアーチは、底側踵舟靱帯が支えます。",
+      "scope": "single",
+      "view": "below",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "plantar-calcaneocuboid-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "距踵舟関節と踵立方関節が、横に並ぶ。上に二分靱帯と距舟靱帯、裏に底側踵立方靱帯。",
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "glow": []
+    }
+  ],
+  "checks": []
+}

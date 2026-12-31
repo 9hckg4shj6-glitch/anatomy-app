@@ -1,0 +1,415 @@
+{
+  "id": "skull-small-bones",
+  "bones": [
+    "neurocranium",
+    "occipital-bone",
+    "sphenoid-bone",
+    "temporal-bone",
+    "parietal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "縫合の中の、小さな骨",
+  "minutes": 7,
+  "summary": "縫合骨・翼上骨・頭頂切痕骨",
+  "goal": "縫合の中に小さな骨が残る人がいて、骨折とまちがえやすいことが分かる",
+  "targetIds": [
+    "sutural-bones",
+    "epipteric-bone",
+    "parietal-notch-bone"
+  ],
+  "contextIds": [
+    "lambdoid-suture",
+    "squamous-suture",
+    "posterior-clinoid-process",
+    "crista-galli",
+    "tuberculum-sellae"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後床突起",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        },
+        {
+          "id": "posterior-clinoid-process",
+          "label": "後床突起"
+        },
+        {
+          "id": "tuberculum-sellae",
+          "label": "鞍結節"
+        }
+      ],
+      "answer": "posterior-clinoid-process",
+      "why": "鞍背の上の角の、小さな突起が、後床突起です。",
+      "wrong": "鞍結節は、下垂体窩のすぐ前の、横の高まりです。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "closeUp": [
+        "prechiasmatic-sulcus",
+        "anterior-clinoid-process",
+        "dorsum-sellae",
+        "hypophysial-fossa"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "posterior-clinoid-process"
+      ]
+    },
+    {
+      "id": "s-some",
+      "kind": "shape",
+      "title": "人によって、骨の数がちがう",
+      "cue": "縫合の中に、小さな骨が残る人がいます。病気ではありません。3Dの骨には無いので、できる場所を光らせます。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": []
+    },
+    {
+      "id": "sutural-bones",
+      "kind": "landmark",
+      "targetId": "sutural-bones",
+      "title": "目印1　縫合骨",
+      "cue": "縫合の線の中の、小さな骨が「縫合骨」です。ラムダ縫合に、いちばん多く見られます。",
+      "memo": "縫合の中の骨だから、縫合骨です。",
+      "more": [
+        "とても多いときは、骨の病気を調べることがあります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "sutural-bones"
+      ]
+    },
+    {
+      "id": "epipteric-bone",
+      "kind": "landmark",
+      "targetId": "epipteric-bone",
+      "title": "目印2　翼上骨",
+      "cue": "プテリオンにできたものが「翼上骨」です。日本人では、3〜4割にあります。",
+      "memo": "蝶形骨の翼の上だから、翼上骨です。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "coronal-suture",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "epipteric-bone"
+      ]
+    },
+    {
+      "id": "q-sutural-bones",
+      "kind": "question",
+      "label": "縫合骨",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sutural-bones",
+          "label": "縫合骨"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        },
+        {
+          "id": "epipteric-bone",
+          "label": "翼上骨"
+        }
+      ],
+      "answer": "sutural-bones",
+      "why": "縫合の線の中の、小さな骨が、縫合骨です。",
+      "wrong": "翼上骨は、プテリオンにできる縫合骨です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "sutural-bones"
+      ]
+    },
+    {
+      "id": "q-epipteric-bone",
+      "kind": "question",
+      "label": "翼上骨",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sutural-bones",
+          "label": "縫合骨"
+        },
+        {
+          "id": "lambdoid-suture",
+          "label": "ラムダ縫合"
+        },
+        {
+          "id": "epipteric-bone",
+          "label": "翼上骨"
+        }
+      ],
+      "answer": "epipteric-bone",
+      "why": "プテリオンにできる縫合骨が、翼上骨です。",
+      "wrong": "縫合骨は、縫合の線の中の、小さな骨です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "coronal-suture",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "epipteric-bone"
+      ]
+    },
+    {
+      "id": "f-xray",
+      "kind": "question",
+      "label": "X線での見まちがい",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "X線で、縫合骨とまちがえやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "副鼻腔炎"
+        },
+        {
+          "id": "b",
+          "label": "骨折"
+        },
+        {
+          "id": "c",
+          "label": "虫歯"
+        }
+      ],
+      "answer": "b",
+      "why": "縫合骨のふちの線が、骨折の線に見えます。",
+      "wrong": "線のように写る、けがを考えましょう。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "coronal-suture",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "epipteric-bone"
+      ]
+    },
+    {
+      "id": "parietal-notch-bone",
+      "kind": "landmark",
+      "targetId": "parietal-notch-bone",
+      "title": "目印3　頭頂切痕骨",
+      "cue": "頭頂骨の、後ろ下の角にできるのが「頭頂切痕骨」です。",
+      "memo": "鱗状縫合の、後ろの端にできます。",
+      "more": [
+        "日本人では3〜4割と、よく見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "asterion",
+        "parietal-notch-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "parietal-notch-bone"
+      ]
+    },
+    {
+      "id": "q-parietal-notch-bone",
+      "kind": "question",
+      "label": "頭頂切痕骨",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "parietal-notch-bone",
+          "label": "頭頂切痕骨"
+        },
+        {
+          "id": "epipteric-bone",
+          "label": "翼上骨"
+        },
+        {
+          "id": "lambdoid-suture",
+          "label": "ラムダ縫合"
+        }
+      ],
+      "answer": "parietal-notch-bone",
+      "why": "頭頂骨の後ろ下の角の、小さな骨が、頭頂切痕骨です。",
+      "wrong": "翼上骨は、プテリオンにできる縫合骨です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "asterion",
+        "parietal-notch-bone",
+        "external-acoustic-opening"
+      ],
+      "glow": [
+        "parietal-notch-bone"
+      ]
+    },
+    {
+      "id": "f-normal",
+      "kind": "question",
+      "label": "縫合骨の意味",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "縫合骨がある人は、ふつう？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨がもろい"
+        },
+        {
+          "id": "b",
+          "label": "治療がいる"
+        },
+        {
+          "id": "c",
+          "label": "病気ではない"
+        }
+      ],
+      "answer": "c",
+      "why": "人によるちがいで、多くは治す必要がありません。",
+      "wrong": "とても数が多いときだけ、病気を調べます。",
+      "scope": "single",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-sutural-bones",
+        "name-epipteric-bone",
+        "find-parietal-notch-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "縫合の中の骨が縫合骨。プテリオンなら翼上骨、鱗状縫合の後ろの端なら頭頂切痕骨。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "sutural-bones",
+        "epipteric-bone",
+        "parietal-notch-bone"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-sutural-bones",
+      "kind": "locate",
+      "targetId": "sutural-bones",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、縫合の線の中の、小さな骨です。",
+      "feedback": "縫合の線の中の、小さな骨が、縫合骨です。",
+      "choices": [
+        "sutural-bones",
+        "epipteric-bone",
+        "parietal-notch-bone"
+      ],
+      "confusions": {
+        "epipteric-bone": "翼上骨は、プテリオンにできる縫合骨です。光っているのは、縫合の線の中の、小さな骨です。",
+        "parietal-notch-bone": "頭頂切痕骨は、頭頂骨の後ろ下の角の、小さな骨です。光っているのは、縫合の線の中の、小さな骨です。"
+      },
+      "generic": "縫合骨は、縫合の線の中の、小さな骨です。"
+    },
+    {
+      "id": "name-epipteric-bone",
+      "kind": "locate",
+      "targetId": "epipteric-bone",
+      "view": "right",
+      "practiceViews": [
+        "frontRight"
+      ],
+      "closeUp": [
+        "pterion",
+        "coronal-suture",
+        "external-acoustic-opening"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、プテリオンにできる縫合骨です。",
+      "feedback": "プテリオンにできる縫合骨が、翼上骨です。",
+      "choices": [
+        "sutural-bones",
+        "parietal-notch-bone",
+        "epipteric-bone"
+      ],
+      "confusions": {
+        "sutural-bones": "縫合骨は、縫合の線の中の、小さな骨です。光っているのは、プテリオンにできる縫合骨です。",
+        "parietal-notch-bone": "頭頂切痕骨は、頭頂骨の後ろ下の角の、小さな骨です。光っているのは、プテリオンにできる縫合骨です。"
+      },
+      "generic": "翼上骨は、プテリオンにできる縫合骨です。"
+    },
+    {
+      "id": "find-parietal-notch-bone",
+      "kind": "point",
+      "targetId": "parietal-notch-bone",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "closeUp": [
+        "asterion",
+        "parietal-notch-bone",
+        "external-acoustic-opening"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、頭頂骨の後ろ下の角の、小さな骨です。",
+      "feedback": "頭頂骨の後ろ下の角の、小さな骨が、頭頂切痕骨です。",
+      "confusions": {
+        "squamous-suture": "そこは鱗状縫合です。頭頂切痕骨は、頭頂骨の後ろ下の角の、小さな骨です。"
+      },
+      "generic": "頭頂切痕骨は、頭頂骨の後ろ下の角の、小さな骨です。"
+    }
+  ]
+}

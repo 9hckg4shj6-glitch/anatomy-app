@@ -1,0 +1,392 @@
+{
+  "id": "joint-ankle-roof",
+  "primer": true,
+  "together": [
+    "fibula",
+    "talus",
+    "anterior-tibiofibular-ligament",
+    "posterior-tibiofibular-ligament",
+    "posterior-talofibular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "足首のくぼみを、しめる靱帯",
+  "minutes": 7,
+  "summary": "下関節面・脛腓靱帯結合・後脛腓靱帯・後距腓靱帯",
+  "goal": "足首のくぼみの幅を保つ結合と、後ろの強い靱帯が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "calcaneofibular-ligament",
+    "deltoid-ligament",
+    "tibia",
+    "fibula",
+    "talus",
+    "anterior-tibiofibular-ligament",
+    "posterior-tibiofibular-ligament",
+    "posterior-talofibular-ligament",
+    "posterior-ligament-of-fibular-head",
+    "anterior-ligament-of-fibular-head",
+    "fibular-collateral-ligament",
+    "inferior-articular-surface-of-tibia",
+    "tibiofibular-syndesmosis"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後腓骨頭靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-ligament-of-fibular-head",
+          "label": "前腓骨頭靱帯"
+        },
+        {
+          "id": "posterior-ligament-of-fibular-head",
+          "label": "後腓骨頭靱帯"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        }
+      ],
+      "answer": "posterior-ligament-of-fibular-head",
+      "why": "腓骨頭の、後ろの靱帯が、後腓骨頭靱帯です。",
+      "wrong": "前腓骨頭靱帯は、腓骨頭の、前の靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "back",
+      "focus": [
+        "tibiofibular-joint"
+      ],
+      "zoom": 1.2,
+      "together": [
+        "fibula",
+        "tibiofibular-joint",
+        "anterior-ligament-of-fibular-head",
+        "posterior-ligament-of-fibular-head"
+      ],
+      "glow": [
+        "posterior-ligament-of-fibular-head"
+      ]
+    },
+    {
+      "id": "inferior-articular-surface-of-tibia",
+      "kind": "landmark",
+      "targetId": "inferior-articular-surface-of-tibia",
+      "title": "下関節面",
+      "cue": "脛骨の下の端の、四角い面が「下関節面」です。距骨にのります。",
+      "memo": "脛骨の、下の関節面です。",
+      "more": [
+        "距骨を外して、下から見ています。面は、前が後ろより少し幅広い形です。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "together": [
+        "fibula"
+      ],
+      "focus": [
+        "talus"
+      ],
+      "glow": [
+        "inferior-articular-surface-of-tibia"
+      ]
+    },
+    {
+      "id": "tibiofibular-syndesmosis",
+      "kind": "landmark",
+      "targetId": "tibiofibular-syndesmosis",
+      "title": "脛腓靱帯結合",
+      "cue": "脛骨と腓骨の、下の端の固い結合が「脛腓靱帯結合」です。",
+      "memo": "上は関節、下は靱帯の結合です。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "fibula",
+        "talus",
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ],
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "q-inferior-articular-surface-of-tibia",
+      "kind": "question",
+      "label": "下関節面",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "inferior-articular-surface-of-tibia",
+          "label": "下関節面"
+        },
+        {
+          "id": "tibiofibular-syndesmosis",
+          "label": "脛腓靱帯結合"
+        }
+      ],
+      "answer": "inferior-articular-surface-of-tibia",
+      "why": "脛骨の下の端の、四角い面が、下関節面です。",
+      "wrong": "脛腓靱帯結合は、脛骨と腓骨の、下の端の結合です。",
+      "scope": "single",
+      "view": "below",
+      "together": [
+        "fibula"
+      ],
+      "focus": [
+        "talus"
+      ],
+      "glow": [
+        "inferior-articular-surface-of-tibia"
+      ]
+    },
+    {
+      "id": "q-tibiofibular-syndesmosis",
+      "kind": "question",
+      "label": "脛腓靱帯結合",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-articular-surface-of-tibia",
+          "label": "下関節面"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "tibiofibular-syndesmosis",
+          "label": "脛腓靱帯結合"
+        }
+      ],
+      "answer": "tibiofibular-syndesmosis",
+      "why": "脛骨と腓骨の、下の端の結合が、脛腓靱帯結合です。",
+      "wrong": "下関節面は、脛骨の下の端の、四角い面です。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "fibula",
+        "talus",
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ],
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "f-loose",
+      "kind": "question",
+      "label": "結合がゆるむと",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "脛腓靱帯結合がゆるむと、足首は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "ぐらつく"
+        },
+        {
+          "id": "b",
+          "label": "かたくなる"
+        },
+        {
+          "id": "c",
+          "label": "変わらない"
+        }
+      ],
+      "answer": "a",
+      "why": "距骨をはさむ幅が広がり、ぐらつきます。",
+      "wrong": "くぼみの幅を、保っている結合です。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "fibula",
+        "talus",
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ],
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "posterior-tibiofibular-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-tibiofibular-ligament",
+      "title": "後脛腓靱帯",
+      "cue": "下の端を、後ろで結ぶのが「後脛腓靱帯」です。",
+      "memo": "前脛腓靱帯と、前後ではさみます。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "posterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "posterior-talofibular-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-talofibular-ligament",
+      "title": "後距腓靱帯",
+      "cue": "外果から、距骨の後ろへ張るのが「後距腓靱帯」です。外側で、いちばん強い靱帯です。",
+      "memo": "距骨と腓骨で、距腓です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "posterior-talofibular-ligament"
+      ]
+    },
+    {
+      "id": "q-posterior-tibiofibular-ligament",
+      "kind": "question",
+      "label": "後脛腓靱帯",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talofibular-ligament",
+          "label": "後距腓靱帯"
+        },
+        {
+          "id": "posterior-tibiofibular-ligament",
+          "label": "後脛腓靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "posterior-tibiofibular-ligament",
+      "why": "脛骨と腓骨を、後ろで結ぶ靱帯が、後脛腓靱帯です。",
+      "wrong": "後距腓靱帯は、外果と距骨を、後ろで結ぶ靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "posterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "q-posterior-talofibular-ligament",
+      "kind": "question",
+      "label": "後距腓靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talofibular-ligament",
+          "label": "後距腓靱帯"
+        },
+        {
+          "id": "posterior-tibiofibular-ligament",
+          "label": "後脛腓靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "posterior-talofibular-ligament",
+      "why": "外果と距骨を、後ろで結ぶ靱帯が、後距腓靱帯です。",
+      "wrong": "後脛腓靱帯は、脛骨と腓骨を、後ろで結ぶ靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "posterior-talofibular-ligament"
+      ]
+    },
+    {
+      "id": "f-order",
+      "kind": "question",
+      "label": "ねんざで切れる順",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "足首を内へひねって、切れにくいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後距腓靱帯"
+        },
+        {
+          "id": "b",
+          "label": "前距腓靱帯"
+        },
+        {
+          "id": "c",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "a",
+      "why": "後距腓靱帯は強く、最後まで残りやすい靱帯です。",
+      "wrong": "前距腓靱帯が、初めに切れます。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "下関節面と2つのくるぶしが、距骨をはさむ。幅を保つのが脛腓靱帯結合。後ろに、後脛腓靱帯と後距腓靱帯。",
+      "scope": "single",
+      "view": "palate",
+      "together": [
+        "fibula"
+      ],
+      "focus": [
+        "talus"
+      ],
+      "glow": [
+        "inferior-articular-surface-of-tibia"
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -5,16 +5,17 @@ import type { Lesson } from "../src/osteology/types";
 
 /** 関節と靱帯（#/osteology の4段目の見出し。骨と靱帯を一緒に見せる together）と、2026-12-31 に足した部位・見分けるのレッスン。docs/骨学の学習.md */
 const joints: Lesson[] = [];
-for (const entry of catalog.filter((other) => other.region === "med-joints")) joints.push((await loadLesson(entry.id)).lesson!);
+for (const entry of catalog.filter((other) => other.region === "med-joints" || other.region === "med-joints-more")) joints.push((await loadLesson(entry.id)).lesson!);
 const every: Lesson[] = [];
 for (const entry of catalog) every.push((await loadLesson(entry.id)).lesson!);
 const byId = (id: string) => every.find((lesson) => lesson.id === id)!;
 
 describe("関節と靱帯", () => {
-  it("医学へ進むの、全身をつなげて見るの前に14本。骨を見分けるは5本", () => {
-    expect(joints.length).toBe(14);
+  it("医学へ進むの、全身をつなげて見るの前に、基本の15本（総仕上げを入れて）と、くわしくの20本。骨を見分けるは5本", () => {
+    expect(catalog.filter((entry) => entry.region === "med-joints").length).toBe(15);
+    expect(joints.length).toBe(35);
     const shelf = regions.filter((region) => region.section === "medical").map((region) => region.id);
-    expect(shelf.slice(-2)).toEqual(["med-joints", "med-all"]);
+    expect(shelf.slice(-3)).toEqual(["med-joints", "med-joints-more", "med-all"]);
     for (const lesson of joints) expect(shelfOf(catalog.find((entry) => entry.id === lesson.id)!), lesson.id).toBe("medical");
     expect(catalog.filter((entry) => entry.region === "compare").map((entry) => entry.id)).toEqual(["compare-scapula", "compare-joints", "compare-forearm", "compare-leg", "compare-vertebrae"]);
   });

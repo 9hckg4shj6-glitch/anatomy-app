@@ -1,0 +1,311 @@
+{
+  "id": "spine-halves",
+  "bones": [
+    "second-rib",
+    "sixth-thoracic-vertebra",
+    "lumbar-vertebrae",
+    "thoracic-vertebrae"
+  ],
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "title": "上下の椎骨が、半分ずつつくるくぼみ",
+  "minutes": 6,
+  "summary": "上椎切痕・下肋骨窩",
+  "goal": "椎間孔と、肋骨頭の受け皿が、上下2つの椎骨でできることが分かる",
+  "targetIds": [
+    "superior-vertebral-notch",
+    "inferior-costal-facet"
+  ],
+  "contextIds": [
+    "inferior-vertebral-notch",
+    "superior-costal-facet",
+    "pedicle-of-vertebral-arch",
+    "transverse-costal-facet",
+    "tuberosity-for-serratus-anterior",
+    "scalene-tubercle",
+    "body-of-rib",
+    "costal-facet"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：前鋸筋粗面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "scalene-tubercle",
+          "label": "前斜角筋結節"
+        },
+        {
+          "id": "tuberosity-for-serratus-anterior",
+          "label": "前鋸筋粗面"
+        },
+        {
+          "id": "body-of-rib",
+          "label": "肋骨体"
+        }
+      ],
+      "answer": "tuberosity-for-serratus-anterior",
+      "why": "第2肋骨の外の面の、ざらざらした高まりが、前鋸筋粗面です。",
+      "wrong": "肋骨体は、肋骨結節より前の、長い部分です。",
+      "scope": "single",
+      "bone": "second-rib",
+      "view": "backRight",
+      "together": [],
+      "glow": [
+        "tuberosity-for-serratus-anterior"
+      ]
+    },
+    {
+      "id": "superior-vertebral-notch",
+      "kind": "landmark",
+      "targetId": "superior-vertebral-notch",
+      "title": "目印1　上椎切痕",
+      "cue": "椎弓根の上の、浅い切れこみが「上椎切痕」です。すぐ上の骨の、下椎切痕と向き合います。",
+      "memo": "切れこみ2つで、1つの孔になります。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "superior-vertebral-notch"
+      ]
+    },
+    {
+      "id": "q-superior-vertebral-notch",
+      "kind": "question",
+      "label": "上椎切痕",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pedicle-of-vertebral-arch",
+          "label": "椎弓根"
+        },
+        {
+          "id": "inferior-vertebral-notch",
+          "label": "下椎切痕"
+        },
+        {
+          "id": "superior-vertebral-notch",
+          "label": "上椎切痕"
+        }
+      ],
+      "answer": "superior-vertebral-notch",
+      "why": "椎弓根の上の、浅い切れこみが、上椎切痕です。",
+      "wrong": "下椎切痕は、椎弓根の下の、深い切れこみです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "superior-vertebral-notch"
+      ]
+    },
+    {
+      "id": "f-hole",
+      "kind": "question",
+      "label": "切痕がつくる孔",
+      "title": "考えてみよう",
+      "cue": "右後ろから見ています。",
+      "question": "上と下の椎切痕が、一緒につくる孔は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "横突孔"
+        },
+        {
+          "id": "b",
+          "label": "椎間孔"
+        },
+        {
+          "id": "c",
+          "label": "椎孔"
+        }
+      ],
+      "answer": "b",
+      "why": "椎間孔です。脊髄神経が出ます。",
+      "wrong": "椎孔は、1個の椎骨の中の、大きな孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "superior-vertebral-notch"
+      ]
+    },
+    {
+      "id": "inferior-costal-facet",
+      "kind": "landmark",
+      "targetId": "inferior-costal-facet",
+      "title": "目印2　下肋骨窩",
+      "cue": "椎体の横の、下のふちの関節面が「下肋骨窩」です。1つ下の番号の肋骨が付きます。",
+      "memo": "第6胸椎の下肋骨窩には、第7肋骨です。",
+      "scope": "single",
+      "view": "right",
+      "bone": "sixth-thoracic-vertebra",
+      "glow": [
+        "inferior-costal-facet"
+      ]
+    },
+    {
+      "id": "q-inferior-costal-facet",
+      "kind": "question",
+      "label": "下肋骨窩",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-costal-facet",
+          "label": "上肋骨窩"
+        },
+        {
+          "id": "superior-vertebral-notch",
+          "label": "上椎切痕"
+        },
+        {
+          "id": "inferior-costal-facet",
+          "label": "下肋骨窩"
+        }
+      ],
+      "answer": "inferior-costal-facet",
+      "why": "椎体の横の、下のふちの関節面が、下肋骨窩です。",
+      "wrong": "上椎切痕は、椎弓根の上の、浅い切れこみです。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "sixth-thoracic-vertebra",
+      "glow": [
+        "inferior-costal-facet"
+      ]
+    },
+    {
+      "id": "f-sixth",
+      "kind": "question",
+      "label": "第6肋骨の相手",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "第6肋骨の頭が付くのは、第6胸椎と？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第5胸椎"
+        },
+        {
+          "id": "b",
+          "label": "第8胸椎"
+        },
+        {
+          "id": "c",
+          "label": "第7胸椎"
+        }
+      ],
+      "answer": "a",
+      "why": "第5胸椎の下肋骨窩と、第6胸椎の上肋骨窩です。",
+      "wrong": "第7胸椎の上のふちには、第7肋骨が付きます。",
+      "scope": "single",
+      "view": "right",
+      "bone": "sixth-thoracic-vertebra",
+      "glow": [
+        "superior-costal-facet"
+      ]
+    },
+    {
+      "id": "s-facets",
+      "kind": "shape",
+      "title": "2つを合わせて「肋骨窩」",
+      "cue": "上肋骨窩と下肋骨窩を、合わせて「肋骨窩」といいます。胸椎を見分ける目印です。",
+      "more": [
+        "第1胸椎と、第10から第12胸椎では、形と数がちがいます。"
+      ],
+      "words": [
+        "costal-facet"
+      ],
+      "scope": "single",
+      "view": "right",
+      "bone": "sixth-thoracic-vertebra",
+      "glow": [
+        "superior-costal-facet",
+        "inferior-costal-facet"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た2つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "checks": [
+        "name-superior-vertebral-notch",
+        "name-inferior-costal-facet"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上椎切痕は、上の骨の下椎切痕と椎間孔をつくる。下肋骨窩は、下の骨の上肋骨窩と肋骨頭を受ける。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "superior-vertebral-notch"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-superior-vertebral-notch",
+      "kind": "locate",
+      "targetId": "superior-vertebral-notch",
+      "view": "backRight",
+      "practiceViews": [
+        "above",
+        "backLeft"
+      ],
+      "bone": "third-lumbar-vertebra",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、椎弓根の上の、浅い切れこみです。",
+      "feedback": "椎弓根の上の、浅い切れこみが、上椎切痕です。",
+      "choices": [
+        "inferior-vertebral-notch",
+        "pedicle-of-vertebral-arch",
+        "superior-vertebral-notch"
+      ],
+      "confusions": {
+        "inferior-vertebral-notch": "下椎切痕は、椎弓根の下の、深い切れこみです。光っているのは、椎弓根の上の、浅い切れこみです。",
+        "pedicle-of-vertebral-arch": "椎弓根は、椎体と椎弓をつなぐ、太い柱です。光っているのは、椎弓根の上の、浅い切れこみです。"
+      },
+      "generic": "上椎切痕は、椎弓根の上の、浅い切れこみです。"
+    },
+    {
+      "id": "name-inferior-costal-facet",
+      "kind": "locate",
+      "targetId": "inferior-costal-facet",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "bone": "sixth-thoracic-vertebra",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、椎体の横の、下のふちの関節面です。",
+      "feedback": "椎体の横の、下のふちの関節面が、下肋骨窩です。",
+      "choices": [
+        "inferior-costal-facet",
+        "superior-costal-facet",
+        "transverse-costal-facet"
+      ],
+      "confusions": {
+        "superior-costal-facet": "上肋骨窩は、椎体の横の、上のふちの関節面です。光っているのは、椎体の横の、下のふちの関節面です。",
+        "transverse-costal-facet": "横突肋骨窩は、横突起の先の、関節面です。光っているのは、椎体の横の、下のふちの関節面です。"
+      },
+      "generic": "下肋骨窩は、椎体の横の、下のふちの関節面です。"
+    }
+  ]
+}

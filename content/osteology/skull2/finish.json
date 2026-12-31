@@ -1,0 +1,758 @@
+{
+  "id": "skull-finish",
+  "primer": true,
+  "bones": [
+    "mandible",
+    "neurocranium"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭の骨の総仕上げ",
+  "minutes": 9,
+  "summary": "頭の外・底・中・下顎骨の部位を、混ぜて思い出す",
+  "goal": "頭の骨の孔と、そこを通るものを、見る向きをかえても思い出せる",
+  "targetIds": [],
+  "contextIds": [
+    "mylohyoid-groove",
+    "sublingual-fossa",
+    "submandibular-fossa",
+    "greater-wing-of-sphenoid",
+    "foramen-rotundum",
+    "foramen-ovale",
+    "foramen-spinosum",
+    "internal-acoustic-opening",
+    "subarcuate-fossa",
+    "arcuate-eminence",
+    "hypophysial-fossa",
+    "dorsum-sellae",
+    "sella-turcica",
+    "carotid-canal",
+    "jugular-foramen",
+    "mandibular-foramen",
+    "lingula-of-mandible",
+    "pterygoid-tuberosity",
+    "mandibular-notch",
+    "condylar-process",
+    "infra-orbital-foramen",
+    "supra-orbital-foramen",
+    "infra-orbital-margin",
+    "stylomastoid-foramen",
+    "mandibular-fossa",
+    "styloid-process-of-temporal-bone",
+    "pterion",
+    "bregma",
+    "lambda",
+    "crista-galli",
+    "cribriform-plate",
+    "asterion",
+    "temporal-fossa",
+    "squamous-suture"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：顎舌骨筋神経溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        },
+        {
+          "id": "submandibular-fossa",
+          "label": "顎下腺窩"
+        },
+        {
+          "id": "mylohyoid-groove",
+          "label": "顎舌骨筋神経溝"
+        }
+      ],
+      "answer": "mylohyoid-groove",
+      "why": "下顎孔から、前の下へ走るみぞが、顎舌骨筋神経溝です。",
+      "wrong": "顎下腺窩は、内側の、後ろの下のくぼみです。",
+      "scope": "single",
+      "bone": "mandible",
+      "view": "backRight",
+      "together": [],
+      "glow": [
+        "mylohyoid-groove"
+      ]
+    },
+    {
+      "id": "look-middle",
+      "kind": "shape",
+      "title": "中の段の孔を見直す",
+      "cue": "名前を押して、場所を確かめましょう。前から後ろへ、孔が並びます。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "greater-wing-of-sphenoid",
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum"
+      ],
+      "alt": [
+        {
+          "id": "a-greater-wing-of-sphenoid",
+          "label": "大翼",
+          "view": "topBack",
+          "glow": [
+            "greater-wing-of-sphenoid"
+          ],
+          "termId": "greater-wing-of-sphenoid",
+          "cue": "中の段の床は、蝶形骨の「大翼」です。"
+        },
+        {
+          "id": "a-foramen-rotundum",
+          "label": "正円孔",
+          "view": "topBack",
+          "closeUp": [
+            "foramen-rotundum",
+            "foramen-ovale",
+            "foramen-spinosum",
+            "trigeminal-impression"
+          ],
+          "glow": [
+            "foramen-rotundum"
+          ],
+          "termId": "foramen-rotundum",
+          "cue": "上眼窩裂のすぐ後ろの、丸い孔が「正円孔」です。"
+        },
+        {
+          "id": "a-foramen-ovale",
+          "label": "卵円孔",
+          "view": "topBack",
+          "closeUp": [
+            "foramen-rotundum",
+            "foramen-ovale",
+            "foramen-spinosum",
+            "trigeminal-impression"
+          ],
+          "glow": [
+            "foramen-ovale"
+          ],
+          "termId": "foramen-ovale",
+          "cue": "その後ろの外側の、楕円の孔が「卵円孔」です。"
+        },
+        {
+          "id": "a-foramen-spinosum",
+          "label": "棘孔",
+          "view": "topBack",
+          "closeUp": [
+            "foramen-rotundum",
+            "foramen-ovale",
+            "foramen-spinosum",
+            "trigeminal-impression"
+          ],
+          "glow": [
+            "foramen-spinosum"
+          ],
+          "termId": "foramen-spinosum",
+          "cue": "卵円孔のすぐ後ろの外側の、小さな孔が「棘孔」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-internal-acoustic-opening",
+      "kind": "question",
+      "label": "内耳孔",
+      "title": "思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subarcuate-fossa",
+          "label": "弓下窩"
+        },
+        {
+          "id": "arcuate-eminence",
+          "label": "弓状隆起"
+        },
+        {
+          "id": "internal-acoustic-opening",
+          "label": "内耳孔"
+        }
+      ],
+      "answer": "internal-acoustic-opening",
+      "why": "錐体の後ろの面の孔が、内耳孔です。",
+      "wrong": "弓下窩は、内耳孔の上の外側の、浅いくぼみです。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "closeUp": [
+        "petrous-part-of-temporal-bone",
+        "internal-acoustic-opening",
+        "subarcuate-fossa"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "internal-acoustic-opening"
+      ]
+    },
+    {
+      "id": "q-hypophysial-fossa",
+      "kind": "question",
+      "label": "下垂体窩",
+      "title": "思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsum-sellae",
+          "label": "鞍背"
+        },
+        {
+          "id": "sella-turcica",
+          "label": "トルコ鞍"
+        },
+        {
+          "id": "hypophysial-fossa",
+          "label": "下垂体窩"
+        }
+      ],
+      "answer": "hypophysial-fossa",
+      "why": "トルコ鞍の、中央のくぼみが、下垂体窩です。",
+      "wrong": "鞍背は、トルコ鞍の後ろの、背もたれの板です。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "above",
+      "closeUp": [
+        "hypophysial-fossa",
+        "dorsum-sellae",
+        "anterior-clinoid-process",
+        "carotid-sulcus",
+        "prechiasmatic-sulcus"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "hypophysial-fossa"
+      ]
+    },
+    {
+      "id": "q-carotid-canal",
+      "kind": "question",
+      "label": "頚動脈管",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "carotid-canal",
+          "label": "頚動脈管"
+        },
+        {
+          "id": "jugular-foramen",
+          "label": "頚静脈孔"
+        }
+      ],
+      "answer": "carotid-canal",
+      "why": "頚静脈孔のすぐ前の、丸い入り口が、頚動脈管です。",
+      "wrong": "頚静脈孔は、側頭骨と後頭骨の間の、大きなすきまです。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "below",
+      "closeUp": [
+        "carotid-canal",
+        "jugular-foramen",
+        "foramen-lacerum",
+        "foramen-magnum"
+      ],
+      "together": [],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      },
+      "glow": [
+        "carotid-canal"
+      ]
+    },
+    {
+      "id": "f-v3",
+      "kind": "question",
+      "label": "あごの神経",
+      "title": "考えてみよう",
+      "cue": "後ろの上から見ています。",
+      "question": "あごの感覚と、かむ筋の神経が通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "正円孔"
+        },
+        {
+          "id": "b",
+          "label": "棘孔"
+        },
+        {
+          "id": "c",
+          "label": "卵円孔"
+        }
+      ],
+      "answer": "c",
+      "why": "三叉神経の3番目の枝、下顎神経が通ります。",
+      "wrong": "正円孔を通るのは、上顎神経です。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "closeUp": [
+        "foramen-rotundum",
+        "foramen-ovale",
+        "foramen-spinosum",
+        "trigeminal-impression"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": []
+    },
+    {
+      "id": "look-jaw",
+      "kind": "shape",
+      "title": "下顎骨の内側を見直す",
+      "cue": "名前を押して、場所を確かめましょう。下の歯へ行く神経の、入り口があります。",
+      "scope": "single",
+      "bone": "mandible",
+      "view": "backLeft",
+      "closeUp": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "together": [],
+      "glow": [
+        "mandibular-foramen",
+        "lingula-of-mandible",
+        "pterygoid-tuberosity"
+      ],
+      "alt": [
+        {
+          "id": "a-mandibular-foramen",
+          "label": "下顎孔",
+          "view": "backLeft",
+          "closeUp": [
+            "mandibular-foramen",
+            "lingula-of-mandible",
+            "pterygoid-tuberosity"
+          ],
+          "glow": [
+            "mandibular-foramen"
+          ],
+          "termId": "mandibular-foramen",
+          "cue": "下顎枝の内側の、中ほどの孔が「下顎孔」です。"
+        },
+        {
+          "id": "a-lingula-of-mandible",
+          "label": "下顎小舌",
+          "view": "backLeft",
+          "closeUp": [
+            "mandibular-foramen",
+            "lingula-of-mandible",
+            "pterygoid-tuberosity"
+          ],
+          "glow": [
+            "lingula-of-mandible"
+          ],
+          "termId": "lingula-of-mandible",
+          "cue": "下顎孔の前の、小さな板が「下顎小舌」です。"
+        },
+        {
+          "id": "a-pterygoid-tuberosity",
+          "label": "翼突筋粗面",
+          "view": "backLeft",
+          "closeUp": [
+            "mandibular-foramen",
+            "lingula-of-mandible",
+            "pterygoid-tuberosity"
+          ],
+          "glow": [
+            "pterygoid-tuberosity"
+          ],
+          "termId": "pterygoid-tuberosity",
+          "cue": "下顎角の内側の、粗い面が「翼突筋粗面」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-mandibular-notch",
+      "kind": "question",
+      "label": "下顎切痕",
+      "title": "思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-process",
+          "label": "関節突起"
+        },
+        {
+          "id": "mandibular-notch",
+          "label": "下顎切痕"
+        }
+      ],
+      "answer": "mandibular-notch",
+      "why": "2つの突起の間の切れこみが、下顎切痕です。",
+      "wrong": "関節突起は、下顎枝の上の、後ろの突起です。",
+      "scope": "single",
+      "bone": "mandible",
+      "view": "right",
+      "closeUp": [
+        "head-of-mandible",
+        "neck-of-mandible",
+        "mandibular-notch",
+        "coronoid-process-of-mandible"
+      ],
+      "together": [],
+      "glow": [
+        "mandibular-notch"
+      ]
+    },
+    {
+      "id": "q-infra-orbital-foramen",
+      "kind": "question",
+      "label": "眼窩下孔",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "infra-orbital-foramen",
+          "label": "眼窩下孔"
+        },
+        {
+          "id": "supra-orbital-foramen",
+          "label": "眼窩上孔"
+        },
+        {
+          "id": "infra-orbital-margin",
+          "label": "眼窩下縁"
+        }
+      ],
+      "answer": "infra-orbital-foramen",
+      "why": "眼窩の下のふちの、すぐ下の孔が、眼窩下孔です。",
+      "wrong": "眼窩下縁は、眼窩の入り口の、下のふちです。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "below",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "together": [],
+      "glow": [
+        "infra-orbital-foramen"
+      ]
+    },
+    {
+      "id": "q-stylomastoid-foramen",
+      "kind": "question",
+      "label": "茎乳突孔",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mandibular-fossa",
+          "label": "下顎窩"
+        },
+        {
+          "id": "styloid-process-of-temporal-bone",
+          "label": "茎状突起"
+        },
+        {
+          "id": "stylomastoid-foramen",
+          "label": "茎乳突孔"
+        }
+      ],
+      "answer": "stylomastoid-foramen",
+      "why": "茎状突起と乳様突起の間の孔が、茎乳突孔です。",
+      "wrong": "茎状突起は、耳の下から出る、細長いとげです。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "below",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "together": [],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      },
+      "glow": [
+        "stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "f-vii",
+      "kind": "question",
+      "label": "表情の神経",
+      "title": "考えてみよう",
+      "cue": "真下から見ています。",
+      "question": "茎乳突孔から出る、表情の神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "三叉神経"
+        },
+        {
+          "id": "b",
+          "label": "顔面神経"
+        },
+        {
+          "id": "c",
+          "label": "舌下神経"
+        }
+      ],
+      "answer": "b",
+      "why": "顔面神経です。内耳孔から入り、ここから出ます。",
+      "wrong": "三叉神経は、顔の感覚と、かむ筋の神経です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "palate",
+      "closeUp": [
+        "mandibular-fossa",
+        "styloid-process-of-temporal-bone",
+        "external-acoustic-opening",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "together": [],
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      },
+      "glow": [
+        "stylomastoid-foramen"
+      ]
+    },
+    {
+      "id": "q-pterion",
+      "kind": "question",
+      "label": "プテリオン",
+      "title": "思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "bregma",
+          "label": "ブレグマ"
+        },
+        {
+          "id": "pterion",
+          "label": "プテリオン"
+        },
+        {
+          "id": "lambda",
+          "label": "ラムダ"
+        }
+      ],
+      "answer": "pterion",
+      "why": "こめかみの、4つの骨が集まる所が、プテリオンです。",
+      "wrong": "ラムダは、矢状縫合とラムダ縫合が会う点です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "frontRight",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "together": [],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "q-crista-galli",
+      "kind": "question",
+      "label": "鶏冠",
+      "title": "思い出す",
+      "cue": "後ろの上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "cribriform-plate",
+          "label": "篩板"
+        },
+        {
+          "id": "crista-galli",
+          "label": "鶏冠"
+        }
+      ],
+      "answer": "crista-galli",
+      "why": "まん中に立つ、とさかの形の板が、鶏冠です。",
+      "wrong": "篩板は、小さな孔がたくさんある、うすい板です。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "closeUp": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": [
+        "crista-galli"
+      ]
+    },
+    {
+      "id": "q-asterion",
+      "kind": "question",
+      "label": "アステリオン",
+      "title": "思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "temporal-fossa",
+          "label": "側頭窩"
+        },
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "asterion",
+      "why": "耳の後ろの、つなぎ目が集まる点が、アステリオンです。",
+      "wrong": "鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "backRight",
+      "together": [],
+      "glow": [
+        "asterion"
+      ]
+    },
+    {
+      "id": "f-pterion",
+      "kind": "question",
+      "label": "プテリオンの血管",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "プテリオンの骨折で、切れやすい血管は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内頚動脈"
+        },
+        {
+          "id": "b",
+          "label": "顔面動脈"
+        },
+        {
+          "id": "c",
+          "label": "中硬膜動脈"
+        }
+      ],
+      "answer": "c",
+      "why": "骨がうすく、すぐ内側を中硬膜動脈が走ります。",
+      "wrong": "内頚動脈は、頚動脈管を通ります。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "right",
+      "closeUp": [
+        "pterion",
+        "external-acoustic-opening"
+      ],
+      "together": [],
+      "glow": [
+        "pterion"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "卵円孔に下顎神経、内耳孔に顔面神経と内耳神経。頭の外・底・中のどこから見ても、孔の名前で言えます。",
+      "scope": "single",
+      "bone": "neurocranium",
+      "view": "topBack",
+      "together": [],
+      "look": {
+        "bone": "neurocranium",
+        "cut": {
+          "normal": [
+            0,
+            -1,
+            0
+          ],
+          "at": -1.56
+        }
+      },
+      "glow": []
+    }
+  ],
+  "checks": []
+}

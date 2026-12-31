@@ -22,37 +22,40 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：橈骨頚",
+      "label": "前回：回外筋稜",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "head-of-radius",
-          "label": "橈骨頭"
+          "id": "supinator-crest",
+          "label": "回外筋稜"
         },
         {
-          "id": "radial-tuberosity",
-          "label": "橈骨粗面"
+          "id": "ulnar-notch-of-radius",
+          "label": "尺骨切痕"
         },
         {
-          "id": "neck-of-radius",
-          "label": "橈骨頚"
+          "id": "ulnar-tuberosity",
+          "label": "尺骨粗面"
         }
       ],
-      "answer": "neck-of-radius",
-      "why": "橈骨頭のすぐ下の、細い所が、橈骨頚です。",
-      "wrong": "橈骨頭は、いちばん上の、円い皿の形の所です。",
+      "answer": "supinator-crest",
+      "why": "橈骨切痕の下から下る稜が、回外筋稜です。",
+      "wrong": "尺骨粗面は、鈎状突起のすぐ下の、粗い高まりです。",
       "scope": "single",
-      "view": "back",
-      "bone": "radius",
+      "bone": "ulna",
+      "view": "frontRight",
       "closeUp": [
-        "head-of-radius",
-        "neck-of-radius",
-        "radial-tuberosity"
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity",
+        "supinator-crest"
       ],
+      "together": [],
       "glow": [
-        "neck-of-radius"
+        "supinator-crest"
       ]
     },
     {

@@ -1,0 +1,579 @@
+{
+  "id": "trunk-finish",
+  "primer": true,
+  "bones": [
+    "vertebral-column",
+    "lumbar-vertebrae",
+    "atlas",
+    "sixth-thoracic-vertebra",
+    "sacrum",
+    "sixth-rib",
+    "sternum"
+  ],
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "title": "体幹の骨の総仕上げ",
+  "minutes": 8,
+  "summary": "椎骨・肋骨・胸骨・仙骨の細かい部位を、混ぜて思い出す",
+  "goal": "体幹の骨の部位を、骨をまたいで思い出せる",
+  "targetIds": [],
+  "contextIds": [
+    "first-lumbar-vertebra",
+    "twelfth-thoracic-vertebra",
+    "tenth-thoracic-vertebra",
+    "pedicle-of-vertebral-arch",
+    "lamina-of-vertebral-arch",
+    "inferior-vertebral-notch",
+    "intervertebral-foramen",
+    "costal-process",
+    "spinous-process",
+    "superior-articular-process",
+    "facet-for-dens",
+    "superior-articular-facet-of-atlas",
+    "lateral-mass-of-atlas",
+    "transverse-costal-facet",
+    "superior-costal-facet",
+    "inferior-costal-facet",
+    "base-of-sacrum",
+    "promontory",
+    "anterior-sacral-foramina",
+    "auricular-surface-of-sacrum",
+    "sacral-hiatus",
+    "posterior-sacral-foramina",
+    "sacral-canal",
+    "median-sacral-crest",
+    "lateral-sacral-crest",
+    "costal-groove",
+    "angle-of-rib",
+    "sternal-angle",
+    "costal-notches",
+    "clavicular-notch",
+    "tubercle-of-rib",
+    "head-of-rib",
+    "neck-of-rib"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：第1腰椎",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "tenth-thoracic-vertebra",
+          "label": "第10胸椎"
+        },
+        {
+          "id": "first-lumbar-vertebra",
+          "label": "第1腰椎"
+        }
+      ],
+      "answer": "first-lumbar-vertebra",
+      "why": "脊髄の下の端の高さの腰椎が、第1腰椎です。",
+      "wrong": "第10胸椎は、食道裂孔の高さの胸椎です。",
+      "scope": "single",
+      "bone": "vertebral-column",
+      "view": "backRight",
+      "focus": [
+        "seventh-thoracic-vertebra",
+        "third-lumbar-vertebra"
+      ],
+      "together": [
+        "intervertebral-disc"
+      ],
+      "glow": [
+        "first-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "look-spine",
+      "kind": "shape",
+      "title": "椎骨を見直す",
+      "cue": "名前を押して、場所を確かめましょう。言えそうなら、見る前に指で指してみます。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "above",
+      "together": [],
+      "glow": [
+        "pedicle-of-vertebral-arch",
+        "lamina-of-vertebral-arch",
+        "inferior-vertebral-notch",
+        "intervertebral-foramen"
+      ],
+      "alt": [
+        {
+          "id": "a-pedicle-of-vertebral-arch",
+          "label": "椎弓根",
+          "view": "above",
+          "glow": [
+            "pedicle-of-vertebral-arch"
+          ],
+          "termId": "pedicle-of-vertebral-arch",
+          "cue": "椎体につながる、太い根もとが「椎弓根」です。"
+        },
+        {
+          "id": "a-lamina-of-vertebral-arch",
+          "label": "椎弓板",
+          "view": "backRight",
+          "glow": [
+            "lamina-of-vertebral-arch"
+          ],
+          "termId": "lamina-of-vertebral-arch",
+          "cue": "椎弓根から後ろへ続く、平たい板が「椎弓板」です。"
+        },
+        {
+          "id": "a-inferior-vertebral-notch",
+          "label": "下椎切痕",
+          "view": "backRight",
+          "glow": [
+            "inferior-vertebral-notch"
+          ],
+          "termId": "inferior-vertebral-notch",
+          "cue": "椎弓根の下の深いくぼみが「下椎切痕」です。"
+        },
+        {
+          "id": "a-intervertebral-foramen",
+          "label": "椎間孔",
+          "view": "right",
+          "closeUp": [
+            "intervertebral-foramen"
+          ],
+          "bone": "lumbar-vertebrae",
+          "glow": [
+            "intervertebral-foramen"
+          ],
+          "termId": "intervertebral-foramen",
+          "cue": "上の骨の下椎切痕と、下の骨の上椎切痕が合わさると「椎間孔」になります。"
+        }
+      ]
+    },
+    {
+      "id": "q-costal-process",
+      "kind": "question",
+      "label": "肋骨突起",
+      "title": "思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "spinous-process",
+          "label": "棘突起"
+        },
+        {
+          "id": "superior-articular-process",
+          "label": "上関節突起"
+        },
+        {
+          "id": "costal-process",
+          "label": "肋骨突起"
+        }
+      ],
+      "answer": "costal-process",
+      "why": "腰椎の横へ、平たく張り出す突起が、肋骨突起です。",
+      "wrong": "棘突起は、後ろへ出る1本の突起です。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "together": [],
+      "glow": [
+        "costal-process"
+      ]
+    },
+    {
+      "id": "q-facet-for-dens",
+      "kind": "question",
+      "label": "歯突起窩",
+      "title": "思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-articular-facet-of-atlas",
+          "label": "上関節窩"
+        },
+        {
+          "id": "facet-for-dens",
+          "label": "歯突起窩"
+        },
+        {
+          "id": "lateral-mass-of-atlas",
+          "label": "外側塊"
+        }
+      ],
+      "answer": "facet-for-dens",
+      "why": "前弓の後ろの面の、丸い関節面が、歯突起窩です。",
+      "wrong": "上関節窩は、外側塊の上の、くぼんだ関節面です。",
+      "scope": "single",
+      "bone": "atlas",
+      "view": "backLeft",
+      "together": [],
+      "glow": [
+        "facet-for-dens"
+      ]
+    },
+    {
+      "id": "q-transverse-costal-facet",
+      "kind": "question",
+      "label": "横突肋骨窩",
+      "title": "思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-costal-facet",
+          "label": "上肋骨窩"
+        },
+        {
+          "id": "inferior-costal-facet",
+          "label": "下肋骨窩"
+        },
+        {
+          "id": "transverse-costal-facet",
+          "label": "横突肋骨窩"
+        }
+      ],
+      "answer": "transverse-costal-facet",
+      "why": "横突起の先の前の関節面が、横突肋骨窩です。",
+      "wrong": "下肋骨窩は、椎体の横の、下の縁の関節面です。",
+      "scope": "single",
+      "bone": "sixth-thoracic-vertebra",
+      "view": "frontRight",
+      "together": [],
+      "glow": [
+        "transverse-costal-facet"
+      ]
+    },
+    {
+      "id": "f-disc",
+      "kind": "question",
+      "label": "脊髄神経の出口",
+      "title": "考えてみよう",
+      "cue": "右前から見ています。",
+      "question": "脊髄神経が、脊柱から出る所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎間孔"
+        },
+        {
+          "id": "b",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "c",
+          "label": "横突孔"
+        }
+      ],
+      "answer": "a",
+      "why": "上下の椎骨の、切痕がつくる椎間孔です。",
+      "wrong": "横突孔を通るのは、椎骨動脈です。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "frontRight",
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "look-sacrum",
+      "kind": "shape",
+      "title": "仙骨を見直す",
+      "cue": "名前を押して、場所を確かめましょう。前から見えるのは、体のほうの面です。",
+      "scope": "single",
+      "bone": "sacrum",
+      "view": "above",
+      "together": [],
+      "glow": [
+        "base-of-sacrum",
+        "promontory",
+        "anterior-sacral-foramina",
+        "auricular-surface-of-sacrum"
+      ],
+      "alt": [
+        {
+          "id": "a-base-of-sacrum",
+          "label": "仙骨底",
+          "view": "above",
+          "glow": [
+            "base-of-sacrum"
+          ],
+          "termId": "base-of-sacrum",
+          "cue": "仙骨は逆三角形です。"
+        },
+        {
+          "id": "a-promontory",
+          "label": "岬角",
+          "view": "above",
+          "glow": [
+            "promontory"
+          ],
+          "termId": "promontory",
+          "cue": "仙骨底の前の縁が、前へ張り出した所が「岬角」です。"
+        },
+        {
+          "id": "a-anterior-sacral-foramina",
+          "label": "前仙骨孔",
+          "view": "frontLeft",
+          "glow": [
+            "anterior-sacral-foramina"
+          ],
+          "termId": "anterior-sacral-foramina",
+          "cue": "前の面には、4対の「前仙骨孔」が並びます。"
+        },
+        {
+          "id": "a-auricular-surface-of-sacrum",
+          "label": "耳状面",
+          "view": "right",
+          "glow": [
+            "auricular-surface-of-sacrum"
+          ],
+          "termId": "auricular-surface-of-sacrum",
+          "cue": "横の面の上半分にある、耳の形の面が「耳状面」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-sacral-hiatus",
+      "kind": "question",
+      "label": "仙骨裂孔",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "sacral-hiatus",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
+        }
+      ],
+      "answer": "sacral-hiatus",
+      "why": "仙骨管の、下の出口が、仙骨裂孔です。",
+      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "scope": "single",
+      "bone": "sacrum",
+      "view": "back",
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
+      "together": [],
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "q-median-sacral-crest",
+      "kind": "question",
+      "label": "正中仙骨稜",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "median-sacral-crest",
+          "label": "正中仙骨稜"
+        },
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        }
+      ],
+      "answer": "median-sacral-crest",
+      "why": "後ろの面の、まん中の縦の高まりが、正中仙骨稜です。",
+      "wrong": "後仙骨孔は、後ろの面に4対並ぶ孔です。",
+      "scope": "single",
+      "bone": "sacrum",
+      "view": "back",
+      "together": [],
+      "glow": [
+        "median-sacral-crest"
+      ]
+    },
+    {
+      "id": "q-costal-groove",
+      "kind": "question",
+      "label": "肋骨溝",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "angle-of-rib",
+          "label": "肋骨角"
+        },
+        {
+          "id": "costal-groove",
+          "label": "肋骨溝"
+        }
+      ],
+      "answer": "costal-groove",
+      "why": "内側の面の、下の縁にそう溝が、肋骨溝です。",
+      "wrong": "肋骨角は、背中で前へ急に曲がる所です。",
+      "scope": "single",
+      "bone": "sixth-rib",
+      "view": "below",
+      "together": [],
+      "glow": [
+        "costal-groove"
+      ]
+    },
+    {
+      "id": "f-order",
+      "kind": "question",
+      "label": "肋骨溝の並び",
+      "title": "考えてみよう",
+      "cue": "左から見ています。",
+      "question": "肋骨溝の中で、いちばん下を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋間神経"
+        },
+        {
+          "id": "b",
+          "label": "肋間動脈"
+        },
+        {
+          "id": "c",
+          "label": "肋間静脈"
+        }
+      ],
+      "answer": "a",
+      "why": "上から、静脈・動脈・神経の順に並びます。",
+      "wrong": "静脈が上、動脈がまん中です。",
+      "scope": "single",
+      "bone": "sixth-rib",
+      "view": "left",
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "q-sternal-angle",
+      "kind": "question",
+      "label": "胸骨角",
+      "title": "思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "costal-notches",
+          "label": "肋骨切痕"
+        },
+        {
+          "id": "sternal-angle",
+          "label": "胸骨角"
+        },
+        {
+          "id": "clavicular-notch",
+          "label": "鎖骨切痕"
+        }
+      ],
+      "answer": "sternal-angle",
+      "why": "胸骨柄と胸骨体のつなぎ目の角が、胸骨角です。",
+      "wrong": "肋骨切痕は、胸骨の横の縁に並ぶ切れこみです。",
+      "scope": "single",
+      "bone": "sternum",
+      "view": "above",
+      "together": [],
+      "glow": [
+        "sternal-angle"
+      ]
+    },
+    {
+      "id": "q-tubercle-of-rib",
+      "kind": "question",
+      "label": "肋骨結節",
+      "title": "思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-rib",
+          "label": "肋骨頭"
+        },
+        {
+          "id": "tubercle-of-rib",
+          "label": "肋骨結節"
+        },
+        {
+          "id": "neck-of-rib",
+          "label": "肋骨頚"
+        }
+      ],
+      "answer": "tubercle-of-rib",
+      "why": "肋骨頚の外側の、後ろへの高まりが、肋骨結節です。",
+      "wrong": "肋骨頚は、肋骨頭のすぐ外側の細い所です。",
+      "scope": "single",
+      "bone": "sixth-rib",
+      "view": "backLeft",
+      "closeUp": [
+        "head-of-rib",
+        "neck-of-rib",
+        "tubercle-of-rib"
+      ],
+      "together": [],
+      "glow": [
+        "tubercle-of-rib"
+      ]
+    },
+    {
+      "id": "f-angle",
+      "kind": "question",
+      "label": "胸骨角の肋骨",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "胸骨角の横に付く、肋骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第2肋骨"
+        },
+        {
+          "id": "b",
+          "label": "第1肋骨"
+        },
+        {
+          "id": "c",
+          "label": "第4肋骨"
+        }
+      ],
+      "answer": "a",
+      "why": "第2肋骨です。ここから、肋骨を数えます。",
+      "wrong": "第1肋骨は、鎖骨の下にかくれています。",
+      "scope": "single",
+      "bone": "sternum",
+      "view": "front",
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "椎骨は孔と突起、肋骨は頭・結節・溝、仙骨は前と後ろの孔。骨がかわっても、部位の名前で言えます。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "above",
+      "together": [],
+      "glow": []
+    }
+  ],
+  "checks": []
+}

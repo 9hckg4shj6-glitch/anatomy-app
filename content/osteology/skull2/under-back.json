@@ -1,0 +1,588 @@
+{
+  "id": "skull-under-back",
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "bones": [
+    "temporal-bone",
+    "occipital-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "頭の底の後ろの、溝と管",
+  "minutes": 8,
+  "summary": "乳突切痕・後頭動脈溝・頚静脈突起・顆管・最上項線",
+  "goal": "乳様突起の内側と、後頭顆のまわりの細かい目印が分かる",
+  "targetIds": [
+    "mastoid-notch",
+    "occipital-groove",
+    "jugular-process",
+    "condylar-canal",
+    "highest-nuchal-line"
+  ],
+  "contextIds": [
+    "mastoid-process",
+    "occipital-condyle",
+    "parietal-foramen",
+    "asterion",
+    "mastoid-foramen"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：頭頂孔",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "parietal-foramen",
+          "label": "頭頂孔"
+        },
+        {
+          "id": "mastoid-foramen",
+          "label": "乳突孔"
+        }
+      ],
+      "answer": "parietal-foramen",
+      "why": "矢状縫合のわきの、小さな孔が、頭頂孔です。",
+      "wrong": "乳突孔は、乳様突起の後ろの、小さな孔です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "above",
+      "closeUp": [
+        "parietal-foramen",
+        "lambda"
+      ],
+      "together": [],
+      "glow": [
+        "parietal-foramen"
+      ],
+      "look": null
+    },
+    {
+      "id": "mastoid-notch",
+      "kind": "landmark",
+      "targetId": "mastoid-notch",
+      "title": "目印1　乳突切痕",
+      "cue": "乳様突起の内側の、深い切れこみが「乳突切痕」です。顎二腹筋が付きます。",
+      "memo": "乳様突起の、根もとの切痕です。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "mastoid-notch"
+      ]
+    },
+    {
+      "id": "occipital-groove",
+      "kind": "landmark",
+      "targetId": "occipital-groove",
+      "title": "目印2　後頭動脈溝",
+      "cue": "そのすぐ内側の、浅い溝が「後頭動脈溝」です。後頭動脈が通ります。",
+      "memo": "外が筋の切痕、内が動脈の溝です。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "occipital-groove"
+      ]
+    },
+    {
+      "id": "q-mastoid-notch",
+      "kind": "question",
+      "label": "乳突切痕",
+      "title": "すぐに思い出す",
+      "cue": "左から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "occipital-groove",
+          "label": "後頭動脈溝"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        },
+        {
+          "id": "mastoid-notch",
+          "label": "乳突切痕"
+        }
+      ],
+      "answer": "mastoid-notch",
+      "why": "乳様突起の内側の、深い切れこみが、乳突切痕です。",
+      "wrong": "後頭動脈溝は、乳突切痕の内側の、浅い溝です。",
+      "scope": "single",
+      "view": "left",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "mastoid-notch"
+      ]
+    },
+    {
+      "id": "q-occipital-groove",
+      "kind": "question",
+      "label": "後頭動脈溝",
+      "title": "もう1つ思い出す",
+      "cue": "左から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        },
+        {
+          "id": "occipital-groove",
+          "label": "後頭動脈溝"
+        },
+        {
+          "id": "mastoid-notch",
+          "label": "乳突切痕"
+        }
+      ],
+      "answer": "occipital-groove",
+      "why": "乳突切痕の内側の、浅い溝が、後頭動脈溝です。",
+      "wrong": "乳突切痕は、乳様突起の内側の、深い切れこみです。",
+      "scope": "single",
+      "view": "left",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "occipital-groove"
+      ]
+    },
+    {
+      "id": "f-digastric",
+      "kind": "question",
+      "label": "顎二腹筋の働き",
+      "title": "考えてみよう",
+      "cue": "左後ろから見ています。",
+      "question": "顎二腹筋が働くと、口は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "動かない"
+        },
+        {
+          "id": "b",
+          "label": "開く"
+        },
+        {
+          "id": "c",
+          "label": "閉じる"
+        }
+      ],
+      "answer": "b",
+      "why": "下顎を下げて、口を開けます。",
+      "wrong": "口を閉じるのは、咬筋や側頭筋です。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "temporal-bone",
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "glow": [
+        "mastoid-notch"
+      ]
+    },
+    {
+      "id": "jugular-process",
+      "kind": "landmark",
+      "targetId": "jugular-process",
+      "title": "目印3　頚静脈突起",
+      "cue": "頚静脈孔の後ろの、外へ張り出した所が「頚静脈突起」です。",
+      "memo": "椎骨でいえば、横突起にあたります。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mastoid-notch",
+        "occipital-groove",
+        "occipital-condyle",
+        "jugular-process"
+      ],
+      "glow": [
+        "jugular-process"
+      ]
+    },
+    {
+      "id": "condylar-canal",
+      "kind": "landmark",
+      "targetId": "condylar-canal",
+      "title": "目印4　顆管",
+      "cue": "後頭顆の、すぐ後ろの管が「顆管」です。静脈が通ります。",
+      "memo": "前が舌下神経管、後ろが顆管です。",
+      "more": [
+        "無い人や、片方だけの人も多い管です。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "condylar-canal",
+        "occipital-condyle"
+      ],
+      "glow": [
+        "condylar-canal"
+      ]
+    },
+    {
+      "id": "q-jugular-process",
+      "kind": "question",
+      "label": "頚静脈突起",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "jugular-process",
+          "label": "頚静脈突起"
+        },
+        {
+          "id": "condylar-canal",
+          "label": "顆管"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        }
+      ],
+      "answer": "jugular-process",
+      "why": "頚静脈孔の後ろの、外への張り出しが、頚静脈突起です。",
+      "wrong": "顆管は、後頭顆の、すぐ後ろの管です。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "mastoid-notch",
+        "occipital-groove",
+        "occipital-condyle",
+        "jugular-process"
+      ],
+      "glow": [
+        "jugular-process"
+      ]
+    },
+    {
+      "id": "q-condylar-canal",
+      "kind": "question",
+      "label": "顆管",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-canal",
+          "label": "顆管"
+        },
+        {
+          "id": "jugular-process",
+          "label": "頚静脈突起"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        }
+      ],
+      "answer": "condylar-canal",
+      "why": "後頭顆の、すぐ後ろの管が、顆管です。",
+      "wrong": "頚静脈突起は、頚静脈孔の後ろの、外への張り出しです。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "condylar-canal",
+        "occipital-condyle"
+      ],
+      "glow": [
+        "condylar-canal"
+      ]
+    },
+    {
+      "id": "f-hypoglossal",
+      "kind": "question",
+      "label": "後頭顆の前の管",
+      "title": "考えてみよう",
+      "cue": "真下から見ています。",
+      "question": "後頭顆の、前を通る管は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下神経管"
+        },
+        {
+          "id": "b",
+          "label": "顆管"
+        },
+        {
+          "id": "c",
+          "label": "頚動脈管"
+        }
+      ],
+      "answer": "a",
+      "why": "舌下神経管です。舌を動かす神経が通ります。",
+      "wrong": "顆管は、後頭顆の後ろにあります。",
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "condylar-canal",
+        "occipital-condyle"
+      ],
+      "glow": []
+    },
+    {
+      "id": "highest-nuchal-line",
+      "kind": "landmark",
+      "targetId": "highest-nuchal-line",
+      "title": "目印5　最上項線",
+      "cue": "上項線の少し上の、かすかな線が「最上項線」です。後頭筋が付きます。",
+      "memo": "下・上・最上と、3本並びます。",
+      "more": [
+        "見分けられないことも多い線です。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "superior-nuchal-line",
+        "highest-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "highest-nuchal-line"
+      ]
+    },
+    {
+      "id": "q-highest-nuchal-line",
+      "kind": "question",
+      "label": "最上項線",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "condylar-canal",
+          "label": "顆管"
+        },
+        {
+          "id": "highest-nuchal-line",
+          "label": "最上項線"
+        },
+        {
+          "id": "mastoid-process",
+          "label": "乳様突起"
+        }
+      ],
+      "answer": "highest-nuchal-line",
+      "why": "上項線の上の、かすかな線が、最上項線です。",
+      "wrong": "顆管は、後頭顆の、すぐ後ろの管です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "superior-nuchal-line",
+        "highest-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "glow": [
+        "highest-nuchal-line"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mastoid-notch",
+        "occipital-groove",
+        "occipital-condyle",
+        "jugular-process"
+      ],
+      "glow": [],
+      "checks": [
+        "find-mastoid-notch",
+        "name-occipital-groove",
+        "find-jugular-process",
+        "name-condylar-canal",
+        "find-highest-nuchal-line"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "乳様突起の内側に、切痕と動脈の溝。後頭顆の外に頚静脈突起、後ろに顆管。上項線の上に最上項線。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "closeUp": [
+        "mastoid-notch",
+        "occipital-groove",
+        "occipital-condyle",
+        "jugular-process"
+      ],
+      "glow": [
+        "jugular-process",
+        "condylar-canal",
+        "highest-nuchal-line"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-mastoid-notch",
+      "kind": "point",
+      "targetId": "mastoid-notch",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "back"
+      ],
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "hint": "さがすのは、乳様突起の内側の、深い切れこみです。",
+      "feedback": "乳様突起の内側の、深い切れこみが、乳突切痕です。",
+      "confusions": {
+        "occipital-groove": "そこは後頭動脈溝です。乳突切痕は、乳様突起の内側の、深い切れこみです。",
+        "mastoid-process": "そこは乳様突起です。乳突切痕は、乳様突起の内側の、深い切れこみです。"
+      },
+      "generic": "乳突切痕は、乳様突起の内側の、深い切れこみです。"
+    },
+    {
+      "id": "name-occipital-groove",
+      "kind": "locate",
+      "targetId": "occipital-groove",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "back"
+      ],
+      "closeUp": [
+        "mastoid-notch",
+        "mastoid-process",
+        "stylomastoid-foramen"
+      ],
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、乳突切痕の内側の、浅い溝です。",
+      "feedback": "乳突切痕の内側の、浅い溝が、後頭動脈溝です。",
+      "choices": [
+        "mastoid-process",
+        "mastoid-notch",
+        "occipital-groove"
+      ],
+      "confusions": {
+        "mastoid-notch": "乳突切痕は、乳様突起の内側の、深い切れこみです。光っているのは、乳突切痕の内側の、浅い溝です。",
+        "mastoid-process": "乳様突起は、耳の後ろの、下向きの出っ張りです。光っているのは、乳突切痕の内側の、浅い溝です。"
+      },
+      "generic": "後頭動脈溝は、乳突切痕の内側の、浅い溝です。"
+    },
+    {
+      "id": "find-jugular-process",
+      "kind": "point",
+      "targetId": "jugular-process",
+      "view": "palate",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "mastoid-notch",
+        "occipital-groove",
+        "occipital-condyle",
+        "jugular-process"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、頚静脈孔の後ろの、外への張り出しです。",
+      "feedback": "頚静脈孔の後ろの、外への張り出しが、頚静脈突起です。",
+      "confusions": {
+        "condylar-canal": "そこは顆管です。頚静脈突起は、頚静脈孔の後ろの、外への張り出しです。",
+        "highest-nuchal-line": "そこは最上項線です。頚静脈突起は、頚静脈孔の後ろの、外への張り出しです。"
+      },
+      "generic": "頚静脈突起は、頚静脈孔の後ろの、外への張り出しです。"
+    },
+    {
+      "id": "name-condylar-canal",
+      "kind": "locate",
+      "targetId": "condylar-canal",
+      "view": "palate",
+      "practiceViews": [
+        "below"
+      ],
+      "closeUp": [
+        "condylar-canal",
+        "occipital-condyle"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、後頭顆の、すぐ後ろの管です。",
+      "feedback": "後頭顆の、すぐ後ろの管が、顆管です。",
+      "choices": [
+        "jugular-process",
+        "highest-nuchal-line",
+        "condylar-canal"
+      ],
+      "confusions": {
+        "jugular-process": "頚静脈突起は、頚静脈孔の後ろの、外への張り出しです。光っているのは、後頭顆の、すぐ後ろの管です。",
+        "highest-nuchal-line": "最上項線は、上項線の上の、かすかな線です。光っているのは、後頭顆の、すぐ後ろの管です。"
+      },
+      "generic": "顆管は、後頭顆の、すぐ後ろの管です。"
+    },
+    {
+      "id": "find-highest-nuchal-line",
+      "kind": "point",
+      "targetId": "highest-nuchal-line",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "superior-nuchal-line",
+        "highest-nuchal-line",
+        "external-occipital-protuberance"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、上項線の上の、かすかな線です。",
+      "feedback": "上項線の上の、かすかな線が、最上項線です。",
+      "confusions": {
+        "jugular-process": "そこは頚静脈突起です。最上項線は、上項線の上の、かすかな線です。",
+        "condylar-canal": "そこは顆管です。最上項線は、上項線の上の、かすかな線です。"
+      },
+      "generic": "最上項線は、上項線の上の、かすかな線です。"
+    }
+  ]
+}

@@ -20,38 +20,34 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：仙骨裂孔",
+      "label": "前回：耳状面",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "posterior-sacral-foramina",
-          "label": "後仙骨孔"
+          "id": "promontory",
+          "label": "岬角"
         },
         {
-          "id": "sacral-hiatus",
-          "label": "仙骨裂孔"
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
         },
         {
-          "id": "sacral-canal",
-          "label": "仙骨管"
+          "id": "auricular-surface-of-sacrum",
+          "label": "耳状面"
         }
       ],
-      "answer": "sacral-hiatus",
-      "why": "仙骨管の、下の出口が、仙骨裂孔です。",
-      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "answer": "auricular-surface-of-sacrum",
+      "why": "横の面の上半分の、耳の形の関節面が、耳状面です。",
+      "wrong": "前仙骨孔は、前の面に4対並ぶ孔です。",
       "scope": "single",
+      "bone": "sacrum",
       "view": "backRight",
-      "closeUp": [
-        "sacral-hiatus",
-        "sacral-cornu",
-        "apex-of-sacrum"
-      ],
+      "together": [],
       "glow": [
-        "sacral-hiatus"
-      ],
-      "bone": "sacrum"
+        "auricular-surface-of-sacrum"
+      ]
     },
     {
       "id": "under",

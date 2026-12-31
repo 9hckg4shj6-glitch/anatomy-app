@@ -1,0 +1,353 @@
+{
+  "id": "metacarpals-each",
+  "primer": true,
+  "bones": [
+    "scapula"
+  ],
+  "together": [
+    "carpal-bones",
+    "proximal-phalanges-of-hand"
+  ],
+  "revision": 1,
+  "boneId": "metacarpals",
+  "title": "5本の中手骨と、動く指・動かない指",
+  "minutes": 7,
+  "summary": "第1〜第5中手骨",
+  "goal": "中手骨を番号で言えて、どれがよく動くかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "metacarpals",
+    "carpal-bones",
+    "proximal-phalanges-of-hand",
+    "suprascapular-notch",
+    "superior-border-of-scapula",
+    "spine-of-scapula",
+    "first-metacarpal",
+    "second-metacarpal",
+    "third-metacarpal",
+    "fourth-metacarpal",
+    "fifth-metacarpal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：肩甲切痕",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-border-of-scapula",
+          "label": "上縁"
+        },
+        {
+          "id": "spine-of-scapula",
+          "label": "肩甲棘"
+        },
+        {
+          "id": "suprascapular-notch",
+          "label": "肩甲切痕"
+        }
+      ],
+      "answer": "suprascapular-notch",
+      "why": "上縁の外側の端の、切れこみが、肩甲切痕です。",
+      "wrong": "上縁は、上角から肩甲切痕までの、短い縁です。",
+      "scope": "single",
+      "bone": "scapula",
+      "view": "above",
+      "closeUp": [
+        "suprascapular-notch",
+        "superior-border-of-scapula",
+        "coracoid-process"
+      ],
+      "together": [],
+      "glow": [
+        "suprascapular-notch"
+      ]
+    },
+    {
+      "id": "first-metacarpal",
+      "kind": "landmark",
+      "targetId": "first-metacarpal",
+      "title": "第1中手骨",
+      "cue": "親指の、短くて太い骨が「第1中手骨」です。鞍の形の関節で、よく動きます。",
+      "memo": "親指から、1・2・3と数えます。",
+      "touch": "親指の付け根から手首まで、甲の側の骨をたどりましょう。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "first-metacarpal"
+      ]
+    },
+    {
+      "id": "second-metacarpal",
+      "kind": "landmark",
+      "targetId": "second-metacarpal",
+      "title": "第2中手骨",
+      "cue": "人さし指の骨が「第2中手骨」です。5本でいちばん長く、ほとんど動きません。",
+      "memo": "手のひらの、動かない柱です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "second-metacarpal"
+      ]
+    },
+    {
+      "id": "q-first-metacarpal",
+      "kind": "question",
+      "label": "第1中手骨",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "first-metacarpal",
+          "label": "第1中手骨"
+        },
+        {
+          "id": "second-metacarpal",
+          "label": "第2中手骨"
+        }
+      ],
+      "answer": "first-metacarpal",
+      "why": "親指の、短くて太い中手骨が、第1中手骨です。",
+      "wrong": "第2中手骨は、人さし指の、いちばん長い中手骨です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "first-metacarpal"
+      ]
+    },
+    {
+      "id": "q-second-metacarpal",
+      "kind": "question",
+      "label": "第2中手骨",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "first-metacarpal",
+          "label": "第1中手骨"
+        },
+        {
+          "id": "second-metacarpal",
+          "label": "第2中手骨"
+        }
+      ],
+      "answer": "second-metacarpal",
+      "why": "人さし指の、いちばん長い中手骨が、第2中手骨です。",
+      "wrong": "第1中手骨は、親指の、短くて太い中手骨です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "second-metacarpal"
+      ]
+    },
+    {
+      "id": "third-metacarpal",
+      "kind": "landmark",
+      "targetId": "third-metacarpal",
+      "title": "第3中手骨",
+      "cue": "中指の骨が「第3中手骨」です。手の、まん中の軸になります。",
+      "memo": "まん中の指が、3番です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "third-metacarpal"
+      ]
+    },
+    {
+      "id": "q-third-metacarpal",
+      "kind": "question",
+      "label": "第3中手骨",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "third-metacarpal",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "first-metacarpal",
+          "label": "第1中手骨"
+        },
+        {
+          "id": "second-metacarpal",
+          "label": "第2中手骨"
+        }
+      ],
+      "answer": "third-metacarpal",
+      "why": "中指の中手骨が、第3中手骨です。",
+      "wrong": "第2中手骨は、人さし指の、いちばん長い中手骨です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "third-metacarpal"
+      ]
+    },
+    {
+      "id": "f-axis",
+      "kind": "question",
+      "label": "指を開く中心",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "指を開く・閉じるの、中心の指は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "薬指"
+        },
+        {
+          "id": "b",
+          "label": "中指"
+        },
+        {
+          "id": "c",
+          "label": "人さし指"
+        }
+      ],
+      "answer": "b",
+      "why": "中指から離れるのが外転、近づくのが内転です。",
+      "wrong": "人さし指も薬指も、中指から離れて開きます。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "fourth-metacarpal",
+      "kind": "landmark",
+      "targetId": "fourth-metacarpal",
+      "title": "第4中手骨",
+      "cue": "薬指の骨が「第4中手骨」です。握ると、少し動きます。",
+      "memo": "4番と5番は、握るときに動きます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "fourth-metacarpal"
+      ]
+    },
+    {
+      "id": "fifth-metacarpal",
+      "kind": "landmark",
+      "targetId": "fifth-metacarpal",
+      "title": "第5中手骨",
+      "cue": "小指の骨が「第5中手骨」です。握ると動き、手のひらを丸くします。",
+      "memo": "小指の側が、5番です。",
+      "more": [
+        "こぶしで物をなぐると、頭のすぐ下が折れやすい骨です（ボクサー骨折）。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "fifth-metacarpal"
+      ]
+    },
+    {
+      "id": "q-fourth-metacarpal",
+      "kind": "question",
+      "label": "第4中手骨",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fifth-metacarpal",
+          "label": "第5中手骨"
+        },
+        {
+          "id": "fourth-metacarpal",
+          "label": "第4中手骨"
+        },
+        {
+          "id": "third-metacarpal",
+          "label": "第3中手骨"
+        }
+      ],
+      "answer": "fourth-metacarpal",
+      "why": "薬指の、細い中手骨が、第4中手骨です。",
+      "wrong": "第5中手骨は、小指の中手骨です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "fourth-metacarpal"
+      ]
+    },
+    {
+      "id": "q-fifth-metacarpal",
+      "kind": "question",
+      "label": "第5中手骨",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "third-metacarpal",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "fourth-metacarpal",
+          "label": "第4中手骨"
+        },
+        {
+          "id": "fifth-metacarpal",
+          "label": "第5中手骨"
+        }
+      ],
+      "answer": "fifth-metacarpal",
+      "why": "小指の中手骨が、第5中手骨です。",
+      "wrong": "第4中手骨は、薬指の、細い中手骨です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "fifth-metacarpal"
+      ]
+    },
+    {
+      "id": "f-punch",
+      "kind": "question",
+      "label": "こぶしで打つと",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "こぶしで打つと、最も折れやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "b",
+          "label": "第1中手骨"
+        },
+        {
+          "id": "c",
+          "label": "第5中手骨"
+        }
+      ],
+      "answer": "c",
+      "why": "第5中手骨の、頭のすぐ下（頚）です。",
+      "wrong": "第3中手骨は、太く、しっかり固められています。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指から第1〜第5。第1はよく動き、第2と第3は動かない柱、第4と第5は握ると動く。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "first-metacarpal",
+        "second-metacarpal",
+        "third-metacarpal",
+        "fourth-metacarpal",
+        "fifth-metacarpal"
+      ]
+    }
+  ],
+  "checks": []
+}

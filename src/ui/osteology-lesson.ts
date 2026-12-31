@@ -793,7 +793,7 @@ async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
         if (step.options) {
           showPanel(ctx, ...head,
             h("div", { class: step.options.length === 2 ? "choices ost-two" : "choices" }, ...step.options.map((option) => h("button", {
-              class: "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
+              class: /^[^（]{8,}$/.test(option.label) ? "choice direction tight" : "choice direction", type: "button", onClick: () => resolve({ outcome: option.id === step.answer ? "correct" : "wrong", tap: null }),
             }, option.label))),
             sample,
             h("div", { class: "nav-row ost-ask-nav" }, back));

@@ -1,0 +1,507 @@
+{
+  "id": "orbit-holes",
+  "bones": [
+    "ethmoid-bone",
+    "maxilla",
+    "zygomatic-bone",
+    "sphenoid-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "眼のくぼみの、細い孔と溝",
+  "minutes": 7,
+  "summary": "前篩骨孔・後篩骨孔・眼窩下溝・頬骨顔面孔",
+  "goal": "眼窩の壁の小さな孔と、床の溝を通る神経が分かる",
+  "targetIds": [
+    "anterior-ethmoidal-foramen",
+    "posterior-ethmoidal-foramen",
+    "infra-orbital-groove",
+    "zygomaticofacial-foramen"
+  ],
+  "contextIds": [
+    "optic-canal",
+    "infra-orbital-foramen",
+    "frontal-notch",
+    "frontal-process-of-zygomatic-bone",
+    "supra-orbital-margin"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：前頭切痕",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-process-of-zygomatic-bone",
+          "label": "前頭突起"
+        },
+        {
+          "id": "supra-orbital-margin",
+          "label": "眼窩上縁"
+        },
+        {
+          "id": "frontal-notch",
+          "label": "前頭切痕"
+        }
+      ],
+      "answer": "frontal-notch",
+      "why": "眼窩上孔のすぐ内側の、切れこみが、前頭切痕です。",
+      "wrong": "前頭突起は、頬骨から、眼の外側へ上がる突起です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-foramen",
+        "frontal-notch",
+        "supra-orbital-margin"
+      ],
+      "together": [],
+      "glow": [
+        "frontal-notch"
+      ]
+    },
+    {
+      "id": "anterior-ethmoidal-foramen",
+      "kind": "landmark",
+      "targetId": "anterior-ethmoidal-foramen",
+      "title": "目印1　前篩骨孔",
+      "cue": "眼窩の内側の壁の、上のふちにある前の孔が「前篩骨孔」です。",
+      "memo": "篩骨のふちの、前の孔です。",
+      "more": [
+        "神経と動脈が、ここから鼻の上のほうへ行きます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [
+        "anterior-ethmoidal-foramen"
+      ]
+    },
+    {
+      "id": "posterior-ethmoidal-foramen",
+      "kind": "landmark",
+      "targetId": "posterior-ethmoidal-foramen",
+      "title": "目印2　後篩骨孔",
+      "cue": "その後ろの、視神経管の少し前が「後篩骨孔」です。",
+      "memo": "前・後ろ・視神経管と、一列に並びます。",
+      "more": [
+        "無い人もいます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [
+        "posterior-ethmoidal-foramen"
+      ]
+    },
+    {
+      "id": "q-anterior-ethmoidal-foramen",
+      "kind": "question",
+      "label": "前篩骨孔",
+      "title": "すぐに思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        },
+        {
+          "id": "anterior-ethmoidal-foramen",
+          "label": "前篩骨孔"
+        },
+        {
+          "id": "posterior-ethmoidal-foramen",
+          "label": "後篩骨孔"
+        }
+      ],
+      "answer": "anterior-ethmoidal-foramen",
+      "why": "眼窩の内側の壁の、前の小さな孔が、前篩骨孔です。",
+      "wrong": "後篩骨孔は、眼窩の内側の壁の、後ろの小さな孔です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [
+        "anterior-ethmoidal-foramen"
+      ]
+    },
+    {
+      "id": "q-posterior-ethmoidal-foramen",
+      "kind": "question",
+      "label": "後篩骨孔",
+      "title": "もう1つ思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-ethmoidal-foramen",
+          "label": "前篩骨孔"
+        },
+        {
+          "id": "posterior-ethmoidal-foramen",
+          "label": "後篩骨孔"
+        },
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        }
+      ],
+      "answer": "posterior-ethmoidal-foramen",
+      "why": "眼窩の内側の壁の、後ろの小さな孔が、後篩骨孔です。",
+      "wrong": "前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [
+        "posterior-ethmoidal-foramen"
+      ]
+    },
+    {
+      "id": "f-deep",
+      "kind": "question",
+      "label": "3つの孔の奥",
+      "title": "考えてみよう",
+      "cue": "右前から見ています。",
+      "question": "3つのうち、いちばん奥にあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後篩骨孔"
+        },
+        {
+          "id": "b",
+          "label": "前篩骨孔"
+        },
+        {
+          "id": "c",
+          "label": "視神経管"
+        }
+      ],
+      "answer": "c",
+      "why": "手前から、前篩骨孔・後篩骨孔・視神経管です。",
+      "wrong": "2つの篩骨孔は、視神経管の手前にあります。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": []
+    },
+    {
+      "id": "infra-orbital-groove",
+      "kind": "landmark",
+      "targetId": "infra-orbital-groove",
+      "title": "目印3　眼窩下溝",
+      "cue": "眼窩の床を、前へ走る溝が「眼窩下溝」です。途中で骨にもぐり、眼窩下孔に出ます。",
+      "memo": "溝・管・孔と、名前が変わります。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "infra-orbital-groove",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-groove"
+      ]
+    },
+    {
+      "id": "zygomaticofacial-foramen",
+      "kind": "landmark",
+      "targetId": "zygomaticofacial-foramen",
+      "title": "目印4　頬骨顔面孔",
+      "cue": "頬骨の外の面の、小さな孔が「頬骨顔面孔」です。頬の感覚の神経が出ます。",
+      "memo": "頬骨から、顔の面へ出る孔です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "zygomaticofacial-foramen",
+        "infra-orbital-foramen",
+        "frontal-process-of-zygomatic-bone"
+      ],
+      "glow": [
+        "zygomaticofacial-foramen"
+      ]
+    },
+    {
+      "id": "q-infra-orbital-groove",
+      "kind": "question",
+      "label": "眼窩下溝",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomaticofacial-foramen",
+          "label": "頬骨顔面孔"
+        },
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        },
+        {
+          "id": "infra-orbital-groove",
+          "label": "眼窩下溝"
+        }
+      ],
+      "answer": "infra-orbital-groove",
+      "why": "眼窩の床を、前へ走る溝が、眼窩下溝です。",
+      "wrong": "頬骨顔面孔は、頬骨の外の面の、小さな孔です。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "infra-orbital-groove",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-groove"
+      ]
+    },
+    {
+      "id": "q-zygomaticofacial-foramen",
+      "kind": "question",
+      "label": "頬骨顔面孔",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        },
+        {
+          "id": "zygomaticofacial-foramen",
+          "label": "頬骨顔面孔"
+        },
+        {
+          "id": "infra-orbital-groove",
+          "label": "眼窩下溝"
+        }
+      ],
+      "answer": "zygomaticofacial-foramen",
+      "why": "頬骨の外の面の、小さな孔が、頬骨顔面孔です。",
+      "wrong": "眼窩下溝は、眼窩の床を、前へ走る溝です。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "zygomaticofacial-foramen",
+        "infra-orbital-foramen",
+        "frontal-process-of-zygomatic-bone"
+      ],
+      "glow": [
+        "zygomaticofacial-foramen"
+      ]
+    },
+    {
+      "id": "f-floor",
+      "kind": "question",
+      "label": "床の骨折",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "眼窩の床が折れると、しびれるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "頬と上唇"
+        },
+        {
+          "id": "b",
+          "label": "あごの先"
+        },
+        {
+          "id": "c",
+          "label": "ひたい"
+        }
+      ],
+      "answer": "a",
+      "why": "床を通る眼窩下神経が、傷むことがあります。",
+      "wrong": "ひたいの感覚は、眼窩の上を通る神経です。",
+      "scope": "single",
+      "view": "above",
+      "closeUp": [
+        "infra-orbital-groove",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "glow": [
+        "infra-orbital-groove"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [],
+      "checks": [
+        "find-anterior-ethmoidal-foramen",
+        "name-posterior-ethmoidal-foramen",
+        "name-infra-orbital-groove",
+        "name-zygomaticofacial-foramen"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側の壁に前篩骨孔と後篩骨孔、その奥が視神経管。床の眼窩下溝は、眼窩下孔へ続く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "glow": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "infra-orbital-groove",
+        "zygomaticofacial-foramen"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-ethmoidal-foramen",
+      "kind": "point",
+      "targetId": "anterior-ethmoidal-foramen",
+      "view": "frontRight",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "bone": "skull",
+      "hint": "さがすのは、眼窩の内側の壁の、前の小さな孔です。",
+      "feedback": "眼窩の内側の壁の、前の小さな孔が、前篩骨孔です。",
+      "confusions": {
+        "posterior-ethmoidal-foramen": "そこは後篩骨孔です。前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。"
+      },
+      "generic": "前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。"
+    },
+    {
+      "id": "name-posterior-ethmoidal-foramen",
+      "kind": "locate",
+      "targetId": "posterior-ethmoidal-foramen",
+      "view": "frontRight",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "closeUp": [
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen",
+        "optic-canal"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、眼窩の内側の壁の、後ろの小さな孔です。",
+      "feedback": "眼窩の内側の壁の、後ろの小さな孔が、後篩骨孔です。",
+      "choices": [
+        "infra-orbital-groove",
+        "anterior-ethmoidal-foramen",
+        "posterior-ethmoidal-foramen"
+      ],
+      "confusions": {
+        "anterior-ethmoidal-foramen": "前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。光っているのは、眼窩の内側の壁の、後ろの小さな孔です。",
+        "infra-orbital-groove": "眼窩下溝は、眼窩の床を、前へ走る溝です。光っているのは、眼窩の内側の壁の、後ろの小さな孔です。"
+      },
+      "generic": "後篩骨孔は、眼窩の内側の壁の、後ろの小さな孔です。"
+    },
+    {
+      "id": "name-infra-orbital-groove",
+      "kind": "locate",
+      "targetId": "infra-orbital-groove",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "infra-orbital-groove",
+        "infra-orbital-margin",
+        "infra-orbital-foramen"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、眼窩の床を、前へ走る溝です。",
+      "feedback": "眼窩の床を、前へ走る溝が、眼窩下溝です。",
+      "choices": [
+        "posterior-ethmoidal-foramen",
+        "anterior-ethmoidal-foramen",
+        "infra-orbital-groove"
+      ],
+      "confusions": {
+        "anterior-ethmoidal-foramen": "前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。光っているのは、眼窩の床を、前へ走る溝です。",
+        "posterior-ethmoidal-foramen": "後篩骨孔は、眼窩の内側の壁の、後ろの小さな孔です。光っているのは、眼窩の床を、前へ走る溝です。"
+      },
+      "generic": "眼窩下溝は、眼窩の床を、前へ走る溝です。"
+    },
+    {
+      "id": "name-zygomaticofacial-foramen",
+      "kind": "locate",
+      "targetId": "zygomaticofacial-foramen",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "right"
+      ],
+      "closeUp": [
+        "zygomaticofacial-foramen",
+        "infra-orbital-foramen",
+        "frontal-process-of-zygomatic-bone"
+      ],
+      "bone": "skull",
+      "prompt": "光ったところの名前は？",
+      "hint": "光っているのは、頬骨の外の面の、小さな孔です。",
+      "feedback": "頬骨の外の面の、小さな孔が、頬骨顔面孔です。",
+      "choices": [
+        "zygomaticofacial-foramen",
+        "posterior-ethmoidal-foramen",
+        "anterior-ethmoidal-foramen"
+      ],
+      "confusions": {
+        "anterior-ethmoidal-foramen": "前篩骨孔は、眼窩の内側の壁の、前の小さな孔です。光っているのは、頬骨の外の面の、小さな孔です。",
+        "posterior-ethmoidal-foramen": "後篩骨孔は、眼窩の内側の壁の、後ろの小さな孔です。光っているのは、頬骨の外の面の、小さな孔です。"
+      },
+      "generic": "頬骨顔面孔は、頬骨の外の面の、小さな孔です。"
+    }
+  ]
+}

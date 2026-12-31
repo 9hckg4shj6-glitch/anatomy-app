@@ -1,0 +1,316 @@
+{
+  "id": "joint-rib-front",
+  "primer": true,
+  "bones": [
+    "thoracic-vertebrae"
+  ],
+  "revision": 1,
+  "boneId": "thoracic-cage",
+  "title": "肋骨の前のつなぎ目と、間の膜",
+  "minutes": 6,
+  "summary": "胸肋関節・外肋間膜・内肋間膜",
+  "goal": "肋軟骨と胸骨のつながりと、肋骨の間をうめる膜が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "sternoclavicular-joint",
+    "costotransverse-joint",
+    "thoracic-cage",
+    "intra-articular-ligament-of-head-of-rib",
+    "supraspinous-ligament",
+    "costotransverse-ligament",
+    "costal-notches",
+    "costal-cartilages",
+    "sternocostal-joints",
+    "external-intercostal-membrane",
+    "internal-intercostal-membrane",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：関節内肋骨頭靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        },
+        {
+          "id": "intra-articular-ligament-of-head-of-rib",
+          "label": "関節内肋骨頭靱帯"
+        },
+        {
+          "id": "costotransverse-ligament",
+          "label": "肋横突靱帯"
+        }
+      ],
+      "answer": "intra-articular-ligament-of-head-of-rib",
+      "why": "関節の中で、円板につながる靱帯が、関節内肋骨頭靱帯です。",
+      "wrong": "肋横突靱帯は、肋骨頚と横突起を結ぶ靱帯です。",
+      "scope": "single",
+      "bone": "thoracic-vertebrae",
+      "view": "frontRight",
+      "focus": [
+        "sixth-thoracic-vertebra"
+      ],
+      "zoom": 0.8,
+      "together": [
+        "intra-articular-ligament-of-head-of-rib"
+      ],
+      "glow": [
+        "intra-articular-ligament-of-head-of-rib"
+      ]
+    },
+    {
+      "id": "sternocostal-joints",
+      "kind": "landmark",
+      "targetId": "sternocostal-joints",
+      "title": "胸肋関節",
+      "cue": "肋軟骨と、胸骨の間が「胸肋関節」です。第2から第7肋軟骨にあります。",
+      "memo": "胸骨と肋骨で、胸肋です。",
+      "more": [
+        "第1肋軟骨は、関節のすきまが無く、胸骨と直につながります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": [
+        "costal-notches",
+        "costal-cartilages"
+      ]
+    },
+    {
+      "id": "q-sternocostal-joints",
+      "kind": "question",
+      "label": "胸肋関節",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所がつくる関節は？",
+      "options": [
+        {
+          "id": "sternocostal-joints",
+          "label": "胸肋関節"
+        },
+        {
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
+        },
+        {
+          "id": "costotransverse-joint",
+          "label": "肋横突関節"
+        }
+      ],
+      "answer": "sternocostal-joints",
+      "why": "肋軟骨と胸骨の間の関節が、胸肋関節です。",
+      "wrong": "胸鎖関節は、胸骨と鎖骨の間の関節です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": [
+        "costal-notches",
+        "costal-cartilages"
+      ]
+    },
+    {
+      "id": "f-reach",
+      "kind": "question",
+      "label": "胸骨に届かない肋骨",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "胸骨に、直に届かない肋骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第2肋骨"
+        },
+        {
+          "id": "b",
+          "label": "第5肋骨"
+        },
+        {
+          "id": "c",
+          "label": "第9肋骨"
+        }
+      ],
+      "answer": "c",
+      "why": "第8から第10は、すぐ上の肋軟骨につながります。",
+      "wrong": "第1から第7までは、胸骨に直に届きます。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": []
+    },
+    {
+      "id": "external-intercostal-membrane",
+      "kind": "landmark",
+      "targetId": "external-intercostal-membrane",
+      "title": "外肋間膜",
+      "cue": "肋軟骨の間に張るのが「外肋間膜」です。外肋間筋の、前の続きです。",
+      "memo": "外の筋は、前で膜になります。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "external-intercostal-membrane"
+      ],
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": [
+        "external-intercostal-membrane"
+      ]
+    },
+    {
+      "id": "internal-intercostal-membrane",
+      "kind": "landmark",
+      "targetId": "internal-intercostal-membrane",
+      "title": "内肋間膜",
+      "cue": "肋骨角から背骨までの間に張るのが「内肋間膜」です。内肋間筋の、後ろの続きです。",
+      "memo": "内の筋は、後ろで膜になります。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "internal-intercostal-membrane"
+      ],
+      "focus": [
+        "ribs"
+      ],
+      "glow": [
+        "internal-intercostal-membrane"
+      ]
+    },
+    {
+      "id": "q-external-intercostal-membrane",
+      "kind": "question",
+      "label": "外肋間膜",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
+        },
+        {
+          "id": "internal-intercostal-membrane",
+          "label": "内肋間膜"
+        },
+        {
+          "id": "external-intercostal-membrane",
+          "label": "外肋間膜"
+        }
+      ],
+      "answer": "external-intercostal-membrane",
+      "why": "肋軟骨の間に張る、前の膜が、外肋間膜です。",
+      "wrong": "内肋間膜は、肋骨の間の、背骨の側の膜です。",
+      "scope": "single",
+      "view": "front",
+      "together": [
+        "external-intercostal-membrane"
+      ],
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": [
+        "external-intercostal-membrane"
+      ]
+    },
+    {
+      "id": "q-internal-intercostal-membrane",
+      "kind": "question",
+      "label": "内肋間膜",
+      "title": "もう1つ思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "external-intercostal-membrane",
+          "label": "外肋間膜"
+        },
+        {
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
+        },
+        {
+          "id": "internal-intercostal-membrane",
+          "label": "内肋間膜"
+        }
+      ],
+      "answer": "internal-intercostal-membrane",
+      "why": "肋骨の間の、背骨の側の膜が、内肋間膜です。",
+      "wrong": "外肋間膜は、肋軟骨の間に張る、前の膜です。",
+      "scope": "single",
+      "view": "backLeft",
+      "together": [
+        "internal-intercostal-membrane"
+      ],
+      "focus": [
+        "ribs"
+      ],
+      "glow": [
+        "internal-intercostal-membrane"
+      ]
+    },
+    {
+      "id": "f-inhale",
+      "kind": "question",
+      "label": "息を吸う筋",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "息を吸うとき、肋骨を上げるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腹直筋"
+        },
+        {
+          "id": "b",
+          "label": "外肋間筋"
+        },
+        {
+          "id": "c",
+          "label": "内肋間筋"
+        }
+      ],
+      "answer": "b",
+      "why": "外肋間筋が、肋骨を持ち上げます。",
+      "wrong": "内肋間筋は、おもに強く息をはくときに働きます。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": [
+        "ribs"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "第2から第7肋軟骨は、胸骨と胸肋関節をつくる。肋骨の間は、前が外肋間膜、後ろが内肋間膜。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sternum",
+        "costal-arch"
+      ],
+      "glow": []
+    }
+  ],
+  "checks": []
+}

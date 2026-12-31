@@ -1,0 +1,367 @@
+{
+  "id": "joint-hand-base",
+  "primer": true,
+  "bones": [
+    "carpal-bones"
+  ],
+  "together": [
+    "carpal-bones",
+    "dorsal-carpometacarpal-ligaments",
+    "palmar-carpometacarpal-ligaments",
+    "dorsal-intercarpal-ligaments"
+  ],
+  "revision": 1,
+  "boneId": "metacarpals",
+  "title": "手根骨と中手骨の、つなぎ目",
+  "minutes": 7,
+  "summary": "中手骨底・背側手根中手靱帯・掌側手根中手靱帯・背側手根間靱帯",
+  "goal": "手のひらの骨の根もとが、どう固められているかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "radiate-carpal-ligament",
+    "head-of-metacarpal",
+    "metacarpals",
+    "carpal-bones",
+    "dorsal-carpometacarpal-ligaments",
+    "palmar-carpometacarpal-ligaments",
+    "dorsal-intercarpal-ligaments",
+    "ulnotriquetral-ligament",
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "ulnolunate-ligament",
+    "base-of-metacarpal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：尺骨三角骨靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "ulnotriquetral-ligament",
+          "label": "尺骨三角骨靱帯"
+        },
+        {
+          "id": "ulnolunate-ligament",
+          "label": "尺骨月状骨靱帯"
+        }
+      ],
+      "answer": "ulnotriquetral-ligament",
+      "why": "円板から、三角骨への靱帯が、尺骨三角骨靱帯です。",
+      "wrong": "尺骨月状骨靱帯は、円板から、月状骨への靱帯です。",
+      "scope": "single",
+      "bone": "carpal-bones",
+      "view": "left",
+      "focus": [
+        "lunate",
+        "triquetrum",
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "together": [
+        "radius",
+        "ulna",
+        "articular-disc-of-distal-radio-ulnar-joint",
+        "palmar-radio-ulnar-ligament",
+        "ulnolunate-ligament",
+        "ulnotriquetral-ligament"
+      ],
+      "glow": [
+        "ulnotriquetral-ligament"
+      ]
+    },
+    {
+      "id": "base-of-metacarpal",
+      "kind": "landmark",
+      "targetId": "base-of-metacarpal",
+      "title": "中手骨底",
+      "cue": "中手骨の、手首の側の端が「中手骨底」です。手根骨とつながります。",
+      "memo": "底・体・頭の順に、指へ向かいます。",
+      "scope": "single",
+      "view": "front",
+      "together": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "base-of-metacarpal"
+      ]
+    },
+    {
+      "id": "dorsal-carpometacarpal-ligaments",
+      "kind": "landmark",
+      "targetId": "dorsal-carpometacarpal-ligaments",
+      "title": "背側手根中手靱帯",
+      "cue": "甲の側で、手根骨と中手骨を結ぶのが「背側手根中手靱帯」です。",
+      "memo": "つなぐ骨の名前を、並べただけです。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-carpometacarpal-ligaments"
+      ]
+    },
+    {
+      "id": "q-base-of-metacarpal",
+      "kind": "question",
+      "label": "中手骨底",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-metacarpal",
+          "label": "中手骨頭"
+        },
+        {
+          "id": "base-of-metacarpal",
+          "label": "中手骨底"
+        },
+        {
+          "id": "dorsal-carpometacarpal-ligaments",
+          "label": "背側手根中手靱帯"
+        }
+      ],
+      "answer": "base-of-metacarpal",
+      "why": "中手骨の、手首の側の端が、中手骨底です。",
+      "wrong": "背側手根中手靱帯は、甲の側の、中手骨の根もとの靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "base-of-metacarpal"
+      ]
+    },
+    {
+      "id": "q-dorsal-carpometacarpal-ligaments",
+      "kind": "question",
+      "label": "背側手根中手靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "dorsal-carpometacarpal-ligaments",
+          "label": "背側手根中手靱帯"
+        },
+        {
+          "id": "base-of-metacarpal",
+          "label": "中手骨底"
+        }
+      ],
+      "answer": "dorsal-carpometacarpal-ligaments",
+      "why": "甲の側の、中手骨の根もとの靱帯が、背側手根中手靱帯です。",
+      "wrong": "中手骨底は、中手骨の、手首の側の端です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-carpometacarpal-ligaments"
+      ]
+    },
+    {
+      "id": "f-move",
+      "kind": "question",
+      "label": "握ると動く骨",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "握るとき、根もとがよく動く中手骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第5中手骨"
+        },
+        {
+          "id": "b",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "c",
+          "label": "第2中手骨"
+        }
+      ],
+      "answer": "a",
+      "why": "第4と第5が前へ動き、手のひらが丸くなります。",
+      "wrong": "第2と第3は、固くつながって動きません。",
+      "scope": "single",
+      "view": "front",
+      "together": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": []
+    },
+    {
+      "id": "palmar-carpometacarpal-ligaments",
+      "kind": "landmark",
+      "targetId": "palmar-carpometacarpal-ligaments",
+      "title": "掌側手根中手靱帯",
+      "cue": "手のひらの側で、同じ所を結ぶのが「掌側手根中手靱帯」です。",
+      "memo": "背側と掌側で、はさんで止めます。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "palmar-carpometacarpal-ligaments"
+      ]
+    },
+    {
+      "id": "dorsal-intercarpal-ligaments",
+      "kind": "landmark",
+      "targetId": "dorsal-intercarpal-ligaments",
+      "title": "背側手根間靱帯",
+      "cue": "甲の側で、手根骨どうしを結ぶのが「背側手根間靱帯」です。",
+      "memo": "手根骨の間だから、手根間です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-intercarpal-ligaments"
+      ]
+    },
+    {
+      "id": "q-palmar-carpometacarpal-ligaments",
+      "kind": "question",
+      "label": "掌側手根中手靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "palmar-carpometacarpal-ligaments",
+          "label": "掌側手根中手靱帯"
+        },
+        {
+          "id": "dorsal-intercarpal-ligaments",
+          "label": "背側手根間靱帯"
+        }
+      ],
+      "answer": "palmar-carpometacarpal-ligaments",
+      "why": "手のひらの側の、根もとの靱帯が、掌側手根中手靱帯です。",
+      "wrong": "背側手根間靱帯は、手根骨どうしを、甲の側で結ぶ靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "palmar-carpometacarpal-ligaments"
+      ]
+    },
+    {
+      "id": "q-dorsal-intercarpal-ligaments",
+      "kind": "question",
+      "label": "背側手根間靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-intercarpal-ligaments",
+          "label": "背側手根間靱帯"
+        },
+        {
+          "id": "radiate-carpal-ligament",
+          "label": "放線状手根靱帯"
+        },
+        {
+          "id": "palmar-carpometacarpal-ligaments",
+          "label": "掌側手根中手靱帯"
+        }
+      ],
+      "answer": "dorsal-intercarpal-ligaments",
+      "why": "手根骨どうしを、甲の側で結ぶ靱帯が、背側手根間靱帯です。",
+      "wrong": "掌側手根中手靱帯は、手のひらの側の、根もとの靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "dorsal-intercarpal-ligaments"
+      ]
+    },
+    {
+      "id": "f-saddle",
+      "kind": "question",
+      "label": "鞍の形の関節",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "根もとに、鞍関節をもつ中手骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "b",
+          "label": "第4中手骨"
+        },
+        {
+          "id": "c",
+          "label": "第1中手骨"
+        }
+      ],
+      "answer": "c",
+      "why": "大菱形骨との鞍関節で、親指がよく動きます。",
+      "wrong": "第2から第5は、あまり動かない関節です。",
+      "scope": "single",
+      "view": "front",
+      "together": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "中手骨底を、背側と掌側の手根中手靱帯がはさむ。手根骨どうしは、手根間靱帯。第1だけは鞍関節。",
+      "scope": "single",
+      "view": "front",
+      "together": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "glow": [
+        "base-of-metacarpal"
+      ]
+    }
+  ],
+  "checks": []
+}

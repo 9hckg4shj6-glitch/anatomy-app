@@ -1,0 +1,395 @@
+{
+  "id": "joint-bursa-deep",
+  "primer": true,
+  "bones": [
+    "tibia"
+  ],
+  "together": [
+    "hip-bone",
+    "iliopectineal-bursa",
+    "trochanteric-bursa-of-gluteus-medius"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "股と膝の、奥の袋",
+  "minutes": 7,
+  "summary": "腸恥包・中殿筋の転子包・腓腹筋内側腱下包・半膜様筋包",
+  "goal": "股関節と膝のまわりで、痛みやはれのもとになる袋が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "subcutaneous-infrapatellar-bursa",
+    "femur",
+    "hip-bone",
+    "iliopectineal-bursa",
+    "trochanteric-bursa-of-gluteus-medius",
+    "subtendinous-bursa-of-triceps-brachii",
+    "patellar-ligament",
+    "medial-subtendinous-bursa-of-gastrocnemius",
+    "semimembranosus-bursa"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：膝蓋下皮下包",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subtendinous-bursa-of-triceps-brachii",
+          "label": "上腕三頭筋腱下包"
+        },
+        {
+          "id": "patellar-ligament",
+          "label": "膝蓋靱帯"
+        },
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        }
+      ],
+      "answer": "subcutaneous-infrapatellar-bursa",
+      "why": "脛骨粗面と皮膚の間の袋が、膝蓋下皮下包です。",
+      "wrong": "上腕三頭筋腱下包は、三頭筋の腱と、骨の間の袋です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "right",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "patellar-ligament",
+        "subcutaneous-infrapatellar-bursa"
+      ],
+      "glow": [
+        "subcutaneous-infrapatellar-bursa"
+      ]
+    },
+    {
+      "id": "iliopectineal-bursa",
+      "kind": "landmark",
+      "targetId": "iliopectineal-bursa",
+      "title": "腸恥包",
+      "cue": "腸腰筋の腱と、股関節の前の間の袋が「腸恥包」です。大きな袋です。",
+      "memo": "腸骨と恥骨の境にあるので、腸恥です。",
+      "more": [
+        "股関節の中と、つながっている人もいます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "iliopectineal-bursa"
+      ]
+    },
+    {
+      "id": "trochanteric-bursa-of-gluteus-medius",
+      "kind": "landmark",
+      "targetId": "trochanteric-bursa-of-gluteus-medius",
+      "title": "中殿筋の転子包",
+      "cue": "中殿筋の腱と、大転子の間の袋が「中殿筋の転子包」です。",
+      "memo": "大転子にのるから、転子包です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "trochanteric-bursa-of-gluteus-medius"
+      ]
+    },
+    {
+      "id": "q-iliopectineal-bursa",
+      "kind": "question",
+      "label": "腸恥包",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trochanteric-bursa-of-gluteus-medius",
+          "label": "中殿筋の転子包"
+        },
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        },
+        {
+          "id": "iliopectineal-bursa",
+          "label": "腸恥包"
+        }
+      ],
+      "answer": "iliopectineal-bursa",
+      "why": "股関節の前の、大きな袋が、腸恥包です。",
+      "wrong": "中殿筋の転子包は、中殿筋の腱と、大転子の間の袋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "iliopectineal-bursa"
+      ]
+    },
+    {
+      "id": "q-trochanteric-bursa-of-gluteus-medius",
+      "kind": "question",
+      "label": "中殿筋の転子包",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "iliopectineal-bursa",
+          "label": "腸恥包"
+        },
+        {
+          "id": "trochanteric-bursa-of-gluteus-medius",
+          "label": "中殿筋の転子包"
+        },
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        }
+      ],
+      "answer": "trochanteric-bursa-of-gluteus-medius",
+      "why": "中殿筋の腱と、大転子の間の袋が、中殿筋の転子包です。",
+      "wrong": "腸恥包は、股関節の前の、大きな袋です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "trochanteric-bursa-of-gluteus-medius"
+      ]
+    },
+    {
+      "id": "f-side",
+      "kind": "question",
+      "label": "股の外側の痛み",
+      "title": "考えてみよう",
+      "cue": "外側の後ろから見ています。",
+      "question": "股の外側が痛むとき、考える袋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "転子包"
+        },
+        {
+          "id": "b",
+          "label": "腸恥包"
+        },
+        {
+          "id": "c",
+          "label": "肘頭皮下包"
+        }
+      ],
+      "answer": "a",
+      "why": "大転子のまわりの、転子包です。",
+      "wrong": "腸恥包は、股関節の前にあります。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": []
+    },
+    {
+      "id": "medial-subtendinous-bursa-of-gastrocnemius",
+      "kind": "landmark",
+      "targetId": "medial-subtendinous-bursa-of-gastrocnemius",
+      "title": "腓腹筋内側腱下包",
+      "cue": "腓腹筋の内側頭と、大腿骨の間の袋が「腓腹筋内側腱下包」です。",
+      "memo": "筋の名前・側・腱の下の順です。",
+      "scope": "single",
+      "view": "back",
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "medial-subtendinous-bursa-of-gastrocnemius"
+      ]
+    },
+    {
+      "id": "semimembranosus-bursa",
+      "kind": "landmark",
+      "targetId": "semimembranosus-bursa",
+      "title": "半膜様筋包",
+      "cue": "その下の、半膜様筋の腱のそばの袋が「半膜様筋包」です。",
+      "memo": "筋の名前が、そのまま袋の名前です。",
+      "scope": "single",
+      "view": "left",
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "semimembranosus-bursa"
+      ]
+    },
+    {
+      "id": "q-medial-subtendinous-bursa-of-gastrocnemius",
+      "kind": "question",
+      "label": "腓腹筋内側腱下包",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-subtendinous-bursa-of-gastrocnemius",
+          "label": "腓腹筋内側腱下包"
+        },
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        },
+        {
+          "id": "semimembranosus-bursa",
+          "label": "半膜様筋包"
+        }
+      ],
+      "answer": "medial-subtendinous-bursa-of-gastrocnemius",
+      "why": "腓腹筋の内側頭の、腱の下の袋が、腓腹筋内側腱下包です。",
+      "wrong": "半膜様筋包は、半膜様筋の腱のそばの袋です。",
+      "scope": "single",
+      "view": "backLeft",
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "medial-subtendinous-bursa-of-gastrocnemius"
+      ]
+    },
+    {
+      "id": "q-semimembranosus-bursa",
+      "kind": "question",
+      "label": "半膜様筋包",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        },
+        {
+          "id": "medial-subtendinous-bursa-of-gastrocnemius",
+          "label": "腓腹筋内側腱下包"
+        },
+        {
+          "id": "semimembranosus-bursa",
+          "label": "半膜様筋包"
+        }
+      ],
+      "answer": "semimembranosus-bursa",
+      "why": "半膜様筋の腱のそばの袋が、半膜様筋包です。",
+      "wrong": "腓腹筋内側腱下包は、腓腹筋の内側頭の、腱の下の袋です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "semimembranosus-bursa"
+      ]
+    },
+    {
+      "id": "f-baker",
+      "kind": "question",
+      "label": "膝の裏のふくらみ",
+      "title": "考えてみよう",
+      "cue": "内側から見ています。",
+      "question": "膝の裏の袋に、液がたまったものは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "半月の損傷"
+        },
+        {
+          "id": "b",
+          "label": "ベーカー嚢腫"
+        },
+        {
+          "id": "c",
+          "label": "鵞足炎"
+        }
+      ],
+      "answer": "b",
+      "why": "関節の液が、2つの袋へ流れてふくらみます。",
+      "wrong": "鵞足は、膝の内側の下にあります。",
+      "scope": "single",
+      "view": "left",
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "focus": [
+        "knee-joint"
+      ],
+      "glow": [
+        "semimembranosus-bursa",
+        "medial-subtendinous-bursa-of-gastrocnemius"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "股の前に腸恥包、外側に転子包。膝の裏の内側に、腓腹筋内側腱下包と半膜様筋包。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ],
+      "zoom": 1.1,
+      "glow": [
+        "iliopectineal-bursa",
+        "trochanteric-bursa-of-gluteus-medius"
+      ]
+    }
+  ],
+  "checks": []
+}

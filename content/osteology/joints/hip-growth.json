@@ -1,0 +1,297 @@
+{
+  "id": "joint-hip-growth",
+  "primer": true,
+  "bones": [
+    "femur"
+  ],
+  "together": [
+    "transverse-acetabular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "受け皿を閉じる靱帯と、Y軟骨",
+  "minutes": 6,
+  "summary": "寛骨臼横靱帯・Y軟骨",
+  "goal": "股関節の受け皿の切れ目と、3つの骨が1つになるしくみが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "acetabular-labrum",
+    "ligament-of-head-of-femur",
+    "hip-bone",
+    "transverse-acetabular-ligament",
+    "semimembranosus-bursa",
+    "subcutaneous-infrapatellar-bursa",
+    "medial-subtendinous-bursa-of-gastrocnemius",
+    "triradiate-cartilage"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：半膜様筋包",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subcutaneous-infrapatellar-bursa",
+          "label": "膝蓋下皮下包"
+        },
+        {
+          "id": "medial-subtendinous-bursa-of-gastrocnemius",
+          "label": "腓腹筋内側腱下包"
+        },
+        {
+          "id": "semimembranosus-bursa",
+          "label": "半膜様筋包"
+        }
+      ],
+      "answer": "semimembranosus-bursa",
+      "why": "半膜様筋の腱のそばの袋が、半膜様筋包です。",
+      "wrong": "腓腹筋内側腱下包は、腓腹筋の内側頭の、腱の下の袋です。",
+      "scope": "single",
+      "bone": "femur",
+      "view": "frontLeft",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "tibia",
+        "fibula",
+        "medial-subtendinous-bursa-of-gastrocnemius",
+        "semimembranosus-bursa"
+      ],
+      "glow": [
+        "semimembranosus-bursa"
+      ]
+    },
+    {
+      "id": "transverse-acetabular-ligament",
+      "kind": "landmark",
+      "targetId": "transverse-acetabular-ligament",
+      "title": "寛骨臼横靱帯",
+      "cue": "寛骨臼の下の切れ目を、渡るのが「寛骨臼横靱帯」です。輪が閉じます。",
+      "memo": "切れ目に、横に渡した橋です。",
+      "more": [
+        "橋の下を、大腿骨頭へ行く血管が通ります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "transverse-acetabular-ligament"
+      ]
+    },
+    {
+      "id": "triradiate-cartilage",
+      "kind": "landmark",
+      "targetId": "triradiate-cartilage",
+      "title": "Y軟骨",
+      "cue": "子どもの寛骨臼で、3つの骨をつなぐのが「Y軟骨」です。",
+      "memo": "3本の線が、Yの字の形です。",
+      "more": [
+        "15歳から17歳ごろに骨になり、3つの骨が1つの寛骨になります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "together": [
+        "triradiate-cartilage"
+      ],
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "triradiate-cartilage"
+      ]
+    },
+    {
+      "id": "q-transverse-acetabular-ligament",
+      "kind": "question",
+      "label": "寛骨臼横靱帯",
+      "title": "すぐに思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "triradiate-cartilage",
+          "label": "Y軟骨"
+        },
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "transverse-acetabular-ligament",
+          "label": "寛骨臼横靱帯"
+        }
+      ],
+      "answer": "transverse-acetabular-ligament",
+      "why": "寛骨臼の切れ目を、渡る靱帯が、寛骨臼横靱帯です。",
+      "wrong": "Y軟骨は、3つの骨をつなぐ、Y字の軟骨です。",
+      "scope": "single",
+      "view": "below",
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "transverse-acetabular-ligament"
+      ]
+    },
+    {
+      "id": "q-triradiate-cartilage",
+      "kind": "question",
+      "label": "Y軟骨",
+      "title": "もう1つ思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "transverse-acetabular-ligament",
+          "label": "寛骨臼横靱帯"
+        },
+        {
+          "id": "triradiate-cartilage",
+          "label": "Y軟骨"
+        }
+      ],
+      "answer": "triradiate-cartilage",
+      "why": "3つの骨をつなぐ、Y字の軟骨が、Y軟骨です。",
+      "wrong": "寛骨臼横靱帯は、寛骨臼の切れ目を、渡る靱帯です。",
+      "scope": "single",
+      "view": "left",
+      "together": [
+        "triradiate-cartilage"
+      ],
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "triradiate-cartilage"
+      ]
+    },
+    {
+      "id": "f-three",
+      "kind": "question",
+      "label": "Y軟骨の3つの骨",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "Y軟骨がつなぐのは、腸骨と坐骨と？",
+      "options": [
+        {
+          "id": "a",
+          "label": "仙骨"
+        },
+        {
+          "id": "b",
+          "label": "大腿骨"
+        },
+        {
+          "id": "c",
+          "label": "恥骨"
+        }
+      ],
+      "answer": "c",
+      "why": "腸骨・坐骨・恥骨が、寛骨臼で会います。",
+      "wrong": "仙骨は、寛骨の後ろにつながる別の骨です。",
+      "scope": "single",
+      "view": "right",
+      "together": [
+        "triradiate-cartilage"
+      ],
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "triradiate-cartilage"
+      ]
+    },
+    {
+      "id": "f-adult",
+      "kind": "question",
+      "label": "大人のY軟骨",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "大人になると、Y軟骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "軟骨のまま"
+        },
+        {
+          "id": "b",
+          "label": "靱帯に変わる"
+        },
+        {
+          "id": "c",
+          "label": "骨に変わる"
+        }
+      ],
+      "answer": "c",
+      "why": "骨に変わり、寛骨臼の中に線だけが残ります。",
+      "wrong": "子どもの間だけ、ここで骨がのびます。",
+      "scope": "single",
+      "view": "right",
+      "together": [
+        "triradiate-cartilage"
+      ],
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": []
+    },
+    {
+      "id": "f-under",
+      "kind": "question",
+      "label": "橋の下の血管",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "寛骨臼横靱帯の下の血管が、行く先は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大腿骨頭"
+        },
+        {
+          "id": "b",
+          "label": "膝"
+        },
+        {
+          "id": "c",
+          "label": "膀胱"
+        }
+      ],
+      "answer": "a",
+      "why": "大腿骨頭靱帯の中を通り、頭へ向かいます。",
+      "wrong": "靱帯は、股関節の受け皿の下にあります。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "transverse-acetabular-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "寛骨臼の切れ目は、寛骨臼横靱帯が閉じる。子どものY軟骨が骨になって、寛骨は1つになる。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "hip-joint"
+      ],
+      "glow": [
+        "transverse-acetabular-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

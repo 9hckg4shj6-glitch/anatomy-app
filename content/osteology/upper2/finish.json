@@ -1,0 +1,658 @@
+{
+  "id": "upper-finish",
+  "primer": true,
+  "bones": [
+    "metacarpals",
+    "scapula",
+    "clavicle",
+    "ulna",
+    "carpal-bones",
+    "radius"
+  ],
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "肩・腕・手の骨の総仕上げ",
+  "minutes": 8,
+  "summary": "肩甲骨・上腕骨・前腕・手の部位を、混ぜて思い出す",
+  "goal": "腕の骨の部位と、そこを通る神経を、骨をまたいで思い出せる",
+  "targetIds": [],
+  "contextIds": [
+    "fifth-metacarpal",
+    "third-metacarpal",
+    "fourth-metacarpal",
+    "deltoid-tuberosity",
+    "radial-groove",
+    "medial-epicondyle-of-humerus",
+    "groove-for-ulnar-nerve",
+    "surgical-neck",
+    "anatomical-neck",
+    "supraglenoid-tubercle",
+    "neck-of-scapula",
+    "infraglenoid-tubercle",
+    "conoid-tubercle",
+    "trapezoid-line",
+    "radial-notch",
+    "ulnar-tuberosity",
+    "supinator-crest",
+    "coronoid-fossa",
+    "radial-fossa",
+    "condyle-of-humerus",
+    "ulnar-styloid-process",
+    "head-of-ulna",
+    "olecranon",
+    "hook-of-hamate",
+    "tubercle-of-scaphoid",
+    "intertubercular-sulcus",
+    "greater-tubercle",
+    "lesser-tubercle",
+    "dorsal-tubercle-of-radius",
+    "radial-styloid-process",
+    "radial-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：第5中手骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "third-metacarpal",
+          "label": "第3中手骨"
+        },
+        {
+          "id": "fourth-metacarpal",
+          "label": "第4中手骨"
+        },
+        {
+          "id": "fifth-metacarpal",
+          "label": "第5中手骨"
+        }
+      ],
+      "answer": "fifth-metacarpal",
+      "why": "小指の中手骨が、第5中手骨です。",
+      "wrong": "第4中手骨は、薬指の、細い中手骨です。",
+      "scope": "single",
+      "bone": "metacarpals",
+      "view": "left",
+      "together": [
+        "carpal-bones",
+        "proximal-phalanges-of-hand"
+      ],
+      "glow": [
+        "fifth-metacarpal"
+      ]
+    },
+    {
+      "id": "look-humerus",
+      "kind": "shape",
+      "title": "上腕骨を見直す",
+      "cue": "名前を押して、場所を確かめましょう。3つは、神経がすぐそばを走る所です。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "frontRight",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "together": [],
+      "glow": [
+        "deltoid-tuberosity",
+        "radial-groove",
+        "medial-epicondyle-of-humerus",
+        "groove-for-ulnar-nerve"
+      ],
+      "alt": [
+        {
+          "id": "a-deltoid-tuberosity",
+          "label": "三角筋粗面",
+          "view": "frontRight",
+          "closeUp": [
+            "deltoid-tuberosity",
+            "radial-groove"
+          ],
+          "glow": [
+            "deltoid-tuberosity"
+          ],
+          "termId": "deltoid-tuberosity",
+          "cue": "骨幹の外側の中ほどの、粗い高まりが「三角筋粗面」です。"
+        },
+        {
+          "id": "a-radial-groove",
+          "label": "橈骨神経溝",
+          "view": "backRight",
+          "closeUp": [
+            "deltoid-tuberosity",
+            "radial-groove"
+          ],
+          "glow": [
+            "radial-groove"
+          ],
+          "termId": "radial-groove",
+          "cue": "骨幹の後ろを、内側の上から外側の下へ回る浅い溝が「橈骨神経溝」です。"
+        },
+        {
+          "id": "a-medial-epicondyle-of-humerus",
+          "label": "内側上顆",
+          "view": "frontLeft",
+          "closeUp": [
+            "trochlea-of-humerus",
+            "medial-epicondyle-of-humerus",
+            "groove-for-ulnar-nerve"
+          ],
+          "glow": [
+            "medial-epicondyle-of-humerus"
+          ],
+          "termId": "medial-epicondyle-of-humerus",
+          "cue": "肘の内側の大きな出っ張りが「内側上顆」です。"
+        },
+        {
+          "id": "a-groove-for-ulnar-nerve",
+          "label": "尺骨神経溝",
+          "view": "back",
+          "closeUp": [
+            "trochlea-of-humerus",
+            "medial-epicondyle-of-humerus",
+            "groove-for-ulnar-nerve"
+          ],
+          "glow": [
+            "groove-for-ulnar-nerve"
+          ],
+          "termId": "groove-for-ulnar-nerve",
+          "cue": "内側上顆の後ろの溝が「尺骨神経溝」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-surgical-neck",
+      "kind": "question",
+      "label": "外科頚",
+      "title": "思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "surgical-neck",
+          "label": "外科頚"
+        },
+        {
+          "id": "anatomical-neck",
+          "label": "解剖頚"
+        }
+      ],
+      "answer": "surgical-neck",
+      "why": "大結節と小結節のすぐ下の、細くなる所が、外科頚です。",
+      "wrong": "解剖頚は、上腕骨頭のふちの浅いくびれです。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "backRight",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "together": [],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "q-supraglenoid-tubercle",
+      "kind": "question",
+      "label": "関節上結節",
+      "title": "思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "neck-of-scapula",
+          "label": "肩甲頚"
+        },
+        {
+          "id": "supraglenoid-tubercle",
+          "label": "関節上結節"
+        },
+        {
+          "id": "infraglenoid-tubercle",
+          "label": "関節下結節"
+        }
+      ],
+      "answer": "supraglenoid-tubercle",
+      "why": "関節窩のすぐ上の高まりが、関節上結節です。",
+      "wrong": "関節下結節は、関節窩のすぐ下の高まりです。",
+      "scope": "single",
+      "bone": "scapula",
+      "view": "right",
+      "closeUp": [
+        "glenoid-cavity",
+        "supraglenoid-tubercle",
+        "infraglenoid-tubercle",
+        "coracoid-process"
+      ],
+      "together": [],
+      "glow": [
+        "supraglenoid-tubercle"
+      ]
+    },
+    {
+      "id": "q-conoid-tubercle",
+      "kind": "question",
+      "label": "円錐靱帯結節",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "trapezoid-line",
+          "label": "菱形靱帯線"
+        },
+        {
+          "id": "conoid-tubercle",
+          "label": "円錐靱帯結節"
+        }
+      ],
+      "answer": "conoid-tubercle",
+      "why": "外側の下の面の、後ろ寄りの高まりが、円錐靱帯結節です。",
+      "wrong": "菱形靱帯線は、円錐靱帯結節から前の外へ走る線です。",
+      "scope": "single",
+      "bone": "clavicle",
+      "view": "back",
+      "closeUp": [
+        "conoid-tubercle",
+        "trapezoid-line"
+      ],
+      "together": [],
+      "glow": [
+        "conoid-tubercle"
+      ]
+    },
+    {
+      "id": "f-drop",
+      "kind": "question",
+      "label": "手首が下がる",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "手首が上がらないとき、傷んだ神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "b",
+          "label": "尺骨神経"
+        },
+        {
+          "id": "c",
+          "label": "正中神経"
+        }
+      ],
+      "answer": "a",
+      "why": "上腕骨の中ほどの骨折で、橈骨神経が傷みます。",
+      "wrong": "尺骨神経は、内側上顆の後ろを通ります。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "back",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "together": [],
+      "glow": [
+        "radial-groove"
+      ]
+    },
+    {
+      "id": "look-forearm",
+      "kind": "shape",
+      "title": "前腕を見直す",
+      "cue": "名前を押して、場所を確かめましょう。前腕を回すときに、はたらく所です。",
+      "scope": "single",
+      "bone": "ulna",
+      "view": "right",
+      "closeUp": [
+        "olecranon",
+        "coronoid-process-of-ulna",
+        "radial-notch",
+        "ulnar-tuberosity"
+      ],
+      "together": [],
+      "glow": [
+        "radial-notch",
+        "ulnar-tuberosity",
+        "supinator-crest"
+      ],
+      "alt": [
+        {
+          "id": "a-radial-notch",
+          "label": "橈骨切痕",
+          "view": "right",
+          "closeUp": [
+            "olecranon",
+            "coronoid-process-of-ulna",
+            "radial-notch",
+            "ulnar-tuberosity"
+          ],
+          "glow": [
+            "radial-notch"
+          ],
+          "termId": "radial-notch",
+          "cue": "尺骨の上の端の、外側の切れこみが「橈骨切痕」です。"
+        },
+        {
+          "id": "a-ulnar-tuberosity",
+          "label": "尺骨粗面",
+          "view": "below",
+          "closeUp": [
+            "olecranon",
+            "coronoid-process-of-ulna",
+            "radial-notch",
+            "ulnar-tuberosity"
+          ],
+          "glow": [
+            "ulnar-tuberosity"
+          ],
+          "termId": "ulnar-tuberosity",
+          "cue": "鈎状突起のすぐ下の、粗い高まりが「尺骨粗面」です。"
+        },
+        {
+          "id": "a-supinator-crest",
+          "label": "回外筋稜",
+          "view": "right",
+          "closeUp": [
+            "olecranon",
+            "coronoid-process-of-ulna",
+            "radial-notch",
+            "ulnar-tuberosity",
+            "supinator-crest"
+          ],
+          "glow": [
+            "supinator-crest"
+          ],
+          "termId": "supinator-crest",
+          "cue": "橈骨切痕の下から下る稜が「回外筋稜」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-coronoid-fossa",
+      "kind": "question",
+      "label": "鈎突窩",
+      "title": "思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-fossa",
+          "label": "橈骨窩"
+        },
+        {
+          "id": "coronoid-fossa",
+          "label": "鈎突窩"
+        },
+        {
+          "id": "condyle-of-humerus",
+          "label": "上腕骨顆"
+        }
+      ],
+      "answer": "coronoid-fossa",
+      "why": "前の面の、滑車の上のくぼみが、鈎突窩です。",
+      "wrong": "橈骨窩は、前の面の、小頭の上のくぼみです。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "front",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa",
+        "lateral-supracondylar-ridge",
+        "medial-supracondylar-ridge"
+      ],
+      "together": [],
+      "glow": [
+        "coronoid-fossa"
+      ]
+    },
+    {
+      "id": "q-ulnar-styloid-process",
+      "kind": "question",
+      "label": "茎状突起",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-ulna",
+          "label": "尺骨頭"
+        },
+        {
+          "id": "ulnar-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "olecranon",
+          "label": "肘頭"
+        }
+      ],
+      "answer": "ulnar-styloid-process",
+      "why": "尺骨頭の後ろから出る、小さなとげが、茎状突起です。",
+      "wrong": "肘頭は、肘の後ろの出っ張りです。",
+      "scope": "single",
+      "bone": "ulna",
+      "view": "below",
+      "closeUp": [
+        "ulnar-styloid-process",
+        "head-of-ulna"
+      ],
+      "together": [],
+      "glow": [
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "q-hook-of-hamate",
+      "kind": "question",
+      "label": "有鈎骨鈎",
+      "title": "思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "hook-of-hamate",
+          "label": "有鈎骨鈎"
+        },
+        {
+          "id": "tubercle-of-scaphoid",
+          "label": "舟状骨結節"
+        }
+      ],
+      "answer": "hook-of-hamate",
+      "why": "小指の側の、手のひらの側へのびたかぎが有鈎骨鈎です。",
+      "wrong": "有鈎骨鈎は、反対の小指の側にあります。",
+      "scope": "single",
+      "bone": "carpal-bones",
+      "view": "frontRight",
+      "closeUp": [
+        "hook-of-hamate",
+        "tubercle-of-scaphoid",
+        "carpal-groove"
+      ],
+      "together": [],
+      "glow": [
+        "hook-of-hamate"
+      ]
+    },
+    {
+      "id": "f-thumb",
+      "kind": "question",
+      "label": "手根管の神経",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "手根管で、押されやすい神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "正中神経"
+        },
+        {
+          "id": "b",
+          "label": "橈骨神経"
+        },
+        {
+          "id": "c",
+          "label": "尺骨神経"
+        }
+      ],
+      "answer": "a",
+      "why": "正中神経です。親指から薬指がしびれます。",
+      "wrong": "尺骨神経は、手根管の外を通ります。",
+      "scope": "single",
+      "bone": "carpal-bones",
+      "view": "front",
+      "closeUp": [
+        "hook-of-hamate",
+        "tubercle-of-scaphoid",
+        "carpal-groove"
+      ],
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "q-intertubercular-sulcus",
+      "kind": "question",
+      "label": "結節間溝",
+      "title": "思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intertubercular-sulcus",
+          "label": "結節間溝"
+        },
+        {
+          "id": "greater-tubercle",
+          "label": "大結節"
+        },
+        {
+          "id": "lesser-tubercle",
+          "label": "小結節"
+        }
+      ],
+      "answer": "intertubercular-sulcus",
+      "why": "結節間溝は、大結節と小結節の間を縦に走る溝です。",
+      "wrong": "大結節と小結節の間のみぞを探しましょう。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "intertubercular-sulcus"
+      ],
+      "together": [],
+      "glow": [
+        "intertubercular-sulcus"
+      ]
+    },
+    {
+      "id": "q-dorsal-tubercle-of-radius",
+      "kind": "question",
+      "label": "背側結節",
+      "title": "思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "dorsal-tubercle-of-radius",
+          "label": "背側結節"
+        },
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        }
+      ],
+      "answer": "dorsal-tubercle-of-radius",
+      "why": "橈骨の下の端の、後ろの高まりが、背側結節です。",
+      "wrong": "茎状突起は、橈骨の下の端の、とがった先です。",
+      "scope": "single",
+      "bone": "radius",
+      "view": "backRight",
+      "closeUp": [
+        "radial-styloid-process",
+        "dorsal-tubercle-of-radius"
+      ],
+      "together": [],
+      "glow": [
+        "dorsal-tubercle-of-radius"
+      ]
+    },
+    {
+      "id": "f-axillary",
+      "kind": "question",
+      "label": "外科頚の神経",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "外科頚の骨折で、傷みやすい神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "腋窩神経"
+        },
+        {
+          "id": "b",
+          "label": "筋皮神経"
+        },
+        {
+          "id": "c",
+          "label": "正中神経"
+        }
+      ],
+      "answer": "a",
+      "why": "腋窩神経は、外科頚の後ろを回ります。",
+      "wrong": "正中神経は、腕の内側を下ります。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "back",
+      "closeUp": [
+        "head-of-humerus",
+        "greater-tubercle",
+        "lesser-tubercle",
+        "crest-of-greater-tubercle",
+        "crest-of-lesser-tubercle",
+        "surgical-neck"
+      ],
+      "together": [],
+      "glow": [
+        "surgical-neck"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外科頚に腋窩神経、中ほどに橈骨神経、内側上顆に尺骨神経。手根管には正中神経。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "frontRight",
+      "closeUp": [
+        "deltoid-tuberosity",
+        "radial-groove"
+      ],
+      "together": [],
+      "glow": []
+    }
+  ],
+  "checks": []
+}

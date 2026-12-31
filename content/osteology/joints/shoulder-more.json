@@ -1,0 +1,381 @@
+{
+  "id": "joint-shoulder-more",
+  "primer": true,
+  "bones": [
+    "skull",
+    "sternum"
+  ],
+  "together": [
+    "humerus",
+    "clavicle",
+    "coracohumeral-ligament",
+    "transverse-humeral-ligament",
+    "acromioclavicular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩と鎖骨の、残りの靱帯",
+  "minutes": 7,
+  "summary": "烏口上腕靱帯・上腕横靱帯・肩鎖靱帯・鎖骨間靱帯",
+  "goal": "腕がぬけ落ちず、腱が溝から外れないしくみが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "coracoacromial-ligament",
+    "coracoclavicular-ligament",
+    "scapula",
+    "humerus",
+    "clavicle",
+    "coracohumeral-ligament",
+    "transverse-humeral-ligament",
+    "acromioclavicular-ligament",
+    "sphenomandibular-ligament",
+    "stylohyoid-ligament",
+    "lateral-ligament-of-temporomandibular-joint",
+    "interclavicular-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：蝶下顎靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "stylohyoid-ligament",
+          "label": "茎突舌骨靱帯"
+        },
+        {
+          "id": "lateral-ligament-of-temporomandibular-joint",
+          "label": "外側靱帯"
+        },
+        {
+          "id": "sphenomandibular-ligament",
+          "label": "蝶下顎靱帯"
+        }
+      ],
+      "answer": "sphenomandibular-ligament",
+      "why": "蝶形骨から、下顎骨の内側への靱帯が、蝶下顎靱帯です。",
+      "wrong": "茎突舌骨靱帯は、茎状突起から、舌骨への靱帯です。",
+      "scope": "single",
+      "bone": "skull",
+      "view": "back",
+      "focus": [
+        "mandible"
+      ],
+      "together": [
+        "stylomandibular-ligament",
+        "stylohyoid-ligament",
+        "sphenomandibular-ligament"
+      ],
+      "glow": [
+        "sphenomandibular-ligament"
+      ]
+    },
+    {
+      "id": "coracohumeral-ligament",
+      "kind": "landmark",
+      "targetId": "coracohumeral-ligament",
+      "title": "烏口上腕靱帯",
+      "cue": "烏口突起から、上腕骨の上の端へ張るのが「烏口上腕靱帯」です。",
+      "memo": "烏口突起と上腕骨で、烏口上腕です。",
+      "more": [
+        "腕が、下へぬけるのを防ぎます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "coracohumeral-ligament"
+      ]
+    },
+    {
+      "id": "transverse-humeral-ligament",
+      "kind": "landmark",
+      "targetId": "transverse-humeral-ligament",
+      "title": "上腕横靱帯",
+      "cue": "大結節と小結節の間に、張るのが「上腕横靱帯」です。溝の屋根になります。",
+      "memo": "溝を、横に渡る靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "transverse-humeral-ligament"
+      ]
+    },
+    {
+      "id": "q-coracohumeral-ligament",
+      "kind": "question",
+      "label": "烏口上腕靱帯",
+      "title": "すぐに思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracohumeral-ligament",
+          "label": "烏口上腕靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "transverse-humeral-ligament",
+          "label": "上腕横靱帯"
+        }
+      ],
+      "answer": "coracohumeral-ligament",
+      "why": "烏口突起から、上腕骨への靱帯が、烏口上腕靱帯です。",
+      "wrong": "上腕横靱帯は、大結節と小結節の間の靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "coracohumeral-ligament"
+      ]
+    },
+    {
+      "id": "q-transverse-humeral-ligament",
+      "kind": "question",
+      "label": "上腕横靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracohumeral-ligament",
+          "label": "烏口上腕靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "transverse-humeral-ligament",
+          "label": "上腕横靱帯"
+        }
+      ],
+      "answer": "transverse-humeral-ligament",
+      "why": "大結節と小結節の間の靱帯が、上腕横靱帯です。",
+      "wrong": "烏口上腕靱帯は、烏口突起から、上腕骨への靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "transverse-humeral-ligament"
+      ]
+    },
+    {
+      "id": "f-tendon",
+      "kind": "question",
+      "label": "屋根の下の腱",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "上腕横靱帯の、下を通る腱は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "三頭筋の長頭"
+        },
+        {
+          "id": "b",
+          "label": "棘上筋"
+        },
+        {
+          "id": "c",
+          "label": "二頭筋の長頭"
+        }
+      ],
+      "answer": "c",
+      "why": "長頭の腱が、結節間溝から外れないように止めます。",
+      "wrong": "三頭筋は、腕の後ろの筋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "transverse-humeral-ligament"
+      ]
+    },
+    {
+      "id": "acromioclavicular-ligament",
+      "kind": "landmark",
+      "targetId": "acromioclavicular-ligament",
+      "title": "肩鎖靱帯",
+      "cue": "肩峰と鎖骨の端を、つなぐのが「肩鎖靱帯」です。",
+      "memo": "肩峰と鎖骨で、肩鎖です。",
+      "touch": "鎖骨を外へたどり、端の小さな段をさわりましょう。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "acromioclavicular-ligament"
+      ]
+    },
+    {
+      "id": "interclavicular-ligament",
+      "kind": "landmark",
+      "targetId": "interclavicular-ligament",
+      "title": "鎖骨間靱帯",
+      "cue": "左右の鎖骨の、内の端をつなぐのが「鎖骨間靱帯」です。",
+      "memo": "鎖骨と鎖骨の間だから、鎖骨間です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "sternum",
+      "together": [
+        "clavicle",
+        "interclavicular-ligament"
+      ],
+      "focus": [
+        "sternoclavicular-joint",
+        "interclavicular-ligament"
+      ],
+      "zoom": 1.5,
+      "glow": [
+        "interclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-acromioclavicular-ligament",
+      "kind": "question",
+      "label": "肩鎖靱帯",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interclavicular-ligament",
+          "label": "鎖骨間靱帯"
+        },
+        {
+          "id": "acromioclavicular-ligament",
+          "label": "肩鎖靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        }
+      ],
+      "answer": "acromioclavicular-ligament",
+      "why": "肩峰と鎖骨の間の靱帯が、肩鎖靱帯です。",
+      "wrong": "鎖骨間靱帯は、左右の鎖骨をつなぐ靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "acromioclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-interclavicular-ligament",
+      "kind": "question",
+      "label": "鎖骨間靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acromioclavicular-ligament",
+          "label": "肩鎖靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "interclavicular-ligament",
+          "label": "鎖骨間靱帯"
+        }
+      ],
+      "answer": "interclavicular-ligament",
+      "why": "左右の鎖骨をつなぐ靱帯が、鎖骨間靱帯です。",
+      "wrong": "肩鎖靱帯は、肩峰と鎖骨の間の靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "bone": "sternum",
+      "together": [
+        "clavicle",
+        "interclavicular-ligament"
+      ],
+      "focus": [
+        "sternoclavicular-joint",
+        "interclavicular-ligament"
+      ],
+      "zoom": 1.5,
+      "glow": [
+        "interclavicular-ligament"
+      ]
+    },
+    {
+      "id": "f-fall",
+      "kind": "question",
+      "label": "肩から落ちると",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "肩を強く打って、浮き上がる骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上腕骨"
+        },
+        {
+          "id": "b",
+          "label": "肩甲骨"
+        },
+        {
+          "id": "c",
+          "label": "鎖骨"
+        }
+      ],
+      "answer": "c",
+      "why": "肩鎖靱帯などが切れ、鎖骨の外の端が浮きます。",
+      "wrong": "肩甲骨は、腕の重さで下がります。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "烏口上腕靱帯が腕をつり、上腕横靱帯が腱をおさえる。鎖骨の両はしを、肩鎖靱帯と鎖骨間靱帯が止める。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "acromioclavicular-ligament"
+      ],
+      "glow": [
+        "coracohumeral-ligament",
+        "transverse-humeral-ligament",
+        "acromioclavicular-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

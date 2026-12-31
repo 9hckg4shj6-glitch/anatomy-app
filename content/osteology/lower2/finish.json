@@ -1,0 +1,648 @@
+{
+  "id": "lower-finish",
+  "primer": true,
+  "bones": [
+    "metatarsals",
+    "hip-bone",
+    "tibia",
+    "fibula",
+    "talus",
+    "calcaneus"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "骨盤と脚の骨の総仕上げ",
+  "minutes": 8,
+  "summary": "寛骨・大腿骨・脛骨・足の部位を、混ぜて思い出す",
+  "goal": "骨盤と脚の骨の部位を、骨をまたいで思い出せる",
+  "targetIds": [],
+  "contextIds": [
+    "fifth-metatarsal",
+    "fourth-metatarsal",
+    "third-metatarsal",
+    "symphysial-surface",
+    "pubic-tubercle",
+    "pecten-pubis",
+    "iliopubic-eminence",
+    "lunate-surface",
+    "acetabular-fossa",
+    "acetabular-notch",
+    "lesser-sciatic-notch",
+    "ischial-tuberosity",
+    "obturator-foramen",
+    "adductor-tubercle",
+    "lesser-trochanter",
+    "greater-trochanter",
+    "anterior-border-of-tibia",
+    "medial-surface-of-tibia",
+    "interosseous-border-of-tibia",
+    "soleal-line",
+    "neck-of-fibula",
+    "lateral-malleolus",
+    "head-of-fibula",
+    "linea-aspera",
+    "head-of-talus",
+    "posterior-process-of-talus",
+    "neck-of-talus",
+    "tarsal-sinus",
+    "middle-talar-articular-surface",
+    "anterior-talar-articular-surface",
+    "intercondylar-eminence",
+    "lateral-condyle-of-tibia",
+    "medial-condyle-of-tibia"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：第5中足骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fourth-metatarsal",
+          "label": "第4中足骨"
+        },
+        {
+          "id": "third-metatarsal",
+          "label": "第3中足骨"
+        },
+        {
+          "id": "fifth-metatarsal",
+          "label": "第5中足骨"
+        }
+      ],
+      "answer": "fifth-metatarsal",
+      "why": "小指の、根もとが張り出す中足骨が、第5中足骨です。",
+      "wrong": "第4中足骨は、外側から2番目の中足骨です。",
+      "scope": "single",
+      "bone": "metatarsals",
+      "view": "right",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "glow": [
+        "fifth-metatarsal"
+      ]
+    },
+    {
+      "id": "look-hip",
+      "kind": "shape",
+      "title": "寛骨を見直す",
+      "cue": "名前を押して、場所を確かめましょう。前の、恥骨のまわりの目印です。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "frontLeft",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "together": [],
+      "glow": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "alt": [
+        {
+          "id": "a-symphysial-surface",
+          "label": "恥骨結合面",
+          "view": "frontLeft",
+          "closeUp": [
+            "symphysial-surface",
+            "pubic-tubercle",
+            "pecten-pubis",
+            "iliopubic-eminence"
+          ],
+          "glow": [
+            "symphysial-surface"
+          ],
+          "termId": "symphysial-surface",
+          "cue": "左右の恥骨が向き合う、内側の面が「恥骨結合面」です。"
+        },
+        {
+          "id": "a-pubic-tubercle",
+          "label": "恥骨結節",
+          "view": "front",
+          "closeUp": [
+            "symphysial-surface",
+            "pubic-tubercle",
+            "pecten-pubis",
+            "iliopubic-eminence"
+          ],
+          "glow": [
+            "pubic-tubercle"
+          ],
+          "termId": "pubic-tubercle",
+          "cue": "恥骨の上の、前の端にある小さな高まりが「恥骨結節」です。"
+        },
+        {
+          "id": "a-pecten-pubis",
+          "label": "恥骨櫛",
+          "view": "above",
+          "closeUp": [
+            "symphysial-surface",
+            "pubic-tubercle",
+            "pecten-pubis",
+            "iliopubic-eminence"
+          ],
+          "glow": [
+            "pecten-pubis"
+          ],
+          "termId": "pecten-pubis",
+          "cue": "恥骨結節から後ろへ続く、鋭いふちが「恥骨櫛」です。"
+        },
+        {
+          "id": "a-iliopubic-eminence",
+          "label": "腸恥隆起",
+          "view": "above",
+          "closeUp": [
+            "symphysial-surface",
+            "pubic-tubercle",
+            "pecten-pubis",
+            "iliopubic-eminence"
+          ],
+          "glow": [
+            "iliopubic-eminence"
+          ],
+          "termId": "iliopubic-eminence",
+          "cue": "恥骨櫛の後ろの端、腸骨と恥骨の境の高まりが「腸恥隆起」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-lunate-surface",
+      "kind": "question",
+      "label": "月状面",
+      "title": "思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acetabular-fossa",
+          "label": "寛骨臼窩"
+        },
+        {
+          "id": "lunate-surface",
+          "label": "月状面"
+        },
+        {
+          "id": "acetabular-notch",
+          "label": "寛骨臼切痕"
+        }
+      ],
+      "answer": "lunate-surface",
+      "why": "寛骨臼の中の、三日月の形の関節面が、月状面です。",
+      "wrong": "寛骨臼切痕は、寛骨臼の下の切れ目です。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "right",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "together": [],
+      "glow": [
+        "lunate-surface"
+      ]
+    },
+    {
+      "id": "q-lesser-sciatic-notch",
+      "kind": "question",
+      "label": "小坐骨切痕",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "lesser-sciatic-notch",
+          "label": "小坐骨切痕"
+        },
+        {
+          "id": "obturator-foramen",
+          "label": "閉鎖孔"
+        }
+      ],
+      "answer": "lesser-sciatic-notch",
+      "why": "坐骨棘と坐骨結節の間の、小さな切れこみが、小坐骨切痕です。",
+      "wrong": "閉鎖孔は、寛骨の下の大きな孔です。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "back",
+      "closeUp": [
+        "ischial-spine",
+        "ischial-tuberosity",
+        "lesser-sciatic-notch"
+      ],
+      "together": [],
+      "glow": [
+        "lesser-sciatic-notch"
+      ]
+    },
+    {
+      "id": "q-adductor-tubercle",
+      "kind": "question",
+      "label": "内転筋結節",
+      "title": "思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        },
+        {
+          "id": "adductor-tubercle",
+          "label": "内転筋結節"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        }
+      ],
+      "answer": "adductor-tubercle",
+      "why": "内側上顆のすぐ上の小さな突起が、内転筋結節です。",
+      "wrong": "小転子は、上の端の内側の小さな高まりです。",
+      "scope": "single",
+      "bone": "femur",
+      "view": "backLeft",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "adductor-tubercle"
+      ],
+      "together": [],
+      "glow": [
+        "adductor-tubercle"
+      ]
+    },
+    {
+      "id": "f-neck",
+      "kind": "question",
+      "label": "大腿骨頚の骨折",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "お年寄りが転んで、折れやすい所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大腿骨頚"
+        },
+        {
+          "id": "b",
+          "label": "大転子の先"
+        },
+        {
+          "id": "c",
+          "label": "膝蓋骨"
+        }
+      ],
+      "answer": "a",
+      "why": "骨がもろいと、転んだだけで折れることがあります。",
+      "wrong": "股関節のすぐ下の、細い所を思い出しましょう。",
+      "scope": "single",
+      "bone": "femur",
+      "view": "front",
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "look-tibia",
+      "kind": "shape",
+      "title": "脛骨を見直す",
+      "cue": "名前を押して、場所を確かめましょう。すねの前で、さわれる所もあります。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "front",
+      "together": [],
+      "glow": [
+        "anterior-border-of-tibia",
+        "medial-surface-of-tibia",
+        "interosseous-border-of-tibia",
+        "soleal-line"
+      ],
+      "alt": [
+        {
+          "id": "a-anterior-border-of-tibia",
+          "label": "前縁",
+          "view": "front",
+          "glow": [
+            "anterior-border-of-tibia"
+          ],
+          "termId": "anterior-border-of-tibia",
+          "cue": "すねの前の、鋭いふちが「前縁」です。"
+        },
+        {
+          "id": "a-medial-surface-of-tibia",
+          "label": "内側面",
+          "view": "frontLeft",
+          "glow": [
+            "medial-surface-of-tibia"
+          ],
+          "termId": "medial-surface-of-tibia",
+          "cue": "前縁の内側の、平らな面が「内側面」です。"
+        },
+        {
+          "id": "a-interosseous-border-of-tibia",
+          "label": "骨間縁",
+          "view": "frontRight",
+          "glow": [
+            "interosseous-border-of-tibia"
+          ],
+          "termId": "interosseous-border-of-tibia",
+          "cue": "腓骨に向くふちが「骨間縁」です。"
+        },
+        {
+          "id": "a-soleal-line",
+          "label": "ヒラメ筋線",
+          "view": "back",
+          "closeUp": [
+            "lateral-condyle-of-tibia",
+            "medial-condyle-of-tibia",
+            "soleal-line"
+          ],
+          "glow": [
+            "soleal-line"
+          ],
+          "termId": "soleal-line",
+          "cue": "後ろの上を、ななめに走る線が「ヒラメ筋線」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-neck-of-fibula",
+      "kind": "question",
+      "label": "腓骨頚",
+      "title": "思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        },
+        {
+          "id": "head-of-fibula",
+          "label": "腓骨頭"
+        },
+        {
+          "id": "neck-of-fibula",
+          "label": "腓骨頚"
+        }
+      ],
+      "answer": "neck-of-fibula",
+      "why": "腓骨頭のすぐ下の、細い所が、腓骨頚です。",
+      "wrong": "腓骨頭は、腓骨の上の端のふくらみです。",
+      "scope": "single",
+      "bone": "fibula",
+      "view": "below",
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "together": [],
+      "glow": [
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "q-linea-aspera",
+      "kind": "question",
+      "label": "粗線",
+      "title": "思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "linea-aspera",
+          "label": "粗線"
+        },
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        }
+      ],
+      "answer": "linea-aspera",
+      "why": "骨幹の後ろの、縦の粗い稜が、粗線です。",
+      "wrong": "大転子は、上の端の外側の大きな高まりです。",
+      "scope": "single",
+      "bone": "femur",
+      "view": "backRight",
+      "closeUp": [
+        "linea-aspera",
+        "lateral-lip-of-linea-aspera",
+        "medial-lip-of-linea-aspera"
+      ],
+      "together": [],
+      "glow": [
+        "linea-aspera"
+      ]
+    },
+    {
+      "id": "q-head-of-talus",
+      "kind": "question",
+      "label": "距骨頭",
+      "title": "思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        }
+      ],
+      "answer": "head-of-talus",
+      "why": "距骨の前の、丸い部分が、距骨頭です。",
+      "wrong": "距骨後突起は、距骨の後ろへ出る突起です。",
+      "scope": "single",
+      "bone": "talus",
+      "view": "front",
+      "together": [],
+      "glow": [
+        "head-of-talus"
+      ]
+    },
+    {
+      "id": "f-foot-drop",
+      "kind": "question",
+      "label": "足先が下がる",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "腓骨頚で押されて、足先が下がる神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大腿神経"
+        },
+        {
+          "id": "b",
+          "label": "総腓骨神経"
+        },
+        {
+          "id": "c",
+          "label": "脛骨神経"
+        }
+      ],
+      "answer": "b",
+      "why": "総腓骨神経は、腓骨頚のすぐ外を回ります。",
+      "wrong": "脛骨神経は、膝の裏のまん中を下ります。",
+      "scope": "single",
+      "bone": "fibula",
+      "view": "back",
+      "closeUp": [
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "together": [],
+      "glow": [
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "q-tarsal-sinus",
+      "kind": "question",
+      "label": "足根洞",
+      "title": "思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        },
+        {
+          "id": "anterior-talar-articular-surface",
+          "label": "前距骨関節面"
+        },
+        {
+          "id": "tarsal-sinus",
+          "label": "足根洞"
+        }
+      ],
+      "answer": "tarsal-sinus",
+      "why": "距骨と踵骨の間の、すき間が、足根洞です。",
+      "wrong": "前距骨関節面は、踵骨の上の、前の小さな面です。",
+      "scope": "single",
+      "bone": "calcaneus",
+      "view": "right",
+      "together": [],
+      "glow": [
+        "tarsal-sinus"
+      ]
+    },
+    {
+      "id": "q-intercondylar-eminence",
+      "kind": "question",
+      "label": "顆間隆起",
+      "title": "思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-condyle-of-tibia",
+          "label": "外側顆"
+        },
+        {
+          "id": "intercondylar-eminence",
+          "label": "顆間隆起"
+        },
+        {
+          "id": "medial-condyle-of-tibia",
+          "label": "内側顆"
+        }
+      ],
+      "answer": "intercondylar-eminence",
+      "why": "脛骨の上の面の、中央の高まりが、顆間隆起です。",
+      "wrong": "内側顆は、脛骨の上の端の、内側の広がりです。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "above",
+      "closeUp": [
+        "intercondylar-eminence",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "together": [],
+      "glow": [
+        "intercondylar-eminence"
+      ]
+    },
+    {
+      "id": "f-sit",
+      "kind": "question",
+      "label": "座るときの骨",
+      "title": "考えてみよう",
+      "cue": "下から見ています。",
+      "question": "いすに座ると、体重を受けるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "b",
+          "label": "尾骨"
+        },
+        {
+          "id": "c",
+          "label": "大転子"
+        }
+      ],
+      "answer": "a",
+      "why": "坐骨結節です。太ももの後ろの筋も付きます。",
+      "wrong": "尾骨は、ふつうに座ると、ほとんど当たりません。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "below",
+      "closeUp": [
+        "acetabulum",
+        "lunate-surface",
+        "acetabular-fossa",
+        "acetabular-notch"
+      ],
+      "together": [],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "寛骨は股関節の受け皿、大腿骨は頚と粗線、すねは前縁と腓骨頚。足は距骨と踵骨のすきま。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "frontLeft",
+      "closeUp": [
+        "symphysial-surface",
+        "pubic-tubercle",
+        "pecten-pubis",
+        "iliopubic-eminence"
+      ],
+      "together": [],
+      "glow": []
+    }
+  ],
+  "checks": []
+}

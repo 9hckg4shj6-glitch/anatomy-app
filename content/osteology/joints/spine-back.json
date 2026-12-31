@@ -1,0 +1,401 @@
+{
+  "id": "joint-spine-back",
+  "primer": true,
+  "bones": [
+    "talus",
+    "third-lumbar-vertebra",
+    "intervertebral-disc"
+  ],
+  "together": [
+    "intervertebral-disc",
+    "interspinous-ligament",
+    "intertransverse-ligaments"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "椎骨の後ろの関節と、残りの靱帯",
+  "minutes": 7,
+  "summary": "椎間関節・後縦靱帯・棘間靱帯・横突間靱帯",
+  "goal": "椎骨どうしが、円板のほかに何でつながるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "ligamenta-flava",
+    "supraspinous-ligament",
+    "vertebral-column",
+    "intervertebral-disc",
+    "interspinous-ligament",
+    "intertransverse-ligaments",
+    "anterior-tibiofibular-ligament",
+    "deltoid-ligament",
+    "anterior-talofibular-ligament",
+    "superior-articular-process",
+    "inferior-articular-process",
+    "posterior-longitudinal-ligament",
+    "zygapophysial-joints"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：前脛腓靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tibiofibular-ligament",
+          "label": "前脛腓靱帯"
+        },
+        {
+          "id": "deltoid-ligament",
+          "label": "三角靱帯"
+        },
+        {
+          "id": "anterior-talofibular-ligament",
+          "label": "前距腓靱帯"
+        }
+      ],
+      "answer": "anterior-tibiofibular-ligament",
+      "why": "脛骨と腓骨を結ぶので、前脛腓靱帯です。",
+      "wrong": "前距腓靱帯は、腓骨から距骨へ行きます。",
+      "scope": "single",
+      "bone": "talus",
+      "view": "frontRight",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ],
+      "together": [
+        "tibia",
+        "fibula",
+        "calcaneus",
+        "navicular",
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "anterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "zygapophysial-joints",
+      "kind": "landmark",
+      "targetId": "zygapophysial-joints",
+      "title": "椎間関節",
+      "cue": "上と下の椎骨の、関節突起の間が「椎間関節」です。左右に1つずつあります。",
+      "memo": "円板と合わせて、3か所でつながります。",
+      "more": [
+        "関節面の傾きで、動く向きが決まります。首は回りやすく、腰は回りにくい形です。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "bone": "third-lumbar-vertebra",
+      "together": [
+        "second-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "focus": [
+        "third-lumbar-vertebra"
+      ],
+      "zoom": 0.8,
+      "glow": [
+        "superior-articular-process",
+        "inferior-articular-process"
+      ]
+    },
+    {
+      "id": "posterior-longitudinal-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-longitudinal-ligament",
+      "title": "後縦靱帯",
+      "cue": "椎体の後ろの面を、縦に走るのが「後縦靱帯」です。脊柱管の、前の壁です。",
+      "memo": "前が前縦靱帯、後ろが後縦靱帯です。",
+      "more": [
+        "手前の骨を外して、円板と靱帯だけを見せています。",
+        "骨のように硬くなると、脊髄を押すことがあります（後縦靱帯骨化症）。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "bone": "intervertebral-disc",
+      "together": [
+        "posterior-longitudinal-ligament"
+      ],
+      "focus": [
+        "third-lumbar-vertebra",
+        "first-lumbar-vertebra"
+      ],
+      "glow": [
+        "posterior-longitudinal-ligament"
+      ]
+    },
+    {
+      "id": "q-zygapophysial-joints",
+      "kind": "question",
+      "label": "椎間関節",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-longitudinal-ligament",
+          "label": "後縦靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "zygapophysial-joints",
+          "label": "椎間関節"
+        }
+      ],
+      "answer": "zygapophysial-joints",
+      "why": "上下の関節突起の間の関節が、椎間関節です。",
+      "wrong": "後縦靱帯は、椎体の後ろの面の、縦の靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "third-lumbar-vertebra",
+      "together": [
+        "second-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "focus": [
+        "third-lumbar-vertebra"
+      ],
+      "zoom": 0.8,
+      "glow": [
+        "superior-articular-process",
+        "inferior-articular-process"
+      ]
+    },
+    {
+      "id": "q-posterior-longitudinal-ligament",
+      "kind": "question",
+      "label": "後縦靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-longitudinal-ligament",
+          "label": "後縦靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "zygapophysial-joints",
+          "label": "椎間関節"
+        }
+      ],
+      "answer": "posterior-longitudinal-ligament",
+      "why": "椎体の後ろの面の、縦の靱帯が、後縦靱帯です。",
+      "wrong": "椎間関節は、上下の関節突起の間の関節です。",
+      "scope": "single",
+      "view": "backRight",
+      "bone": "intervertebral-disc",
+      "together": [
+        "posterior-longitudinal-ligament"
+      ],
+      "focus": [
+        "third-lumbar-vertebra",
+        "first-lumbar-vertebra"
+      ],
+      "glow": [
+        "posterior-longitudinal-ligament"
+      ]
+    },
+    {
+      "id": "f-disc",
+      "kind": "question",
+      "label": "円板が出る向き",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "椎間板が、最も飛び出しやすい向きは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろの外側"
+        },
+        {
+          "id": "b",
+          "label": "前"
+        },
+        {
+          "id": "c",
+          "label": "真後ろ"
+        }
+      ],
+      "answer": "a",
+      "why": "後縦靱帯におおわれない、後ろの外側へ出ます。",
+      "wrong": "真後ろは、後縦靱帯がおさえています。",
+      "scope": "single",
+      "view": "back",
+      "bone": "intervertebral-disc",
+      "together": [
+        "posterior-longitudinal-ligament"
+      ],
+      "focus": [
+        "third-lumbar-vertebra",
+        "first-lumbar-vertebra"
+      ],
+      "glow": [
+        "posterior-longitudinal-ligament"
+      ]
+    },
+    {
+      "id": "interspinous-ligament",
+      "kind": "landmark",
+      "targetId": "interspinous-ligament",
+      "title": "棘間靱帯",
+      "cue": "上下の棘突起の間の、うすい靱帯が「棘間靱帯」です。",
+      "memo": "棘突起の間だから、棘間です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "interspinous-ligament"
+      ]
+    },
+    {
+      "id": "intertransverse-ligaments",
+      "kind": "landmark",
+      "targetId": "intertransverse-ligaments",
+      "title": "横突間靱帯",
+      "cue": "上下の横突起の間の靱帯が「横突間靱帯」です。横へ曲げすぎるのを止めます。",
+      "memo": "横突起の間だから、横突間です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "intertransverse-ligaments"
+      ]
+    },
+    {
+      "id": "q-interspinous-ligament",
+      "kind": "question",
+      "label": "棘間靱帯",
+      "title": "すぐに思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intertransverse-ligaments",
+          "label": "横突間靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "interspinous-ligament",
+          "label": "棘間靱帯"
+        }
+      ],
+      "answer": "interspinous-ligament",
+      "why": "棘突起の間の、うすい靱帯が、棘間靱帯です。",
+      "wrong": "横突間靱帯は、横突起の間の靱帯です。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "interspinous-ligament"
+      ]
+    },
+    {
+      "id": "q-intertransverse-ligaments",
+      "kind": "question",
+      "label": "横突間靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "intertransverse-ligaments",
+          "label": "横突間靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "interspinous-ligament",
+          "label": "棘間靱帯"
+        }
+      ],
+      "answer": "intertransverse-ligaments",
+      "why": "横突起の間の靱帯が、横突間靱帯です。",
+      "wrong": "棘間靱帯は、棘突起の間の、うすい靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "intertransverse-ligaments"
+      ]
+    },
+    {
+      "id": "f-needle",
+      "kind": "question",
+      "label": "腰の針の道",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "腰の針が、棘上靱帯の次に通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後縦靱帯"
+        },
+        {
+          "id": "b",
+          "label": "前縦靱帯"
+        },
+        {
+          "id": "c",
+          "label": "棘間靱帯"
+        }
+      ],
+      "answer": "c",
+      "why": "棘上靱帯・棘間靱帯・黄色靱帯の順に通ります。",
+      "wrong": "後縦靱帯は、脊柱管の前の壁です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "左右の椎間関節が動く向きを決める。後縦靱帯は脊柱管の前の壁。突起の間に、棘間靱帯と横突間靱帯。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "glow": [
+        "interspinous-ligament",
+        "intertransverse-ligaments"
+      ]
+    }
+  ],
+  "checks": []
+}

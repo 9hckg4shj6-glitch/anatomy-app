@@ -1,0 +1,307 @@
+{
+  "id": "joint-jaw-more",
+  "primer": true,
+  "bones": [
+    "sacrum"
+  ],
+  "together": [
+    "stylomandibular-ligament",
+    "stylohyoid-ligament",
+    "sphenomandibular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "下顎骨と舌骨をつる、3本の靱帯",
+  "minutes": 6,
+  "summary": "茎突下顎靱帯・茎突舌骨靱帯・蝶下顎靱帯",
+  "goal": "下顎骨と舌骨が、頭の底からどうつり下がるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "lateral-ligament-of-temporomandibular-joint",
+    "skull",
+    "stylomandibular-ligament",
+    "stylohyoid-ligament",
+    "sphenomandibular-ligament",
+    "sacrococcygeal-joint",
+    "interosseous-sacro-iliac-ligament",
+    "sacrospinous-ligament",
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：仙尾連結",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrococcygeal-joint",
+          "label": "仙尾連結"
+        },
+        {
+          "id": "interosseous-sacro-iliac-ligament",
+          "label": "骨間仙腸靱帯"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "sacrococcygeal-joint",
+      "why": "仙骨と尾骨のつなぎ目が、仙尾連結です。",
+      "wrong": "骨間仙腸靱帯は、仙骨と腸骨の間を、うめる靱帯です。",
+      "scope": "single",
+      "bone": "sacrum",
+      "view": "right",
+      "focus": [
+        "coccyx"
+      ],
+      "zoom": 1.4,
+      "together": [
+        "coccyx",
+        "sacrococcygeal-joint"
+      ],
+      "glow": [
+        "sacrococcygeal-joint"
+      ]
+    },
+    {
+      "id": "stylomandibular-ligament",
+      "kind": "landmark",
+      "targetId": "stylomandibular-ligament",
+      "title": "茎突下顎靱帯",
+      "cue": "茎状突起から、下顎角へ張るのが「茎突下顎靱帯」です。",
+      "memo": "茎状突起と下顎で、茎突下顎です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "stylomandibular-ligament"
+      ]
+    },
+    {
+      "id": "stylohyoid-ligament",
+      "kind": "landmark",
+      "targetId": "stylohyoid-ligament",
+      "title": "茎突舌骨靱帯",
+      "cue": "茎状突起から、舌骨へ張るのが「茎突舌骨靱帯」です。舌骨をつり下げます。",
+      "memo": "茎状突起と舌骨で、茎突舌骨です。",
+      "more": [
+        "骨のように硬くなり、のどが痛むことがあります（イーグル症候群）。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "stylohyoid-ligament"
+      ]
+    },
+    {
+      "id": "q-stylomandibular-ligament",
+      "kind": "question",
+      "label": "茎突下顎靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "stylomandibular-ligament",
+          "label": "茎突下顎靱帯"
+        },
+        {
+          "id": "lateral-ligament-of-temporomandibular-joint",
+          "label": "外側靱帯"
+        },
+        {
+          "id": "stylohyoid-ligament",
+          "label": "茎突舌骨靱帯"
+        }
+      ],
+      "answer": "stylomandibular-ligament",
+      "why": "茎状突起から、下顎角への靱帯が、茎突下顎靱帯です。",
+      "wrong": "茎突舌骨靱帯は、茎状突起から、舌骨への靱帯です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "stylomandibular-ligament"
+      ]
+    },
+    {
+      "id": "q-stylohyoid-ligament",
+      "kind": "question",
+      "label": "茎突舌骨靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-ligament-of-temporomandibular-joint",
+          "label": "外側靱帯"
+        },
+        {
+          "id": "stylomandibular-ligament",
+          "label": "茎突下顎靱帯"
+        },
+        {
+          "id": "stylohyoid-ligament",
+          "label": "茎突舌骨靱帯"
+        }
+      ],
+      "answer": "stylohyoid-ligament",
+      "why": "茎状突起から、舌骨への靱帯が、茎突舌骨靱帯です。",
+      "wrong": "茎突下顎靱帯は、茎状突起から、下顎角への靱帯です。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "stylohyoid-ligament"
+      ]
+    },
+    {
+      "id": "f-hyoid",
+      "kind": "question",
+      "label": "舌骨の関節",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "舌骨と、関節をつくる骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "頚椎"
+        },
+        {
+          "id": "b",
+          "label": "1つも無い"
+        },
+        {
+          "id": "c",
+          "label": "下顎骨"
+        }
+      ],
+      "answer": "b",
+      "why": "舌骨は、靱帯と筋でつり下がっています。",
+      "wrong": "下顎骨とは、筋でつながるだけです。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "hyoid-bone"
+      ]
+    },
+    {
+      "id": "sphenomandibular-ligament",
+      "kind": "landmark",
+      "targetId": "sphenomandibular-ligament",
+      "title": "蝶下顎靱帯",
+      "cue": "蝶形骨から、下顎骨の内側へ張るのが「蝶下顎靱帯」です。",
+      "memo": "蝶形骨と下顎で、蝶下顎です。",
+      "more": [
+        "下の歯の麻酔の針は、この靱帯のそばを通ります。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "sphenomandibular-ligament"
+      ]
+    },
+    {
+      "id": "q-sphenomandibular-ligament",
+      "kind": "question",
+      "label": "蝶下顎靱帯",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "stylohyoid-ligament",
+          "label": "茎突舌骨靱帯"
+        },
+        {
+          "id": "lateral-ligament-of-temporomandibular-joint",
+          "label": "外側靱帯"
+        },
+        {
+          "id": "sphenomandibular-ligament",
+          "label": "蝶下顎靱帯"
+        }
+      ],
+      "answer": "sphenomandibular-ligament",
+      "why": "蝶形骨から、下顎骨の内側への靱帯が、蝶下顎靱帯です。",
+      "wrong": "茎突舌骨靱帯は、茎状突起から、舌骨への靱帯です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "sphenomandibular-ligament"
+      ]
+    },
+    {
+      "id": "f-foramen",
+      "kind": "question",
+      "label": "靱帯の付く孔",
+      "title": "考えてみよう",
+      "cue": "右後ろから見ています。",
+      "question": "蝶下顎靱帯が、そばに付く孔は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "茎乳突孔"
+        },
+        {
+          "id": "b",
+          "label": "オトガイ孔"
+        },
+        {
+          "id": "c",
+          "label": "下顎孔"
+        }
+      ],
+      "answer": "c",
+      "why": "下顎孔のふちです。下の歯の神経の、入り口です。",
+      "wrong": "オトガイ孔は、下顎骨の外の面にあります。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "sphenomandibular-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "茎状突起から、下顎角と舌骨へ1本ずつ。蝶形骨からは、下顎孔のふちへ。舌骨は、つり下がる骨。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "stylomandibular-ligament",
+        "stylohyoid-ligament",
+        "sphenomandibular-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,408 @@
+{
+  "id": "joint-subtalar",
+  "primer": true,
+  "bones": [
+    "tibia"
+  ],
+  "together": [
+    "talus",
+    "interosseous-talocalcaneal-ligament",
+    "lateral-talocalcaneal-ligament",
+    "medial-talocalcaneal-ligament",
+    "posterior-talocalcaneal-ligament"
+  ],
+  "revision": 1,
+  "boneId": "calcaneus",
+  "title": "距骨と踵骨の間の、関節と靱帯",
+  "minutes": 8,
+  "summary": "距骨下関節・骨間距踵靱帯・外側と内側と後ろの距踵靱帯",
+  "goal": "足の裏を内や外へ向ける関節と、それを止める4つの靱帯が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "calcaneofibular-ligament",
+    "calcaneus",
+    "talus",
+    "interosseous-talocalcaneal-ligament",
+    "lateral-talocalcaneal-ligament",
+    "medial-talocalcaneal-ligament",
+    "posterior-talocalcaneal-ligament",
+    "posterior-talofibular-ligament",
+    "posterior-tibiofibular-ligament",
+    "posterior-talar-articular-surface",
+    "subtalar-joint"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後距腓靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talofibular-ligament",
+          "label": "後距腓靱帯"
+        },
+        {
+          "id": "posterior-tibiofibular-ligament",
+          "label": "後脛腓靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "posterior-talofibular-ligament",
+      "why": "外果と距骨を、後ろで結ぶ靱帯が、後距腓靱帯です。",
+      "wrong": "後脛腓靱帯は、脛骨と腓骨を、後ろで結ぶ靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "backLeft",
+      "focus": [
+        "talus",
+        "posterior-tibiofibular-ligament"
+      ],
+      "together": [
+        "fibula",
+        "talus",
+        "anterior-tibiofibular-ligament",
+        "posterior-tibiofibular-ligament",
+        "posterior-talofibular-ligament"
+      ],
+      "glow": [
+        "posterior-talofibular-ligament"
+      ]
+    },
+    {
+      "id": "subtalar-joint",
+      "kind": "landmark",
+      "targetId": "subtalar-joint",
+      "title": "距骨下関節",
+      "cue": "距骨と踵骨の、後ろの面の間が「距骨下関節」です。足の裏の向きを変えます。",
+      "memo": "距骨の下だから、距骨下です。",
+      "touch": "かかとを持って、内と外へ傾けてみましょう。",
+      "more": [
+        "距骨を外して、踵骨の側の面を見せています。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "interosseous-talocalcaneal-ligament",
+      "kind": "landmark",
+      "targetId": "interosseous-talocalcaneal-ligament",
+      "title": "骨間距踵靱帯",
+      "cue": "距骨と踵骨の、すきまの中にあるのが「骨間距踵靱帯」です。強い靱帯です。",
+      "memo": "骨の間にあるから、骨間です。",
+      "more": [
+        "距骨を外して見せています。すきまは、足根洞といいます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "together": [
+        "interosseous-talocalcaneal-ligament"
+      ],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "interosseous-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "q-subtalar-joint",
+      "kind": "question",
+      "label": "距骨下関節",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-talocalcaneal-ligament",
+          "label": "骨間距踵靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        }
+      ],
+      "answer": "subtalar-joint",
+      "why": "距骨と踵骨の間の、後ろの関節が、距骨下関節です。",
+      "wrong": "骨間距踵靱帯は、すきまの中で、2つを結ぶ靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "together": [],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "q-interosseous-talocalcaneal-ligament",
+      "kind": "question",
+      "label": "骨間距踵靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "interosseous-talocalcaneal-ligament",
+          "label": "骨間距踵靱帯"
+        }
+      ],
+      "answer": "interosseous-talocalcaneal-ligament",
+      "why": "すきまの中で、2つを結ぶ靱帯が、骨間距踵靱帯です。",
+      "wrong": "距骨下関節は、距骨と踵骨の間の、後ろの関節です。",
+      "scope": "single",
+      "view": "frontRight",
+      "together": [
+        "interosseous-talocalcaneal-ligament"
+      ],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "interosseous-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "f-slope",
+      "kind": "question",
+      "label": "でこぼこの道",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "でこぼこの道で、かかとを傾けるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "距腿関節"
+        },
+        {
+          "id": "b",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "c",
+          "label": "膝関節"
+        }
+      ],
+      "answer": "b",
+      "why": "足の裏を、地面の傾きに合わせます。",
+      "wrong": "距腿関節は、足首の上げ下げです。",
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": []
+    },
+    {
+      "id": "lateral-talocalcaneal-ligament",
+      "kind": "landmark",
+      "targetId": "lateral-talocalcaneal-ligament",
+      "title": "外側距踵靱帯",
+      "cue": "外側で、2つを結ぶのが「外側距踵靱帯」です。",
+      "memo": "踵腓靱帯の、すぐ前です。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "lateral-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "medial-talocalcaneal-ligament",
+      "kind": "landmark",
+      "targetId": "medial-talocalcaneal-ligament",
+      "title": "内側距踵靱帯",
+      "cue": "内側で、載距突起へ張るのが「内側距踵靱帯」です。",
+      "memo": "距骨をのせる、棚の後ろに付きます。",
+      "scope": "single",
+      "view": "left",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "medial-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "q-lateral-talocalcaneal-ligament",
+      "kind": "question",
+      "label": "外側距踵靱帯",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-talocalcaneal-ligament",
+          "label": "外側距踵靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "medial-talocalcaneal-ligament",
+          "label": "内側距踵靱帯"
+        }
+      ],
+      "answer": "lateral-talocalcaneal-ligament",
+      "why": "外側で、距骨と踵骨を結ぶ靱帯が、外側距踵靱帯です。",
+      "wrong": "内側距踵靱帯は、内側で、距骨と踵骨を結ぶ靱帯です。",
+      "scope": "single",
+      "view": "backRight",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "lateral-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "q-medial-talocalcaneal-ligament",
+      "kind": "question",
+      "label": "内側距踵靱帯",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-talocalcaneal-ligament",
+          "label": "外側距踵靱帯"
+        },
+        {
+          "id": "medial-talocalcaneal-ligament",
+          "label": "内側距踵靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "medial-talocalcaneal-ligament",
+      "why": "内側で、距骨と踵骨を結ぶ靱帯が、内側距踵靱帯です。",
+      "wrong": "外側距踵靱帯は、外側で、距骨と踵骨を結ぶ靱帯です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "medial-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "posterior-talocalcaneal-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-talocalcaneal-ligament",
+      "title": "後距踵靱帯",
+      "cue": "後ろで、関節を閉じるのが「後距踵靱帯」です。",
+      "memo": "間・外・内・後ろの、4つで止めます。",
+      "scope": "single",
+      "view": "backLeft",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "posterior-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "q-posterior-talocalcaneal-ligament",
+      "kind": "question",
+      "label": "後距踵靱帯",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-talocalcaneal-ligament",
+          "label": "内側距踵靱帯"
+        },
+        {
+          "id": "posterior-talocalcaneal-ligament",
+          "label": "後距踵靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        }
+      ],
+      "answer": "posterior-talocalcaneal-ligament",
+      "why": "後ろで、距骨と踵骨を結ぶ靱帯が、後距踵靱帯です。",
+      "wrong": "内側距踵靱帯は、内側で、距骨と踵骨を結ぶ靱帯です。",
+      "scope": "single",
+      "view": "left",
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": [
+        "posterior-talocalcaneal-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "足の裏の向きを変えるのが、距骨下関節。すきまの骨間距踵靱帯と、外側・内側・後ろの距踵靱帯が止める。",
+      "scope": "single",
+      "view": "above",
+      "together": [],
+      "focus": [
+        "calcaneus",
+        "talus"
+      ],
+      "zoom": 0.72,
+      "glow": []
+    }
+  ],
+  "checks": []
+}

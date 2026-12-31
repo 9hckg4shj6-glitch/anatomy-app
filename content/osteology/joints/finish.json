@@ -1,0 +1,697 @@
+{
+  "id": "joint-finish",
+  "primer": true,
+  "bones": [
+    "tarsal-bones",
+    "scapula",
+    "humerus",
+    "talus",
+    "pelvis",
+    "vertebral-column",
+    "hip-bone"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "関節と靱帯の総仕上げ",
+  "minutes": 8,
+  "summary": "肩・肘・背骨・骨盤・股・膝・足首を、混ぜて思い出す",
+  "goal": "おもな関節の靱帯と、傷めるときの向きを思い出せる",
+  "targetIds": [],
+  "contextIds": [
+    "deep-transverse-metatarsal-ligament",
+    "long-plantar-ligament",
+    "metatarsophalangeal-joints",
+    "anterior-cruciate-ligament",
+    "posterior-cruciate-ligament",
+    "medial-meniscus",
+    "lateral-meniscus",
+    "coracoclavicular-ligament",
+    "glenoid-labrum",
+    "coracoacromial-ligament",
+    "annular-ligament-of-radius",
+    "ulnar-collateral-ligament",
+    "radial-collateral-ligament",
+    "anterior-talofibular-ligament",
+    "calcaneofibular-ligament",
+    "deltoid-ligament",
+    "anterior-tibiofibular-ligament",
+    "sacrotuberous-ligament",
+    "sacrospinous-ligament",
+    "posterior-sacro-iliac-ligament",
+    "ligamenta-flava",
+    "anterior-longitudinal-ligament",
+    "supraspinous-ligament",
+    "iliofemoral-ligament",
+    "pubofemoral-ligament",
+    "ischiofemoral-ligament",
+    "glenohumeral-ligaments",
+    "tibial-collateral-ligament",
+    "fibular-collateral-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：深横中足靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
+        },
+        {
+          "id": "metatarsophalangeal-joints",
+          "label": "中足趾節関節"
+        },
+        {
+          "id": "deep-transverse-metatarsal-ligament",
+          "label": "深横中足靱帯"
+        }
+      ],
+      "answer": "deep-transverse-metatarsal-ligament",
+      "why": "骨の頭を横に結ぶので、深横中足靱帯です。",
+      "wrong": "長足底靱帯は、縦に走ります。",
+      "scope": "single",
+      "bone": "tarsal-bones",
+      "view": "below",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ],
+      "together": [
+        "metatarsals",
+        "proximal-phalanges-of-foot",
+        "long-plantar-ligament",
+        "plantar-calcaneonavicular-ligament",
+        "metatarsophalangeal-joints",
+        "deep-transverse-metatarsal-ligament"
+      ],
+      "glow": [
+        "deep-transverse-metatarsal-ligament"
+      ]
+    },
+    {
+      "id": "look-knee",
+      "kind": "shape",
+      "title": "膝を見直す",
+      "cue": "名前を押して、場所を確かめましょう。上の面に半月、まん中に十字靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "front",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "fibula",
+        "anterior-cruciate-ligament",
+        "posterior-cruciate-ligament",
+        "medial-meniscus",
+        "lateral-meniscus",
+        "femur"
+      ],
+      "glow": [
+        "anterior-cruciate-ligament",
+        "posterior-cruciate-ligament"
+      ],
+      "alt": [
+        {
+          "id": "a-anterior-cruciate-ligament",
+          "label": "前十字靱帯",
+          "view": "front",
+          "focus": [
+            "knee-joint"
+          ],
+          "glow": [
+            "anterior-cruciate-ligament"
+          ],
+          "termId": "anterior-cruciate-ligament",
+          "cue": "膝の中で、ななめに交わる2本の靱帯があります。"
+        },
+        {
+          "id": "a-posterior-cruciate-ligament",
+          "label": "後十字靱帯",
+          "view": "back",
+          "focus": [
+            "knee-joint"
+          ],
+          "glow": [
+            "posterior-cruciate-ligament"
+          ],
+          "termId": "posterior-cruciate-ligament",
+          "cue": "もう1本が「後十字靱帯」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-medial-meniscus",
+      "kind": "question",
+      "label": "内側半月",
+      "title": "思い出す",
+      "cue": "上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-meniscus",
+          "label": "外側半月"
+        },
+        {
+          "id": "medial-meniscus",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "medial-meniscus",
+      "why": "内側にあるC字の軟骨が、内側半月です。",
+      "wrong": "外側半月は、腓骨のある側です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "above",
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "glow": [
+        "medial-meniscus"
+      ]
+    },
+    {
+      "id": "q-coracoclavicular-ligament",
+      "kind": "question",
+      "label": "烏口鎖骨靱帯",
+      "title": "思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracoclavicular-ligament",
+          "label": "烏口鎖骨靱帯"
+        },
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        }
+      ],
+      "answer": "coracoclavicular-ligament",
+      "why": "烏口突起と鎖骨の間なので、烏口鎖骨靱帯です。",
+      "wrong": "烏口肩峰靱帯は、肩峰へ行く靱帯です。",
+      "scope": "single",
+      "bone": "scapula",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ],
+      "together": [
+        "humerus",
+        "clavicle",
+        "glenoid-labrum",
+        "coracoacromial-ligament",
+        "coracoclavicular-ligament",
+        "glenohumeral-ligaments",
+        "acromioclavicular-joint"
+      ],
+      "glow": [
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-annular-ligament-of-radius",
+      "kind": "question",
+      "label": "橈骨輪状靱帯",
+      "title": "思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ulnar-collateral-ligament",
+          "label": "尺側側副靱帯"
+        },
+        {
+          "id": "annular-ligament-of-radius",
+          "label": "橈骨輪状靱帯"
+        },
+        {
+          "id": "radial-collateral-ligament",
+          "label": "橈側側副靱帯"
+        }
+      ],
+      "answer": "annular-ligament-of-radius",
+      "why": "橈骨の頭を囲む輪なので、橈骨輪状靱帯です。",
+      "wrong": "側副靱帯は、肘の両わきにあります。",
+      "scope": "single",
+      "bone": "humerus",
+      "view": "front",
+      "focus": [
+        "elbow-joint"
+      ],
+      "together": [
+        "radius",
+        "ulna",
+        "ulnar-collateral-ligament",
+        "radial-collateral-ligament",
+        "annular-ligament-of-radius",
+        "interosseous-membrane-of-forearm"
+      ],
+      "glow": [
+        "annular-ligament-of-radius"
+      ]
+    },
+    {
+      "id": "f-acl",
+      "kind": "question",
+      "label": "前十字靱帯",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "前十字靱帯が切れると、脛骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "動かない"
+        },
+        {
+          "id": "b",
+          "label": "後ろへずれる"
+        },
+        {
+          "id": "c",
+          "label": "前へずれる"
+        }
+      ],
+      "answer": "c",
+      "why": "前十字靱帯は、脛骨が前へ出るのを止めます。",
+      "wrong": "後ろへのずれを止めるのは、後十字靱帯です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "front",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "fibula",
+        "anterior-cruciate-ligament",
+        "posterior-cruciate-ligament",
+        "medial-meniscus",
+        "lateral-meniscus",
+        "femur"
+      ],
+      "glow": [
+        "anterior-cruciate-ligament"
+      ]
+    },
+    {
+      "id": "look-ankle",
+      "kind": "shape",
+      "title": "足首を見直す",
+      "cue": "名前を押して、場所を確かめましょう。外側は細く分かれ、内側は広い三角です。",
+      "scope": "single",
+      "bone": "talus",
+      "view": "right",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ],
+      "together": [
+        "tibia",
+        "fibula",
+        "calcaneus",
+        "navicular",
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ],
+      "glow": [
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ],
+      "alt": [
+        {
+          "id": "a-anterior-talofibular-ligament",
+          "label": "前距腓靱帯",
+          "view": "right",
+          "focus": [
+            "talus",
+            "deltoid-ligament"
+          ],
+          "glow": [
+            "anterior-talofibular-ligament"
+          ],
+          "termId": "anterior-talofibular-ligament",
+          "cue": "外くるぶしの前から距骨へ張るのが「前距腓靱帯」です。"
+        },
+        {
+          "id": "a-calcaneofibular-ligament",
+          "label": "踵腓靱帯",
+          "view": "right",
+          "focus": [
+            "talus",
+            "deltoid-ligament"
+          ],
+          "glow": [
+            "calcaneofibular-ligament"
+          ],
+          "termId": "calcaneofibular-ligament",
+          "cue": "外くるぶしの先から、かかとへ下るのが「踵腓靱帯」です。"
+        },
+        {
+          "id": "a-deltoid-ligament",
+          "label": "三角靱帯",
+          "view": "left",
+          "focus": [
+            "talus",
+            "deltoid-ligament"
+          ],
+          "glow": [
+            "deltoid-ligament"
+          ],
+          "termId": "deltoid-ligament",
+          "cue": "内くるぶしから扇のように広がるのが「三角靱帯」です。"
+        },
+        {
+          "id": "a-anterior-tibiofibular-ligament",
+          "label": "前脛腓靱帯",
+          "view": "front",
+          "focus": [
+            "talus",
+            "deltoid-ligament"
+          ],
+          "glow": [
+            "anterior-tibiofibular-ligament"
+          ],
+          "termId": "anterior-tibiofibular-ligament",
+          "cue": "脛骨と腓骨の下の端を、前で結ぶのが「前脛腓靱帯」です。"
+        }
+      ]
+    },
+    {
+      "id": "q-sacrotuberous-ligament",
+      "kind": "question",
+      "label": "仙結節靱帯",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        },
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        },
+        {
+          "id": "sacrotuberous-ligament",
+          "label": "仙結節靱帯"
+        }
+      ],
+      "answer": "sacrotuberous-ligament",
+      "why": "坐骨結節へ行くので、仙結節靱帯です。",
+      "wrong": "仙棘靱帯は、坐骨棘へ行く短い靱帯です。",
+      "scope": "single",
+      "bone": "pelvis",
+      "view": "back",
+      "focus": [
+        "pelvis"
+      ],
+      "together": [
+        "pubic-symphysis",
+        "sacrospinous-ligament",
+        "sacrotuberous-ligament",
+        "posterior-sacro-iliac-ligament",
+        "obturator-membrane"
+      ],
+      "glow": [
+        "sacrotuberous-ligament"
+      ]
+    },
+    {
+      "id": "q-ligamenta-flava",
+      "kind": "question",
+      "label": "黄色靱帯",
+      "title": "思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "anterior-longitudinal-ligament",
+          "label": "前縦靱帯"
+        },
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        }
+      ],
+      "answer": "ligamenta-flava",
+      "why": "椎弓の間をつなぐので、黄色靱帯です。",
+      "wrong": "棘上靱帯は、棘突起の先をつなぎます。",
+      "scope": "single",
+      "bone": "vertebral-column",
+      "view": "back",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "together": [
+        "intervertebral-disc",
+        "ligamenta-flava"
+      ],
+      "glow": [
+        "ligamenta-flava"
+      ]
+    },
+    {
+      "id": "q-iliofemoral-ligament",
+      "kind": "question",
+      "label": "腸骨大腿靱帯",
+      "title": "思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pubofemoral-ligament",
+          "label": "恥骨大腿靱帯"
+        },
+        {
+          "id": "iliofemoral-ligament",
+          "label": "腸骨大腿靱帯"
+        },
+        {
+          "id": "ischiofemoral-ligament",
+          "label": "坐骨大腿靱帯"
+        }
+      ],
+      "answer": "iliofemoral-ligament",
+      "why": "前の上にある、いちばん強い、腸骨大腿靱帯です。",
+      "wrong": "坐骨大腿靱帯は、関節の後ろにあります。",
+      "scope": "single",
+      "bone": "hip-bone",
+      "view": "front",
+      "focus": [
+        "hip-joint"
+      ],
+      "together": [
+        "femur",
+        "iliofemoral-ligament",
+        "pubofemoral-ligament",
+        "ischiofemoral-ligament"
+      ],
+      "glow": [
+        "iliofemoral-ligament"
+      ]
+    },
+    {
+      "id": "f-sprain",
+      "kind": "question",
+      "label": "足首のねんざ",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "ねんざで、最も傷めやすい靱帯は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前距腓靱帯"
+        },
+        {
+          "id": "b",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "c",
+          "label": "三角靱帯"
+        }
+      ],
+      "answer": "a",
+      "why": "足首を内へひねると、外側の前から切れます。",
+      "wrong": "三角靱帯は内側にあり、とても強い靱帯です。",
+      "scope": "single",
+      "bone": "talus",
+      "view": "frontRight",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ],
+      "together": [
+        "tibia",
+        "fibula",
+        "calcaneus",
+        "navicular",
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ],
+      "glow": []
+    },
+    {
+      "id": "q-glenoid-labrum",
+      "kind": "question",
+      "label": "関節唇",
+      "title": "思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "glenohumeral-ligaments",
+          "label": "関節上腕靱帯"
+        },
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "glenoid-labrum",
+      "why": "くぼみのふちを囲む輪が、関節唇です。",
+      "wrong": "関節上腕靱帯は、関節の前を支える靱帯です。",
+      "scope": "single",
+      "bone": "scapula",
+      "view": "right",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ],
+      "together": [
+        "glenoid-labrum",
+        "clavicle"
+      ],
+      "glow": [
+        "glenoid-labrum"
+      ]
+    },
+    {
+      "id": "q-tibial-collateral-ligament",
+      "kind": "question",
+      "label": "脛側側副靱帯",
+      "title": "思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "tibial-collateral-ligament",
+          "label": "脛側側副靱帯"
+        }
+      ],
+      "answer": "tibial-collateral-ligament",
+      "why": "内側で脛骨へ行くので、脛側側副靱帯です。",
+      "wrong": "腓側側副靱帯は、外側で腓骨へ行きます。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "left",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ],
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "tibial-collateral-ligament",
+        "fibular-collateral-ligament",
+        "patellar-ligament",
+        "quadriceps-tendon"
+      ],
+      "glow": [
+        "tibial-collateral-ligament"
+      ]
+    },
+    {
+      "id": "f-shoulder",
+      "kind": "question",
+      "label": "肩がはずれる向き",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "肩がはずれるとき、上腕骨頭は多く？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろへ出る"
+        },
+        {
+          "id": "b",
+          "label": "上へ出る"
+        },
+        {
+          "id": "c",
+          "label": "前へ出る"
+        }
+      ],
+      "answer": "c",
+      "why": "前の下のほうへはずれることが、最も多いです。",
+      "wrong": "上は、肩峰と靱帯の屋根がおさえています。",
+      "scope": "single",
+      "bone": "scapula",
+      "view": "frontRight",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ],
+      "together": [
+        "glenoid-labrum",
+        "clavicle"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "靱帯の名前は、つなぐ骨の名前。どの向きのずれを止めるかで考えると、けがのわけが分かります。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "front",
+      "focus": [
+        "knee-joint"
+      ],
+      "together": [
+        "fibula",
+        "anterior-cruciate-ligament",
+        "posterior-cruciate-ligament",
+        "medial-meniscus",
+        "lateral-meniscus",
+        "femur"
+      ],
+      "glow": []
+    }
+  ],
+  "checks": []
+}

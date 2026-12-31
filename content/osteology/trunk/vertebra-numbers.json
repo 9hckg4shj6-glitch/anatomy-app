@@ -1,0 +1,366 @@
+{
+  "id": "vertebra-numbers",
+  "primer": true,
+  "bones": [
+    "sixth-thoracic-vertebra"
+  ],
+  "together": [
+    "intervertebral-disc"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "番号で覚えたい、4つの椎骨",
+  "minutes": 7,
+  "summary": "第6頚椎・第1胸椎・第12胸椎・第5腰椎",
+  "goal": "境目にある椎骨の形と、そこで起こりやすいけがが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "vertebra-prominens",
+    "axis",
+    "vertebral-column",
+    "intervertebral-disc",
+    "inferior-costal-facet",
+    "superior-costal-facet",
+    "superior-vertebral-notch",
+    "sixth-cervical-vertebra",
+    "first-thoracic-vertebra",
+    "twelfth-thoracic-vertebra",
+    "fifth-lumbar-vertebra"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下肋骨窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-costal-facet",
+          "label": "上肋骨窩"
+        },
+        {
+          "id": "superior-vertebral-notch",
+          "label": "上椎切痕"
+        },
+        {
+          "id": "inferior-costal-facet",
+          "label": "下肋骨窩"
+        }
+      ],
+      "answer": "inferior-costal-facet",
+      "why": "椎体の横の、下のふちの関節面が、下肋骨窩です。",
+      "wrong": "上椎切痕は、椎弓根の上の、浅い切れこみです。",
+      "scope": "single",
+      "bone": "sixth-thoracic-vertebra",
+      "view": "backRight",
+      "together": [],
+      "glow": [
+        "inferior-costal-facet"
+      ]
+    },
+    {
+      "id": "sixth-cervical-vertebra",
+      "kind": "landmark",
+      "targetId": "sixth-cervical-vertebra",
+      "title": "第6頚椎",
+      "cue": "首の、下から2番目が「第6頚椎」です。椎骨動脈は、ここから横突孔に入ります。",
+      "memo": "のどが、気管と食道に分かれる高さです。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "sixth-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "first-thoracic-vertebra",
+      "kind": "landmark",
+      "targetId": "first-thoracic-vertebra",
+      "title": "第1胸椎",
+      "cue": "隆椎のすぐ下が「第1胸椎」です。第1肋骨が、まるごと付きます。",
+      "memo": "ここから下の12個に、肋骨が付きます。",
+      "touch": "首を前に曲げ、隆椎のすぐ下の出っ張りをさわりましょう。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "first-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "q-sixth-cervical-vertebra",
+      "kind": "question",
+      "label": "第6頚椎",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        },
+        {
+          "id": "first-thoracic-vertebra",
+          "label": "第1胸椎"
+        },
+        {
+          "id": "sixth-cervical-vertebra",
+          "label": "第6頚椎"
+        }
+      ],
+      "answer": "sixth-cervical-vertebra",
+      "why": "首の、下から2番目の椎骨が、第6頚椎です。",
+      "wrong": "第1胸椎は、第1肋骨が付く、いちばん上の胸椎です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "sixth-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "q-first-thoracic-vertebra",
+      "kind": "question",
+      "label": "第1胸椎",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "first-thoracic-vertebra",
+          "label": "第1胸椎"
+        },
+        {
+          "id": "sixth-cervical-vertebra",
+          "label": "第6頚椎"
+        },
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        }
+      ],
+      "answer": "first-thoracic-vertebra",
+      "why": "第1肋骨が付く、いちばん上の胸椎が、第1胸椎です。",
+      "wrong": "第6頚椎は、首の、下から2番目の椎骨です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "first-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "f-artery",
+      "kind": "question",
+      "label": "椎骨動脈の入り口",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "椎骨動脈が、ふつう初めに入る骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第6頚椎"
+        },
+        {
+          "id": "b",
+          "label": "第1頚椎"
+        },
+        {
+          "id": "c",
+          "label": "第7頚椎"
+        }
+      ],
+      "answer": "a",
+      "why": "第6頚椎の横突孔から入り、脳へ上がります。",
+      "wrong": "第7頚椎の孔は、ふつう動脈が通りません。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "first-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "twelfth-thoracic-vertebra",
+      "kind": "landmark",
+      "targetId": "twelfth-thoracic-vertebra",
+      "title": "第12胸椎",
+      "cue": "胸椎の最後が「第12胸椎」です。下の関節突起は、もう腰椎の形です。",
+      "memo": "胸から腰への、変わり目の骨です。",
+      "more": [
+        "動きにくい胸椎と、よく動く腰椎の境なので、力が集まり、つぶれるように折れやすい所です。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "tenth-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "twelfth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "fifth-lumbar-vertebra",
+      "kind": "landmark",
+      "targetId": "fifth-lumbar-vertebra",
+      "title": "第5腰椎",
+      "cue": "腰椎の最後が「第5腰椎」です。前が厚い、くさびの形です。",
+      "memo": "からだの重さを、仙骨へわたします。",
+      "more": [
+        "関節突起の間が、疲労骨折で離れることがあります（腰椎分離症）。この骨に最も多く見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "third-lumbar-vertebra",
+        "sacrum"
+      ],
+      "glow": [
+        "fifth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-twelfth-thoracic-vertebra",
+      "kind": "question",
+      "label": "第12胸椎",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fifth-lumbar-vertebra",
+          "label": "第5腰椎"
+        },
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        }
+      ],
+      "answer": "twelfth-thoracic-vertebra",
+      "why": "第12肋骨だけが付く、最後の胸椎が、第12胸椎です。",
+      "wrong": "第5腰椎は、仙骨にのる、いちばん下の腰椎です。",
+      "scope": "single",
+      "view": "back",
+      "focus": [
+        "tenth-thoracic-vertebra",
+        "second-lumbar-vertebra"
+      ],
+      "glow": [
+        "twelfth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "q-fifth-lumbar-vertebra",
+      "kind": "question",
+      "label": "第5腰椎",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "vertebra-prominens",
+          "label": "隆椎"
+        },
+        {
+          "id": "twelfth-thoracic-vertebra",
+          "label": "第12胸椎"
+        },
+        {
+          "id": "fifth-lumbar-vertebra",
+          "label": "第5腰椎"
+        }
+      ],
+      "answer": "fifth-lumbar-vertebra",
+      "why": "仙骨にのる、いちばん下の腰椎が、第5腰椎です。",
+      "wrong": "第12胸椎は、第12肋骨だけが付く、最後の胸椎です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "third-lumbar-vertebra",
+        "sacrum"
+      ],
+      "glow": [
+        "fifth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "f-lysis",
+      "kind": "question",
+      "label": "腰椎分離症",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "腰椎分離症が、最も多い骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第5腰椎"
+        },
+        {
+          "id": "b",
+          "label": "第1腰椎"
+        },
+        {
+          "id": "c",
+          "label": "第3腰椎"
+        }
+      ],
+      "answer": "a",
+      "why": "第5腰椎です。関節突起の間が離れます。",
+      "wrong": "仙骨との境の、いちばん下の腰椎に多く起こります。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "third-lumbar-vertebra",
+        "sacrum"
+      ],
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "第6頚椎は椎骨動脈の入り口、第1胸椎は第1肋骨。第12胸椎は胸と腰の境、第5腰椎は仙骨との境。",
+      "scope": "single",
+      "view": "right",
+      "focus": [
+        "sixth-cervical-vertebra",
+        "fourth-cervical-vertebra",
+        "second-thoracic-vertebra"
+      ],
+      "glow": [
+        "sixth-cervical-vertebra",
+        "first-thoracic-vertebra",
+        "twelfth-thoracic-vertebra",
+        "fifth-lumbar-vertebra"
+      ]
+    }
+  ],
+  "checks": []
+}

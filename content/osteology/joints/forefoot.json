@@ -1,0 +1,405 @@
+{
+  "id": "joint-forefoot",
+  "primer": true,
+  "bones": [
+    "tarsal-bones"
+  ],
+  "together": [
+    "tarsal-bones",
+    "proximal-phalanges-of-foot",
+    "middle-phalanges-of-foot",
+    "distal-phalanges-of-foot",
+    "dorsal-tarsometatarsal-ligaments",
+    "interphalangeal-joints-of-foot"
+  ],
+  "revision": 1,
+  "boneId": "metatarsals",
+  "title": "中足骨の根もとと、足の指の関節",
+  "minutes": 7,
+  "summary": "中足骨底・足根中足関節・背側足根中足靱帯・趾節間関節",
+  "goal": "足の甲の動かない関節と、指の動く関節のちがいが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "head-of-metatarsal",
+    "metatarsophalangeal-joints",
+    "calcaneocuboid-joint",
+    "metatarsals",
+    "tarsal-bones",
+    "proximal-phalanges-of-foot",
+    "middle-phalanges-of-foot",
+    "distal-phalanges-of-foot",
+    "dorsal-tarsometatarsal-ligaments",
+    "interphalangeal-joints-of-foot",
+    "plantar-calcaneocuboid-ligament",
+    "subtalar-joint",
+    "talonavicular-ligament",
+    "base-of-metatarsal",
+    "cuneiforms",
+    "cuboid",
+    "tarsometatarsal-joints",
+    "second-metatarsal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：底側踵立方靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "subtalar-joint",
+          "label": "距骨下関節"
+        },
+        {
+          "id": "plantar-calcaneocuboid-ligament",
+          "label": "底側踵立方靱帯"
+        },
+        {
+          "id": "talonavicular-ligament",
+          "label": "距舟靱帯"
+        }
+      ],
+      "answer": "plantar-calcaneocuboid-ligament",
+      "why": "踵骨と立方骨を、裏で結ぶ靱帯が、底側踵立方靱帯です。",
+      "wrong": "距舟靱帯は、距骨と舟状骨を、上で結ぶ靱帯です。",
+      "scope": "single",
+      "bone": "tarsal-bones",
+      "view": "right",
+      "focus": [
+        "navicular",
+        "cuboid"
+      ],
+      "zoom": 1.1,
+      "together": [
+        "bifurcate-ligament",
+        "talonavicular-ligament",
+        "plantar-calcaneocuboid-ligament"
+      ],
+      "glow": [
+        "plantar-calcaneocuboid-ligament"
+      ]
+    },
+    {
+      "id": "base-of-metatarsal",
+      "kind": "landmark",
+      "targetId": "base-of-metatarsal",
+      "title": "中足骨底",
+      "cue": "中足骨の、足首の側の端が「中足骨底」です。",
+      "memo": "手と同じで、根もとが底です。",
+      "scope": "single",
+      "view": "above",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "base-of-metatarsal"
+      ]
+    },
+    {
+      "id": "tarsometatarsal-joints",
+      "kind": "landmark",
+      "targetId": "tarsometatarsal-joints",
+      "title": "足根中足関節",
+      "cue": "足根骨と中足骨の間が「足根中足関節」です。ほとんど動きません。",
+      "memo": "足根骨と中足骨で、足根中足です。",
+      "more": [
+        "リスフラン関節ともいいます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "base-of-metatarsal",
+        "cuneiforms",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "q-base-of-metatarsal",
+      "kind": "question",
+      "label": "中足骨底",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-metatarsal",
+          "label": "中足骨頭"
+        },
+        {
+          "id": "tarsometatarsal-joints",
+          "label": "足根中足関節"
+        },
+        {
+          "id": "base-of-metatarsal",
+          "label": "中足骨底"
+        }
+      ],
+      "answer": "base-of-metatarsal",
+      "why": "中足骨の、足首の側の端が、中足骨底です。",
+      "wrong": "足根中足関節は、足根骨と中足骨の間の関節です。",
+      "scope": "single",
+      "view": "right",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "base-of-metatarsal"
+      ]
+    },
+    {
+      "id": "q-tarsometatarsal-joints",
+      "kind": "question",
+      "label": "足根中足関節",
+      "title": "もう1つ思い出す",
+      "cue": "下から見ています。",
+      "question": "光っている所がつくる関節は？",
+      "options": [
+        {
+          "id": "tarsometatarsal-joints",
+          "label": "足根中足関節"
+        },
+        {
+          "id": "calcaneocuboid-joint",
+          "label": "踵立方関節"
+        },
+        {
+          "id": "metatarsophalangeal-joints",
+          "label": "中足趾節関節"
+        }
+      ],
+      "answer": "tarsometatarsal-joints",
+      "why": "足根骨と中足骨の間の関節が、足根中足関節です。",
+      "wrong": "中足趾節関節は、中足骨と基節骨の間の関節です。",
+      "scope": "single",
+      "view": "below",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "base-of-metatarsal",
+        "cuneiforms",
+        "cuboid"
+      ]
+    },
+    {
+      "id": "f-second",
+      "kind": "question",
+      "label": "第2中足骨の底",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "第2中足骨の底が、はまる所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "踵骨の前"
+        },
+        {
+          "id": "b",
+          "label": "楔状骨の間"
+        },
+        {
+          "id": "c",
+          "label": "立方骨の下"
+        }
+      ],
+      "answer": "b",
+      "why": "3つの楔状骨に囲まれ、かぎのように止まります。",
+      "wrong": "立方骨とつながるのは、第4と第5です。",
+      "scope": "single",
+      "view": "above",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "second-metatarsal"
+      ]
+    },
+    {
+      "id": "dorsal-tarsometatarsal-ligaments",
+      "kind": "landmark",
+      "targetId": "dorsal-tarsometatarsal-ligaments",
+      "title": "背側足根中足靱帯",
+      "cue": "足の甲の側で、根もとを結ぶのが「背側足根中足靱帯」です。",
+      "memo": "背側は、足の甲の側です。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "dorsal-tarsometatarsal-ligaments"
+      ]
+    },
+    {
+      "id": "interphalangeal-joints-of-foot",
+      "kind": "landmark",
+      "targetId": "interphalangeal-joints-of-foot",
+      "title": "趾節間関節",
+      "cue": "足の指の、骨の間が「趾節間関節」です。曲げのばしをします。",
+      "memo": "趾（あしゆび）の骨の間です。",
+      "touch": "足の指を、曲げてのばしてみましょう。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "interphalangeal-joints-of-foot"
+      ]
+    },
+    {
+      "id": "q-dorsal-tarsometatarsal-ligaments",
+      "kind": "question",
+      "label": "背側足根中足靱帯",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-tarsometatarsal-ligaments",
+          "label": "背側足根中足靱帯"
+        },
+        {
+          "id": "head-of-metatarsal",
+          "label": "中足骨頭"
+        },
+        {
+          "id": "interphalangeal-joints-of-foot",
+          "label": "趾節間関節"
+        }
+      ],
+      "answer": "dorsal-tarsometatarsal-ligaments",
+      "why": "足の甲の側の、根もとの靱帯が、背側足根中足靱帯です。",
+      "wrong": "趾節間関節は、足の指の骨の間の関節です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "dorsal-tarsometatarsal-ligaments"
+      ]
+    },
+    {
+      "id": "q-interphalangeal-joints-of-foot",
+      "kind": "question",
+      "label": "趾節間関節",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "dorsal-tarsometatarsal-ligaments",
+          "label": "背側足根中足靱帯"
+        },
+        {
+          "id": "head-of-metatarsal",
+          "label": "中足骨頭"
+        },
+        {
+          "id": "interphalangeal-joints-of-foot",
+          "label": "趾節間関節"
+        }
+      ],
+      "answer": "interphalangeal-joints-of-foot",
+      "why": "足の指の骨の間の関節が、趾節間関節です。",
+      "wrong": "背側足根中足靱帯は、足の甲の側の、根もとの靱帯です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "interphalangeal-joints-of-foot"
+      ]
+    },
+    {
+      "id": "f-big-toe",
+      "kind": "question",
+      "label": "親指の関節の数",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "足の親指の、趾節間関節の数は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "1つ"
+        },
+        {
+          "id": "b",
+          "label": "3つ"
+        },
+        {
+          "id": "c",
+          "label": "2つ"
+        }
+      ],
+      "answer": "a",
+      "why": "親指の骨は2つなので、間は1つです。",
+      "wrong": "ほかの指は、骨が3つで、間が2つです。",
+      "scope": "single",
+      "view": "above",
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "interphalangeal-joints-of-foot"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "中足骨底と足根骨の間が、動かない足根中足関節。指の骨の間が、よく動く趾節間関節。",
+      "scope": "single",
+      "view": "above",
+      "together": [
+        "tarsal-bones",
+        "proximal-phalanges-of-foot"
+      ],
+      "focus": [
+        "metatarsals",
+        "cuboid"
+      ],
+      "glow": [
+        "base-of-metatarsal"
+      ]
+    }
+  ],
+  "checks": []
+}

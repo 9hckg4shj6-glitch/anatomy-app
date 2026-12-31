@@ -1,0 +1,353 @@
+{
+  "id": "metatarsals-each",
+  "primer": true,
+  "bones": [
+    "tibia"
+  ],
+  "together": [
+    "tarsal-bones",
+    "proximal-phalanges-of-foot"
+  ],
+  "revision": 1,
+  "boneId": "metatarsals",
+  "title": "5本の中足骨と、体重のかかり方",
+  "minutes": 7,
+  "summary": "第1〜第5中足骨",
+  "goal": "中足骨を番号で言えて、折れやすい所とそのわけが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "metatarsals",
+    "tarsal-bones",
+    "proximal-phalanges-of-foot",
+    "malleolar-groove-of-tibia",
+    "medial-crest-of-fibula",
+    "articular-facet-of-medial-malleolus",
+    "first-metatarsal",
+    "second-metatarsal",
+    "third-metatarsal",
+    "fourth-metatarsal",
+    "fifth-metatarsal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：果溝",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-crest-of-fibula",
+          "label": "内側稜"
+        },
+        {
+          "id": "articular-facet-of-medial-malleolus",
+          "label": "内果関節面"
+        },
+        {
+          "id": "malleolar-groove-of-tibia",
+          "label": "果溝"
+        }
+      ],
+      "answer": "malleolar-groove-of-tibia",
+      "why": "内くるぶしの後ろの、浅いみぞが、果溝です。",
+      "wrong": "内側稜は、腓骨の後ろの面を、縦に走る稜です。",
+      "scope": "single",
+      "bone": "tibia",
+      "view": "back",
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "together": [],
+      "glow": [
+        "malleolar-groove-of-tibia"
+      ]
+    },
+    {
+      "id": "first-metatarsal",
+      "kind": "landmark",
+      "targetId": "first-metatarsal",
+      "title": "第1中足骨",
+      "cue": "足の親指の、短くて太い骨が「第1中足骨」です。体重を、いちばん多く受けます。",
+      "memo": "手も足も、1番は短く太い骨です。",
+      "more": [
+        "頭の下に、2つの種子骨があります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "first-metatarsal"
+      ]
+    },
+    {
+      "id": "second-metatarsal",
+      "kind": "landmark",
+      "targetId": "second-metatarsal",
+      "title": "第2中足骨",
+      "cue": "その隣の、いちばん長い骨が「第2中足骨」です。根もとが、奥へ差しこまれています。",
+      "memo": "奥へはまって、ほとんど動きません。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "second-metatarsal"
+      ]
+    },
+    {
+      "id": "q-first-metatarsal",
+      "kind": "question",
+      "label": "第1中足骨",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "second-metatarsal",
+          "label": "第2中足骨"
+        },
+        {
+          "id": "first-metatarsal",
+          "label": "第1中足骨"
+        }
+      ],
+      "answer": "first-metatarsal",
+      "why": "親指の、短くて太い中足骨が、第1中足骨です。",
+      "wrong": "第2中足骨は、親指の隣の、いちばん長い中足骨です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "first-metatarsal"
+      ]
+    },
+    {
+      "id": "q-second-metatarsal",
+      "kind": "question",
+      "label": "第2中足骨",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "second-metatarsal",
+          "label": "第2中足骨"
+        },
+        {
+          "id": "first-metatarsal",
+          "label": "第1中足骨"
+        }
+      ],
+      "answer": "second-metatarsal",
+      "why": "親指の隣の、いちばん長い中足骨が、第2中足骨です。",
+      "wrong": "第1中足骨は、親指の、短くて太い中足骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "second-metatarsal"
+      ]
+    },
+    {
+      "id": "third-metatarsal",
+      "kind": "landmark",
+      "targetId": "third-metatarsal",
+      "title": "第3中足骨",
+      "cue": "まん中の骨が「第3中足骨」です。外側楔状骨とつながります。",
+      "memo": "1・2・3番は、3つの楔状骨へ。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "third-metatarsal"
+      ]
+    },
+    {
+      "id": "q-third-metatarsal",
+      "kind": "question",
+      "label": "第3中足骨",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "first-metatarsal",
+          "label": "第1中足骨"
+        },
+        {
+          "id": "third-metatarsal",
+          "label": "第3中足骨"
+        },
+        {
+          "id": "second-metatarsal",
+          "label": "第2中足骨"
+        }
+      ],
+      "answer": "third-metatarsal",
+      "why": "まん中の中足骨が、第3中足骨です。",
+      "wrong": "第2中足骨は、親指の隣の、いちばん長い中足骨です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "third-metatarsal"
+      ]
+    },
+    {
+      "id": "f-march",
+      "kind": "question",
+      "label": "疲労骨折",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "長く歩いて、疲労骨折が多いのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第1中足骨"
+        },
+        {
+          "id": "b",
+          "label": "第2中足骨"
+        },
+        {
+          "id": "c",
+          "label": "第5中足骨"
+        }
+      ],
+      "answer": "b",
+      "why": "細く長く、根もとが動かない第2に多く起こります。",
+      "wrong": "第1中足骨は、短く太くて丈夫です。",
+      "scope": "single",
+      "view": "above",
+      "glow": []
+    },
+    {
+      "id": "fourth-metatarsal",
+      "kind": "landmark",
+      "targetId": "fourth-metatarsal",
+      "title": "第4中足骨",
+      "cue": "外側から2番目が「第4中足骨」です。立方骨とつながります。",
+      "memo": "4番と5番は、立方骨へ。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "fourth-metatarsal"
+      ]
+    },
+    {
+      "id": "fifth-metatarsal",
+      "kind": "landmark",
+      "targetId": "fifth-metatarsal",
+      "title": "第5中足骨",
+      "cue": "小指の骨が「第5中足骨」です。根もとが、外へ張り出します。",
+      "memo": "外への張り出しが、目印です。",
+      "touch": "足の外側のふちの、まん中の出っ張りをさわりましょう。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "fifth-metatarsal"
+      ]
+    },
+    {
+      "id": "q-fourth-metatarsal",
+      "kind": "question",
+      "label": "第4中足骨",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fourth-metatarsal",
+          "label": "第4中足骨"
+        },
+        {
+          "id": "fifth-metatarsal",
+          "label": "第5中足骨"
+        },
+        {
+          "id": "third-metatarsal",
+          "label": "第3中足骨"
+        }
+      ],
+      "answer": "fourth-metatarsal",
+      "why": "外側から2番目の中足骨が、第4中足骨です。",
+      "wrong": "第5中足骨は、小指の、根もとが張り出す中足骨です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "fourth-metatarsal"
+      ]
+    },
+    {
+      "id": "q-fifth-metatarsal",
+      "kind": "question",
+      "label": "第5中足骨",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fourth-metatarsal",
+          "label": "第4中足骨"
+        },
+        {
+          "id": "third-metatarsal",
+          "label": "第3中足骨"
+        },
+        {
+          "id": "fifth-metatarsal",
+          "label": "第5中足骨"
+        }
+      ],
+      "answer": "fifth-metatarsal",
+      "why": "小指の、根もとが張り出す中足骨が、第5中足骨です。",
+      "wrong": "第4中足骨は、外側から2番目の中足骨です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "fifth-metatarsal"
+      ]
+    },
+    {
+      "id": "f-twist",
+      "kind": "question",
+      "label": "内へひねると",
+      "title": "考えてみよう",
+      "cue": "上から見ています。",
+      "question": "足首を内へひねって、折れやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "第3中足骨"
+        },
+        {
+          "id": "b",
+          "label": "第1中足骨"
+        },
+        {
+          "id": "c",
+          "label": "第5中足骨"
+        }
+      ],
+      "answer": "c",
+      "why": "第5中足骨の根もとが、腱に引かれて折れます。",
+      "wrong": "第1中足骨は、足の内側の骨です。",
+      "scope": "single",
+      "view": "above",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "親指から第1〜第5。第1は太く、第2は長くて動かない。第1から第3は楔状骨、第4と第5は立方骨へ。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "first-metatarsal",
+        "second-metatarsal",
+        "third-metatarsal",
+        "fourth-metatarsal",
+        "fifth-metatarsal"
+      ]
+    }
+  ],
+  "checks": []
+}
