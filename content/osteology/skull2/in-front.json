@@ -116,7 +116,7 @@
       "kind": "landmark",
       "targetId": "cribriform-plate",
       "title": "目印2　篩板",
-      "cue": "鶏冠の両わきの、小さな孔がたくさんある板が「篩板」です。においの嗅神経が通ります。",
+      "cue": "鶏冠の両わきの、小さな孔がたくさんある板が「篩板」です。においの嗅神経が通ります。鶏冠も篩板も、篩骨の一部です。",
       "memo": "篩は、ふるいのことです。",
       "more": [
         "頭を強く打って篩板が折れると、においが分からなくなったり、鼻から脳脊髄液がもれたりします。"
@@ -188,6 +188,41 @@
         "cribriform-plate"
       ],
       "glow": [
+        "cribriform-plate"
+      ]
+    },
+    {
+      "id": "f-ethmoid",
+      "kind": "question",
+      "label": "篩骨の一部",
+      "title": "考えてみよう",
+      "cue": "頭蓋の底を、上から。",
+      "question": "鶏冠と篩板は、どの骨の一部？",
+      "options": [
+        {
+          "id": "frontal-bone",
+          "label": "前頭骨"
+        },
+        {
+          "id": "ethmoid-bone",
+          "label": "篩骨"
+        },
+        {
+          "id": "sphenoid-bone",
+          "label": "蝶形骨"
+        }
+      ],
+      "answer": "ethmoid-bone",
+      "why": "篩骨の一部です。左右の前頭骨の間に、はまっています。",
+      "wrong": "前頭骨は、篩板の両わきの、眼窩の天井です。",
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "crista-galli",
+        "cribriform-plate"
+      ],
+      "closeUp": [
+        "crista-galli",
         "cribriform-plate"
       ]
     },

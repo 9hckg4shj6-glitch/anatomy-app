@@ -1,0 +1,495 @@
+{
+  "id": "hip-muscles",
+  "primer": true,
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "股の筋は、どこに付く？",
+  "minutes": 8,
+  "summary": "大転子・小転子・腸骨棘・坐骨結節に付く筋",
+  "goal": "股の骨の出っ張りと、そこに付く筋を組にして言える",
+  "targetIds": [],
+  "contextIds": [
+    "hip-bone",
+    "femur",
+    "sacrum",
+    "greater-trochanter",
+    "lesser-trochanter",
+    "anterior-superior-iliac-spine",
+    "anterior-inferior-iliac-spine",
+    "ischial-tuberosity",
+    "gluteus-medius",
+    "gluteus-minimus",
+    "piriformis",
+    "iliopsoas",
+    "sartorius",
+    "tensor-fasciae-latae",
+    "rectus-femoris",
+    "semitendinosus",
+    "semimembranosus",
+    "long-head-of-biceps-femoris"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：坐骨結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-superior-iliac-spine",
+          "label": "上後腸骨棘"
+        },
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "posterior-inferior-iliac-spine",
+          "label": "下後腸骨棘"
+        }
+      ],
+      "answer": "ischial-tuberosity",
+      "why": "寛骨の下の、後ろの大きな高まりが、坐骨結節です。",
+      "wrong": "下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "ischial-tuberosity",
+        "ischial-spine"
+      ],
+      "glow": [
+        "ischial-tuberosity"
+      ],
+      "bone": "hip-bone"
+    },
+    {
+      "scope": "single",
+      "id": "greater-trochanter",
+      "kind": "landmark",
+      "targetId": "greater-trochanter",
+      "title": "大転子と、おしりの横の筋",
+      "cue": "「大転子」には、中殿筋・小殿筋・梨状筋が付きます。",
+      "memo": "おしりの横の筋は、外の出っ張りへ。",
+      "touch": "腰の横をさわって、片足で立ちましょう。筋がかたくなります。",
+      "more": [
+        "中殿筋と小殿筋は、片足で立つとき、骨盤がかたむくのを防ぎます。"
+      ],
+      "view": "backRight",
+      "words": [
+        "gluteus-medius",
+        "gluteus-minimus",
+        "piriformis"
+      ],
+      "glow": [
+        "gluteus-medius",
+        "gluteus-minimus",
+        "piriformis",
+        "greater-trochanter"
+      ],
+      "together": [
+        "femur",
+        "sacrum",
+        "gluteus-medius",
+        "gluteus-minimus",
+        "piriformis"
+      ],
+      "focus": [
+        "gluteus-medius",
+        "piriformis"
+      ]
+    },
+    {
+      "id": "q-greater-trochanter",
+      "kind": "question",
+      "label": "大転子",
+      "title": "すぐに思い出す",
+      "cue": "右の腰を、後ろから。",
+      "question": "中殿筋が付くのは？",
+      "options": [
+        {
+          "id": "gluteal-tuberosity",
+          "label": "殿筋粗面"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        },
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        }
+      ],
+      "answer": "greater-trochanter",
+      "why": "中殿筋は、外へ出た大転子に付きます。",
+      "wrong": "殿筋粗面に付くのは、大殿筋です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "gluteus-medius"
+      ],
+      "together": [
+        "femur",
+        "sacrum",
+        "gluteus-medius"
+      ],
+      "focus": [
+        "gluteus-medius",
+        "piriformis"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "lesser-trochanter",
+      "kind": "landmark",
+      "targetId": "lesser-trochanter",
+      "title": "小転子と、ももを上げる筋",
+      "cue": "腰椎と腸骨から来る腸腰筋は「小転子」に付きます。ももを上げる、強い筋です。",
+      "memo": "前からくぐって、内側の小転子へ。",
+      "view": "front",
+      "words": [
+        "iliopsoas"
+      ],
+      "glow": [
+        "iliopsoas",
+        "lesser-trochanter"
+      ],
+      "together": [
+        "femur",
+        "sacrum",
+        "lumbar-vertebrae",
+        "iliopsoas"
+      ],
+      "focus": [
+        "iliopsoas"
+      ]
+    },
+    {
+      "id": "q-lesser-trochanter",
+      "kind": "question",
+      "label": "小転子",
+      "title": "すぐに思い出す",
+      "cue": "右の腰を、内側の前から。",
+      "question": "腸腰筋が付くのは？",
+      "options": [
+        {
+          "id": "lesser-trochanter",
+          "label": "小転子"
+        },
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        },
+        {
+          "id": "intertrochanteric-line",
+          "label": "転子間線"
+        }
+      ],
+      "answer": "lesser-trochanter",
+      "why": "腸腰筋は、内側の小転子に付きます。",
+      "wrong": "転子間線に付くのは、股関節の靱帯です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "iliopsoas"
+      ],
+      "together": [
+        "femur",
+        "sacrum",
+        "lumbar-vertebrae",
+        "iliopsoas"
+      ],
+      "focus": [
+        "iliopsoas"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "anterior-superior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "anterior-superior-iliac-spine",
+      "title": "上前腸骨棘から、下りる筋",
+      "cue": "「上前腸骨棘」からは、縫工筋と大腿筋膜張筋が起こります。",
+      "memo": "縫工筋は、体でいちばん長い筋です。",
+      "view": "front",
+      "words": [
+        "sartorius",
+        "tensor-fasciae-latae"
+      ],
+      "glow": [
+        "sartorius",
+        "tensor-fasciae-latae",
+        "anterior-superior-iliac-spine"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "sartorius",
+        "tensor-fasciae-latae"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "anterior-inferior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "anterior-inferior-iliac-spine",
+      "title": "下前腸骨棘から、下りる筋",
+      "cue": "すぐ下の「下前腸骨棘」からは、大腿直筋が起こります。膝をのばす筋です。",
+      "memo": "四頭筋のうち、股もまたぐのはこの1つ。",
+      "view": "front",
+      "words": [
+        "rectus-femoris"
+      ],
+      "glow": [
+        "rectus-femoris",
+        "anterior-inferior-iliac-spine"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "rectus-femoris"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "q-anterior-superior-iliac-spine",
+      "kind": "question",
+      "label": "上前腸骨棘",
+      "title": "すぐに思い出す",
+      "cue": "右のももを、前から。",
+      "question": "光っている縫工筋が起こるのは？",
+      "options": [
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        },
+        {
+          "id": "anterior-inferior-iliac-spine",
+          "label": "下前腸骨棘"
+        },
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        }
+      ],
+      "answer": "anterior-superior-iliac-spine",
+      "why": "縫工筋は、上前腸骨棘から膝の内側へ、ななめに走ります。",
+      "wrong": "下前腸骨棘から起こるのは、大腿直筋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "sartorius"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "sartorius"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "q-anterior-inferior-iliac-spine",
+      "kind": "question",
+      "label": "下前腸骨棘",
+      "title": "すぐに思い出す",
+      "cue": "右のももを、前から。",
+      "question": "光っている大腿直筋が起こるのは？",
+      "options": [
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        },
+        {
+          "id": "anterior-inferior-iliac-spine",
+          "label": "下前腸骨棘"
+        }
+      ],
+      "answer": "anterior-inferior-iliac-spine",
+      "why": "大腿直筋は、下前腸骨棘から起こります。",
+      "wrong": "上前腸骨棘から起こるのは、縫工筋です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "rectus-femoris"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "rectus-femoris"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "ischial-tuberosity",
+      "kind": "landmark",
+      "targetId": "ischial-tuberosity",
+      "title": "坐骨結節と、ももの裏の筋",
+      "cue": "「坐骨結節」からは、半腱様筋・半膜様筋・大腿二頭筋長頭が起こります。",
+      "memo": "ももの裏の3つで、ハムストリング。",
+      "more": [
+        "膝を曲げ、ももを後ろへ引きます。走っていて、肉離れを起こしやすい筋です。"
+      ],
+      "view": "back",
+      "words": [
+        "semitendinosus",
+        "semimembranosus",
+        "long-head-of-biceps-femoris"
+      ],
+      "glow": [
+        "semitendinosus",
+        "semimembranosus",
+        "long-head-of-biceps-femoris",
+        "ischial-tuberosity"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "semitendinosus",
+        "semimembranosus",
+        "long-head-of-biceps-femoris"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "q-ischial-tuberosity",
+      "kind": "question",
+      "label": "坐骨結節",
+      "title": "すぐに思い出す",
+      "cue": "右のももを、後ろから。",
+      "question": "半腱様筋が起こるのは？",
+      "options": [
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        },
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        }
+      ],
+      "answer": "ischial-tuberosity",
+      "why": "ももの裏の3つの筋は、坐骨結節から起こります。",
+      "wrong": "大転子に付くのは、おしりの横の筋です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "semitendinosus"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "semitendinosus"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "f-ham",
+      "kind": "question",
+      "label": "ハムストリング",
+      "title": "考えてみよう",
+      "cue": "右のももを、後ろから。",
+      "question": "ハムストリングでないのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "半腱様筋"
+        },
+        {
+          "id": "b",
+          "label": "大腿直筋"
+        },
+        {
+          "id": "c",
+          "label": "半膜様筋"
+        }
+      ],
+      "answer": "b",
+      "why": "大腿直筋は、ももの前の筋です。膝をのばします。",
+      "wrong": "半腱様筋は、坐骨結節から起こる、ももの裏の筋です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "semitendinosus",
+        "semimembranosus",
+        "long-head-of-biceps-femoris"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "大転子におしりの横の筋、小転子に腸腰筋。上前は縫工筋、下前は大腿直筋、坐骨結節はももの裏の3つ。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine",
+        "ischial-tuberosity"
+      ],
+      "together": [
+        "femur"
+      ],
+      "focus": [
+        "hip-bone"
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,370 @@
+{
+  "id": "elbow-outer",
+  "bones": [
+    "radius"
+  ],
+  "revision": 1,
+  "boneId": "humerus",
+  "title": "肘の外側の出っ張りと、橈骨の頚",
+  "minutes": 5,
+  "summary": "外側上顆・橈骨頚と、腕橈骨筋",
+  "goal": "肘の外側で、筋の付く所と折れやすい所が分かる",
+  "targetIds": [
+    "lateral-epicondyle-of-humerus",
+    "neck-of-radius"
+  ],
+  "contextIds": [
+    "humerus",
+    "radius",
+    "medial-epicondyle-of-humerus",
+    "head-of-radius",
+    "radial-tuberosity",
+    "radial-styloid-process",
+    "lateral-supracondylar-ridge",
+    "brachioradialis"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内側縁",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "菱形筋が付くのは？",
+      "options": [
+        {
+          "id": "lateral-border-of-scapula",
+          "label": "外側縁"
+        },
+        {
+          "id": "medial-border-of-scapula",
+          "label": "内側縁"
+        },
+        {
+          "id": "superior-angle-of-scapula",
+          "label": "上角"
+        }
+      ],
+      "answer": "medial-border-of-scapula",
+      "why": "背骨から来る菱形筋は、近い方の内側縁に付きます。",
+      "wrong": "外側縁は、わきの下の側のふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "together": [
+        "thoracic-vertebrae",
+        "cervical-vertebrae",
+        "ribs",
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "focus": [
+        "scapula",
+        "rhomboid-major"
+      ],
+      "bone": "scapula"
+    },
+    {
+      "id": "lateral-epicondyle-of-humerus",
+      "kind": "landmark",
+      "targetId": "lateral-epicondyle-of-humerus",
+      "title": "目印1　外側上顆",
+      "cue": "上腕骨の下の端の、外側の出っ張りが「外側上顆」です。手首をそらす筋が付きます。",
+      "memo": "内側上顆は曲げる筋、外側上顆はそらす筋。",
+      "touch": "肘を曲げ、外側の骨の出っ張りにさわりましょう。",
+      "more": [
+        "手首をくり返しそらすと、ここが痛むことがあります。テニス肘といいます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa"
+      ],
+      "glow": [
+        "lateral-epicondyle-of-humerus"
+      ]
+    },
+    {
+      "id": "q-lateral-epicondyle-of-humerus",
+      "kind": "question",
+      "label": "外側上顆",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-epicondyle-of-humerus",
+          "label": "内側上顆"
+        },
+        {
+          "id": "lateral-epicondyle-of-humerus",
+          "label": "外側上顆"
+        }
+      ],
+      "answer": "lateral-epicondyle-of-humerus",
+      "why": "上腕骨の下の端の、外側の出っ張りが、外側上顆です。",
+      "wrong": "内側上顆は、反対の内側へ、大きく出ています。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa"
+      ],
+      "glow": [
+        "lateral-epicondyle-of-humerus"
+      ]
+    },
+    {
+      "id": "f-flex",
+      "kind": "question",
+      "label": "内側上顆の筋",
+      "title": "考えてみよう",
+      "cue": "上腕骨を、前から見ています。",
+      "question": "内側上顆の筋は、手首をどうする？",
+      "options": [
+        {
+          "id": "a",
+          "label": "そらす"
+        },
+        {
+          "id": "b",
+          "label": "曲げる"
+        }
+      ],
+      "answer": "b",
+      "why": "内側上顆には、手首や指を曲げる筋が付きます。",
+      "wrong": "手首をそらす筋は、外側上顆に付きます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "medial-epicondyle-of-humerus"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa"
+      ]
+    },
+    {
+      "id": "neck-of-radius",
+      "kind": "landmark",
+      "targetId": "neck-of-radius",
+      "title": "目印2　橈骨頚",
+      "cue": "橈骨頭のすぐ下の、細い所が「橈骨頚」です。",
+      "memo": "頭の下だから、頚。",
+      "more": [
+        "子どもが転んで手をつくと、ここが折れることがあります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "bone": "radius",
+      "closeUp": [
+        "head-of-radius",
+        "neck-of-radius",
+        "radial-tuberosity"
+      ],
+      "glow": [
+        "neck-of-radius"
+      ]
+    },
+    {
+      "id": "q-neck-of-radius",
+      "kind": "question",
+      "label": "橈骨頚",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "head-of-radius",
+          "label": "橈骨頭"
+        },
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "neck-of-radius",
+          "label": "橈骨頚"
+        }
+      ],
+      "answer": "neck-of-radius",
+      "why": "橈骨頭のすぐ下の、細い所が、橈骨頚です。",
+      "wrong": "橈骨頭は、いちばん上の、円い皿の形の所です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "radius",
+      "closeUp": [
+        "head-of-radius",
+        "neck-of-radius",
+        "radial-tuberosity"
+      ],
+      "glow": [
+        "neck-of-radius"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "brachioradialis",
+      "kind": "shape",
+      "title": "肘の外側から、手首まで",
+      "cue": "外側上顆のすぐ上から、橈骨の下の端へ走る長い筋が、腕橈骨筋です。",
+      "memo": "腕の骨から橈骨へ、の名前です。",
+      "touch": "親指を上にして、肘を強く曲げましょう。前腕にもり上がります。",
+      "view": "frontRight",
+      "words": [
+        "brachioradialis"
+      ],
+      "glow": [
+        "brachioradialis"
+      ],
+      "together": [
+        "radius",
+        "ulna",
+        "brachioradialis"
+      ],
+      "focus": [
+        "brachioradialis"
+      ],
+      "zoom": 1.1
+    },
+    {
+      "id": "f-brachioradialis",
+      "kind": "question",
+      "label": "腕橈骨筋",
+      "title": "考えてみよう",
+      "cue": "右腕を、外側から見ています。",
+      "question": "腕橈骨筋が付く、橈骨の所は？",
+      "options": [
+        {
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "radial-styloid-process",
+          "label": "茎状突起"
+        },
+        {
+          "id": "head-of-radius",
+          "label": "橈骨頭"
+        }
+      ],
+      "answer": "radial-styloid-process",
+      "why": "橈骨の下の端の、外側の茎状突起に付きます。",
+      "wrong": "橈骨粗面に付くのは、上腕二頭筋です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "brachioradialis"
+      ],
+      "together": [
+        "radius",
+        "ulna",
+        "brachioradialis"
+      ],
+      "focus": [
+        "brachioradialis"
+      ],
+      "zoom": 1.1
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た2つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-lateral-epicondyle-of-humerus",
+        "find-neck-of-radius"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外側上顆にはそらす筋、内側上顆には曲げる筋。橈骨頭の下が橈骨頚。腕橈骨筋は、茎状突起まで走る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lateral-epicondyle-of-humerus"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-lateral-epicondyle-of-humerus",
+      "kind": "point",
+      "targetId": "lateral-epicondyle-of-humerus",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "closeUp": [
+        "capitulum-of-humerus",
+        "trochlea-of-humerus",
+        "medial-epicondyle-of-humerus",
+        "lateral-epicondyle-of-humerus",
+        "coronoid-fossa"
+      ],
+      "facing": true,
+      "hint": "さがすのは、上腕骨の下の端の、外側の出っ張りです。",
+      "feedback": "上腕骨の下の端の、外側の出っ張りが、外側上顆です。",
+      "confusions": {
+        "neck-of-radius": "そこは橈骨頚です。外側上顆は、上腕骨の下の端の、外側の出っ張りです。",
+        "medial-epicondyle-of-humerus": "そこは内側上顆です。外側上顆は、上腕骨の下の端の、外側の出っ張りです。"
+      },
+      "generic": "外側上顆は、上腕骨の下の端の、外側の出っ張りです。"
+    },
+    {
+      "id": "find-neck-of-radius",
+      "kind": "point",
+      "targetId": "neck-of-radius",
+      "view": "front",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "closeUp": [
+        "head-of-radius",
+        "neck-of-radius",
+        "radial-tuberosity"
+      ],
+      "hint": "さがすのは、橈骨頭のすぐ下の、細い所です。",
+      "feedback": "橈骨頭のすぐ下の、細い所が、橈骨頚です。",
+      "confusions": {
+        "lateral-epicondyle-of-humerus": "そこは外側上顆です。橈骨頚は、橈骨頭のすぐ下の、細い所です。",
+        "head-of-radius": "そこは橈骨頭です。橈骨頚は、橈骨頭のすぐ下の、細い所です。",
+        "radial-tuberosity": "そこは橈骨粗面です。橈骨頚は、橈骨頭のすぐ下の、細い所です。"
+      },
+      "generic": "橈骨頚は、橈骨頭のすぐ下の、細い所です。"
+    }
+  ]
+}

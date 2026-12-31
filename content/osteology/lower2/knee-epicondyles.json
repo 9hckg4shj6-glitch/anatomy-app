@@ -1,0 +1,381 @@
+{
+  "id": "knee-epicondyles",
+  "bones": [
+    "patella"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "膝の両わきの出っ張りと、お皿の裏",
+  "minutes": 6,
+  "summary": "大腿骨の内側上顆・外側上顆、膝蓋骨の前面と関節面",
+  "goal": "膝の靱帯が付く所と、膝蓋骨の前と後ろの面が分かる",
+  "targetIds": [
+    "medial-epicondyle-of-femur",
+    "lateral-epicondyle-of-femur"
+  ],
+  "contextIds": [
+    "femur",
+    "patella",
+    "medial-condyle-of-femur",
+    "lateral-condyle-of-femur",
+    "head-of-fibula",
+    "apex-of-patella",
+    "adductor-tubercle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：坐骨結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "半腱様筋が起こるのは？",
+      "options": [
+        {
+          "id": "greater-trochanter",
+          "label": "大転子"
+        },
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        }
+      ],
+      "answer": "ischial-tuberosity",
+      "why": "ももの裏の3つの筋は、坐骨結節から起こります。",
+      "wrong": "大転子に付くのは、おしりの横の筋です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "semitendinosus"
+      ],
+      "together": [
+        "femur",
+        "patella",
+        "tibia",
+        "fibula",
+        "sacrum",
+        "semitendinosus"
+      ],
+      "focus": [
+        "femur",
+        "hip-bone"
+      ],
+      "bone": "hip-bone"
+    },
+    {
+      "id": "medial-epicondyle-of-femur",
+      "kind": "landmark",
+      "targetId": "medial-epicondyle-of-femur",
+      "title": "目印1　内側上顆",
+      "cue": "内側顆の横の、いちばん出た所が「内側上顆」です。膝の内側の靱帯が付きます。",
+      "memo": "顆の、少し上の出っ張りだから、上顆。",
+      "touch": "膝の内側で、いちばん出た骨にさわりましょう。",
+      "scope": "single",
+      "view": "left",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "glow": [
+        "medial-epicondyle-of-femur"
+      ]
+    },
+    {
+      "id": "lateral-epicondyle-of-femur",
+      "kind": "landmark",
+      "targetId": "lateral-epicondyle-of-femur",
+      "title": "目印2　外側上顆",
+      "cue": "外側の同じ所が「外側上顆」です。外側の靱帯が、ここから腓骨頭へ下ります。",
+      "memo": "内と外で、1つずつあります。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "glow": [
+        "lateral-epicondyle-of-femur"
+      ]
+    },
+    {
+      "id": "q-medial-epicondyle-of-femur",
+      "kind": "question",
+      "label": "内側上顆",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-epicondyle-of-femur",
+          "label": "外側上顆"
+        },
+        {
+          "id": "medial-epicondyle-of-femur",
+          "label": "内側上顆"
+        },
+        {
+          "id": "adductor-tubercle",
+          "label": "内転筋結節"
+        }
+      ],
+      "answer": "medial-epicondyle-of-femur",
+      "why": "内側顆の横の、いちばん出た所が、内側上顆です。",
+      "wrong": "外側上顆は、外側顆の横の、いちばん出た所です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "glow": [
+        "medial-epicondyle-of-femur"
+      ]
+    },
+    {
+      "id": "q-lateral-epicondyle-of-femur",
+      "kind": "question",
+      "label": "外側上顆",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-epicondyle-of-femur",
+          "label": "外側上顆"
+        },
+        {
+          "id": "medial-epicondyle-of-femur",
+          "label": "内側上顆"
+        }
+      ],
+      "answer": "lateral-epicondyle-of-femur",
+      "why": "外側顆の横の、いちばん出た所が、外側上顆です。",
+      "wrong": "内側上顆は、内側顆の横の、いちばん出た所です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "glow": [
+        "lateral-epicondyle-of-femur"
+      ]
+    },
+    {
+      "id": "f-lcl",
+      "kind": "question",
+      "label": "外側の靱帯",
+      "title": "考えてみよう",
+      "cue": "大腿骨を、外側から。",
+      "question": "外側の靱帯の、下の付き先は？",
+      "options": [
+        {
+          "id": "head-of-fibula",
+          "label": "腓骨頭"
+        },
+        {
+          "id": "tibial-tuberosity",
+          "label": "脛骨粗面"
+        },
+        {
+          "id": "medial-malleolus",
+          "label": "内果"
+        }
+      ],
+      "answer": "head-of-fibula",
+      "why": "外側上顆から、腓骨頭へ下ります。",
+      "wrong": "脛骨粗面に付くのは、膝蓋靱帯です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lateral-epicondyle-of-femur"
+      ],
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "patella-front",
+      "kind": "shape",
+      "title": "膝蓋骨の前面（anterior surface）",
+      "cue": "膝蓋骨の前の面は、ざらざらです。皮膚のすぐ下にあって、全体をさわれます。",
+      "memo": "前は、筋の引く力を受けるざらざら。",
+      "touch": "膝をのばして力をぬき、お皿の前をなでましょう。",
+      "more": [
+        "大腿四頭筋の腱の一部が前面をおおい、下の膝蓋靱帯へ続きます。"
+      ],
+      "bone": "patella",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "scope": "single",
+      "id": "patella-back",
+      "kind": "shape",
+      "title": "膝蓋骨の関節面（articular surface）",
+      "cue": "後ろの面の上の大部分が、つるつるの関節面です。大腿骨と向き合います。",
+      "memo": "縦の高まりで2つに分かれ、外側が広い。",
+      "more": [
+        "生きているときは、体の中でもとくに厚い関節軟骨がおおいます。"
+      ],
+      "bone": "patella",
+      "view": "back",
+      "glow": []
+    },
+    {
+      "id": "f-patella-face",
+      "kind": "question",
+      "label": "膝蓋骨の関節面",
+      "title": "考えてみよう",
+      "cue": "膝蓋骨を、後ろから。",
+      "question": "つるつるの、この面の名前は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前面"
+        },
+        {
+          "id": "b",
+          "label": "膝蓋骨尖"
+        },
+        {
+          "id": "c",
+          "label": "関節面"
+        }
+      ],
+      "answer": "c",
+      "why": "大腿骨と向き合う、関節面です。",
+      "wrong": "膝蓋骨尖は、下のとがった端です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "bone": "patella"
+    },
+    {
+      "id": "f-patella-wide",
+      "kind": "question",
+      "label": "広いのは外側",
+      "title": "考えてみよう",
+      "cue": "膝蓋骨を、後ろから。",
+      "question": "関節面で、広いのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外側"
+        },
+        {
+          "id": "b",
+          "label": "内側"
+        }
+      ],
+      "answer": "a",
+      "why": "外側が広いので、左右どちらの骨かを見分けられます。",
+      "wrong": "内側の方が、せまくなっています。",
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "bone": "patella"
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た2つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-medial-epicondyle-of-femur",
+        "find-lateral-epicondyle-of-femur"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側上顆と外側上顆に、膝の横の靱帯が付く。膝蓋骨は前面がざらざら、後ろの関節面は外側が広い。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-medial-epicondyle-of-femur",
+      "kind": "point",
+      "targetId": "medial-epicondyle-of-femur",
+      "view": "left",
+      "practiceViews": [
+        "frontLeft",
+        "backLeft"
+      ],
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "facing": true,
+      "hint": "さがすのは、内側顆の横の、いちばん出た所です。",
+      "feedback": "内側顆の横の、いちばん出た所が、内側上顆です。",
+      "confusions": {
+        "lateral-epicondyle-of-femur": "そこは外側上顆です。内側上顆は、内側顆の横の、いちばん出た所です。"
+      },
+      "generic": "内側上顆は、内側顆の横の、いちばん出た所です。"
+    },
+    {
+      "id": "find-lateral-epicondyle-of-femur",
+      "kind": "point",
+      "targetId": "lateral-epicondyle-of-femur",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "facing": true,
+      "hint": "さがすのは、外側顆の横の、いちばん出た所です。",
+      "feedback": "外側顆の横の、いちばん出た所が、外側上顆です。",
+      "confusions": {
+        "medial-epicondyle-of-femur": "そこは内側上顆です。外側上顆は、外側顆の横の、いちばん出た所です。"
+      },
+      "generic": "外側上顆は、外側顆の横の、いちばん出た所です。"
+    }
+  ]
+}

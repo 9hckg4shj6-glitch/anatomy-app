@@ -469,10 +469,12 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
     h("h2", { class: "ost-title" }, step.title),
     word ? charCard(word) : "",
     head,
-    wordHeads(step.words),
+    // 目印の節で一緒に教える言葉（小結節に付く肩甲下筋など）は、本文のあとに並べる（名前の行が本文を画面の下へ押し出さないように）
+    term ? "" : wordHeads(step.words),
     h("p", { class: "ost-cue" }, step.cue),
     // 色分けの凡例がある節は凡例を先に（札が凡例を画面の下へ押し出さないように）、骨に会う節は札を本文のすぐ下に
     names.length || tipsLast ? "" : tipsBox(step),
+    term ? wordHeads(step.words) : "",
     altCue,
     namesMore,
     namesBox ?? "",
@@ -1366,7 +1368,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
  */
 async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   const { ctx, lesson } = runner;
-  void runner.show({ scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null });
+  void runner.show({ scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, ...(step.together ? { together: step.together } : {}) });
   const results = questionResults(lesson, runner.progress);
   const self = results.filter(({ result }) => result === "self").length;
   // 言葉を教えた節（初めの「全身の骨」は除く）

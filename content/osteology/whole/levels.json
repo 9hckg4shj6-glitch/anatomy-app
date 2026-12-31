@@ -29,7 +29,8 @@
     "tenth-rib",
     "fifth-lumbar-vertebra",
     "twelfth-rib",
-    "sternal-angle"
+    "sternal-angle",
+    "supracristal-line"
   ],
   "steps": [
     {
@@ -250,21 +251,57 @@
     {
       "id": "waist",
       "kind": "shape",
-      "title": "腰は、腸骨稜とえくぼ",
-      "cue": "腸骨稜の高い所は第4腰椎、腰のえくぼ（上後腸骨棘）は第2仙椎の高さです。",
+      "title": "腰は、ヤコビー線とえくぼ",
+      "cue": "左右の腸骨稜の高い所を結ぶ線が「ヤコビー線」で、第4腰椎を通ります。腰のえくぼ（上後腸骨棘）は、第2仙椎の高さです。",
       "memo": "腰に手を当てて4番、えくぼで仙骨の2番。",
       "touch": "腰に手を当て、高い所の間の背骨にさわりましょう。",
       "scope": "whole",
       "frame": "upper",
       "view": "back",
       "words": [
+        "supracristal-line",
         "fourth-lumbar-vertebra"
       ],
       "glow": [
         "iliac-crest",
         "fourth-lumbar-vertebra",
         "posterior-superior-iliac-spine"
+      ],
+      "more": [
+        "腰から針を刺す腰椎穿刺では、この線を目印に、刺す所を決めます。"
       ]
+    },
+    {
+      "id": "f-supracristal",
+      "kind": "question",
+      "label": "ヤコビー線",
+      "title": "考えてみよう",
+      "cue": "背中の側から見ています。",
+      "question": "左右の腸骨稜の、高い所を結ぶ線は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "分界線"
+        },
+        {
+          "id": "b",
+          "label": "ヤコビー線"
+        },
+        {
+          "id": "c",
+          "label": "弓状線"
+        }
+      ],
+      "answer": "b",
+      "why": "ヤコビー線は、第4腰椎の高さを通ります。",
+      "wrong": "分界線は、骨盤の入り口を1周する線です。",
+      "scope": "whole",
+      "view": "back",
+      "glow": [
+        "iliac-crest",
+        "fourth-lumbar-vertebra"
+      ],
+      "frame": "upper"
     },
     {
       "id": "f-dimple",
@@ -301,7 +338,7 @@
       "id": "wrap",
       "kind": "wrap",
       "title": "まとめ",
-      "cue": "背中は隆椎から数え、上角2・肩甲棘3・下角7。前は胸骨角の横が第2肋骨。腸骨稜は第4腰椎、えくぼは第2仙椎。",
+      "cue": "背中は隆椎から数え、上角2・肩甲棘3・下角7。前は胸骨角の横が第2肋骨。ヤコビー線は第4腰椎、えくぼは第2仙椎。",
       "scope": "whole",
       "frame": "upper",
       "view": "back",

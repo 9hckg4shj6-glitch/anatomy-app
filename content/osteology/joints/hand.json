@@ -31,7 +31,10 @@
     "articular-disc-of-distal-radio-ulnar-joint",
     "metacarpophalangeal-joints",
     "proximal-interphalangeal-joints-of-hand",
-    "distal-interphalangeal-joints-of-hand"
+    "distal-interphalangeal-joints-of-hand",
+    "carpometacarpal-joint-of-thumb",
+    "trapezium",
+    "first-metacarpal"
   ],
   "steps": [
     {
@@ -176,6 +179,59 @@
       ],
       "zoom": 0.7,
       "scope": "single"
+    },
+    {
+      "id": "carpometacarpal-joint-of-thumb",
+      "kind": "landmark",
+      "targetId": "carpometacarpal-joint-of-thumb",
+      "title": "母指の手根中手関節",
+      "cue": "大菱形骨と、親指の第1中手骨の間が「母指の手根中手関節」です。親指を、ほかの指と向かい合わせます。",
+      "memo": "手根骨と中手骨の間だから、手根中手関節。",
+      "more": [
+        "馬の鞍の形の、鞍関節です。ほかの指の手根中手関節は、あまり動きません。"
+      ],
+      "touch": "親指の先を、小指の先に付けてみましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "trapezium",
+        "first-metacarpal"
+      ],
+      "focus": [
+        "carpal-bones",
+        "first-metacarpal"
+      ]
+    },
+    {
+      "id": "q-carpometacarpal-joint-of-thumb",
+      "kind": "question",
+      "label": "母指の手根中手関節",
+      "title": "すぐに思い出す",
+      "cue": "右手を、前から見ています。",
+      "question": "光っている2つの骨の間の関節は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨手根関節"
+        },
+        {
+          "id": "carpometacarpal-joint-of-thumb",
+          "label": "母指の手根中手関節"
+        }
+      ],
+      "answer": "carpometacarpal-joint-of-thumb",
+      "why": "大菱形骨と第1中手骨の間なので、手根中手関節です。",
+      "wrong": "橈骨手根関節は、橈骨と手根骨の間の、手首の関節です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "trapezium",
+        "first-metacarpal"
+      ],
+      "focus": [
+        "carpal-bones",
+        "first-metacarpal"
+      ]
     },
     {
       "id": "metacarpophalangeal-joints",

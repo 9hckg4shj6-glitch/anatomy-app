@@ -233,9 +233,9 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     const mine = ++generation;
     viewer.teethAsJaw = true;
     const beside = companions(state);
-    // 靱帯・半月は関節の系統の部品（骨だけの節では読み込まない）
-    const joints = beside.some((id) => termById.get(id)?.system === "joints");
-    await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: joints ? ["skeletal", "joints"] : ["skeletal"] });
+    // 靱帯・半月は関節の系統、骨に付く筋は筋の系統の部品（一緒に見せる節でだけ読み込む）
+    const systems = ["skeletal", ...["joints", "muscular"].filter((system) => beside.some((id) => termById.get(id)?.system === system))];
+    await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems });
     if (mine !== generation || ctx.signal.aborted) return "stale";
     const main = state.bone ?? boneId;
     const wanted = state.look !== undefined ? state.look : lessonLook;

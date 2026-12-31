@@ -360,6 +360,63 @@
       ]
     },
     {
+      "id": "lesser-palatine-foramina",
+      "kind": "landmark",
+      "targetId": "lesser-palatine-foramina",
+      "title": "すぐ後ろの、小口蓋孔",
+      "cue": "大口蓋孔のすぐ後ろの、小さい孔が「小口蓋孔」です。軟口蓋へ行く神経が出ます。",
+      "memo": "大きい孔は前、小さい孔は後ろ。",
+      "scope": "single",
+      "view": "below",
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ],
+      "glow": [
+        "lesser-palatine-foramina"
+      ]
+    },
+    {
+      "id": "q-lesser-palatine-foramina",
+      "kind": "question",
+      "label": "小口蓋孔",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "greater-palatine-foramen",
+          "label": "大口蓋孔"
+        },
+        {
+          "id": "lesser-palatine-foramina",
+          "label": "小口蓋孔"
+        },
+        {
+          "id": "incisive-fossa",
+          "label": "切歯窩"
+        }
+      ],
+      "answer": "lesser-palatine-foramina",
+      "why": "大口蓋孔のすぐ後ろの、小さい孔が、小口蓋孔です。",
+      "wrong": "大口蓋孔は、その前の、大きい孔です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "lesser-palatine-foramina"
+      ],
+      "closeUp": [
+        "bony-palate",
+        "incisive-fossa",
+        "greater-palatine-foramen",
+        "lesser-palatine-foramina",
+        "choanae"
+      ]
+    },
+    {
       "id": "f-two",
       "kind": "question",
       "label": "骨口蓋の骨",

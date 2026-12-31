@@ -25,40 +25,41 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：項靱帯",
+      "label": "前回：胸鎖関節",
       "title": "前回の目印",
       "cue": "前回の関節を見ています。",
-      "question": "光っている所の名前は？",
+      "question": "光っている関節の名前は？",
       "options": [
         {
-          "id": "axis",
-          "label": "軸椎"
+          "id": "acromioclavicular-joint",
+          "label": "肩鎖関節"
         },
         {
-          "id": "nuchal-ligament",
-          "label": "項靱帯"
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
         },
         {
-          "id": "atlas",
-          "label": "環椎"
+          "id": "glenoid-labrum",
+          "label": "関節唇"
         }
       ],
-      "answer": "nuchal-ligament",
-      "why": "うなじのまん中に張るので、項靱帯です。",
-      "wrong": "環椎と軸椎は、首の上の2つの骨です。",
-      "view": "backRight",
-      "glow": [
-        "nuchal-ligament"
-      ],
+      "answer": "sternoclavicular-joint",
+      "why": "胸骨と鎖骨のつなぎ目なので、胸鎖関節です。",
+      "wrong": "肩鎖関節は、鎖骨の反対の端の関節です。",
       "scope": "single",
-      "focus": [
-        "cervical-vertebrae"
+      "view": "frontRight",
+      "glow": [
+        "sternoclavicular-joint"
       ],
-      "bone": "cervical-vertebrae",
+      "bone": "sternum",
       "together": [
-        "occipital-bone",
-        "nuchal-ligament"
-      ]
+        "clavicle",
+        "sternoclavicular-joint"
+      ],
+      "focus": [
+        "sternoclavicular-joint"
+      ],
+      "zoom": 1.6
     },
     {
       "id": "temporomandibular-joint",

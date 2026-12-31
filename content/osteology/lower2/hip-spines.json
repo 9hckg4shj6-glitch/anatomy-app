@@ -1,0 +1,503 @@
+{
+  "id": "hip-spines",
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "寛骨の4つのとげと、座る骨",
+  "minutes": 8,
+  "summary": "上前・下前・上後・下後腸骨棘と坐骨結節",
+  "goal": "寛骨の前後の出っ張りの名前と、からだでさわれる所が分かる",
+  "targetIds": [
+    "anterior-superior-iliac-spine",
+    "anterior-inferior-iliac-spine",
+    "posterior-superior-iliac-spine",
+    "posterior-inferior-iliac-spine",
+    "ischial-tuberosity"
+  ],
+  "contextIds": [
+    "hip-bone",
+    "iliac-crest",
+    "acetabulum",
+    "greater-sciatic-notch",
+    "pubic-tubercle"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：第1中足骨粗面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tuberosity-of-cuboid",
+          "label": "立方骨粗面"
+        },
+        {
+          "id": "tuberosity-of-first-metatarsal",
+          "label": "第1中足骨粗面"
+        }
+      ],
+      "answer": "tuberosity-of-first-metatarsal",
+      "why": "第1中足骨の底の、下の高まりが、第1中足骨粗面です。",
+      "wrong": "立方骨粗面は、腱のみぞの後ろの、高まりです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "tuberosity-of-first-metatarsal"
+      ],
+      "bone": "first-metatarsal"
+    },
+    {
+      "id": "anterior-superior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "anterior-superior-iliac-spine",
+      "title": "目印1　上前腸骨棘",
+      "cue": "腸骨稜の前の端の、とがった所が「上前腸骨棘」です。鼡径靱帯が、ここから恥骨結節へ張ります。",
+      "memo": "腸骨の、上の前のとげ、と読めます。",
+      "touch": "腰に手を当て、前の端のかたい出っ張りをさがしましょう。",
+      "more": [
+        "脚の長さは、ここから内くるぶしまでで測ります。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "glow": [
+        "anterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "anterior-inferior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "anterior-inferior-iliac-spine",
+      "title": "目印2　下前腸骨棘",
+      "cue": "そのすぐ下、寛骨臼の上の出っ張りが「下前腸骨棘」です。",
+      "memo": "「上前」の下にあるから、「下前」。",
+      "more": [
+        "大腿直筋が起こります。ボールを強くけって、はがれることがあります。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "glow": [
+        "anterior-inferior-iliac-spine"
+      ]
+    },
+    {
+      "id": "q-anterior-superior-iliac-spine",
+      "kind": "question",
+      "label": "上前腸骨棘",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-inferior-iliac-spine",
+          "label": "下前腸骨棘"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        }
+      ],
+      "answer": "anterior-superior-iliac-spine",
+      "why": "腸骨稜の、前の端のとげが、上前腸骨棘です。",
+      "wrong": "下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "glow": [
+        "anterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "q-anterior-inferior-iliac-spine",
+      "kind": "question",
+      "label": "下前腸骨棘",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-inferior-iliac-spine",
+          "label": "下前腸骨棘"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        }
+      ],
+      "answer": "anterior-inferior-iliac-spine",
+      "why": "寛骨臼のすぐ上の、前の出っ張りが、下前腸骨棘です。",
+      "wrong": "上前腸骨棘は、腸骨稜の、前の端のとげです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "glow": [
+        "anterior-inferior-iliac-spine"
+      ]
+    },
+    {
+      "id": "posterior-superior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "posterior-superior-iliac-spine",
+      "title": "目印3　上後腸骨棘",
+      "cue": "腸骨稜の後ろの端が「上後腸骨棘」です。皮膚の上では、腰のえくぼになります。",
+      "memo": "えくぼの高さは、第2仙椎です。",
+      "touch": "腰の後ろの、左右のくぼみをさわりましょう。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "glow": [
+        "posterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "posterior-inferior-iliac-spine",
+      "kind": "landmark",
+      "targetId": "posterior-inferior-iliac-spine",
+      "title": "目印4　下後腸骨棘",
+      "cue": "その下の出っ張りが「下後腸骨棘」です。すぐ下から、大坐骨切痕が始まります。",
+      "memo": "後ろの2つも、上と下で1組です。",
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "glow": [
+        "posterior-inferior-iliac-spine"
+      ]
+    },
+    {
+      "id": "q-posterior-superior-iliac-spine",
+      "kind": "question",
+      "label": "上後腸骨棘",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-inferior-iliac-spine",
+          "label": "下後腸骨棘"
+        },
+        {
+          "id": "posterior-superior-iliac-spine",
+          "label": "上後腸骨棘"
+        },
+        {
+          "id": "anterior-superior-iliac-spine",
+          "label": "上前腸骨棘"
+        }
+      ],
+      "answer": "posterior-superior-iliac-spine",
+      "why": "腸骨稜の、後ろの端のとげが、上後腸骨棘です。",
+      "wrong": "下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "glow": [
+        "posterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "q-posterior-inferior-iliac-spine",
+      "kind": "question",
+      "label": "下後腸骨棘",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-superior-iliac-spine",
+          "label": "上後腸骨棘"
+        },
+        {
+          "id": "anterior-inferior-iliac-spine",
+          "label": "下前腸骨棘"
+        },
+        {
+          "id": "posterior-inferior-iliac-spine",
+          "label": "下後腸骨棘"
+        }
+      ],
+      "answer": "posterior-inferior-iliac-spine",
+      "why": "大坐骨切痕のすぐ上の、後ろの出っ張りが、下後腸骨棘です。",
+      "wrong": "上後腸骨棘は、腸骨稜の、後ろの端のとげです。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "glow": [
+        "posterior-inferior-iliac-spine"
+      ]
+    },
+    {
+      "id": "f-inguinal",
+      "kind": "question",
+      "label": "鼡径靱帯",
+      "title": "考えてみよう",
+      "cue": "寛骨を、前から見ています。",
+      "question": "鼡径靱帯は、上前腸骨棘とどこを結ぶ？",
+      "options": [
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "pubic-tubercle",
+          "label": "恥骨結節"
+        },
+        {
+          "id": "ischial-spine",
+          "label": "坐骨棘"
+        }
+      ],
+      "answer": "pubic-tubercle",
+      "why": "上前腸骨棘と恥骨結節の間に張る、脚の付け根の線です。",
+      "wrong": "坐骨棘は、寛骨の後ろの、内へ向くとげです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-superior-iliac-spine"
+      ]
+    },
+    {
+      "id": "ischial-tuberosity",
+      "kind": "landmark",
+      "targetId": "ischial-tuberosity",
+      "title": "目印5　坐骨結節",
+      "cue": "寛骨の下の、後ろの大きな高まりが「坐骨結節」です。座ると、体重がかかります。",
+      "memo": "「坐」は、座るの意味です。",
+      "touch": "手をおしりの下に入れて座りましょう。かたい骨が当たります。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "ischial-tuberosity",
+        "ischial-spine"
+      ],
+      "glow": [
+        "ischial-tuberosity"
+      ]
+    },
+    {
+      "id": "q-ischial-tuberosity",
+      "kind": "question",
+      "label": "坐骨結節",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-superior-iliac-spine",
+          "label": "上後腸骨棘"
+        },
+        {
+          "id": "ischial-tuberosity",
+          "label": "坐骨結節"
+        },
+        {
+          "id": "posterior-inferior-iliac-spine",
+          "label": "下後腸骨棘"
+        }
+      ],
+      "answer": "ischial-tuberosity",
+      "why": "寛骨の下の、後ろの大きな高まりが、坐骨結節です。",
+      "wrong": "下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+      "scope": "single",
+      "view": "right",
+      "closeUp": [
+        "ischial-tuberosity",
+        "ischial-spine"
+      ],
+      "glow": [
+        "ischial-tuberosity"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "find-anterior-superior-iliac-spine",
+        "find-anterior-inferior-iliac-spine",
+        "find-posterior-superior-iliac-spine",
+        "find-posterior-inferior-iliac-spine",
+        "find-ischial-tuberosity"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前のとげが上前・下前、後ろが上後・下後。上前は脚を測る点、上後は腰のえくぼ。座ると坐骨結節が当たる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine",
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "ischial-tuberosity"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-superior-iliac-spine",
+      "kind": "point",
+      "targetId": "anterior-superior-iliac-spine",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "right"
+      ],
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腸骨稜の、前の端のとげです。",
+      "feedback": "腸骨稜の、前の端のとげが、上前腸骨棘です。",
+      "confusions": {
+        "anterior-inferior-iliac-spine": "そこは下前腸骨棘です。上前腸骨棘は、腸骨稜の、前の端のとげです。",
+        "posterior-superior-iliac-spine": "そこは上後腸骨棘です。上前腸骨棘は、腸骨稜の、前の端のとげです。",
+        "posterior-inferior-iliac-spine": "そこは下後腸骨棘です。上前腸骨棘は、腸骨稜の、前の端のとげです。",
+        "ischial-tuberosity": "そこは坐骨結節です。上前腸骨棘は、腸骨稜の、前の端のとげです。"
+      },
+      "generic": "上前腸骨棘は、腸骨稜の、前の端のとげです。"
+    },
+    {
+      "id": "find-anterior-inferior-iliac-spine",
+      "kind": "point",
+      "targetId": "anterior-inferior-iliac-spine",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "anterior-superior-iliac-spine",
+        "anterior-inferior-iliac-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、寛骨臼のすぐ上の、前の出っ張りです。",
+      "feedback": "寛骨臼のすぐ上の、前の出っ張りが、下前腸骨棘です。",
+      "confusions": {
+        "anterior-superior-iliac-spine": "そこは上前腸骨棘です。下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。",
+        "posterior-superior-iliac-spine": "そこは上後腸骨棘です。下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。",
+        "posterior-inferior-iliac-spine": "そこは下後腸骨棘です。下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。",
+        "ischial-tuberosity": "そこは坐骨結節です。下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。"
+      },
+      "generic": "下前腸骨棘は、寛骨臼のすぐ上の、前の出っ張りです。"
+    },
+    {
+      "id": "find-posterior-superior-iliac-spine",
+      "kind": "point",
+      "targetId": "posterior-superior-iliac-spine",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腸骨稜の、後ろの端のとげです。",
+      "feedback": "腸骨稜の、後ろの端のとげが、上後腸骨棘です。",
+      "confusions": {
+        "anterior-superior-iliac-spine": "そこは上前腸骨棘です。上後腸骨棘は、腸骨稜の、後ろの端のとげです。",
+        "anterior-inferior-iliac-spine": "そこは下前腸骨棘です。上後腸骨棘は、腸骨稜の、後ろの端のとげです。",
+        "posterior-inferior-iliac-spine": "そこは下後腸骨棘です。上後腸骨棘は、腸骨稜の、後ろの端のとげです。",
+        "ischial-tuberosity": "そこは坐骨結節です。上後腸骨棘は、腸骨稜の、後ろの端のとげです。"
+      },
+      "generic": "上後腸骨棘は、腸骨稜の、後ろの端のとげです。"
+    },
+    {
+      "id": "find-posterior-inferior-iliac-spine",
+      "kind": "point",
+      "targetId": "posterior-inferior-iliac-spine",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "posterior-superior-iliac-spine",
+        "posterior-inferior-iliac-spine",
+        "greater-sciatic-notch"
+      ],
+      "facing": true,
+      "hint": "さがすのは、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+      "feedback": "大坐骨切痕のすぐ上の、後ろの出っ張りが、下後腸骨棘です。",
+      "confusions": {
+        "anterior-superior-iliac-spine": "そこは上前腸骨棘です。下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+        "anterior-inferior-iliac-spine": "そこは下前腸骨棘です。下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+        "posterior-superior-iliac-spine": "そこは上後腸骨棘です。下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。",
+        "ischial-tuberosity": "そこは坐骨結節です。下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。"
+      },
+      "generic": "下後腸骨棘は、大坐骨切痕のすぐ上の、後ろの出っ張りです。"
+    },
+    {
+      "id": "find-ischial-tuberosity",
+      "kind": "point",
+      "targetId": "ischial-tuberosity",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "below"
+      ],
+      "closeUp": [
+        "ischial-tuberosity",
+        "ischial-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、寛骨の下の、後ろの大きな高まりです。",
+      "feedback": "寛骨の下の、後ろの大きな高まりが、坐骨結節です。",
+      "confusions": {
+        "anterior-superior-iliac-spine": "そこは上前腸骨棘です。坐骨結節は、寛骨の下の、後ろの大きな高まりです。",
+        "anterior-inferior-iliac-spine": "そこは下前腸骨棘です。坐骨結節は、寛骨の下の、後ろの大きな高まりです。",
+        "posterior-superior-iliac-spine": "そこは上後腸骨棘です。坐骨結節は、寛骨の下の、後ろの大きな高まりです。",
+        "posterior-inferior-iliac-spine": "そこは下後腸骨棘です。坐骨結節は、寛骨の下の、後ろの大きな高まりです。"
+      },
+      "generic": "坐骨結節は、寛骨の下の、後ろの大きな高まりです。"
+    }
+  ]
+}

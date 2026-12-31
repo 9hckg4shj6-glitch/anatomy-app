@@ -154,6 +154,62 @@
       "glow": []
     },
     {
+      "id": "opening",
+      "kind": "shape",
+      "title": "眼窩の入り口「眼窩口」（orbital opening）",
+      "cue": "眼窩の、前の四角い入り口を「眼窩口」といいます。上下のふちを、名前で分けます。",
+      "memo": "眼窩の口だから、眼窩口。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ],
+      "glow": [
+        "supra-orbital-margin",
+        "infra-orbital-margin"
+      ]
+    },
+    {
+      "id": "f-opening",
+      "kind": "question",
+      "label": "眼窩口",
+      "title": "考えてみよう",
+      "cue": "眼窩を、前から見ています。",
+      "question": "眼窩の、前の入り口の名前は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "梨状口"
+        },
+        {
+          "id": "b",
+          "label": "視神経管"
+        },
+        {
+          "id": "c",
+          "label": "眼窩口"
+        }
+      ],
+      "answer": "c",
+      "why": "上と下のふちに囲まれた、前の入り口が、眼窩口です。",
+      "wrong": "梨状口は、鼻の入り口です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "supra-orbital-margin",
+        "infra-orbital-margin"
+      ],
+      "closeUp": [
+        "supra-orbital-margin",
+        "fossa-for-lacrimal-gland",
+        "fossa-for-lacrimal-sac",
+        "infra-orbital-margin"
+      ]
+    },
+    {
       "id": "supra-orbital-margin",
       "kind": "landmark",
       "targetId": "supra-orbital-margin",
@@ -415,6 +471,41 @@
         "fossa-for-lacrimal-sac"
       ],
       "glow": []
+    },
+    {
+      "id": "q-inferior-orbital-fissure",
+      "kind": "question",
+      "label": "下眼窩裂",
+      "title": "すぐに思い出す",
+      "cue": "眼窩を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-orbital-fissure",
+          "label": "上眼窩裂"
+        },
+        {
+          "id": "inferior-orbital-fissure",
+          "label": "下眼窩裂"
+        },
+        {
+          "id": "optic-canal",
+          "label": "視神経管"
+        }
+      ],
+      "answer": "inferior-orbital-fissure",
+      "why": "外側の壁と床の間のすきまが、下眼窩裂です。",
+      "wrong": "上眼窩裂は、もっと奥の、上のすきまです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "inferior-orbital-fissure"
+      ],
+      "closeUp": [
+        "superior-orbital-fissure",
+        "optic-canal",
+        "fossa-for-lacrimal-sac"
+      ]
     },
     {
       "id": "recall",

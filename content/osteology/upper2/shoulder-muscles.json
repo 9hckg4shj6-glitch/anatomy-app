@@ -1,0 +1,474 @@
+{
+  "id": "shoulder-muscles",
+  "primer": true,
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩の筋は、どこに付く？",
+  "minutes": 7,
+  "summary": "小結節・大結節・烏口突起・内側縁に付く筋",
+  "goal": "肩の骨の出っ張りと、そこに付く筋を組にして言える",
+  "targetIds": [],
+  "contextIds": [
+    "scapula",
+    "humerus",
+    "lesser-tubercle",
+    "greater-tubercle",
+    "coracoid-process",
+    "medial-border-of-scapula",
+    "subscapularis",
+    "supraspinatus",
+    "infraspinatus",
+    "teres-minor",
+    "pectoralis-minor",
+    "coracobrachialis",
+    "short-head-of-biceps-brachii",
+    "serratus-anterior",
+    "rhomboid-major",
+    "rhomboid-minor"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：末節骨粗面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
+        },
+        {
+          "id": "articular-circumference-of-ulna",
+          "label": "関節環状面"
+        },
+        {
+          "id": "tuberosity-of-distal-phalanx-of-hand",
+          "label": "末節骨粗面"
+        }
+      ],
+      "answer": "tuberosity-of-distal-phalanx-of-hand",
+      "why": "末節骨の、先のふくらみが、末節骨粗面です。",
+      "wrong": "関節環状面は、尺骨頭をとりまく関節面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tuberosity-of-distal-phalanx-of-hand"
+      ],
+      "bone": "distal-phalanges-of-hand",
+      "together": [
+        "middle-phalanges-of-hand",
+        "proximal-phalanges-of-hand"
+      ],
+      "focus": [
+        "distal-phalanges-of-hand"
+      ],
+      "zoom": 0.8
+    },
+    {
+      "scope": "single",
+      "id": "why",
+      "kind": "intro",
+      "title": "出っ張りは、筋が引く所",
+      "cue": "骨の結節や突起の多くは、筋の付く所です。筋の名前と組にすると、覚えやすくなります。",
+      "view": "front",
+      "together": [
+        "humerus"
+      ],
+      "glow": [
+        "lesser-tubercle",
+        "greater-tubercle",
+        "coracoid-process"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "lesser-tubercle",
+      "kind": "landmark",
+      "targetId": "lesser-tubercle",
+      "title": "小結節と、前の筋",
+      "cue": "肩甲骨の前の面から来る肩甲下筋は「小結節」に付きます。腕を内へひねる筋です。",
+      "memo": "前の筋は、前にある小結節へ。",
+      "view": "front",
+      "words": [
+        "subscapularis"
+      ],
+      "glow": [
+        "subscapularis",
+        "lesser-tubercle"
+      ],
+      "together": [
+        "humerus",
+        "subscapularis"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "id": "q-lesser-tubercle",
+      "kind": "question",
+      "label": "小結節",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、前から。",
+      "question": "肩甲下筋が付くのは？",
+      "options": [
+        {
+          "id": "greater-tubercle",
+          "label": "大結節"
+        },
+        {
+          "id": "coracoid-process",
+          "label": "烏口突起"
+        },
+        {
+          "id": "lesser-tubercle",
+          "label": "小結節"
+        }
+      ],
+      "answer": "lesser-tubercle",
+      "why": "前の面から来る肩甲下筋は、前の小結節に付きます。",
+      "wrong": "大結節は、外側の大きな高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "subscapularis"
+      ],
+      "together": [
+        "humerus",
+        "subscapularis"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "greater-tubercle",
+      "kind": "landmark",
+      "targetId": "greater-tubercle",
+      "title": "大結節と、後ろの3つの筋",
+      "cue": "「大結節」には、上から棘上筋・棘下筋・小円筋が付きます。",
+      "memo": "大きい方に3つ、小さい方に1つ。",
+      "more": [
+        "この3つと肩甲下筋を合わせて、腱板（回旋筋腱板）といいます。上腕骨頭を、くぼみへ引きつけます。",
+        "いちばん切れやすいのは、棘上筋の腱です。"
+      ],
+      "view": "backRight",
+      "words": [
+        "supraspinatus",
+        "infraspinatus",
+        "teres-minor"
+      ],
+      "glow": [
+        "supraspinatus",
+        "infraspinatus",
+        "teres-minor",
+        "greater-tubercle"
+      ],
+      "together": [
+        "humerus",
+        "supraspinatus",
+        "infraspinatus",
+        "teres-minor"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "id": "q-greater-tubercle",
+      "kind": "question",
+      "label": "大結節",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、後ろから。",
+      "question": "棘上筋が付くのは？",
+      "options": [
+        {
+          "id": "lesser-tubercle",
+          "label": "小結節"
+        },
+        {
+          "id": "greater-tubercle",
+          "label": "大結節"
+        },
+        {
+          "id": "medial-border-of-scapula",
+          "label": "内側縁"
+        }
+      ],
+      "answer": "greater-tubercle",
+      "why": "棘上筋は、大結節のいちばん上に付きます。",
+      "wrong": "小結節に付くのは、肩甲下筋です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "supraspinatus"
+      ],
+      "together": [
+        "humerus",
+        "supraspinatus"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "id": "f-cuff",
+      "kind": "question",
+      "label": "腱板の4つの筋",
+      "title": "考えてみよう",
+      "cue": "右肩を、後ろから。",
+      "question": "腱板の筋でないのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "小円筋"
+        },
+        {
+          "id": "b",
+          "label": "棘下筋"
+        },
+        {
+          "id": "c",
+          "label": "大円筋"
+        }
+      ],
+      "answer": "c",
+      "why": "腱板は、棘上筋・棘下筋・小円筋・肩甲下筋です。大円筋は、小結節稜に付きます。",
+      "wrong": "小円筋は、大結節の下の方に付く、腱板の筋です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "together": [
+        "humerus",
+        "supraspinatus",
+        "infraspinatus",
+        "teres-minor"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "coracoid-process",
+      "kind": "landmark",
+      "targetId": "coracoid-process",
+      "title": "烏口突起の、3つの筋",
+      "cue": "「烏口突起」には、小胸筋・烏口腕筋・上腕二頭筋短頭が付きます。",
+      "memo": "小胸筋は肋骨へ、あとの2つは腕へ。",
+      "view": "front",
+      "words": [
+        "pectoralis-minor",
+        "coracobrachialis",
+        "short-head-of-biceps-brachii"
+      ],
+      "glow": [
+        "pectoralis-minor",
+        "coracobrachialis",
+        "short-head-of-biceps-brachii",
+        "coracoid-process"
+      ],
+      "together": [
+        "humerus",
+        "radius",
+        "ulna",
+        "ribs",
+        "pectoralis-minor",
+        "coracobrachialis",
+        "short-head-of-biceps-brachii"
+      ],
+      "focus": [
+        "coracobrachialis",
+        "pectoralis-minor"
+      ]
+    },
+    {
+      "id": "q-coracoid-process",
+      "kind": "question",
+      "label": "烏口突起",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、前から。",
+      "question": "小胸筋が付くのは？",
+      "options": [
+        {
+          "id": "acromion",
+          "label": "肩峰"
+        },
+        {
+          "id": "coracoid-process",
+          "label": "烏口突起"
+        },
+        {
+          "id": "lesser-tubercle",
+          "label": "小結節"
+        }
+      ],
+      "answer": "coracoid-process",
+      "why": "小胸筋は、肋骨から烏口突起へ行きます。",
+      "wrong": "肩峰は、肩のいちばん上の、平たい所です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "pectoralis-minor"
+      ],
+      "together": [
+        "humerus",
+        "ribs",
+        "pectoralis-minor"
+      ],
+      "focus": [
+        "coracobrachialis",
+        "pectoralis-minor"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "medial-border-of-scapula",
+      "kind": "landmark",
+      "targetId": "medial-border-of-scapula",
+      "title": "内側縁を、前と後ろから引く筋",
+      "cue": "「内側縁」には、前鋸筋と、大小の菱形筋が付きます。",
+      "memo": "前鋸筋は前へ、菱形筋は背骨へ引きます。",
+      "more": [
+        "腕立て伏せの終わりに、肩甲骨を前へ押し出すのが前鋸筋です。"
+      ],
+      "view": "back",
+      "words": [
+        "serratus-anterior",
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "glow": [
+        "serratus-anterior",
+        "rhomboid-major",
+        "rhomboid-minor",
+        "medial-border-of-scapula"
+      ],
+      "together": [
+        "ribs",
+        "thoracic-vertebrae",
+        "cervical-vertebrae",
+        "serratus-anterior",
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "focus": [
+        "scapula",
+        "rhomboid-major"
+      ]
+    },
+    {
+      "id": "q-medial-border-of-scapula",
+      "kind": "question",
+      "label": "内側縁",
+      "title": "すぐに思い出す",
+      "cue": "背中を、右後ろから。",
+      "question": "菱形筋が付くのは？",
+      "options": [
+        {
+          "id": "lateral-border-of-scapula",
+          "label": "外側縁"
+        },
+        {
+          "id": "medial-border-of-scapula",
+          "label": "内側縁"
+        },
+        {
+          "id": "superior-angle-of-scapula",
+          "label": "上角"
+        }
+      ],
+      "answer": "medial-border-of-scapula",
+      "why": "背骨から来る菱形筋は、近い方の内側縁に付きます。",
+      "wrong": "外側縁は、わきの下の側のふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "together": [
+        "thoracic-vertebrae",
+        "cervical-vertebrae",
+        "ribs",
+        "rhomboid-major",
+        "rhomboid-minor"
+      ],
+      "focus": [
+        "scapula",
+        "rhomboid-major"
+      ]
+    },
+    {
+      "id": "f-wing",
+      "kind": "question",
+      "label": "前鋸筋",
+      "title": "考えてみよう",
+      "cue": "背中を、後ろから見ています。",
+      "question": "働かないと、内側縁が浮く筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "棘上筋"
+        },
+        {
+          "id": "b",
+          "label": "前鋸筋"
+        },
+        {
+          "id": "c",
+          "label": "小胸筋"
+        }
+      ],
+      "answer": "b",
+      "why": "前鋸筋は、肩甲骨を肋骨へ押さえます。働かないと、羽のように浮きます（翼状肩甲）。",
+      "wrong": "棘上筋は、腕を横へ上げはじめる筋です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "together": [
+        "ribs",
+        "thoracic-vertebrae",
+        "serratus-anterior"
+      ],
+      "focus": [
+        "scapula",
+        "rhomboid-major"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "小結節に肩甲下筋、大結節に棘上筋・棘下筋・小円筋。烏口突起に小胸筋など3つ、内側縁に前鋸筋と菱形筋。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lesser-tubercle",
+        "greater-tubercle",
+        "coracoid-process",
+        "medial-border-of-scapula"
+      ],
+      "together": [
+        "humerus"
+      ],
+      "focus": [
+        "subscapularis",
+        "supraspinatus"
+      ]
+    }
+  ],
+  "checks": []
+}

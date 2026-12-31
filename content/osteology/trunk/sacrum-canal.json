@@ -1,0 +1,360 @@
+{
+  "id": "sacrum-canal",
+  "revision": 1,
+  "boneId": "sacrum",
+  "title": "仙骨の中を通る管と、後ろの孔",
+  "minutes": 6,
+  "summary": "仙骨管・後仙骨孔・仙骨裂孔",
+  "goal": "脊柱管が仙骨の中でどう続き、どこで開くかが分かる",
+  "targetIds": [
+    "sacral-canal",
+    "posterior-sacral-foramina",
+    "sacral-hiatus"
+  ],
+  "contextIds": [
+    "sacrum",
+    "sacral-cornu",
+    "anterior-sacral-foramina",
+    "apex-of-sacrum"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：尾骨角",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
+        },
+        {
+          "id": "apex-of-sacrum",
+          "label": "仙骨尖"
+        },
+        {
+          "id": "coccygeal-cornu",
+          "label": "尾骨角"
+        }
+      ],
+      "answer": "coccygeal-cornu",
+      "why": "尾骨の上の、2本のつのが、尾骨角です。",
+      "wrong": "仙骨尖は、仙骨の、下の端です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "coccygeal-cornu"
+      ],
+      "bone": "coccyx"
+    },
+    {
+      "id": "sacral-canal",
+      "kind": "landmark",
+      "targetId": "sacral-canal",
+      "title": "目印1　仙骨管",
+      "cue": "仙骨の中を縦に通るトンネルが「仙骨管」です。背骨の脊柱管の、続きです。",
+      "memo": "仙骨の中の管だから、仙骨管。",
+      "more": [
+        "脊髄はここまで届きません。中を通るのは、神経の束（馬尾）の続きです。"
+      ],
+      "scope": "single",
+      "view": "topBack",
+      "glow": [
+        "sacral-canal"
+      ]
+    },
+    {
+      "id": "posterior-sacral-foramina",
+      "kind": "landmark",
+      "targetId": "posterior-sacral-foramina",
+      "title": "目印2　後仙骨孔",
+      "cue": "仙骨の後ろに、左右4つずつ並ぶ孔が「後仙骨孔」です。神経の、後ろの枝が出ます。",
+      "memo": "前の面の前仙骨孔と、背中合わせです。",
+      "more": [
+        "前仙骨孔からは、太い前の枝が出て、脚へ行く坐骨神経などになります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "q-sacral-canal",
+      "kind": "question",
+      "label": "仙骨管",
+      "title": "すぐに思い出す",
+      "cue": "前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
+        },
+        {
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
+        }
+      ],
+      "answer": "sacral-canal",
+      "why": "仙骨の中を縦に通る、トンネルが、仙骨管です。",
+      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "sacral-canal"
+      ]
+    },
+    {
+      "id": "q-posterior-sacral-foramina",
+      "kind": "question",
+      "label": "後仙骨孔",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
+        },
+        {
+          "id": "anterior-sacral-foramina",
+          "label": "前仙骨孔"
+        },
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        }
+      ],
+      "answer": "posterior-sacral-foramina",
+      "why": "仙骨の後ろに、左右4つずつ並ぶ孔が、後仙骨孔です。",
+      "wrong": "仙骨管は、仙骨の中を縦に通る、トンネルです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "posterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "f-canal",
+      "kind": "question",
+      "label": "仙骨管の上",
+      "title": "考えてみよう",
+      "cue": "仙骨を、前の上から。",
+      "question": "仙骨管は、上で何につながる？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎間孔"
+        },
+        {
+          "id": "b",
+          "label": "脊柱管"
+        },
+        {
+          "id": "c",
+          "label": "骨髄腔"
+        }
+      ],
+      "answer": "b",
+      "why": "椎孔がつながった脊柱管が、そのまま仙骨管になります。",
+      "wrong": "椎間孔は、椎骨と椎骨の間の、横の出口です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "sacral-canal"
+      ]
+    },
+    {
+      "id": "sacral-hiatus",
+      "kind": "landmark",
+      "targetId": "sacral-hiatus",
+      "title": "目印3　仙骨裂孔",
+      "cue": "仙骨管の下の出口が「仙骨裂孔」です。いちばん下の椎弓が、閉じずに残った所です。",
+      "memo": "裂けたように開くので、裂孔。",
+      "more": [
+        "両わきの仙骨角を目印に、ここから麻酔の薬を入れることがあります。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "f-branch",
+      "kind": "question",
+      "label": "後仙骨孔の神経",
+      "title": "考えてみよう",
+      "cue": "仙骨を、後ろから見ています。",
+      "question": "ここから出る枝は、どこへ行く？",
+      "options": [
+        {
+          "id": "a",
+          "label": "足の裏"
+        },
+        {
+          "id": "b",
+          "label": "ひざの前"
+        },
+        {
+          "id": "c",
+          "label": "おしり"
+        }
+      ],
+      "answer": "c",
+      "why": "背中の下の筋と、おしりの皮膚へ行く、短い枝です。",
+      "wrong": "足の裏へ行くのは、前の太い枝の続きです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-sacral-foramina"
+      ]
+    },
+    {
+      "id": "q-sacral-hiatus",
+      "kind": "question",
+      "label": "仙骨裂孔",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "sacral-hiatus",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
+        }
+      ],
+      "answer": "sacral-hiatus",
+      "why": "仙骨管の、下の出口が、仙骨裂孔です。",
+      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
+      "glow": [
+        "sacral-hiatus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "name-sacral-canal",
+        "find-posterior-sacral-foramina",
+        "find-sacral-hiatus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "脊柱管は仙骨管に続き、仙骨裂孔で開く。後ろの4対の後仙骨孔から、神経の後ろの枝が出る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "sacral-canal",
+        "posterior-sacral-foramina",
+        "sacral-hiatus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-sacral-canal",
+      "kind": "locate",
+      "targetId": "sacral-canal",
+      "view": "above",
+      "practiceViews": [
+        "back"
+      ],
+      "closeUp": [
+        "sacral-canal"
+      ],
+      "hint": "光っているのは、仙骨の中を縦に通る、トンネルです。",
+      "feedback": "仙骨の中を縦に通る、トンネルが、仙骨管です。",
+      "choices": [
+        "sacral-hiatus",
+        "sacral-canal",
+        "posterior-sacral-foramina"
+      ],
+      "confusions": {
+        "sacral-hiatus": "仙骨裂孔は、仙骨管の、下の出口です。光っているのは、仙骨管です。",
+        "posterior-sacral-foramina": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。光っているのは、仙骨管です。"
+      },
+      "generic": "仙骨管は、仙骨の中を縦に通る、トンネルです。"
+    },
+    {
+      "id": "find-posterior-sacral-foramina",
+      "kind": "point",
+      "targetId": "posterior-sacral-foramina",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+      "feedback": "仙骨の後ろに、左右4つずつ並ぶ孔が、後仙骨孔です。",
+      "confusions": {
+        "sacral-canal": "そこは仙骨管です。後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
+        "sacral-hiatus": "そこは仙骨裂孔です。後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。"
+      },
+      "generic": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。"
+    },
+    {
+      "id": "find-sacral-hiatus",
+      "kind": "point",
+      "targetId": "sacral-hiatus",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
+      "hint": "さがすのは、仙骨管の、下の出口です。",
+      "feedback": "仙骨管の、下の出口が、仙骨裂孔です。",
+      "confusions": {
+        "sacral-canal": "そこは仙骨管です。仙骨裂孔は、仙骨管の、下の出口です。",
+        "posterior-sacral-foramina": "そこは後仙骨孔です。仙骨裂孔は、仙骨管の、下の出口です。"
+      },
+      "generic": "仙骨裂孔は、仙骨管の、下の出口です。"
+    }
+  ]
+}

@@ -28,29 +28,38 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：長腓骨筋腱溝",
+      "label": "前回：果溝",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "fibular-trochlea",
-          "label": "腓骨筋滑車"
+          "id": "medial-crest-of-fibula",
+          "label": "内側稜"
         },
         {
-          "id": "groove-for-fibularis-longus",
-          "label": "長腓骨筋腱溝"
+          "id": "articular-facet-of-medial-malleolus",
+          "label": "内果関節面"
+        },
+        {
+          "id": "malleolar-groove-of-tibia",
+          "label": "果溝"
         }
       ],
-      "answer": "groove-for-fibularis-longus",
-      "why": "立方骨の裏の、ななめのみぞが、長腓骨筋腱溝です。",
-      "wrong": "腓骨筋滑車は、踵骨の外側の、小さな高まりです。",
+      "answer": "malleolar-groove-of-tibia",
+      "why": "内くるぶしの後ろの、浅いみぞが、果溝です。",
+      "wrong": "内側稜は、腓骨の後ろの面を、縦に走る稜です。",
       "scope": "single",
-      "view": "frontLeft",
-      "glow": [
-        "groove-for-fibularis-longus"
+      "view": "back",
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
       ],
-      "bone": "cuboid"
+      "glow": [
+        "malleolar-groove-of-tibia"
+      ]
     },
     {
       "id": "count",
@@ -200,9 +209,9 @@
     {
       "id": "fontanelle",
       "kind": "shape",
-      "title": "赤ちゃんの、やわらかい所",
+      "title": "赤ちゃんの「大泉門」（anterior fontanelle）",
       "cue": "生まれたとき、ブレグマの所はまだ膜で、ひし形の「大泉門」です。1歳半から2歳ごろに閉じます。",
-      "memo": "ラムダの所は、三角の小泉門です。",
+      "memo": "ラムダの所は、三角の小泉門（posterior fontanelle）です。",
       "more": [
         "お産のとき、頭の骨は少し重なって産道を通ります。泉門があると、生まれたあとも脳が大きくなれます。",
         "小泉門は、生後まもなくから3か月ごろまでに閉じます。"
@@ -243,6 +252,36 @@
       "glow": [
         "coronal-suture",
         "sagittal-suture"
+      ]
+    },
+    {
+      "id": "f-fontanelle-name",
+      "kind": "question",
+      "label": "小泉門",
+      "title": "考えてみよう",
+      "cue": "頭蓋を、後ろから見ています。",
+      "question": "ラムダにあった、三角の膜の所は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "大泉門"
+        },
+        {
+          "id": "b",
+          "label": "小泉門"
+        },
+        {
+          "id": "c",
+          "label": "冠状縫合"
+        }
+      ],
+      "answer": "b",
+      "why": "後ろのラムダの所が小泉門、前のブレグマの所が大泉門です。",
+      "wrong": "大泉門は、前のひし形の方です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lambdoid-suture"
       ]
     },
     {

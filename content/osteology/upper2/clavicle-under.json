@@ -20,27 +20,36 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：外側部",
+      "label": "前回：仙骨裂孔",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "transverse-ridges-of-sacrum",
-          "label": "横線"
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
         },
         {
-          "id": "lateral-part-of-sacrum",
-          "label": "外側部"
+          "id": "sacral-hiatus",
+          "label": "仙骨裂孔"
+        },
+        {
+          "id": "sacral-canal",
+          "label": "仙骨管"
         }
       ],
-      "answer": "lateral-part-of-sacrum",
-      "why": "前仙骨孔より、外側の部分が、外側部です。",
-      "wrong": "横線は、前の面を横に走る、4本の線です。",
+      "answer": "sacral-hiatus",
+      "why": "仙骨管の、下の出口が、仙骨裂孔です。",
+      "wrong": "後仙骨孔は、仙骨の後ろに、左右4つずつ並ぶ孔です。",
       "scope": "single",
-      "view": "below",
+      "view": "backRight",
+      "closeUp": [
+        "sacral-hiatus",
+        "sacral-cornu",
+        "apex-of-sacrum"
+      ],
       "glow": [
-        "lateral-part-of-sacrum"
+        "sacral-hiatus"
       ],
       "bone": "sacrum"
     },

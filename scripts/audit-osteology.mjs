@@ -559,8 +559,8 @@ export function audit(data = loadData()) {
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
     // 全身をめぐるレッスンの目次の names は、本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）
     const names = [...new Set(lesson.steps.flatMap((s) => [...(s.names ?? []), ...(s.pair ?? []).map((side) => side.termId)]))];
-    // 関節と靱帯のレッスンは目印（targetIds）が無いので、教える語を目次の names に書いて探せるようにする
-    if (entry.region === "med-joints") {
+    // 関節と靱帯・筋の付く所のレッスンは目印（targetIds）が無いので、教える語を目次の names に書いて探せるようにする
+    if (entry.region === "med-joints" || (lesson.primer && entry.names)) {
       const joints = [...new Set(lesson.steps.flatMap((s) => [...(s.kind === "landmark" ? [s.targetId] : []), ...(s.words ?? [])]))];
       if (JSON.stringify(entry.names ?? []) !== JSON.stringify(joints)) errors.push(`${entry.id}: 目次の names が本体で教える語と違う`);
     }

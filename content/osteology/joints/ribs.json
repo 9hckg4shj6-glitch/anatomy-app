@@ -1,0 +1,349 @@
+{
+  "id": "joint-ribs",
+  "primer": true,
+  "bones": [
+    "sternum"
+  ],
+  "revision": 1,
+  "boneId": "sixth-thoracic-vertebra",
+  "title": "胸の関節と、息をするしくみ",
+  "minutes": 6,
+  "summary": "肋骨頭関節・肋横突関節・胸鎖関節",
+  "goal": "肋骨が背骨のどこで動き、息をすると胸がどう広がるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "sixth-thoracic-vertebra",
+    "fifth-thoracic-vertebra",
+    "sixth-rib",
+    "head-of-rib",
+    "tubercle-of-rib",
+    "superior-costal-facet",
+    "transverse-costal-facet",
+    "joint-of-head-of-rib",
+    "costotransverse-joint",
+    "sternoclavicular-joint",
+    "sternum",
+    "clavicle",
+    "ribs"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：項靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "axis",
+          "label": "軸椎"
+        },
+        {
+          "id": "nuchal-ligament",
+          "label": "項靱帯"
+        },
+        {
+          "id": "atlas",
+          "label": "環椎"
+        }
+      ],
+      "answer": "nuchal-ligament",
+      "why": "うなじのまん中に張るので、項靱帯です。",
+      "wrong": "環椎と軸椎は、首の上の2つの骨です。",
+      "view": "backRight",
+      "glow": [
+        "nuchal-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "bone": "cervical-vertebrae",
+      "together": [
+        "occipital-bone",
+        "nuchal-ligament"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "joint-of-head-of-rib",
+      "kind": "landmark",
+      "targetId": "joint-of-head-of-rib",
+      "title": "肋骨頭関節",
+      "cue": "肋骨の頭と、椎体の横のくぼみの関節が「肋骨頭関節」です。",
+      "memo": "肋骨頭がつくるから、肋骨頭関節。",
+      "view": "right",
+      "glow": [
+        "head-of-rib",
+        "superior-costal-facet"
+      ],
+      "together": [
+        "fifth-thoracic-vertebra",
+        "sixth-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra",
+        "fifth-thoracic-vertebra"
+      ],
+      "more": [
+        "第6肋骨の頭は、第5と第6胸椎の両方と向き合います。",
+        "第1・第11・第12肋骨は、1つの椎体だけと向き合います。"
+      ]
+    },
+    {
+      "scope": "single",
+      "id": "costotransverse-joint",
+      "kind": "landmark",
+      "targetId": "costotransverse-joint",
+      "title": "肋横突関節",
+      "cue": "肋骨結節と、横突起の先の関節が「肋横突関節」です。",
+      "memo": "肋骨と横突起で、肋横突関節。",
+      "view": "backRight",
+      "glow": [
+        "tubercle-of-rib",
+        "transverse-costal-facet"
+      ],
+      "together": [
+        "fifth-thoracic-vertebra",
+        "sixth-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra",
+        "fifth-thoracic-vertebra"
+      ],
+      "more": [
+        "第11・第12肋骨には、この関節がありません。だから、よく動きます。"
+      ]
+    },
+    {
+      "id": "q-joint-of-head-of-rib",
+      "kind": "question",
+      "label": "肋骨頭関節",
+      "title": "すぐに思い出す",
+      "cue": "右の前から見ています。",
+      "question": "光っている関節の名前は？",
+      "options": [
+        {
+          "id": "costotransverse-joint",
+          "label": "肋横突関節"
+        },
+        {
+          "id": "joint-of-head-of-rib",
+          "label": "肋骨頭関節"
+        }
+      ],
+      "answer": "joint-of-head-of-rib",
+      "why": "肋骨頭と椎体の間なので、肋骨頭関節です。",
+      "wrong": "肋横突関節は、横突起の先の関節です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "head-of-rib",
+        "superior-costal-facet"
+      ],
+      "together": [
+        "fifth-thoracic-vertebra",
+        "sixth-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra",
+        "fifth-thoracic-vertebra"
+      ]
+    },
+    {
+      "id": "q-costotransverse-joint",
+      "kind": "question",
+      "label": "肋横突関節",
+      "title": "すぐに思い出す",
+      "cue": "右の後ろから見ています。",
+      "question": "光っている関節の名前は？",
+      "options": [
+        {
+          "id": "joint-of-head-of-rib",
+          "label": "肋骨頭関節"
+        },
+        {
+          "id": "costotransverse-joint",
+          "label": "肋横突関節"
+        }
+      ],
+      "answer": "costotransverse-joint",
+      "why": "肋骨と横突起の間なので、肋横突関節です。",
+      "wrong": "肋骨頭関節は、椎体の横の関節です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "tubercle-of-rib",
+        "transverse-costal-facet"
+      ],
+      "together": [
+        "fifth-thoracic-vertebra",
+        "sixth-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra",
+        "fifth-thoracic-vertebra"
+      ]
+    },
+    {
+      "scope": "whole",
+      "id": "breath",
+      "kind": "shape",
+      "title": "息を吸うと、肋骨が上がる",
+      "cue": "息を吸うと、この2つの関節を軸に肋骨が回ります。前の端が上がり、胸が前と横へ広がります。",
+      "memo": "バケツの取っ手を、持ち上げる動きです。",
+      "touch": "わき腹に手を当てて、大きく息を吸いましょう。",
+      "frame": "upper",
+      "view": "frontRight",
+      "glow": [
+        "ribs",
+        "sternum"
+      ]
+    },
+    {
+      "id": "f-breath",
+      "kind": "question",
+      "label": "息を吸うとき",
+      "title": "考えてみよう",
+      "cue": "体を、右の前から。",
+      "question": "息を吸うと、肋骨の前の端は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "下がる"
+        },
+        {
+          "id": "b",
+          "label": "上がる"
+        },
+        {
+          "id": "c",
+          "label": "動かない"
+        }
+      ],
+      "answer": "b",
+      "why": "前の端が上がり、胸が広がって、空気が入ります。",
+      "wrong": "下がるのは、息をはくときです。",
+      "scope": "whole",
+      "view": "frontRight",
+      "glow": [
+        "ribs"
+      ],
+      "frame": "upper"
+    },
+    {
+      "scope": "single",
+      "id": "sternoclavicular-joint",
+      "kind": "landmark",
+      "targetId": "sternoclavicular-joint",
+      "title": "胸鎖関節",
+      "cue": "胸骨と、鎖骨の内の端の関節が「胸鎖関節」です。",
+      "memo": "胸骨と鎖骨で、胸鎖関節。",
+      "view": "front",
+      "glow": [
+        "sternoclavicular-joint"
+      ],
+      "bone": "sternum",
+      "together": [
+        "clavicle",
+        "sternoclavicular-joint"
+      ],
+      "focus": [
+        "sternoclavicular-joint"
+      ],
+      "zoom": 1.6,
+      "touch": "のどの下のくぼみの横で、鎖骨の端をさわりましょう。肩を上げると動きます。",
+      "more": [
+        "腕の骨と胴体の骨を、直につなぐただ1つの関節です。間に、関節円板がはさまります。"
+      ]
+    },
+    {
+      "id": "q-sternoclavicular-joint",
+      "kind": "question",
+      "label": "胸鎖関節",
+      "title": "すぐに思い出す",
+      "cue": "胸骨を、右の前から。",
+      "question": "光っている関節の名前は？",
+      "options": [
+        {
+          "id": "acromioclavicular-joint",
+          "label": "肩鎖関節"
+        },
+        {
+          "id": "sternoclavicular-joint",
+          "label": "胸鎖関節"
+        },
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "sternoclavicular-joint",
+      "why": "胸骨と鎖骨のつなぎ目なので、胸鎖関節です。",
+      "wrong": "肩鎖関節は、鎖骨の反対の端の関節です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "sternoclavicular-joint"
+      ],
+      "bone": "sternum",
+      "together": [
+        "clavicle",
+        "sternoclavicular-joint"
+      ],
+      "focus": [
+        "sternoclavicular-joint"
+      ],
+      "zoom": 1.6
+    },
+    {
+      "id": "f-floating",
+      "kind": "question",
+      "label": "第12肋骨",
+      "title": "考えてみよう",
+      "cue": "背骨と肋骨を、後ろから。",
+      "question": "第12肋骨に無い関節は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋骨頭関節"
+        },
+        {
+          "id": "b",
+          "label": "肋横突関節"
+        }
+      ],
+      "answer": "b",
+      "why": "第11・第12肋骨は、椎体とだけ関節します。",
+      "wrong": "肋骨頭関節は、12対すべてにあります。",
+      "scope": "whole",
+      "view": "back",
+      "glow": [
+        "twelfth-rib"
+      ],
+      "frame": "upper"
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肋骨は、肋骨頭関節と肋横突関節の2か所で動く。息を吸うと前の端が上がる。鎖骨は胸鎖関節で胸骨へ。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "head-of-rib",
+        "tubercle-of-rib"
+      ],
+      "together": [
+        "fifth-thoracic-vertebra",
+        "sixth-rib"
+      ],
+      "focus": [
+        "sixth-thoracic-vertebra",
+        "fifth-thoracic-vertebra"
+      ]
+    }
+  ],
+  "checks": []
+}

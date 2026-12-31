@@ -1,0 +1,427 @@
+{
+  "id": "leg-borders",
+  "bones": [
+    "tibia"
+  ],
+  "revision": 1,
+  "boneId": "fibula",
+  "title": "腓骨のふちと、内くるぶしのみぞ",
+  "minutes": 6,
+  "summary": "腓骨の前縁・後縁・内側稜と、脛骨の果溝",
+  "goal": "細い腓骨のふちが、どの筋の間を分けるかが分かる",
+  "targetIds": [
+    "anterior-border-of-fibula",
+    "posterior-border-of-fibula",
+    "medial-crest-of-fibula",
+    "malleolar-groove-of-tibia"
+  ],
+  "contextIds": [
+    "fibula",
+    "tibia",
+    "interosseous-border-of-fibula",
+    "medial-malleolus",
+    "malleolar-groove-of-fibula"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側上顆",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-epicondyle-of-femur",
+          "label": "外側上顆"
+        },
+        {
+          "id": "medial-epicondyle-of-femur",
+          "label": "内側上顆"
+        }
+      ],
+      "answer": "lateral-epicondyle-of-femur",
+      "why": "外側顆の横の、いちばん出た所が、外側上顆です。",
+      "wrong": "内側上顆は、内側顆の横の、いちばん出た所です。",
+      "scope": "single",
+      "view": "backRight",
+      "closeUp": [
+        "medial-condyle-of-femur",
+        "lateral-condyle-of-femur",
+        "medial-epicondyle-of-femur",
+        "lateral-epicondyle-of-femur"
+      ],
+      "glow": [
+        "lateral-epicondyle-of-femur"
+      ],
+      "bone": "femur"
+    },
+    {
+      "id": "anterior-border-of-fibula",
+      "kind": "landmark",
+      "targetId": "anterior-border-of-fibula",
+      "title": "目印1　前縁",
+      "cue": "腓骨の前の、いちばん鋭いふちが「前縁」です。前の筋と、外側の筋を分けます。",
+      "memo": "前は鋭い、と覚えます。",
+      "more": [
+        "下の端は二またに分かれて、外くるぶしの上の三角の面を囲みます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-border-of-fibula"
+      ]
+    },
+    {
+      "id": "posterior-border-of-fibula",
+      "kind": "landmark",
+      "targetId": "posterior-border-of-fibula",
+      "title": "目印2　後縁",
+      "cue": "後ろの外側の、にぶいふちが「後縁」です。外側の筋と、後ろの筋を分けます。",
+      "memo": "前縁は鋭く、後縁はにぶい。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "posterior-border-of-fibula"
+      ]
+    },
+    {
+      "id": "q-anterior-border-of-fibula",
+      "kind": "question",
+      "label": "前縁",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-border-of-fibula",
+          "label": "前縁"
+        },
+        {
+          "id": "posterior-border-of-fibula",
+          "label": "後縁"
+        },
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        }
+      ],
+      "answer": "anterior-border-of-fibula",
+      "why": "腓骨の前の、鋭いふちが、前縁です。",
+      "wrong": "後縁は、腓骨の後ろの、にぶいふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "anterior-border-of-fibula"
+      ]
+    },
+    {
+      "id": "q-posterior-border-of-fibula",
+      "kind": "question",
+      "label": "後縁",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        },
+        {
+          "id": "anterior-border-of-fibula",
+          "label": "前縁"
+        },
+        {
+          "id": "posterior-border-of-fibula",
+          "label": "後縁"
+        }
+      ],
+      "answer": "posterior-border-of-fibula",
+      "why": "腓骨の後ろの、にぶいふちが、後縁です。",
+      "wrong": "前縁は、腓骨の前の、鋭いふちです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-border-of-fibula"
+      ]
+    },
+    {
+      "id": "f-membrane",
+      "kind": "question",
+      "label": "骨間縁",
+      "title": "考えてみよう",
+      "cue": "腓骨を、前から見ています。",
+      "question": "骨間膜が張る、腓骨のふちは？",
+      "options": [
+        {
+          "id": "posterior-border-of-fibula",
+          "label": "後縁"
+        },
+        {
+          "id": "interosseous-border-of-fibula",
+          "label": "骨間縁"
+        },
+        {
+          "id": "anterior-border-of-fibula",
+          "label": "前縁"
+        }
+      ],
+      "answer": "interosseous-border-of-fibula",
+      "why": "脛骨の方を向く骨間縁に、骨間膜が張ります。",
+      "wrong": "後縁は、後ろのにぶいふちです。",
+      "scope": "single",
+      "view": "front",
+      "glow": []
+    },
+    {
+      "id": "medial-crest-of-fibula",
+      "kind": "landmark",
+      "targetId": "medial-crest-of-fibula",
+      "title": "目印3　内側稜",
+      "cue": "後ろの面を縦に走る稜が「内側稜」です。後脛骨筋と長母趾屈筋の間を分けます。",
+      "memo": "ふちではなく、面の中のすじなので、稜。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "medial-crest-of-fibula"
+      ]
+    },
+    {
+      "id": "malleolar-groove-of-tibia",
+      "kind": "landmark",
+      "targetId": "malleolar-groove-of-tibia",
+      "title": "目印4　果溝",
+      "cue": "内くるぶしの後ろの、浅いみぞが「果溝」です。後脛骨筋と長趾屈筋の腱が通ります。",
+      "memo": "外くるぶしの果溝は、腓骨筋の腱でした。",
+      "scope": "single",
+      "view": "backLeft",
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "glow": [
+        "malleolar-groove-of-tibia"
+      ]
+    },
+    {
+      "id": "q-medial-crest-of-fibula",
+      "kind": "question",
+      "label": "内側稜",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-crest-of-fibula",
+          "label": "内側稜"
+        },
+        {
+          "id": "posterior-border-of-fibula",
+          "label": "後縁"
+        },
+        {
+          "id": "anterior-border-of-fibula",
+          "label": "前縁"
+        }
+      ],
+      "answer": "medial-crest-of-fibula",
+      "why": "腓骨の後ろの面を、縦に走る稜が、内側稜です。",
+      "wrong": "後縁は、腓骨の後ろの、にぶいふちです。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "medial-crest-of-fibula"
+      ]
+    },
+    {
+      "id": "q-malleolar-groove-of-tibia",
+      "kind": "question",
+      "label": "果溝",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-crest-of-fibula",
+          "label": "内側稜"
+        },
+        {
+          "id": "articular-facet-of-medial-malleolus",
+          "label": "内果関節面"
+        },
+        {
+          "id": "malleolar-groove-of-tibia",
+          "label": "果溝"
+        }
+      ],
+      "answer": "malleolar-groove-of-tibia",
+      "why": "内くるぶしの後ろの、浅いみぞが、果溝です。",
+      "wrong": "内側稜は、腓骨の後ろの面を、縦に走る稜です。",
+      "scope": "single",
+      "view": "back",
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "glow": [
+        "malleolar-groove-of-tibia"
+      ]
+    },
+    {
+      "id": "f-tendon",
+      "kind": "question",
+      "label": "内くるぶしの後ろの腱",
+      "title": "考えてみよう",
+      "cue": "脛骨を、内側の後ろから。",
+      "question": "このみぞを、腱が通る筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後脛骨筋"
+        },
+        {
+          "id": "b",
+          "label": "前脛骨筋"
+        },
+        {
+          "id": "c",
+          "label": "長腓骨筋"
+        }
+      ],
+      "answer": "a",
+      "why": "後脛骨筋と長趾屈筋の腱が、足の裏へ回ります。",
+      "wrong": "長腓骨筋の腱は、外くるぶしの後ろを通ります。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "malleolar-groove-of-tibia"
+      ],
+      "bone": "tibia",
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "checks": [
+        "find-anterior-border-of-fibula",
+        "find-posterior-border-of-fibula",
+        "name-medial-crest-of-fibula",
+        "find-malleolar-groove-of-tibia"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "前縁は鋭く、後縁はにぶい。内側稜が後ろの深い筋を分ける。内くるぶしの後ろの果溝を、後脛骨筋の腱が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "anterior-border-of-fibula",
+        "posterior-border-of-fibula",
+        "medial-crest-of-fibula"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-border-of-fibula",
+      "kind": "point",
+      "targetId": "anterior-border-of-fibula",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腓骨の前の、鋭いふちです。",
+      "feedback": "腓骨の前の、鋭いふちが、前縁です。",
+      "confusions": {
+        "posterior-border-of-fibula": "そこは後縁です。前縁は、腓骨の前の、鋭いふちです。",
+        "medial-crest-of-fibula": "そこは内側稜です。前縁は、腓骨の前の、鋭いふちです。",
+        "malleolar-groove-of-tibia": "そこは果溝です。前縁は、腓骨の前の、鋭いふちです。"
+      },
+      "generic": "前縁は、腓骨の前の、鋭いふちです。"
+    },
+    {
+      "id": "find-posterior-border-of-fibula",
+      "kind": "point",
+      "targetId": "posterior-border-of-fibula",
+      "view": "back",
+      "practiceViews": [
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腓骨の後ろの、にぶいふちです。",
+      "feedback": "腓骨の後ろの、にぶいふちが、後縁です。",
+      "confusions": {
+        "anterior-border-of-fibula": "そこは前縁です。後縁は、腓骨の後ろの、にぶいふちです。",
+        "medial-crest-of-fibula": "そこは内側稜です。後縁は、腓骨の後ろの、にぶいふちです。",
+        "malleolar-groove-of-tibia": "そこは果溝です。後縁は、腓骨の後ろの、にぶいふちです。"
+      },
+      "generic": "後縁は、腓骨の後ろの、にぶいふちです。"
+    },
+    {
+      "id": "name-medial-crest-of-fibula",
+      "kind": "locate",
+      "targetId": "medial-crest-of-fibula",
+      "view": "left",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "hint": "光っているのは、腓骨の後ろの面を、縦に走る稜です。",
+      "feedback": "腓骨の後ろの面を、縦に走る稜が、内側稜です。",
+      "choices": [
+        "posterior-border-of-fibula",
+        "medial-crest-of-fibula",
+        "anterior-border-of-fibula"
+      ],
+      "confusions": {
+        "posterior-border-of-fibula": "後縁は、腓骨の後ろの、にぶいふちです。光っているのは、内側稜です。",
+        "anterior-border-of-fibula": "前縁は、腓骨の前の、鋭いふちです。光っているのは、内側稜です。"
+      },
+      "generic": "内側稜は、腓骨の後ろの面を、縦に走る稜です。"
+    },
+    {
+      "id": "find-malleolar-groove-of-tibia",
+      "kind": "point",
+      "targetId": "malleolar-groove-of-tibia",
+      "view": "backLeft",
+      "practiceViews": [
+        "back",
+        "left"
+      ],
+      "closeUp": [
+        "medial-malleolus",
+        "malleolar-groove-of-tibia",
+        "articular-facet-of-medial-malleolus"
+      ],
+      "hint": "さがすのは、内くるぶしの後ろの、浅いみぞです。",
+      "feedback": "内くるぶしの後ろの、浅いみぞが、果溝です。",
+      "confusions": {
+        "anterior-border-of-fibula": "そこは前縁です。果溝は、内くるぶしの後ろの、浅いみぞです。",
+        "posterior-border-of-fibula": "そこは後縁です。果溝は、内くるぶしの後ろの、浅いみぞです。",
+        "medial-crest-of-fibula": "そこは内側稜です。果溝は、内くるぶしの後ろの、浅いみぞです。"
+      },
+      "generic": "果溝は、内くるぶしの後ろの、浅いみぞです。"
+    }
+  ]
+}

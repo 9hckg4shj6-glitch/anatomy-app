@@ -321,6 +321,36 @@
       ]
     },
     {
+      "id": "q-mental-foramen",
+      "kind": "question",
+      "label": "オトガイ孔",
+      "title": "すぐに思い出す",
+      "cue": "下顎骨を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mental-tubercle",
+          "label": "オトガイ結節"
+        },
+        {
+          "id": "mental-foramen",
+          "label": "オトガイ孔"
+        },
+        {
+          "id": "masseteric-tuberosity",
+          "label": "咬筋粗面"
+        }
+      ],
+      "answer": "mental-foramen",
+      "why": "下顎体の前の外にある孔が、オトガイ孔です。",
+      "wrong": "オトガイ結節は、下のふちの、小さな高まりです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "mental-foramen"
+      ]
+    },
+    {
       "id": "recall",
       "kind": "recall",
       "title": "探してみよう",

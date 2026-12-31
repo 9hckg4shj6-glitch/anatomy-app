@@ -22,29 +22,38 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：回内筋粗面",
+      "label": "前回：橈骨頚",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "acromial-angle",
-          "label": "肩峰角"
+          "id": "head-of-radius",
+          "label": "橈骨頭"
         },
         {
-          "id": "pronator-tuberosity",
-          "label": "回内筋粗面"
+          "id": "radial-tuberosity",
+          "label": "橈骨粗面"
+        },
+        {
+          "id": "neck-of-radius",
+          "label": "橈骨頚"
         }
       ],
-      "answer": "pronator-tuberosity",
-      "why": "橈骨の外側の、中ほどの粗面が、回内筋粗面です。",
-      "wrong": "肩峰角は、肩甲棘が肩峰へ曲がる角です。",
+      "answer": "neck-of-radius",
+      "why": "橈骨頭のすぐ下の、細い所が、橈骨頚です。",
+      "wrong": "橈骨頭は、いちばん上の、円い皿の形の所です。",
       "scope": "single",
-      "view": "backRight",
-      "glow": [
-        "pronator-tuberosity"
+      "view": "back",
+      "bone": "radius",
+      "closeUp": [
+        "head-of-radius",
+        "neck-of-radius",
+        "radial-tuberosity"
       ],
-      "bone": "radius"
+      "glow": [
+        "neck-of-radius"
+      ]
     },
     {
       "id": "ala-of-ilium",

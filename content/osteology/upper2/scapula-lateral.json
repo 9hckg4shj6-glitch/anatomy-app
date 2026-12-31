@@ -343,6 +343,40 @@
       ]
     },
     {
+      "id": "q-suprascapular-notch",
+      "kind": "question",
+      "label": "肩甲切痕",
+      "title": "すぐに思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supraglenoid-tubercle",
+          "label": "関節上結節"
+        },
+        {
+          "id": "coracoid-process",
+          "label": "烏口突起"
+        },
+        {
+          "id": "suprascapular-notch",
+          "label": "肩甲切痕"
+        }
+      ],
+      "answer": "suprascapular-notch",
+      "why": "上縁の、烏口突起の根もとの切れこみが、肩甲切痕です。",
+      "wrong": "烏口突起は、そのとなりの、前へ曲がった突起です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "suprascapular-notch"
+      ],
+      "closeUp": [
+        "suprascapular-notch",
+        "coracoid-process"
+      ]
+    },
+    {
       "id": "recall",
       "kind": "recall",
       "title": "探してみよう",

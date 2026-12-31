@@ -332,6 +332,40 @@
       ]
     },
     {
+      "id": "f-linea-name",
+      "kind": "question",
+      "label": "分界線",
+      "title": "考えてみよう",
+      "cue": "骨盤を、前の上から見ています。",
+      "question": "骨盤の入り口を、1周する線は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "弓状線"
+        },
+        {
+          "id": "b",
+          "label": "恥骨櫛"
+        },
+        {
+          "id": "c",
+          "label": "分界線"
+        }
+      ],
+      "answer": "c",
+      "why": "分界線です。上が大骨盤、下が小骨盤です。",
+      "wrong": "弓状線は、分界線のうち、腸骨の部分だけです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "promontory",
+        "arcuate-line-of-ilium",
+        "pecten-pubis",
+        "pubic-tubercle"
+      ],
+      "bone": "pelvis"
+    },
+    {
       "id": "f-lesser",
       "kind": "question",
       "label": "小骨盤",

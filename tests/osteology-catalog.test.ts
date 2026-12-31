@@ -97,13 +97,13 @@ describe("骨学の学習の教材", () => {
     expect(ids("anterior cruciate")).toEqual(["joint-knee"]);
     // 寛骨の外形は「大腿骨を受けるくぼみ」で、紹介の言葉にも当たる。肩と股の頭とくぼみは目印の大腿骨頭で
     // 全身をめぐるレッスンは、色分けして見せる骨（凡例）の名前でも出る（目次の順なので先に）
-    expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "hip-outer", "compare-joints", "hip-socket", "femur-line", "femur-muscles", "knee-back-lines", "joint-hip"]);
-    expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "compare-joints", "femur-line", "femur-muscles", "knee-back-lines", "joint-hip"]);
+    expect(ids("大腿骨")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "hip-outer", "compare-joints", "hip-socket", "femur-line", "femur-muscles", "knee-back-lines", "knee-epicondyles", "joint-hip"]);
+    expect(ids("femur")).toEqual(["first-leg", "first-review", "lower-limb", "leg-review", "limbs-compare", "review-all", "bone-joints", "words-ends", "femur-upper", "femur-lower", "compare-joints", "femur-line", "femur-muscles", "knee-back-lines", "knee-epicondyles", "joint-hip"]);
     expect(ids("舟状骨")).toEqual(["hand-near", "hand", "arm-review", "foot-back", "foot", "leg-review", "hand-landmarks", "foot-edges", "carpal-tunnel"]);
     expect(ids("navicular")).toEqual(["foot-back", "foot", "leg-review", "foot-edges", "joint-arch"]);
     // ことばのレッスンは字・目印の名前で出る。例に使う骨の名前（上腕骨）では出ない
     expect(ids("切痕")).toEqual(["words-hollows", "spine-arch", "sternum-marks", "forearm-turn", "hip-rami", "hip-socket", "tibia-shaft", "jaw-joint"]);
-    expect(ids("上後腸骨棘")).toEqual(["words-read"]);
+    expect(ids("上後腸骨棘")).toEqual(["words-read", "hip-spines"]);
     expect(ids("上腕骨").filter((id) => id.startsWith("words"))).toEqual([]);
     expect(ids("寛骨臼")).toEqual(["bone-joints", "hip-outer", "compare-joints", "hip-socket"]);
     expect(ids("存在しない骨")).toEqual([]);

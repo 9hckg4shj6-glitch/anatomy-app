@@ -23,7 +23,7 @@ const spoken = (step: Step): string[] => [step.cue, ...("memo" in step ? [step.m
 
 describe("医学へ進む: 段と並び", () => {
   it("4つめの段で、理解を深めるの後ろに並ぶ。見出しは7つ、どれもレッスンがある", () => {
-    expect(entries.length).toBe(85);
+    expect(entries.length).toBe(93);
     expect(catalog.slice(-entries.length)).toEqual(entries);
     const shelf = regions.filter((region) => region.section === "medical");
     expect(shelf.map((region) => region.id)).toEqual(["med-basic", "med-trunk", "med-upper", "med-lower", "med-skull", "med-joints", "med-all"]);
