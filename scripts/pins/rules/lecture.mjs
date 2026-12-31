@@ -17,11 +17,12 @@ export const RULES = {
   "obtuse-margin": { ...heart, rays: [["ant", 0.82, 0.42], ["ant", 0.87, 0.55], ["ant", 0.9, 0.68], ["ant", 0.9, 0.8]], r: 0.006, n: "med+ant", ring: true },
   // 肝臓の圧痕
   "gastric-impression": { ...liver, near: [0.051, 1.142, 0.14], r: 0.024, n: "inf+med" },
-  "esophageal-impression": { ...liver, near: [0.0051, 1.1315, 0.1171], r: 0.007, n: "post" },
+  // 左葉の後ろの、尾状葉のすぐ左を縦に走る溝（尾状葉の上ではない）
+  "esophageal-impression": { ...liver, near: [0.0145, 1.138, 0.1232], r: 0.007, n: "post" },
   "duodenal-impression": { ...liver, near: [-0.0525, 1.075, 0.1254], r: 0.009, n: "inf" },
   "colic-impression": { ...liver, near: [-0.096, 1.0362, 0.1252], r: 0.014, n: "inf" },
   "renal-impression": { ...liver, near: [-0.0723, 1.063, 0.0807], r: 0.016, n: "inf+post" },
-  "suprarenal-impression": { ...liver, near: [-0.0533, 1.077, 0.0859], r: 0.008, n: "post" },
+  "suprarenal-impression": { ...liver, near: [-0.0465, 1.0888, 0.0895], r: 0.008, n: "post" },
   // 肝鎌状間膜: 横隔面の前で、左葉（S2・S3）と内側区域（S4）の境の線（付着する所）
   "falciform-ligament": { ...liver, union: [
     { seam: { a: "segment iii", b: "segment iv", gap: 0.003, k: 3, axis: 1, center: [0, 1.05, 0.05] } },

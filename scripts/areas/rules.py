@@ -306,7 +306,8 @@ RULES = {
     "duodenal-impression": {**touch("duodenum", within=0.03), "shell": True, "size": 0.012},
     "renal-impression": {**touch("ZK_cortex_r", within=0.055), "shell": True, "size": 0.024},
     "suprarenal-impression": {**touch("FJ3129", "FJ3130", within=0.025), "shell": True, "size": 0.01},
-    "esophageal-impression": {**touch("esophagus", within=0.02), "shell": True, "size": 0.009},
+    # 食道: 模型では尾状葉にも近いので、尾状葉の側（x < 0.0115）を外して左葉の溝だけにする
+    "esophageal-impression": {"in": [{**cuts(leftof(0.0115)), "near": ["esophagus"], "gap": 0.014, "within": 0.0145}], "out": [cuts(rightof(0.0105)), {"far": ["esophagus"], "beyond": 0.0155}, {"beyond_pin": 0.016}], "kind": "none", "shell": True, "size": 0.009},
     "fossa-for-gallbladder": {**touch("gallbladder", within=0.035), "shell": True, "size": 0.012},
     "groove-for-vena-cava": {**touch("inferior-vena-cava", within=0.03, gap=("auto:0.004", "auto:0.007")), "shell": True, "size": 0.012, "fill": True},
     "porta-hepatis": {"size": 0.018, "wrap": True},

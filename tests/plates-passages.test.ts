@@ -1,8 +1,11 @@
 import { describe, expect, it } from "vitest";
 import organsJson from "../content/organs.json";
+import pinsJson from "../content/pins.json";
 import { isPlateUnit, organById, organOfLesson, plateOfTerm, termById, units } from "../src/content";
 import { ORGAN_GROUPS } from "../src/ui/organs";
 import { sceneFor } from "../src/ui/context";
+
+const pins = pinsJson as unknown as Record<string, { at: number[][] }>;
 
 // 臓器の図の続き: 声帯・肝臓の臓側面・胸管と乳び槽・手根管・鼡径管の平面図（docs/設計.md「臓器の図の続き（声帯・肝臓の臓側面・胸管・手根管・鼡径管）」）
 describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根管・鼡径管）", () => {
@@ -60,14 +63,29 @@ describe("臓器の図の続き（声帯・肝臓の臓側面・胸管・手根�
     expect(labels).toEqual(expect.arrayContaining(["carpal-tunnel", "flexor-retinaculum-of-wrist", "median-nerve", "flexor-pollicis-longus", "flexor-digitorum-superficialis", "flexor-digitorum-profundus", "ulnar-nerve", "ulnar-artery"]));
   });
 
-  it("肝臓の臓側面は3Dの形から描き、肝門・圧痕・裂を指す", () => {
-    expect(spec("liver-visceral")?.art).toBeUndefined();
+  it("肝臓の臓側面は Sobotta の図（2026-12-31 に3Dの絵から差し替え）で、肝門・圧痕・裂を指す", () => {
+    expect(spec("liver-visceral")?.art?.page).toBe("https://commons.wikimedia.org/wiki/File:Sobo_1906_389.png");
     const labels = organById.get("liver")!.plates[1].labels.map((label) => (typeof label === "string" ? label : label.term));
     expect(labels).toEqual(expect.arrayContaining(["porta-hepatis", "caudate-lobe", "quadrate-lobe", "gastric-impression", "renal-impression", "fissure-for-ligamentum-venosum", "fissure-for-round-ligament", "bare-area-of-liver"]));
   });
 
+  it("肝鎌状間膜は肝臓の前と上の図に、冠状間膜・左右の三角間膜も肝臓の図に載る", () => {
+    const names = (id: string) => organById.get("liver")!.plates.find((plate) => plate.id === id)!.labels.map((label) => (typeof label === "string" ? label : label.term));
+    expect(names("liver-anterior")).toEqual(expect.arrayContaining(["falciform-ligament", "coronary-ligament-of-liver", "right-lobe-of-liver", "left-lobe-of-liver"]));
+    expect(names("liver-superior")).toEqual(expect.arrayContaining(["falciform-ligament", "coronary-ligament-of-liver", "right-triangular-ligament", "left-triangular-ligament", "bare-area-of-liver"]));
+  });
+
+  it("肝臓の3Dの圧痕の印は、食道圧痕が左葉の溝、副腎圧痕が下大静脈の右にある", () => {
+    const eso = pins["esophageal-impression"].at[0];
+    expect(eso[0]).toBeGreaterThan(0.0115); // 尾状葉の左の縁より左
+    const cava = pins["groove-for-vena-cava"].at[0];
+    const adrenal = pins["suprarenal-impression"].at[0];
+    expect(adrenal[0]).toBeLessThan(cava[0]);
+    expect(adrenal[1]).toBeGreaterThan(pins["renal-impression"].at[0][1]); // 腎圧痕の上
+  });
+
   it("元の図は自由なライセンスの図", () => {
-    for (const id of ["larynx-superior", "larynx-coronal", "thoracic-duct", "carpal-tunnel-section", "inguinal-posterior"]) {
+    for (const id of ["larynx-superior", "larynx-coronal", "thoracic-duct", "carpal-tunnel-section", "inguinal-posterior", "liver-anterior", "liver-visceral", "liver-superior", "liver-vessels"]) {
       const art = spec(id)?.art;
       expect(art?.page, id).toMatch(/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
       expect(art?.license, id).toMatch(/^CC BY(-SA)? \d\.\d$|^Public domain$/);

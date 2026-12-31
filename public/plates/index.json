@@ -770,8 +770,8 @@
     },
     {
      "at": [
-      0.5204,
-      0.2034
+      0.5341,
+      0.2097
      ],
      "term": "cardial-notch"
     },
@@ -848,72 +848,88 @@
    ]
   },
   "liver-anterior": {
-   "url": "plates/liver-anterior.481c43a1fa.webp",
-   "w": 883,
-   "h": 773,
+   "url": "plates/liver-anterior.1c0a75686c.webp",
+   "w": 1400,
+   "h": 966,
    "labels": [
     {
      "at": [
-      0.4734,
-      0.1138
+      0.6018,
+      0.4456
      ],
-     "term": "inferior-vena-cava"
+     "term": "falciform-ligament"
     },
     {
      "at": [
-      0.2752,
-      0.2561
+      0.5759,
+      0.7506
      ],
-     "term": "diaphragmatic-surface-of-liver"
+     "ja": "肝円索",
+     "en": "round ligament of liver"
     },
     {
      "at": [
-      0.1846,
-      0.5019
+      0.5804,
+      0.2142
+     ],
+     "term": "coronary-ligament-of-liver"
+    },
+    {
+     "at": [
+      0.0998,
+      0.1758
+     ],
+     "term": "right-triangular-ligament"
+    },
+    {
+     "at": [
+      0.9075,
+      0.26
+     ],
+     "term": "left-triangular-ligament"
+    },
+    {
+     "at": [
+      0.304,
+      0.0311
+     ],
+     "term": "diaphragm"
+    },
+    {
+     "at": [
+      0.3378,
+      0.556
      ],
      "term": "right-lobe-of-liver"
     },
     {
      "at": [
-      0.6602,
-      0.5019
+      0.7552,
+      0.5724
      ],
      "term": "left-lobe-of-liver"
     },
     {
      "at": [
-      0.6206,
-      0.6934
+      0.3604,
+      0.2126
      ],
-     "term": "celiac-trunk"
+     "term": "diaphragmatic-surface-of-liver"
     },
     {
      "at": [
-      0.7848,
-      0.6986
+      0.2955,
+      0.888
      ],
-     "term": "splenic-artery"
+     "term": "fundus-of-gallbladder"
     },
     {
      "at": [
-      0.3975,
-      0.7736
+      0.1461,
+      0.9141
      ],
-     "term": "hepatic-portal-vein"
-    },
-    {
-     "at": [
-      0.5696,
-      0.8383
-     ],
-     "term": "splenic-vein"
-    },
-    {
-     "at": [
-      0.6093,
-      0.89
-     ],
-     "term": "abdominal-aorta"
+     "ja": "下縁",
+     "en": "inferior border of liver"
     }
    ]
   },
@@ -995,7 +1011,7 @@
     {
      "at": [
       0.7626,
-      0.4845
+      0.4289
      ],
      "term": "body-of-pancreas"
     },
@@ -1015,8 +1031,8 @@
     },
     {
      "at": [
-      0.095,
-      0.6392
+      0.1296,
+      0.5773
      ],
      "term": "descending-part-of-duodenum"
     },
@@ -1029,7 +1045,7 @@
     },
     {
      "at": [
-      0.3867,
+      0.3037,
       0.7423
      ],
      "term": "head-of-pancreas"
@@ -2130,8 +2146,8 @@
     },
     {
      "at": [
-      0.3857,
-      0.319
+      0.3632,
+      0.3037
      ],
      "term": "choanae"
     },
@@ -2165,8 +2181,8 @@
     },
     {
      "at": [
-      0.565,
-      0.4202
+      0.4126,
+      0.4221
      ],
      "term": "oral-cavity"
     },
@@ -2232,6 +2248,20 @@
       0.8896
      ],
      "term": "trachea"
+    },
+    {
+     "at": [
+      0.861,
+      0.4368
+     ],
+     "term": "lip"
+    },
+    {
+     "at": [
+      0.8655,
+      0.4902
+     ],
+     "term": "oral-fissure"
     }
    ]
   },
@@ -2466,22 +2496,22 @@
    "labels": [
     {
      "at": [
-      0.3307,
+      0.3039,
       0.1827
      ],
      "term": "left-gastric-artery"
     },
     {
      "at": [
-      0.047,
-      0.2558
+      0.208,
+      0.3458
      ],
      "term": "common-hepatic-artery"
     },
     {
      "at": [
-      0.1544,
-      0.284
+      0.1352,
+      0.3121
      ],
      "term": "right-gastric-artery"
     },
@@ -2494,8 +2524,8 @@
     },
     {
      "at": [
-      0.093,
-      0.4415
+      0.1103,
+      0.4471
      ],
      "term": "gastroduodenal-artery"
     },
@@ -2508,8 +2538,8 @@
     },
     {
      "at": [
-      0.2349,
-      0.7059
+      0.231,
+      0.7902
      ],
      "term": "abdominal-aorta"
     },
@@ -2522,8 +2552,8 @@
     },
     {
      "at": [
-      0.7141,
-      0.194
+      0.7064,
+      0.2052
      ],
      "term": "short-gastric-arteries"
     },
@@ -2554,6 +2584,13 @@
       0.8465
      ],
      "term": "duodenum"
+    },
+    {
+     "at": [
+      0.0738,
+      0.3008
+     ],
+     "term": "proper-hepatic-artery"
     }
    ]
   },
@@ -2564,8 +2601,8 @@
    "labels": [
     {
      "at": [
-      0.1283,
-      0.2083
+      0.1924,
+      0.2199
      ],
      "term": "intestinal-villi"
     },
@@ -2578,22 +2615,22 @@
     },
     {
      "at": [
-      0.8017,
-      0.0671
+      0.8047,
+      0.0764
      ],
      "term": "absorptive-cell"
     },
     {
      "at": [
-      0.688,
-      0.1296
+      0.691,
+      0.1424
      ],
      "term": "capillary"
     },
     {
      "at": [
-      0.7434,
-      0.1968
+      0.7551,
+      0.1991
      ],
      "term": "arteriole"
     },
@@ -2685,8 +2722,8 @@
     },
     {
      "at": [
-      0.3362,
-      0.7076
+      0.335,
+      0.7588
      ],
      "term": "internal-rectal-venous-plexus"
     },
@@ -2699,8 +2736,8 @@
     },
     {
      "at": [
-      0.2156,
-      0.8222
+      0.1705,
+      0.8194
      ],
      "term": "external-anal-sphincter"
     },
@@ -2721,7 +2758,7 @@
     {
      "at": [
       0.2899,
-      0.9358
+      0.9432
      ],
      "term": "external-rectal-venous-plexus"
     },
@@ -2734,7 +2771,7 @@
     },
     {
      "at": [
-      0.3069,
+      0.2741,
       0.7914
      ],
      "term": "internal-anal-sphincter"
@@ -3249,8 +3286,8 @@
     },
     {
      "at": [
-      0.6038,
-      0.5623
+      0.6183,
+      0.5617
      ],
      "term": "superior-mesenteric-artery"
     },
@@ -5946,8 +5983,8 @@
     },
     {
      "at": [
-      0.5584,
-      0.3227
+      0.536,
+      0.3501
      ],
      "term": "pancreas"
     },
@@ -5960,22 +5997,22 @@
     },
     {
      "at": [
-      0.5274,
-      0.4024
+      0.5154,
+      0.3999
      ],
      "term": "duodenum"
     },
     {
      "at": [
-      0.2385,
-      0.4084
+      0.2987,
+      0.384
      ],
      "term": "stomach"
     },
     {
      "at": [
-      0.369,
-      0.507
+      0.3366,
+      0.4915
      ],
      "term": "transverse-colon"
     },
@@ -5988,8 +6025,8 @@
     },
     {
      "at": [
-      0.4294,
-      0.5876
+      0.3675,
+      0.5971
      ],
      "term": "small-intestine"
     },
@@ -6009,15 +6046,15 @@
     },
     {
      "at": [
-      0.5842,
-      0.7669
+      0.4879,
+      0.7285
      ],
      "term": "uterus"
     },
     {
      "at": [
-      0.3555,
-      0.7689
+      0.4397,
+      0.8042
      ],
      "term": "urinary-bladder"
     },
@@ -6030,22 +6067,22 @@
     },
     {
      "at": [
-      0.2798,
-      0.8226
+      0.2987,
+      0.8062
      ],
      "term": "pubic-symphysis"
     },
     {
      "at": [
-      0.7493,
-      0.8505
+      0.7218,
+      0.8301
      ],
      "term": "rectum"
     },
     {
      "at": [
-      0.4879,
-      0.8904
+      0.4948,
+      0.8839
      ],
      "term": "vagina"
     }
@@ -6100,8 +6137,8 @@
     },
     {
      "at": [
-      0.3036,
-      0.3956
+      0.3091,
+      0.4472
      ],
      "term": "ascending-colon"
     },
@@ -6156,7 +6193,7 @@
     },
     {
      "at": [
-      0.2673,
+      0.2582,
       0.7297
      ],
      "term": "hepatorenal-recess"
@@ -6233,10 +6270,25 @@
     },
     {
      "at": [
-      0.4996,
-      0.8799
+      0.548,
+      0.9428
      ],
      "term": "greater-omentum"
+    },
+    {
+     "at": [
+      0.4079,
+      0.0343
+     ],
+     "term": "falciform-ligament"
+    },
+    {
+     "at": [
+      0.4185,
+      0.0948
+     ],
+     "ja": "肝円索",
+     "en": "round ligament of liver"
     }
    ]
   },
@@ -6583,7 +6635,7 @@
     },
     {
      "at": [
-      0.7347,
+      0.7002,
       0.1045
      ],
      "term": "tail-of-pancreas"
@@ -6625,36 +6677,36 @@
    "labels": [
     {
      "at": [
-      0.0676,
-      0.8069
+      0.0785,
+      0.8177
      ],
      "term": "mucosal-epithelium"
     },
     {
      "at": [
-      0.0584,
-      0.8433
+      0.0662,
+      0.8504
      ],
      "term": "lamina-propria"
     },
     {
      "at": [
-      0.0561,
-      0.8782
+      0.0641,
+      0.8877
      ],
      "term": "muscularis-mucosae"
     },
     {
      "at": [
-      0.0937,
-      0.7009
+      0.1403,
+      0.6962
      ],
      "term": "mucosa"
     },
     {
      "at": [
-      0.241,
-      0.5582
+      0.2547,
+      0.5583
      ],
      "term": "submucosa"
     },
@@ -6667,50 +6719,50 @@
     },
     {
      "at": [
-      0.4668,
-      0.7968
+      0.476,
+      0.806
      ],
      "term": "circular-muscle-layer"
     },
     {
      "at": [
-      0.5187,
-      0.8459
+      0.5279,
+      0.855
      ],
      "term": "longitudinal-muscle-layer"
     },
     {
      "at": [
-      0.4595,
-      0.4665
+      0.4686,
+      0.4766
      ],
      "term": "submucosal-plexus"
     },
     {
      "at": [
-      0.5884,
-      0.6663
+      0.5957,
+      0.6763
      ],
      "term": "myenteric-plexus"
     },
     {
      "at": [
-      0.6136,
-      0.7488
+      0.6317,
+      0.7593
      ],
      "term": "serosa"
     },
     {
      "at": [
-      0.6883,
-      0.2796
+      0.6967,
+      0.289
      ],
      "term": "mesentery"
     },
     {
      "at": [
-      0.1056,
-      0.7621
+      0.1234,
+      0.7826
      ],
      "ja": "内腔",
      "en": "lumen",
@@ -6718,8 +6770,8 @@
     },
     {
      "at": [
-      0.0654,
-      0.724
+      0.0736,
+      0.7336
      ],
      "ja": "リンパ組織（リンパ小節）",
      "en": "lymphatic tissue (lymphoid nodule)",
@@ -6727,8 +6779,8 @@
     },
     {
      "at": [
-      0.1308,
-      0.7162
+      0.1403,
+      0.7266
      ],
      "ja": "粘膜の腺",
      "en": "gland in mucosa",
@@ -6736,8 +6788,8 @@
     },
     {
      "at": [
-      0.3343,
-      0.5602
+      0.3415,
+      0.5677
      ],
      "ja": "粘膜下腺",
      "en": "submucosal gland",
@@ -6745,8 +6797,8 @@
     },
     {
      "at": [
-      0.0608,
-      0.6571
+      0.0704,
+      0.6658
      ],
      "ja": "消化管の外の腺の導管",
      "en": "duct of gland outside tract",
@@ -6783,14 +6835,14 @@
     {
      "at": [
       0.2422,
-      0.3952
+      0.3741
      ],
      "term": "palatine-tonsil"
     },
     {
      "at": [
-      0.2046,
-      0.4449
+      0.2177,
+      0.3997
      ],
      "term": "palatoglossal-arch"
     },
@@ -6817,8 +6869,8 @@
     },
     {
      "at": [
-      0.7643,
-      0.4314
+      0.7594,
+      0.4419
      ],
      "term": "oral-cavity-proper"
     },
@@ -6835,20 +6887,6 @@
       0.8974
      ],
      "term": "oral-vestibule"
-    },
-    {
-     "at": [
-      0.6596,
-      0.9729
-     ],
-     "term": "lip"
-    },
-    {
-     "at": [
-      0.09,
-      0.5882
-     ],
-     "term": "oral-fissure"
     }
    ]
   },
@@ -7221,9 +7259,7 @@
       0.4439,
       0.4861
      ],
-     "ja": "呼吸器憩室",
-     "en": "respiratory diverticulum",
-     "note": "肺芽（lung bud）とも。前腸（foregut）の腹側（ventral）から出て、喉頭（larynx）・気管（trachea）・肺（lung）になる"
+     "term": "respiratory-diverticulum"
     },
     {
      "at": [
@@ -7309,9 +7345,7 @@
       0.6994,
       0.4673
      ],
-     "ja": "尿膜",
-     "en": "allantois",
-     "note": "総排泄腔（cloaca）から臍帯へのびる管。のちに膀胱（urinary bladder）の上の尿膜管（urachus）（正中臍索（median umbilical ligament））になる"
+     "term": "allantois"
     }
    ]
   },
@@ -8364,15 +8398,15 @@
     },
     {
      "at": [
-      0.3572,
-      0.6852
+      0.2925,
+      0.7099
      ],
      "term": "head-of-pancreas"
     },
     {
      "at": [
-      0.5962,
-      0.3196
+      0.6713,
+      0.3625
      ],
      "term": "body-of-pancreas"
     },
@@ -8406,15 +8440,15 @@
     },
     {
      "at": [
-      0.4041,
-      0.1996
+      0.4245,
+      0.2106
      ],
      "term": "intestinal-villi"
     },
     {
      "at": [
-      0.6182,
-      0.0643
+      0.6191,
+      0.0732
      ],
      "term": "absorptive-cell"
     },
@@ -8448,8 +8482,8 @@
     },
     {
      "at": [
-      0.5553,
-      0.4512
+      0.6542,
+      0.3922
      ],
      "term": "nasopharynx"
     },
@@ -8476,8 +8510,8 @@
     },
     {
      "at": [
-      0.2431,
-      0.9318
+      0.3221,
+      0.8543
      ],
      "term": "epiglottis"
     }
@@ -8647,15 +8681,15 @@
     },
     {
      "at": [
-      0.9283,
-      0.731
+      0.9225,
+      0.6943
      ],
      "term": "pancreatic-duct"
     },
     {
      "at": [
-      0.8172,
-      0.7785
+      0.8004,
+      0.7568
      ],
      "term": "accessory-pancreatic-duct"
     },
@@ -8818,8 +8852,8 @@
     },
     {
      "at": [
-      0.7014,
-      0.645
+      0.6924,
+      0.636
      ],
      "term": "interlobular-vein-of-liver"
     },
@@ -8864,22 +8898,22 @@
    "labels": [
     {
      "at": [
-      0.3,
-      0.1372
+      0.32,
+      0.155
      ],
      "term": "hepatic-portal-vein"
     },
     {
      "at": [
-      0.2318,
-      0.2034
+      0.2553,
+      0.2024
      ],
      "term": "gallbladder"
     },
     {
      "at": [
-      0.2965,
-      0.1895
+      0.2906,
+      0.1925
      ],
      "ja": "胆嚢静脈",
      "en": "cystic vein",
@@ -8901,8 +8935,8 @@
     },
     {
      "at": [
-      0.4306,
-      0.2971
+      0.2765,
+      0.5153
      ],
      "term": "superior-mesenteric-vein"
     },
@@ -8915,15 +8949,15 @@
     },
     {
      "at": [
-      0.42,
-      0.3129
+      0.4847,
+      0.2695
      ],
      "term": "right-gastro-omental-vein"
     },
     {
      "at": [
-      0.5388,
-      0.3544
+      0.54,
+      0.3623
      ],
      "ja": "膵静脈",
      "en": "pancreatic veins",
@@ -8931,8 +8965,8 @@
     },
     {
      "at": [
-      0.3059,
-      0.4126
+      0.2929,
+      0.4067
      ],
      "ja": "膵十二指腸静脈",
      "en": "pancreaticoduodenal veins",
@@ -8940,8 +8974,8 @@
     },
     {
      "at": [
-      0.2329,
-      0.4788
+      0.2471,
+      0.4798
      ],
      "term": "middle-colic-vein"
     },
@@ -8954,8 +8988,8 @@
     },
     {
      "at": [
-      0.2365,
-      0.5341
+      0.2471,
+      0.537
      ],
      "term": "right-colic-vein"
     },
@@ -8975,8 +9009,8 @@
     },
     {
      "at": [
-      0.3376,
-      0.6357
+      0.3482,
+      0.6338
      ],
      "ja": "空腸静脈・回腸静脈",
      "en": "jejunal and ileal veins",
@@ -10678,15 +10712,15 @@
     },
     {
      "at": [
-      0.24,
-      0.4165
+      0.2225,
+      0.387
      ],
      "term": "gingiva"
     },
     {
      "at": [
-      0.155,
-      0.727
+      0.1925,
+      0.7564
      ],
      "ja": "歯槽骨",
      "en": "alveolar bone",
@@ -11215,135 +11249,209 @@
    ]
   },
   "liver-visceral": {
-   "url": "plates/liver-visceral.a682c0d422.webp",
-   "w": 1100,
-   "h": 871,
+   "url": "plates/liver-visceral.5d4e60864a.webp",
+   "w": 1400,
+   "h": 995,
    "labels": [
     {
      "at": [
-      0.7375,
-      0.3292
+      0.9181,
+      0.3407
      ],
      "term": "right-lobe-of-liver"
     },
     {
      "at": [
-      0.2343,
-      0.5181
+      0.1252,
+      0.4148
      ],
      "term": "left-lobe-of-liver"
     },
     {
      "at": [
-      0.4961,
-      0.502
+      0.4002,
+      0.3078
      ],
      "term": "caudate-lobe"
     },
     {
      "at": [
-      0.5389,
-      0.7971
+      0.4705,
+      0.777
      ],
      "term": "quadrate-lobe"
     },
     {
      "at": [
-      0.6784,
-      0.8654
+      0.605,
+      0.7852
      ],
      "term": "gallbladder"
     },
     {
      "at": [
-      0.53,
-      0.6
+      0.4974,
+      0.5827
      ],
      "term": "porta-hepatis"
     },
     {
      "at": [
-      0.4197,
-      0.4507
+      0.3435,
+      0.3654
      ],
      "term": "fissure-for-ligamentum-venosum"
     },
     {
      "at": [
-      0.4506,
-      0.8664
+      0.3253,
+      0.2708
+     ],
+     "ja": "静脈管索",
+     "en": "ligamentum venosum"
+    },
+    {
+     "at": [
+      0.3815,
+      0.6617
      ],
      "term": "fissure-for-round-ligament"
     },
     {
      "at": [
-      0.2367,
-      0.4651
+      0.4049,
+      0.8922
+     ],
+     "ja": "肝円索",
+     "en": "round ligament of liver"
+    },
+    {
+     "at": [
+      0.1837,
+      0.5794
      ],
      "term": "gastric-impression"
     },
     {
      "at": [
-      0.4312,
-      0.4155
+      0.2639,
+      0.2436
      ],
      "term": "esophageal-impression"
     },
     {
      "at": [
-      0.6862,
-      0.6424
+      0.687,
+      0.7045
      ],
      "term": "duodenal-impression"
     },
     {
      "at": [
-      0.8798,
-      0.7695
+      0.8473,
+      0.8313
      ],
      "term": "colic-impression"
     },
     {
      "at": [
-      0.7702,
-      0.48
+      0.8297,
+      0.5333
      ],
      "term": "renal-impression"
     },
     {
      "at": [
-      0.684,
-      0.4576
+      0.5992,
+      0.316
      ],
      "term": "suprarenal-impression"
     },
     {
      "at": [
-      0.7384,
-      0.0736
+      0.6928,
+      0.1844
      ],
      "term": "bare-area-of-liver"
     },
     {
      "at": [
-      0.5076,
-      0.33
+      0.6723,
+      0.3103
+     ],
+     "term": "coronary-ligament-of-liver"
+    },
+    {
+     "at": [
+      0.1662,
+      0.0634
+     ],
+     "term": "left-triangular-ligament"
+    },
+    {
+     "at": [
+      0.5231,
+      0.3243
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.5793,
+      0.3572
      ],
      "term": "groove-for-vena-cava"
     },
     {
      "at": [
-      0.5089,
-      0.6541
+      0.5009,
+      0.2535
+     ],
+     "ja": "下大静脈靱帯",
+     "en": "ligament of vena cava"
+    },
+    {
+     "at": [
+      0.4587,
+      0.5152
      ],
      "term": "hepatic-portal-vein"
     },
     {
      "at": [
-      0.5443,
-      0.634
+      0.4225,
+      0.6082
      ],
      "term": "proper-hepatic-artery"
+    },
+    {
+     "at": [
+      0.519,
+      0.6667
+     ],
+     "ja": "胆嚢動脈",
+     "en": "cystic artery"
+    },
+    {
+     "at": [
+      0.5348,
+      0.5621
+     ],
+     "term": "common-hepatic-duct"
+    },
+    {
+     "at": [
+      0.5623,
+      0.6123
+     ],
+     "term": "cystic-duct"
+    },
+    {
+     "at": [
+      0.5963,
+      0.5432
+     ],
+     "term": "bile-duct"
     }
    ]
   },
@@ -14855,9 +14963,7 @@
       0.1467,
       0.3748
      ],
-     "ja": "房室管",
-     "en": "atrioventricular canal",
-     "note": "心房（atrium）と心室（ventricle）のあいだの通り道。心内膜床（endocardial cushion）で右と左に分かれる"
+     "term": "atrioventricular-canal"
     },
     {
      "at": [
@@ -15070,9 +15176,7 @@
       0.7798,
       0.3068
      ],
-     "ja": "背側胃間膜",
-     "en": "dorsal mesogastrium",
-     "note": "胃（stomach）の背側腸間膜（dorsal mesentery）。大網（greater omentum）になり、中に脾臓（spleen）ができる"
+     "term": "dorsal-mesogastrium"
     },
     {
      "at": [
@@ -15130,7 +15234,7 @@
       0.8318
      ],
      "term": "cecum",
-     "note": "この時期は盲腸の芽"
+     "note": "この時期は盲腸の芽（cecal bud）"
     },
     {
      "at": [
@@ -15214,9 +15318,7 @@
       0.1991,
       0.2531
      ],
-     "ja": "盲腸の芽",
-     "en": "cecal bud",
-     "note": "一次腸ループ（primary intestinal loop）の下の脚のふくらみ。盲腸（cecum）と虫垂（appendix）になる"
+     "term": "cecal-bud"
     },
     {
      "at": [
@@ -21303,6 +21405,161 @@
      "ja": "血管",
      "en": "blood vessels",
      "note": "神経に栄養を送る細い血管（神経の血管）。神経上膜の中を通る。"
+    }
+   ]
+  },
+  "liver-superior": {
+   "url": "plates/liver-superior.0e3506ffd0.webp",
+   "w": 1400,
+   "h": 956,
+   "labels": [
+    {
+     "at": [
+      0.4294,
+      0.1469
+     ],
+     "term": "falciform-ligament"
+    },
+    {
+     "at": [
+      0.6843,
+      0.6429
+     ],
+     "term": "coronary-ligament-of-liver"
+    },
+    {
+     "at": [
+      0.1046,
+      0.748
+     ],
+     "term": "left-triangular-ligament"
+    },
+    {
+     "at": [
+      0.9197,
+      0.8451
+     ],
+     "term": "right-triangular-ligament"
+    },
+    {
+     "at": [
+      0.59,
+      0.6589
+     ],
+     "term": "bare-area-of-liver"
+    },
+    {
+     "at": [
+      0.4927,
+      0.61
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.427,
+      0.4826
+     ],
+     "term": "hepatic-veins"
+    },
+    {
+     "at": [
+      0.3954,
+      0.5833
+     ],
+     "term": "caudate-lobe"
+    },
+    {
+     "at": [
+      0.7847,
+      0.3295
+     ],
+     "term": "right-lobe-of-liver"
+    },
+    {
+     "at": [
+      0.1764,
+      0.276
+     ],
+     "term": "left-lobe-of-liver"
+    },
+    {
+     "at": [
+      0.4775,
+      0.6509
+     ],
+     "ja": "下大静脈靱帯",
+     "en": "ligament of vena cava"
+    }
+   ]
+  },
+  "liver-vessels": {
+   "url": "plates/liver-vessels.481c43a1fa.webp",
+   "w": 883,
+   "h": 773,
+   "labels": [
+    {
+     "at": [
+      0.5074,
+      0.1138
+     ],
+     "term": "inferior-vena-cava"
+    },
+    {
+     "at": [
+      0.2752,
+      0.2561
+     ],
+     "term": "diaphragmatic-surface-of-liver"
+    },
+    {
+     "at": [
+      0.1846,
+      0.5019
+     ],
+     "term": "right-lobe-of-liver"
+    },
+    {
+     "at": [
+      0.6602,
+      0.5019
+     ],
+     "term": "left-lobe-of-liver"
+    },
+    {
+     "at": [
+      0.6206,
+      0.6934
+     ],
+     "term": "celiac-trunk"
+    },
+    {
+     "at": [
+      0.7848,
+      0.6986
+     ],
+     "term": "splenic-artery"
+    },
+    {
+     "at": [
+      0.4156,
+      0.7736
+     ],
+     "term": "hepatic-portal-vein"
+    },
+    {
+     "at": [
+      0.5696,
+      0.8383
+     ],
+     "term": "splenic-vein"
+    },
+    {
+     "at": [
+      0.6093,
+      0.89
+     ],
+     "term": "abdominal-aorta"
     }
    ]
   }
