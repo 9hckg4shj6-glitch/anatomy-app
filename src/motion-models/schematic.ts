@@ -33,6 +33,8 @@ export interface SchematicModel {
   tags: SchematicTagSpec[];
   /** 見る向き（名前・体の座標の向き）。3つめがあればその部品を、4つめの倍率で大きく映す */
   views: [string, Vec3, THREE.Object3D?, number?][];
+  /** 「おまかせ」の向き: 内容の区分ごとに映す views の番号。あれば、自分で向きを変えるまで、区分に合わせて寄る（スマホで全体を映すと大事な所が小さいので） */
+  follow?: number[];
   zoom?: number;
   /** 粒（Ca²⁺・食べ物・血液など）。位置は m（模型の cm × 0.01） */
   dots?: { capacity: number; radius: number; style: DotStyle };

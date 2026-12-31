@@ -17,16 +17,25 @@ import { JOINT_MOTIONS, jointMotionById } from "../joint-motions";
 import { jointMotionScene } from "./joint-motions";
 import { schematicMotionById } from "../schematic-motions";
 import { schematicScene } from "./schematic-scene";
-import { buildSarcomere } from "../motion-models/sarcomere";
-import { buildFetal } from "../motion-models/fetal";
+import { loadParts } from "../motion-models/parts";
+import { buildSarcomere, type SarcomereExtras } from "../motion-models/sarcomere";
+import { SARCOMERE_GLB } from "../motion-models/sarcomere-file";
+import { loadOrganShapes } from "../motion-models/body";
+import { buildFetal, FORAMEN, type FetalExtras } from "../motion-models/fetal";
+import { FETAL_GLB } from "../motion-models/fetal-file";
+import { loadBeatHeart } from "../motion-models/heartbeat";
 import { buildSwallow } from "../motion-models/swallow";
 import { buildVestibular } from "../motion-models/vestibular";
 import type { SchematicModel } from "../motion-models/schematic";
 
 /** 新しい模型の動きの模型を作る関数（src/motion-models/） */
-const SCHEMATIC_BUILDERS: Record<string, () => SchematicModel> = {
-  "muscle-contraction": buildSarcomere,
-  "fetal-circulation": buildFetal,
+const SCHEMATIC_BUILDERS: Record<string, () => SchematicModel | Promise<SchematicModel>> = {
+  "muscle-contraction": async () => buildSarcomere(await loadParts<SarcomereExtras>(SARCOMERE_GLB)),
+  "fetal-circulation": async () => {
+    const cycle = await loadMotionData<CardiacCycle>("cardiac-cycle");
+    const [parts, organs, heart] = await Promise.all([loadParts<FetalExtras>(FETAL_GLB), loadOrganShapes(), loadBeatHeart(cycle, { fetal: { hole: FORAMEN } })]);
+    return buildFetal({ parts, organs, heart, cycle });
+  },
   swallowing: buildSwallow,
   "head-turn": buildVestibular,
 };

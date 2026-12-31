@@ -1,12 +1,15 @@
 import fs from "node:fs";
 import * as THREE from "three";
 import { JOINT_MOTIONS, kindsOf, MIN_KIND_RUN, poseAt, type JointMotionData } from "../src/joint-motions";
-import { buildFetal, REWIND } from "../src/motion-models/fetal";
+import { REWIND } from "../src/motion-models/fetal";
 import { swallowState } from "../src/motion-models/swallow";
 import { buildSwallow } from "../src/motion-models/swallow";
 import { buildBreathing } from "../src/motion-models/breathing";
 import { catmullRom, heartState, smoothCyclic, type BreathingData, type CardiacCycle } from "../src/motions";
 import { motionProgress } from "../src/viewer";
+import { fetalModel, readModelsFromDisk } from "./schematic-models";
+
+readModelsFromDisk();
 
 /** 動きのなめらかさ（docs/動きの図鑑.md「動きのなめらかさの見直し」）: 1コマで跳ぶ・点ごとに止まりかける・一瞬で切り替わる所が無いこと */
 
@@ -138,8 +141,8 @@ describe("模型の動き", () => {
     // 断面の模型（約 13 万頂点）を 350 回動かすので、ほかのテストと並ぶと 5 秒を越えることがある
   }, 30000);
 
-  it("胎児循環: 1周の終わりに、生まれた後の形から次の周の初めの形へゆっくり戻る", () => {
-    const model = buildFetal();
+  it("胎児循環: 1周の終わりに、生まれた後の形から次の周の初めの形へゆっくり戻る", async () => {
+    const model = await fetalModel();
     let lung: THREE.Object3D | null = null;
     model.root.traverse((o) => {
       if (!lung && o.userData.pick === "lung") lung = o;

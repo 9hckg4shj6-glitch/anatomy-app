@@ -1,16 +1,19 @@
 import type * as THREE from "three";
 import { termById } from "../src/content";
 import { MOTIONS } from "../src/motion-list";
-import { buildFetal, birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
-import { buildSarcomere, sarcomereState } from "../src/motion-models/sarcomere";
+import { birthState, FETAL_FLOWS } from "../src/motion-models/fetal";
+import { headPose, sarcomereState, STROKE } from "../src/motion-models/sarcomere";
 import type { SchematicModel } from "../src/motion-models/schematic";
 import { buildSwallow, SWALLOW_SPANS, SWALLOW_STEPS, swallowState, swallowWarp } from "../src/motion-models/swallow";
 import { buildVestibular, canalDrive, cupula, headSpeed, TURNS } from "../src/motion-models/vestibular";
 import { SCHEMATIC_MOTIONS, schematicQuestion } from "../src/schematic-motions";
+import { fetalModel, fetalParts, readModelsFromDisk, sarcomereModel, sarcomereParts } from "./schematic-models";
+
+readModelsFromDisk();
 
 /** 動きの図鑑の新しい模型（骨格筋の収縮・胎児循環・嚥下。docs/動きの図鑑.md「動きを増やす」） */
 
-const BUILDERS: Record<string, () => SchematicModel> = { "muscle-contraction": buildSarcomere, "fetal-circulation": buildFetal, swallowing: buildSwallow, "head-turn": buildVestibular };
+const BUILDERS: Record<string, () => SchematicModel | Promise<SchematicModel>> = { "muscle-contraction": sarcomereModel, "fetal-circulation": fetalModel, swallowing: buildSwallow, "head-turn": buildVestibular };
 
 /** 粒を書きこむ入れ物（viewer の setDots の代わり） */
 function dotsFor(model: SchematicModel) {
@@ -42,9 +45,9 @@ describe("新しい模型の動きの内容", () => {
     }
   });
 
-  it("光らせる札は模型の札にあり、関係する語は図鑑の語", () => {
+  it("光らせる札は模型の札にあり、関係する語は図鑑の語", async () => {
     for (const info of SCHEMATIC_MOTIONS) {
-      const keys = new Set(BUILDERS[info.id]().tags.map((t) => t.key));
+      const keys = new Set((await BUILDERS[info.id]()).tags.map((t) => t.key));
       for (const t of Object.values(info.text)) for (const key of t.focus ?? []) expect(keys.has(key), `${info.id} ${key}`).toBe(true);
       for (const id of info.related) expect(termById.has(id), `${info.id} ${id}`).toBe(true);
     }
@@ -78,9 +81,14 @@ describe("新しい模型の動きの内容", () => {
     }
   });
 
-  it("模型は1周どこでも動かせ、粒・札の位置がこわれない（数でない値が出ない）", () => {
+  it("模型は1周どこでも動かせ、粒・札の位置がこわれない（数でない値が出ない）", async () => {
     for (const info of SCHEMATIC_MOTIONS) {
-      const model = BUILDERS[info.id]();
+      const model = await BUILDERS[info.id]();
+      // おまかせの向き: 区分の数だけあり、どれも向きの番号
+      if (model.follow) {
+        expect(model.follow).toHaveLength(info.spans.length);
+        for (const view of model.follow) expect(model.views[view], `${info.id} ${view}`).toBeDefined();
+      }
       const dots = dotsFor(model);
       for (const option of [model.options?.initial ?? "", ...(model.options?.values.map((v) => v.value) ?? [])]) {
         for (let i = 0; i < 60; i++) {
@@ -117,6 +125,34 @@ describe("骨格筋の収縮: 滑走説のとおり", () => {
     const z = sarcomereState(0.75).length / 2;
     expect(z - 10).toBeCloseTo(0, 1); // 細いフィラメント 1.0 µm がちょうど中央まで
     expect(2 * z - 16).toBeGreaterThan(0); // I帯はまだ残る
+  });
+
+  it("頭部はアクチンに付いている間、滑った長さと同じだけ首を振る（アクチンの上ですべらない）", () => {
+    let checked = 0;
+    for (const offset of [0, 0.23, 0.6, 0.9]) {
+      let last = headPose(0, offset, false);
+      for (let slide = 0.01; slide <= 3; slide += 0.01) {
+        const pose = headPose(slide, offset, false);
+        for (const v of Object.values(pose)) expect(v >= 0 && v <= 1, `slide=${slide}`).toBe(true);
+        if (pose.attached === 1 && last.attached === 1 && pose.swing > last.swing) {
+          expect((pose.swing - last.swing) * STROKE).toBeCloseTo(0.01, 5);
+          expect(pose.swing + pose.back).toBeCloseTo(1, 6);
+          checked++;
+        }
+        last = pose;
+      }
+    }
+    expect(checked).toBeGreaterThan(100);
+  });
+
+  it("分子の部品がそろい、太いフィラメントは細いフィラメントの六角形の真ん中にある", async () => {
+    const { shapes, extras } = await sarcomereParts();
+    for (const name of ["actin", "tropomyosin", "troponin", "motor", "lever", "thick", "sr-a", "sr-i", "cistern", "t-tubule", "z-disc", "m-line"]) expect(shapes.has(name), name).toBe(true);
+    const near = extras.thick.map(([y, z]) => extras.thin.map(([a, b]) => Math.hypot(a - y, b - z)).sort((a, b) => a - b));
+    // まわりの6本のうち、いちばん手前の1本は中が見えるように省いてある（端の太いフィラメントは、まわりがもっと少ない）
+    const inner = near.filter((d) => d[4] - d[0] < 0.05);
+    expect(inner.length).toBeGreaterThan(3);
+    for (const d of inner) expect(d[0] / extras.nm).toBeCloseTo(45 / Math.sqrt(3), 0);
   });
 });
 
@@ -156,6 +192,39 @@ describe("胎児循環: 流れがつり合い、生まれると短絡が閉じ�
     expect(b("lungs")).toBeLessThan(b("foramen"));
     expect(b("foramen")).toBeLessThan(b("ductus"));
     expect(birthState(0.95)).toEqual({ cord: 1, lungs: 1, foramen: 1, ductus: 1, after: 1 });
+  });
+});
+
+describe("胎児循環: 実際の形の模型", () => {
+  it("血管は道の番号・中心への向きを持ち、道どうしがつながる", async () => {
+    const { shapes, extras } = await fetalParts();
+    for (const name of ["skin", "vessels-a", "vessels-p", "vessels-pv", "vessels-v", "cord", "cord-uv", "cord-ua-r", "cord-ua-l", "placenta-basal", "placenta-plate"]) expect(shapes.has(name), name).toBe(true);
+    for (const name of ["vessels-a", "vessels-v"]) for (const key of ["_info", "_core"]) expect(shapes.get(name)!.getAttribute(key), `${name} ${key}`).toBeDefined();
+    const gap = (a: number[], b: number[]) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+    const ends = (name: string) => [extras.lines[name][0], extras.lines[name][extras.lines[name].length - 1]];
+    expect(gap(ends("cord-uv")[0], ends("uv")[0])).toBeLessThan(0.6); // へそで臍静脈へ
+    expect(gap(ends("uv")[1], ends("dv")[0])).toBeLessThan(0.6); // 臍静脈 → 静脈管
+    // 静脈管は下大静脈へ、動脈管は大動脈へ入る（道のどこかに触れる）
+    const touches = (p: number[], names: string[]) => Math.min(...names.flatMap((name) => extras.lines[name].map((q) => gap(p, q))));
+    expect(touches(ends("dv")[1], ["ivc", "ivc-low"])).toBeLessThan(1.2);
+    expect(touches(ends("da")[1], ["isthmus", "dao"])).toBeLessThan(1.2);
+  });
+
+  it("生まれると、卵円孔の弁が閉じ、胎盤の札が消え、残るものの名前に変わる", async () => {
+    const model = await fetalModel();
+    let flap: THREE.Mesh | undefined;
+    model.root.traverse((o) => {
+      if (o.userData.pick === "flap") flap = o as THREE.Mesh;
+    });
+    const text = (key: string) => model.tags.find((t) => t.key === key)!.text;
+    model.update(0.3, 0.01, { dots: null, option: "", quiz: false });
+    expect(flap!.morphTargetInfluences![0]).toBeGreaterThan(0.6);
+    expect([text("placenta"), text("foramen-ovale")]).toEqual(["胎盤", "卵円孔"]);
+    model.update(0.95, 0.01, { dots: null, option: "", quiz: false });
+    expect(flap!.morphTargetInfluences![0]).toBeLessThan(0.05);
+    expect(text("placenta")).toBe("");
+    expect(text("ductus-arteriosus")).toContain("動脈管索");
+    expect(text("foramen-ovale")).toContain("卵円窩");
   });
 });
 

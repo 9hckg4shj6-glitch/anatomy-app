@@ -19,9 +19,12 @@ import { choice, organPanel, pickedBox, whyBox } from "./motion-panel";
  * 模型（src/motion-models/ の SchematicModel）を1周の位置 u で動かし、字幕・学ぶ流れ（何が起きる・ここを見る・なぜ）・
  * グラフ・札・覚えること・確かめるを、内容（src/schematic-motions.ts）から作る。関節と筋の動きの画面と同じ並び
  */
-export async function schematicScene(ctx: AppContext, player: Player, info: SchematicMotionInfo, build: () => SchematicModel): Promise<void> {
+export async function schematicScene(ctx: AppContext, player: Player, info: SchematicMotionInfo, build: () => SchematicModel | Promise<SchematicModel>): Promise<void> {
   const { viewer } = ctx;
-  const model = build();
+  ctx.hint("読み込み中…");
+  const model = await build();
+  if (ctx.signal.aborted) return;
+  ctx.hint("");
   const root = stageModel(ctx, model.root);
   const period = () => info.period;
   player.defaultSpeed(info.speed);
@@ -36,8 +39,37 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   // 初めは見る向きの1つめ（寄せて映す部品があればそれを）
   const first = () => frame(model.views[0][1], model.views[0][2], model.views[0][3]);
   first();
+  // おまかせの向き: 区分が変わるたびに、その区分で見る所へ寄る。指で動かすか、ほかの向きを選ぶと止まる
+  let auto = !!model.follow;
+  let shown = 0;
+  const show = (index: number) => {
+    shown = index;
+    const [, from, only, zoom] = model.views[index];
+    frame(from, only, zoom);
+  };
+  const views = viewChips([...(model.follow ? [["おまかせ", () => {
+    setAuto(true);
+    show(model.follow![Math.max(0, stepNow)]);
+  }] as [string, () => void]] : []), ...model.views.map(([label], i): [string, () => void] => [label, () => {
+    setAuto(false);
+    show(i);
+  }])]);
+  let stepNow = 0;
+  const setAuto = (on: boolean) => {
+    auto = on;
+    if (model.follow) views.firstElementChild!.classList.toggle("on", on);
+    if (model.follow) views.firstElementChild!.setAttribute("aria-pressed", String(on));
+  };
+  setAuto(auto);
+  if (model.follow) {
+    const moved = () => setAuto(false);
+    viewer.onViewMoved = moved;
+    ctx.signal.addEventListener("abort", () => {
+      if (viewer.onViewMoved === moved) viewer.onViewMoved = null;
+    });
+  }
   requestAnimationFrame(() => requestAnimationFrame(() => {
-    if (!ctx.signal.aborted) first();
+    if (!ctx.signal.aborted) show(shown);
   }));
 
   // ---------------------------------------------------------------- 札
@@ -68,6 +100,8 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
     h("button", { type: "button", class: "motion-flow-item", onClick: () => caption.go(i) }, info.text[span.key]?.ja ?? span.key))));
   let focus: string[] | undefined;
   caption.onStep((index) => {
+    stepNow = index;
+    if (auto && model.follow![index] !== shown) show(model.follow![index]);
     const text = info.text[spans[index].key];
     nowName.textContent = text?.ja ?? "";
     nowNote.textContent = text?.note ?? "";
@@ -95,7 +129,9 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
   })), (svg, x) => {
     for (const span of spans) {
       svg.append(el("line", { x1: x(span.from), x2: x(span.from), y1: 0, y2: 24 + series.length * (rowH + 12), stroke: "#e3ddd2", "stroke-width": 1 }));
-      if (span.to - span.from > 0.09) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, (info.text[span.key]?.ja ?? span.key).split("（")[0].slice(0, 7)));
+      // 名前は区分の幅に入る字数だけ（となりと重ならないように）
+      const room = Math.floor((x(span.to) - x(span.from)) / 10.5);
+      if (room >= 3) svg.append(el("text", { x: (x(span.from) + x(span.to)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, (info.text[span.key]?.ja ?? span.key).split("（")[0].slice(0, Math.min(7, room))));
     }
     series.forEach((s, k) => {
       axisLabel(svg, s.label, 24 + k * (rowH + 12) + rowH / 2 + 4, s.color);
@@ -183,7 +219,7 @@ export async function schematicScene(ctx: AppContext, player: Player, info: Sche
         focusTags(byKey(), on ? undefined : focus);
       },
     }),
-    views: viewChips(model.views.map(([label, from, only, zoom]) => [label, () => frame(from, only, zoom)])),
+    views,
     period,
     unit: info.unit,
     about: info.setup,

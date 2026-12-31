@@ -145,6 +145,12 @@ export interface BeatHeart {
   flow(id: FlowId | `slot:${Chamber}`): MovingPoints;
   /** タップした所の名前: 部品と点から、部屋・血管・弁の ID */
   nameAt(id: string, point: Vec3): string | null;
+  /** 大血管の血液の色（胎児循環。番号は VESSEL_NAMES） */
+  tone(vessel: number, color: THREE.Color): void;
+  /** その点にいちばん近い心筋と一緒に動く点（胎児の卵円孔の弁） */
+  near(point: Vec3): MovingPoints;
+  /** 心房中隔（切り口の上の真ん中・右心房から左心房への向き） */
+  septum(): { center: Vec3; normal: Vec3 };
 }
 
 let loading: Promise<{ scene: THREE.Group; extras: BeatExtras }> | null = null;
@@ -319,7 +325,7 @@ const BRANCH_NAMES: Record<number, string> = {
   1: "sinuatrial-node", 2: "atrioventricular-node", 3: "atrioventricular-bundle", 4: "right-bundle-branch", 5: "left-bundle-branch", 6: "purkinje-fibers", 7: "purkinje-fibers", 8: "internodal", 9: "internodal",
 };
 
-export async function loadBeatHeart(cycle: CardiacCycle, options: { conduction?: boolean } = {}): Promise<BeatHeart> {
+export async function loadBeatHeart(cycle: CardiacCycle, options: { conduction?: boolean; fetal?: { hole: number } } = {}): Promise<BeatHeart> {
   const conduction = !!options.conduction;
   const { scene, extras } = await loadGlb();
   const root = new THREE.Group();
@@ -339,6 +345,10 @@ export async function loadBeatHeart(cycle: CardiacCycle, options: { conduction?:
     uCore: { value: new THREE.Vector3(...lv) },
     uGlow: { value: conduction ? 1 : 0 },
     uFade: { value: new THREE.Vector2(1, 1) },
+    // 大血管の血液の色（番号ごと。ふだんは動脈血の赤と静脈血の青）
+    uTone: { value: Array.from({ length: 7 }, (_, k) => k === 4 || k === 5 ? new THREE.Color(0.6, 0.05, 0.045) : k === 6 ? new THREE.Color(0.085, 0.125, 0.56) : new THREE.Color(0.06, 0.135, 0.56)) },
+    // 心房中隔に開ける穴（胎児の卵円孔）: 真ん中と半径
+    uHole: { value: new THREE.Vector4(0, 0, 0, 0) },
   };
   const patchVertex = (shader: THREE.WebGLProgramParametersWithUniforms, extraHead = "", extraAssign = "") => {
     Object.assign(shader.uniforms, uniforms);
@@ -353,8 +363,9 @@ export async function loadBeatHeart(cycle: CardiacCycle, options: { conduction?:
   muscle.onBeforeCompile = (shader) => {
     patchVertex(shader, "varying vec3 vFlat;", "vFlat = normal;");
     shader.fragmentShader = shader.fragmentShader
-      .replace("#include <common>", `#include <common>\n${COLOR_GLSL}\n${EXCITE_GLSL}\n${FIBRE_GLSL}\nvarying float vAo;\nvarying float vCut;\nvarying float vK1;\nuniform vec4 uWarm;`)
+      .replace("#include <common>", `#include <common>\n${COLOR_GLSL}\n${EXCITE_GLSL}\n${FIBRE_GLSL}\nvarying float vAo;\nvarying float vCut;\nvarying float vK1;\nuniform vec4 uWarm;\nuniform vec4 uHole;`)
       .replace("#include <color_fragment>", /* glsl */ `#include <color_fragment>
+if (uHole.w > 0.0 && distance(vModel, uHole.xyz) < uHole.w) discard;
 {
   bool cut = vCut > 0.5;
   int r = int(vRegion + 0.5);
@@ -397,10 +408,8 @@ export async function loadBeatHeart(cycle: CardiacCycle, options: { conduction?:
 
   // 大血管: 切る面より下は管の内側が見える不透明、上はガラスの輪郭
   const VESSEL_GLSL = /* glsl */ `
-vec3 vesselLin() {
-  int k = int(vK1 + 0.5);
-  return k == 4 || k == 5 ? vec3(0.60, 0.050, 0.045) : k == 6 ? vec3(0.085, 0.125, 0.56) : vec3(0.060, 0.135, 0.56);
-}`;
+uniform vec3 uTone[7];
+vec3 vesselLin() { return uTone[clamp(int(vK1 + 0.5), 0, 6)]; }`;
   const tube = (kind: "vessel" | "coronary" | "vein" | "ring") => {
     const material = new THREE.MeshPhysicalMaterial({
       color: kind === "ring" ? "#efe4cc" : "#ffffff", roughness: 0.42, metalness: 0, clearcoat: 0.35, clearcoatRoughness: 0.3, side: kind === "vessel" ? THREE.DoubleSide : THREE.FrontSide,
@@ -509,7 +518,8 @@ void main() {
     else if (name === "ghost") add(name, geometry, ghost, 8, false);
     else if (name === "vessels") {
       add(name, geometry, tube("vessel"), 0, true);
-      add(`${name}-glass`, geometry, vesselGlass, 7, false);
+      // 胎児の大血管は、動脈管をつないだ別の形（src/motion-models/fetal.ts）
+      if (!options.fetal) add(`${name}-glass`, geometry, vesselGlass, 7, false);
     } else if (name === "coronary" || name === "cardiac-veins") add(name, geometry, tube(name === "coronary" ? "coronary" : "vein"), 0, true);
     else if (name.endsWith("ring")) add(name, geometry, tube("ring"), 0, false);
     else if (name === "conduction") {
@@ -519,10 +529,42 @@ void main() {
     else add(name, geometry, name.endsWith("chordae") ? chordae : valve, 0, true);
   }
 
+  const near = (point: Vec3): MovingPoints => {
+    const { position, _mv, _ma } = picks.get("myo")!.attributes;
+    let best = Infinity;
+    let at = 0;
+    for (let i = 0; i < position.count; i++) {
+      const d = (position.getX(i) - point[0]) ** 2 + (position.getY(i) - point[1]) ** 2 + (position.getZ(i) - point[2]) ** 2;
+      if (d < best) [best, at] = [d, i];
+    }
+    const moved = (a: THREE.BufferAttribute | THREE.InterleavedBufferAttribute) => [a.getX(at), a.getY(at), a.getZ(at)].map((v) => v * extras.move);
+    return new MovingPoints({ p: [...point], V: moved(_mv), A: moved(_ma) }, beat);
+  };
+  /** 心房中隔の切り口の真ん中と、面に直角の向き（右心房 → 左心房） */
+  const septum = (): { center: Vec3; normal: Vec3 } => {
+    const { position, _info } = picks.get("myo")!.attributes;
+    const rim: THREE.Vector3[] = [];
+    for (let i = 0; i < position.count; i++) if (Math.round(_info.getX(i)) === extras.region.IAS && _info.getY(i) > 0.5) rim.push(new THREE.Vector3().fromBufferAttribute(position, i));
+    const center = rim.reduce((sum, p) => sum.add(p), new THREE.Vector3()).divideScalar(rim.length);
+    // 切り口は細長い帯なので、そのいちばん長い向きと、切る面に直角の向きの両方に直角な向きが中隔の表の向き
+    let long = new THREE.Vector3(1, 0, 0);
+    for (let k = 0; k < 24; k++) long = rim.reduce((sum, p) => { const d = p.clone().sub(center); return sum.addScaledVector(d, d.dot(long)); }, new THREE.Vector3()).normalize();
+    const normal = new THREE.Vector3().crossVectors(long, new THREE.Vector3(...extras.plane.normal)).normalize();
+    if (normal.dot(new THREE.Vector3(...extras.tags.la).sub(new THREE.Vector3(...extras.tags.ra))) < 0) normal.negate();
+    return { center: center.toArray(), normal: normal.toArray() };
+  };
+  if (options.fetal) {
+    const { center } = septum();
+    uniforms.uHole.value.set(...center, options.fetal.hole);
+  }
+
   const series = beatSeries(cycle, extras);
   const flows = new Map<string, MovingPoints>();
   return {
-    root, body, extras, beat,
+    root, body, extras, beat, near, septum,
+    tone(vessel, color) {
+      uniforms.uTone.value[vessel].copy(color);
+    },
     valves: root.children.filter((part) => /leaflets|cusps/.test(part.name)),
     spots: extras.tags,
     view: extras.plane.normal,

@@ -27,7 +27,7 @@ const SHOTS = [
   { id: "circulation", span: null, crop: 1 },
   // 2026-12-04 に足した模型（src/ui/schematic-scene.ts）
   { id: "muscle-contraction", span: 4, crop: 0.95 },
-  { id: "fetal-circulation", span: 2, crop: 0.95 },
+  { id: "fetal-circulation", span: 0, crop: 0.95 },
   { id: "swallowing", span: 3, crop: 0.95 },
   { id: "head-turn", span: 2, crop: 0.95 },
   // 関節と筋の動き（src/joint-motions.ts）。止めて支える区分（帯が黄色）より、動いている区分の途中（赤）を撮る
