@@ -51,10 +51,24 @@ MOTIONS = [
         "start": {"knee_angle_r": 3, "ankle_angle_r": 0},
         "segments": [seg(1.8, {"knee_angle_r": 52, "ankle_angle_r": 7}, "lower"), seg(0.6, {}, "bottom"), seg(1.6, {"knee_angle_r": 3, "ankle_angle_r": 0}, "lift"), seg(0.8, {}, "stand")],
     },
+    # ---- 2026-12-31 に足した動き
+    {
+        # まっすぐ立ったまま、体を1本の棒のように足首から前へ傾ける・戻す、後ろへ傾ける・戻す。_cop は体重をのせる点（踵 0 〜 足の指の付け根 1）
+        "id": "sway", "model": "legs", "whole": "sway", "both": True, "supported": ["hip_adduction_r", "hip_rotation_r", "subtalar_angle_r"],
+        "start": {"knee_angle_r": 3, "ankle_angle_r": 3, "_cop": 0.5},
+        "segments": [seg(1.6, {"_cop": 0.95}, "forward"), seg(0.8, {}, "forward-hold"), seg(1.6, {"_cop": 0.5}, "return"), seg(0.6, {}, "middle"),
+                     seg(1.4, {"_cop": 0.14}, "backward"), seg(0.8, {}, "backward-hold"), seg(1.4, {"_cop": 0.5}, "recover"), seg(0.6, {}, "rest")],
+    },
+    {
+        # 右脚1本で立ち、左足を浮かせたまま、骨盤の左側をゆっくり下げる・水平より上まで引き上げる・水平に戻す。_drop は左が下がる角度（°）
+        "id": "hip-hike", "model": "legs", "whole": "hike", "cop": 0.45, "supported": ["hip_rotation_r"],
+        "start": {"knee_angle_r": 4, "ankle_angle_r": 3, "_drop": 0.0},
+        "segments": [seg(1.6, {"_drop": 12.0}, "drop"), seg(0.7, {}, "drop-hold"), seg(1.8, {"_drop": -8.0}, "hike"), seg(0.8, {}, "hike-hold"), seg(1.4, {"_drop": 0.0}, "level"), seg(0.8, {}, "rest")],
+    },
 ]
 
 
-def _com(limb, angles: dict[str, float], plate: float) -> np.ndarray:
+def _com(limb, angles: dict[str, float], plate: float, trunk_up: np.ndarray | None = None) -> np.ndarray:
     """左右の脚＋骨盤＋上半身＋手に下げた物の重心（骨盤の座標）。物は肩から真下に下がるので、肩の所に重さがあるのと同じ"""
     M = limb.M
     M.pose(angles)
@@ -70,7 +84,7 @@ def _com(limb, angles: dict[str, float], plate: float) -> np.ndarray:
     pelvis = d.xpos[m.body("pelvis").id]
     for kg, up in ((HAT, HAT_UP), (plate, SHOULDER_UP)):
         mass += kg
-        moment += kg * (pelvis + np.array([0, 0, up]))
+        moment += kg * (pelvis + (np.array([0, 0, 1.0]) if trunk_up is None else trunk_up) * up)
     return moment / mass
 
 
@@ -86,6 +100,14 @@ def _foot(limb, side: str, cop: float) -> np.ndarray:
 def _axes(lean: float) -> tuple[np.ndarray, np.ndarray]:
     """骨盤の座標（x 左・y 後ろ・z 上）での、鉛直の上と水平の前（体を lean ラジアン前へ倒したとき）"""
     return np.array([0, math.sin(lean), math.cos(lean)]), np.array([0, -math.cos(lean), math.sin(lean)])
+
+
+def _tilted(lean: float, drop: float) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """骨盤の左側が drop°下がり、前へ lean ラジアン倒れたときの、骨盤の座標での鉛直の上・水平の前・水平の左"""
+    s, c = math.sin(math.radians(drop)), math.cos(math.radians(drop))
+    up0, fwd = _axes(lean)
+    left = np.array([1.0, 0, 0])
+    return c * up0 - s * left, fwd, c * left + s * up0
 
 
 def _solve_pose(limb, motion: dict, p: dict[str, float], x: np.ndarray) -> tuple[dict[str, float], float, np.ndarray]:
@@ -110,6 +132,33 @@ def _solve_pose(limb, motion: dict, p: dict[str, float], x: np.ndarray) -> tuple
         lean = float(x[0]) * p.get("_up", 1.0)
         a = legs(lean)
         return {k: v for k, v in a.items() if k.endswith("_r")}, lean, x
+
+    if kind == "sway":
+        # 膝と股関節は動かさず、足首だけで傾く（足の裏は床に平らなので、足首の背屈＝膝＋前傾）
+        def standing(lean: float) -> dict[str, float]:
+            return {"hip_flexion_r": 0.0, "knee_angle_r": knee, "ankle_angle_r": knee + math.degrees(lean), "hip_flexion_l": 0.0, "knee_angle_l": knee, "ankle_angle_l": knee + math.degrees(lean)}
+
+        def off(q: np.ndarray) -> np.ndarray:
+            com = _com(limb, standing(q[0]), plate)
+            return np.array([(com - _foot(limb, "r", p["_cop"])) @ _axes(q[0])[1]])
+        x = least_squares(off, x, bounds=(-0.4, 0.4)).x
+        return {k: v for k, v in standing(float(x[0])).items() if k.endswith("_r")}, float(x[0]), x
+
+    if kind == "hike":
+        # 右脚1本: 骨盤が左へ drop 下がった分だけ右の股関節は内転する。左脚は真下へ垂れる。上半身はまっすぐ立てたまま（骨盤の傾きは腰椎で戻す）、前後のつり合いは足首でとる
+        drop = p["_drop"]
+
+        def one(tilt: float, alpha: float) -> dict[str, float]:
+            hip = knee - tilt
+            return {"hip_flexion_r": hip, "knee_angle_r": knee, "ankle_angle_r": tilt, "hip_adduction_r": alpha, "subtalar_angle_r": max(-20.0, min(20.0, drop - alpha)),
+                    "hip_flexion_l": hip + 14.0, "knee_angle_l": 48.0, "ankle_angle_l": -8.0, "hip_adduction_l": -drop}
+
+        def over(q: np.ndarray) -> np.ndarray:
+            up, fwd, side = _tilted(0.0, drop)
+            v = _com(limb, one(q[0], q[1]), plate, up) - _foot(limb, "r", motion["cop"])
+            return np.array([v @ fwd, v @ side])
+        x = least_squares(over, x, bounds=([-15, -30], [20, 40]), x_scale=[5, 5]).x
+        return one(float(x[0]), float(x[1])), 0.0, x
 
     # 段: 左足の道すじ（右足から見て、後ろの床 → 段の上の横）。先に上がり、段のふちを越えてから前へ。下りるときは逆
     u = p["_foot"]
@@ -147,7 +196,7 @@ def solve(motion: dict, models: dict, t) -> dict:
     limb = t.Limb(M, coords, muscles, bodies)
     times, raw, _, spans = t.timeline(motion)
     n = len(raw)
-    x = np.array([0.3]) if motion["whole"] != "step" else np.array([0.3, 4.0, 5.0, 10.0])
+    x = {"step": np.array([0.3, 4.0, 5.0, 10.0]), "hike": np.array([3.0, 4.0]), "sway": np.array([0.02])}.get(motion["whole"], np.array([0.3]))
     poses, leans = [], []
     for p in raw:
         a, lean, x = _solve_pose(limb, motion, p, x)
@@ -159,13 +208,13 @@ def solve(motion: dict, models: dict, t) -> dict:
     total = BODY_MASS + motion.get("plate", 0.0)
     for k, a in enumerate(poses):
         qvel = (qs[(k + 1) % n] - qs[k - 1]) / (2 * dt)
-        up = _axes(leans[k])[0]
+        up = _tilted(leans[k], raw[k].get("_drop", 0.0))[0]
         on = raw[k].get("_on", 1.0)
         M.pose(a)
-        support = _foot(limb, "r", motion.get("cop", COP))
+        support = _foot(limb, "r", raw[k].get("_cop", motion.get("cop", COP)))
         b = M.m.body("calcn_r").id
         local = tuple(M.d.xmat[b].reshape(3, 3).T @ (support - M.d.xpos[b]))
-        force = up * total * G * raw[k].get("_share", 0.5) * on
+        force = up * total * G * raw[k].get("_share", 1.0 if motion["whole"] == "hike" else 0.5) * on
         tau, dL, _ = t.frame_terms(limb, a, -G * on * up, [("calcn_r", local, force)], {})
         A, P, v = t.tensions(limb, a, qvel)
         R = -dL[muscles].T
@@ -180,6 +229,8 @@ def solve(motion: dict, models: dict, t) -> dict:
             print("   ", k, round(math.degrees(leans[k]), 1), {c: round(v) for c, v in a.items()}, "tau", tau.round(0), "残", round(resid[k], 2))
     out = {"times": times, "poses": poses, "spans": spans, "act": act, "speed": speed, "resid": resid, "lean": np.array(leans), "period": times[1] * n, "extra": {},
            "shares": [p["_share"] for p in raw] if motion["whole"] == "step" else None, "names": list(names), "map": dict(t.LEG_MAP), "fmax": t.tensions(limb, poses[0], np.zeros(M.m.nv))[0]}
+    if motion["whole"] == "hike":
+        out["roll"] = [-p["_drop"] for p in raw]
     if motion["whole"] in ("chair", "lift"):
         back = _trunk(motion, models["trunk"], leans, t)
         out |= {"act": np.hstack([act, back["act"]]), "speed": np.hstack([speed, back["speed"]]), "names": [*names, *back["names"]], "map": {**t.LEG_MAP, **back["map"]},
@@ -226,6 +277,9 @@ def app_arms(motion: dict, poses: list[dict[str, float]], lean: np.ndarray) -> l
         q = {**p, "shoulder-flex": flex, "elbow": 6.0}
         if motion["whole"] == "step":
             q |= {"shoulder-flex-l": flex, "elbow-l": 6.0}
+        if motion["whole"] == "hike":
+            # 骨盤が傾いても、胸郭と頭はまっすぐ立てたまま（腰椎で戻す）
+            q["trunk-side"] = p["hip-abd-l"]
         out.append(q)
     return out
 

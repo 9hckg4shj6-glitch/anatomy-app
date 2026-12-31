@@ -309,13 +309,13 @@ export interface KineticBody {
   pitch?: number;
 }
 
-/** 関節と筋の動きの体全体の姿勢: あおむけ・うつぶせ・左を下にした横向き（無ければ立つ・座る） */
-export type KineticPosture = "supine" | "prone" | "side";
+/** 関節と筋の動きの体全体の姿勢: あおむけ・うつぶせ・左を下にした横向き・右を下にした横向き（無ければ立つ・座る） */
+export type KineticPosture = "supine" | "prone" | "side" | "side-right";
 
 /** 立った体（前が +z・上が +y・左が +x）を寝かせる行列。左右の股関節の高さのあたりを中心に回す */
 function postureMatrix(posture?: KineticPosture): THREE.Matrix4 {
   if (!posture) return new THREE.Matrix4();
-  const turn = posture === "side" ? new THREE.Matrix4().makeRotationZ(-Math.PI / 2) : new THREE.Matrix4().makeRotationX(posture === "supine" ? -Math.PI / 2 : Math.PI / 2);
+  const turn = posture.startsWith("side") ? new THREE.Matrix4().makeRotationZ(posture === "side" ? -Math.PI / 2 : Math.PI / 2) : new THREE.Matrix4().makeRotationX(posture === "supine" ? -Math.PI / 2 : Math.PI / 2);
   return new THREE.Matrix4().makeTranslation(0, 0.85, 0).multiply(turn).multiply(new THREE.Matrix4().makeTranslation(0, -0.85, 0));
 }
 
@@ -965,7 +965,7 @@ export class AnatomyViewer {
     extra: Set<string>; hide: Set<string>; glass: boolean;
     /** 奥の働く筋が見えるように透かすもの（骨の部品はいつも、筋の語は休んでいる間だけ） */
     veil: { bones: Set<string>; muscles: Set<string> };
-    posture: THREE.Matrix4; prone: boolean; start: { angles: Record<string, number>; lean: number }; propSpecs: KineticProp[]; props: KineticProps | null; propChains: Map<PropSite, string[]>;
+    posture: THREE.Matrix4; prone: boolean; start: { angles: Record<string, number>; lean: number; body?: KineticBody }; propSpecs: KineticProp[]; props: KineticProps | null; propChains: Map<PropSite, string[]>;
     /** 明るく見せる骨（動く関節で動く骨と、動く関節の中心がその骨の範囲に入る骨＝関節の反対側の骨。buildKinetic で決める） */
     bright: Set<THREE.Mesh>;
   } | null = null;
@@ -3262,7 +3262,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * poseKinetic の角度で動かす。muscles の筋の語ごとに、起始→停止の帯（いちばん長い区間を紡錘の筋腹、ほかを細い腱）を出す。
    * extra は骨のほかに見せる語（眼球・歯。その系統を読み込んでおく）、hide は見せない語（眼を上から見るときの前頭骨など）、glass は骨を全部透かす
    */
-  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[]; ground?: boolean; belt?: { width: number; length: number; spacing: number }; posture?: KineticPosture; start?: { angles: Record<string, number>; lean: number }; props?: KineticProp[]; extra?: string[]; hide?: string[]; glass?: boolean; veil?: string[] } | null): void {
+  setKinetic(spec: { joints: string[]; muscles: string[]; plant?: string; hideLeft?: string[]; focus?: string[]; ground?: boolean; belt?: { width: number; length: number; spacing: number }; posture?: KineticPosture; start?: { angles: Record<string, number>; lean: number; body?: KineticBody }; props?: KineticProp[]; extra?: string[]; hide?: string[]; glass?: boolean; veil?: string[] } | null): void {
     this.stopAction();
     this.setFigure(null);
     for (const root of this.kinetic?.roots ?? []) {
@@ -3813,7 +3813,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const kinetic = this.kinetic!;
     const box = new THREE.Box3();
     const angles = expandRhythm(joints, kinetic.start.angles);
-    const root = this.kineticRoot(angles, kinetic.start.lean, {});
+    const root = this.kineticRoot(angles, kinetic.start.lean, kinetic.ground ? {} : kinetic.start.body ?? {});
     for (const [element, mesh] of this.meshes) {
       if (mesh.userData.system !== "skeletal" || element.startsWith("BI_") || kinetic.hidden.has(element) || !keep(element)) continue;
       const ids = this.motion?.meshes.get(mesh);
@@ -3886,6 +3886,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         // あごの先（オトガイ）と、右の下の第1大臼歯のかむ面
         chin: new THREE.Vector3(0, 1.4235, 0.168), molar: new THREE.Vector3(-0.0235, 1.4645, 0.1395),
         eye: pivot("eye-yaw"), "eye-l": pivot("eye-yaw-l"),
+        // 立った体の重心（床からの高さは身長の約 55%。まっすぐ立つと、下ろした線は足首の少し前を通る）
+        mass: new THREE.Vector3(0, 0.88, 0.106),
       },
       seat: { x: seat.x, y: pelvis.min.y - 0.012, z: seat.z + 0.05 },
       step: { y: sole.min.y - 0.006, z0: sole.min.z, z1: sole.max.z },
@@ -3906,6 +3908,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       "toe-1": ["phalanges-foot", new THREE.Vector3(-0.108, -0.0625, 0.213)],
       ...Object.fromEntries([[2, -0.1323, 0.2161], [3, -0.1453, 0.2073], [4, -0.1552, 0.1921], [5, -0.1624, 0.1752]].map(([n, x, z]) => [`toe-${n}`, ["phalanges-foot", new THREE.Vector3(x, -0.065, z)]])) as Record<"toe-2" | "toe-3" | "toe-4" | "toe-5", [string, THREE.Vector3]>,
       chin: ["mandible", new THREE.Vector3(0, 1.43, 0.16)], molar: ["mandible", new THREE.Vector3(0, 1.43, 0.16)],
+      mass: null,
       eye: ["sclera", new THREE.Vector3(...joints["eye-yaw"].pivot)], "eye-l": ["sclera", new THREE.Vector3(...joints["eye-yaw-l"].pivot)],
     };
     return (site) => {
@@ -3939,6 +3942,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     for (const ids of this.motion.meshes.values()) if (ids.includes(plant)) chain = ids.slice(0, ids.indexOf(plant));
     const moved = rest.clone().applyMatrix4(this.poseMatrix(chain, angles));
     return new THREE.Matrix4().makeTranslation(rest.x, rest.y, rest.z)
+      .multiply(new THREE.Matrix4().makeRotationZ(THREE.MathUtils.degToRad(body.roll ?? 0)))
       .multiply(new THREE.Matrix4().makeRotationX(THREE.MathUtils.degToRad(lean)))
       .multiply(new THREE.Matrix4().makeTranslation(-moved.x, -moved.y, -moved.z));
   }
@@ -4173,6 +4177,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
         const matrix = root.clone().multiply(local);
         for (let k = 0; k < 8; k++) points.push(new THREE.Vector3(k & 1 ? bb.max.x : bb.min.x, k & 2 ? bb.max.y : bb.min.y, k & 4 ? bb.max.z : bb.min.z).applyMatrix4(matrix));
       }
+      // 両眼で見つめる物（近づいた所）も入れる
+      if (this.kinetic.propSpecs.some(({ kind }) => kind === "target")) points.push(new THREE.Vector3(0, joints["eye-yaw"].pivot[1], joints["eye-yaw"].pivot[2] + 0.135).applyMatrix4(root));
       for (const bands of this.kinetic.bands.values()) {
         for (const band of bands) {
           const placed = this.kineticPlaced(band.path, angles, root);

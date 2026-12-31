@@ -102,6 +102,13 @@ FINGER_CURL = {**{MCP[k]: 50 for k in FINGERS}, **{PIP[k]: 50 for k in FINGERS},
 FINGER_BAND = {**{MCP[k]: 0.12 for k in FINGERS}, **{PIP[k]: 0.05 for k in FINGERS}, **{DIP[k]: 0.02 for k in FINGERS}}
 
 
+THUMB = ["cmc_flexion", "cmc_abduction", "mp_flexion_r", "ip_flexion_r"]
+# 母指を立てるときの輪ゴム（N·m）。母指の付け根の側にかける
+THUMB_BAND = {"cmc_flexion": -0.2, "mp_flexion_r": -0.12, "ip_flexion_r": -0.02}
+# 手首の分回し: 関節 → (真ん中の角度°, 円の半径°, 三角関数, 真ん中へ引き戻すばね N·m/°)
+CIRCLE = {"flexion_r": (-6.0, 28.0, math.cos, 0.014), "deviation_r": (6.0, 14.0, math.sin, 0.045)}
+
+
 # 指を開くときのゴムの輪は、いちばん外の示指と小指を強く閉じる向きに押す（示指は大きな第1背側骨間筋が受け持つ）
 SPREAD_BAND = {ABD[2]: -0.17, ABD[4]: 0.04, ABD[5]: 0.12}
 
@@ -404,6 +411,52 @@ MOTIONS = [
         "segments": [seg(1.2, {"mtp_angle_r": 28}, "curl", torque={"mtp_angle_r": -2.0}), seg(1.4, {"mtp_angle_r": 0}, "curl-back", torque={"mtp_angle_r": -2.0}), seg(0.6, {}, "switch"),
                      seg(1.2, {"mtp_angle_r": -38}, "extend", torque={"mtp_angle_r": 2.0}), seg(1.4, {"mtp_angle_r": 0}, "extend-back", torque={"mtp_angle_r": 2.0}), seg(0.6, {}, "rest")],
     },
+    # ---- 2026-12-31 に足した動き（docs/動きの図鑑.md「動きをさらに増やす」）
+    {
+        # 横に上げた腕を、右上から引くケーブル（75 N）に逆らって、体の横へ引き下ろす（肩の内転）・戻す
+        "id": "shoulder-add", "model": "arm", "supported": ARM_COORDS[3:7], "balance": ARM_COORDS[:3],
+        "start": {"elv_angle_r": 0, "shoulder_elv_r": 95, "elbow_flexion_r": 5, "pro_sup_r": 0, **HAND_RELAXED},
+        "load": {"pull": ("lunate", (0.0, 0.0, 0.0), (0.0, -45.0, 60.0))},
+        "segments": [seg(1.6, {"shoulder_elv_r": 12}, "pull"), seg(0.8, {}, "hold"), seg(2.0, {"shoulder_elv_r": 95}, "return"), seg(0.8, {}, "rest")],
+    },
+    {
+        # 3 kg の物を、体の近くから前へ遠ざけて差し出す・引き寄せる（重さは同じで、肩と肘のてこだけが変わる）
+        "id": "reach-out", "model": "arm", "supported": ARM_COORDS[4:7], "balance": ARM_COORDS[:4],
+        "start": {"elv_angle_r": 85, "shoulder_elv_r": 12, "elbow_flexion_r": 110, "pro_sup_r": 0, **HAND_RELAXED},
+        "load": {"weight": ("lunate", (0.0, 0.0, 0.0), 3.0)},
+        "segments": [seg(1.8, {"shoulder_elv_r": 82, "elbow_flexion_r": 8}, "out"), seg(0.8, {}, "far"), seg(1.8, {"shoulder_elv_r": 12, "elbow_flexion_r": 110}, "back"), seg(0.8, {}, "near")],
+    },
+    {
+        # 前腕を台にのせ、棒を握った手首を、真ん中へ引き戻すばね（倒した角度に比例）に逆らって、ぐるりと1周回す（分回し）。
+        # _r は円の大きさ（0〜1）、_c は円の上の向き（0＝掌屈・90＝橈屈・180＝背屈・270＝尺屈）。CIRCLE
+        "id": "wrist-circle", "model": "arm", "supported": ARM_COORDS[:5], "balance": ["deviation_r", "flexion_r"], "still": 0.0012, "circle": True,
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": 0, "_r": 0, "_c": 0, **HAND_RELAXED},
+        "segments": [seg(0.9, {"_r": 1}, "flex"), seg(1.2, {"_c": 45}, "flex", ease="in"), seg(1.2, {"_c": 135}, "radial", ease="linear"), seg(1.2, {"_c": 225}, "extend", ease="linear"),
+                     seg(1.2, {"_c": 315}, "ulnar", ease="linear"), seg(1.2, {"_c": 360}, "back", ease="out"), seg(0.9, {"_r": 0}, "back"), seg(0.6, {}, "rest")],
+    },
+    {
+        # 中指で、指先だけを曲げる（中節を押さえて。深指屈筋）・指の中ほどで曲げる（ほかの指を伸ばして押さえて。浅指屈筋）。診察で2つの屈筋を見分ける方法
+        "id": "finger-tip", "model": "arm", "supported": [c for c in ARM_COORDS if c not in (PIP[3], DIP[3])], "balance": [PIP[3], DIP[3]], "still": 0.0005,
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": -60, **{MCP[k]: 0 for k in FINGERS}, **{PIP[k]: 3 for k in FINGERS}, **{DIP[k]: 2 for k in FINGERS}},
+        "segments": [seg(1.2, {DIP[3]: 50}, "tip", torque={DIP[3]: -0.2}, held=[PIP[3]]), seg(0.8, {}, "tip-hold", torque={DIP[3]: -0.2}, held=[PIP[3]]),
+                     seg(1.2, {DIP[3]: 2}, "tip-back", torque={DIP[3]: -0.2}, held=[PIP[3]]), seg(0.6, {}, "switch"),
+                     seg(1.2, {PIP[3]: 40}, "middle", torque={PIP[3]: -0.35}), seg(0.8, {}, "middle-hold", torque={PIP[3]: -0.35}), seg(1.2, {PIP[3]: 3}, "middle-back", torque={PIP[3]: -0.35}), seg(0.6, {}, "rest")],
+    },
+    {
+        # 小指の側を台につけた手の母指を、輪ゴムに逆らって立てる（伸展と橈側外転）・戻す。次に母指の先だけを曲げる・戻す
+        "id": "thumb-up", "model": "arm", "supported": [c for c in ARM_COORDS if c not in THUMB], "balance": THUMB, "still": 0.0005,
+        "start": {"elbow_flexion_r": 90, "pro_sup_r": 0, "cmc_flexion": -20, "cmc_abduction": 0, "mp_flexion_r": -20, "ip_flexion_r": -25, **FINGER_CURL},
+        "segments": [seg(1.2, {"cmc_flexion": 10, "mp_flexion_r": 0, "ip_flexion_r": 5}, "up", torque=THUMB_BAND), seg(0.8, {}, "hold", torque=THUMB_BAND),
+                     seg(1.4, {"cmc_flexion": -20, "mp_flexion_r": -20, "ip_flexion_r": -25}, "back", torque=THUMB_BAND), seg(0.5, {}, "switch"),
+                     seg(1.2, {"ip_flexion_r": -65}, "bend", torque={"ip_flexion_r": 0.2}), seg(0.8, {}, "bend-hold", torque={"ip_flexion_r": 0.2}), seg(1.2, {"ip_flexion_r": -25}, "bend-back", torque={"ip_flexion_r": 0.2}), seg(0.6, {}, "rest")],
+    },
+    {
+        # 左脚で立ち、右の膝を外へ開きながら曲げて、足首を左の膝の上へ持っていく（あぐらの形。縫工筋）・戻す
+        "id": "cross-leg", "model": "legs", "supported": LEG_COORDS[4:], "balance": LEG_COORDS[:4],
+        "start": {"hip_flexion_r": 0, "hip_adduction_r": 0, "hip_rotation_r": 0, "knee_angle_r": 5},
+        "segments": [seg(1.8, {"hip_flexion_r": 45, "hip_adduction_r": -24, "hip_rotation_r": -25, "knee_angle_r": 95}, "lift"), seg(0.8, {}, "hold"),
+                     seg(2.0, {"hip_flexion_r": 0, "hip_adduction_r": 0, "hip_rotation_r": 0, "knee_angle_r": 5}, "lower"), seg(0.8, {}, "rest")],
+    },
 ]
 
 # 指先つまみの姿勢と力（pinch_pose で母指の先と示指の先が合うように決める）
@@ -546,7 +599,9 @@ def timeline(motion: dict) -> tuple[np.ndarray, list[dict[str, float]], list[dic
     total = sum(s["seconds"] for s in motion["segments"])
     spans, t0 = [], 0.0
     for s in motion["segments"]:
-        spans.append((t0 / total, (t0 + s["seconds"]) / total, s["key"]))
+        # 同じ名前の区分が続くときは1つにまとめる（分回しの円の初めと終わり）
+        first = spans.pop()[0] if spans and spans[-1][2] == s["key"] else t0 / total
+        spans.append((first, (t0 + s["seconds"]) / total, s["key"]))
         t0 += s["seconds"]
     times = np.arange(FRAMES) / FRAMES * total
     poses, segs = [], []
@@ -555,7 +610,8 @@ def timeline(motion: dict) -> tuple[np.ndarray, list[dict[str, float]], list[dic
         for k, s in enumerate(motion["segments"]):
             if t < acc + s["seconds"] or k == len(motion["segments"]) - 1:
                 u = min(1.0, max(0.0, (t - acc) / s["seconds"]))
-                e = u**3 * (10 - 15 * u + 6 * u**2)  # なめらかに（最小躍度）
+                # なめらかに（最小躍度）。止まらずに続ける円の動きは、初めだけ速くなり・同じ速さ・終わりだけ遅くなる
+                e = {"in": u**2, "linear": u, "out": 1 - (1 - u) ** 2}.get(s.get("ease"), u**3 * (10 - 15 * u + 6 * u**2))
                 a, b = keys[k], keys[k + 1]
                 poses.append({j: a.get(j, 0) + (b.get(j, 0) - a.get(j, 0)) * e for j in set(a) | set(b)})
                 segs.append(s)
@@ -918,8 +974,9 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
     supported = set(motion.get("supported", []))
     loose = [c for c in coords if c not in balance and c not in supported]
     if loose:
-        M.pose(motion["start"])
-        _, dL0, _ = frame_terms(Limb(M, loose, muscles, bodies), motion["start"], np.array([0, 0, -G]), [], {})
+        first = {c: v for c, v in motion["start"].items() if c[0] != "_"}
+        M.pose(first)
+        _, dL0, _ = frame_terms(Limb(M, loose, muscles, bodies), first, np.array([0, 0, -G]), [], {})
         muscles = [i for i in muscles if np.max(np.abs(dL0[i])) < 0.004]
     coords = list(balance)
     # 上肢で肩をつり合わせるときは、胸郭に対する上腕の角度（今までの3つ）の代わりに、鎖骨・肩甲骨・肩甲上腕関節の9つの関節そのものを
@@ -938,6 +995,8 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
     bridge = bridge_poses(limb, poses, motion.get("plate", 0.0)) if motion.get("bridge") else None
     if bridge:
         poses = [b[0] for b in bridge]
+    if motion.get("circle"):
+        poses = [{**{k: v for k, v in p.items() if k not in ("_r", "_c")}, **{c: mid + p["_r"] * r * fn(math.radians(p["_c"])) for c, (mid, r, fn, _) in CIRCLE.items()}} for p in poses]
     total = times[1] * FRAMES
     dt = times[1]
     shares = None
@@ -992,6 +1051,8 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         torque = segs[k].get("torque", {})
         if torque == "PINCH_FORCE":
             torque = PINCH_FORCE
+        if motion.get("circle"):
+            torque = {c: -k_spring * (angles[c] - mid) for c, (mid, _, _, k_spring) in CIRCLE.items()}
         tau, dL, dG = frame_terms(limb, angles, gravity, forces, torque)
         if bridge and lifted > 0:
             # 足の裏の摩擦（床の上の前後の力。肩の摩擦とつり合い、大きさは決まらない）は、膝のトルクがほぼ 0 になる大きさにする（すねをまっすぐ床に押す）
@@ -1023,6 +1084,9 @@ def solve_motion(motion: dict, models: dict[str, Model]) -> dict:
         if RAWQ + "plane_elv" in coords:
             gh = float(M.d.qpos[M.m.jnt_qposadr[M.m.joint("shoulder_elv").id]])
             Wt[coords.index(RAWQ + "plane_elv")] *= math.sin(min(math.pi / 2, abs(gh))) ** 2
+        # この区分の間だけ手で押さえられている関節（指先だけを曲げるときの中節）はつり合わせない
+        for c in segs[k].get("held", []):
+            Wt[coords.index(c)] = 0.0
         nm = B.shape[1]
         lo, hi, reg = np.zeros(nm), np.ones(nm), np.ones(nm)
         if np.any(dG):
@@ -1245,6 +1309,13 @@ def main() -> None:
                 app = whole.app_arms(motion, app, r["lean"])
             elif motion.get("app") == "heel":
                 app = whole.app_heel(app)
+            roll = r.get("roll")
+            if motion.get("plank"):
+                app, lean, roll = axial.app_plank(motion, app)
+                r["lean"] = np.radians(lean)
+            if roll and any(roll):
+                # 骨盤（プランクは体全体）の左右の傾き（正＝左が上がる）。骨盤だけが傾くときは、胸郭を腰椎で立て直す
+                body = {"roll": [round(float(v), 2) for v in roll], "yaw": [0.0] * FRAMES, "pitch": [0.0] * FRAMES}
         # 動く関節（明るく見せる骨）。体幹（歩行で胸郭を戻す腰椎）は見せたい動きではないので入れない
         joints_used = sorted({j for p in app for j, v in p.items() if abs(v - app[0].get(j, 0)) > 0.5 and (motion["model"] == "trunk" or not j.startswith("trunk-"))})
         keep = sorted({j for p in app for j, v in p.items() if abs(v) > 0.5})
@@ -1257,12 +1328,13 @@ def main() -> None:
             "spans": [{"key": key, "from": round(a, 4), "to": round(b, 4)} for a, b, key in r["spans"]],
             "pose": {j: [round(p.get(j, 0), 1) for p in app] for j in keep},
             "moving": joints_used,
-            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") or motion.get("bridge") or motion.get("whole") else None,
+            "lean": [round(math.degrees(x), 1) for x in r["lean"]] if motion.get("stand") or motion.get("bridge") or motion.get("whole") or motion.get("plank") else None,
             "muscles": muscles,
         }
         if body:
-            # 歩行: 骨盤の動き（°）。上下は画面で、どちらかの足がいつも床に着くように決める（ground）
             out["body"] = body
+        if motion.get("gait"):
+            # 歩行: 骨盤の動き（°）。上下は画面で、どちらかの足がいつも床に着くように決める（ground）
             out["ground"] = True
             out["speed"] = 1.26
             out["toeOff"] = round(r["extra"]["curves"]["toe_off"], 3)

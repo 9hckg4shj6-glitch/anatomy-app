@@ -115,7 +115,7 @@ export async function jointMotionScene(ctx: AppContext, player: Player, info: Jo
   const focus = [...data.moving, ...(scene.both ? data.moving.map((id) => `${id}-l`) : []), ...Object.keys(scene.follow ?? {}), ...(scene.bright ?? [])].filter((id) => joints[id]);
   viewer.setKinetic({
     joints: Object.keys(start).filter((id) => joints[id]), muscles, plant: scene.plant ?? info.plant, hideLeft, focus, ground: data.ground, belt,
-    posture: scene.posture, props: scene.props, extra: scene.extra, hide: scene.hide, glass: scene.glass, veil: scene.veil, start: { angles: start, lean: leanAt(data, 0) },
+    posture: scene.posture, props: scene.props, extra: scene.extra, hide: scene.hide, glass: scene.glass, veil: scene.veil, start: { angles: start, lean: leanAt(data, 0), body: bodyAt(data, 0) ?? undefined },
   });
   const bodyOf = (u: number): KineticBody | undefined => bodyAt(data, u) ?? undefined;
   const drawn = new Set(viewer.kineticMuscles);

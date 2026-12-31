@@ -6,8 +6,8 @@
 import * as THREE from "three";
 import type { Vec3 } from "./landmarks";
 
-/** 器具の付く所: 右手・左手・右の手首・右のすね・右の足・骨盤・右の足の指・右の太ももの先・右手と右足の指（1＝母指）・あごの先・右の下の奥歯・右と左の眼 */
-export type PropSite = "hand" | "hand-l" | "wrist" | "shank" | "foot" | "hips" | "toes" | "thigh" | "chin" | "molar" | "eye" | "eye-l" | `finger-${1 | 2 | 3 | 4 | 5}` | `toe-${1 | 2 | 3 | 4 | 5}`;
+/** 器具の付く所: 右手・左手・右の手首・右のすね・右の足・骨盤・右の足の指・右の太ももの先・右手と右足の指（1＝母指）・あごの先・右の下の奥歯・右と左の眼・立った体の重心 */
+export type PropSite = "hand" | "hand-l" | "wrist" | "shank" | "foot" | "hips" | "toes" | "thigh" | "chin" | "molar" | "eye" | "eye-l" | "mass" | `finger-${1 | 2 | 3 | 4 | 5}` | `toe-${1 | 2 | 3 | 4 | 5}`;
 
 /** during は出しておく区分（無ければいつも。ゴムバンドを反対からかけ直す動き） */
 export type KineticProp = { during?: string[] } & (
@@ -42,6 +42,10 @@ export type KineticProp = { during?: string[] } & (
   | { kind: "morsel" }
   /** 眼の向き（左右の眼からの細い線） */
   | { kind: "gaze" }
+  /** 両眼で見つめる物（左右の視線の交わる所。遠くを見ているときは決めた遠さで止める）と、そこまでの視線 */
+  | { kind: "target" }
+  /** 立った体の重心（骨盤の中）と、そこから床へ下ろした線・床の上の印 */
+  | { kind: "plumb" }
 );
 
 /** 器具を置くのに要る体の点（動かす前の体の座標） */
@@ -283,6 +287,45 @@ export class KineticProps {
           });
         }
         break;
+      case "target": {
+        const far = 0.24;
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.006, 32, 20), this.rubber);
+        this.group.add(ball);
+        const lines = (["eye", "eye-l"] as const).map((site) => ({ site, line: this.rod(0.0011, 1, this.beam) }));
+        for (const { line } of lines) this.group.add(line);
+        this.updates.push((place) => {
+          const eyes = lines.map(({ site }) => {
+            const m = place(site);
+            const at = this.body.sites[site].clone().applyMatrix4(m);
+            return { at, to: new THREE.Vector3(0, 0, 1).transformDirection(m) };
+          });
+          // 正面の物: 左右の眼の真ん中の前、視線の交わる遠さ
+          const [a, b] = eyes;
+          const half = Math.abs(a.at.x - b.at.x) / 2;
+          const slope = Math.abs(a.to.x) / Math.max(1e-6, a.to.z);
+          const depth = Math.min(far, half / Math.max(1e-6, slope));
+          ball.position.set((a.at.x + b.at.x) / 2, a.at.y, a.at.z + depth);
+          lines.forEach(({ line }, i) => {
+            const { at, to } = eyes[i];
+            const reach = depth / Math.max(0.2, to.z);
+            this.stretch(line, at.clone().addScaledVector(to, 0.0155), at.clone().addScaledVector(to, reach));
+          });
+        });
+        break;
+      }
+      case "plumb": {
+        const ball = new THREE.Mesh(new THREE.SphereGeometry(0.022, 32, 20), this.beam);
+        const line = this.rod(0.004, 1, this.beam);
+        const spot = this.disk(0.03, 0.004, this.beam);
+        this.group.add(ball, line, spot);
+        const rest = this.body.sites.mass;
+        this.updates.push((place) => {
+          ball.position.copy(rest).applyMatrix4(place("mass"));
+          spot.position.set(ball.position.x, this.body.floor + 0.003, ball.position.z);
+          this.stretch(line, ball.position, spot.position);
+        });
+        break;
+      }
       case "block": {
         const [w, t, d] = spec.size;
         this.furniture(spec.at[0], spec.at[1], spec.at[2], w, d, t);

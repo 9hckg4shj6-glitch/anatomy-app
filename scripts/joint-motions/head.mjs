@@ -80,6 +80,18 @@ const MOTIONS = [
     start: { yaw: 0, pitch: 0 },
     segments: [seg(0.8, { pitch: 24 }, "up"), seg(0.9, {}, "up-hold"), seg(1.4, { pitch: -28 }, "down"), seg(0.9, {}, "down-hold"), seg(0.8, { pitch: 0 }, "back"), seg(0.7, {}, "rest")],
   },
+  {
+    // 歯を少し離したまま、オトガイを前から押さえる手（10 N）に逆らって、あごを前へ突き出す・止める・押されながらゆっくり戻す
+    id: "jaw-forward", kind: "jaw", both: true, still: 0.001,
+    start: { "jaw-open": 4, "jaw-forward": 0 },
+    segments: [seg(1.2, { "jaw-forward": 6 }, "forward", { fore: -10 }), seg(0.8, {}, "hold", { fore: -10 }), seg(1.4, { "jaw-forward": 0 }, "back", { fore: -10 }), seg(0.8, {}, "rest")],
+  },
+  {
+    // 遠くを見ている両目で、正面から近づいてくる物（約 12 cm まで）を見つめ続ける（輻輳。寄り目）・離れていくのを見送る
+    id: "gaze-near", kind: "eye", both: true, still: 0.0006,
+    start: { yaw: 0, pitch: 0, near: 0 },
+    segments: [seg(1.6, { near: 14 }, "in"), seg(1.0, {}, "near"), seg(1.6, { near: 0 }, "out"), seg(1.0, {}, "far")],
+  },
 ];
 
 /** 5次のなめらかな動き（始めと終わりで速さ・加速度が 0） */
@@ -105,7 +117,7 @@ function timeline({ start, segments }) {
     const s = smooth((t - part.at) / part.seconds);
     // 外からの力は、区分の初めの 0.25 秒で前の区分から移る
     const w = smooth(Math.min(1, (t - part.at) / 0.25));
-    const load = Object.fromEntries(["chin", "molar", "side"].map((key) => [key, (before.load[key] ?? 0) * (1 - w) + (part.load[key] ?? 0) * w]));
+    const load = Object.fromEntries(["chin", "molar", "side", "fore"].map((key) => [key, (before.load[key] ?? 0) * (1 - w) + (part.load[key] ?? 0) * w]));
     return { pose: Object.fromEntries(Object.keys(part.pose).map((key) => [key, part.from[key] + (part.pose[key] - part.from[key]) * s])), load };
   });
   return { total, spans, frames };
@@ -201,16 +213,17 @@ function jaw(motion) {
     const pts = s.points.map(({ bone, p }) => (bone === "mandible" ? move(p, pose) : bone === "hyoid-bone" ? add(p, hyoid(open)) : p));
     return pts.slice(1).reduce((sum, p, i) => sum + len(sub(p, pts[i])), 0);
   };
-  // 動かせる向き: 口の開け閉めと、横（左右どちらへ動かしているか）
-  const freedoms = (pose) => ["jaw-open", (pose["jaw-right"] ?? 0) > 0 ? "jaw-right" : "jaw-left"];
+  // 動かせる向き: 口の開け閉めと、横（左右どちらへ動かしているか）か前後
+  const freedoms = (pose) => "jaw-forward" in pose ? ["jaw-open", "jaw-forward"] : ["jaw-open", (pose["jaw-right"] ?? 0) > 0 ? "jaw-right" : "jaw-left"];
   const slope = (f, pose, id) => (f({ ...pose, [id]: (pose[id] ?? 0) + 0.2 }) - f({ ...pose, [id]: (pose[id] ?? 0) - 0.2 })) / (0.4 * RAD);
   // 筋が縮む向きを正に
   const arms = (pose, list) => freedoms(pose).map((id) => list.map((s) => -slope((q) => length(s, q, pose["jaw-open"]), pose, id)));
   // 外からの力につり合う筋の仕事: 力の向きの変位 × 力 ＝ − 筋の分
-  const load = ({ pose, load: { chin, molar, side } }) => freedoms(pose).map((id) => {
+  const load = ({ pose, load: { chin, molar, side, fore } }) => freedoms(pose).map((id) => {
     const up = (point) => slope((q) => move(point, q)[1], pose, id);
     const across = slope((q) => move(CHIN, q)[0], pose, id);
-    return -(up(CHIN) * chin + ((up(MOLAR) + up(flip(MOLAR))) / 2) * molar + across * side);
+    const ahead = fore ? slope((q) => move(CHIN, q)[2], pose, id) : 0;
+    return -(up(CHIN) * chin + ((up(MOLAR) + up(flip(MOLAR))) / 2) * molar + across * side + ahead * fore);
   });
   const r = solve(motion, strands, (s, pose) => length(s, pose), arms, load, 0);
   const pose = Object.fromEntries(Object.keys(motion.start).map((id) => [id, r.frames.map((f) => +f.pose[id].toFixed(1))]));
@@ -243,8 +256,8 @@ function pulley(to, from) {
 function eyes(motion) {
   const strands = strandsOf(RECTI).map((s) => ({ ...s, force: s.area * EYE_STRESS }));
   const side = (s) => (s.id.endsWith(LEFT) ? "-l" : "");
-  // 両目とも同じ向きへ: 右を見る（yaw が正）＝右眼の外転・左眼の内転
-  const angles = (pose) => ({ "eye-yaw": pose.yaw, "eye-pitch": pose.pitch, "eye-yaw-l": -pose.yaw, "eye-pitch-l": pose.pitch });
+  // 両目とも同じ向きへ: 右を見る（yaw が正）＝右眼の外転・左眼の内転。near は寄り目（両眼の内転）
+  const angles = (pose) => ({ "eye-yaw": pose.yaw - (pose.near ?? 0), "eye-pitch": pose.pitch, "eye-yaw-l": -pose.yaw - (pose.near ?? 0), "eye-pitch-l": pose.pitch });
   const geometry = (s, pose) => {
     const k = side(s);
     const center = k ? flip(EYE) : EYE;
@@ -262,7 +275,7 @@ function eyes(motion) {
   const axis0 = new Map(strands.map((s) => [s, geometry(s, { yaw: 0, pitch: 0 }).arm]));
   const armOf = (s, pose) => {
     const k = side(s), center = k ? flip(EYE) : EYE;
-    return sub(place(add(center, axis0.get(s)), [`eye-yaw${k}`, `eye-pitch${k}`], angles({ yaw: pose.yaw / 2, pitch: pose.pitch / 2 })), center);
+    return sub(place(add(center, axis0.get(s)), [`eye-yaw${k}`, `eye-pitch${k}`], angles({ yaw: pose.yaw / 2, pitch: pose.pitch / 2, near: (pose.near ?? 0) / 2 })), center);
   };
   // 右眼・左眼それぞれの3つの向き（上下・左右・ひねり）
   const arms = (pose, list) => ["", "-l"].flatMap((k) => [0, 1, 2].map((axis) => list.map((s) => (side(s) === k ? armOf(s, pose)[axis] : 0))));
@@ -288,7 +301,7 @@ for (const motion of MOTIONS) {
   const moving = Object.keys(r.pose).filter((id) => Math.max(...r.pose[id]) - Math.min(...r.pose[id]) > 0.5).sort();
   const out = {
     id: motion.id, source: "からだ見聞録（アプリの骨と筋の形から計算）", limb: "head", period: +r.total.toFixed(2), frames: FRAMES,
-    spans: r.spans, pose: r.pose, moving, lean: null, muscles: r.muscles, still: 0.0015,
+    spans: r.spans, pose: r.pose, moving, lean: null, muscles: r.muscles, still: motion.still ?? 0.0015,
   };
   fs.writeFileSync(path.join(ROOT, `public/motions/joints/${motion.id}.json`), `${JSON.stringify(out)}\n`);
   console.log(`${motion.id} 残差 ${(r.resid * 1000).toFixed(3)} mN·m  ${r.total.toFixed(1)} 秒`);

@@ -467,6 +467,103 @@ describe("3Dの場面（器具・姿勢・左右の筋。src/joint-scenes.ts）"
   });
 });
 
+describe("2026-12-31 に足した動きも教科書どおり", () => {
+  const cases: [string, string, string, string[]][] = [
+    // 動き・縮みながら働く区分・伸ばされながら働く区分・筋
+    ["shoulder-add", "pull", "return", ["teres-major", "sternocostal-part-of-pectoralis-major", "latissimus-dorsi"]],
+    ["reach-out", "out", "back", ["clavicular-part-of-deltoid", "serratus-anterior"]],
+    ["reach-out", "back", "out", ["brachialis", "short-head-of-biceps-brachii"]],
+    ["finger-tip", "tip", "tip-back", ["flexor-digitorum-profundus"]],
+    ["finger-tip", "middle", "middle-back", ["flexor-digitorum-superficialis"]],
+    ["thumb-up", "up", "back", ["extensor-pollicis-longus", "extensor-pollicis-brevis", "abductor-pollicis-longus"]],
+    ["thumb-up", "bend", "bend-back", ["flexor-pollicis-longus"]],
+    ["cross-leg", "lift", "lower", ["sartorius", "psoas-major"]],
+    ["hip-hike", "hike", "drop", ["gluteus-medius", "gluteus-minimus"]],
+    ["bow", "up", "bow", ["iliocostalis-lumborum", "longissimus-thoracis", "multifidus"]],
+    ["bow", "arch-back", "arch", ["rectus-abdominis"]],
+    ["plank", "lift", "sag", ["rectus-abdominis", "external-oblique"]],
+    ["side-plank", "lift", "sag", ["external-oblique", "iliocostalis-lumborum"]],
+    ["jaw-forward", "forward", "back", ["lateral-pterygoid"]],
+    ["gaze-near", "in", "out", ["medial-rectus"]],
+  ];
+  it.each(cases)("%s: %s で縮みながら、%s で伸ばされながら", (id, up, down, terms) => {
+    for (const term of terms) {
+      expect(kindIn(id, up, term), term).toBe("concentric");
+      expect(kindIn(id, down, term), term).toBe("eccentric");
+    }
+  });
+
+  it("腕を横から引き下ろす: 外転の筋（三角筋の肩峰部・棘上筋）は休む", () => {
+    for (const term of ["acromial-part-of-deltoid", "supraspinatus"]) expect(actIn("shoulder-add", "pull", term), term).toBeLessThan(ACTIVE);
+  });
+
+  it("物を遠くへ差し出すと、同じ重さでも上腕筋の働きが 3 倍より大きくなる", () => {
+    expect(actIn("reach-out", "far", "brachialis")).toBeGreaterThan(actIn("reach-out", "near", "brachialis") * 3);
+  });
+
+  it("手首の分回し: 屈筋 → 橈側 → 伸筋 → 尺側 の順に受け持つ", () => {
+    const act = (key: string, term: string) => actIn("wrist-circle", key, term);
+    expect(act("flex", "flexor-carpi-radialis")).toBeGreaterThan(0.3);
+    expect(act("extend", "flexor-carpi-radialis")).toBeLessThan(ACTIVE);
+    expect(act("radial", "extensor-carpi-radialis-longus")).toBeGreaterThan(act("ulnar", "extensor-carpi-radialis-longus"));
+    expect(act("radial", "flexor-carpi-radialis")).toBeGreaterThan(act("ulnar", "flexor-carpi-radialis"));
+    expect(act("extend", "extensor-carpi-radialis-brevis")).toBeGreaterThan(act("flex", "extensor-carpi-radialis-brevis"));
+    expect(act("ulnar", "extensor-carpi-ulnaris")).toBeGreaterThan(act("radial", "extensor-carpi-ulnaris") + 0.1);
+    expect(act("ulnar", "flexor-carpi-ulnaris")).toBeGreaterThan(ACTIVE);
+  });
+
+  it("指先は深指屈筋、指の中ほどは浅指屈筋だけで曲げる", () => {
+    expect(actIn("finger-tip", "tip-hold", "flexor-digitorum-superficialis")).toBeLessThan(ACTIVE);
+    expect(actIn("finger-tip", "middle-hold", "flexor-digitorum-profundus")).toBeLessThan(ACTIVE);
+  });
+
+  it("あぐらの形: 縫工筋がいちばん強く働く", () => {
+    expect(data.get("cross-leg")!.muscles[0].term).toBe("sartorius");
+  });
+
+  it("前へ傾くとヒラメ筋、後ろへ傾くと前脛骨筋。まっすぐ立つ間は前脛骨筋が休む", () => {
+    expect(actIn("sway", "forward-hold", "soleus")).toBeGreaterThan(actIn("sway", "middle", "soleus") * 2);
+    expect(actIn("sway", "forward-hold", "tibialis-anterior")).toBeLessThan(ACTIVE);
+    expect(actIn("sway", "backward-hold", "tibialis-anterior")).toBeGreaterThan(0.1);
+    expect(actIn("sway", "backward-hold", "soleus")).toBeLessThan(ACTIVE);
+    expect(actIn("sway", "middle", "tibialis-anterior")).toBeLessThan(ACTIVE);
+    // 前では体が前（正）、後ろでは後ろ（負）へ傾く
+    const lean = (key: string) => leanAt(data.get("sway")!, (span("sway", key).from + span("sway", key).to) / 2);
+    expect(lean("forward-hold")).toBeGreaterThan(2);
+    expect(lean("backward-hold")).toBeLessThan(-2);
+  });
+
+  it("骨盤の上げ下げ: 左が下がると右の股関節は内転し、胸郭は腰椎で立て直す", () => {
+    const d = data.get("hip-hike")!;
+    const k = Math.round(((span("hip-hike", "drop-hold").from + span("hip-hike", "drop-hold").to) / 2) * d.frames);
+    expect(d.body!.roll[k]).toBeCloseTo(-12, 0);
+    expect(d.pose["trunk-side"][k]).toBeCloseTo(12, 0);
+    expect(d.pose["hip-abd"][k]).toBeLessThan(-10);
+    expect(d.muscles[0].term).toBe("gluteus-medius");
+  });
+
+  it("立って前へ曲げるときお腹は休み、反るとき背中は休む（あおむけの上体起こしと反対）", () => {
+    expect(actIn("bow", "bow", "rectus-abdominis")).toBeLessThan(ACTIVE);
+    expect(actIn("bow", "arch-hold", "iliocostalis-lumborum")).toBeLessThan(ACTIVE);
+    // 外腹斜筋は反りが深くなってから加わる
+    expect(actIn("bow", "arch-hold", "external-oblique")).toBeGreaterThan(0.1);
+    expect(actIn("trunk-curl", "curl", "rectus-abdominis")).toBeGreaterThan(ACTIVE);
+  });
+
+  it("プランク: まっすぐ保つ間は長さを変えずに。背中の筋・上の側の筋は休む", () => {
+    expect(kindIn("plank", "hold", "rectus-abdominis")).toBe("isometric");
+    expect(actIn("plank", "hold", "longissimus-thoracis")).toBeLessThan(ACTIVE);
+    expect(kindIn("side-plank", "hold", "external-oblique")).toBe("isometric");
+    expect(actIn("side-plank", "hold", "external-oblique@l")).toBeLessThan(ACTIVE);
+  });
+
+  it("寄り目: 両眼が内へ寄り、内側直筋が増えて外側直筋が減る", () => {
+    expect(Math.min(...data.get("gaze-near")!.pose["eye-yaw"])).toBeCloseTo(-14, 0);
+    expect(actIn("gaze-near", "near", "medial-rectus")).toBeGreaterThan(actIn("gaze-near", "far", "medial-rectus") * 1.5);
+    expect(actIn("gaze-near", "near", "lateral-rectus")).toBeLessThan(actIn("gaze-near", "far", "lateral-rectus") / 2);
+  });
+});
+
 describe("計算の道具", () => {
   it("使い方ガイドに書いた動きの数が合う", () => {
     expect(fs.readFileSync("src/ui/guide.ts", "utf8")).toContain(`など ${JOINT_MOTIONS.length}）`);

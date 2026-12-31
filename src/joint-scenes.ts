@@ -50,6 +50,10 @@ const EYES: Pick<JointScene, "extra" | "systems" | "glass"> = { extra: ["eyeball
 const TEETH: Pick<JointScene, "extra" | "systems"> = { extra: ["incisors", "canines", "premolars", "molars"], systems: ["digestive"] };
 /** 外側翼突筋は、下顎枝と咬筋・側頭筋の奥にある */
 const JAW_VEIL = ["mandible", "masseter", "temporalis"];
+/** つま先をついて、足を立てる */
+const PLANK_TOES = { toes: -62, "toes-l": -62, hallux: -62, "hallux-l": -62 };
+/** 動かさない脚（骨を明るく見せるために関節に入れておく） */
+const LEGS_STILL = { "hip-flex": 0, "hip-flex-l": 0 };
 const THUMB = ["thumb-ip", "thumb-mp"];
 /** 手首をまっすぐに止める（手首の関節を入れておかないと、前腕から指へ渡る腱が手首で曲がらない） */
 const WRIST = { "wrist-flex": 0 };
@@ -145,6 +149,22 @@ export const JOINT_SCENES: Record<string, JointScene> = {
   "jaw-side": { ...TEETH, veil: JAW_VEIL, props: [{ kind: "push", at: "chin", to: [-1, 0, 0], during: ["left", "left-hold", "left-back"] }, { kind: "push", at: "chin", to: [1, 0, 0], during: ["right", "right-hold", "right-back"] }] },
   "gaze-side": { ...EYES, hide: ["frontal-bone", "parietal-bone"], props: [{ kind: "gaze" }] },
   "gaze-updown": { both: true, ...EYES, hide: ["zygomatic-bone"], props: [{ kind: "gaze" }] },
+  // 2026-12-31 に足した動き
+  "shoulder-add": { grip: true, props: [{ kind: "cable", at: "hand", from: [-1.35, 2.35, 0.08], hold: true }] },
+  "reach-out": { grip: true, props: [{ kind: "dumbbell", at: "hand", size: 0.036 }] },
+  "wrist-circle": { grip: true, props: [{ kind: "handle", at: "hand" }, ARM_REST] },
+  "finger-tip": { hold: WRIST, bright: ["wrist-flex"], props: [ARM_REST] },
+  "thumb-up": { hold: WRIST, props: [ARM_REST, { kind: "band", at: "finger-1", from: [-0.12, 0.7, 0.62], during: ["up", "hold", "back"] }] },
+  "cross-leg": {},
+  sway: { both: true, whole: true, props: [{ kind: "plumb" }] },
+  // 大殿筋は中殿筋の後ろの部分をおおうので、はがしておく
+  "hip-hike": { whole: true, omit: ["gluteus-maximus"] },
+  bow: { both: true, whole: true, follow: { "shoulder-flex": ["trunk-flex", 1], "neck-flex": ["trunk-flex", 0.3] } },
+  plank: { both: true, whole: true, posture: "prone", hold: { ...LEGS_STILL, ...PLANK_TOES }, bright: Object.keys(LEGS_STILL) },
+  "side-plank": { whole: true, posture: "side-right", hold: LEGS_STILL, bright: Object.keys(LEGS_STILL) },
+  // 咬筋も少し働くので透けない。奥の外側翼突筋が主役なので、はがしておく
+  "jaw-forward": { both: true, ...TEETH, veil: JAW_VEIL, omit: ["masseter", "masseter@l"], props: [{ kind: "push", at: "chin", to: [0, 0, -1], during: ["forward", "hold", "back"] }] },
+  "gaze-near": { both: true, ...EYES, hide: ["frontal-bone", "parietal-bone"], props: [{ kind: "target" }] },
   "neck-side": { posture: "side", hold: { "shoulder-flex-l": 95, "elbow-l": 60, "hip-flex": 25, "hip-flex-l": 25, knee: 40, "knee-l": 40 } },
 };
 

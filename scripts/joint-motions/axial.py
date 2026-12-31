@@ -138,6 +138,25 @@ MOTIONS = [
         "segments": [seg(1.4, neck(side=25), "lift"), seg(0.8, {}, "hold"), seg(1.6, neck(side=-12), "lower"), seg(0.8, {}, "rest")],
     },
     {
+        # 立って、骨盤を動かさずに背中を丸めて前へ倒す（おじぎ）・起こす、次に後ろへ反らす・戻す。腕は体の横に下げる
+        "id": "bow", "model": "trunk", "both": True, "gravity": (0.0, -G, 0.0), "weights": [HEAD_EXTRA, ARMS_SIDE],
+        "start": {"flex_extension": 0},
+        "segments": [seg(1.8, {"flex_extension": -22}, "bow"), seg(0.7, {}, "bow-hold"), seg(1.6, {"flex_extension": 0}, "up"), seg(0.6, {}, "switch"),
+                     seg(1.5, {"flex_extension": 12}, "arch"), seg(0.7, {}, "arch-hold"), seg(1.5, {"flex_extension": 0}, "arch-back"), seg(0.6, {}, "rest")],
+    },
+    {
+        # うつぶせで両肘とつま先をつき、体をまっすぐに保つ（プランク）。腰がゆっくり落ちる（反る）・まっすぐに引き上げる。両肘に合わせて約 400 N（体重の約 6 割）
+        "id": "plank", "model": "trunk", "both": True, "plank": "front", "gravity": (G, 0.0, 0.0), "weights": [HEAD_EXTRA, ARMS_SIDE],
+        "load": {"pull": ("torso", (0.0, 0.31, 0.0), (-400.0, 0.0, 0.0))}, "start": {"flex_extension": 0},
+        "segments": [seg(2.0, {}, "hold"), seg(1.8, {"flex_extension": 10}, "sag"), seg(0.6, {}, "low"), seg(1.6, {"flex_extension": 0}, "lift")],
+    },
+    {
+        # 右を下にして横になり、右肘と右足をついて、体をまっすぐに保つ（サイドプランク）。腰がゆっくり落ちる・まっすぐに引き上げる。右肘に約 370 N
+        "id": "side-plank", "model": "trunk", "plank": "side", "gravity": (0.0, 0.0, G), "weights": [HEAD_EXTRA, ARMS_SIDE],
+        "load": {"pull": ("torso", (0.0, 0.31, 0.17), (0.0, 0.0, -370.0))}, "start": {"lat_bending": 0},
+        "segments": [seg(2.0, {}, "hold"), seg(1.8, {"lat_bending": -10}, "sag"), seg(0.6, {}, "low"), seg(1.6, {"lat_bending": 0}, "lift")],
+    },
+    {
         # うつぶせで右の膝を直角に曲げ、足首のゴムバンド（8 N·m）に逆らって、すねを内へ倒す（股関節の外旋）・外へ倒す（内旋）
         "id": "hip-rot", "model": "hip", "gravity": (0.0, 0.0, 0.0), "start": {"hip_rotation_r": 0, "knee_angle_r": -90},
         "segments": [
@@ -209,3 +228,28 @@ def app_pose(motion: dict, a: dict[str, float], trunk=None) -> dict[str, float]:
     # 主な向きだけ（ほかの向きの 1〜2° は模型の左右差）
     main = {"flex_extension": "trunk-flex", "lat_bending": "trunk-side", "axial_rotation": "trunk-rot"}[next(iter(motion["start"]))]
     return {main: out[main] * k}
+
+
+# プランクの骨の姿勢: アプリの骨の長さ（m。足首から第3腰椎・第3腰椎から肩）と、つま先と肘をついたときの足首と肩の高さの差（横向きは体の正中の線で）
+PLANK = {"front": (0.985, 0.345, 0.18), "side": (0.985, 0.345, 0.35)}
+
+
+def app_plank(motion: dict, poses: list[dict[str, float]]) -> tuple[list[dict[str, float]], list[float], list[float]]:
+    """プランク: 腰の曲がり E に合わせて、足と肘が床に着いたままになる体の傾き P を解き（下半身は P、胸郭は P+E だけ頭の側が高い）、
+    上腕をまっすぐ下へ向ける。返すのは姿勢・前傾（うつぶせ。°）・左右の傾き（横向き。°）"""
+    low, high, rise = PLANK[motion["plank"]]
+    front = motion["plank"] == "front"
+    out, tilt = [], []
+    for p in poses:
+        E = -p.get("trunk-flex" if front else "trunk-side", 0.0)
+        a, b = -40.0, 60.0
+        for _ in range(50):
+            P = (a + b) / 2
+            if low * math.sin(math.radians(P)) + high * math.sin(math.radians(P + E)) > rise:
+                b = P
+            else:
+                a = P
+        out.append({**p, ("shoulder-flex" if front else "shoulder-abd"): 90.0 - (P + E), "elbow": 72.0, "forearm": 150.0 if front else 80.0})
+        tilt.append(-P)
+    zero = [0.0] * len(poses)
+    return (out, tilt, zero) if front else (out, zero, tilt)

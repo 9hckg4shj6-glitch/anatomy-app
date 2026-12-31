@@ -16,7 +16,7 @@ const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8")
 /** 筋の活動がこれより小さい動きにはつながない（最大の 5%。働いていると言えるだけの大きさ） */
 const ACTIVE = 0.05;
 /** いくつもの関節を一緒に使う動き（筋の代表の動きとしては、1つの関節の動きより後に） */
-const COMPOUND = new Set(["bench-press", "overhead-press", "row", "pulldown", "squat", "sit-stand", "step-up", "lift", "gait", "single-leg", "leg-raise", "bridge", "seated-calf"]);
+const COMPOUND = new Set(["bench-press", "overhead-press", "row", "pulldown", "squat", "sit-stand", "step-up", "lift", "gait", "single-leg", "leg-raise", "bridge", "seated-calf", "reach-out", "sway", "hip-hike", "plank", "side-plank"]);
 const MOVES = ["屈曲", "伸展", "外転", "内転", "外旋", "内旋", "回旋", "回外", "回内", "背屈", "掌屈", "底屈", "側屈", "挙上", "下制", "橈屈", "尺屈", "内がえし", "外がえし", "上転", "下転"];
 /** 筋の作用の文に、その動きの関節と運動が書いてあるか（「膝関節の伸展」） */
 const inAction = (action, joint) => MOVES.some((move) => joint.includes(move) && action.includes(move)) &&
@@ -32,8 +32,8 @@ const JOINT_TERMS = {
   "proximal-radio-ulnar-joint": ["forearm-rot"], "distal-radio-ulnar-joint": ["forearm-rot"], "radiocarpal-joint": ["wrist-flex", "wrist-ext"],
   "metacarpophalangeal-joints": ["finger-spread", "grip"], "hip-joint": ["hip-flex", "gait"], "knee-joint": ["knee-ext", "squat"],
   "ankle-joint": ["heel-raise", "ankle-df"], "subtalar-joint": ["foot-inv"], "metatarsophalangeal-joints": ["toes"],
-  "temporomandibular-joint": ["jaw-open", "jaw-side"], "atlanto-occipital-joint": ["neck-flex"], "median-atlanto-axial-joint": ["neck-rot"], "lateral-atlanto-axial-joint": ["neck-rot"],
-  flexion: ["elbow-flex", "knee-flex"], extension: ["elbow-ext", "knee-ext"], abduction: ["shoulder-abd", "hip-abd"], adduction: ["hip-add"], rotation: ["shoulder-rot", "neck-rot"],
+  "temporomandibular-joint": ["jaw-open", "jaw-forward"], "atlanto-occipital-joint": ["neck-flex"], "median-atlanto-axial-joint": ["neck-rot"], "lateral-atlanto-axial-joint": ["neck-rot"],
+  flexion: ["elbow-flex", "knee-flex"], extension: ["elbow-ext", "knee-ext"], abduction: ["shoulder-abd", "hip-abd"], adduction: ["shoulder-add", "hip-add"], rotation: ["shoulder-rot", "neck-rot"],
   pronation: ["forearm-rot"], supination: ["forearm-rot"], dorsiflexion: ["ankle-df"], "plantar-flexion": ["heel-raise"], elevation: ["shrug"],
 };
 
@@ -41,6 +41,7 @@ const JOINT_TERMS = {
 const FIRST = {
   "quadriceps-femoris": "knee-ext", "gluteus-medius": "single-leg",
   "biceps-brachii": "elbow-flex", "long-head-of-biceps-brachii": "elbow-flex",
+  sartorius: "cross-leg", "flexor-digitorum-profundus": "finger-tip", "flexor-digitorum-superficialis": "finger-tip", "flexor-pollicis-longus": "thumb-up",
   soleus: "seated-calf", "extensor-carpi-radialis-longus": "wrist-ext", "extensor-carpi-ulnaris": "wrist-ext",
    "tibialis-posterior": "foot-inv", hamstrings: "knee-flex", "pectoralis-major": "bench-press",
 };
