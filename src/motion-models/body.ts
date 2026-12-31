@@ -1,10 +1,13 @@
 import * as THREE from "three";
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
+import { CIRCULATION_ORGANS_GLB } from "./circulation-organs-file";
 import type { Vec3 } from "../landmarks";
 import { clear, curvePoints, plastic, tube } from "./common";
 import { ARTERIAL, VENOUS } from "./heart";
 
 /**
- * 肺循環と体循環の「わかりやすい模型」の、心臓の外の部分（cm）。心臓の模型（heart.ts）の大血管の端から、
+ * 肺循環と体循環の「わかりやすい模型」の、心臓の外の部分（cm）。拍動する心臓（heartbeat.ts）の大血管の端から、
  * 動脈 → 臓器の毛細血管 → 静脈とつなぎ、静脈は上大静脈・下大静脈へ戻る。腸の血液は門脈で肝臓を通ってから戻る
  */
 
@@ -120,7 +123,41 @@ export interface BodyModel {
   materials: { circuit: "systemic" | "pulmonary"; material: THREE.MeshStandardMaterial; base: number }[];
 }
 
-export function buildBody(): BodyModel {
+/** 臓器の濃さ（中の毛細血管と粒が透けて見える） */
+export const ORGAN_OPACITY = 0.4;
+
+let organShapes: Promise<Map<string, THREE.BufferGeometry>> | null = null;
+/** 臓器の実際の形（scripts/circulation/organs.mjs。真ん中が原点、高さ 2） */
+export function loadOrganShapes(): Promise<Map<string, THREE.BufferGeometry>> {
+  organShapes ??= new GLTFLoader().setMeshoptDecoder(MeshoptDecoder).loadAsync(`${import.meta.env.BASE_URL}${CIRCULATION_ORGANS_GLB}`)
+    .then((gltf) => new Map((gltf.scene.children as THREE.Mesh[]).map((mesh) => {
+      // 量子化された形を、部品の行列ごと float に直す
+      const geometry = new THREE.BufferGeometry();
+      for (const name of ["position", "normal"]) {
+        const source = mesh.geometry.attributes[name];
+        geometry.setAttribute(name, new THREE.Float32BufferAttribute(Array.from({ length: source.count * 3 }, (_, i) => source.getComponent(Math.floor(i / 3), i % 3)), 3));
+      }
+      geometry.setIndex(mesh.geometry.index);
+      mesh.updateMatrix();
+      return [mesh.name, geometry.applyMatrix4(mesh.matrix)] as const;
+    })))
+    .catch((error) => {
+      organShapes = null;
+      throw error;
+    });
+  return organShapes;
+}
+
+/** 臓器の置き方の倍率: 実際の形（高さ 2・幅 width）を模型の中の大きさ size に合わせる。幅だけは、中の毛細血管が収まるよう 1.18 倍まで広げてよい */
+function organScale(shape: THREE.BufferGeometry, size: Vec3): Vec3 {
+  shape.computeBoundingBox();
+  const width = shape.boundingBox!.max.x - shape.boundingBox!.min.x;
+  const fit = (size[0] * 2) / width;
+  const scale = ((size[1] + fit) / 2) * 1.06;
+  return [Math.min(scale * 1.18, Math.max(scale, fit * 1.06)), scale, scale];
+}
+
+export function buildBody(shapes?: Map<string, THREE.BufferGeometry>): BodyModel {
   const root = new THREE.Group();
   const materials: BodyModel["materials"] = [];
   const red = new THREE.Color(ARTERIAL);
@@ -153,13 +190,22 @@ export function buildBody(): BodyModel {
     materials.push({ circuit: path.circuit, material, base: material.opacity });
   }
   for (const organ of ORGANS) {
-    const material = clear(organ.color, 0.3);
-    const mesh = new THREE.Mesh(new THREE.SphereGeometry(1, 32, 22), material);
-    mesh.scale.set(...organ.size);
+    const shape = shapes?.get(organ.id);
+    const material = clear(organ.color, ORGAN_OPACITY, { side: THREE.FrontSide });
+    const mesh = new THREE.Mesh(shape?.clone() ?? new THREE.SphereGeometry(1, 32, 22), material);
+    if (shape) mesh.scale.set(...organScale(shape, organ.size));
+    else mesh.scale.set(...organ.size);
     mesh.position.set(...organ.center);
-    mesh.renderOrder = 2;
+    mesh.renderOrder = 3.5;
     mesh.userData.pick = organ.id;
-    root.add(mesh);
+    // いちばん手前の面だけを塗る（しわや腸のひだが何枚も重なって濁らないよう、先に奥行きだけを書く）
+    const depth = new THREE.Mesh(mesh.geometry, new THREE.MeshBasicMaterial({ colorWrite: false }));
+    depth.scale.copy(mesh.scale);
+    depth.position.copy(mesh.position);
+    depth.renderOrder = 3.4;
+    depth.material.transparent = true;
+    depth.userData.pick = false;
+    root.add(depth, mesh);
     materials.push({ circuit: organ.circuit, material, base: material.opacity });
   }
   return { root, materials };

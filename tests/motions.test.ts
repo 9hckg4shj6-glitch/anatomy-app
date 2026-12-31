@@ -70,7 +70,7 @@ describe("心周期（ModularCirc の Korakianitis のモデル）", () => {
 
 describe("刺激伝導系", () => {
   it("洞房結節 → 心房 → 房室結節 → ヒス束 → プルキンエ線維 → 休み の順", () => {
-    expect([0.856, 0.88, 0.93, 0.97, 0.995, 0.01, 0.4].map(conductionStep)).toEqual(["sa", "atria", "av", "bundle", "purkinje", "purkinje", "rest"]);
+    expect([0.801, 0.83, 0.9, 0.95, 0.98, 0.01, 0.4].map(conductionStep)).toEqual(["sa", "atria", "av", "bundle", "purkinje", "purkinje", "rest"]);
   });
 });
 

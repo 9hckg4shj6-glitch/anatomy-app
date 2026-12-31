@@ -86,7 +86,7 @@ const BLOOD: Journey = {
   offRoute: "この道は{goal}へは通じていない。",
   color: "#c2493a",
   start: "ra",
-  credit: "模型は動きの図鑑「肺循環と体循環」のわかりやすい模型（教科書の模式図にならった作り物）。1滴は拍動と弁の開き（ModularCirc の Korakianitis & Shi (2006) のモデルの値）に合わせて進む。",
+  credit: "模型は動きの図鑑「肺循環と体循環」のわかりやすい模型（心臓と臓器は実際の形、血管の道すじは模式）。1滴は拍動と弁の開き（ModularCirc の Korakianitis & Shi (2006) のモデルの値）に合わせて進む。",
   missions: [
     { id: "brain", label: "脳の左半分", checkpoints: ["brain", "home"], lead: "左の大脳に酸素を届けて、右心房へ戻ろう。", done: "左総頚動脈 → 内頚動脈で脳へ。脳は心拍出量の約15%を受け取る。" },
     { id: "r-arm", label: "右腕", checkpoints: ["r-arm", "home"], lead: "右腕の筋に酸素を届けて、右心房へ戻ろう。", done: "右腕へは腕頭動脈 → 右鎖骨下動脈 → 腋窩動脈 → 上腕動脈。左腕と違い、腕頭動脈を通る。" },

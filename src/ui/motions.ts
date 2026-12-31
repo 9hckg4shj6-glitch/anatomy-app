@@ -3,14 +3,14 @@ import { fullOrganById } from "../organ-details";
 import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import {
-  breathWeights, CARDIAC_PHASES, cardiacTimeline, CONDUCTION, CONDUCTION_STEPS, conductionStep, cyclic, ecg, heartDisplace, heartState, inhaling,
-  loadMotionData, phaseAt, Polyline, ROUTE_SHARE, routeLine, sampleField, smoothCyclic,
-  type BreathingData, type CardiacCycle, type CardiacTimeline, type CirculationData, type ConductionStep, type HeartData, type HeartPart, type HeartState, type Route,
+  breathWeights, CARDIAC_PHASES, CONDUCTION, cyclic, ecg, ECG_WAVES, heartDisplace, heartState, inhaling,
+  loadMotionData, Polyline, ROUTE_SHARE, routeLine, sampleField, smoothCyclic,
+  type BreathingData, type CardiacCycle, type CardiacTimeline, type CirculationData, type HeartData, type HeartPart, type HeartState, type Route,
 } from "../motions";
 import type { AnatomyViewer, Deformable, StageSpec } from "../viewer";
 import { termAt, type AppContext } from "./context";
-import { breathQuestion, conductionQuestion, heartQuestion } from "../motion-quiz";
-import { breathCaption, heartCaption } from "./motion-caption";
+import { breathQuestion } from "../motion-quiz";
+import { breathCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
 import { motionModelScene } from "./motion-models";
 import { JOINT_MOTIONS, jointMotionById } from "../joint-motions";
@@ -38,8 +38,6 @@ import { MOTIONS, type MotionItem } from "../motion-list";
 
 export const RED = "#d23b3b";
 export const BLUE = "#3b64c8";
-const VALVE = "#f1ede2";
-const CONDUCTION_COLOR = "#e0a800";
 
 /** 速さ（1倍＝実際の速さ）。ふだんは ¼（心臓は1拍 4 秒） */
 const SPEEDS = [{ value: 0.125, label: "⅛" }, { value: 0.25, label: "¼" }, { value: 0.5, label: "½" }, { value: 1, label: "1倍" }];
@@ -82,11 +80,11 @@ export async function motionScreen(ctx: AppContext, arg: string): Promise<void> 
   // 新しい模型の動き（骨格筋の収縮・嚥下・胎児循環。src/ui/schematic-scene.ts）
   const schematic = schematicMotionById.get(item.id);
   if (schematic && SCHEMATIC_BUILDERS[item.id]) return schematicScene(ctx, player, schematic, SCHEMATIC_BUILDERS[item.id]);
-  // はじめは「わかりやすい模型」（src/ui/motion-models.ts）、#/motions/<ID>/real は実際の形（アプリの3Dの形を動かす）
-  if (mode !== "real") return motionModelScene(ctx, player, item);
+  // はじめは「わかりやすい模型」（src/ui/motion-models.ts）、#/motions/<ID>/real は実際の形（アプリの3Dの形を動かす）。
+  // 心臓の拍動と刺激伝導系は、模型がそのまま実際の形なので1つだけ（前の /real の行き先からも同じ画面へ）
+  if (mode !== "real" || item.id === "heartbeat" || item.id === "conduction") return motionModelScene(ctx, player, item);
   if (item.id === "breathing") await breathingScene(ctx, player);
-  else if (item.id === "circulation") await circulationScene(ctx, player);
-  else await heartScene(ctx, player, item.id === "conduction");
+  else await circulationScene(ctx, player);
   ctx.panel.prepend(modeSwitch(item, true));
 }
 
@@ -545,234 +543,6 @@ export function beatingHeart(ctx: AppContext, heart: HeartData): { walls: string
   return { walls, valves, vessels, apply: (cycle, u) => deform.apply(heartWeights(heartState(cycle, u), weights)) };
 }
 
-/** 心臓の拍動の場面・刺激伝導系の場面 */
-async function heartScene(ctx: AppContext, player: Player, conduction: boolean): Promise<void> {
-  const { viewer, panel } = ctx;
-  ctx.hint("読み込み中…");
-  const [cycle, heart] = await Promise.all([loadMotionData<CardiacCycle>("cardiac-cycle"), loadMotionData<HeartData>("heart"), viewer.show({ systems: ["cardiovascular"] })]);
-  if (ctx.signal.aborted) return;
-  ctx.hint("");
-  const timeline = cardiacTimeline(cycle);
-  const organ = fullOrganById("heart");
-  const { parts, walls, valves, vessels, coronary, nodes } = heartParts(ctx, heart, conduction);
-  const chamberColors = colorsOf(ctx, organ?.colors ?? {});
-  const vesselColors = colorsOf(ctx, Object.fromEntries(HEART_VESSELS.map((id) => [id, termById.get(id)?.color ?? RED])));
-  let see = true; // 壁を透かして中の流れを見る
-  let cut = false;
-  const stage = (): StageSpec => {
-    const colors = { ...chamberColors, ...vesselColors, ...Object.fromEntries(valves.map((e) => [e, VALVE])), ...Object.fromEntries(nodes.map((e) => [e, CONDUCTION_COLOR])) };
-    const glassy = conduction || see;
-    return {
-      // 刺激伝導系の場面は、弁と腱索を隠して伝導系を見やすく
-      solid: [...(conduction ? [] : valves), ...(glassy ? [] : [...walls, ...vessels, ...coronary])],
-      glow: nodes,
-      glass: glassy ? [...walls, ...vessels] : [],
-      colors, glassStrength: conduction ? 0.55 : 0.7,
-    };
-  };
-  viewer.setStage(stage());
-  const deform = heartDeform(viewer, heart, parts);
-  const weights = new Float32Array(HEART_CHANNELS);
-  const views: [string, Vec3][] = [["前", [0, 0.05, 1]], ["左前", [0.7, 0.15, 0.75]], ["下", [0.15, -1, 0.5]], ["後ろ", [0, 0.1, -1]]];
-  player.defaultSpeed(0.25);
-  if (conduction) player.stepLabel = "この段階を見る";
-  const { caption, update: captionAt, phaseSpans, stepSpans } = heartCaption(ctx, player, cycle, timeline, conduction);
-  viewer.frameStage(views[0][1], [...walls, ...valves], 0.8);
-
-  // 血液の粒（心臓の中の流れ。弁の流れの速さで進む）
-  const flows = heart.flows.map((flow) => {
-    const lines = flow.segments.map((segment) => Polyline.of(segment.points));
-    const ends: number[] = [];
-    let total = 0;
-    for (const line of lines) {
-      total += line.length;
-      ends.push(total);
-    }
-    return { flow, lines, ends, total, color: hex(flow.blood === "venous" ? BLUE : RED) };
-  });
-  const perFlow = conduction ? 0 : 22;
-  const sparks = conduction ? 4 + heart.conduction.lbb.length + heart.conduction.purkinje.length : 0;
-  const dots = viewer.setDots(flows.length * perFlow + sparks, conduction ? 0.0016 : 0.0021, conduction ? "glow" : "cells")!;
-  const blood = flows.flatMap((flow, f) => Array.from({ length: perFlow }, (_, i) => ({
-    f, s: (flow.total * (i + Math.random() * 0.6)) / perFlow,
-    jitter: [Math.random() - 0.5, Math.random() - 0.5, Math.random() - 0.5].map((v) => v * 0.006),
-  })));
-  const peak = Object.fromEntries(Object.entries(cycle.flow).map(([key, list]) => [key, Math.max(...list)]));
-  const lbbLines = heart.conduction.lbb.map((line) => Polyline.of([heart.conduction.his, ...line]));
-  const rbbLine = Polyline.of([heart.conduction.his, ...heart.conduction.rbb]);
-  const saToAv = Polyline.of([heart.conduction.san, heart.conduction.avn]);
-  const saToLa = Polyline.of([heart.conduction.san, heart.chambers.la]);
-
-  const tmp = new Float32Array(3);
-  const place = (i: number, line: Polyline, s: number, color: [number, number, number], size: number) => {
-    line.at(s, dots.position, i * 3);
-    dots.color.set(color, i * 3);
-    dots.size[i] = size;
-  };
-  const yellow = hex("#fff2a8");
-  const hot = hex("#ffb300");
-  const red = hex("#ff5a1f");
-  const sparkFrame = (u: number) => {
-    const c = CONDUCTION;
-    const t = u < 0.5 ? u + 1 : u; // プルキンエ線維は1拍の終わりから次の初めにかかる
-    let i = blood.length;
-    const along = (from: number, to: number, line: Polyline) => {
-      if (t < from || t > to) {
-        dots.size[i++] = 0;
-        return;
-      }
-      place(i++, line, ((t - from) / (to - from)) * line.length, yellow, 2.4);
-    };
-    along(c.san, c.avn, saToAv);
-    along(c.san, c.avn + 0.02, saToLa);
-    // 房室結節で待つ間は、結節で明滅する
-    if (t >= c.avn && t < c.his) {
-      tmp.set(heart.conduction.avn);
-      dots.position.set(tmp, i * 3);
-      dots.color.set(hot, i * 3);
-      dots.size[i++] = 2 + Math.sin(t * 400) * 0.6;
-    } else dots.size[i++] = 0;
-    for (const line of [rbbLine, ...lbbLines]) along(c.his, c.bundleEnd, line);
-    const n = heart.conduction.purkinje.length;
-    heart.conduction.purkinje.forEach((point, k) => {
-      const at = c.bundleEnd + ((c.purkinjeEnd - c.bundleEnd) * k) / n;
-      const age = t - at;
-      if (age < 0 || age > 0.08) {
-        dots.size[i++] = 0;
-        return;
-      }
-      dots.position.set(point, i * 3);
-      mix(hot, red, age / 0.08, dots.color, i * 3);
-      dots.size[i++] = 1.1 * (1 - age / 0.08) + 0.3;
-    });
-  };
-  const bloodFrame = (u: number, dt: number) => {
-    for (const [i, particle] of blood.entries()) {
-      const flow = flows[particle.f];
-      let k = flow.ends.findIndex((end) => particle.s < end);
-      if (k < 0) k = flow.ends.length - 1;
-      const key = flow.flow.segments[k].flow;
-      const q = Math.max(0, cyclic(cycle.flow[key], u));
-      // 弁を通る流れは弁の流れの速さで、静脈の流れはゆっくり一定に近く
-      particle.s += dt * q * (key === "svn" || key === "pvn" ? 0.0007 : 0.0006) * (peak[key] > 0 ? 1 : 0);
-      if (particle.s >= flow.total) particle.s -= flow.total;
-      const start = k ? flow.ends[k - 1] : 0;
-      flow.lines[k].at(particle.s - start, dots.position, i * 3);
-      // 部屋の中（2つめの区間と、1つめの区間の終わり）では、粒を部屋の中に広げる（弁が閉じている間たまる様子）
-      const inChamber = k === 1 || (k === 0 && flow.ends[0] - particle.s < 0.012);
-      const spread = inChamber ? 2.6 : 0.5;
-      dots.position[i * 3] += particle.jitter[0] * spread;
-      dots.position[i * 3 + 1] += particle.jitter[1] * spread;
-      dots.position[i * 3 + 2] += particle.jitter[2] * spread;
-      dots.color.set(flow.color, i * 3);
-      dots.size[i] = see ? 1 : 0;
-    }
-  };
-
-  // 欄
-  const phaseName = h("strong", { class: "motion-now-name" });
-  const phaseNote = h("p", { class: "motion-now-note" });
-  const valveRow = h("div", { class: "motion-valves" });
-  const valveNames: [keyof HeartState["open"], string][] = [["ti", "三尖弁"], ["po", "肺動脈弁"], ["mi", "僧帽弁"], ["ao", "大動脈弁"]];
-  const valvePills = valveNames.map(([key, name]) => {
-    const pill = h("span", { class: "motion-valve" }, name, h("b", {}));
-    valveRow.append(pill);
-    return [key, pill] as const;
-  });
-  const stepList = conduction ? h("ol", { class: "motion-steps" }, ...(Object.keys(CONDUCTION_STEPS) as ConductionStep[]).map((key) =>
-    h("li", { "data-key": key }, h("b", {}, CONDUCTION_STEPS[key].ja), h("span", {}, CONDUCTION_STEPS[key].note)))) : null;
-  const sound = new HeartSound();
-  let lastU = 0;
-
-  const graph = conduction ? ecgChart((u) => player.seek(u, cycle.period)) : wiggers(cycle, timeline, (u) => player.seek(u, cycle.period));
-  player.onFrame((time, dt) => {
-    const u = (time / cycle.period) % 1;
-    const state = heartState(cycle, u);
-    deform.apply(heartWeights(state, weights));
-    if (conduction) sparkFrame(u);
-    else bloodFrame(u, dt);
-    viewer.dotsChanged(dots.capacity);
-    graph.cursor(u);
-    captionAt(u);
-    const phase = phaseAt(timeline, u);
-    if (conduction) {
-      const step = conductionStep(u);
-      if (phaseName.dataset.key !== step) {
-        phaseName.dataset.key = step;
-        phaseName.textContent = CONDUCTION_STEPS[step].ja;
-        phaseNote.textContent = `${CARDIAC_PHASES[phase].ja}のころ。${CONDUCTION_STEPS[step].note}`;
-        for (const li of stepList!.children) li.classList.toggle("on", (li as HTMLElement).dataset.key === step);
-      }
-    } else if (phaseName.dataset.key !== phase) {
-      phaseName.dataset.key = phase;
-      phaseName.textContent = `${CARDIAC_PHASES[phase].ja}（${CARDIAC_PHASES[phase].systole ? "収縮期" : "拡張期"}）`;
-      phaseNote.textContent = CARDIAC_PHASES[phase].note;
-    }
-    for (const [key, pill] of valvePills) {
-      const open = state.open[key] > 0.05;
-      if (pill.classList.contains("open") !== open) {
-        pill.classList.toggle("open", open);
-        pill.lastElementChild!.textContent = open ? "開" : "閉";
-      }
-    }
-    if (dt > 0) sound.cross(lastU, u, timeline);
-    lastU = u;
-  });
-
-  const lv = cycle.volume.lv;
-  const sv = timeline.edv - timeline.esv;
-  const sas = cycle.pressure.sas;
-  const viewChips = h("div", { class: "chip-list" }, ...views.map(([label, from]) => h("button", {
-    class: "chip", type: "button", onClick: () => viewer.frameStage(from, [...walls, ...valves], 0.8),
-  }, label)));
-  const cutToggle = toggle("前から切って4つの部屋を見る（前頭断）", cut, (on) => {
-    cut = on;
-    viewer.setSection(on ? { axis: "z", at: heart.chambers.lv[2] + 0.004, keep: -1 } : null);
-    if (on) viewer.frameStage([0, 0.05, 1], [...walls, ...valves], 0.8);
-  });
-  panel.replaceChildren(
-    h("div", { class: "motion-head" }, h("h2", {}, conduction ? "刺激伝導系と心電図" : "心臓の拍動と心周期"), h("span", { class: "muted", lang: "en" }, conduction ? "cardiac conduction system" : "cardiac cycle")),
-    h("p", { class: "motion-lead" }, conduction
-      ? "黄色の光が興奮の伝わり。洞房結節 → 心房 → 房室結節（ここで少し待つ）→ ヒス束 → 右脚・左脚 → プルキンエ線維と進み、そのあと心室が縮みます。下の心電図の今の位置と見比べてください。"
-      : "青の粒は静脈血、赤の粒は動脈血。弁の開いている間だけ血液が流れ、閉じている間は心房にたまります。グラフを押すと、その時点で止まります。"),
-    player.controls(() => cycle.period, "1拍"),
-    h("div", { class: "motion-now" }, phaseName, phaseNote, valveRow),
-    graph.svg,
-    conduction ? h("p", { class: "home-note" }, "この心電図は模式です。実際の 12誘導と、心臓の電気の向きは ", h("a", { href: "#/ecg/vector" }, "心電図 › 心臓の電気の向きと 12誘導"), " で。") : "",
-    stepList ?? "",
-    h("h3", { class: "list-title" }, "確かめる"),
-    motionCheck(ctx, {
-      make: (rng) => (conduction ? conductionQuestion(rng, stepSpans) : heartQuestion(rng, phaseSpans)),
-      show: (q) => player.seek(q.u ?? 0, cycle.period),
-      mask: (on) => caption.mask(on),
-    }),
-    h("h3", { class: "list-title" }, "見方"),
-    viewChips,
-    conduction ? "" : toggle("壁を透かして血液の流れを見る", see, (on) => {
-      see = on;
-      viewer.setStage(stage());
-    }),
-    cutToggle,
-    conduction ? "" : toggle("心音を鳴らす（Ⅰ音・Ⅱ音）", false, (on) => sound.enable(on)),
-    pickBox(ctx),
-    h("h3", { class: "list-title" }, "この1拍の数値（モデルの値）"),
-    h("dl", { class: "motion-facts" },
-      h("dt", {}, "心拍数"), h("dd", {}, `${Math.round(60 / cycle.period)} 回/分`),
-      h("dt", {}, "左心室の容積"), h("dd", {}, `拡張末期 ${Math.round(timeline.edv)} mL → 収縮末期 ${Math.round(timeline.esv)} mL`),
-      h("dt", {}, "1回拍出量・駆出率"), h("dd", {}, `${Math.round(sv)} mL・${Math.round((sv / Math.max(...lv)) * 100)}%`),
-      h("dt", {}, "大動脈圧"), h("dd", {}, `${Math.round(Math.max(...sas))} / ${Math.round(Math.min(...sas))} mmHg`),
-      h("dt", {}, "肺動脈圧"), h("dd", {}, `${Math.round(Math.max(...cycle.pressure.pas))} / ${Math.round(Math.min(...cycle.pressure.pas))} mmHg`),
-    ),
-    h("h3", { class: "list-title" }, "関係する語"),
-    relatedTerms(conduction
-      ? ["sinuatrial-node", "atrioventricular-node", "atrioventricular-bundle", "right-bundle-branch", "left-bundle-branch", "purkinje-fibers", "interventricular-septum", "crista-terminalis"]
-      : ["right-atrium", "right-ventricle", "left-atrium", "left-ventricle", "tricuspid-valve", "pulmonary-valve", "mitral-valve", "aortic-valve", "chordae-tendineae", "papillary-muscles"]),
-    h("p", { class: "plate-credit muted" },
-      "圧・容積・弁の流れは ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) の4つの部屋のモデルを解いた値（心房の受動的な硬さだけ、健康な成人の充満に近づけるよう変えた）。心臓の形は BodyParts3D、動かし方（壁の縮み・心底の下がり・弁の開き）はこのアプリの模式。心電図は模式です。"),
-  );
-  player.startHint();
-}
-
 /** 心周期のグラフ（Wiggers の図）: 圧（左心室・大動脈・左心房）・左心室の容積・心電図と、区分の帯 */
 export function wiggers(cycle: CardiacCycle, timeline: CardiacTimeline, seek: (u: number) => void) {
   return chart(330, [
@@ -804,8 +574,8 @@ export function wiggers(cycle: CardiacCycle, timeline: CardiacTimeline, seek: (u
 
 /** 心電図（模式）と、刺激伝導の段階の帯。P 波の前から T 波のあとまで（1拍の 6 割）を広げて描く */
 export function ecgChart(seek: (u: number) => void) {
-  const from = 0.82;
-  const span = 0.62;
+  const from = 0.77;
+  const span = 0.67;
   const n = 200;
   const values = Array.from({ length: n }, (_, i) => ecg(from + (i / n) * span));
   const local = (u: number) => ((((u - from) % 1) + 1) % 1) / span;
@@ -815,9 +585,9 @@ export function ecgChart(seek: (u: number) => void) {
     for (const [a, b, fill, label] of [[c.san, c.avn, "#fff3c4", "心房"], [c.avn, c.his, "#fde7c8", "房室結節"], [c.his, c.purkinjeEnd, "#fbe0d8", "心室へ"]] as const) {
       svg.append(el("rect", { x: at(a), y: 0, width: Math.max(0, at(b) - at(a)), height: 160, fill }), el("text", { x: (at(a) + at(b)) / 2, y: 14, class: "motion-band", "text-anchor": "middle" }, label));
     }
-    for (const [u, label] of [[0.875, "P"], [0.976, "QRS"], [0.25, "T"]] as const) svg.append(el("text", { x: at(u), y: 154, class: "motion-legend", "text-anchor": "middle" }, label));
+    for (const [u, label] of [[ECG_WAVES.p, "P"], [ECG_WAVES.qrs, "QRS"], [ECG_WAVES.t, "T"]] as const) svg.append(el("text", { x: at(u), y: 154, class: "motion-legend", "text-anchor": "middle" }, label));
     axisLabel(svg, "心電図", 86);
-    svg.append(el("text", { x: CHART_W - 10, y: 154, class: "motion-legend", "text-anchor": "end" }, "（このあと次の P 波まで休む）"));
+    svg.append(el("text", { x: CHART_W - 10, y: 14, class: "motion-legend", "text-anchor": "end" }, "このあと次の P 波まで休む"));
   }, (w) => seek((from + w * span) % 1), "心電図（模式）と刺激伝導の段階");
   // 描いている区間の外（休み）は、右の端に線を置く
   return { svg: result.svg, cursor: (u: number) => result.cursor(Math.min(0.999, local(u))) };

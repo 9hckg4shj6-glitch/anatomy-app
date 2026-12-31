@@ -207,6 +207,9 @@ export function phaseAt(timeline: CardiacTimeline, u: number): CardiacPhaseKey {
   return timeline.labels[Math.floor((((u % 1) + 1) % 1) * n) % n];
 }
 
+/** 心電図の波の真ん中（u）。P 波は心房に、QRS は心室に興奮が広がる間 */
+export const ECG_WAVES = { p: 0.857, qrs: 0.976, t: 0.25 } as const;
+
 /** 心電図（模式）。P 波は心房の収縮の少し前、QRS は心室の収縮の始まりの少し前、T 波は駆出の終わりのころ */
 export function ecg(u: number): number {
   const wave = (center: number, width: number, height: number) => {
@@ -214,7 +217,7 @@ export function ecg(u: number): number {
     d /= width;
     return height * Math.exp(-d * d);
   };
-  return wave(0.875, 0.022, 0.16) + wave(0.962, 0.006, -0.12) + wave(0.976, 0.008, 1) + wave(0.99, 0.007, -0.28) + wave(0.25, 0.045, 0.3);
+  return wave(ECG_WAVES.p, 0.028, 0.16) + wave(0.957, 0.006, -0.12) + wave(ECG_WAVES.qrs, 0.009, 1) + wave(0.995, 0.008, -0.28) + wave(ECG_WAVES.t, 0.045, 0.3);
 }
 
 /** その時の心臓の状態（変形に使う）: 心室・心房の縮み（0＝ゆるむ〜1）と弁の開き（0〜1） */
@@ -344,14 +347,17 @@ export function heartDisplace(heart: HeartData, state: HeartState, p: Vec3, part
 
 // ---------------------------------------------------------------- 刺激伝導系
 
-/** 刺激伝導の時刻（u。心室の収縮の始まりが 0） */
+/**
+ * 刺激伝導の時刻（u。心室の収縮の始まりが 0。1拍は1秒）。心房に広がるのに約110 ms・PQ 間隔 約145 ms・
+ * 房室束から心室の筋が全部興奮するまで約95 ms（心房と心室の広がりは、心臓の形の上で伝わる速さから解いた値。docs/拍動する心臓.md）
+ */
 export const CONDUCTION = {
-  san: 0.855,
-  avn: 0.9,
-  avnLeave: 0.955,
-  his: 0.965,
-  bundleEnd: 0.985,
-  purkinjeEnd: 1.025,
+  san: 0.8,
+  avn: 0.855,
+  avnLeave: 0.925,
+  his: 0.937,
+  bundleEnd: 0.96,
+  purkinjeEnd: 1.031,
 } as const;
 
 export type ConductionStep = "sa" | "atria" | "av" | "bundle" | "purkinje" | "rest";

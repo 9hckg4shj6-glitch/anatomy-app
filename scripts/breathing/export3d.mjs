@@ -49,7 +49,7 @@ for (const [e, [g]] of [...want]) if (g === "kidney" && !/cortex/.test(e)) want.
 
 const parts = await loadParts(Object.keys(index.systems).filter((s) => s !== "body"), new Set(want.keys()));
 /** 区分ごとの、点の数の上限の目安（細かい部品は間引く） */
-const target = (group) => ({ vertebra: 0.12, liver: 0.15, intercostal: 0.15, kidney: 0.2, sternum: 0.2, airway: 0.3, cartilage: 0.3 })[group] ??
+const target = (group) => ({ vertebra: 0.3, liver: 0.45, intercostal: 0.15, kidney: 0.5, sternum: 0.2, airway: 0.3, cartilage: 0.3 })[group] ??
   (group.startsWith("lung") ? 0.6 : group.startsWith("rib") ? 0.4 : 0.3);
 const out = [];
 let total = 0;
@@ -78,7 +78,7 @@ for (let [id, part] of parts) {
   const count = Math.floor((part.triangles.length * target(group)) / 3) * 3;
   // 主役（肺・横隔膜・心臓・気道）は細かく残し、背骨・肋間筋は大きく間引く。肺区域は隣と継ぎ目がずれないよう縁を固定
   const fine = group.startsWith("lung") || group === "diaphragm" || group === "heart";
-  const error = fine ? 0.002 : group === "vertebra" ? 0.05 : group === "intercostal" ? 0.015 : 0.006;
+  const error = fine ? 0.002 : group === "vertebra" ? 0.012 : group === "liver" || group === "kidney" ? 0.0025 : group === "intercostal" ? 0.015 : 0.006;
   const [simplified] = MeshoptSimplifier.simplify(part.triangles, positions, 3, Math.max(count, 36), error, group.startsWith("lung") ? ["LockBorder"] : []);
   // 使う点だけに詰める
   const map = new Map();

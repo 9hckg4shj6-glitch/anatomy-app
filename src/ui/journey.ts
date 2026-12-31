@@ -10,7 +10,7 @@ import type { Vec3 } from "../landmarks";
 import { Polyline } from "../motions";
 import { CM } from "../motion-models/common";
 import { Tracer } from "../motion-models/flow";
-import { ORGANS } from "../motion-models/body";
+import { ORGANS, ORGAN_OPACITY } from "../motion-models/body";
 import { buildLineModel, LINE_MODELS, segmentLine, type LineModel } from "../motion-models/journey-models";
 import { shortestRoute } from "../motion-models/route";
 import type { AppContext } from "./context";
@@ -227,12 +227,8 @@ async function bloodWorld(ctx: AppContext, player: Player, journey: Journey): Pr
   // 札: 臓器と1滴
   const tracerAt: Vec3 = [0, 0, 0];
   const organTags = ORGANS.map((organ) => ({ text: organ.ja, at: organ.tag, kind: "organ", id: organ.id }));
-  const chamberTags = [
-    { text: "右心房", at: [-7.6, 4.4, 1.6] as Vec3, kind: "chamber", id: "ra" },
-    { text: "右心室", at: [-4.6, -7.4, 1.6] as Vec3, kind: "chamber", id: "rv" },
-    { text: "左心房", at: [7.4, 4.6, 1.6] as Vec3, kind: "chamber", id: "la" },
-    { text: "左心室", at: [6.4, -7.8, 1.6] as Vec3, kind: "chamber", id: "lv" },
-  ];
+  const chamberTags = ([["ra", "右心房"], ["rv", "右心室"], ["la", "左心房"], ["lv", "左心室"]] as const).map(([id, text]) => (
+    { text, at: new THREE.Vector3(...world.heart.spots[id]).applyMatrix4(world.heart.root.matrix).toArray() as Vec3, kind: "chamber", id }));
   const tags = [...organTags, ...chamberTags, { text: journey.traveler, at: tracerAt, kind: "tracer", id: "" }];
   const elements = placeTags(ctx, root, tags);
   const byId = new Map<string, HTMLElement[]>();
@@ -246,7 +242,7 @@ async function bloodWorld(ctx: AppContext, player: Player, journey: Journey): Pr
   self.showNames = (on) => {
     for (const [t, element] of elements) element.hidden = !on && t.kind !== "tracer";
   };
-  // 目当ての臓器（球）を濃く
+  // 目当ての臓器を濃く
   const organMaterials = new Map<string, THREE.MeshStandardMaterial>();
   body.root.traverse((node) => {
     const mesh = node as THREE.Mesh;
@@ -256,7 +252,7 @@ async function bloodWorld(ctx: AppContext, player: Player, journey: Journey): Pr
     for (const [id, list] of byId) for (const element of list) element.classList.toggle("goal", id === stop);
     for (const [id, material] of organMaterials) {
       const goal = id === stop;
-      material.opacity = goal ? 0.62 : 0.3;
+      material.opacity = goal ? 0.68 : ORGAN_OPACITY;
       material.emissive.set(goal ? "#5a4300" : "#000000");
     }
   };

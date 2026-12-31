@@ -3,30 +3,32 @@ import { termById } from "../content";
 import { h } from "../dom";
 import type { Vec3 } from "../landmarks";
 import {
-  CARDIAC_PHASES, cardiacTimeline, CONDUCTION, CONDUCTION_STEPS, conductionStep, cyclic, heartState, inhaling, loadMotionData, phaseAt, smoothCyclic,
+  CARDIAC_PHASES, cardiacTimeline, CONDUCTION_STEPS, conductionStep, cyclic, heartState, inhaling, loadMotionData, phaseAt, smoothCyclic,
   type BreathingData, type CardiacCycle, type Chamber, type ValveKey,
 } from "../motions";
 import { breathQuestion, circulationQuestion, conductionQuestion, heartQuestion } from "../motion-quiz";
 import { DESTINATIONS, loopRoute, stationsOf } from "../motion-models/route";
 import { breathCaption, heartCaption, MotionCaption } from "./motion-caption";
 import { motionCheck } from "./motion-check";
-import { CM, growArrows, tag } from "../motion-models/common";
-import { FlowNet, normalizeFlow, Tracer, type FlowPath, type FlowPool, type RGB } from "../motion-models/flow";
-import { ARTERIAL, buildHeart, CHAMBERS, CONDUCTION_PATHS, heartRegion, MUSCLE, VENOUS, VESSELS, type HeartModel, type HeartTag } from "../motion-models/heart";
+import { clear, CM, curvePoints, tag, tube } from "../motion-models/common";
+import { FlowNet, normalizeFlow, Tracer, type FlowPath, type FlowPool } from "../motion-models/flow";
+import { loadBeatHeart, type BeatHeart, type BeatSpot } from "../motion-models/heartbeat";
+import { ARTERIAL, CHAMBERS, VENOUS, type HeartTag } from "../motion-models/heart";
 import type { AnatomyViewer, SchematicTag } from "../viewer";
 import type { AppContext } from "./context";
-import { BODY_PATHS, buildBody, ORGANS } from "../motion-models/body";
+import { BODY_PATHS, buildBody, loadOrganShapes, ORGANS } from "../motion-models/body";
 import { BREATH_PICKS, BREATH_REAL, buildBreathing, DEEP_SECTION, MAGNIFY, type BreathPlane, type BreathTag } from "../motion-models/breathing";
 import { BREATH3D_PICKS, buildBreathing3D, type Breath3DTag } from "../motion-models/breathing3d";
 import { LessonSteps } from "./motion-lesson";
 import { LESSONS, stepLesson } from "../motion-lessons";
 import { choice, organPanel, pickedBox } from "./motion-panel";
-import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, Player, smoothstep01, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
+import { axisLabel, chart, CHART_W, DEEP, ecgChart, el, HeartSound, hex, Player, relatedTerms, toggle, wiggers, type MotionItem } from "./motions";
 
 /**
  * 動きの図鑑の「わかりやすい模型」（docs/動きの図鑑.md「わかりやすい模型」）。
- * 教科書の模式図を立体にした作り物の模型（src/motion-models/）を、実測・計算の動き（心周期・呼吸）で動かす。
- * 実際の形（アプリの3Dの形）は #/motions/<ID>/real
+ * 心臓の拍動と刺激伝導系は実際の心臓の形（docs/拍動する心臓.md）、呼吸は実際の胸の形、肺循環と体循環は実際の心臓と臓器を
+ * 見やすい場所に置いて模式の血管でつないだもの。どれも実測・計算の動き（心周期・呼吸）で動かす。
+ * 呼吸と循環の、アプリの3Dの形を動かす方は #/motions/<ID>/real
  */
 export async function motionModelScene(ctx: AppContext, player: Player, item: MotionItem): Promise<void> {
   if (item.id === "heartbeat" || item.id === "conduction") await heartModelScene(ctx, player, item);
@@ -113,61 +115,72 @@ interface HeartShares {
 }
 const HEART_ONLY: HeartShares = { svc: 0.35, ivc: 0.65, desc: 0.7, bct: 0.15, lcca: 0.075, lsa: 0.075, width: (share) => share };
 
-/** 心臓の模型の血液の流れ（部屋はたまり、弁の通り道と血管は道）。動脈の端は静脈の初めへ戻す（全身の場面ではつなぎ直す） */
-function heartFlow(heart: HeartModel, cycle: CardiacCycle, shares = HEART_ONLY): { paths: Record<string, FlowPath>; pools: Record<string, FlowPool>; mean: number; by: (key: "ti" | "po" | "mi" | "ao", share?: number) => (u: number) => number } {
+/** 血管・弁の口の中で、粒が真ん中から散る幅（cm。管の内側に収まるように） */
+const BEAT_SPREAD: Partial<Record<string, number>> = { svc: 0.7, ivc: 0.8, tv: 0.9, mv: 0.8, pt: 0.75, aorta: 0.7, desc: 0.7, rpa: 0.5, lpa: 0.5, bct: 0.35, lcca: 0.18, lsa: 0.22 };
+
+/** 本物の形の心臓の血液の流れ（道も部屋の中の置き場も、心臓の壁とともに動く） */
+function beatFlow(heart: BeatHeart, cycle: CardiacCycle, shares = HEART_ONLY, place?: THREE.Matrix4): { paths: Record<string, FlowPath>; pools: Record<string, FlowPool>; mean: number; by: (key: ValveKey, share?: number) => (u: number) => number } {
   const sv = (cycle.flow.ao.reduce((a, b) => a + b, 0) / cycle.flow.ao.length) * cycle.period;
-  const series = (key: "mi" | "ao" | "ti" | "po") => normalizeFlow(cycle.flow[key], cycle.period, sv);
-  const flows = { ti: series("ti"), po: series("po"), mi: series("mi"), ao: series("ao") };
+  const flows = Object.fromEntries((["ti", "po", "mi", "ao"] as const).map((key) => [key, normalizeFlow(cycle.flow[key], cycle.period, sv)])) as Record<ValveKey, number[]>;
   const mean = sv / cycle.period;
-  const by = (key: keyof typeof flows, share = 1) => (u: number) => cyclic(flows[key], u) * share;
-  const venous: [RGB, RGB] = [hex(VENOUS), hex(VENOUS)];
-  const arterial: [RGB, RGB] = [hex(ARTERIAL), hex(ARTERIAL)];
-  const line = (id: string) => VESSELS.find((v) => v.id === id)!.points;
-  const w = shares.width;
-  const toVeins = { paths: [["svc", shares.svc], ["ivc", shares.ivc]] as [string, number][] };
-  const toLungVeins = { paths: [["rspv", 1], ["ripv", 1], ["lspv", 1], ["lipv", 1]] as [string, number][] };
-  const vein = (id: string, share: number, to: string, blood: [RGB, RGB]): FlowPath => ({ points: line(id), rate: () => mean * share, width: w(share), to: { pool: to }, color: blood });
-  const branch = (id: keyof HeartShares) => ({ points: line(id), rate: by("ao", shares[id] as number), width: w(shares[id] as number), to: toVeins, color: arterial });
+  const by = (key: ValveKey, share = 1) => (u: number) => cyclic(flows[key], u) * share;
+  const steady = (share: number) => () => mean * share;
+  const { svc, ivc, desc, bct, lcca, lsa, width: w } = shares;
+  // 全身の模型の中では、心臓を傾けて置く（place）。道の点・動く量も同じように
+  const turn = place ? new THREE.Matrix3().setFromMatrix4(place) : null;
+  const scale = place ? place.getMaxScaleOnAxis() : 1;
+  const v = new THREE.Vector3();
+  const placed = (p: Vec3): Vec3 => (place ? (v.set(...p).applyMatrix4(place).toArray() as Vec3) : p);
+  const moved = (line: ReturnType<BeatHeart["flow"]>, i: number, out: Vec3): void => {
+    line.shift(i, out);
+    if (turn) v.set(...out).applyMatrix3(turn).toArray(out);
+  };
+  const toVeins: FlowPath["to"] = { paths: [["svc", svc], ["ivc", ivc]] };
+  const toLungVeins: FlowPath["to"] = { paths: [["rspv", 1], ["ripv", 1], ["lspv", 1], ["lipv", 1]] };
+  const path = (id: Parameters<BeatHeart["flow"]>[0], rate: (u: number) => number, width: number, to: FlowPath["to"], blood: string): FlowPath => {
+    const line = heart.flow(id);
+    return { points: line.points.map(placed), shift: (i, out) => moved(line, i, out), rate, width, to, color: [hex(blood), hex(blood)], spread: (BEAT_SPREAD[id] ?? 0.3) * scale };
+  };
   const paths: Record<string, FlowPath> = {
-    svc: vein("svc", shares.svc, "ra", venous),
-    ivc: vein("ivc", shares.ivc, "ra", venous),
-    tv: { points: [[-3.9, 1.4, 0.3], heart.valveCenter.ti, [-3.0, -2.6, 0.3]], rate: by("ti"), width: 0.5, to: { pool: "rv" }, color: venous },
-    pt: { points: [[-1.8, -3.4, 0.3], ...line("pt")], rate: by("po"), to: { paths: [["rpa", 0.55], ["lpa", 0.45]] }, color: venous },
-    rpa: { points: line("rpa"), rate: by("po", 0.55), width: w(0.55), to: toLungVeins, color: venous },
-    lpa: { points: line("lpa"), rate: by("po", 0.45), width: w(0.45), to: toLungVeins, color: venous },
-    rspv: vein("rspv", 0.25, "la", arterial),
-    ripv: vein("ripv", 0.25, "la", arterial),
-    lspv: vein("lspv", 0.25, "la", arterial),
-    lipv: vein("lipv", 0.25, "la", arterial),
-    mv: { points: [[3.6, 1.6, 0.3], heart.valveCenter.mi, [3.7, -2.8, 0.3]], rate: by("mi"), width: 0.5, to: { pool: "lv" }, color: arterial },
-    aorta: { points: [[2.4, -4.6, 0.3], ...line("aorta")], rate: by("ao"), to: { paths: [["desc", shares.desc], ["bct", shares.bct], ["lcca", shares.lcca], ["lsa", shares.lsa]] }, color: arterial },
-    desc: branch("desc"),
-    bct: branch("bct"),
-    lcca: branch("lcca"),
-    lsa: branch("lsa"),
+    svc: path("svc", steady(svc), w(svc), { pool: "ra" }, VENOUS),
+    ivc: path("ivc", steady(ivc), w(ivc), { pool: "ra" }, VENOUS),
+    tv: path("tv", by("ti"), 0.8, { pool: "rv" }, VENOUS),
+    pt: path("pt", by("po"), 1, { paths: [["rpa", 0.55], ["lpa", 0.45]] }, VENOUS),
+    rpa: path("rpa", by("po", 0.55), w(0.55), toLungVeins, VENOUS),
+    lpa: path("lpa", by("po", 0.45), w(0.45), toLungVeins, VENOUS),
+    ...Object.fromEntries((["rspv", "ripv", "lspv", "lipv"] as const).map((id) => [id, path(id, steady(0.25), w(0.25), { pool: "la" }, ARTERIAL)])),
+    mv: path("mv", by("mi"), 0.8, { pool: "lv" }, ARTERIAL),
+    aorta: path("aorta", by("ao"), 1, { paths: [["desc", desc], ["bct", bct], ["lcca", lcca], ["lsa", lsa]] }, ARTERIAL),
+    desc: path("desc", by("ao", desc), w(desc), toVeins, ARTERIAL),
+    bct: path("bct", by("ao", bct), w(bct), toVeins, ARTERIAL),
+    lcca: path("lcca", by("ao", lcca), w(lcca), toVeins, ARTERIAL),
+    lsa: path("lsa", by("ao", lsa), w(lsa), toVeins, ARTERIAL),
   };
-  const pool = (chamber: Chamber, rate: (u: number) => number, to: FlowPool["to"], color: string, seed: number): FlowPool => ({
-    slots: heart.samples(chamber, 220, seed), rate, to, color: hex(color), move: heart.move, start: cyclic(cycle.volume[chamber], 0),
-  });
-  const pools: Record<string, FlowPool> = {
-    ra: pool("ra", by("ti"), { paths: [["tv", 1]] }, VENOUS, 11),
-    rv: pool("rv", by("po"), { paths: [["pt", 1]] }, VENOUS, 23),
-    la: pool("la", by("mi"), { paths: [["mv", 1]] }, ARTERIAL, 37),
-    lv: pool("lv", by("ao"), { paths: [["aorta", 1]] }, ARTERIAL, 41),
+  const pool = (chamber: Chamber, rate: (u: number) => number, to: string, blood: string): FlowPool => {
+    const slots = heart.flow(`slot:${chamber}`);
+    const points = slots.points.map(placed);
+    const index = new Map(points.map((p, i) => [p, i]));
+    return {
+      slots: points, rate, to: { paths: [[to, 1]] }, color: hex(blood), start: cyclic(cycle.volume[chamber], 0),
+      move: (p, out) => {
+        moved(slots, index.get(p)!, out);
+        for (let k = 0; k < 3; k++) out[k] += p[k];
+      },
+    };
   };
-  return { paths, pools, mean, by };
+  return { paths, pools: { ra: pool("ra", by("ti"), "tv", VENOUS), rv: pool("rv", by("po"), "pt", VENOUS), la: pool("la", by("mi"), "mv", ARTERIAL), lv: pool("lv", by("ao"), "aorta", ARTERIAL) }, mean, by };
 }
 
-/** 部屋の縮み（容積が一番大きいとき 0、一番小さいとき 1） */
-function contraction(cycle: CardiacCycle): (u: number, out: Record<Chamber, number>) => Record<Chamber, number> {
-  const range = Object.fromEntries(CHAMBERS.map((c) => [c, [Math.min(...cycle.volume[c]), Math.max(...cycle.volume[c])]])) as Record<Chamber, [number, number]>;
-  return (u, out) => {
-    for (const c of CHAMBERS) {
-      const [min, max] = range[c];
-      out[c] = (max - cyclic(cycle.volume[c], u)) / (max - min);
-    }
-    return out;
-  };
+/** 本物の形の心臓の、タップした所の名前（src/motion-models/heartbeat.ts の nameAt） */
+const BEAT_NAMES: Record<string, [string, string?]> = {
+  ...CHAMBER_NAMES,
+  ivs: ["心室中隔", "interventricular-septum"], ias: ["心房中隔", "interatrial-septum"],
+  coronary: ["冠状動脈"], "cardiac-veins": ["心臓の静脈"], "chordae-tendineae": ["腱索", "chordae-tendineae"],
+  rspv: ["肺静脈", "pulmonary-veins"], aorta: ["大動脈"],
+};
+
+interface BeatTag extends HeartTag {
+  spot: BeatSpot;
 }
 
 async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem): Promise<void> {
@@ -175,112 +188,51 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
   const conduction = item.id === "conduction";
   ctx.hint("読み込み中…");
   const cycle = await loadMotionData<CardiacCycle>("cardiac-cycle");
+  const heart = await loadBeatHeart(cycle, { conduction });
   if (ctx.signal.aborted) return;
   ctx.hint("");
   const timeline = cardiacTimeline(cycle);
-  const heart = buildHeart({ conduction });
   const root = stageModel(ctx, heart.root);
-  const views: [string, Vec3][] = [["前", [0, 0.04, 1]], ["斜め", [0.55, 0.3, 0.8]], ["下から", [0.1, -0.7, 0.75]]];
-  const frame = (from: Vec3) => viewer.frameSchematic(from, conduction ? 0.86 : 1.05, conduction ? heart.root.children[0] : undefined);
+  const views: [string, Vec3, number][] = [
+    // はじめは、4つの弁が前後に重ならない向き（切り口の正面より少し低い前から）
+    ["4つの部屋と弁", [0.18, 0.5, 0.86], 0.98], ["切り口の正面", heart.view, 0.98], ["前から", [0.05, 0.12, 1], 0.9], ["左から", [1, 0.25, 0.3], 0.9], ["後ろから", [-0.1, 0.15, -1], 0.9],
+  ];
+  const frame = ([, from, zoom]: (typeof views)[number]) => viewer.frameSchematic(from, zoom, heart.body);
   // 3Dの下の字幕: 心周期の7つの時期（拍動）か、刺激伝導の6つの段階（刺激伝導系）
   player.defaultSpeed(0.25);
   if (conduction) player.stepLabel = "この段階を見る";
   const { caption, update: captionAt, phaseSpans, stepSpans } = heartCaption(ctx, player, cycle, timeline, conduction);
-  frame(views[0][1]);
+  frame(views[0]);
+  // 字幕の高さが決まってから、もう一度合わせる（スマホで心尖が字幕に隠れないように）
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    if (!ctx.signal.aborted) frame(views[0]);
+  }));
 
-  // 血管は刺激伝導系の場面では薄く
-  if (conduction) {
-    for (const material of heart.vesselMaterials.values()) material.opacity = 0.1;
-    for (const valve of heart.semilunar) valve.visible = false;
-  }
-
-  // 札
-  const conductionTags: HeartTag[] = conduction ? [
-    { text: "洞房結節", note: "ペースメーカー", at: [-5.0, 6.2, 1.8], kind: "conduction", term: "sinuatrial-node" },
-    { text: "房室結節", at: [-3.0, 1.0, 1.8], kind: "conduction", term: "atrioventricular-node" },
-    { text: "ヒス束", at: [1.7, -0.7, 1.8], kind: "conduction", term: "atrioventricular-bundle" },
-    { text: "右脚", at: [-1.2, -4.0, 1.8], kind: "conduction", term: "right-bundle-branch" },
-    { text: "左脚", at: [2.1, -3.0, 1.8], kind: "conduction", term: "left-bundle-branch" },
-    { text: "プルキンエ線維", at: [6.4, -7.6, 1.8], kind: "conduction", term: "purkinje-fibers" },
-  ] : [];
-  const tagList = [...heart.tags.filter((t) => !conduction || t.kind === "chamber"), ...conductionTags];
+  const spotTag = (spot: BeatSpot, text: string, kind: HeartTag["kind"], more: Partial<HeartTag> = {}): BeatTag => ({ spot, text, kind, at: [...heart.spots[spot]], ...more });
+  const tagList: BeatTag[] = [
+    spotTag("ra", "右心房", "chamber"), spotTag("rv", "右心室", "chamber"), spotTag("la", "左心房", "chamber"), spotTag("lv", "左心室", "chamber"),
+    ...(conduction ? [
+      spotTag("san", "洞房結節", "conduction", { note: "ペースメーカー" }), spotTag("avn", "房室結節", "conduction"), spotTag("his", "ヒス束", "conduction"),
+      spotTag("rbb", "右脚", "conduction"), spotTag("lbb", "左脚", "conduction"), spotTag("purkinje", "プルキンエ線維", "conduction"),
+    ] : [
+      spotTag("tricuspid", "三尖弁", "valve", { valve: "ti" }), spotTag("pulmonary", "肺動脈弁", "valve", { valve: "po" }),
+      spotTag("mitral", "僧帽弁", "valve", { valve: "mi" }), spotTag("aortic", "大動脈弁", "valve", { valve: "ao" }),
+      spotTag("svc", "上大静脈", "vessel"), spotTag("ivc", "下大静脈", "vessel"), spotTag("pt", "肺動脈幹", "vessel"), spotTag("aorta", "大動脈", "vessel"), spotTag("pv", "肺静脈", "vessel"),
+    ]),
+  ];
   const tagElements = placeTags(ctx, root, tagList);
+  viewer.setTagClear(heart.valves);
   // 学ぶ流れ: 心周期の7つの時期／刺激伝導の6つの段階。今の区分の「ここを見る」「なぜ」と、見る所の札を光らせる
   const steps = new LessonSteps(conduction ? "conduction" : "heartbeat", caption, caption.go, conduction
     ? stepSpans.map((span) => ({ key: span.key, title: CONDUCTION_STEPS[span.key].ja }))
     : phaseSpans.map((span) => ({ key: span.key, title: `${CARDIAC_PHASES[span.key].ja}（${CARDIAC_PHASES[span.key].systole ? "収縮期" : "拡張期"}）` })), tagElements);
 
-  // 血液の粒
-  const flow = conduction ? null : heartFlow(heart, cycle);
-  const net = flow ? new FlowNet(flow.paths, flow.pools, 3.5, 0.22) : null;
-  const sparkLines = conduction ? [CONDUCTION_PATHS.internodal, CONDUCTION_PATHS.bachmann, CONDUCTION_PATHS.his, CONDUCTION_PATHS.rbb, CONDUCTION_PATHS.lbb] : [];
-  const dots = viewer.setDots(net ? net.count : sparkLines.length + 2, net ? 0.0022 : 0.0036, net ? "cells" : "glow")!;
+  const flow = conduction ? null : beatFlow(heart, cycle);
+  const net = flow ? new FlowNet(flow.paths, flow.pools, 1.3, 0.22) : null;
+  const dots = net ? viewer.setDots(net.count, 0.0014, "cells")! : null;
   let showBlood = true;
-
-  const muscle = new THREE.Color(MUSCLE);
-  const hot = new THREE.Color("#f2913d");
-  const excited = new THREE.Color("#ffd23f");
-  const front = new THREE.Color("#fff6c8");
-  const regionColor = Object.fromEntries(CHAMBERS.map((c) => [c, new THREE.Color()])) as Record<Chamber, THREE.Color>;
-  const contract = contraction(cycle);
   const amount: Record<Chamber, number> = { ra: 0, rv: 0, la: 0, lv: 0 };
   const open: Record<ValveKey, number> = { ti: 0, po: 0, mi: 0, ao: 0 };
-
-  // 刺激伝導系: 壁の点ごとの興奮の時刻（1拍の中の位置。1 を超えると次の拍の初め）
-  const san = CONDUCTION_PATHS.san;
-  const activation = (x: number, y: number, region: Chamber): [number, number] => {
-    if (region === "ra" || region === "la") {
-      const t = CONDUCTION.san + (Math.hypot(x - san[0], y - san[1]) / 11) * (CONDUCTION.avn - CONDUCTION.san + 0.01);
-      return [t, t + 0.11];
-    }
-    // 心室: 心尖（下）から心底（上）へ。中隔は少し早い
-    const height = Math.min(1, Math.max(0, (y + 9.8) / 9.2));
-    const septum = Math.abs(x - 0.4) < 0.9 ? -0.008 : 0;
-    const t = CONDUCTION.bundleEnd + height * (CONDUCTION.purkinjeEnd - CONDUCTION.bundleEnd) + septum;
-    return [t, 1.27 - height * 0.03];
-  };
-  /** 0: 休み、1: 興奮している、2: 興奮が届いたばかり（波の先） */
-  const excitedAt = (u: number, [from, to]: [number, number]): number => {
-    const t = u + Math.ceil(from - 0.2 - u);
-    if (t < from || t > to) return 0;
-    return t - from < 0.012 ? 2 : 1;
-  };
-
-  const sparkPolylines = sparkLines.map((points) => points);
-  const sparkAt = (points: Vec3[], f: number, out: Float32Array, o: number) => {
-    const n = points.length - 1;
-    const x = Math.min(n - 1e-6, Math.max(0, f * n));
-    const i = Math.floor(x);
-    const t = x - i;
-    for (let k = 0; k < 3; k++) out[o + k] = (points[i][k] + (points[i + 1][k] - points[i][k]) * t) * CM;
-  };
-  const sparkFrame = (u: number) => {
-    const c = CONDUCTION;
-    const t = u < 0.5 ? u + 1 : u;
-    const windows: [number, number][] = [[c.san, c.avn], [c.san + 0.01, c.avn], [c.avnLeave, c.his], [c.his, c.bundleEnd + 0.02], [c.his, c.purkinjeEnd]];
-    sparkPolylines.forEach((points, i) => {
-      const [a, b] = windows[i];
-      if (t < a || t > b) {
-        dots.size[i] = 0;
-        return;
-      }
-      const f = (t - a) / (b - a);
-      sparkAt(points, f, dots.position, i * 3);
-      dots.color.set(hex("#fffbe0"), i * 3);
-      // 道の初めで大きくなって出て、終わりで小さくなって消える（一瞬で出たり消えたりしない）
-      dots.size[i] = smoothstep01(Math.min(f, 1 - f) / 0.08);
-    });
-    // 洞房結節・房室結節の明滅（その間の初めにふくらみ、終わりにしぼむ）
-    const nodes: [Vec3, number, number][] = [[CONDUCTION_PATHS.san, c.san, c.san + 0.03], [CONDUCTION_PATHS.avn, c.avn, c.his]];
-    nodes.forEach(([at, from, to], k) => {
-      const i = sparkPolylines.length + k;
-      dots.position.set([at[0] * CM, at[1] * CM, (at[2] + 0.3) * CM], i * 3);
-      dots.color.set(hex("#fff3b0"), i * 3);
-      const f = (t - from) / (to - from);
-      const on = f >= 0 && f < 1 ? Math.sqrt(Math.sin(Math.PI * f)) : 0;
-      dots.size[i] = on * (1.6 + Math.sin(t * 300) * 0.3);
-    });
-  };
 
   // 欄
   const phaseName = h("strong", { class: "motion-now-name" });
@@ -288,7 +240,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
   const valveRow = h("div", { class: "motion-valves" });
   const valveNames: [ValveKey, string][] = [["ti", "三尖弁"], ["po", "肺動脈弁"], ["mi", "僧帽弁"], ["ao", "大動脈弁"]];
   const valvePills = valveNames.map(([key, name]) => {
-    const pill = h("span", { class: "motion-valve" }, name, h("b", {}));
+    const pill = h("span", { class: "motion-valve" }, name, h("b", {}, "閉"));
     valveRow.append(pill);
     return [key, pill] as const;
   });
@@ -300,25 +252,15 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
     const u = (time / cycle.period) % 1;
     const state = heartState(cycle, u);
     Object.assign(open, state.open);
-    heart.update(contract(u, amount), open);
-    // 壁の色: 拍動の場面は縮んでいる部屋を橙に、刺激伝導系の場面は興奮している所を黄に
-    if (conduction) {
-      heart.paint((x, y, region, out) => {
-        const e = excitedAt(u, activation(x, y, region));
-        out.copy(muscle);
-        if (e) out.lerp(e === 2 ? front : excited, e === 2 ? 0.9 : 0.62);
-      });
-      sparkFrame(u);
-    } else {
-      for (const c of CHAMBERS) regionColor[c].copy(muscle).lerp(hot, Math.min(1, cyclic(cycle.activation[c], u)) * 0.55);
-      heart.paint((_x, _y, region, out) => out.copy(regionColor[region]));
+    heart.pose(u, open);
+    if (conduction) heart.excite(u);
+    else {
+      for (const c of CHAMBERS) amount[c] = Math.min(1, cyclic(cycle.activation[c], u));
+      heart.warm(amount);
       net!.step(u, dt);
-      net!.write(dots.position, dots.color, dots.size, CM, () => showBlood);
+      net!.write(dots!.position, dots!.color, dots!.size, CM, () => showBlood);
+      viewer.dotsChanged(dots!.capacity);
     }
-    // 縮む向きの矢印: 縮み（活性化）に合わせて根もとからのばす
-    growArrows(heart.arrows.atria, smoothstep01((Math.max(cyclic(cycle.activation.la, u), cyclic(cycle.activation.ra, u)) - 0.1) / 0.3));
-    growArrows(heart.arrows.ventricles, smoothstep01((cyclic(cycle.activation.lv, u) - 0.1) / 0.3));
-    viewer.dotsChanged(dots.capacity);
     graph.cursor(u);
     const phase = phaseAt(timeline, u);
     captionAt(u);
@@ -358,13 +300,12 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
   const sas = cycle.pressure.sas;
   const lessonId = conduction ? "conduction" : "heartbeat";
   const picked = pickBox(ctx, (id, point) => {
-    if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
-    return PICK_NAMES[id] ?? null;
+    const name = heart.nameAt(id, [point[0] / CM, point[1] / CM, point[2] / CM]);
+    return name ? BEAT_NAMES[name] ?? PICK_NAMES[name] ?? null : null;
   });
   organPanel(ctx, caption, {
     title: conduction ? "刺激伝導系と心電図" : "心臓の拍動と心周期",
     en: conduction ? "cardiac conduction system" : "cardiac cycle",
-    item,
     now: [phaseName, phaseNote, steps.detail, conduction ? "" : valveRow],
     see: [
       graph.svg,
@@ -379,7 +320,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
       show: (q) => player.seek(q.u ?? 0, cycle.period),
       mask: (on) => caption.mask(on),
     }),
-    views: viewChips(views.map(([label, from]) => [label, () => frame(from)])),
+    views: viewChips(views.map((view) => [view[0], () => frame(view)])),
     toggles: conduction ? [] : [
       toggle("血液の粒を出す", showBlood, (on) => (showBlood = on)),
       toggle("心音を鳴らす（Ⅰ音・Ⅱ音）", false, (on) => sound.enable(on)),
@@ -387,8 +328,8 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
     period: () => cycle.period,
     unit: "1拍",
     about: conduction
-      ? "心臓を前から切った模型です。黄色の線が刺激伝導系、壁が黄色くなっている所が興奮している所。洞房結節 → 心房 → 房室結節（少し待つ）→ ヒス束 → 右脚・左脚 → プルキンエ線維と進み、心室は心尖から心底へ興奮します。"
-      : "心臓を前から切った模型です。青の粒は静脈血（右心系）、赤の粒は動脈血（左心系）。血液は心房にたまり、弁が開いた間だけ次の部屋・血管へ流れます。縮んでいる部屋は橙色に。グラフを押すと、その時点で止まります。",
+      ? "実際の心臓の形を、4つの部屋が見える面で切ったものです。黄色の線が刺激伝導系、壁の光る帯が、いま興奮が通っている所。洞房結節 → 心房 → 房室結節（少し待つ）→ ヒス束 → 右脚・左脚 → プルキンエ線維と進み、心室は中隔から始まって、心尖、最後に心底へ広がります。"
+      : "実際の心臓の形を、4つの部屋が見える面で切ったものです。青の粒は静脈血（右心系）、赤の粒は動脈血（左心系）。心室が縮むと、弁の並ぶ面が心尖の方へ下がり、壁が厚くなり、左心室は少しねじれます。弁が開いた間だけ、血液が次の部屋・血管へ流れます。グラフを押すと、その時点で止まります。",
     more: [
       conduction ? "" : h("h3", { class: "list-title" }, "この1拍の数値（モデルの値）"),
       conduction ? "" : h("dl", { class: "motion-facts" },
@@ -402,7 +343,7 @@ async function heartModelScene(ctx: AppContext, player: Player, item: MotionItem
         ? ["sinuatrial-node", "atrioventricular-node", "atrioventricular-bundle", "right-bundle-branch", "left-bundle-branch", "purkinje-fibers", "interventricular-septum", "crista-terminalis"]
         : ["right-atrium", "right-ventricle", "left-atrium", "left-ventricle", "tricuspid-valve", "pulmonary-valve", "mitral-valve", "aortic-valve", "chordae-tendineae", "papillary-muscles"]),
       h("p", { class: "plate-credit muted" },
-        "模型は教科書の模式図にならった作り物です（部屋の大きさ・弁の位置は分かりやすさを優先）。部屋の縮み・弁の開き・血液の流れる量は ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) の4つの部屋のモデルを解いた値。心電図は模式です。実際の心臓の形で見るときは、上の「形」で「実際の形」を。"),
+        "心臓・大血管・冠状動脈の形は BodyParts3D（© ライフサイエンス統合データベースセンター, CC BY 4.0）。弁の尖・腱索・刺激伝導系は、弁の輪などの実際の位置に合わせてこのアプリで作った形です。部屋の容積・弁の開き・血液の流れる量は ModularCirc（Alan Turing Institute, MIT License）の Korakianitis & Shi (2006) の4つの部屋のモデルを解いた値で、壁の動きはその容積になるように計算しました（1人の実測ではありません）。興奮の広がる時刻は、心臓の形の上で伝わる速さから計算した目安。心電図は模式です。"),
     ],
   }, picked);
 }
@@ -648,9 +589,23 @@ export function circulationPartName(id: string): [string, string?] | null {
 const PULMONARY = new Set(["rv", "pt", "rpa", "lpa", "r-lung-c", "l-lung-c", "rspv", "ripv", "lspv", "lipv", "la"]);
 const BOTH = new Set(["tv", "mv"]);
 
+/** 全身の模型の中の、拍動する心臓の置き方（cm・前へ起こす角度・倍率） */
+const HEART_AT: Vec3 = [0.3, -1.5, -2];
+const HEART_TILT = (25 * Math.PI) / 180;
+const HEART_SCALE = 1.2;
+
+/** 心臓の大血管の端と、全身の道の端（src/motion-models/body.ts）のつなぎ。to があれば出ていく血管 */
+const HEART_LINKS: Record<string, { at: Vec3; to?: string; radius: number }> = {
+  svc: { at: [-3.4, 12.6, 0], radius: 0.8 }, ivc: { at: [-6.6, -11, -0.2], radius: 1.0 },
+  desc: { at: [5, -11, -3.2], to: "aorta-1", radius: 0.95 }, bct: { at: [0, 12.5, -0.6], to: "r-arm-a", radius: 0.5 },
+  lcca: { at: [2.1, 12.5, -1.2], to: "head-a", radius: 0.42 }, lsa: { at: [4.6, 12.2, -2.2], to: "l-arm-a", radius: 0.46 },
+  rpa: { at: [-9.5, 5.8, -2.4], to: "r-lung-c", radius: 0.7 }, lpa: { at: [9.5, 6.2, -0.8], to: "l-lung-c", radius: 0.7 },
+  rspv: { at: [-10.5, 3.4, -3.0], radius: 0.5 }, ripv: { at: [-10.5, 1.4, -3.0], radius: 0.5 }, lspv: { at: [10.5, 3.6, 0], radius: 0.5 }, lipv: { at: [10.5, 1.0, -0.4], radius: 0.5 },
+};
+
 /** 全身の血液の通り道の模型と、その中を流れる粒（肺循環と体循環・からだの旅の血液の1滴の旅で使う） */
 export interface CirculationWorld {
-  heart: HeartModel;
+  heart: BeatHeart;
   body: ReturnType<typeof buildBody>;
   root: THREE.Group;
   net: FlowNet;
@@ -672,26 +627,51 @@ export async function circulationWorld(ctx: AppContext): Promise<CirculationWorl
   const cycle = await loadMotionData<CardiacCycle>("cardiac-cycle");
   if (ctx.signal.aborted) return null;
   ctx.hint("");
-  const heart = buildHeart();
-  const body = buildBody();
+  const [heart, shapes] = await Promise.all([loadBeatHeart(cycle), loadOrganShapes()]);
+  if (ctx.signal.aborted) return null;
+  const body = buildBody(shapes);
+  // 切り口（4つの部屋）が前を向くように、心臓を前へ起こして置く
+  const place = new THREE.Matrix4().compose(new THREE.Vector3(...HEART_AT), new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), HEART_TILT), new THREE.Vector3().setScalar(HEART_SCALE));
+  heart.root.applyMatrix4(place);
   const group = new THREE.Group();
   group.add(heart.root, body.root);
   const root = stageModel(ctx, group);
   const views: [string, () => void][] = [
     ["全身", () => viewer.frameSchematic([0, 0.03, 1], 1.02)],
-    ["胸（心臓と肺）", () => viewer.frameSchematic([0, 0.05, 1], 0.4, heart.root.children[0])],
-    ["心臓", () => viewer.frameSchematic([0, 0.05, 1], 1.0, heart.root.children[0])],
+    ["胸（心臓と肺）", () => viewer.frameSchematic([0, 0.05, 1], 0.42, heart.body)],
+    ["心臓", () => viewer.frameSchematic([0, 0.05, 1], 0.95, heart.body)],
   ];
 
-  // 流れ: 心臓の模型の大血管の端を、全身の道へつなぎ直す
+  // 流れ: 心臓の大血管の端を、全身の道へつなぐ
   const shares: HeartShares = { svc: 0.29, ivc: 0.71, desc: 0.71, bct: 0.07, lcca: 0.15, lsa: 0.07, width: (share) => Math.sqrt(share) };
-  const { paths, pools, mean, by } = heartFlow(heart, cycle, shares);
-  paths.desc.to = { paths: [["aorta-1", 1]] };
-  paths.bct.to = { paths: [["r-arm-a", 1]] };
-  paths.lcca.to = { paths: [["head-a", 1]] };
-  paths.lsa.to = { paths: [["l-arm-a", 1]] };
-  paths.rpa.to = { paths: [["r-lung-c", 1]] };
-  paths.lpa.to = { paths: [["l-lung-c", 1]] };
+  const { paths, pools, mean, by } = beatFlow(heart, cycle, shares, place);
+  for (const [id, { at, to, radius }] of Object.entries(HEART_LINKS)) {
+    const path = paths[id];
+    const { points, shift } = path;
+    const out = !!to;
+    // 端どうしを、どちらの端でも血管の走る向き（縦か横）になめらかに沿う曲線でつなぐ
+    const [from, end]: [Vec3, Vec3] = out ? [points[points.length - 1], at] : [at, points[0]];
+    const axis = Math.abs(end[1] - from[1]) > Math.abs(end[0] - from[0]) ? 1 : 0;
+    const lean = (p: Vec3, sign: number): Vec3 => p.map((v, k) => (k === axis ? v + ((end[k] - from[k]) / 3) * sign : v)) as Vec3;
+    const line = curvePoints([from, lean(from, 1), lean(end, -1), end], 14);
+    if (to) path.to = { paths: [[to, 1]] };
+    const extra = out ? line.slice(1) : line.slice(0, -1);
+    path.points = out ? [...points, ...extra] : [...extra, ...points];
+    // 足した所は、体の側の端へ行くほど動かない
+    path.shift = (i, d) => {
+      const beyond = out ? i - (points.length - 1) : extra.length - i;
+      shift!(Math.min(points.length - 1, Math.max(0, out ? i : i - extra.length)), d);
+      const still = Math.min(1, Math.max(0, beyond / extra.length));
+      for (let c = 0; c < 3; c++) d[c] *= 1 - still;
+    };
+    const pulmonary = PULMONARY.has(id);
+    const material = clear(id === "svc" || id === "ivc" || id === "rpa" || id === "lpa" ? VENOUS : ARTERIAL, 0.34);
+    const link = new THREE.Mesh(tube(line, radius, 24, 12), material);
+    link.renderOrder = 4;
+    link.userData.pick = id;
+    body.root.add(link);
+    body.materials.push({ circuit: pulmonary ? "pulmonary" : "systemic", material, base: material.opacity });
+  }
   const circuit = new Map<string, "systemic" | "pulmonary" | "both">();
   for (const id of [...Object.keys(paths), ...Object.keys(pools)]) circuit.set(id, BOTH.has(id) ? "both" : PULMONARY.has(id) ? "pulmonary" : "systemic");
   for (const [id, path] of Object.entries(BODY_PATHS)) {
@@ -710,19 +690,13 @@ export async function circulationWorld(ctx: AppContext): Promise<CirculationWorl
   const dots = viewer.setDots(net.count + 1, 0.0034, "cells")!;
   // 最後の粒は「1滴」（光る粒）
   dots.glow[net.count] = 1;
-  const muscle = new THREE.Color(MUSCLE);
-  const hot = new THREE.Color("#f2913d");
-  const regionColor = Object.fromEntries(CHAMBERS.map((c) => [c, new THREE.Color()])) as Record<Chamber, THREE.Color>;
-  const contract = contraction(cycle);
   const amount: Record<Chamber, number> = { ra: 0, rv: 0, la: 0, lv: 0 };
   const open: Record<ValveKey, number> = { ti: 0, po: 0, mi: 0, ao: 0 };
   const frame = (u: number, dt: number, visible?: (id: string) => boolean) => {
     Object.assign(open, heartState(cycle, u).open);
-    heart.update(contract(u, amount), open);
-    for (const c of CHAMBERS) regionColor[c].copy(muscle).lerp(hot, Math.min(1, cyclic(cycle.activation[c], u)) * 0.55);
-    heart.paint((_x, _y, region, out) => out.copy(regionColor[region]));
-    heart.arrows.ventricles.visible = false;
-    heart.arrows.atria.visible = false;
+    heart.pose(u, open);
+    for (const c of CHAMBERS) amount[c] = Math.min(1, cyclic(cycle.activation[c], u));
+    heart.warm(amount);
     net.step(u, dt);
     net.write(dots.position, dots.color, dots.size, CM, visible);
   };
@@ -827,10 +801,7 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
         : "赤＝動脈血（酸素の多い血液）、青＝静脈血。粒の色が変わる所が毛細血管。体循環から右心房へ戻った血液は肺循環へ、肺循環から左心房へ戻った血液は体循環へ進み、8の字に回る。";
     // 見せない方の循環の血管・臓器は薄く
     for (const { circuit: c, material, base } of body.materials) material.opacity = filter === "both" || c === filter ? base : base * 0.25;
-    for (const [id, material] of heart.vesselMaterials) {
-      const c = ["pt", "rpa", "lpa", "rspv", "ripv", "lspv", "lipv"].includes(id) ? "pulmonary" : "systemic";
-      material.opacity = filter === "both" || c === filter ? 0.32 : 0.08;
-    }
+    heart.fade(filter === "systemic" ? 0.25 : 1, filter === "pulmonary" ? 0.25 : 1);
   };
   describe();
 
@@ -862,7 +833,7 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
     }),
     views: viewChips(views),
     period: () => cycle.period,
-    about: "全身の血液の通り道の模型です。真ん中が心臓（前から切った模型）、まわりが肺と全身の臓器。粒が血液で、拍動につれて動脈の中で速くなり、毛細血管でゆっくりになって色が変わります（実際は1周に約1分）。光る大きな粒（1滴）が、右心房から肺を回り、全身の臓器を回って戻ります。目で追うと、8の字の道順が分かります。",
+    about: "全身の血液の通り道の模型です。真ん中が心臓（切って中を見せたもの）、まわりが肺と全身の臓器。粒が血液で、拍動につれて動脈の中で速くなり、毛細血管でゆっくりになって色が変わります（実際は1周に約1分）。光る大きな粒（1滴）が、右心房から肺を回り、全身の臓器を回って戻ります。目で追うと、8の字の道順が分かります。",
     more: [
       h("p", { class: "journey-link" }, h("a", { href: "#/journey/blood" }, "1滴になって、全身の血管を進む（からだの旅）›")),
       h("h3", { class: "list-title" }, "心拍出量の分かれ方（安静時の目安）"),
@@ -876,10 +847,11 @@ async function circulationModelScene(ctx: AppContext, player: Player, item: Moti
       ),
       h("h3", { class: "list-title" }, "関係する語"),
       relatedTerms(["left-ventricle", "ascending-aorta", "aortic-arch", "pulmonary-trunk", "pulmonary-veins", "superior-vena-cava", "inferior-vena-cava", "hepatic-portal-vein", "right-atrium", "left-atrium", "capillary"]),
-      h("p", { class: "plate-credit muted" }, "模型は教科書の模式図にならった作り物です（臓器の位置・血管の道すじは分かりやすさを優先）。拍動と弁を流れる量は ModularCirc（MIT）の Korakianitis & Shi (2006) のモデルの値。実際の血管の形で見るときは、上の「形」で「実際の形」を。"),
+      h("p", { class: "plate-credit muted" }, "心臓と臓器は実際の形（BodyParts3D〈© ライフサイエンス統合データベースセンター, CC BY 4.0〉、肺は Z-Anatomy〈CC BY-SA 4.0〉）で、見やすいように大きさと置き場所を変えてあります。血管の道すじと太さは模式です。拍動と弁を流れる量は ModularCirc（MIT）の Korakianitis & Shi (2006) のモデルの値。実際の血管の形で見るときは、上の「形」で「実際の形」を。"),
     ],
   }, pickBox(ctx, (id, point) => {
-    if (id === "heart" || id === "right-heart" || id === "left-heart") return CHAMBER_NAMES[heartRegion(point[0] / CM, point[1] / CM)];
+    const part = heart.nameAt(id, new THREE.Vector3(...point).divideScalar(CM).applyMatrix4(heart.root.matrix.clone().invert()).toArray() as Vec3);
+    if (part) return BEAT_NAMES[part] ?? PICK_NAMES[part] ?? null;
     const organ = ORGANS.find((o) => o.id === id);
     if (organ) return [organ.ja, organ.term];
     return BODY_PICKS[id] ?? PICK_NAMES[id] ?? null;

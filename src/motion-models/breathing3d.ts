@@ -4,6 +4,7 @@ import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import type { Vec3 } from "../landmarks";
 import { smoothstep } from "./common";
 import { BREATHING_3D_GLB } from "./breathing-3d-file";
+import { noiseVolume, tissue } from "./tissue";
 
 /**
  * 動きの図鑑「呼吸」の立体の模型（全体像。docs/動きの図鑑.md「呼吸の模型を全体像に」）。
@@ -192,6 +193,10 @@ export async function buildBreathing3D(): Promise<Breath3DModel> {
   const cut = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e3);
   const lungMaterials: THREE.MeshPhysicalMaterial[] = [];
   const intercostals: THREE.Object3D[] = [];
+  const noise = noiseVolume();
+  // 腱中心: 左右のドームの真ん中、心臓の下。ドームの頂から 6 cm 下までに描く
+  const [domeR, domeL] = [extras.tags["dome-r"], extras.tags["dome-l"]];
+  const tendon = new THREE.Vector3((domeR[0] + domeL[0]) / 2, (domeR[2] + domeL[2]) / 2, Math.min(domeR[1], domeL[1]) - 6);
   for (const node of [...scene.children]) {
     const source = node as THREE.Mesh;
     if (!source.isMesh) continue;
@@ -211,6 +216,10 @@ export async function buildBreathing3D(): Promise<Breath3DModel> {
     influences.push(mesh.morphTargetInfluences);
     root.add(mesh);
     meshes.set(group, mesh);
+    mesh.updateMatrix();
+    if (isLung(group)) tissue(material, "lung", noise, mesh.matrix);
+    else if (group === "diaphragm") tissue(material, "diaphragm", noise, mesh.matrix, tendon);
+    else if (["liver", "spleen", "kidney"].includes(group)) tissue(material, "liver", noise, mesh.matrix);
     if (isWall(group)) {
       material.clippingPlanes = [cut];
       // 切り口: 切った所から見える裏の面を、切り口の色で塗る

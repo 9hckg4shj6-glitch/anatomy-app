@@ -22,7 +22,24 @@ export interface FlowPath {
   to: Target;
   /** 粒の色（道の初め → 終わり） */
   color: [RGB, RGB];
+  /** 心臓の壁とともに道も動くとき: i 番目（端数は次の点との間）の点の、今の動いた量 */
+  shift?: (i: number, out: Vec3) => void;
+  /** 粒を道の真ん中から散らす幅（cm。管の太さに合わせる。無ければ一列） */
+  spread?: number;
 }
+
+/** 道の上の位置（s cm。道が動くときは動いた後） */
+function pathAt(path: { spec: FlowPath; line: Polyline }, s: number, out: Float32Array): void {
+  const { line, spec } = path;
+  line.at(s, out);
+  if (!spec.shift) return;
+  const t = Math.min(line.length, Math.max(0, s));
+  const i = line.indexAt(t);
+  const span = line.cumulative[Math.min(i + 1, line.cumulative.length - 1)] - line.cumulative[i];
+  spec.shift(i + (span > 0 ? (t - line.cumulative[i]) / span : 0), SHIFT);
+  for (let k = 0; k < 3; k++) out[k] += SHIFT[k];
+}
+const SHIFT: Vec3 = [0, 0, 0];
 
 export interface FlowPool {
   /** 粒を置く所（動かす前の点） */
@@ -41,6 +58,8 @@ interface Dot {
   path: string | null;
   pool: string | null;
   s: number;
+  /** 道の真ん中からずれる向き（長さ 0〜1） */
+  aside: Vec3;
   slot: number;
   /** たまりに入ってから・道に出てからの時間（秒）。入った所から寄っていく間 */
   age: number;
@@ -89,18 +108,27 @@ export class FlowNet {
     // はじめの粒: 道には同じ間で、たまりには量に合わせて
     for (const [id, { line, width }] of this.paths) {
       const gap = this.gap / width;
-      for (let s = this.random() * gap; s < line.length; s += gap) this.dots.push({ path: id, pool: null, s, slot: 0, age: 9, from: [0, 0, 0], blend: 0 });
+      for (let s = this.random() * gap; s < line.length; s += gap) this.dots.push({ path: id, pool: null, s, slot: 0, age: 9, from: [0, 0, 0], blend: 0, aside: this.scatter() });
     }
     for (const [id, pool] of this.pools) {
       const n = Math.round(pool.spec.start / perDot);
       for (let i = 0; i < n; i++) {
-        const dot: Dot = { path: null, pool: id, s: 0, slot: Math.floor(this.random() * pool.spec.slots.length), age: 9, from: [0, 0, 0], blend: 0 };
+        const dot: Dot = { path: null, pool: id, s: 0, slot: Math.floor(this.random() * pool.spec.slots.length), age: 9, from: [0, 0, 0], blend: 0, aside: this.scatter() };
         pool.queue.push(dot);
         this.dots.push(dot);
       }
     }
     // 流れてきた粒はどこかの粒が出て行った分だけ入るので、数は変わらない（余裕を見て少し多く取る）
     this.count = this.dots.length;
+  }
+
+  /** 半径1の球の中のかたよりのない向き */
+  private scatter(): Vec3 {
+    const z = this.random() * 2 - 1;
+    const a = this.random() * Math.PI * 2;
+    const r = Math.cbrt(this.random());
+    const q = Math.sqrt(1 - z * z) * r;
+    return [Math.cos(a) * q, Math.sin(a) * q, z * r];
   }
 
   private random(): number {
@@ -150,7 +178,8 @@ export class FlowNet {
       const path = this.paths.get(dot.path)!;
       dot.s += (Math.max(0, path.spec.rate(u)) * dt * this.cmPerMl) / path.width;
       if (dot.s >= path.line.length) {
-        path.line.at(path.line.length, tmp);
+        pathAt(path, path.line.length, tmp);
+        if (path.spec.spread) for (let k = 0; k < 3; k++) tmp[k] += dot.aside[k] * path.spec.spread;
         this.send(dot, path.spec.to, [tmp[0], tmp[1], tmp[2]], 0);
       }
     }
@@ -186,7 +215,8 @@ export class FlowNet {
       let c: RGB;
       if (dot.path) {
         const path = this.paths.get(dot.path)!;
-        path.line.at(dot.s, tmp);
+        pathAt(path, dot.s, tmp);
+        if (path.spec.spread) for (let k = 0; k < 3; k++) tmp[k] += dot.aside[k] * path.spec.spread;
         // たまりから出た粒は、元の位置から道へなめらかに
         if (dot.blend > 0 && dot.s < dot.blend) {
           const t = dot.s / dot.blend;
@@ -314,7 +344,7 @@ export class Tracer {
     const id = this.route[this.index];
     const path = this.net.paths.get(id);
     if (path) {
-      path.line.at(Math.min(this.s, path.line.length), this.at);
+      pathAt(path, Math.min(this.s, path.line.length), this.at);
       out[0] = this.at[0];
       out[1] = this.at[1];
       out[2] = this.at[2];

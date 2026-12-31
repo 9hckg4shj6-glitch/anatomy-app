@@ -19,11 +19,11 @@ const { chromium } = require("playwright");
 const OUT = "public/motions/thumbs";
 mkdirSync(OUT, { recursive: true });
 
-/** 撮る動きと、止める区分（字幕の帯の番号。null は再生して 3 秒後に止める）・寄せる倍率 */
+/** 撮る動きと、止める区分（字幕の帯の番号。null は再生して 3 秒後に止める）・寄せる倍率・wide は枠を画面いっぱいに広げて撮る */
 const SHOTS = [
   { id: "breathing", span: 1, crop: 0.9 },
-  { id: "heartbeat", span: 1, crop: 0.92 },
-  { id: "conduction", span: 4, crop: 0.92 },
+  { id: "heartbeat", span: 1, crop: 0.8, wide: true },
+  { id: "conduction", span: 4, crop: 0.8, wide: true },
   { id: "circulation", span: null, crop: 1 },
   // 2026-12-04 に足した模型（src/ui/schematic-scene.ts）
   { id: "muscle-contraction", span: 4, crop: 0.95 },
@@ -71,7 +71,7 @@ for (const shot of SHOTS) {
   // 関節と筋の動きは筋の形（筋系の GLB）を読み込むまで待つ
   if (shot.joint) await page.waitForTimeout(7000);
   // 3Dの枠は縦長なので、そのまま 3:2 に切ると腕を上げた手先などが切れる。枠を画面いっぱい（横長）に広げてから撮る
-  if (shot.joint) {
+  if (shot.joint || shot.wide) {
     await page.addStyleTag({ content: "#stage { position: fixed !important; inset: 0 !important; width: 100vw !important; height: 100vh !important; max-height: none !important; z-index: 9999 !important; }" });
     await page.waitForTimeout(800);
   }
@@ -94,6 +94,8 @@ for (const shot of SHOTS) {
   let w = Math.round(h * 1.5);
   let left = Math.round((width - w) / 2);
   let top = Math.max(0, Math.round((usable - h) / 2));
+  // 心臓は、心尖が切れないように少し下を取る（上は大血管なので切れてよい）
+  if (shot.wide) top = Math.round((usable - h) * 0.35);
   // 関節と筋の動きは、明るい所（動く手足の骨と筋。透かした骨と背景は暗い）の範囲を囲んで 3:2 で切る（どの動きでも主役が枠いっぱいに）
   if (shot.joint) {
     const box = await brightBox(buffer, Math.round(usable));
