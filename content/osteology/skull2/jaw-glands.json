@@ -1,0 +1,389 @@
+{
+  "id": "jaw-glands",
+  "revision": 1,
+  "boneId": "mandible",
+  "title": "下顎骨の内側の、つばの腺のくぼみ",
+  "minutes": 6,
+  "summary": "歯槽部・舌下腺窩・顎下腺窩・顎舌骨筋神経溝",
+  "goal": "つばを出す腺が、下顎骨の内側のどこにおさまるかが分かる",
+  "targetIds": [
+    "alveolar-part-of-mandible",
+    "sublingual-fossa",
+    "submandibular-fossa",
+    "mylohyoid-groove"
+  ],
+  "contextIds": [
+    "mandible"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：大角",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-hyoid-bone",
+          "label": "舌骨体"
+        },
+        {
+          "id": "greater-horn-of-hyoid-bone",
+          "label": "大角"
+        }
+      ],
+      "answer": "greater-horn-of-hyoid-bone",
+      "why": "後ろへのびる、長いつのが、大角です。",
+      "wrong": "舌骨体は、前の、まん中の部分です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "greater-horn-of-hyoid-bone"
+      ],
+      "bone": "hyoid-bone"
+    },
+    {
+      "id": "alveolar-part-of-mandible",
+      "kind": "landmark",
+      "targetId": "alveolar-part-of-mandible",
+      "title": "目印1　歯槽部",
+      "cue": "下の歯の根がうまる、上のふちが「歯槽部」です。",
+      "memo": "上顎では歯槽突起、下顎では歯槽部です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "alveolar-part-of-mandible"
+      ]
+    },
+    {
+      "id": "sublingual-fossa",
+      "kind": "landmark",
+      "targetId": "sublingual-fossa",
+      "title": "目印2　舌下腺窩",
+      "cue": "内側の、前の方の浅いくぼみが「舌下腺窩」です。",
+      "memo": "舌の下の腺が、ここにおさまります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "sublingual-fossa"
+      ]
+    },
+    {
+      "id": "q-alveolar-part-of-mandible",
+      "kind": "question",
+      "label": "歯槽部",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "alveolar-part-of-mandible",
+          "label": "歯槽部"
+        },
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        }
+      ],
+      "answer": "alveolar-part-of-mandible",
+      "why": "下の歯の根がうまる、上のふちが、歯槽部です。",
+      "wrong": "舌下腺窩は、内側の、前の浅いくぼみです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "alveolar-part-of-mandible"
+      ]
+    },
+    {
+      "id": "q-sublingual-fossa",
+      "kind": "question",
+      "label": "舌下腺窩",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "alveolar-part-of-mandible",
+          "label": "歯槽部"
+        },
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        }
+      ],
+      "answer": "sublingual-fossa",
+      "why": "内側の、前の浅いくぼみが、舌下腺窩です。",
+      "wrong": "歯槽部は、下の歯の根がうまる、上のふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "sublingual-fossa"
+      ]
+    },
+    {
+      "id": "submandibular-fossa",
+      "kind": "landmark",
+      "targetId": "submandibular-fossa",
+      "title": "目印3　顎下腺窩",
+      "cue": "ななめの線より下の、後ろのくぼみが「顎下腺窩」です。",
+      "memo": "あごの下の腺が、ここにおさまります。",
+      "touch": "あごの角の少し前の内側を、下からさわりましょう。やわらかい顎下腺があります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "submandibular-fossa"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "つばの腺",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "いちばん多く、つばを出すのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "舌下腺"
+        },
+        {
+          "id": "b",
+          "label": "涙腺"
+        },
+        {
+          "id": "c",
+          "label": "顎下腺"
+        }
+      ],
+      "answer": "c",
+      "why": "ふだんのつばの多くは、顎下腺から出ます。",
+      "wrong": "舌下腺が出すつばの量は、わずかです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "submandibular-fossa"
+      ]
+    },
+    {
+      "id": "mylohyoid-groove",
+      "kind": "landmark",
+      "targetId": "mylohyoid-groove",
+      "title": "目印4　顎舌骨筋神経溝",
+      "cue": "下顎孔から前の下へ走る、浅いみぞが「顎舌骨筋神経溝」です。",
+      "memo": "口の底の筋へ行く神経の、みぞです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "mylohyoid-groove"
+      ]
+    },
+    {
+      "id": "q-submandibular-fossa",
+      "kind": "question",
+      "label": "顎下腺窩",
+      "title": "すぐに思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        },
+        {
+          "id": "submandibular-fossa",
+          "label": "顎下腺窩"
+        },
+        {
+          "id": "mylohyoid-groove",
+          "label": "顎舌骨筋神経溝"
+        }
+      ],
+      "answer": "submandibular-fossa",
+      "why": "内側の、後ろの下のくぼみが、顎下腺窩です。",
+      "wrong": "顎舌骨筋神経溝は、下顎孔から、前の下へ走るみぞです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "submandibular-fossa"
+      ]
+    },
+    {
+      "id": "q-mylohyoid-groove",
+      "kind": "question",
+      "label": "顎舌骨筋神経溝",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        },
+        {
+          "id": "submandibular-fossa",
+          "label": "顎下腺窩"
+        },
+        {
+          "id": "mylohyoid-groove",
+          "label": "顎舌骨筋神経溝"
+        }
+      ],
+      "answer": "mylohyoid-groove",
+      "why": "下顎孔から、前の下へ走るみぞが、顎舌骨筋神経溝です。",
+      "wrong": "顎下腺窩は、内側の、後ろの下のくぼみです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "mylohyoid-groove"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "分ける線",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "2つのくぼみを上下に分ける線は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外側の斜線"
+        },
+        {
+          "id": "b",
+          "label": "顎舌骨筋線"
+        },
+        {
+          "id": "c",
+          "label": "下顎底"
+        }
+      ],
+      "answer": "b",
+      "why": "線の上が舌下腺窩、下が顎下腺窩です。",
+      "wrong": "下顎底は、下顎体の下のふちです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "submandibular-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "find-alveolar-part-of-mandible",
+        "name-sublingual-fossa",
+        "find-submandibular-fossa",
+        "find-mylohyoid-groove"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "顎舌骨筋線の上に舌下腺窩、下に顎下腺窩。下の歯の根は、上のふちの歯槽部にうまる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "alveolar-part-of-mandible",
+        "sublingual-fossa",
+        "submandibular-fossa",
+        "mylohyoid-groove"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-alveolar-part-of-mandible",
+      "kind": "point",
+      "targetId": "alveolar-part-of-mandible",
+      "view": "frontRight",
+      "practiceViews": [
+        "frontLeft",
+        "right"
+      ],
+      "facing": true,
+      "hint": "さがすのは、下の歯の根がうまる、上のふちです。",
+      "feedback": "下の歯の根がうまる、上のふちが、歯槽部です。",
+      "confusions": {
+        "sublingual-fossa": "そこは舌下腺窩です。歯槽部は、下の歯の根がうまる、上のふちです。",
+        "submandibular-fossa": "そこは顎下腺窩です。歯槽部は、下の歯の根がうまる、上のふちです。",
+        "mylohyoid-groove": "そこは顎舌骨筋神経溝です。歯槽部は、下の歯の根がうまる、上のふちです。"
+      },
+      "generic": "歯槽部は、下の歯の根がうまる、上のふちです。"
+    },
+    {
+      "id": "name-sublingual-fossa",
+      "kind": "locate",
+      "targetId": "sublingual-fossa",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "hint": "光っているのは、内側の、前の浅いくぼみです。",
+      "feedback": "内側の、前の浅いくぼみが、舌下腺窩です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "alveolar-part-of-mandible",
+        "sublingual-fossa",
+        "submandibular-fossa"
+      ],
+      "confusions": {
+        "alveolar-part-of-mandible": "歯槽部は、下の歯の根がうまる、上のふちです。光っているのは、内側の、前の浅いくぼみです。",
+        "submandibular-fossa": "顎下腺窩は、内側の、後ろの下のくぼみです。光っているのは、内側の、前の浅いくぼみです。"
+      },
+      "generic": "舌下腺窩は、内側の、前の浅いくぼみです。"
+    },
+    {
+      "id": "find-submandibular-fossa",
+      "kind": "point",
+      "targetId": "submandibular-fossa",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、内側の、後ろの下のくぼみです。",
+      "feedback": "内側の、後ろの下のくぼみが、顎下腺窩です。",
+      "confusions": {
+        "sublingual-fossa": "そこは舌下腺窩です。顎下腺窩は、内側の、後ろの下のくぼみです。",
+        "mylohyoid-groove": "そこは顎舌骨筋神経溝です。顎下腺窩は、内側の、後ろの下のくぼみです。",
+        "alveolar-part-of-mandible": "そこは歯槽部です。顎下腺窩は、内側の、後ろの下のくぼみです。"
+      },
+      "generic": "顎下腺窩は、内側の、後ろの下のくぼみです。"
+    },
+    {
+      "id": "find-mylohyoid-groove",
+      "kind": "point",
+      "targetId": "mylohyoid-groove",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、下顎孔から、前の下へ走るみぞです。",
+      "feedback": "下顎孔から、前の下へ走るみぞが、顎舌骨筋神経溝です。",
+      "confusions": {
+        "submandibular-fossa": "そこは顎下腺窩です。顎舌骨筋神経溝は、下顎孔から、前の下へ走るみぞです。",
+        "sublingual-fossa": "そこは舌下腺窩です。顎舌骨筋神経溝は、下顎孔から、前の下へ走るみぞです。",
+        "alveolar-part-of-mandible": "そこは歯槽部です。顎舌骨筋神経溝は、下顎孔から、前の下へ走るみぞです。"
+      },
+      "generic": "顎舌骨筋神経溝は、下顎孔から、前の下へ走るみぞです。"
+    }
+  ]
+}

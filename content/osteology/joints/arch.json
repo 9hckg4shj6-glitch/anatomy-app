@@ -1,0 +1,385 @@
+{
+  "id": "joint-arch",
+  "primer": true,
+  "together": [
+    "metatarsals",
+    "proximal-phalanges-of-foot",
+    "long-plantar-ligament",
+    "plantar-calcaneonavicular-ligament",
+    "metatarsophalangeal-joints",
+    "deep-transverse-metatarsal-ligament"
+  ],
+  "revision": 1,
+  "boneId": "tarsal-bones",
+  "title": "足のアーチと、支える靱帯",
+  "minutes": 6,
+  "summary": "底側踵舟靱帯・長足底靱帯・中足趾節関節",
+  "goal": "土踏まずが何で支えられ、歩くときに足のどこが曲がるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "tarsal-bones",
+    "metatarsals",
+    "proximal-phalanges-of-foot",
+    "long-plantar-ligament",
+    "plantar-calcaneonavicular-ligament",
+    "metatarsophalangeal-joints",
+    "deep-transverse-metatarsal-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：踵腓靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "anterior-talofibular-ligament",
+          "label": "前距腓靱帯"
+        }
+      ],
+      "answer": "calcaneofibular-ligament",
+      "why": "かかとの骨へ下るので、踵腓靱帯です。",
+      "wrong": "前距腓靱帯は、前の距骨へ行きます。",
+      "view": "backRight",
+      "glow": [
+        "calcaneofibular-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ],
+      "bone": "talus",
+      "together": [
+        "tibia",
+        "fibula",
+        "calcaneus",
+        "navicular",
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ]
+    },
+    {
+      "id": "arch",
+      "kind": "shape",
+      "title": "足のアーチ",
+      "cue": "足の骨は、弓の形に並びます。内側の弓が高く、土踏まずになります。",
+      "glow": [
+        "tarsal-bones",
+        "metatarsals"
+      ],
+      "view": "left",
+      "memo": "弓がたわんで、体重のゆれをやわらげます。",
+      "touch": "足の裏の内側に、手を入れましょう。すき間がアーチです。",
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "plantar-calcaneonavicular-ligament",
+      "kind": "landmark",
+      "targetId": "plantar-calcaneonavicular-ligament",
+      "title": "底側踵舟靱帯",
+      "cue": "距骨の頭を、下から受けるのが「底側踵舟靱帯」です。",
+      "memo": "踵骨と舟状骨を、足の裏で結びます。",
+      "glow": [
+        "plantar-calcaneonavicular-ligament"
+      ],
+      "view": "below",
+      "more": [
+        "ばね靱帯ともいいます。ゆるむと、土踏まずが低くなります。"
+      ],
+      "focus": [
+        "calcaneus",
+        "navicular"
+      ],
+      "zoom": 0.85,
+      "scope": "single"
+    },
+    {
+      "id": "long-plantar-ligament",
+      "kind": "landmark",
+      "targetId": "long-plantar-ligament",
+      "title": "長足底靱帯",
+      "cue": "かかとから前へのびる、長い靱帯が「長足底靱帯」です。",
+      "memo": "足の裏で、いちばん長い靱帯です。",
+      "glow": [
+        "long-plantar-ligament"
+      ],
+      "view": "below",
+      "more": [
+        "外側の弓を支えます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "q-plantar-calcaneonavicular-ligament",
+      "kind": "question",
+      "label": "底側踵舟靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足を、内側から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
+        },
+        {
+          "id": "plantar-calcaneonavicular-ligament",
+          "label": "底側踵舟靱帯"
+        }
+      ],
+      "answer": "plantar-calcaneonavicular-ligament",
+      "why": "踵骨と舟状骨を結ぶので、底側踵舟靱帯です。",
+      "wrong": "長足底靱帯は、外側を長く走ります。",
+      "view": "left",
+      "glow": [
+        "plantar-calcaneonavicular-ligament"
+      ],
+      "focus": [
+        "calcaneus",
+        "navicular"
+      ],
+      "zoom": 0.85,
+      "scope": "single"
+    },
+    {
+      "id": "q-long-plantar-ligament",
+      "kind": "question",
+      "label": "長足底靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足を、前の下から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
+        },
+        {
+          "id": "plantar-calcaneonavicular-ligament",
+          "label": "底側踵舟靱帯"
+        }
+      ],
+      "answer": "long-plantar-ligament",
+      "why": "足の裏を長く走るので、長足底靱帯です。",
+      "wrong": "底側踵舟靱帯は、内側の短い靱帯です。",
+      "view": "below",
+      "glow": [
+        "long-plantar-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "f-flat",
+      "kind": "question",
+      "label": "へんぺい足",
+      "title": "考えてみよう",
+      "cue": "右足を、内側から。",
+      "question": "アーチが低くなった足を？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外反母趾"
+        },
+        {
+          "id": "b",
+          "label": "つちふまず"
+        },
+        {
+          "id": "c",
+          "label": "へんぺい足"
+        }
+      ],
+      "answer": "c",
+      "why": "靱帯や腱がゆるむと、内側の弓が下がります。",
+      "wrong": "外反母趾は、親指が外へ曲がった足です。",
+      "glow": [
+        "plantar-calcaneonavicular-ligament"
+      ],
+      "view": "left",
+      "focus": [
+        "calcaneus",
+        "navicular"
+      ],
+      "zoom": 0.85,
+      "scope": "single"
+    },
+    {
+      "id": "metatarsophalangeal-joints",
+      "kind": "landmark",
+      "targetId": "metatarsophalangeal-joints",
+      "title": "中足趾節関節",
+      "cue": "足の指の付け根が「中足趾節関節」です。つま先立ちで、ここが曲がります。",
+      "memo": "中足骨と、足の指（趾）の関節です。",
+      "glow": [
+        "metatarsophalangeal-joints"
+      ],
+      "view": "above",
+      "touch": "かかとを上げましょう。指の付け根が曲がります。",
+      "more": [
+        "親指の付け根で、指が外へ曲がった形が外反母趾です。"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "deep-transverse-metatarsal-ligament",
+      "kind": "landmark",
+      "targetId": "deep-transverse-metatarsal-ligament",
+      "title": "深横中足靱帯",
+      "cue": "中足骨の頭を、横に結ぶのが「深横中足靱帯」です。",
+      "memo": "横に結んで、足が広がるのを防ぎます。",
+      "glow": [
+        "deep-transverse-metatarsal-ligament"
+      ],
+      "view": "below",
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "q-metatarsophalangeal-joints",
+      "kind": "question",
+      "label": "中足趾節関節",
+      "title": "すぐに思い出す",
+      "cue": "右足を、外側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "deep-transverse-metatarsal-ligament",
+          "label": "深横中足靱帯"
+        },
+        {
+          "id": "metatarsophalangeal-joints",
+          "label": "中足趾節関節"
+        },
+        {
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
+        }
+      ],
+      "answer": "metatarsophalangeal-joints",
+      "why": "指の付け根の関節なので、中足趾節関節です。",
+      "wrong": "深横中足靱帯は、骨の頭を横に結びます。",
+      "view": "frontRight",
+      "glow": [
+        "metatarsophalangeal-joints"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "q-deep-transverse-metatarsal-ligament",
+      "kind": "question",
+      "label": "深横中足靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足を、前の下から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
+        },
+        {
+          "id": "metatarsophalangeal-joints",
+          "label": "中足趾節関節"
+        },
+        {
+          "id": "deep-transverse-metatarsal-ligament",
+          "label": "深横中足靱帯"
+        }
+      ],
+      "answer": "deep-transverse-metatarsal-ligament",
+      "why": "骨の頭を横に結ぶので、深横中足靱帯です。",
+      "wrong": "長足底靱帯は、縦に走ります。",
+      "view": "below",
+      "glow": [
+        "deep-transverse-metatarsal-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "f-push",
+      "kind": "question",
+      "label": "けり出す所",
+      "title": "考えてみよう",
+      "cue": "右足を、前の上から。",
+      "question": "歩いて足をけり出すとき、曲がるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "土踏まず"
+        },
+        {
+          "id": "b",
+          "label": "指の付け根"
+        },
+        {
+          "id": "c",
+          "label": "くるぶし"
+        }
+      ],
+      "answer": "b",
+      "why": "指の付け根が曲がり、地面をけり出します。",
+      "wrong": "くるぶしの関節は、足首を上下に動かします。",
+      "glow": [
+        "metatarsophalangeal-joints"
+      ],
+      "view": "above",
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "足は弓の形。底側踵舟靱帯と長足底靱帯が下から支え、指の付け根が曲がって、けり出す。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "plantar-calcaneonavicular-ligament",
+        "long-plantar-ligament",
+        "metatarsophalangeal-joints",
+        "deep-transverse-metatarsal-ligament"
+      ],
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ]
+    }
+  ],
+  "checks": []
+}

@@ -1,0 +1,473 @@
+{
+  "id": "skull-forehead",
+  "bones": [
+    "frontal-bone",
+    "parietal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "ひたいのふくらみと、鼻の根もと",
+  "minutes": 6,
+  "summary": "眉弓・眉間・前頭結節・頭頂結節・ナジオン",
+  "goal": "ひたいと頭のてっぺんの高まりを、自分の頭でさわって言える",
+  "targetIds": [
+    "superciliary-arch",
+    "glabella",
+    "frontal-tuber",
+    "parietal-tuber",
+    "nasion"
+  ],
+  "contextIds": [
+    "skull",
+    "frontal-bone",
+    "parietal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：オトガイ棘",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "mylohyoid-line",
+          "label": "顎舌骨筋線"
+        },
+        {
+          "id": "mental-spine",
+          "label": "オトガイ棘"
+        },
+        {
+          "id": "digastric-fossa",
+          "label": "二腹筋窩"
+        }
+      ],
+      "answer": "mental-spine",
+      "why": "あごの内側のまん中の、小さなとげが、オトガイ棘です。",
+      "wrong": "二腹筋窩は、オトガイ棘の下の、浅いくぼみです。",
+      "scope": "single",
+      "view": "backLeft",
+      "closeUp": [
+        "digastric-fossa",
+        "mental-spine",
+        "mylohyoid-line"
+      ],
+      "glow": [
+        "mental-spine"
+      ],
+      "bone": "mandible"
+    },
+    {
+      "id": "superciliary-arch",
+      "kind": "landmark",
+      "targetId": "superciliary-arch",
+      "title": "目印1　眉弓",
+      "cue": "まゆの所の、弓形の高まりが「眉弓」です。",
+      "memo": "「眉」は、まゆ。まゆの所の弓です。",
+      "touch": "まゆの内側の、骨のふくらみにさわりましょう。",
+      "more": [
+        "男性で強く出ることが多く、奥には前頭洞という空洞があります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "superciliary-arch"
+      ]
+    },
+    {
+      "id": "glabella",
+      "kind": "landmark",
+      "targetId": "glabella",
+      "title": "目印2　眉間",
+      "cue": "左右の眉弓にはさまれた所が「眉間」です。",
+      "memo": "「みけん」と読みます。まゆの間です。",
+      "touch": "まゆとまゆの間にさわりましょう。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "glabella"
+      ]
+    },
+    {
+      "id": "q-superciliary-arch",
+      "kind": "question",
+      "label": "眉弓",
+      "title": "すぐに思い出す",
+      "cue": "前の下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superciliary-arch",
+          "label": "眉弓"
+        },
+        {
+          "id": "glabella",
+          "label": "眉間"
+        }
+      ],
+      "answer": "superciliary-arch",
+      "why": "まゆの所の、弓形の高まりが、眉弓です。",
+      "wrong": "眉間は、左右の眉弓の、間です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "superciliary-arch"
+      ]
+    },
+    {
+      "id": "q-glabella",
+      "kind": "question",
+      "label": "眉間",
+      "title": "もう1つ思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superciliary-arch",
+          "label": "眉弓"
+        },
+        {
+          "id": "glabella",
+          "label": "眉間"
+        }
+      ],
+      "answer": "glabella",
+      "why": "左右の眉弓の、間が、眉間です。",
+      "wrong": "眉弓は、まゆの所の、弓形の高まりです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "glabella"
+      ]
+    },
+    {
+      "id": "frontal-tuber",
+      "kind": "landmark",
+      "targetId": "frontal-tuber",
+      "title": "目印3　前頭結節",
+      "cue": "ひたいの左右の、なだらかな高まりが「前頭結節」です。",
+      "memo": "ひたいの、左右のでっぱりです。",
+      "more": [
+        "骨ができ始めた所の名残で、赤ちゃんではよく目立ちます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "frontal-tuber"
+      ]
+    },
+    {
+      "id": "parietal-tuber",
+      "kind": "landmark",
+      "targetId": "parietal-tuber",
+      "title": "目印4　頭頂結節",
+      "cue": "頭頂骨の中ほどの、丸い高まりが「頭頂結節」です。",
+      "memo": "上から見て、頭の幅がいちばん広いあたりです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "parietal-tuber"
+      ]
+    },
+    {
+      "id": "q-frontal-tuber",
+      "kind": "question",
+      "label": "前頭結節",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-tuber",
+          "label": "前頭結節"
+        },
+        {
+          "id": "glabella",
+          "label": "眉間"
+        },
+        {
+          "id": "parietal-tuber",
+          "label": "頭頂結節"
+        }
+      ],
+      "answer": "frontal-tuber",
+      "why": "ひたいの左右の、なだらかな高まりが、前頭結節です。",
+      "wrong": "頭頂結節は、頭頂骨の中ほどの、丸い高まりです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "frontal-tuber"
+      ]
+    },
+    {
+      "id": "q-parietal-tuber",
+      "kind": "question",
+      "label": "頭頂結節",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "glabella",
+          "label": "眉間"
+        },
+        {
+          "id": "parietal-tuber",
+          "label": "頭頂結節"
+        },
+        {
+          "id": "frontal-tuber",
+          "label": "前頭結節"
+        }
+      ],
+      "answer": "parietal-tuber",
+      "why": "頭頂骨の中ほどの、丸い高まりが、頭頂結節です。",
+      "wrong": "前頭結節は、ひたいの左右の、なだらかな高まりです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "parietal-tuber"
+      ]
+    },
+    {
+      "id": "f-8",
+      "kind": "question",
+      "label": "結節の正体",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "前頭結節と頭頂結節は、何の名残？",
+      "options": [
+        {
+          "id": "a",
+          "label": "けがのあと"
+        },
+        {
+          "id": "b",
+          "label": "骨のでき始め"
+        },
+        {
+          "id": "c",
+          "label": "筋の付く所"
+        }
+      ],
+      "answer": "b",
+      "why": "平らな骨は、ここから外へ広がるようにできました。",
+      "wrong": "赤ちゃんの頭で目立ち、大人ではなだらかです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "frontal-tuber"
+      ]
+    },
+    {
+      "id": "nasion",
+      "kind": "landmark",
+      "targetId": "nasion",
+      "title": "目印5　ナジオン",
+      "cue": "鼻の根もとの、くぼんだ点が「ナジオン」です。ひたいの骨と鼻の骨が会います。",
+      "memo": "頭の長さや顔を測るときの、基準の点です。",
+      "touch": "眉間から下へなぞると、鼻の根もとでへこみます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "nasion"
+      ],
+      "closeUp": [
+        "nasion",
+        "glabella",
+        "superciliary-arch"
+      ]
+    },
+    {
+      "id": "q-nasion",
+      "kind": "question",
+      "label": "ナジオン",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-tuber",
+          "label": "前頭結節"
+        },
+        {
+          "id": "nasion",
+          "label": "ナジオン"
+        },
+        {
+          "id": "parietal-tuber",
+          "label": "頭頂結節"
+        }
+      ],
+      "answer": "nasion",
+      "why": "鼻の根もとの、骨のつなぎ目の点が、ナジオンです。",
+      "wrong": "頭頂結節は、頭頂骨の中ほどの、丸い高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "nasion"
+      ],
+      "closeUp": [
+        "nasion",
+        "glabella",
+        "superciliary-arch"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-superciliary-arch",
+        "name-glabella",
+        "find-frontal-tuber",
+        "find-parietal-tuber",
+        "name-nasion"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "まゆの所が眉弓、その間が眉間、下のへこみがナジオン。左右の高まりが、前頭結節と頭頂結節。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "superciliary-arch",
+        "glabella",
+        "frontal-tuber",
+        "parietal-tuber",
+        "nasion"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-superciliary-arch",
+      "kind": "point",
+      "targetId": "superciliary-arch",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、まゆの所の、弓形の高まりです。",
+      "feedback": "まゆの所の、弓形の高まりが、眉弓です。",
+      "confusions": {
+        "glabella": "そこは眉間です。眉弓は、まゆの所の、弓形の高まりです。",
+        "frontal-tuber": "そこは前頭結節です。眉弓は、まゆの所の、弓形の高まりです。",
+        "parietal-tuber": "そこは頭頂結節です。眉弓は、まゆの所の、弓形の高まりです。",
+        "nasion": "そこはナジオンです。眉弓は、まゆの所の、弓形の高まりです。"
+      },
+      "generic": "眉弓は、まゆの所の、弓形の高まりです。"
+    },
+    {
+      "id": "name-glabella",
+      "kind": "locate",
+      "targetId": "glabella",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "frontRight"
+      ],
+      "bone": "skull",
+      "hint": "光っているのは、左右の眉弓の、間です。",
+      "feedback": "左右の眉弓の、間が、眉間です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "superciliary-arch",
+        "glabella",
+        "frontal-tuber"
+      ],
+      "confusions": {
+        "superciliary-arch": "眉弓は、まゆの所の、弓形の高まりです。光っているのは、左右の眉弓の、間です。",
+        "frontal-tuber": "前頭結節は、ひたいの左右の、なだらかな高まりです。光っているのは、左右の眉弓の、間です。"
+      },
+      "generic": "眉間は、左右の眉弓の、間です。"
+    },
+    {
+      "id": "find-frontal-tuber",
+      "kind": "point",
+      "targetId": "frontal-tuber",
+      "view": "above",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、ひたいの左右の、なだらかな高まりです。",
+      "feedback": "ひたいの左右の、なだらかな高まりが、前頭結節です。",
+      "confusions": {
+        "glabella": "そこは眉間です。前頭結節は、ひたいの左右の、なだらかな高まりです。",
+        "parietal-tuber": "そこは頭頂結節です。前頭結節は、ひたいの左右の、なだらかな高まりです。",
+        "superciliary-arch": "そこは眉弓です。前頭結節は、ひたいの左右の、なだらかな高まりです。",
+        "nasion": "そこはナジオンです。前頭結節は、ひたいの左右の、なだらかな高まりです。"
+      },
+      "generic": "前頭結節は、ひたいの左右の、なだらかな高まりです。"
+    },
+    {
+      "id": "find-parietal-tuber",
+      "kind": "point",
+      "targetId": "parietal-tuber",
+      "view": "right",
+      "practiceViews": [
+        "backRight"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、頭頂骨の中ほどの、丸い高まりです。",
+      "feedback": "頭頂骨の中ほどの、丸い高まりが、頭頂結節です。",
+      "confusions": {
+        "frontal-tuber": "そこは前頭結節です。頭頂結節は、頭頂骨の中ほどの、丸い高まりです。",
+        "nasion": "そこはナジオンです。頭頂結節は、頭頂骨の中ほどの、丸い高まりです。",
+        "glabella": "そこは眉間です。頭頂結節は、頭頂骨の中ほどの、丸い高まりです。",
+        "superciliary-arch": "そこは眉弓です。頭頂結節は、頭頂骨の中ほどの、丸い高まりです。"
+      },
+      "generic": "頭頂結節は、頭頂骨の中ほどの、丸い高まりです。"
+    },
+    {
+      "id": "name-nasion",
+      "kind": "locate",
+      "targetId": "nasion",
+      "view": "front",
+      "practiceViews": [
+        "frontRight",
+        "above"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "nasion",
+        "glabella",
+        "superciliary-arch"
+      ],
+      "hint": "光っているのは、鼻の根もとの、骨のつなぎ目の点です。",
+      "feedback": "鼻の根もとの、骨のつなぎ目の点が、ナジオンです。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "parietal-tuber",
+        "nasion",
+        "frontal-tuber"
+      ],
+      "confusions": {
+        "parietal-tuber": "頭頂結節は、頭頂骨の中ほどの、丸い高まりです。光っているのは、鼻の根もとの、骨のつなぎ目の点です。",
+        "frontal-tuber": "前頭結節は、ひたいの左右の、なだらかな高まりです。光っているのは、鼻の根もとの、骨のつなぎ目の点です。"
+      },
+      "generic": "ナジオンは、鼻の根もとの、骨のつなぎ目の点です。"
+    }
+  ]
+}

@@ -1,0 +1,392 @@
+{
+  "id": "atlas-axis-faces",
+  "bones": [
+    "axis"
+  ],
+  "revision": 1,
+  "boneId": "atlas",
+  "title": "頭を左右に回す面",
+  "minutes": 6,
+  "summary": "環椎と軸椎の、向き合う面と結節",
+  "goal": "環椎と軸椎がどの面で向き合い、頭を回すかが分かる",
+  "targetIds": [
+    "anterior-tubercle-of-atlas",
+    "posterior-tubercle-of-atlas",
+    "inferior-articular-facet-of-atlas",
+    "superior-articular-facet-of-axis"
+  ],
+  "contextIds": [
+    "atlas",
+    "axis",
+    "dens-of-axis"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-cervical-vertebra",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-cervical-vertebra",
+          "label": "後結節"
+        }
+      ],
+      "answer": "posterior-tubercle-of-cervical-vertebra",
+      "why": "横突起の、後ろの先が、後結節です。",
+      "wrong": "前結節は、横突起の、前の先です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "posterior-tubercle-of-cervical-vertebra"
+      ],
+      "bone": "fifth-cervical-vertebra"
+    },
+    {
+      "id": "anterior-tubercle-of-atlas",
+      "kind": "landmark",
+      "targetId": "anterior-tubercle-of-atlas",
+      "title": "目印1　前結節",
+      "cue": "環椎の前のまん中の、小さな高まりが「前結節」です。",
+      "memo": "環椎の、いちばん前の目印です。",
+      "more": [
+        "ほかの頚椎の、横突起の前結節とは別のものです。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-tubercle-of-atlas"
+      ]
+    },
+    {
+      "id": "posterior-tubercle-of-atlas",
+      "kind": "landmark",
+      "targetId": "posterior-tubercle-of-atlas",
+      "title": "目印2　後結節",
+      "cue": "後ろのまん中には「後結節」があります。環椎には棘突起が無く、これだけが残ります。",
+      "memo": "棘突起の代わりの、小さな名残です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-tubercle-of-atlas"
+      ]
+    },
+    {
+      "id": "q-anterior-tubercle-of-atlas",
+      "kind": "question",
+      "label": "前結節",
+      "title": "すぐに思い出す",
+      "cue": "前の下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-atlas",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-atlas",
+          "label": "後結節"
+        }
+      ],
+      "answer": "anterior-tubercle-of-atlas",
+      "why": "環椎の前の、小さな高まりが、前結節です。",
+      "wrong": "後結節は、環椎の後ろの、小さな高まりです。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "anterior-tubercle-of-atlas"
+      ]
+    },
+    {
+      "id": "q-posterior-tubercle-of-atlas",
+      "kind": "question",
+      "label": "後結節",
+      "title": "もう1つ思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-atlas",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-atlas",
+          "label": "後結節"
+        }
+      ],
+      "answer": "posterior-tubercle-of-atlas",
+      "why": "環椎の後ろの、小さな高まりが、後結節です。",
+      "wrong": "前結節は、環椎の前の、小さな高まりです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "posterior-tubercle-of-atlas"
+      ]
+    },
+    {
+      "id": "inferior-articular-facet-of-atlas",
+      "kind": "landmark",
+      "targetId": "inferior-articular-facet-of-atlas",
+      "title": "目印3　下関節窩",
+      "cue": "環椎の下の面の、丸く平らな関節面が「下関節窩」です。",
+      "memo": "上の関節面は細長くくぼみ、下は丸く平らです。",
+      "more": [
+        "この形のちがいで、環椎の上と下を見分けられます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "inferior-articular-facet-of-atlas"
+      ]
+    },
+    {
+      "id": "superior-articular-facet-of-axis",
+      "kind": "landmark",
+      "targetId": "superior-articular-facet-of-axis",
+      "title": "目印4　上関節面",
+      "cue": "軸椎の歯突起の両わきの、平らな面が「上関節面」です。環椎をのせます。",
+      "memo": "環椎の下関節窩を、下から受ける面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "superior-articular-facet-of-axis"
+      ],
+      "bone": "axis"
+    },
+    {
+      "id": "q-inferior-articular-facet-of-atlas",
+      "kind": "question",
+      "label": "下関節窩",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-articular-facet-of-atlas",
+          "label": "下関節窩"
+        },
+        {
+          "id": "posterior-tubercle-of-atlas",
+          "label": "後結節"
+        },
+        {
+          "id": "superior-articular-facet-of-axis",
+          "label": "上関節面"
+        }
+      ],
+      "answer": "inferior-articular-facet-of-atlas",
+      "why": "環椎の下の、丸い関節面が、下関節窩です。",
+      "wrong": "上関節面は、歯突起の両わきの、平らな面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "inferior-articular-facet-of-atlas"
+      ]
+    },
+    {
+      "id": "q-superior-articular-facet-of-axis",
+      "kind": "question",
+      "label": "上関節面",
+      "title": "もう1つ思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-tubercle-of-atlas",
+          "label": "後結節"
+        },
+        {
+          "id": "superior-articular-facet-of-axis",
+          "label": "上関節面"
+        },
+        {
+          "id": "inferior-articular-facet-of-atlas",
+          "label": "下関節窩"
+        }
+      ],
+      "answer": "superior-articular-facet-of-axis",
+      "why": "歯突起の両わきの、平らな面が、上関節面です。",
+      "wrong": "下関節窩は、環椎の下の、丸い関節面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "superior-articular-facet-of-axis"
+      ],
+      "bone": "axis"
+    },
+    {
+      "id": "f-8",
+      "kind": "question",
+      "label": "頭を回す動き",
+      "title": "考えてみよう",
+      "cue": "右前から見ています。",
+      "question": "環椎が軸椎の上で回ると、頭は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "うなずく"
+        },
+        {
+          "id": "b",
+          "label": "左右を向く"
+        },
+        {
+          "id": "c",
+          "label": "かたむく"
+        }
+      ],
+      "answer": "b",
+      "why": "歯突起を軸に、環椎と頭が左右へ回ります。",
+      "wrong": "うなずく動きは、頭と環椎の間で起こります。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "superior-articular-facet-of-axis",
+        "dens-of-axis"
+      ],
+      "bone": "axis"
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "回せる角度",
+      "title": "考えてみよう",
+      "cue": "右前から見ています。",
+      "question": "ここで回るのは、左右に何度ずつ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "約5度"
+        },
+        {
+          "id": "b",
+          "label": "約90度"
+        },
+        {
+          "id": "c",
+          "label": "約40度"
+        }
+      ],
+      "answer": "c",
+      "why": "左右へ40度ほどずつ、ここで回ります。",
+      "wrong": "残りは、下の頚椎が少しずつ受け持ちます。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "superior-articular-facet-of-axis"
+      ],
+      "bone": "axis"
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-anterior-tubercle-of-atlas",
+        "find-posterior-tubercle-of-atlas",
+        "find-inferior-articular-facet-of-atlas",
+        "find-superior-articular-facet-of-axis"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "環椎の下関節窩と、軸椎の上関節面が向き合う。環椎がすべって、頭が左右を向く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-tubercle-of-atlas",
+        "posterior-tubercle-of-atlas",
+        "inferior-articular-facet-of-atlas"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-tubercle-of-atlas",
+      "kind": "point",
+      "targetId": "anterior-tubercle-of-atlas",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、環椎の前の、小さな高まりです。",
+      "feedback": "環椎の前の、小さな高まりが、前結節です。",
+      "confusions": {
+        "posterior-tubercle-of-atlas": "そこは後結節です。前結節は、環椎の前の、小さな高まりです。",
+        "inferior-articular-facet-of-atlas": "そこは下関節窩です。前結節は、環椎の前の、小さな高まりです。"
+      },
+      "generic": "前結節は、環椎の前の、小さな高まりです。"
+    },
+    {
+      "id": "find-posterior-tubercle-of-atlas",
+      "kind": "point",
+      "targetId": "posterior-tubercle-of-atlas",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、環椎の後ろの、小さな高まりです。",
+      "feedback": "環椎の後ろの、小さな高まりが、後結節です。",
+      "confusions": {
+        "anterior-tubercle-of-atlas": "そこは前結節です。後結節は、環椎の後ろの、小さな高まりです。",
+        "inferior-articular-facet-of-atlas": "そこは下関節窩です。後結節は、環椎の後ろの、小さな高まりです。"
+      },
+      "generic": "後結節は、環椎の後ろの、小さな高まりです。"
+    },
+    {
+      "id": "find-inferior-articular-facet-of-atlas",
+      "kind": "point",
+      "targetId": "inferior-articular-facet-of-atlas",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "frontLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、環椎の下の、丸い関節面です。",
+      "feedback": "環椎の下の、丸い関節面が、下関節窩です。",
+      "confusions": {
+        "posterior-tubercle-of-atlas": "そこは後結節です。下関節窩は、環椎の下の、丸い関節面です。",
+        "anterior-tubercle-of-atlas": "そこは前結節です。下関節窩は、環椎の下の、丸い関節面です。"
+      },
+      "generic": "下関節窩は、環椎の下の、丸い関節面です。"
+    },
+    {
+      "id": "find-superior-articular-facet-of-axis",
+      "kind": "point",
+      "targetId": "superior-articular-facet-of-axis",
+      "view": "frontRight",
+      "practiceViews": [
+        "frontLeft",
+        "above"
+      ],
+      "bone": "axis",
+      "facing": true,
+      "hint": "さがすのは、歯突起の両わきの、平らな面です。",
+      "feedback": "歯突起の両わきの、平らな面が、上関節面です。",
+      "generic": "上関節面は、歯突起の両わきの、平らな面です。"
+    }
+  ]
+}

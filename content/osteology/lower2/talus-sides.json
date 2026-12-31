@@ -1,0 +1,388 @@
+{
+  "id": "talus-sides",
+  "revision": 1,
+  "boneId": "talus",
+  "title": "くるぶしがはさむ、距骨の横の面",
+  "minutes": 6,
+  "summary": "外果面・内果面・外側突起・腱の溝",
+  "goal": "距骨の左右の面が、どちらのくるぶしと向き合うかが分かる",
+  "targetIds": [
+    "lateral-malleolar-surface-of-talus",
+    "medial-malleolar-surface-of-talus",
+    "lateral-process-of-talus",
+    "groove-for-tendon-of-flexor-hallucis-longus"
+  ],
+  "contextIds": [
+    "talus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：中距骨関節面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talar-articular-surface",
+          "label": "後距骨関節面"
+        },
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        }
+      ],
+      "answer": "middle-talar-articular-surface",
+      "why": "載距突起の上の、細長い面が、中距骨関節面です。",
+      "wrong": "後距骨関節面は、踵骨の上の、後ろの大きな面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "middle-talar-articular-surface"
+      ],
+      "closeUp": [
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface",
+        "posterior-talar-articular-surface"
+      ],
+      "bone": "calcaneus"
+    },
+    {
+      "id": "lateral-malleolar-surface-of-talus",
+      "kind": "landmark",
+      "targetId": "lateral-malleolar-surface-of-talus",
+      "title": "目印1　外果面",
+      "cue": "距骨の外側の、大きな三角の面が「外果面」です。外くるぶしと向き合います。",
+      "memo": "外くるぶしは低いので、面も大きくなります。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lateral-malleolar-surface-of-talus"
+      ]
+    },
+    {
+      "id": "medial-malleolar-surface-of-talus",
+      "kind": "landmark",
+      "targetId": "medial-malleolar-surface-of-talus",
+      "title": "目印2　内果面",
+      "cue": "内側の、コンマの形の小さな面が「内果面」です。内くるぶしと向き合います。",
+      "memo": "外側は大きな三角、内側は小さなコンマです。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "medial-malleolar-surface-of-talus"
+      ]
+    },
+    {
+      "id": "q-lateral-malleolar-surface-of-talus",
+      "kind": "question",
+      "label": "外果面",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolar-surface-of-talus",
+          "label": "外果面"
+        },
+        {
+          "id": "medial-malleolar-surface-of-talus",
+          "label": "内果面"
+        }
+      ],
+      "answer": "lateral-malleolar-surface-of-talus",
+      "why": "距骨の外側の、三角の面が、外果面です。",
+      "wrong": "内果面は、距骨の内側の、小さな面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "lateral-malleolar-surface-of-talus"
+      ]
+    },
+    {
+      "id": "q-medial-malleolar-surface-of-talus",
+      "kind": "question",
+      "label": "内果面",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolar-surface-of-talus",
+          "label": "外果面"
+        },
+        {
+          "id": "medial-malleolar-surface-of-talus",
+          "label": "内果面"
+        }
+      ],
+      "answer": "medial-malleolar-surface-of-talus",
+      "why": "距骨の内側の、小さな面が、内果面です。",
+      "wrong": "外果面は、距骨の外側の、三角の面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "medial-malleolar-surface-of-talus"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "くるぶしの高さ",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "低いのは、どちらのくるぶし？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内くるぶし"
+        },
+        {
+          "id": "b",
+          "label": "外くるぶし"
+        }
+      ],
+      "answer": "b",
+      "why": "外くるぶしが約1cm低く、足は外へ曲がりにくくなります。",
+      "wrong": "内くるぶしの方が、高い所にあります。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lateral-malleolar-surface-of-talus"
+      ]
+    },
+    {
+      "id": "lateral-process-of-talus",
+      "kind": "landmark",
+      "targetId": "lateral-process-of-talus",
+      "title": "目印3　外側突起",
+      "cue": "外果面の下の端が、外へつき出ています。「外側突起」です。",
+      "memo": "外果面の、いちばん下の出っ張りです。",
+      "more": [
+        "スノーボードで足首をひねって、折れることがあります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lateral-process-of-talus"
+      ]
+    },
+    {
+      "id": "groove-for-tendon-of-flexor-hallucis-longus",
+      "kind": "landmark",
+      "targetId": "groove-for-tendon-of-flexor-hallucis-longus",
+      "title": "目印4　長母趾屈筋腱溝",
+      "cue": "後ろの突起には、縦のみぞがあります。「長母趾屈筋腱溝」です。",
+      "memo": "「母趾」は、足の親指です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "groove-for-tendon-of-flexor-hallucis-longus"
+      ]
+    },
+    {
+      "id": "q-lateral-process-of-talus",
+      "kind": "question",
+      "label": "外側突起",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-malleolar-surface-of-talus",
+          "label": "内果面"
+        },
+        {
+          "id": "lateral-process-of-talus",
+          "label": "外側突起"
+        },
+        {
+          "id": "groove-for-tendon-of-flexor-hallucis-longus",
+          "label": "長母趾屈筋腱溝"
+        }
+      ],
+      "answer": "lateral-process-of-talus",
+      "why": "外果面の下の、出っ張りが、外側突起です。",
+      "wrong": "長母趾屈筋腱溝は、距骨の後ろの、縦のみぞです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "lateral-process-of-talus"
+      ]
+    },
+    {
+      "id": "q-groove-for-tendon-of-flexor-hallucis-longus",
+      "kind": "question",
+      "label": "長母趾屈筋腱溝",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-malleolar-surface-of-talus",
+          "label": "内果面"
+        },
+        {
+          "id": "lateral-process-of-talus",
+          "label": "外側突起"
+        },
+        {
+          "id": "groove-for-tendon-of-flexor-hallucis-longus",
+          "label": "長母趾屈筋腱溝"
+        }
+      ],
+      "answer": "groove-for-tendon-of-flexor-hallucis-longus",
+      "why": "距骨の後ろの、縦のみぞが、長母趾屈筋腱溝です。",
+      "wrong": "外側突起は、外果面の下の、出っ張りです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "groove-for-tendon-of-flexor-hallucis-longus"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "溝を通る腱",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "この溝の腱は、何をする？",
+      "options": [
+        {
+          "id": "a",
+          "label": "足首をそらす"
+        },
+        {
+          "id": "b",
+          "label": "足をひらく"
+        },
+        {
+          "id": "c",
+          "label": "親指を曲げる"
+        }
+      ],
+      "answer": "c",
+      "why": "足の親指を曲げる、長母趾屈筋の腱です。",
+      "wrong": "足首をそらす腱は、足首の前を通ります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "groove-for-tendon-of-flexor-hallucis-longus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "find-lateral-malleolar-surface-of-talus",
+        "find-medial-malleolar-surface-of-talus",
+        "find-lateral-process-of-talus",
+        "find-groove-for-tendon-of-flexor-hallucis-longus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外果面は大きな三角、内果面は小さなコンマ。後ろの溝を、親指を曲げる腱が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "lateral-malleolar-surface-of-talus",
+        "medial-malleolar-surface-of-talus",
+        "lateral-process-of-talus",
+        "groove-for-tendon-of-flexor-hallucis-longus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-lateral-malleolar-surface-of-talus",
+      "kind": "point",
+      "targetId": "lateral-malleolar-surface-of-talus",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "back"
+      ],
+      "facing": true,
+      "hint": "さがすのは、距骨の外側の、三角の面です。",
+      "feedback": "距骨の外側の、三角の面が、外果面です。",
+      "confusions": {
+        "medial-malleolar-surface-of-talus": "そこは内果面です。外果面は、距骨の外側の、三角の面です。",
+        "lateral-process-of-talus": "そこは外側突起です。外果面は、距骨の外側の、三角の面です。",
+        "groove-for-tendon-of-flexor-hallucis-longus": "そこは長母趾屈筋腱溝です。外果面は、距骨の外側の、三角の面です。"
+      },
+      "generic": "外果面は、距骨の外側の、三角の面です。"
+    },
+    {
+      "id": "find-medial-malleolar-surface-of-talus",
+      "kind": "point",
+      "targetId": "medial-malleolar-surface-of-talus",
+      "view": "left",
+      "practiceViews": [
+        "frontLeft",
+        "above"
+      ],
+      "facing": true,
+      "hint": "さがすのは、距骨の内側の、小さな面です。",
+      "feedback": "距骨の内側の、小さな面が、内果面です。",
+      "confusions": {
+        "lateral-malleolar-surface-of-talus": "そこは外果面です。内果面は、距骨の内側の、小さな面です。",
+        "lateral-process-of-talus": "そこは外側突起です。内果面は、距骨の内側の、小さな面です。",
+        "groove-for-tendon-of-flexor-hallucis-longus": "そこは長母趾屈筋腱溝です。内果面は、距骨の内側の、小さな面です。"
+      },
+      "generic": "内果面は、距骨の内側の、小さな面です。"
+    },
+    {
+      "id": "find-lateral-process-of-talus",
+      "kind": "point",
+      "targetId": "lateral-process-of-talus",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "facing": true,
+      "hint": "さがすのは、外果面の下の、出っ張りです。",
+      "feedback": "外果面の下の、出っ張りが、外側突起です。",
+      "confusions": {
+        "medial-malleolar-surface-of-talus": "そこは内果面です。外側突起は、外果面の下の、出っ張りです。",
+        "groove-for-tendon-of-flexor-hallucis-longus": "そこは長母趾屈筋腱溝です。外側突起は、外果面の下の、出っ張りです。",
+        "lateral-malleolar-surface-of-talus": "そこは外果面です。外側突起は、外果面の下の、出っ張りです。"
+      },
+      "generic": "外側突起は、外果面の下の、出っ張りです。"
+    },
+    {
+      "id": "find-groove-for-tendon-of-flexor-hallucis-longus",
+      "kind": "point",
+      "targetId": "groove-for-tendon-of-flexor-hallucis-longus",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、距骨の後ろの、縦のみぞです。",
+      "feedback": "距骨の後ろの、縦のみぞが、長母趾屈筋腱溝です。",
+      "confusions": {
+        "lateral-process-of-talus": "そこは外側突起です。長母趾屈筋腱溝は、距骨の後ろの、縦のみぞです。",
+        "medial-malleolar-surface-of-talus": "そこは内果面です。長母趾屈筋腱溝は、距骨の後ろの、縦のみぞです。",
+        "lateral-malleolar-surface-of-talus": "そこは外果面です。長母趾屈筋腱溝は、距骨の後ろの、縦のみぞです。"
+      },
+      "generic": "長母趾屈筋腱溝は、距骨の後ろの、縦のみぞです。"
+    }
+  ]
+}

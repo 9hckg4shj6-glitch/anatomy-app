@@ -1,0 +1,460 @@
+{
+  "id": "sphenoid-parts",
+  "revision": 1,
+  "boneId": "sphenoid-bone",
+  "title": "ちょうの形の骨の、体と羽と足",
+  "minutes": 7,
+  "summary": "蝶形骨体・小翼・外側板・内側板・蝶形骨棘",
+  "goal": "蝶形骨の体・2組の羽・下へのびる足の名前と、そばを通るものが分かる",
+  "targetIds": [
+    "body-of-sphenoid",
+    "lesser-wing-of-sphenoid",
+    "lateral-plate-of-pterygoid-process",
+    "medial-plate-of-pterygoid-process",
+    "spine-of-sphenoid"
+  ],
+  "contextIds": [
+    "sphenoid-bone",
+    "greater-wing-of-sphenoid",
+    "pterygoid-process"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側部",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-occipital-bone",
+          "label": "後頭鱗"
+        },
+        {
+          "id": "lateral-part-of-occipital-bone",
+          "label": "外側部"
+        }
+      ],
+      "answer": "lateral-part-of-occipital-bone",
+      "why": "大きな孔の、左右の部分が、外側部です。",
+      "wrong": "後頭鱗は、孔の後ろの、広い板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "lateral-part-of-occipital-bone"
+      ],
+      "bone": "occipital-bone"
+    },
+    {
+      "id": "body-of-sphenoid",
+      "kind": "landmark",
+      "targetId": "body-of-sphenoid",
+      "title": "目印1　蝶形骨体",
+      "cue": "まん中の、箱のような部分が「蝶形骨体」です。上に下垂体をのせます。",
+      "memo": "ちょうの、胴体です。",
+      "more": [
+        "中は、蝶形骨洞という空洞です。鼻の奥につながっています。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-sphenoid"
+      ]
+    },
+    {
+      "id": "lesser-wing-of-sphenoid",
+      "kind": "landmark",
+      "targetId": "lesser-wing-of-sphenoid",
+      "title": "目印2　小翼",
+      "cue": "上の、小さく細い羽が「小翼」です。",
+      "memo": "大きい羽が大翼、小さい羽が小翼です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "lesser-wing-of-sphenoid"
+      ]
+    },
+    {
+      "id": "q-body-of-sphenoid",
+      "kind": "question",
+      "label": "蝶形骨体",
+      "title": "すぐに思い出す",
+      "cue": "前の下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-sphenoid",
+          "label": "蝶形骨体"
+        },
+        {
+          "id": "lesser-wing-of-sphenoid",
+          "label": "小翼"
+        }
+      ],
+      "answer": "body-of-sphenoid",
+      "why": "まん中の、箱のような部分が、蝶形骨体です。",
+      "wrong": "小翼は、上の、小さく細い羽です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "body-of-sphenoid"
+      ]
+    },
+    {
+      "id": "q-lesser-wing-of-sphenoid",
+      "kind": "question",
+      "label": "小翼",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-sphenoid",
+          "label": "蝶形骨体"
+        },
+        {
+          "id": "lesser-wing-of-sphenoid",
+          "label": "小翼"
+        }
+      ],
+      "answer": "lesser-wing-of-sphenoid",
+      "why": "上の、小さく細い羽が、小翼です。",
+      "wrong": "蝶形骨体は、まん中の、箱のような部分です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lesser-wing-of-sphenoid"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "小翼の根もと",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "小翼の根もとの管を通る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "視神経"
+        },
+        {
+          "id": "b",
+          "label": "顔面神経"
+        },
+        {
+          "id": "c",
+          "label": "舌下神経"
+        }
+      ],
+      "answer": "a",
+      "why": "視神経管を通って、眼と脳がつながります。",
+      "wrong": "顔面神経は、側頭骨の中を通ります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "lesser-wing-of-sphenoid"
+      ]
+    },
+    {
+      "id": "lateral-plate-of-pterygoid-process",
+      "kind": "landmark",
+      "targetId": "lateral-plate-of-pterygoid-process",
+      "title": "目印3　外側板",
+      "cue": "下へのびる足は、2枚の板です。外側の広い板が「外側板」です。",
+      "memo": "かむ筋の、翼突筋が起こる板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "lateral-plate-of-pterygoid-process"
+      ]
+    },
+    {
+      "id": "medial-plate-of-pterygoid-process",
+      "kind": "landmark",
+      "targetId": "medial-plate-of-pterygoid-process",
+      "title": "目印4　内側板",
+      "cue": "内側の細い板が「内側板」です。鼻の奥の出口の、横の壁になります。",
+      "memo": "下の先は、かぎの形の翼突鈎です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "medial-plate-of-pterygoid-process"
+      ]
+    },
+    {
+      "id": "q-lateral-plate-of-pterygoid-process",
+      "kind": "question",
+      "label": "外側板",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-wing-of-sphenoid",
+          "label": "小翼"
+        },
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "medial-plate-of-pterygoid-process",
+          "label": "内側板"
+        }
+      ],
+      "answer": "lateral-plate-of-pterygoid-process",
+      "why": "下へのびる足の、外側の板が、外側板です。",
+      "wrong": "内側板は、下へのびる足の、内側の板です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-plate-of-pterygoid-process"
+      ]
+    },
+    {
+      "id": "q-medial-plate-of-pterygoid-process",
+      "kind": "question",
+      "label": "内側板",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-wing-of-sphenoid",
+          "label": "小翼"
+        },
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "medial-plate-of-pterygoid-process",
+          "label": "内側板"
+        }
+      ],
+      "answer": "medial-plate-of-pterygoid-process",
+      "why": "下へのびる足の、内側の板が、内側板です。",
+      "wrong": "外側板は、下へのびる足の、外側の板です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "medial-plate-of-pterygoid-process"
+      ]
+    },
+    {
+      "id": "spine-of-sphenoid",
+      "kind": "landmark",
+      "targetId": "spine-of-sphenoid",
+      "title": "目印5　蝶形骨棘",
+      "cue": "大翼の後ろの端の、下向きのとげが「蝶形骨棘」です。",
+      "memo": "すぐ前に、棘孔があります。とげの孔です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "spine-of-sphenoid"
+      ]
+    },
+    {
+      "id": "q-spine-of-sphenoid",
+      "kind": "question",
+      "label": "蝶形骨棘",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-plate-of-pterygoid-process",
+          "label": "外側板"
+        },
+        {
+          "id": "spine-of-sphenoid",
+          "label": "蝶形骨棘"
+        },
+        {
+          "id": "medial-plate-of-pterygoid-process",
+          "label": "内側板"
+        }
+      ],
+      "answer": "spine-of-sphenoid",
+      "why": "大翼の後ろの端の、とげが、蝶形骨棘です。",
+      "wrong": "内側板は、下へのびる足の、内側の板です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "spine-of-sphenoid"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "棘孔を通るもの",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "とげのすぐ前の、棘孔を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "視神経"
+        },
+        {
+          "id": "b",
+          "label": "中硬膜動脈"
+        },
+        {
+          "id": "c",
+          "label": "内頚静脈"
+        }
+      ],
+      "answer": "b",
+      "why": "頭の骨の内側に血を送る、中硬膜動脈が通ります。",
+      "wrong": "内頚静脈は、頚静脈孔から出ます。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "spine-of-sphenoid"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-body-of-sphenoid",
+        "find-lesser-wing-of-sphenoid",
+        "find-lateral-plate-of-pterygoid-process",
+        "find-medial-plate-of-pterygoid-process",
+        "name-spine-of-sphenoid"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "蝶形骨は、まん中の体から小翼と大翼が横へ、翼状突起の2枚の板が下へのびる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-sphenoid",
+        "lesser-wing-of-sphenoid",
+        "lateral-plate-of-pterygoid-process",
+        "medial-plate-of-pterygoid-process",
+        "spine-of-sphenoid"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-body-of-sphenoid",
+      "kind": "point",
+      "targetId": "body-of-sphenoid",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、まん中の、箱のような部分です。",
+      "feedback": "まん中の、箱のような部分が、蝶形骨体です。",
+      "confusions": {
+        "lesser-wing-of-sphenoid": "そこは小翼です。蝶形骨体は、まん中の、箱のような部分です。",
+        "lateral-plate-of-pterygoid-process": "そこは外側板です。蝶形骨体は、まん中の、箱のような部分です。",
+        "medial-plate-of-pterygoid-process": "そこは内側板です。蝶形骨体は、まん中の、箱のような部分です。",
+        "spine-of-sphenoid": "そこは蝶形骨棘です。蝶形骨体は、まん中の、箱のような部分です。"
+      },
+      "generic": "蝶形骨体は、まん中の、箱のような部分です。"
+    },
+    {
+      "id": "find-lesser-wing-of-sphenoid",
+      "kind": "point",
+      "targetId": "lesser-wing-of-sphenoid",
+      "view": "above",
+      "practiceViews": [
+        "back",
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、上の、小さく細い羽です。",
+      "feedback": "上の、小さく細い羽が、小翼です。",
+      "confusions": {
+        "body-of-sphenoid": "そこは蝶形骨体です。小翼は、上の、小さく細い羽です。",
+        "lateral-plate-of-pterygoid-process": "そこは外側板です。小翼は、上の、小さく細い羽です。",
+        "medial-plate-of-pterygoid-process": "そこは内側板です。小翼は、上の、小さく細い羽です。",
+        "spine-of-sphenoid": "そこは蝶形骨棘です。小翼は、上の、小さく細い羽です。"
+      },
+      "generic": "小翼は、上の、小さく細い羽です。"
+    },
+    {
+      "id": "find-lateral-plate-of-pterygoid-process",
+      "kind": "point",
+      "targetId": "lateral-plate-of-pterygoid-process",
+      "view": "frontRight",
+      "practiceViews": [
+        "frontLeft",
+        "front"
+      ],
+      "hint": "さがすのは、下へのびる足の、外側の板です。",
+      "feedback": "下へのびる足の、外側の板が、外側板です。",
+      "confusions": {
+        "lesser-wing-of-sphenoid": "そこは小翼です。外側板は、下へのびる足の、外側の板です。",
+        "medial-plate-of-pterygoid-process": "そこは内側板です。外側板は、下へのびる足の、外側の板です。",
+        "body-of-sphenoid": "そこは蝶形骨体です。外側板は、下へのびる足の、外側の板です。",
+        "spine-of-sphenoid": "そこは蝶形骨棘です。外側板は、下へのびる足の、外側の板です。"
+      },
+      "generic": "外側板は、下へのびる足の、外側の板です。"
+    },
+    {
+      "id": "find-medial-plate-of-pterygoid-process",
+      "kind": "point",
+      "targetId": "medial-plate-of-pterygoid-process",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "frontRight"
+      ],
+      "hint": "さがすのは、下へのびる足の、内側の板です。",
+      "feedback": "下へのびる足の、内側の板が、内側板です。",
+      "confusions": {
+        "lateral-plate-of-pterygoid-process": "そこは外側板です。内側板は、下へのびる足の、内側の板です。",
+        "spine-of-sphenoid": "そこは蝶形骨棘です。内側板は、下へのびる足の、内側の板です。",
+        "lesser-wing-of-sphenoid": "そこは小翼です。内側板は、下へのびる足の、内側の板です。",
+        "body-of-sphenoid": "そこは蝶形骨体です。内側板は、下へのびる足の、内側の板です。"
+      },
+      "generic": "内側板は、下へのびる足の、内側の板です。"
+    },
+    {
+      "id": "name-spine-of-sphenoid",
+      "kind": "locate",
+      "targetId": "spine-of-sphenoid",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "hint": "光っているのは、大翼の後ろの端の、とげです。",
+      "feedback": "大翼の後ろの端の、とげが、蝶形骨棘です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "medial-plate-of-pterygoid-process",
+        "spine-of-sphenoid",
+        "lateral-plate-of-pterygoid-process"
+      ],
+      "confusions": {
+        "medial-plate-of-pterygoid-process": "内側板は、下へのびる足の、内側の板です。光っているのは、大翼の後ろの端の、とげです。",
+        "lateral-plate-of-pterygoid-process": "外側板は、下へのびる足の、外側の板です。光っているのは、大翼の後ろの端の、とげです。"
+      },
+      "generic": "蝶形骨棘は、大翼の後ろの端の、とげです。"
+    }
+  ]
+}

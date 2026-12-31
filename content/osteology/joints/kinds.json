@@ -1,0 +1,363 @@
+{
+  "id": "joint-kinds",
+  "primer": true,
+  "bones": [
+    "humerus",
+    "cervical-vertebrae"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "関節の6つの形",
+  "minutes": 8,
+  "summary": "球・蝶番・車軸・楕円・鞍・平面",
+  "goal": "面の形を見て、その関節がどちらへ動くかを考えられる",
+  "targetIds": [],
+  "contextIds": [
+    "femur",
+    "humerus",
+    "cervical-vertebrae",
+    "trapezium"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：舌下腺窩",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "alveolar-part-of-mandible",
+          "label": "歯槽部"
+        },
+        {
+          "id": "sublingual-fossa",
+          "label": "舌下腺窩"
+        }
+      ],
+      "answer": "sublingual-fossa",
+      "why": "内側の、前の浅いくぼみが、舌下腺窩です。",
+      "wrong": "歯槽部は、下の歯の根がうまる、上のふちです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "sublingual-fossa"
+      ],
+      "bone": "mandible"
+    },
+    {
+      "id": "what",
+      "kind": "shape",
+      "title": "関節のつくり",
+      "cue": "骨の端は軟骨でおおわれ、つなぎ目は袋で包まれます。袋の中を、少しの液がすべらせます。",
+      "words": [
+        "fibrous-membrane",
+        "synovial-membrane",
+        "articular-cavity"
+      ],
+      "glow": [
+        "femur",
+        "tibia"
+      ],
+      "focus": [
+        "patella"
+      ],
+      "zoom": 1.6,
+      "memo": "軟骨・袋・液。この3つで、なめらかに動きます。",
+      "more": [
+        "袋（関節包）の外側が線維膜、内側が滑膜です。滑膜が液を出します。"
+      ],
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "ball",
+      "kind": "shape",
+      "title": "球関節",
+      "cue": "丸い頭が、くぼみにはまる形です。どの向きにも動きます。肩と股がこの形です。",
+      "words": [
+        "ball-and-socket-joint"
+      ],
+      "glow": [
+        "scapula",
+        "humerus"
+      ],
+      "focus": [
+        "scapula"
+      ],
+      "touch": "腕をぐるりと回しましょう。前にも横にも回ります。",
+      "memo": "ボールを、おわんで受ける形です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "hinge",
+      "kind": "shape",
+      "title": "蝶番関節",
+      "cue": "ドアの蝶番のように、1つの向きにだけ曲がる形です。肘と指がこの形です。",
+      "words": [
+        "hinge-joint"
+      ],
+      "glow": [
+        "trochlea-of-humerus",
+        "ulna"
+      ],
+      "bone": "humerus",
+      "together": [
+        "ulna",
+        "radius"
+      ],
+      "focus": [
+        "elbow-joint"
+      ],
+      "scope": "single",
+      "view": "left",
+      "touch": "肘を曲げ伸ばししましょう。横へは曲がりません。",
+      "memo": "「ちょうつがい」と読みます。ドアの金具です。"
+    },
+    {
+      "id": "f-ball",
+      "kind": "question",
+      "label": "股の形",
+      "title": "考えてみよう",
+      "cue": "骨盤を、前から見ています。",
+      "question": "股の関節は、どの形？",
+      "options": [
+        {
+          "id": "a",
+          "label": "蝶番関節"
+        },
+        {
+          "id": "b",
+          "label": "球関節"
+        }
+      ],
+      "answer": "b",
+      "why": "大腿骨の丸い頭が、寛骨のくぼみにはまります。",
+      "wrong": "蝶番関節は、肘や指の形です。",
+      "glow": [
+        "femur",
+        "hip-bone"
+      ],
+      "focus": [
+        "hip-bone"
+      ],
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "pivot",
+      "kind": "shape",
+      "title": "車軸関節",
+      "cue": "輪の中で、軸が回る形です。首の上の2つと、前腕の2本がこの形です。",
+      "words": [
+        "pivot-joint"
+      ],
+      "glow": [
+        "atlas",
+        "axis"
+      ],
+      "focus": [
+        "atlas",
+        "axis"
+      ],
+      "view": "frontRight",
+      "bone": "cervical-vertebrae",
+      "together": [
+        "atlas",
+        "axis"
+      ],
+      "scope": "single",
+      "touch": "首を左右に振りましょう。環椎が、軸椎の歯のまわりを回ります。",
+      "memo": "車輪が、車軸のまわりを回る形です。"
+    },
+    {
+      "id": "ellipsoid",
+      "kind": "shape",
+      "title": "楕円関節",
+      "cue": "たまごの形の頭が、浅いくぼみにのる形です。曲げ伸ばしと左右に動き、回転はしません。",
+      "words": [
+        "ellipsoid-joint"
+      ],
+      "glow": [
+        "radius",
+        "scaphoid",
+        "lunate"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "touch": "手首を前後と左右に動かしましょう。",
+      "memo": "「楕円」は、たまごの形です。手首が代表です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "f-pivot",
+      "kind": "question",
+      "label": "首の形",
+      "title": "考えてみよう",
+      "cue": "首を、右前から見ています。",
+      "question": "首を横に振る関節は、どの形？",
+      "options": [
+        {
+          "id": "a",
+          "label": "楕円関節"
+        },
+        {
+          "id": "b",
+          "label": "車軸関節"
+        },
+        {
+          "id": "c",
+          "label": "球関節"
+        }
+      ],
+      "answer": "b",
+      "why": "環椎が、軸椎の歯突起を軸に回ります。",
+      "wrong": "楕円関節は、手首の形です。",
+      "glow": [
+        "atlas",
+        "axis"
+      ],
+      "focus": [
+        "atlas",
+        "axis"
+      ],
+      "view": "frontRight",
+      "bone": "cervical-vertebrae",
+      "together": [
+        "atlas",
+        "axis"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "saddle",
+      "kind": "shape",
+      "title": "鞍関節",
+      "cue": "馬の鞍を、2つ組み合わせた形です。大菱形骨と、親指の中手骨の間が代表です。",
+      "words": [
+        "saddle-joint"
+      ],
+      "targetId": "trapezium",
+      "glow": [
+        "trapezium",
+        "first-metacarpal"
+      ],
+      "focus": [
+        "first-metacarpal"
+      ],
+      "touch": "親指を、小指の先につけましょう。この関節のはたらきです。",
+      "memo": "「鞍」は、くら。馬の背にのせる道具です。",
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "plane",
+      "kind": "shape",
+      "title": "平面関節",
+      "cue": "平らな面どうしが、少しすべる形です。足首の前の骨どうしなどにあります。",
+      "words": [
+        "plane-joint"
+      ],
+      "glow": [
+        "cuneiforms",
+        "navicular"
+      ],
+      "focus": [
+        "tarsal-bones"
+      ],
+      "view": "frontRight",
+      "memo": "1つの動きは小さく、集まると大きくなります。",
+      "scope": "whole",
+      "side": "right"
+    },
+    {
+      "id": "f-saddle",
+      "kind": "question",
+      "label": "親指の形",
+      "title": "考えてみよう",
+      "cue": "右手を、前から見ています。",
+      "question": "親指の付け根は、どの形？",
+      "options": [
+        {
+          "id": "a",
+          "label": "鞍関節"
+        },
+        {
+          "id": "b",
+          "label": "平面関節"
+        },
+        {
+          "id": "c",
+          "label": "蝶番関節"
+        }
+      ],
+      "answer": "a",
+      "why": "鞍の形なので、親指はほかの指と向き合えます。",
+      "wrong": "平面関節は、少しすべるだけです。",
+      "glow": [
+        "trapezium",
+        "first-metacarpal"
+      ],
+      "focus": [
+        "first-metacarpal"
+      ],
+      "scope": "whole",
+      "side": "right",
+      "view": "front"
+    },
+    {
+      "id": "f-most",
+      "kind": "question",
+      "label": "いちばん動く形",
+      "title": "考えてみよう",
+      "cue": "全身を、前から見ています。",
+      "question": "いちばん多くの向きに動くのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "球関節"
+        },
+        {
+          "id": "b",
+          "label": "鞍関節"
+        },
+        {
+          "id": "c",
+          "label": "車軸関節"
+        }
+      ],
+      "answer": "a",
+      "why": "球関節は、前後・左右・回転のどれもできます。",
+      "wrong": "鞍関節は2つの向き、車軸関節は回転だけです。",
+      "glow": [
+        "humerus",
+        "femur"
+      ],
+      "frame": "body",
+      "scope": "whole",
+      "view": "front"
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "面の形が、動きを決める。球はどの向きにも、蝶番は1方向、車軸は回転、楕円と鞍は2方向、平面は少しすべる。",
+      "scope": "whole",
+      "view": "front",
+      "glow": [
+        "trapezium"
+      ],
+      "frame": "body"
+    }
+  ],
+  "checks": []
+}

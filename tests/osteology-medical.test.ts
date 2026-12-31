@@ -22,14 +22,14 @@ const spoken = (step: Step): string[] => [step.cue, ...("memo" in step ? [step.m
   ...("alt" in step ? (step.alt ?? []).map((alt) => alt.cue) : []), ...(step.kind === "question" ? [step.question, step.why, step.wrong] : [])].filter((text): text is string => !!text);
 
 describe("医学へ進む: 段と並び", () => {
-  it("4つめの段で、理解を深めるの後ろに並ぶ。見出しは6つ、どれもレッスンがある", () => {
-    expect(entries.length).toBe(52);
+  it("4つめの段で、理解を深めるの後ろに並ぶ。見出しは7つ、どれもレッスンがある", () => {
+    expect(entries.length).toBe(85);
     expect(catalog.slice(-entries.length)).toEqual(entries);
     const shelf = regions.filter((region) => region.section === "medical");
-    expect(shelf.map((region) => region.id)).toEqual(["med-basic", "med-trunk", "med-upper", "med-lower", "med-skull", "med-all"]);
+    expect(shelf.map((region) => region.id)).toEqual(["med-basic", "med-trunk", "med-upper", "med-lower", "med-skull", "med-joints", "med-all"]);
     for (const region of shelf) expect(entries.some((entry) => entry.region === region.id), region.id).toBe(true);
     // 理解を深めるの最後（骨を見分ける）から、骨のつくりへ続く
-    expect(nextEntry("compare-forearm")?.id).toBe("bone-living");
+    expect(nextEntry("compare-vertebrae")?.id).toBe("bone-living");
   });
 
   it("どのレッスンも、前回の1問から始まり、まとめで終わる。問いの節が2つ以上ある", () => {

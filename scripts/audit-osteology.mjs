@@ -296,6 +296,17 @@ export function lessonProblems(lesson, byId, pins, words = new Set(loadWords().c
     if (look.cut && Math.abs(Math.hypot(...look.cut.normal) - 1) > 0.01) out.push(`${where}: 切る面の向きの長さが 1 でない`);
     for (const id of [look.bone, ...(look.hide ?? [])]) if (!known(id) || byId.get(id).of || !drawn(id)) out.push(`${where}: 骨の語が無い（3Dの部品が無い）: ${id}`);
   }
+  // 関節のレッスンで一緒に見せる語（相手の骨・靱帯）は、3Dの部品がある語
+  for (const [where, ids] of [["together", lesson.together], ...lesson.steps.map((s) => [s.id, s.together])]) for (const id of ids ?? []) {
+    if (!known(id) || byId.get(id).of || !drawn(id)) out.push(`${where}: 一緒に見せる語が無い（3Dの部品が無い）: ${id}`);
+  }
+  // 「この骨だけ」で見せる節・問いで光らせる語は、見せている骨か、一緒に見せる語の部品にある（外果を問うのに脛骨だけを見せない）
+  for (const step of lesson.steps) {
+    if (step.scope !== "single" || !["landmark", "question"].includes(step.kind)) continue;
+    const main = step.bone ?? lesson.boneId;
+    const shownIds = [main, ...(step.together ?? (main === lesson.boneId ? lesson.together ?? [] : [])), ...(step.overlay ? [step.overlay] : []), ...(step.cut?.show ?? [])];
+    for (const id of [...(step.glow ?? []), ...(step.tap ? [step.tap.termId] : [])]) if (known(id) && !shownIds.some((shown) => overlaps(shown, id) || overlaps(shown, boneOf(id)))) out.push(`${step.id}: 光らせる語が、見せる骨に無い: ${id}（${main}）`);
+  }
   if (lesson.look && !bones.includes(lesson.look.bone)) out.push(`look: 見せる骨が授業の骨に無い: ${lesson.look.bone}`);
   if (!lesson.steps.some((s) => s.kind === "wrap")) out.push("まとめの節が無い");
   // はじめの一歩: 全身をめぐるレッスンの形。さわること・覚え方は、書くなら空にしない（docs/骨学の教え方.md）
@@ -403,7 +414,7 @@ export function orderProblems(lessons, byId) {
       for (const id of stepTaught(step)) known.add(id);
       if (deepen && ["landmark", "word", "compare"].includes(step.kind)) {
         const own = step.kind === "landmark" ? [step.targetId] : stepTaught(step);
-        const asks = (next) => own.includes(next.answer) || (step.char && next.options?.some((option) => option.id === next.answer && option.label.startsWith(step.char)));
+        const asks = (next) => own.includes(next.answer) || (next.tap && own.includes(next.tap.termId)) || (step.char && next.options?.some((option) => option.id === next.answer && option.label.startsWith(step.char)));
         const asked = lesson.steps.slice(i + 1, i + 1 + ASK_WITHIN).some((next) => next.kind === "recall" || (next.kind === "question" && asks(next)));
         if (!asked) out.push(`${entry.id}: ${step.id}: 見せてから${ASK_WITHIN}画面以内に、その名前を問う節が無い`);
       }
@@ -548,6 +559,11 @@ export function audit(data = loadData()) {
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
     // 全身をめぐるレッスンの目次の names は、本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）
     const names = [...new Set(lesson.steps.flatMap((s) => [...(s.names ?? []), ...(s.pair ?? []).map((side) => side.termId)]))];
+    // 関節と靱帯のレッスンは目印（targetIds）が無いので、教える語を目次の names に書いて探せるようにする
+    if (entry.region === "med-joints") {
+      const joints = [...new Set(lesson.steps.flatMap((s) => [...(s.kind === "landmark" ? [s.targetId] : []), ...(s.words ?? [])]))];
+      if (JSON.stringify(entry.names ?? []) !== JSON.stringify(joints)) errors.push(`${entry.id}: 目次の names が本体で教える語と違う`);
+    }
     if (lesson.kind === "tour" && JSON.stringify(entry.names ?? []) !== JSON.stringify(names)) errors.push(`${entry.id}: 目次の names が本体の節の names と違う`);
     if (lesson.kind === "tour") {
       // 凡例に出る骨には骨の説明（content/osteology/bone-guide.json）がある

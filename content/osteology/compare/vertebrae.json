@@ -1,0 +1,292 @@
+{
+  "id": "compare-vertebrae",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "third-lumbar-vertebra",
+  "bones": [
+    "fifth-cervical-vertebra",
+    "sixth-thoracic-vertebra",
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae"
+  ],
+  "title": "頚椎・胸椎・腰椎",
+  "minutes": 6,
+  "summary": "1個の椎骨から、首・胸・腰を当てる",
+  "goal": "椎骨を1個だけ見て、横の孔・棘突起・椎体の大きさから、首・胸・腰のどれかを言える",
+  "targetIds": [
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae"
+  ],
+  "contextIds": [
+    "cervical-vertebrae",
+    "thoracic-vertebrae",
+    "lumbar-vertebrae",
+    "vertebral-column",
+    "foramen-transversarium",
+    "spinous-process"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外果",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-malleolus",
+          "label": "内果"
+        },
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        }
+      ],
+      "answer": "lateral-malleolus",
+      "why": "外側の低い方なので、腓骨の外果です。",
+      "wrong": "内果は、脛骨の下の端の、内側の出っ張りです。",
+      "scope": "single",
+      "view": "front",
+      "closeUp": [
+        "medial-malleolus",
+        "lateral-malleolus"
+      ],
+      "glow": [
+        "lateral-malleolus"
+      ],
+      "bone": "fibula"
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "1個だけで見分ける",
+      "cue": "背骨の椎骨は、どれも似ています。でも1個だけ見ても、首・胸・腰のどれかが分かります。",
+      "more": [
+        "見る所は3つ。横の孔、後ろの棘突起、前の椎体の大きさです。"
+      ],
+      "scope": "single",
+      "view": "top",
+      "glow": []
+    },
+    {
+      "id": "neck-chest",
+      "kind": "compare",
+      "title": "頚椎と胸椎",
+      "cue": "A・B を押して、上から見くらべましょう。",
+      "touch": "首の付け根の後ろで、いちばん出た骨にさわりましょう。頚椎の終わりのあたりです。",
+      "scope": "single",
+      "view": "above",
+      "pair": [
+        {
+          "termId": "cervical-vertebrae",
+          "bone": "fifth-cervical-vertebra",
+          "glow": [
+            "foramen-transversarium"
+          ],
+          "cue": "第5頚椎。横の突起に孔（横突孔）があります。椎骨動脈が通ります。"
+        },
+        {
+          "termId": "thoracic-vertebrae",
+          "bone": "sixth-thoracic-vertebra",
+          "glow": [
+            "spinous-process"
+          ],
+          "cue": "第6胸椎。横に孔はありません。棘突起が長く、肋骨の付く面があります。"
+        }
+      ],
+      "common": "どちらも前に椎体、後ろに椎弓があり、間の孔を脊髄が通ります。",
+      "clues": [
+        "横の突起に孔があれば、頚椎",
+        "棘突起が長く、ななめ下を向けば、胸椎"
+      ]
+    },
+    {
+      "id": "q-cervical",
+      "kind": "question",
+      "label": "頚椎",
+      "title": "すぐに思い出す",
+      "cue": "椎骨を、前の上から見ています。",
+      "question": "横に孔のある、この椎骨は？",
+      "options": [
+        {
+          "id": "cervical-vertebrae",
+          "label": "頚椎"
+        },
+        {
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
+        }
+      ],
+      "answer": "cervical-vertebrae",
+      "why": "横突孔があるのは、頚椎だけです。",
+      "wrong": "胸椎の横の突起には、孔がありません。",
+      "scope": "single",
+      "bone": "fifth-cervical-vertebra",
+      "view": "above",
+      "glow": [
+        "foramen-transversarium"
+      ]
+    },
+    {
+      "id": "chest-waist",
+      "kind": "compare",
+      "title": "胸椎と腰椎",
+      "cue": "今度は横から、棘突起と椎体を見くらべましょう。",
+      "scope": "single",
+      "view": "right",
+      "pair": [
+        {
+          "termId": "thoracic-vertebrae",
+          "bone": "sixth-thoracic-vertebra",
+          "glow": [
+            "spinous-process"
+          ],
+          "cue": "第6胸椎。棘突起は細長く、ななめ下を向きます。"
+        },
+        {
+          "termId": "lumbar-vertebrae",
+          "bone": "third-lumbar-vertebra",
+          "glow": [
+            "spinous-process"
+          ],
+          "cue": "第3腰椎。椎体が大きく、棘突起は四角い板で、まっすぐ後ろを向きます。"
+        }
+      ],
+      "common": "どちらも横の突起に、孔がありません。",
+      "clues": [
+        "棘突起が細長くななめなら胸椎、四角い板なら腰椎",
+        "椎体がいちばん大きいのは、体重を多く支える腰椎"
+      ]
+    },
+    {
+      "id": "q-lumbar",
+      "kind": "question",
+      "label": "腰椎",
+      "title": "すぐに思い出す",
+      "cue": "椎骨を、右後ろから見ています。",
+      "question": "椎体の大きい、この椎骨は？",
+      "options": [
+        {
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
+        },
+        {
+          "id": "lumbar-vertebrae",
+          "label": "腰椎"
+        }
+      ],
+      "answer": "lumbar-vertebrae",
+      "why": "椎体が大きく、棘突起が四角い板なので腰椎です。",
+      "wrong": "胸椎の棘突起は、細長くななめ下を向きます。",
+      "scope": "single",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
+      "glow": [
+        "spinous-process"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "1個だけで当てる",
+      "cue": "椎骨を1個だけ出します。回して見て、どれかを当てましょう。",
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "name-thoracic",
+        "name-cervical",
+        "name-lumbar"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "横に孔があれば頚椎、棘突起が長くななめなら胸椎、椎体が大きく四角い板なら腰椎。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": []
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-thoracic",
+      "kind": "locate",
+      "targetId": "thoracic-vertebrae",
+      "specimen": "sixth-thoracic-vertebra",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "above"
+      ],
+      "choices": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae"
+      ],
+      "prompt": "この椎骨は、どれ？",
+      "hint": "棘突起の向きを見ましょう。",
+      "feedback": "棘突起が細長く、ななめ下を向くので胸椎です。",
+      "confusions": {
+        "cervical-vertebrae": "頚椎は、横の突起に孔があります。これは、棘突起が長い胸椎です。",
+        "lumbar-vertebrae": "腰椎の棘突起は、四角い板です。これは、棘突起が長い胸椎です。"
+      },
+      "generic": "横の孔なら頚椎、長くななめの棘突起なら胸椎、大きな椎体なら腰椎です。"
+    },
+    {
+      "id": "name-cervical",
+      "kind": "locate",
+      "targetId": "cervical-vertebrae",
+      "specimen": "fifth-cervical-vertebra",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "choices": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae"
+      ],
+      "prompt": "この椎骨は、どれ？",
+      "hint": "横の突起を見ましょう。",
+      "feedback": "横の突起に孔があるので、頚椎です。",
+      "confusions": {
+        "thoracic-vertebrae": "胸椎の横には、孔がありません。これは、横に孔のある頚椎です。",
+        "lumbar-vertebrae": "腰椎の横には、孔がありません。これは、横に孔のある頚椎です。"
+      },
+      "generic": "横の孔なら頚椎、長くななめの棘突起なら胸椎、大きな椎体なら腰椎です。"
+    },
+    {
+      "id": "name-lumbar",
+      "kind": "locate",
+      "targetId": "lumbar-vertebrae",
+      "specimen": "third-lumbar-vertebra",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "above"
+      ],
+      "choices": [
+        "cervical-vertebrae",
+        "thoracic-vertebrae",
+        "lumbar-vertebrae"
+      ],
+      "prompt": "この椎骨は、どれ？",
+      "hint": "椎体の大きさと、棘突起の形を見ましょう。",
+      "feedback": "椎体が大きく、棘突起が四角い板なので腰椎です。",
+      "confusions": {
+        "cervical-vertebrae": "頚椎は、横の突起に孔があります。これは、椎体の大きい腰椎です。",
+        "thoracic-vertebrae": "胸椎の棘突起は、細長くななめです。これは、椎体の大きい腰椎です。"
+      },
+      "generic": "横の孔なら頚椎、長くななめの棘突起なら胸椎、大きな椎体なら腰椎です。"
+    }
+  ]
+}

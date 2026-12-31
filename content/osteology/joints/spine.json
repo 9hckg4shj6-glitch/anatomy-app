@@ -1,0 +1,431 @@
+{
+  "id": "joint-spine",
+  "primer": true,
+  "together": [
+    "intervertebral-disc",
+    "anterior-longitudinal-ligament",
+    "ligamenta-flava",
+    "supraspinous-ligament",
+    "interspinous-ligament"
+  ],
+  "revision": 1,
+  "boneId": "vertebral-column",
+  "title": "背骨をつなぐ、円板と靱帯",
+  "minutes": 8,
+  "summary": "椎間円板・髄核・前縦靱帯・黄色靱帯・棘上靱帯",
+  "goal": "椎骨どうしが何でつながり、椎間板ヘルニアで何が起こるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "vertebral-column",
+    "intervertebral-disc",
+    "anterior-longitudinal-ligament",
+    "ligamenta-flava",
+    "supraspinous-ligament",
+    "interspinous-ligament",
+    "nucleus-pulposus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：中手指節関節",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "distal-interphalangeal-joints-of-hand",
+          "label": "遠位指節間関節"
+        },
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "proximal-interphalangeal-joints-of-hand",
+          "label": "近位指節間関節"
+        }
+      ],
+      "answer": "metacarpophalangeal-joints",
+      "why": "中手骨の頭の所なので、中手指節関節です。",
+      "wrong": "指節間関節は、指の骨と骨の間です。",
+      "view": "back",
+      "glow": [
+        "metacarpophalangeal-joints"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ],
+      "bone": "carpal-bones",
+      "together": [
+        "radius",
+        "ulna",
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "middle-phalanges-of-hand",
+        "distal-phalanges-of-hand",
+        "articular-disc-of-distal-radio-ulnar-joint",
+        "metacarpophalangeal-joints",
+        "proximal-interphalangeal-joints-of-hand",
+        "distal-interphalangeal-joints-of-hand"
+      ]
+    },
+    {
+      "id": "intervertebral-disc",
+      "kind": "landmark",
+      "targetId": "intervertebral-disc",
+      "title": "椎間円板",
+      "cue": "椎体と椎体の間の、軟骨の板が「椎間円板」です。ゆれをやわらげます。",
+      "memo": "椎骨の間の、丸い板です。",
+      "glow": [
+        "intervertebral-disc"
+      ],
+      "view": "right",
+      "more": [
+        "背骨の長さの、およそ4分の1を占めます。1日立っていると、少しつぶれます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "nucleus-pulposus",
+      "kind": "landmark",
+      "targetId": "nucleus-pulposus",
+      "title": "中の芯　髄核",
+      "cue": "円板のまん中には、ゼリーのような芯があります。「髄核」です。",
+      "memo": "まわりのかたい輪が、線維輪です。",
+      "glow": [
+        "nucleus-pulposus"
+      ],
+      "view": "above",
+      "together": [
+        "nucleus-pulposus"
+      ],
+      "more": [
+        "まわりの円板を外して、芯だけを見せています。"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-intervertebral-disc",
+      "kind": "question",
+      "label": "椎間円板",
+      "title": "すぐに思い出す",
+      "cue": "腰を、右前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "nucleus-pulposus",
+          "label": "髄核"
+        },
+        {
+          "id": "intervertebral-disc",
+          "label": "椎間円板"
+        }
+      ],
+      "answer": "intervertebral-disc",
+      "why": "椎体の間にはさまる板が、椎間円板です。",
+      "wrong": "髄核は、円板のまん中の芯です。",
+      "view": "frontRight",
+      "glow": [
+        "intervertebral-disc"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-nucleus-pulposus",
+      "kind": "question",
+      "label": "髄核",
+      "title": "すぐに思い出す",
+      "cue": "円板の外側を外しています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "nucleus-pulposus",
+          "label": "髄核"
+        },
+        {
+          "id": "intervertebral-disc",
+          "label": "椎間円板"
+        }
+      ],
+      "answer": "nucleus-pulposus",
+      "why": "円板のまん中の芯が、髄核です。",
+      "wrong": "椎間円板は、芯とまわりの輪を合わせた板です。",
+      "view": "right",
+      "glow": [
+        "nucleus-pulposus"
+      ],
+      "together": [
+        "nucleus-pulposus"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "f-hernia",
+      "kind": "question",
+      "label": "ヘルニア",
+      "title": "考えてみよう",
+      "cue": "腰を、外側から見ています。",
+      "question": "椎間板ヘルニアで、とび出すのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "脊髄"
+        },
+        {
+          "id": "b",
+          "label": "椎体"
+        },
+        {
+          "id": "c",
+          "label": "髄核"
+        }
+      ],
+      "answer": "c",
+      "why": "輪が破れて髄核がとび出し、神経をおすことがあります。",
+      "wrong": "椎体は、円板の上と下の骨です。",
+      "glow": [
+        "intervertebral-disc"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "anterior-longitudinal-ligament",
+      "kind": "landmark",
+      "targetId": "anterior-longitudinal-ligament",
+      "title": "前縦靱帯",
+      "cue": "椎体の前を、縦に走る長い帯が「前縦靱帯」です。後ろへ反りすぎるのを止めます。",
+      "memo": "前の、縦の靱帯です。",
+      "glow": [
+        "anterior-longitudinal-ligament"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "ligamenta-flava",
+      "kind": "landmark",
+      "targetId": "ligamenta-flava",
+      "title": "黄色靱帯",
+      "cue": "後ろの椎弓の間をつなぐのが「黄色靱帯」です。よくのびちぢみします。",
+      "memo": "弾力のある線維で、本当に黄色く見えます。",
+      "glow": [
+        "ligamenta-flava"
+      ],
+      "view": "back",
+      "together": [
+        "intervertebral-disc",
+        "ligamenta-flava"
+      ],
+      "more": [
+        "背骨を曲げるとのび、戻るときにちぢんで助けます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "supraspinous-ligament",
+      "kind": "landmark",
+      "targetId": "supraspinous-ligament",
+      "title": "棘上靱帯",
+      "cue": "棘突起の先を、縦につなぐのが「棘上靱帯」です。",
+      "memo": "棘突起の、上（表面）を走ります。",
+      "glow": [
+        "supraspinous-ligament"
+      ],
+      "view": "backRight",
+      "touch": "背中のまん中の、骨の列にさわりましょう。その間にも、この靱帯が張っています。",
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-anterior-longitudinal-ligament",
+      "kind": "question",
+      "label": "前縦靱帯",
+      "title": "すぐに思い出す",
+      "cue": "腰を、右前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        },
+        {
+          "id": "anterior-longitudinal-ligament",
+          "label": "前縦靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        }
+      ],
+      "answer": "anterior-longitudinal-ligament",
+      "why": "椎体の前を縦に走るので、前縦靱帯です。",
+      "wrong": "棘上靱帯は、いちばん後ろを走ります。",
+      "view": "frontRight",
+      "glow": [
+        "anterior-longitudinal-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-ligamenta-flava",
+      "kind": "question",
+      "label": "黄色靱帯",
+      "title": "すぐに思い出す",
+      "cue": "腰を、右後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "anterior-longitudinal-ligament",
+          "label": "前縦靱帯"
+        },
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        }
+      ],
+      "answer": "ligamenta-flava",
+      "why": "椎弓の間をつなぐので、黄色靱帯です。",
+      "wrong": "棘上靱帯は、棘突起の先をつなぎます。",
+      "view": "backRight",
+      "glow": [
+        "ligamenta-flava"
+      ],
+      "together": [
+        "intervertebral-disc",
+        "ligamenta-flava"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "q-supraspinous-ligament",
+      "kind": "question",
+      "label": "棘上靱帯",
+      "title": "すぐに思い出す",
+      "cue": "腰を、外側から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-longitudinal-ligament",
+          "label": "前縦靱帯"
+        },
+        {
+          "id": "ligamenta-flava",
+          "label": "黄色靱帯"
+        },
+        {
+          "id": "supraspinous-ligament",
+          "label": "棘上靱帯"
+        }
+      ],
+      "answer": "supraspinous-ligament",
+      "why": "棘突起の先を走るので、棘上靱帯です。",
+      "wrong": "黄色靱帯は、もっと奥の椎弓の間です。",
+      "view": "right",
+      "glow": [
+        "supraspinous-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "f-bow",
+      "kind": "question",
+      "label": "前へ曲げると",
+      "title": "考えてみよう",
+      "cue": "腰を、外側から。",
+      "question": "体を前へ曲げると、張るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろの靱帯"
+        },
+        {
+          "id": "b",
+          "label": "前の靱帯"
+        }
+      ],
+      "answer": "a",
+      "why": "黄色靱帯や棘上靱帯が張り、曲がりすぎを止めます。",
+      "wrong": "前縦靱帯は、後ろへ反ると張ります。",
+      "glow": [
+        "supraspinous-ligament",
+        "anterior-longitudinal-ligament"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "椎体の間に円板、前に前縦靱帯、後ろに黄色靱帯と棘上靱帯。髄核がとび出すと、ヘルニア。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "intervertebral-disc",
+        "anterior-longitudinal-ligament",
+        "supraspinous-ligament"
+      ],
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ]
+    }
+  ],
+  "checks": []
+}

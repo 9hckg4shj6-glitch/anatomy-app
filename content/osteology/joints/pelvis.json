@@ -1,0 +1,383 @@
+{
+  "id": "joint-pelvis",
+  "primer": true,
+  "together": [
+    "pubic-symphysis",
+    "sacrospinous-ligament",
+    "sacrotuberous-ligament",
+    "posterior-sacro-iliac-ligament",
+    "obturator-membrane"
+  ],
+  "revision": 1,
+  "boneId": "pelvis",
+  "title": "骨盤を1つにまとめる靱帯",
+  "minutes": 8,
+  "summary": "仙腸関節・恥骨結合・仙棘靱帯・仙結節靱帯",
+  "goal": "骨盤の輪が、どの関節と靱帯でつながるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "pelvis",
+    "pubic-symphysis",
+    "sacrospinous-ligament",
+    "sacrotuberous-ligament",
+    "posterior-sacro-iliac-ligament",
+    "obturator-membrane"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：関節円板",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-temporomandibular-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "temporomandibular-joint",
+          "label": "顎関節"
+        }
+      ],
+      "answer": "articular-disc-of-temporomandibular-joint",
+      "why": "骨の間にはさまる板が、関節円板です。",
+      "wrong": "顎関節は、くぼみと頭がつくる関節の全体です。",
+      "view": "right",
+      "glow": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "together": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ],
+      "bone": "skull"
+    },
+    {
+      "id": "ring",
+      "kind": "shape",
+      "title": "骨盤の輪",
+      "cue": "2つの寛骨と仙骨が、輪になります。前は恥骨結合、後ろは「仙腸関節」でつながります。",
+      "words": [
+        "sacro-iliac-joint"
+      ],
+      "glow": [
+        "sacrum"
+      ],
+      "view": "above",
+      "memo": "前で1か所、後ろで2か所のつなぎ目です。",
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "pubic-symphysis",
+      "kind": "landmark",
+      "targetId": "pubic-symphysis",
+      "title": "恥骨結合",
+      "cue": "左右の恥骨の間の、軟骨のつなぎ目が「恥骨結合」です。",
+      "memo": "左右の恥骨が、結び合う所です。",
+      "glow": [
+        "pubic-symphysis"
+      ],
+      "view": "front",
+      "more": [
+        "ほとんど動きませんが、お産の前にはゆるんで少し広がります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "posterior-sacro-iliac-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-sacro-iliac-ligament",
+      "title": "後仙腸靱帯",
+      "cue": "仙骨と腸骨を、後ろでつなぐのが「後仙腸靱帯」です。",
+      "memo": "仙骨と腸骨だから、仙腸です。",
+      "glow": [
+        "posterior-sacro-iliac-ligament"
+      ],
+      "view": "back",
+      "more": [
+        "上半身の重さで仙骨が沈むのを、つり下げて支えます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "q-pubic-symphysis",
+      "kind": "question",
+      "label": "恥骨結合",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を、前の上から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        },
+        {
+          "id": "pubic-symphysis",
+          "label": "恥骨結合"
+        }
+      ],
+      "answer": "pubic-symphysis",
+      "why": "左右の恥骨の間なので、恥骨結合です。",
+      "wrong": "後仙腸靱帯は、骨盤の後ろにあります。",
+      "view": "above",
+      "glow": [
+        "pubic-symphysis"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "q-posterior-sacro-iliac-ligament",
+      "kind": "question",
+      "label": "後仙腸靱帯",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を、右後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        },
+        {
+          "id": "pubic-symphysis",
+          "label": "恥骨結合"
+        }
+      ],
+      "answer": "posterior-sacro-iliac-ligament",
+      "why": "仙骨と腸骨を後ろでつなぐ、後仙腸靱帯です。",
+      "wrong": "恥骨結合は、骨盤の前にあります。",
+      "view": "backRight",
+      "glow": [
+        "posterior-sacro-iliac-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "f-sacroiliac",
+      "kind": "question",
+      "label": "重さの道",
+      "title": "考えてみよう",
+      "cue": "骨盤を、前から見ています。",
+      "question": "背骨の重さは、仙骨からどこへ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "肋骨"
+        },
+        {
+          "id": "b",
+          "label": "寛骨"
+        },
+        {
+          "id": "c",
+          "label": "尾骨"
+        }
+      ],
+      "answer": "b",
+      "why": "仙腸関節を通って寛骨へ、さらに脚へ伝わります。",
+      "wrong": "尾骨は、仙骨の下の端に付く小さな骨です。",
+      "glow": [
+        "sacrum"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "sacrospinous-ligament",
+      "kind": "landmark",
+      "targetId": "sacrospinous-ligament",
+      "title": "仙棘靱帯",
+      "cue": "仙骨から坐骨棘へ張る、三角の靱帯が「仙棘靱帯」です。",
+      "memo": "「棘」は、坐骨棘の棘です。",
+      "glow": [
+        "sacrospinous-ligament"
+      ],
+      "view": "back",
+      "together": [
+        "pubic-symphysis",
+        "sacrospinous-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "sacrotuberous-ligament",
+      "kind": "landmark",
+      "targetId": "sacrotuberous-ligament",
+      "title": "仙結節靱帯",
+      "cue": "坐骨結節へ下る、長く強い靱帯が「仙結節靱帯」です。",
+      "memo": "「結節」は、坐骨結節の結節です。",
+      "glow": [
+        "sacrotuberous-ligament"
+      ],
+      "view": "back",
+      "more": [
+        "仙棘靱帯と一緒に、寛骨の切れこみを2つの孔に変えます。そこを坐骨神経などが通ります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "q-sacrospinous-ligament",
+      "kind": "question",
+      "label": "仙棘靱帯",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrotuberous-ligament",
+          "label": "仙結節靱帯"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        },
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        }
+      ],
+      "answer": "sacrospinous-ligament",
+      "why": "坐骨棘へ行くので、仙棘靱帯です。",
+      "wrong": "仙結節靱帯は、下の坐骨結節へ行きます。",
+      "view": "front",
+      "glow": [
+        "sacrospinous-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "q-sacrotuberous-ligament",
+      "kind": "question",
+      "label": "仙結節靱帯",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を、右後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        },
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        },
+        {
+          "id": "sacrotuberous-ligament",
+          "label": "仙結節靱帯"
+        }
+      ],
+      "answer": "sacrotuberous-ligament",
+      "why": "坐骨結節へ行くので、仙結節靱帯です。",
+      "wrong": "仙棘靱帯は、坐骨棘へ行く短い靱帯です。",
+      "view": "backRight",
+      "glow": [
+        "sacrotuberous-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "obturator-membrane",
+      "kind": "landmark",
+      "targetId": "obturator-membrane",
+      "title": "閉鎖膜",
+      "cue": "閉鎖孔をふさぐ膜が「閉鎖膜」です。",
+      "memo": "孔を閉ざすから、閉鎖膜です。",
+      "glow": [
+        "obturator-membrane"
+      ],
+      "view": "front",
+      "more": [
+        "上のすき間（閉鎖管）を、閉鎖神経と血管が通ります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "q-obturator-membrane",
+      "kind": "question",
+      "label": "閉鎖膜",
+      "title": "すぐに思い出す",
+      "cue": "骨盤を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "obturator-membrane",
+          "label": "閉鎖膜"
+        },
+        {
+          "id": "pubic-symphysis",
+          "label": "恥骨結合"
+        },
+        {
+          "id": "sacrospinous-ligament",
+          "label": "仙棘靱帯"
+        }
+      ],
+      "answer": "obturator-membrane",
+      "why": "大きな孔をふさぐ膜なので、閉鎖膜です。",
+      "wrong": "恥骨結合は、左右の恥骨のつなぎ目です。",
+      "view": "frontRight",
+      "glow": [
+        "obturator-membrane"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "骨盤の輪は、前の恥骨結合と、後ろの仙腸関節でつながる。仙棘靱帯と仙結節靱帯が、仙骨を支える。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "pubic-symphysis",
+        "posterior-sacro-iliac-ligament",
+        "sacrotuberous-ligament",
+        "obturator-membrane"
+      ],
+      "focus": [
+        "pelvis"
+      ]
+    }
+  ],
+  "checks": []
+}

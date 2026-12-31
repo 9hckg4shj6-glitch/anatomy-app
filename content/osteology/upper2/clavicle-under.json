@@ -20,33 +20,29 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：外側仙骨稜",
+      "label": "前回：外側部",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "median-sacral-crest",
-          "label": "正中仙骨稜"
+          "id": "transverse-ridges-of-sacrum",
+          "label": "横線"
         },
         {
-          "id": "lateral-sacral-crest",
-          "label": "外側仙骨稜"
-        },
-        {
-          "id": "intermediate-sacral-crest",
-          "label": "中間仙骨稜"
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
         }
       ],
-      "answer": "lateral-sacral-crest",
-      "why": "後仙骨孔より外側の縦の高まりが、外側仙骨稜です。",
-      "wrong": "正中仙骨稜は、後ろの面の、まん中の縦の高まりです。",
+      "answer": "lateral-part-of-sacrum",
+      "why": "前仙骨孔より、外側の部分が、外側部です。",
+      "wrong": "横線は、前の面を横に走る、4本の線です。",
       "scope": "single",
-      "view": "back",
-      "bone": "sacrum",
+      "view": "below",
       "glow": [
-        "lateral-sacral-crest"
-      ]
+        "lateral-part-of-sacrum"
+      ],
+      "bone": "sacrum"
     },
     {
       "id": "under",

@@ -28,33 +28,29 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：距骨頚",
+      "label": "前回：長腓骨筋腱溝",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "head-of-talus",
-          "label": "距骨頭"
+          "id": "fibular-trochlea",
+          "label": "腓骨筋滑車"
         },
         {
-          "id": "neck-of-talus",
-          "label": "距骨頚"
-        },
-        {
-          "id": "posterior-process-of-talus",
-          "label": "距骨後突起"
+          "id": "groove-for-fibularis-longus",
+          "label": "長腓骨筋腱溝"
         }
       ],
-      "answer": "neck-of-talus",
-      "why": "距骨頭のすぐ後ろのくびれが、距骨頚です。",
-      "wrong": "距骨頭は、距骨の前の、丸い部分です。",
+      "answer": "groove-for-fibularis-longus",
+      "why": "立方骨の裏の、ななめのみぞが、長腓骨筋腱溝です。",
+      "wrong": "腓骨筋滑車は、踵骨の外側の、小さな高まりです。",
       "scope": "single",
-      "view": "above",
-      "bone": "talus",
+      "view": "frontLeft",
       "glow": [
-        "neck-of-talus"
-      ]
+        "groove-for-fibularis-longus"
+      ],
+      "bone": "cuboid"
     },
     {
       "id": "count",

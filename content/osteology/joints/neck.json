@@ -1,0 +1,277 @@
+{
+  "id": "joint-neck",
+  "primer": true,
+  "together": [
+    "occipital-bone",
+    "nuchal-ligament"
+  ],
+  "revision": 1,
+  "boneId": "cervical-vertebrae",
+  "title": "うなずく関節と、首を振る関節",
+  "minutes": 6,
+  "summary": "環椎後頭関節・環軸関節・項靱帯",
+  "goal": "「はい」と「いいえ」の動きが、首のどこで起こるかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "cervical-vertebrae",
+    "occipital-bone",
+    "nuchal-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：髄核",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "nucleus-pulposus",
+          "label": "髄核"
+        },
+        {
+          "id": "intervertebral-disc",
+          "label": "椎間円板"
+        }
+      ],
+      "answer": "nucleus-pulposus",
+      "why": "円板のまん中の芯が、髄核です。",
+      "wrong": "椎間円板は、芯とまわりの輪を合わせた板です。",
+      "view": "right",
+      "glow": [
+        "nucleus-pulposus"
+      ],
+      "together": [
+        "nucleus-pulposus"
+      ],
+      "scope": "single",
+      "focus": [
+        "third-lumbar-vertebra",
+        "fourth-lumbar-vertebra"
+      ],
+      "bone": "vertebral-column"
+    },
+    {
+      "id": "yes",
+      "kind": "shape",
+      "title": "うなずく関節",
+      "cue": "頭の骨と環椎の間が「環椎後頭関節」です。うなずく動きは、ここで始まります。",
+      "words": [
+        "atlanto-occipital-joint"
+      ],
+      "glow": [
+        "atlas"
+      ],
+      "memo": "「はい」は、いちばん上の関節です。",
+      "touch": "小さくうなずきましょう。耳の高さの奥で動いています。",
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "no",
+      "kind": "shape",
+      "title": "首を振る関節",
+      "cue": "環椎と軸椎の間が「環軸関節」です。歯突起を軸に、左右へ回ります。",
+      "words": [
+        "median-atlanto-axial-joint",
+        "lateral-atlanto-axial-joint"
+      ],
+      "glow": [
+        "atlas",
+        "axis"
+      ],
+      "memo": "「いいえ」は、2つめの関節です。",
+      "more": [
+        "まん中に1つ、左右に1つずつ、合わせて3つの関節です。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "f-yes",
+      "kind": "question",
+      "label": "うなずく所",
+      "title": "考えてみよう",
+      "cue": "首を、右から見ています。",
+      "question": "「はい」とうなずくのは、どの間？",
+      "options": [
+        {
+          "id": "a",
+          "label": "環椎と軸椎"
+        },
+        {
+          "id": "b",
+          "label": "頭と環椎"
+        }
+      ],
+      "answer": "b",
+      "why": "後頭顆が、環椎のくぼみの上で前後にころがります。",
+      "wrong": "環椎と軸椎の間では、首が左右に回ります。",
+      "glow": [
+        "atlas"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "f-no",
+      "kind": "question",
+      "label": "首を振る所",
+      "title": "考えてみよう",
+      "cue": "首を、右前から見ています。",
+      "question": "「いいえ」と首を振るのは、どの間？",
+      "options": [
+        {
+          "id": "a",
+          "label": "環椎と軸椎"
+        },
+        {
+          "id": "b",
+          "label": "頭と環椎"
+        }
+      ],
+      "answer": "a",
+      "why": "歯突起を軸に、環椎と頭が一緒に回ります。",
+      "wrong": "頭と環椎の間は、前後に動く形です。",
+      "glow": [
+        "axis"
+      ],
+      "view": "frontRight",
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "nuchal-ligament",
+      "kind": "landmark",
+      "targetId": "nuchal-ligament",
+      "title": "項靱帯",
+      "cue": "うなじのまん中に張る、膜のような靱帯が「項靱帯」です。頭が前へ落ちるのを支えます。",
+      "memo": "「項」は、うなじのことです。",
+      "glow": [
+        "nuchal-ligament"
+      ],
+      "view": "right",
+      "touch": "頭を前へ下げて、うなじのまん中にさわりましょう。張るすじがあります。",
+      "more": [
+        "首の長い動物では、とても太く、重い頭を支えています。"
+      ],
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "q-nuchal-ligament",
+      "kind": "question",
+      "label": "項靱帯",
+      "title": "すぐに思い出す",
+      "cue": "首を、右後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "axis",
+          "label": "軸椎"
+        },
+        {
+          "id": "nuchal-ligament",
+          "label": "項靱帯"
+        },
+        {
+          "id": "atlas",
+          "label": "環椎"
+        }
+      ],
+      "answer": "nuchal-ligament",
+      "why": "うなじのまん中に張るので、項靱帯です。",
+      "wrong": "環椎と軸椎は、首の上の2つの骨です。",
+      "view": "backRight",
+      "glow": [
+        "nuchal-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "f-disc",
+      "kind": "question",
+      "label": "無いもの",
+      "title": "考えてみよう",
+      "cue": "首を、前から見ています。",
+      "question": "環椎と軸椎の間に、無いものは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "靱帯"
+        },
+        {
+          "id": "b",
+          "label": "関節"
+        },
+        {
+          "id": "c",
+          "label": "椎間円板"
+        }
+      ],
+      "answer": "c",
+      "why": "頭と環椎、環椎と軸椎の間には、円板がありません。",
+      "wrong": "靱帯が、歯突起をしっかり押さえています。",
+      "glow": [
+        "atlas",
+        "axis"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "t-axis",
+      "kind": "question",
+      "label": "軸椎をさがす",
+      "title": "さがしてみよう",
+      "cue": "首を、右前から見ています。",
+      "question": "軸椎は、どこ？",
+      "tap": {
+        "termId": "axis"
+      },
+      "why": "上から2つめの、歯突起のある骨が軸椎です。",
+      "wrong": "軸椎は、上から2つめの骨です。",
+      "view": "frontRight",
+      "scope": "single",
+      "glow": [],
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "「はい」は頭と環椎の間、「いいえ」は環椎と軸椎の間。うなじの項靱帯が、頭の重さを支える。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "nuchal-ligament"
+      ],
+      "focus": [
+        "cervical-vertebrae"
+      ]
+    }
+  ],
+  "checks": []
+}

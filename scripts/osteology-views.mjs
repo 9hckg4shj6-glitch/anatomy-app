@@ -107,8 +107,8 @@ await page.evaluate(async () => {
     return { px: hits * step * step, size: [Math.round(rect.width), Math.round(rect.height)] };
   };
   /** 授業の画面と同じに映す。tools なら見る範囲のボタンが下を覆う（授業の見る節。src/ui/osteology-lesson.ts の scopeTools） */
-  window.__ostShow = async (boneId, state, neighbors = [], tools = false, look = null) => {
-    const stage = osteologyStage(ctx, boneId, neighbors, look);
+  window.__ostShow = async (boneId, state, neighbors = [], tools = false, look = null, together = []) => {
+    const stage = osteologyStage(ctx, boneId, neighbors, look, together);
     const box = document.getElementById("stage").getBoundingClientRect();
     const chips = document.getElementById("stage-tools").getBoundingClientRect();
     viewer.setFrameInset(tools && chips.height > 0 ? box.bottom - chips.top : 0);
@@ -223,7 +223,7 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       return ids.filter((id) => !termById.get(id)?.of && id !== boneId);
     }, [lesson.contextIds, lesson.boneId]);
     for (const [i, step] of lesson.steps.entries()) {
-      const base = { bone: step.bone ?? lesson.boneId, scope: step.scope, frame: step.frame, view: step.view, side: step.side ?? null, glow: step.glow ?? [], overlay: null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}) };
+      const base = { bone: step.bone ?? lesson.boneId, scope: step.scope, frame: step.frame, view: step.view, side: step.side ?? null, glow: step.glow ?? [], overlay: null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}), ...(step.together ? { together: step.together } : {}) };
       // 節の初めの映し方と、切りかえる先（別の向き・実例・入れかえた名前・見くらべる2つ）
       const states = [["", base]];
       for (const alt of step.alt ?? []) states.push([`-${alt.id}`, { ...base, bone: alt.bone ?? base.bone, scope: alt.scope ?? base.scope, frame: alt.frame ?? base.frame, view: alt.view ?? base.view, glow: alt.glow ?? base.glow, closeUp: alt.closeUp !== undefined ? alt.closeUp : base.closeUp }]);
@@ -234,7 +234,7 @@ for (const lesson of lessons.filter((l) => l.kind !== "tour")) {
       }
       const observe = !["orient", "recall", "question", "word", "compare"].includes(step.kind);
       for (const [suffix, state] of states) {
-        await page.evaluate(([b, s, n, t, l]) => window.__ostShow(b, s, n, t, l), [lesson.boneId, state, neighbors, observe, lesson.look ?? null]);
+        await page.evaluate(([b, s, n, t, l, g]) => window.__ostShow(b, s, n, t, l, g), [lesson.boneId, state, neighbors, observe, lesson.look ?? null, lesson.together ?? []]);
         await page.locator("#stage").screenshot({ path: path.join(shots, `${lesson.id}-${String(i + 1).padStart(2, "0")}-${step.id}${suffix}.png`) });
       }
     }

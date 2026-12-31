@@ -1,0 +1,480 @@
+{
+  "id": "spine-neck-nerves",
+  "bones": [
+    "cervical-vertebrae",
+    "sixth-cervical-vertebra"
+  ],
+  "revision": 1,
+  "boneId": "fifth-cervical-vertebra",
+  "title": "首の椎骨と、腕へ行く神経",
+  "minutes": 7,
+  "summary": "前結節・後結節・脊髄神経溝・椎体鈎・頚動脈結節",
+  "goal": "首の神経が椎骨のどこを通って出るか、どこでせまくなるかが分かる",
+  "targetIds": [
+    "anterior-tubercle-of-cervical-vertebra",
+    "posterior-tubercle-of-cervical-vertebra",
+    "groove-for-spinal-nerve",
+    "uncus-of-body",
+    "carotid-tubercle"
+  ],
+  "contextIds": [
+    "fifth-cervical-vertebra",
+    "cervical-vertebrae",
+    "sixth-cervical-vertebra",
+    "foramen-transversarium"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：中間仙骨稜",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-sacral-crest",
+          "label": "外側仙骨稜"
+        },
+        {
+          "id": "posterior-sacral-foramina",
+          "label": "後仙骨孔"
+        },
+        {
+          "id": "intermediate-sacral-crest",
+          "label": "中間仙骨稜"
+        }
+      ],
+      "answer": "intermediate-sacral-crest",
+      "why": "後仙骨孔のすぐ内側の低い高まりが、中間仙骨稜です。",
+      "wrong": "後仙骨孔は、後ろの面に4対並ぶ孔です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "intermediate-sacral-crest"
+      ],
+      "bone": "sacrum"
+    },
+    {
+      "id": "anterior-tubercle-of-cervical-vertebra",
+      "kind": "landmark",
+      "targetId": "anterior-tubercle-of-cervical-vertebra",
+      "title": "目印1　前結節",
+      "cue": "横突起の先は、2つに分かれます。前の先が「前結節」です。",
+      "memo": "前にあるから、前結節。もとは肋骨にあたる部分です。",
+      "more": [
+        "前斜角筋や頚長筋が付きます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "anterior-tubercle-of-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "posterior-tubercle-of-cervical-vertebra",
+      "kind": "landmark",
+      "targetId": "posterior-tubercle-of-cervical-vertebra",
+      "title": "目印2　後結節",
+      "cue": "後ろの先が「後結節」です。こちらが、本来の横突起にあたります。",
+      "memo": "後ろにあるから、後結節です。",
+      "more": [
+        "中斜角筋・後斜角筋・肩甲挙筋などが付きます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "posterior-tubercle-of-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "q-anterior-tubercle-of-cervical-vertebra",
+      "kind": "question",
+      "label": "前結節",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-cervical-vertebra",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-cervical-vertebra",
+          "label": "後結節"
+        }
+      ],
+      "answer": "anterior-tubercle-of-cervical-vertebra",
+      "why": "横突起の、前の先が、前結節です。",
+      "wrong": "後結節は、横突起の、後ろの先です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-tubercle-of-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "q-posterior-tubercle-of-cervical-vertebra",
+      "kind": "question",
+      "label": "後結節",
+      "title": "もう1つ思い出す",
+      "cue": "左から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-cervical-vertebra",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-cervical-vertebra",
+          "label": "後結節"
+        }
+      ],
+      "answer": "posterior-tubercle-of-cervical-vertebra",
+      "why": "横突起の、後ろの先が、後結節です。",
+      "wrong": "前結節は、横突起の、前の先です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "posterior-tubercle-of-cervical-vertebra"
+      ]
+    },
+    {
+      "id": "groove-for-spinal-nerve",
+      "kind": "landmark",
+      "targetId": "groove-for-spinal-nerve",
+      "title": "目印3　脊髄神経溝",
+      "cue": "2つの結節の間のみぞが「脊髄神経溝」です。首から出た神経が、ここにのって外へ向かいます。",
+      "memo": "神経がのる、雨どいです。",
+      "more": [
+        "ここを出た神経が集まって、腕へ行く腕神経叢をつくります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-spinal-nerve"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "溝を通るもの",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "脊髄神経溝にのるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "椎骨動脈"
+        },
+        {
+          "id": "b",
+          "label": "首の神経"
+        },
+        {
+          "id": "c",
+          "label": "頚動脈"
+        }
+      ],
+      "answer": "b",
+      "why": "椎間孔を出た脊髄神経が、この溝にのります。",
+      "wrong": "椎骨動脈は、内側の横突孔を縦に通ります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "groove-for-spinal-nerve"
+      ]
+    },
+    {
+      "id": "uncus-of-body",
+      "kind": "landmark",
+      "targetId": "uncus-of-body",
+      "title": "目印4　椎体鈎",
+      "cue": "椎体の上の面の、外側のふちがめくれ上がっています。「椎体鈎」です。",
+      "memo": "「鈎」は、かぎ。上へ曲がったふちです。",
+      "more": [
+        "鈎状突起ともいいます。上の椎体と小さな関節（ルシュカ関節）をつくります。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "uncus-of-body"
+      ]
+    },
+    {
+      "id": "q-groove-for-spinal-nerve",
+      "kind": "question",
+      "label": "脊髄神経溝",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-tubercle-of-cervical-vertebra",
+          "label": "後結節"
+        },
+        {
+          "id": "groove-for-spinal-nerve",
+          "label": "脊髄神経溝"
+        },
+        {
+          "id": "uncus-of-body",
+          "label": "椎体鈎"
+        }
+      ],
+      "answer": "groove-for-spinal-nerve",
+      "why": "前結節と後結節の間の、みぞが、脊髄神経溝です。",
+      "wrong": "椎体鈎は、椎体の上の、めくれたふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "groove-for-spinal-nerve"
+      ]
+    },
+    {
+      "id": "q-uncus-of-body",
+      "kind": "question",
+      "label": "椎体鈎",
+      "title": "もう1つ思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-tubercle-of-cervical-vertebra",
+          "label": "後結節"
+        },
+        {
+          "id": "groove-for-spinal-nerve",
+          "label": "脊髄神経溝"
+        },
+        {
+          "id": "uncus-of-body",
+          "label": "椎体鈎"
+        }
+      ],
+      "answer": "uncus-of-body",
+      "why": "椎体の上の、めくれたふちが、椎体鈎です。",
+      "wrong": "脊髄神経溝は、前結節と後結節の間の、みぞです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "uncus-of-body"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "椎体鈎のとげ",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "椎体鈎にとげができると？",
+      "options": [
+        {
+          "id": "a",
+          "label": "神経をおす"
+        },
+        {
+          "id": "b",
+          "label": "首がのびる"
+        },
+        {
+          "id": "c",
+          "label": "血がふえる"
+        }
+      ],
+      "answer": "a",
+      "why": "すぐ後ろ外側の椎間孔がせまくなり、神経をおすことがあります。",
+      "wrong": "椎体鈎の後ろ外側には、神経の出口があります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "uncus-of-body"
+      ]
+    },
+    {
+      "id": "carotid-tubercle",
+      "kind": "landmark",
+      "targetId": "carotid-tubercle",
+      "title": "目印5　頚動脈結節",
+      "cue": "これは第6頚椎です。前結節が特に大きく、「頚動脈結節」とよびます。",
+      "memo": "すぐ前を、頚動脈が通る結節です。",
+      "more": [
+        "首の横で、総頚動脈をここへ押しつけて、出血をおさえることができます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "carotid-tubercle"
+      ],
+      "bone": "sixth-cervical-vertebra"
+    },
+    {
+      "id": "q-carotid-tubercle",
+      "kind": "question",
+      "label": "頚動脈結節",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-spinal-nerve",
+          "label": "脊髄神経溝"
+        },
+        {
+          "id": "uncus-of-body",
+          "label": "椎体鈎"
+        },
+        {
+          "id": "carotid-tubercle",
+          "label": "頚動脈結節"
+        }
+      ],
+      "answer": "carotid-tubercle",
+      "why": "第6頚椎の、大きな前結節が、頚動脈結節です。",
+      "wrong": "椎体鈎は、椎体の上の、めくれたふちです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "carotid-tubercle"
+      ],
+      "bone": "sixth-cervical-vertebra"
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "find-anterior-tubercle-of-cervical-vertebra",
+        "find-posterior-tubercle-of-cervical-vertebra",
+        "find-groove-for-spinal-nerve",
+        "name-uncus-of-body",
+        "find-carotid-tubercle"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "首の横突起は、前結節と後結節の2つの先をもち、間の溝に神経がのる。第6頚椎の前結節は、頚動脈結節。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-tubercle-of-cervical-vertebra",
+        "posterior-tubercle-of-cervical-vertebra",
+        "groove-for-spinal-nerve",
+        "uncus-of-body"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-tubercle-of-cervical-vertebra",
+      "kind": "point",
+      "targetId": "anterior-tubercle-of-cervical-vertebra",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "above"
+      ],
+      "bone": "fifth-cervical-vertebra",
+      "facing": true,
+      "hint": "さがすのは、横突起の、前の先です。",
+      "feedback": "横突起の、前の先が、前結節です。",
+      "confusions": {
+        "posterior-tubercle-of-cervical-vertebra": "そこは後結節です。前結節は、横突起の、前の先です。",
+        "groove-for-spinal-nerve": "そこは脊髄神経溝です。前結節は、横突起の、前の先です。",
+        "uncus-of-body": "そこは椎体鈎です。前結節は、横突起の、前の先です。"
+      },
+      "generic": "前結節は、横突起の、前の先です。"
+    },
+    {
+      "id": "find-posterior-tubercle-of-cervical-vertebra",
+      "kind": "point",
+      "targetId": "posterior-tubercle-of-cervical-vertebra",
+      "view": "right",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "bone": "fifth-cervical-vertebra",
+      "facing": true,
+      "hint": "さがすのは、横突起の、後ろの先です。",
+      "feedback": "横突起の、後ろの先が、後結節です。",
+      "confusions": {
+        "anterior-tubercle-of-cervical-vertebra": "そこは前結節です。後結節は、横突起の、後ろの先です。",
+        "groove-for-spinal-nerve": "そこは脊髄神経溝です。後結節は、横突起の、後ろの先です。",
+        "uncus-of-body": "そこは椎体鈎です。後結節は、横突起の、後ろの先です。"
+      },
+      "generic": "後結節は、横突起の、後ろの先です。"
+    },
+    {
+      "id": "find-groove-for-spinal-nerve",
+      "kind": "point",
+      "targetId": "groove-for-spinal-nerve",
+      "view": "above",
+      "practiceViews": [
+        "frontRight",
+        "frontLeft"
+      ],
+      "bone": "fifth-cervical-vertebra",
+      "facing": true,
+      "hint": "さがすのは、前結節と後結節の間の、みぞです。",
+      "feedback": "前結節と後結節の間の、みぞが、脊髄神経溝です。",
+      "confusions": {
+        "posterior-tubercle-of-cervical-vertebra": "そこは後結節です。脊髄神経溝は、前結節と後結節の間の、みぞです。",
+        "uncus-of-body": "そこは椎体鈎です。脊髄神経溝は、前結節と後結節の間の、みぞです。",
+        "anterior-tubercle-of-cervical-vertebra": "そこは前結節です。脊髄神経溝は、前結節と後結節の間の、みぞです。"
+      },
+      "generic": "脊髄神経溝は、前結節と後結節の間の、みぞです。"
+    },
+    {
+      "id": "name-uncus-of-body",
+      "kind": "locate",
+      "targetId": "uncus-of-body",
+      "view": "above",
+      "practiceViews": [
+        "right",
+        "left"
+      ],
+      "bone": "fifth-cervical-vertebra",
+      "hint": "光っているのは、椎体の上の、めくれたふちです。",
+      "feedback": "椎体の上の、めくれたふちが、椎体鈎です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "uncus-of-body",
+        "groove-for-spinal-nerve",
+        "posterior-tubercle-of-cervical-vertebra"
+      ],
+      "confusions": {
+        "groove-for-spinal-nerve": "脊髄神経溝は、前結節と後結節の間の、みぞです。光っているのは、椎体の上の、めくれたふちです。",
+        "posterior-tubercle-of-cervical-vertebra": "後結節は、横突起の、後ろの先です。光っているのは、椎体の上の、めくれたふちです。"
+      },
+      "generic": "椎体鈎は、椎体の上の、めくれたふちです。"
+    },
+    {
+      "id": "find-carotid-tubercle",
+      "kind": "point",
+      "targetId": "carotid-tubercle",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontRight"
+      ],
+      "bone": "sixth-cervical-vertebra",
+      "facing": true,
+      "hint": "さがすのは、第6頚椎の、大きな前結節です。",
+      "feedback": "第6頚椎の、大きな前結節が、頚動脈結節です。",
+      "generic": "頚動脈結節は、第6頚椎の、大きな前結節です。"
+    }
+  ]
+}

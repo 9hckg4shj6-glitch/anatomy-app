@@ -1,0 +1,465 @@
+{
+  "id": "arm-marks-more",
+  "bones": [
+    "distal-phalanges-of-hand",
+    "radius",
+    "ulna"
+  ],
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "腕を測る角と、指先の骨",
+  "minutes": 6,
+  "summary": "肩峰角・回内筋粗面・関節環状面・末節骨粗面",
+  "goal": "腕の長さを測る点と、前腕を返すしくみ、指先を支える骨が分かる",
+  "targetIds": [
+    "acromial-angle",
+    "pronator-tuberosity",
+    "articular-circumference-of-ulna",
+    "tuberosity-of-distal-phalanx-of-hand"
+  ],
+  "contextIds": [
+    "scapula",
+    "distal-phalanges-of-hand",
+    "radius",
+    "ulna"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：大菱形骨結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tubercle-of-trapezium",
+          "label": "大菱形骨結節"
+        },
+        {
+          "id": "tubercle-of-scaphoid",
+          "label": "舟状骨結節"
+        }
+      ],
+      "answer": "tubercle-of-trapezium",
+      "why": "親指の付け根の高まりが、大菱形骨結節です。",
+      "wrong": "舟状骨結節は、親指の側の、手首に近い高まりです。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tubercle-of-trapezium"
+      ],
+      "bone": "carpal-bones"
+    },
+    {
+      "id": "acromial-angle",
+      "kind": "landmark",
+      "targetId": "acromial-angle",
+      "title": "目印1　肩峰角",
+      "cue": "肩甲棘が前へ曲がって肩峰になる角が「肩峰角」です。",
+      "memo": "肩峰の、後ろの角です。",
+      "touch": "肩の後ろから外へ、骨をたどりましょう。前へ曲がる角です。",
+      "more": [
+        "上腕の長さは、ここから外側上顆までで測ります。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "acromial-angle"
+      ],
+      "closeUp": [
+        "acromial-angle",
+        "acromion",
+        "spine-of-scapula"
+      ]
+    },
+    {
+      "id": "pronator-tuberosity",
+      "kind": "landmark",
+      "targetId": "pronator-tuberosity",
+      "title": "目印2　回内筋粗面",
+      "cue": "橈骨の外側の、まん中あたりのざらざらが「回内筋粗面」です。",
+      "memo": "円回内筋が付く、ざらざらです。",
+      "more": [
+        "橈骨がいちばん外へふくらむ所に付くので、小さな力で前腕を回せます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "pronator-tuberosity"
+      ],
+      "bone": "radius"
+    },
+    {
+      "id": "q-acromial-angle",
+      "kind": "question",
+      "label": "肩峰角",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acromial-angle",
+          "label": "肩峰角"
+        },
+        {
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
+        }
+      ],
+      "answer": "acromial-angle",
+      "why": "肩甲棘が肩峰へ曲がる角が、肩峰角です。",
+      "wrong": "回内筋粗面は、橈骨の外側の、中ほどの粗面です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "acromial-angle"
+      ],
+      "closeUp": [
+        "acromial-angle",
+        "acromion",
+        "spine-of-scapula"
+      ]
+    },
+    {
+      "id": "q-pronator-tuberosity",
+      "kind": "question",
+      "label": "回内筋粗面",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "acromial-angle",
+          "label": "肩峰角"
+        },
+        {
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
+        }
+      ],
+      "answer": "pronator-tuberosity",
+      "why": "橈骨の外側の、中ほどの粗面が、回内筋粗面です。",
+      "wrong": "肩峰角は、肩甲棘が肩峰へ曲がる角です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "pronator-tuberosity"
+      ],
+      "bone": "radius"
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "回内の向き",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "回内すると、手のひらは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上を向く"
+        },
+        {
+          "id": "b",
+          "label": "下を向く"
+        },
+        {
+          "id": "c",
+          "label": "そのまま"
+        }
+      ],
+      "answer": "b",
+      "why": "肘を曲げて回内すると、手のひらが下を向きます。",
+      "wrong": "手のひらを上へ向けるのは、回外です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "pronator-tuberosity"
+      ],
+      "bone": "radius"
+    },
+    {
+      "id": "articular-circumference-of-ulna",
+      "kind": "landmark",
+      "targetId": "articular-circumference-of-ulna",
+      "title": "目印3　関節環状面",
+      "cue": "尺骨の下の端の、頭をとりまく面が「関節環状面」です。橈骨が、このまわりを回ります。",
+      "memo": "「環状」は、輪の形です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "articular-circumference-of-ulna"
+      ],
+      "bone": "ulna",
+      "closeUp": [
+        "articular-circumference-of-ulna",
+        "head-of-ulna",
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "tuberosity-of-distal-phalanx-of-hand",
+      "kind": "landmark",
+      "targetId": "tuberosity-of-distal-phalanx-of-hand",
+      "title": "目印4　末節骨粗面",
+      "cue": "指先の骨の、先のふくらみが「末節骨粗面」です。指の腹と爪を支えます。",
+      "memo": "いちばん先の骨の、先のざらざらです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tuberosity-of-distal-phalanx-of-hand"
+      ],
+      "bone": "distal-phalanges-of-hand",
+      "together": [
+        "middle-phalanges-of-hand",
+        "proximal-phalanges-of-hand"
+      ],
+      "focus": [
+        "distal-phalanges-of-hand"
+      ],
+      "zoom": 0.8
+    },
+    {
+      "id": "q-articular-circumference-of-ulna",
+      "kind": "question",
+      "label": "関節環状面",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
+        },
+        {
+          "id": "articular-circumference-of-ulna",
+          "label": "関節環状面"
+        },
+        {
+          "id": "tuberosity-of-distal-phalanx-of-hand",
+          "label": "末節骨粗面"
+        }
+      ],
+      "answer": "articular-circumference-of-ulna",
+      "why": "尺骨頭をとりまく関節面が、関節環状面です。",
+      "wrong": "末節骨粗面は、末節骨の、先のふくらみです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "articular-circumference-of-ulna"
+      ],
+      "bone": "ulna",
+      "closeUp": [
+        "articular-circumference-of-ulna",
+        "head-of-ulna",
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "q-tuberosity-of-distal-phalanx-of-hand",
+      "kind": "question",
+      "label": "末節骨粗面",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
+        },
+        {
+          "id": "articular-circumference-of-ulna",
+          "label": "関節環状面"
+        },
+        {
+          "id": "tuberosity-of-distal-phalanx-of-hand",
+          "label": "末節骨粗面"
+        }
+      ],
+      "answer": "tuberosity-of-distal-phalanx-of-hand",
+      "why": "末節骨の、先のふくらみが、末節骨粗面です。",
+      "wrong": "関節環状面は、尺骨頭をとりまく関節面です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tuberosity-of-distal-phalanx-of-hand"
+      ],
+      "bone": "distal-phalanges-of-hand",
+      "together": [
+        "middle-phalanges-of-hand",
+        "proximal-phalanges-of-hand"
+      ],
+      "focus": [
+        "distal-phalanges-of-hand"
+      ],
+      "zoom": 0.8
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "回る骨",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "前腕を返すとき、大きく動く骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "橈骨"
+        },
+        {
+          "id": "b",
+          "label": "尺骨"
+        },
+        {
+          "id": "c",
+          "label": "上腕骨"
+        }
+      ],
+      "answer": "a",
+      "why": "尺骨はほとんど動かず、橈骨がまわりを回ります。",
+      "wrong": "尺骨は、上腕骨にしっかりはまっています。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "articular-circumference-of-ulna"
+      ],
+      "bone": "ulna",
+      "closeUp": [
+        "articular-circumference-of-ulna",
+        "head-of-ulna",
+        "ulnar-styloid-process"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [],
+      "checks": [
+        "name-acromial-angle",
+        "name-pronator-tuberosity",
+        "find-articular-circumference-of-ulna",
+        "name-tuberosity-of-distal-phalanx-of-hand"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩峰角は腕を測る点。回内筋粗面を引くと、橈骨が尺骨の関節環状面のまわりを回る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "acromial-angle"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-acromial-angle",
+      "kind": "locate",
+      "targetId": "acromial-angle",
+      "view": "backRight",
+      "practiceViews": [
+        "back",
+        "right"
+      ],
+      "closeUp": [
+        "acromial-angle",
+        "acromion",
+        "spine-of-scapula"
+      ],
+      "hint": "光っているのは、肩甲棘が肩峰へ曲がる角です。",
+      "feedback": "肩甲棘が肩峰へ曲がる角が、肩峰角です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "acromial-angle",
+        "pronator-tuberosity",
+        "articular-circumference-of-ulna"
+      ],
+      "confusions": {
+        "pronator-tuberosity": "回内筋粗面は、橈骨の外側の、中ほどの粗面です。光っているのは、肩甲棘が肩峰へ曲がる角です。",
+        "articular-circumference-of-ulna": "関節環状面は、尺骨頭をとりまく関節面です。光っているのは、肩甲棘が肩峰へ曲がる角です。"
+      },
+      "generic": "肩峰角は、肩甲棘が肩峰へ曲がる角です。"
+    },
+    {
+      "id": "name-pronator-tuberosity",
+      "kind": "locate",
+      "targetId": "pronator-tuberosity",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "bone": "radius",
+      "hint": "光っているのは、橈骨の外側の、中ほどの粗面です。",
+      "feedback": "橈骨の外側の、中ほどの粗面が、回内筋粗面です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "acromial-angle",
+        "pronator-tuberosity",
+        "articular-circumference-of-ulna"
+      ],
+      "confusions": {
+        "acromial-angle": "肩峰角は、肩甲棘が肩峰へ曲がる角です。光っているのは、橈骨の外側の、中ほどの粗面です。",
+        "articular-circumference-of-ulna": "関節環状面は、尺骨頭をとりまく関節面です。光っているのは、橈骨の外側の、中ほどの粗面です。"
+      },
+      "generic": "回内筋粗面は、橈骨の外側の、中ほどの粗面です。"
+    },
+    {
+      "id": "find-articular-circumference-of-ulna",
+      "kind": "point",
+      "targetId": "articular-circumference-of-ulna",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "bone": "ulna",
+      "closeUp": [
+        "articular-circumference-of-ulna",
+        "head-of-ulna",
+        "ulnar-styloid-process"
+      ],
+      "facing": true,
+      "hint": "さがすのは、尺骨頭をとりまく関節面です。",
+      "feedback": "尺骨頭をとりまく関節面が、関節環状面です。",
+      "generic": "関節環状面は、尺骨頭をとりまく関節面です。"
+    },
+    {
+      "id": "name-tuberosity-of-distal-phalanx-of-hand",
+      "kind": "locate",
+      "targetId": "tuberosity-of-distal-phalanx-of-hand",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "frontRight"
+      ],
+      "bone": "distal-phalanges-of-hand",
+      "hint": "光っているのは、末節骨の、先のふくらみです。",
+      "feedback": "末節骨の、先のふくらみが、末節骨粗面です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "tuberosity-of-distal-phalanx-of-hand",
+        "articular-circumference-of-ulna",
+        "pronator-tuberosity"
+      ],
+      "confusions": {
+        "articular-circumference-of-ulna": "関節環状面は、尺骨頭をとりまく関節面です。光っているのは、末節骨の、先のふくらみです。",
+        "pronator-tuberosity": "回内筋粗面は、橈骨の外側の、中ほどの粗面です。光っているのは、末節骨の、先のふくらみです。"
+      },
+      "generic": "末節骨粗面は、末節骨の、先のふくらみです。"
+    }
+  ]
+}

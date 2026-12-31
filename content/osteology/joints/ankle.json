@@ -1,0 +1,377 @@
+{
+  "id": "joint-ankle",
+  "primer": true,
+  "together": [
+    "tibia",
+    "fibula",
+    "calcaneus",
+    "navicular",
+    "anterior-talofibular-ligament",
+    "calcaneofibular-ligament",
+    "deltoid-ligament",
+    "anterior-tibiofibular-ligament"
+  ],
+  "revision": 1,
+  "boneId": "talus",
+  "title": "ねんざは、どこを傷める？",
+  "minutes": 7,
+  "summary": "前距腓靱帯・踵腓靱帯・三角靱帯・前脛腓靱帯",
+  "goal": "足首の靱帯の並びと、ねんざで傷みやすい所が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "talus",
+    "tibia",
+    "fibula",
+    "calcaneus",
+    "navicular",
+    "anterior-talofibular-ligament",
+    "calcaneofibular-ligament",
+    "deltoid-ligament",
+    "anterior-tibiofibular-ligament"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：腓側側副靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "tibial-collateral-ligament",
+          "label": "脛側側副靱帯"
+        }
+      ],
+      "answer": "fibular-collateral-ligament",
+      "why": "外側で腓骨へ行くので、腓側側副靱帯です。",
+      "wrong": "脛側側副靱帯は、内側で脛骨へ行きます。",
+      "view": "backRight",
+      "glow": [
+        "fibular-collateral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ],
+      "bone": "tibia",
+      "together": [
+        "femur",
+        "fibula",
+        "patella",
+        "tibial-collateral-ligament",
+        "fibular-collateral-ligament",
+        "patellar-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "ankle",
+      "kind": "shape",
+      "title": "足首の関節",
+      "cue": "脛骨と腓骨が、距骨を上からはさみます。「距腿関節」です。足首を上下に動かします。",
+      "words": [
+        "ankle-joint"
+      ],
+      "glow": [
+        "talus"
+      ],
+      "view": "front",
+      "memo": "はさむ2本と、はさまれる距骨です。",
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "anterior-talofibular-ligament",
+      "kind": "landmark",
+      "targetId": "anterior-talofibular-ligament",
+      "title": "前距腓靱帯",
+      "cue": "外くるぶしの前から距骨へ張るのが「前距腓靱帯」です。足首でいちばん切れやすい靱帯です。",
+      "memo": "距骨と腓骨を、前で結ぶ靱帯です。",
+      "glow": [
+        "anterior-talofibular-ligament"
+      ],
+      "view": "right",
+      "touch": "外くるぶしの、すぐ前の下を押しましょう。ねんざで痛む所です。",
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "calcaneofibular-ligament",
+      "kind": "landmark",
+      "targetId": "calcaneofibular-ligament",
+      "title": "踵腓靱帯",
+      "cue": "外くるぶしの先から、かかとへ下るのが「踵腓靱帯」です。",
+      "memo": "踵骨と腓骨を、結ぶ靱帯です。",
+      "glow": [
+        "calcaneofibular-ligament"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "q-anterior-talofibular-ligament",
+      "kind": "question",
+      "label": "前距腓靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足首を、外側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "anterior-talofibular-ligament",
+          "label": "前距腓靱帯"
+        }
+      ],
+      "answer": "anterior-talofibular-ligament",
+      "why": "前で距骨へ行くので、前距腓靱帯です。",
+      "wrong": "踵腓靱帯は、かかとの骨へ下ります。",
+      "view": "frontRight",
+      "glow": [
+        "anterior-talofibular-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "q-calcaneofibular-ligament",
+      "kind": "question",
+      "label": "踵腓靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足首を、外側の後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "anterior-talofibular-ligament",
+          "label": "前距腓靱帯"
+        }
+      ],
+      "answer": "calcaneofibular-ligament",
+      "why": "かかとの骨へ下るので、踵腓靱帯です。",
+      "wrong": "前距腓靱帯は、前の距骨へ行きます。",
+      "view": "backRight",
+      "glow": [
+        "calcaneofibular-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "f-sprain",
+      "kind": "question",
+      "label": "ねんざの向き",
+      "title": "考えてみよう",
+      "cue": "右足首を、外側から。",
+      "question": "ねんざが多いのは、足の裏が？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外を向くとき"
+        },
+        {
+          "id": "b",
+          "label": "内を向くとき"
+        }
+      ],
+      "answer": "b",
+      "why": "足の裏が内を向くと、外側の靱帯が引きのばされます。",
+      "wrong": "外くるぶしが低いので、外へは向きにくくなっています。",
+      "glow": [
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "deltoid-ligament",
+      "kind": "landmark",
+      "targetId": "deltoid-ligament",
+      "title": "三角靱帯",
+      "cue": "内くるぶしから扇のように広がるのが「三角靱帯」です。とても強い靱帯です。",
+      "memo": "三角の形に広がります。",
+      "glow": [
+        "deltoid-ligament"
+      ],
+      "view": "left",
+      "more": [
+        "強いので、靱帯より先に内くるぶしが折れることがあります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "anterior-tibiofibular-ligament",
+      "kind": "landmark",
+      "targetId": "anterior-tibiofibular-ligament",
+      "title": "前脛腓靱帯",
+      "cue": "脛骨と腓骨の下の端を、前で結ぶのが「前脛腓靱帯」です。",
+      "memo": "脛骨と腓骨だから、脛腓です。",
+      "glow": [
+        "anterior-tibiofibular-ligament"
+      ],
+      "view": "front",
+      "more": [
+        "後ろの靱帯と一緒に、距骨をはさむ幅を保ちます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "q-deltoid-ligament",
+      "kind": "question",
+      "label": "三角靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足首を、内側の後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tibiofibular-ligament",
+          "label": "前脛腓靱帯"
+        },
+        {
+          "id": "calcaneofibular-ligament",
+          "label": "踵腓靱帯"
+        },
+        {
+          "id": "deltoid-ligament",
+          "label": "三角靱帯"
+        }
+      ],
+      "answer": "deltoid-ligament",
+      "why": "内くるぶしから広がるので、三角靱帯です。",
+      "wrong": "踵腓靱帯は、外くるぶしから下ります。",
+      "view": "backLeft",
+      "glow": [
+        "deltoid-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "q-anterior-tibiofibular-ligament",
+      "kind": "question",
+      "label": "前脛腓靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右足首を、外側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tibiofibular-ligament",
+          "label": "前脛腓靱帯"
+        },
+        {
+          "id": "deltoid-ligament",
+          "label": "三角靱帯"
+        },
+        {
+          "id": "anterior-talofibular-ligament",
+          "label": "前距腓靱帯"
+        }
+      ],
+      "answer": "anterior-tibiofibular-ligament",
+      "why": "脛骨と腓骨を結ぶので、前脛腓靱帯です。",
+      "wrong": "前距腓靱帯は、腓骨から距骨へ行きます。",
+      "view": "frontRight",
+      "glow": [
+        "anterior-tibiofibular-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "f-strong",
+      "kind": "question",
+      "label": "強い側",
+      "title": "考えてみよう",
+      "cue": "右足首を、前から。",
+      "question": "足首で、靱帯が強いのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内側"
+        },
+        {
+          "id": "b",
+          "label": "外側"
+        }
+      ],
+      "answer": "a",
+      "why": "内側の三角靱帯は強く、外側の靱帯は弱めです。",
+      "wrong": "外側は3本に分かれ、前の1本がまず傷みます。",
+      "glow": [
+        "deltoid-ligament"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "外側は前距腓靱帯と踵腓靱帯、内側は強い三角靱帯。ねんざでは、外側の前がまず傷む。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "anterior-talofibular-ligament",
+        "calcaneofibular-ligament",
+        "deltoid-ligament",
+        "anterior-tibiofibular-ligament"
+      ],
+      "focus": [
+        "talus",
+        "deltoid-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

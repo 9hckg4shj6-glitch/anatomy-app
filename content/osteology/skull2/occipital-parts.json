@@ -1,0 +1,458 @@
+{
+  "id": "occipital-parts",
+  "revision": 1,
+  "boneId": "occipital-bone",
+  "title": "後頭骨の、3つの部分",
+  "minutes": 7,
+  "summary": "後頭鱗・外側部・底部・外後頭稜・十字隆起",
+  "goal": "後頭骨が大きな孔のまわりにどう並び、内側で脳をどう受けるかが分かる",
+  "targetIds": [
+    "squamous-part-of-occipital-bone",
+    "lateral-part-of-occipital-bone",
+    "basilar-part-of-occipital-bone",
+    "external-occipital-crest",
+    "cruciform-eminence"
+  ],
+  "contextIds": [
+    "occipital-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：眼窩板",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "perpendicular-plate-of-ethmoid",
+          "label": "垂直板"
+        },
+        {
+          "id": "orbital-plate-of-ethmoid",
+          "label": "眼窩板"
+        }
+      ],
+      "answer": "orbital-plate-of-ethmoid",
+      "why": "外側の、長方形のうすい板が、眼窩板です。",
+      "wrong": "垂直板は、まん中に、下がるうすい板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "orbital-plate-of-ethmoid"
+      ],
+      "bone": "ethmoid-bone"
+    },
+    {
+      "id": "squamous-part-of-occipital-bone",
+      "kind": "landmark",
+      "targetId": "squamous-part-of-occipital-bone",
+      "title": "目印1　後頭鱗",
+      "cue": "大きな孔の後ろの、広い板が「後頭鱗」です。後ろ頭の丸みをつくります。",
+      "memo": "「鱗」は、うろこ。うすく広い板です。",
+      "touch": "頭の後ろの、丸いふくらみに手を当てましょう。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "squamous-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "lateral-part-of-occipital-bone",
+      "kind": "landmark",
+      "targetId": "lateral-part-of-occipital-bone",
+      "title": "目印2　外側部",
+      "cue": "孔の左右が「外側部」です。環椎と向き合う後頭顆があります。",
+      "memo": "孔の、横の部分です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "lateral-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "q-squamous-part-of-occipital-bone",
+      "kind": "question",
+      "label": "後頭鱗",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-occipital-bone",
+          "label": "後頭鱗"
+        },
+        {
+          "id": "lateral-part-of-occipital-bone",
+          "label": "外側部"
+        }
+      ],
+      "answer": "squamous-part-of-occipital-bone",
+      "why": "孔の後ろの、広い板が、後頭鱗です。",
+      "wrong": "外側部は、大きな孔の、左右の部分です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "squamous-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "q-lateral-part-of-occipital-bone",
+      "kind": "question",
+      "label": "外側部",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-occipital-bone",
+          "label": "後頭鱗"
+        },
+        {
+          "id": "lateral-part-of-occipital-bone",
+          "label": "外側部"
+        }
+      ],
+      "answer": "lateral-part-of-occipital-bone",
+      "why": "大きな孔の、左右の部分が、外側部です。",
+      "wrong": "後頭鱗は、孔の後ろの、広い板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "lateral-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "basilar-part-of-occipital-bone",
+      "kind": "landmark",
+      "targetId": "basilar-part-of-occipital-bone",
+      "title": "目印3　底部",
+      "cue": "孔の前の、四角い板が「底部」です。前は蝶形骨とくっつきます。",
+      "memo": "頭の底の、まん中の板です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "basilar-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "孔を通るもの",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "3つの部分が囲む、大きな孔の中は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "食道"
+        },
+        {
+          "id": "b",
+          "label": "気管"
+        },
+        {
+          "id": "c",
+          "label": "脳から脊髄"
+        }
+      ],
+      "answer": "c",
+      "why": "大後頭孔で、脳の下の延髄が脊髄へ続きます。",
+      "wrong": "食道と気管は、背骨の前にあります。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "basilar-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "external-occipital-crest",
+      "kind": "landmark",
+      "targetId": "external-occipital-crest",
+      "title": "目印4　外後頭稜",
+      "cue": "後ろ頭のでっぱりから、孔へ下る低いすじが「外後頭稜」です。",
+      "memo": "うなじの靱帯が付く、まん中のすじです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "external-occipital-crest"
+      ]
+    },
+    {
+      "id": "q-basilar-part-of-occipital-bone",
+      "kind": "question",
+      "label": "底部",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-part-of-occipital-bone",
+          "label": "外側部"
+        },
+        {
+          "id": "basilar-part-of-occipital-bone",
+          "label": "底部"
+        },
+        {
+          "id": "external-occipital-crest",
+          "label": "外後頭稜"
+        }
+      ],
+      "answer": "basilar-part-of-occipital-bone",
+      "why": "大きな孔の前の、四角い板が、底部です。",
+      "wrong": "外後頭稜は、孔へ向かって下る、外のすじです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "basilar-part-of-occipital-bone"
+      ]
+    },
+    {
+      "id": "q-external-occipital-crest",
+      "kind": "question",
+      "label": "外後頭稜",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-part-of-occipital-bone",
+          "label": "外側部"
+        },
+        {
+          "id": "basilar-part-of-occipital-bone",
+          "label": "底部"
+        },
+        {
+          "id": "external-occipital-crest",
+          "label": "外後頭稜"
+        }
+      ],
+      "answer": "external-occipital-crest",
+      "why": "孔へ向かって下る、外のすじが、外後頭稜です。",
+      "wrong": "底部は、大きな孔の前の、四角い板です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "external-occipital-crest"
+      ]
+    },
+    {
+      "id": "cruciform-eminence",
+      "kind": "landmark",
+      "targetId": "cruciform-eminence",
+      "title": "目印5　十字隆起",
+      "cue": "後頭鱗の内側には、十字の高まりがあります。「十字隆起」です。",
+      "memo": "十字が、4つの部屋を分けます。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cruciform-eminence"
+      ]
+    },
+    {
+      "id": "q-cruciform-eminence",
+      "kind": "question",
+      "label": "十字隆起",
+      "title": "すぐに思い出す",
+      "cue": "前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "basilar-part-of-occipital-bone",
+          "label": "底部"
+        },
+        {
+          "id": "cruciform-eminence",
+          "label": "十字隆起"
+        },
+        {
+          "id": "external-occipital-crest",
+          "label": "外後頭稜"
+        }
+      ],
+      "answer": "cruciform-eminence",
+      "why": "内側の、十字の高まりが、十字隆起です。",
+      "wrong": "外後頭稜は、孔へ向かって下る、外のすじです。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "cruciform-eminence"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "下の2つの部屋",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "十字の下の、左右のくぼみに入るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "小脳"
+        },
+        {
+          "id": "b",
+          "label": "眼球"
+        },
+        {
+          "id": "c",
+          "label": "前頭葉"
+        }
+      ],
+      "answer": "a",
+      "why": "下の2つに小脳、上の2つに大脳の後頭葉が入ります。",
+      "wrong": "前頭葉は、ひたいの奥にあります。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "cruciform-eminence"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "find-squamous-part-of-occipital-bone",
+        "find-lateral-part-of-occipital-bone",
+        "find-basilar-part-of-occipital-bone",
+        "name-external-occipital-crest",
+        "find-cruciform-eminence"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "大きな孔のまわりに、後ろが後頭鱗、横が外側部、前が底部。内側の十字隆起が、脳の部屋を分ける。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "squamous-part-of-occipital-bone",
+        "lateral-part-of-occipital-bone",
+        "basilar-part-of-occipital-bone",
+        "external-occipital-crest",
+        "cruciform-eminence"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-squamous-part-of-occipital-bone",
+      "kind": "point",
+      "targetId": "squamous-part-of-occipital-bone",
+      "view": "back",
+      "practiceViews": [
+        "backRight",
+        "backLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、孔の後ろの、広い板です。",
+      "feedback": "孔の後ろの、広い板が、後頭鱗です。",
+      "confusions": {
+        "lateral-part-of-occipital-bone": "そこは外側部です。後頭鱗は、孔の後ろの、広い板です。",
+        "basilar-part-of-occipital-bone": "そこは底部です。後頭鱗は、孔の後ろの、広い板です。",
+        "external-occipital-crest": "そこは外後頭稜です。後頭鱗は、孔の後ろの、広い板です。",
+        "cruciform-eminence": "そこは十字隆起です。後頭鱗は、孔の後ろの、広い板です。"
+      },
+      "generic": "後頭鱗は、孔の後ろの、広い板です。"
+    },
+    {
+      "id": "find-lateral-part-of-occipital-bone",
+      "kind": "point",
+      "targetId": "lateral-part-of-occipital-bone",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、大きな孔の、左右の部分です。",
+      "feedback": "大きな孔の、左右の部分が、外側部です。",
+      "confusions": {
+        "squamous-part-of-occipital-bone": "そこは後頭鱗です。外側部は、大きな孔の、左右の部分です。",
+        "basilar-part-of-occipital-bone": "そこは底部です。外側部は、大きな孔の、左右の部分です。",
+        "external-occipital-crest": "そこは外後頭稜です。外側部は、大きな孔の、左右の部分です。",
+        "cruciform-eminence": "そこは十字隆起です。外側部は、大きな孔の、左右の部分です。"
+      },
+      "generic": "外側部は、大きな孔の、左右の部分です。"
+    },
+    {
+      "id": "find-basilar-part-of-occipital-bone",
+      "kind": "point",
+      "targetId": "basilar-part-of-occipital-bone",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、大きな孔の前の、四角い板です。",
+      "feedback": "大きな孔の前の、四角い板が、底部です。",
+      "confusions": {
+        "lateral-part-of-occipital-bone": "そこは外側部です。底部は、大きな孔の前の、四角い板です。",
+        "external-occipital-crest": "そこは外後頭稜です。底部は、大きな孔の前の、四角い板です。",
+        "squamous-part-of-occipital-bone": "そこは後頭鱗です。底部は、大きな孔の前の、四角い板です。",
+        "cruciform-eminence": "そこは十字隆起です。底部は、大きな孔の前の、四角い板です。"
+      },
+      "generic": "底部は、大きな孔の前の、四角い板です。"
+    },
+    {
+      "id": "name-external-occipital-crest",
+      "kind": "locate",
+      "targetId": "external-occipital-crest",
+      "view": "back",
+      "practiceViews": [
+        "below",
+        "backRight"
+      ],
+      "hint": "光っているのは、孔へ向かって下る、外のすじです。",
+      "feedback": "孔へ向かって下る、外のすじが、外後頭稜です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "external-occipital-crest",
+        "basilar-part-of-occipital-bone",
+        "cruciform-eminence"
+      ],
+      "confusions": {
+        "basilar-part-of-occipital-bone": "底部は、大きな孔の前の、四角い板です。光っているのは、孔へ向かって下る、外のすじです。",
+        "cruciform-eminence": "十字隆起は、内側の、十字の高まりです。光っているのは、孔へ向かって下る、外のすじです。"
+      },
+      "generic": "外後頭稜は、孔へ向かって下る、外のすじです。"
+    },
+    {
+      "id": "find-cruciform-eminence",
+      "kind": "point",
+      "targetId": "cruciform-eminence",
+      "view": "front",
+      "practiceViews": [
+        "above",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、内側の、十字の高まりです。",
+      "feedback": "内側の、十字の高まりが、十字隆起です。",
+      "confusions": {
+        "external-occipital-crest": "そこは外後頭稜です。十字隆起は、内側の、十字の高まりです。",
+        "basilar-part-of-occipital-bone": "そこは底部です。十字隆起は、内側の、十字の高まりです。",
+        "lateral-part-of-occipital-bone": "そこは外側部です。十字隆起は、内側の、十字の高まりです。",
+        "squamous-part-of-occipital-bone": "そこは後頭鱗です。十字隆起は、内側の、十字の高まりです。"
+      },
+      "generic": "十字隆起は、内側の、十字の高まりです。"
+    }
+  ]
+}

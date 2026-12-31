@@ -1,0 +1,570 @@
+{
+  "id": "palate-bones",
+  "bones": [
+    "maxilla",
+    "palatine-bone"
+  ],
+  "look": {
+    "bone": "skull",
+    "hide": [
+      "mandible",
+      "hyoid-bone"
+    ]
+  },
+  "revision": 1,
+  "boneId": "skull",
+  "title": "口の天井をつくる、4枚の板",
+  "minutes": 6,
+  "summary": "口蓋突起・水平板・2本の縫合・後鼻棘",
+  "goal": "口の天井がどの骨でできていて、どこが割れることがあるかが分かる",
+  "targetIds": [
+    "palatine-process-of-maxilla",
+    "horizontal-plate-of-palatine-bone",
+    "median-palatine-suture",
+    "transverse-palatine-suture",
+    "posterior-nasal-spine"
+  ],
+  "contextIds": [
+    "skull",
+    "maxilla",
+    "palatine-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：前頭突起",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-maxilla",
+          "label": "上顎骨体"
+        },
+        {
+          "id": "frontal-process-of-maxilla",
+          "label": "前頭突起"
+        }
+      ],
+      "answer": "frontal-process-of-maxilla",
+      "why": "鼻の横を、上へのびる突起が、前頭突起です。",
+      "wrong": "上顎骨体は、上顎骨の、まん中の部分です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "frontal-process-of-maxilla"
+      ],
+      "bone": "maxilla",
+      "look": null
+    },
+    {
+      "id": "palatine-process-of-maxilla",
+      "kind": "landmark",
+      "targetId": "palatine-process-of-maxilla",
+      "title": "目印1　口蓋突起",
+      "cue": "頭の底を、下から見ます。口の天井の前の大部分が、上顎骨の「口蓋突起」です。",
+      "memo": "左右の板が、まん中で合わさります。",
+      "touch": "舌先で、口の天井をさわりましょう。かたい所が骨です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "palatine-process-of-maxilla"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "horizontal-plate-of-palatine-bone",
+      "kind": "landmark",
+      "targetId": "horizontal-plate-of-palatine-bone",
+      "title": "目印2　水平板",
+      "cue": "後ろの小さな板が、口蓋骨の「水平板」です。",
+      "memo": "前の3分の2が上顎骨、後ろの3分の1が口蓋骨です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "horizontal-plate-of-palatine-bone"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-palatine-process-of-maxilla",
+      "kind": "question",
+      "label": "口蓋突起",
+      "title": "すぐに思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "palatine-process-of-maxilla",
+          "label": "口蓋突起"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        }
+      ],
+      "answer": "palatine-process-of-maxilla",
+      "why": "口の天井の、前の板が、口蓋突起です。",
+      "wrong": "水平板は、口の天井の、後ろの板です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "palatine-process-of-maxilla"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-horizontal-plate-of-palatine-bone",
+      "kind": "question",
+      "label": "水平板",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "palatine-process-of-maxilla",
+          "label": "口蓋突起"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        }
+      ],
+      "answer": "horizontal-plate-of-palatine-bone",
+      "why": "口の天井の、後ろの板が、水平板です。",
+      "wrong": "口蓋突起は、口の天井の、前の板です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "horizontal-plate-of-palatine-bone"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "median-palatine-suture",
+      "kind": "landmark",
+      "targetId": "median-palatine-suture",
+      "title": "目印3　正中口蓋縫合",
+      "cue": "まん中を前後に走るつなぎ目が「正中口蓋縫合」です。",
+      "memo": "左と右の板の、境の線です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "median-palatine-suture"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "transverse-palatine-suture",
+      "kind": "landmark",
+      "targetId": "transverse-palatine-suture",
+      "title": "目印4　横口蓋縫合",
+      "cue": "左右に横切るつなぎ目が「横口蓋縫合」です。",
+      "memo": "前の板と後ろの板の、境の線です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "transverse-palatine-suture"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-median-palatine-suture",
+      "kind": "question",
+      "label": "正中口蓋縫合",
+      "title": "すぐに思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "median-palatine-suture",
+          "label": "正中口蓋縫合"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        },
+        {
+          "id": "transverse-palatine-suture",
+          "label": "横口蓋縫合"
+        }
+      ],
+      "answer": "median-palatine-suture",
+      "why": "口の天井の、まん中の縦の線が、正中口蓋縫合です。",
+      "wrong": "横口蓋縫合は、口の天井を、横に切る線です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "median-palatine-suture"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-transverse-palatine-suture",
+      "kind": "question",
+      "label": "横口蓋縫合",
+      "title": "もう1つ思い出す",
+      "cue": "後ろの下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        },
+        {
+          "id": "transverse-palatine-suture",
+          "label": "横口蓋縫合"
+        },
+        {
+          "id": "median-palatine-suture",
+          "label": "正中口蓋縫合"
+        }
+      ],
+      "answer": "transverse-palatine-suture",
+      "why": "口の天井を、横に切る線が、横口蓋縫合です。",
+      "wrong": "正中口蓋縫合は、口の天井の、まん中の縦の線です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "transverse-palatine-suture"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "f-8",
+      "kind": "question",
+      "label": "口蓋裂",
+      "title": "考えてみよう",
+      "cue": "真下から見ています。",
+      "question": "左右の板が合わさらずに生まれると？",
+      "options": [
+        {
+          "id": "a",
+          "label": "顎関節症"
+        },
+        {
+          "id": "b",
+          "label": "口蓋裂"
+        },
+        {
+          "id": "c",
+          "label": "虫歯"
+        }
+      ],
+      "answer": "b",
+      "why": "口と鼻がつながったままになり、口蓋裂といいます。",
+      "wrong": "左右の板は、お母さんのおなかの中で合わさります。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "median-palatine-suture"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "posterior-nasal-spine",
+      "kind": "landmark",
+      "targetId": "posterior-nasal-spine",
+      "title": "目印5　後鼻棘",
+      "cue": "後ろのふちのまん中の、小さなとげが「後鼻棘」です。のどちんこの筋が付きます。",
+      "memo": "鼻の床の、いちばん後ろのとげです。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "posterior-nasal-spine"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "q-posterior-nasal-spine",
+      "kind": "question",
+      "label": "後鼻棘",
+      "title": "すぐに思い出す",
+      "cue": "真下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "median-palatine-suture",
+          "label": "正中口蓋縫合"
+        },
+        {
+          "id": "posterior-nasal-spine",
+          "label": "後鼻棘"
+        },
+        {
+          "id": "transverse-palatine-suture",
+          "label": "横口蓋縫合"
+        }
+      ],
+      "answer": "posterior-nasal-spine",
+      "why": "天井の後ろのふちの、小さなとげが、後鼻棘です。",
+      "wrong": "横口蓋縫合は、口の天井を、横に切る線です。",
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "posterior-nasal-spine"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "glow": [],
+      "checks": [
+        "find-palatine-process-of-maxilla",
+        "find-horizontal-plate-of-palatine-bone",
+        "find-median-palatine-suture",
+        "find-transverse-palatine-suture",
+        "find-posterior-nasal-spine"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "口の天井は、前が上顎骨の口蓋突起、後ろが口蓋骨の水平板。縦と横の縫合でつながる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "palate",
+      "glow": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-palatine-process-of-maxilla",
+      "kind": "point",
+      "targetId": "palatine-process-of-maxilla",
+      "view": "palate",
+      "practiceViews": [
+        "underBack",
+        "below"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井の、前の板です。",
+      "feedback": "口の天井の、前の板が、口蓋突起です。",
+      "confusions": {
+        "horizontal-plate-of-palatine-bone": "そこは水平板です。口蓋突起は、口の天井の、前の板です。",
+        "median-palatine-suture": "そこは正中口蓋縫合です。口蓋突起は、口の天井の、前の板です。",
+        "transverse-palatine-suture": "そこは横口蓋縫合です。口蓋突起は、口の天井の、前の板です。",
+        "posterior-nasal-spine": "そこは後鼻棘です。口蓋突起は、口の天井の、前の板です。"
+      },
+      "generic": "口蓋突起は、口の天井の、前の板です。"
+    },
+    {
+      "id": "find-horizontal-plate-of-palatine-bone",
+      "kind": "point",
+      "targetId": "horizontal-plate-of-palatine-bone",
+      "view": "palate",
+      "practiceViews": [
+        "underBack",
+        "below"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井の、後ろの板です。",
+      "feedback": "口の天井の、後ろの板が、水平板です。",
+      "confusions": {
+        "palatine-process-of-maxilla": "そこは口蓋突起です。水平板は、口の天井の、後ろの板です。",
+        "median-palatine-suture": "そこは正中口蓋縫合です。水平板は、口の天井の、後ろの板です。",
+        "transverse-palatine-suture": "そこは横口蓋縫合です。水平板は、口の天井の、後ろの板です。",
+        "posterior-nasal-spine": "そこは後鼻棘です。水平板は、口の天井の、後ろの板です。"
+      },
+      "generic": "水平板は、口の天井の、後ろの板です。"
+    },
+    {
+      "id": "find-median-palatine-suture",
+      "kind": "point",
+      "targetId": "median-palatine-suture",
+      "view": "palate",
+      "practiceViews": [
+        "underBack",
+        "below"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井の、まん中の縦の線です。",
+      "feedback": "口の天井の、まん中の縦の線が、正中口蓋縫合です。",
+      "confusions": {
+        "horizontal-plate-of-palatine-bone": "そこは水平板です。正中口蓋縫合は、口の天井の、まん中の縦の線です。",
+        "transverse-palatine-suture": "そこは横口蓋縫合です。正中口蓋縫合は、口の天井の、まん中の縦の線です。",
+        "palatine-process-of-maxilla": "そこは口蓋突起です。正中口蓋縫合は、口の天井の、まん中の縦の線です。",
+        "posterior-nasal-spine": "そこは後鼻棘です。正中口蓋縫合は、口の天井の、まん中の縦の線です。"
+      },
+      "generic": "正中口蓋縫合は、口の天井の、まん中の縦の線です。"
+    },
+    {
+      "id": "find-transverse-palatine-suture",
+      "kind": "point",
+      "targetId": "transverse-palatine-suture",
+      "view": "palate",
+      "practiceViews": [
+        "underBack",
+        "below"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、口の天井を、横に切る線です。",
+      "feedback": "口の天井を、横に切る線が、横口蓋縫合です。",
+      "confusions": {
+        "median-palatine-suture": "そこは正中口蓋縫合です。横口蓋縫合は、口の天井を、横に切る線です。",
+        "posterior-nasal-spine": "そこは後鼻棘です。横口蓋縫合は、口の天井を、横に切る線です。",
+        "horizontal-plate-of-palatine-bone": "そこは水平板です。横口蓋縫合は、口の天井を、横に切る線です。",
+        "palatine-process-of-maxilla": "そこは口蓋突起です。横口蓋縫合は、口の天井を、横に切る線です。"
+      },
+      "generic": "横口蓋縫合は、口の天井を、横に切る線です。"
+    },
+    {
+      "id": "find-posterior-nasal-spine",
+      "kind": "point",
+      "targetId": "posterior-nasal-spine",
+      "view": "underBack",
+      "practiceViews": [
+        "palate",
+        "back"
+      ],
+      "bone": "skull",
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "facing": true,
+      "hint": "さがすのは、天井の後ろのふちの、小さなとげです。",
+      "feedback": "天井の後ろのふちの、小さなとげが、後鼻棘です。",
+      "confusions": {
+        "transverse-palatine-suture": "そこは横口蓋縫合です。後鼻棘は、天井の後ろのふちの、小さなとげです。",
+        "median-palatine-suture": "そこは正中口蓋縫合です。後鼻棘は、天井の後ろのふちの、小さなとげです。",
+        "horizontal-plate-of-palatine-bone": "そこは水平板です。後鼻棘は、天井の後ろのふちの、小さなとげです。",
+        "palatine-process-of-maxilla": "そこは口蓋突起です。後鼻棘は、天井の後ろのふちの、小さなとげです。"
+      },
+      "generic": "後鼻棘は、天井の後ろのふちの、小さなとげです。"
+    }
+  ]
+}

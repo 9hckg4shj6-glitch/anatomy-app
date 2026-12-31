@@ -1,5 +1,5 @@
 import { extentOf } from "../areas";
-import { pins, systemById } from "../content";
+import { pins, systemById, termById } from "../content";
 import type { Vec3 } from "../landmarks";
 import { VIEW_DIRECTIONS } from "../point-views";
 import type { AppContext } from "../ui/context";
@@ -51,6 +51,8 @@ export interface StageState {
   cut?: BoneCut | null;
   /** 骨の集まりから外す所（書かなければレッスンの look。null なら外さない） */
   look?: BoneLook | null;
+  /** この骨だけの範囲で、一緒に見せる語（書かなければレッスンの together。関節の相手の骨と靱帯） */
+  together?: string[];
 }
 
 /**
@@ -179,11 +181,16 @@ export interface OsteologyStage {
 /**
  * boneId の骨を見せる3D（state.bone で節ごとに替えられる）。neighbors は周囲の骨（周囲の範囲でふだんの色で見せる骨）。
  * look はレッスンの「じゃまな所を外す」見せ方（頭蓋冠・下顎骨）。その骨を「この骨だけ」で見せる間、いつも同じように外す
+ * together はレッスンの「一緒に見せる語」（関節の相手の骨と靱帯）。boneId を「この骨だけ」で見せる間、いつも添える
  */
-export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[], lessonLook: BoneLook | null = null): OsteologyStage {
+export function osteologyStage(ctx: AppContext, boneId: string, neighbors: string[], lessonLook: BoneLook | null = null, lessonTogether: string[] = []): OsteologyStage {
   const { viewer } = ctx;
   let generation = 0;
   let shown: StageState | null = null;
+
+  /** この骨だけの範囲で、一緒に見せる語（節に書けばそれ。書かなければ、レッスンの骨を見せる間はレッスンのもの） */
+  const companions = (state: StageState): string[] =>
+    state.scope !== "single" ? [] : state.together ?? ((state.bone ?? boneId) === boneId ? lessonTogether : []);
 
   const camera = (state: StageState, parts: string[]) => {
     const from = [...(isStepOnlyView(state.view) ? STEP_VIEWS[state.view] : VIEW_DIRECTIONS[state.view])] as Vec3;
@@ -198,7 +205,8 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
       frame(near.center, near.radius);
       return;
     }
-    const focus = state.scope !== "single" && state.focus?.length ? focusSphere(ctx.index.terms, state.focus, state.side !== "right") : null;
+    const joined = companions(state).length > 0;
+    const focus = (state.scope !== "single" || joined) && state.focus?.length ? focusSphere(ctx.index.terms, state.focus, !joined && state.side !== "right") : null;
     if (focus) {
       frame(focus.center, focus.radius * (state.zoom ?? 1));
       return;
@@ -224,7 +232,10 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
   const apply = async (state: StageState, moveCamera = true): Promise<ApplyResult> => {
     const mine = ++generation;
     viewer.teethAsJaw = true;
-    await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: ["skeletal"] });
+    const beside = companions(state);
+    // 靱帯・半月は関節の系統の部品（骨だけの節では読み込まない）
+    const joints = beside.some((id) => termById.get(id)?.system === "joints");
+    await viewer.show(state.scope === "whole" ? { systems: ["skeletal"], body: true } : { systems: joints ? ["skeletal", "joints"] : ["skeletal"] });
     if (mine !== generation || ctx.signal.aborted) return "stale";
     const main = state.bone ?? boneId;
     const wanted = state.look !== undefined ? state.look : lessonLook;
@@ -236,7 +247,7 @@ export function osteologyStage(ctx: AppContext, boneId: string, neighbors: strin
     // 切って中を見せるのは、この骨だけの範囲で（全身で切ると、ほかの骨の切り口も出る）
     const cut = state.scope === "single" ? state.cut ?? (look?.cut ? { ...look.cut, show: [] } : null) : null;
     const inside = cut ? cut.show.flatMap((id) => rightParts(ctx, id)) : [];
-    viewer.setVisibleParts(state.scope === "single" ? [...bone, ...overlay, ...inside] : null);
+    viewer.setVisibleParts(state.scope === "single" ? [...bone, ...beside.flatMap((id) => shownParts(ctx, id)), ...overlay, ...inside] : null);
     viewer.setSection(cut ? { axis: "z", at: cut.at, keep: 1, normal: cut.normal } : null);
     if (state.reveal) {
       viewer.reveal(state.reveal.correct, state.reveal.wrong, !!state.reveal.isolate, state.reveal.tap);

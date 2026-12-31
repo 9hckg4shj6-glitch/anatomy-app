@@ -1,0 +1,397 @@
+{
+  "id": "joint-hip",
+  "primer": true,
+  "together": [
+    "femur",
+    "iliofemoral-ligament",
+    "pubofemoral-ligament",
+    "ischiofemoral-ligament"
+  ],
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "はずれにくい、股の関節",
+  "minutes": 7,
+  "summary": "関節唇・大腿骨頭靱帯・腸骨大腿靱帯",
+  "goal": "股関節が、肩より動かないかわりに丈夫なわけが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "hip-bone",
+    "femur",
+    "iliofemoral-ligament",
+    "pubofemoral-ligament",
+    "ischiofemoral-ligament",
+    "acetabular-labrum",
+    "ligament-of-head-of-femur"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後仙腸靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-sacro-iliac-ligament",
+          "label": "後仙腸靱帯"
+        },
+        {
+          "id": "pubic-symphysis",
+          "label": "恥骨結合"
+        }
+      ],
+      "answer": "posterior-sacro-iliac-ligament",
+      "why": "仙骨と腸骨を後ろでつなぐ、後仙腸靱帯です。",
+      "wrong": "恥骨結合は、骨盤の前にあります。",
+      "view": "backRight",
+      "glow": [
+        "posterior-sacro-iliac-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "pelvis"
+      ],
+      "bone": "pelvis",
+      "together": [
+        "pubic-symphysis",
+        "sacrospinous-ligament",
+        "sacrotuberous-ligament",
+        "posterior-sacro-iliac-ligament",
+        "obturator-membrane"
+      ]
+    },
+    {
+      "id": "hip",
+      "kind": "shape",
+      "title": "股関節",
+      "cue": "寛骨の深いくぼみに、大腿骨の丸い頭がはまります。「股関節」です。体重を支えます。",
+      "words": [
+        "hip-joint"
+      ],
+      "glow": [
+        "femur"
+      ],
+      "memo": "肩は浅いくぼみ、股は深いくぼみです。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "acetabular-labrum",
+      "kind": "landmark",
+      "targetId": "acetabular-labrum",
+      "title": "関節唇",
+      "cue": "大腿骨を外して見ます。くぼみのふちの、軟骨の輪が「関節唇」です。",
+      "memo": "肩と同じく、ふちを囲んで深くします。",
+      "glow": [
+        "acetabular-labrum"
+      ],
+      "view": "right",
+      "together": [
+        "acetabular-labrum",
+        "ligament-of-head-of-femur"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "ligament-of-head-of-femur",
+      "kind": "landmark",
+      "targetId": "ligament-of-head-of-femur",
+      "title": "大腿骨頭靱帯",
+      "cue": "くぼみの底からは、短い靱帯が出ます。「大腿骨頭靱帯」です。",
+      "memo": "大腿骨頭のへこみに、つながります。",
+      "glow": [
+        "ligament-of-head-of-femur"
+      ],
+      "view": "right",
+      "together": [
+        "acetabular-labrum",
+        "ligament-of-head-of-femur"
+      ],
+      "more": [
+        "支える力は弱く、中を細い動脈が通ります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "q-acetabular-labrum",
+      "kind": "question",
+      "label": "関節唇",
+      "title": "すぐに思い出す",
+      "cue": "大腿骨を外しています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ligament-of-head-of-femur",
+          "label": "大腿骨頭靱帯"
+        },
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "acetabular-labrum",
+      "why": "くぼみのふちの輪が、関節唇です。",
+      "wrong": "大腿骨頭靱帯は、くぼみの底から出ます。",
+      "view": "frontRight",
+      "glow": [
+        "acetabular-labrum"
+      ],
+      "together": [
+        "acetabular-labrum",
+        "ligament-of-head-of-femur"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "q-ligament-of-head-of-femur",
+      "kind": "question",
+      "label": "大腿骨頭靱帯",
+      "title": "すぐに思い出す",
+      "cue": "大腿骨を外しています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ligament-of-head-of-femur",
+          "label": "大腿骨頭靱帯"
+        },
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "ligament-of-head-of-femur",
+      "why": "くぼみの底から出るのが、大腿骨頭靱帯です。",
+      "wrong": "関節唇は、くぼみのふちの輪です。",
+      "view": "right",
+      "glow": [
+        "ligament-of-head-of-femur"
+      ],
+      "together": [
+        "acetabular-labrum",
+        "ligament-of-head-of-femur"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "iliofemoral-ligament",
+      "kind": "landmark",
+      "targetId": "iliofemoral-ligament",
+      "title": "腸骨大腿靱帯",
+      "cue": "関節の前の、体でいちばん強い靱帯が「腸骨大腿靱帯」です。",
+      "memo": "腸骨から大腿骨へ、逆Y字に張ります。",
+      "glow": [
+        "iliofemoral-ligament"
+      ],
+      "view": "front",
+      "more": [
+        "立っているとき、体が後ろへ倒れるのを止めます。"
+      ],
+      "touch": "立って、腰を前へつき出しましょう。止まる所で、この靱帯が張ります。",
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "pubofemoral-ligament",
+      "kind": "landmark",
+      "targetId": "pubofemoral-ligament",
+      "title": "恥骨大腿靱帯",
+      "cue": "前の下にあるのが「恥骨大腿靱帯」です。",
+      "memo": "恥骨から、大腿骨へ張ります。",
+      "glow": [
+        "pubofemoral-ligament"
+      ],
+      "view": "front",
+      "more": [
+        "脚を外へ開きすぎるのを止めます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "ischiofemoral-ligament",
+      "kind": "landmark",
+      "targetId": "ischiofemoral-ligament",
+      "title": "坐骨大腿靱帯",
+      "cue": "後ろにあるのが「坐骨大腿靱帯」です。",
+      "memo": "坐骨から、大腿骨へ張ります。",
+      "glow": [
+        "ischiofemoral-ligament"
+      ],
+      "view": "back",
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "q-iliofemoral-ligament",
+      "kind": "question",
+      "label": "腸骨大腿靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の股を、右前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pubofemoral-ligament",
+          "label": "恥骨大腿靱帯"
+        },
+        {
+          "id": "iliofemoral-ligament",
+          "label": "腸骨大腿靱帯"
+        },
+        {
+          "id": "ischiofemoral-ligament",
+          "label": "坐骨大腿靱帯"
+        }
+      ],
+      "answer": "iliofemoral-ligament",
+      "why": "前の上にある、いちばん強い、腸骨大腿靱帯です。",
+      "wrong": "坐骨大腿靱帯は、関節の後ろにあります。",
+      "view": "frontRight",
+      "glow": [
+        "iliofemoral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "q-pubofemoral-ligament",
+      "kind": "question",
+      "label": "恥骨大腿靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の股を、内側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "pubofemoral-ligament",
+          "label": "恥骨大腿靱帯"
+        },
+        {
+          "id": "ischiofemoral-ligament",
+          "label": "坐骨大腿靱帯"
+        },
+        {
+          "id": "iliofemoral-ligament",
+          "label": "腸骨大腿靱帯"
+        }
+      ],
+      "answer": "pubofemoral-ligament",
+      "why": "前の下にあるので、恥骨大腿靱帯です。",
+      "wrong": "腸骨大腿靱帯は、もっと上にあります。",
+      "view": "frontLeft",
+      "glow": [
+        "pubofemoral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "q-ischiofemoral-ligament",
+      "kind": "question",
+      "label": "坐骨大腿靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の股を、外側の後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "iliofemoral-ligament",
+          "label": "腸骨大腿靱帯"
+        },
+        {
+          "id": "pubofemoral-ligament",
+          "label": "恥骨大腿靱帯"
+        },
+        {
+          "id": "ischiofemoral-ligament",
+          "label": "坐骨大腿靱帯"
+        }
+      ],
+      "answer": "ischiofemoral-ligament",
+      "why": "関節の後ろにあるので、坐骨大腿靱帯です。",
+      "wrong": "腸骨大腿靱帯は、関節の前にあります。",
+      "view": "backRight",
+      "glow": [
+        "ischiofemoral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "f-compare",
+      "kind": "question",
+      "label": "肩とのちがい",
+      "title": "考えてみよう",
+      "cue": "右の股を、前から。",
+      "question": "肩とくらべて、股の関節は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "よく動く"
+        },
+        {
+          "id": "b",
+          "label": "はずれにくい"
+        },
+        {
+          "id": "c",
+          "label": "くぼみが浅い"
+        }
+      ],
+      "answer": "b",
+      "why": "深いくぼみと強い靱帯で、体重を支えます。",
+      "wrong": "よく動いて、くぼみが浅いのは肩です。",
+      "glow": [
+        "femur",
+        "hip-bone"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "hip-joint"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "股関節は、深いくぼみと3本の靱帯で丈夫。前の腸骨大腿靱帯が、いちばん強い。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "iliofemoral-ligament",
+        "pubofemoral-ligament",
+        "ischiofemoral-ligament"
+      ],
+      "focus": [
+        "hip-joint"
+      ]
+    }
+  ],
+  "checks": []
+}

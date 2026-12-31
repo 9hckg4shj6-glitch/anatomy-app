@@ -1,0 +1,401 @@
+{
+  "id": "ethmoid-parts",
+  "revision": 1,
+  "boneId": "ethmoid-bone",
+  "title": "鼻の奥の、うすい骨の板",
+  "minutes": 7,
+  "summary": "垂直板・眼窩板・中鼻甲介・上鼻甲介",
+  "goal": "篩骨が、鼻のしきり・眼の壁・鼻の中のひだをつくることが分かる",
+  "targetIds": [
+    "perpendicular-plate-of-ethmoid",
+    "orbital-plate-of-ethmoid",
+    "middle-nasal-concha",
+    "superior-nasal-concha"
+  ],
+  "contextIds": [
+    "ethmoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：水平板",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "palatine-process-of-maxilla",
+          "label": "口蓋突起"
+        },
+        {
+          "id": "horizontal-plate-of-palatine-bone",
+          "label": "水平板"
+        }
+      ],
+      "answer": "horizontal-plate-of-palatine-bone",
+      "why": "口の天井の、後ろの板が、水平板です。",
+      "wrong": "口蓋突起は、口の天井の、前の板です。",
+      "scope": "single",
+      "view": "underBack",
+      "glow": [
+        "horizontal-plate-of-palatine-bone"
+      ],
+      "closeUp": [
+        "palatine-process-of-maxilla",
+        "horizontal-plate-of-palatine-bone",
+        "median-palatine-suture",
+        "transverse-palatine-suture",
+        "posterior-nasal-spine"
+      ],
+      "bone": "skull",
+      "look": {
+        "bone": "skull",
+        "hide": [
+          "mandible",
+          "hyoid-bone"
+        ]
+      }
+    },
+    {
+      "id": "perpendicular-plate-of-ethmoid",
+      "kind": "landmark",
+      "targetId": "perpendicular-plate-of-ethmoid",
+      "title": "目印1　垂直板",
+      "cue": "篩骨だけを取り出しました。まん中に下がるうすい板が「垂直板」です。",
+      "memo": "左右の鼻を分ける、しきりの上の部分です。",
+      "more": [
+        "後ろと下は鋤骨、前は軟骨とつながって、鼻のしきりになります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "perpendicular-plate-of-ethmoid"
+      ]
+    },
+    {
+      "id": "orbital-plate-of-ethmoid",
+      "kind": "landmark",
+      "targetId": "orbital-plate-of-ethmoid",
+      "title": "目印2　眼窩板",
+      "cue": "外側の、長方形のうすい板が「眼窩板」です。眼のくぼみの、内側の壁です。",
+      "memo": "眼窩に面しているから、眼窩板です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "orbital-plate-of-ethmoid"
+      ]
+    },
+    {
+      "id": "q-perpendicular-plate-of-ethmoid",
+      "kind": "question",
+      "label": "垂直板",
+      "title": "すぐに思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "perpendicular-plate-of-ethmoid",
+          "label": "垂直板"
+        },
+        {
+          "id": "orbital-plate-of-ethmoid",
+          "label": "眼窩板"
+        }
+      ],
+      "answer": "perpendicular-plate-of-ethmoid",
+      "why": "まん中に、下がるうすい板が、垂直板です。",
+      "wrong": "眼窩板は、外側の、長方形のうすい板です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "perpendicular-plate-of-ethmoid"
+      ]
+    },
+    {
+      "id": "q-orbital-plate-of-ethmoid",
+      "kind": "question",
+      "label": "眼窩板",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "perpendicular-plate-of-ethmoid",
+          "label": "垂直板"
+        },
+        {
+          "id": "orbital-plate-of-ethmoid",
+          "label": "眼窩板"
+        }
+      ],
+      "answer": "orbital-plate-of-ethmoid",
+      "why": "外側の、長方形のうすい板が、眼窩板です。",
+      "wrong": "垂直板は、まん中に、下がるうすい板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "orbital-plate-of-ethmoid"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "うすい壁",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "眼を強く打って、折れやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "眼窩のふち"
+        },
+        {
+          "id": "b",
+          "label": "ひたいの骨"
+        },
+        {
+          "id": "c",
+          "label": "眼窩の内と下"
+        }
+      ],
+      "answer": "c",
+      "why": "内側と下の壁はうすく、力がかかると割れることがあります。",
+      "wrong": "眼窩のふちは厚く、眼を守っています。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "orbital-plate-of-ethmoid"
+      ]
+    },
+    {
+      "id": "middle-nasal-concha",
+      "kind": "landmark",
+      "targetId": "middle-nasal-concha",
+      "title": "目印3　中鼻甲介",
+      "cue": "下へたれる、大きなひだが「中鼻甲介」です。",
+      "memo": "「甲介」は、貝がら。まるまった形です。",
+      "more": [
+        "下鼻甲介は別の骨ですが、中と上の鼻甲介は篩骨の一部です。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "middle-nasal-concha"
+      ]
+    },
+    {
+      "id": "superior-nasal-concha",
+      "kind": "landmark",
+      "targetId": "superior-nasal-concha",
+      "title": "目印4　上鼻甲介",
+      "cue": "その後ろ上の、小さなひだが「上鼻甲介」です。",
+      "memo": "においを感じる所の、すぐそばです。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "superior-nasal-concha"
+      ]
+    },
+    {
+      "id": "q-middle-nasal-concha",
+      "kind": "question",
+      "label": "中鼻甲介",
+      "title": "すぐに思い出す",
+      "cue": "左から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "orbital-plate-of-ethmoid",
+          "label": "眼窩板"
+        },
+        {
+          "id": "middle-nasal-concha",
+          "label": "中鼻甲介"
+        },
+        {
+          "id": "superior-nasal-concha",
+          "label": "上鼻甲介"
+        }
+      ],
+      "answer": "middle-nasal-concha",
+      "why": "下へたれる、大きなひだが、中鼻甲介です。",
+      "wrong": "上鼻甲介は、後ろの上の、小さなひだです。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "middle-nasal-concha"
+      ]
+    },
+    {
+      "id": "q-superior-nasal-concha",
+      "kind": "question",
+      "label": "上鼻甲介",
+      "title": "もう1つ思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "orbital-plate-of-ethmoid",
+          "label": "眼窩板"
+        },
+        {
+          "id": "middle-nasal-concha",
+          "label": "中鼻甲介"
+        },
+        {
+          "id": "superior-nasal-concha",
+          "label": "上鼻甲介"
+        }
+      ],
+      "answer": "superior-nasal-concha",
+      "why": "後ろの上の、小さなひだが、上鼻甲介です。",
+      "wrong": "中鼻甲介は、下へたれる、大きなひだです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "superior-nasal-concha"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "ひだの役目",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "鼻の中のひだは、何に役立つ？",
+      "options": [
+        {
+          "id": "a",
+          "label": "空気を温める"
+        },
+        {
+          "id": "b",
+          "label": "音を伝える"
+        },
+        {
+          "id": "c",
+          "label": "血をつくる"
+        }
+      ],
+      "answer": "a",
+      "why": "粘膜の面積が広がり、空気が温まってしめります。",
+      "wrong": "音を伝えるのは、耳の小さな骨です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "middle-nasal-concha"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-perpendicular-plate-of-ethmoid",
+        "find-orbital-plate-of-ethmoid",
+        "find-middle-nasal-concha",
+        "find-superior-nasal-concha"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "篩骨は、垂直板が鼻のしきり、眼窩板が眼の内側の壁、中と上の鼻甲介が鼻の中のひだ。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "perpendicular-plate-of-ethmoid",
+        "orbital-plate-of-ethmoid",
+        "middle-nasal-concha",
+        "superior-nasal-concha"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-perpendicular-plate-of-ethmoid",
+      "kind": "point",
+      "targetId": "perpendicular-plate-of-ethmoid",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontLeft"
+      ],
+      "hint": "さがすのは、まん中に、下がるうすい板です。",
+      "feedback": "まん中に、下がるうすい板が、垂直板です。",
+      "confusions": {
+        "orbital-plate-of-ethmoid": "そこは眼窩板です。垂直板は、まん中に、下がるうすい板です。",
+        "middle-nasal-concha": "そこは中鼻甲介です。垂直板は、まん中に、下がるうすい板です。",
+        "superior-nasal-concha": "そこは上鼻甲介です。垂直板は、まん中に、下がるうすい板です。"
+      },
+      "generic": "垂直板は、まん中に、下がるうすい板です。"
+    },
+    {
+      "id": "find-orbital-plate-of-ethmoid",
+      "kind": "point",
+      "targetId": "orbital-plate-of-ethmoid",
+      "view": "right",
+      "practiceViews": [
+        "left",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、外側の、長方形のうすい板です。",
+      "feedback": "外側の、長方形のうすい板が、眼窩板です。",
+      "confusions": {
+        "perpendicular-plate-of-ethmoid": "そこは垂直板です。眼窩板は、外側の、長方形のうすい板です。",
+        "middle-nasal-concha": "そこは中鼻甲介です。眼窩板は、外側の、長方形のうすい板です。",
+        "superior-nasal-concha": "そこは上鼻甲介です。眼窩板は、外側の、長方形のうすい板です。"
+      },
+      "generic": "眼窩板は、外側の、長方形のうすい板です。"
+    },
+    {
+      "id": "find-middle-nasal-concha",
+      "kind": "point",
+      "targetId": "middle-nasal-concha",
+      "view": "below",
+      "practiceViews": [
+        "left",
+        "frontLeft"
+      ],
+      "hint": "さがすのは、下へたれる、大きなひだです。",
+      "feedback": "下へたれる、大きなひだが、中鼻甲介です。",
+      "confusions": {
+        "orbital-plate-of-ethmoid": "そこは眼窩板です。中鼻甲介は、下へたれる、大きなひだです。",
+        "superior-nasal-concha": "そこは上鼻甲介です。中鼻甲介は、下へたれる、大きなひだです。",
+        "perpendicular-plate-of-ethmoid": "そこは垂直板です。中鼻甲介は、下へたれる、大きなひだです。"
+      },
+      "generic": "中鼻甲介は、下へたれる、大きなひだです。"
+    },
+    {
+      "id": "find-superior-nasal-concha",
+      "kind": "point",
+      "targetId": "superior-nasal-concha",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "hint": "さがすのは、後ろの上の、小さなひだです。",
+      "feedback": "後ろの上の、小さなひだが、上鼻甲介です。",
+      "confusions": {
+        "middle-nasal-concha": "そこは中鼻甲介です。上鼻甲介は、後ろの上の、小さなひだです。",
+        "orbital-plate-of-ethmoid": "そこは眼窩板です。上鼻甲介は、後ろの上の、小さなひだです。",
+        "perpendicular-plate-of-ethmoid": "そこは垂直板です。上鼻甲介は、後ろの上の、小さなひだです。"
+      },
+      "generic": "上鼻甲介は、後ろの上の、小さなひだです。"
+    }
+  ]
+}

@@ -1,0 +1,468 @@
+{
+  "id": "knee-back-lines",
+  "bones": [
+    "fibula"
+  ],
+  "revision": 1,
+  "boneId": "femur",
+  "title": "膝の後ろを囲む線",
+  "minutes": 6,
+  "summary": "内側と外側の顆上線・顆間線・腓骨頭尖",
+  "goal": "膝の後ろのくぼみが、骨のどの線で囲まれるかが分かる",
+  "targetIds": [
+    "medial-supracondylar-line",
+    "lateral-supracondylar-line",
+    "intercondylar-line",
+    "apex-of-head-of-fibula"
+  ],
+  "contextIds": [
+    "femur",
+    "fibula"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後顆間区",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-intercondylar-area",
+          "label": "前顆間区"
+        },
+        {
+          "id": "posterior-intercondylar-area",
+          "label": "後顆間区"
+        }
+      ],
+      "answer": "posterior-intercondylar-area",
+      "why": "顆間隆起の後ろの所が、後顆間区です。",
+      "wrong": "前顆間区は、顆間隆起の前の、平らな所です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "posterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "bone": "tibia"
+    },
+    {
+      "id": "medial-supracondylar-line",
+      "kind": "landmark",
+      "targetId": "medial-supracondylar-line",
+      "title": "目印1　内側顆上線",
+      "cue": "大腿骨の後ろの粗線は、下で2つに分かれます。内側の線が「内側顆上線」です。",
+      "memo": "内側顆の上へ下る線です。",
+      "more": [
+        "途中で、大腿動脈が膝の後ろへ抜けて、膝窩動脈になります。"
+      ],
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "medial-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    },
+    {
+      "id": "lateral-supracondylar-line",
+      "kind": "landmark",
+      "targetId": "lateral-supracondylar-line",
+      "title": "目印2　外側顆上線",
+      "cue": "外側へ下る線が「外側顆上線」です。",
+      "memo": "2本の線の間が、膝窩面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "lateral-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    },
+    {
+      "id": "q-medial-supracondylar-line",
+      "kind": "question",
+      "label": "内側顆上線",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-supracondylar-line",
+          "label": "内側顆上線"
+        },
+        {
+          "id": "lateral-supracondylar-line",
+          "label": "外側顆上線"
+        }
+      ],
+      "answer": "medial-supracondylar-line",
+      "why": "粗線から、内側へ下る線が、内側顆上線です。",
+      "wrong": "外側顆上線は、粗線から、外側へ下る線です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "medial-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    },
+    {
+      "id": "q-lateral-supracondylar-line",
+      "kind": "question",
+      "label": "外側顆上線",
+      "title": "もう1つ思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-supracondylar-line",
+          "label": "内側顆上線"
+        },
+        {
+          "id": "lateral-supracondylar-line",
+          "label": "外側顆上線"
+        }
+      ],
+      "answer": "lateral-supracondylar-line",
+      "why": "粗線から、外側へ下る線が、外側顆上線です。",
+      "wrong": "内側顆上線は、粗線から、内側へ下る線です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "膝の後ろの動脈",
+      "title": "考えてみよう",
+      "cue": "内側の後ろから見ています。",
+      "question": "膝の後ろを通る動脈は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "膝窩動脈"
+        },
+        {
+          "id": "b",
+          "label": "腓骨動脈"
+        },
+        {
+          "id": "c",
+          "label": "足背動脈"
+        }
+      ],
+      "answer": "a",
+      "why": "大腿動脈は膝の後ろで、膝窩動脈と名前が変わります。",
+      "wrong": "足背動脈は、足の甲を通ります。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "medial-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    },
+    {
+      "id": "intercondylar-line",
+      "kind": "landmark",
+      "targetId": "intercondylar-line",
+      "title": "目印3　顆間線",
+      "cue": "2つの顆の間のくぼみの、上のふちが「顆間線」です。膝の関節の袋が付きます。",
+      "memo": "膝窩面と、くぼみの境の線です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "intercondylar-line"
+      ],
+      "closeUp": [
+        "intercondylar-line",
+        "intercondylar-fossa"
+      ]
+    },
+    {
+      "id": "apex-of-head-of-fibula",
+      "kind": "landmark",
+      "targetId": "apex-of-head-of-fibula",
+      "title": "目印4　腓骨頭尖",
+      "cue": "腓骨の頭の、上へとがった先が「腓骨頭尖」です。",
+      "memo": "「尖」は、とがった先です。",
+      "more": [
+        "膝の外側の靱帯と、大腿二頭筋の腱が近くに付きます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "apex-of-head-of-fibula"
+      ],
+      "bone": "fibula",
+      "closeUp": [
+        "apex-of-head-of-fibula",
+        "head-of-fibula",
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "q-intercondylar-line",
+      "kind": "question",
+      "label": "顆間線",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-supracondylar-line",
+          "label": "外側顆上線"
+        },
+        {
+          "id": "intercondylar-line",
+          "label": "顆間線"
+        },
+        {
+          "id": "apex-of-head-of-fibula",
+          "label": "腓骨頭尖"
+        }
+      ],
+      "answer": "intercondylar-line",
+      "why": "顆間窩の、上のふちの線が、顆間線です。",
+      "wrong": "腓骨頭尖は、腓骨頭の、とがった先です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "intercondylar-line"
+      ],
+      "closeUp": [
+        "intercondylar-line",
+        "intercondylar-fossa"
+      ]
+    },
+    {
+      "id": "q-apex-of-head-of-fibula",
+      "kind": "question",
+      "label": "腓骨頭尖",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-supracondylar-line",
+          "label": "外側顆上線"
+        },
+        {
+          "id": "intercondylar-line",
+          "label": "顆間線"
+        },
+        {
+          "id": "apex-of-head-of-fibula",
+          "label": "腓骨頭尖"
+        }
+      ],
+      "answer": "apex-of-head-of-fibula",
+      "why": "腓骨頭の、とがった先が、腓骨頭尖です。",
+      "wrong": "顆間線は、顆間窩の、上のふちの線です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "apex-of-head-of-fibula"
+      ],
+      "bone": "fibula",
+      "closeUp": [
+        "apex-of-head-of-fibula",
+        "head-of-fibula",
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "腓骨頭のそば",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "腓骨頭のすぐ下を回る神経は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "閉鎖神経"
+        },
+        {
+          "id": "b",
+          "label": "総腓骨神経"
+        },
+        {
+          "id": "c",
+          "label": "大腿神経"
+        }
+      ],
+      "answer": "b",
+      "why": "総腓骨神経が、腓骨頚のまわりを回ります。",
+      "wrong": "大腿神経は、ももの前を通ります。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "apex-of-head-of-fibula"
+      ],
+      "bone": "fibula",
+      "closeUp": [
+        "apex-of-head-of-fibula",
+        "head-of-fibula",
+        "neck-of-fibula"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [],
+      "checks": [
+        "find-medial-supracondylar-line",
+        "find-lateral-supracondylar-line",
+        "name-intercondylar-line",
+        "find-apex-of-head-of-fibula"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "粗線は、内側と外側の顆上線に分かれて下る。その間が膝窩面で、下のふちが顆間線。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-medial-supracondylar-line",
+      "kind": "point",
+      "targetId": "medial-supracondylar-line",
+      "view": "backLeft",
+      "practiceViews": [
+        "left",
+        "back"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ],
+      "facing": true,
+      "hint": "さがすのは、粗線から、内側へ下る線です。",
+      "feedback": "粗線から、内側へ下る線が、内側顆上線です。",
+      "confusions": {
+        "lateral-supracondylar-line": "そこは外側顆上線です。内側顆上線は、粗線から、内側へ下る線です。",
+        "intercondylar-line": "そこは顆間線です。内側顆上線は、粗線から、内側へ下る線です。"
+      },
+      "generic": "内側顆上線は、粗線から、内側へ下る線です。"
+    },
+    {
+      "id": "find-lateral-supracondylar-line",
+      "kind": "point",
+      "targetId": "lateral-supracondylar-line",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ],
+      "facing": true,
+      "hint": "さがすのは、粗線から、外側へ下る線です。",
+      "feedback": "粗線から、外側へ下る線が、外側顆上線です。",
+      "confusions": {
+        "medial-supracondylar-line": "そこは内側顆上線です。外側顆上線は、粗線から、外側へ下る線です。",
+        "intercondylar-line": "そこは顆間線です。外側顆上線は、粗線から、外側へ下る線です。"
+      },
+      "generic": "外側顆上線は、粗線から、外側へ下る線です。"
+    },
+    {
+      "id": "name-intercondylar-line",
+      "kind": "locate",
+      "targetId": "intercondylar-line",
+      "view": "back",
+      "practiceViews": [
+        "backLeft"
+      ],
+      "closeUp": [
+        "intercondylar-line",
+        "intercondylar-fossa"
+      ],
+      "hint": "光っているのは、顆間窩の、上のふちの線です。",
+      "feedback": "顆間窩の、上のふちの線が、顆間線です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "lateral-supracondylar-line",
+        "medial-supracondylar-line",
+        "intercondylar-line"
+      ],
+      "confusions": {
+        "lateral-supracondylar-line": "外側顆上線は、粗線から、外側へ下る線です。光っているのは、顆間窩の、上のふちの線です。",
+        "medial-supracondylar-line": "内側顆上線は、粗線から、内側へ下る線です。光っているのは、顆間窩の、上のふちの線です。"
+      },
+      "generic": "顆間線は、顆間窩の、上のふちの線です。"
+    },
+    {
+      "id": "find-apex-of-head-of-fibula",
+      "kind": "point",
+      "targetId": "apex-of-head-of-fibula",
+      "view": "back",
+      "practiceViews": [
+        "above",
+        "backLeft"
+      ],
+      "bone": "fibula",
+      "closeUp": [
+        "apex-of-head-of-fibula",
+        "head-of-fibula",
+        "neck-of-fibula"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腓骨頭の、とがった先です。",
+      "feedback": "腓骨頭の、とがった先が、腓骨頭尖です。",
+      "generic": "腓骨頭尖は、腓骨頭の、とがった先です。"
+    }
+  ]
+}

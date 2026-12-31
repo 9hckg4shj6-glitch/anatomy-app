@@ -36,38 +36,42 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：オトガイ棘",
+      "label": "前回：長足底靱帯",
       "title": "前回の目印",
-      "cue": "前回の骨を見ています。",
+      "cue": "前回の関節を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "digastric-fossa",
-          "label": "二腹筋窩"
+          "id": "long-plantar-ligament",
+          "label": "長足底靱帯"
         },
         {
-          "id": "mental-spine",
-          "label": "オトガイ棘"
-        },
-        {
-          "id": "mylohyoid-line",
-          "label": "顎舌骨筋線"
+          "id": "plantar-calcaneonavicular-ligament",
+          "label": "底側踵舟靱帯"
         }
       ],
-      "answer": "mental-spine",
-      "why": "あごの内側のまん中の、小さなとげが、オトガイ棘です。",
-      "wrong": "顎舌骨筋線は、下顎体の内側を、ななめに走る線です。",
-      "scope": "single",
-      "view": "back",
-      "bone": "mandible",
-      "closeUp": [
-        "digastric-fossa",
-        "mental-spine",
-        "mylohyoid-line"
-      ],
+      "answer": "long-plantar-ligament",
+      "why": "足の裏を長く走るので、長足底靱帯です。",
+      "wrong": "底側踵舟靱帯は、内側の短い靱帯です。",
+      "view": "below",
       "glow": [
-        "mental-spine"
-      ]
+        "long-plantar-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "tarsal-bones",
+        "metatarsals"
+      ],
+      "bone": "tarsal-bones",
+      "together": [
+        "metatarsals",
+        "proximal-phalanges-of-foot",
+        "long-plantar-ligament",
+        "plantar-calcaneonavicular-ligament",
+        "metatarsophalangeal-joints",
+        "deep-transverse-metatarsal-ligament"
+      ],
+      "look": null
     },
     {
       "id": "n12",

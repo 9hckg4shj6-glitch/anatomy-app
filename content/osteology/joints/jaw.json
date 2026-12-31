@@ -1,0 +1,310 @@
+{
+  "id": "joint-jaw",
+  "primer": true,
+  "together": [
+    "temporomandibular-joint",
+    "lateral-ligament-of-temporomandibular-joint",
+    "stylomandibular-ligament",
+    "articular-disc-of-temporomandibular-joint"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "あごの関節のしくみ",
+  "minutes": 6,
+  "summary": "顎関節・関節円板・外側靱帯",
+  "goal": "口を開けるとき、あごの関節で起こる2つの動きが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "skull",
+    "temporomandibular-joint",
+    "lateral-ligament-of-temporomandibular-joint",
+    "stylomandibular-ligament",
+    "articular-disc-of-temporomandibular-joint"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：項靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "axis",
+          "label": "軸椎"
+        },
+        {
+          "id": "nuchal-ligament",
+          "label": "項靱帯"
+        },
+        {
+          "id": "atlas",
+          "label": "環椎"
+        }
+      ],
+      "answer": "nuchal-ligament",
+      "why": "うなじのまん中に張るので、項靱帯です。",
+      "wrong": "環椎と軸椎は、首の上の2つの骨です。",
+      "view": "backRight",
+      "glow": [
+        "nuchal-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "cervical-vertebrae"
+      ],
+      "bone": "cervical-vertebrae",
+      "together": [
+        "occipital-bone",
+        "nuchal-ligament"
+      ]
+    },
+    {
+      "id": "temporomandibular-joint",
+      "kind": "landmark",
+      "targetId": "temporomandibular-joint",
+      "title": "顎関節",
+      "cue": "耳の孔のすぐ前が「顎関節」です。側頭骨のくぼみに、下顎骨の頭がはまります。",
+      "memo": "上あごでなく、頭の骨と下あごの関節です。",
+      "glow": [
+        "temporomandibular-joint"
+      ],
+      "view": "right",
+      "touch": "耳のすぐ前に指を当てて、口を開け閉めしましょう。",
+      "more": [
+        "3Dで光っているのは、関節を包む袋です。"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "articular-disc-of-temporomandibular-joint",
+      "kind": "landmark",
+      "targetId": "articular-disc-of-temporomandibular-joint",
+      "title": "関節円板",
+      "cue": "袋を外すと、中に軟骨の板があります。「関節円板」です。",
+      "memo": "骨と骨の間の、座ぶとんです。",
+      "glow": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "view": "right",
+      "together": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "more": [
+        "この板がずれると、口を開けるときに音が鳴ることがあります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "q-temporomandibular-joint",
+      "kind": "question",
+      "label": "顎関節",
+      "title": "すぐに思い出す",
+      "cue": "頭を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-temporomandibular-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "temporomandibular-joint",
+          "label": "顎関節"
+        }
+      ],
+      "answer": "temporomandibular-joint",
+      "why": "耳の前の、下あごの関節が、顎関節です。",
+      "wrong": "関節円板は、袋の中の板です。",
+      "view": "frontRight",
+      "glow": [
+        "temporomandibular-joint"
+      ],
+      "together": [
+        "temporomandibular-joint"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "q-articular-disc-of-temporomandibular-joint",
+      "kind": "question",
+      "label": "関節円板",
+      "title": "すぐに思い出す",
+      "cue": "袋を外して見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "articular-disc-of-temporomandibular-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "temporomandibular-joint",
+          "label": "顎関節"
+        }
+      ],
+      "answer": "articular-disc-of-temporomandibular-joint",
+      "why": "骨の間にはさまる板が、関節円板です。",
+      "wrong": "顎関節は、くぼみと頭がつくる関節の全体です。",
+      "view": "right",
+      "glow": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "together": [
+        "articular-disc-of-temporomandibular-joint"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "open",
+      "kind": "shape",
+      "title": "口を開ける動き",
+      "cue": "はじめは、頭がくぼみの中で回ります。大きく開けると、円板と一緒に前へすべります。",
+      "focus": [
+        "mandible"
+      ],
+      "glow": [
+        "mandible"
+      ],
+      "memo": "回ってから、すべる。2つの動きです。",
+      "view": "right",
+      "scope": "single"
+    },
+    {
+      "id": "f-open",
+      "kind": "question",
+      "label": "大きく開けると",
+      "title": "考えてみよう",
+      "cue": "頭を、右から見ています。",
+      "question": "口を大きく開けると、下顎頭は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろへ下がる"
+        },
+        {
+          "id": "b",
+          "label": "前へすべる"
+        },
+        {
+          "id": "c",
+          "label": "動かない"
+        }
+      ],
+      "answer": "b",
+      "why": "関節円板と一緒に、関節結節の上へ前にすべります。",
+      "wrong": "後ろには耳の孔があり、そちらへは動きません。",
+      "glow": [
+        "temporomandibular-joint"
+      ],
+      "view": "right",
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "lateral-ligament-of-temporomandibular-joint",
+      "kind": "landmark",
+      "targetId": "lateral-ligament-of-temporomandibular-joint",
+      "title": "外側靱帯",
+      "cue": "関節の外側を、ななめに支えるのが「外側靱帯」です。",
+      "memo": "頬骨弓の根もとから、下顎頚へ張ります。",
+      "glow": [
+        "lateral-ligament-of-temporomandibular-joint"
+      ],
+      "view": "right",
+      "together": [
+        "lateral-ligament-of-temporomandibular-joint"
+      ],
+      "more": [
+        "下顎頭が、後ろへずれるのを防ぎます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "q-lateral-ligament-of-temporomandibular-joint",
+      "kind": "question",
+      "label": "外側靱帯",
+      "title": "すぐに思い出す",
+      "cue": "頭を、右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "temporomandibular-joint",
+          "label": "顎関節"
+        },
+        {
+          "id": "lateral-ligament-of-temporomandibular-joint",
+          "label": "外側靱帯"
+        },
+        {
+          "id": "articular-disc-of-temporomandibular-joint",
+          "label": "関節円板"
+        }
+      ],
+      "answer": "lateral-ligament-of-temporomandibular-joint",
+      "why": "関節の外側をななめに張るので、外側靱帯です。",
+      "wrong": "関節円板は、骨の間にはさまる板です。",
+      "view": "frontRight",
+      "glow": [
+        "lateral-ligament-of-temporomandibular-joint"
+      ],
+      "together": [
+        "lateral-ligament-of-temporomandibular-joint"
+      ],
+      "scope": "single",
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    },
+    {
+      "id": "t-mandible",
+      "kind": "question",
+      "label": "下顎骨をさがす",
+      "title": "さがしてみよう",
+      "cue": "頭を、右から見ています。",
+      "question": "下顎骨は、どこ？",
+      "tap": {
+        "termId": "mandible"
+      },
+      "why": "口を開けると動く、下あごの骨が下顎骨です。",
+      "wrong": "口を開けるときに動く、下の骨をさがしましょう。",
+      "view": "right",
+      "focus": [
+        "skull"
+      ],
+      "scope": "single",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "顎関節は、耳のすぐ前。中に関節円板があり、口を開けると、頭が回ってから前へすべる。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "temporomandibular-joint"
+      ],
+      "focus": [
+        "temporomandibular-joint"
+      ]
+    }
+  ],
+  "checks": []
+}

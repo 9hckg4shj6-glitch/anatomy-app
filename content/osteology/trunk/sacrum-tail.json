@@ -1,0 +1,391 @@
+{
+  "id": "sacrum-tail",
+  "bones": [
+    "coccyx"
+  ],
+  "revision": 1,
+  "boneId": "sacrum",
+  "title": "仙骨の下の端と、尾骨のつの",
+  "minutes": 6,
+  "summary": "横線・外側部・仙骨尖・尾骨角",
+  "goal": "仙骨が5個の椎骨からできた跡と、尾骨へのつながりが分かる",
+  "targetIds": [
+    "transverse-ridges-of-sacrum",
+    "lateral-part-of-sacrum",
+    "apex-of-sacrum",
+    "coccygeal-cornu"
+  ],
+  "contextIds": [
+    "sacrum",
+    "coccyx"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後結節",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-tubercle-of-atlas",
+          "label": "前結節"
+        },
+        {
+          "id": "posterior-tubercle-of-atlas",
+          "label": "後結節"
+        }
+      ],
+      "answer": "posterior-tubercle-of-atlas",
+      "why": "環椎の後ろの、小さな高まりが、後結節です。",
+      "wrong": "前結節は、環椎の前の、小さな高まりです。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "posterior-tubercle-of-atlas"
+      ],
+      "bone": "atlas"
+    },
+    {
+      "id": "transverse-ridges-of-sacrum",
+      "kind": "landmark",
+      "targetId": "transverse-ridges-of-sacrum",
+      "title": "目印1　横線",
+      "cue": "前の面を、横に4本の線が走ります。「横線」です。",
+      "memo": "5個がくっつくと、つなぎ目は4本です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "transverse-ridges-of-sacrum"
+      ]
+    },
+    {
+      "id": "lateral-part-of-sacrum",
+      "kind": "landmark",
+      "targetId": "lateral-part-of-sacrum",
+      "title": "目印2　外側部",
+      "cue": "前仙骨孔より外側が「外側部」です。横突起と肋骨の名残が、1つになっています。",
+      "memo": "孔より外側だから、外側部です。",
+      "more": [
+        "外側の面に、寛骨と向き合う耳状面があります。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lateral-part-of-sacrum"
+      ]
+    },
+    {
+      "id": "q-transverse-ridges-of-sacrum",
+      "kind": "question",
+      "label": "横線",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "transverse-ridges-of-sacrum",
+          "label": "横線"
+        },
+        {
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
+        }
+      ],
+      "answer": "transverse-ridges-of-sacrum",
+      "why": "前の面を横に走る、4本の線が、横線です。",
+      "wrong": "外側部は、前仙骨孔より、外側の部分です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "transverse-ridges-of-sacrum"
+      ]
+    },
+    {
+      "id": "q-lateral-part-of-sacrum",
+      "kind": "question",
+      "label": "外側部",
+      "title": "もう1つ思い出す",
+      "cue": "前の下から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "transverse-ridges-of-sacrum",
+          "label": "横線"
+        },
+        {
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
+        }
+      ],
+      "answer": "lateral-part-of-sacrum",
+      "why": "前仙骨孔より、外側の部分が、外側部です。",
+      "wrong": "横線は、前の面を横に走る、4本の線です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "lateral-part-of-sacrum"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "横線の数",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "横線が4本あると、もとの椎骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "3個"
+        },
+        {
+          "id": "b",
+          "label": "4個"
+        },
+        {
+          "id": "c",
+          "label": "5個"
+        }
+      ],
+      "answer": "c",
+      "why": "5個の仙椎がくっつくと、つなぎ目は4本です。",
+      "wrong": "つなぎ目の数は、椎骨の数より1つ少なくなります。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "transverse-ridges-of-sacrum"
+      ]
+    },
+    {
+      "id": "apex-of-sacrum",
+      "kind": "landmark",
+      "targetId": "apex-of-sacrum",
+      "title": "目印3　仙骨尖",
+      "cue": "仙骨は逆三角形です。下のとがった端が「仙骨尖」で、尾骨につながります。",
+      "memo": "広い上が底、とがった下が尖です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "apex-of-sacrum"
+      ]
+    },
+    {
+      "id": "coccygeal-cornu",
+      "kind": "landmark",
+      "targetId": "coccygeal-cornu",
+      "title": "目印4　尾骨角",
+      "cue": "尾骨の上の端から、2本の小さなつのが出ます。「尾骨角」です。",
+      "memo": "「角」は、つの。仙骨角と向き合います。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "coccygeal-cornu"
+      ],
+      "bone": "coccyx"
+    },
+    {
+      "id": "q-apex-of-sacrum",
+      "kind": "question",
+      "label": "仙骨尖",
+      "title": "すぐに思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
+        },
+        {
+          "id": "apex-of-sacrum",
+          "label": "仙骨尖"
+        },
+        {
+          "id": "coccygeal-cornu",
+          "label": "尾骨角"
+        }
+      ],
+      "answer": "apex-of-sacrum",
+      "why": "仙骨の、下の端が、仙骨尖です。",
+      "wrong": "尾骨角は、尾骨の上の、2本のつのです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "apex-of-sacrum"
+      ]
+    },
+    {
+      "id": "q-coccygeal-cornu",
+      "kind": "question",
+      "label": "尾骨角",
+      "title": "もう1つ思い出す",
+      "cue": "左後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-part-of-sacrum",
+          "label": "外側部"
+        },
+        {
+          "id": "apex-of-sacrum",
+          "label": "仙骨尖"
+        },
+        {
+          "id": "coccygeal-cornu",
+          "label": "尾骨角"
+        }
+      ],
+      "answer": "coccygeal-cornu",
+      "why": "尾骨の上の、2本のつのが、尾骨角です。",
+      "wrong": "仙骨尖は、仙骨の、下の端です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "coccygeal-cornu"
+      ],
+      "bone": "coccyx"
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "尾骨の痛み",
+      "title": "考えてみよう",
+      "cue": "後ろから見ています。",
+      "question": "尾骨を傷めやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "しりもち"
+        },
+        {
+          "id": "b",
+          "label": "つま先立ち"
+        },
+        {
+          "id": "c",
+          "label": "深呼吸"
+        }
+      ],
+      "answer": "a",
+      "why": "しりもちで強く打つと、尾骨が折れることがあります。",
+      "wrong": "尾骨は、脊柱のいちばん下の端です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "coccygeal-cornu"
+      ],
+      "bone": "coccyx"
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "find-transverse-ridges-of-sacrum",
+        "find-lateral-part-of-sacrum",
+        "name-apex-of-sacrum",
+        "find-coccygeal-cornu"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "仙骨の前には、つなぎ目の横線が4本。下の端が仙骨尖で、尾骨角のある尾骨へ続く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "transverse-ridges-of-sacrum",
+        "lateral-part-of-sacrum",
+        "apex-of-sacrum"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-transverse-ridges-of-sacrum",
+      "kind": "point",
+      "targetId": "transverse-ridges-of-sacrum",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、前の面を横に走る、4本の線です。",
+      "feedback": "前の面を横に走る、4本の線が、横線です。",
+      "confusions": {
+        "lateral-part-of-sacrum": "そこは外側部です。横線は、前の面を横に走る、4本の線です。",
+        "apex-of-sacrum": "そこは仙骨尖です。横線は、前の面を横に走る、4本の線です。"
+      },
+      "generic": "横線は、前の面を横に走る、4本の線です。"
+    },
+    {
+      "id": "find-lateral-part-of-sacrum",
+      "kind": "point",
+      "targetId": "lateral-part-of-sacrum",
+      "view": "front",
+      "practiceViews": [
+        "below",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、前仙骨孔より、外側の部分です。",
+      "feedback": "前仙骨孔より、外側の部分が、外側部です。",
+      "confusions": {
+        "transverse-ridges-of-sacrum": "そこは横線です。外側部は、前仙骨孔より、外側の部分です。",
+        "apex-of-sacrum": "そこは仙骨尖です。外側部は、前仙骨孔より、外側の部分です。"
+      },
+      "generic": "外側部は、前仙骨孔より、外側の部分です。"
+    },
+    {
+      "id": "name-apex-of-sacrum",
+      "kind": "locate",
+      "targetId": "apex-of-sacrum",
+      "view": "back",
+      "practiceViews": [
+        "below",
+        "backRight"
+      ],
+      "hint": "光っているのは、仙骨の、下の端です。",
+      "feedback": "仙骨の、下の端が、仙骨尖です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "lateral-part-of-sacrum",
+        "transverse-ridges-of-sacrum",
+        "apex-of-sacrum"
+      ],
+      "confusions": {
+        "lateral-part-of-sacrum": "外側部は、前仙骨孔より、外側の部分です。光っているのは、仙骨の、下の端です。",
+        "transverse-ridges-of-sacrum": "横線は、前の面を横に走る、4本の線です。光っているのは、仙骨の、下の端です。"
+      },
+      "generic": "仙骨尖は、仙骨の、下の端です。"
+    },
+    {
+      "id": "find-coccygeal-cornu",
+      "kind": "point",
+      "targetId": "coccygeal-cornu",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "bone": "coccyx",
+      "facing": true,
+      "hint": "さがすのは、尾骨の上の、2本のつのです。",
+      "feedback": "尾骨の上の、2本のつのが、尾骨角です。",
+      "generic": "尾骨角は、尾骨の上の、2本のつのです。"
+    }
+  ]
+}

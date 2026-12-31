@@ -1,0 +1,458 @@
+{
+  "id": "maxilla-parts",
+  "revision": 1,
+  "boneId": "maxilla",
+  "title": "上顎骨の体と、3つの突起",
+  "minutes": 7,
+  "summary": "上顎骨体・前頭突起・頬骨突起・歯槽突起・犬歯窩",
+  "goal": "上顎骨が、鼻・頬・歯・眼のどこをつくるかが分かる",
+  "targetIds": [
+    "body-of-maxilla",
+    "frontal-process-of-maxilla",
+    "zygomatic-process-of-maxilla",
+    "alveolar-process",
+    "canine-fossa"
+  ],
+  "contextIds": [
+    "maxilla"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：下側頭線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-temporal-line",
+          "label": "上側頭線"
+        },
+        {
+          "id": "inferior-temporal-line",
+          "label": "下側頭線"
+        }
+      ],
+      "answer": "inferior-temporal-line",
+      "why": "頭の横の、下の弓なりの線が、下側頭線です。",
+      "wrong": "上側頭線は、頭の横の、上の弓なりの線です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "inferior-temporal-line"
+      ],
+      "bone": "skull"
+    },
+    {
+      "id": "body-of-maxilla",
+      "kind": "landmark",
+      "targetId": "body-of-maxilla",
+      "title": "目印1　上顎骨体",
+      "cue": "まん中の大きな部分が「上顎骨体」です。中は、上顎洞という空洞です。",
+      "memo": "突起が出る、もとの部分です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "body-of-maxilla"
+      ]
+    },
+    {
+      "id": "frontal-process-of-maxilla",
+      "kind": "landmark",
+      "targetId": "frontal-process-of-maxilla",
+      "title": "目印2　前頭突起",
+      "cue": "上へのびる突起が「前頭突起」です。前頭骨まで届き、鼻の横の壁になります。",
+      "memo": "前頭骨へ向かうから、前頭突起です。",
+      "touch": "目頭と鼻の間の、かたい骨にさわりましょう。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "frontal-process-of-maxilla"
+      ]
+    },
+    {
+      "id": "q-body-of-maxilla",
+      "kind": "question",
+      "label": "上顎骨体",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-maxilla",
+          "label": "上顎骨体"
+        },
+        {
+          "id": "frontal-process-of-maxilla",
+          "label": "前頭突起"
+        }
+      ],
+      "answer": "body-of-maxilla",
+      "why": "上顎骨の、まん中の部分が、上顎骨体です。",
+      "wrong": "前頭突起は、鼻の横を、上へのびる突起です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-maxilla"
+      ]
+    },
+    {
+      "id": "q-frontal-process-of-maxilla",
+      "kind": "question",
+      "label": "前頭突起",
+      "title": "もう1つ思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-maxilla",
+          "label": "上顎骨体"
+        },
+        {
+          "id": "frontal-process-of-maxilla",
+          "label": "前頭突起"
+        }
+      ],
+      "answer": "frontal-process-of-maxilla",
+      "why": "鼻の横を、上へのびる突起が、前頭突起です。",
+      "wrong": "上顎骨体は、上顎骨の、まん中の部分です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "frontal-process-of-maxilla"
+      ]
+    },
+    {
+      "id": "zygomatic-process-of-maxilla",
+      "kind": "landmark",
+      "targetId": "zygomatic-process-of-maxilla",
+      "title": "目印3　頬骨突起",
+      "cue": "外側へ出る太い突起が「頬骨突起」です。頬骨とつながります。",
+      "memo": "頬骨へ向かうから、頬骨突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "zygomatic-process-of-maxilla"
+      ]
+    },
+    {
+      "id": "alveolar-process",
+      "kind": "landmark",
+      "targetId": "alveolar-process",
+      "title": "目印4　歯槽突起",
+      "cue": "歯の根がうまる、下のふちが「歯槽突起」です。",
+      "memo": "「槽」は、おけ。歯を入れるおけです。",
+      "touch": "上の歯ぐきを、くちびるの上から押しましょう。奥の骨が歯槽突起です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "alveolar-process"
+      ]
+    },
+    {
+      "id": "q-zygomatic-process-of-maxilla",
+      "kind": "question",
+      "label": "頬骨突起",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-maxilla",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "frontal-process-of-maxilla",
+          "label": "前頭突起"
+        },
+        {
+          "id": "alveolar-process",
+          "label": "歯槽突起"
+        }
+      ],
+      "answer": "zygomatic-process-of-maxilla",
+      "why": "頬へ向かって、外へ出る突起が、頬骨突起です。",
+      "wrong": "歯槽突起は、歯の根がうまる、下のふちです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "zygomatic-process-of-maxilla"
+      ]
+    },
+    {
+      "id": "q-alveolar-process",
+      "kind": "question",
+      "label": "歯槽突起",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "frontal-process-of-maxilla",
+          "label": "前頭突起"
+        },
+        {
+          "id": "alveolar-process",
+          "label": "歯槽突起"
+        },
+        {
+          "id": "zygomatic-process-of-maxilla",
+          "label": "頬骨突起"
+        }
+      ],
+      "answer": "alveolar-process",
+      "why": "歯の根がうまる、下のふちが、歯槽突起です。",
+      "wrong": "頬骨突起は、頬へ向かって、外へ出る突起です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "alveolar-process"
+      ]
+    },
+    {
+      "id": "f-8",
+      "kind": "question",
+      "label": "歯が抜けると",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "歯が抜けたあと、歯槽突起は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "厚くなる"
+        },
+        {
+          "id": "b",
+          "label": "やせて低くなる"
+        },
+        {
+          "id": "c",
+          "label": "そのまま"
+        }
+      ],
+      "answer": "b",
+      "why": "歯が無くなると、支える骨はしだいに吸収されます。",
+      "wrong": "歯槽突起は、歯を支えるための骨です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "alveolar-process"
+      ]
+    },
+    {
+      "id": "canine-fossa",
+      "kind": "landmark",
+      "targetId": "canine-fossa",
+      "title": "目印5　犬歯窩",
+      "cue": "前の面の、浅いくぼみが「犬歯窩」です。",
+      "memo": "犬歯の根の、外側のくぼみです。",
+      "more": [
+        "骨が薄いので、上顎洞の手術の入り口にすることがあります。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "canine-fossa"
+      ]
+    },
+    {
+      "id": "q-canine-fossa",
+      "kind": "question",
+      "label": "犬歯窩",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "zygomatic-process-of-maxilla",
+          "label": "頬骨突起"
+        },
+        {
+          "id": "canine-fossa",
+          "label": "犬歯窩"
+        },
+        {
+          "id": "alveolar-process",
+          "label": "歯槽突起"
+        }
+      ],
+      "answer": "canine-fossa",
+      "why": "前の面の、浅いくぼみが、犬歯窩です。",
+      "wrong": "歯槽突起は、歯の根がうまる、下のふちです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "canine-fossa"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "上顎洞と歯",
+      "title": "考えてみよう",
+      "cue": "外側の前から見ています。",
+      "question": "上の奥歯の炎症が広がりやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上顎洞"
+        },
+        {
+          "id": "b",
+          "label": "前頭洞"
+        },
+        {
+          "id": "c",
+          "label": "口の底"
+        }
+      ],
+      "answer": "a",
+      "why": "奥歯の根は、上顎洞の底のすぐ下にあります。",
+      "wrong": "前頭洞は、ひたいの骨の中の空洞です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "body-of-maxilla"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [],
+      "checks": [
+        "find-body-of-maxilla",
+        "find-frontal-process-of-maxilla",
+        "find-zygomatic-process-of-maxilla",
+        "find-alveolar-process",
+        "find-canine-fossa"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "上顎骨体から、前頭突起・頬骨突起・歯槽突起が出る。もう1つの口蓋突起は、次のレッスンで。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "body-of-maxilla",
+        "frontal-process-of-maxilla",
+        "zygomatic-process-of-maxilla",
+        "alveolar-process",
+        "canine-fossa"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-body-of-maxilla",
+      "kind": "point",
+      "targetId": "body-of-maxilla",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "right"
+      ],
+      "facing": true,
+      "hint": "さがすのは、上顎骨の、まん中の部分です。",
+      "feedback": "上顎骨の、まん中の部分が、上顎骨体です。",
+      "confusions": {
+        "frontal-process-of-maxilla": "そこは前頭突起です。上顎骨体は、上顎骨の、まん中の部分です。",
+        "zygomatic-process-of-maxilla": "そこは頬骨突起です。上顎骨体は、上顎骨の、まん中の部分です。",
+        "alveolar-process": "そこは歯槽突起です。上顎骨体は、上顎骨の、まん中の部分です。",
+        "canine-fossa": "そこは犬歯窩です。上顎骨体は、上顎骨の、まん中の部分です。"
+      },
+      "generic": "上顎骨体は、上顎骨の、まん中の部分です。"
+    },
+    {
+      "id": "find-frontal-process-of-maxilla",
+      "kind": "point",
+      "targetId": "frontal-process-of-maxilla",
+      "view": "frontRight",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "hint": "さがすのは、鼻の横を、上へのびる突起です。",
+      "feedback": "鼻の横を、上へのびる突起が、前頭突起です。",
+      "confusions": {
+        "body-of-maxilla": "そこは上顎骨体です。前頭突起は、鼻の横を、上へのびる突起です。",
+        "zygomatic-process-of-maxilla": "そこは頬骨突起です。前頭突起は、鼻の横を、上へのびる突起です。",
+        "alveolar-process": "そこは歯槽突起です。前頭突起は、鼻の横を、上へのびる突起です。",
+        "canine-fossa": "そこは犬歯窩です。前頭突起は、鼻の横を、上へのびる突起です。"
+      },
+      "generic": "前頭突起は、鼻の横を、上へのびる突起です。"
+    },
+    {
+      "id": "find-zygomatic-process-of-maxilla",
+      "kind": "point",
+      "targetId": "zygomatic-process-of-maxilla",
+      "view": "frontRight",
+      "practiceViews": [
+        "right",
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、頬へ向かって、外へ出る突起です。",
+      "feedback": "頬へ向かって、外へ出る突起が、頬骨突起です。",
+      "confusions": {
+        "frontal-process-of-maxilla": "そこは前頭突起です。頬骨突起は、頬へ向かって、外へ出る突起です。",
+        "alveolar-process": "そこは歯槽突起です。頬骨突起は、頬へ向かって、外へ出る突起です。",
+        "body-of-maxilla": "そこは上顎骨体です。頬骨突起は、頬へ向かって、外へ出る突起です。",
+        "canine-fossa": "そこは犬歯窩です。頬骨突起は、頬へ向かって、外へ出る突起です。"
+      },
+      "generic": "頬骨突起は、頬へ向かって、外へ出る突起です。"
+    },
+    {
+      "id": "find-alveolar-process",
+      "kind": "point",
+      "targetId": "alveolar-process",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "below"
+      ],
+      "facing": true,
+      "hint": "さがすのは、歯の根がうまる、下のふちです。",
+      "feedback": "歯の根がうまる、下のふちが、歯槽突起です。",
+      "confusions": {
+        "zygomatic-process-of-maxilla": "そこは頬骨突起です。歯槽突起は、歯の根がうまる、下のふちです。",
+        "canine-fossa": "そこは犬歯窩です。歯槽突起は、歯の根がうまる、下のふちです。",
+        "frontal-process-of-maxilla": "そこは前頭突起です。歯槽突起は、歯の根がうまる、下のふちです。",
+        "body-of-maxilla": "そこは上顎骨体です。歯槽突起は、歯の根がうまる、下のふちです。"
+      },
+      "generic": "歯槽突起は、歯の根がうまる、下のふちです。"
+    },
+    {
+      "id": "find-canine-fossa",
+      "kind": "point",
+      "targetId": "canine-fossa",
+      "view": "frontRight",
+      "practiceViews": [
+        "front",
+        "right"
+      ],
+      "facing": true,
+      "hint": "さがすのは、前の面の、浅いくぼみです。",
+      "feedback": "前の面の、浅いくぼみが、犬歯窩です。",
+      "confusions": {
+        "alveolar-process": "そこは歯槽突起です。犬歯窩は、前の面の、浅いくぼみです。",
+        "zygomatic-process-of-maxilla": "そこは頬骨突起です。犬歯窩は、前の面の、浅いくぼみです。",
+        "frontal-process-of-maxilla": "そこは前頭突起です。犬歯窩は、前の面の、浅いくぼみです。",
+        "body-of-maxilla": "そこは上顎骨体です。犬歯窩は、前の面の、浅いくぼみです。"
+      },
+      "generic": "犬歯窩は、前の面の、浅いくぼみです。"
+    }
+  ]
+}

@@ -1,0 +1,397 @@
+{
+  "id": "joint-knee",
+  "primer": true,
+  "together": [
+    "fibula",
+    "anterior-cruciate-ligament",
+    "posterior-cruciate-ligament",
+    "medial-meniscus",
+    "lateral-meniscus",
+    "femur"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "膝の中の、半月と十字靱帯",
+  "minutes": 8,
+  "summary": "内側半月・外側半月・前十字靱帯・後十字靱帯",
+  "goal": "膝の中で骨を支える4つの名前と、けがのしやすさが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "tibia",
+    "fibula",
+    "anterior-cruciate-ligament",
+    "posterior-cruciate-ligament",
+    "medial-meniscus",
+    "lateral-meniscus",
+    "femur"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：大腿骨頭靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "ligament-of-head-of-femur",
+          "label": "大腿骨頭靱帯"
+        },
+        {
+          "id": "acetabular-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "ligament-of-head-of-femur",
+      "why": "くぼみの底から出るのが、大腿骨頭靱帯です。",
+      "wrong": "関節唇は、くぼみのふちの輪です。",
+      "view": "right",
+      "glow": [
+        "ligament-of-head-of-femur"
+      ],
+      "together": [
+        "acetabular-labrum",
+        "ligament-of-head-of-femur"
+      ],
+      "scope": "single",
+      "focus": [
+        "hip-joint"
+      ],
+      "bone": "hip-bone"
+    },
+    {
+      "id": "knee",
+      "kind": "shape",
+      "title": "膝関節",
+      "cue": "大腿骨の2つの丸い端が、脛骨の平らな台にのります。骨の形だけでは、安定しません。",
+      "words": [
+        "knee-joint"
+      ],
+      "glow": [
+        "femur"
+      ],
+      "together": [
+        "femur",
+        "fibula",
+        "patella"
+      ],
+      "memo": "丸い物を、平らな台にのせた形です。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "medial-meniscus",
+      "kind": "landmark",
+      "targetId": "medial-meniscus",
+      "title": "内側半月",
+      "cue": "大腿骨を外して、上から見ます。内側のC字の軟骨が「内側半月」です。",
+      "memo": "「半月」は、半分の月の形です。",
+      "glow": [
+        "medial-meniscus"
+      ],
+      "view": "above",
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "more": [
+        "横の靱帯とくっついていて動きにくいので、外側より傷みやすくなります。"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "lateral-meniscus",
+      "kind": "landmark",
+      "targetId": "lateral-meniscus",
+      "title": "外側半月",
+      "cue": "外側の、もっと丸い軟骨が「外側半月」です。",
+      "memo": "内側はC、外側はOに近い形です。",
+      "glow": [
+        "lateral-meniscus"
+      ],
+      "view": "above",
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "q-medial-meniscus",
+      "kind": "question",
+      "label": "内側半月",
+      "title": "すぐに思い出す",
+      "cue": "大腿骨を外しています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-meniscus",
+          "label": "外側半月"
+        },
+        {
+          "id": "medial-meniscus",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "medial-meniscus",
+      "why": "内側にあるC字の軟骨が、内側半月です。",
+      "wrong": "外側半月は、腓骨のある側です。",
+      "view": "frontLeft",
+      "glow": [
+        "medial-meniscus"
+      ],
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "q-lateral-meniscus",
+      "kind": "question",
+      "label": "外側半月",
+      "title": "すぐに思い出す",
+      "cue": "大腿骨を外しています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-meniscus",
+          "label": "外側半月"
+        },
+        {
+          "id": "medial-meniscus",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "lateral-meniscus",
+      "why": "腓骨のある外側なので、外側半月です。",
+      "wrong": "内側半月は、腓骨の反対側です。",
+      "view": "above",
+      "glow": [
+        "lateral-meniscus"
+      ],
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "f-meniscus",
+      "kind": "question",
+      "label": "半月の役目",
+      "title": "考えてみよう",
+      "cue": "大腿骨を外しています。",
+      "question": "半月は、何をしている？",
+      "options": [
+        {
+          "id": "a",
+          "label": "血をつくる"
+        },
+        {
+          "id": "b",
+          "label": "膝を曲げる"
+        },
+        {
+          "id": "c",
+          "label": "重さを分ける"
+        }
+      ],
+      "answer": "c",
+      "why": "丸い骨と平らな台のすき間をうめ、重さを広く分けます。",
+      "wrong": "膝を曲げるのは、ももの後ろの筋です。",
+      "glow": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "view": "above",
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "anterior-cruciate-ligament",
+      "kind": "landmark",
+      "targetId": "anterior-cruciate-ligament",
+      "title": "前十字靱帯",
+      "cue": "膝の中で、ななめに交わる2本の靱帯があります。前の1本が「前十字靱帯」です。",
+      "memo": "脛骨の前の方から起こるから、前です。",
+      "glow": [
+        "anterior-cruciate-ligament"
+      ],
+      "view": "front",
+      "more": [
+        "脛骨が前へずれるのを止めます。急な切り返しや着地で、切れることがあります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "posterior-cruciate-ligament",
+      "kind": "landmark",
+      "targetId": "posterior-cruciate-ligament",
+      "title": "後十字靱帯",
+      "cue": "もう1本が「後十字靱帯」です。前より太く、丈夫です。",
+      "memo": "脛骨の後ろの方から起こるから、後です。",
+      "glow": [
+        "posterior-cruciate-ligament"
+      ],
+      "view": "back",
+      "more": [
+        "脛骨が後ろへずれるのを止めます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "q-anterior-cruciate-ligament",
+      "kind": "question",
+      "label": "前十字靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        },
+        {
+          "id": "anterior-cruciate-ligament",
+          "label": "前十字靱帯"
+        },
+        {
+          "id": "medial-meniscus",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "anterior-cruciate-ligament",
+      "why": "脛骨の前から起こるので、前十字靱帯です。",
+      "wrong": "後十字靱帯は、脛骨の後ろから起こります。",
+      "view": "front",
+      "glow": [
+        "anterior-cruciate-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "q-posterior-cruciate-ligament",
+      "kind": "question",
+      "label": "後十字靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、内側の後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-cruciate-ligament",
+          "label": "後十字靱帯"
+        },
+        {
+          "id": "lateral-meniscus",
+          "label": "外側半月"
+        },
+        {
+          "id": "anterior-cruciate-ligament",
+          "label": "前十字靱帯"
+        }
+      ],
+      "answer": "posterior-cruciate-ligament",
+      "why": "脛骨の後ろから起こるので、後十字靱帯です。",
+      "wrong": "前十字靱帯は、脛骨の前から起こります。",
+      "view": "backLeft",
+      "glow": [
+        "posterior-cruciate-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "f-acl",
+      "kind": "question",
+      "label": "前十字の役目",
+      "title": "考えてみよう",
+      "cue": "右の膝を、前から。",
+      "question": "前十字靱帯が切れると、脛骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前へずれる"
+        },
+        {
+          "id": "b",
+          "label": "上へずれる"
+        },
+        {
+          "id": "c",
+          "label": "後ろへずれる"
+        }
+      ],
+      "answer": "a",
+      "why": "脛骨が前へずれやすく、膝がぐらつきます。",
+      "wrong": "後ろへのずれは、後十字靱帯が止めます。",
+      "glow": [
+        "anterior-cruciate-ligament"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "knee-joint"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側半月はC、外側半月はO。前十字は脛骨が前へ、後十字は後ろへずれるのを止める。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-cruciate-ligament",
+        "posterior-cruciate-ligament"
+      ],
+      "focus": [
+        "knee-joint"
+      ]
+    }
+  ],
+  "checks": []
+}

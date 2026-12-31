@@ -1,0 +1,326 @@
+{
+  "id": "hyoid-parts",
+  "revision": 1,
+  "boneId": "hyoid-bone",
+  "title": "のどにうかぶ、U字の骨",
+  "minutes": 5,
+  "summary": "舌骨体・大角・小角",
+  "goal": "舌骨の3つの部分と、ほかの骨とつながらない骨の役目が分かる",
+  "targetIds": [
+    "body-of-hyoid-bone",
+    "greater-horn-of-hyoid-bone",
+    "lesser-horn-of-hyoid-bone"
+  ],
+  "contextIds": [
+    "hyoid-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：鼓室部",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-temporal-bone",
+          "label": "鱗部"
+        },
+        {
+          "id": "tympanic-part-of-temporal-bone",
+          "label": "鼓室部"
+        }
+      ],
+      "answer": "tympanic-part-of-temporal-bone",
+      "why": "耳の孔の、前と下を囲む骨が、鼓室部です。",
+      "wrong": "鱗部は、こめかみの、うすく広い板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tympanic-part-of-temporal-bone"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ],
+      "bone": "temporal-bone"
+    },
+    {
+      "id": "body-of-hyoid-bone",
+      "kind": "landmark",
+      "targetId": "body-of-hyoid-bone",
+      "title": "目印1　舌骨体",
+      "cue": "前の、まん中の部分が「舌骨体」です。",
+      "memo": "U字の、底の部分です。",
+      "touch": "あごの下とのどぼとけの間を、そっと横からつまみましょう。",
+      "more": [
+        "強く押さないでください。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "greater-horn-of-hyoid-bone",
+      "kind": "landmark",
+      "targetId": "greater-horn-of-hyoid-bone",
+      "title": "目印2　大角",
+      "cue": "両わきから後ろへのびる、長いつのが「大角」です。",
+      "memo": "大きい方のつのです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "greater-horn-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "q-body-of-hyoid-bone",
+      "kind": "question",
+      "label": "舌骨体",
+      "title": "すぐに思い出す",
+      "cue": "左前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-hyoid-bone",
+          "label": "舌骨体"
+        },
+        {
+          "id": "greater-horn-of-hyoid-bone",
+          "label": "大角"
+        }
+      ],
+      "answer": "body-of-hyoid-bone",
+      "why": "前の、まん中の部分が、舌骨体です。",
+      "wrong": "大角は、後ろへのびる、長いつのです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "body-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "q-greater-horn-of-hyoid-bone",
+      "kind": "question",
+      "label": "大角",
+      "title": "もう1つ思い出す",
+      "cue": "左から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-hyoid-bone",
+          "label": "舌骨体"
+        },
+        {
+          "id": "greater-horn-of-hyoid-bone",
+          "label": "大角"
+        }
+      ],
+      "answer": "greater-horn-of-hyoid-bone",
+      "why": "後ろへのびる、長いつのが、大角です。",
+      "wrong": "舌骨体は、前の、まん中の部分です。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "greater-horn-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "舌骨のつながり",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "舌骨と関節でつながる骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "下顎骨"
+        },
+        {
+          "id": "b",
+          "label": "無い"
+        },
+        {
+          "id": "c",
+          "label": "頚椎"
+        }
+      ],
+      "answer": "b",
+      "why": "舌骨は、筋と靱帯だけでつり下がっています。",
+      "wrong": "下顎骨とも頚椎とも、関節はつくりません。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "lesser-horn-of-hyoid-bone",
+      "kind": "landmark",
+      "targetId": "lesser-horn-of-hyoid-bone",
+      "title": "目印3　小角",
+      "cue": "つなぎ目から上へ出る、小さなつのが「小角」です。",
+      "memo": "小さい方のつの。上の頭の骨から靱帯が来ます。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "lesser-horn-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "q-lesser-horn-of-hyoid-bone",
+      "kind": "question",
+      "label": "小角",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lesser-horn-of-hyoid-bone",
+          "label": "小角"
+        },
+        {
+          "id": "body-of-hyoid-bone",
+          "label": "舌骨体"
+        },
+        {
+          "id": "greater-horn-of-hyoid-bone",
+          "label": "大角"
+        }
+      ],
+      "answer": "lesser-horn-of-hyoid-bone",
+      "why": "上へ出る、小さなつのが、小角です。",
+      "wrong": "大角は、後ろへのびる、長いつのです。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lesser-horn-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "f-7",
+      "kind": "question",
+      "label": "飲みこむとき",
+      "title": "考えてみよう",
+      "cue": "前から見ています。",
+      "question": "飲みこむとき、舌骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "前の上へ動く"
+        },
+        {
+          "id": "b",
+          "label": "下へ下がる"
+        },
+        {
+          "id": "c",
+          "label": "動かない"
+        }
+      ],
+      "answer": "a",
+      "why": "のどが引き上がり、食べ物の入り口が開きます。",
+      "wrong": "のどに指を当てて飲むと、動きが分かります。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "body-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た3つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "find-body-of-hyoid-bone",
+        "find-greater-horn-of-hyoid-bone",
+        "find-lesser-horn-of-hyoid-bone"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "舌骨は、体と、後ろへのびる大角、上へ出る小角。骨とはつながらず、飲みこむときに動く。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "body-of-hyoid-bone",
+        "greater-horn-of-hyoid-bone",
+        "lesser-horn-of-hyoid-bone"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-body-of-hyoid-bone",
+      "kind": "point",
+      "targetId": "body-of-hyoid-bone",
+      "view": "front",
+      "practiceViews": [
+        "frontLeft",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、前の、まん中の部分です。",
+      "feedback": "前の、まん中の部分が、舌骨体です。",
+      "confusions": {
+        "greater-horn-of-hyoid-bone": "そこは大角です。舌骨体は、前の、まん中の部分です。",
+        "lesser-horn-of-hyoid-bone": "そこは小角です。舌骨体は、前の、まん中の部分です。"
+      },
+      "generic": "舌骨体は、前の、まん中の部分です。"
+    },
+    {
+      "id": "find-greater-horn-of-hyoid-bone",
+      "kind": "point",
+      "targetId": "greater-horn-of-hyoid-bone",
+      "view": "right",
+      "practiceViews": [
+        "left",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、後ろへのびる、長いつのです。",
+      "feedback": "後ろへのびる、長いつのが、大角です。",
+      "confusions": {
+        "body-of-hyoid-bone": "そこは舌骨体です。大角は、後ろへのびる、長いつのです。",
+        "lesser-horn-of-hyoid-bone": "そこは小角です。大角は、後ろへのびる、長いつのです。"
+      },
+      "generic": "大角は、後ろへのびる、長いつのです。"
+    },
+    {
+      "id": "find-lesser-horn-of-hyoid-bone",
+      "kind": "point",
+      "targetId": "lesser-horn-of-hyoid-bone",
+      "view": "above",
+      "practiceViews": [
+        "front",
+        "frontRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、上へ出る、小さなつのです。",
+      "feedback": "上へ出る、小さなつのが、小角です。",
+      "confusions": {
+        "greater-horn-of-hyoid-bone": "そこは大角です。小角は、上へ出る、小さなつのです。",
+        "body-of-hyoid-bone": "そこは舌骨体です。小角は、上へ出る、小さなつのです。"
+      },
+      "generic": "小角は、上へ出る、小さなつのです。"
+    }
+  ]
+}

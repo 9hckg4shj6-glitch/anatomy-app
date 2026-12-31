@@ -1,0 +1,463 @@
+{
+  "id": "temporal-parts",
+  "revision": 1,
+  "boneId": "temporal-bone",
+  "title": "側頭骨の部分と、あごの前の山",
+  "minutes": 6,
+  "summary": "鱗部・鼓室部・関節結節・錐体鼓室裂",
+  "goal": "側頭骨の部分と、口を開けたときにあごが動く先が分かる",
+  "targetIds": [
+    "squamous-part-of-temporal-bone",
+    "tympanic-part-of-temporal-bone",
+    "articular-tubercle",
+    "petrotympanic-fissure"
+  ],
+  "contextIds": [
+    "temporal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：小翼",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "body-of-sphenoid",
+          "label": "蝶形骨体"
+        },
+        {
+          "id": "lesser-wing-of-sphenoid",
+          "label": "小翼"
+        }
+      ],
+      "answer": "lesser-wing-of-sphenoid",
+      "why": "上の、小さく細い羽が、小翼です。",
+      "wrong": "蝶形骨体は、まん中の、箱のような部分です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "lesser-wing-of-sphenoid"
+      ],
+      "bone": "sphenoid-bone"
+    },
+    {
+      "id": "squamous-part-of-temporal-bone",
+      "kind": "landmark",
+      "targetId": "squamous-part-of-temporal-bone",
+      "title": "目印1　鱗部",
+      "cue": "こめかみの、うすく広い板が「鱗部」です。",
+      "memo": "うろこのように、頭頂骨に重なります。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "squamous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "tympanic-part-of-temporal-bone",
+      "kind": "landmark",
+      "targetId": "tympanic-part-of-temporal-bone",
+      "title": "目印2　鼓室部",
+      "cue": "耳の孔の、前と下を囲む小さな骨が「鼓室部」です。",
+      "memo": "耳の孔の、といの形の壁です。",
+      "more": [
+        "生まれたときは、上の開いた輪の形です。育つにつれて筒になります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "tympanic-part-of-temporal-bone"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "q-squamous-part-of-temporal-bone",
+      "kind": "question",
+      "label": "鱗部",
+      "title": "すぐに思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-temporal-bone",
+          "label": "鱗部"
+        },
+        {
+          "id": "tympanic-part-of-temporal-bone",
+          "label": "鼓室部"
+        }
+      ],
+      "answer": "squamous-part-of-temporal-bone",
+      "why": "こめかみの、うすく広い板が、鱗部です。",
+      "wrong": "鼓室部は、耳の孔の、前と下を囲む骨です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "squamous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "q-tympanic-part-of-temporal-bone",
+      "kind": "question",
+      "label": "鼓室部",
+      "title": "もう1つ思い出す",
+      "cue": "外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "squamous-part-of-temporal-bone",
+          "label": "鱗部"
+        },
+        {
+          "id": "tympanic-part-of-temporal-bone",
+          "label": "鼓室部"
+        }
+      ],
+      "answer": "tympanic-part-of-temporal-bone",
+      "why": "耳の孔の、前と下を囲む骨が、鼓室部です。",
+      "wrong": "鱗部は、こめかみの、うすく広い板です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "tympanic-part-of-temporal-bone"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "側頭骨の中",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "側頭骨の中にあるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "味を感じる所"
+        },
+        {
+          "id": "b",
+          "label": "音を感じる所"
+        },
+        {
+          "id": "c",
+          "label": "においの所"
+        }
+      ],
+      "answer": "b",
+      "why": "奥の錐体の中に、中耳と内耳があります。",
+      "wrong": "においを感じるのは、鼻の天井です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "squamous-part-of-temporal-bone"
+      ]
+    },
+    {
+      "id": "articular-tubercle",
+      "kind": "landmark",
+      "targetId": "articular-tubercle",
+      "title": "目印3　関節結節",
+      "cue": "あごの関節のくぼみの、すぐ前の山が「関節結節」です。",
+      "memo": "口を大きく開けると、下顎頭がここへすべります。",
+      "touch": "耳の前に指を当てて、口を開けましょう。下顎頭が前へすべります。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "articular-tubercle"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "f-6",
+      "kind": "question",
+      "label": "あごがはずれる",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "下顎頭がこの山を越えると？",
+      "options": [
+        {
+          "id": "a",
+          "label": "耳が遠くなる"
+        },
+        {
+          "id": "b",
+          "label": "歯が抜ける"
+        },
+        {
+          "id": "c",
+          "label": "口が閉じない"
+        }
+      ],
+      "answer": "c",
+      "why": "前へはずれたままになり、口を閉じられなくなります。",
+      "wrong": "顎関節の脱臼といいます。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "articular-tubercle"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "petrotympanic-fissure",
+      "kind": "landmark",
+      "targetId": "petrotympanic-fissure",
+      "title": "目印4　錐体鼓室裂",
+      "cue": "くぼみの後ろの、細いすき間が「錐体鼓室裂」です。",
+      "memo": "味を伝える細い神経が、ここから出ます。",
+      "more": [
+        "舌の前3分の2の味を伝える、鼓索神経です。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "petrotympanic-fissure"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "q-articular-tubercle",
+      "kind": "question",
+      "label": "関節結節",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "tympanic-part-of-temporal-bone",
+          "label": "鼓室部"
+        },
+        {
+          "id": "petrotympanic-fissure",
+          "label": "錐体鼓室裂"
+        },
+        {
+          "id": "articular-tubercle",
+          "label": "関節結節"
+        }
+      ],
+      "answer": "articular-tubercle",
+      "why": "下顎窩のすぐ前の、山が、関節結節です。",
+      "wrong": "錐体鼓室裂は、下顎窩の後ろの、細いすき間です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "articular-tubercle"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "q-petrotympanic-fissure",
+      "kind": "question",
+      "label": "錐体鼓室裂",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "petrotympanic-fissure",
+          "label": "錐体鼓室裂"
+        },
+        {
+          "id": "tympanic-part-of-temporal-bone",
+          "label": "鼓室部"
+        },
+        {
+          "id": "articular-tubercle",
+          "label": "関節結節"
+        }
+      ],
+      "answer": "petrotympanic-fissure",
+      "why": "下顎窩の後ろの、細いすき間が、錐体鼓室裂です。",
+      "wrong": "関節結節は、下顎窩のすぐ前の、山です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "petrotympanic-fissure"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "find-squamous-part-of-temporal-bone",
+        "name-tympanic-part-of-temporal-bone",
+        "name-articular-tubercle",
+        "name-petrotympanic-fissure"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "こめかみの板が鱗部、耳の孔のまわりが鼓室部。あごのくぼみの前の山が、関節結節。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "squamous-part-of-temporal-bone",
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-squamous-part-of-temporal-bone",
+      "kind": "point",
+      "targetId": "squamous-part-of-temporal-bone",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、こめかみの、うすく広い板です。",
+      "feedback": "こめかみの、うすく広い板が、鱗部です。",
+      "confusions": {
+        "tympanic-part-of-temporal-bone": "そこは鼓室部です。鱗部は、こめかみの、うすく広い板です。",
+        "articular-tubercle": "そこは関節結節です。鱗部は、こめかみの、うすく広い板です。",
+        "petrotympanic-fissure": "そこは錐体鼓室裂です。鱗部は、こめかみの、うすく広い板です。"
+      },
+      "generic": "鱗部は、こめかみの、うすく広い板です。"
+    },
+    {
+      "id": "name-tympanic-part-of-temporal-bone",
+      "kind": "locate",
+      "targetId": "tympanic-part-of-temporal-bone",
+      "view": "below",
+      "practiceViews": [
+        "frontRight",
+        "front"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ],
+      "hint": "光っているのは、耳の孔の、前と下を囲む骨です。",
+      "feedback": "耳の孔の、前と下を囲む骨が、鼓室部です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "squamous-part-of-temporal-bone",
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle"
+      ],
+      "confusions": {
+        "squamous-part-of-temporal-bone": "鱗部は、こめかみの、うすく広い板です。光っているのは、耳の孔の、前と下を囲む骨です。",
+        "articular-tubercle": "関節結節は、下顎窩のすぐ前の、山です。光っているのは、耳の孔の、前と下を囲む骨です。"
+      },
+      "generic": "鼓室部は、耳の孔の、前と下を囲む骨です。"
+    },
+    {
+      "id": "name-articular-tubercle",
+      "kind": "locate",
+      "targetId": "articular-tubercle",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "frontLeft"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ],
+      "hint": "光っているのは、下顎窩のすぐ前の、山です。",
+      "feedback": "下顎窩のすぐ前の、山が、関節結節です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "tympanic-part-of-temporal-bone",
+        "petrotympanic-fissure",
+        "articular-tubercle"
+      ],
+      "confusions": {
+        "tympanic-part-of-temporal-bone": "鼓室部は、耳の孔の、前と下を囲む骨です。光っているのは、下顎窩のすぐ前の、山です。",
+        "petrotympanic-fissure": "錐体鼓室裂は、下顎窩の後ろの、細いすき間です。光っているのは、下顎窩のすぐ前の、山です。"
+      },
+      "generic": "関節結節は、下顎窩のすぐ前の、山です。"
+    },
+    {
+      "id": "name-petrotympanic-fissure",
+      "kind": "locate",
+      "targetId": "petrotympanic-fissure",
+      "view": "below",
+      "practiceViews": [
+        "front",
+        "right"
+      ],
+      "closeUp": [
+        "tympanic-part-of-temporal-bone",
+        "articular-tubercle",
+        "petrotympanic-fissure",
+        "mandibular-fossa"
+      ],
+      "hint": "光っているのは、下顎窩の後ろの、細いすき間です。",
+      "feedback": "下顎窩の後ろの、細いすき間が、錐体鼓室裂です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "petrotympanic-fissure",
+        "articular-tubercle",
+        "tympanic-part-of-temporal-bone"
+      ],
+      "confusions": {
+        "articular-tubercle": "関節結節は、下顎窩のすぐ前の、山です。光っているのは、下顎窩の後ろの、細いすき間です。",
+        "tympanic-part-of-temporal-bone": "鼓室部は、耳の孔の、前と下を囲む骨です。光っているのは、下顎窩の後ろの、細いすき間です。"
+      },
+      "generic": "錐体鼓室裂は、下顎窩の後ろの、細いすき間です。"
+    }
+  ]
+}

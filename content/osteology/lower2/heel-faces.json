@@ -1,0 +1,411 @@
+{
+  "id": "heel-faces",
+  "revision": 1,
+  "boneId": "calcaneus",
+  "title": "距骨をのせる、かかとの3つの面",
+  "minutes": 6,
+  "summary": "後・中・前の距骨関節面と、足根洞",
+  "goal": "踵骨が距骨をどう支えるか、足の裏を内外へ向ける関節が分かる",
+  "targetIds": [
+    "posterior-talar-articular-surface",
+    "middle-talar-articular-surface",
+    "anterior-talar-articular-surface",
+    "tarsal-sinus"
+  ],
+  "contextIds": [
+    "calcaneus"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側顆上線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-supracondylar-line",
+          "label": "内側顆上線"
+        },
+        {
+          "id": "lateral-supracondylar-line",
+          "label": "外側顆上線"
+        }
+      ],
+      "answer": "lateral-supracondylar-line",
+      "why": "粗線から、外側へ下る線が、外側顆上線です。",
+      "wrong": "内側顆上線は、粗線から、内側へ下る線です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "lateral-supracondylar-line"
+      ],
+      "closeUp": [
+        "medial-supracondylar-line",
+        "lateral-supracondylar-line",
+        "intercondylar-line"
+      ],
+      "bone": "femur"
+    },
+    {
+      "id": "posterior-talar-articular-surface",
+      "kind": "landmark",
+      "targetId": "posterior-talar-articular-surface",
+      "title": "目印1　後距骨関節面",
+      "cue": "踵骨を上から見ます。後ろのいちばん大きな面が「後距骨関節面」です。",
+      "memo": "距骨をのせる面の、後ろの大きい面です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "middle-talar-articular-surface",
+      "kind": "landmark",
+      "targetId": "middle-talar-articular-surface",
+      "title": "目印2　中距骨関節面",
+      "cue": "内側へ張り出す棚の上が「中距骨関節面」です。",
+      "memo": "載距突起の、上の面です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "middle-talar-articular-surface"
+      ],
+      "closeUp": [
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface",
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "q-posterior-talar-articular-surface",
+      "kind": "question",
+      "label": "後距骨関節面",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talar-articular-surface",
+          "label": "後距骨関節面"
+        },
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        }
+      ],
+      "answer": "posterior-talar-articular-surface",
+      "why": "踵骨の上の、後ろの大きな面が、後距骨関節面です。",
+      "wrong": "中距骨関節面は、載距突起の上の、細長い面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "q-middle-talar-articular-surface",
+      "kind": "question",
+      "label": "中距骨関節面",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-talar-articular-surface",
+          "label": "後距骨関節面"
+        },
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        }
+      ],
+      "answer": "middle-talar-articular-surface",
+      "why": "載距突起の上の、細長い面が、中距骨関節面です。",
+      "wrong": "後距骨関節面は、踵骨の上の、後ろの大きな面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "middle-talar-articular-surface"
+      ],
+      "closeUp": [
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface",
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "anterior-talar-articular-surface",
+      "kind": "landmark",
+      "targetId": "anterior-talar-articular-surface",
+      "title": "目印3　前距骨関節面",
+      "cue": "その前の小さな面が「前距骨関節面」です。距骨の頭をのせます。",
+      "memo": "前と中がつながっている人も、多くいます。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "足の裏の向き",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "距骨と踵骨の間で、足の裏は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上下に動く"
+        },
+        {
+          "id": "b",
+          "label": "内外を向く"
+        },
+        {
+          "id": "c",
+          "label": "動かない"
+        }
+      ],
+      "answer": "b",
+      "why": "足の裏を内や外へ向ける動きは、ここで起こります。",
+      "wrong": "上下に動くのは、足首の関節です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "posterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "tarsal-sinus",
+      "kind": "landmark",
+      "targetId": "tarsal-sinus",
+      "title": "目印4　足根洞",
+      "cue": "後ろの面と前の2つの面の間に、すき間があります。「足根洞」です。",
+      "memo": "「洞」は、ほらあな。外側へ開いたすき間です。",
+      "touch": "外くるぶしの少し前の、へこみにさわりましょう。その奥が足根洞です。",
+      "more": [
+        "中を、距骨と踵骨を結ぶ靱帯が通ります。ねんざのあと、ここが痛むことがあります。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "tarsal-sinus"
+      ]
+    },
+    {
+      "id": "q-anterior-talar-articular-surface",
+      "kind": "question",
+      "label": "前距骨関節面",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        },
+        {
+          "id": "anterior-talar-articular-surface",
+          "label": "前距骨関節面"
+        },
+        {
+          "id": "tarsal-sinus",
+          "label": "足根洞"
+        }
+      ],
+      "answer": "anterior-talar-articular-surface",
+      "why": "踵骨の上の、前の小さな面が、前距骨関節面です。",
+      "wrong": "足根洞は、距骨と踵骨の間の、すき間です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "anterior-talar-articular-surface"
+      ]
+    },
+    {
+      "id": "q-tarsal-sinus",
+      "kind": "question",
+      "label": "足根洞",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "middle-talar-articular-surface",
+          "label": "中距骨関節面"
+        },
+        {
+          "id": "anterior-talar-articular-surface",
+          "label": "前距骨関節面"
+        },
+        {
+          "id": "tarsal-sinus",
+          "label": "足根洞"
+        }
+      ],
+      "answer": "tarsal-sinus",
+      "why": "距骨と踵骨の間の、すき間が、足根洞です。",
+      "wrong": "前距骨関節面は、踵骨の上の、前の小さな面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "tarsal-sinus"
+      ]
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "足根洞の中身",
+      "title": "考えてみよう",
+      "cue": "外側から見ています。",
+      "question": "足根洞の中を通るのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "靱帯"
+        },
+        {
+          "id": "b",
+          "label": "坐骨神経"
+        },
+        {
+          "id": "c",
+          "label": "アキレス腱"
+        }
+      ],
+      "answer": "a",
+      "why": "距骨と踵骨を結ぶ、強い靱帯が通ります。",
+      "wrong": "アキレス腱は、かかとの後ろに付きます。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "tarsal-sinus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "find-posterior-talar-articular-surface",
+        "name-middle-talar-articular-surface",
+        "find-anterior-talar-articular-surface",
+        "find-tarsal-sinus"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "踵骨は、後・中・前の3つの面で距骨をのせる。間のすき間が足根洞で、靱帯が通る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "posterior-talar-articular-surface",
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface",
+        "tarsal-sinus"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-posterior-talar-articular-surface",
+      "kind": "point",
+      "targetId": "posterior-talar-articular-surface",
+      "view": "above",
+      "practiceViews": [
+        "right",
+        "left"
+      ],
+      "facing": true,
+      "hint": "さがすのは、踵骨の上の、後ろの大きな面です。",
+      "feedback": "踵骨の上の、後ろの大きな面が、後距骨関節面です。",
+      "confusions": {
+        "middle-talar-articular-surface": "そこは中距骨関節面です。後距骨関節面は、踵骨の上の、後ろの大きな面です。",
+        "anterior-talar-articular-surface": "そこは前距骨関節面です。後距骨関節面は、踵骨の上の、後ろの大きな面です。",
+        "tarsal-sinus": "そこは足根洞です。後距骨関節面は、踵骨の上の、後ろの大きな面です。"
+      },
+      "generic": "後距骨関節面は、踵骨の上の、後ろの大きな面です。"
+    },
+    {
+      "id": "name-middle-talar-articular-surface",
+      "kind": "locate",
+      "targetId": "middle-talar-articular-surface",
+      "view": "above",
+      "practiceViews": [
+        "right",
+        "left"
+      ],
+      "closeUp": [
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface",
+        "posterior-talar-articular-surface"
+      ],
+      "hint": "光っているのは、載距突起の上の、細長い面です。",
+      "feedback": "載距突起の上の、細長い面が、中距骨関節面です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "posterior-talar-articular-surface",
+        "middle-talar-articular-surface",
+        "anterior-talar-articular-surface"
+      ],
+      "confusions": {
+        "posterior-talar-articular-surface": "後距骨関節面は、踵骨の上の、後ろの大きな面です。光っているのは、載距突起の上の、細長い面です。",
+        "anterior-talar-articular-surface": "前距骨関節面は、踵骨の上の、前の小さな面です。光っているのは、載距突起の上の、細長い面です。"
+      },
+      "generic": "中距骨関節面は、載距突起の上の、細長い面です。"
+    },
+    {
+      "id": "find-anterior-talar-articular-surface",
+      "kind": "point",
+      "targetId": "anterior-talar-articular-surface",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、踵骨の上の、前の小さな面です。",
+      "feedback": "踵骨の上の、前の小さな面が、前距骨関節面です。",
+      "confusions": {
+        "middle-talar-articular-surface": "そこは中距骨関節面です。前距骨関節面は、踵骨の上の、前の小さな面です。",
+        "tarsal-sinus": "そこは足根洞です。前距骨関節面は、踵骨の上の、前の小さな面です。",
+        "posterior-talar-articular-surface": "そこは後距骨関節面です。前距骨関節面は、踵骨の上の、前の小さな面です。"
+      },
+      "generic": "前距骨関節面は、踵骨の上の、前の小さな面です。"
+    },
+    {
+      "id": "find-tarsal-sinus",
+      "kind": "point",
+      "targetId": "tarsal-sinus",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "above"
+      ],
+      "facing": true,
+      "hint": "さがすのは、距骨と踵骨の間の、すき間です。",
+      "feedback": "距骨と踵骨の間の、すき間が、足根洞です。",
+      "confusions": {
+        "anterior-talar-articular-surface": "そこは前距骨関節面です。足根洞は、距骨と踵骨の間の、すき間です。",
+        "middle-talar-articular-surface": "そこは中距骨関節面です。足根洞は、距骨と踵骨の間の、すき間です。",
+        "posterior-talar-articular-surface": "そこは後距骨関節面です。足根洞は、距骨と踵骨の間の、すき間です。"
+      },
+      "generic": "足根洞は、距骨と踵骨の間の、すき間です。"
+    }
+  ]
+}

@@ -1,0 +1,405 @@
+{
+  "id": "joint-hand",
+  "primer": true,
+  "together": [
+    "radius",
+    "ulna",
+    "metacarpals",
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "metacarpophalangeal-joints",
+    "proximal-interphalangeal-joints-of-hand",
+    "distal-interphalangeal-joints-of-hand"
+  ],
+  "revision": 1,
+  "boneId": "carpal-bones",
+  "title": "手首と、指の関節",
+  "minutes": 8,
+  "summary": "橈骨手根関節・関節円板・指の3つの関節",
+  "goal": "手首と指の関節の並びと、それぞれの動きが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "carpal-bones",
+    "radius",
+    "ulna",
+    "metacarpals",
+    "proximal-phalanges-of-hand",
+    "middle-phalanges-of-hand",
+    "distal-phalanges-of-hand",
+    "articular-disc-of-distal-radio-ulnar-joint",
+    "metacarpophalangeal-joints",
+    "proximal-interphalangeal-joints-of-hand",
+    "distal-interphalangeal-joints-of-hand"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈側側副靱帯",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radial-collateral-ligament",
+          "label": "橈側側副靱帯"
+        },
+        {
+          "id": "ulnar-collateral-ligament",
+          "label": "尺側側副靱帯"
+        }
+      ],
+      "answer": "radial-collateral-ligament",
+      "why": "橈骨のある外側なので、橈側側副靱帯です。",
+      "wrong": "尺側側副靱帯は、尺骨のある内側です。",
+      "view": "frontRight",
+      "glow": [
+        "radial-collateral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "elbow-joint"
+      ],
+      "bone": "humerus",
+      "together": [
+        "radius",
+        "ulna",
+        "ulnar-collateral-ligament",
+        "radial-collateral-ligament",
+        "annular-ligament-of-radius",
+        "interosseous-membrane-of-forearm"
+      ]
+    },
+    {
+      "id": "wrist",
+      "kind": "shape",
+      "title": "手首の関節",
+      "cue": "手首は、橈骨と手根骨の関節です。「橈骨手根関節」で、前後と左右に曲がります。",
+      "words": [
+        "radiocarpal-joint"
+      ],
+      "glow": [
+        "radius"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "memo": "名前のとおり、尺骨は直接加わりません。",
+      "scope": "single",
+      "view": "front"
+    },
+    {
+      "id": "articular-disc-of-distal-radio-ulnar-joint",
+      "kind": "landmark",
+      "targetId": "articular-disc-of-distal-radio-ulnar-joint",
+      "title": "関節円板",
+      "cue": "尺骨と手根骨の間には、軟骨の板がはさまります。「関節円板」です。",
+      "memo": "尺骨の先の、座ぶとんです。",
+      "glow": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "view": "front",
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "more": [
+        "手をついて転ぶと傷みやすく、手首の小指側の痛みのもとになります。"
+      ],
+      "scope": "single"
+    },
+    {
+      "id": "f-wrist",
+      "kind": "question",
+      "label": "手首の相手",
+      "title": "考えてみよう",
+      "cue": "右手首を、前から。",
+      "question": "手根骨と関節する、前腕の骨は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "尺骨だけ"
+        },
+        {
+          "id": "b",
+          "label": "橈骨"
+        },
+        {
+          "id": "c",
+          "label": "上腕骨"
+        }
+      ],
+      "answer": "b",
+      "why": "橈骨の下の面が、舟状骨と月状骨を受けます。",
+      "wrong": "尺骨との間には、関節円板がはさまります。",
+      "glow": [
+        "carpal-bones"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "scope": "single",
+      "view": "front"
+    },
+    {
+      "id": "q-articular-disc-of-distal-radio-ulnar-joint",
+      "kind": "question",
+      "label": "関節円板",
+      "title": "すぐに思い出す",
+      "cue": "右手首を、後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "articular-disc-of-distal-radio-ulnar-joint",
+          "label": "関節円板"
+        },
+        {
+          "id": "ulna",
+          "label": "尺骨"
+        }
+      ],
+      "answer": "articular-disc-of-distal-radio-ulnar-joint",
+      "why": "尺骨の先にはさまる軟骨の板が、関節円板です。",
+      "wrong": "橈骨は親指の側、尺骨は小指の側の骨です。",
+      "view": "back",
+      "glow": [
+        "articular-disc-of-distal-radio-ulnar-joint"
+      ],
+      "focus": [
+        "carpal-bones"
+      ],
+      "zoom": 0.7,
+      "scope": "single"
+    },
+    {
+      "id": "metacarpophalangeal-joints",
+      "kind": "landmark",
+      "targetId": "metacarpophalangeal-joints",
+      "title": "中手指節関節",
+      "cue": "中手骨と基節骨の間が「中手指節関節」です。こぶしを握ると、山になります。",
+      "memo": "中手骨と指の骨の、関節です。",
+      "glow": [
+        "metacarpophalangeal-joints"
+      ],
+      "view": "front",
+      "more": [
+        "英語の頭文字から、MP関節ともいいます。曲げるほかに、指を開くこともできます。"
+      ],
+      "touch": "こぶしを握って、手の甲の大きな山にさわりましょう。",
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "proximal-interphalangeal-joints-of-hand",
+      "kind": "landmark",
+      "targetId": "proximal-interphalangeal-joints-of-hand",
+      "title": "近位指節間関節",
+      "cue": "指の1つめの関節が「近位指節間関節」です。",
+      "memo": "指の骨と骨の間で、手首に近い方です。",
+      "glow": [
+        "proximal-interphalangeal-joints-of-hand"
+      ],
+      "view": "front",
+      "more": [
+        "PIP関節ともいいます。"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "distal-interphalangeal-joints-of-hand",
+      "kind": "landmark",
+      "targetId": "distal-interphalangeal-joints-of-hand",
+      "title": "遠位指節間関節",
+      "cue": "指先に近い関節が「遠位指節間関節」です。",
+      "memo": "近位の先にあるから、遠位です。",
+      "glow": [
+        "distal-interphalangeal-joints-of-hand"
+      ],
+      "view": "front",
+      "more": [
+        "DIP関節ともいいます。親指には、この関節が1つしかありません。"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "q-metacarpophalangeal-joints",
+      "kind": "question",
+      "label": "中手指節関節",
+      "title": "すぐに思い出す",
+      "cue": "右手を、後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "distal-interphalangeal-joints-of-hand",
+          "label": "遠位指節間関節"
+        },
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "proximal-interphalangeal-joints-of-hand",
+          "label": "近位指節間関節"
+        }
+      ],
+      "answer": "metacarpophalangeal-joints",
+      "why": "中手骨の頭の所なので、中手指節関節です。",
+      "wrong": "指節間関節は、指の骨と骨の間です。",
+      "view": "back",
+      "glow": [
+        "metacarpophalangeal-joints"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "q-proximal-interphalangeal-joints-of-hand",
+      "kind": "question",
+      "label": "近位指節間関節",
+      "title": "すぐに思い出す",
+      "cue": "右手を、後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "proximal-interphalangeal-joints-of-hand",
+          "label": "近位指節間関節"
+        },
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "distal-interphalangeal-joints-of-hand",
+          "label": "遠位指節間関節"
+        }
+      ],
+      "answer": "proximal-interphalangeal-joints-of-hand",
+      "why": "指のまん中の関節なので、近位指節間関節です。",
+      "wrong": "遠位指節間関節は、もっと指先に近い関節です。",
+      "view": "back",
+      "glow": [
+        "proximal-interphalangeal-joints-of-hand"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "q-distal-interphalangeal-joints-of-hand",
+      "kind": "question",
+      "label": "遠位指節間関節",
+      "title": "すぐに思い出す",
+      "cue": "右手を、前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "metacarpophalangeal-joints",
+          "label": "中手指節関節"
+        },
+        {
+          "id": "proximal-interphalangeal-joints-of-hand",
+          "label": "近位指節間関節"
+        },
+        {
+          "id": "distal-interphalangeal-joints-of-hand",
+          "label": "遠位指節間関節"
+        }
+      ],
+      "answer": "distal-interphalangeal-joints-of-hand",
+      "why": "いちばん指先の関節なので、遠位指節間関節です。",
+      "wrong": "近位指節間関節は、指のまん中の関節です。",
+      "view": "front",
+      "glow": [
+        "distal-interphalangeal-joints-of-hand"
+      ],
+      "scope": "single",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "f-spread",
+      "kind": "question",
+      "label": "指を開く関節",
+      "title": "考えてみよう",
+      "cue": "右手を、前から。",
+      "question": "指を左右に開くのは、どの関節？",
+      "options": [
+        {
+          "id": "a",
+          "label": "指の付け根"
+        },
+        {
+          "id": "b",
+          "label": "指のまん中"
+        },
+        {
+          "id": "c",
+          "label": "指先"
+        }
+      ],
+      "answer": "a",
+      "why": "付け根の中手指節関節だけが、左右にも動きます。",
+      "wrong": "指の中の関節は、曲げ伸ばしだけです。",
+      "glow": [
+        "metacarpophalangeal-joints"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "手首は橈骨と手根骨の関節。指は、付け根から中手指節・近位・遠位の3つの関節が並ぶ。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "articular-disc-of-distal-radio-ulnar-joint",
+        "metacarpophalangeal-joints",
+        "proximal-interphalangeal-joints-of-hand",
+        "distal-interphalangeal-joints-of-hand"
+      ],
+      "focus": [
+        "metacarpals",
+        "proximal-phalanges-of-hand",
+        "distal-phalanges-of-hand"
+      ]
+    }
+  ],
+  "checks": []
+}

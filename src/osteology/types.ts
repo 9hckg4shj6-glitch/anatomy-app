@@ -112,6 +112,8 @@ interface StepBase {
   cut?: BoneCut;
   /** 前回の1問で、前のレッスンの外し方（look）で見せる（null なら外さない。書かなければこのレッスンの look） */
   look?: BoneLook | null;
+  /** この骨だけの範囲で、一緒に見せる語（書かなければレッスンの together。[] なら一緒に見せない） */
+  together?: string[];
 }
 
 /** 見る節（導入・形・目印） */
@@ -364,6 +366,11 @@ export interface Lesson {
   meet?: string;
   /** 骨の集まりから、じゃまな所を外して見せる（頭蓋冠を外す・下顎骨を外す） */
   look?: BoneLook;
+  /**
+   * boneId を「この骨だけ」で見せるときに、一緒に見せる語（関節のレッスン。相手の骨と、靱帯・半月・関節唇など）。本人の右の部品を見せる。
+   * 節の focus で寄せる所を決める（見る範囲のボタンは出さない）
+   */
+  together?: string[];
   /** 正解や学習目標を変えたら上げる（文言の直しでは上げない） */
   revision: number;
   boneId: string;
@@ -410,6 +417,7 @@ export interface CatalogEntry {
   summary: string;
   /** 目印（本体の targetIds と同じ。一覧の数と検索に使い、本体を読まずにすむように） */
   targetIds: string[];
-  /** 全身をめぐるレッスンで見せる骨（本体の節の names と見くらべる2つを合わせたもの。検索と語の数に使う。build の検査で確かめる） */
+  /** 全身をめぐるレッスンで見せる骨（本体の節の names と見くらべる2つを合わせたもの。検索と語の数に使う。build の検査で確かめる）。
+   * 関節と靱帯のレッスン（primer）では、節で教える関節・靱帯の語（検索と、語のカードからの道に使う） */
   names?: string[];
 }

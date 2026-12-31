@@ -1,0 +1,410 @@
+{
+  "id": "joint-shoulder",
+  "primer": true,
+  "together": [
+    "humerus",
+    "clavicle",
+    "glenoid-labrum",
+    "coracoacromial-ligament",
+    "coracoclavicular-ligament",
+    "glenohumeral-ligaments",
+    "acromioclavicular-joint"
+  ],
+  "revision": 1,
+  "boneId": "scapula",
+  "title": "肩がよく動き、はずれやすいわけ",
+  "minutes": 8,
+  "summary": "関節唇・関節上腕靱帯・烏口肩峰靱帯・肩鎖関節",
+  "goal": "肩の関節を何が支えるか、どこがはずれやすいかが分かる",
+  "targetIds": [],
+  "contextIds": [
+    "scapula",
+    "humerus",
+    "clavicle",
+    "glenoid-labrum",
+    "coracoacromial-ligament",
+    "coracoclavicular-ligament",
+    "glenohumeral-ligaments",
+    "acromioclavicular-joint"
+  ],
+  "steps": [
+    {
+      "kind": "question",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "radius",
+          "label": "橈骨"
+        },
+        {
+          "id": "trapezium",
+          "label": "大菱形骨"
+        }
+      ],
+      "answer": "trapezium",
+      "why": "親指の中手骨と鞍関節をつくるのが、大菱形骨です。",
+      "wrong": "橈骨は、前腕の親指の側の骨です。",
+      "scope": "single",
+      "view": "front",
+      "bone": "carpal-bones",
+      "glow": [
+        "trapezium"
+      ],
+      "id": "q-before",
+      "label": "前回：大菱形骨",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。"
+    },
+    {
+      "id": "shoulder",
+      "kind": "shape",
+      "title": "肩関節",
+      "cue": "肩甲骨の浅いくぼみに、上腕骨の丸い頭が向き合います。体でいちばんよく動く関節です。",
+      "words": [
+        "shoulder-joint"
+      ],
+      "glow": [
+        "humerus"
+      ],
+      "memo": "くぼみが浅いから、よく動き、はずれやすい。",
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "glenoid-labrum",
+      "kind": "landmark",
+      "targetId": "glenoid-labrum",
+      "title": "関節唇",
+      "cue": "上腕骨を外して見ます。くぼみのふちの、軟骨の輪が「関節唇」です。",
+      "memo": "くちびるのように、ふちを囲みます。",
+      "glow": [
+        "glenoid-labrum"
+      ],
+      "view": "right",
+      "together": [
+        "glenoid-labrum",
+        "clavicle"
+      ],
+      "more": [
+        "浅いくぼみを少し深くします。ボールを投げる動きで傷むことがあります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "glenohumeral-ligaments",
+      "kind": "landmark",
+      "targetId": "glenohumeral-ligaments",
+      "title": "関節上腕靱帯",
+      "cue": "関節の前には、3本の靱帯があります。「関節上腕靱帯」です。",
+      "memo": "関節窩から上腕骨へ、前を支えます。",
+      "glow": [
+        "glenohumeral-ligaments"
+      ],
+      "view": "front",
+      "together": [
+        "glenoid-labrum",
+        "clavicle",
+        "humerus",
+        "glenohumeral-ligaments"
+      ],
+      "more": [
+        "関節の袋の、前の壁が厚くなったものです。"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-glenoid-labrum",
+      "kind": "question",
+      "label": "関節唇",
+      "title": "すぐに思い出す",
+      "cue": "上腕骨を外して見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "glenohumeral-ligaments",
+          "label": "関節上腕靱帯"
+        },
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        }
+      ],
+      "answer": "glenoid-labrum",
+      "why": "くぼみのふちを囲む輪が、関節唇です。",
+      "wrong": "関節上腕靱帯は、関節の前を支える靱帯です。",
+      "view": "frontRight",
+      "glow": [
+        "glenoid-labrum"
+      ],
+      "together": [
+        "glenoid-labrum",
+        "clavicle"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-glenohumeral-ligaments",
+      "kind": "question",
+      "label": "関節上腕靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "glenohumeral-ligaments",
+          "label": "関節上腕靱帯"
+        }
+      ],
+      "answer": "glenohumeral-ligaments",
+      "why": "関節の前を支えるのが、関節上腕靱帯です。",
+      "wrong": "関節唇は、くぼみのふちの輪です。",
+      "view": "frontLeft",
+      "glow": [
+        "glenohumeral-ligaments"
+      ],
+      "together": [
+        "glenoid-labrum",
+        "clavicle",
+        "humerus",
+        "glenohumeral-ligaments"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "f-dislocate",
+      "kind": "question",
+      "label": "肩のはずれ方",
+      "title": "考えてみよう",
+      "cue": "右肩を、前から見ています。",
+      "question": "肩がはずれやすい向きは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後ろ"
+        },
+        {
+          "id": "b",
+          "label": "前"
+        },
+        {
+          "id": "c",
+          "label": "真上"
+        }
+      ],
+      "answer": "b",
+      "why": "上腕骨頭が、前の下へはずれることがほとんどです。",
+      "wrong": "真上は、肩峰と靱帯の屋根が止めています。",
+      "glow": [
+        "humerus"
+      ],
+      "scope": "single",
+      "view": "front",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "coracoacromial-ligament",
+      "kind": "landmark",
+      "targetId": "coracoacromial-ligament",
+      "title": "烏口肩峰靱帯",
+      "cue": "烏口突起と肩峰の間の、三角の靱帯が「烏口肩峰靱帯」です。肩の屋根になります。",
+      "memo": "2つの突起の名前を、つないだ名前です。",
+      "glow": [
+        "coracoacromial-ligament"
+      ],
+      "view": "right",
+      "more": [
+        "腕を上げると、この屋根の下で腱がはさまれて痛むことがあります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "acromioclavicular-joint",
+      "kind": "landmark",
+      "targetId": "acromioclavicular-joint",
+      "title": "肩鎖関節",
+      "cue": "鎖骨の外の端と、肩峰の間が「肩鎖関節」です。",
+      "memo": "肩峰と鎖骨で、肩鎖関節です。",
+      "glow": [
+        "acromioclavicular-joint"
+      ],
+      "view": "above",
+      "touch": "鎖骨を外へたどりましょう。肩の先の、小さな段がここです。",
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "coracoclavicular-ligament",
+      "kind": "landmark",
+      "targetId": "coracoclavicular-ligament",
+      "title": "烏口鎖骨靱帯",
+      "cue": "鎖骨を下から引きとめる、強い靱帯が「烏口鎖骨靱帯」です。",
+      "memo": "烏口突起と鎖骨を、つなぐ靱帯です。",
+      "glow": [
+        "coracoclavicular-ligament"
+      ],
+      "view": "front",
+      "more": [
+        "肩から落ちてこの靱帯まで切れると、鎖骨の外の端が浮き上がります。"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-coracoacromial-ligament",
+      "kind": "question",
+      "label": "烏口肩峰靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、外側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracoclavicular-ligament",
+          "label": "烏口鎖骨靱帯"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "acromioclavicular-joint",
+          "label": "肩鎖関節"
+        }
+      ],
+      "answer": "coracoacromial-ligament",
+      "why": "烏口突起と肩峰の間なので、烏口肩峰靱帯です。",
+      "wrong": "烏口鎖骨靱帯は、鎖骨を下から引きとめます。",
+      "view": "frontRight",
+      "glow": [
+        "coracoacromial-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-acromioclavicular-joint",
+      "kind": "question",
+      "label": "肩鎖関節",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        },
+        {
+          "id": "acromioclavicular-joint",
+          "label": "肩鎖関節"
+        },
+        {
+          "id": "coracoclavicular-ligament",
+          "label": "烏口鎖骨靱帯"
+        }
+      ],
+      "answer": "acromioclavicular-joint",
+      "why": "肩峰と鎖骨のつなぎ目が、肩鎖関節です。",
+      "wrong": "烏口肩峰靱帯は、肩の屋根になる靱帯です。",
+      "view": "above",
+      "glow": [
+        "acromioclavicular-joint"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "q-coracoclavicular-ligament",
+      "kind": "question",
+      "label": "烏口鎖骨靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右肩を、内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "coracoclavicular-ligament",
+          "label": "烏口鎖骨靱帯"
+        },
+        {
+          "id": "glenoid-labrum",
+          "label": "関節唇"
+        },
+        {
+          "id": "coracoacromial-ligament",
+          "label": "烏口肩峰靱帯"
+        }
+      ],
+      "answer": "coracoclavicular-ligament",
+      "why": "烏口突起と鎖骨の間なので、烏口鎖骨靱帯です。",
+      "wrong": "烏口肩峰靱帯は、肩峰へ行く靱帯です。",
+      "view": "frontLeft",
+      "glow": [
+        "coracoclavicular-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "肩は、浅いくぼみに丸い頭。関節唇と前の靱帯、上の屋根が支える。前の下へはずれやすい。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "coracoacromial-ligament",
+        "acromioclavicular-joint",
+        "coracoclavicular-ligament"
+      ],
+      "focus": [
+        "shoulder-joint",
+        "coracoclavicular-ligament"
+      ]
+    }
+  ],
+  "checks": []
+}

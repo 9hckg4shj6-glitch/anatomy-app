@@ -1,0 +1,478 @@
+{
+  "id": "hip-gluteal",
+  "revision": 1,
+  "boneId": "hip-bone",
+  "title": "おしりの筋が付く面と、3本の線",
+  "minutes": 7,
+  "summary": "殿筋面・3本の殿筋線・閉鎖溝",
+  "goal": "大殿筋・中殿筋・小殿筋が、寛骨のどこから起こるかが分かる",
+  "targetIds": [
+    "gluteal-surface-of-ilium",
+    "posterior-gluteal-line",
+    "anterior-gluteal-line",
+    "inferior-gluteal-line",
+    "obturator-groove"
+  ],
+  "contextIds": [
+    "hip-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：距骨頚",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-process-of-talus",
+          "label": "距骨後突起"
+        },
+        {
+          "id": "neck-of-talus",
+          "label": "距骨頚"
+        },
+        {
+          "id": "head-of-talus",
+          "label": "距骨頭"
+        }
+      ],
+      "answer": "neck-of-talus",
+      "why": "距骨頭のすぐ後ろのくびれが、距骨頚です。",
+      "wrong": "距骨後突起は、距骨の後ろへ出る突起です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "neck-of-talus"
+      ],
+      "bone": "talus"
+    },
+    {
+      "id": "gluteal-surface-of-ilium",
+      "kind": "landmark",
+      "targetId": "gluteal-surface-of-ilium",
+      "title": "目印1　殿筋面",
+      "cue": "腸骨の外側の、広い面が「殿筋面」です。おしりの3つの筋が起こります。",
+      "memo": "「殿」は、おしり。殿筋が付く面です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "gluteal-surface-of-ilium"
+      ]
+    },
+    {
+      "id": "posterior-gluteal-line",
+      "kind": "landmark",
+      "targetId": "posterior-gluteal-line",
+      "title": "目印2　後殿筋線",
+      "cue": "殿筋面には3本の線があります。後ろの短い線が「後殿筋線」です。",
+      "memo": "この線より後ろから、大殿筋が起こります。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "posterior-gluteal-line"
+      ]
+    },
+    {
+      "id": "q-gluteal-surface-of-ilium",
+      "kind": "question",
+      "label": "殿筋面",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "gluteal-surface-of-ilium",
+          "label": "殿筋面"
+        },
+        {
+          "id": "posterior-gluteal-line",
+          "label": "後殿筋線"
+        }
+      ],
+      "answer": "gluteal-surface-of-ilium",
+      "why": "腸骨の外側の、広い面が、殿筋面です。",
+      "wrong": "後殿筋線は、殿筋面の後ろの、短い線です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "gluteal-surface-of-ilium"
+      ]
+    },
+    {
+      "id": "q-posterior-gluteal-line",
+      "kind": "question",
+      "label": "後殿筋線",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "gluteal-surface-of-ilium",
+          "label": "殿筋面"
+        },
+        {
+          "id": "posterior-gluteal-line",
+          "label": "後殿筋線"
+        }
+      ],
+      "answer": "posterior-gluteal-line",
+      "why": "殿筋面の後ろの、短い線が、後殿筋線です。",
+      "wrong": "殿筋面は、腸骨の外側の、広い面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "posterior-gluteal-line"
+      ]
+    },
+    {
+      "id": "anterior-gluteal-line",
+      "kind": "landmark",
+      "targetId": "anterior-gluteal-line",
+      "title": "目印3　前殿筋線",
+      "cue": "まん中を弓なりに走る、いちばん長い線が「前殿筋線」です。",
+      "memo": "後ろの線との間から、中殿筋が起こります。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "anterior-gluteal-line"
+      ]
+    },
+    {
+      "id": "inferior-gluteal-line",
+      "kind": "landmark",
+      "targetId": "inferior-gluteal-line",
+      "title": "目印4　下殿筋線",
+      "cue": "寛骨臼のすぐ上を走るのが「下殿筋線」です。はっきりしないこともあります。",
+      "memo": "前の線との間から、小殿筋が起こります。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "inferior-gluteal-line"
+      ]
+    },
+    {
+      "id": "q-anterior-gluteal-line",
+      "kind": "question",
+      "label": "前殿筋線",
+      "title": "すぐに思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-gluteal-line",
+          "label": "前殿筋線"
+        },
+        {
+          "id": "posterior-gluteal-line",
+          "label": "後殿筋線"
+        },
+        {
+          "id": "inferior-gluteal-line",
+          "label": "下殿筋線"
+        }
+      ],
+      "answer": "anterior-gluteal-line",
+      "why": "殿筋面を弓なりに走る、長い線が、前殿筋線です。",
+      "wrong": "下殿筋線は、寛骨臼のすぐ上の線です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "anterior-gluteal-line"
+      ]
+    },
+    {
+      "id": "q-inferior-gluteal-line",
+      "kind": "question",
+      "label": "下殿筋線",
+      "title": "もう1つ思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-gluteal-line",
+          "label": "後殿筋線"
+        },
+        {
+          "id": "inferior-gluteal-line",
+          "label": "下殿筋線"
+        },
+        {
+          "id": "anterior-gluteal-line",
+          "label": "前殿筋線"
+        }
+      ],
+      "answer": "inferior-gluteal-line",
+      "why": "寛骨臼のすぐ上の線が、下殿筋線です。",
+      "wrong": "前殿筋線は、殿筋面を弓なりに走る、長い線です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "inferior-gluteal-line"
+      ]
+    },
+    {
+      "id": "f-8",
+      "kind": "question",
+      "label": "中殿筋のはたらき",
+      "title": "考えてみよう",
+      "cue": "外側の後ろから見ています。",
+      "question": "片足で立つとき、中殿筋は？",
+      "options": [
+        {
+          "id": "a",
+          "label": "ひざを曲げる"
+        },
+        {
+          "id": "b",
+          "label": "足首をのばす"
+        },
+        {
+          "id": "c",
+          "label": "骨盤を支える"
+        }
+      ],
+      "answer": "c",
+      "why": "中殿筋と小殿筋が、骨盤がかたむくのを防ぎます。",
+      "wrong": "中殿筋は、股関節を外へ開く筋です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "anterior-gluteal-line"
+      ]
+    },
+    {
+      "id": "obturator-groove",
+      "kind": "landmark",
+      "targetId": "obturator-groove",
+      "title": "目印5　閉鎖溝",
+      "cue": "閉鎖孔の上のふちの、ななめのみぞが「閉鎖溝」です。",
+      "memo": "閉鎖神経が通る、みぞです。",
+      "more": [
+        "閉鎖孔は膜でふさがれますが、ここだけすき間が残り、閉鎖管になります。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "obturator-groove"
+      ],
+      "closeUp": [
+        "obturator-groove",
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "q-obturator-groove",
+      "kind": "question",
+      "label": "閉鎖溝",
+      "title": "すぐに思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-gluteal-line",
+          "label": "前殿筋線"
+        },
+        {
+          "id": "obturator-groove",
+          "label": "閉鎖溝"
+        },
+        {
+          "id": "inferior-gluteal-line",
+          "label": "下殿筋線"
+        }
+      ],
+      "answer": "obturator-groove",
+      "why": "閉鎖孔の上のふちの、みぞが、閉鎖溝です。",
+      "wrong": "下殿筋線は、寛骨臼のすぐ上の線です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "obturator-groove"
+      ],
+      "closeUp": [
+        "obturator-groove",
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "閉鎖神経",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "閉鎖神経が動かすのは、おもに？",
+      "options": [
+        {
+          "id": "a",
+          "label": "内ももの筋"
+        },
+        {
+          "id": "b",
+          "label": "ふくらはぎ"
+        },
+        {
+          "id": "c",
+          "label": "おしりの筋"
+        }
+      ],
+      "answer": "a",
+      "why": "閉鎖溝を抜けた神経は、内ももの内転筋へ行きます。",
+      "wrong": "おしりの筋は、上殿神経と下殿神経が動かします。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "obturator-groove"
+      ],
+      "closeUp": [
+        "obturator-groove",
+        "obturator-foramen"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "find-gluteal-surface-of-ilium",
+        "find-posterior-gluteal-line",
+        "find-anterior-gluteal-line",
+        "find-inferior-gluteal-line",
+        "name-obturator-groove"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "殿筋面を3本の線が分ける。後ろから、大殿筋・中殿筋・小殿筋の順に起こる。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "gluteal-surface-of-ilium",
+        "posterior-gluteal-line",
+        "anterior-gluteal-line",
+        "inferior-gluteal-line",
+        "obturator-groove"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-gluteal-surface-of-ilium",
+      "kind": "point",
+      "targetId": "gluteal-surface-of-ilium",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腸骨の外側の、広い面です。",
+      "feedback": "腸骨の外側の、広い面が、殿筋面です。",
+      "confusions": {
+        "posterior-gluteal-line": "そこは後殿筋線です。殿筋面は、腸骨の外側の、広い面です。",
+        "anterior-gluteal-line": "そこは前殿筋線です。殿筋面は、腸骨の外側の、広い面です。",
+        "inferior-gluteal-line": "そこは下殿筋線です。殿筋面は、腸骨の外側の、広い面です。",
+        "obturator-groove": "そこは閉鎖溝です。殿筋面は、腸骨の外側の、広い面です。"
+      },
+      "generic": "殿筋面は、腸骨の外側の、広い面です。"
+    },
+    {
+      "id": "find-posterior-gluteal-line",
+      "kind": "point",
+      "targetId": "posterior-gluteal-line",
+      "view": "backRight",
+      "practiceViews": [
+        "right"
+      ],
+      "facing": true,
+      "hint": "さがすのは、殿筋面の後ろの、短い線です。",
+      "feedback": "殿筋面の後ろの、短い線が、後殿筋線です。",
+      "confusions": {
+        "gluteal-surface-of-ilium": "そこは殿筋面です。後殿筋線は、殿筋面の後ろの、短い線です。",
+        "anterior-gluteal-line": "そこは前殿筋線です。後殿筋線は、殿筋面の後ろの、短い線です。",
+        "inferior-gluteal-line": "そこは下殿筋線です。後殿筋線は、殿筋面の後ろの、短い線です。",
+        "obturator-groove": "そこは閉鎖溝です。後殿筋線は、殿筋面の後ろの、短い線です。"
+      },
+      "generic": "後殿筋線は、殿筋面の後ろの、短い線です。"
+    },
+    {
+      "id": "find-anterior-gluteal-line",
+      "kind": "point",
+      "targetId": "anterior-gluteal-line",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "facing": true,
+      "hint": "さがすのは、殿筋面を弓なりに走る、長い線です。",
+      "feedback": "殿筋面を弓なりに走る、長い線が、前殿筋線です。",
+      "confusions": {
+        "posterior-gluteal-line": "そこは後殿筋線です。前殿筋線は、殿筋面を弓なりに走る、長い線です。",
+        "inferior-gluteal-line": "そこは下殿筋線です。前殿筋線は、殿筋面を弓なりに走る、長い線です。",
+        "gluteal-surface-of-ilium": "そこは殿筋面です。前殿筋線は、殿筋面を弓なりに走る、長い線です。",
+        "obturator-groove": "そこは閉鎖溝です。前殿筋線は、殿筋面を弓なりに走る、長い線です。"
+      },
+      "generic": "前殿筋線は、殿筋面を弓なりに走る、長い線です。"
+    },
+    {
+      "id": "find-inferior-gluteal-line",
+      "kind": "point",
+      "targetId": "inferior-gluteal-line",
+      "view": "right",
+      "practiceViews": [
+        "backRight"
+      ],
+      "facing": true,
+      "hint": "さがすのは、寛骨臼のすぐ上の線です。",
+      "feedback": "寛骨臼のすぐ上の線が、下殿筋線です。",
+      "confusions": {
+        "anterior-gluteal-line": "そこは前殿筋線です。下殿筋線は、寛骨臼のすぐ上の線です。",
+        "obturator-groove": "そこは閉鎖溝です。下殿筋線は、寛骨臼のすぐ上の線です。",
+        "posterior-gluteal-line": "そこは後殿筋線です。下殿筋線は、寛骨臼のすぐ上の線です。",
+        "gluteal-surface-of-ilium": "そこは殿筋面です。下殿筋線は、寛骨臼のすぐ上の線です。"
+      },
+      "generic": "下殿筋線は、寛骨臼のすぐ上の線です。"
+    },
+    {
+      "id": "name-obturator-groove",
+      "kind": "locate",
+      "targetId": "obturator-groove",
+      "view": "below",
+      "practiceViews": [
+        "backLeft",
+        "left"
+      ],
+      "closeUp": [
+        "obturator-groove",
+        "obturator-foramen"
+      ],
+      "hint": "光っているのは、閉鎖孔の上のふちの、みぞです。",
+      "feedback": "閉鎖孔の上のふちの、みぞが、閉鎖溝です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "inferior-gluteal-line",
+        "obturator-groove",
+        "anterior-gluteal-line"
+      ],
+      "confusions": {
+        "inferior-gluteal-line": "下殿筋線は、寛骨臼のすぐ上の線です。光っているのは、閉鎖孔の上のふちの、みぞです。",
+        "anterior-gluteal-line": "前殿筋線は、殿筋面を弓なりに走る、長い線です。光っているのは、閉鎖孔の上のふちの、みぞです。"
+      },
+      "generic": "閉鎖溝は、閉鎖孔の上のふちの、みぞです。"
+    }
+  ]
+}

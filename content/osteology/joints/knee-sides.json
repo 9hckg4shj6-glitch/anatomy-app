@@ -1,0 +1,383 @@
+{
+  "id": "joint-knee-sides",
+  "primer": true,
+  "together": [
+    "femur",
+    "fibula",
+    "patella",
+    "tibial-collateral-ligament",
+    "fibular-collateral-ligament",
+    "patellar-ligament",
+    "quadriceps-tendon"
+  ],
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "膝の両わきと、前の靱帯",
+  "minutes": 6,
+  "summary": "脛側と腓側の側副靱帯・膝蓋靱帯・大腿四頭筋腱",
+  "goal": "膝を横から支える靱帯と、膝を伸ばす力の道が分かる",
+  "targetIds": [],
+  "contextIds": [
+    "tibia",
+    "femur",
+    "fibula",
+    "patella",
+    "tibial-collateral-ligament",
+    "fibular-collateral-ligament",
+    "patellar-ligament",
+    "quadriceps-tendon"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：外側半月",
+      "title": "前回の目印",
+      "cue": "前回の関節を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-meniscus",
+          "label": "外側半月"
+        },
+        {
+          "id": "medial-meniscus",
+          "label": "内側半月"
+        }
+      ],
+      "answer": "lateral-meniscus",
+      "why": "腓骨のある外側なので、外側半月です。",
+      "wrong": "内側半月は、腓骨の反対側です。",
+      "view": "above",
+      "glow": [
+        "lateral-meniscus"
+      ],
+      "together": [
+        "fibula",
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "focus": [
+        "medial-meniscus",
+        "lateral-meniscus"
+      ],
+      "scope": "single",
+      "bone": "tibia"
+    },
+    {
+      "id": "tibial-collateral-ligament",
+      "kind": "landmark",
+      "targetId": "tibial-collateral-ligament",
+      "title": "脛側側副靱帯",
+      "cue": "膝の内側の、平たい帯が「脛側側副靱帯」です。内側半月とくっついています。",
+      "memo": "脛骨へ行く、横の靱帯です。",
+      "glow": [
+        "tibial-collateral-ligament"
+      ],
+      "view": "left",
+      "more": [
+        "内側側副靱帯ともいいます。膝が内へ入る向きの力で、傷みやすい靱帯です。"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "fibular-collateral-ligament",
+      "kind": "landmark",
+      "targetId": "fibular-collateral-ligament",
+      "title": "腓側側副靱帯",
+      "cue": "外側の、ひものような靱帯が「腓側側副靱帯」です。",
+      "memo": "腓骨へ行く、横の靱帯です。",
+      "glow": [
+        "fibular-collateral-ligament"
+      ],
+      "view": "right",
+      "touch": "あぐらをかいて、膝の外側にさわりましょう。かたいひものように触れます。",
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "q-tibial-collateral-ligament",
+      "kind": "question",
+      "label": "脛側側副靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、内側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "tibial-collateral-ligament",
+          "label": "脛側側副靱帯"
+        }
+      ],
+      "answer": "tibial-collateral-ligament",
+      "why": "内側で脛骨へ行くので、脛側側副靱帯です。",
+      "wrong": "腓側側副靱帯は、外側で腓骨へ行きます。",
+      "view": "frontLeft",
+      "glow": [
+        "tibial-collateral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "q-fibular-collateral-ligament",
+      "kind": "question",
+      "label": "腓側側副靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、外側の後ろから。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "tibial-collateral-ligament",
+          "label": "脛側側副靱帯"
+        }
+      ],
+      "answer": "fibular-collateral-ligament",
+      "why": "外側で腓骨へ行くので、腓側側副靱帯です。",
+      "wrong": "脛側側副靱帯は、内側で脛骨へ行きます。",
+      "view": "backRight",
+      "glow": [
+        "fibular-collateral-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "f-valgus",
+      "kind": "question",
+      "label": "内側の靱帯",
+      "title": "考えてみよう",
+      "cue": "右の膝を、前から。",
+      "question": "内側の靱帯を傷めやすいのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "外から押される"
+        },
+        {
+          "id": "b",
+          "label": "上から押される"
+        }
+      ],
+      "answer": "a",
+      "why": "外から押されると膝が内へ入り、内側が引きのばされます。",
+      "wrong": "上からの重さは、おもに半月と軟骨が受けます。",
+      "glow": [
+        "tibial-collateral-ligament"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "quadriceps-tendon",
+      "kind": "landmark",
+      "targetId": "quadriceps-tendon",
+      "title": "大腿四頭筋腱",
+      "cue": "ももの前の筋がまとまった腱が「大腿四頭筋腱」です。膝蓋骨に付きます。",
+      "memo": "4つの頭の筋が、1本の腱になります。",
+      "glow": [
+        "quadriceps-tendon"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "patellar-ligament",
+      "kind": "landmark",
+      "targetId": "patellar-ligament",
+      "title": "膝蓋靱帯",
+      "cue": "膝蓋骨から脛骨へは「膝蓋靱帯」が続きます。",
+      "memo": "腱の続きですが、骨と骨の間なので靱帯です。",
+      "glow": [
+        "patellar-ligament"
+      ],
+      "view": "front",
+      "touch": "膝を少し曲げて、おさらの下の太い帯にさわりましょう。",
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "q-quadriceps-tendon",
+      "kind": "question",
+      "label": "大腿四頭筋腱",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、外側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "patellar-ligament",
+          "label": "膝蓋靱帯"
+        },
+        {
+          "id": "quadriceps-tendon",
+          "label": "大腿四頭筋腱"
+        },
+        {
+          "id": "tibial-collateral-ligament",
+          "label": "脛側側副靱帯"
+        }
+      ],
+      "answer": "quadriceps-tendon",
+      "why": "膝蓋骨の上へ付くので、大腿四頭筋腱です。",
+      "wrong": "膝蓋靱帯は、膝蓋骨の下にあります。",
+      "view": "frontRight",
+      "glow": [
+        "quadriceps-tendon"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "q-patellar-ligament",
+      "kind": "question",
+      "label": "膝蓋靱帯",
+      "title": "すぐに思い出す",
+      "cue": "右の膝を、内側の前から。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "quadriceps-tendon",
+          "label": "大腿四頭筋腱"
+        },
+        {
+          "id": "fibular-collateral-ligament",
+          "label": "腓側側副靱帯"
+        },
+        {
+          "id": "patellar-ligament",
+          "label": "膝蓋靱帯"
+        }
+      ],
+      "answer": "patellar-ligament",
+      "why": "膝蓋骨と脛骨の間なので、膝蓋靱帯です。",
+      "wrong": "大腿四頭筋腱は、膝蓋骨の上にあります。",
+      "view": "frontLeft",
+      "glow": [
+        "patellar-ligament"
+      ],
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "f-reflex",
+      "kind": "question",
+      "label": "膝をたたく",
+      "title": "考えてみよう",
+      "cue": "右の膝を、前から。",
+      "question": "膝蓋靱帯を、軽くたたくと？",
+      "options": [
+        {
+          "id": "a",
+          "label": "足首が曲がる"
+        },
+        {
+          "id": "b",
+          "label": "膝が曲がる"
+        },
+        {
+          "id": "c",
+          "label": "膝が伸びる"
+        }
+      ],
+      "answer": "c",
+      "why": "ももの前の筋が急に引かれ、反射でちぢみます。",
+      "wrong": "膝を曲げるのは、ももの後ろの筋です。",
+      "glow": [
+        "patellar-ligament"
+      ],
+      "view": "front",
+      "scope": "single",
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    },
+    {
+      "id": "t-patella",
+      "kind": "question",
+      "label": "膝蓋骨をさがす",
+      "title": "さがしてみよう",
+      "cue": "右の膝を、前から。",
+      "question": "膝蓋骨は、どこ？",
+      "tap": {
+        "termId": "patella"
+      },
+      "why": "腱と靱帯の間にある骨が、膝蓋骨です。",
+      "wrong": "腱と靱帯の間の、丸い骨をさがしましょう。",
+      "view": "front",
+      "focus": [
+        "patella"
+      ],
+      "zoom": 1.1,
+      "scope": "single",
+      "glow": []
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "内側に脛側、外側に腓側の側副靱帯。前は、四頭筋腱・膝蓋骨・膝蓋靱帯が、膝を伸ばす力を伝える。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tibial-collateral-ligament",
+        "fibular-collateral-ligament",
+        "quadriceps-tendon",
+        "patellar-ligament"
+      ],
+      "focus": [
+        "knee-joint",
+        "tibial-collateral-ligament",
+        "quadriceps-tendon"
+      ]
+    }
+  ],
+  "checks": []
+}

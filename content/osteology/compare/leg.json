@@ -1,0 +1,252 @@
+{
+  "id": "compare-leg",
+  "kind": "compare",
+  "revision": 1,
+  "boneId": "tibia",
+  "bones": [
+    "fibula"
+  ],
+  "title": "脛骨と腓骨",
+  "minutes": 5,
+  "summary": "すねの2本を見分ける",
+  "goal": "脛骨と腓骨を、太さと位置（内側・外側）、上と下の端の形で見分けられる",
+  "targetIds": [
+    "tibia",
+    "fibula"
+  ],
+  "contextIds": [
+    "tibia",
+    "fibula",
+    "femur",
+    "medial-malleolus",
+    "lateral-malleolus",
+    "head-of-fibula",
+    "tibial-tuberosity"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：橈骨頭",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "olecranon",
+          "label": "肘頭"
+        },
+        {
+          "id": "head-of-radius",
+          "label": "橈骨頭"
+        }
+      ],
+      "answer": "head-of-radius",
+      "why": "小さな円板の形の端が、橈骨頭です。",
+      "wrong": "肘頭は、肘の後ろの大きな出っ張りです。",
+      "scope": "single",
+      "view": "frontRight",
+      "closeUp": [
+        "head-of-radius",
+        "olecranon",
+        "trochlear-notch"
+      ],
+      "glow": [
+        "head-of-radius"
+      ],
+      "bone": "radius"
+    },
+    {
+      "id": "intro",
+      "kind": "intro",
+      "title": "すねの2本",
+      "cue": "すねには、脛骨と腓骨の2本が並んでいます。前から見て、見分けましょう。",
+      "scope": "around",
+      "view": "front",
+      "glow": [
+        "tibia",
+        "fibula"
+      ]
+    },
+    {
+      "id": "pair",
+      "kind": "compare",
+      "title": "脛骨と腓骨",
+      "cue": "A・B を押して切りかえましょう。同じ向きのまま、光る骨だけが替わります。",
+      "touch": "すねの前のかたい面が脛骨、外くるぶしが腓骨です。両方にさわりましょう。",
+      "scope": "around",
+      "view": "front",
+      "pair": [
+        {
+          "termId": "tibia",
+          "cue": "内側の太い骨。膝の関節をつくり、体重を足へ伝えます。"
+        },
+        {
+          "termId": "fibula",
+          "cue": "外側の細い骨。体重はほとんど支えず、筋が付き、足首の外側を守ります。"
+        }
+      ],
+      "common": "どちらも膝の下から足首までのびる、下腿の長い骨です。",
+      "clues": [
+        "太いのが脛骨、細いのが腓骨",
+        "解剖学的正位で、内側（親指の側）が脛骨、外側（小指の側）が腓骨"
+      ]
+    },
+    {
+      "id": "q-fibula",
+      "kind": "question",
+      "label": "腓骨",
+      "title": "すぐに思い出す",
+      "cue": "後ろから見ています。",
+      "question": "光っている骨の名前は？",
+      "options": [
+        {
+          "id": "tibia",
+          "label": "脛骨"
+        },
+        {
+          "id": "fibula",
+          "label": "腓骨"
+        }
+      ],
+      "answer": "fibula",
+      "why": "外側にあって細いので、腓骨です。",
+      "wrong": "脛骨は、内側にある太い骨です。",
+      "scope": "around",
+      "view": "back",
+      "glow": [
+        "fibula"
+      ]
+    },
+    {
+      "id": "ends",
+      "kind": "compare",
+      "title": "2つのくるぶし",
+      "cue": "下の端を見くらべましょう。どちらも、くるぶしになります。",
+      "touch": "左右のくるぶしに同時にさわりましょう。外側の方が、低い所にあります。",
+      "scope": "around",
+      "view": "front",
+      "closeUp": [
+        "medial-malleolus",
+        "lateral-malleolus"
+      ],
+      "pair": [
+        {
+          "termId": "medial-malleolus",
+          "cue": "内くるぶし。脛骨の下の端が、内側へのびた所です。"
+        },
+        {
+          "termId": "lateral-malleolus",
+          "cue": "外くるぶし。腓骨の下の端そのものです。"
+        }
+      ],
+      "common": "2つで距骨を両側からはさみ、足首の関節をつくります。",
+      "clues": [
+        "内くるぶしは脛骨、外くるぶしは腓骨",
+        "外くるぶしの方が、低く、少し後ろにある"
+      ]
+    },
+    {
+      "id": "q-malleolus",
+      "kind": "question",
+      "label": "外果",
+      "title": "すぐに思い出す",
+      "cue": "足首を、前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-malleolus",
+          "label": "内果"
+        },
+        {
+          "id": "lateral-malleolus",
+          "label": "外果"
+        }
+      ],
+      "answer": "lateral-malleolus",
+      "why": "外側の低い方なので、腓骨の外果です。",
+      "wrong": "内果は、脛骨の下の端の、内側の出っ張りです。",
+      "scope": "around",
+      "view": "front",
+      "closeUp": [
+        "medial-malleolus",
+        "lateral-malleolus"
+      ],
+      "glow": [
+        "lateral-malleolus"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "名前を隠して確かめる",
+      "cue": "1本だけを見て、脛骨か腓骨かを当てましょう。",
+      "more": [
+        "回して、上の端と下の端を見くらべられます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [],
+      "checks": [
+        "name-tibia",
+        "name-fibula"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "脛骨は内側で太く、体重を支える。腓骨は外側で細く、下の端が外くるぶしになる。",
+      "more": [
+        "下の名前を押すと、その骨をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "tibia"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "name-tibia",
+      "kind": "locate",
+      "targetId": "tibia",
+      "view": "front",
+      "practiceViews": [
+        "back"
+      ],
+      "choices": [
+        "tibia",
+        "fibula"
+      ],
+      "prompt": "光った骨の名前は？",
+      "hint": "上の端が、広く平らに開いているかを見ましょう。",
+      "feedback": "太く、上の端が広い台のようなので脛骨です。",
+      "confusions": {
+        "fibula": "腓骨は、細い棒のような骨です。光っているのは、上の端が広い太い骨です。"
+      },
+      "generic": "脛骨は太く上が広い台、腓骨は細い棒のような骨です。"
+    },
+    {
+      "id": "name-fibula",
+      "kind": "locate",
+      "targetId": "fibula",
+      "view": "right",
+      "practiceViews": [
+        "front"
+      ],
+      "choices": [
+        "tibia",
+        "fibula"
+      ],
+      "prompt": "光った骨の名前は？",
+      "hint": "全体の太さを見ましょう。",
+      "feedback": "細い棒のようで、下の端がとがっているので腓骨です。",
+      "confusions": {
+        "tibia": "脛骨は、上の端が広い太い骨です。光っているのは、細い棒のような骨です。"
+      },
+      "generic": "脛骨は太く上が広い台、腓骨は細い棒のような骨です。"
+    }
+  ]
+}

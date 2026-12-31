@@ -27,28 +27,28 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：橈骨",
+      "label": "前回：腰椎",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
-      "question": "光っている所の名前は？",
+      "question": "椎体の大きい、この椎骨は？",
       "options": [
         {
-          "id": "radius",
-          "label": "橈骨"
+          "id": "thoracic-vertebrae",
+          "label": "胸椎"
         },
         {
-          "id": "ulna",
-          "label": "尺骨"
+          "id": "lumbar-vertebrae",
+          "label": "腰椎"
         }
       ],
-      "answer": "radius",
-      "why": "前腕の親指の側の骨が、橈骨です。",
-      "wrong": "尺骨は、前腕の小指の側の骨です。",
+      "answer": "lumbar-vertebrae",
+      "why": "椎体が大きく、棘突起が四角い板なので腰椎です。",
+      "wrong": "胸椎の棘突起は、細長くななめ下を向きます。",
       "scope": "single",
-      "view": "front",
-      "bone": "radius",
+      "bone": "third-lumbar-vertebra",
+      "view": "backRight",
       "glow": [
-        "radius"
+        "spinous-process"
       ]
     },
     {

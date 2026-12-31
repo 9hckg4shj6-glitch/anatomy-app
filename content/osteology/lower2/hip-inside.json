@@ -22,33 +22,29 @@
     {
       "id": "q-before",
       "kind": "question",
-      "label": "前回：有鈎骨鈎",
+      "label": "前回：回内筋粗面",
       "title": "前回の目印",
       "cue": "前回の骨を見ています。",
       "question": "光っている所の名前は？",
       "options": [
         {
-          "id": "tubercle-of-trapezium",
-          "label": "大菱形骨結節"
+          "id": "acromial-angle",
+          "label": "肩峰角"
         },
         {
-          "id": "hook-of-hamate",
-          "label": "有鈎骨鈎"
-        },
-        {
-          "id": "tubercle-of-scaphoid",
-          "label": "舟状骨結節"
+          "id": "pronator-tuberosity",
+          "label": "回内筋粗面"
         }
       ],
-      "answer": "hook-of-hamate",
-      "why": "小指の側の、鈎の形の突起が、有鈎骨鈎です。",
-      "wrong": "舟状骨結節は、親指の側の、手首に近い高まりです。",
+      "answer": "pronator-tuberosity",
+      "why": "橈骨の外側の、中ほどの粗面が、回内筋粗面です。",
+      "wrong": "肩峰角は、肩甲棘が肩峰へ曲がる角です。",
       "scope": "single",
-      "view": "front",
-      "bone": "carpal-bones",
+      "view": "backRight",
       "glow": [
-        "hook-of-hamate"
-      ]
+        "pronator-tuberosity"
+      ],
+      "bone": "radius"
     },
     {
       "id": "ala-of-ilium",

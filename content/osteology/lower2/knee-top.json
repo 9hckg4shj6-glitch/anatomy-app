@@ -1,0 +1,611 @@
+{
+  "id": "knee-top",
+  "revision": 1,
+  "boneId": "tibia",
+  "title": "脛骨の上の面で、靱帯が付く所",
+  "minutes": 7,
+  "summary": "前と後ろの顆間区・2つの顆間結節・鵞足",
+  "goal": "十字靱帯と半月が、脛骨の上のどこに付くかが分かる",
+  "targetIds": [
+    "anterior-intercondylar-area",
+    "posterior-intercondylar-area",
+    "medial-intercondylar-tubercle",
+    "lateral-intercondylar-tubercle",
+    "pes-anserinus"
+  ],
+  "contextIds": [
+    "tibia"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：後殿筋線",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "gluteal-surface-of-ilium",
+          "label": "殿筋面"
+        },
+        {
+          "id": "posterior-gluteal-line",
+          "label": "後殿筋線"
+        }
+      ],
+      "answer": "posterior-gluteal-line",
+      "why": "殿筋面の後ろの、短い線が、後殿筋線です。",
+      "wrong": "殿筋面は、腸骨の外側の、広い面です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "posterior-gluteal-line"
+      ],
+      "bone": "hip-bone"
+    },
+    {
+      "id": "anterior-intercondylar-area",
+      "kind": "landmark",
+      "targetId": "anterior-intercondylar-area",
+      "title": "目印1　前顆間区",
+      "cue": "脛骨を上から見ます。まん中の高まりより前の、平らな所が「前顆間区」です。",
+      "memo": "2つの顆の間の、前の区画です。",
+      "more": [
+        "前十字靱帯と、2つの半月の前の端が付きます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "posterior-intercondylar-area",
+      "kind": "landmark",
+      "targetId": "posterior-intercondylar-area",
+      "title": "目印2　後顆間区",
+      "cue": "高まりより後ろが「後顆間区」です。",
+      "memo": "後十字靱帯が付く、後ろの区画です。",
+      "scope": "single",
+      "view": "back",
+      "glow": [
+        "posterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "q-anterior-intercondylar-area",
+      "kind": "question",
+      "label": "前顆間区",
+      "title": "すぐに思い出す",
+      "cue": "前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-intercondylar-area",
+          "label": "前顆間区"
+        },
+        {
+          "id": "posterior-intercondylar-area",
+          "label": "後顆間区"
+        }
+      ],
+      "answer": "anterior-intercondylar-area",
+      "why": "顆間隆起の前の、平らな所が、前顆間区です。",
+      "wrong": "後顆間区は、顆間隆起の後ろの所です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "q-posterior-intercondylar-area",
+      "kind": "question",
+      "label": "後顆間区",
+      "title": "もう1つ思い出す",
+      "cue": "内側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "anterior-intercondylar-area",
+          "label": "前顆間区"
+        },
+        {
+          "id": "posterior-intercondylar-area",
+          "label": "後顆間区"
+        }
+      ],
+      "answer": "posterior-intercondylar-area",
+      "why": "顆間隆起の後ろの所が、後顆間区です。",
+      "wrong": "前顆間区は、顆間隆起の前の、平らな所です。",
+      "scope": "single",
+      "view": "backLeft",
+      "glow": [
+        "posterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "f-4",
+      "kind": "question",
+      "label": "前十字靱帯",
+      "title": "考えてみよう",
+      "cue": "前の上から見ています。",
+      "question": "前十字靱帯が付くのは、どちら？",
+      "options": [
+        {
+          "id": "a",
+          "label": "後顆間区"
+        },
+        {
+          "id": "b",
+          "label": "前顆間区"
+        }
+      ],
+      "answer": "b",
+      "why": "前十字靱帯は、前顆間区から起こります。",
+      "wrong": "後顆間区から起こるのは、後十字靱帯です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-intercondylar-area"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "medial-intercondylar-tubercle",
+      "kind": "landmark",
+      "targetId": "medial-intercondylar-tubercle",
+      "title": "目印3　内側顆間結節",
+      "cue": "まん中の高まりは、2つの山です。内側の山が「内側顆間結節」です。",
+      "memo": "内側の山の方が、少し高くなります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "medial-intercondylar-tubercle"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ]
+    },
+    {
+      "id": "lateral-intercondylar-tubercle",
+      "kind": "landmark",
+      "targetId": "lateral-intercondylar-tubercle",
+      "title": "目印4　外側顆間結節",
+      "cue": "外側の山が「外側顆間結節」です。",
+      "memo": "2つの山が、大腿骨のくぼみにはまります。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "lateral-intercondylar-tubercle"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ]
+    },
+    {
+      "id": "q-medial-intercondylar-tubercle",
+      "kind": "question",
+      "label": "内側顆間結節",
+      "title": "すぐに思い出す",
+      "cue": "前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-intercondylar-area",
+          "label": "後顆間区"
+        },
+        {
+          "id": "medial-intercondylar-tubercle",
+          "label": "内側顆間結節"
+        },
+        {
+          "id": "lateral-intercondylar-tubercle",
+          "label": "外側顆間結節"
+        }
+      ],
+      "answer": "medial-intercondylar-tubercle",
+      "why": "まん中の、内側の山が、内側顆間結節です。",
+      "wrong": "外側顆間結節は、まん中の、外側の山です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "medial-intercondylar-tubercle"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ]
+    },
+    {
+      "id": "q-lateral-intercondylar-tubercle",
+      "kind": "question",
+      "label": "外側顆間結節",
+      "title": "もう1つ思い出す",
+      "cue": "前の上から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "posterior-intercondylar-area",
+          "label": "後顆間区"
+        },
+        {
+          "id": "medial-intercondylar-tubercle",
+          "label": "内側顆間結節"
+        },
+        {
+          "id": "lateral-intercondylar-tubercle",
+          "label": "外側顆間結節"
+        }
+      ],
+      "answer": "lateral-intercondylar-tubercle",
+      "why": "まん中の、外側の山が、外側顆間結節です。",
+      "wrong": "内側顆間結節は、まん中の、内側の山です。",
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "lateral-intercondylar-tubercle"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ]
+    },
+    {
+      "id": "pes-anserinus",
+      "kind": "landmark",
+      "targetId": "pes-anserinus",
+      "title": "目印5　鵞足",
+      "cue": "脛骨の上の方の内側に、3本の腱が並んで付きます。「鵞足」です。",
+      "memo": "「鵞」は、がちょう。水かきのある足の形です。",
+      "more": [
+        "縫工筋・薄筋・半腱様筋の腱です。走る人は、ここが痛むことがあります。"
+      ],
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "pes-anserinus"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "tibial-tuberosity",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "q-pes-anserinus",
+      "kind": "question",
+      "label": "鵞足",
+      "title": "すぐに思い出す",
+      "cue": "前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "medial-intercondylar-tubercle",
+          "label": "内側顆間結節"
+        },
+        {
+          "id": "pes-anserinus",
+          "label": "鵞足"
+        },
+        {
+          "id": "lateral-intercondylar-tubercle",
+          "label": "外側顆間結節"
+        }
+      ],
+      "answer": "pes-anserinus",
+      "why": "脛骨の上の内側で、3本の腱が付く所が、鵞足です。",
+      "wrong": "外側顆間結節は、まん中の、外側の山です。",
+      "scope": "single",
+      "view": "front",
+      "glow": [
+        "pes-anserinus"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "tibial-tuberosity",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "鵞足の腱",
+      "title": "考えてみよう",
+      "cue": "内側の前から見ています。",
+      "question": "鵞足に集まる腱は、何本？",
+      "options": [
+        {
+          "id": "a",
+          "label": "1本"
+        },
+        {
+          "id": "b",
+          "label": "2本"
+        },
+        {
+          "id": "c",
+          "label": "3本"
+        }
+      ],
+      "answer": "c",
+      "why": "縫工筋・薄筋・半腱様筋の3本です。",
+      "wrong": "水かきのように、3本が広がって付きます。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "pes-anserinus"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "tibial-tuberosity",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [],
+      "checks": [
+        "find-anterior-intercondylar-area",
+        "find-posterior-intercondylar-area",
+        "name-medial-intercondylar-tubercle",
+        "name-lateral-intercondylar-tubercle",
+        "find-pes-anserinus"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "顆間隆起の前に前十字靱帯、後ろに後十字靱帯が付く。内側の下には、3本の腱が集まる鵞足。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "above",
+      "glow": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "pes-anserinus"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-anterior-intercondylar-area",
+      "kind": "point",
+      "targetId": "anterior-intercondylar-area",
+      "view": "above",
+      "practiceViews": [
+        "front"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "facing": true,
+      "hint": "さがすのは、顆間隆起の前の、平らな所です。",
+      "feedback": "顆間隆起の前の、平らな所が、前顆間区です。",
+      "confusions": {
+        "posterior-intercondylar-area": "そこは後顆間区です。前顆間区は、顆間隆起の前の、平らな所です。",
+        "medial-intercondylar-tubercle": "そこは内側顆間結節です。前顆間区は、顆間隆起の前の、平らな所です。",
+        "lateral-intercondylar-tubercle": "そこは外側顆間結節です。前顆間区は、顆間隆起の前の、平らな所です。",
+        "pes-anserinus": "そこは鵞足です。前顆間区は、顆間隆起の前の、平らな所です。"
+      },
+      "generic": "前顆間区は、顆間隆起の前の、平らな所です。"
+    },
+    {
+      "id": "find-posterior-intercondylar-area",
+      "kind": "point",
+      "targetId": "posterior-intercondylar-area",
+      "view": "back",
+      "practiceViews": [
+        "backLeft",
+        "backRight"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "facing": true,
+      "hint": "さがすのは、顆間隆起の後ろの所です。",
+      "feedback": "顆間隆起の後ろの所が、後顆間区です。",
+      "confusions": {
+        "anterior-intercondylar-area": "そこは前顆間区です。後顆間区は、顆間隆起の後ろの所です。",
+        "medial-intercondylar-tubercle": "そこは内側顆間結節です。後顆間区は、顆間隆起の後ろの所です。",
+        "lateral-intercondylar-tubercle": "そこは外側顆間結節です。後顆間区は、顆間隆起の後ろの所です。",
+        "pes-anserinus": "そこは鵞足です。後顆間区は、顆間隆起の後ろの所です。"
+      },
+      "generic": "後顆間区は、顆間隆起の後ろの所です。"
+    },
+    {
+      "id": "name-medial-intercondylar-tubercle",
+      "kind": "locate",
+      "targetId": "medial-intercondylar-tubercle",
+      "view": "above",
+      "practiceViews": [
+        "backLeft",
+        "left"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ],
+      "hint": "光っているのは、まん中の、内側の山です。",
+      "feedback": "まん中の、内側の山が、内側顆間結節です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "posterior-intercondylar-area",
+        "lateral-intercondylar-tubercle",
+        "medial-intercondylar-tubercle"
+      ],
+      "confusions": {
+        "posterior-intercondylar-area": "後顆間区は、顆間隆起の後ろの所です。光っているのは、まん中の、内側の山です。",
+        "lateral-intercondylar-tubercle": "外側顆間結節は、まん中の、外側の山です。光っているのは、まん中の、内側の山です。"
+      },
+      "generic": "内側顆間結節は、まん中の、内側の山です。"
+    },
+    {
+      "id": "name-lateral-intercondylar-tubercle",
+      "kind": "locate",
+      "targetId": "lateral-intercondylar-tubercle",
+      "view": "above",
+      "practiceViews": [
+        "backRight",
+        "back"
+      ],
+      "closeUp": [
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle"
+      ],
+      "hint": "光っているのは、まん中の、外側の山です。",
+      "feedback": "まん中の、外側の山が、外側顆間結節です。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "lateral-intercondylar-tubercle",
+        "medial-intercondylar-tubercle",
+        "pes-anserinus"
+      ],
+      "confusions": {
+        "medial-intercondylar-tubercle": "内側顆間結節は、まん中の、内側の山です。光っているのは、まん中の、外側の山です。",
+        "pes-anserinus": "鵞足は、脛骨の上の内側で、3本の腱が付く所です。光っているのは、まん中の、外側の山です。"
+      },
+      "generic": "外側顆間結節は、まん中の、外側の山です。"
+    },
+    {
+      "id": "find-pes-anserinus",
+      "kind": "point",
+      "targetId": "pes-anserinus",
+      "view": "frontLeft",
+      "practiceViews": [
+        "below",
+        "front"
+      ],
+      "closeUp": [
+        "pes-anserinus",
+        "tibial-tuberosity",
+        "anterior-intercondylar-area",
+        "posterior-intercondylar-area",
+        "medial-intercondylar-tubercle",
+        "lateral-intercondylar-tubercle",
+        "medial-condyle-of-tibia",
+        "lateral-condyle-of-tibia"
+      ],
+      "facing": true,
+      "hint": "さがすのは、脛骨の上の内側で、3本の腱が付く所です。",
+      "feedback": "脛骨の上の内側で、3本の腱が付く所が、鵞足です。",
+      "confusions": {
+        "lateral-intercondylar-tubercle": "そこは外側顆間結節です。鵞足は、脛骨の上の内側で、3本の腱が付く所です。",
+        "medial-intercondylar-tubercle": "そこは内側顆間結節です。鵞足は、脛骨の上の内側で、3本の腱が付く所です。",
+        "posterior-intercondylar-area": "そこは後顆間区です。鵞足は、脛骨の上の内側で、3本の腱が付く所です。",
+        "anterior-intercondylar-area": "そこは前顆間区です。鵞足は、脛骨の上の内側で、3本の腱が付く所です。"
+      },
+      "generic": "鵞足は、脛骨の上の内側で、3本の腱が付く所です。"
+    }
+  ]
+}

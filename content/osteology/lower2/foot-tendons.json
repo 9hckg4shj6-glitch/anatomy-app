@@ -1,0 +1,380 @@
+{
+  "id": "foot-tendons",
+  "bones": [
+    "calcaneus",
+    "first-metatarsal"
+  ],
+  "revision": 1,
+  "boneId": "cuboid",
+  "title": "足の裏を横切る腱の道",
+  "minutes": 6,
+  "summary": "腓骨筋滑車・長腓骨筋腱溝・立方骨粗面・第1中足骨粗面",
+  "goal": "長腓骨筋の腱が、外くるぶしから足の裏を通って、親指の側へ行く道が分かる",
+  "targetIds": [
+    "fibular-trochlea",
+    "groove-for-fibularis-longus",
+    "tuberosity-of-cuboid",
+    "tuberosity-of-first-metatarsal"
+  ],
+  "contextIds": [
+    "cuboid",
+    "calcaneus",
+    "first-metatarsal"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：内果面",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "lateral-malleolar-surface-of-talus",
+          "label": "外果面"
+        },
+        {
+          "id": "medial-malleolar-surface-of-talus",
+          "label": "内果面"
+        }
+      ],
+      "answer": "medial-malleolar-surface-of-talus",
+      "why": "距骨の内側の、小さな面が、内果面です。",
+      "wrong": "外果面は、距骨の外側の、三角の面です。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "medial-malleolar-surface-of-talus"
+      ],
+      "bone": "talus"
+    },
+    {
+      "id": "fibular-trochlea",
+      "kind": "landmark",
+      "targetId": "fibular-trochlea",
+      "title": "目印1　腓骨筋滑車",
+      "cue": "踵骨の外側の、小さな高まりが「腓骨筋滑車」です。2本の腱を、上と下に分けます。",
+      "memo": "上が短腓骨筋、下が長腓骨筋の腱です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "fibular-trochlea"
+      ],
+      "bone": "calcaneus"
+    },
+    {
+      "id": "groove-for-fibularis-longus",
+      "kind": "landmark",
+      "targetId": "groove-for-fibularis-longus",
+      "title": "目印2　長腓骨筋腱溝",
+      "cue": "立方骨の裏の、ななめのみぞが「長腓骨筋腱溝」です。腱がここで曲がり、足の裏へ入ります。",
+      "memo": "長腓骨筋の腱の、曲がり角です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-fibularis-longus"
+      ]
+    },
+    {
+      "id": "q-fibular-trochlea",
+      "kind": "question",
+      "label": "腓骨筋滑車",
+      "title": "すぐに思い出す",
+      "cue": "外側の後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-trochlea",
+          "label": "腓骨筋滑車"
+        },
+        {
+          "id": "groove-for-fibularis-longus",
+          "label": "長腓骨筋腱溝"
+        }
+      ],
+      "answer": "fibular-trochlea",
+      "why": "踵骨の外側の、小さな高まりが、腓骨筋滑車です。",
+      "wrong": "長腓骨筋腱溝は、立方骨の裏の、ななめのみぞです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "fibular-trochlea"
+      ],
+      "bone": "calcaneus"
+    },
+    {
+      "id": "q-groove-for-fibularis-longus",
+      "kind": "question",
+      "label": "長腓骨筋腱溝",
+      "title": "もう1つ思い出す",
+      "cue": "内側の前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "fibular-trochlea",
+          "label": "腓骨筋滑車"
+        },
+        {
+          "id": "groove-for-fibularis-longus",
+          "label": "長腓骨筋腱溝"
+        }
+      ],
+      "answer": "groove-for-fibularis-longus",
+      "why": "立方骨の裏の、ななめのみぞが、長腓骨筋腱溝です。",
+      "wrong": "腓骨筋滑車は、踵骨の外側の、小さな高まりです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "groove-for-fibularis-longus"
+      ]
+    },
+    {
+      "id": "tuberosity-of-cuboid",
+      "kind": "landmark",
+      "targetId": "tuberosity-of-cuboid",
+      "title": "目印3　立方骨粗面",
+      "cue": "みぞのすぐ後ろの高まりが「立方骨粗面」です。",
+      "memo": "みぞの後ろの、土手です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "tuberosity-of-cuboid"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "腱の行き先",
+      "title": "考えてみよう",
+      "cue": "前の下から見ています。",
+      "question": "長腓骨筋の腱は、足の裏を？",
+      "options": [
+        {
+          "id": "a",
+          "label": "まっすぐ前へ"
+        },
+        {
+          "id": "b",
+          "label": "親指の側へ"
+        },
+        {
+          "id": "c",
+          "label": "小指の側へ"
+        }
+      ],
+      "answer": "b",
+      "why": "足の裏をななめに横切り、親指の側の骨に付きます。",
+      "wrong": "小指の側の骨に付くのは、短腓骨筋です。",
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-fibularis-longus"
+      ]
+    },
+    {
+      "id": "tuberosity-of-first-metatarsal",
+      "kind": "landmark",
+      "targetId": "tuberosity-of-first-metatarsal",
+      "title": "目印4　第1中足骨粗面",
+      "cue": "親指の側の、第1中足骨の底の高まりが「第1中足骨粗面」です。腱の終点です。",
+      "memo": "親指の付け根で、腱が終わります。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "tuberosity-of-first-metatarsal"
+      ],
+      "bone": "first-metatarsal"
+    },
+    {
+      "id": "q-tuberosity-of-cuboid",
+      "kind": "question",
+      "label": "立方骨粗面",
+      "title": "すぐに思い出す",
+      "cue": "内側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-fibularis-longus",
+          "label": "長腓骨筋腱溝"
+        },
+        {
+          "id": "tuberosity-of-cuboid",
+          "label": "立方骨粗面"
+        },
+        {
+          "id": "tuberosity-of-first-metatarsal",
+          "label": "第1中足骨粗面"
+        }
+      ],
+      "answer": "tuberosity-of-cuboid",
+      "why": "腱のみぞの後ろの、高まりが、立方骨粗面です。",
+      "wrong": "第1中足骨粗面は、第1中足骨の底の、下の高まりです。",
+      "scope": "single",
+      "view": "left",
+      "glow": [
+        "tuberosity-of-cuboid"
+      ]
+    },
+    {
+      "id": "q-tuberosity-of-first-metatarsal",
+      "kind": "question",
+      "label": "第1中足骨粗面",
+      "title": "もう1つ思い出す",
+      "cue": "外側から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "groove-for-fibularis-longus",
+          "label": "長腓骨筋腱溝"
+        },
+        {
+          "id": "tuberosity-of-cuboid",
+          "label": "立方骨粗面"
+        },
+        {
+          "id": "tuberosity-of-first-metatarsal",
+          "label": "第1中足骨粗面"
+        }
+      ],
+      "answer": "tuberosity-of-first-metatarsal",
+      "why": "第1中足骨の底の、下の高まりが、第1中足骨粗面です。",
+      "wrong": "立方骨粗面は、腱のみぞの後ろの、高まりです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "tuberosity-of-first-metatarsal"
+      ],
+      "bone": "first-metatarsal"
+    },
+    {
+      "id": "f-9",
+      "kind": "question",
+      "label": "腱の役目",
+      "title": "考えてみよう",
+      "cue": "外側の後ろから見ています。",
+      "question": "足の裏を横切る腱が支えるのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "アーチ"
+        },
+        {
+          "id": "b",
+          "label": "足の爪"
+        },
+        {
+          "id": "c",
+          "label": "くるぶし"
+        }
+      ],
+      "answer": "a",
+      "why": "前脛骨筋の腱と組んで、あぶみのように足を吊ります。",
+      "wrong": "腱が横切るのは、土踏まずの上です。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "tuberosity-of-first-metatarsal"
+      ],
+      "bone": "first-metatarsal"
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た4つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [],
+      "checks": [
+        "find-fibular-trochlea",
+        "find-groove-for-fibularis-longus",
+        "find-tuberosity-of-cuboid",
+        "find-tuberosity-of-first-metatarsal"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "長腓骨筋の腱は、外くるぶしの後ろから立方骨の溝で曲がり、第1中足骨へ。足のアーチを吊る。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "below",
+      "glow": [
+        "groove-for-fibularis-longus",
+        "tuberosity-of-cuboid"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-fibular-trochlea",
+      "kind": "point",
+      "targetId": "fibular-trochlea",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "bone": "calcaneus",
+      "facing": true,
+      "hint": "さがすのは、踵骨の外側の、小さな高まりです。",
+      "feedback": "踵骨の外側の、小さな高まりが、腓骨筋滑車です。",
+      "generic": "腓骨筋滑車は、踵骨の外側の、小さな高まりです。"
+    },
+    {
+      "id": "find-groove-for-fibularis-longus",
+      "kind": "point",
+      "targetId": "groove-for-fibularis-longus",
+      "view": "below",
+      "practiceViews": [
+        "front"
+      ],
+      "facing": true,
+      "hint": "さがすのは、立方骨の裏の、ななめのみぞです。",
+      "feedback": "立方骨の裏の、ななめのみぞが、長腓骨筋腱溝です。",
+      "confusions": {
+        "tuberosity-of-cuboid": "そこは立方骨粗面です。長腓骨筋腱溝は、立方骨の裏の、ななめのみぞです。"
+      },
+      "generic": "長腓骨筋腱溝は、立方骨の裏の、ななめのみぞです。"
+    },
+    {
+      "id": "find-tuberosity-of-cuboid",
+      "kind": "point",
+      "targetId": "tuberosity-of-cuboid",
+      "view": "below",
+      "practiceViews": [
+        "left",
+        "backLeft"
+      ],
+      "facing": true,
+      "hint": "さがすのは、腱のみぞの後ろの、高まりです。",
+      "feedback": "腱のみぞの後ろの、高まりが、立方骨粗面です。",
+      "confusions": {
+        "groove-for-fibularis-longus": "そこは長腓骨筋腱溝です。立方骨粗面は、腱のみぞの後ろの、高まりです。"
+      },
+      "generic": "立方骨粗面は、腱のみぞの後ろの、高まりです。"
+    },
+    {
+      "id": "find-tuberosity-of-first-metatarsal",
+      "kind": "point",
+      "targetId": "tuberosity-of-first-metatarsal",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "below"
+      ],
+      "bone": "first-metatarsal",
+      "facing": true,
+      "hint": "さがすのは、第1中足骨の底の、下の高まりです。",
+      "feedback": "第1中足骨の底の、下の高まりが、第1中足骨粗面です。",
+      "generic": "第1中足骨粗面は、第1中足骨の底の、下の高まりです。"
+    }
+  ]
+}

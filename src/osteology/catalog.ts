@@ -44,7 +44,8 @@ function searchText(entry: CatalogEntry): string {
     // 初めての骨学は、例に使う骨（上腕骨）の名前では出さない（骨の名前で探す人には骨のレッスンを）。
     // ことば・見分けるのレッスンは、目印の名前で出す（例に使う骨の名前では出さない）
     // 全身をめぐるレッスンは、凡例に出す骨（手がかりの語）でも出す（「舟状骨」で手の骨）
-    const ids = entry.primer ? [] : entry.kind === "words" || entry.kind === "compare" ? entry.targetIds
+    // 関節のレッスンは、教える関節・靱帯の名前（names）で出す
+    const ids = entry.primer ? entry.names ?? [] : entry.kind === "words" || entry.kind === "compare" ? entry.targetIds
       : entry.kind === "tour" ? [entry.boneId, ...entry.targetIds, ...(entry.names ?? [])] : [entry.boneId, ...entry.targetIds];
     for (const id of ids) {
       const term = termById.get(id);
@@ -176,6 +177,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     }
     if ("char" in step && step.char && !wordByChar(step.char)) out.push(`${step.id}: ことばの字が無い: ${step.char}`);
     out.push(...cutProblems(step), ...lookProblems(step.look, step.id));
+    for (const id of step.together ?? []) if (!known(id) || termById.get(id)?.of) out.push(`${step.id}: 一緒に見せる語が無い: ${id}`);
     if (step.kind === "question") out.push(...questionProblems(step));
     if (step.kind === "word") out.push(...wordProblems(step));
     if (step.kind === "compare") out.push(...compareProblems(lesson, step));
@@ -183,6 +185,7 @@ export function lessonProblems(lesson: Lesson): string[] {
     if (step.kind === "recall") for (const id of step.checks) if (!lesson.checks.some((check) => check.id === id)) out.push(`${step.id}: 問題が無い: ${id}`);
   }
   out.push(...lookProblems(lesson.look, "look"));
+  for (const id of lesson.together ?? []) if (!known(id) || termById.get(id)?.of) out.push(`一緒に見せる語が無い: ${id}`);
   if (lesson.look && !bones.includes(lesson.look.bone)) out.push(`look: 見せる骨が授業の骨に無い: ${lesson.look.bone}`);
   if (lesson.starter && !tour) out.push("はじめの一歩は全身をめぐるレッスンの形（kind: tour）で書く");
   if (lesson.meet && !tour) out.push("骨に出会うレッスンは全身をめぐるレッスンの形（kind: tour）で書く");

@@ -81,7 +81,7 @@ class Runner {
 
   constructor(readonly ctx: AppContext, readonly lesson: Lesson, public progress: Progress) {
     const bones = lesson.contextIds.filter((id) => !termById.get(id)?.of && id !== lesson.boneId);
-    this.stage = osteologyStage(ctx, lesson.boneId, bones, lesson.look ?? null);
+    this.stage = osteologyStage(ctx, lesson.boneId, bones, lesson.look ?? null, lesson.together ?? []);
     ctx.signal.addEventListener("abort", () => {
       stopSpeaking();
       this.stage.clear();
@@ -273,10 +273,10 @@ function tipsBox(step: Pick<ObserveStep, "touch" | "memo">): HTMLElement | strin
 }
 
 /**
- * 押した部品の骨の語（部位は除く）。この問題・レッスンの語（own）を先に（「第7肋骨」より「肋骨」）、無ければ細かいもの
+ * 押した部品の骨の語（部位は除く。関節のレッスンで一緒に見せる靱帯・半月も）。この問題・レッスンの語（own）を先に（「第7肋骨」より「肋骨」）、無ければ細かいもの
  */
 function bonesAt(ctx: AppContext, element: string, own: Set<string>): string[] {
-  const list = ctx.viewer.partTerms(element).filter((id) => { const other = termById.get(id); return other?.system === "skeletal" && !other.of; });
+  const list = ctx.viewer.partTerms(element).filter((id) => { const other = termById.get(id); return (other?.system === "skeletal" || other?.system === "joints") && !other.of; });
   return [...list.filter((id) => own.has(id)), ...list.filter((id) => !own.has(id))];
 }
 
@@ -350,13 +350,13 @@ async function observeStep(runner: Runner, step: ObserveStep): Promise<Nav> {
   let state: StageState = {
     bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null,
     label: term ? labelOf(term) : null, focus: step.focus ?? null, zoom: step.zoom ?? null, cut: step.cut ?? null,
-    ...(step.look !== undefined ? { look: step.look } : {}),
+    ...(step.look !== undefined ? { look: step.look } : {}), ...(step.together ? { together: step.together } : {}),
   };
   const altCue = h("p", { class: "ost-alt-cue", "aria-live": "polite" });
   // 名前の行（実例へ切りかえたら、その語の名前に替える）
   const head = h("div", { class: "ost-head" }, term ? termHead(term, step.char) : "");
   // 初めての骨学の全身の節・全身をめぐるレッスンでは、見る範囲（この骨だけ＝例の骨）を出さない
-  const scopes = !(lesson.primer && step.scope === "whole") && lesson.kind !== "tour";
+  const scopes = !(lesson.primer && step.scope === "whole") && lesson.kind !== "tour" && !lesson.together && !step.together;
   // 色分けと凡例（全身をめぐるレッスン）。名前か3Dの骨を押すと、その骨だけを強調の色にして名前の行と語源を出す
   const names = (step.names ?? []).flatMap((id) => termById.get(id) ?? []);
   // 骨を切って中を見せる節（長骨の中）は、色分けせず語のもとの色（緻密質の白・海綿質の赤み・骨髄腔の黄）のまま。凡例の点もその色に
@@ -759,7 +759,7 @@ function wordHeads(ids: string[] | undefined): HTMLElement | string {
 async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
   const { ctx, lesson } = runner;
   const tapTerm = step.tap ? termById.get(step.tap.termId) : undefined;
-  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, hideCompass: true, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}) };
+  const ask: StageState = { bone: stepBone(lesson, step), scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], side: step.side ?? null, closeUp: step.closeUp ?? null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null, hideCompass: true, cut: step.cut ?? null, ...(step.look !== undefined ? { look: step.look } : {}), ...(step.together ? { together: step.together } : {}) };
   let tapped: { element: string; point: Vec3 } | null = null;
   // どちら側でもよいタップの問い（side が無い）。again は「もう一度さがす」の答え（初めの答えは書きかえず、ここで見せるだけ）
   const anySide = !!step.tap && !step.tap.side;
@@ -793,7 +793,7 @@ async function questionStep(runner: Runner, step: QuestionStep): Promise<Nav> {
         const pickable = (element: string) => (anySide ? bonesAt(ctx, element, new Set()).length > 0 : targetElements.includes(element));
         // 名前が答えになる問い（「短骨を1つ」）は、案内に骨の名前を出さない
         const name = step.tap!.hideName ? "骨" : tapTerm?.ja ?? "骨";
-        const where = anySide ? "骨" : name;
+        const where = anySide ? (lesson.together ? "模型" : "骨") : name;
         const status = h("p", { class: "tap-status", "aria-live": "polite" }, `${where}の上をタップしてください（回す・拡大もできます）`);
         const confirm = h("button", { class: "primary", type: "button", disabled: true }, "これで答える");
         let selected: { element: string; point: Vec3 } | null = null;
@@ -1366,11 +1366,11 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
  */
 async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   const { ctx, lesson } = runner;
-  void runner.show({ scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: null, label: null });
+  void runner.show({ scope: step.scope, frame: step.frame, view: step.view, glow: step.glow ?? [], closeUp: null, focus: step.focus ?? null, zoom: step.zoom ?? null, label: null });
   const results = questionResults(lesson, runner.progress);
   const self = results.filter(({ result }) => result === "self").length;
   // 言葉を教えた節（初めの「全身の骨」は除く）
-  const words = lesson.steps.filter((other, i): other is ObserveStep => i > 0 && (other.kind === "intro" || other.kind === "shape"));
+  const words = lesson.steps.filter((other, i): other is ObserveStep => i > 0 && (other.kind === "intro" || other.kind === "shape" || other.kind === "landmark"));
   const following = nextEntry(lesson.id);
   const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
   const done = following

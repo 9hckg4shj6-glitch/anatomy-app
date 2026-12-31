@@ -1,0 +1,474 @@
+{
+  "id": "skull-temple",
+  "bones": [
+    "occipital-bone",
+    "parietal-bone",
+    "temporal-bone"
+  ],
+  "revision": 1,
+  "boneId": "skull",
+  "title": "こめかみと、かむ筋の付く所",
+  "minutes": 7,
+  "summary": "2本の側頭線・側頭窩・鱗状縫合・アステリオン",
+  "goal": "こめかみのくぼみに何が入るか、そこの骨がなぜ大事かが分かる",
+  "targetIds": [
+    "superior-temporal-line",
+    "inferior-temporal-line",
+    "temporal-fossa",
+    "squamous-suture",
+    "asterion"
+  ],
+  "contextIds": [
+    "skull",
+    "occipital-bone",
+    "parietal-bone",
+    "temporal-bone"
+  ],
+  "steps": [
+    {
+      "id": "q-before",
+      "kind": "question",
+      "label": "前回：眉間",
+      "title": "前回の目印",
+      "cue": "前回の骨を見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superciliary-arch",
+          "label": "眉弓"
+        },
+        {
+          "id": "glabella",
+          "label": "眉間"
+        }
+      ],
+      "answer": "glabella",
+      "why": "左右の眉弓の、間が、眉間です。",
+      "wrong": "眉弓は、まゆの所の、弓形の高まりです。",
+      "scope": "single",
+      "view": "frontLeft",
+      "glow": [
+        "glabella"
+      ],
+      "bone": "skull"
+    },
+    {
+      "id": "superior-temporal-line",
+      "kind": "landmark",
+      "targetId": "superior-temporal-line",
+      "title": "目印1　上側頭線",
+      "cue": "頭の横に、弓なりの線が2本あります。上の線が「上側頭線」です。",
+      "memo": "筋をおおう膜が、ここに付きます。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "superior-temporal-line"
+      ]
+    },
+    {
+      "id": "inferior-temporal-line",
+      "kind": "landmark",
+      "targetId": "inferior-temporal-line",
+      "title": "目印2　下側頭線",
+      "cue": "下の線が「下側頭線」です。かむ筋の側頭筋が、ここから下に付きます。",
+      "memo": "側頭筋の、上のふちです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "inferior-temporal-line"
+      ]
+    },
+    {
+      "id": "q-superior-temporal-line",
+      "kind": "question",
+      "label": "上側頭線",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-temporal-line",
+          "label": "上側頭線"
+        },
+        {
+          "id": "inferior-temporal-line",
+          "label": "下側頭線"
+        }
+      ],
+      "answer": "superior-temporal-line",
+      "why": "頭の横の、上の弓なりの線が、上側頭線です。",
+      "wrong": "下側頭線は、頭の横の、下の弓なりの線です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "superior-temporal-line"
+      ]
+    },
+    {
+      "id": "q-inferior-temporal-line",
+      "kind": "question",
+      "label": "下側頭線",
+      "title": "もう1つ思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "superior-temporal-line",
+          "label": "上側頭線"
+        },
+        {
+          "id": "inferior-temporal-line",
+          "label": "下側頭線"
+        }
+      ],
+      "answer": "inferior-temporal-line",
+      "why": "頭の横の、下の弓なりの線が、下側頭線です。",
+      "wrong": "上側頭線は、頭の横の、上の弓なりの線です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "inferior-temporal-line"
+      ]
+    },
+    {
+      "id": "temporal-fossa",
+      "kind": "landmark",
+      "targetId": "temporal-fossa",
+      "title": "目印3　側頭窩",
+      "cue": "下側頭線より下の、広いくぼみが「側頭窩」です。側頭筋が入ります。",
+      "memo": "こめかみの、くぼみです。",
+      "touch": "こめかみに指を当てて、奥歯をかみましょう。側頭筋がふくらみます。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "temporal-fossa"
+      ]
+    },
+    {
+      "id": "f-5",
+      "kind": "question",
+      "label": "側頭筋の役目",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "側頭筋がちぢむと、下あごは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "上がる"
+        },
+        {
+          "id": "b",
+          "label": "下がる"
+        },
+        {
+          "id": "c",
+          "label": "前へ出る"
+        }
+      ],
+      "answer": "a",
+      "why": "側頭筋は、下あごを引き上げて歯をかみ合わせます。",
+      "wrong": "下あごを下げるのは、あごの下の筋などです。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "temporal-fossa"
+      ]
+    },
+    {
+      "id": "squamous-suture",
+      "kind": "landmark",
+      "targetId": "squamous-suture",
+      "title": "目印4　鱗状縫合",
+      "cue": "側頭骨と頭頂骨の間の、弓形のつなぎ目が「鱗状縫合」です。",
+      "memo": "うろこのように、ふちが重なるつなぎ目です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "squamous-suture"
+      ]
+    },
+    {
+      "id": "q-temporal-fossa",
+      "kind": "question",
+      "label": "側頭窩",
+      "title": "すぐに思い出す",
+      "cue": "右前から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-temporal-line",
+          "label": "下側頭線"
+        },
+        {
+          "id": "temporal-fossa",
+          "label": "側頭窩"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "temporal-fossa",
+      "why": "頭の横の、広いくぼみが、側頭窩です。",
+      "wrong": "鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+      "scope": "single",
+      "view": "frontRight",
+      "glow": [
+        "temporal-fossa"
+      ]
+    },
+    {
+      "id": "q-squamous-suture",
+      "kind": "question",
+      "label": "鱗状縫合",
+      "title": "もう1つ思い出す",
+      "cue": "右後ろから見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "inferior-temporal-line",
+          "label": "下側頭線"
+        },
+        {
+          "id": "temporal-fossa",
+          "label": "側頭窩"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "squamous-suture",
+      "why": "側頭骨の上の、弓形のつなぎ目が、鱗状縫合です。",
+      "wrong": "側頭窩は、頭の横の、広いくぼみです。",
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "squamous-suture"
+      ]
+    },
+    {
+      "id": "asterion",
+      "kind": "landmark",
+      "targetId": "asterion",
+      "title": "目印5　アステリオン",
+      "cue": "耳の後ろで、3本のつなぎ目が集まる点が「アステリオン」です。",
+      "memo": "「星」から来た名前です。線が集まる星です。",
+      "more": [
+        "すぐ内側を太い静脈が曲がるので、手術で孔をあける目印になります。"
+      ],
+      "scope": "single",
+      "view": "backRight",
+      "glow": [
+        "asterion"
+      ]
+    },
+    {
+      "id": "q-asterion",
+      "kind": "question",
+      "label": "アステリオン",
+      "title": "すぐに思い出す",
+      "cue": "右から見ています。",
+      "question": "光っている所の名前は？",
+      "options": [
+        {
+          "id": "temporal-fossa",
+          "label": "側頭窩"
+        },
+        {
+          "id": "asterion",
+          "label": "アステリオン"
+        },
+        {
+          "id": "squamous-suture",
+          "label": "鱗状縫合"
+        }
+      ],
+      "answer": "asterion",
+      "why": "耳の後ろの、つなぎ目が集まる点が、アステリオンです。",
+      "wrong": "鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "asterion"
+      ]
+    },
+    {
+      "id": "f-11",
+      "kind": "question",
+      "label": "こめかみの骨",
+      "title": "考えてみよう",
+      "cue": "右から見ています。",
+      "question": "こめかみを強く打つと危ないのは？",
+      "options": [
+        {
+          "id": "a",
+          "label": "骨が無いから"
+        },
+        {
+          "id": "b",
+          "label": "歯が抜けるから"
+        },
+        {
+          "id": "c",
+          "label": "動脈が近いから"
+        }
+      ],
+      "answer": "c",
+      "why": "骨が薄く、すぐ内側を中硬膜動脈が通ります。",
+      "wrong": "こめかみの骨は、薄いながら4枚が集まっています。",
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "temporal-fossa"
+      ]
+    },
+    {
+      "id": "recall",
+      "kind": "recall",
+      "title": "探してみよう",
+      "cue": "今見た5つの目印を、自分で探してみましょう。色や名前は消してあります。",
+      "more": [
+        "わからないときは「ヒント」か「見本を見る」を押してください。どれを押しても先へ進めます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [],
+      "checks": [
+        "find-superior-temporal-line",
+        "find-inferior-temporal-line",
+        "find-temporal-fossa",
+        "find-squamous-suture",
+        "name-asterion"
+      ]
+    },
+    {
+      "id": "wrap",
+      "kind": "wrap",
+      "title": "まとめ",
+      "cue": "下側頭線より下のくぼみが側頭窩で、側頭筋が入る。鱗状縫合の後ろの先に、アステリオン。",
+      "more": [
+        "下の名前を押すと、その目印をもう一度見られます。"
+      ],
+      "scope": "single",
+      "view": "right",
+      "glow": [
+        "superior-temporal-line",
+        "inferior-temporal-line",
+        "temporal-fossa",
+        "squamous-suture",
+        "asterion"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "find-superior-temporal-line",
+      "kind": "point",
+      "targetId": "superior-temporal-line",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、頭の横の、上の弓なりの線です。",
+      "feedback": "頭の横の、上の弓なりの線が、上側頭線です。",
+      "confusions": {
+        "inferior-temporal-line": "そこは下側頭線です。上側頭線は、頭の横の、上の弓なりの線です。",
+        "temporal-fossa": "そこは側頭窩です。上側頭線は、頭の横の、上の弓なりの線です。",
+        "squamous-suture": "そこは鱗状縫合です。上側頭線は、頭の横の、上の弓なりの線です。",
+        "asterion": "そこはアステリオンです。上側頭線は、頭の横の、上の弓なりの線です。"
+      },
+      "generic": "上側頭線は、頭の横の、上の弓なりの線です。"
+    },
+    {
+      "id": "find-inferior-temporal-line",
+      "kind": "point",
+      "targetId": "inferior-temporal-line",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、頭の横の、下の弓なりの線です。",
+      "feedback": "頭の横の、下の弓なりの線が、下側頭線です。",
+      "confusions": {
+        "superior-temporal-line": "そこは上側頭線です。下側頭線は、頭の横の、下の弓なりの線です。",
+        "temporal-fossa": "そこは側頭窩です。下側頭線は、頭の横の、下の弓なりの線です。",
+        "squamous-suture": "そこは鱗状縫合です。下側頭線は、頭の横の、下の弓なりの線です。",
+        "asterion": "そこはアステリオンです。下側頭線は、頭の横の、下の弓なりの線です。"
+      },
+      "generic": "下側頭線は、頭の横の、下の弓なりの線です。"
+    },
+    {
+      "id": "find-temporal-fossa",
+      "kind": "point",
+      "targetId": "temporal-fossa",
+      "view": "right",
+      "practiceViews": [
+        "frontRight",
+        "backRight"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、頭の横の、広いくぼみです。",
+      "feedback": "頭の横の、広いくぼみが、側頭窩です。",
+      "confusions": {
+        "inferior-temporal-line": "そこは下側頭線です。側頭窩は、頭の横の、広いくぼみです。",
+        "squamous-suture": "そこは鱗状縫合です。側頭窩は、頭の横の、広いくぼみです。",
+        "superior-temporal-line": "そこは上側頭線です。側頭窩は、頭の横の、広いくぼみです。",
+        "asterion": "そこはアステリオンです。側頭窩は、頭の横の、広いくぼみです。"
+      },
+      "generic": "側頭窩は、頭の横の、広いくぼみです。"
+    },
+    {
+      "id": "find-squamous-suture",
+      "kind": "point",
+      "targetId": "squamous-suture",
+      "view": "right",
+      "practiceViews": [
+        "backRight",
+        "frontRight"
+      ],
+      "bone": "skull",
+      "facing": true,
+      "hint": "さがすのは、側頭骨の上の、弓形のつなぎ目です。",
+      "feedback": "側頭骨の上の、弓形のつなぎ目が、鱗状縫合です。",
+      "confusions": {
+        "temporal-fossa": "そこは側頭窩です。鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+        "asterion": "そこはアステリオンです。鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+        "inferior-temporal-line": "そこは下側頭線です。鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。",
+        "superior-temporal-line": "そこは上側頭線です。鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。"
+      },
+      "generic": "鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。"
+    },
+    {
+      "id": "name-asterion",
+      "kind": "locate",
+      "targetId": "asterion",
+      "view": "backRight",
+      "practiceViews": [
+        "right",
+        "back"
+      ],
+      "bone": "skull",
+      "hint": "光っているのは、耳の後ろの、つなぎ目が集まる点です。",
+      "feedback": "耳の後ろの、つなぎ目が集まる点が、アステリオンです。",
+      "prompt": "光ったところの名前は？",
+      "choices": [
+        "squamous-suture",
+        "asterion",
+        "temporal-fossa"
+      ],
+      "confusions": {
+        "squamous-suture": "鱗状縫合は、側頭骨の上の、弓形のつなぎ目です。光っているのは、耳の後ろの、つなぎ目が集まる点です。",
+        "temporal-fossa": "側頭窩は、頭の横の、広いくぼみです。光っているのは、耳の後ろの、つなぎ目が集まる点です。"
+      },
+      "generic": "アステリオンは、耳の後ろの、つなぎ目が集まる点です。"
+    }
+  ]
+}
