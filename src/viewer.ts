@@ -12,7 +12,7 @@ import { drawingUp, pinCenter, pinSpread, type Cut, type Vec3 } from "./landmark
 import { preferences } from "./settings";
 import motionPathsJson from "../content/motion-paths.json";
 import sexJson from "../content/sex.json";
-import { layoutAround, layoutCallouts, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
+import { layoutAround, layoutCallouts, layoutPair, layoutTags, leaderLine, type Rect, type TagBox, type TagPlace } from "./tag-layout";
 import { BoneGuard, boneShape, type BoneShape } from "./bone-guard";
 import { bindSkin, deformSkin, type SkinBinding, type SkinGrip, type SkinPathPose } from "./muscle-skin";
 import type { Cinematic, CinemaLevel } from "./cinematic";
@@ -199,6 +199,8 @@ export interface SchematicTag {
   object?: THREE.Object3D;
   /** 物の横に縦1列に並べ、引き出し線で結ぶ（物を隠さない。関節と筋の動きの筋の名前） */
   callout?: boolean;
+  /** 左右を比べる札: 手足の上の同じ高さに、それぞれの点の真上へ置く（神経を切る） */
+  pair?: boolean;
   /** 置く順（小さいほど先。よける所〈setTagClear〉があるとき、置き場が足りなければ後の札から隠れる）。無ければ 2 */
   rank?: number;
 }
@@ -293,6 +295,8 @@ export interface KineticLook {
   opacity: number;
   level?: number;
   masked?: boolean;
+  /** 止まった筋（神経を切った筋）: 筋の形を color の色のまま、縞も張りも無しで見せる */
+  dead?: boolean;
   /**
    * 筋の形の中を流れる光の縞の向き（1＝縮みながら: 縞が筋腹の中央へ寄る、-1＝伸ばされながら: 外へ離れる、0＝長さを変えずに: その場で脈打つ）。
    * 無ければ縞を出さない
@@ -1437,6 +1441,28 @@ export class AnatomyViewer {
     this.refresh();
   }
 
+  /** 部品（読み込み済みのもの）の形を、体の座標（m）で写して返す（神経の信号の面を作る。src/nerve/signal.ts） */
+  partGeometry(element: string): THREE.BufferGeometry | null {
+    const mesh = this.meshes.get(element);
+    if (!mesh) return null;
+    mesh.updateMatrixWorld(true);
+    const source = mesh.geometry as THREE.BufferGeometry;
+    const from = source.getAttribute("position");
+    const position = new Float32Array(from.count * 3);
+    const v = new THREE.Vector3();
+    for (let i = 0; i < from.count; i++) v.fromBufferAttribute(from, i).applyMatrix4(mesh.matrixWorld).toArray(position, i * 3);
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute("position", new THREE.BufferAttribute(position, 3));
+    geometry.setIndex(source.index ? Array.from(source.index.array) : Array.from({ length: from.count }, (_, i) => i));
+    geometry.computeVertexNormals();
+    return geometry;
+  }
+
+  /** 次のコマを描く（setSchematic で置いた物の形や色を、呼んだ側で変えたあと） */
+  redraw(): void {
+    this.dirty = true;
+  }
+
   /** 部品（読み込み済みのもの）の表面で、to にいちばん近い点。神経の切る所に印を置く（src/ui/nerve-cut.ts） */
   nearestPoint(elements: string[], to: Vec3): Vec3 | null {
     const target = new THREE.Vector3(...to);
@@ -2215,11 +2241,14 @@ export class AnatomyViewer {
     });
     // 吹き出しの札は横に1列、ほかの札は点のそばに（吹き出しの列の所は避ける）
     const callouts = items.filter((item) => this.tags[item.index].callout);
-    const plain = items.filter((item) => !this.tags[item.index].callout);
-    const column = layoutCallouts(callouts.map((item) => item.box), avoid, width, height, this.calloutSide, 6, callouts.length ? this.kineticScreenRect(width, height) : undefined);
+    const pairs = items.filter((item) => this.tags[item.index].pair);
+    const plain = items.filter((item) => !this.tags[item.index].callout && !this.tags[item.index].pair);
+    const subject = callouts.length || pairs.length ? this.kineticScreenRect(width, height) : undefined;
+    const column = layoutCallouts(callouts.map((item) => item.box), avoid, width, height, this.calloutSide, 6, subject);
     this.calloutSide = callouts.length ? column.side : 0;
     const placeOf = new Map<(typeof items)[number], TagPlace>();
     callouts.forEach((item, k) => placeOf.set(item, column.places[k]));
+    if (pairs.length) layoutPair(pairs.map((item) => item.box), avoid, width, height, subject).forEach((place, k) => placeOf.set(pairs[k], place));
     const columnRects = column.places.map((p, k) => ({ x: p.x - callouts[k].box.w / 2, y: p.y - callouts[k].box.h / 2, w: callouts[k].box.w, h: callouts[k].box.h }));
     // よける所があれば、大事な札（rank の小さい札）から順に、その外へ置く
     const clear = this.tagClear.flatMap((object) => this.screenRect(object, width, height) ?? []);
@@ -4081,7 +4110,12 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       if (!STILL) flow.flowShift.value += Math.min(0.1, Math.max(0, now - (skin.flowAt ?? now))) * flow.flowDir.value * 1.1;
       skin.flowAt = now;
       flow.flowTime.value = now;
-      if (!look || look.masked) {
+      if (look?.dead) {
+        // 神経を切って止まった筋（src/nerve/compare.ts）: 働き方によらず、その色のまま
+        skin.material.color.set(look.color);
+        skin.material.emissive.setRGB(0, 0, 0);
+        flow.flowLevel.value = 0;
+      } else if (!look || look.masked) {
         skin.material.color.copy(natural);
         skin.material.emissive.setRGB(0, 0, 0);
         flow.flowLevel.value = 0;
@@ -4139,7 +4173,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
    * 関節と筋の動きの全体（poses のどの姿勢でも、動く骨と帯）が入るように from の向きから映す。
    * whole なら体全体（頭から足まで。歩行・片脚立ちのように体全体の釣り合いを見る動き）も入れる
    */
-  frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number; body?: KineticBody }[], zoom = 1, whole = false): void {
+  frameKinetic(from: Vec3, poses: { angles: Record<string, number>; lean: number; body?: KineticBody }[], zoom = 1, whole = false, near: string[] | null = null, cover = 0): void {
     const motion = this.motion;
     if (!this.kinetic || !motion?.external || !motion.meshes.size) return;
     const points: THREE.Vector3[] = [];
@@ -4159,7 +4193,8 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const bright = this.kinetic.bright;
     // 骨を全部透かす動き（眼）は、骨のほかに見せる部品（眼球）と筋だけに合わせる
     const shown = this.kinetic.glass ? [...this.meshes].filter(([element]) => this.kinetic!.extra.has(element)).map(([, mesh]) => mesh) : [...bright];
-    const focused = shown.map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
+    // near があれば、その関節で動く骨だけに寄る（手の形を見る。前腕の筋腹は入れない）
+    const focused = near ? [...motion.meshes].filter(([, ids]) => ids.some((id) => near.includes(id))) : shown.map((mesh): [THREE.Mesh, string[]] => [mesh, motion.meshes.get(mesh) ?? []]);
     for (const pose of poses) {
       const { lean, body } = pose;
       const angles = expandRhythm(joints, pose.angles);
@@ -4179,7 +4214,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       }
       // 両眼で見つめる物（近づいた所）も入れる
       if (this.kinetic.propSpecs.some(({ kind }) => kind === "target")) points.push(new THREE.Vector3(0, joints["eye-yaw"].pivot[1], joints["eye-yaw"].pivot[2] + 0.135).applyMatrix4(root));
-      for (const bands of this.kinetic.bands.values()) {
+      if (!near) for (const bands of this.kinetic.bands.values()) {
         for (const band of bands) {
           const placed = this.kineticPlaced(band.path, angles, root);
           points.push(placed[band.belly], placed[band.belly + 1]);
@@ -4188,7 +4223,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     // 見る向きは体の向き（前から・右から）で決める。寝た姿勢では一緒に回す
     const toward = new THREE.Vector3(...from).transformDirection(this.kinetic.posture).toArray() as Vec3;
-    if (points.length) this.framePoints(points, toward, zoom);
+    if (points.length) this.framePoints(points, toward, zoom, cover);
   }
 
   /** 今の区分で使う器具だけを出す（ゴムバンドのかけ直し） */
@@ -4198,9 +4233,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
 
   /**
    * 点がすべて画面に入るように from の向きから映す（球で囲むより、細長い手足をぴったり映せる）。
+   * cover は枠の上を声かけの文と札が覆う高さ（px。神経を切る）。その下の所に映す。
    * 点を画面の横・縦に投影し、いちばん外の点が枠（下を字幕が覆う分を除く）の 1/zoom に入る距離を求める
    */
-  private framePoints(points: THREE.Vector3[], from: Vec3, zoom = 1): void {
+  private framePoints(points: THREE.Vector3[], from: Vec3, zoom = 1, cover = 0): void {
     const back = new THREE.Vector3(...from).normalize();
     const up = new THREE.Vector3(0, 1, 0).addScaledVector(back, -back.y);
     if (up.lengthSq() < 1e-6) up.set(0, 0, -1);
@@ -4209,6 +4245,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const tanV = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
     const tanH = tanV * this.camera.aspect;
     const f = Math.min(0.72, this.frameInset / Math.max(1, this.host.clientHeight));
+    const g = Math.min(0.5, cover / Math.max(1, this.host.clientHeight));
     // 横・縦の真ん中（投影した点の範囲の中ほど）を注視点に
     const box = new THREE.Box3().setFromPoints(points);
     const center = box.getCenter(new THREE.Vector3());
@@ -4228,10 +4265,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     for (const p of points) {
       d.subVectors(p, center);
       const z = d.dot(back);
-      distance = Math.max(distance, Math.abs(d.dot(right)) / (tanH * fill) + z, Math.abs(d.dot(up)) / (tanV * (1 - f) * fill) + z);
+      distance = Math.max(distance, Math.abs(d.dot(right)) / (tanH * fill) + z, Math.abs(d.dot(up)) / (tanV * (1 - f - g) * fill) + z);
     }
     // 下を字幕が覆う分、注視点を下げて（物を上へ寄せて）映す
-    const target = center.clone().addScaledVector(up, -distance * tanV * f);
+    const target = center.clone().addScaledVector(up, distance * tanV * (g - f));
     this.moveTo(target, target.clone().addScaledVector(back, distance), true);
   }
 

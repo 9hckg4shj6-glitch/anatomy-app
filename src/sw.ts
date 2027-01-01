@@ -80,9 +80,9 @@ registerRoute(new PrecacheRoute(precache));
 cleanupOutdatedCaches();
 registerRoute(new NavigationRoute(precache.createHandlerBoundToURL("index.html")));
 
-// GLB と、面のピン・筋の付着面の格子（models/areas-*.bin・attach-*.bin。src/areas.ts）、音声・平面図は開いたときに保存する（どれもファイル名に中身のハッシュが入っている）
+// GLB と、面のピン・筋の付着面の格子（models/areas-*.bin・attach-*.bin。src/areas.ts）、神経を切るの顔（models/nerve-face.*.bin・webp）、音声・平面図は開いたときに保存する（どれもファイル名に中身のハッシュが入っている）
 registerRoute(
-  ({ url }) => url.pathname.includes("/models/") && /\.(glb|bin)$/.test(url.pathname),
+  ({ url }) => url.pathname.includes("/models/") && /\.(glb|bin|webp)$/.test(url.pathname),
   new CacheFirst({ cacheName: "anatomy-models-v1", plugins: [new ExpirationPlugin({ maxEntries: 60 }), new CacheableResponsePlugin({ statuses: [0, 200] })] }),
 );
 registerRoute(

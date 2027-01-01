@@ -173,6 +173,8 @@ const metacarpalEnds = Object.fromEntries(termMeshes("metacarpals", "right").map
 }));
 const handBones = termMeshes("phalanges-hand", "right");
 const thumbBones = handBones.filter(({ name }) => /thumb/i.test(name));
+// 母指の種子骨は第1中手骨の頭と一緒に動く
+const thumbSesamoids = (side) => termMeshes("sesamoid-bones-of-hand", side).map(({ id }) => id);
 const fingerBones = handBones.filter(({ name }) => !/thumb/i.test(name)).map(({ id }) => id);
 const firstMetacarpal = termMeshes("metacarpals", "right").filter(({ name }) => /first/i.test(name)).map(({ id }) => id);
 // 母指の向き: 手根中手関節（第1中手骨の底）から末節骨の中心へ
@@ -486,11 +488,11 @@ const joints = {
   // 母指の手根中手関節（鞍関節）: 第1中手骨と母指の骨だけを動かす。手のひらは前を向くので、掌側外転は前へ、屈曲は手のひらを横切って内側へ。
   // 対立はこの2つを合わせて示す
   "thumb-abd": {
-    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
+    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id), ...thumbSesamoids("right")],
     pivot: thumbCmc, axis: unit(cross(thumbDir, [0, 0, 1])), plus: "掌側外転",
   },
   "thumb-flex": {
-    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id)],
+    ja: "母指の手根中手関節", moves: ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"], only: [...firstMetacarpal, ...thumbBones.map(({ id }) => id), ...thumbSesamoids("right")],
     pivot: thumbCmc, axis: unit(cross(thumbDir, [1, 0, 0])), plus: "屈曲",
   },
   // 母指の中手指節関節・指節間関節（屈曲の軸は手根中手関節の屈曲と同じ向き）
@@ -574,7 +576,7 @@ const LEFT_HAND = Object.fromEntries(Object.entries(FINGERS).flatMap(([finger, n
 const leftThumb = termMeshes("phalanges-hand", "left").filter(({ name }) => /\bleft thumb/i.test(name));
 const leftFirstMetacarpal = termMeshes("metacarpals", "left").filter(({ name }) => /first/i.test(name) && /left/i.test(name)).map(({ id }) => id);
 const LEFT_THUMB = {
-  "thumb-abd": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id)], "thumb-flex": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id)],
+  "thumb-abd": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id), ...thumbSesamoids("left")], "thumb-flex": [...leftFirstMetacarpal, ...leftThumb.map(({ id }) => id), ...thumbSesamoids("left")],
   "thumb-mp": leftThumb.map(({ id }) => id), "thumb-ip": leftThumb.filter(({ name }) => /distal/i.test(name)).map(({ id }) => id),
 };
 const LEFT_ONLY = {

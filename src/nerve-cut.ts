@@ -5,6 +5,8 @@ import type { Vec3 } from "./landmarks";
  * 神経を切ると何が起こる？（#/cut。src/ui/nerve-cut.ts）: 神経を1本選んで切ると、その神経が動かす筋が灰色になり、できなくなる動きと徴候が出る。
  * 逆に、症状から「どの神経？」を当てる問いにもする（#/cut/quiz）。
  *
+ * 内容の作り直し（2026-12-31、docs/神経を切る.md）で、腕神経叢の上・下神経幹、前骨間神経、深・浅腓骨神経、肩甲上神経、下殿神経、下顎神経を足した。
+ *
  * 筋は筋の語の「神経」（term.nerve）と合わせる。motor にその神経だけで動く筋の「神経」の書き方を並べ、いちばん上で切る所（sites[0]）で
  * それらの筋がすべて止まることを tests/nerve-cut.test.ts で確かめる（筋の語を直したのに、ここが古いままにならないように）。
  * 先の所で切るときは、そこより上で分かれる枝の筋は残る（spared に書く）。
@@ -30,6 +32,8 @@ export interface CutSite {
   signs: { ja: string; text: string; pose?: Motion }[];
   /** 感覚が鈍くなる所 */
   numb: string;
+  /** 感覚が鈍くなる皮膚の受け持ち（scripts/nerve-skin/build.mjs の部品の名前。右の上肢・下肢の3Dの皮膚に塗る）。無ければしびれない（頭と首は face.ts） */
+  skin?: string[];
   note?: string;
   /** 当てる問いの症状（「どの神経？」） */
   asks: string[];
@@ -55,6 +59,8 @@ export interface NerveCut {
   sign: string;
   /** この神経だけで動く筋の「神経」の書き方（筋の語の term.nerve） */
   motor: string[];
+  /** 腕神経叢の途中（何本もの神経へ分かれる前）。筋の「神経」は先の神経の名前なので、motor とのつき合わせをしない */
+  plexus?: boolean;
   sites: CutSite[];
 }
 
@@ -161,6 +167,7 @@ export const NERVE_CUTS: NerveCut[] = [
       ],
       signs: [{ ja: "肩の丸みが消える", text: "三角筋がやせて肩峰が出っぱり、肩が角ばって見える。" }],
       numb: "肩の外側の手のひら大の所（上外側上腕皮神経）",
+      skin: ["axillary"],
       asks: [
         "肩を脱臼したあと、腕を横に上げられず、肩の外側の皮膚の感覚が鈍い人がいます。",
         "上腕骨の外科頚を骨折したあと、肩の丸みが消えて角ばってきた人がいます。",
@@ -180,6 +187,7 @@ export const NERVE_CUTS: NerveCut[] = [
       ],
       signs: [{ ja: "上腕二頭筋反射が消える", text: "肘の前の上腕二頭筋の腱をたたいても、肘が曲がらない（C5・C6 の反射）。" }],
       numb: "前腕の外側（親指側）の皮膚（筋皮神経の続きの外側前腕皮神経）",
+      skin: ["musculocutaneous"],
       asks: ["肘を曲げる力と前腕を回外する力が弱く、前腕の外側（親指側）の皮膚がしびれる人がいます。"],
     }],
   },
@@ -199,6 +207,7 @@ export const NERVE_CUTS: NerveCut[] = [
         ],
         signs: [WRIST_DROP],
         numb: "上腕と前腕の後ろ側、手の甲の親指側（とくに母指と示指の間）",
+        skin: ["radial-arm", "radial-arm-back", "radial-forearm", "radial-hand"],
         asks: ["松葉杖を脇の下に当てて歩いていたら、肘も手首も伸ばせなくなった人がいます。"],
       },
       {
@@ -214,6 +223,7 @@ export const NERVE_CUTS: NerveCut[] = [
         ],
         signs: [WRIST_DROP],
         numb: "手の甲の親指側（母指と示指の間がいちばんはっきり）",
+        skin: ["radial-hand"],
         asks: [
           "上腕骨の骨幹部を骨折したあと、手首と指の付け根が伸ばせず手が垂れる人がいます。肘は伸ばせます。",
           "お酒を飲んで腕を椅子の背にかけたまま眠ったら、翌朝、手首が上がらなくなっていた人がいます。",
@@ -258,7 +268,21 @@ export const NERVE_CUTS: NerveCut[] = [
           APE_HAND,
         ],
         numb: "手のひらの親指側（母指から環指の親指側の半分まで）と、その指先の甲側",
+        skin: ["median-digits", "median-palm"],
         asks: ["上腕骨の顆上骨折のあと、こぶしを握ろうとすると示指と中指だけが伸びたまま残る子どもがいます。"],
+      },
+      {
+        id: "forearm", ja: "前腕の上部（前骨間神経）", near: ["interosseous-border-of-radius"], from: FRONT,
+        cause: "前腕の骨折、前腕を強く押さえる、神経の炎症（神経痛性筋萎縮症）。前骨間神経は正中神経が前腕の上部で出す、筋だけに行く枝。",
+        lost: ["flexor-pollicis-longus", "pronator-quadratus"], weak: ["flexor-digitorum-profundus"],
+        spared: "母指球の筋・浅指屈筋・円回内筋は残るので、対立も、指の付け根とまん中の関節を曲げることもできる。",
+        cannot: [
+          { text: "母指の先を曲げる", by: "flexor-pollicis-longus" },
+          { text: "示指の先を曲げる（深指屈筋の橈側）", by: "flexor-digitorum-profundus" },
+        ],
+        signs: [{ ja: "OKサインが作れない", text: "母指と示指で丸（O）を作ろうとしても、どちらも先の関節が伸びたままで、指の腹どうしが平らに合わさる（涙のしずくの形）。" }],
+        numb: "しびれはない（筋だけに行く枝）",
+        asks: ["OKサインを作ろうとしても、母指と示指の先の関節が曲がらず丸くならない人がいます。手のしびれはありません。"],
       },
       {
         id: "wrist", ja: "手首（手根管）", near: ["carpal-groove"], from: [-0.25, 0.1, 1],
@@ -271,6 +295,7 @@ export const NERVE_CUTS: NerveCut[] = [
         ],
         signs: [APE_HAND],
         numb: "母指から環指の親指側半分の、手のひら側の指（夜や明け方に強い）。手のひらの付け根は、掌枝が手根管の外を通るので保たれる",
+        skin: ["median-digits"],
         asks: ["夜になると親指から薬指の手のひら側がしびれ、母指球がやせてきた人がいます。手のひらの付け根の感覚は保たれています。"],
       },
     ],
@@ -293,6 +318,7 @@ export const NERVE_CUTS: NerveCut[] = [
           FROMENT,
         ],
         numb: "小指と、環指の小指側の半分（手のひら側も甲側も）",
+        skin: ["ulnar-palmar", "ulnar-dorsal"],
         asks: [
           "肘の内側を強く打ったあと、指を広げたり閉じたりできず、小指と環指の小指側がしびれる人がいます。",
           "紙を親指と示指ではさんで引っぱると、親指の先の関節が曲がってしまう人がいます。",
@@ -312,6 +338,7 @@ export const NERVE_CUTS: NerveCut[] = [
           FROMENT,
         ],
         numb: "小指と環指の小指側の、手のひら側。手の甲は、手背枝が手首より上で分かれるので保たれる",
+        skin: ["ulnar-palmar"],
         asks: ["長い距離を自転車で走ったあと、環指と小指が鷲の爪のように曲がり、小指の手のひら側がしびれる人がいます。手の甲の感覚は保たれています。"],
       },
     ],
@@ -330,6 +357,72 @@ export const NERVE_CUTS: NerveCut[] = [
       asks: ["乳がんで腋窩のリンパ節を取る手術を受けたあと、壁を押すと肩甲骨が翼のように浮く人がいます。"],
     }],
   },
+  {
+    id: "suprascapular-nerve", region: "upper", roots: "C5・C6", sign: "腕の上げ始めと外旋が弱い", motor: ["肩甲上神経"],
+    sites: [{
+      id: "notch", ja: "肩甲骨の上の縁（肩甲切痕）", near: ["suprascapular-notch"], from: [-0.4, 0.35, -1],
+      cause: "肩甲切痕での締めつけ、ガングリオン、腕を頭の上で振る競技（バレーボール・野球）、肩甲骨の骨折。",
+      lost: ["supraspinatus", "infraspinatus"],
+      spared: "三角筋・小円筋（腋窩神経）が残るので、腕は上げられ、外旋も弱いながらできる。",
+      cannot: [
+        { text: "腕を横に上げ始める力が弱まる（棘上筋）", by: "supraspinatus" },
+        { text: "腕を外へひねる（外旋）力が弱まる", by: "infraspinatus" },
+      ],
+      signs: [{ ja: "肩甲棘が浮き出る", text: "棘上筋と棘下筋がやせて、肩甲棘の上と下がくぼみ、肩甲棘が浮き出て見える。" }],
+      numb: "皮膚のしびれはない（肩の後ろの奥が痛む。肩関節の感覚を伝える）",
+      asks: ["バレーボールの選手で、肩の後ろがやせて肩甲棘が浮き出て、腕を外へひねる力が弱い人がいます。皮膚のしびれはありません。"],
+    }],
+  },
+  {
+    id: "superior-trunk-of-brachial-plexus", region: "upper", roots: "C5・C6", sign: "エルプ麻痺（腕が垂れて内へ回る）", motor: [], plexus: true,
+    sites: [{
+      id: "neck", ja: "首の付け根（上神経幹）", from: [-0.7, 0.2, 0.9],
+      cause: "お産のときに頭と肩が強く引き離される、バイクの転倒で肩から落ちる。首と肩の間が強く開くと、上の神経ほど引きのばされる。",
+      lost: ["deltoid", "teres-minor", "supraspinatus", "infraspinatus", "biceps-brachii", "brachialis", "brachioradialis", "supinator"],
+      weak: ["coracobrachialis", "teres-major", "subscapularis", "extensor-carpi-radialis-longus"],
+      spared: "手の筋（C8・T1）と上腕三頭筋（おもに C7）は残るので、手は握れ、肘は伸ばせる。",
+      cannot: [
+        { text: "腕を横に上げる（三角筋・棘上筋）", by: "deltoid" },
+        { text: "腕を外へひねる（棘下筋・小円筋）", by: "infraspinatus" },
+        { text: "肘を曲げる（上腕二頭筋・上腕筋）", by: "biceps-brachii" },
+        { text: "手のひらを上へ返す（回外筋・上腕二頭筋）", by: "supinator" },
+      ],
+      signs: [{
+        ja: "ウェイターズ・チップの肢位",
+        text: "腕が体の横に垂れ、内へひねられ、肘が伸び、手のひらが後ろを向く。残った内旋・伸展・回内の筋に引かれるため。後ろ手にチップを受け取る給仕の形に似る。",
+        pose: { from: {}, to: { "shoulder-rot": -45, "shoulder-flex": -8, forearm: 150, "wrist-flex": 35, fingers: 25 } },
+      }],
+      numb: "上腕と前腕の外側（C5・C6）",
+      skin: ["axillary", "radial-arm", "musculocutaneous"],
+      asks: ["難産で生まれた赤ちゃんの片方の腕が、体の横に垂れて内へひねられ、肘が伸びて手のひらが後ろを向いています。手は握れます。"],
+    }],
+  },
+  {
+    id: "inferior-trunk-of-brachial-plexus", region: "upper", roots: "C8・T1", sign: "クルンプケ麻痺（手の筋がすべて止まる）", motor: [], plexus: true,
+    sites: [{
+      id: "neck", ja: "首の付け根（下神経幹）", from: [-0.7, 0.2, 0.9],
+      cause: "落ちるときに手で枝をつかむなど、腕が上へ強く引かれる、肺の上の端の腫瘍（パンコースト腫瘍）、頚肋。",
+      lost: ["abductor-pollicis-brevis", "opponens-pollicis", "flexor-pollicis-brevis", "lumbricals-of-hand", ...ULNAR_HAND, "flexor-carpi-ulnaris"],
+      weak: ["flexor-digitorum-profundus", "flexor-digitorum-superficialis", "flexor-pollicis-longus", "pronator-quadratus"],
+      spared: "肩と肘の筋（C5〜C7）は残るので、腕は上げられ、肘も曲げ伸ばしできる。",
+      cannot: [
+        { text: "指を広げる・閉じる（骨間筋）" },
+        { text: "母指をほかの指と向き合わせる（対立）", by: "opponens-pollicis" },
+        { text: "指を曲げて握る力が弱まる", by: "flexor-digitorum-profundus" },
+      ],
+      signs: [
+        {
+          ja: "4本の指の鷲手",
+          text: "正中神経の虫様筋も止まるので、示指から小指まで4本とも、付け根（MP関節）が反って指の関節が曲がる。尺骨神経だけのときは環指・小指が目立つ。",
+          pose: { from: STRAIGHT, to: { ...ARM_FORWARD, ...fingerPose({ 2: [-18, 55, 30], 3: [-20, 60, 32], 4: [-20, 65, 35], 5: [-25, 65, 35] }), "thumb-abd": 0 } },
+        },
+        { ja: "ホルネル症候群を伴うことがある", text: "T1 の根の近くで傷つくと、頭へ上る交感神経も切れて、同じ側のまぶたが少し下がり、瞳孔が小さくなり、顔の汗が出にくくなる。" },
+      ],
+      numb: "前腕と手の小指側（C8・T1）",
+      skin: ["ulnar-palmar", "ulnar-dorsal", "medial-antebrachial"],
+      asks: ["木から落ちるときに枝を片手でつかんだあと、4本の指すべてが鷲の爪のように曲がり、前腕と手の小指側がしびれる人がいます。"],
+    }],
+  },
   // ---- 下肢 ----
   {
     id: "femoral-nerve", region: "lower", roots: "L2〜L4", sign: "膝を伸ばせない", motor: ["大腿神経"],
@@ -345,6 +438,7 @@ export const NERVE_CUTS: NerveCut[] = [
         ],
         signs: [KNEE_GIVE],
         numb: "大腿の前と内側、下腿と足の内側（伏在神経）",
+        skin: ["femoral", "saphenous"],
         asks: ["血液を固まりにくくする薬を飲んでいて腸腰筋に出血したあと、膝が伸ばせず、太ももの前がしびれる人がいます。"],
       },
       {
@@ -355,6 +449,7 @@ export const NERVE_CUTS: NerveCut[] = [
         cannot: [{ text: "膝を伸ばす", by: "quadriceps-femoris" }],
         signs: [KNEE_GIVE],
         numb: "大腿の前と内側、下腿と足の内側（伏在神経）",
+        skin: ["femoral", "saphenous"],
         asks: ["股関節の手術のあと、膝が伸ばせず、立つと膝がかくんと折れる人がいます。膝蓋腱反射が出ません。"],
       },
     ],
@@ -371,6 +466,7 @@ export const NERVE_CUTS: NerveCut[] = [
       ],
       signs: [{ ja: "脚が外へ振れる", text: "脚を内へ寄せられないので、歩くと脚が外へ開いて回るように出る。" }],
       numb: "大腿の内側の中ほど（閉鎖神経の皮枝）",
+      skin: ["obturator"],
       asks: ["難産のあと、脚を内側に寄せられず、太ももの内側がしびれる人がいます。"],
     }],
   },
@@ -387,6 +483,19 @@ export const NERVE_CUTS: NerveCut[] = [
       signs: [{ ja: "トレンデレンブルグ徴候", text: "麻痺した側の脚で片足立ちすると、反対側の骨盤が下がる。歩くたびに体が左右に揺れる（中殿筋歩行）。" }],
       numb: "なし（筋だけに行く神経）",
       asks: ["殿部に筋肉注射を受けたあと、その側の脚で片足立ちすると、反対側の骨盤が下がる人がいます。"],
+    }],
+  },
+  {
+    id: "inferior-gluteal-nerve", region: "lower", roots: "L5〜S2", sign: "階段・立ち上がりができない", motor: ["下殿神経"],
+    sites: [{
+      id: "notch", ja: "大坐骨孔（梨状筋の下）", near: ["greater-sciatic-notch", "ischial-tuberosity"], from: BACK,
+      cause: "股関節の後ろからの手術、骨盤の骨折、殿部の深い傷。",
+      lost: ["gluteus-maximus"],
+      spared: "ハムストリング（坐骨神経）が残るので、平らな所を歩くことはできる。",
+      cannot: [{ text: "股関節を強く伸ばす（いすから立つ・階段を上る・走る）", by: "gluteus-maximus" }],
+      signs: [{ ja: "体を後ろへ反らして歩く", text: "踵が着くときに体が前へ折れるのを止められないので、体を後ろへ反らして股関節を固める（大殿筋歩行）。" }],
+      numb: "なし（筋だけに行く神経）",
+      asks: ["股関節の手術のあと、平らな所は歩けるのに、いすから立ち上がることと階段を上ることができない人がいます。足首と足の指は動かせます。"],
     }],
   },
   {
@@ -408,6 +517,7 @@ export const NERVE_CUTS: NerveCut[] = [
       ],
       signs: [FOOT_DROP],
       numb: "膝から下のほぼすべて（下腿と足の内側だけは伏在神経で保たれる）",
+      skin: ["lateral-sural", "superficial-fibular", "deep-fibular", "sural", "medial-plantar", "lateral-plantar", "calcaneal"],
       asks: ["殿部への注射のあと、膝を曲げる力が弱く、足首も足の指もまったく動かせなくなった人がいます。"],
     }],
   },
@@ -428,10 +538,34 @@ export const NERVE_CUTS: NerveCut[] = [
         { ja: "鶏歩", text: "つま先が床に引っかからないよう、膝を高く上げて歩く（ニワトリの歩き方に似る）。" },
       ],
       numb: "下腿の外側と足の甲（母趾と第2趾の間だけは深腓骨神経）",
+      skin: ["superficial-fibular", "deep-fibular"],
       asks: [
         "足を組んで長く座っていたら、つま先が上がらなくなり、足の甲がしびれる人がいます。",
         "膝の外側にギプスが当たっていたあと、つま先が床に引っかかるので、膝を高く上げて歩く人がいます。",
       ],
+    }, {
+      id: "deep", ja: "すねの前（深腓骨神経）", near: ["interosseous-border-of-tibia"], from: [-0.7, 0.12, 0.8],
+      cause: "下腿の前の区画の圧が上がる（すねの打撲・激しい運動のあとの前区画症候群）、足首の前を押すきつい靴ひも（先の枝）。",
+      lost: ["tibialis-anterior", "extensor-digitorum-longus", "extensor-hallucis-longus", "fibularis-tertius", "extensor-digitorum-brevis", "extensor-hallucis-brevis"],
+      spared: "長・短腓骨筋（浅腓骨神経）が残るので、足の裏を外へ向けられる。足の甲の感覚もほとんど保たれる。",
+      cannot: [
+        { text: "足首をそらす（背屈）", by: "tibialis-anterior" },
+        { text: "足の指をそらす", by: "extensor-digitorum-longus" },
+      ],
+      signs: [FOOT_DROP],
+      numb: "母趾と第2趾の間（向かい合う皮膚）だけ",
+      skin: ["deep-fibular"],
+      asks: ["すねを強く打ったあと、つま先が上がらず、母趾と第2趾の間だけがしびれる人がいます。足の裏を外へ向けることはできます。"],
+    }, {
+      id: "superficial", ja: "すねの外側（浅腓骨神経）", near: ["groove-for-fibularis-longus"], from: [-1, 0.12, 0.3],
+      cause: "下腿の外側の打撲、筋膜を貫く所での締めつけ、足首の捻挫。",
+      lost: ["fibularis-longus", "fibularis-brevis"],
+      spared: "足首と足の指をそらす筋（深腓骨神経）は残るので、つま先は上がる。",
+      cannot: [{ text: "足の裏を外へ向ける（外反）", by: "fibularis-longus" }],
+      signs: [{ ja: "足が内へ返りやすい", text: "外反する筋が働かず、足の裏が内を向きやすいので、足首を捻挫しやすい。" }],
+      numb: "下腿の外側の下半分と足の甲（母趾と第2趾の間は保たれる）",
+      skin: ["superficial-fibular"],
+      asks: ["つま先は上がるのに足の裏を外へ向けられず、足の甲がしびれる人がいます。母趾と第2趾の間の感覚は保たれています。"],
     }],
   },
   {
@@ -452,6 +586,7 @@ export const NERVE_CUTS: NerveCut[] = [
           { ja: "踵足", text: "足首を蹴り出せず、かかとで歩くようになる。前の筋に引かれて、足は甲側へ反りやすい。" },
         ],
         numb: "足の裏（と、下腿の後ろ外側〈腓腹神経〉）",
+        skin: ["sural", "calcaneal", "medial-plantar", "lateral-plantar"],
         asks: ["膝の裏を深く切ったあと、つま先立ちができず、足の裏の感覚がない人がいます。"],
       },
       {
@@ -465,6 +600,7 @@ export const NERVE_CUTS: NerveCut[] = [
         ],
         signs: [{ ja: "足の裏の痛み", text: "足の裏がしびれ、焼けるように痛む。内くるぶしの後ろをたたくと足の裏へ響く。" }],
         numb: "足の裏（かかとの皮膚は踵骨枝が足根管より上で分かれることが多く、保たれやすい）",
+        skin: ["medial-plantar", "lateral-plantar"],
         asks: ["足首の捻挫のあと、内くるぶしの後ろをたたくと足の裏へびりっと響き、足の裏がしびれる人がいます。つま先立ちはできます。"],
       },
     ],
@@ -489,6 +625,22 @@ export const NERVE_CUTS: NerveCut[] = [
       numb: "なし（顔の感覚は三叉神経）。顔面神経管の中で傷つくと、舌の前2/3の味覚（鼓索神経）・涙・音が響く（アブミ骨筋）も加わる",
       note: "脳の障害（大脳から顔面神経核への道）では、額のしわは寄せられる。額の筋は左右両方の大脳から命令を受けるため。顔面神経そのものの障害では額も動かない。",
       asks: ["朝起きたら顔の片側が動かず、額にしわを寄せられず、目も閉じきれない人がいます。"],
+    }],
+  },
+  {
+    id: "mandibular-nerve", region: "head", roots: "第V脳神経（三叉神経）の第3枝", sign: "口を開けると顎がずれる", motor: ["下顎神経", "顎舌骨筋神経（下顎神経の枝）"],
+    sites: [{
+      id: "foramen", ja: "頭蓋底の下（卵円孔を出た所）", near: ["foramen-ovale"], from: [-1, 0.02, 0.45],
+      cause: "頭蓋底の腫瘍・骨折、三叉神経痛の手術。",
+      lost: ["masseter", "temporalis", "medial-pterygoid", "lateral-pterygoid", "mylohyoid", "anterior-belly-of-digastric", "tensor-veli-palatini"],
+      spared: "表情筋（顔面神経）は残るので、表情は左右とも作れる。",
+      cannot: [
+        { text: "その側の奥歯で強くかむ（咬筋・側頭筋）" },
+        { text: "下顎を反対側へ動かす（外側翼突筋）" },
+      ],
+      signs: [{ ja: "口を開けると顎が麻痺した側へずれる", text: "反対側の外側翼突筋だけが下顎を前へ引くので、口を開けると下顎が麻痺した側へずれる。歯をくいしばると、麻痺した側の咬筋が硬くならない。" }],
+      numb: "下唇・下顎・頬の後ろからこめかみの皮膚、舌の前2/3（触った感じ）、下の歯",
+      asks: ["口を開けると下顎が片側へずれ、下唇とあごの皮膚の感覚が鈍い人がいます。笑うと口は左右とも上がります。"],
     }],
   },
   {

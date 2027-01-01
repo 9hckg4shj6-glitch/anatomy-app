@@ -1,5 +1,4 @@
 import modelJson from "../content/nerve-model.json";
-import type { Motion } from "./content";
 
 /**
  * 神経を切るの筋骨格モデルの結果（content/nerve-model.json。scripts/nerve-model/analyze.py が上肢の模型〈scripts/upper-limb/arm.py〉と MyoSuite の MyoLeg から作る）。
@@ -28,6 +27,8 @@ export interface ModelTask {
 export interface SiteModel {
   strength: ModelStrength[];
   tasks: ModelTask[];
+  /** 左右を比べて動かす: ふだんと同じ力の入れ方で、どこまで動くか（アプリの関節の角度°。変わらない運動は書かない） */
+  reach: Record<string, number>;
   /** 切った神経の筋のうち、モデルに無い筋（その力は入っていない） */
   missing: string[];
 }
@@ -37,6 +38,10 @@ interface NerveModelFile {
   source: Record<"upper" | "lower", { name: string; version: string; license: string }>;
   handRest: Record<string, [number, number, number]>;
   moves: Record<string, { ja: string; limb: "upper" | "lower" }>;
+  /** 「動かしてみる」のふつうの形 */
+  tasks: Record<string, Record<string, number>>;
+  /** 左右を比べて動かす運動の、アプリの関節と、始め・ふだん行き着く角度（°） */
+  reaches: Record<string, { joint: string; start: number; goal: number }>;
   sites: Record<string, SiteModel>;
 }
 
@@ -49,6 +54,3 @@ export const moveJa = (id: string): string => nerveModel.moves[id]?.ja ?? id;
 export function siteModel(nerve: string, site: string): SiteModel | null {
   return nerveModel.sites[`${nerve}/${site}`] ?? null;
 }
-
-/** 動かしてみるの形を、骨の姿勢の動き（viewer.playPose）に */
-export const taskMotion = (task: ModelTask): Motion => ({ from: task.from, to: task.to });

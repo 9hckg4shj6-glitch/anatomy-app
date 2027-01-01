@@ -150,6 +150,35 @@ export function layoutCallouts(tags: TagBox[], avoid: Rect[], width: number, hei
   return { places, side: chosen };
 }
 
+/**
+ * 左右を比べる2枚の札（神経を切る）: 見せている手足 subject のすぐ上の同じ高さに、それぞれの点の真上へ置く（引き出し線が反対側の手足を横切らない）。
+ * 横に重なるときは、点の左右の順を保って両側へ広げる
+ */
+export function layoutPair(tags: TagBox[], avoid: Rect[], width: number, height: number, subject?: Rect, gap = 10): TagPlace[] {
+  let top = 6;
+  for (const r of avoid) if (r.y < height * 0.25 && r.w > width * 0.3) top = Math.max(top, r.y + r.h + 6);
+  const tall = Math.max(0, ...tags.map((t) => t.h));
+  let y = Math.max(top + tall / 2, Math.min(height * 0.45, (subject?.y ?? 0) - 14 - tall / 2));
+  // 上に空きが無く、下のほうが空いていれば手足の下へ（スマホの低い枠で、札が手を隠さない）
+  if (subject) {
+    const below = height - subject.y - subject.h;
+    if (subject.y - top < tall && below > Math.max(tall * 0.6, subject.y - top)) y = Math.min(height - tall / 2 - 6, subject.y + subject.h + 14 + tall / 2);
+  }
+  // 札と同じ高さにある右のボタンの分だけ、右の端をあける
+  const right = width - avoid.filter((r) => r.x > width * 0.6 && r.y < y + tall / 2 && r.y + r.h > y - tall / 2).reduce((m, r) => Math.max(m, width - r.x), 0) - 4;
+  const order = tags.map((_, i) => i).sort((a, b) => tags[a].x - tags[b].x);
+  const xs = tags.map((t) => Math.min(right - t.w / 2, Math.max(4 + t.w / 2, t.x)));
+  for (let k = 1; k < order.length; k++) {
+    const [a, b] = [order[k - 1], order[k]];
+    const need = (tags[a].w + tags[b].w) / 2 + gap - (xs[b] - xs[a]);
+    if (need <= 0) continue;
+    xs[a] = Math.max(4 + tags[a].w / 2, xs[a] - need / 2);
+    xs[b] = Math.min(right - tags[b].w / 2, xs[a] + (tags[a].w + tags[b].w) / 2 + gap);
+    xs[a] = Math.max(4 + tags[a].w / 2, Math.min(xs[a], xs[b] - (tags[a].w + tags[b].w) / 2 - gap));
+  }
+  return tags.map((_, i) => ({ x: xs[i], y, choice: 0, hidden: false }));
+}
+
 /** 1列に並べられる吹き出しの札の数（2〜most）。使える高さ room に収まる分だけにする（小さい画面で札どうし・上の案内に重ならないように） */
 export function calloutLimit(room: number, most = 5, tag = 37, gap = 6): number {
   return Math.max(2, Math.min(most, Math.floor((room + gap) / (tag + gap))));

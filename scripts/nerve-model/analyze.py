@@ -10,6 +10,9 @@
 2. 動かしてみる: 「手首と指を伸ばそうとする」などの動きで、ふだんと同じ指令（筋ごとの活動）を出したとき、切った神経の筋は
    縮まない（伸ばされたときの弾性だけ残る）として、重力の下で手や足がどこに落ち着くかをシミュレーションする（MuJoCo）。
    ほかの関節は止めておく。結果はアプリの関節の角度（content/joints.json）に直す。
+3. 左右を比べて動かす（REACHES）: 「腕を横に上げて」などの声かけで、ふだんなら目標の角度まで動く力の入れ方（その運動の筋を同じ割合で
+   働かせる）のまま神経を切ると、どこまで動くか。1つの関節だけのつり合い（筋のトルク＝重力のトルク、または伸ばされた組織の弾性）で解く。
+   弾性だけの運動では、固さの値は約されて結果に効かない（ふだんの力の入れ方が固さに比例するので）。
 
 どの筋がどの神経かは、アプリの神経を切る所（src/nerve-cut.ts の lost・weak。scripts/nerve-model/sites.mjs が書き出す）に合わせる。
 モデルの筋 → アプリの筋の語。lost の語の筋は止まり、weak の語の筋は SHARE の割合（無ければ半分）だけ止まる
@@ -130,7 +133,7 @@ MOVES = [
     ("spread", "指を開く・閉じる（中手指節関節の内転・外転）", "arm", [(ABD[k], 0) for k in FINGERS], sweep_all(list(ABD.values()), (-5, 0, 5), HAND_BASE)),
     ("thumb-ip-flex", "母指の先を曲げる（指節間関節の屈曲）", "arm", [("ip_flexion_r", -1)], sweep("ip_flexion_r", (-30, -10, 10), HAND_BASE)),
     ("thumb-ext", "母指を伸ばす", "arm", [("ip_flexion_r", 1), ("mp_flexion_r", 1)], sweep_all(["ip_flexion_r", "mp_flexion_r"], (-30, -10, 10), HAND_BASE)),
-    ("thumb-opp", "母指を手のひらの前へ回す（対立）", "arm", [("cmc_flexion", -1)], sweep("cmc_flexion", (-20, 0, 20), HAND_BASE)),
+    # 母指の対立は出さない（母指球の筋が模型に無く、長母指屈筋だけの力になって、母指球の残る切り方でも 0% と出てしまう）
     ("hip-flex", "股関節を曲げる（脚を前へ上げる）", "legs", [("hip_flexion_r", 1)], sweep("hip_flexion_r", (0, 30, 60), {"knee_angle_r": 30})),
     ("hip-ext", "股関節を伸ばす（脚を後ろへ引く）", "legs", [("hip_flexion_r", -1)], sweep("hip_flexion_r", (0, 30, 60), {"knee_angle_r": 30})),
     ("hip-abd", "脚を横へ開く（股関節の外転）", "legs", [("hip_adduction_r", -1)], sweep("hip_adduction_r", (-10, 0, 10), {"knee_angle_r": 10})),
@@ -204,6 +207,82 @@ TASK_SIGNS = {
 SHOW_CHANGE = 15
 
 
+# MyoLeg の世界の座標で、骨盤の前（右股関節を曲げると膝が動く向き。main で確かめる）
+FRONT_OF_LEGS = np.array([0.0, -1.0, 0.0])
+# 左右を比べて動かす: (ID, モデル, 関節, 始めの角度, ふだんの目標, ほかの関節, 重力とつり合う〈True〉か弾性とつり合う〈False〉か, アプリの関節, 換算)
+# 重力は模型の上下のまま（立つ・座る）。FLIP はうつぶせ・あおむけのように、体を回した向きの重力（模型の座標の下向き）
+REACHES = [
+    ("shoulder-abd", "arm", "shoulder_elv_r", 5, 90, {"elv_angle_r": 0, "elbow_flexion_r": 5}, True, "shoulder-abd", lambda v: v),
+    ("shoulder-er", "arm", "shoulder_rot_r", 0, -50, {"elv_angle_r": 30, "shoulder_elv_r": 10, "elbow_flexion_r": 90}, False, "shoulder-rot", lambda v: -v),
+    ("elbow-flex", "arm", "elbow_flexion_r", 5, 100, {"pro_sup_r": -80}, True, "elbow", lambda v: v),
+    ("elbow-ext", "arm", "elbow_flexion_r", 110, 15, {"elv_angle_r": 90, "shoulder_elv_r": 155}, True, "elbow", lambda v: v),
+    ("supination", "arm", "pro_sup_r", 0, -70, {"elbow_flexion_r": 90}, False, "forearm", lambda v: v + 80),
+    ("pronation", "arm", "pro_sup_r", 0, 75, {"elbow_flexion_r": 90}, False, "forearm", lambda v: v + 80),
+    ("hip-flex", "legs", "hip_flexion_r", 0, 80, {"knee_angle_r": 80}, True, "hip-flex", lambda v: v),
+    ("hip-abd", "legs", "hip_adduction_r", 0, -35, {"knee_angle_r": 3}, True, "hip-abd", lambda v: -v),
+    ("hip-add", "legs", "hip_adduction_r", -30, 0, {"knee_angle_r": 3}, False, "hip-abd", lambda v: -v),
+    ("hip-ext", "legs", "hip_flexion_r", 0, -18, {"knee_angle_r": 5}, "prone", "hip-flex", lambda v: v),
+    ("knee-ext", "legs", "knee_angle_r", 90, 5, {"hip_flexion_r": 90}, True, "knee", lambda v: v),
+    ("knee-flex", "legs", "knee_angle_r", 5, 90, {}, True, "knee", lambda v: v),
+    ("ankle-df", "legs", "ankle_angle_r", -25, 12, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "ankle", lambda v: v),
+    ("ankle-pf", "legs", "ankle_angle_r", 0, -40, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "ankle", lambda v: v),
+    ("inversion", "legs", "subtalar_angle_r", 0, 20, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "subtalar", lambda v: v),
+    ("eversion", "legs", "subtalar_angle_r", 0, -16, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "subtalar", lambda v: v),
+    ("toe-flex", "legs", "mtp_angle_r", 0, 30, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "toes", lambda v: v),
+    ("toe-ext", "legs", "mtp_angle_r", 0, -30, {"hip_flexion_r": 90, "knee_angle_r": 70}, False, "toes", lambda v: v),
+]
+
+
+def weight_moment(mm, angles: dict[str, float], joint: str, down: np.ndarray, h: float = 1.0) -> float:
+    """姿勢 angles で joint の正の向きにかかる重力のトルク（N·m）。位置エネルギーを角度で微分する"""
+    def energy(v: float) -> float:
+        mm.pose(dict(angles, **{joint: v}))
+        mm.lengths()
+        return float(-9.81 * (mm.m.body_mass[:, None] * mm.d.xipos * down).sum())
+    v = angles[joint]
+    return -(energy(v + h) - energy(v - h)) / np.radians(2 * h)
+
+
+# ふだんの力の入れ方の余裕（目標までちょうどの力では、ほかの神経の筋がわずかに減っただけで動き出せなくなる）
+MARGIN = 1.1
+
+
+class Reach:
+    """1つの関節の運動。活動は「ふだん目標の角度でつり合う」大きさ（その向きに回す筋がみな同じ割合で働く）"""
+
+    def __init__(self, mm, spec):
+        self.id, _, joint, self.start, self.goal, fixed, gravity, self.joint, self.app = spec
+        self.sign = 1 if self.goal > self.start else -1
+        g = mm.m.opt.gravity / np.linalg.norm(mm.m.opt.gravity)
+        # うつぶせ: 体の前（模型の世界の前）が下
+        down = FRONT_OF_LEGS if gravity == "prone" else g
+        n = 16
+        # 肘を伸ばすなど、重力が助ける向きの区間から始まる運動では、必要な力は 0 より小さくなる（その間は進む）
+        self.angles = np.linspace(self.start, self.goal, n + 1)
+        self.cap, self.need = [], []
+        for v in self.angles:
+            pose = dict(fixed, **{joint: float(v)})
+            self.cap.append(np.maximum(0, self.sign * mm.torques(pose, joint)))
+            self.need.append(-self.sign * weight_moment(mm, pose, joint, down) if gravity else abs(v - self.start))
+        self.cap, self.need = np.array(self.cap), np.array(self.need)
+        # ふだんの力の入れ方: 途中のどこでも足り、目標でつり合う（目標より手前で山を越える運動は、その山を越えられる大きさ）
+        whole = self.cap.sum(axis=1)
+        self.act = MARGIN * float(np.max(self.need / np.maximum(whole, 1e-6)))
+
+    def end(self, keep: np.ndarray) -> float:
+        """筋の残り keep（筋ごとに 0〜1）で、同じ力の入れ方をして止まる角度（アプリの関節の角度）"""
+        net = self.act * (self.cap * keep).sum(axis=1) - self.need
+        net[0] = max(net[0], 0) if abs(self.need[0]) < 1e-6 else net[0]
+        v = self.angles
+        if net[0] < 0:
+            return self.app(float(v[0]))
+        for i in range(1, len(v)):
+            if net[i] < -1e-9:
+                t = net[i - 1] / (net[i - 1] - net[i])
+                return self.app(float(v[i - 1] + t * (v[i] - v[i - 1])))
+        return self.app(float(v[-1]))
+
+
 def app_pose(model: str, angles: dict[str, float], base: dict[str, float], rest: dict) -> dict[str, float]:
     """モデルの関節の角度 → アプリの関節の角度（content/joints.json）。手の指はアプリの3Dの手がはじめから曲がっているぶんを引く"""
     out = dict(base)
@@ -265,6 +344,7 @@ def main() -> None:
                 keep[name] = 1.0 - SHARE.get(name, {}).get(site["nerve"], 0.5)
         return keep
 
+    reaches = {spec[0]: (spec[1], Reach(M[spec[1]], spec)) for spec in REACHES}
     # ふだんの動かしてみる
     normal = {}
     for task_id, ja, model, fixed, free, ctrl, base in TASKS:
@@ -273,7 +353,10 @@ def main() -> None:
 
     out = {"source": {"upper": {"name": upper.SOURCE_NAME, "version": upper.version(), "license": upper.SOURCE_LICENSE},
                       "lower": {"name": "MyoSuite myo_sim MyoLeg", "version": version, "license": "Apache-2.0"}},
-           "handRest": {k: [v["mcp"], v["pip"], v["dip"]] for k, v in rest.items()}, "moves": {}, "sites": {}}
+           "handRest": {k: [v["mcp"], v["pip"], v["dip"]] for k, v in rest.items()}, "moves": {},
+           "tasks": {t[0]: app_pose(t[2], normal[t[0]], t[6], rest) for t in TASKS},
+           "reaches": {k: {"joint": r.joint, "start": round(r.app(r.start)), "goal": round(r.end(np.ones(M[model].m.nu)))} for k, (model, r) in reaches.items()},
+           "sites": {}}
     for move_id, ja, model, _, _ in MOVES:
         out["moves"][move_id] = {"ja": ja, "limb": "upper" if model == "arm" else "lower"}
     print(f"{'切る所':40s} 運動ごとの残る力")
@@ -318,9 +401,17 @@ def main() -> None:
                 "speed": max(normal[task_id]["_speed"], cut["_speed"]),
             })
         key = f"{site['nerve']}/{site['site']}"
-        out["sites"][key] = {"strength": strength, "tasks": tasks, "missing": missing}
+        reach = {}
+        k = np.array([keep.get(n, 1.0) for n in names])
+        for rid, (rmodel, r) in reaches.items():
+            if rmodel != model:
+                continue
+            end, goal = round(r.end(k)), out["reaches"][rid]["goal"]
+            if abs(end - goal) >= max(5, 0.2 * abs(goal - out["reaches"][rid]["start"])):
+                reach[rid] = end
+        out["sites"][key] = {"strength": strength, "tasks": tasks, "reach": reach, "missing": missing}
         weak = [f"{out['moves'][s['move']]['ja'].split('（')[0]} {round(s['left'] * 100)}%" for s in strength if s["left"] < 0.9]
-        print(f"{key:40s} {', '.join(weak) or '（モデルの筋は変わらない）'}  動かしてみる {[t['id'] for t in tasks]}  モデルに無い筋 {len(missing)}")
+        print(f"{key:40s} {', '.join(weak) or '（モデルの筋は変わらない）'}  動かしてみる {[t['id'] for t in tasks]}  どこまで {reach}  モデルに無い筋 {len(missing)}")
     with open(OUT, "w") as f:
         f.write(json.dumps(out, ensure_ascii=False, indent=1) + "\n")
     print(f"{os.path.relpath(OUT, ROOT)}: {len(out['sites'])} か所")

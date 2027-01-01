@@ -2625,22 +2625,11 @@ body.motion-quiz .motion-flow li.done .motion-flow-item { color: var(--ink); }
 .cut-button-text small { font-size: 13px; opacity: 0.85; }
 .cut-legend { grid-template-columns: 1fr 1fr; margin: 14px 0 0; font-size: 13px; }
 .cut-legend .swatch { border-radius: 50%; }
-.cut-sub { margin-top: 14px; }
 .cut .chip-list { margin-top: 10px; }
-.cut-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; color: var(--ink); }
-.cut-chip .swatch { width: 12px; height: 12px; border-radius: 50%; }
 .cut-guess { margin-top: 6px; }
-.cut-sign { border-color: var(--warm-line); background: linear-gradient(180deg, var(--warm-tint), var(--surface)); }
 .cut-sign-name { display: block; margin-top: 4px; font-size: 22px; }
-.cut-sign p { margin: 6px 0 0; font-size: 15px; line-height: 1.7; }
-.cut-play { margin-top: 10px; min-height: 40px; font-size: 14px; }
-.cut-moves { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; }
-.cut-moves li { display: grid; gap: 4px; padding-left: 14px; border-left: 3px solid var(--line-strong); font-size: 15px; line-height: 1.6; }
-.cut-moves .cut-play { justify-self: start; margin-top: 2px; }
 .cut-spared { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: color-mix(in srgb, var(--ok) 9%, var(--surface)); font-size: 14px; line-height: 1.6; }
 .cut-spared b { color: var(--ok); }
-.cut-facts .term-notes { margin-top: 0; }
-.cut-facts .term-notes div { grid-template-columns: 5.5em 1fr; }
 .cut-pick { display: grid; gap: 4px; }
 .cut-pick-name { font-size: 19px; }
 .cut-pick-name small { color: var(--muted); font-size: 13px; font-weight: 500; }
@@ -2855,8 +2844,91 @@ button.etym-related-item { min-height: 40px; cursor: pointer; }
 .cut-force-same summary { cursor: pointer; color: var(--muted); }
 .cut-force-same p { margin: 6px 0 0; line-height: 1.6; }
 .cut-force-foot { margin: 12px 0 0; color: var(--muted); font-size: 12px; line-height: 1.6; }
-.cut-tasks { display: flex; flex-wrap: wrap; gap: 8px; }
-.cut-tasks .cut-play { margin-top: 8px; }
+/* 神経を切る（2026-12-31 の作り直し。docs/神経を切る.md） */
+.cut-body { display: grid; gap: 12px; }
+.cut-body > *, .cut-picked > * { margin: 0 !important; }
+.cut-picked:empty { display: none; }
+.cut-picked { margin-bottom: 12px; }
+.cut-head.is-done { padding-bottom: 12px; }
+.cut-head.is-done .cut-button { margin-top: 10px; padding: 8px 12px; min-height: 44px; }
+.cut-head.is-done .cut-button-mark { width: 28px; height: 28px; }
+.cut-head.is-done .cut-button-text b { font-size: 15px; }
+.cut-tabs { display: flex; gap: 4px; margin: 12px 0; padding: 4px; border-radius: 14px; background: var(--bg); border: 1px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.cut-tabs[hidden] { display: none; }
+.cut-tab { flex: 1 0 auto; min-height: 44px; padding: 0 12px; border: 0; border-radius: 10px; background: transparent; color: var(--ink); font: inherit; font-size: 14px; font-weight: 700; white-space: nowrap; cursor: pointer; }
+.cut-tab.on { background: var(--surface); box-shadow: 0 1px 4px rgb(0 0 0 / 0.16); }
+:root[data-theme="dark"] .cut-tab.on { background: color-mix(in srgb, var(--ink) 20%, var(--surface)); }
+.cut-map { position: relative; display: grid; gap: 2px; margin: 12px 0 0; padding: 0 0 0 10px; list-style: none; }
+.cut-map li { position: relative; padding-left: 18px; border-left: 4px solid #e0b21c; }
+.cut-map-head { padding-bottom: 2px; color: var(--muted); font-size: 13px; }
+.cut-map-cut { border-left-color: transparent !important; padding: 6px 0 6px 0 !important; margin-left: -6px; }
+.cut-map-cut span { display: inline-block; padding: 4px 12px; border-radius: 999px; background: #c83a2f; color: #fff; font-size: 13px; font-weight: 700; }
+.cut-map-cut:not(.is-done) span { background: transparent; color: var(--ng); box-shadow: inset 0 0 0 1.5px var(--ng); }
+.cut-branch button, .cut-branch > span { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; }
+.cut-branch button { cursor: pointer; }
+.cut-branch::before { content: ""; position: absolute; left: 0; top: 19px; width: 14px; height: 3px; background: #e0b21c; }
+.cut-branch i { flex: none; width: 12px; height: 12px; border-radius: 50%; background: #c75b4f; }
+.cut-branch.is-skin i { border-radius: 3px; background: #e6bfa3; box-shadow: 0 0 0 1px var(--line-strong); }
+.cut-branch.is-skin > span { color: var(--muted); font-size: 14px; }
+.cut-branch.is-lost, .cut-branch.is-numb { border-left-color: #a3a8ae; }
+.cut-branch.is-lost::before, .cut-branch.is-numb::before { background: #a3a8ae; }
+.cut-branch.is-lost i { background: #8a8f96; }
+.cut-branch.is-weak { border-left-color: #a3a8ae; }
+.cut-branch.is-weak::before { background: #a3a8ae; }
+.cut-branch.is-weak i { background: #d3a08f; }
+.cut-branch.is-numb i { background: #3f78d6; box-shadow: none; }
+.cut-cannot, .cut-signs, .cut-skins { display: grid; gap: 8px; margin: 10px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; }
+.cut-cannot li { padding-left: 14px; border-left: 3px solid var(--line-strong); }
+.cut-signs li b { display: block; font-size: 16px; }
+.cut-skins { gap: 4px; }
+.cut-skins li { padding-left: 14px; border-left: 3px solid #6f97dc; font-size: 14px; }
+.cut-next { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; margin: 12px 0; text-decoration: none; }
+.cut-more summary { cursor: pointer; font-weight: 700; font-size: 15px; }
+.cut-more summary small { display: block; margin-top: 2px; color: var(--muted); font-size: 13px; font-weight: 500; }
+.cut-exam-list { margin-top: 10px; }
+.cut-exam-list .chip, .cut-tests .chip, .cut-other .chip, .cut-exam .chip { min-height: 44px; }
+.cut-exam p { margin: 8px 0 0; font-size: 15px; line-height: 1.7; }
+.cut-call { margin: 0 !important; color: var(--ink); font-size: 16px !important; font-weight: 700; line-height: 1.6; }
+.cut-exam .chip-list { margin-top: 10px; }
+.cut-other { margin-top: 10px; font-size: 14px; }
+.cut-other summary { min-height: 32px; cursor: pointer; color: var(--muted); }
+.cut-numb-key { display: flex; align-items: center; gap: 8px; }
+.cut-numb-key .swatch { flex: none; border-radius: 50%; }
+.cut-numb-text { margin: 6px 0 0; font-size: 18px; font-weight: 700; line-height: 1.5; }
+.cut-touch { margin: 12px 0 0 !important; padding: 10px 12px; border-radius: 10px; background: var(--bg); font-size: 14px !important; line-height: 1.6; }
+.cut-angles { display: grid; gap: 8px; margin: 12px 0 0; padding: 0; list-style: none; }
+.cut-angles li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 10px; font-size: 15px; font-weight: 700; }
+.cut-angles b { min-width: 3.4em; text-align: right; font-variant-numeric: tabular-nums; }
+.cut-angle-bar { height: 12px; border-radius: 6px; background: var(--bg); overflow: hidden; }
+.cut-angle-bar i { display: block; height: 100%; border-radius: 6px; background: #4f8a5b; }
+.cut-angles .is-cut .cut-angle-bar i { background: #c83a2f; }
+.cut-side { display: grid; gap: 1px; background: rgb(38 60 48 / 0.92); text-align: center; }
+.cut-side b { font-size: 13px; }
+.cut-side span { font-size: 12px; }
+.cut-side span:empty { display: none; }
+/* スマホは3Dの枠が低いので、札は左右だけ（筋の名前は下の欄にある） */
+@media (max-width: 767px) { .cut-side span { display: none; } }
+.cut-side.is-cut { background: rgb(178 48 38 / 0.94); }
+.cut-day-row .ghost-button { flex: none; white-space: nowrap; }
+.cut-day-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 4px; }
+.cut-day { font-size: 24px; }
+.cut-slider { width: 100%; height: 44px; accent-color: #3f9a5f; }
+.cut-heal { display: grid; gap: 2px; margin: 10px 0 0; padding: 0; list-style: none; }
+.cut-heal-row button { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 10px; width: 100%; min-height: 42px; padding: 0; border: 0; border-bottom: 1px solid var(--line); background: none; color: var(--ink); font: inherit; font-size: 15px; text-align: left; cursor: pointer; }
+.cut-heal-row i { width: 14px; height: 14px; border-radius: 50%; background: #8a8f96; }
+.cut-heal-row.is-back i { background: #c75b4f; box-shadow: 0 0 0 3px color-mix(in srgb, #3f9a5f 45%, transparent); }
+.cut-heal-row small { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
+.cut-tests .is-found { box-shadow: inset 0 0 0 2px var(--ng); }
+.cut-tests .is-same { box-shadow: inset 0 0 0 2px var(--ok); }
+.cut-tests + .cut-call { margin-top: 12px !important; }
+.cut-chart { display: grid; gap: 6px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.5; }
+.cut-chart:empty::after { content: "まだ検査をしていません"; color: var(--muted); }
+.cut-chart li { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.cut-chart li b { font-size: 13px; }
+.cut-glottis { display: block; width: min(100%, 340px); margin: 8px auto; }
+.cut-glottis-text { fill: var(--ink); font-size: 14px; font-weight: 700; }
+.cut-glottis-text.is-cut { fill: var(--ng); }
+
 
 /* 平面図の通り道（src/ui/plate-routes.ts。呼吸と飲み込むの見比べ）。道は色の帯＋流れる白い点、ふさがる所は白いふちの黒い線 */
 .plate-lines .route-edge { fill: none; stroke: #fff; stroke-width: 9; stroke-linecap: round; stroke-linejoin: round; opacity: 0.85; }
@@ -3098,6 +3170,7 @@ body.motion-quiz .joint-live, body.motion-quiz .joint-chart, body.motion-quiz .j
   .layout:has(> .stage .ecg-monitor) { --stage-default: 62svh; }
   /* 名前を当てる練習: 4択が3Dの下に見えるよう低く。問題の箱は上に留めた3Dの下に来るように */
   .layout:has(> .stage .ecg-monitor.drill) { --stage-default: 44svh; }
+  .cut-tabs, .cut-answer { scroll-margin-top: calc(var(--header) + var(--safe-top) + max(200px, var(--stage-height, var(--stage-default))) + 22px); }
   .ecg-drill { scroll-margin-top: calc(var(--header) + var(--safe-top) + max(200px, var(--stage-height, var(--stage-default))) + 8px); }
   .ecg-drill-answer { scroll-margin-top: calc(var(--header) + var(--safe-top) + max(200px, var(--stage-height, var(--stage-default))) + 8px); }
   /* 答えたあとの「次の問題」は、答えの欄が見えている間、下のタブの上に留める（読んでからすぐ押せる。帯は不透明に） */

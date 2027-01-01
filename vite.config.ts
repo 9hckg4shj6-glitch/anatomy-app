@@ -186,7 +186,7 @@ export default defineConfig({
         globPatterns: ["**/*.{html,js,css,json,svg,png,webp,woff2,hdr}"],
         // version.json は公開先の最新版を確かめるためのものなので、保存しない（src/app-version.ts）。
         // 起動画像（splash/*.png、機種ごと・明暗で約30枚）は iOS がホーム画面に置いたときに1枚だけ取るので、保存しない（scripts/build-splash.mjs）
-        globIgnores: ["version.json", "splash/*.png", "models/*.glb", "audio/*.m4a", "plates/*.webp", "plates/thumbs/*.webp", "guide/*.webp"],
+        globIgnores: ["version.json", "splash/*.png", "models/*.glb", "models/*.webp", "audio/*.m4a", "plates/*.webp", "plates/thumbs/*.webp", "guide/*.webp"],
         // 語の内容（content/terms）と臓器の図（content/organs.json）は JS に入るので、語や図が増えると既定の 2 MiB を超える。
         // 超えるとオフラインで開けなくなる（2026-11-20 に JS が 4.2MB になり 4 MiB を超えたので 6 MiB に）
         maximumFileSizeToCacheInBytes: 6 * 1024 * 1024,

@@ -88,7 +88,7 @@ function wayTile(href: string, icon: keyof typeof ICONS, color: string, title: s
 export function playRows(): HTMLElement[] {
   return [
     itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・光などになって、からだの中を進む"),
-    itemRow("#/cut", "cut", "#b8862b", "神経を切る", "神経を1本切ると、どの筋が止まるか。症状から当てる問いも"),
+    itemRow("#/cut", "cut", "#b8862b", "神経を切る", "切ると止まる筋・動かない手や顔・しびれる所。患者を診て当てる問いも"),
     itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・嚥下・歩行など。模型を動かして1つずつ"),
     itemRow("#/ecg", "ecg", "#c8323c", "心電図", "流れる波形と、心臓の光る所を合わせて見る"),
     itemRow("#/embryo", "embryo", "#c77a55", "胚の育ち", "受精から4〜8週の本物の胚。手足の芽が指になるまで"),

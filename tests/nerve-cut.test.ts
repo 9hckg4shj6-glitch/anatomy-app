@@ -25,7 +25,7 @@ describe("神経と筋", () => {
   });
 
   it("いちばん上で切ると、その神経だけで動く筋（筋の語の「神経」が motor のもの）がすべて止まる", () => {
-    for (const cut of NERVE_CUTS) {
+    for (const cut of NERVE_CUTS.filter((item) => !item.plexus)) {
       const lost = new Set(cut.sites[0].lost.flatMap(elementsOf));
       const muscles = terms.filter((term) => term.nerve && cut.motor.includes(term.nerve));
       expect(muscles.length, cut.id).toBeGreaterThan(0);
@@ -37,7 +37,7 @@ describe("神経と筋", () => {
   });
 
   it("止まる筋は、筋の語でもその神経の筋。弱まる筋は、ほかの神経と一緒に動かす筋", () => {
-    for (const cut of NERVE_CUTS) {
+    for (const cut of NERVE_CUTS.filter((item) => !item.plexus)) {
       const motorElements = new Set(terms.filter((term) => term.nerve && cut.motor.includes(term.nerve)).flatMap((term) => elementsOf(term.id)));
       const name = termById.get(cut.id)!.ja.replace(/神経$/, "");
       for (const site of cut.sites) {
@@ -91,7 +91,7 @@ describe("当てる問い", () => {
     }
   });
 
-  it("10問では同じ神経をくり返さない（神経は19本）", () => {
+  it("10問では同じ神経をくり返さない（神経は24本）", () => {
     const questions = cutQuestions(10, seeded(3));
     expect(new Set(questions.map((question) => question.cut.id)).size).toBe(10);
   });

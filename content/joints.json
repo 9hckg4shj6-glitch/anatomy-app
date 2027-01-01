@@ -734,7 +734,7 @@
  "thumb-abd": {
   "ja": "母指の手根中手関節",
   "moves": ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
-  "only": ["FJ3350", "FJ3198", "FJ3327"],
+  "only": ["FJ3350", "FJ3198", "FJ3327", "SH_radial_sesamoid_r", "SH_ulnar_sesamoid_r"],
   "pivot": [-0.2799, 0.791, 0.1265],
   "axis": [-0.8514, 0.5244, 0],
   "plus": "掌側外転"
@@ -742,7 +742,7 @@
  "thumb-flex": {
   "ja": "母指の手根中手関節",
   "moves": ["metacarpals", "phalanges-hand", "sesamoid-bones-of-hand"],
-  "only": ["FJ3350", "FJ3198", "FJ3327"],
+  "only": ["FJ3350", "FJ3198", "FJ3327", "SH_radial_sesamoid_r", "SH_ulnar_sesamoid_r"],
   "pivot": [-0.2799, 0.791, 0.1265],
   "axis": [0, 0.5403, 0.8414],
   "plus": "屈曲"
@@ -1661,7 +1661,7 @@
   "axis": [-0.8514, -0.5244, 0],
   "plus": "掌側外転",
   "side": "left",
-  "only": ["FJ3240", "FJ3188", "FJ3318"]
+  "only": ["FJ3240", "FJ3188", "FJ3318", "SH_radial_sesamoid_l", "SH_ulnar_sesamoid_l"]
  },
  "thumb-flex-l": {
   "ja": "母指の手根中手関節",
@@ -1670,7 +1670,7 @@
   "axis": [0, -0.5403, -0.8414],
   "plus": "屈曲",
   "side": "left",
-  "only": ["FJ3240", "FJ3188", "FJ3318"]
+  "only": ["FJ3240", "FJ3188", "FJ3318", "SH_radial_sesamoid_l", "SH_ulnar_sesamoid_l"]
  },
  "thumb-mp-l": {
   "ja": "母指の中手指節関節",
