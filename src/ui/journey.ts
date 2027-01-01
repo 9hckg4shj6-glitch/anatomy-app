@@ -3,7 +3,7 @@ import { termById } from "../content";
 import { db, nowIso } from "../db";
 import { h, onKeys } from "../dom";
 import {
-  blockedReason, forkPrompt, journeyById, journeyKey, JOURNEYS, optionResult, stopOf,
+  blockedReason, forkPrompt, journeyById, journeyKey, JOURNEYS, optionResult, rightPath, stopOf,
   type Journey, type JourneyMission, type JourneyOption, type JourneyRecord, type JourneyStop,
 } from "../journeys";
 import type { Vec3 } from "../landmarks";
@@ -16,9 +16,12 @@ import { shortestRoute } from "../motion-models/route";
 import type { AppContext } from "./context";
 import { circulationPartName, circulationWorld, placeTags, stageModel } from "./motion-models";
 import { Player, toggle } from "./motions";
+import { BodyMap, Deck, Gauges } from "./journey-hud";
+import { looksOf } from "../ride/looks";
+import type { RideView } from "../ride/view";
 import { segmented } from "./settings-kit";
-import { REAL_SCENES, realWorld } from "./journey-real";
-import { bodyClock } from "../journey-real";
+import { REAL_SCENES, realWorld, type Probe } from "./journey-real";
+import { bodyClock, type RideRate } from "../journey-real";
 
 /** 実際の形の出典 */
 const REAL_CREDIT: Record<Journey["id"], string> = {
@@ -45,8 +48,8 @@ const ELAPSED_NOTE: Record<Journey["id"], string> = {
  * 血液の1滴の旅は動きの図鑑「肺循環と体循環」の模型（心臓が拍動し、ほかの血液の粒も流れる）
  */
 
-/** 旅の速さ・見せ方（アプリを開いている間だけ覚えておく）。real は実際の形で見せるか */
-const remembered = { speed: 1, follow: true, names: true, real: true, auto: true };
+/** 旅の速さ・見せ方（アプリを開いている間だけ覚えておく）。real は実際の形で見せるか、inside は中から見るか */
+const remembered = { speed: 1, follow: true, names: true, real: true, auto: true, inside: true };
 const SPEEDS = [{ value: 0.5, label: "ゆっくり" }, { value: 1, label: "ふつう" }, { value: 2, label: "速く" }];
 
 export async function journeyScreen(ctx: AppContext, arg: string): Promise<void> {
@@ -84,6 +87,11 @@ const dateOf = (iso: string) => {
 
 // ---------------------------------------------------------------- 一覧
 
+/** 「中から見る」の大きさの比と数値について（全部の旅に同じ文） */
+const INSIDE_CREDIT = "「中から」の道の曲がりと枝の向きは、この中心線のとおり。ただし長い管は縮め、細胞・粒・壁のひだは見やすい大きさと数にしてあり、大きさの比は本物と違う。左上の数値は、安静にしている健康な成人の目安。";
+/** シナプスの受容体の元 */
+const RECEPTOR_CREDIT = "シナプスの AMPA 型グルタミン酸受容体（ラット、PDB 5WEO）と、筋のニコチン性アセチルコリン受容体（シビレエイ、PDB 7QL5）は、クライオ電子顕微鏡で調べた実測の形。";
+
 const ICON: Record<Journey["id"], string> = {
   light: `<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/>`,
   reflex: `<path d="M6 3v7l5 3-2 8"/><path d="M20 5h-5v4h5z"/><path d="M15 7h-3"/>`,
@@ -112,11 +120,12 @@ async function listScreen(ctx: AppContext): Promise<void> {
   if (ctx.signal.aborted) return;
   panel.replaceChildren(
     h("div", { class: "motion-head" }, h("h2", {}, "からだの旅")),
-    h("p", { class: "motion-lead" }, "血液の1滴・食べ物・痛みの信号・光・反射の信号になって、からだの中を進みます。はじめは自分で正しい道を進むのを見る形で、旅の画面の「クイズで進む」に切りかえると、分かれ道ごとに次の血管・器官・神経の名前を自分で選びます（まちがえると違う所に着いてしまいます）。"),
+    h("p", { class: "motion-lead" }, "赤血球・食べ物・痛みの信号・光・反射の信号といっしょに、からだの中を進みます。血管や腸の中から見て、指でなぞると見回せます。「外から」に切りかえると、体のどこを通っているかが見えます。"),
     ...JOURNEYS.map((journey, i) => {
       const done = journey.missions.filter((m) => records[i][m.id]);
       return h("section", { class: "journey-card", style: `--journey: ${journey.color}` },
         h("a", { class: "journey-card-head", href: `#/journey/${journey.id}` },
+          h("img", { class: "journey-card-image", src: `${import.meta.env.BASE_URL}journeys/thumbs/${journey.id}.webp`, alt: "", loading: "lazy", decoding: "async", width: "720", height: "320" }),
           icon(journey.id),
           h("span", { class: "journey-card-text" },
             h("b", {}, journey.title),
@@ -137,7 +146,7 @@ async function listScreen(ctx: AppContext): Promise<void> {
           : "まだ旅していません。"),
       );
     }),
-    h("p", { class: "home-note" }, "はじめは「実際の形」で、本物の体の形の血管・消化管・神経の中を、本当の速さで進みます（血液は全身の動脈の流れの計算、食べ物は早送りで体の中の時間、信号はゆっくり再生で伝わる速さ）。血液・食べ物・痛みの旅は、旅の画面の「わかりやすい模型」に切りかえると、教科書の模式図の模型で進みます。"),
+    h("p", { class: "home-note" }, "はじめは、正しい道を自分で進むのを見る形です。下の点を押すと、見たい所へ飛べます。旅の画面の「クイズで進む」に切りかえると、分かれ道ごとに次の血管・器官・神経の名前を自分で選びます（まちがえると違う所に着きます）。道の形は本物の体の3Dの中心線、速さは血液の流れの計算などの実測・計算の値です。血液・食べ物・痛みの旅は「わかりやすい模型」（教科書の模式図の形）でも進めます。"),
   );
 }
 
@@ -168,6 +177,12 @@ export interface World {
   elapsed?(): number;
   /** はじめの映し方（実際の形だけ。旅をするものに寄る） */
   start?(): void;
+  /** 今の様子（実際の形だけ。中から見る場面と、体の地図が使う） */
+  probe?(): Probe;
+  /** 中から見るときの進み方を決める（null で外から見るときの進み方） */
+  setRideRates?(rates: ((id: string, f: number) => RideRate) | null): void;
+  /** 出発から、この所（道の並び）まで進んだことにして置く（目盛りを押したとき） */
+  jump?(ats: string[]): void;
   /** 出発の所へ流れてくる道から始める（血液は上大静脈から右心房へ）。無ければ出発の所に置いて始める */
   travelsFirst?: boolean;
 }
@@ -422,6 +437,27 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   if (!world || ctx.signal.aborted) return;
   const records = await loadRecords(journey);
   if (ctx.signal.aborted) return;
+  // 中から見る場面（実際の形の旅だけ。読めなければ外からだけ）
+  let ride: RideView | null = null;
+  if (real && world.probe) {
+    try {
+      const [{ RideView: View }, { loadMolecules }] = await Promise.all([import("../ride/view"), import("../ride/molecules")]);
+      const molecules = await loadMolecules(journey.id);
+      if (ctx.signal.aborted) return;
+      ride = new View(viewer, journey.id, mission.id, journey.traveler, molecules,
+        // クイズで進むときは、どれが本流かを伏せる
+        new Set(remembered.auto ? rightPath(journey, mission).map((id) => stopOf(journey, id).at) : []));
+    } catch (error) {
+      console.warn("中から見る場面を用意できませんでした", error);
+    }
+  }
+  const rideRates = ride ? ride.rates(world.probe!().segments, world.probe!().speed) : null;
+  /** 今、中から見ているか（中の場面が無い区間では、外から見せる） */
+  let riding = false;
+  ctx.signal.addEventListener("abort", () => {
+    viewer.setRide(null);
+    ride?.dispose();
+  }, { once: true });
 
   // 旅の様子
   const keptAll = ctx.kept as TravelKept | undefined;
@@ -442,11 +478,56 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
   let view = -1;
   ctx.keep((): TravelKept => ({ mission: mission.id, stop, checkpoint, mistakes, detour, tried, log, passed, moving, finished }));
 
-  // 3Dの上の帯（今いる所・分かれ道の問い・選択肢）
+  // 3Dの上の帯（今いる所・分かれ道の問い・選択肢）と、目盛り・再生の操作
   const bar = h("div", { class: "journey-bar", "aria-live": "polite" });
-  ctx.tools.append(bar);
-  const inset = () => viewer.setFrameInset(bar.offsetHeight + 12);
-  ctx.signal.addEventListener("abort", () => bar.remove(), { once: true });
+  const planned = rightPath(journey, mission);
+  const deck = new Deck({
+    stops: planned.map((id) => stopOf(journey, id)),
+    jump: remembered.auto && world.jump ? (i) => jumpTo(i) : null,
+    toggle: () => player.set(!player.playing),
+    skip: () => {
+      if (moving) world.skip();
+      else if (waiting > 0) waiting = 0.001;
+    },
+    inside: ride ? (on) => {
+      remembered.inside = on;
+      deck.setInside(on);
+      showRide();
+    } : null,
+  });
+  deck.setInside(remembered.inside);
+  player.onChange(() => deck.setPlaying(player.playing));
+  const dock = h("div", { class: "journey-dock" }, bar, deck.element);
+  ctx.tools.append(dock);
+  const map = world.probe ? new BodyMap(journey, viewer) : null;
+  const gauges = world.probe ? new Gauges(journey.id, mission.id) : null;
+  const hud = h("div", { class: "journey-hud" }, map?.element ?? "", gauges?.element ?? "");
+  if (map) viewer.frameElement.append(hud);
+  const inset = () => {
+    viewer.setFrameInset(dock.offsetHeight + 12);
+    if (ride) ride.inset = { top: 4, bottom: dock.offsetHeight + 10 };
+    if (ride) ride.avoid = [map?.element, gauges?.element].flatMap((item) => item ?? []);
+  };
+  ctx.signal.addEventListener("abort", () => {
+    dock.remove();
+    hud.remove();
+  }, { once: true });
+  /** 進んでいる間の帯の文を、毎コマ合わせる */
+  let live: (() => void) | null = null;
+
+  /** 中から見るか外から見るかを、今の区間に合わせる */
+  const showRide = () => {
+    if (!ride || !world.probe) return;
+    const on = remembered.inside && world.probe().route.some((id) => looksOf(journey.id, id));
+    if (on === riding) return;
+    riding = on;
+    ride.setShown(on);
+    // 外から見るときは体そのものが見えているので、地図と数値は出さない
+    hud.hidden = !on;
+    world.setRideRates?.(on ? rideRates : null);
+    viewer.setRide(on ? ride : null);
+    if (!on) world.start?.();
+  };
 
   // 欄
   const now = h("div", { class: "motion-now journey-now" });
@@ -498,9 +579,9 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     return list;
   };
 
-  /** 見て進むとき、分かれ道で正しい道を見せてから進むまでの待ち */
-  let autoTimer = 0;
-  ctx.signal.addEventListener("abort", () => clearTimeout(autoTimer), { once: true });
+  /** 見て進むとき、分かれ道で正しい道を見せてから進むまでの残り（秒。止めている間は減らない）と、進む道 */
+  let waiting = 0;
+  let after: (() => void) | null = null;
 
   /** 分かれ道の帯 */
   const showFork = () => {
@@ -515,7 +596,8 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       bar.replaceChildren(h("div", { class: "journey-bar-head" }, h("span", { class: "journey-bar-at" }, stop.title), h("span", { class: "journey-why" }, stop.note)));
       inset();
       if (!right) return;
-      autoTimer = window.setTimeout(() => choose(right), 1600 / Math.max(0.5, player.speed));
+      waiting = riding ? 1.1 : 1.6;
+      after = () => choose(right);
       return;
     }
     bar.className = "journey-bar fork";
@@ -555,32 +637,75 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
       addLog({ stop: stop.title, label: option.label, result: "dest" });
     } else addLog({ stop: stop.title, label: option.label, result: "right" });
     message = null;
+    waiting = 0;
     const target = stopOf(journey, option.to!);
     moving = true;
     bar.className = `journey-bar moving ${outcome}`;
     const passingName = h("span", { class: "journey-passing" });
     const status = h("span", { class: "journey-status" });
+    const see = h("span", { class: "journey-why" }, option.why ?? "");
+    const legend = h("span", { class: "journey-legend" });
+    const ahead = `→ ${option.label}`;
+    const head = h("b", {}, remembered.auto ? ahead : outcome === "right" ? `✓ ${option.label}` : `${option.label} へ…`);
+    let seen = option.why ?? "";
     bar.replaceChildren(
       h("div", { class: "journey-bar-head" },
-        h("b", {}, remembered.auto ? `→ ${option.label}` : outcome === "right" ? `✓ ${option.label}` : `${option.label} へ…`),
-        option.why ? h("span", { class: "journey-why" }, option.why) : "",
+        head,
+        see,
       ),
-      h("div", { class: "journey-bar-row" }, h("span", { class: "journey-bar-text" }, passingName, status), h("button", { class: "journey-skip", type: "button", onClick: () => world.skip() }, "着くまで飛ばす ›")),
+      h("div", { class: "journey-bar-text" }, legend, passingName, status),
     );
     inset();
-    const tick = () => {
-      if (!moving || ctx.signal.aborted) return;
+    live = () => {
       const name = world.passing();
-      passingName.textContent = name ? `通っている所: ${name[0]}` : "";
-      status.textContent = world.status?.() ?? "";
-      requestAnimationFrame(tick);
+      passingName.textContent = name && !riding ? `通っている所: ${name[0]}` : "";
+      const now = riding ? ride?.now : null;
+      // シナプスや皮質の中では、神経を伝わる速さは当てはまらない
+      const clock = world.status?.() ?? "";
+      status.textContent = now?.still ? clock.replace(/・伝わる速さ.*$/, "") : clock;
+      // 中から見るときは、行き先ではなく、今いる所の名前
+      if (remembered.auto) {
+        const title = riding && name ? now?.name ?? hereName(name[0]) : ahead;
+        if (head.textContent !== title) head.textContent = title;
+      }
+      const text = now?.see ?? option.why ?? "";
+      if (text === seen) return;
+      seen = text;
+      see.textContent = text;
+      legend.replaceChildren(...(now?.exchange ?? []).map((item) => h("i", { style: `--dot:${item.color}` }, `${item.name} ${/へ/.test(item.name) ? "" : item.way === "in" ? "が入る" : "が出る"}`)));
+      inset();
     };
-    tick();
     follow(target);
     const from = stop.at;
     stop = target;
     world.onArrive = () => arrive();
     world.go(from, target.at);
+    showRide();
+  };
+
+  /** 目盛りの i 番目の所へ: 1つ前の所に置いて、そこから進む（見て進むときだけ） */
+  const jumpTo = (i: number) => {
+    const before = planned.slice(0, i);
+    stop = stopOf(journey, before[before.length - 1]);
+    checkpoint = 0;
+    for (const id of before) if (id === mission.checkpoints[checkpoint]) checkpoint++;
+    passed.splice(0, passed.length, ...before.map((id) => stopOf(journey, id)));
+    detour = null;
+    moving = finished = false;
+    live = null;
+    world.onArrive = null;
+    result.replaceChildren();
+    world.jump!(before.map((id) => stopOf(journey, id).at));
+    showNow();
+    showFork();
+    player.set(true);
+    waiting = 0.001;
+  };
+
+  /** 今いる所の短い名前（「A → B → C」は「A 〜 C」、かっこの中は省く） */
+  const hereName = (name: string) => {
+    const parts = name.replace(/（.*?）/g, "").split(" → ");
+    return parts.length > 2 ? `${parts[0]} 〜 ${parts[parts.length - 1]}` : parts.join(" → ");
   };
 
   const termInline = (id?: string) => {
@@ -590,6 +715,7 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
 
   const arrive = () => {
     moving = false;
+    live = null;
     world.onArrive = null;
     shuffled = new Map([...shuffled].filter(([id]) => id !== stop.id));
     // 違う所（行き先）に着いた
@@ -627,7 +753,10 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     bar.className = "journey-bar goal";
     bar.replaceChildren(
       h("div", { class: "journey-bar-head" }, h("b", {}, `ゴール！ ${stop.title}`), h("span", { class: "journey-why" }, remembered.auto ? "見て進んだ旅" : mistakes ? `まちがい ${mistakes} 回` : "まちがえずにゴール")),
-      h("div", { class: "journey-bar-row" }, h("button", { class: "journey-back", type: "button", onClick: () => result.scrollIntoView({ behavior: "smooth", block: "start" }) }, "ふり返る ›")),
+      h("div", { class: "journey-bar-row" }, h("button", { class: "journey-back", type: "button", onClick: () => {
+        ctx.expand(false);
+        result.scrollIntoView({ behavior: "smooth", block: "start" });
+      } }, "ふり返る ›")),
     );
     inset();
     // 見て進んだ旅は、まちがいの記録に入れない
@@ -653,14 +782,18 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     );
   };
 
-  // キーボード（PC）: 1〜4 で選ぶ、スペースで飛ばす
+  // キーボード（PC）: 1〜4 で選ぶ、スペースで止める・動かす、→ で飛ばす
   onKeys(ctx.signal, (key) => {
     if (/^[1-4]$/.test(key) && !remembered.auto && !moving && !finished && stop.fork && bar.classList.contains("fork")) {
       const option = optionsOf(stop)[Number(key) - 1];
       if (option && !(tried.get(stop.id)?.has(option.label))) choose(option);
       return true;
     }
-    if (key === " " && moving) {
+    if (key === " ") {
+      player.set(!player.playing);
+      return true;
+    }
+    if (key === "ArrowRight" && moving) {
       world.skip();
       return true;
     }
@@ -703,21 +836,48 @@ async function travel(ctx: AppContext, journey: Journey, mission: JourneyMission
     toggle("名前を出す", remembered.names, (on) => {
       remembered.names = on;
       world.showNames(on);
+      ride?.showNames(on);
     }),
     h("div", { class: "chip-list" }, ...world.views.map(([label, go]) => h("button", { class: "chip", type: "button", onClick: () => {
       view = -1;
+      if (riding) {
+        remembered.inside = false;
+        deck.setInside(false);
+        showRide();
+      }
       go();
     } }, label))),
-    h("p", { class: "plate-credit muted" }, real ? REAL_CREDIT[journey.id] : journey.credit),
+    h("p", { class: "plate-credit muted" }, real ? [REAL_CREDIT[journey.id], INSIDE_CREDIT, ...(["pain", "light", "reflex"].includes(journey.id) ? [RECEPTOR_CREDIT] : [])].join(" ") : journey.credit),
   );
   world.showNames(remembered.names);
+  ride?.showNames(remembered.names);
+
+  // 毎コマ: 旅をするものが動いたあとに、中の場面・地図・数値・目盛りを合わせる
+  player.onFrame((_time, dt) => {
+    if (ctx.signal.aborted) return;
+    if (waiting > 0 && dt > 0 && (waiting -= dt) <= 0) after?.();
+    const probe = world.probe?.();
+    if (probe) {
+      showRide();
+      if (riding) ride!.step(probe, dt);
+      map!.update(probe);
+      gauges!.update(probe);
+    }
+    live?.();
+    const at = planned.indexOf(stop.id, Math.max(0, passed.length - 1));
+    if (at >= 0) deck.setAt(at, moving && probe ? (probe.index + probe.f) / probe.route.length : moving ? 0.5 : 1);
+    deck.setMoving(moving || waiting > 0);
+  });
 
   // 出発（帯の高さを決めてから映す）
   for (const entry of kept?.log ?? []) addLog(entry);
   showNow();
   if (kept) {
     // 戻ってきた: 着いた所（進んでいる途中だったら、その行き先）から続ける
-    world.put(stop.at);
+    // 通ってきた所から、体の中の時間も元に戻す
+    const through = [...passed.filter((p) => p !== stop), stop].map((p) => p.at);
+    if (world.jump && !detour) world.jump(through);
+    else world.put(stop.at);
     if (kept.finished) void finish(true);
     else if (kept.moving && passed.at(-1) !== stop) arrive();
     else showFork();

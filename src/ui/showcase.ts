@@ -22,7 +22,7 @@ interface Sight {
 export const SIGHTS: Sight[] = [
   { href: "#/motions/heartbeat", image: "motions/thumbs/heartbeat.webp", title: "心臓の1拍", sub: "弁が開き、血液が流れる" },
   { href: "#/cut/radial-nerve", image: "showcase/cut.webp", title: "神経を切ると", sub: "手首が上がらなくなる" },
-  { href: "#/journey/blood", image: "showcase/journey.webp", title: "血液の1滴の旅", sub: "心臓から脳や腕へ" },
+  { href: "#/journey/blood", image: "showcase/journey.webp", title: "血液の1滴の旅", sub: "血管の中から見る" },
 ];
 
 /** 出すかどうか。学んだ語が増えるか、× で閉じたら出さない */

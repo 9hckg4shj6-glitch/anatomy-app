@@ -173,6 +173,45 @@ export function meanBodySpeed(speed: SpeedContext, segment: RealSegment, s: numb
   return sum / n;
 }
 
+/** 「中から見る」の進み方。clock は体の中の時間の、move は道を進む長さの倍率。steady は流れの波をならす割合 */
+export interface RideRate {
+  clock: number;
+  move: number;
+  steady: number;
+}
+
+/** 中から見るときの、心臓の拍動の遅さ（弁の開くのが見えるように） */
+const RIDE_BEAT = 1 / 7;
+
+/**
+ * 中から見るとき、区間の [from, to] を画面で seconds 秒かけて進むための倍率。血液は拍動が見えるように 1/10 より遅くせず、
+ * 足りない分は進む長さの方を縮める。弁を通る区間は、1回の開いている間に通りぬける
+ */
+export function rideRate(speed: SpeedContext, segment: RealSegment, from: number, to: number, seconds: number, valve: boolean): RideRate {
+  const length = segment.line.length * (to - from);
+  if (length < 1e-5) return { clock: 1, move: 1, steady: 0 };
+  const middle = segment.line.length * ((from + to) / 2);
+  const { spec } = speedAt(segment, middle);
+  if (valve && "flow" in spec && speed.cycle) {
+    const period = speed.cycle.period;
+    const stroke = meanBodySpeed(speed, segment, middle) * period;
+    return { clock: RIDE_BEAT, move: Math.min(1, length / Math.max(1e-6, stroke * 0.42)), steady: 0 };
+  }
+  const slow = speed.data.slow ?? 1;
+  let natural = 0;
+  const n = 12;
+  for (let i = 0; i < n; i++) {
+    const s = segment.line.length * (from + ((to - from) * (i + 0.5)) / n);
+    const at = speedAt(segment, s).spec;
+    const v = "time" in at && at.show ? motionAt(speed, segment, s, 0).velocity : Math.abs(meanBodySpeed(speed, segment, s)) / slow;
+    natural += length / n / Math.max(1e-6, v);
+  }
+  const want = natural / seconds;
+  const pulsing = "wave" in spec || "flow" in spec;
+  const clock = pulsing ? Math.max(0.1, want) : want;
+  return { clock, move: want / clock, steady: pulsing ? 0.35 : 0 };
+}
+
 /** 区間の線の上の点 */
 export function pointOn(segment: RealSegment, s: number, out: Vec3): Vec3 {
   const at = new Float32Array(3);

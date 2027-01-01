@@ -3,7 +3,7 @@ import { termById } from "../content";
 import type { Journey } from "../journeys";
 import {
   BLOOD_PACE, bodyClock, loadRealJourney, meanBodySpeed, motionAt, paceScales, pointOn, realSegments, speedAt, speedContext, speedText,
-  type Pace, type RealJourneyData, type RealSegment,
+  type Pace, type RealJourneyData, type RealSegment, type RideRate, type SpeedContext,
 } from "../journey-real";
 import type { Vec3 } from "../landmarks";
 import { loadMotionData, type CardiacCycle, type HeartData } from "../motions";
@@ -276,6 +276,20 @@ REAL_SCENES.reflex = {
   ],
 };
 
+/** 旅をするものの今の様子（中から見る場面・体の地図が使う） */
+export interface Probe {
+  segments: Map<string, RealSegment>;
+  speed: SpeedContext;
+  /** 今の道順（前の所の次から、次の所まで） */
+  route: string[];
+  index: number;
+  /** 今の区間の中の位置（0〜1） */
+  f: number;
+  arrived: boolean;
+  /** 1拍の中の時期（0〜1。血液の旅だけ意味がある） */
+  beat: number;
+}
+
 /** 札の位置（区間の点か、語の部品の中心） */
 function tagPoint(ctx: AppContext, segments: Map<string, RealSegment>, t: RealScene["tags"][number]): Vec3 | null {
   if (t.segment) {
@@ -433,8 +447,27 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
     pathLine.visible = !arrived && points.length > 3;
   };
 
+  /** 中から見ているときの進み方（外から見るときは null） */
+  let rideRates: ((id: string, f: number) => RideRate) | null = null;
   const self: World = {
     onArrive: null,
+    probe: () => {
+      const length = seg(route[index]).line.length;
+      return { segments, speed, route, index, f: length > 1e-6 ? Math.min(1, s / length) : 1, arrived, beat: cycle ? ((body / cycle.period) % 1 + 1) % 1 : 0 };
+    },
+    setRideRates(rates) {
+      rideRates = rates;
+    },
+    jump(ats) {
+      // 通ったことにする道の体の中の時間を、平均の速さで見積もる
+      elapsed = 0;
+      for (let k = 1; k < ats.length; k++) for (const id of shortestRoute(next, ats[k - 1], ats[k])?.slice(1) ?? []) {
+        const segment = seg(id);
+        const v = Math.abs(meanBodySpeed(speed, segment, segment.line.length / 2));
+        if (v > 1e-6) elapsed += segment.line.length / v;
+      }
+      self.put(ats[ats.length - 1]);
+    },
     go(from, to) {
       const found = shortestRoute(next, from, to);
       if (!found) throw new Error(`道が無い: ${from} → ${to}`);
@@ -482,7 +515,10 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
       if (arrived) return clock;
       if (scene.rate === "time") return clock;
       const segment = segments.get(route[index]);
-      if (segment && "flow" in speedAt(segment, s).spec && Math.abs(current) < 1e-3) return `${clock}・弁が開くのを待っている${slowText()}`;
+      // 毛細血管の区間は、細い動脈・静脈も合わせた平均の速さしか無いので出さない（本物の毛細血管は約 1 mm/秒）
+      if (segment?.data.kind === "capillary") return `${clock}${slowText()}`;
+      if (segment && "flow" in speedAt(segment, s).spec && Math.abs(current) < 1e-3 && (!rideRates || rideRates(segment.id, s / Math.max(1e-6, segment.line.length)).steady === 0)) return `${clock}・弁が開くのを待つ${slowText()}`;
+      if (scene.rate === "flow" && Math.abs(current) < 5e-4) return `${clock}・流れがほぼ止まる時期${slowText()}`;
       const label = scene.rate === "flow" ? (current < -0.005 ? "逆流" : "流れの速さ") : "伝わる速さ";
       return `${clock}・${label} ${speedText(current)}${slowText()}`;
     },
@@ -537,7 +573,8 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   /** 今のスロー再生の倍率（区間が変わるときはなめらかに移る） */
   let shown = scales.get(route[0]) ?? 1;
   function slowText(): string {
-    const rate = (scales.get(route[index]) ?? 1) * player.speed;
+    const segment = seg(route[index]);
+    const rate = (rideRates ? rideRates(segment.id, s / Math.max(1e-6, segment.line.length)).clock : scales.get(route[index]) ?? 1) * player.speed;
     if (!paced || Math.abs(rate - 1) < 0.1) return "";
     if (rate > 0.8 && rate < 1.2) return "";
     return rate < 1 ? `（スロー 1/${Math.round(1 / rate)}）` : `（${Math.round(rate * 10) / 10}倍速）`;
@@ -545,7 +582,7 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
   player.onFrame((_time, dt) => {
     // 画面の dt を体の中の時間に（区間ごとに違う。止まっている間は 1 倍）
     // 着いたことを知らせる先（onArrive）が決まるまでは進まない（速い信号は、旅の画面ができる前に着いてしまうので）
-    shown += ((scales.get(route[index]) ?? 1) - shown) * (1 - Math.exp(-dt * 4));
+    if (!rideRates) shown += ((scales.get(route[index]) ?? 1) - shown) * (1 - Math.exp(-dt * 4));
     if (!arrived && dt > 0 && self.onArrive) {
       let left = dt;
       // 画面の時間を小さく刻んで進める（速さが場所と時刻で変わるので）
@@ -554,9 +591,19 @@ export async function realWorld(ctx: AppContext, player: Player, journey: Journe
         const segment = seg(route[index]);
         const m = motionAt(speed, segment, s, body);
         current = m.body;
-        s += m.velocity * step * shown;
-        body += m.clock * step * shown;
-        elapsed += m.clock * step * shown;
+        if (rideRates) {
+          // 中から見る: 区間ごとに決めた秒数で進む。流れの波は少しならす（止まって見える時間を短く）
+          const rate = rideRates(segment.id, s / Math.max(1e-6, segment.line.length));
+          const mean = rate.steady ? meanBodySpeed(speed, segment, s) : 0;
+          s += (m.velocity * (1 - rate.steady) + mean * rate.steady) * step * rate.clock * rate.move;
+          body += m.clock * step * rate.clock;
+          elapsed += m.clock * step * rate.clock * (m.velocity > 0 ? rate.move : 1);
+          shown = rate.clock;
+        } else {
+          s += m.velocity * step * shown;
+          body += m.clock * step * shown;
+          elapsed += m.clock * step * shown;
+        }
         left -= step;
         // 逆流でも区間の初めより前へは戻さない
         if (s < 0) s = 0;

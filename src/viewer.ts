@@ -178,9 +178,8 @@ const DOT_S = new THREE.Vector3();
  * 赤血球の形: 両面のくぼんだ円盤（Evans と Fung 1972 の式。半径 1、厚さは縁で約 0.65・中央で約 0.21）。
  * 粒の大きさの見え方をそろえるため、半径 1 の円盤にする
  */
-export function redCellGeometry(): THREE.BufferGeometry {
+export function redCellGeometry(n = 14, around = 20): THREE.BufferGeometry {
   const half = (x: number) => 0.5 * Math.sqrt(Math.max(0, 1 - x * x)) * (0.207 + 2.0 * x * x - 1.12 * x ** 4);
-  const n = 14;
   const top: THREE.Vector2[] = [];
   for (let i = 0; i <= n; i++) {
     // 縁に点を寄せる（縁の丸みをなめらかに）
@@ -189,7 +188,17 @@ export function redCellGeometry(): THREE.BufferGeometry {
   }
   // LatheGeometry は下から上への順で外向きの面になるので、下の面の中央 → 縁 → 上の面の中央
   const profile = [...top.map((p) => new THREE.Vector2(p.x, -p.y)), ...top.slice(0, -1).reverse()];
-  return new THREE.LatheGeometry(profile, 20);
+  return new THREE.LatheGeometry(profile, around);
+}
+
+/**
+ * 体の3Dの代わりに見せる別の場面（からだの旅の「中から見る」。src/ride/view.ts）。体の場面はそのまま残り、外すと元の絵に戻る。
+ * frame は描く直前に呼ばれる（composed は光のにじみの後処理を通すか）
+ */
+export interface Ride {
+  scene: THREE.Scene;
+  camera: THREE.PerspectiveCamera;
+  frame(width: number, height: number, composed: boolean): void;
 }
 
 /** 動きの図鑑の模型の名前の札。element は呼んだ側が作り、at（object の座標）の所に置く */
@@ -1019,6 +1028,9 @@ export class AnatomyViewer {
   private dots: { cells: THREE.InstancedMesh; glow: THREE.InstancedMesh; data: Dots; radius: number; style: DotStyle } | null = null;
   /** 映画のような描画（src/cinematic.ts。動きの図鑑の間だけ）。一度作ったら使い回す */
   private cinema: Cinematic | null = null;
+  /** からだの旅の「中から見る」の場面（無ければ体の場面を描く） */
+  private ride: Ride | null = null;
+  private rideCinema: Cinematic | null = null;
   private cinemaOn = false;
   /** 床（関節と筋の動き。映画のような描画の間だけ出す） */
   private floorSpec: { y: number; center: THREE.Vector3; radius: number } | null = null;
@@ -1152,6 +1164,7 @@ export class AnatomyViewer {
       // ドラッグ（回転）とタップを区別する
       if (!down || Math.hypot(event.clientX - down.x, event.clientY - down.y) > 8 || performance.now() - down.t > 600) return;
       down = null;
+      if (this.ride) return;
       if (this.schematic && this.onSchematicPick) {
         const hit = this.pickSchematic(event.clientX, event.clientY);
         this.onSchematicPick(hit?.id ?? null, hit?.point ?? null);
@@ -1184,7 +1197,7 @@ export class AnatomyViewer {
     let hoverAt: { x: number; y: number } | null = null;
     let hoverTimer = 0;
     this.renderer.domElement.addEventListener("pointermove", (event) => {
-      if (event.pointerType !== "mouse" || event.buttons || !this.onHover) {
+      if (event.pointerType !== "mouse" || event.buttons || !this.onHover || this.ride) {
         this.hoverLabel.hidden = true;
         return;
       }
@@ -1439,6 +1452,11 @@ export class AnatomyViewer {
       else this.stopMotion();
     }
     this.refresh();
+  }
+
+  /** 皮膚（体の外の形）の写し（からだの旅の小さな地図の影） */
+  bodyGeometries(): THREE.BufferGeometry[] {
+    return [...this.meshes].filter(([, mesh]) => mesh.userData.system === "body" && mesh.visible).flatMap(([id]) => this.partGeometry(id) ?? []);
   }
 
   /** 部品（読み込み済みのもの）の形を、体の座標（m）で写して返す（神経の信号の面を作る。src/nerve/signal.ts） */
@@ -4582,6 +4600,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private setRatio(ratio: number): void {
     this.renderer.setPixelRatio(ratio);
     if (this.cinemaOn && this.cinema) this.cinema.setSize(this.host.clientWidth, this.host.clientHeight);
+    this.rideCinema?.setSize(this.host.clientWidth, this.host.clientHeight);
   }
 
   /**
@@ -4617,6 +4636,67 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     });
   }
 
+  /** 体の3Dの代わりに別の場面を見せる（null で体に戻す）。見せている間は、回す・タップで選ぶを止め、札・向きの目印を隠す */
+  setRide(ride: Ride | null): void {
+    if (ride === this.ride) return;
+    this.ride = ride;
+    this.controls.enabled = !ride;
+    this.host.classList.toggle("riding", !!ride);
+    this.hoverLabel.hidden = true;
+    this.dirty = true;
+    if (!ride) {
+      this.rideCinema?.dispose();
+      this.rideCinema = null;
+      return;
+    }
+    this.resizeRide();
+    // 光のにじみだけを掛ける（陰りは中の場面のシェーダーが描く）。読めない・作れない端末では、にじみ無しで描く
+    void import("./cinematic").then(({ Cinematic }) => {
+      if (this.ride !== ride || this.rideCinema) return;
+      try {
+        this.rideCinema = new Cinematic(this.renderer, ride.scene, ride.camera, 1, true);
+        this.rideCinema.setSize(this.host.clientWidth || 1, this.host.clientHeight || 1);
+      } catch {
+        this.rideCinema = null;
+      }
+      this.dirty = true;
+    }).catch(() => {});
+  }
+
+  private resizeRide(): void {
+    const { clientWidth: width, clientHeight: height } = this.host;
+    if (!this.ride || !width || !height) return;
+    this.ride.camera.aspect = width / height;
+    this.ride.camera.updateProjectionMatrix();
+    this.rideCinema?.setSize(width, height);
+  }
+
+  private renderRide(ride: Ride): void {
+    // 体の断面・臓器の箱で切る面は、中の場面には効かせない
+    const planes = this.renderer.clippingPlanes;
+    this.renderer.clippingPlanes = [];
+    const cinema = this.rideCinema && this.rideCinema.quality > 0 ? this.rideCinema : null;
+    ride.frame(this.host.clientWidth, this.host.clientHeight, !!cinema);
+    try {
+      if (cinema) cinema.render();
+      else this.renderer.render(ride.scene, ride.camera);
+    } catch {
+      this.rideCinema?.setLevel(0);
+      this.renderer.render(ride.scene, ride.camera);
+    }
+    this.renderer.clippingPlanes = planes;
+  }
+
+  /** 3Dの絵（中から見るとき、指で見回す動きを受ける） */
+  get canvas(): HTMLCanvasElement {
+    return this.renderer.domElement;
+  }
+
+  /** 3Dの枠（中から見るときの札を置く） */
+  get frameElement(): HTMLElement {
+    return this.host;
+  }
+
   /** 映画のような描画の品質の段階（0〜3。重い端末では自動で下がる） */
   get cinemaLevel(): CinemaLevel | null {
     return this.cinemaOn && this.cinema ? this.cinema.quality : null;
@@ -4639,6 +4719,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     if (!width || !height) return;
     this.renderer.setSize(width, height, false);
     if (this.cinemaOn && this.cinema) this.cinema.setSize(width, height);
+    this.resizeRide();
     this.camera.aspect = width / height;
     this.camera.updateProjectionMatrix();
     this.dirty = true;
@@ -4678,6 +4759,10 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     }
     this.dirty = false;
     this.lastRender = now;
+    if (this.ride) {
+      this.renderRide(this.ride);
+      return;
+    }
     this.spotUniforms.spotPixel.value = (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2))) / this.host.clientHeight;
     if (this.cinemaOn && this.cinema) {
       try {

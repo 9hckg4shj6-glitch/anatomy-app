@@ -87,7 +87,7 @@ function wayTile(href: string, icon: keyof typeof ICONS, color: string, title: s
 /** 遊ぶの一覧（遊ぶのタブ #/play。学ぶからは「しくみを体験」の1行で開く） */
 export function playRows(): HTMLElement[] {
   return [
-    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "血液の1滴・食べ物・光などになって、からだの中を進む"),
+    itemRow("#/journey", "journey", "#c2493a", "からだの旅", "赤血球や食べ物といっしょに、血管や腸の中を進む"),
     itemRow("#/cut", "cut", "#b8862b", "神経を切る", "切ると止まる筋・動かない手や顔・しびれる所。患者を診て当てる問いも"),
     itemRow("#/motions", "motion", "#7a4fb5", "動きの図鑑", "呼吸・心臓・嚥下・歩行など。模型を動かして1つずつ"),
     itemRow("#/ecg", "ecg", "#c8323c", "心電図", "流れる波形と、心臓の光る所を合わせて見る"),

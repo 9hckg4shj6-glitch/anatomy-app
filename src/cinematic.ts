@@ -58,6 +58,8 @@ export class Cinematic {
     private readonly scene: THREE.Scene,
     private readonly camera: THREE.PerspectiveCamera,
     level: CinemaLevel = startLevel(),
+    /** 背景・映り込みを場面のままにし、陰りを使わない（からだの旅の「中から見る」。場面が自分で背景と陰りを描く） */
+    private readonly plain = false,
   ) {
     this.level = level;
     // 半精度の絵に描けない端末（古い iPhone など）は 8 ビットの絵で（光る材質は 1 を超えないので、光のにじみの境を下げる）
@@ -87,7 +89,7 @@ export class Cinematic {
     this.backdrop.colorSpace = THREE.SRGBColorSpace;
     this.apply();
     // 大きなソフトボックスの写真スタジオ（256×128 に縮めた HDR）。濡れた組織・樹脂の模型のつやに、やわらかい窓のような映り込みが入る
-    new HDRLoader().loadAsync(`${import.meta.env.BASE_URL}env/studio_small_09.hdr`).then((texture) => {
+    if (!plain) new HDRLoader().loadAsync(`${import.meta.env.BASE_URL}env/studio_small_09.hdr`).then((texture) => {
       if (this.disposed) {
         texture.dispose();
         return;
@@ -166,6 +168,10 @@ export class Cinematic {
     this.last = now;
     if (this.level === 0) {
       this.renderer.render(this.scene, this.camera);
+      return;
+    }
+    if (this.plain) {
+      this.composer.render();
       return;
     }
     const { background, environment, environmentIntensity } = this.scene;

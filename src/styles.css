@@ -2687,6 +2687,7 @@ button.look-more-row { width: 100%; border: 0; background: none; font-family: in
 .journey-message.no b { color: #ffb36b; }
 .journey-message a { color: #9fd3ff; }
 .journey-bar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 8px; }
+.journey-passing:empty { display: none; }
 .journey-passing { font-size: 13px; opacity: 0.85; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .journey-bar-text { display: flex; flex-direction: column; min-width: 0; gap: 2px; }
 .journey-status { font-size: 12px; opacity: 0.85; font-variant-numeric: tabular-nums; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: #ffe9a8; }
@@ -2718,7 +2719,10 @@ button.look-more-row { width: 100%; border: 0; background: none; font-family: in
 .journey-card { margin: 0 0 12px; padding: 12px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--journey); }
 .journey-card .home-note { margin: 8px 0 0; }
 .journey-card .journey-missions { margin: 10px 0 0; }
-.journey-card-head { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.journey-card { overflow: hidden; }
+.journey-card-image { flex: 0 0 calc(100% + 24px); display: block; width: calc(100% + 24px); height: auto; aspect-ratio: 9 / 4; object-fit: cover; margin: -12px -12px 0; background: #24272c; }
+@media (min-width: 768px) { .journey-card-image { aspect-ratio: 3 / 1; } }
+.journey-card-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
 .journey-icon { flex: none; display: grid; place-items: center; width: 42px; height: 42px; border-radius: 12px; background: color-mix(in srgb, var(--journey) 14%, white); color: var(--journey); }
 .journey-icon svg { width: 24px; height: 24px; }
 .journey-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
@@ -2727,12 +2731,56 @@ button.look-more-row { width: 100%; border: 0; background: none; font-family: in
 .journey-go { flex: none; font-size: 22px; color: var(--muted); }
 .journey-link { margin: 0 0 10px; font-size: 14px; }
 .stage-tag.goal { outline: 2px solid #9fe0b0; outline-offset: 1px; }
+/* 帯と、旅の目盛り・再生の操作（src/ui/journey-hud.ts） */
+.journey-dock { flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 6px; max-width: 720px; margin: 0 auto; }
+.journey-dock .journey-bar { flex: none; }
+.journey-deck { display: flex; flex-direction: column; gap: 4px; }
+.journey-track { --at: 0; position: relative; display: flex; justify-content: space-between; align-items: center; height: 22px; margin: 0 6px; }
+.journey-track::before, .journey-track::after { content: ""; position: absolute; left: 0; top: 50%; height: 3px; margin-top: -1.5px; border-radius: 2px; }
+.journey-track::before { right: 0; background: rgb(255 255 255 / 0.28); }
+.journey-track::after { width: calc(var(--at) * 100%); background: #ffd23f; }
+.journey-dot { position: relative; z-index: 1; width: 22px; height: 22px; margin: 0 -6px; padding: 0; border: 0; background: none; display: grid; place-items: center; }
+button.journey-dot { cursor: pointer; }
+.journey-dot::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: #6d737c; box-shadow: 0 0 0 1.5px rgb(20 22 25 / 0.8); }
+.journey-dot.done::before { background: #ffd23f; }
+.journey-dot.now::before { width: 12px; height: 12px; background: #fff; }
+.journey-keys { display: flex; align-items: center; gap: 6px; }
+.journey-key-button { display: grid; place-items: center; width: 44px; height: 40px; padding: 0; border-radius: 12px; cursor: pointer; color: #f1eee8; background: rgb(20 22 25 / 0.72); border: 1px solid rgb(255 255 255 / 0.18); }
+.journey-key-button svg { width: 24px; height: 24px; }
+.journey-key-button:disabled { opacity: 0.4; cursor: default; }
+.journey-swap { margin-left: auto; display: flex; padding: 3px; border-radius: 12px; background: rgb(20 22 25 / 0.72); border: 1px solid rgb(255 255 255 / 0.18); }
+.journey-swap button { min-height: 34px; padding: 0 14px; border: 0; border-radius: 9px; background: none; color: #f1eee8; font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.journey-swap button[aria-checked="true"] { background: #f7f4ee; color: #1f1d1a; }
+.journey-legend { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 12.5px; }
+.journey-legend:empty { display: none; }
+.journey-legend i { font-style: normal; display: inline-flex; align-items: center; gap: 5px; }
+.journey-legend i::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: var(--dot); }
+/* 左上: 体の地図と、今の所の数値 */
+.journey-hud { position: absolute; z-index: 2; top: 8px; left: calc(8px + var(--safe-left)); display: flex; align-items: flex-start; gap: 6px; pointer-events: none; }
+.journey-map { position: relative; flex: none; padding: 0; border-radius: 10px; overflow: hidden; box-sizing: content-box; background: rgb(20 22 25 / 0.62); border: 1px solid rgb(255 255 255 / 0.16); }
+.journey-map canvas { display: block; }
+.journey-map-here { position: absolute; top: -5px; left: -5px; width: 10px; height: 10px; border-radius: 50%; background: #ffd23f; box-shadow: 0 0 0 2px #1b1d20, 0 0 8px 3px rgb(255 210 63 / 0.7); }
+.journey-gauges { display: grid; gap: 3px; justify-items: start; }
+.journey-gauge { position: relative; display: flex; align-items: baseline; gap: 7px; padding: 2px 8px 4px; border-radius: 8px; overflow: hidden; color: #f1eee8; background: rgb(20 22 25 / 0.8); border: 1px solid rgb(255 255 255 / 0.14); line-height: 1.45; }
+.journey-gauge small { font-size: 12px; opacity: 0.85; white-space: nowrap; }
+.journey-gauge b { font-size: 13px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.journey-meter { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: rgb(255 255 255 / 0.16); }
+.journey-meter i { display: block; height: 100%; transition: width 0.3s, background-color 0.3s; }
+/* 中から見るとき（src/ride/view.ts）の札。体の札・向きの目印は隠す */
+.stage.riding .stage-tags, .stage.riding .stage-compass, .stage.riding .stage-reset, .stage.riding .stage-marks, .stage.riding .stage-label { display: none !important; }
+.stage.riding canvas { cursor: grab; touch-action: none; }
+.ride-tags { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.ride-tags[hidden], .journey-hud[hidden] { display: none; }
+.ride-tags.quiet .ride-tag, .ride-tags.quiet .ride-tag-line { display: none; }
+.ride-tag { position: absolute; top: 0; left: 0; max-width: 62vw; padding: 2px 8px; border-radius: 7px; white-space: nowrap; font-size: 13px; font-weight: 600; line-height: 1.5; color: #fff; background: rgb(16 18 22 / 0.72); }
+.ride-tag.tracer { background: #ffd23f; color: #1f1d1a; }
+.ride-tag-line { position: absolute; top: 0; left: 0; height: 1.5px; background: rgb(255 255 255 / 0.75); transform-origin: 0 50%; }
 /* スマホ: 旅の間は3Dの欄を高く（帯の下でも模型が見えるように）。帯と選択肢は小さめに */
 @media (max-width: 767px) {
-  .layout:has(.journey-bar) { --stage-default: 58svh; }
+  .layout:has(.journey-bar) { --stage-default: 66svh; }
   .journey-bar { padding: 7px 9px 8px; }
   .journey-bar-head b { font-size: 14px; }
-  .journey-why { font-size: 12.5px; -webkit-line-clamp: 2; }
+  .journey-why { font-size: 13px; -webkit-line-clamp: 4; }
   .journey-options { gap: 5px; margin-top: 6px; }
   .journey-option { min-height: 40px; padding: 4px 9px; font-size: 14px; }
   .journey-message { font-size: 12.5px; margin-top: 6px; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
