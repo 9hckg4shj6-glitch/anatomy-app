@@ -8,13 +8,13 @@ import { db, type Facet, type ReviewEvent } from "../db";
 import { h, onKeys, until } from "../dom";
 import { dueLabel, Rating, recordReview, type RecordedReview } from "../fsrs";
 import { hitsPin, landmarkAt, nearbyLandmarks, nestedLandmarks, type Vec3 } from "../landmarks";
-import { facetLabels, pickChoices, shuffle, typesEnglish, type QueueItem } from "../study";
+import { askLabels, facetLabels, pickChoices, shuffle, typesEnglish, type QueueItem } from "../study";
 import { preferences } from "../settings";
 import { INSERTION_COLOR, ORIGIN_COLOR } from "../viewer";
 import { motionPlayer, sceneFor, type AppContext } from "./context";
 import { plateOverlay } from "./plate-view";
 import { angleBar, clearAngles } from "./angle-bar";
-import { termCard } from "./term-card";
+import { shortPoint, termCard } from "./term-card";
 import { noteText } from "../en-notes";
 import { questionView } from "../point-views";
 
@@ -167,6 +167,10 @@ export function relationAnswer(term: Term): HTMLElement {
   );
 }
 
+/** 問題に出す語の名前（ふりがなつき）。ruby そのものを箱にすると、ふりがなが名前の上からずれるので、段落で包む */
+export const promptName = (term: Pick<Term, "ja" | "yomi">): HTMLElement =>
+  h("p", { class: "prompt-ja" }, h("ruby", {}, term.ja, h("rt", {}, term.yomi)));
+
 /** 1問出して、答え合わせと記録まで行う。「次へ」を押したら終わる。 */
 export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent["source"], progress = ""): Promise<Outcome> {
   const term = termById.get(item.termId)!;
@@ -187,13 +191,14 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   const landmark = !!term.of;
   const isolate = !!term.xray || landmark;
   const facet = item.facet === "point" && (term.xray || term.small || isDrawn(term)) ? "locate" : item.facet;
-  const header = h("div", { class: "quiz-head" }, h("span", { class: "facet" }, facetLabels[facet]), h("span", { class: "count" }, progress));
+  const header = h("div", { class: "quiz-head" }, h("span", { class: "facet" }, askLabels[facet] ?? facetLabels[facet]), h("span", { class: "count" }, progress));
   // 平面図の語は3Dの上に図を重ね、答えるまで名前を隠す（英語→日本語のほかは、その語の番号を光らせる）。
   // 3Dでは点にしか見えない小さい語も、載っている平面図があれば図で問う（term.seePlate）。
   // ホルモンの問い方は器官を答えるので、図（図の名前で器官が分かる）を重ねない
   const plates = plateOverlay(ctx);
   const onPlate = !!(term.plate || term.seePlate) && facet !== "hormone";
-  if (onPlate) await plates.show(term, { names: false, mark: facet !== "en2ja" });
+  const mates = new Set((courseUnitOf(term.id)?.terms ?? []).map((other) => other.id));
+  if (onPlate) await plates.show(term, { names: false, mark: facet !== "en2ja", only: mates });
   else plates.hide();
   // 向きの目印は、基本の用語（矢印の向き・面）と向きの問い方では答えになるので、答えるまで隠す（平面図を重ねている間も隠す）
   viewer.hideCompass(term.system === "basics" || facet === "relation" || onPlate);
@@ -217,7 +222,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       // 前の問題の向きが残って、大胸筋が背中の側から映ったりする
       viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       const question = term.figure ? figurePrompt(term.figure) : term.region ? regionPrompt(term.region) : onPlate ? "図のオレンジ色の番号の名前は？" : "オレンジ色の部位の名前は？";
-      ctx.hint(question);
+      ctx.hint(question, true);
       // オレンジの所を、前・横・見やすい向きから見比べられる（回すのが苦手な人も向きで迷わないように）
       angleBar(ctx, term, { onTurn: () => viewer.highlight([term.id], { isolate: true }) });
       const picked = await choose(question, choicesOf((id) => termById.get(id)!.ja, undefined, true), (id) => termById.get(id)!.ja);
@@ -262,7 +267,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       viewer.highlight([term.id], { isolate });
       viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       ctx.hint("");
-      const prompt = h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi));
+      const prompt = promptName(term);
       if (typesEnglish(await db.schedules.get(`${term.id}:ja2en`))) {
         typed = await typeEnglish(ctx, header, prompt);
         outcome = typed ? checkEnglish(typed, [term.en, ...(term.enAlt ?? [])]) : "skip";
@@ -296,7 +301,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       ctx.hint("");
       const text = muscleText[facet]!;
       const prompt = h("div", {},
-        h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi)),
+        promptName(term),
         h("p", { class: "prompt" }, muscleQuestion[facet]),
       );
       const picked = await choose(prompt, choicesOf((id) => text(termById.get(id)!), (other) => !!other.nerve), (id) => text(termById.get(id)!), undefined, "long", ownerOf);
@@ -309,7 +314,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       viewer.focus(term.id, 3.4, true, undefined, questionView(term));
       ctx.hint("");
       const prompt = h("div", {},
-        h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi)),
+        promptName(term),
         h("p", { class: "prompt" }, "ここを通る（入る）ものは？"),
       );
       const text = (id: string) => noteText(termById.get(id)!.passes ?? "");
@@ -342,7 +347,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
       else viewer.focusWhole(term.of ?? term.id, 1.3, true, relationFrom(term));
       ctx.hint(body ? "解剖学的正位で、本人から見た右・左で考える" : "解剖学的正位（手のひらが前）で考える");
       const prompt = h("div", {},
-        h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi)),
+        promptName(term),
         h("p", { class: "prompt" }, "は「", other.ja, "」の どちら側？"),
       );
       const picked = await choose(prompt, body ? BODY_DIRECTIONS : DIRECTIONS, (id) => termById.get(id)!.ja, undefined, "direction");
@@ -358,7 +363,7 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   // 答えたあとは、図のある語なら図に名前を出す（ホルモンの問い方も、答え合わせでは図を見せる）
   const plateAfter = !!(term.plate || term.seePlate);
   viewer.hideCompass(plateAfter);
-  if (plateAfter) void plates.show(term, { names: true, mark: true });
+  if (plateAfter) void plates.show(term, { names: true, mark: true, only: mates });
   if (facet === "attach") viewer.highlight([term.id], { isolate: true, marks: attachMarks(term), seeThrough: true });
   // 向き: この語を橙、比べた語を青で示し、両方が入るように寄る
   else if (facet === "relation") viewer.reveal(term.id, term.toward!.than, true);
@@ -380,20 +385,20 @@ export async function ask(ctx: AppContext, item: QueueItem, source: ReviewEvent[
   }[outcome];
   const relationNote = facet === "relation" ? relationAnswer(term) : null;
   // 4択でまちがえたら、選択肢を残して正解と選んだものを並べる（3Dで青く光らせた語には、その色も添える）
-  const review = asked && outcome !== "correct"
-    ? answeredChoices(asked.choices, asked.display, facet === "relation" ? term.toward!.dir : term.id, asked.picked,
-      { lang: asked.lang, variant: asked.variant, aside: asked.aside, colored: !!wrongTerm && wrongTerm === asked.picked })
-    : null;
-  const wrongNote = review ? null : wrongTerm
-    ? h("p", { class: "wrong-note" }, "青い所はあなたが選んだ「", termById.get(wrongTerm)!.ja, "」")
-    : tapped
-      ? h("p", { class: "wrong-note" }, "青い点はあなたがタップした所")
-      : null;
+  // 名前・場所を答える問題では、正解と選んだ語だけを残し、それぞれの「覚えること」を添えて見くらべられるようにする
+  const byName = facet === "locate" || facet === "point" || facet === "ja2en" || facet === "en2ja";
+  const note = (id: string) => shortPoint(termById.get(id)!);
+  const review = outcome === "correct" ? null
+    : asked ? answeredChoices(asked.choices, asked.display, facet === "relation" ? term.toward!.dir : term.id, asked.picked,
+      { lang: asked.lang, variant: asked.variant, aside: asked.aside, colored: !!wrongTerm && wrongTerm === asked.picked, note: byName ? note : undefined })
+      : facet === "point" ? answeredChoices([term.id, ...(wrongTerm ? [wrongTerm] : [])], (id) => termById.get(id)!.ja, term.id, wrongTerm, { colored: !!wrongTerm, note })
+        : null;
+  const wrongNote = tapped && !wrongTerm ? h("p", { class: "wrong-note" }, "青い点はあなたがタップした所") : null;
   const next = h("button", { class: "primary", type: "button" }, "次へ");
   // タップや選択肢の押しまちがいは、記録を取り消して同じ問題を解き直せる
   const retry = outcome === "correct" ? null : retryButton();
-  // 正解なら語のカードは名前だけにして（「くわしく」で全部）、すぐ次へ進めるようにする
-  const card = outcome === "correct" ? moreCard(term, () => termCard(term, { motion: motionPlayer(ctx, term) })) : termCard(term, { motion: motionPlayer(ctx, term) });
+  // 正解なら語のカードは名前だけにして（「くわしく」で全部）、すぐ次へ進めるようにする。見くらべる行に「覚えること」を出したときも同じ
+  const card = outcome === "correct" || (review && byName) ? moreCard(term, () => termCard(term, { motion: motionPlayer(ctx, term) })) : termCard(term, { motion: motionPlayer(ctx, term) });
   showPanel(ctx, header, banner, review ?? "", relationNote ?? wrongNote ?? "", card,
     h("p", { class: "next-due" }, `次の出題: ${dueLabel(recorded.schedule)}`), retry ?? "", next);
   const again = await waitResult(ctx, next, retry, outcome === "correct", recorded);
@@ -482,16 +487,18 @@ export function retryButton(): HTMLButtonElement {
 
 /**
  * まちがえたとき（「わからない」も）の答え合わせで、4択を残して正解に ✓、選んだものに ✕ を付ける。何とまちがえたかが分かるように。
- * aside は選んだ選択肢に添える一言（英語の選択肢なら日本語名など）。colored なら3Dの色（正解＝橙、選んだ語＝青）を添える
+ * aside は選んだ選択肢に添える一言（英語の選択肢なら日本語名など）。colored なら3Dの色（正解＝橙、選んだ語＝青）を添える。
+ * note を渡すと、選ばなかった選択肢は出さず、正解・選んだものの順に、それぞれの短い説明を添える（ちがいを見くらべる）
  */
 export function answeredChoices(
   choices: string[],
   display: (id: string) => string,
   answer: string,
   picked: string | null,
-  { lang, variant = "", aside, colored = false }: { lang?: string; variant?: string; aside?: (id: string) => string; colored?: boolean } = {},
+  { lang, variant = "", aside, colored = false, note }: { lang?: string; variant?: string; aside?: (id: string) => string; colored?: boolean; note?: (id: string) => string } = {},
 ): HTMLElement {
-  return h("ul", { class: "answered" }, ...choices.map((id) => {
+  const shown = note ? [answer, ...choices.filter((id) => id === picked && id !== answer)] : choices;
+  return h("ul", { class: "answered" }, ...shown.map((id) => {
     const state = id === answer ? "is-answer" : id === picked ? "is-picked" : "";
     return h("li", { class: `answered-choice ${variant} ${state}`.trim() },
       h("span", { class: "answered-mark", "aria-hidden": "true" }, state === "is-answer" ? "✓" : state === "is-picked" ? "✕" : ""),
@@ -499,6 +506,7 @@ export function answeredChoices(
       state === "is-answer" ? h("span", { class: "answered-tag" }, colored ? "正解・3Dの橙" : "正解") : "",
       state === "is-picked" ? h("span", { class: "answered-tag" }, colored ? "あなたの答え・3Dの青" : "あなたの答え") : "",
       state === "is-picked" && aside ? h("span", { class: "answered-aside" }, aside(id)) : "",
+      note ? h("span", { class: "answered-note" }, note(id)) : "",
     );
   }));
 }
@@ -589,12 +597,12 @@ async function tapElement(ctx: AppContext, header: HTMLElement, term: Term): Pro
         // 語の問題はタップした語を青く、骨の部位の問題はタップした点に青い印を付ける（どちらも名前は出さない）
         ctx.viewer.select({ element, point }, landmark ? null : part);
         confirm.disabled = false;
-        status.textContent = "青い所でよければ、もう一度タップするか「これで答える」。ちがえば、別の所をタップしてください";
+        status.textContent = "青い所でよければもう一度タップか「これで答える」。ちがえば別の所をタップ";
       };
       showPanel(ctx,
         header,
         h("p", { class: "prompt" }, "どこ？"),
-        h("ruby", { class: "prompt-ja" }, term.ja, h("rt", {}, term.yomi)),
+        promptName(term),
         status,
         h("button", { class: "ghost-button", type: "button", onClick: () => resolve(null) }, "わからない"),
         confirm,

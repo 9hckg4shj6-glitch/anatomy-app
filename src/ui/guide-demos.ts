@@ -90,7 +90,7 @@ export function dayDemo(): HTMLElement {
         ${tabBar("today")}
       </div>
       <div class="gd-scr gd-day-s2">
-        <div class="gd-qhead"><b>位置→名前</b><span>1 / 12</span></div>
+        <div class="gd-qhead"><b>名前を答える</b><span>1 / 12</span></div>
         <div class="gd-stage gd-stage-img"><img src="${IMG}femur-hi.webp" alt="" draggable="false"></div>
         <p class="gd-q">オレンジ色の部位の名前は？</p>
         ${choices(["上腕骨", "大腿骨", "脛骨", "腓骨"], "大腿骨")}
@@ -117,16 +117,14 @@ export function dayDemo(): HTMLElement {
 const LESSON_STEPS: { title: string; text: string; screen: string }[] = [
   {
     title: "始めの画面",
-    text: "レッスンの語の一覧と、確認テストの問い方。初めは 位置→名前・名前→位置・日本語→英語 の3つ。「確認テストだけ」で、見るのを飛ばして解くこともできます。",
+    text: "レッスンの語の一覧と、「始める」の上に確認テストの選び方。初めは「場所から」（名前を答える・場所を答える）で、押すと 日→英 などに変えられます。「見ないでテストだけ」で、見るのを飛ばして解くこともできます。",
     screen: `${topBar("学ぶ")}
       <div class="gd-stage gd-stage-img gd-stage-s"><img src="${IMG}femur-hi.webp" alt="" draggable="false"></div>
       <div class="gd-pad">
         <p class="gd-title">下肢の骨 <small>6語・約5分</small></p>
         <div class="gd-terms"><span>骨盤</span><span>大腿骨</span><span>膝蓋骨</span><span>脛骨</span><span>腓骨</span><span>足根骨</span></div>
-        <p class="gd-label">確認テストの問い方</p>
-        <div class="gd-toggles"><span class="on">位置→名前</span><span class="on">名前→位置</span><span class="on">日本語→英語</span><span>英語→日本語</span></div>
+        <p class="gd-label">確認テスト：場所から ▾　　見ないでテストだけ ›</p>
         <div class="gd-btn gd-btn-sm">始める<span>→</span>${finger()}${ripple()}</div>
-        <div class="gd-btn gd-btn-ghost">確認テストだけ</div>
       </div>`,
   },
   {
@@ -138,8 +136,7 @@ const LESSON_STEPS: { title: string; text: string; screen: string }[] = [
         <p class="gd-count"><b>下肢の骨</b><span>2 / 6</span></p>
         <div class="gd-card">
           <small>だいたいこつ・骨格系</small>
-          <b class="gd-card-name">大腿骨</b>
-          <span class="gd-card-en" lang="en">🔊 femur</span>
+          <b class="gd-card-name">大腿骨</b> <span class="gd-card-en" lang="en">femur 🔊</span>
           <div class="gd-point"><i>覚えること</i>太ももの骨。体でいちばん長い骨。</div>
         </div>
         <div class="gd-navrow"><span class="gd-btn gd-btn-ghost">前へ</span><span class="gd-btn gd-btn-sm">次へ${finger()}${ripple()}</span></div>
@@ -147,9 +144,9 @@ const LESSON_STEPS: { title: string; text: string; screen: string }[] = [
   },
   {
     title: "確認テスト",
-    text: "見た語を、選んだ問い方で解きます。名前→位置は、3Dのその所をタップして青くし、もう一度タップか「これで答える」で答えます。答えた語から順に復習に入るので、途中でやめても大丈夫。",
+    text: "見た語を、選んだ問い方で解きます。場所を答える問題は、3Dのその所をタップして青くし、もう一度タップか「これで答える」で答えます。答えた語から順に復習に入るので、途中でやめても大丈夫。",
     screen: `${topBar("学ぶ")}
-      <div class="gd-qhead"><b>名前→位置</b><span>確認 3 / 12</span></div>
+      <div class="gd-qhead"><b>場所を答える</b><span>確認 3 / 12</span></div>
       <div class="gd-stage gd-stage-img gd-l3-stage"><img src="${IMG}femur.webp" alt="" draggable="false"><img class="gd-l3-hi" src="${IMG}femur-hi.webp" alt="" draggable="false">${finger()}${ripple()}</div>
       <div class="gd-pad">
         <p class="gd-q">「大腿骨」はどこ？</p>
@@ -478,10 +475,9 @@ const CARD_PARTS: [title: string, text: string][] = [
   ["読みと系統", "どの系統の語か。"],
   ["名前と ☆", "☆ を押すと★。★を付けた語は「調べる」に集まり、「演習」でまとめて解けます。"],
   ["英語と発音", "🔊 で読み上げ。設定で自動で鳴らすこともできます。"],
-  ["語根", "英語名の部品。押すと意味と、同じ部品の語が出ます。"],
   ["覚えること", "まずはここだけ。1〜2文にまとめてあります。"],
   ["メモ", "「先生が出すと言った」など、自分の一言を残せます。"],
-  ["くわしく", "くわしい説明・漢字・語源。開いたままにもできます。"],
+  ["くわしく", "くわしい説明・漢字・語源と、英語名の部品（語根）。開いたままにもできます。"],
 ];
 
 export function cardDemo(): HTMLElement {
@@ -491,10 +487,9 @@ export function cardDemo(): HTMLElement {
       <small>だいたいこつ・骨格系</small>
       <div class="gd-card-row"><b class="gd-card-name">大腿骨</b><span class="gd-star">☆</span><i class="gd-pin" style="--i:1;top:-4px;right:-10px">2</i></div>
       <div class="gd-card-row gd-rel"><span class="gd-speak">🔊</span><span class="gd-card-en" lang="en">femur</span><i class="gd-pin" style="--i:2;top:4px;right:-10px">3</i></div>
-      <div class="gd-card-row gd-rel gd-root"><small>語根</small><u lang="en">femor-</u><span>大腿（もも）</span><i class="gd-pin" style="--i:3;top:0;right:-10px">4</i></div>
-      <div class="gd-point gd-rel"><i>覚えること</i>太ももの骨。体でいちばん長い骨。<i class="gd-pin" style="--i:4;top:6px;right:-10px">5</i></div>
-      <div class="gd-memo gd-rel"><small>メモ</small><span>自分の一言（先生が出すと言った、など）</span><i class="gd-pin" style="--i:5;top:6px;right:-10px">6</i></div>
-      <div class="gd-more gd-rel">くわしく ▸<i class="gd-pin" style="--i:6;top:4px;right:-10px">7</i></div>
+      <div class="gd-point gd-rel"><i>覚えること</i>太ももの骨。体でいちばん長い骨。<i class="gd-pin" style="--i:3;top:6px;right:-10px">4</i></div>
+      <div class="gd-memo gd-rel"><small>メモ</small><span>自分の一言（先生が出すと言った、など）</span><i class="gd-pin" style="--i:4;top:6px;right:-10px">5</i></div>
+      <div class="gd-more gd-rel">くわしく ▸<i class="gd-pin" style="--i:5;top:4px;right:-10px">6</i></div>
     </div>
     <ol class="gd-parts">${CARD_PARTS.map(([title, text], i) => `<li style="--i:${i}"><b>${title}</b><span>${text}</span></li>`).join("")}</ol>`, "語のカードの見本と、各部分の説明");
   return box;

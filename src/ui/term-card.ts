@@ -186,8 +186,8 @@ function memoRow(term: Term): HTMLElement {
 }
 
 /**
- * 語のカード。上から 名前と★ → 英語と発音・語根 → 説明（初心者モードは短い「覚えること」）→ 筋の起始・停止・神経・作用、通るもの・ホルモン
- * → 局所解剖の境界と通るもの → 自分のメモ → くわしく（漢字・語源・置き方・向き・英語の併記。開いたままにできる）→ つながり（termLinks）。
+ * 語のカード。上から 名前と英語・発音と★（1行に。長い名前は折り返す） → 説明（初心者モードは短い「覚えること」）→ 筋の起始・停止・神経・作用、通るもの・ホルモン
+ * → 局所解剖の境界と通るもの → 自分のメモ → くわしく（語根・漢字・語源・置き方・向き・英語の併記。開いたままにできる）→ つながり（termLinks）。
  * 説明・作用の中の基本の用語はタップで意味を出す。open を渡すと（図鑑）、その用語を3Dで見るボタンも出す。
  * motion を渡すと、作用の動きのある筋に「動きを見る」を出す（骨を動かし、起始と停止を結ぶ帯が縮むのを示す）。
  * 初心者モードでは、覚えることだけを見せ、説明・起始停止なども「くわしく」の中にたたむ。compact は名前と英語だけ（正解したときの答え合わせ）
@@ -212,19 +212,22 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   };
   const linked = (text: string) => linkGlossary(text, term.id, show);
   const examCount = beginner ? 0 : examLoaded()?.data.examCountOf(term.id) ?? 0;
+  // 英語は名前の右に（カードの頭を短くして、「覚えること」がスマホの1画面に入るように）
+  const english = h("span", { class: "term-en" },
+    h("span", { lang: "en" }, term.en),
+    h("button", { class: "speak", type: "button", "aria-label": "英語の発音を聞く", onClick: () => void speak(term) }, "🔊"),
+  );
   const head = h("div", { class: "term-head" },
     h("div", { class: "term-name" },
       h("span", { class: "term-kicker" }, term.yomi, "・", where,
         examCount ? h("a", { class: "exam-mark", href: `#/exam/about/${term.id}`, title: "骨学試験に出た回数（A・B・C の合計）。押すとこの語の出る項目" }, `試験 ${examCount}回`) : null),
-      h("span", { class: "term-ja" }, term.ja)),
+      h("div", { class: "term-line" }, h("span", { class: "term-ja" }, term.ja), english)),
     starButton(term),
   );
-  const english = h("div", { class: "term-en" },
-    h("button", { class: "speak", type: "button", "aria-label": "英語の発音を聞く", onClick: () => void speak(term) }, "🔊"),
-    h("span", { lang: "en" }, term.en),
+  const latin = h("div", { class: "term-latin" },
     !beginner && term.la && term.la.toLowerCase() !== term.en.toLowerCase() ? h("span", { class: "term-la", lang: "la" }, `（ラ）${term.la}`) : null,
   );
-  if (options.compact) return h("article", { class: "term-card" }, head, english, gloss);
+  if (options.compact) return h("article", { class: "term-card" }, head, latin, gloss);
 
   // 自分で作った模式の立体（心臓の中・肺区域・胸膜・腎臓の中）は、本物の形と思わないように札を出す（docs/学びやすさ.md の案3）
   const schematic = term.schematic
@@ -251,6 +254,7 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
       box.replaceChildren(...details().filter((node) => node !== null));
       desc.replaceChildren(...linked(noteText(term.note)));
     }),
+    rootChips(term),
     h("dl", { class: "term-notes" },
       term.kanji ? h("div", {}, h("dt", {}, "漢字"), h("dd", {}, term.kanji)) : null,
       term.etym ? h("div", {}, h("dt", {}, "語源"), h("dd", {}, term.etym)) : null,
@@ -266,7 +270,7 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   // 詳細モードの説明（英語の併記を切り替えたら、くわしくの中と一緒に作り直す）
   const desc = h("div", { class: "term-desc" }, ...linked(noteText(term.note)));
   const more = h("details", { class: "term-more", open: moreOpen() },
-    h("summary", {}, brief ? "くわしく（漢字・語源・説明）" : "くわしく（漢字・語源・置き方）"));
+    h("summary", {}, brief ? "くわしく（説明・語源・漢字）" : "くわしく（語源・漢字・置き方）"));
   let filled = false;
   const fill = () => {
     if (more.open && !filled) {
@@ -295,7 +299,7 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
     : null;
   const links = termLinks(term, !!options.open, options.relations ?? []);
   if (beginner) {
-    return h("article", { class: "term-card is-beginner" }, head, english, rootChips(term), schematic,
+    return h("article", { class: "term-card is-beginner" }, head, latin, schematic,
       pointBox(point, "覚えること") ?? h("div", { class: "term-point" }, h("span", { class: "term-point-label" }, "覚えること"),
         h("p", {}, ...linked(pointOf(term.id) ?? firstSentence(noteText(term.note)))),
         h("p", { class: "muted term-outside" }, "「はじめての解剖」では学ばない語です。")),
@@ -303,14 +307,19 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   }
   if (standard) {
     // 標準のコース: 覚えること → 筋の起始・停止など・通るもの → 局所の境界 → メモ → くわしく（説明はここ）
-    return h("article", { class: "term-card is-standard" }, head, english, rootChips(term), schematic,
+    return h("article", { class: "term-card is-standard" }, head, latin, schematic,
       pointBox(pointOf(term.id), "覚えること"),
       muscle, ...facts, clinical, motion, regionNotes(term, options.open), memoRow(term), more, gloss, links);
   }
   // 詳細モードは説明がそのまま「覚えること」（初心者コースの短い point と重なるので、point は出さない）
-  return h("article", { class: "term-card" }, head, english, rootChips(term), schematic,
+  return h("article", { class: "term-card" }, head, latin, schematic,
     desc,
     muscle, ...facts, clinical, motion, regionNotes(term, options.open), memoRow(term), more, gloss, links);
+}
+
+/** その語の短い説明（「覚えること」。無い語は説明の最初の1文）。答え合わせで、正解と選んだ語を見くらべるときに使う */
+export function shortPoint(term: Term): string {
+  return pointOf(term.id) ?? firstSentence(noteText(term.note));
 }
 
 /** 説明の最初の1文 */

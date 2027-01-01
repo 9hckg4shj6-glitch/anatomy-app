@@ -27,7 +27,7 @@ describe("使い方ガイドの見本", () => {
     tabs[2].click();
     expect(demo.querySelector(".gd-scr.is-active")?.classList.contains("gd-s3")).toBe(true);
     expect(tabs[2].getAttribute("aria-pressed")).toBe("true");
-    expect(demo.querySelector(".gd-stepper-text")?.textContent).toContain("名前→位置");
+    expect(demo.querySelector(".gd-stepper-text")?.textContent).toContain("場所を答える");
     controller.abort();
   });
 

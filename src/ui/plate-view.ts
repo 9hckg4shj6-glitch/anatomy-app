@@ -85,6 +85,39 @@ export interface PlateDrawing {
   numbersOnly?: boolean;
 }
 
+/** 番号の丸どうしを、中心で最低これだけ離す（px。丸は24px） */
+const NUMBER_GAP = 25;
+
+/**
+ * 図に置く番号の位置（px）。近すぎる番号は互いに離し（動かした番号は、指す点と線で結ぶ）、box の外へは出さない。
+ * 離れている番号は動かさない
+ */
+export function spreadNumbers(points: readonly (readonly [number, number])[], box: { left: number; top: number; right: number; bottom: number }, gap = NUMBER_GAP): [number, number][] {
+  const out = points.map(([x, y]): [number, number] => [x, y]);
+  for (let round = 0; round < 200; round++) {
+    let moved = false;
+    for (let i = 0; i < out.length; i++) {
+      for (let j = i + 1; j < out.length; j++) {
+        let dx = out[j][0] - out[i][0], dy = out[j][1] - out[i][1];
+        const d = Math.hypot(dx, dy);
+        if (d >= gap - 0.01) continue;
+        // 同じ点に重なっていたら、番号ごとに決まった向きへ離す
+        if (d < 0.01) [dx, dy] = [Math.cos(i * 2.4 + j), Math.sin(i * 2.4 + j)];
+        const push = (gap - d) / 2 / (d < 0.01 ? 1 : d);
+        out[i] = [out[i][0] - dx * push, out[i][1] - dy * push];
+        out[j] = [out[j][0] + dx * push, out[j][1] + dy * push];
+        moved = true;
+      }
+    }
+    for (const p of out) {
+      p[0] = Math.min(box.right, Math.max(box.left, p[0]));
+      p[1] = Math.min(box.bottom, Math.max(box.top, p[1]));
+    }
+    if (!moved) break;
+  }
+  return out;
+}
+
 /**
  * 平面図を紙（paper）に描き、名前のラベルを左右に並べて引き出し線で指す。
  * 狭い画面（ラベルを並べる幅が無い）では図に番号だけを置き、選んだ番号の名前を吹き出しで出す（名前の一覧は欄に）
@@ -134,14 +167,16 @@ export function drawPlate(layer: HTMLElement, paper: HTMLElement, d: PlateDrawin
   };
   if (!wide) {
     // 番号だけ（名前は、選んだ番号の吹き出しと欄の一覧で）
-    for (const [i, [x, y]] of points.entries()) {
+    const spots = spreadNumbers(points, { left: 14, top: Math.min(top, height - 28) + 2, right: width - 14, bottom: height - bottom - 2 });
+    for (const [i, [x, y]] of spots.entries()) {
+      if (Math.hypot(x - points[i][0], y - points[i][1]) > 3) line(x, y, points[i][0], points[i][1], i === chosen);
       nodes.push(h("button", {
         class: `plate-num${i === chosen ? " on" : ""}${markClass(i)}`, type: "button", style: `left:${x}px;top:${y}px`,
         "aria-label": `${i + 1}番`, onClick: () => choose(i),
       }, String(i + 1)));
     }
     // 確かめている間は、答えを図の下の欄に出すので吹き出しは出さない
-    if (chosen !== null && points[chosen] && !check) nodes.push(nameBubble(labelLines(labels[chosen], chosen, labelMode, check), points[chosen], { width, top, bottom: height - bottom }));
+    if (chosen !== null && points[chosen] && !check) nodes.push(nameBubble(labelLines(labels[chosen], chosen, labelMode, check), spots[chosen], { width, top, bottom: height - bottom }));
     paper.replaceChildren(...nodes);
     return;
   }
@@ -209,9 +244,10 @@ function nameBubble(lines: LabelLine[], [x, y]: readonly [number, number], area:
 export interface PlateOverlay {
   /**
    * 平面図の語の図を3Dの上に重ねる。names が false なら名前を隠して番号だけ（押すと出る）、mark ならその語のラベルを光らせる。
-   * 図の上の題は図の名前
+   * 図の上の題は図の名前（名前を隠している間は、答えの手がかりになるので出さない）。
+   * only を渡すと、その語のラベルだけを出す（レッスンと問題では、そのレッスンの語だけ。習わない語の番号で図が埋まらないように）
    */
-  show(term: Term, options: { names: boolean; mark: boolean }): Promise<void>;
+  show(term: Term, options: { names: boolean; mark: boolean; only?: Set<string> }): Promise<void>;
   hide(): void;
 }
 
@@ -239,14 +275,16 @@ export function plateOverlay(ctx: AppContext): PlateOverlay {
   }, { once: true });
 
   const overlay: PlateOverlay = {
-    async show(term, { names, mark }) {
+    async show(term, { names, mark, only }) {
       const found = plateOfTerm(term);
       const entry = found && (await loadPlateIndex().catch(() => null))?.plates[found.plate.id];
       if (!found || !entry || ctx.signal.aborted) return overlay.hide();
-      const index = entry.labels.findIndex((label) => label.term === term.id);
+      const labels = only ? entry.labels.filter((label) => label.term && (label.term === term.id || only.has(label.term))) : entry.labels;
+      const index = labels.findIndex((label) => label.term === term.id);
+      layer.classList.toggle("plate-over", !!only);
       drawing = {
-        entry, spec: found.plate, labels: entry.labels, labelMode: "both",
-        check: names ? null : { hide: "all", hidden: new Set(entry.labels.map((_, i) => i)), marks: new Map() },
+        entry, spec: found.plate, labels, labelMode: "both",
+        check: names ? null : { hide: "all", hidden: new Set(labels.map((_, i) => i)), marks: new Map() },
         chosen: mark && index >= 0 ? index : null, top: 44,
         // 押したラベルを光らせる。名前を隠しているとき（問題の間）は何もしない（押して名前が出ると答えになる）
         choose: (i) => {
@@ -255,6 +293,7 @@ export function plateOverlay(ctx: AppContext): PlateOverlay {
           draw();
         },
       };
+      caption.hidden = !names;
       caption.textContent = `${found.organ.ja}・${found.plate.title}`;
       // 3Dの向きの目印は図のラベルに重なり、図には意味が無いので隠す
       ctx.viewer.hideCompass(true);

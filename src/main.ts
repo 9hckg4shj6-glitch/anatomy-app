@@ -425,8 +425,9 @@ async function boot(): Promise<void> {
     stayHandler = null;
     const ctx: AppContext = {
       viewer, index, panel, tools, signal: controller.signal,
-      hint: (text) => {
+      hint: (text, inPanel = false) => {
         hintBox.textContent = text;
+        hintBox.classList.toggle("in-panel", inPanel);
         hintBox.hidden = !text;
       },
       fold: (on) => splitter.fold(on),

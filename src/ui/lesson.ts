@@ -5,7 +5,7 @@ import { db, markLearned, type Facet } from "../db";
 import { finishRow, todayCounts, todayPlan } from "./review";
 import { h, onKeys, until } from "../dom";
 import { preferences, setPreference } from "../settings";
-import { BASIC_FACETS, facetLabels, facetsFor, lessonFacet, shuffle, type QueueItem } from "../study";
+import { askLabels, BASIC_FACETS, facetLabels, facetsFor, lessonFacet, shuffle, type QueueItem } from "../study";
 import { motionPlayer, sceneFor, type AppContext } from "./context";
 import { lessonMinutes } from "./home";
 import { nextLesson } from "./lessons";
@@ -45,11 +45,14 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
   const partial = rest.length > 0 && rest.length < unit.terms.length;
   viewer.highlight((partial ? rest : unit.terms).map((term) => term.id), { isolate: !unit.terms.some((term) => term.figure) });
   viewer.overview();
-  ctx.hint(unit.title);
   // 平面図の語（皮膚の層など）と、3Dでは点にしか見えない小さい語は、3Dの上に図を重ねて示す
   const plates = plateOverlay(ctx);
   const firstOnPlate = unit.terms.find((term) => term.plate || term.seePlate);
-  if (firstOnPlate) void plates.show(firstOnPlate, { names: true, mark: false });
+  // 図には、このレッスンの語の番号だけを出す
+  const own = new Set(unit.terms.map((term) => term.id));
+  if (firstOnPlate) void plates.show(firstOnPlate, { names: true, mark: false, only: own });
+  // 平面図には図の題が同じ所に出るので、レッスンの題は重ねない（題は欄にもある）
+  ctx.hint(firstOnPlate ? "" : unit.title);
   let now: LessonKept = { unit: unit.id, phase: "start" };
   ctx.keep(() => now);
   const kept = ctx.kept as LessonKept | undefined;
@@ -64,7 +67,7 @@ export async function lesson(ctx: AppContext, arg: string): Promise<void> {
     viewer.setLabel(term.id, term.ja);
     // 前 → 横 → 見やすい向きの順に見せる（3Dに触れるか、向きのボタンを押すと止まる。src/ui/angle-bar.ts）
     if (!angleBar(ctx, term, { tour: true })) viewer.focus(term.id, 3.2);
-    if (term.plate || term.seePlate) void plates.show(term, { names: true, mark: true });
+    if (term.plate || term.seePlate) void plates.show(term, { names: true, mark: true, only: own });
     else plates.hide();
     ctx.hint("");
     autoSpeak(term);
@@ -177,12 +180,13 @@ const studies = (facet: Facet) => studyFacets().includes(facet);
 /** 復習で出る問い方の名前（このレッスンの語に出せて、学ぶ問い方に選んだ基本の問い方） */
 function reviewKinds(unit: Unit): string {
   const facets = BASIC_FACETS.filter((facet) => unit.terms.some((term) => facetsFor(term, false, studyFacets()).includes(facet)));
-  return facets.map((facet) => `「${facetLabels[facet]}」`).join("");
+  return facets.map((facet) => `「${askLabels[facet] ?? facetLabels[facet]}」`).join("");
 }
 
 /**
- * レッスンの始めの画面（1画面で始められる）。系統とまとまり・題・語の数と目安の分、語の一覧、初めの説明の1段落（続きは開く）、
- * 確認テストで覚えること（場所から・日→英・英→日・ぜんぶ。詳細モードでは1つずつも）、「始める」と「確認テストだけ」。
+ * レッスンの始めの画面（1画面で始められる）。系統とまとまり・題・語の数と目安の分、語の一覧、初めの説明（スマホでは1行にたたみ、押すと開く）。
+ * 下に留める帯に、確認テストで覚えること（今の選び方を1行で。押すと 場所から・日→英・英→日・ぜんぶ、詳細モードでは1つずつも）と、
+ * 「見ないでテストだけ」と「始める」（どれも画面の下に隠れないように）。
  * rest（途中まで学んだレッスンのまだの語）があれば「続きから」か「はじめから」を選ぶ。学ぶ語と、3Dで1語ずつ見るかを返す
  */
 async function startScreen(ctx: AppContext, unit: Unit, rest: Term[] | null): Promise<{ list: Term[]; browse: boolean }> {
@@ -192,7 +196,9 @@ async function startScreen(ctx: AppContext, unit: Unit, rest: Term[] | null): Pr
   const beginner = isBeginner();
   const learning = new Set((rest ?? unit.terms).map((term) => term.id));
   let note = "";
-  let moreOpen = false;
+  // 左右に並ぶ広い画面では場所があるので、説明は開いておく
+  let introOpen = typeof matchMedia === "function" && matchMedia("(min-width: 768px)").matches;
+  let pickOpen = false;
   return until<{ list: Term[]; browse: boolean }>(ctx.signal, (resolve) => {
     const render = (focusKey?: string) => {
       // このレッスンで出せるものだけを見せる（名前→位置を選んでいても、基本の用語の図のレッスンでは出ない）
@@ -217,25 +223,43 @@ async function startScreen(ctx: AppContext, unit: Unit, rest: Term[] | null): Pr
           onClick: async () => {
             note = "";
             await setPreference("lessonFacets", picked);
-            render(label);
+            // 選び終えたら閉じて、1行に選んだものを見せる
+            pickOpen = false;
+            render("pick");
           },
         }, label);
       };
       const list = rest ?? unit.terms;
       const start = h("button", { class: "primary", type: "button", "data-key": "start" }, rest ? `続きから（残り ${rest.length}語）` : "始める");
       const restart = rest ? h("button", { class: "ghost-button", type: "button" }, `はじめから（${unit.terms.length}語）`) : null;
-      const testOnly = h("button", { class: "text-button test-only", type: "button" }, "知っている語なので、確認テストだけ");
+      const testOnly = h("button", { class: "text-button test-only", type: "button", title: "知っている語なら、1語ずつ見るのを飛ばして確認テストへ" }, "見ないでテストだけ ›");
       start.addEventListener("click", () => resolve({ list, browse: true }), { once: true });
       restart?.addEventListener("click", () => resolve({ list: unit.terms, browse: true }), { once: true });
       testOnly.addEventListener("click", () => resolve({ list, browse: false }), { once: true });
       const skipped = study.filter((facet) => !chosen.includes(facet));
       const system = systemById.get(unit.system)?.ja ?? "";
-      const [firstIntro, ...moreIntro] = unit.intro ?? [];
-      const intro = firstIntro && !rest ? h("div", { class: "intro" },
-        h("p", {}, noteText(firstIntro)),
-        moreIntro.length ? h("details", { class: "intro-more", open: moreOpen, ontoggle: (event: Event) => (moreOpen = (event.currentTarget as HTMLDetailsElement).open) },
-          h("summary", {}, "続きを読む"), ...moreIntro.map((text) => h("p", {}, noteText(text)))) : "",
-      ) : "";
+      const texts = (unit.intro ?? []).map((text) => noteText(text));
+      const intro = texts.length && !rest ? h("details", { class: "intro intro-fold", open: introOpen, ontoggle: (event: Event) => (introOpen = (event.currentTarget as HTMLDetailsElement).open) },
+        h("summary", {}, h("b", {}, "はじめに"), h("span", { class: "intro-peek" }, texts[0])),
+        ...texts.map((text) => h("p", {}, text))) : "";
+      // 確認テストの選び方。今の選び方の名前（場所から など。1つずつ選んだときは問い方の名前）を1行で見せ、押すと開く
+      const presets: [string, Facet[]][] = [["場所から", ["locate", "point"]], ["日→英", ["ja2en"]], ["英→日", ["en2ja"]], ["ぜんぶ", usable]];
+      const now = presets.find(([, facets]) => {
+        const picked = facets.filter((facet) => usable.includes(facet));
+        return picked.length === chosen.length && picked.every((facet) => chosen.includes(facet));
+      })?.[0] ?? (chosen.length === 1 ? askLabels[chosen[0]] ?? facetLabels[chosen[0]] : `${chosen.length}つの問い方`);
+      const pick = usable.length > 1 ? h("details", { class: "test-pick", open: pickOpen, ontoggle: (event: Event) => (pickOpen = (event.currentTarget as HTMLDetailsElement).open) },
+        h("summary", { "data-key": "pick" }, "確認テスト：", h("b", {}, now)),
+        h("div", { class: "test-pick-body" },
+          h("div", { class: "segments", role: "group", "aria-label": "確認テストで覚えること" }, ...presets.map(([label, facets]) => preset(label, facets))),
+          // 詳細モードでは、問い方を1つずつ選べる
+          !beginner ? h("div", { class: "facet-more" },
+            h("p", { class: "setting-label" }, "問い方を1つずつ選ぶ"),
+            h("div", { class: "chip-list" }, ...usable.map(chip)),
+            h("p", { class: "muted" },
+              skipped.length ? `選ばなかった${skipped.map((facet) => `「${facetLabels[facet]}」`).join("")}は、あとで復習に新しい問題として出ます。` : "",
+              "問い方そのものを外すときは ", h("a", { href: "#/settings" }, "設定の「学ぶ問い方」"), "で。")) : "",
+          note ? h("p", { class: "drill-note" }, note) : "")) : h("span", { class: "test-pick-one" }, "確認テスト：", h("b", {}, usable[0] ? askLabels[usable[0]] ?? facetLabels[usable[0]] : ""));
       showPanel(ctx,
         h("div", { class: "lesson-start" },
           h("p", { class: "lesson-where" }, unit.group ? `${system} › ${unit.group}` : system),
@@ -244,21 +268,8 @@ async function startScreen(ctx: AppContext, unit: Unit, rest: Term[] | null): Pr
           h("div", { class: "word-chips" }, ...unit.terms.map((term) => h("span", { class: learning.has(term.id) ? "word-chip" : "word-chip learned" }, term.ja))),
           rest ? h("p", { class: "muted" }, "このレッスンは途中です。✓ の語は学んだ語です。") : "",
           intro,
-          h("p", { class: "setting-label" }, "確認テストで覚えること"),
-          usable.length > 1 ? h("div", { class: "segments", role: "group", "aria-label": "確認テストで覚えること" },
-            preset("場所から", ["locate", "point"]), preset("日→英", ["ja2en"]), preset("英→日", ["en2ja"]), preset("ぜんぶ", usable)) : "",
-          // 詳細モードでは、問い方を1つずつ選ぶ欄を開いて使う
-          !beginner && usable.length > 1 ? h("details", { class: "facet-more" },
-            h("summary", {}, "問い方を1つずつ選ぶ"),
-            h("div", { class: "chip-list" }, ...usable.map(chip)),
-            h("p", { class: "muted" },
-              skipped.length ? `選ばなかった${skipped.map((facet) => `「${facetLabels[facet]}」`).join("")}は、あとで復習に新しい問題として出ます。` : "",
-              "問い方そのものを外すときは ", h("a", { href: "#/settings" }, "設定の「学ぶ問い方」"), "で。")) : "",
-          usable.length === 1 ? h("p", { class: "muted" }, `${facetLabels[usable[0]]}で確認します。`) : "",
-          note ? h("p", { class: "drill-note" }, note) : "",
-          testOnly,
         ),
-        h("div", { class: "nav-row" }, restart ?? "", start),
+        h("div", { class: "nav-row lesson-foot" }, pick, testOnly, restart ?? "", start),
       );
       ctx.panel.querySelector<HTMLElement>(`[data-key="${focusKey ?? "start"}"]`)?.focus({ preventScroll: true });
     };

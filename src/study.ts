@@ -53,6 +53,14 @@ export function kindHintText(keys: string[]): string {
 /** 語に付く問い方すべて（設定の「学ぶ問い方」の初め） */
 export const TERM_FACETS: Facet[] = TERM_KINDS.flatMap((kind) => kind.facets);
 
+/** 問題の見出しに出す言い方（設定や記録では、問い方の対が分かる facetLabels を使う） */
+export const askLabels: Partial<Record<Facet, string>> = {
+  locate: "名前を答える",
+  point: "場所を答える",
+  ja2en: "英語の名前を答える",
+  en2ja: "日本語の名前を答える",
+};
+
 export const facetLabels: Record<Facet, string> = {
   locate: "位置→名前",
   point: "名前→位置",

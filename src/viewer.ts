@@ -951,6 +951,8 @@ export class AnatomyViewer {
   private figureTerm: string | null = null;
   /** 図のラベルを置く点（矢印の先・面の角・動きの道すじの終わり） */
   private figureAnchor: THREE.Vector3 | null = null;
+  /** 矢印の根もと（名札を矢印に重ねず、矢印の上か下に置くため） */
+  private figureTail: THREE.Vector3 | null = null;
   /** 関節の動き。部品ごとに効く関節（content/joints.json の並び＝根元から先へ）。size は道すじの矢印の太さの目安（映す広さ m） */
   private motion: { from: Record<string, number>; to: Record<string, number>; start: number; size: number; meshes: Map<THREE.Mesh, string[]>; external?: boolean } | null = null;
   /** 関節と筋の動き（setKinetic）。外から決めた角度（poseKinetic）で骨を動かし、筋の語ごとの帯（紡錘の筋腹と細い腱）を出す */
@@ -3206,6 +3208,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   private setFigure(termId: string | null): void {
     this.figureTerm = termId;
     this.figureAnchor = null;
+    this.figureTail = null;
     for (const child of [...this.figureGroup.children]) {
       this.figureGroup.remove(child);
       child.traverse((object) => {
@@ -3227,6 +3230,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     for (const [from, to] of figure.arrows ?? []) {
       this.figureGroup.add(this.arrowFigure(new THREE.Vector3(...from), new THREE.Vector3(...to), HIGHLIGHT, radius));
       this.figureAnchor = new THREE.Vector3(...to);
+      this.figureTail = new THREE.Vector3(...from);
     }
     if (figure.motion) {
       this.motion = { from: figure.motion.from ?? {}, to: figure.motion.to, start: performance.now(), size: figure.view.size, meshes: new Map() };
@@ -4949,6 +4953,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     if (this.labelElements) return boxes(this.labelElements, true);
     if (!this.labelTerm || !this.index) return null;
     const term = termById.get(this.labelTerm);
+    if (this.labelTerm === this.figureTerm && this.figureAnchor && this.figureTail) {
+      return [this.figureAnchor.clone().lerp(this.figureTail, 0.5), this.figureAnchor.clone(), this.figureTail.clone()];
+    }
     const single = this.labelTerm === this.figureTerm && this.figureAnchor ? this.figureAnchor.toArray() : term?.region?.view.target;
     if (single) return [new THREE.Vector3(...single)];
     const pin = pins[this.labelTerm];

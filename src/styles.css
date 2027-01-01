@@ -195,6 +195,8 @@ body { padding-bottom: var(--tabbar); }
   background: rgb(255 253 248 / 0.92); color: var(--ink); font-size: 14px; pointer-events: none;
 }
 .stage-hint:empty { display: none; }
+/* 欄にも同じ文がある一言（4択の問題文）は、欄をたたんで3Dを大きくしている間だけ */
+.layout:not(.stage-only) .stage-hint.in-panel { display: none; }
 /* 自分で回したり拡大したりしたときに出す。押すとアプリが決めた視点へ戻る */
 .stage-reset {
   position: absolute; top: 8px; right: calc(56px + var(--safe-right)); min-height: 34px; padding: 6px 12px; border-radius: 999px; cursor: pointer;
@@ -458,7 +460,11 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .term-ja { font-size: 30px; font-weight: 800; line-height: 1.25; }
 .term-ja rt, .prompt-ja rt { font-size: 14px; font-weight: 400; color: var(--muted); }
 .term-system { color: var(--muted); font-size: 14px; }
-.term-en { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 8px; font-size: 20px; }
+.term-line { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; }
+.term-en { display: inline-flex; align-items: center; gap: 8px; min-width: 0; font-size: 19px; line-height: 1.3; }
+.term-en .speak { flex: none; }
+.term-latin:empty { display: none; }
+.term-point + .motion-row { margin-top: 10px; }
 .term-la { color: var(--muted); font-size: 14px; font-style: italic; }
 .speak { border: 1px solid var(--line); background: var(--bg); border-radius: 999px; width: 40px; height: 40px; cursor: pointer; font-size: 18px; }
 .speak.big { width: 72px; height: 72px; font-size: 32px; }
@@ -488,7 +494,7 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .term-clinical-near .text-button { min-height: 32px; padding: 0; font-size: 13px; font-weight: 700; }
 .term-more { margin-top: 12px; }
 .term-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
-.term-more > .root-chips { margin-top: 10px; }
+.term-details > .root-chips { margin-top: 10px; }
 
 .quiz-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; color: var(--muted); font-size: 14px; margin-bottom: 10px; }
 .quiz-head .facet { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -498,7 +504,7 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .facet { font-weight: 600; color: var(--accent); }
 .prompt { font-size: 18px; font-weight: 600; margin: 8px 0 12px; }
 .prompt-text { font-size: 16px; line-height: 1.6; margin: 4px 0 0; }
-.prompt-ja { display: block; font-size: 30px; font-weight: 700; margin: 12px 0; ruby-position: over; }
+.prompt-ja { font-size: 30px; font-weight: 700; margin: 12px 0; ruby-position: over; }
 .prompt-en { font-size: 22px; }
 .choices { display: grid; gap: 8px; margin-bottom: 12px; }
 .choice { width: 100%; justify-content: flex-start; border: 1px solid var(--line); background: var(--surface); font-size: 18px; }
@@ -524,6 +530,8 @@ a.term-row { color: var(--ink); text-decoration: none; }
 .answered-text { flex: 1; min-width: 0; }
 .answered-tag { flex: none; font-size: 13px; font-weight: 700; }
 .answered-aside { flex-basis: 100%; padding-left: calc(1em + 8px); color: var(--muted); font-size: 14px; }
+/* 正解と選んだものを見くらべる短い説明 */
+.answered-note { flex-basis: 100%; padding-left: calc(1em + 8px); color: var(--ink); font-size: 15px; font-weight: 400; line-height: 1.6; }
 .answered-choice.is-answer { border: 1.5px solid var(--ok); background: color-mix(in srgb, var(--ok) 9%, var(--surface)); color: var(--ink); font-weight: 600; }
 .answered-choice.is-answer :is(.answered-mark, .answered-tag) { color: var(--ok); }
 .answered-choice.is-picked { border: 1.5px solid var(--ng); background: color-mix(in srgb, var(--ng) 7%, var(--surface)); color: var(--ink); }
@@ -815,6 +823,8 @@ a.term-row { color: var(--ink); text-decoration: none; }
    平面図を見ている間は欄を高くし、帯は1段で横にすべらせる。右上の ⤢ と ? が横に並ぶ分をあけ、3Dの「視点を戻す」は出さない */
 @media (max-width: 767px) {
   .layout:has(> .stage > .plate-layer:not([hidden])) { --stage-default: 56svh; }
+  /* レッスン・問題で重ねる図は、そのレッスンの語の番号だけなので少し低くし、下の「覚えること」と4択が見えるように */
+  .layout:has(> .stage > .plate-layer.plate-over:not([hidden])) { --stage-default: 46svh; }
   /* 隠して確かめている間は、図と下の欄が並ぶので3Dの欄をもっと高く（欄の説明は確かめ終えてから読む） */
   .layout:has(> .stage > .plate-layer:not([hidden]) > .pc-tools) { --stage-default: 72svh; }
   .plate-tools {
@@ -1442,7 +1452,7 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 @media (hover: hover) { .path-row:hover .path-title { color: var(--accent); } }
 
 /* レッスンの始めの画面 */
-.lesson-start { display: grid; gap: 12px; }
+.lesson-start { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .lesson-where { margin: 0; font-size: 13px; color: var(--muted); }
 .lesson-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; margin-top: -10px; }
 .panel .lesson-title h2 { margin: 0; font-size: 26px; font-weight: 800; }
@@ -1451,17 +1461,35 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 .word-chip.learned { color: var(--muted); }
 .word-chip.learned::before { content: "✓"; margin-right: 5px; color: var(--ok); }
 .lesson-start .intro { margin: 0; padding: 12px 14px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); }
-.lesson-start .intro p { margin: 0; font-size: 15px; line-height: 1.7; }
-.lesson-start .intro p + p, .intro-more p { margin-top: 10px; }
-.intro-more > summary { margin-top: 6px; cursor: pointer; font-size: 14px; font-weight: 600; color: var(--accent); min-height: 28px; display: flex; align-items: center; }
-.lesson-start .setting-label { margin: 4px 4px -6px; font-size: 13px; font-weight: 700; color: var(--muted); }
+.lesson-start .intro p { margin: 0 0 10px; font-size: 15px; line-height: 1.7; }
+.lesson-start .intro-fold { padding: 0 14px; }
+.intro-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 44px; cursor: pointer; font-size: 14px; list-style: none; }
+.intro-fold > summary::-webkit-details-marker, .test-pick > summary::-webkit-details-marker { display: none; }
+.intro-fold > summary > b { flex: none; color: var(--accent); }
+.intro-fold > summary::after, .test-pick > summary::after { content: "▾"; margin-left: auto; flex: none; color: var(--muted); }
+.intro-fold[open] > summary::after, .test-pick[open] > summary::after { content: "▴"; }
+/* text-wrap も nowrap に（文節改行の text-wrap: pretty が、white-space: nowrap を打ち消すため） */
+.intro-fold .intro-peek { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-wrap: nowrap; color: var(--muted); }
+.intro-fold[open] > summary > .intro-peek { display: none; }
+/* 下に留める帯: 確認テストの選び方と「見ないでテストだけ」を「始める」の上の1行に */
+.lesson-foot { flex-wrap: wrap; gap: 4px 10px; }
+.lesson-foot > .test-pick { flex: 1 1 auto; }
+.lesson-foot > .test-pick[open] { flex-basis: 100%; }
+.lesson-foot > .test-pick-one { flex: 1 1 auto; align-self: center; font-size: 14px; color: var(--muted); }
+.lesson-foot > .test-only { flex: 0 0 auto; margin: 0; padding: 0 2px; }
+.lesson-foot > :is(.primary, .ghost-button) { flex: 1 1 40%; }
+.test-pick > summary { display: flex; align-items: center; gap: 2px; width: fit-content; min-height: 44px; cursor: pointer; list-style: none; font-size: 14px; color: var(--muted); }
+.test-pick > summary > b { color: var(--ink); }
+.test-pick > summary::after { margin-left: 6px; }
+.test-pick-body { display: grid; gap: 10px; padding-bottom: 8px; }
+.test-pick-body p { margin: 0; }
 .segments { display: flex; gap: 4px; padding: 4px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 7%, var(--surface)); }
 .segment { flex: 1; min-height: 40px; border: 0; border-radius: 10px; background: none; color: var(--muted); font-size: 14px; font-weight: 700; cursor: pointer; }
 .segment.on { background: var(--surface); color: var(--ink); box-shadow: 0 1px 3px rgb(43 42 39 / 0.14); }
 @media (pointer: coarse) { .segment { min-height: 44px; } }
-.facet-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
-.facet-more .chip-list { margin-top: 6px; }
-.test-only { justify-self: center; min-height: 44px; }
+.facet-more { display: grid; gap: 6px; }
+.facet-more .setting-label { font-size: 13px; color: var(--muted); }
+.test-only { min-height: 44px; }
 
 /* 語のカード */
 .term-name { display: grid; gap: 2px; min-width: 0; }
@@ -1649,6 +1677,28 @@ body.no-tabs .topbar-search { margin-left: auto; }
   .choice { padding-top: 8px; padding-bottom: 8px; font-size: 17px; }
   .prompt { margin: 4px 0 8px; }
   .prompt-ja { margin: 6px 0; }
+}
+/* スマホの低い画面: 語のカードの頭と余白を詰めて、「覚えること」が下の帯に隠れないように */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 860px) {
+  .panel:has(> .quiz-head) { padding-top: 10px; }
+  .panel > .quiz-head { margin-bottom: 6px; }
+  .panel > .quiz-head ~ .term-card { padding-top: 10px; }
+  .panel > .quiz-head ~ .term-card .term-name { gap: 0; }
+  .panel > .quiz-head ~ .term-card .term-ja { font-size: 26px; }
+  .panel > .quiz-head ~ .term-card .term-en { font-size: 17px; }
+  .panel > .quiz-head ~ .term-card .term-en .speak { width: 36px; height: 36px; font-size: 16px; }
+  .panel > .quiz-head ~ .term-card .term-point { margin-top: 8px; padding: 8px 14px; }
+  .panel > .quiz-head ~ .term-card .term-point p { margin-top: 2px; line-height: 1.6; }
+}
+/* 平面図を重ねている問題も、図を高くしている分だけ4択を2列に */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 700px) {
+  .layout:has(> .stage > .plate-over:not([hidden])) .choices:has(> .choice:nth-child(4)):not(:has(.long, .direction)) { grid-template-columns: 1fr 1fr; }
+  .layout:has(> .stage > .plate-over:not([hidden])) .choices:has(> .choice:nth-child(4)):not(:has(.long, .direction)) > .choice { padding: 6px 10px; font-size: 16px; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
+}
+/* 小さい iPhone（Safari で 548px ほど）: 4択を2列にして、4つめと「わからない」まで1画面に入れる（長い文の選択肢は今までどおり1列） */
+@media (max-width: 767px) and (orientation: portrait) and (max-height: 620px) {
+  .choices:has(> .choice:nth-child(4)):not(:has(.long, .direction)) { grid-template-columns: 1fr 1fr; }
+  .choices:has(> .choice:nth-child(4)):not(:has(.long, .direction)) > .choice { padding: 6px 10px; font-size: 16px; line-height: 1.3; text-align: left; overflow-wrap: anywhere; }
 }
 @media (max-width: 767px) and (orientation: portrait) and (max-height: 700px) {
   .layout.is-home .stage { height: 50svh; min-height: 260px; }
@@ -3788,6 +3838,8 @@ body.motion-names-none .stage-tag { display: none; }
 }
 /* スマホでは、右上の印の説明を3Dの下の端に1行ずつ（真ん中の光った部位を隠さない）。3D模型は下に系統のボタンがあるので今までの所 */
 @media (max-width: 767px) and (orientation: portrait) {
+  /* 向きのボタン（前から・横から）が同じ所に出ている間は、ボタンの方を見せる（レッスンでは始めの画面で出る） */
+  .layout:not(.is-model) .stage:is(:has(.angle-bar), :has(> .plate-layer:not([hidden]))) > .stage-tip { display: none; }
   .layout:not(.is-model) .stage-tip { top: auto; right: 8px; bottom: 8px; left: 8px; width: auto; padding: 6px 8px 7px 12px; font-size: 13px; }
   .layout:not(.is-model) .stage-tip::after { display: none; }
   .layout:not(.is-model) .stage-tip-head { float: right; margin: 0 0 0 8px; }

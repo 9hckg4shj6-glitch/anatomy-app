@@ -7,8 +7,8 @@ export interface AppContext {
   viewer: AnatomyViewer;
   index: ModelIndex;
   panel: HTMLElement;
-  /** 3Dの上に出す一言（空文字で消す） */
-  hint: (text: string) => void;
+  /** 3Dの上に出す一言（空文字で消す）。inPanel は欄にも同じ文があるとき: 欄をたたんで3Dを大きくしている間だけ出す */
+  hint: (text: string, inPanel?: boolean) => void;
   /** 3Dの右下に置くボタン類 */
   tools: HTMLElement;
   /**
