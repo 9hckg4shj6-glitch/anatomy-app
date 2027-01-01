@@ -53,7 +53,8 @@ function elementsBySystem(ctx: AppContext): Map<string, Set<string>> {
   const out = new Map<string, Set<string>>();
   for (const term of Object.values(ctx.index.terms)) {
     const set = out.get(term.system) ?? new Set<string>();
-    for (const element of term.elements) set.add(element);
+    // 長骨の中（切り口の部品 BI_…）は出さない。大腿骨の面とぴったり重なり、大腿骨が赤く見える
+    for (const element of term.elements) if (!element.startsWith("BI_")) set.add(element);
     out.set(term.system, set);
   }
   systemCache.set(ctx.index, out);
