@@ -152,13 +152,17 @@ function topScreen(quiz: Quiz): Promise<Run> {
       const box = (items: EnDeck[]) => h("ul", { class: "home-card home-list ways" }, ...items.map((deck) => deckRow(record, deck, today)));
       const core = mine.filter((deck) => deck.core);
       list.replaceChildren(...(core.length
-        ? [h("h3", { class: "list-title" }, "まず覚える"), box(core), h("h3", { class: "list-title" }, "くわしく"), box(mine.filter((deck) => !deck.core))]
+        ? [h("h3", { class: "list-title" }, "まず覚える"), box(core), moreDecks(mine.filter((deck) => !deck.core))]
         : [box(mine)]));
     };
+    /** くわしい単語帳（35冊）はたたんでおく。もう始めているものがあれば開けて出す */
+    const moreDecks = (items: EnDeck[]) => h("details", { class: "home-card ost-card ost-folds ost-fold", open: items.some((deck) => metCount(record, deck.terms) > 0) },
+      h("summary", {}, h("span", { class: "ost-fold-title" }, "くわしく"), h("span", { class: "ost-fold-count" }, `${items.length}冊`)),
+      h("ul", { class: "home-list ways" }, ...items.map((deck) => deckRow(record, deck, today))));
     render();
     show(ctx, h("div", { class: "home ost-top ost-en" },
       h("div", { class: "tab-head" }, h("h2", {}, "日英クイズ")),
-      h("p", { class: "muted" }, `骨の名前を、日本語と英語で。見て、選んで、聞いて、組み立てて、日をあけて思い出します。全部で${all.length}語。`),
+      h("p", { class: "muted ost-lead" }, `骨と部位の名前${all.length}語を、日をあけて思い出します。`),
       h("section", { class: "home-card study-next ost-now" },
         h("p", { class: "home-kicker" }, h("span", {}, "今日の分")),
         plan.questions.length
@@ -179,8 +183,7 @@ function topScreen(quiz: Quiz): Promise<Run> {
         h("p", {}, `新しい語は、まず名前と場所を見てから問います。次の日からは、${INTERVALS.slice(1, 5).join("日・")}日と間をあけて出します。`),
         h("p", {}, "思い出せるたびに、4つから選ぶ → 聞いて選ぶ → 組み立てる → 3Dを見て選ぶ、と手がかりが減ります。まちがえた語は、同じ回の中と次の日にもう一度出ます。"),
         h("p", {}, "会った日のあと、別の日に3回思い出せた語を「覚えた」と数えます。")),
-      h("p", { class: "muted ost-device-note" }, "結果はこのクイズの中だけに、この端末に残します。レッスンの進み具合や通常の復習には入りません。"),
-      h("a", { class: "text-button", href: "#/osteology" }, "骨学の学習へ戻る"),
+      h("p", { class: "muted ost-device-note" }, "結果は、この端末のこのクイズの中だけに残します。"),
     ));
   });
 }

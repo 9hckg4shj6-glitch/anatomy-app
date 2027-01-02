@@ -119,7 +119,9 @@ const lookSystemOf = (name: string, hash: string) => (name === "look" ? systemBy
 
 /** 心電図・骨学の学習の中の画面の名前 */
 const ECG_PARTS: Record<string, string> = { vector: "電気の向き", electrodes: "電極の貼り方", examples: "12誘導の見本", quiz: "心電図を読む練習", drill: "名前を当てる練習" };
-const OSTEOLOGY_PARTS: Record<string, string> = { lesson: "骨学のレッスン", practice: "骨学の練習", bones: "骨の一覧", english: "日英クイズ" };
+/** 骨学の学習の段の一覧（#/osteology/stage/<段>）の名前（src/ui/osteology-list.ts の SHELVES と同じ） */
+const OSTEOLOGY_STAGES: Record<string, string> = { start: "はじめの一歩", main: "全身をめぐる", deepen: "理解を深める", medical: "医学へ進む" };
+const OSTEOLOGY_PARTS: Record<string, string> = { stage: "レッスンの一覧", lesson: "骨学のレッスン", practice: "骨学の練習", bones: "骨の説明", english: "日英クイズ" };
 
 /** 戻るボタンに出す、その画面の名前（図鑑は語の名前、臓器の図は臓器の名前） */
 function placeLabel(name: string, hash: string): string {
@@ -128,7 +130,7 @@ function placeLabel(name: string, hash: string): string {
   if (name === "explore" || name === "cut") return termById.get(id)?.ja ?? PAGES[name][0];
   if (name === "learn") return courseLesson(id)?.title ?? PAGES[name][0];
   if (name === "ecg") return ECG_PARTS[id] ?? (id && id !== "monitor" ? experienceTitle(`e:${id}`) : undefined) ?? PAGES[name][0];
-  if (name === "osteology") return OSTEOLOGY_PARTS[id] ?? PAGES[name][0];
+  if (name === "osteology") return (id === "stage" ? OSTEOLOGY_STAGES[hash.split("/")[3] ?? ""] : undefined) ?? OSTEOLOGY_PARTS[id] ?? PAGES[name][0];
   if (name === "organs" && organById.has(id)) return `${organById.get(id)!.ja}の図`;
   if (name === "motions" || name === "journey") return experienceTitle(`${name[0]}:${id}`) ?? PAGES[name][0];
   return lookSystemOf(name, hash)?.ja ?? PAGES[name]?.[0] ?? TABS.today[0];
@@ -149,6 +151,8 @@ const isQuiz = (hash: string): boolean => /^#\/(cut|ecg|embryo|pelvis)\/(quiz|dr
 function keyOf(name: string, hash: string): string {
   if (lookSystemOf(name, hash)) return "look:system";
   if (!PAGES[name]) return "";
+  // 段の一覧とレッスンは別の画面（レッスンの「‹」で、開いた一覧の同じ所へ戻る）
+  if (/^#\/osteology\/stage\//.test(hash)) return "osteology:stage";
   return isQuiz(hash) ? `${name}:quiz` : isItem(name, hash) ? `${name}:item` : name;
 }
 
@@ -317,8 +321,9 @@ document.querySelector<HTMLAnchorElement>(".topbar-search")!.addEventListener("c
 clearFreshMark();
 let updated = false;
 const RELOADABLE = new Set(["", "study", "look", "play", "records", "organs", "explore", "motions", "ecg", "clinical", "lessons", "progress", "specimen", "cut", "journey", "settings", "credits", "guide", "print"]);
-// 骨学の学習は入口だけ（授業・練習の途中では、選んだ所や答えている問題を失わないよう読み直さない）
-const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "") || /^#\/osteology\/?$/.test(location.hash);
+// 骨学の学習は入口と段の一覧だけ（授業・練習の途中では、選んだ所や答えている問題を失わないよう読み直さない）
+const OSTEOLOGY_LIST = /^#\/osteology(\/stage\/\w+)?\/?$/;
+const canReload = () => RELOADABLE.has(location.hash.split("/")[1] ?? "") || OSTEOLOGY_LIST.test(location.hash);
 const serviceWorker = navigator.serviceWorker as ServiceWorkerContainer | undefined; // http の LAN では無い
 // 初めて開いたとき（前の版が無いとき）の入れかわりは数えない
 if (serviceWorker?.controller) {
@@ -579,7 +584,7 @@ async function boot(): Promise<void> {
   // ほかの端末の記録を受けたら、見るだけの画面（今日・学ぶ・記録・進捗）は描き直す（今日の復習の数など）。
   // はじめに・設定はそれぞれの画面で受ける。レッスンや復習の途中は描き直さない
   window.addEventListener("anatomy:synced", () => {
-    if ((["", "study", "records", "progress", "specimen"].includes(currentName) || /^#\/osteology\/?$/.test(location.hash)) && !leaveWarning) void route();
+    if ((["", "study", "records", "progress", "specimen"].includes(currentName) || OSTEOLOGY_LIST.test(location.hash)) && !leaveWarning) void route();
   });
 
   window.addEventListener("hashchange", (event) => {

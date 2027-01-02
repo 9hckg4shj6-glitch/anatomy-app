@@ -1,8 +1,14 @@
 {
-  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順で、「次へ」もこの順。id は進み具合の保存に使うので変えない。targetIds は本体と同じにする（一覧の数と検索に使う。build の検査で確かめる）。primer は向きの言葉など、目印を持たず問いの節だけで確かめるレッスン、kind は tour（全身の骨をめぐる。主の道すじ）・words（骨のことば）・compare（骨を見分ける）で本体と同じ。tour の names は本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）、mark は一覧の左の印。starter ははじめの一歩（骨を1つも知らない人の段。2026-12-25。書き方は docs/骨学の教え方.md）で、regions の section が start の見出しに並べる。meet は「骨に出会う」レッスン（全身をめぐるで、新しい骨に3〜4つずつ初めて会う。2026-12-25）で、値はその骨をまとめて見るレッスンの id（本体と同じ。すぐ前に並べる。まとめて見るレッスンをもう始めている人には勧めない）。checkpoint は区切りのまとめ（頭・背中・胸／腕と手／脚と足。2026-12-26）で、値はすぐ次のレッスンの id（次をもう始めている人には勧めない）。regions の section が deepen の見出しは入口の「理解を深める」に出す（並びは 総論〈骨のつくりとつながり〉→ 骨のことば → 骨ごとの目印 → 骨を見分ける。この順で「次へ」も進む）。docs/骨学の学習.md",
+  "about": "骨学の学習（#/osteology）の公開しているレッスンの目次。ここに書いたレッスンだけを一覧に出す（本体は file の JSON。src/osteology/catalog.ts が開いたときに読む）。並びは公開順で、「次へ」もこの順。id は進み具合の保存に使うので変えない。targetIds は本体と同じにする（一覧の数と検索に使う。build の検査で確かめる）。primer は向きの言葉など、目印を持たず問いの節だけで確かめるレッスン、kind は tour（全身の骨をめぐる。主の道すじ）・words（骨のことば）・compare（骨を見分ける）で本体と同じ。tour の names は本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）、mark は一覧の左の印。starter ははじめの一歩（骨を1つも知らない人の段。2026-12-25。書き方は docs/骨学の教え方.md）で、regions の section が start の見出しに並べる。meet は「骨に出会う」レッスン（全身をめぐるで、新しい骨に3〜4つずつ初めて会う。2026-12-25）で、値はその骨をまとめて見るレッスンの id（本体と同じ。すぐ前に並べる。まとめて見るレッスンをもう始めている人には勧めない）。checkpoint は区切りのまとめ（頭・背中・胸／腕と手／脚と足。2026-12-26）で、値はすぐ次のレッスンの id（次をもう始めている人には勧めない）。regions の section が deepen の見出しは入口の「理解を深める」に出す（並びは 総論〈骨のつくりとつながり〉→ 骨のことば → 骨ごとの目印 → 骨を見分ける。この順で「次へ」も進む）。regions の parts は、本数の多い見出しの中の小見出し（一覧で部位から選べるように。見出しのレッスンを1回ずつ入れる。進む順は変えない）。docs/骨学の学習.md",
   "regions": [
     {"id": "intro", "title": "はじめの一歩", "section": "start"},
-    {"id": "tour", "title": "全身と、頭・背中・胸"},
+    {"id": "tour", "title": "全身と、頭・背中・胸", "parts": [
+      {"title": "全身", "lessons": ["skeleton-map"]},
+      {"title": "頭", "lessons": ["skull-cover", "skull-face", "skull-deep", "skull-small", "skull-bones"]},
+      {"title": "背骨", "lessons": ["spine-parts", "spine-top", "spine"]},
+      {"title": "胸", "lessons": ["thorax-parts", "ribs-parts", "thorax"]},
+      {"title": "まとめ", "lessons": ["trunk-review"]}
+    ]},
     {"id": "tour-arm", "title": "腕と手"},
     {"id": "tour-leg", "title": "脚と足"},
     {"id": "tour-all", "title": "くらべる・総まとめ"},
@@ -14,13 +20,54 @@
     {"id": "skull", "title": "頭の骨の目印", "section": "deepen"},
     {"id": "compare", "title": "骨を見分ける", "section": "deepen"},
     {"id": "med-basic", "title": "骨という生きた器官", "section": "medical"},
-    {"id": "med-trunk", "title": "体幹の骨をくわしく", "section": "medical"},
-    {"id": "med-upper", "title": "肩・腕・手の骨をくわしく", "section": "medical"},
-    {"id": "med-lower", "title": "骨盤と脚の骨をくわしく", "section": "medical"},
-    {"id": "med-skull", "title": "頭の骨をくわしく", "section": "medical"},
-    {"id": "med-skull-more", "title": "頭の骨の、さらに細かい所", "section": "medical"},
-    {"id": "med-joints", "title": "関節と靱帯", "section": "medical"},
-    {"id": "med-joints-more", "title": "関節と靱帯を、もっとくわしく", "section": "medical"},
+    {"id": "med-trunk", "title": "体幹の骨をくわしく", "section": "medical", "parts": [
+      {"title": "背骨", "lessons": ["spine-whole", "spine-arch", "spine-lumbar", "spine-halves", "vertebra-numbers", "spine-diaphragm"]},
+      {"title": "首の骨", "lessons": ["spine-neck", "spine-neck-nerves", "atlas-axis-faces"]},
+      {"title": "肋骨と胸骨", "lessons": ["rib-joints", "rib-body", "first-ribs", "sternum-marks"]},
+      {"title": "仙骨と尾骨", "lessons": ["sacrum-front", "sacrum-back", "sacrum-tail", "sacrum-canal"]},
+      {"title": "総仕上げ", "lessons": ["trunk-finish"]}
+    ]},
+    {"id": "med-upper", "title": "肩・腕・手の骨をくわしく", "section": "medical", "parts": [
+      {"title": "鎖骨と肩甲骨", "lessons": ["clavicle-under", "scapula-lateral", "scapula-faces", "shoulder-muscles"]},
+      {"title": "上腕骨と肘", "lessons": ["humerus-necks", "humerus-nerves", "humerus-elbow", "elbow-outer"]},
+      {"title": "前腕と手", "lessons": ["forearm-turn", "wrist-ends", "carpal-tunnel", "metacarpals-each"]},
+      {"title": "まとめ・総仕上げ", "lessons": ["arm-marks-more", "upper-finish"]}
+    ]},
+    {"id": "med-lower", "title": "骨盤と脚の骨をくわしく", "section": "medical", "parts": [
+      {"title": "骨盤（寛骨）", "lessons": ["hip-inside", "hip-rami", "hip-rim", "hip-socket", "hip-gluteal", "hip-spines", "hip-muscles"]},
+      {"title": "大腿骨と膝", "lessons": ["femur-line", "femur-muscles", "knee-bones", "knee-top", "knee-back-lines", "knee-epicondyles"]},
+      {"title": "すね（脛骨と腓骨）", "lessons": ["tibia-shaft", "fibula-more", "leg-borders"]},
+      {"title": "足首と足", "lessons": ["ankle-mortise", "talus-parts", "heel-faces", "talus-sides", "foot-tendons", "metatarsals-each"]},
+      {"title": "総仕上げ", "lessons": ["lower-finish"]}
+    ]},
+    {"id": "med-skull", "title": "頭の骨をくわしく", "section": "medical", "parts": [
+      {"title": "外から見る", "lessons": ["skull-vault", "skull-forehead", "skull-temple", "skull-ear"]},
+      {"title": "顔・眼・鼻・口", "lessons": ["skull-face-holes", "skull-orbit", "skull-nose-mouth", "maxilla-parts", "palate-bones", "ethmoid-parts"]},
+      {"title": "頭の底と、それをつくる骨", "lessons": ["skull-under", "skull-under-holes", "skull-infratemporal", "occipital-parts", "sphenoid-parts", "temporal-parts"]},
+      {"title": "頭の中", "lessons": ["skull-in-front", "skull-in-sella", "skull-in-middle", "skull-in-back", "skull-in-sinus", "skull-in-roof"]},
+      {"title": "下顎骨と舌骨", "lessons": ["jaw-outer", "jaw-joint", "jaw-inner", "jaw-chin", "jaw-glands", "hyoid-parts"]},
+      {"title": "総仕上げ", "lessons": ["skull-finish"]}
+    ]},
+    {"id": "med-skull-more", "title": "頭の骨の、さらに細かい所", "section": "medical", "parts": [
+      {"title": "縫合と、その中の骨", "lessons": ["skull-seams", "skull-seams-back", "skull-small-bones", "skull-split-bones"]},
+      {"title": "ひたい・眼・上顎", "lessons": ["frontal-parts", "orbit-holes", "maxilla-ends"]},
+      {"title": "頭の底と中", "lessons": ["skull-under-back", "pterygoid-holes", "skull-in-petrous", "skull-in-midline"]}
+    ]},
+    {"id": "med-joints", "title": "関節と靱帯", "section": "medical", "parts": [
+      {"title": "関節の形", "lessons": ["joint-kinds"]},
+      {"title": "肩・肘・手", "lessons": ["joint-shoulder", "joint-elbow", "joint-hand"]},
+      {"title": "背骨・胸・あご", "lessons": ["joint-spine", "joint-neck", "joint-ribs", "joint-jaw"]},
+      {"title": "骨盤と股", "lessons": ["joint-pelvis", "joint-hip"]},
+      {"title": "膝と足", "lessons": ["joint-knee", "joint-knee-sides", "joint-ankle", "joint-arch"]},
+      {"title": "総仕上げ", "lessons": ["joint-finish"]}
+    ]},
+    {"id": "med-joints-more", "title": "関節と靱帯を、もっとくわしく", "section": "medical", "parts": [
+      {"title": "背骨・胸・骨盤・あご", "lessons": ["joint-spine-back", "joint-rib-back", "joint-rib-front", "joint-pelvis-more", "joint-jaw-more"]},
+      {"title": "肩と手", "lessons": ["joint-shoulder-more", "joint-wrist-sides", "joint-wrist-disc", "joint-hand-base", "joint-fingers"]},
+      {"title": "股と膝", "lessons": ["joint-hip-growth", "joint-knee-back", "joint-knee-front"]},
+      {"title": "すねと足", "lessons": ["joint-leg", "joint-ankle-roof", "joint-subtalar", "joint-midfoot", "joint-forefoot"]},
+      {"title": "関節のまわりの袋", "lessons": ["joint-bursa", "joint-bursa-deep"]}
+    ]},
     {"id": "med-all", "title": "全身をつなげて見る", "section": "medical"}
   ],
   "lessons": [

@@ -10,7 +10,7 @@ import { etymLine, guideBox, labelOf, rubyName } from "./osteology-lesson";
 
 /**
  * 骨の説明の一覧（#/osteology/bones。#/osteology/bones/<語ID> はその骨を開いて出す）。docs/骨学の学習.md の「骨の説明の一覧」。
- * 地域ごと（content/osteology/bone-guide.json の groups）に並べ、名前・読み・英語で探せる。名前を押すと3Dでその骨が光り、
+ * 地域（content/osteology/bone-guide.json の groups）を札で選び、その地域の骨だけを出す（82語を1列に並べない）。名前・読み・英語では全部の地域から探せる。名前を押すと3Dでその骨が光り、
  * 説明（どこ・形と目印・はたらき）・語源と、その骨を扱うレッスンへのリンクを出す。3Dの骨を押しても開く。
  * 読むだけの画面なので、記録（進み具合・学んだ語・復習）には何も書かない
  */
@@ -80,10 +80,7 @@ export async function bonesScreen(ctx: AppContext, openId: string): Promise<void
     hits.sort((a, b) => ctx.index.terms[a].elements.length - ctx.index.terms[b].elements.length);
     const id = hits[0];
     if (!id) return;
-    if (rows.get(id)!.item.hidden) {
-      input.value = "";
-      filter();
-    }
+    reveal(id);
     open(id, true);
   };
 
@@ -91,49 +88,66 @@ export async function bonesScreen(ctx: AppContext, openId: string): Promise<void
   const input = h("input", {
     class: "search", type: "search", placeholder: "骨の名前で探す（読み・英語でも）", "aria-label": "骨の説明を探す", enterkeyhint: "search",
   }) as HTMLInputElement;
+  /** いま出している地域（探しているあいだは全部の地域から） */
+  let area = guideGroups[0].id;
+  /** その骨の行が見えるように、地域を選び直す */
+  const reveal = (id: string) => {
+    const group = guideGroups.find((item) => item.bones.includes(id));
+    if (!rows.get(id)?.item.hidden || !group) return;
+    input.value = "";
+    area = group.id;
+    filter();
+  };
   const filter = () => {
+    const query = input.value.trim();
     let shown = 0;
     for (const { group, title, list } of groups) {
       let any = false;
       for (const id of group.bones) {
         const row = rows.get(id);
         if (!row) continue;
-        const hit = guideMatches(id, input.value);
+        const hit = query ? guideMatches(id, query) : group.id === area;
         row.item.hidden = !hit;
         any ||= hit;
         if (hit) shown++;
       }
-      title.hidden = !any;
+      // 見出しは探しているあいだだけ（ふだんは選んだ札が見出しの代わり）
+      title.hidden = !any || !query;
       list.hidden = !any;
     }
     empty.hidden = shown > 0;
+    for (const [id, chip] of chips) {
+      const on = !query && id === area;
+      chip.classList.toggle("on", on);
+      chip.setAttribute("aria-pressed", String(on));
+    }
   };
   input.addEventListener("input", filter);
-  // 地域へとぶ（3Dが上に留まるので、見出しが3Dの下に来るように送る）
-  const jumps = h("nav", { class: "ost-bone-jumps", "aria-label": "地域へ移る" }, ...groups.map(({ group, title }) => h("button", {
+  const chips = new Map(guideGroups.map((group) => [group.id, h("button", {
     class: "chip", type: "button",
     onClick: () => {
-      if (title.hidden) {
-        input.value = "";
-        filter();
-      }
-      scrollUnderStage(title);
+      input.value = "";
+      area = group.id;
+      filter();
+      if (opened) open(null);
     },
-  }, group.title)));
+  }, group.title)]));
+  filter();
 
   ctx.panel.replaceChildren(h("div", { class: "home ost-top ost-bones" },
     h("div", { class: "tab-head" }, h("h2", {}, "骨の説明")),
-    h("p", { class: "muted" }, `全身の骨と骨のまとまり${rows.size}語を、地域ごとに。名前を押すか3Dの骨をタップすると、その骨が光り、どこにあるか・形と目印・はたらきと、その骨を扱うレッスンが出ます。`),
+    h("p", { class: "muted ost-lead" }, `骨${rows.size}語の、場所・形・はたらき。名前か、3Dの骨を押すと出ます。`),
     input,
-    jumps,
+    h("div", { class: "ost-bone-jumps", role: "group", "aria-label": "地域を選ぶ" }, ...chips.values()),
     empty,
     ...groups.flatMap(({ title, list }) => [title, list]),
-    h("p", { class: "muted ost-device-note" }, "この一覧は読むだけです。レッスンの進み具合や復習には入りません。"),
-    h("a", { class: "ghost-button", href: "#/osteology" }, "骨学の学習へ戻る"),
   ));
   ctx.panel.scrollTop = 0;
   window.scrollTo({ top: 0 });
-  if (openId && rows.has(openId)) open(openId, true);
+  if (openId && rows.has(openId)) {
+    reveal(openId);
+    open(openId, true);
+  }
 }
 
 /** 英語の発音（名前は押した行に出ているので、ここは発音だけ。聞けない端末では出さない） */

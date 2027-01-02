@@ -3656,9 +3656,7 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-trouble p { margin: 0 0 4px; }
 .ost-trouble .nav-row { margin-top: 8px; }
 .ost-unsaved { margin: 0 0 10px; color: var(--ng-ink); font-size: 14px; }
-.ost-again-title { margin: 6px 0 10px; font-size: 17px; font-weight: 700; }
-.ost-again .ghost-button { display: flex; justify-content: center; min-height: 48px; }
-.ost-device-note { font-size: 13px; }
+.ost-device-note { margin: 0 4px; font-size: 13px; }
 .ost-mark { font-size: 17px; font-weight: 700; }
 /* 全身をめぐるレッスン: 色分けの凡例（日本語・英語）と語源 */
 .ost-names { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; margin: 0 0 6px; }
@@ -3707,6 +3705,9 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-en-total .ost-en-bar { flex-basis: 100%; }
 .ost-en-bar { display: block; height: 6px; overflow: hidden; border-radius: 3px; background: color-mix(in srgb, var(--muted) 22%, transparent); }
 .ost-en-bar > span { display: block; height: 100%; border-radius: 3px; background: var(--ok); }
+/* 単語帳の行は左の絵が無いので2列 */
+.home-item.ost-en-deck { grid-template-columns: minmax(0, 1fr) auto; }
+.home-list li + li .home-item.ost-en-deck::before { left: 16px; }
 .ost-en-deck .ost-en-bar { height: 4px; margin-top: 6px; }
 .ost-en-field { margin: 0 0 10px; }
 .ost-en-label { margin: 0 4px 6px; color: var(--muted); font-size: 13px; font-weight: 700; }
@@ -3781,33 +3782,45 @@ body.motion-names-none .stage-tag { display: none; }
 .ost-en-all > summary { min-height: 44px; display: flex; align-items: center; padding: 0 4px; color: var(--muted); font-size: 14px; cursor: pointer; }
 .ost-chip-en { margin-left: 6px; color: var(--muted); font-size: 12px; }
 .prompt-en { margin: 12px 0 4px; font-size: 28px; font-weight: 700; }
-.ost-state.is-done { color: var(--ok-ink); font-weight: 600; }
-.ost-top .search { margin: 0 0 8px; }
-/* 入口（2026-12-21 の見直し）: 今やることの題と大きさ・ほかの学び方の2枚の札・レッスンの切り替えの帯・見出しの右の終えた数 */
-.ost-lead { margin: 0 4px 12px; }
+.ost-top .search { margin: 0; }
+/* 入口と段の一覧（2027-01-02 の見直し。docs/骨学の学習.md「画面のまとまり」）。進みの印（.ost-tick）・帯（.ost-meter）・開け閉めする見出し（.ost-fold）は、どの画面でもこの形 */
+.ost-tick { display: grid; place-items: center; width: 30px; height: 30px; margin: 0 4px; border-radius: 50%; border: 2px solid var(--line); color: var(--muted); font-size: 14px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.is-done > .ost-tick { border-color: transparent; background: color-mix(in srgb, var(--ok-ink) 14%, var(--surface)); color: var(--ok-ink); }
+.is-doing > .ost-tick, .is-next > .ost-tick, .is-here > .ost-tick { border-color: var(--accent); color: var(--accent); }
+.is-doing > .home-item-meta, .is-next > .home-item-meta { color: var(--accent); font-weight: 700; }
+.ost-here { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); font-size: 12px; font-weight: 700; vertical-align: 1px; }
+.ost-meter { display: block; height: 4px; overflow: hidden; border-radius: 2px; background: var(--ring-track); }
+.ost-meter > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.ost-stage .ost-meter { margin-top: 6px; }
+.ost-stage .home-item-sub { white-space: normal; }
+.ost-count { margin-left: auto; font-size: 14px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ost-top > .ost-meter { margin: 0 4px; height: 6px; border-radius: 3px; }
+.home-row-card.ost-again { grid-template-columns: minmax(0, 1fr) auto; padding-block: 8px; }
+.ost-again-text { display: grid; gap: 1px; min-width: 0; }
+.home-card.ost-card { padding: 0; overflow: hidden; }
+.ost-folds > .ost-fold + .ost-fold { border-top: 1px solid var(--line); }
+.ost-fold > summary { display: flex; align-items: center; gap: 10px; min-height: 56px; padding: 8px 16px; cursor: pointer; list-style: none; }
+.ost-fold > summary::-webkit-details-marker { display: none; }
+.ost-fold > summary::after { content: "›"; flex: none; font-size: 18px; color: var(--chev); transition: rotate 0.15s; }
+.ost-fold[open] > summary::after { rotate: 90deg; }
+.ost-fold-title { flex: 1; min-width: 0; font-size: 15px; font-weight: 700; }
+.ost-fold-count { flex: none; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ost-fold-count.is-done { color: var(--ok-ink); font-weight: 700; }
+.ost-fold[open] > summary { border-bottom: 1px solid var(--line); }
+.panel .ost-part { margin: 0; padding: 12px 16px 4px; font-size: 13px; font-weight: 700; color: var(--muted); background: none; }
+.ost-rows + .ost-part { border-top: 1px solid var(--line); }
+.ost-results { display: grid; gap: 12px; }
+.ost-found { margin: 0 4px; font-size: 13px; }
+.ost-lead { margin: 0 4px; line-height: 1.6; }
 .ost-now-title { margin: 6px 0 2px; font-size: 20px; font-weight: 800; line-height: 1.4; }
+.ost-now > .text-button { margin-bottom: -6px; }
+.ost-now > .primary { width: 100%; min-height: 52px; }
 .ost-now-meta { margin: 0 0 10px; font-size: 14px; color: var(--muted); line-height: 1.5; }
-.ost-ways { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; }
-.ost-way {
-  display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 10px; min-height: 64px; padding: 10px 12px;
-  border-radius: 14px; border: 1px solid var(--line); background: var(--surface); color: var(--ink); text-decoration: none;
-}
-.ost-way:active { background: color-mix(in srgb, var(--ink) 4%, var(--surface)); }
-.ost-way-mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; font-size: 16px; font-weight: 700; color: #8a6d3b; background: color-mix(in srgb, #8a6d3b 12%, var(--surface)); }
-.ost-way-text { display: grid; gap: 1px; min-width: 0; }
-.ost-way-title { font-size: 15px; font-weight: 700; }
-.ost-way-sub { font-size: 12px; color: var(--muted); line-height: 1.4; }
-.ost-pick-title { margin-top: 4px; }
 .ost-shelf { margin: 0 0 6px; }
 .ost-shelf .seg { width: 100%; }
 .ost-shelf .seg-item { font-size: 13.5px; line-height: 1.35; padding: 5px 4px; white-space: pre-line; font-variant-numeric: tabular-nums; }
-.ost-shelf[hidden], .ost-group[hidden] { display: none; }
 .ost-shelf-note { margin: 0 4px 4px; font-size: 13px; line-height: 1.6; }
 .ost-shelf-note[hidden] { display: none; }
-.ost-group-title { display: flex; align-items: baseline; gap: 8px; }
-.ost-group-count { margin-left: auto; font-size: 12px; font-weight: 600; color: var(--muted); font-variant-numeric: tabular-nums; }
-.ost-mark.is-step { font-variant-numeric: tabular-nums; }
-.ost-row.is-done .ost-mark { color: var(--ok-ink); background: color-mix(in srgb, var(--ok-ink) 12%, var(--surface)); }
 /* 骨学の学習: 骨のことば（字の札・名前を分ける節・名前の行の「「窩」とは」）と、骨を見分ける（A・B の切りかえ） */
 /* 「窩」とは のボタンは名前の行に並べる（入らないときだけ次の行へ。下の「さわる」「覚え方」が画面の下へ押し出されないように） */
 .ost-term-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; margin: 0 0 8px; }

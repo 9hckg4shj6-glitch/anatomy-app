@@ -25,12 +25,26 @@ export interface Region {
   id: string;
   title: string;
   section?: "start" | "deepen" | "medical";
+  /** 本数の多い見出しの中の小見出し（部位から選べるように。進む順は目次のまま） */
+  parts?: { title: string; lessons: string[] }[];
 }
 export const regions: Region[] = (indexJson as { regions: Region[] }).regions;
 
 /** 段（はじめの一歩 → 全身をめぐる → 理解を深める → 医学へ進む）。入口の切り替えの帯と同じ */
 export type Shelf = "start" | "main" | "deepen" | "medical";
 export const shelfOf = (entry: Pick<CatalogEntry, "region">): Shelf => regions.find((region) => region.id === entry.region)?.section ?? "main";
+
+export const SHELF_IDS: Shelf[] = ["start", "main", "deepen", "medical"];
+export const isShelf = (value: string): value is Shelf => (SHELF_IDS as string[]).includes(value);
+
+/** 見出しのレッスンを小見出しごとに分ける（小見出しの無い見出しは1まとまり。どの小見出しにも無いレッスンは終わりに） */
+export function partsOf(region: Region): { title: string; entries: CatalogEntry[] }[] {
+  const mine = catalog.filter((entry) => entry.region === region.id);
+  if (!region.parts) return [{ title: "", entries: mine }];
+  const named = region.parts.map(({ title, lessons }) => ({ title, entries: lessons.flatMap((id) => mine.find((entry) => entry.id === id) ?? []) }));
+  const rest = mine.filter((entry) => !named.some((part) => part.entries.includes(entry)));
+  return [...named, { title: "", entries: rest }].filter((part) => part.entries.length);
+}
 
 /** 主の道すじ（はじめの一歩・全身の骨をめぐる）のレッスンか。理解を深める（目印・ことば・見分ける）と医学へ進むは false */
 export const isMainEntry = (entry: CatalogEntry): boolean => ["start", "main"].includes(shelfOf(entry));

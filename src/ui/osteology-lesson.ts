@@ -18,6 +18,7 @@ import { charOf, wordByChar, type BoneWord } from "../osteology/words";
 import { GUIDE_LABELS, guideOf } from "../osteology/guide";
 import { SCOPES } from "../osteology/types";
 import type { AppContext } from "./context";
+import { listHref } from "./osteology-list";
 
 /**
  * パネルを替える（src/ui/quiz.ts の showPanel と同じ形: 最後の主ボタンは下に留める帯へ）。
@@ -128,7 +129,7 @@ class Runner {
       h("p", {}, text),
       h("div", { class: "nav-row" },
         h("button", { class: "ghost-button", type: "button", onClick: () => { box.remove(); if (this.base) void this.show(this.base); } }, "模型を読み込み直す"),
-        h("a", { class: "ghost-button", href: "#/osteology" }, "一覧に戻る")),
+        h("a", { class: "ghost-button", href: listHref() }, "一覧に戻る")),
     );
     this.ctx.panel.prepend(box);
   }
@@ -1313,7 +1314,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
   const following = nextEntry(lesson.id);
   const done = following
     ? h("a", { class: "primary", href: `#/osteology/lesson/${following.id}` }, `次へ：${following.title}`)
-    : h("a", { class: "primary", href: "#/osteology" }, "終了");
+    : h("a", { class: "primary", href: listHref() }, "終了");
   // まとめの more は、名前の押し方（「下の名前を押すと…」）を名前の上に、ほか（追加の練習の説明）を練習の欄に
   const nameNotes = (step.more ?? []).filter((text) => text.startsWith("下の名前"));
   const practiceNotes = (step.more ?? []).filter((text) => !text.startsWith("下の名前"));
@@ -1363,7 +1364,7 @@ async function wrapStep(runner: Runner, step: WrapStep): Promise<Nav> {
     practice.length ? h("h3", { class: "ost-sub-title" }, "練習する") : "",
     ...practiceNotes.map((text) => h("p", { class: "muted ost-sub-note" }, text)),
     practice.length ? h("div", { class: "ost-actions ost-practice" }, ...practice) : "",
-    following ? h("a", { class: "text-button ost-exit", href: "#/osteology" }, "ここで終えて一覧へ戻る") : "",
+    following ? h("a", { class: "text-button ost-exit", href: listHref() }, "ここで終えて一覧へ戻る") : "",
     h("div", { class: "nav-row" }, back, done),
   );
   const nav = await waitNav(ctx.signal, back, null);
@@ -1385,7 +1386,7 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
   const back = h("button", { class: "ghost-button", type: "button" }, "前へ");
   const done = following
     ? h("a", { class: "primary", href: `#/osteology/lesson/${following.id}` }, `次へ：${following.title}`)
-    : h("a", { class: "primary", href: "#/osteology" }, "終了");
+    : h("a", { class: "primary", href: listHref() }, "終了");
   const jump = until<Nav>(ctx.signal, (settle) => {
     const resolve = (nav: Nav) => { stop(); settle(nav); };
     const stop = onKeys(ctx.signal, (key) => {
@@ -1404,7 +1405,7 @@ async function primerWrap(runner: Runner, step: WrapStep): Promise<Nav> {
       h("div", { class: "ost-chips", role: "group", "aria-label": "言葉をもう一度見る" },
         ...words.map((other) => h("button", { class: "chip", type: "button", onClick: () => resolve({ to: "step", id: other.id }) }, other.title))),
       englishLink(lesson),
-      following ? h("a", { class: "text-button ost-exit", href: "#/osteology" }, "ここで終えて一覧へ戻る") : "",
+      following ? h("a", { class: "text-button ost-exit", href: listHref() }, "ここで終えて一覧へ戻る") : "",
       h("div", { class: "nav-row" }, back, done),
     );
     back.addEventListener("click", () => resolve({ to: "prev" }), { once: true });
@@ -1444,7 +1445,7 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
     showPanel(ctx,
       h("h2", { class: "ost-title" }, title),
       h("p", {}, kind === "recheck" ? "今日見直す問題はありません。" : "見直す問題はありません。"),
-      h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
+      h("a", { class: "primary", href: listHref() }, "一覧へ"));
     return;
   }
   const results: { check: Check; attempt: Attempt }[] = [];
@@ -1473,7 +1474,7 @@ export async function runPractice(ctx: AppContext, lesson: Lesson, kind: Practic
       missed.length ? h("a", { class: "ghost-button", href: `#/osteology/practice/${lesson.id}/missed` }, `${practiceTitle(lesson, "missed")}（${missed.length}問）`) : ""),
     h("div", { class: "nav-row" },
       h("button", { class: "ghost-button", type: "button", onClick: () => void restartLesson(lesson) }, "レッスンを見直す"),
-      h("a", { class: "primary", href: "#/osteology" }, "終了")),
+      h("a", { class: "primary", href: listHref() }, "終了")),
   );
 }
 
@@ -1487,7 +1488,7 @@ async function runBank(ctx: AppContext, lesson: Lesson): Promise<void> {
   const wrap = lesson.steps.find((step) => step.kind === "wrap") ?? lesson.steps[0];
   if (!bank) {
     void runner.show(restState(lesson, wrap));
-    showPanel(ctx, h("h2", { class: "ost-title" }, "練習"), h("p", {}, "このレッスンには追加の練習がありません。"), h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
+    showPanel(ctx, h("h2", { class: "ost-title" }, "練習"), h("p", {}, "このレッスンには追加の練習がありません。"), h("a", { class: "primary", href: listHref() }, "一覧へ"));
     return;
   }
   const started = startBank(lesson, runner.progress, new Date());
@@ -1521,7 +1522,7 @@ async function runBank(ctx: AppContext, lesson: Lesson): Promise<void> {
     h("div", { class: "ost-actions ost-practice" }, again),
     h("div", { class: "nav-row" },
       h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
-      h("a", { class: "primary", href: "#/osteology" }, "終了")),
+      h("a", { class: "primary", href: listHref() }, "終了")),
   );
 }
 
@@ -1558,7 +1559,7 @@ async function runRange(ctx: AppContext, lesson: Lesson): Promise<void> {
     showPanel(ctx,
       h("h2", { class: "ost-title" }, title),
       h("p", {}, "出せる問題がまだありません。全身の骨をめぐるレッスンを1つ学び終えると、ここから復習できます。"),
-      h("a", { class: "primary", href: "#/osteology" }, "骨学の学習へ"));
+      h("a", { class: "primary", href: listHref() }, "一覧へ"));
     return;
   }
   const results: { check: Check; source: Lesson; attempt: Attempt }[] = [];
@@ -1587,7 +1588,7 @@ async function runRange(ctx: AppContext, lesson: Lesson): Promise<void> {
     h("div", { class: "ost-actions ost-practice" }, h("button", { class: "ghost-button", type: "button", onClick: () => void runRange(ctx, lesson) }, `もう一度（${size}問）`)),
     h("div", { class: "nav-row" },
       h("a", { class: "ghost-button", href: `#/osteology/lesson/${lesson.id}` }, "レッスンに戻る"),
-      h("a", { class: "primary", href: "#/osteology" }, "終了")),
+      h("a", { class: "primary", href: listHref() }, "終了")),
   );
 }
 

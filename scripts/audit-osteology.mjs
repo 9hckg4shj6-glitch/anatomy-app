@@ -555,6 +555,8 @@ export function audit(data = loadData()) {
       if (lesson.kind !== "tour" || entry.meet || next?.entry.id !== entry.checkpoint) errors.push(`${entry.id}: 区切りのまとめ（checkpoint: ${entry.checkpoint}）が、すぐ次のレッスンでない`);
     }
     if ((entry.kind ?? "bone") !== (lesson.kind ?? "bone")) errors.push(`${entry.id}: 目次の kind が本体と違う`);
+    const parts = (data.regions ?? []).find((r) => r.id === entry.region)?.parts;
+    if (parts && parts.filter((part) => part.lessons.includes(entry.id)).length !== 1) errors.push(`${entry.id}: 見出し「${entry.region}」の小見出し（parts）に1回ずつ入れる`);
     if (!(data.regions ?? []).some((r) => r.id === entry.region)) errors.push(`${entry.id}: 部位「${entry.region}」が regions に無い`);
     for (const problem of lessonProblems(lesson, byId, data.pins, new Set(data.words.chars.map((w) => w.char)), data.modelTerms, data.modelElements)) errors.push(`${entry.id}: ${problem}`);
     // 全身をめぐるレッスンの目次の names は、本体の節の names と見くらべる2つを合わせたもの（検索と一覧の語の数）
