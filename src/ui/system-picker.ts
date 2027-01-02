@@ -72,8 +72,9 @@ export function systemPicker(list: SystemInfo[], current: string, onChoose: (sys
     const on = chips[list.findIndex((system) => system.id === systemId)];
     if (on && row.scrollWidth > row.clientWidth) {
       const left = on.offsetLeft - row.offsetLeft;
-      if (left < row.scrollLeft || left + on.offsetWidth > row.scrollLeft + row.clientWidth) {
-        row.scrollTo({ left: Math.max(0, left - 16), behavior: reducedMotion() ? "auto" : "smooth" });
+      // 列の端はぼかしてあるので、その分（32px）の内側に
+      if (left < row.scrollLeft || left + on.offsetWidth > row.scrollLeft + row.clientWidth - 32) {
+        row.scrollTo({ left: Math.max(0, left - 48), behavior: reducedMotion() ? "auto" : "smooth" });
       }
     }
   };

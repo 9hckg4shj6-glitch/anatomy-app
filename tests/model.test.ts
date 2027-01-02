@@ -1,7 +1,9 @@
+import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
+import { termById } from "../src/content";
 import {
-  History, PRESETS, initialState, isChanged, modelModeOf, partAt, partName, presetOf, toSpec, toggleSystem,
-  withOffset, withPart, withPreset, withoutOffset, withoutPart,
+  CUT_LEVELS, History, PRESETS, STARTERS, initialState, isChanged, modelModeOf, nextLayer, partAt, partName, presetOf, readSaves, revealed, saveName,
+  starterState, toSpec, toggleSystem, toggleThin, veilOf, withOffset, withPart, withPreset, withoutOffset, withoutPart,
 } from "../src/model-state";
 
 // 部品: kidneyR（右）・kidneyL（左）・aorta（正中）。語: 腎臓（左右）・大動脈・腹部（全部）
@@ -111,5 +113,92 @@ describe("3D模型の2つの使い方", () => {
     expect(modelModeOf("", "free")).toBe("free");
     expect(modelModeOf("", undefined)).toBe("look");
     expect(modelModeOf("xyz", "other")).toBe("look");
+  });
+});
+
+describe("3D模型の使いやすさ（2027-01-02）", () => {
+  const index = JSON.parse(readFileSync("public/models/index.json", "utf8")) as { terms: Record<string, { elements: string[] }>; systems: Record<string, unknown>; bounds: [number[], number[]] };
+
+  it("戻したものをやり直せる。新しく変えたら、やり直しは消える", () => {
+    const history = new History();
+    const first = initialState();
+    history.push(first);
+    const second = { ...initialState(), explode: 0.5 };
+    expect(history.undo(second)?.explode).toBe(0);
+    expect(history.redoSize).toBe(1);
+    expect(history.redo(first)?.explode).toBe(0.5);
+    expect(history.redo(second)).toBeUndefined();
+    history.undo(second);
+    history.push(first);
+    expect(history.redoSize).toBe(0);
+    expect(new History().undo(first)).toBeUndefined();
+  });
+
+  it("系統は 出す・透かす・しまう。出していない系統を透かすと、透けて出る", () => {
+    const state = initialState();
+    expect(veilOf(state, "skeletal")).toBe("full");
+    const thin = toggleThin(state, "skeletal");
+    expect(veilOf(thin, "skeletal")).toBe("thin");
+    expect(veilOf(toggleThin(thin, "skeletal"), "skeletal")).toBe("full");
+    expect(veilOf(state, "muscular")).toBe("off");
+    expect(veilOf(toggleThin(state, "muscular"), "muscular")).toBe("thin");
+  });
+
+  it("同じ所をもう一度タップすると1つ奥へ、一番奥の次は手前へ", () => {
+    expect(nextLayer(["a", "b", "c"], "a")).toBe(1);
+    expect(nextLayer(["a", "b", "c"], "c")).toBe(0);
+    expect(nextLayer(["a", "b"], null)).toBe(0);
+    expect(nextLayer([], null)).toBe(-1);
+  });
+
+  it("探した部位は、隠していても、片側だけで消えていても、系統が出ていなくても見えるように", () => {
+    const kidney = partAt("kidneyR", 0, ["kidney"], elementsOf, sideOf);
+    const aorta = partAt("aorta", 0, ["aorta"], elementsOf, sideOf);
+    let state = withPart(withPart(initialState(), kidney, "hidden"), aorta, "faded");
+    state = { ...state, side: "left", solo: true, opacity: { ...state.opacity, urogenital: 0 } };
+    const next = revealed(state, ["kidneyR"], "urogenital");
+    expect(next.hidden).toEqual([]);
+    expect(next.faded.map((part) => part.key)).toEqual(["aorta"]);
+    expect(next).toMatchObject({ side: "both", solo: false });
+    expect(next.opacity.urogenital).toBe(1);
+  });
+
+  it("見本の場面の語・系統はみな3Dにあり、断面の高さは体の中", () => {
+    for (const starter of STARTERS) {
+      for (const id of [...(starter.hide ?? []), ...(starter.fade ?? []), ...(starter.focus ?? []), ...(starter.solo ? [starter.solo] : [])]) {
+        expect(termById.has(id), `${starter.id}: ${id}`).toBe(true);
+        expect(index.terms[id]?.elements.length, `${starter.id}: ${id}`).toBeGreaterThan(0);
+      }
+      for (const system of Object.keys(starter.opacity)) expect(index.systems[system], `${starter.id}: ${system}`).toBeTruthy();
+      const { state, part } = starterState(starter, (id) => index.terms[id]?.elements ?? []);
+      expect(state.hidden.length + state.faded.length).toBe((starter.hide?.length ?? 0) + (starter.fade?.length ?? 0));
+      expect(!!part).toBe(!!starter.solo);
+    }
+    for (const [, at] of CUT_LEVELS) expect(at > index.bounds[0][1] && at < index.bounds[1][1]).toBe(true);
+  });
+
+  it("保存した模型は、書いて読んでも同じ。形の違うもの・無くなった部品は除く", () => {
+    const kidney = partAt("kidneyR", 0, ["kidney"], elementsOf, sideOf);
+    const state = withOffset(withPart(initialState(), kidney, "hidden"), ["aorta", "gone"], [0.1, 0, 0]);
+    state.section = { axis: "y", at: 1.1, keep: 1 };
+    const saved = { id: "a", name: "腎臓を外した所", state, view: [[0, 1, 0], [0, 1, 3]], savedAt: "2027-01-02T00:00:00Z" };
+    const known = (id: string) => id in SIDES;
+    const [read, ...rest] = readSaves(JSON.parse(JSON.stringify([saved, { id: 1 }, null, { id: "b", name: "x" }])), known);
+    expect(rest).toEqual([]);
+    expect(read.state.hidden).toEqual([kidney]);
+    expect(Object.keys(read.state.offsets)).toEqual(["aorta"]);
+    expect(read.state.section).toEqual({ axis: "y", at: 1.1, keep: 1 });
+    expect(read.view).toEqual(saved.view);
+    expect(readSaves("こわれた値", known)).toEqual([]);
+  });
+
+  it("保存の名前の案は、外した部品・断面・組み合わせから", () => {
+    const kidney = partAt("kidneyR", 0, ["kidney"], elementsOf, sideOf);
+    const name = (id: string) => names[id];
+    expect(saveName(withPart(initialState(), kidney, "hidden"), name, 0)).toBe("右の腎臓を外した所");
+    expect(saveName(withPart(initialState(), kidney, "faded"), name, 0)).toBe("右の腎臓を透かした所");
+    expect(saveName({ ...initialState(), section: { axis: "x", at: 0, keep: -1 } }, name, 0)).toBe("矢状断");
+    expect(saveName(initialState(), name, 0)).toBe("骨と内臓");
+    expect(saveName({ ...initialState(), opacity: { nervous: 1 } }, name, 2)).toBe("模型 3");
   });
 });

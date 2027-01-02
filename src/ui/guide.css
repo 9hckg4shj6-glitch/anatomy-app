@@ -515,6 +515,11 @@
 .gd-size:first-of-type { margin-left: auto; }
 .gd-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; margin-top: 4px; }
 .gd-acts > span { position: relative; padding: 5px 0; border-radius: 7px; border: 1px solid var(--line); background: var(--bg); text-align: center; font-size: 9.5px; font-weight: 700; }
+.gd-acts6 { grid-template-columns: repeat(6, 1fr); gap: 2px; }
+.gd-acts6 > span { padding: 7px 0; font-size: 8.5px; white-space: nowrap; }
+.gd-mtabs { display: flex; justify-content: space-between; margin: 8px 0 6px; border-bottom: 1px solid var(--line); }
+.gd-mtabs span { padding: 3px 3px 4px; border-bottom: 2px solid transparent; font-size: 9.5px; font-weight: 700; color: var(--muted); white-space: nowrap; }
+.gd-mtabs .on { color: var(--ink); border-color: var(--accent); }
 .gd-steps .is-active .gd-acts .gd-hit { animation: gd-after-ok var(--dur) var(--at) infinite; }
 .gd-moving::after { content: ""; position: absolute; inset: 0; z-index: 3; box-shadow: inset 0 0 0 3px #ff7a1a; pointer-events: none; }
 .gd-drag { position: absolute; left: 70%; top: 50%; width: 0; height: 0; }

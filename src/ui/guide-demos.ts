@@ -685,12 +685,13 @@ export const lookDemo = (signal: AbortSignal): HTMLElement => stepDemo(LOOK_STEP
 
 /** 3D模型の切り替えの帯 */
 const modelSeg = (free: boolean) => `<div class="gd-seg"><span class="${free ? "" : "on"}">見る</span><span class="${free ? "on" : ""}">自由に操作（上級）</span></div>`;
-const modelActs = (on = "") => `<div class="gd-acts">${["隠す", "薄くする", "これだけ見る", "外へ出す", "元の位置へ", "寄って見る"].map((name) => `<span class="${name === on ? "gd-hit" : ""}">${name}${name === on ? finger() + ripple() : ""}</span>`).join("")}</div>`;
+const modelActs = (on = "") => `<div class="gd-acts gd-acts6">${["隠す", "薄く", "これだけ", "外へ", "動かす", "寄る"].map((name) => `<span class="${name === on ? "gd-hit" : ""}">${name}${name === on ? finger() + ripple() : ""}</span>`).join("")}</div>`;
+const modelTabs = (on: string) => `<div class="gd-mtabs">${["部品", "系統", "切る・分ける", "保存"].map((name) => `<span class="${name === on ? "on" : ""}">${name}</span>`).join("")}</div>`;
 
 const MODEL_STEPS: DemoStep[] = [
   {
     title: "見る",
-    text: "3D模型のタブは、はじめは「見る」。3Dの下のボタンで骨格・筋などの系統を選び、部位をタップすると、画面を移らずに図鑑の説明（覚えること・くわしく）が出ます。「寄って見る」「図鑑で開く」も。",
+    text: "3D模型のタブは、はじめは「見る」。3Dの下のボタンで骨格・筋などの系統を選び、部位をタップすると、画面を移らずに説明が出ます。同じ所をもう一度タップすると、1つ奥の部位へ。名前から探すときは「探す」を押します。",
     screen: `${topBar()}
       <div class="gd-stage gd-stage-img"><img src="${IMG}femur.webp" alt="" draggable="false"><img class="gd-later" src="${IMG}femur-hi.webp" alt="" draggable="false"><span class="gd-label3d gd-l2-label gd-later">大腿骨</span><span class="gd-pick">${finger()}${ripple()}</span></div>
       <div class="gd-sysbar"><span class="on">骨格</span><span>関節</span><span>筋</span><span>心臓・血管</span></div>
@@ -705,62 +706,59 @@ const MODEL_STEPS: DemoStep[] = [
   },
   {
     title: "部品を選ぶ",
-    text: "「自由に操作（上級）」では、部品をタップして選びます。選んだ部品は橙色になり、名前の札がついてきます。「‹ 細かく」「大きく ›」で、まとまりを変えられます（右心房 → 心臓 など）。",
+    text: "「自由に操作（上級）」では、部品をタップして選びます。選んだ部品は橙色になり、3Dのすぐ下に操作のボタンが出ます。「細かく」「大きく」で、まとまりを変えられます（右心房 → 心臓 など）。はじめは、「部品」の札にある見本の場面（胸の中をのぞく など）を押してみてください。",
     screen: `${topBar()}
       <div class="gd-stage gd-stage-img gd-stage-model"><img src="${IMG}model-in.webp" alt="" draggable="false"><img class="gd-later" src="${IMG}model-pick.webp" alt="" draggable="false"><span class="gd-label3d gd-m-label gd-later">胃</span><span class="gd-pick gd-m-pick">${finger()}${ripple()}</span></div>
       <div class="gd-pad">
-        ${modelSeg(true)}
         <div class="gd-card gd-later">
-          <div class="gd-card-row"><b class="gd-card-name">胃</b><span class="gd-size">‹ 細かく</span><span class="gd-size">大きく ›</span></div>
+          <div class="gd-card-row"><b class="gd-card-name">胃</b><span class="gd-size">細かく</span><span class="gd-size">大きく</span></div>
           ${modelActs()}
         </div>
+        ${modelTabs("部品")}
       </div>`,
   },
   {
     title: "外へ出す",
-    text: "選んだ部品は、隠す・薄くする・これだけ見る・外へ出す（体の横へ取り出す）ができます。奥にある部品は、手前を隠すか薄くすると見えます。「元の位置へ」で戻ります。",
+    text: "選んだ部品は、隠す・薄く・これだけ（ほかをごく薄く）・外へ（体の横へ取り出す）ができます。奥にある部品は、手前を隠すか薄くすると見えます。外へ出した部品は「元へ」で戻ります。",
     screen: `${topBar()}
       <div class="gd-stage gd-stage-img gd-stage-model"><img src="${IMG}model-pick.webp" alt="" draggable="false"><img class="gd-later" src="${IMG}model-out.webp" alt="" draggable="false"></div>
       <div class="gd-pad">
-        ${modelSeg(true)}
         <div class="gd-card">
           <b class="gd-card-name">胃</b>
-          ${modelActs("外へ出す")}
+          ${modelActs("外へ")}
         </div>
+        ${modelTabs("部品")}
       </div>`,
   },
   {
     title: "動かす",
-    text: "3Dはふだん回すだけ。部品を自分で動かしたいときは、選んで「ドラッグで動かす」を押します。その部品だけがドラッグで動き、3Dの縁が橙色になります。終えるときは「✓ 動かし終える」。",
+    text: "3Dはふだん回すだけ。部品を自分で動かしたいときは、選んで「動かす」を押します。その部品だけがドラッグで動き、3Dの縁が橙色になります。終えるときは「✓ 終える」。",
     screen: `${topBar()}
       <div class="gd-stage gd-stage-img gd-stage-model gd-moving"><img src="${IMG}model-out.webp" alt="" draggable="false"><span class="gd-drag">${finger()}</span></div>
       <div class="gd-pad">
-        ${modelSeg(true)}
         <div class="gd-card">
-          <p class="gd-banner">動かしています</p>
-          <b class="gd-card-name">胃</b>
-          <div class="gd-btn gd-btn-sm">✓ 動かし終える</div>
+          <p class="gd-banner">胃を動かしています</p>
+          <div class="gd-btn gd-btn-sm">✓ 終える</div>
         </div>
+        ${modelTabs("部品")}
       </div>`,
   },
   {
-    title: "濃さ・断面",
-    text: "系統ごとに濃さを変えて透かし、分解（部品を外へ離す）・断面（水平断・矢状断・前頭断）・見る向き・片側だけを選べます。どの操作も「↶ 元に戻す」で1つずつ戻り、「組み立て直す」でまとめて戻ります。",
+    title: "系統・断面・保存",
+    text: "欄の札で道具を切り替えます。「系統」は出す・しまう・透かす、「切る・分ける」は断面（水平断・矢状断・前頭断）・分解・片側だけ、「保存」は今の模型を名前を付けて残します。見る向き・全体・1つ戻す・やり直すは、3Dの左のボタンから。",
     screen: `${topBar()}
       <div class="gd-pad">
         ${modelSeg(true)}
-        <p class="gd-label">系統と濃さ</p>
-        <ul class="gd-sliders">
-          <li><span>骨格系</span><i style="--p:100%"></i></li>
-          <li><span>筋系</span><i class="gd-slide" style="--p:25%"></i></li>
-          <li><span>消化器系</span><i style="--p:100%"></i></li>
-          <li><span>皮膚</span><i style="--p:0%"></i></li>
-        </ul>
-        <p class="gd-label">分解・断面</p>
+        ${modelTabs("系統")}
+        <div class="gd-toggles"><span class="on">骨格</span><span>筋（透かす）</span><span class="on">消化器</span></div>
+        ${modelTabs("切る・分ける")}
         <div class="gd-toggles"><span>水平断</span><span class="on">矢状断</span><span>前頭断</span></div>
-        <p class="gd-label">見る向き</p>
-        <div class="gd-toggles"><span class="on">前</span><span>後ろ</span><span>右</span><span>左</span><span>上</span><span>下</span></div>
-        <div class="gd-toggles gd-undo"><span>↶ 元に戻す（3）</span><span>組み立て直す</span></div>
+        <ul class="gd-sliders">
+          <li><span>切る位置</span><i class="gd-slide" style="--p:45%"></i></li>
+          <li><span>離す</span><i style="--p:20%"></i></li>
+        </ul>
+        ${modelTabs("保存")}
+        <div class="gd-toggles"><span>胃を外した所</span><span class="on">保存</span></div>
       </div>`,
   },
 ];

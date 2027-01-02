@@ -119,6 +119,13 @@ export interface ModelSpec {
   offsets: Record<string, Vec3>;
 }
 
+/** タップした画面の位置と、その下に重なっている部品（手前から。同じ部品は1つに）。3D模型で奥の部品を選ぶのに使う */
+export interface PickTap {
+  x: number;
+  y: number;
+  layers: { element: string; point: Vec3 }[];
+}
+
 /** 3D模型で、部品をドラッグして動かす。start は押した部品から動かす部品（null ならふだんどおり回す）、end は動かした量 */
 export interface PartDrag {
   /** 選んだ部品の「動かす」を押しているか（ふだんは回すだけ） */
@@ -238,6 +245,8 @@ const MUSCLE_MARK: MarkLook = { lift: 0.0025, thin: 0, clear: 0.6 };
 const BODY_MARK: MarkLook = { lift: 0.0008, thin: 0, clear: 0.6 };
 const markLook = (system: string): MarkLook => (TUBES.has(system) ? TUBE_MARK : system === "muscular" ? MUSCLE_MARK : BODY_MARK);
 
+/** 指やホイールで離れられる限り（m） */
+const MAX_DISTANCE = 4;
 const HIGHLIGHT = "#ff7a1a";
 /** 局所解剖の境界の色（強調と同じ橙） */
 export const REGION_BOUND = HIGHLIGHT;
@@ -850,7 +859,7 @@ export class AnatomyViewer {
   /** タップされた部品IDとその点・面の外向き（何も無い所なら null） */
   /** 歯を押したときに、歯の生えている骨（上顎骨・下顎骨）を押したとみなす（骨を答える問題とレッスン。画面を移ると main.ts が戻す） */
   teethAsJaw = false;
-  onPick: ((elementId: string | null, point: Vec3 | null, normal: Vec3 | null) => void) | null = null;
+  onPick: ((elementId: string | null, point: Vec3 | null, normal: Vec3 | null, tap?: PickTap) => void) | null = null;
   /** 部品ではなく、体の中の面（z＝前後の位置）のどこをタップしたかを受ける（はじめの体験の「心臓はどこ？」。部品のすき間でも当たる） */
   onAim: { z: number; at: (point: Vec3) => void } | null = null;
   private hoverName: ((elementId: string, point: Vec3) => string | null) | null = null;
@@ -1065,7 +1074,7 @@ export class AnatomyViewer {
   /** ドラッグで動かしている部品と、動かした量（体の座標）。tap は押した所（動かさずに離したらタップにする） */
   private dragging: {
     pointer: number; elements: Set<string>; plane: THREE.Plane; from: THREE.Vector3; delta: THREE.Vector3;
-    x: number; y: number; moved: boolean; tap: { element: string; point: Vec3; normal: Vec3 | null };
+    x: number; y: number; moved: boolean; tap: { element: string; point: Vec3; normal: Vec3 | null; layers: PickTap["layers"] };
   } | null = null;
 
   constructor(private readonly host: HTMLElement) {
@@ -1130,7 +1139,7 @@ export class AnatomyViewer {
     this.controls.dampingFactor = 0.12;
     // 内耳（1cm ほど）の切り口や小さな部位まで寄れるように、3cm まで近づける（ダブルタップで寄るときは ZOOM_FLOOR まで）
     this.controls.minDistance = 0.03;
-    this.controls.maxDistance = 4;
+    this.controls.maxDistance = MAX_DISTANCE;
     // ピンチ・ホイールは、体の中心ではなく指（カーソル）の所へ向かって拡大する
     this.controls.zoomToCursor = true;
     // 指やマウスで実際に視点を動かしたときだけ「視点を戻す」を出す（タップしただけでは出さない）
@@ -1182,7 +1191,7 @@ export class AnatomyViewer {
       }
       const hit = this.pick(event.clientX, event.clientY);
       if (this.onPick) {
-        this.onPick(hit?.element ?? null, hit?.point ?? null, hit?.normal ?? null);
+        this.onPick(hit?.element ?? null, hit?.point ?? null, hit?.normal ?? null, { x: event.clientX, y: event.clientY, layers: hit?.layers ?? [] });
         return;
       }
       // タップで答えたり選んだりしない画面（レッスンの説明など）では、ダブルタップした所に寄る
@@ -1911,6 +1920,11 @@ export class AnatomyViewer {
     this.controls.autoRotateSpeed = 0.6;
   }
 
+  /** 回し続けているか（指やマウスで動かすと止まる） */
+  get spinning(): boolean {
+    return this.controls.autoRotate;
+  }
+
   /** アプリが最後に決めた視点へ戻る（自分で回して迷ったとき） */
   resetView(): void {
     if (this.homeView) this.moveTo(...this.homeView, true);
@@ -2349,6 +2363,7 @@ export class AnatomyViewer {
    */
   async setModel(spec: ModelSpec | null): Promise<void> {
     if (!spec) {
+      this.controls.maxDistance = MAX_DISTANCE;
       this.dragging = null;
       this.partDrag = null;
       this.labelElements = null;
@@ -2360,6 +2375,7 @@ export class AnatomyViewer {
       return;
     }
     await this.ready;
+    this.hoverLabel.hidden = true;
     this.model = { spec, hidden: new Set(spec.hidden), faded: new Set(spec.faded), selected: new Set(spec.selected) };
     const shown = Object.keys(spec.opacity).filter((id) => spec.opacity[id] > 0 && this.index.systems[id]);
     await this.show({ systems: shown.filter((id) => id !== "body"), body: shown.includes("body") });
@@ -2404,32 +2420,87 @@ export class AnatomyViewer {
     this.dirty = true;
   }
 
+  /** 3D模型の画面で、3Dの上と下に重ねているボタンの高さ（px）。映すときに、その間に収める。画面を離れるときに 0 に戻す */
+  modelInset = { top: 0, bottom: 0 };
+
   /**
-   * 3D模型で、見えている部品（only があればその部品）の全体が入るように、from の向き（無ければ今の向き）から映す。
-   * 動かした部品・分解した位置も入れる
+   * 3D模型で、見えている部品（only があればその部品、whole なら全身）の全体が、上下のボタンの間に入るように、from の向き（無ければ今の向き）から映す。
+   * 動かした部品・分解した位置も入れる。margin は周りをどれだけ入れるか（1 でちょうど）
    */
-  frameModel(from?: Vec3, only?: string[]): void {
+  frameModel(from?: Vec3, only?: string[], options: { whole?: boolean; animate?: boolean; margin?: number } = {}): void {
     const box = new THREE.Box3();
     const wanted = only?.length ? new Set(only) : null;
-    for (const [id, mesh] of this.meshes) {
-      if (wanted ? !wanted.has(id) : mesh.userData.system === "body" || this.ghosted.has(id)) continue;
-      if (!this.isVisible(mesh)) continue;
-      mesh.geometry.computeBoundingBox();
-      mesh.updateMatrixWorld();
-      box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
+    if (options.whole) {
+      const [lo, hi] = this.index.bounds;
+      box.set(new THREE.Vector3(...lo), new THREE.Vector3(...hi));
+    } else {
+      for (const [id, mesh] of this.meshes) {
+        if (wanted ? !wanted.has(id) : mesh.userData.system === "body" || this.ghosted.has(id)) continue;
+        if (!this.isVisible(mesh)) continue;
+        mesh.geometry.computeBoundingBox();
+        mesh.updateMatrixWorld();
+        box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
+      }
     }
     if (box.isEmpty()) {
       this.overview();
       return;
     }
-    const target = box.getCenter(new THREE.Vector3());
-    const radius = Math.max(0.03, box.getSize(new THREE.Vector3()).length() / 2);
-    const direction = from ? new THREE.Vector3(...from).normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
-    if (direction.lengthSq() === 0) direction.set(0, 0, 1);
+    const toward = from ? new THREE.Vector3(...from).normalize() : this.camera.position.clone().sub(this.controls.target).normalize();
+    if (toward.lengthSq() === 0) toward.set(0, 0, 1);
     // 真上・真下からだと回転の操作がしにくいので少し前に傾ける
-    if (Math.abs(direction.y) > 0.96) direction.add(new THREE.Vector3(0, 0, 0.12)).normalize();
+    if (Math.abs(toward.y) > 0.96) toward.add(new THREE.Vector3(0, 0, 0.12)).normalize();
+    const right = new THREE.Vector3(0, 1, 0).cross(toward).normalize();
+    const up = toward.clone().cross(right);
+    const center = box.getCenter(new THREE.Vector3());
+    const height = Math.max(1, this.host.clientHeight);
+    const { top, bottom } = this.modelInset;
+    const usable = Math.max(0.4, (height - top - bottom) / height);
     const tan = Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2));
-    this.moveTo(target, target.clone().add(direction.multiplyScalar((radius * 0.92) / tan / Math.min(1, this.camera.aspect))), true);
+    // 小さすぎる部品に寄りすぎない（一辺 3cm ほどまで）
+    let distance = 0.03 / tan;
+    for (let i = 0; i < 8; i++) {
+      const corner = new THREE.Vector3(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(center);
+      // 箱の角は体の形の外なので、手前に出る分は7割だけ見る
+      const near = corner.dot(toward) * 0.7;
+      distance = Math.max(distance, Math.abs(corner.dot(right)) / (tan * this.camera.aspect * 0.94) + near, Math.abs(corner.dot(up)) / (tan * usable * 0.96) + near);
+    }
+    distance *= options.margin ?? 1;
+    // 下のボタンが高いと、全身を収めるのにふだんの限り（4m）より遠くから見る
+    this.controls.maxDistance = Math.max(MAX_DISTANCE, distance * 1.15);
+    // 上下のボタンの間の真ん中に来るように、注視点をずらす
+    const target = center.addScaledVector(up, -((bottom - top) / height) * tan * distance);
+    this.moveTo(target, target.clone().addScaledVector(toward, distance), options.animate !== false);
+  }
+
+  /** 3D模型で、部品（動かした位置）の真ん中が、画面の上下のボタンの間に見えているか */
+  inView(elements: string[]): boolean {
+    const box = new THREE.Box3();
+    for (const id of elements) {
+      const mesh = this.meshes.get(id);
+      if (!mesh) continue;
+      mesh.geometry.computeBoundingBox();
+      mesh.updateMatrixWorld();
+      box.union(mesh.geometry.boundingBox!.clone().applyMatrix4(mesh.matrixWorld));
+    }
+    if (box.isEmpty()) return true;
+    const at = box.getCenter(new THREE.Vector3()).project(this.camera);
+    const height = Math.max(1, this.host.clientHeight);
+    return at.z < 1 && Math.abs(at.x) < 0.8 && at.y < 1 - (2 * this.modelInset.top) / height - 0.1 && at.y > -1 + (2 * this.modelInset.bottom) / height + 0.1;
+  }
+
+  /** 3D模型で、見ている所を画面の上へ px だけずらす（選んだ所が下のボタンに隠れないように） */
+  nudge(px: number): void {
+    const { target } = this.controls;
+    const perPixel = (2 * Math.tan(THREE.MathUtils.degToRad(this.camera.fov / 2)) * this.camera.position.distanceTo(target)) / Math.max(1, this.host.clientHeight);
+    const e = this.camera.matrixWorld.elements;
+    const shift = new THREE.Vector3(e[4], e[5], e[6]).multiplyScalar(-px * perPixel);
+    this.moveTo(target.clone().add(shift), this.camera.position.clone().add(shift), true, false);
+  }
+
+  /** 部品の GLB の系統（まだ読み込んでいなければ null）。3D模型で、探した部位の系統を出すのに使う */
+  systemOfPart(elementId: string): string | null {
+    return (this.meshes.get(elementId)?.userData.system as string | undefined) ?? null;
   }
 
   /** 画面の右の向き（体の座標）。3D模型の「外へ出す」で、部品を画面の横へずらすのに使う */
@@ -2457,6 +2528,8 @@ export class AnatomyViewer {
       if (!pickable) this.ghosted.add(elementId);
     };
     if (system === "body") ghost(this.ghost("#e8c9a8", Math.max(0.03, level * 0.55)));
+    // これだけを見ているときは、どれを選んだかは明らかなので、ふだんの色のまま（心臓の中の色分けなどが見えるように）
+    else if (chosen && spec.solo) mesh.material = this.solid(own(), mesh);
     else if (chosen) mesh.material = this.solid(`#${new THREE.Color(own()).lerp(new THREE.Color(HIGHLIGHT), 0.55).getHexString()}`, mesh);
     else if (faded.has(elementId) || this.veiled.has(elementId)) ghost(this.ghost(own(), 0.14));
     else if (spec.solo && selected.size) ghost(this.ghost(own(), 0.06));
@@ -2520,15 +2593,17 @@ export class AnatomyViewer {
     if (!this.partDrag.enabled()) return;
     const hit = this.pick(event.clientX, event.clientY, false);
     if (!hit) return;
-    const elements = this.partDrag.start(hit.element);
-    if (!elements?.length) return;
+    // 選んだ部品が骨などの奥にあっても（縁と透かしで見えている）、その上を押せば動かせる
+    let elements: string[] | null = null;
+    const grabbed = hit.layers.find((layer) => (elements = this.partDrag!.start(layer.element))?.length);
+    if (!grabbed || !elements) return;
     event.stopPropagation();
     event.preventDefault();
-    const from = new THREE.Vector3(...hit.point);
+    const from = new THREE.Vector3(...grabbed.point);
     const facing = this.camera.getWorldDirection(new THREE.Vector3());
     this.dragging = {
       pointer: event.pointerId, elements: new Set(elements), plane: new THREE.Plane().setFromNormalAndCoplanarPoint(facing, from),
-      from, delta: new THREE.Vector3(), x: event.clientX, y: event.clientY, moved: false, tap: hit,
+      from, delta: new THREE.Vector3(), x: event.clientX, y: event.clientY, moved: false, tap: { ...hit, element: grabbed.element, point: grabbed.point },
     };
     this.hoverLabel.hidden = true;
     this.renderer.domElement.setPointerCapture?.(event.pointerId);
@@ -2561,7 +2636,7 @@ export class AnatomyViewer {
     if (cancel || !drag.moved) {
       this.placeParts();
       // 動かさずに離したらタップ（部品を選ぶ）
-      if (!cancel) this.onPick?.(drag.tap.element, drag.tap.point, drag.tap.normal);
+      if (!cancel) this.onPick?.(drag.tap.element, drag.tap.point, drag.tap.normal, { x: event.clientX, y: event.clientY, layers: drag.tap.layers });
       return;
     }
     const delta = drag.delta.toArray() as Vec3;
@@ -3065,6 +3140,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
       if (this.model) {
         this.paintModelPart(elementId, mesh, own);
         if (otherSex) mesh.visible = false;
+        // 選んだ部品には縁を付け、手前に隠れた所も透かして見せる（橙に近い色の臓器でも、どれを選んだか分かるように）
+        if (mesh.visible && this.model.selected.has(elementId) && !this.model.spec.solo && !this.cutting) {
+          const { lift, thin } = markLook(system);
+          marks.push({ mesh, color: HIGHLIGHT, fill: 0.42, lift, thin });
+        }
         continue;
       }
       if (this.stage) {
@@ -4567,7 +4647,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
   }
 
   /** spread が false なら、外れても周りを探さない（マウスを重ねたとき） */
-  private pick(clientX: number, clientY: number, spread = true): { element: string; point: Vec3; normal: Vec3 | null } | null {
+  private pick(clientX: number, clientY: number, spread = true): { element: string; point: Vec3; normal: Vec3 | null; layers: PickTap["layers"] } | null {
     const rect = this.renderer.domElement.getBoundingClientRect();
     const raycaster = new THREE.Raycaster();
     // 半透明の部品（周りを薄くしたときなど）は選べない
@@ -4588,7 +4668,11 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
           // 裏から当たった面（向きがそろっていない部品）は、見ている側へ向け直す
           if (normal && normal.dot(raycaster.ray.direction) > 0) normal.negate();
           const jaw = this.teethAsJaw && !this.active.has("digestive") ? this.jawOf(hit.object.name) : null;
-          return { element: jaw ?? hit.object.name, point: hit.point.toArray() as Vec3, normal: (normal?.toArray() as Vec3) ?? null };
+          const layers: PickTap["layers"] = [];
+          for (const h of hits) {
+            if (!this.clippedAway(h.point) && !layers.some((layer) => layer.element === h.object.name)) layers.push({ element: h.object.name, point: h.point.toArray() as Vec3 });
+          }
+          return { element: jaw ?? hit.object.name, point: hit.point.toArray() as Vec3, normal: (normal?.toArray() as Vec3) ?? null, layers };
         }
       }
     }
@@ -4985,7 +5069,7 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
     const y = (point: THREE.Vector3) => ((1 - point.y) / 2) * height;
     const ends = (rest.length ? rest : [center]).filter((point) => point.z <= 1).map(y);
     const top = Math.min(...ends, y(center)), bottom = Math.max(...ends, y(center));
-    const { above, below } = labelSpot(top, bottom, h, height);
+    const { above, below } = labelSpot(top, bottom, h, height, Math.max(LABEL_BOTTOM, this.modelInset.bottom));
     const x = THREE.MathUtils.clamp(((center.x + 1) / 2) * width, w / 2 + 6, Math.max(w / 2 + 6, width - w / 2 - 6));
     this.label.style.transform = `translate(${x}px, ${above ?? below}px)`;
     this.label.classList.toggle("below", above === undefined);
@@ -4999,9 +5083,9 @@ diffuseColor.a = clamp(${base.toFixed(2)} + ${strength.toFixed(2)} * pow(1.0 - g
 const LABEL_GAP = 9, LABEL_TOP = 50, LABEL_BOTTOM = 58;
 
 /** 名札の置き場所。above は札の下の端、below は札の上の端の高さ（px。どちらか1つ） */
-export function labelSpot(top: number, bottom: number, label: number, height: number): { above?: number; below?: number } {
+export function labelSpot(top: number, bottom: number, label: number, height: number, under = LABEL_BOTTOM): { above?: number; below?: number } {
   const above = top - LABEL_GAP;
-  if (above - label >= LABEL_TOP) return { above: Math.min(above, height - LABEL_BOTTOM) };
-  if (bottom + LABEL_GAP + label <= height - LABEL_BOTTOM) return { below: Math.max(bottom + LABEL_GAP, LABEL_TOP) };
+  if (above - label >= LABEL_TOP) return { above: Math.min(above, height - under) };
+  if (bottom + LABEL_GAP + label <= height - under) return { below: Math.max(bottom + LABEL_GAP, LABEL_TOP) };
   return { above: LABEL_TOP + label };
 }
