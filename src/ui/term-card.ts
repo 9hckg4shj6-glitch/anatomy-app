@@ -1,5 +1,6 @@
 import { speak } from "../audio";
 import { clinicalNear, clinicalOf } from "../clinical";
+import { advanceIdsOf } from "../clinical-more";
 import { systemById, termById, terms, type Term } from "../content";
 import { beginnerPoints, courseUnitOf, isBeginner, isStandard, pointOf } from "../course";
 import { h } from "../dom";
@@ -13,6 +14,7 @@ import { cutById, NERVE_CUTS } from "../nerve-cut";
 import { PELVIS_TERMS } from "../pelvis";
 import { preferences, setPreference } from "../settings";
 import { INSERTION_COLOR, ORIGIN_COLOR, REGION_BOUND } from "../viewer";
+import { clinicalMorePart } from "./clinical-more";
 
 /**
  * 説明・作用の中の基本の用語（「外転」「内側」など2文字以上。1文字の「上」「浅」は上腕・浅層などに紛れるので除く）。
@@ -289,14 +291,21 @@ export function termCard(term: Term, options: { compact?: boolean; open?: (word:
   const clinicalText = clinicalOf(term.id);
   // 自分の項目が無くても、関係する語の項目があれば、その語の名前を添えて出す（椎間円板に髄核の「椎間板ヘルニア」）
   const nearby = clinicalNear(term.id);
-  const clinical = clinicalText || nearby.length
+  // 新しい医療（content/clinical-advances.json）も同じ欄の中に。本文と論文の一覧は、欄を開いたときに読む
+  const hasAdvances = advanceIdsOf(term.id).length > 0;
+  const clinical = clinicalText || nearby.length || hasAdvances
     ? h("details", { class: "term-clinical" },
-      h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"), h("span", { class: "term-clinical-hint" }, "なぜ大事か")),
+      h("summary", {}, h("span", { class: "term-clinical-label" }, "臨床項目"),
+        h("span", { class: "term-clinical-hint" }, [clinicalText || nearby.length ? "なぜ大事か" : "", hasAdvances ? "新しい医療" : ""].filter(Boolean).join("・"))),
       clinicalText ? h("p", {}, ...linked(clinicalText)) : null,
       ...nearby.map((item) => h("p", { class: "term-clinical-near" },
         h("span", {}, options.open ? h("button", { class: "text-button", type: "button", onClick: () => options.open!(item.term) }, item.term.ja) : h("b", {}, item.term.ja)),
         ...linked(item.text))))
     : null;
+  if (clinical) {
+    const more = clinicalMorePart(term.id, clinical);
+    if (more) clinical.append(more);
+  }
   const links = termLinks(term, !!options.open, options.relations ?? []);
   if (beginner) {
     return h("article", { class: "term-card is-beginner" }, head, latin, schematic,

@@ -701,6 +701,30 @@ if (enNotes.status !== 0) errors.push(`説明の英語が今の表（scripts/en-
 const osteology = spawnSync(process.execPath, [path.join(ROOT, "scripts/audit-osteology.mjs"), "--check"], { encoding: "utf8" });
 if (osteology.status !== 0) errors.push(`骨学の学習の授業（content/osteology/）: ${(osteology.stdout + osteology.stderr).trim()}`);
 
+// 臨床項目の「新しい医療」と根拠の論文（docs/臨床項目の根拠.md）。論文の書誌は npm run build:clinical-refs で PubMed から作る
+const readContent = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, "content", name), "utf8"));
+const clinicalTerms = readContent("clinical.json");
+const clinicalKindIds = new Set(Object.values(readContent("clinical-kinds.json")));
+const pmid = z.string().regex(/^\d{5,8}$/);
+const advancesParsed = z.array(z.strictObject({
+  id: z.string().regex(/^[a-z0-9-]+$/), terms: z.array(z.string()).min(1).max(3), system: z.string().optional(), title: z.string().min(4).max(40), text: z.string().min(40).max(170).endsWith("。"),
+  kind: z.string(), status: z.enum(["jp", "limited", "abroad", "research"]), jp: z.string().min(4).max(100).endsWith("。"), refs: z.array(pmid).min(1),
+  jpRef: z.strictObject({ label: z.string().min(1), url: z.url({ protocol: /^https$/ }) }).optional(),
+})).safeParse(readContent("clinical-advances.json"));
+if (!advancesParsed.success) errors.push(`content/clinical-advances.json: ${advancesParsed.error.issues.map((issue) => `${issue.path.join(".")}: ${issue.message}`).join(" / ")}`);
+const termIdSet = new Set(terms.map((term) => term.id));
+const advanceIds = new Set();
+for (const item of advancesParsed.success ? advancesParsed.data : []) {
+  if (advanceIds.has(item.id)) errors.push(`clinical-advances.json: ${item.id} が2つある`);
+  advanceIds.add(item.id);
+  for (const id of item.terms) if (!termIdSet.has(id)) errors.push(`clinical-advances.json ${item.id}: 語が無い: ${id}`);
+  if (item.system && !terms.some((term) => term.system === item.system)) errors.push(`clinical-advances.json ${item.id}: 系統が無い: ${item.system}`);
+  if (!clinicalKindIds.has(item.kind)) errors.push(`clinical-advances.json ${item.id}: 種類が無い: ${item.kind}`);
+}
+for (const id of Object.keys(readContent("clinical-sources.json"))) if (!clinicalTerms[id]) errors.push(`clinical-sources.json: 臨床項目の無い語: ${id}`);
+const clinicalRefs = spawnSync(process.execPath, [path.join(ROOT, "scripts/clinical-refs.mjs"), "--check"], { encoding: "utf8" });
+if (clinicalRefs.status !== 0) errors.push(`臨床項目の論文: ${(clinicalRefs.stdout + clinicalRefs.stderr).trim()}（npm run build:clinical-refs を実行する）`);
+
 if (errors.length) {
   console.error(errors.join("\n"));
   process.exit(1);

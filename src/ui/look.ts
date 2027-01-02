@@ -8,6 +8,7 @@ import { figureHref, findFigures, findOrgans, organThumb, type FigureHit } from 
 import { figureThumbElement } from "./figure-strip";
 import type { AppContext } from "./context";
 import { clinicalCount, findClinical } from "../clinical";
+import { advanceCount, findAdvances, loadClinicalMore } from "../clinical-more";
 import { findExperiences } from "../experiences";
 import { clinicalRow } from "./clinical";
 import { itemRow } from "./study-hub";
@@ -76,7 +77,7 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
     if (!hits.length) {
       const near = suggest(query);
       results.replaceChildren(
-        figures, experiences.element, clinical,
+        figures, experiences.element, clinical, advanceRow(query),
         h("p", { class: "look-count" }, `「${query}」という語は見つかりませんでした。`),
         near.length ? h("h3", { class: "list-title" }, "もしかして") : "",
         near.length ? h("ul", { class: "home-card look-list" }, ...near.map((term) => lookRow({ term, score: 0, via: "ja", inCourse: inCourse(term.id) }, []))) : "",
@@ -97,6 +98,7 @@ export async function look(ctx: AppContext, systemId = ""): Promise<void> {
       h("ul", { class: "home-card look-list" }, ...shown.map((hit) => lookRow(hit, marks))),
       shown.length < hits.length ? h("button", { class: "ghost-button look-more", type: "button", onClick: () => show(true) }, `さらに ${hits.length - shown.length}語を表示`) : "",
       experiences.strong || clinicalFirst ? "" : experiences.element, clinicalFirst ? "" : clinical,
+      advanceRow(query),
     );
     if (document.activeElement === search) setActive(0);
   };
@@ -168,6 +170,7 @@ function restSections(): (HTMLElement | "")[] {
       itemRow("#/model/look", "model", "#2f78b0", "3Dで探す", "人体を回して、押した所の名前を見る"),
       itemRow("#/organs", "organ", "#c0504d", "図で探す", "臓器の立体と平面図から"),
       itemRow("#/clinical", "clinical", "#2e8b6e", "病気から探す", "国家試験によく出る病気・症状・検査", `${clinicalCount}項目`),
+      itemRow("#/clinical/new", "advance", "#2e8b9e", "新しい医療", "新しい検査・治療・予防と、日本での状況・根拠の論文", `${advanceCount}件`),
     ),
     starred.length ? "" : h("p", { class: "home-note" }, "語のカードの ☆ を押すと、「★を付けた語」としてここに集まります。先生が「ここは出す」と言った語などに。"),
   ];
@@ -270,6 +273,25 @@ function clinicalBlock(query: string, loose: boolean): HTMLElement | "" {
       h("li", {}, h("a", { class: "look-row look-more-row", href: `#/clinical/find/${encodeURIComponent(query)}` },
         hits.length > CLINICAL_ROWS ? `臨床知識ですべて見る（あと ${hits.length - CLINICAL_ROWS}）` : "臨床知識で探す"))),
   );
+}
+
+/**
+ * 新しい医療（content/clinical-advances.json）にも当たるとき、その画面へのひと行（「TAVI」「iPS」「ワクチン」）。
+ * 本文は後から読むので、場所だけ先に置いて、読めて当たりがあれば出す
+ */
+function advanceRow(query: string): HTMLElement {
+  const place = h("div", { class: "look-figures look-advance", hidden: true });
+  if (foldKeep(query).replace(/\s+/g, "").length >= 2) {
+    void loadClinicalMore().then(({ advances }) => {
+      const hits = findAdvances(advances, query);
+      if (!hits.length) return;
+      place.hidden = false;
+      place.replaceChildren(h("h3", { class: "list-title" }, "新しい医療"), h("ul", { class: "home-card look-list" },
+        h("li", {}, h("a", { class: "look-row look-more-row", href: `#/clinical/new/find/${encodeURIComponent(query)}` },
+          hits.length === 1 ? hits[0].title : `「${hits[0].title}」など ${hits.length}件`))));
+    }, () => {});
+  }
+  return place;
 }
 
 /** 臓器の図の行（臓器の一覧の絵・名前・平面図の枚数） */

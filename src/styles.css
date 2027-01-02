@@ -492,6 +492,33 @@ a.term-row { color: var(--ink); text-decoration: none; }
 /* 関係する語の臨床項目（椎間円板に、髄核の項目）。どの語の項目かを上に */
 .term-clinical-near > span:first-child { display: block; font-size: 13px; }
 .term-clinical-near .text-button { min-height: 32px; padding: 0; font-size: 13px; font-weight: 700; }
+/* 臨床項目の中の「新しい医療」と、根拠の論文（src/ui/clinical-more.ts）。欄を開くと読む */
+.term-advances { display: grid; gap: 8px; padding: 0 14px 12px; }
+.term-advances:empty { display: none; }
+.term-advances > p { margin: 0; font-size: 14px; }
+.term-advances-title { margin: 6px 0 0; padding-top: 10px; border-top: 1px solid var(--line); font-size: 14px; font-weight: 800; }
+.term-advance + .term-advance { border-top: 1px solid var(--line); }
+.term-advance > summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; min-height: 44px; padding: 8px 0; cursor: pointer; list-style: none; }
+.term-advance > summary::-webkit-details-marker { display: none; }
+.term-advance > summary::after { content: "＋"; margin-left: auto; color: var(--muted); }
+.term-advance[open] > summary::after { content: "－"; }
+.term-advance-name { font-size: 15px; font-weight: 700; line-height: 1.45; }
+.adv-status { padding: 1px 9px 1px 7px; font-size: 12px; white-space: nowrap; }
+.adv-text, .adv-jp { margin: 0; font-size: 15px; line-height: 1.7; }
+.adv-jp { padding-left: 10px; border-left: 3px solid var(--line); font-size: 14px; }
+.term-advance .adv-jp { margin-top: 8px; }
+.adv-jp b { margin-right: 8px; font-size: 13px; }
+.adv-source { display: inline-flex; align-items: center; min-height: 32px; margin-left: 6px; font-size: 13px; color: var(--accent); }
+.adv-source::after, .ref-link .ref-meta::after { content: " ↗"; }
+.term-advances > .adv-note, .adv-note { margin: 0; font-size: 12px; line-height: 1.6; color: var(--muted); }
+.ref-box > summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-size: 13px; font-weight: 600; color: var(--accent); list-style: none; }
+.ref-box > summary::-webkit-details-marker { display: none; }
+.ref-box > summary::after { content: "＋"; margin-left: 6px; }
+.ref-box[open] > summary::after { content: "－"; }
+.ref-list { display: grid; gap: 4px; margin: 0 0 10px; padding: 0; list-style: none; }
+.ref-link { display: grid; gap: 2px; padding: 8px 10px; border-radius: 8px; background: color-mix(in srgb, var(--ink) 4%, var(--surface)); color: var(--ink); text-decoration: none; }
+.ref-meta { font-size: 12px; color: var(--muted); }
+.ref-title { font-size: 13px; line-height: 1.5; overflow-wrap: anywhere; }
 .term-more { margin-top: 12px; }
 .term-more > summary { cursor: pointer; font-size: 14px; color: var(--muted); }
 .term-details > .root-chips { margin-top: 10px; }
@@ -1332,6 +1359,18 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 .clin-mix { position: absolute; left: 0; right: 0; bottom: 0; display: flex; height: 4px; }
 .clin-main { display: grid; gap: 10px; min-width: 0; }
 .clin-all-link { display: flex; align-items: center; justify-content: center; min-height: 48px; margin-top: 6px; border-radius: 14px; font-size: 15px; font-weight: 700; text-decoration: none; }
+/* 新しい医療（#/clinical/new）: 入口の横長のカード・日本での状況の札・1件ずつのカード */
+.clin-new-card {
+  display: grid; gap: 3px; padding: 13px 14px; border: 1.5px solid color-mix(in srgb, var(--accent) 45%, var(--line)); border-radius: 14px;
+  background: color-mix(in srgb, var(--accent) 7%, var(--surface)); color: var(--ink); text-decoration: none;
+}
+.clin-head:not(:empty) { display: grid; gap: 10px; }
+.adv-status-chips .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.adv-status-chips .chip-count { margin-left: 0; }
+.clin .adv-card { gap: 8px; }
+.clin .adv-title { margin: 0; font-size: 16px; }
+.adv-terms { display: flex; flex-wrap: wrap; gap: 6px; }
+.adv-term { display: inline-flex; align-items: center; min-height: 36px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
 /* 系統・種類のページ */
 .clin-page-head { display: grid; gap: 2px; margin-top: 2px; padding-left: 12px; border-left: 5px solid var(--tile, var(--line)); }
 .clin-back { justify-self: start; display: inline-flex; align-items: center; min-height: 32px; font-size: 14px; font-weight: 600; color: var(--accent); text-decoration: none; }
@@ -1389,6 +1428,7 @@ dialog.sheet::backdrop { background: rgb(43 42 39 / 0.4); }
 }
 @media (pointer: coarse) {
   .clin-back { min-height: 44px; }
+  .adv-term, .adv-status-chips .chip, .adv-source { min-height: 44px; }
   .clin-chips .chip { min-height: 44px; }
 }
 /* iPad・PC: 臨床知識は3Dを使わない読む画面なので、3Dを隠して画面の幅いっぱいに（src/main.ts の is-reading） */
@@ -4075,3 +4115,5 @@ a.trail-row b { color: var(--accent); }
   0%, 55% { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 55%, transparent); background-color: color-mix(in srgb, var(--accent) 14%, var(--surface)); }
   100% { box-shadow: 0 0 0 3px transparent; }
 }
+/* 調べるの結果の「新しい医療」: 見出しと行の間 */
+.look-advance:not([hidden]) { display: grid; gap: 8px; }

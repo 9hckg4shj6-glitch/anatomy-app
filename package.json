@@ -15,6 +15,7 @@
     "build:en-notes": "node scripts/en-notes.mjs",
     "build:shelves": "node scripts/shelves.mjs",
     "build:experiences": "node scripts/experiences.mjs",
+    "build:clinical-refs": "node scripts/clinical-refs.mjs",
     "validate:content": "node scripts/validate-content.mjs",
     "build": "npm run validate:content && tsc --noEmit && vite build",
     "preview": "vite preview --host 0.0.0.0",
